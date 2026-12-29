@@ -38,6 +38,9 @@ async function test(){
   assert.equal(volumes.length,15);
   assert.equal(volumes.flatMap(v=>v.sections).length,190);
   assert.equal(volumes.flatMap(v=>v.sections).reduce((n,d)=>n+d[2],0),129496);
+  const selections=Object.values(edition.divisions).filter(d=>d.selection);
+  assert.equal(selections.length,186);
+  assert.equal(selections.filter(d=>['Theorem','Lemma','Corollary','Proposition'].includes(edition.notes[d.selection][2])).length,176);
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
@@ -80,6 +83,15 @@ async function test(){
       const body=section.indexOf('class="note-body"'),proof=section.indexOf('class="argument"'),source=section.indexOf('class="source-box"');
       assert(body!==-1&&source>body,'Statement must precede source on '+id);
       if(proof!==-1)assert(proof>body&&proof<source,'Proof must follow statement and precede source on '+id);
+    }
+    if(id.startsWith('div-')){
+      const key=edition.divisions[id.slice(4)].selection;
+      if(key){
+        assert(html.includes('id="note-'+key+'"'),'Missing division selection '+id);
+        assert((await api.moduleData(edition.notes[key][0])).div===id.slice(4),'Cross-division example '+id);
+        if(['Theorem','Lemma','Corollary','Proposition'].includes(edition.notes[key][2]))
+          assert(html.includes('class="argument"'),'Missing selected proof '+id);
+      }
     }
     if(/^m-\d{6}$/.test(id)){
       const i=+id.slice(2);

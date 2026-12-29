@@ -176,6 +176,15 @@ def run(options):
         for k,item in collection.items():
             for v in Body().validate(item['body'])+[r[0] for r in item.get('links',[])]:
                 assert valid_address(v,known) or v in topics or re.fullmatch(r'((div-|vol-|read-)[0-9.]+|statement|fields|theorem-d|assembly|G026|concordance|tags|notes)',v),(k,v)
+    # These are complete entries, displayed before the list of source files.
+    # Do not move an example across divisions or silently replace a proof.
+    selections=optional(ROOT/'content/selections.json')
+    for d,key in selections.items():
+        assert d in divisions and key in registry,(d,key)
+        i=registry[key][0]
+        x=M['aliases'].get(key,key)
+        assert i!=2911 and record(i)[2]==d and x in primary,(d,key,i)
+        divisions[d]['selection']=key
     archive=optional(LIB/'archive.json')
     register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
     guides=optional(ROOT/'content/module_guides.json')

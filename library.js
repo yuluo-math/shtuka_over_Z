@@ -139,6 +139,24 @@ function noteHighlights(ids,label){
   if(!ids?.length)return '';
   return `<section class="highlights"><div class="eyebrow">${label}</div>${ids.map(([id,title])=>`<a href="#${id}">${esc(title)} ${arrow}</a>`).join('')}</section>`;
 }
+async function divisionSelection(id){
+  const selected=edition.notes[id];
+  if(!selected)return '';
+  const [i,title]=selected;
+  // Only the note is needed here. Opening the source requests its own file.
+  const e=(await noteData(i).catch(()=>[])).find(item=>item.id===id);
+  if(!e)return noteHighlights([[id,title]],'From this division');
+  const label=isSubmittedMain(id)?'Submitted theorem':e.kind;
+  return `<article class="division-selection" aria-labelledby="chosen-title">
+    <section class="mathematical-note" id="note-${id}">
+      <div class="eyebrow">${esc(label)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
+      <h2 id="chosen-title">${entryRef(id,title)}</h2>
+      ${englishParts(e)}
+      <p class="selection-link">${entryRef(id,'Full entry and references →')}</p>
+      ${textPanel({i},e.start,e.end)}
+    </section>
+  </article>`;
+}
 async function divisionPage(div){
   const {row:[,raw,total,files]}=allDivisions.get(div);
   const data=await dataFile('divisions/'+div+'.pack'),rows=data.rows;
@@ -146,17 +164,26 @@ async function divisionPage(div){
   const near=i=>ids[i]?['div-'+ids[i],ids[i]+' · '+readable(allDivisions.get(ids[i]).row[1])]:null;
   const headers=Object.values(data.counts).reduce((x,n)=>x+n,0);
   const withNotes=rows.filter(([i])=>moduleNotes.has(i)),details=edition.divisions[div];
+  const example=await divisionSelection(details?.selection);
+  const also=details?.links?.filter(([id])=>id!==details.selection);
   const body=crumb(ancestry(div))+`<div class="division-page" id="div-${div}">
     <div class="pagehead"><div class="eyebrow">Division ${div}</div><h1>${esc(title)}</h1>
-    <div class="statistics">${lineMeta([units(total,'module'),units(headers,'named header'),units(rows.reduce((n,r)=>n+r[2],0),'line')])}</div></div>
+    <div class="statistics">${lineMeta([`<button type="button" data-jump-modules aria-controls="division-files">${units(total,'module')} <span aria-hidden="true">↓</span></button>`,units(headers,'named header'),units(rows.reduce((n,r)=>n+r[2],0),'line')])}</div></div>
     ${details?`<article class="overview">${details.body}</article>`:''}
-    ${noteHighlights(details?.links,'Selected entries')}
-    ${noteHighlights(withNotes.slice(0,10).map(([i,path])=>['read-'+i,edition.titles[i]||folderTitle(path)]),'Expository notes')}
+    ${example}
+    ${noteHighlights(also,example?'Related entries':'Selected entries')}
+    ${noteHighlights(withNotes.slice(0,6).map(([i,path])=>['read-'+i,edition.titles[i]||folderTitle(path)]),'Expository notes')}
     <section id="division-files"><h2>Modules</h2>
     ${listQuery('Filter by module or folder…',folderOptions(rows)+`<select data-order aria-label="Sort modules"><option value="alpha">By name</option><option value="dependency">By import depth</option><option value="usage">Most imported</option><option value="length">Most headers</option>${withNotes.length?'<option value="notes">With expository notes</option>':''}</select>`)}</section>
     ${sectionList('Imports from',data.imports)}${sectionList('Imported by',data.users)}
     <div class="locator">${files.map(f=>src(f,printed(f))).join(' ')}</div>${pagerLinks(near(j-1),near(j+1))}</div>`;
   return {title,body,bind(){
+    if(example)bindPanels();
+    $('[data-jump-modules]').onclick=()=>{
+      const area=$('#division-files');
+      area.scrollIntoView({block:'start'});
+      area.querySelector('input').focus({preventScroll:true});
+    };
     const order=$('[data-order]'),folder=$('[data-folder]');
     const keys=new Map(rows.map(([i,path])=>[i,norm(path+' '+moduleId(i)+' '+folderTitle(path)+' '+(edition.titles[i]||''))]));
     bindList($('#division-files'),{rows,html:divRow,noun:'module',filters:[order,folder].filter(Boolean),
