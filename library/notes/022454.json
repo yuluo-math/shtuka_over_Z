@@ -1,0 +1,302 @@
+[
+  {
+    "id": "X022454N00001",
+    "start": 10,
+    "end": 10,
+    "name": "GaussianFoundations.Flag.quadrant",
+    "kind": "Definition",
+    "title": "Testing an upper quadrant",
+    "body": "<p>For s,t ∈ ℝ let Q<sub>s,t</sub> be the real indicator of [s,∞) × [t,∞). Both boundary lines are included.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022454N00002",
+    "start": 12,
+    "end": 41,
+    "name": "GaussianFoundations.Flag.exists_steps",
+    "kind": "Lemma",
+    "title": "Approximation by quadrant step functions",
+    "body": "<p>Let D be dense in ℝ, f a continuous real function on ℝ², K ⊆ ℝ² compact and ε &gt; 0. There is a finite real linear combination g of <a href=\"#X022454N00001\">quadrant indicators</a> with both thresholds in D such that for every p,</p><div class=\"formula\">|f(p) − g(p)| ≤ ε + 1<sub>Kᶜ</sub>(p)|f(p)|.</div>",
+    "proof": "<p>Let V be the indicated span. Products of its generators are generators, since intersections use the two coordinatewise maxima. Thus V is closed under products.</p><p>Construct e,g ∈ V so that at each point either e = 1 and |f − g| ≤ ε, or e = g = 0 and the point lies outside K. The empty set takes e = g = 0. The property passes to subsets. For a union, given two pairs, take e + e′ − ee′ and g + g′ − eg′. These agree with the first pair wherever e = 1 and with the second wherever e = 0.</p><p>For a neighborhood of x, use continuity and density to choose a half-open rectangle [s,s′) × [t,t′) containing x in its interior with endpoints in D and |f(p) − f(x)| ≤ ε throughout. Its indicator e is Q<sub>s,t</sub> + Q<sub>s′,t′</sub> − Q<sub>s′,t</sub> − Q<sub>s,t′</sub>. Take g = f(x)e. Compactness now gives a finite cover to which the union and subset arguments apply. The two cases for e give the stated bound.</p>"
+  },
+  {
+    "id": "X022454N00003",
+    "start": 43,
+    "end": 68,
+    "name": "GaussianFoundations.Flag.tendsto_integral_plane",
+    "kind": "Lemma",
+    "title": "Passing to the limit in a plane integral",
+    "body": "<p>Let μᵢ and ν be finite measures on ℝ². Along a filter ℓ suppose μᵢ(ℝ²) → ν(ℝ²) and μᵢ([s,∞) × [t,∞)) → ν([s,∞) × [t,∞)) for every s,t in a fixed dense set D ⊆ ℝ. Let f be continuous, real and integrable for ν and every μᵢ. For each ε &gt; 0 assume some compact K satisfies ∫<sub>Kᶜ</sub>|f| dν ≤ ε and eventually ∫<sub>Kᶜ</sub>|f| dμᵢ ≤ ε. Then ∫ f dμᵢ → ∫ f dν along ℓ.</p>",
+    "proof": "<p>For an error ε &gt; 0 choose δ &gt; 0 with δ(2ν(ℝ²) + 4) &lt; ε. Choose K for δ, then <a href=\"#X022454N00002\">approximate f</a> by g with error δ on K and δ + |f| off K. Each quadrant indicator is integrable for every finite measure and its integrals converge by hypothesis. By linearity this holds throughout the span, hence for g.</p><p>For λ equal to ν or μᵢ, the absolute difference of its f and g integrals is bounded by δλ(ℝ²) + ∫<sub>Kᶜ</sub>|f| dλ. Eventually μᵢ(ℝ²) ≤ ν(ℝ²) + 1, both tails are at most δ, and the two g integrals differ by less than δ. Adding the three errors gives less than ε.</p>"
+  },
+  {
+    "id": "X022454N00004",
+    "start": 70,
+    "end": 70,
+    "name": "GaussianFoundations.Flag.sqTail",
+    "kind": "Definition",
+    "title": "The excess second moment",
+    "body": "<p>For a flag y on a bounded <a href=\"#X003306N00001\">rank lattice</a> with <a href=\"#X006418N00010\">law</a> μ, define at each real R</p><div class=\"formula\">T<sub>y</sub>(R) = ∫ (x² − R)₊ dμ(x),</div><p>where a₊ = max(a,0). The cutoff is on x².</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022454N00005",
+    "start": 75,
+    "end": 75,
+    "name": "GaussianFoundations.Flag.integrable_sqTail",
+    "kind": "Lemma",
+    "title": "Integrability of the squared excess",
+    "body": "<p>For a flag y on a bounded <a href=\"#X003306N00001\">rank lattice</a> and any real R, x ↦ (x² − R)₊ is integrable under its law.</p>",
+    "proof": "<p>The <a href=\"#X006418N00015\">second moment</a> is finite. Subtract an integrable constant and take the positive part.</p>"
+  },
+  {
+    "id": "X022454N00006",
+    "start": 76,
+    "end": 76,
+    "name": "GaussianFoundations.Flag.antitone_sqTail",
+    "kind": "Lemma",
+    "title": "The excess decreases with the cutoff",
+    "body": "<p>For a flag y on a bounded <a href=\"#X003306N00001\">rank lattice</a> the <a href=\"#X022454N00004\">excess second moment</a> T<sub>y</sub> is nonincreasing on ℝ.</p>",
+    "proof": "<p>Increasing R decreases (x² − R)₊ pointwise. Integrate using <a href=\"#X022454N00005\">integrability</a> at both levels.</p>"
+  },
+  {
+    "id": "X022454N00007",
+    "start": 78,
+    "end": 82,
+    "name": "GaussianFoundations.Flag.tendsto_sqTail",
+    "kind": "Lemma",
+    "title": "Vanishing of the squared tail",
+    "body": "<p>For a flag y on a bounded <a href=\"#X003306N00001\">rank lattice</a> the <a href=\"#X022454N00004\">excess second moment</a> T<sub>y</sub>(R) tends to zero as R → +∞.</p>",
+    "proof": "<p>For each x the integrand vanishes once R ≥ x². For R ≥ 0 it is dominated by x², which has <a href=\"#X006418N00015\">finite integral</a>. Apply dominated convergence.</p>"
+  },
+  {
+    "id": "X022454N00008",
+    "start": 84,
+    "end": 86,
+    "name": "GaussianFoundations.Flag.norm_sq_le_sqTail",
+    "kind": "Lemma",
+    "title": "Bounding a norm by an excess moment",
+    "body": "<p>For a flag y on a bounded <a href=\"#X003306N00001\">rank lattice</a> and any real R, ‖y‖² ≤ <a href=\"#X022454N00004\">T<sub>y</sub>(R)</a> + r(⊤)R.</p>",
+    "proof": "<p>Integrate x² − R ≤ (x² − R)₊ using <a href=\"#X022454N00005\">integrability</a>. The <a href=\"#X008836N00046\">second moment</a> is ‖y‖² and the <a href=\"#X006418N00013\">mass</a> is r(⊤).</p>"
+  },
+  {
+    "id": "X022454N00009",
+    "start": 88,
+    "end": 93,
+    "name": "GaussianFoundations.Flag.integral_le_sqTail",
+    "kind": "Lemma",
+    "title": "A two-coordinate tail estimate",
+    "body": "<p>For flags y,z on the same bounded <a href=\"#X003306N00001\">rank lattice</a>, let π be their <a href=\"#X006418N00020\">joint law</a>. If f is a real function on ℝ² with 0 ≤ f(u,v) ≤ C((u² − R)₊ + (v² − R)₊) everywhere, then</p><div class=\"formula\">∫ f dπ ≤ C(<a href=\"#X022454N00004\">T<sub>y</sub>(R)</a> + T<sub>z</sub>(R)).</div>",
+    "proof": "<p>The two coordinates are square-integrable by the <a href=\"#X008836N00036\">first</a> and <a href=\"#X008836N00037\">second</a> coordinate estimates. Hence both excesses are integrable. Use the integral comparison for a nonnegative function with integrable upper bound. Compute that bound via <a href=\"#X008836N00031\">the first marginal</a> and <a href=\"#X008836N00032\">the second marginal</a>.</p>"
+  },
+  {
+    "id": "X022454N00010",
+    "start": 95,
+    "end": 96,
+    "name": "GaussianFoundations.Flag.integrable_joint",
+    "kind": "Lemma",
+    "title": "Joint integrability under a quadratic bound",
+    "body": "<p>For flags y,z on the same bounded <a href=\"#X003306N00001\">rank lattice</a>, let π be their <a href=\"#X006418N00020\">joint law</a>. If f is continuous and |f(u,v)| ≤ C(u² + v² + 1) everywhere, then f is integrable for π.</p>",
+    "proof": "<p>The absolute value has a measurable integrable majorant formed from the squares of the <a href=\"#X008836N00036\">first</a> and <a href=\"#X008836N00037\">second</a> coordinates and a constant. Continuity gives measurability of f.</p>"
+  },
+  {
+    "id": "X022454N00011",
+    "start": 98,
+    "end": 106,
+    "name": "GaussianFoundations.Flag.integral_outside",
+    "kind": "Lemma",
+    "title": "Integral outside a large square",
+    "body": "<p>For flags y,z on the same bounded <a href=\"#X003306N00001\">rank lattice</a>, let π be their <a href=\"#X006418N00020\">joint law</a>. For R ≥ 1 and a real function satisfying |f(u,v)| ≤ C(u² + v² + 1) everywhere,</p><div class=\"formula\">∫<sub>max(|u|,|v|) &gt; 2R</sub> |f(u,v)| dπ ≤ 4C(<a href=\"#X022454N00004\">T<sub>y</sub>(R)</a> + T<sub>z</sub>(R)).</div>",
+    "proof": "<p>The bound at (0,0) forces C ≥ 0. Multiply |f| by the indicator of the complement of the closed ball for the maximum norm. Outside that ball at least one coordinate has square greater than 4R². Since R ≥ 1, u² + v² + 1 ≤ 4((u² − R)₊ + (v² − R)₊). Inside the ball the indicator vanishes. Apply <a href=\"#X022454N00009\">the two-coordinate estimate</a>.</p>"
+  },
+  {
+    "id": "X022454N00012",
+    "start": 112,
+    "end": 112,
+    "name": "GaussianFoundations.Flag.UnifSq",
+    "kind": "Definition",
+    "title": "Uniform control of the excess second moments",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. Call the family uniformly square-integrable along ℓ if for every ε &gt; 0 there exists a real R such that eventually <a href=\"#X022454N00004\">T<sub>yᵢ</sub>(R)</a> ≤ ε.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022454N00013",
+    "start": 116,
+    "end": 117,
+    "name": "GaussianFoundations.Flag.UnifSq.eventually",
+    "kind": "Lemma",
+    "title": "Taking larger cutoffs in a uniform estimate",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. If the family satisfies <a href=\"#X022454N00012\">uniform square-integrability</a>, then for every ε &gt; 0, for all sufficiently large R, eventually in i one has T<sub>yᵢ</sub>(R) ≤ ε.</p>",
+    "proof": "<p>Choose R₀ by the hypothesis. At every R ≥ R₀ retain the eventual bound at R₀ using <a href=\"#X022454N00006\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X022454N00014",
+    "start": 119,
+    "end": 122,
+    "name": "GaussianFoundations.Flag.UnifSq.of_growth",
+    "kind": "Lemma",
+    "title": "Uniform control from a growth function",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. Suppose g on ℝ satisfies, for every δ &gt; 0, (x² − R)₊ ≤ δg(x) for some R and every x. Suppose also that eventually g is integrable under the law μᵢ of yᵢ and ∫ g dμᵢ ≤ C for a fixed real C. Then yᵢ is <a href=\"#X022454N00012\">uniformly square-integrable</a>.</p>",
+    "proof": "<p>Given ε &gt; 0 choose δ &gt; 0 with δC &lt; ε, and then R for this δ. Eventually both sides of the pointwise inequality are <a href=\"#X022454N00005\">integrable</a>, giving T<sub>yᵢ</sub>(R) ≤ δC.</p>"
+  },
+  {
+    "id": "X022454N00015",
+    "start": 124,
+    "end": 125,
+    "name": "GaussianFoundations.Flag.UnifSq.of_fourth",
+    "kind": "Lemma",
+    "title": "A fourth-moment criterion",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. If eventually x⁴ is integrable for the law of yᵢ with integral at most a fixed C, then yᵢ is <a href=\"#X022454N00012\">uniformly square-integrable</a>.</p>",
+    "proof": "<p>Apply <a href=\"#X022454N00014\">the growth criterion</a> with g(x) = x⁴. For δ &gt; 0 take R = 1/δ. The inequality (x² − 1/δ)₊ ≤ δx⁴ follows by completing the square.</p>"
+  },
+  {
+    "id": "X022454N00016",
+    "start": 129,
+    "end": 134,
+    "name": "GaussianFoundations.Flag.UnifSq.add",
+    "kind": "Lemma",
+    "title": "Uniform square-integrability of flag sums",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. Assume each Aᵢ is complete. If yᵢ and flags zᵢ on the same lattices are <a href=\"#X022454N00012\">uniformly square-integrable</a>, so are yᵢ + zᵢ.</p>",
+    "proof": "<p>Given ε &gt; 0 choose a <a href=\"#X022454N00013\">common cutoff</a> R with both tails eventually at most ε/4. Express the squared excess of yᵢ + zᵢ at 4R as an <a href=\"#X018135N00012\">integral under the joint law</a>. Since (u + v)² ≤ 2u² + 2v², the integrand is at most 2((u² − R)₊ + (v² − R)₊). Apply <a href=\"#X022454N00009\">the two-coordinate estimate</a> and the two eventual bounds.</p>"
+  },
+  {
+    "id": "X022454N00017",
+    "start": 136,
+    "end": 137,
+    "name": "GaussianFoundations.Flag.UnifSq.opposite",
+    "kind": "Lemma",
+    "title": "Passing uniform square-integrability to opposites",
+    "body": "<p>Let yᵢ be flags on bounded <a href=\"#X003306N00001\">rank lattices</a> Aᵢ, with limits taken along a filter ℓ. Assume each Aᵢ is complete. If yᵢ is <a href=\"#X022454N00012\">uniformly square-integrable</a> and eventually yᵢ + zᵢ = 0, then zᵢ is uniformly square-integrable.</p>",
+    "proof": "<p>For a cutoff R chosen for yᵢ, intersect the eventual tail bound with the opposite relation. By <a href=\"#X018135N00040\">the integral formula for opposite flags</a> and evenness of (x² − R)₊, the tails agree there.</p>"
+  },
+  {
+    "id": "X022454N00018",
+    "start": 142,
+    "end": 146,
+    "name": "GaussianFoundations.Flag.Lim",
+    "kind": "Definition",
+    "title": "A limit relation on rank lattices",
+    "body": "<p>Let ℓ be a filter on the index type, Aᵢ a family of bounded <a href=\"#X003306N00001\">rank lattices</a> and B another such lattice. A limit relation Λ relates families X ∈ ∏ᵢ Aᵢ to elements a ∈ B subject to three requirements.</p><ol><li>The family of top elements is related to the top of B.</li><li>If X is related to a and Y to b, then (Xᵢ ∧ Yᵢ) is related to a ∧ b.</li><li>Whenever X is related to a, the ranks r(Xᵢ) tend along ℓ to r(a).</li></ol>",
+    "proof": ""
+  },
+  {
+    "id": "X022454N00019",
+    "start": 148,
+    "end": 148,
+    "name": "GaussianFoundations.Flag.Lim.Tends",
+    "kind": "Definition",
+    "title": "Convergence through nearby cuts",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Flags yᵢ on Aᵢ tend to a flag w on B if there exists a function Y from ℝ to B with Λ((yᵢ(t))ᵢ,Y(t)) for every t and <a href=\"#X015801N00013\">w near Y</a>. Thus for all s &lt; t one has w(t) ≤ Y(s) and Y(t) ≤ w(s).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022454N00020",
+    "start": 153,
+    "end": 154,
+    "name": "GaussianFoundations.Flag.Lim.le",
+    "kind": "Lemma",
+    "title": "Order passes to related limits",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose ℓ is nontrivial, X is related to a and Y to b. If eventually Xᵢ ≤ Yᵢ then a ≤ b.</p>",
+    "proof": "<p>Eventually Xᵢ = Xᵢ ∧ Yᵢ. Pass to ranks using the relation on meets to get r(a) ≤ r(a ∧ b). Since a ∧ b ≤ a, <a href=\"#X003306N00004\">rank comparison</a> yields a ∧ b = a.</p>"
+  },
+  {
+    "id": "X022454N00021",
+    "start": 156,
+    "end": 163,
+    "name": "GaussianFoundations.Flag.Lim.tame",
+    "kind": "Lemma",
+    "title": "Tameness of the limiting cut function",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose ℓ is nontrivial, flags yᵢ satisfy <a href=\"#X022454N00012\">uniform square-integrability</a>, and Λ relates (yᵢ(t))ᵢ to Y(t) at every real t. Then Y is <a href=\"#X015801N00004\">tame</a>.</p>",
+    "proof": "<p><a href=\"#X022454N00020\">Pass to the limit</a> in the decreasing cut inequalities. Choose R so that T<sub>yᵢ</sub>(R) ≤ 1 eventually. For each n the <a href=\"#X015801N00005\">partial sum</a> of k times the two-sided tail ranks up through k = n is at most ‖yᵢ‖², eventually bounded by 1 + r(⊤<sub>Aᵢ</sub>)R by <a href=\"#X022454N00008\">the moment estimate</a>.</p><p>The relation gives convergence of every rank in this finite sum and of the top ranks. Thus the corresponding sums for Y are bounded by 1 + r(⊤<sub>B</sub>)R. The summands are <a href=\"#X015801N00002\">nonnegative</a>, so the series converges.</p>"
+  },
+  {
+    "id": "X022454N00022",
+    "start": 165,
+    "end": 165,
+    "name": "GaussianFoundations.Flag.Lim.tends_reg",
+    "kind": "Lemma",
+    "title": "Regularizing a related family of cuts",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Assume B complete. If Y is <a href=\"#X015801N00004\">tame</a> and Λ relates (yᵢ(t))ᵢ to Y(t) for each t, then yᵢ <a href=\"#X022454N00019\">tends</a> to the <a href=\"#X015801N00024\">regularization</a> of Y.</p>",
+    "proof": "<p>Use Y itself as witness. Its regularization is <a href=\"#X015801N00025\">near Y</a>.</p>"
+  },
+  {
+    "id": "X022454N00023",
+    "start": 174,
+    "end": 185,
+    "name": "GaussianFoundations.Flag.Lim.Tends.integral_joint",
+    "kind": "Lemma",
+    "title": "Convergence of integrals against joint laws",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ,zᵢ <a href=\"#X022454N00019\">tend</a> to v,w respectively and both families are <a href=\"#X022454N00012\">uniformly square-integrable</a>. For continuous real f on ℝ² with |f(u,v)| ≤ C(u² + v² + 1) for all u,v,</p><div class=\"formula\">∫ f dπ<sub>yᵢ,zᵢ</sub> → ∫ f dπ<sub>v,w</sub>,</div><p>where π denotes the <a href=\"#X006418N00020\">joint law</a>.</p>",
+    "proof": "<p>Take witnesses Y,Z for convergence. By <a href=\"#X015801N00014\">almost everywhere agreement</a>, the thresholds where Y agrees with v and Z agrees with w form a dense set. For s,t in this set, <a href=\"#X008836N00018\">upper quadrant masses</a> converge by the meet clause of Λ and rank convergence. <a href=\"#X008836N00023\">Total masses</a> converge by the top clause. The quadratic bound gives <a href=\"#X022454N00010\">integrability</a> throughout.</p><p>For ε &gt; 0 choose δ &gt; 0 with 8Cδ &lt; ε. The bound at zero gives C ≥ 0. By <a href=\"#X022454N00013\">uniform tail control</a> and <a href=\"#X022454N00007\">vanishing for fixed flags</a>, choose R ≥ 1 with the two limiting tails at most δ and both varying tails eventually at most δ. The <a href=\"#X022454N00011\">estimate outside the closed square</a> bounds each required error by 8Cδ. Now apply <a href=\"#X022454N00003\">the plane integral criterion</a>.</p>"
+  },
+  {
+    "id": "X022454N00024",
+    "start": 187,
+    "end": 188,
+    "name": "GaussianFoundations.Flag.Lim.Tends.pair",
+    "kind": "Lemma",
+    "title": "Continuity of the flag pairing under a limit relation",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ,zᵢ <a href=\"#X022454N00019\">tend</a> to v,w respectively and both families are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Then <a href=\"#X006418N00021\">pair</a>(yᵢ,zᵢ) → pair(v,w).</p>",
+    "proof": "<p>Use <a href=\"#X022454N00023\">joint integral convergence</a> for f(u,v) = uv. The squares of u + v and u − v give |uv| ≤ u² + v² + 1.</p>"
+  },
+  {
+    "id": "X022454N00025",
+    "start": 190,
+    "end": 191,
+    "name": "GaussianFoundations.Flag.Lim.Tends.dist",
+    "kind": "Lemma",
+    "title": "Continuity of the flag distance under a limit relation",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ,zᵢ <a href=\"#X022454N00019\">tend</a> to v,w respectively and both families are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Then <a href=\"#X013433N00027\">dist</a>(yᵢ,zᵢ) → dist(v,w).</p>",
+    "proof": "<p>The distance uses the test function |u − v|. It is continuous and bounded by |u| + |v| ≤ u² + v² + 1. Apply <a href=\"#X022454N00023\">joint integral convergence</a>.</p>"
+  },
+  {
+    "id": "X022454N00026",
+    "start": 193,
+    "end": 199,
+    "name": "GaussianFoundations.Flag.Lim.Tends.add",
+    "kind": "Lemma",
+    "title": "Recognizing the limit of a sum of flags",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ,zᵢ <a href=\"#X022454N00019\">tend</a> to v,w respectively and both families are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Assume ℓ nontrivial and all Aᵢ and B complete. If flags xᵢ tend to u and eventually xᵢ = yᵢ + zᵢ, then u = v + w.</p>",
+    "proof": "<p>By <a href=\"#X022454N00016\">the sum estimate</a> and eventual equality, xᵢ is uniformly square-integrable too. Write P for the pairing. Whenever xᵢ = yᵢ + zᵢ, the <a href=\"#X018135N00014\">squared norm of a sum</a> and <a href=\"#X020369N00032\">its pairing with a summand</a> give</p><div class=\"formula\">‖xᵢ‖² + ‖yᵢ‖² + ‖zᵢ‖² ≤ 2(P(xᵢ,yᵢ) + P(xᵢ,zᵢ) − P(yᵢ,zᵢ)).</div><p>Pass to the limit in every term by <a href=\"#X022454N00024\">pairing convergence</a>, writing squared norms as self-pairings. Move 2P(v,w) to the left and combine it with the two squared norms there. By <a href=\"#X020369N00030\">superadditivity</a>, ‖u‖² + ‖v + w‖² ≤ 2P(u,v + w). Apply <a href=\"#X008836N00067\">the equality criterion</a>.</p>"
+  },
+  {
+    "id": "X022454N00027",
+    "start": 203,
+    "end": 206,
+    "name": "GaussianFoundations.Flag.Lim.Tends.integral",
+    "kind": "Lemma",
+    "title": "Convergence for one-variable tests of quadratic growth",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ <a href=\"#X022454N00019\">tend</a> to v and are <a href=\"#X022454N00012\">uniformly square-integrable</a>. For continuous real f with |f(x)| ≤ C(x² + 1) on ℝ, ∫ f dμ<sub>yᵢ</sub> → ∫ f dμ<sub>v</sub> for the <a href=\"#X006418N00010\">flag laws</a>.</p>",
+    "proof": "<p>Use <a href=\"#X022454N00023\">joint convergence</a> for the pair yᵢ,yᵢ with test (u,t) ↦ f(u). Since C ≥ 0 by the bound at zero, adding Ct² gives the plane growth bound. Evaluate both sides by the <a href=\"#X008836N00031\">first marginal</a>.</p>"
+  },
+  {
+    "id": "X022454N00028",
+    "start": 208,
+    "end": 208,
+    "name": "GaussianFoundations.Flag.Lim.Tends.mean",
+    "kind": "Lemma",
+    "title": "Convergence of means",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ <a href=\"#X022454N00019\">tend</a> to v and are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Then mean(yᵢ) → mean(v).</p>",
+    "proof": "<p>Apply <a href=\"#X022454N00027\">the one-variable integral theorem</a> to x ↦ x, using |x| ≤ x² + 1.</p>"
+  },
+  {
+    "id": "X022454N00029",
+    "start": 209,
+    "end": 209,
+    "name": "GaussianFoundations.Flag.Lim.Tends.norm",
+    "kind": "Lemma",
+    "title": "Convergence of norms",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ <a href=\"#X022454N00019\">tend</a> to v and are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Then ‖yᵢ‖ → ‖v‖.</p>",
+    "proof": "<p>Apply <a href=\"#X022454N00024\">pairing convergence</a> with the same family in both slots. By <a href=\"#X008836N00049\">self-pairing</a> the squared norms converge. Take nonnegative square roots.</p>"
+  },
+  {
+    "id": "X022454N00030",
+    "start": 211,
+    "end": 228,
+    "name": "GaussianFoundations.Flag.Lim.Tends.integral_le",
+    "kind": "Lemma",
+    "title": "Passing an integral upper bound to a limiting flag",
+    "body": "<p>Let Λ be a <a href=\"#X022454N00018\">limit relation</a> from bounded rank lattices Aᵢ to B along a filter ℓ. Suppose flags yᵢ <a href=\"#X022454N00019\">tend</a> to v and are <a href=\"#X022454N00012\">uniformly square-integrable</a>. Assume ℓ nontrivial. Let g on ℝ be continuous and bounded below by a real b. Suppose mᵢ → M and eventually g is integrable under the law μᵢ of yᵢ with ∫ g dμᵢ ≤ mᵢ. Then g is integrable under the law μ of v and ∫ g dμ ≤ M.</p>",
+    "proof": "<p>For n ∈ ℕ put gₙ = min(g,n). Each truncation is continuous, bounded by |b| + n in absolute value and integrable for every finite measure. By <a href=\"#X022454N00027\">convergence for bounded tests</a>, ∫ gₙ dμ ≤ M, since eventually ∫ gₙ dμᵢ ≤ ∫ g dμᵢ ≤ mᵢ.</p><p>As n increases, gₙ rises pointwise to g. Also gₙ ≥ −|b|, so |gₙ| ≤ gₙ + 2|b|. The integrals of |gₙ| under μ are bounded by M + 2|b|r(⊤<sub>B</sub>), using the <a href=\"#X006418N00013\">total mass</a>. The lower-limit inequality for these absolute values gives integrability of g. Monotone convergence of the integrals of gₙ now yields the asserted bound.</p>"
+  }
+]

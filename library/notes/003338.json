@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X003338N00001",
+    "start": 7,
+    "end": 10,
+    "name": "GaussianFoundations.binTail",
+    "kind": "Definition",
+    "title": "Binomial tails by recursion",
+    "body": "<p>For real p and natural m,k, define B<sub>p</sub>(m,k) by</p><div class=\"formula\">B<sub>p</sub>(m,0) = 1, B<sub>p</sub>(0,k+1) = 0,</div><div class=\"formula\">B<sub>p</sub>(m+1,k+1) = (1−p)B<sub>p</sub>(m,k+1) + p B<sub>p</sub>(m,k).</div><p>For 0 ≤ p ≤ 1 this is the probability of at least k successes in m independent trials of success probability p. The recursion also defines a polynomial for unrestricted p.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003338N00002",
+    "start": 14,
+    "end": 14,
+    "name": "GaussianFoundations.binTail_zero",
+    "kind": "Lemma",
+    "title": "Zero threshold",
+    "body": "<p>For every real p and natural m, B<sub>p</sub>(m,0) = 1.</p>",
+    "proof": "<p>This is the first clause of <a href=\"#X003338N00001\">the recursion</a>.</p>"
+  },
+  {
+    "id": "X003338N00003",
+    "start": 15,
+    "end": 15,
+    "name": "GaussianFoundations.binTail_nil",
+    "kind": "Lemma",
+    "title": "No trials and positive threshold",
+    "body": "<p>For every real p and natural k, B<sub>p</sub>(0,k+1) = 0.</p>",
+    "proof": "<p>Use the second clause of <a href=\"#X003338N00001\">the recursion</a>.</p>"
+  },
+  {
+    "id": "X003338N00004",
+    "start": 16,
+    "end": 16,
+    "name": "GaussianFoundations.binTail_succ",
+    "kind": "Lemma",
+    "title": "The last trial recursion",
+    "body": "<p>For any real p and natural m,k,</p><div class=\"formula\">B<sub>p</sub>(m+1,k+1) = (1−p) B<sub>p</sub>(m,k+1) + p B<sub>p</sub>(m,k).</div>",
+    "proof": "<p>Apply the successor clause in <a href=\"#X003338N00001\">the definition</a>. In the probability range, a failed last trial leaves the threshold unchanged and a success lowers it by one.</p>"
+  },
+  {
+    "id": "X003338N00005",
+    "start": 18,
+    "end": 18,
+    "name": "GaussianFoundations.binTail_eq_zero",
+    "kind": "Lemma",
+    "title": "A threshold above the trial count",
+    "body": "<p>For any real p, B<sub>p</sub>(m,k) = 0 when m &lt; k.</p>",
+    "proof": "<p>Induct on m. For m = 0 use <a href=\"#X003338N00003\">the positive-threshold value</a>. If m+1 &lt; k+1 then both k and k+1 exceed m, so both terms of <a href=\"#X003338N00004\">the last trial recursion</a> vanish by induction.</p>"
+  },
+  {
+    "id": "X003338N00006",
+    "start": 19,
+    "end": 19,
+    "name": "GaussianFoundations.binTail_one",
+    "kind": "Lemma",
+    "title": "The first positive tail",
+    "body": "<p>For every real p and natural m, B<sub>p</sub>(m,1) = 1 − (1−p)<sup>m</sup>.</p>",
+    "proof": "<p>At m = 0 both sides are zero by <a href=\"#X003338N00003\">the initial condition</a>. Given the formula at m, use <a href=\"#X003338N00004\">the recursion</a> and <a href=\"#X003338N00002\">the zero threshold</a> to obtain (1−p)(1−(1−p)<sup>m</sup>)+p = 1−(1−p)<sup>m+1</sup>.</p>"
+  },
+  {
+    "id": "X003338N00007",
+    "start": 20,
+    "end": 20,
+    "name": "GaussianFoundations.binTail_self",
+    "kind": "Lemma",
+    "title": "The terminal tail",
+    "body": "<p>For any real p and natural m, B<sub>p</sub>(m,m) = p<sup>m</sup>.</p>",
+    "proof": "<p>Start at <a href=\"#X003338N00002\">Bₚ(0,0) = 1</a>. In <a href=\"#X003338N00004\">the recursion</a> for the next diagonal value the term B<sub>p</sub>(m,m+1) vanishes by <a href=\"#X003338N00005\">the range bound</a>. Each step therefore multiplies the preceding value by p.</p>"
+  },
+  {
+    "id": "X003338N00008",
+    "start": 22,
+    "end": 33,
+    "name": "GaussianFoundations.binTail_sub",
+    "kind": "Proposition",
+    "title": "The difference of consecutive tails",
+    "body": "<p>For any real p and natural m,k, writing C(m,k) for the binomial coefficient,</p><div class=\"formula\">B<sub>p</sub>(m,k) − B<sub>p</sub>(m,k+1) = C(m,k) p<sup>k</sup>(1−p)<sup>m−k</sup>.</div><p>Here C(m,k) = 0 for k &gt; m and the natural exponent m−k is truncated at zero.</p>",
+    "proof": "<p>Induct on m with k arbitrary. At m = 0 the two initial clauses of <a href=\"#X003338N00001\">the recursion</a> give the claim. At threshold zero use <a href=\"#X003338N00002\">the zero threshold</a> and <a href=\"#X003338N00006\">the first tail</a>. For threshold k+1 in m+1 trials, subtract the two recursions. The difference equals (1−p) times the old difference at k+1 plus p times the old difference at k.</p><p>By induction the terms have the common factor p<sup>k+1</sup>(1−p)<sup>m−k</sup>. To see this for the first term, if k+1 &gt; m its coefficient vanishes, and otherwise the extra factor 1−p raises the exponent to m−k. Pascal’s identity combines the coefficients C(m,k+1) and C(m,k) into C(m+1,k+1).</p>"
+  },
+  {
+    "id": "X003338N00009",
+    "start": 35,
+    "end": 39,
+    "name": "GaussianFoundations.binTail_eq_sum",
+    "kind": "Lemma",
+    "title": "The binomial sum for a tail",
+    "body": "<p>For any real p and natural m,k,</p><div class=\"formula\">B<sub>p</sub>(m,k) = ∑<sub>i=k</sub><sup>m</sup> C(m,i)p<sup>i</sup>(1−p)<sup>m−i</sup>.</div>",
+    "proof": "<p>For k &gt; m both sides vanish by <a href=\"#X003338N00005\">the range bound</a>. Otherwise sum <a href=\"#X003338N00008\">the consecutive differences</a> from k to m. They telescope to B<sub>p</sub>(m,k) − B<sub>p</sub>(m,m+1), with last term zero.</p>"
+  },
+  {
+    "id": "X003338N00010",
+    "start": 41,
+    "end": 48,
+    "name": "GaussianFoundations.one_sub_binTail",
+    "kind": "Lemma",
+    "title": "Complementary binomial tails",
+    "body": "<p>For every real p and natural m,k, 1 − B<sub>p</sub>(m,k) = B<sub>1−p</sub>(m,m+1−k), with natural subtraction truncated at zero.</p>",
+    "proof": "<p>At k = 0 the left side is zero and the threshold on the right exceeds m. For k &gt; m use <a href=\"#X003338N00005\">vanishing</a> and <a href=\"#X003338N00002\">the zero threshold</a>. In the remaining induction step for m+1 trials and threshold k+1 with k ≤ m, <a href=\"#X003338N00004\">the recursion</a> expresses the complement as</p><div class=\"formula\">(1−p)(1−B<sub>p</sub>(m,k+1)) + p(1−B<sub>p</sub>(m,k)).</div><p>Replace these complements by the tails with parameter 1−p and thresholds m−k and m+1−k. Their weighted sum is the recursion at threshold m+1−k for m+1 trials.</p>"
+  },
+  {
+    "id": "X003338N00011",
+    "start": 50,
+    "end": 55,
+    "name": "GaussianFoundations.sum_binTail",
+    "kind": "Lemma",
+    "title": "Summing all positive thresholds",
+    "body": "<p>For every real p and natural m, ∑<sub>r=0</sub><sup>m−1</sup> B<sub>p</sub>(m,r+1) = mp, with the sum empty when m = 0.</p>",
+    "proof": "<p>The base case is empty. Sum <a href=\"#X003338N00004\">the recursion</a> for m+1 trials. The failed-trial sum is the preceding sum with <a href=\"#X003338N00005\">an extra zero</a> at its upper end. The successful-trial sum is the preceding sum with <a href=\"#X003338N00002\">an extra one</a> at its lower end. If the preceding sum is mp, the new one is (1−p)mp+p(1+mp) = (m+1)p.</p>"
+  },
+  {
+    "id": "X003338N00012",
+    "start": 57,
+    "end": 62,
+    "name": "GaussianFoundations.sum_choose_mul_eq_binTail",
+    "kind": "Lemma",
+    "title": "A weighted binomial sum",
+    "body": "<p>For any real p and natural m,k,</p><div class=\"formula\">∑<sub>i=k+1</sub><sup>m+1</sup> C(m+1,i)i p<sup>i−1</sup>(1−p)<sup>m+1−i</sup> = (m+1)B<sub>p</sub>(m,k).</div>",
+    "proof": "<p>Write i = j+1. Then (j+1)C(m+1,j+1) = (m+1)C(m,j). Pull out m+1 and apply <a href=\"#X003338N00009\">the binomial sum</a> over k ≤ j ≤ m.</p>"
+  },
+  {
+    "id": "X003338N00013",
+    "start": 64,
+    "end": 69,
+    "name": "GaussianFoundations.sum_choose_mul_pow_le",
+    "kind": "Lemma",
+    "title": "An exponential bound without failure weights",
+    "body": "<p>For p ≥ 0, t ≥ 1 and natural m,k,</p><div class=\"formula\">∑<sub>i=k</sub><sup>m</sup> C(m,i)p<sup>i</sup> ≤ exp(tpm)/t<sup>k</sup>.</div>",
+    "proof": "<p>Multiply by t<sup>k</sup> and bound it in each summand by t<sup>i</sup>. Extend the nonnegative sum to all 0 ≤ i ≤ m. The binomial theorem gives (1+tp)<sup>m</sup> ≤ exp(tpm), using 1+x ≤ exp(x). Divide by the positive power t<sup>k</sup>.</p>"
+  },
+  {
+    "id": "X003338N00014",
+    "start": 74,
+    "end": 76,
+    "name": "GaussianFoundations.binTail_antitone",
+    "kind": "Lemma",
+    "title": "Tails decrease with the threshold",
+    "body": "<p>For 0 ≤ p ≤ 1 and fixed m, k ↦ B<sub>p</sub>(m,k) is decreasing.</p>",
+    "proof": "<p>Every difference B<sub>p</sub>(m,k) − B<sub>p</sub>(m,k+1) is nonnegative by <a href=\"#X003338N00008\">the difference identity</a>, since both p and 1−p are nonnegative. Iterate the adjacent inequalities.</p>"
+  },
+  {
+    "id": "X003338N00015",
+    "start": 78,
+    "end": 78,
+    "name": "GaussianFoundations.binTail_le_one",
+    "kind": "Lemma",
+    "title": "A tail is at most one",
+    "body": "<p>For 0 ≤ p ≤ 1, B<sub>p</sub>(m,k) ≤ 1.</p>",
+    "proof": "<p>By <a href=\"#X003338N00014\">threshold monotonicity</a> the tail is at most <a href=\"#X003338N00002\">its value at threshold zero</a>.</p>"
+  },
+  {
+    "id": "X003338N00016",
+    "start": 79,
+    "end": 80,
+    "name": "GaussianFoundations.binTail_nonneg",
+    "kind": "Lemma",
+    "title": "Nonnegativity of a tail",
+    "body": "<p>For 0 ≤ p ≤ 1, B<sub>p</sub>(m,k) ≥ 0.</p>",
+    "proof": "<p>Increase the threshold to k+m+1. By <a href=\"#X003338N00014\">monotonicity</a> this can only reduce the tail. The resulting value is zero by <a href=\"#X003338N00005\">the range bound</a>.</p>"
+  },
+  {
+    "id": "X003338N00017",
+    "start": 83,
+    "end": 89,
+    "name": "GaussianFoundations.binTail_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity in the success parameter",
+    "body": "<p>If 0 ≤ p ≤ q ≤ 1, then B<sub>p</sub>(m,k) ≤ B<sub>q</sub>(m,k) for all natural m,k.</p>",
+    "proof": "<p>Induct using <a href=\"#X003338N00001\">the recursive cases</a>. At a successor step replace each old p-tail by the corresponding q-tail by induction. The weights 1−p and p are nonnegative. Changing them to 1−q and q increases the result by (q−p)(B<sub>q</sub>(m,k)−B<sub>q</sub>(m,k+1)), which is nonnegative by <a href=\"#X003338N00014\">threshold monotonicity</a>. The two initial values are constant.</p>"
+  },
+  {
+    "id": "X003338N00018",
+    "start": 92,
+    "end": 101,
+    "name": "GaussianFoundations.bernoulli_mgf_le",
+    "kind": "Proposition",
+    "title": "The Bernoulli moment bound",
+    "body": "<p>For 0 ≤ p ≤ 1 and every real t, 1−p+p exp(t) ≤ exp(pt+t²/8).</p>",
+    "proof": "<p>Give the two-point set masses p at 1 and 1−p at 0. Its coordinate X takes values in [0,1] and has expectation p. Hoeffding’s lemma for a centered variable in an interval of length one gives E exp(t(X−p)) ≤ exp(t²/8). Multiply by exp(tp) and evaluate the two atoms to obtain the claim.</p>"
+  },
+  {
+    "id": "X003338N00019",
+    "start": 103,
+    "end": 109,
+    "name": "GaussianFoundations.binTail_le_exp",
+    "kind": "Lemma",
+    "title": "An exponential test for a binomial tail",
+    "body": "<p>For 0 ≤ p ≤ 1, t ≥ 0 and natural m,k,</p><div class=\"formula\">B<sub>p</sub>(m,k) exp(t)<sup>k</sup> ≤ (1−p+p exp(t))<sup>m</sup>.</div>",
+    "proof": "<p>For threshold zero use 1−p+p exp(t) ≥ 1. With no trials and positive threshold use <a href=\"#X003338N00003\">the zero value</a>. For m+1 trials and threshold k+1 multiply the induction inequalities at k+1 and k by 1−p and p exp(t) respectively, then add. By <a href=\"#X003338N00004\">the recursion</a> the left side is the desired weighted tail, while the right side gains one factor 1−p+p exp(t).</p>"
+  },
+  {
+    "id": "X003338N00020",
+    "start": 111,
+    "end": 115,
+    "name": "GaussianFoundations.binTail_hoeffding",
+    "kind": "Theorem",
+    "title": "Hoeffding’s upper tail estimate",
+    "body": "<p>Let 0 ≤ p ≤ 1 and ε ≥ 0. If (p+ε)m ≤ k, then B<sub>p</sub>(m,k) ≤ exp(−2ε²m).</p>",
+    "proof": "<p>Take t = 4ε in <a href=\"#X003338N00019\">the exponential test</a> and insert <a href=\"#X003338N00018\">the Bernoulli moment bound</a>. Dividing by exp(tk) gives an upper bound exp(m(pt+t²/8)−tk). Since k ≥ (p+ε)m, its exponent is at most m(t²/8−tε) = −2ε²m.</p>"
+  },
+  {
+    "id": "X003338N00021",
+    "start": 117,
+    "end": 119,
+    "name": "GaussianFoundations.one_sub_binTail_hoeffding",
+    "kind": "Lemma",
+    "title": "Hoeffding’s lower tail estimate",
+    "body": "<p>Let 0 ≤ p ≤ 1 and ε ≥ 0. If k ≤ (p−ε)m+1, then 1−B<sub>p</sub>(m,k) ≤ exp(−2ε²m).</p>",
+    "proof": "<p>By <a href=\"#X003338N00010\">the complement identity</a> the left side is the tail with parameter 1−p at the natural threshold m+1−k. That threshold is at least the real number m+1−k ≥ (1−p+ε)m. Apply <a href=\"#X003338N00020\">the upper estimate</a>.</p>"
+  },
+  {
+    "id": "X003338N00022",
+    "start": 122,
+    "end": 123,
+    "name": "GaussianFoundations.tendsto_hoeffding",
+    "kind": "Lemma",
+    "title": "Decay of the Hoeffding bound",
+    "body": "<p>For ε &gt; 0, exp(−2ε²m) tends to zero as m tends to infinity through the natural numbers.</p>",
+    "proof": "<p>The coefficient −2ε² is strictly negative, so the exponent tends to −∞. The exponential tends to zero there.</p>"
+  },
+  {
+    "id": "X003338N00023",
+    "start": 125,
+    "end": 128,
+    "name": "GaussianFoundations.tendsto_binTail_zero",
+    "kind": "Lemma",
+    "title": "Vanishing above the mean proportion",
+    "body": "<p>Suppose 0 ≤ p ≤ 1, t &gt; p, and the natural thresholds k(m) satisfy tm ≤ k(m) for all sufficiently large m. Then B<sub>p</sub>(m,k(m)) tends to zero.</p>",
+    "proof": "<p>Take ε = t−p &gt; 0. Eventually <a href=\"#X003338N00020\">the upper estimate</a> bounds the tail by exp(−2ε²m). It is <a href=\"#X003338N00016\">nonnegative</a>, so <a href=\"#X003338N00022\">exponential decay</a> gives the limit by squeezing.</p>"
+  },
+  {
+    "id": "X003338N00024",
+    "start": 130,
+    "end": 133,
+    "name": "GaussianFoundations.tendsto_binTail_one",
+    "kind": "Lemma",
+    "title": "Convergence to one below the mean proportion",
+    "body": "<p>Suppose 0 ≤ p ≤ 1, t &lt; p, and the natural thresholds k(m) satisfy k(m) ≤ tm+1 for all sufficiently large m. Then B<sub>p</sub>(m,k(m)) tends to one.</p>",
+    "proof": "<p>Take ε = p−t &gt; 0. The complement is nonnegative by <a href=\"#X003338N00015\">the upper bound one</a> and eventually at most exp(−2ε²m) by <a href=\"#X003338N00021\">the lower estimate</a>. By <a href=\"#X003338N00022\">decay</a> it tends to zero. Subtract from one.</p>"
+  },
+  {
+    "id": "X003338N00025",
+    "start": 137,
+    "end": 139,
+    "name": "GaussianFoundations.card_range_le",
+    "kind": "Lemma",
+    "title": "Counting thresholds below a real bound",
+    "body": "<p>For x ≥ 0 and any natural j, the number of r with 0 ≤ r &lt; j and r+1 ≤ x is at most x.</p>",
+    "proof": "<p>Each such r satisfies r+1 ≤ ⌊x⌋ and hence belongs to the first ⌊x⌋ natural numbers. The cardinality is at most ⌊x⌋ ≤ x.</p>"
+  },
+  {
+    "id": "X003338N00026",
+    "start": 141,
+    "end": 150,
+    "name": "GaussianFoundations.eventually_sum_min_binTail",
+    "kind": "Proposition",
+    "title": "Uniform estimate for truncated weighted tails",
+    "body": "<p>For every ε &gt; 0, all sufficiently large natural j satisfy, simultaneously for all 0 ≤ p ≤ 1 and a,w ≥ 0,</p><div class=\"formula\">∑<sub>0≤r&lt;j</sub> min(a,w B<sub>p</sub>(j,r+1)) ≤ j((p+ε)a + εw).</div>",
+    "proof": "<p>Choose j large enough that exp(−2ε²j) ≤ ε by <a href=\"#X003338N00022\">exponential decay</a>. If r+1 ≤ (p+ε)j use the bound a. For the other indices <a href=\"#X003338N00020\">Hoeffding’s bound</a> gives at most wε. Thus each summand is at most wε plus a times the indicator of the first case. By <a href=\"#X003338N00025\">the counting bound</a> that case occurs at most (p+ε)j times. Sum the bounds.</p>"
+  },
+  {
+    "id": "X003338N00027",
+    "start": 152,
+    "end": 166,
+    "name": "GaussianFoundations.eventually_sum_binTail",
+    "kind": "Proposition",
+    "title": "Uniform control of the sum above the mean",
+    "body": "<p>For every ε &gt; 0 and all sufficiently large natural j, simultaneously for 0 ≤ p ≤ 1,</p><div class=\"formula\">∑<sub>0≤r&lt;j, jp&lt;r+1</sub> B<sub>p</sub>(j,r+1) ≤ εj.</div>",
+    "proof": "<p>Set δ = ε/3. Take j so large that δj ≥ 1 and exp(−2δ²j) ≤ δ by <a href=\"#X003338N00022\">decay</a>. The integer interval [⌊jp⌋,⌊jp⌋+⌈δj⌉) contains at most δj+1 indices, each contributing at most one by <a href=\"#X003338N00015\">the tail bound</a>.</p><p>Any remaining contributing r satisfies r ≥ ⌊jp⌋ by jp &lt; r+1 and hence r ≥ ⌊jp⌋+⌈δj⌉. Consequently r+1 ≥ (p+δ)j. By <a href=\"#X003338N00020\">Hoeffding’s estimate</a> each remaining tail is at most δ. The total is at most δj+1+δj ≤ 3δj = εj.</p>"
+  }
+]

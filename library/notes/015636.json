@@ -1,0 +1,982 @@
+[
+  {
+    "id": "X015636N00001",
+    "start": 8,
+    "end": 11,
+    "name": "Antitone.tendsto_nhdsLT_iInf",
+    "kind": "Lemma",
+    "title": "Left limits of decreasing lattice-valued maps",
+    "body": "<p>Let L be a <a href=\"#V008\">complete metric lattice</a> and let s ∶ ℝ → L be antitone. Then for every a ∈ ℝ,</p><div class=\"formula\">lim<sub>b ↑ a</sub> s(b) = ⋀<sub>b &lt; a</sub> s(b),</div><p>where b approaches a strictly from below.</p>",
+    "proof": "<p>Approaching a from below is the upper-tail filter on the ordered interval (−∞,a). The restriction of s is decreasing there. By <a href=\"#V053\">convergence to a greatest lower bound</a>, its values converge to the infimum of the range on that interval. This infimum is the displayed meet.</p>"
+  },
+  {
+    "id": "X015636N00002",
+    "start": 13,
+    "end": 15,
+    "name": "Antitone.eq_iInf_of_tendsto",
+    "kind": "Lemma",
+    "title": "Identifying a left-continuous value",
+    "body": "<p>If s ∶ ℝ → L is antitone into a <a href=\"#V008\">complete metric lattice</a> and s(b) tends to s(a) as b ↑ a, then s(a) = ⋀<sub>b &lt; a</sub> s(b).</p>",
+    "proof": "<p>By <a href=\"#X015636N00001\">the left-limit formula</a> the same values converge to the displayed meet. The left neighborhood filter is proper and L is metric, so the limit is unique.</p>"
+  },
+  {
+    "id": "X015636N00003",
+    "start": 17,
+    "end": 23,
+    "name": "Antitone.countable_not_continuousAt_of_val",
+    "kind": "Lemma",
+    "title": "Countably many discontinuities",
+    "body": "<p>An antitone map s from ℝ into a <a href=\"#V008\">complete metric lattice</a> is discontinuous at at most countably many points.</p>",
+    "proof": "<p>For every a,b, the lattice values s(a),s(b) are comparable. Thus <a href=\"#V032\">the distance formula on comparable pairs</a> gives</p><div class=\"formula\">d(s(b),s(a)) = ∣v(s(b))−v(s(a))∣.</div><p>Continuity at a is therefore equivalent to continuity of the scalar function v ∘ s at a. The latter is decreasing by <a href=\"#V009\">monotonicity of v</a>. A monotone real function has at most countably many discontinuities, since each jump contains a rational number strictly between its one-sided limits and different jumps give disjoint open intervals.</p>"
+  },
+  {
+    "id": "X015636N00004",
+    "start": 25,
+    "end": 26,
+    "name": "Antitone.stronglyMeasurable_of_val",
+    "kind": "Lemma",
+    "title": "Strong measurability of a decreasing map",
+    "body": "<p>Every antitone s ∶ ℝ → L into a complete metric lattice is strongly measurable.</p>",
+    "proof": "<p>By <a href=\"#X015636N00003\">the countable discontinuity result</a>, outside a countable Borel set s is continuous on the remaining subspace. The restriction has separable image because its source is second countable. The exceptional set adds only countably many image points, and preimages of open sets differ from relatively open sets on the complement by countable sets. Thus the map is measurable with separable range, which gives strong measurability.</p>"
+  },
+  {
+    "id": "X015636N00005",
+    "start": 30,
+    "end": 31,
+    "name": "MetricLattice.layerCakeIntegrand",
+    "kind": "Definition",
+    "title": "The layer-cake integrand",
+    "body": "<p>For a <a href=\"#V008\">complete metric lattice</a> L set e(a) = ⊤ if a ≤ 0 and e(a) = ⊥ if a &gt; 0. For χ ∶ L → ℝ and s ∶ ℝ → L define</p><div class=\"formula\">D<sub>χ</sub>[s](a) = χ(s(a)) − χ(e(a)).</div><p>The subtraction uses the same reference step for all s.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00006",
+    "start": 33,
+    "end": 35,
+    "name": "Real.integrable_indicator_Ioc_const",
+    "kind": "Lemma",
+    "title": "Integrable constant on a bounded half-open interval",
+    "body": "<p>For real p,q,m the function m 1<sub>(p,q]</sub> is Lebesgue integrable on ℝ.</p>",
+    "proof": "<p>The interval (p,q] is measurable with finite measure max(q−p,0). The integral of the absolute value is ∣m∣ times that measure and is finite.</p>"
+  },
+  {
+    "id": "X015636N00007",
+    "start": 37,
+    "end": 41,
+    "name": "MeasureTheory.Integrable.mul_measureReal_le_integral",
+    "kind": "Lemma",
+    "title": "A lower bound for the integral on the entire space",
+    "body": "<p>On a measure space (Ω,μ) let f be real-valued, integrable and everywhere nonnegative. If T is measurable of finite measure and f ≥ c on T then</p><div class=\"formula\">c μ(T) ≤ ∫<sub>Ω</sub> f dμ,</div><p>with the finite mass read as a real number.</p>",
+    "proof": "<p>Integrating the bound on T gives c μ(T) ≤ ∫<sub>T</sub> f dμ, since the constant is integrable there. The remaining integral over the complement is nonnegative, so the full integral is at least as large.</p>"
+  },
+  {
+    "id": "X015636N00008",
+    "start": 43,
+    "end": 46,
+    "name": "MetricLattice.abs_layerCakeIntegrand_val",
+    "kind": "Lemma",
+    "title": "Absolute layer-cake value and relative value",
+    "body": "<p>Let v be the valuation of L and r its <a href=\"#V013\">relative value</a>. For any s ∶ ℝ → L one has</p><div class=\"formula\">∣D<sub>v</sub>[s](a)∣ = r(⊤,s(a)) if a ≤ 0,</div><div class=\"formula\">∣D<sub>v</sub>[s](a)∣ = r(s(a),⊥) if a &gt; 0.</div>",
+    "proof": "<p>At a ≤ 0, <a href=\"#X015636N00005\">the reference value</a> is v(⊤) ≥ v(s(a)). The absolute difference is v(⊤)−v(s(a)), which is r(⊤,s(a)) by <a href=\"#V018\">the comparable-pair formula</a>. For a &gt; 0 the reference value is v(⊥) = 0 and v(s(a)) ≥ 0 by <a href=\"#V058\">nonnegativity</a>, giving the second formula.</p>"
+  },
+  {
+    "id": "X015636N00009",
+    "start": 48,
+    "end": 49,
+    "name": "MetricLattice.antitone_ite_nonpos",
+    "kind": "Lemma",
+    "title": "The reference step is decreasing",
+    "body": "<p>The map e ∶ ℝ → L from <a href=\"#X015636N00005\">the layer-cake definition</a>, equal to ⊤ on (−∞,0] and ⊥ on (0,∞), is antitone.</p>",
+    "proof": "<p>If a ≤ b and both are on the same side of the cut the values coincide. Otherwise e(a) = ⊤ and e(b) = ⊥, so e(b) ≤ e(a).</p>"
+  },
+  {
+    "id": "X015636N00010",
+    "start": 51,
+    "end": 58,
+    "name": "Antitone.integrable_pow_mul_layerCakeIntegrand",
+    "kind": "Proposition",
+    "title": "Tail control for a weighted layer-cake integral",
+    "body": "<p>Let s ∶ ℝ → L be antitone and n a natural number. Suppose g ∶ ℝ → ℝ is integrable and on both tails of the real line</p><div class=\"formula\">∣a<sup>n</sup> D<sub>v</sub>[s](a)∣ ≤ g(a).</div><p>Then a ↦ a<sup>n</sup>D<sub>v</sub>[s](a) is integrable.</p>",
+    "proof": "<p>By <a href=\"#V009\">monotonicity of v</a> and <a href=\"#X015636N00009\">the reference-step property</a>, v ∘ s and v ∘ e are decreasing real functions. Both are locally integrable. Their difference remains locally integrable after multiplication by the continuous function a<sup>n</sup>. On the complement of a sufficiently large compact interval, the assumed domination by the integrable g controls the absolute integral. Local integrability covers the compact remainder.</p>"
+  },
+  {
+    "id": "X015636N00011",
+    "start": 63,
+    "end": 67,
+    "name": "RealFiltration",
+    "kind": "Definition",
+    "title": "Real filtrations of a complete metric lattice",
+    "body": "<p>A <i>real filtration</i> of a <a href=\"#V008\">complete metric lattice</a> L is a step map x ∶ ℝ → L such that x is antitone,</p><div class=\"formula\">⋀<sub>b &lt; a</sub> x(b) ≤ x(a) for every a ∈ ℝ,</div><p>and a ↦ a D<sub>v</sub>[x](a) is Lebesgue integrable, using <a href=\"#X015636N00005\">the layer-cake integrand</a> for the valuation v. We write Fil(L) for these filtrations. The inequality will be an equality by antitonicity.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00012",
+    "start": 69,
+    "end": 72,
+    "name": "Antitone.integrable_mul_of_abs_le",
+    "kind": "Lemma",
+    "title": "A tail criterion for the filtration moment",
+    "body": "<p>For antitone s ∶ ℝ → L, suppose ∣a D<sub>v</sub>[s](a)∣ ≤ g(a) on both tails for some integrable real g. Then a ↦ a D<sub>v</sub>[s](a) is integrable.</p>",
+    "proof": "<p>Use <a href=\"#X015636N00010\">the power-weighted criterion</a> with n = 1. Its integrand and the required majorant are exactly the ones in this statement.</p>"
+  },
+  {
+    "id": "X015636N00013",
+    "start": 74,
+    "end": 84,
+    "name": "Antitone.integrable_mul_of_mem_uIcc",
+    "kind": "Proposition",
+    "title": "The moment bound between two filtrations",
+    "body": "<p>Let x,y ∈ <a href=\"#X015636N00011\">Fil(L)</a> and s ∶ ℝ → L be antitone. Suppose for every a that</p><div class=\"formula\">x(a) ∧ y(a) ≤ s(a) ≤ x(a) ∨ y(a).</div><p>Then a ↦ a D<sub>v</sub>[s](a) is integrable.</p>",
+    "proof": "<p>For a ≤ 0, by <a href=\"#X015636N00008\">the relative-value formula</a>, <a href=\"#V021\">monotonicity in the second entry</a> and <a href=\"#V022\">the meet estimate</a>,</p><div class=\"formula\">∣D<sub>v</sub>[s](a)∣ ≤ r(⊤,x(a) ∧ y(a)) ≤ r(⊤,x(a)) + r(⊤,y(a)).</div><p>For a &gt; 0 use v(s(a)) ≤ v(x(a) ∨ y(a)) ≤ v(x(a)) + v(y(a)) by <a href=\"#V063\">join subadditivity</a>. In either case the upper bound is the sum of the absolute differences for x and y. Multiply by ∣a∣. The resulting two terms are integrable by the filtration hypotheses, so <a href=\"#X015636N00012\">the tail criterion</a> applies.</p>"
+  },
+  {
+    "id": "X015636N00014",
+    "start": 88,
+    "end": 102,
+    "name": "RealFiltration.ofInt",
+    "kind": "Construction",
+    "title": "Passing from integer steps to a real filtration",
+    "body": "<p>Let s ∶ ℤ → L be antitone with s(m) = ⊤ and s(n) = ⊥ at some integers m,n. Define x(a) = s(⌈a⌉) for real a. Then x ∈ <a href=\"#X015636N00011\">Fil(L)</a>.</p>",
+    "proof": "<p>The ceiling is monotone, so x is antitone. Given a, choose b with ⌈a⌉−1 &lt; b &lt; a. Then ⌈b⌉ = ⌈a⌉ and the meet of earlier values is at most x(b) = x(a).</p><p>Far to the left a ≤ 0 and ⌈a⌉ ≤ m, so x(a) = ⊤. Far to the right a &gt; 0 and ⌈a⌉ ≥ n, so x(a) = ⊥. Thus the layer-cake difference eventually vanishes at both ends. Apply <a href=\"#X015636N00012\">the integrable tail criterion</a> with zero majorant.</p>"
+  },
+  {
+    "id": "X015636N00015",
+    "start": 104,
+    "end": 105,
+    "name": "RealFiltration.step_injective",
+    "kind": "Lemma",
+    "title": "A filtration is determined by its step function",
+    "body": "<p>The map taking a <a href=\"#X015636N00011\">real filtration</a> to its underlying map ℝ → L is injective.</p>",
+    "proof": "<p>After the step functions are identified, the remaining fields only assert properties of this same function. Those witnesses add no further mathematical data, so the filtrations agree.</p>"
+  },
+  {
+    "id": "X015636N00016",
+    "start": 107,
+    "end": 108,
+    "name": "RealFiltration.ext",
+    "kind": "Lemma",
+    "title": "Equality of filtrations level by level",
+    "body": "<p>If x(a) = y(a) for every real a then x = y in Fil(L).</p>",
+    "proof": "<p>Function extensionality identifies the step maps. Apply <a href=\"#X015636N00015\">injectivity of the step assignment</a>.</p>"
+  },
+  {
+    "id": "X015636N00017",
+    "start": 110,
+    "end": 115,
+    "name": "RealFiltration.integrable_layerCakeIntegrand_val",
+    "kind": "Lemma",
+    "title": "Unweighted integrability of the valuation difference",
+    "body": "<p>For every x ∈ Fil(L), D<sub>v</sub>[x] is integrable on ℝ.</p>",
+    "proof": "<p>On both tails we have ∣a∣ ≥ 1, so ∣D<sub>v</sub>[x](a)∣ ≤ ∣a D<sub>v</sub>[x](a)∣. The right side is integrable by <a href=\"#X015636N00011\">the weighted hypothesis</a>. Apply <a href=\"#X015636N00010\">the power-weighted criterion</a> with n = 0.</p>"
+  },
+  {
+    "id": "X015636N00018",
+    "start": 117,
+    "end": 125,
+    "name": "RealFiltration.integrable_layerCakeIntegrand",
+    "kind": "Proposition",
+    "title": "Integrability for a Lipschitz test function",
+    "body": "<p>For x ∈ Fil(L) and C-Lipschitz χ ∶ L → ℝ, the function D<sub>χ</sub>[x] is integrable.</p>",
+    "proof": "<p>The step maps x and e are antitone, hence <a href=\"#X015636N00004\">strongly measurable</a>. Composing with continuous χ and subtracting preserves strong measurability. The Lipschitz bound gives</p><div class=\"formula\">∣D<sub>χ</sub>[x](a)∣ ≤ C d(x(a),e(a)) = C ∣D<sub>v</sub>[x](a)∣.</div><p>The equality follows from <a href=\"#V032\">the distance formula</a> because e(a) is a lattice extremum. The last expression is integrable by <a href=\"#X015636N00017\">the unweighted valuation estimate</a>.</p>"
+  },
+  {
+    "id": "X015636N00019",
+    "start": 127,
+    "end": 128,
+    "name": "RealFiltration.step_eq_iInf",
+    "kind": "Lemma",
+    "title": "Each step is the infimum of earlier steps",
+    "body": "<p>For x ∈ Fil(L) and a ∈ ℝ, x(a) = ⋀<sub>b &lt; a</sub> x(b).</p>",
+    "proof": "<p>Antitonicity makes x(a) a lower bound for all earlier steps. The opposite inequality is exactly <a href=\"#X015636N00011\">the meet axiom</a>.</p>"
+  },
+  {
+    "id": "X015636N00020",
+    "start": 130,
+    "end": 133,
+    "name": "RealFiltration.tendsto_step_nhdsLT",
+    "kind": "Lemma",
+    "title": "Left continuity of the step function",
+    "body": "<p>For a real filtration x, one has lim<sub>b ↑ a</sub> x(b) = x(a) at every real a.</p>",
+    "proof": "<p>By <a href=\"#X015636N00001\">the decreasing-map limit</a> the left limit is the meet of all earlier steps. This is x(a) by <a href=\"#X015636N00019\">the step identity</a>.</p>"
+  },
+  {
+    "id": "X015636N00021",
+    "start": 135,
+    "end": 139,
+    "name": "RealFiltration.tendsto_step_nhdsGT",
+    "kind": "Lemma",
+    "title": "Right limits of the step function",
+    "body": "<p>For x ∈ Fil(L) the limit from strictly larger levels exists and is</p><div class=\"formula\">lim<sub>b ↓ a</sub> x(b) = ⋁<sub>b &gt; a</sub> x(b).</div>",
+    "proof": "<p>Order the parameters in (a,∞) towards its lower endpoint. By antitonicity their values increase in that direction. Apply <a href=\"#V052\">convergence to a least upper bound</a> to obtain the join of all later steps.</p>"
+  },
+  {
+    "id": "X015636N00022",
+    "start": 141,
+    "end": 154,
+    "name": "RealFiltration.ofValEqSum",
+    "kind": "Construction",
+    "title": "Constructing a filtration by adding valuations",
+    "body": "<p>Let I be a finite type, yᵢ ∈ Fil(L′), and s ∶ ℝ → L antitone. Assume</p><div class=\"formula\">v(s(a)) = ∑<sub>i∈I</sub> v′(yᵢ(a)) for every a,  m(L) = card(I) m(L′),</div><p>where m denotes <a href=\"#V056\">mass</a>. Then s is the step map of a real filtration on L.</p>",
+    "proof": "<p>Fix a and put u = ⋀<sub>b &lt; a</sub> s(b). Antitonicity gives s(a) ≤ u. By <a href=\"#X015636N00020\">left continuity</a> of yᵢ, <a href=\"#V042\">continuity of the valuation</a> and finite addition, v(s(b)) tends to v(s(a)) from the left. For every b &lt; a we have v(u) ≤ v(s(b)), hence v(u) ≤ v(s(a)). By <a href=\"#V010\">the order and value test</a>, u = s(a).</p><p>The mass equality handles the reference term for a ≤ 0, and for a &gt; 0 every reference value is zero. Consequently a D<sub>v</sub>[s](a) is the finite sum of a D<sub>v′</sub>[yᵢ](a), which is integrable by <a href=\"#X015636N00011\">their filtration moments</a>.</p>"
+  },
+  {
+    "id": "X015636N00023",
+    "start": 156,
+    "end": 161,
+    "name": "instance : Max (RealFiltration L)",
+    "kind": "Construction",
+    "title": "Pointwise join of filtrations",
+    "body": "<p>For x,y ∈ Fil(L), the step map a ↦ x(a) ∨ y(a) defines another filtration.</p>",
+    "proof": "<p>It is antitone by monotonicity of join. Its left limit equals its value by <a href=\"#X015636N00020\">left continuity of both inputs</a> and <a href=\"#V043\">continuity of join</a>, so <a href=\"#X015636N00002\">the meet identification</a> gives the required inequality. Since each new value is the upper endpoint of the meet-join interval, <a href=\"#X015636N00013\">the moment bound</a> applies.</p>"
+  },
+  {
+    "id": "X015636N00024",
+    "start": 163,
+    "end": 167,
+    "name": "instance : Min (RealFiltration L)",
+    "kind": "Construction",
+    "title": "Pointwise meet of filtrations",
+    "body": "<p>For x,y ∈ Fil(L), the step map a ↦ x(a) ∧ y(a) defines a filtration.</p>",
+    "proof": "<p>It is antitone. The meet over b &lt; a of x(b) ∧ y(b) equals the meet of the two separate infima, since the same lower bounds test both families. By <a href=\"#X015636N00019\">the step identity</a> the result is x(a) ∧ y(a). The new step lies at the lower endpoint of the interval in <a href=\"#X015636N00013\">the moment estimate</a>.</p>"
+  },
+  {
+    "id": "X015636N00025",
+    "start": 169,
+    "end": 169,
+    "name": "instance : PartialOrder (RealFiltration L)",
+    "kind": "Construction",
+    "title": "Pointwise partial order on filtrations",
+    "body": "<p>Order Fil(L) by the pointwise order of its step maps. This is a partial order.</p>",
+    "proof": "<p>Reflexivity and transitivity hold level by level. Opposite inequalities give pointwise equality by antisymmetry in L, and <a href=\"#X015636N00016\">extensionality</a> gives equality of filtrations.</p>"
+  },
+  {
+    "id": "X015636N00026",
+    "start": 171,
+    "end": 172,
+    "name": "instance : Lattice (RealFiltration L)",
+    "kind": "Construction",
+    "title": "The lattice of real filtrations",
+    "body": "<p>The <a href=\"#X015636N00025\">pointwise order</a> with the <a href=\"#X015636N00023\">pointwise join</a> and <a href=\"#X015636N00024\">pointwise meet</a> makes Fil(L) a lattice.</p>",
+    "proof": "<p>At every level the join is the least upper bound of the two inputs in L and the meet is their greatest lower bound. By the pointwise order the same universal properties hold for filtrations. The constructions already provide admissible step maps.</p>"
+  },
+  {
+    "id": "X015636N00027",
+    "start": 174,
+    "end": 174,
+    "name": "RealFiltration.le_def",
+    "kind": "Lemma",
+    "title": "Testing order level by level",
+    "body": "<p>For filtrations x,y one has x ≤ y exactly when x(a) ≤ y(a) for every real a.</p>",
+    "proof": "<p>This is the definition of <a href=\"#X015636N00025\">the lifted partial order</a>.</p>"
+  },
+  {
+    "id": "X015636N00028",
+    "start": 176,
+    "end": 176,
+    "name": "RealFiltration.step_sup",
+    "kind": "Lemma",
+    "title": "Evaluating a join",
+    "body": "<p>For x,y ∈ Fil(L), (x ∨ y)(a) = x(a) ∨ y(a).</p>",
+    "proof": "<p>The <a href=\"#X015636N00026\">lattice structure</a> uses <a href=\"#X015636N00023\">the pointwise join</a>, so evaluation gives this formula by construction.</p>"
+  },
+  {
+    "id": "X015636N00029",
+    "start": 178,
+    "end": 178,
+    "name": "RealFiltration.step_inf",
+    "kind": "Lemma",
+    "title": "Evaluating a meet",
+    "body": "<p>For x,y ∈ Fil(L), (x ∧ y)(a) = x(a) ∧ y(a).</p>",
+    "proof": "<p>The <a href=\"#X015636N00026\">lattice structure</a> uses <a href=\"#X015636N00024\">the pointwise meet</a>. Its step at a is the meet of the two steps.</p>"
+  },
+  {
+    "id": "X015636N00030",
+    "start": 180,
+    "end": 185,
+    "name": "RealFiltration.step_mem_of_ae",
+    "kind": "Proposition",
+    "title": "Recovering a closed condition at a level",
+    "body": "<p>Let K ⊆ L be closed and x ∈ Fil(L). If x(c) ∈ K for almost every real c &lt; a then x(a) ∈ K.</p>",
+    "proof": "<p>Each interval (b,a) with b &lt; a has positive Lebesgue measure, so it contains c with x(c) ∈ K. These values occur arbitrarily close to a on its left. By <a href=\"#X015636N00020\">left continuity</a> their limit is x(a), which belongs to K by closedness.</p>"
+  },
+  {
+    "id": "X015636N00031",
+    "start": 187,
+    "end": 189,
+    "name": "RealFiltration.le_of_step_add_le",
+    "kind": "Lemma",
+    "title": "Order from every positive level shift",
+    "body": "<p>Suppose x(a+r) ≤ y(a) for all real a and all r &gt; 0. Then x ≤ y.</p>",
+    "proof": "<p>Fix a. For each b &lt; a use the hypothesis at b with r = a−b to get x(a) ≤ y(b). Taking the meet over b &lt; a gives x(a) ≤ y(a) by <a href=\"#X015636N00019\">the step identity</a>. Apply <a href=\"#X015636N00027\">pointwise comparison</a>.</p>"
+  },
+  {
+    "id": "X015636N00032",
+    "start": 191,
+    "end": 192,
+    "name": "RealFiltration.lovasz",
+    "kind": "Definition",
+    "title": "Lovász extension on the filtration space",
+    "body": "<p>For χ ∶ L → ℝ define the Lovász extension at x ∈ Fil(L) by</p><div class=\"formula\">ℒ<sub>χ</sub>(x) = ∫<sub>ℝ</sub> D<sub>χ</sub>[x](a) da.</div><p>For Lipschitz χ, <a href=\"#X015636N00018\">the layer-cake estimate</a> ensures integrability. For an arbitrary χ the expression uses the total integral convention, assigning zero when the integrand is not integrable.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00033",
+    "start": 194,
+    "end": 194,
+    "name": "RealFiltration.mean",
+    "kind": "Definition",
+    "title": "Mean of a filtration",
+    "body": "<p>The mean μ(x) of x ∈ Fil(L) is <a href=\"#X015636N00032\">the Lovász extension</a> of the valuation v,</p><div class=\"formula\">μ(x) = ∫<sub>ℝ</sub> (v(x(a))−v(e(a))) da.</div><p>The integrand is <a href=\"#X015636N00017\">integrable</a>. No normalization by the mass is included.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00034",
+    "start": 196,
+    "end": 199,
+    "name": "RealFiltration.mean_sub_mean_eq_integral",
+    "kind": "Lemma",
+    "title": "Difference of two means",
+    "body": "<p>For x,y ∈ Fil(L),</p><div class=\"formula\">μ(x)−μ(y) = ∫<sub>ℝ</sub> (v(x(a))−v(y(a))) da.</div>",
+    "proof": "<p>Both <a href=\"#X015636N00033\">defining integrands</a> are integrable by <a href=\"#X015636N00017\">the moment consequence</a>. Subtract their integrals inside the integral sign. The identical reference terms cancel at every a.</p>"
+  },
+  {
+    "id": "X015636N00035",
+    "start": 201,
+    "end": 203,
+    "name": "RealFiltration.mean_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of the mean",
+    "body": "<p>If x ≤ y then μ(x) ≤ μ(y).</p>",
+    "proof": "<p>By <a href=\"#X015636N00027\">the level criterion</a> and <a href=\"#V009\">monotonicity of v</a> each centered integrand of x is bounded by the corresponding one of y. Integrate the pointwise inequalities using <a href=\"#X015636N00017\">integrability</a>.</p>"
+  },
+  {
+    "id": "X015636N00036",
+    "start": 205,
+    "end": 216,
+    "name": "RealFiltration.relVal_step_mul_le",
+    "kind": "Proposition",
+    "title": "A mean bound for the relative value between two levels",
+    "body": "<p>For x,y ∈ Fil(L), a ∈ ℝ and t ≥ 0,</p><div class=\"formula\">t r(x(a+t),y(a)) ≤ μ(x)−μ(x ∧ y),</div><p>where r is <a href=\"#V013\">relative value</a>.</p>",
+    "proof": "<p>By <a href=\"#X015636N00034\">the difference identity</a> and <a href=\"#X015636N00029\">pointwise meet</a>, the right side integrates r(x(b),y(b)). This function is integrable as a difference of integrable layer-cake expressions, and is <a href=\"#V014\">nonnegative</a>.</p><p>For b ∈ [a,a+t], antitonicity gives x(a+t) ≤ x(b) and y(b) ≤ y(a). Hence <a href=\"#V021\">relative-value monotonicity</a> bounds the integrand below by r(x(a+t),y(a)). Apply <a href=\"#X015636N00007\">the integral lower bound</a> to this interval of measure t.</p>"
+  },
+  {
+    "id": "X015636N00037",
+    "start": 218,
+    "end": 223,
+    "name": "RealFiltration.eq_of_le_of_mean_le",
+    "kind": "Proposition",
+    "title": "Comparable filtrations with equal means coincide",
+    "body": "<p>If x ≤ y and μ(y) ≤ μ(x), then x = y.</p>",
+    "proof": "<p>Apply <a href=\"#X015636N00036\">the shifted relative-value bound</a> with y first and x second. As y ∧ x = x, for every a and t &gt; 0 one has t r(y(a+t),x(a)) ≤ μ(y)−μ(x) ≤ 0. Divide by t and use <a href=\"#V017\">the order criterion for relative value</a> to obtain y(a+t) ≤ x(a). Then <a href=\"#X015636N00031\">the positive-shift test</a> gives y ≤ x, and antisymmetry completes the proof.</p>"
+  },
+  {
+    "id": "X015636N00038",
+    "start": 225,
+    "end": 229,
+    "name": "RealFiltration.mean_sup_add_mean_inf",
+    "kind": "Lemma",
+    "title": "The valuation identity for means",
+    "body": "<p>For any two filtrations x,y one has</p><div class=\"formula\">μ(x ∨ y) + μ(x ∧ y) = μ(x) + μ(y).</div>",
+    "proof": "<p>Use <a href=\"#X015636N00034\">the difference formula</a> on μ(x ∨ y)−μ(x) and μ(y)−μ(x ∧ y). By <a href=\"#X015636N00028\">pointwise join</a>, <a href=\"#X015636N00029\">pointwise meet</a> and <a href=\"#V006\">the valuation identity in L</a>, the integrands agree. Rearrange the equal differences.</p>"
+  },
+  {
+    "id": "X015636N00039",
+    "start": 231,
+    "end": 234,
+    "name": "instance : ValuedLattice (RealFiltration L)",
+    "kind": "Construction",
+    "title": "The valued lattice of real filtrations",
+    "body": "<p>The lattice Fil(L) becomes a <a href=\"#V006\">valued lattice</a> with valuation μ.</p>",
+    "proof": "<p>The two lattice operations obey <a href=\"#X015636N00038\">the mean valuation identity</a>. If x &lt; y and μ(y) ≤ μ(x), then <a href=\"#X015636N00037\">equality for comparable filtrations</a> forces x = y, a contradiction. This proves strict increase.</p>"
+  },
+  {
+    "id": "X015636N00040",
+    "start": 236,
+    "end": 236,
+    "name": "RealFiltration.val_eq_mean",
+    "kind": "Lemma",
+    "title": "Value of a real filtration",
+    "body": "<p>The valuation of x in the valued lattice Fil(L) is μ(x).</p>",
+    "proof": "<p>The valuation field of <a href=\"#X015636N00039\">the valued lattice structure</a> was defined to be the mean.</p>"
+  },
+  {
+    "id": "X015636N00041",
+    "start": 238,
+    "end": 256,
+    "name": "RealFiltration.translate",
+    "kind": "Construction",
+    "title": "Translation of a real filtration",
+    "body": "<p>For x ∈ Fil(L) and c ∈ ℝ define T<sub>c</sub>x by (T<sub>c</sub>x)(a) = x(a−c). This gives a real filtration.</p>",
+    "proof": "<p>Translation of the parameter preserves antitonicity, and b ↦ b−c identifies the indices b &lt; a with all parameters below a−c. Thus <a href=\"#X015636N00019\">the left meet identity</a> carries over.</p><p>Put f = D<sub>v</sub>[x]. Whenever ∣a∣ &gt; ∣c∣ the reference values at a and a−c agree, so the translated layer-cake expression is f(a−c). The function a f(a−c) is integrable because it is the translate of b ↦ b f(b) + c f(b). The first term is integrable by <a href=\"#X015636N00011\">the filtration axiom</a>, the second by <a href=\"#X015636N00017\">unweighted integrability</a>. Its absolute value dominates the required moment on both tails, so apply <a href=\"#X015636N00012\">the tail criterion</a>.</p>"
+  },
+  {
+    "id": "X015636N00042",
+    "start": 258,
+    "end": 259,
+    "name": "RealFiltration.step_translate",
+    "kind": "Lemma",
+    "title": "Evaluating a translated filtration",
+    "body": "<p>For any x ∈ Fil(L) and a,c ∈ ℝ one has (T<sub>c</sub>x)(a) = x(a−c).</p>",
+    "proof": "<p>Read the step function in <a href=\"#X015636N00041\">the translation construction</a>.</p>"
+  },
+  {
+    "id": "X015636N00043",
+    "start": 261,
+    "end": 263,
+    "name": "RealFiltration.translate_zero",
+    "kind": "Lemma",
+    "title": "Translation by zero",
+    "body": "<p>For every filtration x, T₀x = x.</p>",
+    "proof": "<p>By <a href=\"#X015636N00042\">evaluation of translation</a>, the step at a becomes x(a−0) = x(a). Apply <a href=\"#X015636N00016\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X015636N00044",
+    "start": 265,
+    "end": 268,
+    "name": "RealFiltration.translate_translate",
+    "kind": "Lemma",
+    "title": "Successive translations",
+    "body": "<p>For real c,d, T<sub>d</sub>(T<sub>c</sub>x) = T<sub>c+d</sub>x.</p>",
+    "proof": "<p>By <a href=\"#X015636N00042\">translated evaluation</a> the left side at a is x((a−d)−c). Since (a−d)−c = a−(c+d), it agrees at every level with the right side. Use <a href=\"#X015636N00016\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X015636N00045",
+    "start": 270,
+    "end": 272,
+    "name": "RealFiltration.translate_le_translate",
+    "kind": "Lemma",
+    "title": "Order in both arguments of translation",
+    "body": "<p>If x ≤ y and c ≤ d then T<sub>c</sub>x ≤ T<sub>d</sub>y.</p>",
+    "proof": "<p>At each level a, <a href=\"#X015636N00027\">pointwise order</a> gives x(a−c) ≤ y(a−c). As a−d ≤ a−c, antitonicity gives y(a−c) ≤ y(a−d). Use <a href=\"#X015636N00042\">the evaluation rule</a>.</p>"
+  },
+  {
+    "id": "X015636N00046",
+    "start": 274,
+    "end": 289,
+    "name": "RealFiltration.lovasz_translate",
+    "kind": "Proposition",
+    "title": "Translation law for a Lovász extension",
+    "body": "<p>Let χ ∶ L → ℝ and x ∈ Fil(L) with D<sub>χ</sub>[x] integrable. For all real c,</p><div class=\"formula\">ℒ<sub>χ</sub>(T<sub>c</sub>x) = ℒ<sub>χ</sub>(x) + c(χ(⊤)−χ(⊥)).</div>",
+    "proof": "<p>Put B(p,q) = (χ(⊤)−χ(⊥)) 1<sub>(p,q]</sub>. Comparing the reference steps at a and a−c gives</p><div class=\"formula\">D<sub>χ</sub>[T<sub>c</sub>x](a) = D<sub>χ</sub>[x](a−c) + B(0,c)(a) − B(c,0)(a).</div><p>The two correction terms are integrable by <a href=\"#X015636N00006\">the interval indicator estimate</a>. Their integral difference is (max(c,0)−max(−c,0))(χ(⊤)−χ(⊥)), which is c(χ(⊤)−χ(⊥)). Translation invariance of Lebesgue measure leaves the integral of the first term equal to <a href=\"#X015636N00032\">the original Lovász value</a>. Add the integrals to conclude.</p>"
+  },
+  {
+    "id": "X015636N00047",
+    "start": 291,
+    "end": 293,
+    "name": "RealFiltration.mean_translate",
+    "kind": "Lemma",
+    "title": "Translation law for the mean",
+    "body": "<p>For x ∈ Fil(L) and c ∈ ℝ, μ(T<sub>c</sub>x) = μ(x) + c m(L).</p>",
+    "proof": "<p>Use <a href=\"#X015636N00046\">the Lovász translation law</a> with χ = v, whose integrand is <a href=\"#X015636N00017\">integrable</a>. The valuation satisfies v(⊥) = 0 and v(⊤) = <a href=\"#V056\">m(L)</a>, giving the result by <a href=\"#X015636N00033\">the mean definition</a>.</p>"
+  },
+  {
+    "id": "X015636N00048",
+    "start": 295,
+    "end": 296,
+    "name": "RealFiltration.le_translate_of_nonneg",
+    "kind": "Lemma",
+    "title": "A nonnegative translate dominates the original",
+    "body": "<p>If c ≥ 0 then x ≤ T<sub>c</sub>x.</p>",
+    "proof": "<p>Since a−c ≤ a, antitonicity gives x(a) ≤ x(a−c). Apply <a href=\"#X015636N00042\">translated evaluation</a> and <a href=\"#X015636N00027\">pointwise order</a>.</p>"
+  },
+  {
+    "id": "X015636N00049",
+    "start": 298,
+    "end": 301,
+    "name": "RealFiltration.translate_neg_le_iff",
+    "kind": "Lemma",
+    "title": "Transferring a shift across an order comparison",
+    "body": "<p>For real c, T<sub>−c</sub>x ≤ y if and only if x ≤ T<sub>c</sub>y.</p>",
+    "proof": "<p>The first condition means x(a+c) ≤ y(a) at every a by <a href=\"#X015636N00042\">the step rule</a>. Substituting b = a+c gives x(b) ≤ y(b−c) for every b. This substitution is bijective, so the second condition is equivalent.</p>"
+  },
+  {
+    "id": "X015636N00050",
+    "start": 303,
+    "end": 304,
+    "name": "RealFiltration.IsInterleaved",
+    "kind": "Definition",
+    "title": "Interleaving of real filtrations",
+    "body": "<p>Call x and y <i>c-interleaved</i>, for c ∈ ℝ, if</p><div class=\"formula\">T<sub>−c</sub>y ≤ x ≤ T<sub>c</sub>y.</div><p>Equivalently y(a+c) ≤ x(a) ≤ y(a−c) for every real a by <a href=\"#X015636N00042\">translation</a> and <a href=\"#X015636N00027\">the pointwise order</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00051",
+    "start": 311,
+    "end": 311,
+    "name": "RealFiltration.IsInterleaved.symm",
+    "kind": "Lemma",
+    "title": "Symmetry of interleaving",
+    "body": "<p>If x and y are c-interleaved then y and x are c-interleaved.</p>",
+    "proof": "<p>The upper bound x ≤ T<sub>c</sub>y in <a href=\"#X015636N00050\">the definition</a> is equivalent to T<sub>−c</sub>x ≤ y by <a href=\"#X015636N00049\">shift transfer</a>. The lower bound similarly gives y ≤ T<sub>c</sub>x.</p>"
+  },
+  {
+    "id": "X015636N00052",
+    "start": 313,
+    "end": 315,
+    "name": "RealFiltration.IsInterleaved.mono",
+    "kind": "Lemma",
+    "title": "Enlarging the interleaving parameter",
+    "body": "<p>If x and y are c-interleaved and c ≤ d then they are d-interleaved.</p>",
+    "proof": "<p>By <a href=\"#X015636N00045\">monotonicity of translation</a>, T<sub>−d</sub>y ≤ T<sub>−c</sub>y and T<sub>c</sub>y ≤ T<sub>d</sub>y. Thus the <a href=\"#X015636N00050\">interval containing x</a> is contained in the new one.</p>"
+  },
+  {
+    "id": "X015636N00053",
+    "start": 317,
+    "end": 319,
+    "name": "RealFiltration.IsInterleaved.trans",
+    "kind": "Lemma",
+    "title": "Composition of interleavings",
+    "body": "<p>If x,y are c-interleaved and y,z are d-interleaved then x,z are (d+c)-interleaved.</p>",
+    "proof": "<p>Apply T<sub>−c</sub> to the lower bound for y and T<sub>c</sub> to its upper bound. By <a href=\"#X015636N00045\">order preservation</a> and <a href=\"#X015636N00044\">the composition law</a>,</p><div class=\"formula\">T<sub>−(d+c)</sub>z ≤ T<sub>−c</sub>y ≤ x ≤ T<sub>c</sub>y ≤ T<sub>d+c</sub>z.</div><p>This is <a href=\"#X015636N00050\">the stated interleaving</a>.</p>"
+  },
+  {
+    "id": "X015636N00054",
+    "start": 323,
+    "end": 324,
+    "name": "RealFiltration.isInterleaved_self",
+    "kind": "Lemma",
+    "title": "Self-interleaving",
+    "body": "<p>For every c ≥ 0, x is c-interleaved with itself.</p>",
+    "proof": "<p>The bound x ≤ T<sub>c</sub>x is <a href=\"#X015636N00048\">the nonnegative shift inequality</a>. By <a href=\"#X015636N00049\">transfer of a shift</a> this also yields T<sub>−c</sub>x ≤ x. Together these are <a href=\"#X015636N00050\">the required bounds</a>.</p>"
+  },
+  {
+    "id": "X015636N00055",
+    "start": 326,
+    "end": 328,
+    "name": "RealFiltration.indicator",
+    "kind": "Definition",
+    "title": "Indicator filtration of a lattice element",
+    "body": "<p>For S ∈ L define I<sub>S</sub> by <a href=\"#X015636N00014\">the integer-step construction</a> applied to the sequence which equals ⊤ for k ≤ 0, S for k = 1 and ⊥ for k ≥ 2. This is the indicator filtration of S.</p>",
+    "proof": "<p>The sequence is antitone since ⊥ ≤ S ≤ ⊤. At the integers 0 and 2 it takes the two prescribed extremal values, providing the tail witnesses in the construction.</p>"
+  },
+  {
+    "id": "X015636N00056",
+    "start": 330,
+    "end": 332,
+    "name": "RealFiltration.step_indicator",
+    "kind": "Lemma",
+    "title": "Steps of an indicator filtration",
+    "body": "<p>For a ∈ ℝ the <a href=\"#X015636N00055\">indicator filtration</a> has I<sub>S</sub>(a) = ⊤ for a ≤ 0, I<sub>S</sub>(a) = S for 0 &lt; a ≤ 1, and I<sub>S</sub>(a) = ⊥ for a &gt; 1.</p>",
+    "proof": "<p>For integer k the inequality ⌈a⌉ ≤ k is equivalent to a ≤ k. Apply this with k = 0 and k = 1 in <a href=\"#X015636N00014\">the ceiling rule</a>.</p>"
+  },
+  {
+    "id": "X015636N00057",
+    "start": 334,
+    "end": 340,
+    "name": "RealFiltration.lovasz_indicator",
+    "kind": "Lemma",
+    "title": "Lovász value on an indicator",
+    "body": "<p>For any χ ∶ L → ℝ, ℒ<sub>χ</sub>(I<sub>S</sub>) = χ(S)−χ(⊥).</p>",
+    "proof": "<p>By <a href=\"#X015636N00056\">the step formula</a>, <a href=\"#X015636N00005\">the layer-cake difference</a> vanishes outside (0,1] and equals χ(S)−χ(⊥) on it. Its <a href=\"#X015636N00032\">integral</a> is this constant times the interval length one.</p>"
+  },
+  {
+    "id": "X015636N00058",
+    "start": 342,
+    "end": 342,
+    "name": "RealFiltration.instZero",
+    "kind": "Construction",
+    "title": "Zero filtration",
+    "body": "<p>Choose the <a href=\"#X015636N00055\">indicator filtration</a> I<sub>⊥</sub> as the element 0 of Fil(L).</p>",
+    "proof": "<p>The indicator construction applies to every S ∈ L, hence also to ⊥, and supplies all filtration axioms for this distinguished element.</p>"
+  },
+  {
+    "id": "X015636N00059",
+    "start": 344,
+    "end": 344,
+    "name": "RealFiltration.indicator_bot",
+    "kind": "Lemma",
+    "title": "Indicator of the bottom element",
+    "body": "<p>The indicator filtration I<sub>⊥</sub> is 0.</p>",
+    "proof": "<p>This is <a href=\"#X015636N00058\">the definition of zero</a> in Fil(L).</p>"
+  },
+  {
+    "id": "X015636N00060",
+    "start": 346,
+    "end": 347,
+    "name": "RealFiltration.step_zero",
+    "kind": "Lemma",
+    "title": "The steps of zero",
+    "body": "<p>The zero filtration has step 0(a) = ⊤ when a ≤ 0 and 0(a) = ⊥ when a &gt; 0. Hence its step map is <a href=\"#X015636N00005\">the reference function</a> e.</p>",
+    "proof": "<p>Use <a href=\"#X015636N00059\">the bottom indicator identity</a> and substitute S = ⊥ into <a href=\"#X015636N00056\">the indicator steps</a>. Both positive-level cases now have value ⊥.</p>"
+  },
+  {
+    "id": "X015636N00061",
+    "start": 349,
+    "end": 350,
+    "name": "RealFiltration.lovasz_zero",
+    "kind": "Lemma",
+    "title": "Lovász value at zero",
+    "body": "<p>For every χ ∶ L → ℝ one has ℒ<sub>χ</sub>(0) = 0.</p>",
+    "proof": "<p>By <a href=\"#X015636N00059\">the bottom indicator identity</a> and <a href=\"#X015636N00057\">the indicator formula</a>, the result is χ(⊥)−χ(⊥) = 0.</p>"
+  },
+  {
+    "id": "X015636N00062",
+    "start": 352,
+    "end": 352,
+    "name": "RealFiltration.mean_zero",
+    "kind": "Lemma",
+    "title": "Mean of zero",
+    "body": "<p>The zero filtration has μ(0) = 0.</p>",
+    "proof": "<p>Apply <a href=\"#X015636N00061\">the zero Lovász value</a> to χ = v and use <a href=\"#X015636N00033\">the definition of mean</a>.</p>"
+  },
+  {
+    "id": "X015636N00063",
+    "start": 354,
+    "end": 354,
+    "name": "RealFiltration.const",
+    "kind": "Definition",
+    "title": "Constant filtration of level c",
+    "body": "<p>For real c put C<sub>c</sub> = T<sub>c</sub>0, the <a href=\"#X015636N00041\">translate</a> of the <a href=\"#X015636N00058\">zero filtration</a>. This places the single transition at c.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00064",
+    "start": 356,
+    "end": 357,
+    "name": "RealFiltration.step_const",
+    "kind": "Lemma",
+    "title": "Steps of a constant filtration",
+    "body": "<p>For any real a,c the value C<sub>c</sub>(a) is ⊤ if a ≤ c and ⊥ if a &gt; c.</p>",
+    "proof": "<p>By <a href=\"#X015636N00042\">translated evaluation</a> in <a href=\"#X015636N00063\">the definition of C<sub>c</sub></a>, the step equals 0(a−c). Use <a href=\"#X015636N00060\">the steps of zero</a> and the equivalence a−c ≤ 0 exactly when a ≤ c.</p>"
+  },
+  {
+    "id": "X015636N00065",
+    "start": 359,
+    "end": 359,
+    "name": "RealFiltration.const_zero",
+    "kind": "Lemma",
+    "title": "Constant filtration of level zero",
+    "body": "<p>One has C₀ = 0.</p>",
+    "proof": "<p>The definition gives C₀ = T₀0, so apply <a href=\"#X015636N00043\">translation by zero</a>.</p>"
+  },
+  {
+    "id": "X015636N00066",
+    "start": 361,
+    "end": 362,
+    "name": "RealFiltration.const_le_iff",
+    "kind": "Lemma",
+    "title": "A constant lower bound",
+    "body": "<p>For x ∈ Fil(L), C<sub>c</sub> ≤ x exactly when x(a) = ⊤ for every a ≤ c.</p>",
+    "proof": "<p>By <a href=\"#X015636N00027\">pointwise comparison</a> and <a href=\"#X015636N00064\">the constant steps</a>, the condition at a ≤ c is ⊤ ≤ x(a), equivalent to equality with ⊤. At a &gt; c the condition ⊥ ≤ x(a) holds automatically.</p>"
+  },
+  {
+    "id": "X015636N00067",
+    "start": 364,
+    "end": 365,
+    "name": "RealFiltration.le_const_iff",
+    "kind": "Lemma",
+    "title": "A constant upper bound",
+    "body": "<p>For x ∈ Fil(L), x ≤ C<sub>c</sub> exactly when x(a) = ⊥ for all a &gt; c.</p>",
+    "proof": "<p>Apply <a href=\"#X015636N00027\">the level test</a> and <a href=\"#X015636N00064\">the constant steps</a>. For a ≤ c the upper bound is ⊤ and automatic. For a &gt; c it is ⊥, giving the required equality.</p>"
+  },
+  {
+    "id": "X015636N00068",
+    "start": 367,
+    "end": 377,
+    "name": "instance : SMul ℝ≥0 (RealFiltration L)",
+    "kind": "Construction",
+    "title": "Nonnegative dilation of a filtration",
+    "body": "<p>For t ≥ 0 and x ∈ Fil(L), define tx to be <a href=\"#X015636N00058\">the zero filtration</a> when t = 0. For t &gt; 0 set (tx)(a) = x(a/t). These prescriptions define filtrations.</p>",
+    "proof": "<p>In the positive case division by t is an order automorphism of ℝ, so the reindexed steps are antitone and their earlier infimum is the step itself by <a href=\"#X015636N00019\">the meet identity</a>. Since a and a/t have the same sign, the layer-cake difference at a becomes D<sub>v</sub>[x](a/t). Its product with a is t times the original weighted integrand evaluated at a/t. A nonzero linear change of variables and multiplication by t preserve integrability.</p>"
+  },
+  {
+    "id": "X015636N00069",
+    "start": 379,
+    "end": 381,
+    "name": "RealFiltration.step_smul",
+    "kind": "Lemma",
+    "title": "Step under positive dilation",
+    "body": "<p>For a nonzero nonnegative t and x ∈ Fil(L), (tx)(a) = x(a/t).</p>",
+    "proof": "<p>A nonzero nonnegative scalar is positive. Use the second branch of <a href=\"#X015636N00068\">the dilation definition</a>.</p>"
+  },
+  {
+    "id": "X015636N00070",
+    "start": 383,
+    "end": 383,
+    "name": "RealFiltration.zero_smul",
+    "kind": "Lemma",
+    "title": "Dilation by zero",
+    "body": "<p>Every filtration x satisfies 0x = 0.</p>",
+    "proof": "<p>This is the first branch of <a href=\"#X015636N00068\">the dilation definition</a>.</p>"
+  },
+  {
+    "id": "X015636N00071",
+    "start": 385,
+    "end": 387,
+    "name": "RealFiltration.one_smul",
+    "kind": "Lemma",
+    "title": "Dilation by one",
+    "body": "<p>For every x ∈ Fil(L), 1x = x.</p>",
+    "proof": "<p>By <a href=\"#X015636N00069\">the positive dilation rule</a>, (1x)(a) = x(a/1) = x(a). Apply <a href=\"#X015636N00016\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X015636N00072",
+    "start": 389,
+    "end": 393,
+    "name": "RealFiltration.smul_zero",
+    "kind": "Lemma",
+    "title": "Dilation fixes the zero filtration",
+    "body": "<p>For every t ≥ 0 one has t0 = 0.</p>",
+    "proof": "<p>If t = 0 use <a href=\"#X015636N00070\">zero dilation</a>. For t &gt; 0, <a href=\"#X015636N00069\">evaluation</a> and <a href=\"#X015636N00060\">the reference step</a> show that (t0)(a) is determined by a/t ≤ 0. This is equivalent to a ≤ 0, so its steps agree with zero.</p>"
+  },
+  {
+    "id": "X015636N00073",
+    "start": 395,
+    "end": 401,
+    "name": "RealFiltration.mul_smul",
+    "kind": "Lemma",
+    "title": "Composition of dilations",
+    "body": "<p>For nonnegative s,t, (st)x = s(tx).</p>",
+    "proof": "<p>When s = 0 use <a href=\"#X015636N00070\">zero dilation</a>. When t = 0 use it together with <a href=\"#X015636N00072\">dilation of zero</a>. If both are positive, <a href=\"#X015636N00069\">the step formula</a> gives x(a/(st)) on the left and x((a/s)/t) on the right. These agree for every a, so use <a href=\"#X015636N00016\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X015636N00074",
+    "start": 403,
+    "end": 411,
+    "name": "RealFiltration.lovasz_smul",
+    "kind": "Proposition",
+    "title": "Homogeneity of every Lovász extension",
+    "body": "<p>For every χ ∶ L → ℝ, t ≥ 0 and x ∈ Fil(L),</p><div class=\"formula\">ℒ<sub>χ</sub>(tx) = t ℒ<sub>χ</sub>(x).</div>",
+    "proof": "<p>At t = 0 the assertion follows from <a href=\"#X015636N00070\">zero dilation</a> and <a href=\"#X015636N00061\">the Lovász value at zero</a>. For t &gt; 0, <a href=\"#X015636N00069\">the step rule</a> and preservation of the sign under division give D<sub>χ</sub>[tx](a) = D<sub>χ</sub>[x](a/t). In <a href=\"#X015636N00032\">the integral</a> substitute a = tb. Lebesgue measure contributes the factor t. This change of variables preserves integrability in both directions, so in the nonintegrable case the total integral convention gives zero on both sides.</p>"
+  },
+  {
+    "id": "X015636N00075",
+    "start": 413,
+    "end": 414,
+    "name": "RealFiltration.mean_smul",
+    "kind": "Lemma",
+    "title": "Homogeneity of the mean",
+    "body": "<p>For t ≥ 0, μ(tx) = t μ(x).</p>",
+    "proof": "<p>Use <a href=\"#X015636N00074\">Lovász homogeneity</a> with χ = v and <a href=\"#X015636N00033\">the mean definition</a>.</p>"
+  },
+  {
+    "id": "X015636N00076",
+    "start": 416,
+    "end": 421,
+    "name": "RealFiltration.smul_le_smul_of_le",
+    "kind": "Lemma",
+    "title": "Order preservation by a fixed dilation",
+    "body": "<p>For t ≥ 0, x ≤ y implies tx ≤ ty.</p>",
+    "proof": "<p>When t = 0 both sides vanish by <a href=\"#X015636N00070\">zero dilation</a>. Otherwise use <a href=\"#X015636N00069\">the step rule</a> to reduce the comparison at a to x(a/t) ≤ y(a/t), a case of <a href=\"#X015636N00027\">pointwise order</a>.</p>"
+  },
+  {
+    "id": "X015636N00077",
+    "start": 423,
+    "end": 429,
+    "name": "RealFiltration.smul_translate",
+    "kind": "Lemma",
+    "title": "Dilation rescales translation",
+    "body": "<p>For t ≥ 0 and c ∈ ℝ, t(T<sub>c</sub>x) = T<sub>tc</sub>(tx).</p>",
+    "proof": "<p>At t = 0 both sides are zero by <a href=\"#X015636N00070\">the zero scalar rule</a> and <a href=\"#X015636N00043\">zero translation</a>. If t &gt; 0, the two step expressions by <a href=\"#X015636N00069\">dilation</a> and <a href=\"#X015636N00042\">translation</a> are x(a/t−c) and x((a−tc)/t). These agree at all levels.</p>"
+  },
+  {
+    "id": "X015636N00078",
+    "start": 431,
+    "end": 432,
+    "name": "RealFiltration.smul_const",
+    "kind": "Lemma",
+    "title": "Dilation of a constant filtration",
+    "body": "<p>For t ≥ 0 and c ∈ ℝ one has t C<sub>c</sub> = C<sub>tc</sub>.</p>",
+    "proof": "<p>Use <a href=\"#X015636N00063\">the translated-zero definition</a>, apply <a href=\"#X015636N00077\">the translation scaling law</a>, and simplify t0 by <a href=\"#X015636N00072\">invariance of zero</a>.</p>"
+  },
+  {
+    "id": "X015636N00079",
+    "start": 434,
+    "end": 438,
+    "name": "RealFiltration.step_smul_indicator",
+    "kind": "Lemma",
+    "title": "Steps of a dilated indicator",
+    "body": "<p>For t ≥ 0 and S ∈ L, (tI<sub>S</sub>)(a) equals ⊤ if a ≤ 0, S if 0 &lt; a ≤ t, and ⊥ if a &gt; t.</p>",
+    "proof": "<p>For positive t insert a/t in <a href=\"#X015636N00056\">the indicator formula</a> using <a href=\"#X015636N00069\">dilation</a>. Multiplying the level inequalities by t gives the three stated ranges. At t = 0 the middle range is empty and the other two agree with <a href=\"#X015636N00060\">the zero filtration</a> by <a href=\"#X015636N00070\">zero dilation</a>.</p>"
+  },
+  {
+    "id": "X015636N00080",
+    "start": 442,
+    "end": 442,
+    "name": "RealFiltration.IsBounded",
+    "kind": "Definition",
+    "title": "Boundedness at radius R",
+    "body": "<p>For R ∈ ℝ a filtration x is <i>bounded at radius R</i> if x is <a href=\"#X015636N00050\">R-interleaved</a> with zero. Equivalently C<sub>−R</sub> ≤ x ≤ C<sub>R</sub> by <a href=\"#X015636N00063\">the definition of constant filtrations</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00081",
+    "start": 444,
+    "end": 444,
+    "name": "RealFiltration.IsBounded.top",
+    "kind": "Lemma",
+    "title": "Lower-tail value of a bounded filtration",
+    "body": "<p>If x is bounded at radius R then x(a) = ⊤ for every a ≤ −R.</p>",
+    "proof": "<p>The lower inequality in <a href=\"#X015636N00080\">boundedness</a> is C<sub>−R</sub> ≤ x. Use <a href=\"#X015636N00066\">the constant lower bound criterion</a>.</p>"
+  },
+  {
+    "id": "X015636N00082",
+    "start": 446,
+    "end": 446,
+    "name": "RealFiltration.IsBounded.bot",
+    "kind": "Lemma",
+    "title": "Upper-tail value of a bounded filtration",
+    "body": "<p>If x is bounded at radius R then x(a) = ⊥ for every a &gt; R.</p>",
+    "proof": "<p>Apply <a href=\"#X015636N00067\">the constant upper bound criterion</a> to x ≤ C<sub>R</sub> from <a href=\"#X015636N00080\">boundedness</a>.</p>"
+  },
+  {
+    "id": "X015636N00083",
+    "start": 448,
+    "end": 450,
+    "name": "RealFiltration.IsBounded.smul",
+    "kind": "Lemma",
+    "title": "Dilation of a bounded filtration",
+    "body": "<p>If x is bounded at radius R and t ≥ 0 then tx is bounded at radius tR.</p>",
+    "proof": "<p>Dilate C<sub>−R</sub> ≤ x ≤ C<sub>R</sub> using <a href=\"#X015636N00076\">order preservation</a>. By <a href=\"#X015636N00078\">the constant formula</a> the new bounds are C<sub>−tR</sub> and C<sub>tR</sub>. This is <a href=\"#X015636N00080\">boundedness</a> at tR.</p>"
+  },
+  {
+    "id": "X015636N00084",
+    "start": 452,
+    "end": 452,
+    "name": "RealFiltration.StepsIn",
+    "kind": "Definition",
+    "title": "Steps in a prescribed subset",
+    "body": "<p>For a subset D ⊆ L say x has <i>steps in D</i> if x(a) ∈ D for every real a.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00085",
+    "start": 454,
+    "end": 455,
+    "name": "RealFiltration.stepsIn_zero",
+    "kind": "Lemma",
+    "title": "Steps of zero in a subset",
+    "body": "<p>If D contains ⊤ and ⊥ then zero has steps in D.</p>",
+    "proof": "<p>By <a href=\"#X015636N00060\">the zero-step formula</a> each step is one of these two elements, proving <a href=\"#X015636N00084\">membership at all levels</a>.</p>"
+  },
+  {
+    "id": "X015636N00086",
+    "start": 457,
+    "end": 458,
+    "name": "RealFiltration.StepsIn.translate",
+    "kind": "Lemma",
+    "title": "Translation preserves the set of allowed steps",
+    "body": "<p>If x has steps in D then T<sub>c</sub>x has steps in D for every real c.</p>",
+    "proof": "<p>By <a href=\"#X015636N00042\">translated evaluation</a> the step at a is the original step at a−c, which belongs to D by <a href=\"#X015636N00084\">hypothesis</a>.</p>"
+  },
+  {
+    "id": "X015636N00087",
+    "start": 460,
+    "end": 464,
+    "name": "RealFiltration.StepsIn.smul",
+    "kind": "Lemma",
+    "title": "Dilation preserves allowed steps when the endpoints are allowed",
+    "body": "<p>If x has steps in D, ⊤,⊥ ∈ D and t ≥ 0, then tx has steps in D.</p>",
+    "proof": "<p>At t = 0 apply <a href=\"#X015636N00070\">the zero scalar identity</a> and <a href=\"#X015636N00085\">the endpoint criterion for zero</a>. For t &gt; 0 the step at a is x(a/t) by <a href=\"#X015636N00069\">the positive rule</a>, so lies in D.</p>"
+  },
+  {
+    "id": "X015636N00088",
+    "start": 466,
+    "end": 466,
+    "name": "RealFiltration.IsFinite",
+    "kind": "Definition",
+    "title": "Finite filtrations",
+    "body": "<p>A real filtration x is <i>finite</i> if the range {x(a) ∣ a ∈ ℝ} is a finite subset of L.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00089",
+    "start": 468,
+    "end": 469,
+    "name": "RealFiltration.StepsIn.isFinite",
+    "kind": "Lemma",
+    "title": "Finiteness from a finite set of allowed steps",
+    "body": "<p>If x has steps in a finite subset D ⊆ L, then x is finite.</p>",
+    "proof": "<p>By <a href=\"#X015636N00084\">the step condition</a> the range of x is a subset of D. It is therefore finite, as required in <a href=\"#X015636N00088\">the definition</a>.</p>"
+  },
+  {
+    "id": "X015636N00090",
+    "start": 471,
+    "end": 473,
+    "name": "RealFiltration.IsFinite.exists_stepsIn",
+    "kind": "Lemma",
+    "title": "Choosing a finite step set with both endpoints",
+    "body": "<p>If x is finite, there exists a finite D ⊆ L containing ⊤ and ⊥ such that x has steps in D.</p>",
+    "proof": "<p>Take the <a href=\"#X015636N00088\">finite step range</a> and adjoin ⊤ and ⊥. Adding two elements preserves finiteness, and every step remains in the enlarged set.</p>"
+  },
+  {
+    "id": "X015636N00091",
+    "start": 475,
+    "end": 477,
+    "name": "RealFiltration.IsFinite.smul",
+    "kind": "Lemma",
+    "title": "Finiteness under nonnegative dilation",
+    "body": "<p>For finite x and t ≥ 0 the filtration tx is finite.</p>",
+    "proof": "<p>Take D from <a href=\"#X015636N00090\">the endpoint enlargement</a>. By <a href=\"#X015636N00087\">dilation of allowed steps</a>, every step of tx lies in D. Apply <a href=\"#X015636N00089\">the finite-set criterion</a>.</p>"
+  },
+  {
+    "id": "X015636N00092",
+    "start": 479,
+    "end": 480,
+    "name": "RealFiltration.IsFinite.translate",
+    "kind": "Lemma",
+    "title": "Finiteness under translation",
+    "body": "<p>If x is finite and c ∈ ℝ, then T<sub>c</sub>x is finite.</p>",
+    "proof": "<p>All steps of x lie in its finite range. The translated steps still lie there by <a href=\"#X015636N00086\">translation of the step condition</a>, so use <a href=\"#X015636N00089\">the finite-set criterion</a>.</p>"
+  },
+  {
+    "id": "X015636N00093",
+    "start": 482,
+    "end": 486,
+    "name": "RealFiltration.IsFinite.sup_and_inf",
+    "kind": "Lemma",
+    "title": "Finiteness under joins and meets",
+    "body": "<p>For finite x,y, both x ∨ y and x ∧ y are finite.</p>",
+    "proof": "<p>Take the Cartesian product of the two finite step ranges. Its images under binary join and meet are finite. By <a href=\"#X015636N00028\">evaluation of join</a> and <a href=\"#X015636N00029\">evaluation of meet</a>, every step of the respective filtration lies in the corresponding image. Apply <a href=\"#X015636N00089\">the finite-set criterion</a> twice.</p>"
+  },
+  {
+    "id": "X015636N00094",
+    "start": 488,
+    "end": 489,
+    "name": "RealFiltration.isFinite_zero",
+    "kind": "Lemma",
+    "title": "The zero filtration is finite",
+    "body": "<p>Zero is a finite filtration.</p>",
+    "proof": "<p>By <a href=\"#X015636N00085\">the endpoint criterion</a>, all its steps lie in {⊤,⊥}. Apply <a href=\"#X015636N00089\">the finite-set criterion</a> to this finite set.</p>"
+  },
+  {
+    "id": "X015636N00095",
+    "start": 491,
+    "end": 492,
+    "name": "RealFiltration.truncate",
+    "kind": "Definition",
+    "title": "Truncating a filtration",
+    "body": "<p>For R ≥ 0 define the truncation of x by</p><div class=\"formula\">x<sub>R</sub> = (x ∧ C<sub>R</sub>) ∨ C<sub>−R</sub>,</div><p>using <a href=\"#X015636N00063\">the constant filtrations</a> and <a href=\"#X015636N00026\">the filtration lattice</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015636N00096",
+    "start": 494,
+    "end": 497,
+    "name": "RealFiltration.step_truncate",
+    "kind": "Lemma",
+    "title": "Steps of a truncation",
+    "body": "<p>For R ≥ 0, x<sub>R</sub>(a) equals ⊤ when a ≤ −R, x(a) when −R &lt; a ≤ R, and ⊥ when a &gt; R.</p>",
+    "proof": "<p>Evaluate <a href=\"#X015636N00095\">the defining meet and join</a> by <a href=\"#X015636N00028\">the join rule</a> and <a href=\"#X015636N00029\">the meet rule</a>. Below or at −R the final join contributes ⊤. In the middle the meet is with ⊤ and the join with ⊥. Above R both constants are ⊥ by <a href=\"#X015636N00064\">the constant step formula</a>.</p>"
+  },
+  {
+    "id": "X015636N00097",
+    "start": 499,
+    "end": 500,
+    "name": "RealFiltration.isBounded_truncate",
+    "kind": "Lemma",
+    "title": "A truncation satisfies its radius bound",
+    "body": "<p>For R ≥ 0 the filtration x<sub>R</sub> is <a href=\"#X015636N00080\">bounded at radius R</a>.</p>",
+    "proof": "<p>In <a href=\"#X015636N00095\">the definition</a>, the join guarantees C<sub>−R</sub> ≤ x<sub>R</sub>. The meet is bounded by C<sub>R</sub> and C<sub>−R</sub> ≤ C<sub>R</sub> by <a href=\"#X015636N00045\">translation monotonicity</a> since −R ≤ R. The join therefore stays below C<sub>R</sub>.</p>"
+  },
+  {
+    "id": "X015636N00098",
+    "start": 502,
+    "end": 507,
+    "name": "RealFiltration.StepsIn.truncate",
+    "kind": "Lemma",
+    "title": "Truncation preserves a set of allowed steps",
+    "body": "<p>If x has steps in D and ⊤,⊥ ∈ D then for each R ≥ 0 the truncation x<sub>R</sub> has steps in D.</p>",
+    "proof": "<p>By <a href=\"#X015636N00096\">the three ranges of the step formula</a>, each new value is ⊤, x(a) or ⊥. All three possibilities belong to D, proving <a href=\"#X015636N00084\">the step condition</a>.</p>"
+  }
+]

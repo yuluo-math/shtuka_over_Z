@@ -445,8 +445,23 @@ const EnglishProof = (() => {
     "symm_apply_apply":"the identity obtained by applying the inverse after the map",
     "Submodule.span_le":"the universal property of the generated submodule",
   }))facts.set(name,description);
-  const knownIffs = new Set(['sub_ne_zero','sub_eq_zero','mul_eq_zero','not_lt','not_le','Set.mem_range','Set.mem_image','Set.mem_union','Finset.mem_filter','Finset.mem_image','Finset.mem_insert','Finset.mem_union','Submodule.span_le']);
+  // These equivalences are commonly projected with .1 and .2. Resolve
+  // the direction before reading the supplied argument.
+  for(const [name,label] of Object.entries({
+    abs_le:'the two-sided bound for absolute value',abs_lt:'the strict two-sided bound for absolute value',
+    'ZMod.intCast_eq_intCast_iff_dvd_sub':'the divisibility criterion for equality modulo an integer',
+    'Real.exp_injective':'injectivity of the real exponential',
+    monotone_nat_of_le_succ:'the successive-term criterion for monotonicity on the natural numbers',
+    'Set.univ':'the whole space',sub_add_cancel:'cancellation of subtraction followed by addition',
+    'norm_one':'the norm of one','Set.image_univ':'the image of the entire domain',
+    'measurableSet_univ':'measurability of the whole space',
+    'MeasureTheory.integrableOn_univ':'the criterion for integrability on the whole space',
+    'Filter.Eventually.of_forall':'the eventual consequence of a pointwise assertion'
+  }))facts.set(name,label);
+  const knownIffs = new Set(['abs_lt','abs_le','abs_eq_zero','sub_ne_zero','sub_eq_zero','mul_eq_zero','not_lt','not_le','Set.mem_range','Set.mem_image','Set.mem_union','Finset.mem_filter','Finset.mem_image','Finset.mem_insert','Finset.mem_union','Submodule.span_le']);
   const viewOps = new Map(Object.entries({
+    'injOn':'the restriction of injectivity to a subset supplied by ',
+    'hasDerivWithinAt':'the derivative on the subset obtained from ',
     'aestronglyMeasurable':'the almost-everywhere strong measurability supplied by ',
     'aemeasurable':'the almost-everywhere measurability supplied by ','measurable':'the measurability supplied by ',
     'measurableSet':'the measurability supplied by ','nullMeasurableSet':'the null measurability supplied by ',
@@ -502,7 +517,7 @@ const EnglishProof = (() => {
         const name=raw.replace(/^@/,'').replace(/^_root_\./,'');
         if(!name||name.length>2000||!tname.test(name)||isVar(name.split('.')[0],e)||typeof ctx.ref!=='function')return '';
         try{
-          const result=ctx.ref(name);
+          const result=ctx.ref(name,true);
           return typeof result==='string'?allowed(result):'';
         }catch(err){if(err===halt)throw err;return ''}
       };
@@ -788,6 +803,9 @@ const EnglishProof = (() => {
           const method=receiver(ts[0],e,s,d+1);
           const a=method?'':inline(ts[0],e,s,d+1,'head');
           const rest=ts.slice(1).map(x=>inline(x,e,s,d+1,mode==='math'?'math':'argument'));
+          // A list of holes supplies no mathematical information. The
+          // visible arguments and every explicit proof obligation remain.
+          if(a&&rest.length&&rest.every(x=>x==='the inferred argument'))return a;
           const other=groupArgs(rest);
           let text=a+' applied to '+other;
           if(method){
@@ -909,7 +927,7 @@ const EnglishProof = (() => {
           return clause('Use '+math(name),s);
         }
         const predicate=inline(pieces[0],e,s,d+1,'head');
-        if(a.length&&a.every(x=>head(x)==='_'&&x.length===1))return clause('Use '+predicate+' with '+(a.length===1?'its argument':a.length+' arguments')+' inferred',s);
+        if(a.length&&a.every(x=>head(x)==='_'&&x.length===1))return clause('Use '+predicate,s);
         const verb=how==='refine'?'Use ':how==='apply'||a.length?'Apply ':'Use ';
         const linking=verb==='Apply '?' to ':' with ';
         const sideNote='';
@@ -1943,5 +1961,5 @@ const EnglishProof = (() => {
       return p(err===halt?overload:'The English rendering could not recover the structure of this proof. The original argument is available in the source.');
     }
   }
-  return Object.freeze({render});
+  return Object.freeze({render,label:name=>facts.get(name)||''});
 })();

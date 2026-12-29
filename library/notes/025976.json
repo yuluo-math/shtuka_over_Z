@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X025976N00001",
+    "start": 7,
+    "end": 9,
+    "name": "Finset.sum_range_two_mul_sub_sub_one",
+    "kind": "Lemma",
+    "title": "A telescoping sum of odd differences",
+    "body": "<p>For c ∈ ℝ and a natural number n,</p><div class=\"formula\">∑<sub>0≤j&lt;n</sub> (2(c−j)−1) = c² − (c−n)².</div>",
+    "proof": "<p>Each summand is (c−j)² − (c−j−1)². Successive terms cancel, leaving the two endpoints. The empty sum gives the same identity for n = 0.</p>"
+  },
+  {
+    "id": "X025976N00002",
+    "start": 15,
+    "end": 17,
+    "name": "RealFiltration.HasIntegerJumps",
+    "kind": "Definition",
+    "title": "Integer jumps with a fixed bound",
+    "body": "<p>For a natural number R, a real filtration x has integer jumps at radius R if x(⌈a⌉) = x(a) for every real a and x is <a href=\"#X015636N00080\">bounded at R</a>. Thus x is constant on each half-open unit interval (k−1,k].</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025976N00003",
+    "start": 19,
+    "end": 24,
+    "name": "RealFiltration.hasIntegerJumps_ofInt",
+    "kind": "Lemma",
+    "title": "Integer jumps from a decreasing sequence",
+    "body": "<p>Let s ∶ ℤ → L be decreasing with s(−R) = ⊤ and s(R+1) = ⊥. Then the <a href=\"#X015636N00014\">filtration obtained from s</a> has <a href=\"#X025976N00002\">integer jumps at radius R</a>.</p>",
+    "proof": "<p>Its step is s(⌈a⌉), unchanged by applying ceiling twice. If a ≤ −R then ⌈a⌉ ≤ −R, so the step is ⊤. If a &gt; R then ⌈a⌉ ≥ R+1, so it is ⊥. These are the two bounds by <a href=\"#X015636N00066\">the lower constant test</a> and <a href=\"#X015636N00067\">the upper constant test</a>.</p>"
+  },
+  {
+    "id": "X025976N00004",
+    "start": 30,
+    "end": 33,
+    "name": "RealFiltration.IsBounded.roundAt",
+    "kind": "Construction",
+    "title": "Sampling a filtration once per unit interval",
+    "body": "<p>Let x be bounded at the natural radius R. For each integer k choose b(k) ∈ (k−1,k]. Define the rounded filtration Q<sub>b</sub>x from the sequence k ↦ x(b(k)) by <a href=\"#X015636N00014\">the integer construction</a>.</p>",
+    "proof": "<p>Since b(k) ≤ k &lt; b(k+1), the sampled steps decrease. At −R the sample lies at or below −R and gives ⊤ by <a href=\"#X015636N00081\">the lower bound</a>. At R+1 it lies above R and gives ⊥ by <a href=\"#X015636N00082\">the upper bound</a>. These data define the required filtration.</p>"
+  },
+  {
+    "id": "X025976N00005",
+    "start": 35,
+    "end": 35,
+    "name": "RealFiltration.IsBounded.step_roundAt",
+    "kind": "Lemma",
+    "title": "The sampled step",
+    "body": "<p>For the choices in <a href=\"#X025976N00004\">the sampling construction</a>, (Q<sub>b</sub>x)(a) = x(b(⌈a⌉)).</p>",
+    "proof": "<p>The <a href=\"#X015636N00014\">integer extension</a> evaluates its sequence at the ceiling of the level.</p>"
+  },
+  {
+    "id": "X025976N00006",
+    "start": 37,
+    "end": 37,
+    "name": "RealFiltration.IsBounded.roundDown",
+    "kind": "Definition",
+    "title": "Rounding by the right endpoints",
+    "body": "<p>For x bounded at a natural radius R, let Qx be <a href=\"#X025976N00004\">the sampled filtration</a> with b(k) = k for each integer k. In particular (Qx)(a) = x(⌈a⌉).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025976N00007",
+    "start": 39,
+    "end": 39,
+    "name": "RealFiltration.IsBounded.hasIntegerJumps_roundAt",
+    "kind": "Lemma",
+    "title": "Integer jumps after sampling",
+    "body": "<p>The filtration Q<sub>b</sub>x of <a href=\"#X025976N00004\">the sampling construction</a> has integer jumps at radius R.</p>",
+    "proof": "<p>The sampled sequence decreases and has the required top and bottom indices. Apply <a href=\"#X025976N00003\">the integer extension lemma</a>.</p>"
+  },
+  {
+    "id": "X025976N00008",
+    "start": 41,
+    "end": 45,
+    "name": "RealFiltration.IsBounded.dist_roundAt_le",
+    "kind": "Lemma",
+    "title": "A uniform bound on rounding error",
+    "body": "<p>For every allowed sample b in <a href=\"#X025976N00004\">the rounding construction</a>, d(x,Q<sub>b</sub>x) ≤ √m, with m the mass of L.</p>",
+    "proof": "<p>Since ⌈a⌉−1 &lt; b(⌈a⌉) ≤ ⌈a⌉, the sampled level lies between a−1 and a+1. Thus x(a+1) ≤ (Q<sub>b</sub>x)(a) ≤ x(a−1) by <a href=\"#X025976N00005\">the sampled step</a> and antitonicity. This is <a href=\"#X015636N00050\">interleaving</a> at 1. Use <a href=\"#X020195N00025\">the distance bound</a>.</p>"
+  },
+  {
+    "id": "X025976N00009",
+    "start": 49,
+    "end": 61,
+    "name": "RealFiltration.IsFinite.exists_hasIntegerJumps_lovasz_le",
+    "kind": "Proposition",
+    "title": "Rounding without decreasing a Lovász value",
+    "body": "<p>Let x be finite and bounded at a natural radius R. For every χ ∶ L → ℝ there exists z with <a href=\"#X025976N00002\">integer jumps at R</a>, all of whose steps are steps of x, such that</p><div class=\"formula\">ℒ<sub>χ</sub>(x) ≤ ℒ<sub>χ</sub>(z) and d(x,z) ≤ √m.</div>",
+    "proof": "<p>For each integer k the image of (k−1,k] under x is finite and nonempty. Choose b(k) in that interval maximizing χ(x(b(k))). Set z = Q<sub>b</sub>x. The assertions on jumps, range and distance follow from <a href=\"#X025976N00007\">the jump property</a>, <a href=\"#X025976N00005\">the sampled step</a> and <a href=\"#X025976N00008\">the error estimate</a>.</p><p>Each a lies in (⌈a⌉−1,⌈a⌉]. Hence χ(x(a)) ≤ χ(z(a)). Subtract the common reference value and integrate. Both integrands are <a href=\"#X020195N00002\">integrable for arbitrary tests</a> since the steps of z form a subset of the finite range of x.</p>"
+  },
+  {
+    "id": "X025976N00010",
+    "start": 63,
+    "end": 66,
+    "name": "RealFiltration.smul_inf",
+    "kind": "Lemma",
+    "title": "Dilation commutes with meets",
+    "body": "<p>For c ≥ 0, c(x ∧ y) = cx ∧ cy.</p>",
+    "proof": "<p>For c = 0 both sides are zero by <a href=\"#X015636N00070\">zero dilation</a>. For c &gt; 0 use <a href=\"#X015636N00069\">the dilation formula</a> and <a href=\"#X015636N00029\">the pointwise meet</a> to identify both sides at level a with x(a/c) ∧ y(a/c).</p>"
+  },
+  {
+    "id": "X025976N00011",
+    "start": 68,
+    "end": 70,
+    "name": "RealFiltration.relVal_smul",
+    "kind": "Lemma",
+    "title": "Dilation of relative value",
+    "body": "<p>For c ≥ 0, the <a href=\"#V013\">relative value</a> on Fil(L) satisfies r(cx,cy) = c r(x,y).</p>",
+    "proof": "<p>By <a href=\"#X015636N00040\">the filtration valuation</a>, the left side is μ(cx) − μ(cx ∧ cy). Use <a href=\"#X025976N00010\">the meet identity</a> and <a href=\"#X015636N00075\">homogeneity of the mean</a> to factor out c.</p>"
+  },
+  {
+    "id": "X025976N00012",
+    "start": 72,
+    "end": 96,
+    "name": "RealFiltration.integral_mul_layerCakeIntegrand_eq_sum",
+    "kind": "Proposition",
+    "title": "Weighted integration by unit intervals",
+    "body": "<p>Let R be natural and χ(⊥) = 0. Suppose χ(x(a)) is unchanged by replacing a with ⌈a⌉, equals χ(⊤) for a ≤ −R, and vanishes for a &gt; R. For continuous w ∶ ℝ → ℝ put W(p,q) = ∫<sub>p</sub><sup>q</sup> w(a) da. Then</p><div class=\"formula\">∫<sub>ℝ</sub> w(a)D<sub>χ</sub>[x](a) da = ∑<sub>0≤j&lt;2R</sub> W(R−j−1,R−j) χ(x(R−j)) − W(−R,0) χ(⊤).</div>",
+    "proof": "<p>Outside (−R,R] the weighted difference is zero by the two tail conditions and χ(⊥) = 0. Inside there is exactly one index j = R−⌈a⌉ in the indicated range. On its interval (R−j−1,R−j] the first evaluation equals χ(x(R−j)). The reference evaluation contributes χ(⊤) precisely on (−R,0].</p><p>Thus the integrand is a finite sum of restrictions of w to bounded half-open intervals times constants, minus the reference term. All are integrable by continuity of w. Integrate each term to obtain the formula.</p>"
+  },
+  {
+    "id": "X025976N00013",
+    "start": 98,
+    "end": 102,
+    "name": "RealFiltration.lovasz_eq_sum_of_apply_ceil",
+    "kind": "Lemma",
+    "title": "A finite sum from ceiling invariance of a test",
+    "body": "<p>Let R be natural and χ(⊥) = 0. Suppose χ(x(a)) = χ(x(⌈a⌉)) for every a, with values χ(⊤) for a ≤ −R and 0 for a &gt; R. Then</p><div class=\"formula\">ℒ<sub>χ</sub>(x) = ∑<sub>0≤j&lt;2R</sub> χ(x(R−j)) − Rχ(⊤).</div>",
+    "proof": "<p>Use <a href=\"#X025976N00012\">the weighted formula</a> with w = 1. Each unit integral is one and the reference interval has length R. The left side is <a href=\"#X015636N00032\">the Lovász extension</a>.</p>"
+  },
+  {
+    "id": "X025976N00014",
+    "start": 106,
+    "end": 111,
+    "name": "RealFiltration.HasIntegerJumps.isFinite",
+    "kind": "Lemma",
+    "title": "Integer jumps give finite range",
+    "body": "<p>If x has <a href=\"#X025976N00002\">integer jumps at R</a>, then x is <a href=\"#X015636N00088\">finite</a>.</p>",
+    "proof": "<p>Outside (−R,R] the steps are endpoints by <a href=\"#X020195N00001\">the tail formula</a>. Inside, every step equals x(k) for k = ⌈a⌉ in the finite set of integers −R &lt; k ≤ R. Apply <a href=\"#X015636N00089\">the finite range criterion</a> to this image together with ⊤ and ⊥.</p>"
+  },
+  {
+    "id": "X025976N00015",
+    "start": 113,
+    "end": 115,
+    "name": "RealFiltration.HasIntegerJumps.zero",
+    "kind": "Lemma",
+    "title": "Integer jumps of zero",
+    "body": "<p>The zero filtration has integer jumps at radius zero.</p>",
+    "proof": "<p>By <a href=\"#X015636N00060\">its step formula</a>, only the distinction a ≤ 0 matters, and this is unchanged by ceiling. The remaining bound is <a href=\"#X015636N00054\">self-interleaving</a> at zero.</p>"
+  },
+  {
+    "id": "X025976N00016",
+    "start": 117,
+    "end": 118,
+    "name": "RealFiltration.HasIntegerJumps.mono",
+    "kind": "Lemma",
+    "title": "Enlarging the bound for integer jumps",
+    "body": "<p>If x has integer jumps at R and R ≤ S for natural R,S, then x has integer jumps at S.</p>",
+    "proof": "<p>Keep the ceiling identity and enlarge the interleaving with zero using <a href=\"#X015636N00052\">monotonicity of the parameter</a>.</p>"
+  },
+  {
+    "id": "X025976N00017",
+    "start": 120,
+    "end": 122,
+    "name": "RealFiltration.HasIntegerJumps.inf",
+    "kind": "Lemma",
+    "title": "Integer jumps of a meet",
+    "body": "<p>If x and y both have integer jumps at R, so does x ∧ y.</p>",
+    "proof": "<p>The ceiling identity is inherited by <a href=\"#X015636N00029\">pointwise meets</a>. Both inputs dominate C<sub>−R</sub>, so their meet does too. It lies below x and hence below C<sub>R</sub>. This proves <a href=\"#X015636N00080\">boundedness</a>.</p>"
+  },
+  {
+    "id": "X025976N00018",
+    "start": 124,
+    "end": 132,
+    "name": "RealFiltration.HasIntegerJumps.natCast_smul",
+    "kind": "Lemma",
+    "title": "Integer dilation of a filtration with integer jumps",
+    "body": "<p>If x has integer jumps at R and n is natural, then nx has integer jumps at nR.</p>",
+    "proof": "<p>For n = 0 use <a href=\"#X015636N00070\">zero dilation</a> and <a href=\"#X025976N00015\">the zero filtration</a>. Otherwise <a href=\"#X015636N00083\">dilation of a bound</a> gives the new radius. To compare steps note that ⌈⌈a⌉/n⌉ = ⌈a/n⌉. Indeed, for any integer k, either ceiling is at most k exactly when a ≤ nk, since nk is integral. Use <a href=\"#X015636N00069\">the dilation formula</a> and the ceiling identity of x at ⌈a⌉/n and a/n.</p>"
+  },
+  {
+    "id": "X025976N00019",
+    "start": 134,
+    "end": 137,
+    "name": "RealFiltration.HasIntegerJumps.lovasz_eq_sum",
+    "kind": "Lemma",
+    "title": "The Lovász sum for integer jumps",
+    "body": "<p>Suppose x has <a href=\"#X025976N00002\">integer jumps at R</a> and χ(⊥) = 0. Then</p><div class=\"formula\">ℒ<sub>χ</sub>(x) = ∑<sub>0≤j&lt;2R</sub> χ(x(R−j)) − Rχ(⊤).</div>",
+    "proof": "<p>The ceiling identity passes through χ. The <a href=\"#X015636N00081\">lower tail</a> and <a href=\"#X015636N00082\">upper tail</a> of x give the required constant values of χ. Apply <a href=\"#X025976N00013\">the ceiling-invariant sum</a>.</p>"
+  },
+  {
+    "id": "X025976N00020",
+    "start": 139,
+    "end": 141,
+    "name": "RealFiltration.HasIntegerJumps.mean_eq_sum",
+    "kind": "Lemma",
+    "title": "The mean for integer jumps",
+    "body": "<p>If x has integer jumps at R, then μ(x) = ∑<sub>0≤j&lt;2R</sub> v(x(R−j)) − Rm, where m is the mass of L.</p>",
+    "proof": "<p>Apply <a href=\"#X025976N00019\">the Lovász sum</a> to the test v. It vanishes at ⊥, its value at ⊤ is <a href=\"#V057\">the mass</a>, and its extension is <a href=\"#X015636N00033\">the mean</a>.</p>"
+  },
+  {
+    "id": "X025976N00021",
+    "start": 143,
+    "end": 145,
+    "name": "RealFiltration.HasIntegerJumps.relVal_eq_sum",
+    "kind": "Lemma",
+    "title": "Relative value as the sum of level contributions",
+    "body": "<p>If x and y have integer jumps at R, then</p><div class=\"formula\">r(x,y) = ∑<sub>0≤j&lt;2R</sub> r(x(R−j),y(R−j)).</div>",
+    "proof": "<p>Write the <a href=\"#V013\">relative value</a> as μ(x) − μ(x ∧ y). The meet has <a href=\"#X025976N00017\">integer jumps at R</a>. Subtract the two formulas of <a href=\"#X025976N00020\">the mean sum</a>. The mass corrections cancel and <a href=\"#X015636N00029\">pointwise meets</a> identify the remaining terms.</p>"
+  },
+  {
+    "id": "X025976N00022",
+    "start": 147,
+    "end": 148,
+    "name": "RealFiltration.HasIntegerJumps.abs_mean_le",
+    "kind": "Lemma",
+    "title": "Mean bound at unit mass",
+    "body": "<p>If the mass of L equals one and x has integer jumps at R, then ∣μ(x)∣ ≤ R.</p>",
+    "proof": "<p>The <a href=\"#X025976N00002\">bound</a> places x between C<sub>−R</sub> and C<sub>R</sub>. Apply <a href=\"#X015636N00035\">monotonicity of the mean</a>. By <a href=\"#X015636N00047\">translation of the mean</a> and <a href=\"#X015636N00062\">its value at zero</a>, the endpoint means are −R and R at unit mass.</p>"
+  },
+  {
+    "id": "X025976N00023",
+    "start": 150,
+    "end": 158,
+    "name": "RealFiltration.HasIntegerJumps.norm_sq_eq_sum",
+    "kind": "Proposition",
+    "title": "A finite formula for squared norm",
+    "body": "<p>Suppose x has integer jumps at R. Then</p><div class=\"formula\">‖x‖² = ∑<sub>0≤j&lt;2R</sub> (2(R−j)−1)v(x(R−j)) + R²m,</div><p>where m is the mass of L.</p>",
+    "proof": "<p>By <a href=\"#X017974N00027\">the distance to zero</a>, ‖x‖² is twice the weighted integral in <a href=\"#X025976N00012\">the unit interval formula</a> with w(a) = a and χ = v. The ceiling and tail assumptions follow from <a href=\"#X025976N00002\">integer jumps</a>. Twice the integral over (c−1,c] equals c² − (c−1)² = 2c−1. Twice the integral over (−R,0] equals −R². Subtracting that reference contribution gives the positive term R²m.</p>"
+  },
+  {
+    "id": "X025976N00024",
+    "start": 167,
+    "end": 190,
+    "name": "RealFiltration.HasIntegerJumps.mem_closure",
+    "kind": "Theorem",
+    "title": "Approximation at a fixed integer radius",
+    "body": "<p>Let K be a dense sublattice of L containing ⊤ and ⊥. If x has integer jumps at R, then x lies in the closure of the filtrations with integer jumps at the same R and all steps in K.</p>",
+    "proof": "<p>For any family κ ∶ ℤ → L define s<sub>κ</sub>(k) to be ⊤ for k ≤ −R and ⋁<sub>k≤i≤R</sub> κ(i) otherwise, with empty join ⊥. The sequence decreases by inclusion of index sets and has the required values at −R and R+1. Let Φ(κ) be its <a href=\"#X015636N00014\">integer extension</a>. It has <a href=\"#X025976N00003\">integer jumps at R</a>. If every κ(i) belongs to K, then every step does too by finite join closure and the endpoint assumptions.</p><p>For each fixed level, the step is a constant or a finite join of coordinate projections, hence continuous by <a href=\"#V043\">continuity of lattice operations</a>. All Φ(κ) lie between C<sub>−R</sub> and C<sub>R</sub>. Thus <a href=\"#X017974N00032\">the bounded stepwise convergence criterion</a> yields continuity of Φ on the countable product.</p><p>Take κ(i) = x(i). For −R &lt; k ≤ R the join equals x(k) by antitonicity and inclusion of k. Elsewhere the prescribed endpoint or empty join agrees with the tail of x. The ceiling identity gives Φ(κ) = x. Since K<sup>ℤ</sup> is dense in L<sup>ℤ</sup>, continuity gives the required closure statement.</p>"
+  },
+  {
+    "id": "X025976N00025",
+    "start": 192,
+    "end": 201,
+    "name": "RealFiltration.exists_hasIntegerJumps_and_stepsIn",
+    "kind": "Lemma",
+    "title": "Uniform approximation by integer jumps in a dense sublattice",
+    "body": "<p>Suppose K is a dense sublattice containing both endpoints of L. For every filtration x there exist a filtration y and a natural R such that y has integer jumps at R, all steps in K, and d(x,y) ≤ 1 + √m + 1, with m the mass of L.</p>",
+    "proof": "<p>By <a href=\"#X017974N00033\">truncation convergence</a> take a natural R with d(x,x<sub>R</sub>) &lt; 1. The truncation is <a href=\"#X015636N00097\">bounded at R</a>. Round it by <a href=\"#X025976N00006\">the right endpoints</a>. This costs at most √m by <a href=\"#X025976N00008\">the error bound</a> and produces <a href=\"#X025976N00007\">integer jumps at R</a>. By <a href=\"#X025976N00024\">fixed-radius approximation</a> choose y within one of that rounded filtration with the same radius and steps in K. Apply the triangle inequality.</p>"
+  },
+  {
+    "id": "X025976N00026",
+    "start": 203,
+    "end": 210,
+    "name": "RealFiltration.dense_isFinite_and_stepsIn",
+    "kind": "Theorem",
+    "title": "Density of bounded finite filtrations in a dense sublattice",
+    "body": "<p>If K is a dense sublattice containing ⊤ and ⊥, then the finite filtrations with steps in K and some real bound are dense in Fil(L).</p>",
+    "proof": "<p>Given x and ε &gt; 0, take t &gt; 0 with t(1+√m+1) &lt; ε. Apply <a href=\"#X025976N00025\">the uniform approximation</a> to x/t, obtaining y with integer jumps at some R and steps in K. Then ty is finite by <a href=\"#X025976N00014\">finiteness of integer jumps</a> and <a href=\"#X015636N00091\">preservation of finiteness</a>. It has <a href=\"#X015636N00087\">steps in K</a> and is <a href=\"#X015636N00083\">bounded at tR</a>. By <a href=\"#X013150N00019\">scaling of distances</a>, d(x,ty) ≤ t(1+√m+1) &lt; ε.</p>"
+  },
+  {
+    "id": "X025976N00027",
+    "start": 214,
+    "end": 215,
+    "name": "RealFiltration.dense_isFinite",
+    "kind": "Corollary",
+    "title": "Density of finite filtrations",
+    "body": "<p>The <a href=\"#X015636N00088\">finite filtrations</a> form a dense subset of Fil(L).</p>",
+    "proof": "<p>In <a href=\"#X025976N00026\">the density theorem</a> take K to be all of L, then drop the restrictions on the range and on boundedness. Any superset of a dense set is dense.</p>"
+  }
+]

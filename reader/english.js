@@ -105,7 +105,7 @@ const English=(()=>{
       for(const n of g.names||[])if(n&&n!=='_'){ctx.locals.add(n);ctx.types.set(n,g.type)}
     }
     ctx.sort=lookup.sort?s=>lookup.sort(s,e):null;
-    ctx.ref=s=>ctx.locals.has(s)?'':lookup(s,e);
+    ctx.ref=(s,asFact=false)=>ctx.locals.has(s)?'':lookup(s,e,asFact);
     ctx.math=s=>EnglishMath.term(s,ctx);
     ctx.claim=s=>EnglishMath.claim(s,ctx);
     ctx.type=s=>EnglishMath.type(s,ctx);

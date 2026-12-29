@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X033442N00001",
+    "start": 13,
+    "end": 19,
+    "name": "ValuedModule.Subquotient",
+    "kind": "Definition",
+    "title": "A subquotient family of width n",
+    "body": "<p>Let N be a <a href=\"#P002\">valued module</a> over a commutative ring R and n a natural number. A subquotient family 𝒲 assigns to every finite arity I a closed subset 𝒲(I) of the subspace lattice, with a least element Lᵢ and greatest element Hᵢ in its own induced order, satisfying</p><div class=\"formula\">v(Hᵢ) − v(Lᵢ) = n · card(I).</div><p>For A ∈ 𝒲(I), B ∈ 𝒲(J) and any R-matrix t from I to J, the <a href=\"#D005\">relative sum</a> S<sub>t</sub>(A,B) belongs to 𝒲(J) and the <a href=\"#D006\">relative inverse image</a> F<sub>t</sub>(A,B) belongs to 𝒲(I).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X033442N00002",
+    "start": 27,
+    "end": 30,
+    "name": "ValuedModule.Subquotient.annihilator",
+    "kind": "Construction",
+    "title": "The annihilator ideal of a subquotient",
+    "body": "<p>For <a href=\"#X033442N00001\">a subquotient family</a> 𝒲 let 𝔞 be the set of c ∈ R such that ct ∈ Hom(Hᵢ,Lⱼ) for every pair of finite index sets I,J and every R-matrix t from I to J. Here Hᵢ is the greatest member of 𝒲(I) and Lⱼ the least member of 𝒲(J).</p>",
+    "proof": "<p>Zero has the required property. For any scalars a,b and two such c,d, the matrix (ac+bd)t is the linear combination a(ct)+b(dt) in the <a href=\"#D007\">Hom submodule</a>. Thus the set is an ideal.</p>"
+  },
+  {
+    "id": "X033442N00003",
+    "start": 38,
+    "end": 42,
+    "name": "ValuedModule.Subquotient.sub_mem_hom",
+    "kind": "Lemma",
+    "title": "A congruent difference is a morphism",
+    "body": "<p>Let π ∶ R → R/𝔞 be the quotient by <a href=\"#X033442N00002\">the annihilator</a>. For A ∈ 𝒲(I) and B ∈ 𝒲(J), if π(t) = π(t′) entrywise then t−t′ ∈ Hom(A,B).</p>",
+    "proof": "<p>Expand t−t′ as the sum of the matrix units multiplied by the corresponding entry differences. Each coefficient belongs to 𝔞, so every term belongs to Hom(Hᵢ,Lⱼ) by <a href=\"#X033442N00002\">definition</a>. Their sum belongs there too. Now use A ≤ Hᵢ and Lⱼ ≤ B in <a href=\"#O019\">monotonicity of Hom</a>.</p>"
+  },
+  {
+    "id": "X033442N00004",
+    "start": 44,
+    "end": 45,
+    "name": "ValuedModule.Subquotient.mem_hom_congr",
+    "kind": "Lemma",
+    "title": "Morphisms are invariant under annihilator congruence",
+    "body": "<p>For A,B in the family and matrices with π(t) = π(t′), t ∈ Hom(A,B) if and only if t′ ∈ Hom(A,B).</p>",
+    "proof": "<p>The difference t−t′ belongs to Hom(A,B) by <a href=\"#X033442N00003\">the congruence lemma</a>. Subtracting or adding that difference preserves membership in the <a href=\"#D007\">submodule</a>. The ambient morphism notation agrees with the pointwise one by <a href=\"#Q022\">the morphism test</a>.</p>"
+  },
+  {
+    "id": "X033442N00005",
+    "start": 55,
+    "end": 74,
+    "name": "ValuedModule.Subquotient.valuedModule",
+    "kind": "Construction",
+    "title": "Changing coefficients and normalizing a subquotient",
+    "body": "<p>Suppose n &gt; 0, 𝒲 is <a href=\"#X033442N00001\">a subquotient</a> of N, and ℓ ∶ S → R/𝔞 is a homomorphism of commutative rings. Construct a valued S-module with objects 𝒲(I). For a matrix t over S choose an R-matrix t̃ lifting ℓ(t) entrywise. Test t ∈ Hom(A,B) by t̃ ∈ Hom<sub>N</sub>(A,B), and form the relative sum and inverse image in N with t̃. Set</p><div class=\"formula\">v<sub>𝒲</sub>(A) = (v(A) − v(Lᵢ))/n for A ∈ 𝒲(I).</div>",
+    "proof": "<p>By <a href=\"#X033442N00004\">congruence invariance</a>, Hom membership is independent of representatives. A lift of a linear combination, identity or product is congruent to the corresponding expression in chosen lifts. Thus zero and linear combinations give S-submodules, and identities and compositions are morphisms. The relative sum and inverse image lie in the prescribed families by <a href=\"#X033442N00001\">closure</a>. Their <a href=\"#P001\">two universal tests</a> follow from those in N, replacing products of lifts by lifts of products using <a href=\"#X033442N00004\">congruence</a>.</p><p>Every arity contains its least member. The identity test for order transfers unchanged, so the new valuation is monotone. For the <a href=\"#D018\">modular identity</a>, the two subtracted lower values, one from each arity, occur on both sides. Cancel them and divide the original equality by n. Finally, comparable objects with the reverse inequality on normalized values satisfy the original reverse inequality since n &gt; 0. <a href=\"#P002\">Separation in N</a> gives equality.</p>"
+  },
+  {
+    "id": "X033442N00006",
+    "start": 81,
+    "end": 82,
+    "name": "ValuedModule.Subquotient.val_coe",
+    "kind": "Lemma",
+    "title": "Recovering the original valuation",
+    "body": "<p>Write jA for an object of <a href=\"#X033442N00005\">the new valued module</a> regarded in N. For A of arity I, v(jA) = n v<sub>𝒲</sub>(A) + v(Lᵢ).</p>",
+    "proof": "<p>Multiply the defining valuation by n, which is nonzero, and restore the subtracted lower value.</p>"
+  },
+  {
+    "id": "X033442N00007",
+    "start": 84,
+    "end": 85,
+    "name": "ValuedModule.Subquotient.val_sub",
+    "kind": "Lemma",
+    "title": "Differences of normalized values",
+    "body": "<p>For objects A,A′ in the same arity of <a href=\"#X033442N00005\">the normalized module</a>,</p><div class=\"formula\">v<sub>𝒲</sub>(A) − v<sub>𝒲</sub>(A′) = (v(jA) − v(jA′))/n.</div>",
+    "proof": "<p>Subtract <a href=\"#X033442N00006\">the recovery identities</a> in the same arity. The two lower values cancel. Divide by n &gt; 0.</p>"
+  },
+  {
+    "id": "X033442N00008",
+    "start": 87,
+    "end": 89,
+    "name": "ValuedModule.Subquotient.mem_hom_iff",
+    "kind": "Lemma",
+    "title": "Testing morphisms with any compatible matrix lift",
+    "body": "<p>Let t be an S-matrix and t′ an R-matrix with ℓ(t) = π(t′). For objects A,B of <a href=\"#X033442N00005\">the changed module</a>, t ∈ Hom(A,B) exactly when t′ ∈ Hom<sub>N</sub>(jA,jB).</p>",
+    "proof": "<p>The chosen lift of ℓ(t) is congruent to t′. Substitute t′ in the defining test by <a href=\"#X033442N00004\">congruence invariance</a>.</p>"
+  },
+  {
+    "id": "X033442N00009",
+    "start": 91,
+    "end": 93,
+    "name": "ValuedModule.Subquotient.coe_le_coe",
+    "kind": "Lemma",
+    "title": "The inclusion preserves and reflects order",
+    "body": "<p>For two objects A,A′ of the same arity, jA ≤ jA′ in N if and only if A ≤ A′ in <a href=\"#X033442N00005\">the changed module</a>.</p>",
+    "proof": "<p>By <a href=\"#O017\">the identity criterion</a> both order relations assert membership of an identity matrix in a Hom submodule. The two identities have the same image over the quotient, so <a href=\"#X033442N00008\">the compatible matrix test</a> identifies the conditions.</p>"
+  },
+  {
+    "id": "X033442N00010",
+    "start": 95,
+    "end": 96,
+    "name": "ValuedModule.Subquotient.coe_infComap",
+    "kind": "Lemma",
+    "title": "Relative inverse image before and after inclusion",
+    "body": "<p>For ℓ(t) = π(t′) one has j(F<sub>t</sub>(A,B)) = F<sub>t′</sub>(jA,jB).</p>",
+    "proof": "<p>In <a href=\"#X033442N00005\">the construction</a> the left side uses the chosen lift t̃. By <a href=\"#X033442N00003\">the congruence lemma</a>, t̃−t′ ∈ Hom<sub>N</sub>(jA,jB). Apply <a href=\"#O031\">invariance of relative inverse images</a> under such a change of matrix.</p>"
+  },
+  {
+    "id": "X033442N00011",
+    "start": 98,
+    "end": 99,
+    "name": "ValuedModule.Subquotient.coe_mapSup",
+    "kind": "Lemma",
+    "title": "Relative sum before and after inclusion",
+    "body": "<p>For ℓ(t) = π(t′) one has j(S<sub>t</sub>(A,B)) = S<sub>t′</sub>(jA,jB).</p>",
+    "proof": "<p>By <a href=\"#X033442N00005\">construction</a> the left side uses a fixed lift t̃. Its difference from t′ belongs to Hom<sub>N</sub>(jA,jB) by <a href=\"#X033442N00003\">congruence</a>. Use <a href=\"#O028\">invariance of relative sums</a> under this change.</p>"
+  },
+  {
+    "id": "X033442N00012",
+    "start": 101,
+    "end": 104,
+    "name": "ValuedModule.Subquotient.dist_coe",
+    "kind": "Proposition",
+    "title": "The inclusion scales metric distance by n",
+    "body": "<p>For objects A,A′ of one arity, d<sub>N</sub>(jA,jA′) = n d<sub>𝒲</sub>(A,A′).</p>",
+    "proof": "<p>Use <a href=\"#X033442N00010\">the relative inverse image formula</a> with identity matrices to obtain j(A ∧ A′) = jA ∧ jA′. By <a href=\"#V033\">the distance formula</a> the ambient distance is v(jA)+v(jA′)−2v(j(A ∧ A′)). Substitute <a href=\"#X033442N00006\">the recovered valuations</a>. The three lower-value terms cancel, leaving n times the corresponding expression in the new module.</p>"
+  },
+  {
+    "id": "X033442N00013",
+    "start": 108,
+    "end": 120,
+    "name": "ValuedModule.Subquotient.rankModule",
+    "kind": "Construction",
+    "title": "A rank module from a closed subquotient family",
+    "body": "<p>Assume the subspace metric of N in every finite arity is complete. For n &gt; 0 and ℓ as in <a href=\"#X033442N00005\">the change of coefficients</a>, the normalized module is a <a href=\"#D019\">rank module</a> over S.</p>",
+    "proof": "<p>The family’s least and greatest elements serve as bounds by <a href=\"#X033442N00009\">the order comparison</a>. In each arity <a href=\"#X033442N00012\">metric scaling</a> makes inclusion uniformly inducing because n &gt; 0. Its range is the closed set 𝒲(I) inside a complete space, hence complete. Equivalently, a Cauchy sequence has a convergent ambient image with limit in 𝒲(I), and the distance formula transfers convergence back.</p><p>The normalized lower value is zero. Its upper value equals (v(Hᵢ)−v(Lᵢ))/n = card(I) by <a href=\"#X033442N00001\">the width identity</a>. These give both rank normalizations.</p>"
+  },
+  {
+    "id": "X033442N00014",
+    "start": 122,
+    "end": 130,
+    "name": "ValuedModule.Subquotient.action",
+    "kind": "Construction",
+    "title": "Restricting a monoid action to the changed module",
+    "body": "<p>Let G be a monoid acting on N by <a href=\"#X026032N00024\">valued-module endomorphisms</a>. Assume every component of each action map carries 𝒲(I) into itself. Then the restrictions give an action on <a href=\"#X033442N00005\">the normalized valued S-module</a>.</p>",
+    "proof": "<p>For each g the stability assumption allows its componentwise action on the new objects. The original homomorphism preserves relative inverse images of the chosen lifts. Since the construction uses those same lifts, the restricted maps preserve the new inverse images. By <a href=\"#X033442N00007\">the difference formula</a> they preserve valuation differences, as the original differences are invariant. This gives <a href=\"#X026032N00013\">endomorphisms</a>. By <a href=\"#X026032N00015\">componentwise extensionality</a>, the identity and product laws reduce after inclusion to the corresponding laws on N.</p>"
+  }
+]

@@ -1,5 +1,193 @@
 [
   {
+    "id": "X049257N00001",
+    "start": 12,
+    "end": 18,
+    "name": "ShtukaTheory.CompatibleMorphismClassesNoise.abs_le_of_lt_digits",
+    "kind": "Theorem",
+    "title": "From a strict digit bound to an exponential bound",
+    "body": "<p>Let L be the base of the given adic ring R. At index i put hᵢ(a) = ⌊aUᵢ/log L⌋₊. If b is an integer and |b| &lt; L<sup>min(hᵢ(a),k)</sup>, then</p><div class=\"formula\">|b| ≤ exp(aUᵢ).</div>",
+    "proof": "<p>When a ≤ 0 the <a href=\"#X006653N00143\">digit count</a> is zero, forcing |b| &lt; 1 and hence b = 0. Otherwise the truncated power is at most L<sup>hᵢ(a)</sup>, itself at most exp(aUᵢ) by the floor bound.</p>",
+    "sources": [
+      [
+        "ShtukaTheory.Index.digits",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        383,
+        383,
+        "X006653N00143"
+      ],
+      [
+        "ShtukaTheory.Index.digits_nonpos",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        387,
+        388,
+        "X006653N00145"
+      ],
+      [
+        "ShtukaTheory.Index.pow_digits_le",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        389,
+        392,
+        "X006653N00146"
+      ]
+    ]
+  },
+  {
+    "id": "X049257N00002",
+    "start": 20,
+    "end": 23,
+    "name": "ShtukaTheory.CompatibleMorphismClassesNoise.powSize_digits",
+    "kind": "Theorem",
+    "title": "Size of a base power with natural-number digit count",
+    "body": "<p>In base L of an adic ring, the family L<sup>⌊aUᵢ/log L⌋₊</sup> has <a href=\"#X047631N00005\">exponential size</a> max(a,0).</p>",
+    "proof": "<p>If a ≤ 0 the digits are zero, so the power is constantly one. For a ≥ 0 apply the digit-size formula to base L &gt; 1. The two values agree at zero.</p>",
+    "sources": [
+      [
+        "ShtukaTheory.Index.digits",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        383,
+        383,
+        "X006653N00143"
+      ],
+      [
+        "ShtukaTheory.Index.digits_nonpos",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        387,
+        388,
+        "X006653N00145"
+      ],
+      [
+        "ShtukaTheory.Index.hasSize_digits",
+        "Motives/AbelianVarieties/Shtukas/Basic/Size.lean",
+        396,
+        400,
+        "X006653N00148"
+      ],
+      [
+        "ShtukaTheory.Index.PowSize",
+        "Motives/AbelianVarieties/Shtukas/Noise/Defs.lean",
+        60,
+        61,
+        "X047631N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X049257N00003",
+    "start": 25,
+    "end": 69,
+    "name": "ShtukaTheory.CompatibleMorphismClassesNoise.residue",
+    "kind": "Theorem",
+    "title": "A small fraction representing an adic digit morphism",
+    "body": "<p>Assume the state laws and existence of noise groups. Let R be the adic ring with base L. Take cuts t,t′ ≤ n with Lⁿ,Lᵗ,L<sup>t′</sup> of <a href=\"#X047631N00005\">sizes</a> ν,τ,τ′ respectively. Suppose 0 &lt; τ and τ′ &lt; ν. If xᵢ ∈ R acts on scalar residues by a <a href=\"#X047183N00011\">morphism</a> from the <a href=\"#X047183N00005\">digit boxes</a> at t to those at t′, there are integers dᵢ,uᵢ with</p><div class=\"formula\">dᵢ &gt; 0,     |d| of size zero,     u of upper size ≤ τ′ − τ,</div><div class=\"formula\">dᵢ xᵢ ≡ uᵢ mod L<sup>nᵢ</sup> R     eventually.</div>",
+    "proof": "<p><strong>For a fixed tolerance.</strong> Take 0 &lt; ε ≤ τ and truncate each digit count at n. Use the two counts for ε and τ′ − τ + ε. The corresponding sizes are ε and b = max(τ′ − τ + ε,0), by the <a href=\"#X049257N00002\">digit-size formula</a> and the full precision bound. Sliding the given morphism to these cuts and adjoining the identity gives two maps into the same box of rank b.</p><p>If no nonzero relation with coefficients shorter than these two digit bounds existed eventually, the state counting inequality would give ε + b ≤ b. Since ε &gt; 0 this is impossible. The ultrafilter therefore gives, eventually, integers r,s not both zero with</p><div class=\"formula\">r xᵢ + s ≡ 0 mod L<sup>nᵢ</sup> R.</div><p>Their absolute values are bounded by exp(εUᵢ) and exp((τ′ − τ + ε)Uᵢ), by the <a href=\"#X049257N00001\">strict digit bound</a>. If r = 0 then s is divisible by L<sup>nᵢ</sup> and strictly smaller in absolute value, forcing s = 0. Choose the sign to make d = |r| positive and put u equal to the oppositely signed s.</p><p><strong>Choosing one pair of families.</strong> The two bounds get weaker as ε increases. Apply the index saturation property to these monotone conditions, using min(ε,τ) for a general positive tolerance. This supplies one pair d,u satisfying the estimates eventually for every ε &gt; 0. Positivity upgrades the upper-size bound on d to size zero. Taking any one tolerance gives the eventual congruence.</p>",
+    "sources": [
+      [
+        "ShtukaTheory.CompatibleMorphismClassesNoise.abs_le_of_lt_digits",
+        "Motives/AbelianVarieties/Shtukas/Noise/Main.lean",
+        12,
+        18,
+        "X049257N00001"
+      ],
+      [
+        "ShtukaTheory.CompatibleMorphismClassesNoise.powSize_digits",
+        "Motives/AbelianVarieties/Shtukas/Noise/Main.lean",
+        20,
+        23,
+        "X049257N00002"
+      ],
+      [
+        "ShtukaTheory.Spaces.β",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Defs.lean",
+        29,
+        30,
+        "X047183N00005"
+      ],
+      [
+        "ShtukaTheory.Fibre.Mor",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Defs.lean",
+        69,
+        70,
+        "X047183N00011"
+      ],
+      [
+        "ShtukaTheory.Index.PowSize",
+        "Motives/AbelianVarieties/Shtukas/Noise/Defs.lean",
+        60,
+        61,
+        "X047631N00005"
+      ],
+      [
+        "ShtukaTheory.Index.IntSize",
+        "Motives/AbelianVarieties/Shtukas/Noise/Defs.lean",
+        63,
+        63,
+        "X047631N00006"
+      ],
+      [
+        "ShtukaTheory.Index.SizeLE",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Index.lean",
+        22,
+        22,
+        "X003696N00004"
+      ],
+      [
+        "ShtukaTheory.Index.HasSize",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Index.lean",
+        28,
+        30,
+        "X003696N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X049257N00004",
+    "start": 71,
+    "end": 87,
+    "name": "ShtukaTheory.CompatibleMorphismClassesNoise.fraction",
+    "kind": "Theorem",
+    "title": "A single fraction valid for every modulus",
+    "body": "<p>Under the state and noise laws let xᵢ ∈ R have <a href=\"#X047183N00016\">vector bound</a> a for the scalar digit boxes. There exist integers dᵢ &gt; 0 of size zero and uᵢ of upper size ≤ a such that dᵢ xᵢ − uᵢ is <a href=\"#X047631N00004\">null</a>. Thus for each <a href=\"#X003696N00009\">modulus</a> n, the difference lies in L<sup>nᵢ</sup>R eventually.</p>",
+    "proof": "<p>Choose τ = |a| + 1 and ν = 2|a| + 2. Then 0 &lt; τ ≤ ν and 0 ≤ τ + a &lt; ν. Choose an exponent of size ν and cuts of sizes τ and τ + a. The vector bound gives the digit morphism for these two cuts. The <a href=\"#X049257N00003\">small-fraction result</a> supplies d,u with upper size of u at most (τ + a) − τ = a.</p><p>Use the lattice nullity criterion for the difference of the two multiplication maps. On the <a href=\"#X047631N00020\">ball</a> at τ, both terms have image in the ball at τ + a by the size bounds. Their difference projects to zero at the chosen exponent by the congruence. The lattice zero criterion applies since τ + a &lt; ν. Nullity of the difference map, evaluated at 1, gives the assertion for all moduli.</p>",
+    "sources": [
+      [
+        "ShtukaTheory.CompatibleMorphismClassesNoise.residue",
+        "Motives/AbelianVarieties/Shtukas/Noise/Main.lean",
+        25,
+        69,
+        "X049257N00003"
+      ],
+      [
+        "ShtukaTheory.Fibre.Vec",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Defs.lean",
+        94,
+        95,
+        "X047183N00016"
+      ],
+      [
+        "ShtukaTheory.Index.Null",
+        "Motives/AbelianVarieties/Shtukas/Noise/Defs.lean",
+        57,
+        58,
+        "X047631N00004"
+      ],
+      [
+        "ShtukaTheory.Fibre.ball",
+        "Motives/AbelianVarieties/Shtukas/Noise/Defs.lean",
+        132,
+        134,
+        "X047631N00020"
+      ],
+      [
+        "ShtukaTheory.Index.Modulus",
+        "Motives/AbelianVarieties/Shtukas/Fibre/Index.lean",
+        34,
+        34,
+        "X003696N00009"
+      ]
+    ]
+  },
+  {
     "id": "X049257N00005",
     "start": 91,
     "end": 94,

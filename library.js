@@ -25,7 +25,8 @@ function cachedItem(key,loader){
 }
 async function download(file){
   const match=/^library\/notes\/(\d+)\.json$/.exec(file);
-  const hash=match&&edition.noteHashes?.[+match[1]];
+  const hash=match?edition.noteHashes?.[+match[1]]:
+    /^library\/(?:mathlib|(?:uses|mentions)\/\d+)\.pack$/.test(file)?edition.linkHash:null;
   const res=await fetch(hash?file+'?v='+hash:file);
   if(!res.ok)throw Error('Could not open '+file+' ('+res.status+').');
   if(!file.endsWith('.pack'))return res.json();

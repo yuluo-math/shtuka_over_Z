@@ -101,6 +101,7 @@ visit('mentions',(i,[dict,rows])=>{
   assert.equal(rows.length,starts[i+1]-starts[i]);
   const need=new Set(),indices=new Set();
   for(const [token,code,definition] of dict){
+    assert.notEqual(token,"by_cases","Case splits are not references to a theorem");
     if(code<0){
       assert(Number.isInteger(code)&&code>=-locations.length);seenLocations.add(-code);
       if(spellings){

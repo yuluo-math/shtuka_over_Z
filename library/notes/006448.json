@@ -1,0 +1,382 @@
+[
+  {
+    "id": "X006448N00001",
+    "start": 7,
+    "end": 10,
+    "name": "GaussianFoundations.sorted",
+    "kind": "Definition",
+    "title": "A recursively sorted lattice chain",
+    "body": "<p>Let X₀,X₁,… lie in a bounded lattice. Define S<sub>j</sub>(r) for natural j,r by</p><div class=\"formula\">S<sub>j</sub>(0) = ⊤, S<sub>0</sub>(r+1) = ⊥,</div><div class=\"formula\">S<sub>j+1</sub>(r+1) = S<sub>j</sub>(r+1) ∨ (S<sub>j</sub>(r) ∧ Xⱼ).</div><p>Write S<sub>j</sub><sup>X</sup>(r) when the input sequence needs to be specified.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006448N00002",
+    "start": 12,
+    "end": 12,
+    "name": "GaussianFoundations.sorted_zero",
+    "kind": "Lemma",
+    "title": "The initial position of the chain",
+    "body": "<p>For any j and X, S<sub>j</sub>(0) = ⊤.</p>",
+    "proof": "<p>Use the first clause of <a href=\"#X006448N00001\">the chain definition</a>.</p>"
+  },
+  {
+    "id": "X006448N00003",
+    "start": 13,
+    "end": 13,
+    "name": "GaussianFoundations.sorted_nil",
+    "kind": "Lemma",
+    "title": "Positive positions before any inputs",
+    "body": "<p>For every r ≥ 0, S<sub>0</sub>(r+1) = ⊥.</p>",
+    "proof": "<p>Use the second clause of <a href=\"#X006448N00001\">the definition</a>.</p>"
+  },
+  {
+    "id": "X006448N00004",
+    "start": 14,
+    "end": 14,
+    "name": "GaussianFoundations.sorted_succ",
+    "kind": "Lemma",
+    "title": "Insertion of one input",
+    "body": "<p>For j,r ≥ 0, S<sub>j+1</sub>(r+1) = S<sub>j</sub>(r+1) ∨ (S<sub>j</sub>(r) ∧ Xⱼ).</p>",
+    "proof": "<p>Use the successor clause of <a href=\"#X006448N00001\">the recursive construction</a>.</p>"
+  },
+  {
+    "id": "X006448N00005",
+    "start": 16,
+    "end": 17,
+    "name": "GaussianFoundations.sorted_eq_bot",
+    "kind": "Lemma",
+    "title": "Positions beyond the input length",
+    "body": "<p>For r &gt; j one has S<sub>j</sub>(r) = ⊥.</p>",
+    "proof": "<p>Induct on j. The base case is <a href=\"#X006448N00003\">the empty chain</a>. If r+1 &gt; j+1, both r and r+1 exceed j. Thus both old chain values in <a href=\"#X006448N00004\">the insertion formula</a> equal ⊥ by induction, giving ⊥ again.</p>"
+  },
+  {
+    "id": "X006448N00006",
+    "start": 19,
+    "end": 26,
+    "name": "GaussianFoundations.sorted_antitone",
+    "kind": "Lemma",
+    "title": "The chain decreases with position",
+    "body": "<p>For fixed j, S<sub>j</sub>(r+1) ≤ S<sub>j</sub>(r) for every r, so S<sub>j</sub> is decreasing.</p>",
+    "proof": "<p>Induct on j. At zero length use <a href=\"#X006448N00002\">the top</a> and <a href=\"#X006448N00003\">the bottom values</a>. At the next length the comparison with position zero holds automatically. For successive positive positions use <a href=\"#X006448N00004\">the insertion formula</a> twice. Both old chain terms decrease by induction, and meet with Xⱼ and join preserve order.</p>"
+  },
+  {
+    "id": "X006448N00007",
+    "start": 28,
+    "end": 28,
+    "name": "GaussianFoundations.sorted_monotone",
+    "kind": "Lemma",
+    "title": "The chain increases with the number of inputs",
+    "body": "<p>For fixed r, S<sub>j</sub>(r) ≤ S<sub>j+1</sub>(r), hence the value increases with j.</p>",
+    "proof": "<p>At position zero use <a href=\"#X006448N00002\">the fixed top</a>. At a positive position the old value is the first summand of the join in <a href=\"#X006448N00004\">the insertion formula</a>.</p>"
+  },
+  {
+    "id": "X006448N00008",
+    "start": 30,
+    "end": 45,
+    "name": "GaussianFoundations.sorted_rel'",
+    "kind": "Proposition",
+    "title": "Transporting a relation at an interior position",
+    "body": "<p>Let R relate two bounded lattices and be closed under simultaneous binary joins and simultaneous binary meets. Suppose R(Xᵢ,Yᵢ) for 0 ≤ i &lt; j. If 0 &lt; r ≤ j, then R(S<sub>j</sub><sup>X</sup>(r),S<sub>j</sub><sup>Y</sup>(r)).</p>",
+    "proof": "<p>Induct on j allowing r to vary. There are no interior positions for j = 0. At length j+1 write the position as r+1 with r ≤ j. In the new meet term of <a href=\"#X006448N00004\">the recursion</a>, if r = 0 it reduces to the last input by <a href=\"#X006448N00002\">the top identity</a>. Otherwise apply induction at r and meet closure with R(Xⱼ,Yⱼ).</p><p>If r+1 &gt; j the old term is ⊥ by <a href=\"#X006448N00005\">the range formula</a>, so the join equals this new meet term. Otherwise the old terms are related by induction and join closure finishes. No relation between the two tops or between the two bottoms is needed.</p>"
+  },
+  {
+    "id": "X006448N00009",
+    "start": 47,
+    "end": 53,
+    "name": "GaussianFoundations.sorted_rel",
+    "kind": "Lemma",
+    "title": "Transporting a relation at every position",
+    "body": "<p>Let R be closed under simultaneous joins and meets and relate the two tops and the two bottoms. If R(Xᵢ,Yᵢ) for i &lt; j, then R(S<sub>j</sub><sup>X</sup>(r),S<sub>j</sub><sup>Y</sup>(r)) for all r.</p>",
+    "proof": "<p>Position zero uses <a href=\"#X006448N00002\">the top identity</a>, and r &gt; j uses <a href=\"#X006448N00005\">the bottom identity</a>. For 0 &lt; r ≤ j apply <a href=\"#X006448N00008\">the interior relation theorem</a>.</p>"
+  },
+  {
+    "id": "X006448N00010",
+    "start": 55,
+    "end": 56,
+    "name": "GaussianFoundations.sorted_induction'",
+    "kind": "Lemma",
+    "title": "A predicate on interior chain terms",
+    "body": "<p>Suppose a predicate P is closed under binary joins and meets and holds on Xᵢ for i &lt; j. Then P(S<sub>j</sub>(r)) for 0 &lt; r ≤ j.</p>",
+    "proof": "<p>Apply <a href=\"#X006448N00008\">the interior relation theorem</a> with both sequences equal to X and relation R(a,b) meaning P(a). Its two closure conditions are precisely those on P.</p>"
+  },
+  {
+    "id": "X006448N00011",
+    "start": 58,
+    "end": 60,
+    "name": "GaussianFoundations.sorted_induction",
+    "kind": "Lemma",
+    "title": "A predicate on the full chain",
+    "body": "<p>If P holds at ⊥, ⊤ and the first j inputs, and is closed under joins and meets, then P(S<sub>j</sub>(r)) for every natural r.</p>",
+    "proof": "<p>Use <a href=\"#X006448N00009\">the full relation theorem</a> with R(a,b) defined by P(a) and the two sequences both equal to X.</p>"
+  },
+  {
+    "id": "X006448N00012",
+    "start": 62,
+    "end": 62,
+    "name": "GaussianFoundations.sorted_mono",
+    "kind": "Lemma",
+    "title": "Sorting is monotone in the inputs",
+    "body": "<p>If Xᵢ ≤ Yᵢ for i &lt; j, then S<sub>j</sub><sup>X</sup>(r) ≤ S<sub>j</sub><sup>Y</sup>(r) for every r.</p>",
+    "proof": "<p>Use <a href=\"#X006448N00009\">relation transport</a> with the order relation. Both endpoints compare to themselves, and binary joins and meets are monotone in both arguments.</p>"
+  },
+  {
+    "id": "X006448N00013",
+    "start": 64,
+    "end": 65,
+    "name": "GaussianFoundations.sorted_congr",
+    "kind": "Lemma",
+    "title": "Only the first j inputs matter",
+    "body": "<p>If Xᵢ = Yᵢ for i &lt; j, then S<sub>j</sub><sup>X</sup>(r) = S<sub>j</sub><sup>Y</sup>(r) for every r.</p>",
+    "proof": "<p>Apply <a href=\"#X006448N00012\">input monotonicity</a> in both directions, then use antisymmetry.</p>"
+  },
+  {
+    "id": "X006448N00014",
+    "start": 67,
+    "end": 68,
+    "name": "GaussianFoundations.sorted_one",
+    "kind": "Lemma",
+    "title": "The first positive position is the join",
+    "body": "<p>For every j, S<sub>j</sub>(1) = ⋁<sub>i&lt;j</sub> Xᵢ.</p>",
+    "proof": "<p>At j = 0 both sides equal ⊥ by <a href=\"#X006448N00003\">the empty chain</a>. By <a href=\"#X006448N00004\">insertion</a> and <a href=\"#X006448N00002\">the zeroth position</a>, each step replaces the old value by its join with Xⱼ. This is exactly the finite join recurrence.</p>"
+  },
+  {
+    "id": "X006448N00015",
+    "start": 70,
+    "end": 71,
+    "name": "GaussianFoundations.sorted_self",
+    "kind": "Lemma",
+    "title": "The last active position is the meet",
+    "body": "<p>For every j, S<sub>j</sub>(j) = ⋀<sub>i&lt;j</sub> Xᵢ.</p>",
+    "proof": "<p>For j = 0 both sides equal ⊤ by <a href=\"#X006448N00002\">the zeroth position</a>. In <a href=\"#X006448N00004\">the insertion formula</a> at position j+1 the old term is ⊥ by <a href=\"#X006448N00005\">the range bound</a>. Thus each insertion takes the preceding last term and meets it with Xⱼ, proving the formula by induction.</p>"
+  },
+  {
+    "id": "X006448N00016",
+    "start": 73,
+    "end": 73,
+    "name": "GaussianFoundations.sorted_le",
+    "kind": "Lemma",
+    "title": "An upper bound on all positive positions",
+    "body": "<p>If Xᵢ ≤ a for every i &lt; j and r &gt; 0, then S<sub>j</sub>(r) ≤ a.</p>",
+    "proof": "<p>By <a href=\"#X006448N00006\">decrease in position</a>, S<sub>j</sub>(r) ≤ S<sub>j</sub>(1). By <a href=\"#X006448N00014\">the first-position formula</a> the latter is a join of elements bounded above by a.</p>"
+  },
+  {
+    "id": "X006448N00017",
+    "start": 74,
+    "end": 74,
+    "name": "GaussianFoundations.le_sorted",
+    "kind": "Lemma",
+    "title": "A lower bound through the last active position",
+    "body": "<p>If a ≤ Xᵢ for every i &lt; j and r ≤ j, then a ≤ S<sub>j</sub>(r).</p>",
+    "proof": "<p>The lower bound gives a ≤ ⋀<sub>i&lt;j</sub> Xᵢ = S<sub>j</sub>(j) by <a href=\"#X006448N00015\">the meet formula</a>. Apply <a href=\"#X006448N00006\">decrease in position</a>.</p>"
+  },
+  {
+    "id": "X006448N00018",
+    "start": 76,
+    "end": 78,
+    "name": "GaussianFoundations.map_sorted",
+    "kind": "Lemma",
+    "title": "A bounded lattice homomorphism commutes with sorting",
+    "body": "<p>Suppose f preserves ⊥, ⊤, binary joins and binary meets. Then f(S<sub>j</sub><sup>X</sup>(r)) = S<sub>j</sub><sup>f∘X</sup>(r) for every j,r.</p>",
+    "proof": "<p>The graph relation R(a,b) given by f(a) = b has all the closure and endpoint properties of <a href=\"#X006448N00009\">the full relation theorem</a>. Apply it to X and f ∘ X.</p>"
+  },
+  {
+    "id": "X006448N00019",
+    "start": 80,
+    "end": 83,
+    "name": "GaloisConnection.l_sorted_le",
+    "kind": "Lemma",
+    "title": "Sorting and the lower map of a Galois connection",
+    "body": "<p>Let l,u be a Galois connection of bounded lattices, so l(a) ≤ b exactly when a ≤ u(b). Then l(S<sub>j</sub><sup>X</sup>(r)) ≤ S<sub>j</sub><sup>l∘X</sup>(r) for every j,r.</p>",
+    "proof": "<p>Use <a href=\"#X006448N00009\">the full relation theorem</a> with R(a,b) meaning l(a) ≤ b. The lower adjoint preserves bottom and binary joins. It maps top below top, and monotonicity gives l(a ∧ c) ≤ l(a) ∧ l(c). These properties verify both endpoint and closure conditions. Every input is related to its own image.</p>"
+  },
+  {
+    "id": "X006448N00020",
+    "start": 85,
+    "end": 103,
+    "name": "GaussianFoundations.sum_sorted_le",
+    "kind": "Theorem",
+    "title": "Submodular sums decrease under sorting",
+    "body": "<p>Let P be closed under binary joins and meets. Suppose P(Xᵢ) for i &lt; j and a real function f satisfies f(a ∨ b) + f(a ∧ b) ≤ f(a) + f(b) whenever P(a),P(b). Then</p><div class=\"formula\">∑<sub>r&lt;j</sub> f(S<sub>j</sub>(r+1)) ≤ ∑<sub>i&lt;j</sub> f(Xᵢ).</div>",
+    "proof": "<p>Induct on j, the empty case being equality. Write Aᵣ = S<sub>j</sub>(r), Bᵣ = Aᵣ ∧ Xⱼ. For 0 ≤ r &lt; j, P holds at A<sub>r+1</sub> by <a href=\"#X006448N00010\">interior induction</a>. It holds at Bᵣ by the same result and meet closure for r &gt; 0, while B₀ = Xⱼ. By <a href=\"#X006448N00006\">the decreasing chain</a>, A<sub>r+1</sub> ∧ Bᵣ = B<sub>r+1</sub>, and by <a href=\"#X006448N00004\">insertion</a> their join is S<sub>j+1</sub>(r+1). Hence</p><div class=\"formula\">f(S<sub>j+1</sub>(r+1)) + f(B<sub>r+1</sub>) − f(Bᵣ) ≤ f(A<sub>r+1</sub>).</div><p>Sum over r &lt; j. The differences telescope to f(Bⱼ) − f(Xⱼ). Since <a href=\"#X006448N00005\">the old next position is bottom</a>, Bⱼ is the last active term of the new chain. Adding back f(Xⱼ) gives the result by induction.</p>"
+  },
+  {
+    "id": "X006448N00021",
+    "start": 105,
+    "end": 109,
+    "name": "GaussianFoundations.sum_sorted",
+    "kind": "Lemma",
+    "title": "Modular sums are invariant under sorting",
+    "body": "<p>Under the predicate closure and input assumptions in <a href=\"#X006448N00020\">the submodular theorem</a>, suppose f(a ∨ b)+f(a ∧ b) = f(a)+f(b) whenever P(a),P(b). Then ∑<sub>r&lt;j</sub> f(S<sub>j</sub>(r+1)) = ∑<sub>i&lt;j</sub> f(Xᵢ).</p>",
+    "proof": "<p>The equality gives submodularity both for f and for −f. Apply <a href=\"#X006448N00020\">the sum inequality</a> to each. Negating the latter comparison gives the reverse inequality.</p>"
+  },
+  {
+    "id": "X006448N00022",
+    "start": 114,
+    "end": 115,
+    "name": "GaussianFoundations.sum_rk_sorted",
+    "kind": "Lemma",
+    "title": "Sorting preserves total rank",
+    "body": "<p>For a bounded <a href=\"#X003306N00001\">rank lattice</a>, ∑<sub>r&lt;j</sub> rnk(S<sub>j</sub>(r+1)) = ∑<sub>i&lt;j</sub> rnk(Xᵢ), where rnk denotes rank.</p>",
+    "proof": "<p>Take P to be true everywhere in <a href=\"#X006448N00021\">the modular sum theorem</a>. Rank satisfies its required equality by the rank lattice axiom.</p>"
+  },
+  {
+    "id": "X006448N00023",
+    "start": 117,
+    "end": 120,
+    "name": "GaussianFoundations.sum_excess_sorted_le₂",
+    "kind": "Lemma",
+    "title": "Sorting contracts the total directed excess",
+    "body": "<p>For sequences X,Y in a bounded rank lattice,</p><div class=\"formula\">∑<sub>r&lt;j</sub> exc(S<sub>j</sub><sup>X</sup>(r+1),S<sub>j</sub><sup>Y</sup>(r+1)) ≤ ∑<sub>i&lt;j</sub> exc(Xᵢ,Yᵢ).</div>",
+    "proof": "<p>Put Zᵢ = Xᵢ ∨ Yᵢ. By <a href=\"#X006448N00012\">input monotonicity</a>, each join of the two sorted values is below the corresponding sorted value of Z. Apply <a href=\"#X003306N00002\">rank monotonicity</a>. The <a href=\"#X003306N00007\">excess</a> subtracts the rank of the second argument. Sum and apply <a href=\"#X006448N00022\">total rank invariance</a> to Z and to Y. The difference is exactly the right side.</p>"
+  },
+  {
+    "id": "X006448N00024",
+    "start": 122,
+    "end": 123,
+    "name": "GaussianFoundations.sum_dist_sorted_le",
+    "kind": "Lemma",
+    "title": "Sorting contracts the total rank distance",
+    "body": "<p>For X,Y in a bounded rank lattice,</p><div class=\"formula\">∑<sub>r&lt;j</sub> d(S<sub>j</sub><sup>X</sup>(r+1),S<sub>j</sub><sup>Y</sup>(r+1)) ≤ ∑<sub>i&lt;j</sub> d(Xᵢ,Yᵢ).</div>",
+    "proof": "<p>By <a href=\"#X003306N00026\">the distance formula</a>, distance is the sum of the two directed excesses. Add <a href=\"#X006448N00023\">the excess estimates</a> for (X,Y) and (Y,X).</p>"
+  },
+  {
+    "id": "X006448N00025",
+    "start": 127,
+    "end": 127,
+    "name": "GaussianFoundations.atLeast",
+    "kind": "Definition",
+    "title": "The symmetric threshold element",
+    "body": "<p>For a finite index set s, a family X in a bounded lattice and a natural k, put</p><div class=\"formula\">A<sub>s</sub><sup>X</sup>(k) = ⋁<sub>t⊆s, card(t)=k</sub> ⋀<sub>i∈t</sub> Xᵢ.</div><p>We omit X from the notation when it is fixed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006448N00026",
+    "start": 131,
+    "end": 131,
+    "name": "GaussianFoundations.atLeast_le_iff",
+    "kind": "Lemma",
+    "title": "Testing an upper bound on a threshold",
+    "body": "<p>A<sub>s</sub>(k) ≤ a exactly when ⋀<sub>i∈t</sub> Xᵢ ≤ a for every t ⊆ s with card(t) = k.</p>",
+    "proof": "<p>A finite join is below a precisely when each summand is below a. Apply this to <a href=\"#X006448N00025\">the threshold definition</a>.</p>"
+  },
+  {
+    "id": "X006448N00027",
+    "start": 133,
+    "end": 134,
+    "name": "GaussianFoundations.inf_le_atLeast",
+    "kind": "Lemma",
+    "title": "A larger subset gives a lower bound",
+    "body": "<p>If t ⊆ s and k ≤ card(t), then ⋀<sub>i∈t</sub> Xᵢ ≤ A<sub>s</sub>(k).</p>",
+    "proof": "<p>Choose u ⊆ t with card(u) = k. The meet over t is at most that over u, which occurs in <a href=\"#X006448N00025\">the threshold join</a> since u ⊆ s.</p>"
+  },
+  {
+    "id": "X006448N00028",
+    "start": 136,
+    "end": 136,
+    "name": "GaussianFoundations.atLeast_zero",
+    "kind": "Lemma",
+    "title": "Threshold zero",
+    "body": "<p>For every s, A<sub>s</sub>(0) = ⊤.</p>",
+    "proof": "<p>The unique zero-element subset is empty. Its meet is top, so <a href=\"#X006448N00025\">the defining join</a> equals top.</p>"
+  },
+  {
+    "id": "X006448N00029",
+    "start": 137,
+    "end": 137,
+    "name": "GaussianFoundations.atLeast_one",
+    "kind": "Lemma",
+    "title": "Threshold one",
+    "body": "<p>For every s, A<sub>s</sub>(1) = ⋁<sub>i∈s</sub> Xᵢ.</p>",
+    "proof": "<p>The one-element subsets are exactly the singletons {i} for i ∈ s. Their meets are Xᵢ. Substitute in <a href=\"#X006448N00025\">the threshold formula</a>.</p>"
+  },
+  {
+    "id": "X006448N00030",
+    "start": 138,
+    "end": 138,
+    "name": "GaussianFoundations.atLeast_card",
+    "kind": "Lemma",
+    "title": "Threshold at full cardinality",
+    "body": "<p>For every s, A<sub>s</sub>(card(s)) = ⋀<sub>i∈s</sub> Xᵢ.</p>",
+    "proof": "<p>The only subset of s with the same cardinality is s itself. Use <a href=\"#X006448N00025\">the definition</a>.</p>"
+  },
+  {
+    "id": "X006448N00031",
+    "start": 139,
+    "end": 139,
+    "name": "GaussianFoundations.atLeast_eq_bot",
+    "kind": "Lemma",
+    "title": "Threshold beyond cardinality",
+    "body": "<p>If card(s) &lt; k, then A<sub>s</sub>(k) = ⊥.</p>",
+    "proof": "<p>No k-element subset of s exists. The join in <a href=\"#X006448N00025\">the definition</a> is empty and hence bottom.</p>"
+  },
+  {
+    "id": "X006448N00032",
+    "start": 140,
+    "end": 140,
+    "name": "GaussianFoundations.atLeast_empty",
+    "kind": "Lemma",
+    "title": "Positive threshold on the empty set",
+    "body": "<p>For k ≥ 0, A<sub>∅</sub>(k+1) = ⊥.</p>",
+    "proof": "<p>Apply <a href=\"#X006448N00031\">the cardinality bound</a> with card(∅) = 0.</p>"
+  },
+  {
+    "id": "X006448N00033",
+    "start": 142,
+    "end": 143,
+    "name": "GaussianFoundations.atLeast_antitone",
+    "kind": "Lemma",
+    "title": "The symmetric threshold decreases with k",
+    "body": "<p>If k ≤ ℓ, then A<sub>s</sub>(ℓ) ≤ A<sub>s</sub>(k).</p>",
+    "proof": "<p>By <a href=\"#X006448N00026\">the upper-bound test</a> it suffices to bound each meet over an ℓ-element subset. Apply <a href=\"#X006448N00027\">the larger-subset bound</a> to that subset using k ≤ ℓ.</p>"
+  },
+  {
+    "id": "X006448N00034",
+    "start": 145,
+    "end": 146,
+    "name": "GaussianFoundations.atLeast_mono",
+    "kind": "Lemma",
+    "title": "Enlarging the index set and the inputs",
+    "body": "<p>If s ⊆ t and Xᵢ ≤ Yᵢ on s, then A<sub>s</sub><sup>X</sup>(k) ≤ A<sub>t</sub><sup>Y</sup>(k).</p>",
+    "proof": "<p>Each k-element subset of s is one of t. Its meet of X-values is bounded by its meet of Y-values, which is below A<sub>t</sub><sup>Y</sup>(k) by <a href=\"#X006448N00027\">the subset bound</a>. Apply <a href=\"#X006448N00026\">the upper-bound test</a>.</p>"
+  },
+  {
+    "id": "X006448N00035",
+    "start": 148,
+    "end": 149,
+    "name": "GaussianFoundations.atLeast_congr",
+    "kind": "Lemma",
+    "title": "Thresholds depend only on the indexed inputs",
+    "body": "<p>If Xᵢ = Yᵢ for i ∈ s, then A<sub>s</sub><sup>X</sup>(k) = A<sub>s</sub><sup>Y</sup>(k) for every k.</p>",
+    "proof": "<p>Use <a href=\"#X006448N00034\">monotonicity</a> in both directions with the same index set s.</p>"
+  },
+  {
+    "id": "X006448N00036",
+    "start": 151,
+    "end": 152,
+    "name": "GaussianFoundations.atLeast_map",
+    "kind": "Lemma",
+    "title": "Reindexing a threshold along an injection",
+    "body": "<p>Let e ∶ T → Σ be injective, s ⊆ T finite, and X indexed by Σ. Then A<sub>e(s)</sub><sup>X</sup>(k) = A<sub>s</sub><sup>X∘e</sup>(k).</p>",
+    "proof": "<p>Injection gives a bijection between k-element subsets of s and those of e(s). The meet over the image of each subset is the meet of the reindexed values on the original subset. These are the same terms in <a href=\"#X006448N00025\">the two joins</a>.</p>"
+  },
+  {
+    "id": "X006448N00037",
+    "start": 154,
+    "end": 156,
+    "name": "GaussianFoundations.atLeast_insert",
+    "kind": "Lemma",
+    "title": "Inserting an index into the symmetric threshold",
+    "body": "<p>For a fresh index i ∉ s with decidable equality on the index set,</p><div class=\"formula\">A<sub>s∪{i}</sub>(k+1) = A<sub>s</sub>(k+1) ∨ ⋁<sub>t⊆s, card(t)=k</sub> ((⋀<sub>j∈t</sub> Xⱼ) ∧ Xᵢ).</div>",
+    "proof": "<p>Split the (k+1)-element subsets in <a href=\"#X006448N00025\">the definition</a> into those avoiding i and those containing it. In the latter case delete i to get a unique k-element subset of s, whose meet must be met with Xᵢ. Join the two collections of terms.</p>"
+  },
+  {
+    "id": "X006448N00038",
+    "start": 158,
+    "end": 163,
+    "name": "GaussianFoundations.atLeast_le_sorted",
+    "kind": "Proposition",
+    "title": "Comparison of the symmetric threshold with recursive sorting",
+    "body": "<p>For every bounded lattice sequence X and natural j,k,</p><div class=\"formula\">A<sub>{0,…,j−1}</sub><sup>X</sup>(k) ≤ S<sub>j</sub><sup>X</sup>(k).</div>",
+    "proof": "<p>Induct using <a href=\"#X006448N00001\">the recursive cases</a>. At zero threshold both values are top by <a href=\"#X006448N00028\">the initial threshold</a>. With no inputs and positive threshold both equal bottom by <a href=\"#X006448N00032\">the empty threshold</a>. For length j+1 and threshold k+1 use <a href=\"#X006448N00037\">the insertion rule</a> with fresh index j.</p><p>The first term is bounded by S<sub>j</sub>(k+1) by induction. Each meet over a k-element subset of the first j inputs lies below their threshold at k and hence below S<sub>j</sub>(k) by induction. After meeting with Xⱼ and taking their join, the second term is bounded by S<sub>j</sub>(k) ∧ Xⱼ. Now apply <a href=\"#X006448N00004\">the recursive insertion formula</a>.</p>"
+  }
+]

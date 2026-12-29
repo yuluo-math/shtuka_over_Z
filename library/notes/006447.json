@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X006447N00001",
+    "start": 7,
+    "end": 13,
+    "name": "GaussianFoundations.IsProduct",
+    "kind": "Definition",
+    "title": "A product on independent pairs of lattice elements",
+    "body": "<p>Let A,B be bounded <a href=\"#X003306N00001\">rank lattices</a>, C a rank lattice with bottom, and write r for rank. A relation I on A × B and a map t ∶ A × B → C satisfy the product axioms if</p><div class=\"formula\">t(a,b) ∧ t(a′,b′) = t(a ∧ a′,b ∧ b′)</div><p>for all inputs, and r(t(a,b)) = r(a)r(b) whenever I(a,b). For fixed b, the a satisfying I(a,b) contain both endpoints and are closed under binary joins and meets. The same holds with the two variables interchanged. We call a pair satisfying I independent.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006447N00002",
+    "start": 19,
+    "end": 20,
+    "name": "GaussianFoundations.IsProduct.flip",
+    "kind": "Lemma",
+    "title": "Reversing a product",
+    "body": "<p>If I,t satisfy <a href=\"#X006447N00001\">the product axioms</a>, then the reversed relation (b,a) ↦ I(a,b) and map (b,a) ↦ t(a,b) also satisfy them.</p>",
+    "proof": "<p>The meet law is unchanged. Commute the two real rank factors, and interchange the two sets of closure and endpoint axioms.</p>"
+  },
+  {
+    "id": "X006447N00003",
+    "start": 22,
+    "end": 22,
+    "name": "GaussianFoundations.IsProduct.mono",
+    "kind": "Lemma",
+    "title": "A product is monotone in both variables",
+    "body": "<p>For a <a href=\"#X006447N00001\">product</a>, if a ≤ a′ and b ≤ b′, then t(a,b) ≤ t(a′,b′).</p>",
+    "proof": "<p>The meet of the two images is t(a ∧ a′,b ∧ b′) = t(a,b) by the unrestricted meet law. This is the required inequality.</p>"
+  },
+  {
+    "id": "X006447N00004",
+    "start": 24,
+    "end": 24,
+    "name": "GaussianFoundations.IsProduct.bot",
+    "kind": "Lemma",
+    "title": "A bottom factor gives bottom",
+    "body": "<p>For every b, t(⊥,b) = ⊥.</p>",
+    "proof": "<p>The pair (⊥,b) is independent by <a href=\"#X006447N00001\">the endpoint axiom</a>. Its product has rank r(⊥)r(b) = 0 and hence is bottom by <a href=\"#X003306N00005\">the zero-rank criterion</a>.</p>"
+  },
+  {
+    "id": "X006447N00005",
+    "start": 26,
+    "end": 30,
+    "name": "GaussianFoundations.IsProduct.sup",
+    "kind": "Lemma",
+    "title": "Join preservation along an independent slice",
+    "body": "<p>If I(a,b) and I(a′,b), then t(a ∨ a′,b) = t(a,b) ∨ t(a′,b).</p>",
+    "proof": "<p>By <a href=\"#X006447N00003\">monotonicity</a>, the join on the right is below the left side. Its rank is r(a)r(b) + r(a′)r(b) − r(a ∧ a′)r(b), by <a href=\"#X003306N00001\">the rank identity</a> and <a href=\"#X006447N00001\">the meet and independence laws</a>. This equals r(a ∨ a′)r(b), the rank of the left side. Use <a href=\"#X003306N00004\">the comparable rank criterion</a>.</p>"
+  },
+  {
+    "id": "X006447N00006",
+    "start": 32,
+    "end": 33,
+    "name": "GaussianFoundations.IsProduct.indep_finsetSup",
+    "kind": "Lemma",
+    "title": "Independence of a finite join",
+    "body": "<p>Suppose I(aᵢ,b) for every i in a finite set J. Then I(⋁<sub>i∈J</sub> aᵢ,b).</p>",
+    "proof": "<p>For the empty set use independence of ⊥ and b. At each insertion apply the binary join closure in <a href=\"#X006447N00001\">the product axioms</a> to the old join and the new input.</p>"
+  },
+  {
+    "id": "X006447N00007",
+    "start": 35,
+    "end": 40,
+    "name": "GaussianFoundations.IsProduct.finsetSup",
+    "kind": "Lemma",
+    "title": "Product with a finite join",
+    "body": "<p>If every aᵢ for i in a finite J is independent of b, then</p><div class=\"formula\">t(⋁<sub>i∈J</sub> aᵢ,b) = ⋁<sub>i∈J</sub> t(aᵢ,b).</div>",
+    "proof": "<p>For the empty set use <a href=\"#X006447N00004\">the bottom formula</a>. When inserting a new index the previous join is independent of b by <a href=\"#X006447N00006\">finite closure</a>. Apply <a href=\"#X006447N00005\">binary join preservation</a> and the induction hypothesis.</p>"
+  },
+  {
+    "id": "X006447N00008",
+    "start": 42,
+    "end": 43,
+    "name": "GaussianFoundations.IsProduct.excess_tensor_eq",
+    "kind": "Lemma",
+    "title": "Scaling directed excess by a product",
+    "body": "<p>For I(a,b) and I(a′,b), the <a href=\"#X003306N00007\">excess</a> satisfies exc(t(a,b),t(a′,b)) = exc(a,a′)r(b).</p>",
+    "proof": "<p>By <a href=\"#X003306N00008\">the meet formula for excess</a>, the left side is r(t(a,b)) − r(t(a,b) ∧ t(a′,b)). The meet equals t(a ∧ a′,b) by <a href=\"#X006447N00001\">the product axioms</a>. Both ranks factor by independence. Pull out r(b) and apply the same meet formula to a,a′.</p>"
+  },
+  {
+    "id": "X006447N00009",
+    "start": 45,
+    "end": 46,
+    "name": "GaussianFoundations.IsProduct.dist_eq",
+    "kind": "Lemma",
+    "title": "Scaling distance by a product",
+    "body": "<p>If I(a,b) and I(a′,b), then d(t(a,b),t(a′,b)) = d(a,a′)r(b).</p>",
+    "proof": "<p>Write each distance as <a href=\"#X003306N00026\">the sum of two directed excesses</a>. Apply <a href=\"#X006447N00008\">the scaling formula</a> in both orders and factor out r(b).</p>"
+  },
+  {
+    "id": "X006447N00010",
+    "start": 48,
+    "end": 49,
+    "name": "GaussianFoundations.IsProduct.le_iff",
+    "kind": "Lemma",
+    "title": "Reflection of order by a nonzero factor",
+    "body": "<p>Suppose I(a,b), I(a′,b) and b ≠ ⊥. Then t(a,b) ≤ t(a′,b) if and only if a ≤ a′.</p>",
+    "proof": "<p>An order comparison is equivalent to <a href=\"#X003306N00016\">vanishing of directed excess</a>. By <a href=\"#X006447N00008\">excess scaling</a> the two excesses differ by a factor r(b), which is nonzero by <a href=\"#X003306N00005\">the rank criterion</a>. Thus they vanish together.</p>"
+  },
+  {
+    "id": "X006447N00011",
+    "start": 51,
+    "end": 52,
+    "name": "GaussianFoundations.IsProduct.eq_iff",
+    "kind": "Lemma",
+    "title": "Cancellation of a nonzero factor",
+    "body": "<p>If I(a,b), I(a′,b) and b ≠ ⊥, then t(a,b) = t(a′,b) if and only if a = a′.</p>",
+    "proof": "<p>Write each equality as two opposite order comparisons. Apply <a href=\"#X006447N00010\">order reflection</a> to both.</p>"
+  },
+  {
+    "id": "X006447N00012",
+    "start": 54,
+    "end": 57,
+    "name": "GaussianFoundations.IsProduct.rk_sup",
+    "kind": "Lemma",
+    "title": "Rank of a join with nested factors",
+    "body": "<p>Suppose a ≤ c, b′ ≤ b and I(a,b), I(a,b′), I(c,b′). Then</p><div class=\"formula\">r(t(c,b′) ∨ t(a,b)) = r(c)r(b′) + r(a)(r(b)−r(b′)).</div>",
+    "proof": "<p>By <a href=\"#X006447N00001\">the meet law</a>, the intersection of the two products equals t(a,b′). In <a href=\"#X003306N00001\">the rank identity</a>, replace all three product ranks using the stated independent pairs. Collect the two terms involving r(a).</p>"
+  },
+  {
+    "id": "X006447N00013",
+    "start": 59,
+    "end": 60,
+    "name": "GaussianFoundations.IsProduct.rk_layer",
+    "kind": "Lemma",
+    "title": "Rank contributed by a layer",
+    "body": "<p>Write L(a) = t(⊤,b′) ∨ t(a,b). If b′ ≤ b, I(a,b) and I(a,b′), then</p><div class=\"formula\">r(L(a)) = r(⊤<sub>A</sub>)r(b′) + r(a)(r(b)−r(b′)).</div>",
+    "proof": "<p>In <a href=\"#X006447N00012\">the nested rank formula</a> set c = ⊤. The missing independence I(⊤,b′) follows from <a href=\"#X006447N00001\">the endpoint axiom</a>.</p>"
+  },
+  {
+    "id": "X006447N00014",
+    "start": 62,
+    "end": 63,
+    "name": "GaussianFoundations.IsProduct.layer_sup",
+    "kind": "Lemma",
+    "title": "A layer preserves joins",
+    "body": "<p>Let L(a) = t(⊤,b′) ∨ t(a,b). If I(a,b) and I(a′,b), then L(a ∨ a′) = L(a) ∨ L(a′).</p>",
+    "proof": "<p>Apply <a href=\"#X006447N00005\">product preservation of joins</a> and repeat the common summand t(⊤,b′) using associativity, commutativity and idempotence of the join.</p>"
+  },
+  {
+    "id": "X006447N00015",
+    "start": 68,
+    "end": 72,
+    "name": "GaussianFoundations.IsProduct.layer_inf",
+    "kind": "Lemma",
+    "title": "A layer preserves meets",
+    "body": "<p>Assume b′ ≤ b and that both a,a′ are independent of both b,b′. For L(a) = t(⊤,b′) ∨ t(a,b) one has L(a ∧ a′) = L(a) ∧ L(a′).</p>",
+    "proof": "<p>The left side is below the right by <a href=\"#X006447N00003\">monotonicity</a>. By <a href=\"#X006447N00014\">the join identity</a> and <a href=\"#X003306N00001\">modularity of rank</a>, the rank of the right side is r(L(a)) + r(L(a′)) − r(L(a ∨ a′)). Apply <a href=\"#X006447N00013\">the layer rank formula</a> to all three terms, using <a href=\"#X006447N00001\">independence closure</a>. The common constant contributes once. The coefficient of r(b)−r(b′) is r(a)+r(a′)−r(a ∨ a′) = r(a ∧ a′). Thus the ranks agree, and <a href=\"#X003306N00004\">comparable elements of equal rank coincide</a>.</p>"
+  },
+  {
+    "id": "X006447N00016",
+    "start": 74,
+    "end": 75,
+    "name": "GaussianFoundations.IsProduct.excess_layer₂",
+    "kind": "Lemma",
+    "title": "Excess within a layer",
+    "body": "<p>Suppose b′ ≤ b and a,a′ are each independent of b and b′. Put L(a) = t(⊤,b′) ∨ t(a,b). Then</p><div class=\"formula\">exc(L(a),L(a′)) = exc(a,a′)(r(b)−r(b′)).</div>",
+    "proof": "<p>By <a href=\"#X003306N00007\">definition of excess</a> and <a href=\"#X006447N00014\">layer joins</a>, subtract r(L(a′)) from r(L(a ∨ a′)). The constant terms of <a href=\"#X006447N00013\">the layer rank formula</a> cancel. The remaining coefficient of r(b)−r(b′) is r(a ∨ a′)−r(a′) = exc(a,a′).</p>"
+  },
+  {
+    "id": "X006447N00017",
+    "start": 77,
+    "end": 78,
+    "name": "GaussianFoundations.IsProduct.dist_layer",
+    "kind": "Lemma",
+    "title": "Distance within a layer",
+    "body": "<p>Suppose b′ ≤ b and a,a′ are each independent of b and b′. For L(a) = t(⊤,b′) ∨ t(a,b),</p><div class=\"formula\">d(L(a),L(a′)) = d(a,a′)(r(b)−r(b′)).</div>",
+    "proof": "<p>Use <a href=\"#X003306N00026\">the decomposition of distance</a> and apply <a href=\"#X006447N00016\">the layer excess identity</a> in both orders. Add and factor the common rank difference.</p>"
+  }
+]

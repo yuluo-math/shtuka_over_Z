@@ -1,0 +1,852 @@
+[
+  {
+    "id": "X003305N00001",
+    "start": 7,
+    "end": 8,
+    "name": "GaussianFoundations.Mat",
+    "kind": "Definition",
+    "title": "Integer matrices with finite rows",
+    "body": "<p>For arbitrary index sets I,J, a matrix f from I to J specifies a finitely supported integer function fⱼ on I for each j ∈ J. Thus J indexes the rows. Different rows may have different finite supports.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00002",
+    "start": 12,
+    "end": 15,
+    "name": "GaussianFoundations.Mat.app",
+    "kind": "Construction",
+    "title": "Evaluating a matrix on an abelian group",
+    "body": "<p>A <a href=\"#X003305N00001\">matrix</a> f from I to J gives, for every abelian group M, an additive homomorphism M<sup>I</sup> → M<sup>J</sup> sending x to the tuple</p><div class=\"formula\">f(x)ⱼ = ∑ᵢ fⱼ(i)xᵢ.</div>",
+    "proof": "<p>Each row has finite support. The zero tuple gives zero. Distributing each integer multiple over addition and then splitting the finite sum proves additivity.</p>"
+  },
+  {
+    "id": "X003305N00003",
+    "start": 17,
+    "end": 18,
+    "name": "GaussianFoundations.Mat.app_natural",
+    "kind": "Lemma",
+    "title": "Naturality of matrix evaluation",
+    "body": "<p>Let f be a <a href=\"#X003305N00001\">matrix</a> from I to J and g an additive homomorphism M → N of abelian groups. For x ∈ M<sup>I</sup> and j ∈ J, <a href=\"#X003305N00002\">evaluation</a> gives f(g ∘ x)ⱼ = g(f(x)ⱼ).</p>",
+    "proof": "<p>Move g through the finite sum and through multiplication by each integer coefficient.</p>"
+  },
+  {
+    "id": "X003305N00004",
+    "start": 20,
+    "end": 23,
+    "name": "GaussianFoundations.Mat.of",
+    "kind": "Definition",
+    "title": "The matrix representing a natural tuple operation",
+    "body": "<p>Suppose F assigns a function M<sup>I</sup> → M<sup>J</sup> to every abelian group M, naturally for all additive homomorphisms g. Thus F(g ∘ x)ⱼ = g(F(x)ⱼ). Define a <a href=\"#X003305N00001\">matrix</a> by applying F to the tuple of standard generators of the free abelian group ℤ<sup>(I)</sup>. The j-th output is the j-th finite row.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00005",
+    "start": 25,
+    "end": 27,
+    "name": "GaussianFoundations.Mat.of_app",
+    "kind": "Lemma",
+    "title": "Evaluation recovers the natural operation",
+    "body": "<p>For a natural tuple operation F as in <a href=\"#X003305N00004\">the free group construction</a>, its representing matrix sends every x ∈ M<sup>I</sup> to F(x), for every abelian group M.</p>",
+    "proof": "<p>Use the additive homomorphism ℤ<sup>(I)</sup> → M sending the i-th generator to xᵢ. Naturality on the standard tuple identifies F(x)ⱼ with the image of the representing row, namely its <a href=\"#X003305N00002\">evaluation</a> at x.</p>"
+  },
+  {
+    "id": "X003305N00006",
+    "start": 29,
+    "end": 30,
+    "name": "GaussianFoundations.Mat.comp",
+    "kind": "Construction",
+    "title": "Composition of integer matrices",
+    "body": "<p>Given matrices f from I to J and g from J to K, their composite g ∘ f from I to K represents x ↦ g(f(x)) on abelian groups.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00004\">the representation construction</a>. The composite operation is natural by two applications of <a href=\"#X003305N00003\">naturality of evaluation</a>.</p>"
+  },
+  {
+    "id": "X003305N00007",
+    "start": 32,
+    "end": 32,
+    "name": "GaussianFoundations.Mat.comp_app",
+    "kind": "Lemma",
+    "title": "Evaluating a composite",
+    "body": "<p>For matrices f from I to J and g from J to K and x ∈ M<sup>I</sup> over any abelian group, (g ∘ f)(x) = g(f(x)).</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00005\">the evaluation identity</a> to <a href=\"#X003305N00006\">the defining composite operation</a>.</p>"
+  },
+  {
+    "id": "X003305N00008",
+    "start": 34,
+    "end": 34,
+    "name": "GaussianFoundations.Mat.pull",
+    "kind": "Definition",
+    "title": "Pullback along a map of indices",
+    "body": "<p>A function e from J to I gives a <a href=\"#X003305N00001\">matrix</a> e* from I to J representing x ↦ x ∘ e. This allows repeated coordinates as well as restriction to a subset.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00009",
+    "start": 36,
+    "end": 36,
+    "name": "GaussianFoundations.Mat.pull_app",
+    "kind": "Lemma",
+    "title": "Coordinates of a pullback",
+    "body": "<p>For every e from J to I and tuple x ∈ M<sup>I</sup> over an abelian group, <a href=\"#X003305N00008\">e*</a>(x)ⱼ = x<sub>e(j)</sub> for every j.</p>",
+    "proof": "<p>Use <a href=\"#X003305N00005\">evaluation of a represented operation</a> for the coordinate restriction.</p>"
+  },
+  {
+    "id": "X003305N00010",
+    "start": 38,
+    "end": 38,
+    "name": "GaussianFoundations.Mat.fst",
+    "kind": "Notation",
+    "title": "Projection to the first block",
+    "body": "<p>On the disjoint union I ⊔ J use the <a href=\"#X003305N00008\">pullback</a> along the first injection I → I ⊔ J to extract the I block. Write this matrix as p₁.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00011",
+    "start": 39,
+    "end": 39,
+    "name": "GaussianFoundations.Mat.snd",
+    "kind": "Notation",
+    "title": "Projection to the second block",
+    "body": "<p>On the disjoint union I ⊔ J use the <a href=\"#X003305N00008\">pullback</a> along the second injection J → I ⊔ J to extract the J block. Write this matrix as p₂.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00012",
+    "start": 41,
+    "end": 41,
+    "name": "GaussianFoundations.Mat.pair",
+    "kind": "Definition",
+    "title": "Pairing two matrices",
+    "body": "<p>Given <a href=\"#X003305N00001\">matrices</a> f from I to J and g from I to K, form (f,g) from I to J ⊔ K by taking the rows of f on the first block and the rows of g on the second.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00013",
+    "start": 43,
+    "end": 44,
+    "name": "GaussianFoundations.Mat.pair_app",
+    "kind": "Lemma",
+    "title": "Evaluating the paired matrix",
+    "body": "<p>For any abelian group M, <a href=\"#X003305N00012\">the paired matrix</a> (f,g) sends x ∈ M<sup>I</sup> to the tuple with first block f(x) and second block g(x).</p>",
+    "proof": "<p>Check an index in each summand of J ⊔ K. In the first case one evaluates the corresponding row of f and in the second the row of g.</p>"
+  },
+  {
+    "id": "X003305N00014",
+    "start": 46,
+    "end": 46,
+    "name": "GaussianFoundations.Mat.instOne",
+    "kind": "Notation",
+    "title": "Identity matrix",
+    "body": "<p>On an index set I, the matrix 1 is the <a href=\"#X003305N00008\">pullback</a> along the identity function on I.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00015",
+    "start": 47,
+    "end": 47,
+    "name": "GaussianFoundations.Mat.instZero",
+    "kind": "Notation",
+    "title": "Zero matrix",
+    "body": "<p>The zero matrix from I to J represents the <a href=\"#X003305N00004\">natural operation</a> sending every tuple to zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00016",
+    "start": 48,
+    "end": 48,
+    "name": "GaussianFoundations.Mat.instAdd",
+    "kind": "Notation",
+    "title": "Sum of matrices",
+    "body": "<p>For two <a href=\"#X003305N00001\">matrices</a> from I to J define f + g by adding corresponding rows as finitely supported integer functions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00017",
+    "start": 49,
+    "end": 49,
+    "name": "GaussianFoundations.Mat.instNeg",
+    "kind": "Notation",
+    "title": "Negative of a matrix",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f from I to J define −f by negating every row.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00018",
+    "start": 50,
+    "end": 50,
+    "name": "GaussianFoundations.Mat.instSub",
+    "kind": "Notation",
+    "title": "Difference of matrices",
+    "body": "<p>For two <a href=\"#X003305N00001\">matrices</a> from I to J define f − g by subtracting corresponding rows.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00019",
+    "start": 52,
+    "end": 52,
+    "name": "GaussianFoundations.Mat.one_app",
+    "kind": "Lemma",
+    "title": "Evaluation of the identity matrix",
+    "body": "<p>For all abelian groups M and x ∈ M<sup>I</sup>, the <a href=\"#X003305N00014\">identity matrix</a> sends x to x.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00009\">the pullback formula</a> to the identity function.</p>"
+  },
+  {
+    "id": "X003305N00020",
+    "start": 53,
+    "end": 53,
+    "name": "GaussianFoundations.Mat.zero_app",
+    "kind": "Lemma",
+    "title": "Evaluation of the zero matrix",
+    "body": "<p>For any I,J, abelian group M and tuple x ∈ M<sup>I</sup>, the <a href=\"#X003305N00015\">zero matrix</a> sends x to the zero tuple in M<sup>J</sup>.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00005\">the representation identity</a> to the constant zero operation.</p>"
+  },
+  {
+    "id": "X003305N00021",
+    "start": 54,
+    "end": 54,
+    "name": "GaussianFoundations.Mat.add_app",
+    "kind": "Lemma",
+    "title": "Evaluation respects addition of matrices",
+    "body": "<p>For matrices f,g from I to J and every tuple x over an abelian group, <a href=\"#X003305N00016\">(f + g)</a>(x) = f(x) + g(x).</p>",
+    "proof": "<p>At each output index, the linear combination map for x is additive on the finite rows. Apply it to the sum of the two rows.</p>"
+  },
+  {
+    "id": "X003305N00022",
+    "start": 55,
+    "end": 55,
+    "name": "GaussianFoundations.Mat.neg_app",
+    "kind": "Lemma",
+    "title": "Evaluation respects negation of matrices",
+    "body": "<p>For a matrix f and every input tuple x over an abelian group, <a href=\"#X003305N00017\">(−f)</a>(x) = −f(x).</p>",
+    "proof": "<p>At each output index the linear combination map for x takes the negative row to the negative of its value.</p>"
+  },
+  {
+    "id": "X003305N00023",
+    "start": 56,
+    "end": 56,
+    "name": "GaussianFoundations.Mat.sub_app",
+    "kind": "Lemma",
+    "title": "Evaluation respects subtraction of matrices",
+    "body": "<p>For matrices f,g from I to J and every tuple x over an abelian group, <a href=\"#X003305N00018\">(f − g)</a>(x) = f(x) − g(x).</p>",
+    "proof": "<p>Apply preservation of subtraction by the additive linear combination map of x to each row difference.</p>"
+  },
+  {
+    "id": "X003305N00024",
+    "start": 58,
+    "end": 58,
+    "name": "GaussianFoundations.Mat.inl",
+    "kind": "Notation",
+    "title": "Inclusion in the first block",
+    "body": "<p>The matrix from I to I ⊔ J given by the <a href=\"#X003305N00012\">pair</a> (1,0) inserts a tuple into the first block and fills the second with zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00025",
+    "start": 59,
+    "end": 59,
+    "name": "GaussianFoundations.Mat.inr",
+    "kind": "Notation",
+    "title": "Inclusion in the second block",
+    "body": "<p>The matrix from J to I ⊔ J given by the <a href=\"#X003305N00012\">pair</a> (0,1) inserts a tuple into the second block and fills the first with zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00026",
+    "start": 61,
+    "end": 62,
+    "name": "GaussianFoundations.Mat.extend",
+    "kind": "Construction",
+    "title": "Extension along an index function",
+    "body": "<p>Given e from I to J, form a matrix e₊ from I to J whose operation on tuples uses xᵢ at each j in the image, with i a chosen preimage of j. Outside the image its value is zero. No injectivity hypothesis is imposed.</p>",
+    "proof": "<p>For fixed j, applying a homomorphism before or after this operation agrees. In the image the two evaluations use the same chosen preimage, and outside the image a homomorphism sends zero to zero. Use <a href=\"#X003305N00004\">representation by a matrix</a>.</p>"
+  },
+  {
+    "id": "X003305N00027",
+    "start": 64,
+    "end": 64,
+    "name": "GaussianFoundations.Mat.extend_app",
+    "kind": "Lemma",
+    "title": "Evaluation of the extension matrix",
+    "body": "<p>For every e from I to J and tuple x over an abelian group, <a href=\"#X003305N00026\">e₊</a>(x) is the function extension using a chosen preimage on the image and zero elsewhere.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00005\">the representation identity</a> to the specified extension operation.</p>"
+  },
+  {
+    "id": "X003305N00028",
+    "start": 68,
+    "end": 75,
+    "name": "GaussianFoundations.Lin",
+    "kind": "Definition",
+    "title": "A system of distinguished additive subgroups",
+    "body": "<p>A linear system L consists of an abelian group M and, for each index set I, a predicate on additive subgroups of M<sup>I</sup>. Call a subgroup satisfying the predicate distinguished. For finite index sets require the following closure properties.</p><ol><li>The whole group is distinguished.</li><li>An intersection of two distinguished subgroups is distinguished.</li><li>Images and inverse images of distinguished subgroups under every <a href=\"#X003305N00002\">integer matrix action</a> between finite powers are distinguished.</li></ol>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00029",
+    "start": 79,
+    "end": 81,
+    "name": "GaussianFoundations.Lin.Sub",
+    "kind": "Definition",
+    "title": "Subobjects of a linear system",
+    "body": "<p>For a <a href=\"#X003305N00028\">linear system</a> L with group M and any index set I, a subobject on I is an additive subgroup of M<sup>I</sup> together with a proof that the subgroup is distinguished.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00030",
+    "start": 86,
+    "end": 88,
+    "name": "GaussianFoundations.Lin.Sub.instance (subobjects as sets)",
+    "kind": "Construction",
+    "title": "Subobjects as sets of tuples",
+    "body": "<p>On any index set I, each <a href=\"#X003305N00029\">subobject</a> is identified with its underlying set of tuples.</p>",
+    "proof": "<p>The set determines the additive subgroup. Two presentations with the same subgroup agree because the distinguishing condition is a proposition.</p>"
+  },
+  {
+    "id": "X003305N00031",
+    "start": 90,
+    "end": 90,
+    "name": "GaussianFoundations.Lin.Sub.instance (partial order on subobjects)",
+    "kind": "Construction",
+    "title": "Inclusion order on subobjects",
+    "body": "<p>The <a href=\"#X003305N00029\">subobjects</a> of L on a given index set are partially ordered by inclusion.</p>",
+    "proof": "<p>Use their <a href=\"#X003305N00030\">faithful realization as sets</a>. Reflexivity and transitivity come from inclusion, while mutual inclusion determines the same set.</p>"
+  },
+  {
+    "id": "X003305N00032",
+    "start": 92,
+    "end": 95,
+    "name": "GaussianFoundations.Lin.Sub.instance (subobjects as additive subgroups)",
+    "kind": "Construction",
+    "title": "Additive closure of a subobject",
+    "body": "<p>Each <a href=\"#X003305N00029\">subobject</a> contains zero and is closed under addition and negation.</p>",
+    "proof": "<p>Use the zero, addition and negation laws of the underlying additive subgroup.</p>"
+  },
+  {
+    "id": "X003305N00033",
+    "start": 97,
+    "end": 97,
+    "name": "GaussianFoundations.Lin.Sub.ext",
+    "kind": "Lemma",
+    "title": "Extensionality for subobjects",
+    "body": "<p>Subobjects X,Y on the same index set are equal whenever x ∈ X if and only if x ∈ Y for every tuple x.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00030\">the injective identification with sets</a> to equality of the underlying sets.</p>"
+  },
+  {
+    "id": "X003305N00034",
+    "start": 98,
+    "end": 98,
+    "name": "GaussianFoundations.Lin.Sub.mem_group",
+    "kind": "Lemma",
+    "title": "Membership in the underlying subgroup",
+    "body": "<p>For any <a href=\"#X003305N00029\">subobject</a> X, a tuple belongs to the underlying subgroup if and only if it belongs to X.</p>",
+    "proof": "<p>The <a href=\"#X003305N00030\">set of X</a> is precisely the carrier of its subgroup.</p>"
+  },
+  {
+    "id": "X003305N00035",
+    "start": 99,
+    "end": 99,
+    "name": "GaussianFoundations.Lin.Sub.mem_mk",
+    "kind": "Lemma",
+    "title": "Membership after bundling a subgroup",
+    "body": "<p>If a distinguished additive subgroup X is equipped with its proof of distinguishedness, membership of a tuple in the resulting <a href=\"#X003305N00029\">subobject</a> is equivalent to membership in X.</p>",
+    "proof": "<p>Taking the carrier of the bundled object returns the original subgroup carrier.</p>"
+  },
+  {
+    "id": "X003305N00036",
+    "start": 100,
+    "end": 100,
+    "name": "GaussianFoundations.Lin.Sub.fun_zero_mem",
+    "kind": "Lemma",
+    "title": "The zero tuple lies in every subobject",
+    "body": "<p>For every <a href=\"#X003305N00029\">subobject</a> on I, the constant function i ↦ 0 belongs to it.</p>",
+    "proof": "<p>The constant zero function is the additive identity of the tuple group. Apply <a href=\"#X003305N00032\">closure at zero</a>.</p>"
+  },
+  {
+    "id": "X003305N00037",
+    "start": 104,
+    "end": 104,
+    "name": "GaussianFoundations.Lin.Sub.map",
+    "kind": "Construction",
+    "title": "Direct image of a subobject",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, the subobject f<sub>∗</sub>X is the additive subgroup image of X under evaluation of f.</p>",
+    "proof": "<p>Distinguishedness follows from the image axiom of the system.</p>"
+  },
+  {
+    "id": "X003305N00038",
+    "start": 106,
+    "end": 106,
+    "name": "GaussianFoundations.Lin.Sub.comap",
+    "kind": "Construction",
+    "title": "Inverse image of a subobject",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, the subobject f<sup>∗</sup>Y consists of the tuples whose image under f belongs to Y.</p>",
+    "proof": "<p>Use the subgroup inverse image, distinguished by the inverse-image axiom.</p>"
+  },
+  {
+    "id": "X003305N00039",
+    "start": 108,
+    "end": 108,
+    "name": "GaussianFoundations.Lin.Sub.mem_map",
+    "kind": "Lemma",
+    "title": "Testing membership in a direct image",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, one has y ∈ <a href=\"#X003305N00037\">f<sub>∗</sub>X</a> precisely when there exists x ∈ X with f(x) = y.</p>",
+    "proof": "<p>This is the membership condition of the subgroup image.</p>"
+  },
+  {
+    "id": "X003305N00040",
+    "start": 109,
+    "end": 109,
+    "name": "GaussianFoundations.Lin.Sub.mem_comap",
+    "kind": "Lemma",
+    "title": "Testing membership in an inverse image",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, one has x ∈ <a href=\"#X003305N00038\">f<sup>∗</sup>Y</a> precisely when f(x) ∈ Y.</p>",
+    "proof": "<p>This is the defining condition of the subgroup inverse image.</p>"
+  },
+  {
+    "id": "X003305N00041",
+    "start": 111,
+    "end": 115,
+    "name": "GaussianFoundations.sup_eq_map",
+    "kind": "Lemma",
+    "title": "A sum of subgroups as a matrix image",
+    "body": "<p>For additive subgroups X,Y of M<sup>I</sup> over an abelian group M with finite I, let <a href=\"#X003305N00010\">p₁</a> and <a href=\"#X003305N00011\">p₂</a> project from the two copies of I. Then</p><div class=\"formula\">X ∨ Y = (p₁ + p₂)(p₁⁻¹(X) ∩ p₂⁻¹(Y)).</div>",
+    "proof": "<p>A sum x + y with x ∈ X and y ∈ Y is the image of the tuple with blocks x,y. Conversely any tuple in the intersection has blocks in X and Y and <a href=\"#X003305N00021\">the sum matrix</a> returns their sum.</p>"
+  },
+  {
+    "id": "X003305N00042",
+    "start": 117,
+    "end": 125,
+    "name": "GaussianFoundations.Lin.Sub.instance (lattice of subobjects)",
+    "kind": "Construction",
+    "title": "The lattice of subobjects",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, intersections give meets and subgroup sums give joins of subobjects on the same index set.</p>",
+    "proof": "<p>Intersections are distinguished by assumption. Express the subgroup sum as <a href=\"#X003305N00041\">the image of an intersection of inverse images</a>, which is distinguished by the three closure axioms. The lattice inequalities hold because the subgroup operations have the required universal properties.</p>"
+  },
+  {
+    "id": "X003305N00043",
+    "start": 127,
+    "end": 131,
+    "name": "GaussianFoundations.Lin.Sub.instance (bounds of the subobject lattice)",
+    "kind": "Construction",
+    "title": "Bounds for the lattice of subobjects",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, the greatest subobject is the whole tuple group and the least is the zero subgroup.</p>",
+    "proof": "<p>The whole group is distinguished by assumption. Its image under <a href=\"#X003305N00020\">the zero matrix</a> is the zero subgroup, hence distinguished as well. Every subgroup lies between these two.</p>"
+  },
+  {
+    "id": "X003305N00044",
+    "start": 135,
+    "end": 135,
+    "name": "GaussianFoundations.Lin.Sub.mem_inf",
+    "kind": "Lemma",
+    "title": "Testing a meet",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x ∈ <a href=\"#X003305N00042\">X ∧ Y</a> exactly when x ∈ X and x ∈ Y.</p>",
+    "proof": "<p>The underlying subgroup of the meet is the intersection.</p>"
+  },
+  {
+    "id": "X003305N00045",
+    "start": 136,
+    "end": 136,
+    "name": "GaussianFoundations.Lin.Sub.mem_sup",
+    "kind": "Lemma",
+    "title": "Testing a join",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x ∈ <a href=\"#X003305N00042\">X ∨ Y</a> exactly when x = a + b for some a ∈ X and b ∈ Y.</p>",
+    "proof": "<p>Apply the description of the join of additive subgroups of an abelian group as their sum.</p>"
+  },
+  {
+    "id": "X003305N00046",
+    "start": 137,
+    "end": 137,
+    "name": "GaussianFoundations.Lin.Sub.mem_top",
+    "kind": "Lemma",
+    "title": "Membership in the greatest subobject",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, every tuple belongs to <a href=\"#X003305N00043\">the top subobject</a>.</p>",
+    "proof": "<p>The top subgroup has the full carrier.</p>"
+  },
+  {
+    "id": "X003305N00047",
+    "start": 138,
+    "end": 138,
+    "name": "GaussianFoundations.Lin.Sub.mem_bot",
+    "kind": "Lemma",
+    "title": "Membership in the least subobject",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x belongs to <a href=\"#X003305N00043\">the bottom subobject</a> exactly when x = 0.</p>",
+    "proof": "<p>Its subgroup is the zero subgroup.</p>"
+  },
+  {
+    "id": "X003305N00048",
+    "start": 140,
+    "end": 141,
+    "name": "GaussianFoundations.Lin.Sub.instIsModularLattice",
+    "kind": "Construction",
+    "title": "Modularity of the subobject lattice",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, the <a href=\"#X003305N00042\">lattice of subobjects</a> on a fixed finite set is modular. If X ≤ Z then X ∨ (Y ∧ Z) = (X ∨ Y) ∧ Z.</p>",
+    "proof": "<p>Apply the modular lattice law for additive subgroups. Meets, joins and order have their underlying subgroup meanings.</p>"
+  },
+  {
+    "id": "X003305N00049",
+    "start": 143,
+    "end": 144,
+    "name": "GaussianFoundations.Lin.Sub.mem_finsetInf",
+    "kind": "Lemma",
+    "title": "Testing a finite meet",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, let s be a finite subset of any indexing type. Then x ∈ ⋀<sub>a∈s</sub> Xₐ if and only if x ∈ Xₐ for all a ∈ s.</p>",
+    "proof": "<p>Induct on s. The empty meet is <a href=\"#X003305N00046\">top</a>, and adjoining an index gives the conjunction of its membership test with the previous tests by <a href=\"#X003305N00044\">the binary meet formula</a>.</p>"
+  },
+  {
+    "id": "X003305N00050",
+    "start": 146,
+    "end": 146,
+    "name": "GaussianFoundations.Lin.Sub.inter",
+    "kind": "Definition",
+    "title": "Intersection of a finite family",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for Xₐ indexed by a finite type A define ⋂ₐ Xₐ as the meet over the entire finite set A.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00051",
+    "start": 148,
+    "end": 148,
+    "name": "GaussianFoundations.Lin.Sub.mem_inter",
+    "kind": "Lemma",
+    "title": "Membership in the intersection of a family",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x ∈ <a href=\"#X003305N00050\">⋂ₐ Xₐ</a> if and only if x ∈ Xₐ for all indices a of the finite family.</p>",
+    "proof": "<p>Take s equal to the full index set in <a href=\"#X003305N00049\">the finite meet formula</a>.</p>"
+  },
+  {
+    "id": "X003305N00052",
+    "start": 150,
+    "end": 150,
+    "name": "GaussianFoundations.Lin.Sub.ker",
+    "kind": "Notation",
+    "title": "Kernel of a matrix",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, define ker f as <a href=\"#X003305N00038\">the inverse image</a> of the bottom subobject. Thus it consists of tuples killed by f.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00053",
+    "start": 152,
+    "end": 152,
+    "name": "GaussianFoundations.Lin.Sub.reindex",
+    "kind": "Definition",
+    "title": "Reindexing a subobject",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given a bijection e from I to J, transport X on I to J by taking its <a href=\"#X003305N00038\">inverse image</a> under <a href=\"#X003305N00008\">coordinate pullback</a> along e.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00054",
+    "start": 154,
+    "end": 154,
+    "name": "GaussianFoundations.Lin.Sub.prod",
+    "kind": "Definition",
+    "title": "The two-block product",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for subobjects X on I and Y on J form X × Y on I ⊔ J by intersecting their <a href=\"#X003305N00038\">inverse images</a> under the two <a href=\"#X003305N00010\">block</a> <a href=\"#X003305N00011\">projections</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00055",
+    "start": 156,
+    "end": 156,
+    "name": "GaussianFoundations.Lin.Sub.pi",
+    "kind": "Definition",
+    "title": "Product with a common coordinate type",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given subobjects Xₐ on I indexed by a finite set A, form their product on A × I by <a href=\"#X003305N00050\">intersecting</a> the inverse images of Xₐ under restriction to {a} × I.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00056",
+    "start": 158,
+    "end": 159,
+    "name": "GaussianFoundations.Lin.Sub.sigma",
+    "kind": "Definition",
+    "title": "Product with varying coordinate types",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for a finite family of subobjects Xₐ on respective finite sets Iₐ form the product on the disjoint union ∐ₐ Iₐ by <a href=\"#X003305N00050\">intersecting</a> their inverse images under restriction to each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00057",
+    "start": 161,
+    "end": 161,
+    "name": "GaussianFoundations.Lin.Sub.left",
+    "kind": "Definition",
+    "title": "The column constraint",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given a subobject X on I and a finite set J, its left extension to I × J is the <a href=\"#X003305N00050\">intersection</a> of the inverse images of X under all column projections indexed by J.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00058",
+    "start": 163,
+    "end": 163,
+    "name": "GaussianFoundations.Lin.Sub.right",
+    "kind": "Definition",
+    "title": "The row constraint",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given a subobject Y on J and a finite set I, its right extension to I × J is the <a href=\"#X003305N00055\">product</a> of the constant family Y indexed by I.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00059",
+    "start": 165,
+    "end": 165,
+    "name": "GaussianFoundations.Lin.Sub.pow",
+    "kind": "Definition",
+    "title": "A power of a one-coordinate subobject",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for Q on a singleton and finite I define Q<sup>I</sup> by <a href=\"#X003305N00050\">intersecting</a> the inverse images of Q under the single-coordinate projections indexed by I.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00060",
+    "start": 167,
+    "end": 167,
+    "name": "GaussianFoundations.Lin.Sub.tens",
+    "kind": "Definition",
+    "title": "Tensor subobject by row and column conditions",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for X on I and Y on J define X ⊗ Y on I × J as the meet of <a href=\"#X003305N00057\">the column constraint</a> from X and <a href=\"#X003305N00058\">the row constraint</a> from Y.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00061",
+    "start": 169,
+    "end": 169,
+    "name": "GaussianFoundations.Lin.Sub.mem_reindex",
+    "kind": "Lemma",
+    "title": "Membership after reindexing",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, if e is a bijection from I to J, x on J lies in <a href=\"#X003305N00053\">the reindexing of X</a> exactly when x ∘ e ∈ X.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00040\">inverse-image membership</a> and evaluate <a href=\"#X003305N00009\">the coordinate pullback</a>.</p>"
+  },
+  {
+    "id": "X003305N00062",
+    "start": 170,
+    "end": 170,
+    "name": "GaussianFoundations.Lin.Sub.mem_prod",
+    "kind": "Lemma",
+    "title": "Membership in a two-block product",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, a tuple on I ⊔ J belongs to <a href=\"#X003305N00054\">X × Y</a> exactly when its I block lies in X and its J block lies in Y.</p>",
+    "proof": "<p>Use <a href=\"#X003305N00044\">membership in a meet</a> followed by <a href=\"#X003305N00040\">inverse-image membership</a> for the two block projections.</p>"
+  },
+  {
+    "id": "X003305N00063",
+    "start": 171,
+    "end": 171,
+    "name": "GaussianFoundations.Lin.Sub.mem_pi",
+    "kind": "Lemma",
+    "title": "Membership in a product of equal-sized blocks",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x on A × I belongs to <a href=\"#X003305N00055\">the product of Xₐ</a> exactly when i ↦ x(a,i) belongs to Xₐ for all a ∈ A.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00051\">intersection membership</a> to the inverse images. Each <a href=\"#X003305N00009\">pullback</a> extracts the corresponding block.</p>"
+  },
+  {
+    "id": "X003305N00064",
+    "start": 172,
+    "end": 173,
+    "name": "GaussianFoundations.Lin.Sub.mem_sigma",
+    "kind": "Lemma",
+    "title": "Membership in a product of varying blocks",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x on ∐ₐ Iₐ belongs to <a href=\"#X003305N00056\">the product of Xₐ</a> exactly when i ↦ x(a,i) on Iₐ belongs to Xₐ for every a.</p>",
+    "proof": "<p>Expand <a href=\"#X003305N00051\">the intersection condition</a> and use <a href=\"#X003305N00040\">inverse-image membership</a> for the restrictions to the individual blocks.</p>"
+  },
+  {
+    "id": "X003305N00065",
+    "start": 174,
+    "end": 174,
+    "name": "GaussianFoundations.Lin.Sub.mem_left",
+    "kind": "Lemma",
+    "title": "Testing the column constraint",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, a tuple x on I × J belongs to <a href=\"#X003305N00057\">the left extension</a> of X exactly when i ↦ x(i,j) lies in X for every j ∈ J.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00051\">intersection membership</a> and evaluate each column projection using <a href=\"#X003305N00009\">the pullback formula</a>.</p>"
+  },
+  {
+    "id": "X003305N00066",
+    "start": 175,
+    "end": 175,
+    "name": "GaussianFoundations.Lin.Sub.mem_right",
+    "kind": "Lemma",
+    "title": "Testing the row constraint",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, a tuple x on I × J belongs to <a href=\"#X003305N00058\">the right extension</a> of Y exactly when j ↦ x(i,j) lies in Y for every i ∈ I.</p>",
+    "proof": "<p>Use <a href=\"#X003305N00063\">the product membership formula</a> for the constant family Y.</p>"
+  },
+  {
+    "id": "X003305N00067",
+    "start": 176,
+    "end": 176,
+    "name": "GaussianFoundations.Lin.Sub.mem_pow",
+    "kind": "Lemma",
+    "title": "Membership in a power",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x ∈ <a href=\"#X003305N00059\">Q<sup>I</sup></a> if and only if for every i ∈ I the one-coordinate tuple with value xᵢ belongs to Q.</p>",
+    "proof": "<p>By <a href=\"#X003305N00051\">intersection membership</a> each projection to a single coordinate must belong to Q. The <a href=\"#X003305N00009\">pullback formula</a> evaluates this projection at xᵢ.</p>"
+  },
+  {
+    "id": "X003305N00068",
+    "start": 177,
+    "end": 178,
+    "name": "GaussianFoundations.Lin.Sub.mem_tens",
+    "kind": "Lemma",
+    "title": "Testing a tensor subobject",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, x ∈ <a href=\"#X003305N00060\">X ⊗ Y</a> exactly when every column lies in X and every row lies in Y.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00044\">membership in a meet</a> and then the <a href=\"#X003305N00065\">column</a> and <a href=\"#X003305N00066\">row</a> tests.</p>"
+  },
+  {
+    "id": "X003305N00069",
+    "start": 180,
+    "end": 181,
+    "name": "GaussianFoundations.Lin.Sub.gc",
+    "kind": "Lemma",
+    "title": "Adjunction of direct and inverse images",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, the <a href=\"#X003305N00037\">direct image</a> is left adjoint to the <a href=\"#X003305N00038\">inverse image</a> for the inclusion order.</p>",
+    "proof": "<p>An inclusion f<sub>∗</sub>X ≤ Y sends the image of every x ∈ X into Y, so X ≤ f<sup>∗</sup>Y. Conversely every element of the image has a preimage in X, and the second inclusion places its image in Y.</p>"
+  },
+  {
+    "id": "X003305N00070",
+    "start": 182,
+    "end": 182,
+    "name": "GaussianFoundations.Lin.Sub.map_le_iff",
+    "kind": "Lemma",
+    "title": "Transferring an inclusion across a matrix",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sub>∗</sub>X ≤ Y if and only if X ≤ f<sup>∗</sup>Y.</p>",
+    "proof": "<p>Evaluate <a href=\"#X003305N00069\">the adjunction</a> on X,Y.</p>"
+  },
+  {
+    "id": "X003305N00071",
+    "start": 183,
+    "end": 183,
+    "name": "GaussianFoundations.Lin.Sub.map_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of direct image",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, X ≤ Y implies f<sub>∗</sub>X ≤ f<sub>∗</sub>Y.</p>",
+    "proof": "<p>Use monotonicity of the left adjoint in <a href=\"#X003305N00069\">the image adjunction</a>.</p>"
+  },
+  {
+    "id": "X003305N00072",
+    "start": 184,
+    "end": 184,
+    "name": "GaussianFoundations.Lin.Sub.comap_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of inverse image",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, X ≤ Y implies f<sup>∗</sup>X ≤ f<sup>∗</sup>Y.</p>",
+    "proof": "<p>Use monotonicity of the right adjoint in <a href=\"#X003305N00069\">the image adjunction</a>.</p>"
+  },
+  {
+    "id": "X003305N00073",
+    "start": 185,
+    "end": 185,
+    "name": "GaussianFoundations.Lin.Sub.map_sup",
+    "kind": "Lemma",
+    "title": "Direct image preserves joins",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sub>∗</sub>(X ∨ Y) = f<sub>∗</sub>X ∨ f<sub>∗</sub>Y.</p>",
+    "proof": "<p>Apply preservation of binary joins by the <a href=\"#X003305N00069\">left adjoint</a>.</p>"
+  },
+  {
+    "id": "X003305N00074",
+    "start": 186,
+    "end": 186,
+    "name": "GaussianFoundations.Lin.Sub.comap_inf",
+    "kind": "Lemma",
+    "title": "Inverse image preserves meets",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sup>∗</sup>(X ∧ Y) = f<sup>∗</sup>X ∧ f<sup>∗</sup>Y.</p>",
+    "proof": "<p>Both subgroups consist of tuples x for which <a href=\"#X003305N00040\">f(x)</a> belongs to both X and Y.</p>"
+  },
+  {
+    "id": "X003305N00075",
+    "start": 187,
+    "end": 187,
+    "name": "GaussianFoundations.Lin.Sub.map_bot",
+    "kind": "Lemma",
+    "title": "Direct image of zero",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sub>∗</sub>⊥ = ⊥.</p>",
+    "proof": "<p>The <a href=\"#X003305N00069\">left adjoint</a> preserves the least element.</p>"
+  },
+  {
+    "id": "X003305N00076",
+    "start": 188,
+    "end": 188,
+    "name": "GaussianFoundations.Lin.Sub.comap_top",
+    "kind": "Lemma",
+    "title": "Inverse image of the whole group",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sup>∗</sup>⊤ = ⊤.</p>",
+    "proof": "<p>Every tuple maps to an element of <a href=\"#X003305N00046\">the whole group</a>.</p>"
+  },
+  {
+    "id": "X003305N00077",
+    "start": 189,
+    "end": 189,
+    "name": "GaussianFoundations.Lin.Sub.map_one",
+    "kind": "Lemma",
+    "title": "Direct image under the identity",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, the direct image of any X under 1 equals X.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00033\">extensionality</a>. By <a href=\"#X003305N00039\">the direct-image test</a> and <a href=\"#X003305N00019\">the identity formula</a>, membership amounts to being equal to some element of X.</p>"
+  },
+  {
+    "id": "X003305N00078",
+    "start": 190,
+    "end": 190,
+    "name": "GaussianFoundations.Lin.Sub.comap_one",
+    "kind": "Lemma",
+    "title": "Inverse image under the identity",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, the inverse image of any X under 1 equals X.</p>",
+    "proof": "<p>By <a href=\"#X003305N00040\">the inverse-image test</a> and <a href=\"#X003305N00019\">the identity formula</a>, membership of x amounts to x ∈ X.</p>"
+  },
+  {
+    "id": "X003305N00079",
+    "start": 191,
+    "end": 191,
+    "name": "GaussianFoundations.Lin.Sub.map_map",
+    "kind": "Lemma",
+    "title": "Composition of direct images",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given composable matrices f,g and a subobject X in the source of f, g<sub>∗</sub>(f<sub>∗</sub>X) = (g ∘ f)<sub>∗</sub>X.</p>",
+    "proof": "<p>Use <a href=\"#X003305N00039\">the image test</a> twice. Eliminating the intermediate tuple leaves an element x ∈ X with output g(f(x)), exactly <a href=\"#X003305N00007\">evaluation of the composite</a>.</p>"
+  },
+  {
+    "id": "X003305N00080",
+    "start": 192,
+    "end": 192,
+    "name": "GaussianFoundations.Lin.Sub.comap_comap",
+    "kind": "Lemma",
+    "title": "Composition of inverse images",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, given composable matrices f,g and a subobject Z in the target of g, f<sup>∗</sup>(g<sup>∗</sup>Z) = (g ∘ f)<sup>∗</sup>Z.</p>",
+    "proof": "<p>By <a href=\"#X003305N00040\">the inverse-image test</a> twice the condition on x is g(f(x)) ∈ Z. Use <a href=\"#X003305N00007\">composition of matrix actions</a>.</p>"
+  },
+  {
+    "id": "X003305N00081",
+    "start": 194,
+    "end": 194,
+    "name": "GaussianFoundations.Lin.Sub.map_inf_comap",
+    "kind": "Lemma",
+    "title": "Image of an intersection with an inverse image",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, one has f<sub>∗</sub>(X ∧ f<sup>∗</sup>Y) = f<sub>∗</sub>X ∧ Y.</p>",
+    "proof": "<p>A <a href=\"#X003305N00039\">witness</a> x ∈ X for y = f(x) lies in f<sup>∗</sup>Y precisely when y lies in Y, by <a href=\"#X003305N00040\">the inverse-image test</a>. This gives both inclusions.</p>"
+  },
+  {
+    "id": "X003305N00082",
+    "start": 196,
+    "end": 197,
+    "name": "GaussianFoundations.Lin.Sub.comap_map",
+    "kind": "Lemma",
+    "title": "Pulling an image back adds the kernel",
+    "body": "<p>For a <a href=\"#X003305N00001\">matrix</a> f between finite powers of a <a href=\"#X003305N00028\">linear system</a>, f<sup>∗</sup>(f<sub>∗</sub>X) = X ∨ <a href=\"#X003305N00052\">ker f</a>.</p>",
+    "proof": "<p>For x on the left choose y ∈ X with f(y) = f(x). Then x = y + (x − y) with x − y in the kernel, giving <a href=\"#X003305N00045\">membership in the join</a>. The reverse inclusion follows from <a href=\"#X003305N00069\">adjunction</a> for X and <a href=\"#X003305N00072\">monotonicity of inverse image</a> applied to ⊥ ≤ f<sub>∗</sub>X for the kernel.</p>"
+  },
+  {
+    "id": "X003305N00083",
+    "start": 199,
+    "end": 200,
+    "name": "GaussianFoundations.Lin.Sub.sup_eq_map",
+    "kind": "Lemma",
+    "title": "A join as the image of a product",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear system</a> L with finite coordinate sets, for X,Y on the same set, X ∨ Y is the direct image of <a href=\"#X003305N00054\">X × Y</a> under p₁ + p₂.</p>",
+    "proof": "<p>Apply <a href=\"#X003305N00041\">the subgroup sum formula</a> to the underlying subgroups and use <a href=\"#X003305N00033\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X003305N00084",
+    "start": 202,
+    "end": 204,
+    "name": "GaussianFoundations.Mat.IsSum",
+    "kind": "Definition",
+    "title": "Matrices exhibiting a direct sum",
+    "body": "<p>For a finite family of <a href=\"#X003305N00001\">matrices</a> pₐ from I to Jₐ, a direct sum presentation consists of the assertion that there exist matrices sₐ from Jₐ to I satisfying all of the following on every abelian group M.</p><ol><li>For each a, pₐsₐ acts as the identity on M<sup>Jₐ</sup>.</li><li>For a ≠ b, p<sub>b</sub>sₐ acts as zero.</li><li>For every x ∈ M<sup>I</sup>, ∑ₐ sₐ(pₐ(x)) = x.</li></ol>",
+    "proof": ""
+  },
+  {
+    "id": "X003305N00085",
+    "start": 206,
+    "end": 216,
+    "name": "GaussianFoundations.Mat.isSum_pull",
+    "kind": "Lemma",
+    "title": "Disjoint coordinate blocks exhibit a direct sum",
+    "body": "<p>Let eₐ from Jₐ to I be a finite family whose induced function ∐ₐ Jₐ → I is bijective. The <a href=\"#X003305N00008\">coordinate pullbacks</a> pₐ along eₐ give a <a href=\"#X003305N00084\">direct sum presentation</a>.</p>",
+    "proof": "<p>Bijectivity makes each eₐ injective and makes different block images disjoint. Choose sₐ as <a href=\"#X003305N00026\">extension by zero</a> along eₐ. On its own block, restriction after extension recovers the input by injectivity. On every other block the extension vanishes.</p><p>Given i ∈ I write i = eₐ(j) by surjectivity. At i only the a-th term in ∑<sub>b</sub> s<sub>b</sub>(p<sub>b</sub>(x)) can contribute. By <a href=\"#X003305N00027\">the extension formula</a> and <a href=\"#X003305N00009\">the pullback formula</a> it returns xᵢ.</p>"
+  }
+]

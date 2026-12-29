@@ -172,6 +172,12 @@ def run(options):
     archive=optional(LIB/'archive.json')
     register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
     register['noteHashes']={i:hashlib.sha256((H/f'{i:06d}.json').read_bytes()).hexdigest()[:12] for i in bank}
+    if register['mentions']:
+        # The numeric Mathlib locations in the packs refer to one shared table.
+        # Keep forward links, backlinks and table on the same revision in browsers.
+        digest=hashlib.sha256((LIB/'mentions.json').read_bytes())
+        if (LIB/'mathlib.pack').exists():digest.update((LIB/'mathlib.pack').read_bytes())
+        register['linkHash']=digest.hexdigest()[:12]
     register['coverage']={'expository':len(primary),'solution':solution_notes,
         'proofs':written_proofs,'arguments':total_proofs,'specification':len(record(2911)[-1])}
     if (LIB/'parallels.pack').exists():

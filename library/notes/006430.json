@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X006430N00001",
+    "start": 8,
+    "end": 12,
+    "name": "GaussianFoundations.Ranked",
+    "kind": "Definition",
+    "title": "Rank on a linear system",
+    "body": "<p>A ranked <a href=\"#X003305N00028\">linear system</a> assigns a real number r(X) to each <a href=\"#X003305N00029\">subobject</a> X on any index set. The whole group on one coordinate has rank one. On finite coordinate sets rank is strictly increasing under strict inclusion, and for every matrix f between finite powers and every subobject X in its source,</p><div class=\"formula\">r(X ∧ <a href=\"#X003305N00052\">ker f</a>) + r(<a href=\"#X003305N00037\">f<sub>∗</sub>X</a>) = r(X).</div>",
+    "proof": ""
+  },
+  {
+    "id": "X006430N00002",
+    "start": 18,
+    "end": 18,
+    "name": "GaussianFoundations.Ranked.rank_bot",
+    "kind": "Lemma",
+    "title": "Rank of the zero subobject",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, r(⊥) = 0.</p>",
+    "proof": "<p>Apply exactness to the identity matrix and X = ⊥. The intersection is ⊥ and the <a href=\"#X003305N00077\">identity image</a> is ⊥, giving r(⊥) + r(⊥) = r(⊥).</p>"
+  },
+  {
+    "id": "X006430N00003",
+    "start": 20,
+    "end": 23,
+    "name": "GaussianFoundations.Ranked.rank_map",
+    "kind": "Lemma",
+    "title": "Rank along an injective matrix action",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, suppose the only x ∈ X killed by f is zero and the image f<sub>∗</sub>X equals Y. Then r(Y) = r(X).</p>",
+    "proof": "<p>The hypothesis gives X ∧ ker f = ⊥. Substitute this and f<sub>∗</sub>X = Y into exactness, then use <a href=\"#X006430N00002\">the rank of zero</a>.</p>"
+  },
+  {
+    "id": "X006430N00004",
+    "start": 25,
+    "end": 31,
+    "name": "GaussianFoundations.Ranked.rank_prod",
+    "kind": "Lemma",
+    "title": "Additivity of rank on a product",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, r(<a href=\"#X003305N00054\">X × Y</a>) = r(X) + r(Y).</p>",
+    "proof": "<p>Use exactness on X × Y for <a href=\"#X003305N00010\">the first projection</a>. Its image is X since every x ∈ X lifts to (x,0). Its kernel inside the product consists of the pairs (0,y) with y ∈ Y. The <a href=\"#X003305N00025\">second inclusion</a> maps Y onto this kernel and kills only zero. Apply <a href=\"#X006430N00003\">the rank identity for an injection</a> and add the two contributions.</p>"
+  },
+  {
+    "id": "X006430N00005",
+    "start": 33,
+    "end": 43,
+    "name": "GaussianFoundations.Ranked.instance (rank lattice of finite subobjects)",
+    "kind": "Construction",
+    "title": "The rank lattice attached to a linear system",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, the <a href=\"#X003305N00042\">lattice of subobjects</a> on any fixed finite set is a <a href=\"#X003306N00001\">rank lattice</a> with the given rank.</p>",
+    "proof": "<p>The bottom rank is <a href=\"#X006430N00002\">zero</a>, and strict monotonicity is assumed. To obtain the valuation identity apply exactness to addition on X × Y. Its <a href=\"#X003305N00083\">image is X ∨ Y</a>. Its kernel inside the product consists of the pairs (x,−x) with x ∈ X ∧ Y, so <a href=\"#X006430N00003\">the diagonal with sign</a> gives that kernel rank r(X ∧ Y). By <a href=\"#X006430N00004\">rank additivity for products</a>, r(X ∨ Y) + r(X ∧ Y) = r(X) + r(Y).</p>"
+  },
+  {
+    "id": "X006430N00006",
+    "start": 47,
+    "end": 47,
+    "name": "GaussianFoundations.rk_exact",
+    "kind": "Lemma",
+    "title": "Rank exactness in the subobject lattice",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for every matrix f and source subobject X, r(X ∧ ker f) + r(f<sub>∗</sub>X) = r(X).</p>",
+    "proof": "<p>The <a href=\"#X006430N00005\">lattice rank</a> is the given rank, so this is its exactness axiom.</p>"
+  },
+  {
+    "id": "X006430N00007",
+    "start": 48,
+    "end": 48,
+    "name": "GaussianFoundations.rk_map_le",
+    "kind": "Lemma",
+    "title": "Taking an image cannot increase rank",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, r(f<sub>∗</sub>X) ≤ r(X) for every matrix f and source subobject X.</p>",
+    "proof": "<p>By <a href=\"#X006430N00006\">exactness</a>, subtract the <a href=\"#X003306N00003\">nonnegative</a> rank of X ∧ ker f from r(X).</p>"
+  },
+  {
+    "id": "X006430N00008",
+    "start": 49,
+    "end": 49,
+    "name": "GaussianFoundations.rk_map_eq",
+    "kind": "Lemma",
+    "title": "An injective image preserves rank",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, if x ∈ X and f(x) = 0 imply x = 0, then r(f<sub>∗</sub>X) = r(X).</p>",
+    "proof": "<p>Apply <a href=\"#X006430N00003\">the injective rank lemma</a> with Y equal to the image itself.</p>"
+  },
+  {
+    "id": "X006430N00009",
+    "start": 50,
+    "end": 50,
+    "name": "GaussianFoundations.rk_prod",
+    "kind": "Lemma",
+    "title": "Product formula for the lattice rank",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, the <a href=\"#X006430N00005\">lattice rank</a> of <a href=\"#X003305N00054\">X × Y</a> is r(X) + r(Y).</p>",
+    "proof": "<p>Apply <a href=\"#X006430N00004\">the product calculation</a> for the underlying rank function.</p>"
+  },
+  {
+    "id": "X006430N00010",
+    "start": 52,
+    "end": 53,
+    "name": "GaussianFoundations.Lin.Sub.reindex_eq_map",
+    "kind": "Lemma",
+    "title": "Reindexing as a direct image",
+    "body": "<p>Let L be any <a href=\"#X003305N00028\">linear system</a> and e a bijection from a finite set I to a finite set J. For X on I, <a href=\"#X003305N00053\">its reindexing along e</a> is the image of X under coordinate pullback along e⁻¹.</p>",
+    "proof": "<p>If x on J belongs to the reindexed subobject, <a href=\"#X003305N00061\">x ∘ e belongs to X</a> and pulling back along e⁻¹ recovers x. Conversely for y ∈ X the pullback y ∘ e⁻¹ restricts along e to y, so belongs to the reindexed subobject.</p>"
+  },
+  {
+    "id": "X006430N00011",
+    "start": 55,
+    "end": 56,
+    "name": "GaussianFoundations.rk_reindex",
+    "kind": "Lemma",
+    "title": "Invariance of rank under reindexing",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for each bijection e from I to J, reindexing a subobject X on I along e leaves its rank unchanged.</p>",
+    "proof": "<p>Write the reindexing as <a href=\"#X006430N00010\">the image under pullback along e⁻¹</a>. If this pullback of x vanishes then evaluation at e(i) gives xᵢ = 0 for every i. Apply <a href=\"#X006430N00008\">the injective image formula</a>.</p>"
+  },
+  {
+    "id": "X006430N00012",
+    "start": 58,
+    "end": 69,
+    "name": "GaussianFoundations.rk_sigma",
+    "kind": "Lemma",
+    "title": "Rank of a product with varying blocks",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, let A be finite and let Xₐ be a subobject on a finite set Iₐ for each a ∈ A. The <a href=\"#X003305N00056\">product on ∐ₐ Iₐ</a> has rank ∑ₐ r(Xₐ).</p>",
+    "proof": "<p>Induct on the finite type A, transporting the assertion across bijections by <a href=\"#X006430N00011\">reindexing invariance</a> and invariance of a finite sum. For A empty the coordinate set is empty, so the only tuple is zero and the rank is <a href=\"#X006430N00002\">zero</a>.</p><p>When adjoining a new index, identify the disjoint union with the new block followed by the disjoint union of the old blocks. By <a href=\"#X003305N00064\">the membership test</a> the resulting subobject is a two-block product. Use <a href=\"#X006430N00009\">the product formula</a>, the induction hypothesis and the decomposition of the sum.</p>"
+  },
+  {
+    "id": "X006430N00013",
+    "start": 71,
+    "end": 72,
+    "name": "GaussianFoundations.rk_pi",
+    "kind": "Lemma",
+    "title": "Rank of a product with equal coordinate types",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for a finite family Xₐ on the same I indexed by A, the <a href=\"#X003305N00055\">product on A × I</a> has rank ∑ₐ r(Xₐ).</p>",
+    "proof": "<p>Apply <a href=\"#X006430N00012\">the varying-block formula</a> to the constant coordinate family I, then <a href=\"#X006430N00011\">reindex</a> the disjoint union by its natural bijection with A × I. Both descriptions impose the same tests on every block.</p>"
+  },
+  {
+    "id": "X006430N00014",
+    "start": 74,
+    "end": 75,
+    "name": "GaussianFoundations.rk_right",
+    "kind": "Lemma",
+    "title": "Rank of a row constraint",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for X on I, its <a href=\"#X003305N00058\">right extension</a> to J × I has rank |J|r(X).</p>",
+    "proof": "<p>Choose an enumeration of the finite index set J. Apply <a href=\"#X006430N00013\">the equal-block product formula</a> to the constant family X and sum the constant ranks.</p>"
+  },
+  {
+    "id": "X006430N00015",
+    "start": 77,
+    "end": 78,
+    "name": "GaussianFoundations.rk_left",
+    "kind": "Lemma",
+    "title": "Rank of a column constraint",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for X on I, its <a href=\"#X003305N00057\">left extension</a> to I × J has rank |J|r(X).</p>",
+    "proof": "<p>Exchange the coordinates of J × I. The <a href=\"#X003305N00066\">row test</a> for the right extension becomes the <a href=\"#X003305N00065\">column test</a> for the left extension. Apply <a href=\"#X006430N00011\">reindexing invariance</a> and <a href=\"#X006430N00014\">the row formula</a>.</p>"
+  },
+  {
+    "id": "X006430N00016",
+    "start": 80,
+    "end": 81,
+    "name": "GaussianFoundations.rk_pow",
+    "kind": "Lemma",
+    "title": "Rank of a power",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for Q on a singleton, r(<a href=\"#X003305N00059\">Q<sup>I</sup></a>) = |I|r(Q).</p>",
+    "proof": "<p>Reindex I times the singleton by its natural bijection to I. The corresponding right extension of Q becomes Q<sup>I</sup> by <a href=\"#X003305N00067\">its membership test</a>. Apply <a href=\"#X006430N00011\">rank invariance</a> and <a href=\"#X006430N00014\">the row formula</a>.</p>"
+  },
+  {
+    "id": "X006430N00017",
+    "start": 83,
+    "end": 84,
+    "name": "GaussianFoundations.rk_top",
+    "kind": "Lemma",
+    "title": "Rank of the full finite power",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, the greatest subobject on I has rank |I|.</p>",
+    "proof": "<p>The greatest subobject is the I-th power of the one-coordinate top, by <a href=\"#X003305N00067\">membership in powers</a>. Use <a href=\"#X006430N00016\">the power formula</a> and the normalization r(⊤) = 1 on a singleton.</p>"
+  },
+  {
+    "id": "X006430N00018",
+    "start": 86,
+    "end": 86,
+    "name": "GaussianFoundations.rk_le_card",
+    "kind": "Lemma",
+    "title": "Coordinate bound for rank",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, every subobject X on I satisfies r(X) ≤ |I|.</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00002\">rank monotonicity</a> to X ≤ ⊤ and use <a href=\"#X006430N00017\">the top rank</a>.</p>"
+  },
+  {
+    "id": "X006430N00019",
+    "start": 87,
+    "end": 87,
+    "name": "GaussianFoundations.rk_le_one",
+    "kind": "Lemma",
+    "title": "Rank bound on one coordinate",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, every one-coordinate subobject X satisfies r(X) ≤ 1.</p>",
+    "proof": "<p>Apply <a href=\"#X006430N00018\">the coordinate bound</a> to a singleton.</p>"
+  },
+  {
+    "id": "X006430N00020",
+    "start": 89,
+    "end": 93,
+    "name": "GaussianFoundations.rk_comap",
+    "kind": "Lemma",
+    "title": "Rank of an inverse image",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for a matrix f from I to J and a subobject Y on J,</p><div class=\"formula\">r(<a href=\"#X003305N00038\">f<sup>∗</sup>Y</a>) = |I| − <a href=\"#X003306N00007\">exc</a>(f<sub>∗</sub>⊤,Y).</div>",
+    "proof": "<p>Set U = f<sub>∗</sub>⊤. The inverse image contains the kernel, and its image equals U ∧ Y by <a href=\"#X003305N00081\">the image-intersection identity</a>. Hence <a href=\"#X006430N00006\">exactness</a> gives r(f<sup>∗</sup>Y) = r(ker f) + r(U ∧ Y). Apply exactness also at top, whose rank is <a href=\"#X006430N00017\">the cardinality of I</a>, and eliminate r(ker f). The difference r(U) − r(U ∧ Y) is <a href=\"#X003306N00008\">the excess</a>.</p>"
+  },
+  {
+    "id": "X006430N00021",
+    "start": 95,
+    "end": 97,
+    "name": "GaussianFoundations.excess_map_le₃",
+    "kind": "Lemma",
+    "title": "Direct images contract excess",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for a matrix f and subobjects X,Y in its source, <a href=\"#X003306N00007\">exc</a>(f<sub>∗</sub>X,f<sub>∗</sub>Y) ≤ exc(X,Y).</p>",
+    "proof": "<p>Direct image <a href=\"#X003305N00073\">preserves joins</a>. Subtract <a href=\"#X006430N00006\">the exactness formulas</a> at X ∨ Y and Y. The right excess exceeds the left by r((X ∨ Y) ∧ ker f) − r(Y ∧ ker f). This difference is nonnegative by <a href=\"#X003306N00002\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X006430N00022",
+    "start": 99,
+    "end": 102,
+    "name": "GaussianFoundations.excess_comap_le₄",
+    "kind": "Lemma",
+    "title": "Inverse images contract excess",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for a matrix f and subobjects X,Y in its target, <a href=\"#X003306N00007\">exc</a>(f<sup>∗</sup>X,f<sup>∗</sup>Y) ≤ exc(X,Y).</p>",
+    "proof": "<p>Let U = f<sub>∗</sub>⊤. Use <a href=\"#X003306N00008\">the meet expression for excess</a>, <a href=\"#X003305N00074\">preservation of meets</a> and <a href=\"#X006430N00020\">the inverse-image rank formula</a>. The left side becomes exc(U,X ∧ Y) − exc(U,X). By <a href=\"#X003306N00018\">the triangle inequality</a> this is at most exc(X,X ∧ Y), which equals exc(X,Y).</p>"
+  },
+  {
+    "id": "X006430N00023",
+    "start": 104,
+    "end": 104,
+    "name": "GaussianFoundations.dist_map_le",
+    "kind": "Lemma",
+    "title": "Direct images are nonexpansive",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, d(f<sub>∗</sub>X,f<sub>∗</sub>Y) ≤ d(X,Y) for X,Y in the source of f.</p>",
+    "proof": "<p>Add <a href=\"#X006430N00021\">the direct-image excess inequality</a> in both orders. The two sums are the <a href=\"#X003306N00026\">rank distances</a>.</p>"
+  },
+  {
+    "id": "X006430N00024",
+    "start": 105,
+    "end": 106,
+    "name": "GaussianFoundations.dist_comap_le",
+    "kind": "Lemma",
+    "title": "Inverse images are nonexpansive",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, d(f<sup>∗</sup>X,f<sup>∗</sup>Y) ≤ d(X,Y) for X,Y in the target of f.</p>",
+    "proof": "<p>By <a href=\"#X003306N00026\">the distance formula</a>, add <a href=\"#X006430N00022\">the inverse-image excess inequality</a> for (X,Y) and (Y,X).</p>"
+  },
+  {
+    "id": "X006430N00025",
+    "start": 108,
+    "end": 108,
+    "name": "GaussianFoundations.Lin.Sub.continuous_map",
+    "kind": "Lemma",
+    "title": "Continuity of direct image",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for every matrix f the direct-image map is continuous in the <a href=\"#X003306N00025\">rank metrics</a>.</p>",
+    "proof": "<p>Its <a href=\"#X006430N00023\">distance inequality</a> makes it 1-Lipschitz, hence continuous.</p>"
+  },
+  {
+    "id": "X006430N00026",
+    "start": 109,
+    "end": 110,
+    "name": "GaussianFoundations.Lin.Sub.continuous_comap",
+    "kind": "Lemma",
+    "title": "Continuity of inverse image",
+    "body": "<p>In a <a href=\"#X006430N00001\">ranked linear system</a> with finite coordinate sets, for every matrix f the inverse-image map is continuous in the <a href=\"#X003306N00025\">rank metrics</a>.</p>",
+    "proof": "<p>The <a href=\"#X006430N00024\">distance inequality</a> gives a Lipschitz constant of one.</p>"
+  },
+  {
+    "id": "X006430N00027",
+    "start": 112,
+    "end": 113,
+    "name": "GaussianFoundations.Complete",
+    "kind": "Definition",
+    "title": "Completeness of a ranked linear system",
+    "body": "<p>A <a href=\"#X006430N00001\">ranked linear system</a> is complete when for every finite I the <a href=\"#X006430N00005\">lattice of subobjects</a> on I is a complete metric space for the <a href=\"#X003306N00025\">rank metric</a>.</p>",
+    "proof": ""
+  }
+]

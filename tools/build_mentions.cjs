@@ -69,7 +69,7 @@ function incoming(index){
 }
 const stop=new Set(('abbrev axiom def lemma theorem structure class instance example inductive where by generalize import end universe variable open scoped noncomputable '+
  'using show case with rename_i take from have haveI let letI suffices fun if then else match return matchAlts do as in at only this that false true True False type Type Prop Sort some none '+
- 'rfl simp simp_all simpa rw rwa nth_rw exact exact? apply apply? aesop decide norm_num grind constructor cases obtain rcases sorry admit done intro intros assumption inferInstance inferInstanceAs '+
+ 'by_cases by_contra push_neg norm_cast norm_num apply_fun ext1 rfl simp simp_all simpa rw rwa nth_rw exact exact? apply apply? aesop decide grind constructor cases obtain rcases sorry admit done intro intros assumption inferInstance inferInstanceAs '+
  'intros ext ring ring_nf convert induction change first skip refine omega left right all_goals linarith nlinarith gcongr syntax macro').split(/\s+/));
 const identifier=/[\p{L}_][\p{L}\p{M}\p{N}_'′!?]*(?:\.[\p{L}_][\p{L}\p{M}\p{N}_'′!?]*)*/gu;
 const localNames=/\b(?:haveI?|letI?|fun|intro|rintro|obtain|choose|rcases)\s+(?:⟨\s*)?([\p{L}\p{M}\p{N}_'′ ]+)/gu;

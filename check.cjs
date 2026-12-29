@@ -150,4 +150,5 @@ async function test(){
   }
   console.log(routes.size+' routes, '+refs.size+' linked addresses, '+links.size+' distinct pinned URLs, '+Object.keys(edition.notes).length+' English entries. All tests passed.');
 }
-test().catch(error=>{console.error(error);process.exitCode=1});
+module.exports={api,get,edition};
+if(require.main===module)test().catch(error=>{console.error(error);process.exitCode=1});

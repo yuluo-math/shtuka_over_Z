@@ -1,0 +1,192 @@
+[
+  {
+    "id": "X022324N00001",
+    "start": 13,
+    "end": 18,
+    "name": "RealFiltration.iInf_sup_mem_uIcc",
+    "kind": "Lemma",
+    "title": "An interval bound for a meet of joins",
+    "body": "<p>Write [U,V]<sub>u</sub> for the lattice interval from U ∧ V to U ∨ V. For any a,b ∈ ℝ,</p><div class=\"formula\">⋀<sub>t∈ℝ</sub> (x(t) ∨ y(a+b−t)) ∈ [x(a),y(b)]<sub>u</sub>.</div>",
+    "proof": "<p>The term at t = a gives the upper bound. For t ≤ a, x(t) dominates x(a) by <a href=\"#X015636N00011\">antitonicity</a>. For t ≥ a, the second step dominates y(b). Thus every term dominates x(a) ∧ y(b), as does their meet.</p>"
+  },
+  {
+    "id": "X022324N00002",
+    "start": 20,
+    "end": 31,
+    "name": "RealFiltration.instConeAdd",
+    "kind": "Construction",
+    "title": "Cone addition of real filtrations",
+    "body": "<p>Define the sum x ∔ y by the steps</p><div class=\"formula\">(x ∔ y)(c) = ⋀<sub>a∈ℝ</sub> (x(a) ∨ y(c−a)).</div>",
+    "proof": "<p>Each expression in the meet decreases in c, so their meet z(c) decreases. Fix a. For b &lt; c we have ⋀<sub>t &lt; c</sub> z(t) ≤ z(b) ≤ x(a) ∨ y(b−a). Let b approach c from the left using <a href=\"#X015636N00020\">left continuity</a>, <a href=\"#V043\">continuity of join</a> and <a href=\"#V046\">closed order</a>. Taking the meet over a shows ⋀<sub>t &lt; c</sub> z(t) ≤ z(c).</p><p>By <a href=\"#X022324N00001\">the interval bound</a> at c/2,c/2, the new step lies between the meet and join of the steps of 2x and 2y, using <a href=\"#X015636N00069\">the dilation formula</a>. Thus <a href=\"#X015636N00013\">the moment bound between filtrations</a> gives the remaining axiom of <a href=\"#X015636N00011\">a real filtration</a>.</p>"
+  },
+  {
+    "id": "X022324N00003",
+    "start": 35,
+    "end": 37,
+    "name": "RealFiltration.step_coneAdd_mem_uIcc",
+    "kind": "Lemma",
+    "title": "The sum step lies between the two input steps",
+    "body": "<p>For any real a,b, (x ∔ y)(a+b) belongs to [x(a),y(b)]<sub>u</sub>, the interval with endpoints x(a) ∧ y(b) and x(a) ∨ y(b).</p>",
+    "proof": "<p>Use <a href=\"#X022324N00001\">the meet-of-joins bound</a> with <a href=\"#X022324N00002\">the definition of addition</a>.</p>"
+  },
+  {
+    "id": "X022324N00004",
+    "start": 39,
+    "end": 41,
+    "name": "RealFiltration.step_inf_step_le_step_coneAdd",
+    "kind": "Lemma",
+    "title": "A meet lies below the sum step",
+    "body": "<p>For all a,b, x(a) ∧ y(b) ≤ (x ∔ y)(a+b).</p>",
+    "proof": "<p>Take the lower inequality in <a href=\"#X022324N00003\">the step interval</a>.</p>"
+  },
+  {
+    "id": "X022324N00005",
+    "start": 43,
+    "end": 45,
+    "name": "RealFiltration.step_coneAdd_le_sup",
+    "kind": "Lemma",
+    "title": "A join lies above the sum step",
+    "body": "<p>For all a,b, (x ∔ y)(a+b) ≤ x(a) ∨ y(b).</p>",
+    "proof": "<p>Take the upper inequality in <a href=\"#X022324N00003\">the step interval</a>.</p>"
+  },
+  {
+    "id": "X022324N00006",
+    "start": 47,
+    "end": 48,
+    "name": "RealFiltration.coneAdd_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of filtration addition",
+    "body": "<p>If x ≤ x′ and y ≤ y′, then x ∔ y ≤ x′ ∔ y′.</p>",
+    "proof": "<p>Use <a href=\"#X015636N00027\">the pointwise order</a>. At level c every join x(a) ∨ y(c−a) is bounded by its primed counterpart. Taking meets in <a href=\"#X022324N00002\">the sum formula</a> preserves the inequality.</p>"
+  },
+  {
+    "id": "X022324N00007",
+    "start": 50,
+    "end": 59,
+    "name": "mem_uIcc_inf_sup",
+    "kind": "Lemma",
+    "title": "A modular lattice interval identity",
+    "body": "<p>Suppose X′ ≤ X and Y′ ≤ Y in a modular lattice. If Z belongs to both [X,Y′]<sub>u</sub> and [X′,Y]<sub>u</sub>, then it belongs to [X ∧ Y,X′ ∨ Y′]<sub>u</sub>.</p>",
+    "proof": "<p>For the lower bound, apply modularity first using Y′ ≤ Y and then Y ∧ X′ ≤ X. This gives</p><div class=\"formula\">(X ∧ Y) ∧ (X′ ∨ Y′) = (Y ∧ X′) ∨ (Y′ ∧ X) ≤ Z.</div><p>For the upper bound, Z ≤ (X′ ∨ Y) ∧ (X ∨ Y′). Since X′ ≤ X ∨ Y′, modularity moves X′ outside the meet. Using Y′ ≤ Y on the remaining meet gives (X ∧ Y) ∨ (X′ ∨ Y′), as required.</p>"
+  },
+  {
+    "id": "X022324N00008",
+    "start": 61,
+    "end": 71,
+    "name": "RealFiltration.step_mem_uIcc_sort_shift",
+    "kind": "Lemma",
+    "title": "The step interval survives sorting and opposite shifts",
+    "body": "<p>Suppose z(a+b) ∈ [x(a),y(b)]<sub>u</sub> for all real a,b. For any real s this remains true after replacing x,y by T<sub>s</sub>(x ∧ y), T<sub>−s</sub>(x ∨ y), respectively.</p>",
+    "proof": "<p>First take s = 0. If a ≤ b, then x(b) ≤ x(a) and y(b) ≤ y(a). Apply <a href=\"#X022324N00007\">the modular interval identity</a> to the bounds at (a,b) and (b,a), using <a href=\"#V011\">modularity</a>. If b ≤ a, the inequalities x(a) ∧ y(a) ≤ x(a) ∧ y(b) and x(a) ∨ y(b) ≤ x(b) ∨ y(b) already give the desired interval.</p><p>For general s use the first conclusion at a−s,b+s. Their sum is a+b and <a href=\"#X015636N00042\">the translated steps</a> give the asserted endpoints.</p>"
+  },
+  {
+    "id": "X022324N00009",
+    "start": 73,
+    "end": 81,
+    "name": "RealFiltration.IsInterleaved.sort_shift",
+    "kind": "Lemma",
+    "title": "Halving an interleaving by sorting",
+    "body": "<p>Suppose x,y are <a href=\"#X015636N00050\">interleaved</a> at ρ ≥ 0. Then T<sub>ρ/4</sub>(x ∧ y) and T<sub>−ρ/4</sub>(x ∨ y) are interleaved at ρ/2.</p>",
+    "proof": "<p>Put p = x ∧ y and q = x ∨ y. We have p ≤ q ≤ T<sub>ρ</sub>p. The upper bound follows from the two cross inequalities of interleaving and <a href=\"#X015636N00048\">the nonnegative self-shifts</a>. Translating q ≤ T<sub>ρ</sub>p by −3ρ/4 yields T<sub>−3ρ/4</sub>q ≤ T<sub>ρ/4</sub>p. Translating p ≤ q by ρ/4 gives T<sub>ρ/4</sub>p ≤ T<sub>ρ/4</sub>q. By <a href=\"#X015636N00044\">composition of shifts</a> these are precisely the required bounds.</p>"
+  },
+  {
+    "id": "X022324N00010",
+    "start": 83,
+    "end": 111,
+    "name": "RealFiltration.exists_dist_lt_of_sort_shift",
+    "kind": "Proposition",
+    "title": "Approaching the diagonal while preserving a property",
+    "body": "<p>Let P be a property of ordered pairs of filtrations, true at (x,y). Suppose it passes from (u,v) to (T<sub>s</sub>(u ∧ v), T<sub>−s</sub>(u ∨ v)) for every real s. For each ε &gt; 0 there exist u,v with P(u,v) and d(u,v) &lt; ε.</p>",
+    "proof": "<p>Choose δ &gt; 0 with δ(2 + √m) &lt; ε, where m is the mass of L. By <a href=\"#X017974N00033\">convergence of truncations</a> choose a common R so that the two truncations x′,y′ have total squared error at most δ². Each is <a href=\"#X015636N00097\">bounded at R</a>, so <a href=\"#X015636N00053\">composition of interleavings</a> gives width 2R between them.</p><p>Operate simultaneously on (x,y) and (x′,y′). At stage n let ρ = 2R/2<sup>n</sup> and use shift ρ/4 on the meet, −ρ/4 on the join. The first pair retains P. By <a href=\"#X022324N00009\">the halving lemma</a> the second pair retains interleaving width at most ρ/2 after this move. The sum of squared distances between corresponding entries never increases, by <a href=\"#X017974N00031\">sorting</a> and <a href=\"#X020195N00023\">invariance under a common translation</a> of each comparison.</p><p>Choose n with ρ ≤ δ. Each entry of the first pair is now within δ of its partner. The two comparison entries are within δ√m by <a href=\"#X020195N00025\">the interleaving estimate</a>. The triangle inequality gives d(u,v) ≤ δ(2 + √m) &lt; ε.</p>"
+  },
+  {
+    "id": "X022324N00011",
+    "start": 113,
+    "end": 137,
+    "name": "RealFiltration.dist_half_sq_le",
+    "kind": "Theorem",
+    "title": "The midpoint inequality from the step condition",
+    "body": "<p>Suppose z(a+b) ∈ [x(a),y(b)]<sub>u</sub> for all real a,b. For every filtration w,</p><div class=\"formula\">d(w,z/2)² ≤ (d(w,x)² + d(w,y)²)/2 − d(x,y)²/4.</div>",
+    "proof": "<p>Let Φ(u,v) = (d(w,u)² + d(w,v)²)/2 − d(u,v)²/4 and m = z/2. Sorting u,v into their meet and join can only decrease Φ, by <a href=\"#X017974N00031\">the sorting inequality</a> against (w,w) and <a href=\"#X017974N00008\">equality of the two endpoint distances</a>. Opposite shifts leave Φ unchanged. Indeed the first two squared distances, after averaging, gain s(μ(u)−μ(v)) + s²m(L), exactly the gain in d(u,v)²/4 by <a href=\"#X020195N00023\">the translation formula</a>.</p><p>Use <a href=\"#X022324N00010\">approximation toward the diagonal</a> with P consisting of the step condition for z and the inequality Φ(u,v) ≤ Φ(x,y). The first part is preserved by <a href=\"#X022324N00008\">the sorted step estimate</a>, and the second by the preceding computation. This gives pairs as close together as desired.</p><p>For such a pair, using levels (a,a) gives u ∧ v ≤ m ≤ u ∨ v by <a href=\"#X015636N00069\">dilation of steps</a>. By <a href=\"#X017974N00007\">the interval diameter estimate</a> both u and v are within d(u,v) of m. Thus (m,m) lies in the closure of the sublevel set Φ ≤ Φ(x,y). This set is closed by continuity. Evaluating there gives d(w,m)² = Φ(m,m) ≤ Φ(x,y).</p>"
+  },
+  {
+    "id": "X022324N00012",
+    "start": 139,
+    "end": 144,
+    "name": "instance : CatZeroCone (RealFiltration L)",
+    "kind": "Construction",
+    "title": "The complete CAT(0) cone of real filtrations",
+    "body": "<p>For a complete metric lattice L, the filtration metric, zero filtration, dilation, pairing and <a href=\"#X022324N00002\">cone addition</a> equip Fil(L) with the structure of a <a href=\"#X013150N00003\">complete CAT(0) cone</a>.</p>",
+    "proof": "<p>Use <a href=\"#X017974N00030\">the metric</a> and <a href=\"#X017974N00035\">completeness</a>. The action laws follow from <a href=\"#X015636N00071\">unit dilation</a> and <a href=\"#X015636N00073\">composition</a>. For the pairing use <a href=\"#X020195N00019\">polarization</a> and <a href=\"#X020195N00015\">homogeneity in the first argument</a>. Finally <a href=\"#X022324N00003\">the step interval</a> for x ∔ y permits <a href=\"#X022324N00011\">the midpoint inequality</a> with z = x ∔ y.</p>"
+  },
+  {
+    "id": "X022324N00013",
+    "start": 146,
+    "end": 155,
+    "name": "RealFiltration.eq_coneAdd_of_step_mem_uIcc",
+    "kind": "Theorem",
+    "title": "Characterizing a filtration sum by its steps",
+    "body": "<p>If z(a+b) lies between x(a) ∧ y(b) and x(a) ∨ y(b) for every a,b, then z = x ∔ y.</p>",
+    "proof": "<p>Put m = z/2. In <a href=\"#X022324N00011\">the midpoint inequality</a> use w = x and w = y and add. This gives d(m,x)² + d(m,y)² ≤ d(x,y)²/2. Expand by <a href=\"#X013150N00015\">the cone distance formula</a>, <a href=\"#X013150N00022\">scaling the norm</a> and <a href=\"#X020195N00015\">homogeneity of the pairing</a>. Multiplying by two and rearranging gives</p><div class=\"formula\">‖z‖² + ‖x‖² + ‖y‖² + 2⟨x,y⟩ ≤ 2(⟨z,x⟩ + ⟨z,y⟩).</div><p>The <a href=\"#X013150N00034\">numerical criterion for a sum</a> proves the claim.</p>"
+  },
+  {
+    "id": "X022324N00014",
+    "start": 157,
+    "end": 160,
+    "name": "RealFiltration.translate_coneAdd_translate",
+    "kind": "Lemma",
+    "title": "Addition commutes with independent translations",
+    "body": "<p>For c,d ∈ ℝ, T<sub>c</sub>x ∔ T<sub>d</sub>y = T<sub>c+d</sub>(x ∔ y).</p>",
+    "proof": "<p>At a+b the proposed right side has step (x ∔ y)((a−c)+(b−d)). Apply <a href=\"#X022324N00003\">the step interval</a> to these two levels. By <a href=\"#X015636N00042\">translation of steps</a> its endpoints are the translated inputs at a,b. Conclude by <a href=\"#X022324N00013\">uniqueness</a>.</p>"
+  },
+  {
+    "id": "X022324N00015",
+    "start": 162,
+    "end": 164,
+    "name": "RealFiltration.coneAdd_const",
+    "kind": "Lemma",
+    "title": "Adding a constant translates a filtration",
+    "body": "<p>For any real c and <a href=\"#X015636N00063\">the constant filtration</a> C<sub>c</sub>, x ∔ C<sub>c</sub> = T<sub>c</sub>x.</p>",
+    "proof": "<p>Apply <a href=\"#X022324N00014\">the translation law</a> to x,0 with shifts 0,c. Use <a href=\"#X015636N00043\">translation by zero</a> and <a href=\"#X013150N00039\">the right identity of cone addition</a>.</p>"
+  },
+  {
+    "id": "X022324N00016",
+    "start": 166,
+    "end": 167,
+    "name": "RealFiltration.sort_shift_coneAdd",
+    "kind": "Lemma",
+    "title": "Sorting and opposite shifts preserve the sum",
+    "body": "<p>For any real s, T<sub>s</sub>(x ∧ y) ∔ T<sub>−s</sub>(x ∨ y) = x ∔ y.</p>",
+    "proof": "<p>The filtration x ∔ y satisfies <a href=\"#X022324N00003\">the step interval condition</a> for the original pair. By <a href=\"#X022324N00008\">preservation of the step interval</a> it satisfies the condition for the shifted, sorted pair. Apply <a href=\"#X022324N00013\">uniqueness</a>.</p>"
+  },
+  {
+    "id": "X022324N00017",
+    "start": 169,
+    "end": 173,
+    "name": "RealFiltration.indicator_coneAdd_indicator",
+    "kind": "Lemma",
+    "title": "The sum of two indicators",
+    "body": "<p>For S,T ∈ L,</p><div class=\"formula\">I<sub>S</sub> ∔ I<sub>T</sub> = I<sub>S∨T</sub> ∨ 2I<sub>S∧T</sub>.</div>",
+    "proof": "<p>By <a href=\"#X015636N00056\">the indicator formula</a> and <a href=\"#X015636N00079\">its dilated form</a>, the proposed right side at c = a+b takes the four successive values ⊤, S ∨ T, S ∧ T, ⊥ on the intervals cut at 0,1,2, each cut belonging to the interval on its left.</p><p>If c ≤ 0 at least one input step is ⊤. If c &gt; 2 at least one is ⊥. For 0 &lt; c ≤ 1 either both levels are positive and at most one, giving steps S,T, or one is nonpositive, giving ⊤ while the other step is at most S or T. In both cases S ∨ T lies between the meet and join. For 1 &lt; c ≤ 2 a nonpositive level forces the other above one, giving both extreme steps. Otherwise both levels are positive and at least one is at most one. The meet is at most S ∧ T and the join at least S ∧ T. Thus <a href=\"#X022324N00013\">the step criterion</a> applies.</p>"
+  },
+  {
+    "id": "X022324N00018",
+    "start": 175,
+    "end": 176,
+    "name": "RealFiltration.inner_const_right",
+    "kind": "Lemma",
+    "title": "Pairing with a constant",
+    "body": "<p>For any filtration x and real c, ⟨x,C<sub>c</sub>⟩ = c μ(x).</p>",
+    "proof": "<p>Write C<sub>c</sub> = T<sub>c</sub>0 by <a href=\"#X015636N00063\">definition</a>. Apply <a href=\"#X020195N00022\">translation of the second argument</a> and <a href=\"#X013150N00012\">vanishing against zero</a>.</p>"
+  },
+  {
+    "id": "X022324N00019",
+    "start": 178,
+    "end": 182,
+    "name": "RealFiltration.mean_coneAdd",
+    "kind": "Theorem",
+    "title": "Additivity of the mean under cone addition",
+    "body": "<p>For all x,y, μ(x ∔ y) = μ(x) + μ(y).</p>",
+    "proof": "<p>For each c ∈ ℝ use <a href=\"#X013150N00029\">superadditivity</a> with test C<sub>c</sub>. By <a href=\"#X020195N00020\">symmetry</a> and <a href=\"#X022324N00018\">the constant pairing formula</a> this gives c(μ(x)+μ(y)) ≤ c μ(x ∔ y). Taking c = 1 and c = −1 gives both inequalities.</p>"
+  }
+]
