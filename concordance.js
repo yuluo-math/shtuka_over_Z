@@ -75,7 +75,7 @@ async function challengePage(){
   const filters=`<select data-role aria-label="Filter by argument"><option value="">All entries</option>${roles.map(([k,label])=>`<option value="${k}">${label} (${number(count(k))})</option>`).join('')}</select>
     <select data-volume aria-label="Filter by solution volume"><option value="">All solution volumes</option>${volumes.filter(v=>byVolume.has(v.number)).map(v=>`<option value="${v.number}">${roman[v.number]} · ${esc(v.title)} (${number(byVolume.get(v.number))})</option>`).join('')}</select>`;
   const title='Challenge statements and solutions';
-  const body=crumb([entryRef('tags','Tag index')])+pageHead('Specification',title,`Browse all ${number(rows.length)} entries in the order of Challenge.lean. For each of its ${number(count('submitted'))} placeholders, the English statement is followed by the argument from the submitted solution. The Lean source is folded below.`)+
+  const body=crumb([entryRef('main-results','Main Results')])+pageHead('Specification',title,`Browse all ${number(rows.length)} entries in the order of Challenge.lean. For each of its ${number(count('submitted'))} placeholders, the English statement is followed by the argument from the submitted solution. The Lean source is folded below.`)+
     `<p class="locator">${moduleRef(2911,'Read in file order →')} ${entryRef('concordance','Compare the 3,858 target names →')}</p>
      <section id="challenge-index" aria-label="Challenge entries">${listQuery('Search English notes, names, or tags…',filters)}</section>`;
   return {title,body,view:'tags',bind(){
@@ -99,7 +99,7 @@ async function concordancePage(){
   const counts={};
   for(const [,kind] of rows)counts[kind]=(counts[kind]||0)+1;
   const status=rows.filter(r=>r[5].length).length;
-  const body=crumb([entryRef('tags','Tag index')])+
+  const body=crumb([entryRef('main-results','Main Results')])+
     pageHead('Specification and solution','Challenge concordance','The comparator names 29 main results, 492 auxiliary declarations and 3,337 generated proofs. Its order is preserved here.')+
     `<article class="overview"><p>Each name is linked to its written declaration in ${moduleRef(2911,'Challenge.lean')}. The ${entryRef('challenge','index of all 5,231 entries')} also includes declarations outside the comparator list. A generated proof is shown with its parent. An instance introduced by <code>deriving</code> is linked to the corresponding command. Placeholders in the specification carry no proof.</p>
     <p>${number(status)} of ${number(rows.length)} names have a matching solution header or parent in this edition. Links follow written names or the signatures of anonymous instances. The generated terms and elaborated types still need separate verification.</p></article>
@@ -131,7 +131,7 @@ async function comparatorTarget(pos){
     proof:spec.proof||(spec.placeholder?'<p>The specification uses a placeholder. The submitted solution follows below.</p>':'')}:parentNote;
   const list=await Promise.all(solutions.map(pairedSolution));
   const next=n=>n>0&&n<=rows.length?['c-'+n,'Target '+n]:null;
-  return {title:'Target '+pos+' · '+name,view:'tags',body:crumb([entryRef('tags','Tag index'),entryRef('concordance','Challenge concordance')])+
+  return {title:'Target '+pos+' · '+name,view:'tags',body:crumb([entryRef('main-results','Main Results'),entryRef('concordance','Challenge concordance')])+
     `<article class="single-target"><div class="eyebrow">Target ${number(pos)} <i></i> ${targetKind[role]}</div>
       <h1>${esc(specText.title)}</h1>
       ${role==='generated'?`<p>The comparator names an auxiliary proof generated for <code>${printed(name.split('._proof_')[0])}</code>. The excerpts locate the enclosing declaration. The numbered proof has no separate written declaration at this location.</p>`:''}

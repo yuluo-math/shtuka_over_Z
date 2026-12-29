@@ -33,8 +33,6 @@ async function declarationPage(raw){
     ${pagerLinks(near(place-1),near(place+1))}</article></div>`;
   return {title:id+' · '+title,body,view:id.startsWith('G')?'tags':'volumes',bind(){
     bindPanels();
-    const current=$('aside [aria-current]');
-    if(current&&current.offsetTop>current.closest('aside').clientHeight)current.closest('aside').scrollTop=current.offsetTop-90;
   }};
 }
 async function libraryView(id){
@@ -60,11 +58,11 @@ function notesPage(){
   const total=edition.mentions?.entries;
   const scope=total&&c?`<details class="connections edition-coverage"><summary>Coverage of the English edition</summary>
     <p>The solution contains ${number(total-c.specification)} written declarations and examples. ${number(c.solution)} of them have individual notes, including ${number(c.proofs)} theorems and lemmas with arguments. The other ${number(total-c.specification-c.solution)} have automatic English renderings.</p>
-    <p>The ${moduleRef(2911,'specification')} has ${number(c.specification)} entries of its own. The note count above also includes separate explanations of selected fields and generated declarations. The ${entryRef('concordance','concordance')} identifies the corresponding solution headers.</p>
-    <p>${number(c.pairedProofs)} of the ${number(c.placeholders)} entries with placeholders show the submitted argument directly beneath the specification. Another ${number(c.shared)} entries share a note across the two files because the written declarations match.</p>
+    <p>The ${moduleRef(2911,'specification')} has ${number(c.specification)} entries of its own. Each has an English explanation and a matching solution. The note count above also includes separate explanations of selected fields and generated declarations. The ${entryRef('concordance','concordance')} identifies the corresponding solution headers.</p>
+    <p>${number(c.pairedProofs)} of the ${number(c.placeholders)} entries with placeholders show the submitted argument directly beneath the specification. Of all specifications, ${number(c.writtenSpecs)} have their own notes and ${number(c.shared)} share a note across the two files because the written declarations match.</p>
     <p>Automatic readings follow formulas and proof steps in the written source. They can miss implicit assumptions, the meaning of notation or a tactic’s goal. Links follow written names and can be ambiguous. Mathematical review is ongoing.</p>
     </details>`:'';
-  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',headline)+scope+
+  return {title:'English notes',view:'tags',body:crumb([entryRef('main-results','Main Results')])+pageHead('English edition','Mathematical notes',headline)+scope+
     `<p class="locator">${entryRef('find-notes','Search English text →')} ${entryRef('challenge','Challenge statements and solutions')} ${entryRef('shtuka-files','Shtukas directory')} ${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));

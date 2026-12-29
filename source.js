@@ -71,13 +71,15 @@ async function initViewer(box){
     output.innerHTML=`<p class="hint" role="alert">${esc(e.message)} Close and reopen to retry, or follow the pinned GitHub link.</p>`;
   }
 }
-function bindPanels(){
-  Concordant.bind();
-  for(const el of document.querySelectorAll('details.source-box')){
+function bindPanels(scope=document){
+  if(scope===document)Concordant.bind();
+  for(const el of scope.querySelectorAll('details.source-box')){
+    if(el.dataset.bound)continue;
+    el.dataset.bound='yes';
     el.addEventListener('toggle',()=>initViewer(el));
     if(el.open)initViewer(el);
   }
-  for(const box of document.querySelectorAll('[data-ref-filter]')){
+  for(const box of scope.querySelectorAll('[data-ref-filter]')){
     const filter=box.querySelector('input');
     const items=Array.from(box.querySelectorAll('li'));
     filter.oninput=()=>{

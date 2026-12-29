@@ -44,7 +44,7 @@ async function test(){
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-  const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const core=new Set(['home','main-results','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
     'imports-47635','imports-51286','m-015828-6','E015828L000210','c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
   for(const i of new Set([...edition.exports.withoutHeaders,...Object.keys(edition.moduleGuides),8,15379,47950,111859]))
@@ -160,8 +160,13 @@ async function test(){
       assert(html.includes('paired-solution')&&!html.includes('No matching solution'),id);
       if(+id.slice(2)<=29)assert(/placeholder/.test(html)&&html.includes('Proof status'),id);
     }
-    if(chapters.some(c=>c.id===id))assert(html.includes('Lean source for this chapter'),id);
+    if(chapters.some(c=>api.chapterId(c)===id))assert(html.includes('Lean source for this chapter'),id);
     if(id==='notes'&&edition.mentions?.entries)assert(html.includes('Coverage of the English edition'));
+    if(['home','volumes','tags','main-results'].includes(id)||Object.hasOwn(tags,id)){
+      assert(html.includes('>Main Results</h1>')&&!/tag index/i.test(html));
+      assert(html.indexOf('id="main-results"')<html.indexOf('id="volumes"'));
+      assert.deepEqual([...html.matchAll(/<details class="result" id="([GSAW]\d{3})">/g)].map(m=>m[1]),Object.keys(tags));
+    }
     if(id==='home'||id==='volumes'){
       const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
       assert.equal(sections.length,volumes.length);
@@ -170,10 +175,39 @@ async function test(){
         const targets=Array.from(body.matchAll(/href="#div-([\d.]+)"/g),m=>m[1]);
         assert.equal(targets.join(','),volumes[i].sections.map(s=>s[0]).join(','));
       }
-      for(const c of chapters)assert(html.includes('href="#'+c.id+'"'));
+      for(const c of chapters)assert(html.includes('href="#'+api.chapterId(c)+'"'));
     }
-    if(notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
+    if(id==='guide-G026')pages.set('G026',html);
+    else if(id!=='G026'&&notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
   };
+  const tree=api.contentsTree();
+  for(const div of allDivisions.keys())assert(tree.includes('href="#div-'+div+'"'));
+  for(const id of ['main-results',...volumes.map(v=>'book-'+v.number)])assert(tree.includes('href="#'+id+'"'));
+  for(const id of [...Object.keys(tags),...Object.keys(manifest.aliases).filter(k=>!Object.hasOwn(tags,k))]){
+    const body=await api.citationBody(id);
+    const start=body.indexOf('class="note-body"'),source=body.indexOf('class="source-box"'),proof=body.indexOf('class="argument"');
+    assert(start>=0&&source>start,id);
+    if(proof>=0||id.startsWith('G'))assert(proof>start&&proof<source,id);
+    if(Object.hasOwn(tags,id)){
+      const panels=[...body.matchAll(/data-file="(\d+)" data-start="(\d+)" data-end="(\d+)"/g)];
+      const sources=tags[id].links;
+      assert.equal(panels.length,sources.length,id);
+      for(const [,i,a,b] of panels){
+        const m=await api.moduleData(+i);
+        assert(+a>0&&+a<=+b&&+b<=m.lines,id);
+        assert(sources.includes(m.path+'.lean#L'+a+(b===a?'':'-L'+b)),id+' '+a+' '+b);
+      }
+      assert(!/<details class="source-box"[^>]*\sopen(?:\s|>)/.test(body));
+    }
+  }
+  const challenge=await api.challengeRows();
+  assert.equal(challenge.length,5231);
+  const direct=challenge.filter(row=>edition.notes[row.id]).length;
+  assert.equal(direct,edition.coverage.writtenSpecs);
+  assert.equal(direct+edition.coverage.shared,5231);
+  assert.equal(challenge.filter(row=>edition.notes[row.sol]).length,5231);
+  assert.equal(edition.coverage.matched,5231);
+  assert.equal(edition.coverage.pairedProofs,516);
   for(const id of routes)await validate(id);
   for(const id of [...refs].sort()){
     if(core.has(id)||/^imports-(47635|51286)$/.test(id)||id.startsWith('U')&&edition.notes[id])continue;

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X016037N00001",
+    "start": 10,
+    "end": 10,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.cx",
+    "kind": "Definition",
+    "title": "Viewing integer vectors over ℂ",
+    "body": "<p>Write x<sub>ℂ</sub> for the complex vector obtained by applying the integer embedding to every coordinate of x.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016037N00002",
+    "start": 13,
+    "end": 13,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.complexCast_smul_sub_smul",
+    "kind": "Lemma",
+    "title": "Complexification of an integer combination",
+    "body": "<p>For integers a,b and integer vectors x,y, <a href=\"#X016037N00001\">(ax−by)<sub>ℂ</sub></a> = ax<sub>ℂ</sub>−by<sub>ℂ</sub>.</p>",
+    "proof": "<p>Apply preservation of multiplication and subtraction to every coordinate.</p>"
+  },
+  {
+    "id": "X016037N00003",
+    "start": 15,
+    "end": 16,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.form_complexify",
+    "kind": "Lemma",
+    "title": "Complexification of a bilinear expression",
+    "body": "<p>For finite integer vectors x,y and a square integer matrix Q one has <a href=\"#X013640N00005\">H<sub>Q</sub></a>(<a href=\"#X016037N00001\">x<sub>ℂ</sub></a>,y<sub>ℂ</sub>) = xᵀQy viewed in ℂ.</p>",
+    "proof": "<p>Use <a href=\"#X013640N00006\">the coordinate sums</a>. Conjugation fixes integers and the integer embedding commutes with the finite sums.</p>"
+  },
+  {
+    "id": "X016037N00004",
+    "start": 18,
+    "end": 20,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.IsMod",
+    "kind": "Definition",
+    "title": "A family closed under moderate combinations",
+    "body": "<p>For an <a href=\"#X003696N00001\">index I</a> consider a set M of sequences of finite integer vectors. Require each coordinate of any member to lie in <a href=\"#X011343N00018\">the moderate sequence ring</a>, and ax−by ∈ M for x,y ∈ M and a,b from that ring.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016037N00005",
+    "start": 24,
+    "end": 64,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.gram",
+    "kind": "Lemma",
+    "title": "Transferring positivity to a finite complex span",
+    "body": "<p>Let Q be a sequence of integer matrices with <a href=\"#X009042N00004\">moderate entries</a> and M a <a href=\"#X016037N00004\">family closed under moderate combinations</a>. Assume each x ∈ M is eventually zero or eventually satisfies xᵀQx &gt; 0. For any fixed finite list vₖ ∈ M, eventually every nonzero t in the complex span of the <a href=\"#X016037N00001\">complexified</a> vₖ at that index has Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
+    "proof": "<p>Induct on the list. The empty span is zero. Drop a first vector v if it is eventually zero. Otherwise B(v,v) &gt; 0 eventually, where B(x,y) = xᵀQy. The entries B(vⱼ,vₖ) are moderate by <a href=\"#X011343N00019\">finite summation</a> in the moderate ring. Replace each remaining vector w by 2B(v,v)w−(B(v,w)+B(w,v))v, which still belongs to M. Apply induction to this shorter list.</p><p>By <a href=\"#X016037N00002\">complexification of combinations</a>, any t has the form dv<sub>ℂ</sub>+y with y in the new span. By <a href=\"#X016037N00003\">the complexified pairing formula</a>, H<sub>Q+Qᵀ</sub>(v<sub>ℂ</sub>,y) = 0. Using <a href=\"#X013640N00007\">transpose conjugation</a> the two cross terms have zero total real part. Thus the real value is ∣d∣²B(v,v)+Re H<sub>Q</sub>(y,y). The second term is positive if y ≠ 0 by induction. If y = 0 then d ≠ 0 and the first term is positive.</p>"
+  },
+  {
+    "id": "X016037N00006",
+    "start": 66,
+    "end": 94,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.eliminate",
+    "kind": "Lemma",
+    "title": "Transferring positivity subject to finitely many equations",
+    "body": "<p>Let Q,A be integer matrix sequences with <a href=\"#X009042N00004\">moderate entries</a>, Q square. Let M satisfy <a href=\"#X016037N00004\">closure under moderate combinations</a> and fix a finite set s of rows of A. Suppose each x ∈ M satisfying those rows of Ax = 0 eventually is either eventually zero or eventually has xᵀQx &gt; 0. For any fixed finite family vₖ ∈ M, eventually each nonzero complex linear combination t of their images satisfying the chosen rows at that index has Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
+    "proof": "<p>Induct on s, with <a href=\"#X016037N00005\">the finite span lemma</a> for no equations. Pick a row and denote its evaluation on vₖ by lₖ. These sequences are moderate by <a href=\"#X011343N00019\">finite summation</a>. Restrict M to the sequences satisfying this row eventually, which preserves the required closure. If every lₖ vanishes eventually, apply induction there with the other rows.</p><p>Otherwise some lₐ is eventually nonzero by the ultrafilter property. Replace vₖ by lₐvₖ−lₖvₐ. These vectors satisfy the chosen row exactly. Whenever t = ∑ₖ cₖ(vₖ)<sub>ℂ</sub> satisfies it, ∑ₖ cₖlₖ = 0. By <a href=\"#X016037N00002\">complexification</a> the new vectors reproduce t with coefficients cₖ/lₐ. Apply induction to the remaining equations.</p>"
+  },
+  {
+    "id": "X016037N00007",
+    "start": 96,
+    "end": 105,
+    "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.transfer",
+    "kind": "Theorem",
+    "title": "From moderate integral solutions to every complex solution",
+    "body": "<p>Let Q,A be finite integer matrix sequences with <a href=\"#X009042N00004\">moderate entries</a>, Q square. Suppose every coordinatewise moderate integer vector sequence x with Ax eventually zero either vanishes eventually or has xᵀQx eventually positive. Then eventually every nonzero complex vector t with At = 0 satisfies Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
+    "proof": "<p>Take M to be all coordinatewise moderate integer vector sequences, closed under <a href=\"#X016037N00004\">the required combinations</a> by <a href=\"#X011343N00018\">the ring property</a>. Use the constant standard basis vectors and all rows of A in <a href=\"#X016037N00006\">the elimination theorem</a>. The row conditions combine into eventual vanishing of Ax by finiteness. At each index the complexified standard vectors span all complex vectors.</p>"
+  }
+]

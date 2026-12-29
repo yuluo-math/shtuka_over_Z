@@ -63,7 +63,7 @@ const canonical=id=>manifest?.aliases[id]||id;
 const noteData=async i=>moduleNotes.has(i)?dataFile('notes/'+String(i).padStart(6,'0')+'.json'):[];
 const crumb=links=>'<div class="breadcrumbs" aria-label="Location">'+links.join(' <span aria-hidden="true">/</span> ')+'</div>';
 function ancestry(div,selected=false){
-  if(!div)return [entryRef('tags','Tag index'),entryRef('challenge','Challenge')];
+  if(!div)return [entryRef('main-results','Main Results'),entryRef('challenge','Challenge')];
   const {v,row}=allDivisions.get(div);
   return [entryRef('book-'+v.number,'Contents'),entryRef('vol-'+v.number,roman[v.number]+' · '+v.title),
     ...(selected?[entryRef('div-'+div,div+' '+readable(row[1]))]:[])];

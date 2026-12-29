@@ -76,6 +76,7 @@ function backlinks(id) {
 const collapsed = new Set();
 const divisionCount = volumes.reduce((n,v)=>n+v.sections.length,0);
 const moduleCount = volumes.reduce((n,v)=>n+v.sections.reduce((sum,d)=>sum+d[2],0),0);
+function chapterId(c){return c.id==='G026'?'guide-G026':c.id}
 function book(v) {
   const n=v.number;
   const related=n===11?chapters.slice(0,3):n===15?chapters.slice(3):[];
@@ -87,23 +88,15 @@ function book(v) {
     </summary>
     <div class="book-body">
       <ol class="subdirs">${v.sections.map(([id,title])=>`<li><a href="#div-${id}"><span>${id}</span>${esc(readable(title))}</a></li>`).join('')}</ol>
-      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${n===11?'<a href="#shtuka-files">All source folders →</a>':''}${related.map(c=>`<a href="#${c.id}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
+      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${n===11?'<a href="#shtuka-files">All source folders →</a>':''}${related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
       <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
     </div>
   </details>`;
 }
 function home(){
-  return `<section class="hero">
-    <div class="intro">
-      <h1>Table of contents</h1>
-      <p>${volumes.length} volumes <span>·</span> ${divisionCount} divisions <span>·</span> ${number(moduleCount)} Lean modules</p>
-    </div>
-    <canvas width="1668" height="1170" aria-hidden="true"></canvas>
-  </section>
-  <section class="contents" aria-label="Volumes">
-    <div class="volume-jump">
-      <div class="eyebrow">Volumes</div>
-      <ol>${volumes.map(v=>`<li><a href="#book-${v.number}"><span>${roman[v.number]}</span>${esc(v.title)}</a></li>`).join('')}</ol>
+  return mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
+    <div class="vol-heading"><h2>Volumes</h2>
+      <p>${volumes.length} volumes · ${divisionCount} divisions · ${number(moduleCount)} Lean modules</p>
     </div>
     <div class="catalog-list">
       <div class="catalog-tools">
@@ -114,7 +107,7 @@ function home(){
       ${volumes.map(book).join('')}
     </div>
   </section>
-  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#challenge">Challenge index</a> pairs all 5,231 written entries with their solutions. The <a href="#concordance">concordance</a> lists comparator names. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
+  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#main-results">Main Results</a> section pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#challenge">Challenge index</a> pairs all 5,231 written entries with their solutions. The <a href="#concordance">concordance</a> lists comparator names. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
 }
 function bindContents(){
   const books=Array.from(document.querySelectorAll('.catalog-list details.book'));
@@ -174,20 +167,20 @@ function chapterSource(chapter){
 }
 function reader(chapter) {
   const i=chapters.indexOf(chapter), prev=chapters[i-1], next=chapters[i+1];
-  return `<div class="reading"><aside><a class="back" href="#home">← All volumes</a>
+  return `<div class="reading"><aside><a class="back" href="#volumes">← All volumes</a>
     <div class="eyebrow">Shtukas over ℤ</div>
-    <ol>${chapters.map((c,j)=>`<li><a href="#${c.id}" ${i===j?'aria-current="page"':''}><span>${pad(j+1)}</span>${c.title}</a></li>`).join('')}</ol>
+    <ol>${chapters.map((c,j)=>`<li><a href="#${chapterId(c)}" ${i===j?'aria-current="page"':''}><span>${pad(j+1)}</span>${c.title}</a></li>`).join('')}</ol>
     <div class="onpage"><div class="eyebrow">On this page</div>${chapter.sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</div></aside>
     <article>
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
-      <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}${chapter.id==='G026'?'':entryRef('shtuka-files','Shtukas directory')}</div>
+      <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}${chapter.id==='G026'?entryRef('G026','G026 · Main Results'):entryRef('shtuka-files','Shtukas directory')}</div>
       ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.X128940N00002?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
       ${focusLink(+chapter.module)}${chapterSource(chapter)}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
-      <div class="pager"><a href="#${prev?.id||'home'}">← ${prev?.title||'All volumes'}</a><a href="#${next?.id||'tags'}">${next?.title||'Tag index'} →</a></div>
+      <div class="pager"><a href="#${prev?chapterId(prev):'volumes'}">← ${prev?.title||'All volumes'}</a><a href="#${next?chapterId(next):'main-results'}">${next?.title||'Main Results'} →</a></div>
     </article></div>`;
 }
 function pageHead(kicker,title,subtitle){
@@ -202,32 +195,16 @@ function volume(v) {
       <div><h2><a href="#div-${id}">${esc(readable(title))}</a></h2>${files.map(f=>src(f,esc(f),'file')).join(' ')}</div>
       <span class="count">${number(n)} module${n===1?'':'s'}</span></div>`).join('');
 }
-function tagIndex(){
-  return pageHead('Source concordance','Tag index','Each main tag pairs the specification in Challenge.lean with its submitted solution. The thematic tags retain the original source locations.')+
-    '<div class="jump"><a href="#notes">English notes →</a><a href="#find-notes">Search English text →</a><a href="#challenge">All Challenge entries →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
-    Object.entries({G:'Main results',S:'Shtukas',A:'Adelic models',W:'Weights'}).map(([letter,title])=>`
-      <section id="group-${letter}" tabindex="-1" class="taggroup"><h2>${title}</h2>
-      ${Object.entries(tags).filter(([id])=>id.startsWith(letter)).map(([id,t])=>`
-        <a class="row tagrow" href="#${id}"><span class="num">${id}</span><div><h3>${esc(edition.topics[id]?.title||t.title)}</h3>
-        <code>${esc(t.name||t.links[0])}</code></div>${arrow}</a>`).join('')}</section>`).join('');
-}
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');
   return '<div class="source-list">'+t.links.map((s,i)=>src(s,'<b>'+(isMain?['Specification','Solution'][i]:'Source '+pad(i+1))+'</b><code>'+esc(s)+'</code>','row')).join('')+'</div>';
 }
-function relatedTags(id){
+function relatedTags(id,back=true){
   const t=tags[id];
   const links=(label,arr)=>arr.length?'<div class="backlinks"><span>'+label+'</span>'+arr.map(k=>`<a href="#${k}">${k} · ${esc(tags[k].title)}</a>`).join('')+'</div>':'';
-  return links(id==='G020'?'Alias of':'Conjuncts',t.refs)+links('Referenced by',Object.keys(tags).filter(k=>tags[k].refs.includes(id)))+'<p class="related"><a href="#tags">← Tag index</a></p>';
+  return links(id==='G020'?'Alias of':'Conjuncts',t.refs)+links('Referenced by',Object.keys(tags).filter(k=>tags[k].refs.includes(id)))+(back?'<p class="related"><a href="#main-results">← Main Results</a></p>':'');
 }
-function tag(id){
-  const t=tags[id];
-  const topic=edition.topics[id];
-  return '<a class="back" href="#tags">← Tag index</a>'+pageHead('Tag '+id,esc(topic?.title||t.title),esc(topic?.summary||t.name||'This tag records the original source references.'))+
-    (topic?'<article class="overview">'+topic.body+'</article>'+noteHighlights(topic.links,'Related entries'):'')+
-    targetLinks(id)+relatedTags(id)+
-    (id.startsWith('S')?'<p class="related"><a href="#G026">Read the G026 guide →</a></p>':'');
-}
+const updateContents=installContents();
 let viewEpoch=0;
 async function route() {
   const stamp=++viewEpoch;
@@ -235,21 +212,26 @@ async function route() {
   const hash=location.hash.slice(1)||'home';
   const id=/^([a-z]\d{3}|x\d{6}n\d{5}(f\d+)?)$/i.test(hash)?hash.toUpperCase():hash;
   if(id==='main' && main.querySelector('h1')){main.focus();return}
-  let view='volumes',title='Table of contents',body,bind,focus='';
+  let view='volumes',title='Volumes',body,bind,focus='';
   const jumpTo=volumes.find(v=>'book-'+v.number===id);
   const v=volumes.find(v=>'vol-'+v.number===id);
-  if(id==='home'||id==='main'||id==='volumes'||jumpTo){
-    if(jumpTo){collapsed.delete(jumpTo.number);focus=id}
-    body=home();
+  const isTag=Object.hasOwn(tags,id),group=/^group-[GSAW]$/.test(id);
+  const isHome=['home','main','tags','main-results','volumes'].includes(id)||!!jumpTo||group||isTag;
+  if(isHome){
+    if(jumpTo)collapsed.delete(jumpTo.number);
+    if(!jumpTo&&id!=='volumes'){
+      title=isTag?id+' · '+resultName(id):'Main Results';view='tags';
+    }
+    if(jumpTo||id==='volumes'||group||isTag)focus=id;
+    // Preserve other disclosures when following a bookmark within the contents.
+    if(!main.querySelectorAll('#main-results').length)body=home();
   }
-  else if(notes.has(id)){
-    view='guide';const c=notes.get(id).chapter;body=reader(c);title=c.title;bind=bindPanels;
-    if(id!==c.id)focus=id;
+  else if(id==='guide-G026'||notes.has(id)){
+    view='guide';const c=notes.get(id==='guide-G026'?'G026':id).chapter;
+    body=reader(c);title=c.title;bind=bindPanels;
+    if(id!==chapterId(c))focus=id;
   }
   else if(v){view='volumes';title=v.title;body=volume(v)}
-  else if(id==='tags'||/^group-[GSAW]$/.test(id)){
-    view='tags';title='Tag index';body=tagIndex();if(id!=='tags')focus=id;
-  } else if(Object.hasOwn(tags,id)&&!Object.hasOwn(edition.notes,id)){view='tags';title=id+' · '+(edition.topics[id]?.title||tags[id].title);body=tag(id)}
   else {
     main.setAttribute('aria-busy','true');
     const timer=setTimeout(()=>{if(viewEpoch===stamp)main.innerHTML='<p class="loading" role="status">Opening the handbook…</p>'},225);
@@ -268,11 +250,20 @@ async function route() {
   main.removeAttribute('aria-busy');
   document.title=title+' · The GLₙ Handbook';
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  main.innerHTML=body;
-  if($('canvas'))drawKnot($('canvas'));
-  bindContents();
-  if(bind)bind();
-  const target=jumpTo?$('#'+focus+' summary'):document.getElementById(focus)||main;
+  if(body!==undefined){
+    main.innerHTML=body;
+    if($('canvas'))drawKnot($('canvas'));
+    bindContents();
+    bindResults();
+    if(bind)bind();
+  }
+  updateContents(id,isHome);
+  let target=document.getElementById(focus)||main;
+  if(jumpTo||isTag){
+    target.open=true;
+    if(isTag&&document.createElement)fillCitation(target.querySelector('.result-content'),id);
+    target=target.querySelector('summary');
+  }
   target.focus({preventScroll:true});
   if(focus)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
@@ -300,6 +291,7 @@ $('#close-search').onclick=()=>modal.close();
 input.addEventListener('input',search);
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('a'))modal.close()});
 document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('drawer-open'))return;
   if(!modal.open && (!e.target.closest?.('input,textarea,select,[contenteditable]')||e.ctrlKey||e.metaKey) && (e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){e.preventDefault();openSearch();return}
   if(!modal.open||e.target.closest?.('button'))return;
   const items=Array.from(document.querySelectorAll('#hits a')),i=items.indexOf(document.activeElement);
@@ -307,8 +299,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(items[i+(e.key==='ArrowDown'?1:-1)]||input).focus()}
 });
 document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   const a=e.target.closest('a[href^="#"]');
-  if(a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && a.hash===location.hash){e.preventDefault();route()}
+  if(!a)return;
+  if(toggleCitation(a)){e.preventDefault();return}
+  if(a.hash===location.hash){e.preventDefault();route()}
 });
 $('.skip').onclick=e=>{e.preventDefault();main.focus()};
 window.addEventListener('hashchange',route);

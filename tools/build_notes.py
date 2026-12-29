@@ -209,7 +209,19 @@ def run(options):
         assert i!=2911 and record(i)[2]==d and x in primary,(d,key,i)
         divisions[d]['selection']=key
     archive=optional(LIB/'archive.json')
-    register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
+    # Resolve the short list of bookmarked source ranges at build time.
+    # Expanding a topic should not download the full module directory.
+    catalog=json.loads((ROOT/'catalog.js').read_text().split('=',1)[1].strip().removesuffix(';'))
+    assert catalog['revision']==M['revision']
+    bookmark_files={}
+    for t in catalog['tags'].values():
+        for ref in t['links']:
+            path,lines=ref.split('#L')
+            a,*b=map(int,lines.split('-L'))
+            i=PATHIDS[path]
+            assert 1<=a<=(b[0] if b else a)<=record(i)[1],ref
+            bookmark_files[path]=i
+    register={'resultFiles':bookmark_files,'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
     guides=optional(ROOT/'content/module_guides.json')
     for key,html in guides.items():
         assert 0<=int(key)<=M['last'] and html
@@ -312,6 +324,11 @@ def run(options):
             register['parallelHash']=hashlib.sha256(file.read_bytes()).hexdigest()[:12]
             register['coverage']['shared']=sum(e['mode']=='same' for e in parallel.values())
             register['coverage']['pairedProofs']=sum(e['mode']=='solution' for e in parallel.values())
+            coverage=register['coverage']
+            coverage['writtenSpecs']=sum(tag(2911,k) in primary for k in range(1,len(pairs)+1))
+            coverage['matched']=sum(M['aliases'].get(key,key) in primary for key in pairs)
+            assert coverage['writtenSpecs']+coverage['shared']==coverage['matched']==len(pairs),coverage
+            assert coverage['pairedProofs']==coverage['placeholders']==coverage['explainedHoles'],coverage
             print(register['coverage']['shared'],'shared statements,',register['coverage']['pairedProofs'],'parallel arguments.')
     (ROOT/'edition.js').write_bytes(b'const edition = '+encode(register)+b';\n')
     print(len(known),'English notes in',len(bank),'modules,',total_proofs,'proofs or verifications,',nrefs,'inline links,',len(divisions),'divisions.')

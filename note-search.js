@@ -115,7 +115,7 @@ async function findNotesPage(){
   const volumeOptions=[...volumes.map(v=>[v.number,roman[v.number]+' · '+v.title]),[0,'Challenge']].filter(([n])=>byVolume.has(n));
   const filters=`<select data-region aria-label="Text to search"><option value="">All text</option><option value="body">Statements and definitions</option><option value="argument">Proofs and constructions</option><option value="name">Titles, names and tags</option></select>
     <select data-book aria-label="Source volume"><option value="">All volumes</option>${volumeOptions.map(([n,name])=>`<option value="${n}">${esc(name)} (${number(byVolume.get(n))})</option>`).join('')}</select>`;
-  return {title,view:'tags',body:crumb([entryRef('tags','Tag index'),entryRef('notes','Mathematical notes')])+pageHead('Expository notes',title,subtitle)+
+  return {title,view:'tags',body:crumb([entryRef('main-results','Main Results'),entryRef('notes','Mathematical notes')])+pageHead('Expository notes',title,subtitle)+
     `<p class="locator">${entryRef('challenge','All Challenge pairs')} ${entryRef('shtuka-files','Shtukas directory')} ${entryRef('notes','Browse by file')}</p>
      <section id="note-search">${listQuery('Try “integral trace” or a theorem name…',filters)}</section>`,
     bind(){

@@ -1,6 +1,8 @@
 # Shtukas over ℤ
 
-[Table of contents](https://yuluo-math.github.io/shtuka_over_Z/) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Tag index](https://yuluo-math.github.io/shtuka_over_Z/#tags)
+[Main Results](https://yuluo-math.github.io/shtuka_over_Z/) · [Volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Full G026 guide](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026)
+
+The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar separates volume links from the buttons that reveal their divisions. **This page** lists local entries while reading a chapter.
 
 Browse 15 volumes with all 190 source divisions expanded on the homepage. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
 
@@ -14,7 +16,7 @@ A module opens with its mathematical text. Each entry gives its statement, defin
 
 Every division opens with a subject introduction. In 176 divisions a selected statement and proof appear above the module index, with the Lean source folded. Ten more divisions illustrate a definition, notation or construction. Four have no independent declaration. The module count at the top of each page jumps to its file search. The selections in `content/selections.json` refer directly to notes in the same division.
 
-**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. Each specification links to its solution counterpart. The original text remains available for comparison.
+**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. Each of the 5,231 specifications links to its solution counterpart. There are 558 dedicated notes and 4,673 shared with matching declarations in the solution. The 516 placeholder entries show the submitted argument separately. The original text remains available for comparison.
 
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
