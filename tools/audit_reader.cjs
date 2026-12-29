@@ -109,7 +109,9 @@ function check(i,row){
         const missing=visible.match(/(?:could not recover the structure|No proof term is supplied|exceeds the size or nesting|remains untranslated)/i);
         if(missing)flag('incomplete reading',tag,visible.slice(Math.max(0,missing.index-65),missing.index+121));
         if(/\b(?:sorry|admit)\b/.test(visible)&&!/\b(?:sorry|admit)\b/.test(e.name))flag('untranslated hole',tag,visible.slice(-200));
-        if(options.includes('--print'))console.log(JSON.stringify({tag,...{body,proof}}));
+        // Use blocking writes for bulk export to the mathematics audit. The
+        // producer may run much faster than the TeX renderer on long proofs.
+        if(options.includes('--print'))fs.writeSync(1,JSON.stringify({tag,body,proof})+'\n');
       }catch(err){flag('render error',tag,err.stack);if(options.includes('--fail'))throw err}
     }
   }

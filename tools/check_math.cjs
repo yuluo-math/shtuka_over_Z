@@ -1,0 +1,109 @@
+'use strict';
+// Run against the checked-in publication. With --automatic the same checks
+// also accept one JSON row per line from audit_reader.cjs --linked --print.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+const math=require('../reader/tex.js'),katex=require('../vendor/katex/katex.min.js');
+const seen=new Set();
+const stats={notes:0,automatic:0,inline:0,display:0,linkedDisplays:0,failures:0};
+const flags=process.argv.slice(2);
+const standalone=flags.includes('--automatic'),quick=flags.includes('--display-only');
+const all=flags.includes('--dump');
+function verify(id,html,display=false){
+  if(!html.trim()||!display&&quick)return;
+  const plan=math.plan(html,display);
+  assert.equal(plan.map(item=>item.raw).join(''),html,'content changed in '+id);
+  if(display)assert(plan.length&&plan.every(p=>p.tex||!p.raw.trim()),id+' unparsed display');
+  for(const p of plan){
+    if(!p.tex)continue;
+    stats[p.display?'display':'inline']++;
+    if(p.display&&p.refs.length)stats.linkedDisplays++;
+    if(all)console.log(JSON.stringify([id,p.raw,p.tex]));
+    if(seen.has(p.tex))continue;
+    if(seen.size>=150000)seen.clear();
+    seen.add(p.tex);
+    try{
+      const result=katex.renderToString(math.visual(p),math.options(p));
+      assert(result.includes('application/x-tex'));
+      assert(!result.includes('katex-error'));
+      if(p.refs.length){
+        assert(!math.plainTex(p).includes('#texref'));
+        for(const [j] of p.refs.entries())assert(result.includes('href="#texref'+j+'">'),'lost citation '+j);
+      }
+    }catch(err){
+      if(stats.failures++<15)console.error(id,p.tex.slice(0,240),err.message.slice(0,120));
+    }
+  }
+}
+function passage(id,s){
+  if(!s)return;
+  const source=s.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g,'').replace(/<span [^>]+class="out"[^>]*>↗<\/span>/g,'');
+  const rest=source.replace(/<div class="formula"[^>]*>([\s\S]*?)<\/div>/g,(_,raw)=>{
+    verify(id,raw.replace(/<\/?(?:em|b|strong|span)\b[^>]*>/g,''),true);return '\n';
+  });
+  if(quick)return;
+  for(const part of rest.replace(/<a\b[^>]*>(.+?)<\/a>/g,(_,text)=>{
+    if(!/\s/.test(text)&&(/^[a-zA-Z]$/.test(text)||math.opNames.has(text)||/[^A-Za-z0-9 ._:,!?'-]/.test(text)))return _;
+    return '\n'+text+'\n';
+  }).split(/<\/?(?!sub\b|sup\b|i\b|a\b)[a-z]+\b[^>]*>|\n/gi)){
+    if(part)verify(id,part);
+  }
+}
+function testBasics(){
+  const expr=s=>math.plan(s,true).map(math.plainTex).join('').replaceAll(' ','');
+  assert.equal(expr('ℚ<sub>ℓ</sub>'),'\\mathbb{Q}_{\\ell}');
+  assert.equal(expr('End<sub>ℚ<sub>ℓ</sub></sub>(V)'),'\\operatorname{End}_{\\mathbb{Q}_{\\ell}}(V)');
+  assert.equal(expr('ρ(σ)'),'\\rho(\\sigma)');
+  assert.equal(expr('∑<sub>i∈I</sub>xᵢ²'),'\\sum_{i\\inI}x_{i}^{2}');
+  assert.equal(expr('ℤₚ'),'\\mathbb{Z}_{p}');
+  assert.equal(expr('∯'), '\\oiint');
+  assert(!math.plan('$π<sub>1</sub> + $π<sub>2</sub>').some(t=>t.tex?.includes('<sub>')));
+  assert.equal(expr('1/2'),'\\frac{1}{2}');
+  assert.equal(expr('√Uᵢ'),'\\sqrt{U_{i}}');
+  assert.equal(math.plan('x×y')[0].tex,'x \\times y');
+  assert.equal(expr('K̄'),'\\bar{K}');
+  assert.equal(expr('a ≤ <a href="#G003">b</a>'),'a\\leb');
+  assert.equal(expr(String.raw`\(\sum_{i\in I}x_i\)`),'\\sum_{i\\inI}x_i');
+  for(const s of ['A result about a field','Theorem D','G026','X047635N00006','Let a prime be given.'])assert(!math.plan(s).some(p=>p.tex),s);
+  assert.equal(math.plan('Let ℓ be a prime.').filter(p=>p.tex).length,1);
+  assert.equal(math.plan('A ∩ B').filter(p=>p.tex).length,1);
+  assert(!math.options({refs:[]}).trust({command:'\\href',url:'https://example.org'}));
+  for(const tex of Object.values(math.texControls))katex.renderToString(tex,math.options({refs:[]}));
+}
+async function run(){
+  testBasics();
+  if(standalone){
+    const lines=require('node:readline').createInterface({input:process.stdin,crlfDelay:Infinity});
+    let summary='';
+    for await(const line of lines)if(line.startsWith('{"tag":')){
+      const {tag,body,proof}=JSON.parse(line);
+      passage(tag,body);passage(tag,proof);stats.automatic++;
+    }else summary+=line+'\n';
+    assert(stats.automatic>0);
+    if(summary.trim()){
+      const report=JSON.parse(summary);
+      assert.equal(report.entries,stats.automatic);
+      console.log(JSON.stringify({report,stats},null,2));
+    }
+  }else{
+    const {api,edition}=require('../check.cjs');
+    const dir=path.join(root,'library/notes');
+    for(const name of fs.readdirSync(dir).filter(x=>x.endsWith('.json'))){
+      for(const e of JSON.parse(fs.readFileSync(path.join(dir,name)))){
+        passage(e.id,e.title);passage(e.id,e.body);passage(e.id,e.proof);
+        stats.notes++;
+      }
+    }
+    assert.equal(stats.notes,Object.keys(edition.notes).length);
+    for(const [k,e] of Object.entries({...edition.topics,...edition.divisions})){
+      passage(k,e.body);passage(k,e.summary);passage(k,e.title);
+    }
+    const {chapters,fields}=vm.runInContext('({chapters,fields})',api);
+    for(const c of chapters)for(const s of c.sections)passage(s.id,api.paragraphs(s.text));
+    for(const [id,,,,text] of fields)passage(id,vm.runInContext('prose',api)(text));
+  }
+  console.error(stats);
+  assert.equal(stats.failures,0);
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

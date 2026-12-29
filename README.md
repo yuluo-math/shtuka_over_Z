@@ -10,6 +10,16 @@ Start with [the seven fields of ShtukaOf](https://github.com/constantterm/gln/bl
 
 This repository provides source navigation and reading notes. The links distinguish the specification in Challenge.lean from declarations in the solution. The checks compare the edition with the written source. They do not run Lean or certify the proofs.
 
+## Mathematical notation
+
+The reader displays inline and centered mathematics with KaTeX. **Copy LaTeX** below a display copies its formula without link markup. KaTeX also supplies a MathML alternative for assistive technology. The reader leaves the Lean source and its line numbers unchanged.
+
+Editors can write LaTeX inside `\( … \)` and `\[ … \]`, with doubled backslashes in JSON and JavaScript strings. The reader also converts existing Unicode notation and HTML subscripts and superscripts. Automatic interpretation of notation can be ambiguous, especially in dense formulas. The text, links and pinned Lean source remain available for comparison.
+
+- `reader/tex.js` recognizes expressions and produces LaTeX. `reader/typeset.js` applies it when a passage comes into view and restores its mathematical references.
+- `vendor/katex/` contains the browser bundle of KaTeX 0.19.5, its WOFF2 fonts, the matching stylesheet with legacy font references removed, and the [MIT license](vendor/katex/LICENSE.txt). Pages serves all of these assets locally.
+- Run `node tools/check_math.cjs` to test the notes and guides. To include every automatic reading, run `node tools/audit_reader.cjs --linked --print --fail | node tools/check_math.cjs --automatic`.
+
 ## Reading and editing
 
 A module opens with its mathematical text. Each entry gives its statement, definition or construction in English, then the proof when one is provided, then the folded Lean source. Long files are paginated. [A single theorem](https://yuluo-math.github.io/shtuka_over_Z/#X000000N00001) and [a chapter](https://yuluo-math.github.io/shtuka_over_Z/#m-047635) illustrate the two views.
