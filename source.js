@@ -101,10 +101,11 @@ function noteText(entry,m,chapter=false,steps=''){
   const facts=['Theorem','Proposition','Lemma','Corollary'].includes(kind);
   const top=chapter?'h2':'h1';
   return `<section class="mathematical-note" id="note-${id}">
-    <div class="eyebrow">${id.startsWith('G')?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
+    <div class="eyebrow">${entry.placeholder?'Challenge statement':id.startsWith('G')?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
     <${top}>${esc(title)}${chapter?anchor(id,title):''}</${top}>
     <div class="note-body">${body}</div>
-    ${proof?`<div class="argument"><h3>${id.startsWith('G')?'Proof outline in the submitted solution':facts?'Proof':'Verification'}</h3>${proof}</div>`:''}
+    ${entry.placeholder&&!proof?'<div class="argument"><h3>Proof status</h3><p>The proof is a placeholder in the specification. Follow the link below to read the submitted solution.</p></div>':''}
+    ${proof?`<div class="argument"><h3>${entry.placeholder?'Proof status':id.startsWith('G')?'Proof outline in the submitted solution':facts?'Proof':'Verification'}</h3>${proof}</div>`:''}
     ${steps}
     ${references(id)}
     <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
@@ -167,21 +168,24 @@ async function modulePage(i,continuous,page=1){
   if(!mod||page<1)return;
   const [entries,parsed]=await Promise.all([noteData(i),readFile(mod)]);
   const m=parsed.model,order=readingOrder(m);
-  if(page>Math.max(1,Math.ceil(m.headers.length/chapterLength)))return;
+  const notesView=continuous&&entries.length;
+  if(page>Math.max(1,Math.ceil(notesView?entries.length/expositoryLength:m.headers.length/chapterLength)))return;
   const title=edition.titles[i]||moduleName(m),links=ancestry(m.div,true);
-  if(continuous&&entries.length){
+  if(notesView){
+    const part=entries.slice((page-1)*expositoryLength,page*expositoryLength);
+    const pager=pagedChapter(m,page,entries.length);
     const body=crumb([...links,moduleRef(i,title)])+
-      `<div class="reading continuous">${sideNav(m,'',entries.map(e=>[e.id,e.title]),true)}<article>
+      `<div class="reading continuous">${sideNav(m,'',part.map(e=>[e.id,e.title]),true)}<article>
       <div class="eyebrow">Expository notes <i></i> ${moduleRef(i,'Module '+moduleId(i).slice(2))}</div><h1>${esc(title)}</h1>
       <div class="locator">${moduleRef(i,'All declarations in order →')}<span>${units(entries.length,'entry','entries')}</span></div>
-      ${introMark(m)}${entries.map(entry=>noteText(entry,m,true,moreDetails(entry,m,parsed))).join('')}
+      ${introMark(m)}${pager}${part.map(entry=>noteText(entry,m,true,moreDetails(entry,m,parsed))).join('')}${pager}
       <p class="related">${moduleRef(i,'View all declarations and imports →')}</p></article></div>`;
     return {title,body,bind:bindPanels};
   }
   const start=(page-1)*chapterLength,part=order.slice(start,start+chapterLength);
   const head=`<div class="pagehead"><div class="eyebrow">${m.i===2911?'Specification':'Module '+moduleId(i).slice(2)}</div>
     <h1>${esc(title)}</h1><div class="statistics">${lineMeta([units(m.headers.length,'declaration'),units(m.lines,'line'),m.div?'Import depth '+m.depth:''])}</div></div>
-    ${entries.length?`<div class="locator">${entryRef('read-'+i,'Read '+units(entries.length,'expository note')+' together →')}</div>`:''}${introMark(m)}`;
+    ${entries.length?`<div class="locator">${entryRef('read-'+i,'Read '+units(entries.length,'expository note')+' →')}</div>`:''}${introMark(m)}`;
   const kinds=[...new Set(m.headers.map(([,k])=>k))].sort((a,b)=>a-b);
   const extra=kinds.length>1?`<select data-kind aria-label="Declaration kind"><option value="">All kinds</option>${kinds.map(k=>`<option value="${k}">${esc(English.kindName(manifest.kinds[k]))}</option>`).join('')}</select>`:'';
   const toc=m.headers.length>1?`<details class="connections" id="declarations"><summary>Find a declaration <small>${number(m.headers.length)}</small></summary>

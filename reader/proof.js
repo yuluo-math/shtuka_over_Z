@@ -11,7 +11,7 @@ const EnglishProof = (() => {
     if (!opIndex.has(s[0])) opIndex.set(s[0], []);
     opIndex.get(s[0]).push(s);
   }
-  const single = new Set([...',;:=·|<>']);
+  const single = new Set([...',;:=·|<>↦']);
   const code = new Set(['by','have','haveI','let','letI','suffices','show','match','calc','obtain','sorry','admit','nomatch','where']);
   const locals = new Set(['have','haveI','haveI\'','let','letI','letI\'','let_fun','letI!','have!','suffices','obtain','replace','set']);
   const lambdas = new Set(['fun','λ']);
@@ -26,6 +26,16 @@ const EnglishProof = (() => {
   const peel = t => {while(t.length===1 && t[0].v==='(' && t[0].kids.length) t=t[0].kids; return t};
   const ix = (t,val,from=0) => {for(let i=from;i<t.length;i++) if(t[i].v===val)return i; return -1};
   const any = (t,vals,from=0) => {for(let i=from;i<t.length;i++) if(vals.includes(t[i].v))return i; return -1};
+  // Arguments such as `using h fun x => by ...` and `refine ... by ...`
+  // have their own locations and auxiliary lemmas. These cannot be locations
+  // or lemmas of the command that encloses the argument.
+  const optionIx = (t,val) => {
+    for(let i=0;i<t.length;i++){
+      if(t[i].v===val||val==='using'&&t[i].v==='using!')return i;
+      if(t[i].v==='by'||t[i].v==='calc'||t[i].v==='match')break;
+    }
+    return -1;
+  };
   const sub = n => String(n).replace(/\d/g,x=>'₀₁₂₃₄₅₆₇₈₉'[+x]);
   const list = (a,w='and') => a.length<=1?(a[0]||''):a.length===2?a.join(' '+w+' '):a.slice(0,-1).join(', ')+', '+w+' '+a.at(-1);
   const p = s => s?'<p>'+s+'</p>':'';
@@ -82,6 +92,7 @@ const EnglishProof = (() => {
         }
       }
       t.v=s.slice(a,i);t.b=i;t.last=line;
+      if(t.v==='↦')t.v='=>';
       t.embedded=code.has(t.v)||locals.has(t.v);
       if(t.embedded)group.embedded=true;
     }
@@ -119,15 +130,32 @@ const EnglishProof = (() => {
     return result+(depth?'':s.slice(start));
   }
   function split(t,at,keepEmpty=false){
-    let a=0,waiting=0; const out=[];
+    let a=0,waiting=0,multi=''; const out=[];
     for(let i=0;i<t.length;i++){
       const v=t[i].v;
-      if(at===','&&['∀','∃','∃!','∑','∏','⋃','⋂','⨆','⨅','⨍','∫','∫⁻','∫⁺','⨁','⨂','⋀','⋁','⨄','⨀'].includes(v)){
+      if(at===','){
+        if([';','<;>','with','at','using','=>'].includes(v)||onNewLine(t,i)&&t[i-1].v!==',')multi='';
+        if(['generalize','induction','cases','fin_cases','rcases'].includes(v)&&i>0&&
+           (onNewLine(t,i)||['by',';','<;>','·','=>'].includes(t[i-1].v)))multi=v;
+      }
+      // An opening norm or absolute value sign can be attached directly to
+      // a binder. In ‖∏ i ∈ S, f i‖ the comma belongs to the product.
+      if(at===','&&/^[‖|↑⇑⁻+−-]*(?:∀|∃!?|[∑∏][ᶠ']?|⋃|⋂|⨆|⨅|⨍|∫[⁻⁺]?|⨁|⨂|⋀|⋁|⨄|⨀)$/u.test(v)){
         waiting++;continue;
       }
       if(v!==at)continue;
       if(waiting){waiting--;continue}
+      // In ⟨..., by induction n, h using ... with ...⟩ the comma belongs
+      // to the command. The same applies to simultaneous generalizations.
+      if(multi&&at===','&&i+1<t.length){
+        let k=i+1;
+        while(k<t.length&&!['by',';','<;>','using','with','at','=',',','=>'].includes(t[k].v)&&
+              (k===i+1||!onNewLine(t,k)))k++;
+        const follow=t[k]?.v;
+        if(multi==='generalize'?follow==='=':[';','<;>','using','with',','].includes(follow))continue;
+      }
       if(i>a||keepEmpty)out.push(t.slice(a,i));a=i+1;
+      multi='';
     }
     if(a<t.length||keepEmpty)out.push(t.slice(a));
     return out;
@@ -151,30 +179,53 @@ const EnglishProof = (() => {
     return out.filter(x=>x.length);
   }
   const onNewLine = (t,i) => !!i&&t[i].row>t[i-1].last;
-  const continuation = new Set([':=','=>','→','↔','∧','∨','=',',','<|','<;>','from','then','else','using']);
-  function layout(t,mode='steps'){
+  const continuation = new Set([':=','=>','→','↔','∧','∨','=',',','<|','<;>','from','then','else','using','using!','by']);
+  function stepContinuation(t,i){
+    const prev=t[i-1].v,v=t[i].v;
+    if(continuation.has(prev)&&v!=='·')return true;
+    if(['→','∧','∨','↔',':',':=','<;>','using','using!'].includes(v))return true;
+    // In `rw [...] at exact`, "exact" is the name of a local hypothesis.
+    return ['exact','apply','refine','refine\'','show','use','exact_mod_cast'].includes(prev)&&
+      (i===1||onNewLine(t,i-1)||[';','<;>','·','=>','by','try','all_goals','any_goals'].includes(t[i-2].v));
+  }
+  const freshStep = new Set(['all_goals','any_goals','simp','simp_all','simpa','rw','rwa','grw','change','show','unfold','rcases','rintro','intro','ext','ext1','have','haveI','let','letI','refine','obtain','constructor','exact','exact_mod_cast','apply','apply_fun','first','try','by_cases','by_contra','induction','cases','case','next','·','linarith','nlinarith','ring','grind','omega','norm_num','positivity','assumption','rfl','gcongr','congr']);
+  function layout(t,mode='steps',inlineStart=false){
     if(!t.length)return [];
     const boundaries=[];let minimum=Infinity;
     for(let i=1;i<t.length;i++){
       if(!onNewLine(t,i))continue;
       boundaries.push(i);
+      // A right-hand side can start flush left after :=. Its indentation
+      // must not reduce the base column of the entire surrounding proof.
+      if(mode==='steps'&&stepContinuation(t,i))continue;
+      if(mode==='calc'&&t[i-1].v===':=')continue;
       if(t[i].col<minimum)minimum=t[i].col;
     }
     let base=t[0].col;
     if(minimum<Infinity&&(base===0||base>minimum))base=minimum;
+    if(inlineStart&&minimum>base&&boundaries.length&&
+       !t.slice(0,boundaries[0]).some(x=>['by','fun','λ','match','calc','with','=>','·'].includes(x.v))&&
+       boundaries.some(i=>t[i].col===minimum&&freshStep.has(t[i].v)))base=minimum;
     if(mode==='fields'){
       const nextFields=boundaries.filter(i=>aname.test(t[i].v)&&!locals.has(t[i].v)&&t[i].v!=='by'&&t[i].v!=='show'&&t[i].v!=='exact'&&t[i].v!=='refine'&&t[i].v!=='intro'&&
         (()=>{
           for(let j=i+1;j<t.length&&j<i+120;j++){
             if(onNewLine(t,j))break;
             if(t[j].v===':=')return true;
+            if(!aname.test(t[j].v)&&!['(','{','[','⦃',':'].includes(t[j].v))break;
           }
           return false;
         })());
       if(nextFields.length){
         let fieldCol=Infinity;
         for(const i of nextFields)fieldCol=Math.min(fieldCol,t[i].col);
-        return [0,...nextFields.filter(i=>t[i].col<=fieldCol)].map((i,j,a)=>t.slice(i,a[j+1]??t.length));
+        const cut=new Set(nextFields.filter(i=>t[i].col<=fieldCol));
+        // Lean also permits shorthand fields on a line of their own.
+        for(const i of boundaries){
+          if(t[i].col!==fieldCol||!aname.test(t[i].v)||freshStep.has(t[i].v)||locals.has(t[i].v))continue;
+          if(i+1===t.length||onNewLine(t,i+1)||t[i+1].v===',')cut.add(i);
+        }
+        return [0,...[...cut].sort((a,b)=>a-b)].map((i,j,a)=>t.slice(i,a[j+1]??t.length));
       }
       return [t];
     }
@@ -182,7 +233,8 @@ const EnglishProof = (() => {
     for(const i of boundaries){
       const v=t[i].v, prev=t[i-1].v;
       if(t[i].col>base)continue;
-      if(mode==='steps' && (continuation.has(prev)&&v!=='·'||['exact','apply','refine','refine\'','show','from','use','exact_mod_cast'].includes(prev)||['→','∧','∨','↔',':',':=','<;>','using'].includes(v)))continue;
+      if(mode==='steps' && stepContinuation(t,i))continue;
+      if(mode==='calc'&&prev===':=')continue;
       if(mode==='steps' && t[a].v==='calc' && (i===a+1||v==='_'||relations.has(v)))continue;
       result.push(t.slice(a,i));a=i;
     }
@@ -202,6 +254,10 @@ const EnglishProof = (() => {
         const binding=t.slice(1,j);
         let names=[],type='',rest='';
         const x=binding[0];
+        if(binding.length>=3&&aname.test(x.v)&&['∈','∉','≤','≥','<','>','≠','⊆','⊂'].includes(binding[1].v)){
+          const restricted=raw(1,j),body=raw(j+1);
+          return {kind:v,name:x.v,type:'',body:'('+restricted+')'+(v==='∀'?' → ':' ∧ ')+'('+body+')'};
+        }
         if(x.kids && ['(','{','[','⦃'].includes(x.v)){
           const k=ix(x.kids,':');
           if(k>0){
@@ -238,7 +294,7 @@ const EnglishProof = (() => {
   function substitute(s,name,value){
     if(!s||!name||!value||value===name)return s||'';
     // Avoid claiming a renamed type when dependent binder capture is possible.
-    if(value==='_'||!aname.test(name)||!aname.test(value))return '';
+    if(value==='_'||!aname.test(name)||!aname.test(value)&&!/^\d+$/.test(value))return '';
     const re=/[\p{L}\p{M}_][\p{L}\p{M}\p{N}_'₀-₉]*/gu;
     const hits=s.match(re)||[];
     if(hits.includes(value)&&hits.includes(name))return '';
@@ -272,6 +328,124 @@ const EnglishProof = (() => {
     'mul_assoc':'associativity of multiplication','add_assoc':'associativity of addition','mul_comm':'commutativity of multiplication','add_comm':'commutativity of addition','add_mul':'right distributivity','mul_add':'left distributivity','map_add':'preservation of addition','map_mul':'preservation of multiplication','map_zero':'preservation of zero','map_one':'preservation of one','map_sub':'preservation of subtraction','map_sum':'preservation of finite sums','map_prod':'preservation of finite products','map_pow':'preservation of powers','map_smul':'compatibility with scalar multiplication','Function.comp_apply':'the definition of function composition',
     'Finset.sum_congr':'termwise equality in the finite sum','Finset.prod_congr':'termwise equality in the finite product','Finset.sum_eq_zero':'vanishing of the individual summands','Finset.sum_add_distrib':'additivity of the finite sum','add_nonneg':'nonnegativity of a sum','mul_nonneg':'nonnegativity of a product','mul_pos':'positivity of a product','add_pos':'positivity of a sum','pow_nonneg':'nonnegativity of a power of a nonnegative number','zero_le_one':'the inequality 0 ≤ 1','zero_lt_one':'the inequality 0 < 1','Nat.zero_le':'nonnegativity of a natural number'
   }));
+  for(const [name,description] of Object.entries({
+    "Category.assoc":"associativity of composition",
+    "Category.comp_id":"the identity f ≫ 𝟙 = f",
+    "Category.id_comp":"the identity 𝟙 ≫ f = f",
+    "Matrix.mul_assoc":"associativity of matrix multiplication",
+    "Matrix.mul_apply":"the entry formula for matrix multiplication",
+    "Module.End.mul_apply":"evaluation of a product of endomorphisms by composition",
+    "pullback.lift_fst":"the first projection of the map to the pullback",
+    "pullback.lift_snd":"the second projection of the map to the pullback",
+    "pullback.hom_ext":"equality of maps to a pullback from their two projections",
+    "Spec.map_comp":"contravariant functoriality of Spec",
+    "smul_eq_mul":"the identification of scalar multiplication with multiplication",
+    "nsmul_eq_mul":"the identification of repeated addition with multiplication by a natural number",
+    "smul_smul":"associativity of the scalar action",
+    "mul_smul":"the action of a product of scalars",
+    "one_smul":"the identity 1 • x = x",
+    "smul_zero":"the identity a • 0 = 0",
+    "zero_smul":"the identity 0 • x = 0",
+    "Algebra.smul_def":"scalar multiplication through the algebra structure map",
+    "Pi.smul_apply":"pointwise scalar multiplication",
+    "Pi.add_apply":"pointwise addition",
+    "Pi.sub_apply":"pointwise subtraction",
+    "Pi.mul_apply":"pointwise multiplication",
+    "Pi.one_apply":"evaluation of the constant function 1",
+    "Pi.zero_apply":"evaluation of the constant function 0",
+    "Finset.mul_sum":"left multiplication through a finite sum",
+    "Finset.sum_mul":"right multiplication through a finite sum",
+    "Finset.mem_univ":"membership in the full finite set",
+    "Finset.mem_filter":"the criterion for membership in a filtered finite set",
+    "Finset.mem_image":"the criterion for membership in the image of a finite set",
+    "Finset.sum_le_sum":"termwise comparison of finite sums",
+    "Finset.sum_neg_distrib":"negation through a finite sum",
+    "Finset.sum_sub_distrib":"subtraction through a finite sum",
+    "Fintype.card_fin":"the cardinality of Fin n",
+    "Finset.mem_union":"the disjunction describing membership in a union",
+    "true_and":"the identity (True ∧ P) ↔ P",
+    "and_true":"the identity (P ∧ True) ↔ P",
+    "false_or":"the identity (False ∨ P) ↔ P",
+    "or_false":"the identity (P ∨ False) ↔ P",
+    "if_pos":"the true branch of the conditional",
+    "if_neg":"the false branch of the conditional",
+    "ite_and":"the nested conditional for a conjunction",
+    "sub_eq_zero":"the equivalence x − y = 0 ↔ x = y",
+    "mul_eq_zero":"the zero-product criterion",
+    "div_eq_zero_iff":"the criterion for a zero quotient",
+    "mul_ne_zero":"nonvanishing of a product",
+    "pow_ne_zero":"nonvanishing of a power",
+    "one_ne_zero":"the inequality 1 ≠ 0",
+    "zero_ne_one":"the inequality 0 ≠ 1",
+    "mul_le_mul_of_nonneg_left":"monotonicity of left multiplication by a nonnegative factor",
+    "mul_le_mul_of_nonneg_right":"monotonicity of right multiplication by a nonnegative factor",
+    "mul_le_mul":"comparison of products under the given sign conditions",
+    "add_le_add":"addition of the two inequalities",
+    "le_of_eq":"the weak inequality following from equality",
+    "pow_succ":"the identity aⁿ⁺¹ = aⁿ · a",
+    "pow_succ'":"the identity aⁿ⁺¹ = a · aⁿ",
+    "mul_pow":"the power of a product",
+    "pow_mul":"the rule for a product of exponents",
+    "pow_add":"the rule for a sum of exponents",
+    "one_pow":"the identity 1ⁿ = 1",
+    "pow_pos":"positivity of a power of a positive element",
+    "one_pos":"positivity of 1",
+    "Real.exp_pos":"positivity of the real exponential",
+    "le_max_left":"the first lower bound on the maximum",
+    "le_max_right":"the second lower bound on the maximum",
+    "le_top":"the defining upper bound of the greatest element",
+    "max_le":"the criterion for bounding a maximum from above",
+    "le_inf":"the criterion for a lower bound on a meet",
+    "sup_le":"the criterion for an upper bound on a join",
+    "mul_left_cancel₀":"left cancellation by a nonzero factor",
+    "mul_right_cancel₀":"right cancellation by a nonzero factor",
+    "add_mem":"closure under addition",
+    "mul_mem":"closure under multiplication",
+    "inv_mem":"closure under inversion",
+    "sum_mem":"closure under finite sums",
+    "zero_mem":"membership of zero",
+    "one_mem":"membership of one",
+    "Submodule.smul_mem":"closure of the submodule under scalar multiplication",
+    "Submodule.sum_mem":"closure of the submodule under finite sums",
+    "Submodule.subset_span":"inclusion in the generated submodule",
+    "map_inv":"preservation of inverses",
+    "map_div₀":"preservation of division",
+    "map_natCast":"preservation of natural number casts",
+    "map_neg":"preservation of negation",
+    "Units.val_mul":"multiplication of the underlying elements of units",
+    "Nat.cast_nonneg":"nonnegativity of the image of a natural number",
+    "norm_mul":"multiplicativity of the norm",
+    "norm_pow":"the norm of a power",
+    "norm_nonneg":"nonnegativity of the norm",
+    "abs_nonneg":"nonnegativity of the absolute value",
+    "div_nonneg":"nonnegativity of a quotient",
+    "continuous_const":"continuity of a constant function",
+    "continuous_subtype_val":"continuity of the inclusion of a subtype",
+    "tendsto_nhds_unique":"uniqueness of limits",
+    "integral_congr_ae":"invariance of the integral under almost-everywhere equality",
+    "Prod.ext":"equality of ordered pairs from their two coordinates",
+    "Units.ext":"equality of units from their underlying elements",
+    "RingHom.ext":"pointwise equality of ring homomorphisms",
+    "LinearMap.ext":"pointwise equality of linear maps",
+    "Matrix.ext":"entrywise equality of matrices",
+    "LinearMap.congr_fun":"evaluation of equal linear maps",
+    "DFunLike.congr_fun":"evaluation of equal functions at the same argument",
+    "Fin.cases":"the zero and successor cases for a finite ordinal",
+    "List.cons_lt_cons_iff":"lexicographic comparison by the heads and tails of the two lists",
+    "mul_left_comm":"interchange of the two left factors",
+    "add_left_comm":"interchange of the first two summands",
+    "Fin.elim0":"elimination of an impossible index in Fin 0",
+    "Relation.ReflTransGen.head_induction_on":"induction on the first step of the reflexive transitive closure",
+    "Set.mem_range":"the criterion for belonging to the range",
+    "Set.mem_image":"the image membership criterion",
+    "Finset.mem_insert":"membership after inserting one element",
+    "Equiv.apply_symm_apply":"evaluation after the inverse equivalence",
+    "Equiv.symm_apply_apply":"evaluation of the inverse after the equivalence",
+    "apply_symm_apply":"the identity obtained by applying a map after its inverse",
+    "symm_apply_apply":"the identity obtained by applying the inverse after the map",
+    "Submodule.span_le":"the universal property of the generated submodule",
+  }))facts.set(name,description);
+  const knownIffs = new Set(['sub_ne_zero','sub_eq_zero','mul_eq_zero','not_lt','not_le','Set.mem_range','Set.mem_image','Set.mem_union','Finset.mem_filter','Finset.mem_image','Finset.mem_insert','Finset.mem_union','Submodule.span_le']);
   const viewOps = new Map(Object.entries({
     'aestronglyMeasurable':'the almost-everywhere strong measurability supplied by ',
     'aemeasurable':'the almost-everywhere measurability supplied by ','measurable':'the measurability supplied by ',
@@ -291,7 +465,7 @@ const EnglishProof = (() => {
     let source=String(raw??'');
     if(source.length>280000)return p(overload);
     try{
-      source=comments(source).replace(/^\s*:=\s*/,'').replace(/\n(?:noncomputable|private|protected|public)\s*$/u,'').replace(/\n(?:#?p2m_(?:open(?:_scoped)?|ns|reactivate|alias|export(?:_all)?|type_eq(?:_warn)?)\b)[\s\S]*$/u,'').trimEnd();
+      source=comments(source).replace(/^\s*:=\s*/,'').replace(/\n(?:noncomputable|private|protected|public)\s*$/u,'').replace(/\n(?:#?p2m_(?:open(?:_scoped)?|ns|reactivate|alias|export(?:_all)?|type_eq(?:_warn)?)\b|scoped\s*\[[^\]\n]*\]\s+attribute\b)[\s\S]*$/u,'').trimEnd();
       const tokens=lex(source);
       if(!tokens.length)return p('No proof term is supplied here.');
       const env={goal:typeof ctx.goal==='string'?ctx.goal:'',vars:Object.create(null),branches:[],term:false};
@@ -315,7 +489,12 @@ const EnglishProof = (() => {
         try{const out=ctx[name](s);return typeof out==='string'&&out?allowed(out):fallback()}
         catch(e){if(e===halt)throw e;return fallback()}
       };
-      const math=s=>call('math',s);
+      const math=s=>{
+        const html=call('math',s);
+        // Keep an ordinary English word distinguishable when it is used as
+        // an identifier, even if the formula formatter returns bare text.
+        return html===s&&/^(?:as|at|by|on|or|and|in|of|for|it|with|that|then|to|from|exact|rw|simp|grind|apply)$/.test(s)?'<em>'+html+'</em>':html;
+      };
       const claim=s=>call('claim',s);
       const bind=s=>typeof ctx.binders==='function'?call('binders',s):'Fix '+math(s);
       const isVar=(name,e)=>name in e.vars;
@@ -365,7 +544,7 @@ const EnglishProof = (() => {
           const exact=named(name,e);
           if(exact)return exact;
         }
-        if(ops.length&&(/_iff(?:_|$)/.test(root)||root==='sub_ne_zero'||isVar(root,e)&&shape(e.vars[root]).kind==='↔')){
+        if(ops.length&&(/_iff(?:_|$)/.test(root)||knownIffs.has(root)||isVar(root,e)&&shape(e.vars[root]).kind==='↔')){
           if(ops[0]==='1')ops[0]='mp';
           else if(ops[0]==='2')ops[0]='mpr';
         }
@@ -398,7 +577,10 @@ const EnglishProof = (() => {
           if(!x.embedded)continue;
           pieces.push(source.slice(a,x.a));
           if(x.kids){
-            pieces.push(x.v+clean(x.kids,e,s,d+1)+(x.close||''));a=x.b;
+            const marker=x.v==='{'?any(x.kids,[':=','|','by','fun','let','have']):-1;
+            if(marker>0&&x.kids[marker].v===':=')pieces.push(smallProof([x],e,s,d+1,'','value'));
+            else pieces.push(x.v+clean(x.kids,e,s,d+1)+(x.close||''));
+            a=x.b;
           }else{
             let k=j+1;
             while(k<t.length&&![';',','].includes(t[k].v))k++;
@@ -412,6 +594,13 @@ const EnglishProof = (() => {
       }
       const expr=(t,e,s,d)=>math(clean(t,e,s,d));
       const assertion=(t,e,s,d)=>claim(clean(t,e,s,d));
+      // Local definitions in the *type* bind the following proposition. Send
+      // that whole proposition to the formula reader when no tactic is present.
+      const typeText=(t,e,s,d)=>{
+        const raw=str(t);
+        if(!t.some(x=>x.embedded)||!/(?:^|[^\p{L}\p{M}\p{N}_'])(?:by|calc|admit|sorry)\b/u.test(raw))return raw;
+        return clean(t,e,s,d);
+      };
       function groupArgs(phrases) {
         const result=[];
         for(let i=0;i<phrases.length;i++){
@@ -425,13 +614,37 @@ const EnglishProof = (() => {
         }
         return list(result);
       }
+      // Only adjacent ignored fields at the same tuple depth may be grouped.
+      // Keep user-chosen names, witnesses and inner patterns in their exact positions.
+      function patternFields(parts,e,s,d){
+        const out=[];
+        let ignored=0;
+        const flush=()=>{
+          if(ignored)out.push(ignored===1?'an unnamed component':ignored+' unnamed components');
+          ignored=0;
+        };
+        for(const part of parts){
+          if(part.length===1&&(part[0].v==='-'||part[0].v==='_'))ignored++;
+          else {flush();out.push(pattern(part,e,s,d+1))}
+        }
+        flush();
+        return out.join(', ');
+      }
       function pattern(t,e,s,d){
         room(t,d);
+        if(t.length===1&&t[0].v==='['&&!t[0].kids.length)return 'the empty list';
         if(t.length===1&&t[0].v==='⟨'){
-          return '('+split(t[0].kids,',').map(j=>pattern(j,e,s,d+1)).join(', ')+')';
+          return '('+patternFields(split(t[0].kids,','),e,s,d)+')';
         }
         if(t.length===1&&t[0].v==='('&&t[0].kids.length)return pattern(t[0].kids,e,s,d+1);
         if(ix(t,'|')>=0)return list(split(t,'|').map(j=>pattern(j,e,s,d+1)),'or');
+        if(ix(t,',')>=0){
+          const parts=split(t,',');
+          if(parts.length>1)return patternFields(parts,e,s,d);
+        }
+        const cons=ix(t,'::');
+        if(cons>0&&cons<t.length-1)return 'the list with head '+pattern(t.slice(0,cons),e,s,d+1)+' and tail '+pattern(t.slice(cons+1),e,s,d+1);
+        if(t.length===2&&['Nat.succ','succ'].includes(head(t)))return 'the successor of '+pattern(t.slice(1),e,s,d+1);
         if(head(t)==='rfl'&&t.length===1)return 'substitution by equality';
         if(t.length===1&&(head(t)==='-'||head(t)==='_'))return 'an unnamed component';
         return expr(t,e,s,d);
@@ -478,7 +691,7 @@ const EnglishProof = (() => {
           if(first.kids&&['{','⦃','('].includes(v)&&first.kids.length&&first.kids.every(x=>aname.test(x.v))){
             loose.push(...first.kids.filter(x=>x.v!=='_').map(x=>math(x.v)));continue;
           }
-          if(g.kind==='→'&&namedVar&&(e.term||/^(?:[ℕℚℤℝℂ]|Set|List|Finset|Fin|Type|Sort|Measure|Submodule|Ideal|Matrix|Vector|[A-Zα-ω]$)/u.test(g.left)&&!/^(?:Prop|.*(?:→|↔|∧|∨|∈|≤|≥|=).*)$/.test(g.left)&&word(e.vars[g.left])!=='Prop')){
+          if(g.kind==='→'&&namedVar&&(e.term||/^(?:Type|Sort)/.test(word(e.vars[g.left]))||/^(?:[ℕℚℤℝℂ]|Set|List|Finset|Fin|Type|Sort|Measure|Submodule|Ideal|Matrix|Vector)/u.test(g.left)&&!/^(?:Prop|.*(?:→|↔|∧|∨|∈|≤|≥|=).*)$/.test(g.left)&&word(e.vars[g.left])!=='Prop')){
             flush();pieces.push(bind('('+v+' : '+g.left+')'));
           }else if(g.kind==='→'||g.kind==='¬'){
             flush();pieces.push('Assume that '+claim(g.left)+(namedVar?' ('+math(v)+')':''));
@@ -527,7 +740,7 @@ const EnglishProof = (() => {
             if(j>1){
               const c=assertion(t.slice(1,j),e,s,d);
               const u=t.slice(t[j].v==='by'?j:j+1);
-              return 'the fact that '+c+' by '+inline(u,e,s,d+1);
+              return 'the fact that '+c+' (from '+inline(u,e,s,d+1)+')';
             }
           }
           if(lambdas.has(v)){
@@ -594,7 +807,7 @@ const EnglishProof = (() => {
         if(t.length>=2&&t[0].kids&&t.slice(1).every(x=>x.v.startsWith('.'))){
           const ops=t.slice(1).flatMap(x=>x.v.split('.').filter(Boolean));
           const origin=inline([t[0]],e,s,d+1);
-          if(ops.length&&(/_iff(?:_|$|\s)/.test(str([t[0]]))||str([t[0]]).includes('sub_ne_zero'))){
+          if(ops.length&&(/_iff(?:_|$|\s)/.test(str([t[0]]))||knownIffs.has(head(t[0].kids)))){
             if(ops[0]==='1')ops[0]='mp';else if(ops[0]==='2')ops[0]='mpr';
           }
           return project(origin,ops);
@@ -608,6 +821,8 @@ const EnglishProof = (() => {
         if(!t.length)return '';
         const v=head(t);
         if(v==='sorry'||v==='admit')return p(lack);
+        if(e.term&&!t.some(x=>x.embedded||x.v.startsWith('?'))&&t.some(x=>['•','+','-','*','/','^','∪','∩','⊓','⊔','∘','∘ₗ','∑','∏','⊗','⊕'].includes(x.v)))
+          return clause('Take '+expr(t,e,s,d+1),s);
         if(t.length===1&&v==='rfl')return p('The two sides agree by definition.');
         if(t.length===1&&v==='this'&&isVar(v,e))return p('Use the preceding fact.');
         if(t.length===1&&v==='Iff.rfl')return p('Both sides are the same proposition.');
@@ -635,6 +850,12 @@ const EnglishProof = (() => {
         }
         const cast=ix(t,':');
         if(cast>0&&any(t.slice(0,cast),['fun','by','show','let','have','match'])<0){
+          const type=t.slice(cast+1);
+          if(!type.some(x=>relations.has(x.v)||['→','∀','∃','∧','∨'].includes(x.v))&&
+            (/^(?:ℕ|ℝ|ℚ|ℤ|ℂ|ℤ_|ℚ_|ℕ∞|ℝ≥0|ℝ≥0∞|Fin|ZMod|Finset|Set|List|Matrix|Type|Sort)(?:$|\s|\[)/u.test(str(type))||
+              cast===1&&/^\d+(?:\.\d+)?$/.test(v))){
+            return clause('Take '+expr(t.slice(0,cast),e,s,d+1)+' of type '+expr(type,e,s,d+1),s);
+          }
           const stated=assertion(t.slice(cast+1),e,s,d+1);
           return clause('It suffices to establish that '+stated,s)+proof(t.slice(0,cast),envChild(e,str(t.slice(cast+1))),d+1);
         }
@@ -745,7 +966,16 @@ const EnglishProof = (() => {
       function cases(t,e,d,mode='patterns'){
         room(t,d);
         const marks=[];
+        let nested=Infinity;
         for(let i=0;i<t.length;i++)if(t[i].v==='|'&&(i===0||onNewLine(t,i)||t[i].a>t[i-1].b)){
+          // A nested match, induction or tactic choice starts its own list of
+          // bars. Keep those cases with the outer branch that introduced them.
+          if(i>0&&['with','first','solve','fun','λ'].includes(t[i-1].v)){
+            nested=Math.min(nested,t[i].col);
+            continue;
+          }
+          if(t[i].col>=nested)continue;
+          nested=Infinity;
           if(i>0&&!onNewLine(t,i)&&mode!=='alternatives'){
             let j=i+1;
             while(j<t.length&&!onNewLine(t,j)&&!['=>',':=','|'].includes(t[j].v))j++;
@@ -754,8 +984,11 @@ const EnglishProof = (() => {
           marks.push(i);
         }
         if(!marks.length)return '';
-        let min=Infinity;for(const j of marks)if(j!==0)min=Math.min(min,t[j].col);
-        const cuts=marks.filter(j=>j===0||!onNewLine(t,j)||t[j].col<=min);
+        let min=Infinity;for(const j of marks)if(j!==0||t[j].col>0&&!source.slice(t[j].a-t[j].col,t[j].a).trim())min=Math.min(min,t[j].col);
+        const possible=marks.filter(j=>j===0||!onNewLine(t,j)||t[j].col<=min);
+        // Multiple patterns may share a branch, as in `| 0 | 1 => ...`.
+        // Only a bar following a completed pattern and arrow begins a new one.
+        const cuts=possible.filter((j,i)=>!i||mode==='alternatives'||t.slice(possible[i-1]+1,j).some(x=>x.v==='=>'));
         cuts.push(t.length);
         const lines=[];
         for(let j=0;j<cuts.length-1;j++){
@@ -769,6 +1002,14 @@ const EnglishProof = (() => {
           }
           const pat=branch.slice(0,k),body=branch.slice(k+1);
           register(pat,child);
+          if(mode==='patterns'){
+            for(const a of split(pat,',')){
+              const g=shape(child.goal);
+              if(g.kind==='∀')child.goal=substitute(g.body,g.name,str(a));
+              else if(g.kind==='→')child.goal=g.right;
+              else break;
+            }
+          }
           const prefix=mode==='tactics'?'Case ':'For ';
           lines.push(clause('<strong>'+prefix+pattern(pat,e,s,d+1)+'.</strong>',s)+(mode==='tactics'?tactics(body,child,d+1):proof(body,child,d+1)));
         }
@@ -800,19 +1041,28 @@ const EnglishProof = (() => {
         room(t,d);
         const v=head(t),s=side(),abbrev=['let','letI','letI\'','letI!','let_fun','set'].includes(v);
         const inst=/I['!]?$/.test(v),obtain=v==='obtain',suff=v==='suffices';
-        let i=any(t,[':=','from'],1);
-        const byAt=ix(t,'by',1);
-        // A local proposition may itself contain an unparenthesized proof,
-        // e.g. a proof that a map preserves the base field of a subfield.
-        if(!suff&&i>=0&&byAt>0&&byAt<i){
-          const other=t.findLastIndex(x=>x.v===':=');
-          if(other>i)i=other;
+        // A proposition may contain local definitions or instances, each of
+        // which has its own assignment before the proof's assignment.
+        let i=-1,localDepth=0;
+        for(let k=1;k<t.length;k++){
+          const tok=t[k].v;
+          if(['let','letI','have','haveI','letI\'','haveI\'','let_fun'].includes(tok)){localDepth++;continue}
+          if(tok===':='||tok==='from'){
+            if(localDepth){localDepth--;continue}
+            i=k;break;
+          }
+          if(tok==='|'&&onNewLine(t,k)&&!localDepth){
+            let j=k+1;
+            while(j<t.length&&!['=>',':=','|'].includes(t[j].v)&&!onNewLine(t,j))j++;
+            if(t[j]?.v==='=>'){i=k;break}
+          }
         }
+        const byAt=ix(t,'by',1);
         if(suff&&byAt>0&&(i<0||byAt<i))i=byAt;
         const header=t.slice(1,i<0?t.length:i);
         const j=ix(header,':'),left=j<0?(suff?[]:header):header.slice(0,j),right=j<0?(suff?header:[]):header.slice(j+1);
-        const type=right.some(x=>x.embedded)?clean(right,e,s,d+1):str(right);
-        let val=i<0?[]:t.slice(t[i].v==='by'?i:i+1);
+        const type=typeText(right,e,s,d+1);
+        let val=i<0?[]:t.slice(t[i].v==='by'||t[i].v==='|'?i:i+1);
         let withEq='';
         if(v==='set'){
           const q=ix(val,'with');
@@ -824,7 +1074,7 @@ const EnglishProof = (() => {
             val=val.slice(0,q);
           }
         }
-        const grouped=left.length>1&&left[1]?.kids&&left[1].v!=='⟨';
+        const grouped=!obtain&&left.length>1&&aname.test(head(left))&&left.slice(1).every(x=>aname.test(x.v)||['(','[','{','⦃'].includes(x.v));
         const name=left.length?head(left):'this';
         const namedTarget=(name!=='_'&&name!=='this')||left.length>0;
         const nm=namedTarget&&left.length?(grouped?math(name):pattern(left,e,s,d+1)):'';
@@ -839,14 +1089,14 @@ const EnglishProof = (() => {
           const what=nm||(type?'a witness':'the required data');
           if(val.length&&!elaborate){
             const from=inline(val,e,s,d+1);
-            out=clause('From '+from+' obtain '+what+(type?' with '+assertion(right,e,s,d+1):''),s);
+            out=clause('From '+from+' obtain '+what+(type?' with '+claim(type):''),s);
           }else{
-            out=clause('Obtain '+what+(type?' by proving that '+assertion(right,e,s,d+1):''),s);
+            out=clause('Obtain '+what+(type?' by proving that '+claim(type):''),s);
             if(val.length)out+=numbered([proof(val,child,d+1)]);
           }
         }else if(suff){
           const old=e.goal;
-          out=clause('It suffices to prove '+(type?'that '+assertion(right,e,s,d+1):expr(left,e,s,d+1))+(nm&&type?', denoting this assertion by '+nm:''),s);
+          out=clause('It suffices to prove '+(type?'that '+claim(type):expr(left,e,s,d+1))+(nm&&type?', denoting this assertion by '+nm:''),s);
           if(val.length){
             const rest=envChild(e,old);rest.vars[name]=type;
             out+=numbered([p('Assuming this, recover the original conclusion.')+proof(val,rest,d+1)]);
@@ -854,7 +1104,7 @@ const EnglishProof = (() => {
           e.goal=type;
         }else if(abbrev||inst){
           const obj=inst?'a local instance'+(nm?' '+nm:''):nm||'the auxiliary object';
-          const desc=type?' of type '+expr(right,e,s,d+1):'';
+          const desc=type?' of type '+math(type):'';
           if(!val.length)out=clause('Introduce '+obj+desc+withEq,s);
           else if(abbrev&&!inst&&!intro&&!val.some(x=>x.embedded)&&first!=='⟨'&&first!=='{'){
             const j=lambdas.has(first)?ix(value,'=>'):-1;
@@ -891,8 +1141,22 @@ const EnglishProof = (() => {
       }
       function fieldBlock(t,e,d){
         room(t,d);
-        const base=ix(t,'with'),set=ix(t,':=');
-        const update=base>=0&&(set<0||base<set);
+        let base=ix(t,'with');
+        const set=ix(t,':=');
+        // A structure can inherit from a term containing a tactic proof.
+        // Its local assignments precede the outer "with". Distinguish this
+        // from an ordinary field whose own proof uses cases ... with ...
+        if(base>set&&set>=0&&any(t.slice(0,set),['by','let','letI','have','haveI','match'])>=0){
+          const firstWith=base;
+          base=-1;
+          for(let k=firstWith;k>=0;k=ix(t,'with',k+1)){
+            let j=k+1;
+            if(!aname.test(t[j]?.v||'')||locals.has(t[j].v)||freshStep.has(t[j].v))continue;
+            while(j<t.length&&(j===k+1||!onNewLine(t,j))&&(aname.test(t[j].v)||['(','{','[','⦃'].includes(t[j].v)))j++;
+            if(t[j]?.v===':='){base=k;break}
+          }
+        }else if(set>=0&&base>set)base=-1;
+        const update=base>=0;
         const fields=update?t.slice(base+1):t;
         const pieces=[];
         for(const row of layout(fields,'fields')){
@@ -936,7 +1200,8 @@ const EnglishProof = (() => {
           const colon=t.findLastIndex(q=>q.v===':');
           if(colon>1&&colon<t.length-1&&['simp','simpa','ring','omega','exact','linarith','nlinarith','norm_num','norm_cast','positivity','fun_prop','rw','rwa','rfl','decide','infer_instance','aesop','grind','trivial','continuity','assumption'].includes(t[1].v)){
             const before=t.slice(1,colon),after=t.slice(colon+1);
-            const guarded=before.some(x=>locals.has(x.v)||lambdas.has(x.v)||['by_cases','by_contra','by_contra!','show','change','generalize','case','induction','intro','rintro','cases','∀','∃','with','=>'].includes(x.v))||after.some(x=>x.v===':='||x.v===';'||x.v==='<;>');
+            const guarded=before.some(x=>locals.has(x.v)||lambdas.has(x.v)||['ext','ext1','congr','gcongr','by_cases','by_contra','by_contra!','show','change','generalize','case','induction','intro','rintro','cases','∀','∃','with','=>','∫','∫⁻','∫⁺','∏','∑','∐','⨆','⨅','trans','transitivity'].includes(x.v))||
+              after.some((x,i)=>x.v===':='||x.v===';'||x.v==='<;>'||onNewLine(after,i)&&freshStep.has(x.v));
             if(!guarded){
               const statement=clause('Here we need that '+assertion(after,e,s,d+1),s);
               return statement+tactics(before,envChild(e,str(after)),d+1);
@@ -950,7 +1215,7 @@ const EnglishProof = (() => {
         if(v==='|')return p('Consider each input pattern.')+cases(t,e,d+1);
         if(v==='match'){
           const w=ix(t,'with',1);
-          if(w>1)return clause('Distinguish the possible values of '+expr(t.slice(1,w),e,s,d+1),s)+cases(t.slice(w+1),e,d+1);
+          if(w>1)return clause('Distinguish the possible values of '+expr(t.slice(1,w),e,s,d+1),s)+cases(t.slice(w+1),e,d+1,'match');
           return clause('Distinguish the possible values of '+expr(t.slice(1),e,s,d+1),s);
         }
         if(v==='if'){
@@ -994,7 +1259,12 @@ const EnglishProof = (() => {
             const r=rows[j];
             if(!locals.has(head(r)))break;
             const k=ix(r,';'),a=ix(r,'by');
-            if(k>=0&&(a<0||k<a)){
+            if(k>=0&&a>=0&&r[a+1]?.v==='{'&&a+2===k){
+              chain.push(declaration(r.slice(0,k),e,d+1));
+              const rest=t.slice(finishAt+k+1);
+              return chain.join('')+(rest.length?proof(rest,e,d+1):'');
+            }
+            if(k>=0&&(a<0||k<a)&&!r.slice(1,k).some(x=>['letI','let','have','haveI'].includes(x.v))){
               const more=split(r,';');
               let consumed=0;
               for(const a of more){
@@ -1015,7 +1285,7 @@ const EnglishProof = (() => {
         if(t.length===1&&v==='{'&&ix(t[0].kids,':=')>=0)return fieldBlock(t[0].kids,e,d+1);
         if(v==='where')return fieldBlock(t.slice(1),e,d+1);
         const assign=ix(t,':=');
-        if(assign>=0&&aname.test(v)&&any(t.slice(0,assign),['by','fun','match','let','have'])<0)return fieldBlock(t,e,d+1);
+        if(assign>=0&&aname.test(v)&&any(t.slice(0,assign),['by','fun','λ','match','let','letI','have','haveI','show','calc','<|','=>','if'])<0)return fieldBlock(t,e,d+1);
         return use(t,e,d+1);
       }
       const methods = new Map(Object.entries({
@@ -1092,6 +1362,10 @@ const EnglishProof = (() => {
         'continuity':'Use the elementary rules for continuity',
         'continuity!':'Use the continuity rules after unfolding definitions',
         'measurability':'Use the closure properties of measurable maps',
+        'sites':'Apply the site criteria and the rules for which sets a test ultrafilter meets or avoids',
+        'inside':'Check membership in the specified class using the field and frame closure rules',
+        'apart':'Use the local separation rules to establish the required disjointness or independence',
+        'apart!':'Separate the components and apply the local disjointness rules',
         'fun_prop':'Use the rules for the required property of this function',
         'bound':'Combine known bounds using the order rules',
         'finiteness':'Use the available finiteness rules',
@@ -1164,7 +1438,7 @@ const EnglishProof = (() => {
       }));
       function atLocation(t,e,s,d){
         if(!t.length)return '';
-        const targets=args(t).map(x=>head(x)==='⊢'?'the goal':head(x)==='*'?'all hypotheses and the goal':expr(x,e,s,d+1));
+        const targets=args(t).map(x=>head(x)==='⊢'?'the goal':head(x)==='*'?'all hypotheses and the goal':x.length===1&&head(x)==='this'&&isVar('this',e)?'the preceding fact':expr(x,e,s,d+1));
         return ' in '+list(targets);
       }
       function rule(t,e,s,d){
@@ -1182,12 +1456,13 @@ const EnglishProof = (() => {
       const simplifies=new Set(['simp','simp!','simp?','simp_all','simp_all!','simpa','simpa!','simpa?','dsimp','dsimp!','simp_arith','simp_arith!','simp_wf','simp_intro','simp_intros','simp_nf','simp_cat','simpa_all']);
       function transform(v,t,e,d){
         room(t,d);
-        const s=side(),rw=rewrites.has(v),using=ix(t,'using'),at=ix(t,'at');
+        const s=side(),rw=rewrites.has(v),using=optionIx(t,'using');
+        const at=optionIx(using<0?t:t.slice(0,using),'at');
         let end=t.length;
         if(using>=0)end=Math.min(end,using);
         if(at>=0)end=Math.min(end,at);
         const base=t.slice(0,end),place=at>=0?atLocation(t.slice(at+1,using>at?using:undefined),e,s,d+1):'';
-        const source=using<0?[]:t.slice(using+1,at>using?at:undefined);
+        const source=using<0?[]:t.slice(using+(t[using+1]?.v==='!'&&t[using+1].a===t[using].b?2:1));
         const only=ix(base,'only')>=0;
         const core=base.filter(x=>x.v!=='only'),sets=core.filter(x=>x.v==='[');
         let opts=core.filter(x=>x.v!=='[');
@@ -1200,9 +1475,8 @@ const EnglishProof = (() => {
             lead='Rewrite occurrence '+math(k);
           }else lead=v==='simp_rw'?'Apply the rewrites successively throughout the expression':v==='rw_mod_cast'?'Normalize coercions and rewrite':v==='erw'||v==='erewrite'?'Rewrite after unfolding definitions as needed':'Rewrite';
           if(!sets.length&&opts.length){rules.push(rule(opts,e,s,d+1));opts=[]}
-          what=rules.length?(rules.length===1?' using ':' in order using ')+list(rules):'';
-          if(v==='grw'||v==='grwa')lead='Rewrite using the relevant congruence and monotonicity rules';
-          if(v==='rwa'||v==='grwa')extra='. Then use a matching hypothesis';
+          what=rules.length?(rules.length===1?' using ':' successively using ')+list(rules):'';
+          if(v==='grw'||v==='grwa')lead='Use congruence and monotonicity to rewrite';
         }else if(simplifies.has(v)){
           lead=v.startsWith('simp_all')?'Simplify the hypotheses and the goal together':
             v.startsWith('dsimp')?'Reduce by definitional simplification':
@@ -1218,11 +1492,17 @@ const EnglishProof = (() => {
           if(rules.length)what=(only?' using only ':' using ')+list(rules);
           if(v.includes('linear_combination')&&opts.length){lead='Take the linear combination '+expr(opts,e,s,d+1);opts=[]}
         }
+        const subsidiary=[];
         if(opts.length){
           const flags=[];
           for(const x of args(opts)){
             const val=str(x);
-            if(val==='+contextual')flags.push('using local assumptions under binders');
+            const setting=x.length===1&&x[0].v==='('?x[0].kids:[];
+            const key=head(setting);
+            if(setting[1]?.v===':='&&['disch','discharger','norm','tactic'].includes(key)&&setting.length>2){
+              const job=key==='norm'?'For normalization':key==='tactic'?'For the subsidiary goals':'For the side conditions';
+              subsidiary.push(p(job+', use the following argument.')+tactics(peel(setting.slice(2)),envChild(e),d+1));
+            }else if(val==='+contextual')flags.push('using local assumptions under binders');
             else if(val==='+decide')flags.push('using decision procedures');
             else if(val==='-zeta')flags.push('retaining local definitions');
             else if(val==='+zetaDelta')flags.push('expanding local definitions');
@@ -1233,15 +1513,22 @@ const EnglishProof = (() => {
             else if(val==='*')flags.push('using the hypotheses');
             else flags.push('with '+inline(x,e,s,d+1));
           }
-          extra=' '+flags.join(', ')+extra;
+          if(flags.length)extra=' '+flags.join(', ')+extra;
         }
         if(source.length&&!v.startsWith('simpa'))extra+=' using '+inline(source,e,s,d+1);
         if(!place||place.includes('the goal'))e.goal='';
-        return clause(lead+place+what+extra,s);
+        const close=v==='rwa'||v==='grwa'?p('Then use a matching hypothesis.'):'';
+        if(rw&&rules.length>=5){
+          const opening=p(finish(lead+place+extra+' using the following rules in order'));
+          return opening+numbered(rules.map(q=>p(finish(q))))+numbered(s.map(q=>q.html))+numbered(subsidiary)+close;
+        }
+        return clause(lead+place+what+extra,s)+numbered(subsidiary)+close;
       }
       function splitGoal(v,t,e,d){
         room(t,d);
-        const s=side(),condition=ix(t,':'),withAt=ix(t,'with'),usingAt=ix(t,'using'),genAt=ix(t,'generalizing');
+        const s=side(),condition=ix(t,':'),withAt=optionIx(t,'with');
+        const header=withAt<0?t:t.slice(0,withAt);
+        const usingAt=optionIx(header,'using'),genAt=optionIx(header,'generalizing');
         if(v==='by_cases'||v==='by_cases!'){
           const name=condition>=0?str(t.slice(0,condition)):'';
           const c=condition>=0?t.slice(condition+1):t;
@@ -1266,6 +1553,11 @@ const EnglishProof = (() => {
           return clause(label+', with case arguments '+list(args(branches.slice(1)).map(x=>pattern(x,e,s,d+1))),s);
         }
         if(branches.length&&head(branches)!=='|'){
+          const work=peel(branches);
+          if(freshStep.has(head(work))||locals.has(head(work))||rewrites.has(head(work))||simplifies.has(head(work))||
+             methods.has(head(work))||['intros','rintros','repeat','repeat\'','solve','focus'].includes(head(work))){
+            return clause(label,s)+p('In each case, begin as follows.')+tactics(work,e,d+1);
+          }
           label+=', naming the resulting data '+pattern(branches,e,s,d+1);
           register(branches,e);
         }
@@ -1284,6 +1576,9 @@ const EnglishProof = (() => {
         if(v==='{'&&t.length===1)return ix(t[0].kids,':=')>=0&&!locals.has(head(t[0].kids))?fieldBlock(t[0].kids,e,d+1):tactics(t[0].kids,fresh(),d+1);
         if(v==='['&&t.length===1)return numbered(split(t[0].kids,';').map(x=>tactics(x,fresh(),d+1)));
         if(v==='by')return tactics(a,e,d+1);
+        if(v==='classical')return p('Use classical reasoning.')+tactics(a,e,d+1);
+        if(v==='at_place')return speak(a.length?'Apply extensionality at '+formula()+' and simplify the products':'Expand the pointwise operations at the chosen place');
+        if(['case','case\'','next'].includes(v))return tactics(t,e,d+1);
         if(v==='·')return numbered([tactics(a,fresh(),d+1)]);
         if(v==='on_goal'&&ix(a,'=>')>0){
           const j=ix(a,'=>');return speak('For goal '+expr(a.slice(0,j),e,s,d+1))+numbered([tactics(a.slice(j+1),fresh(),d+1)]);
@@ -1359,14 +1654,20 @@ const EnglishProof = (() => {
           return speak(result);
         }
         if(v==='calc')return calculation(a,e,d+1);
-        if(v==='match')return proof(t,e,d+1);
+        if(v==='match'){
+          // A match used as a tactic has tactic sequences on the right.
+          // In an exact or a function body its branches are proof terms.
+          const w=ix(a,'with');
+          if(w>0)return speak('Distinguish the possible values of '+expr(a.slice(0,w),e,s,d+1))+cases(a.slice(w+1),e,d+1,'tactics');
+          return proof(t,e,d+1);
+        }
         if(v==='exact'||v==='exact?'&&a.length||v==='from'||v==='exact!'||v==='exact_no_check')return proof(a,e,d+1);
         if(v==='exacts'||v==='refine_exacts'){
           const parts=a.flatMap(x=>x.v==='['?split(x.kids,','):[[x]]);
           return p('Discharge the remaining goals in order.')+numbered(parts.map((t,j)=>proof(t,envChild(e,e.branches[j]?.goal),d+1)));
         }
         if(['refine','refine\'','refine!','apply','apply\'','eapply','apply!','apply_assumption','apply_mod_cast','exact_mod_cast'].includes(v)){
-          const at=ix(a,'at');
+          const at=optionIx(a,'at');
           if(at>0){
             const result=inline(a.slice(0,at),e,s,d+1);
             return speak('Apply '+result+' to '+expr(a.slice(at+1),e,s,d+1));
@@ -1381,7 +1682,7 @@ const EnglishProof = (() => {
           return (v.includes('mod_cast')?p('Normalize the coercions first.'):'')+result;
         }
         if(['have','show','change','change!'].includes(v)){
-          const at=ix(a,'at'),j=any(a,['from','by']);
+          const at=optionIx(a,'at'),j=any(a,['from','by']);
           if(v==='show'&&j>0)return proof(t,e,d+1);
           const next=at<0?a:a.slice(0,at);
           const places=at<0?[]:a.slice(at+1);
@@ -1429,6 +1730,19 @@ const EnglishProof = (() => {
         if(['generalize','generalize\'','generalize_proofs'].includes(v)){
           const at=ix(a,'at'),eq=ix(a,'='),name=ix(a,':');
           if(eq>=0){
+            const changes=split(at>=0?a.slice(0,at):a,',');
+            if(changes.length>1&&changes.every(c=>ix(c,'=')>0)){
+              const rules=changes.map(c=>{
+                const splitAt=ix(c,'='),j=ix(c,':'),record=j>=0&&j<splitAt;
+                const term=c.slice(record?j+1:0,splitAt),variable=c.slice(splitAt+1);
+                const label=expr(term,e,s,d+1)+' by '+expr(variable,e,s,d+1);
+                register(variable,e);
+                if(record)register(c.slice(0,j),e);
+                return label+(record?', retaining the equality '+expr(c.slice(0,j),e,s,d+1):'');
+              });
+              e.goal='';
+              return speak('Make the following replacements'+(at>=0?atLocation(a.slice(at+1),e,s,d+1):''))+numbered(rules.map(q=>p(finish('Replace '+q))));
+            }
             const what=a.slice(name>=0&&name<eq?name+1:0,eq),into=a.slice(eq+1,at<0?undefined:at);
             const text='Replace '+expr(what,e,s,d+1)+' by a variable '+expr(into,e,s,d+1)+(name>=0&&name<eq?', retaining the equality '+expr(a.slice(0,name),e,s,d+1):'')+(at>=0?atLocation(a.slice(at+1),e,s,d+1):'');
             register(into,e);if(name>=0&&name<eq)register(a.slice(0,name),e);e.goal='';
@@ -1445,7 +1759,7 @@ const EnglishProof = (() => {
           return speak(v==='rename_i'?'Name the previously unnamed arguments '+text:'Rename the local variables according to '+text);
         }
         if(v==='filter_upwards'){
-          const w=ix(a,'with'),u=ix(a,'using');
+          const w=optionIx(a,'with'),u=optionIx(a,'using');
           const prefix=a.slice(0,Math.min(...[w,u,a.length].filter(k=>k>=0)));
           const patterns=w<0?[]:a.slice(w+1,u>w?u:undefined);
           const conditions=prefix.flatMap(x=>x.v==='['?split(x.kids,','):[[x]]).map(x=>inline(x,e,s,d+1));
@@ -1462,7 +1776,7 @@ const EnglishProof = (() => {
           }
         }
         if(['convert','convert!','convert_to','convert_to!'].includes(v)){
-          const u=ix(a,'using'),w=ix(a,'with');
+          const u=optionIx(a,'using'),w=optionIx(a,'with');
           const x=a.slice(0,Math.min(...[u,w,a.length].filter(k=>k>=0)));
           const lead=v.startsWith('convert_to')?'Replace the target by '+expr(x,e,s,d+1):'Compare the target with the conclusion of '+inline(x,e,s,d+1);
           const levels=u>=0?' by congruence to depth '+expr(a.slice(u+1,w>u?w:undefined),e,s,d+1):' by congruence';
@@ -1525,7 +1839,7 @@ const EnglishProof = (() => {
         if(v==='suffices_to_show')return speak('It suffices to show that '+state());
         if(v==='obtain' || v==='letI')return declaration(t,e,d+1);
         if(v==='apply_fun'){
-          const at=ix(a,'at'),using=ix(a,'using');
+          const at=optionIx(a,'at'),using=optionIx(a,'using');
           const z=a.slice(0,Math.min(...[at,using,a.length].filter(k=>k>=0)));
           return speak('Apply '+expr(z,e,s,d+1)+' to both sides'+(at>=0?atLocation(a.slice(at+1,using>at?using:undefined),e,s,d+1):'')+(using>=0?' using '+inline(a.slice(using+1),e,s,d+1):''));
         }
@@ -1543,9 +1857,16 @@ const EnglishProof = (() => {
       function tactics(t,e,d){
         room(t,d);
         if(!t.length)return '';
-        const rows=layout(t),out=[];
+        const first=t[0];
+        const inlineStart=first.row===0&&first.col>0&&/\bby\s*$/u.test(source.slice(Math.max(0,first.a-40),first.a));
+        const rows=layout(t,'steps',inlineStart),out=[];
         for(let i=0;i<rows.length;i++){
           const row=rows[i],v=head(row);
+          if(['first','first_success','solve'].includes(v)&&head(rows[i+1]||[])==='|'){
+            const all=[...row];
+            while(head(rows[i+1]||[])==='|')for(const x of rows[++i])all.push(x);
+            out.push(step(all,e,d+1));continue;
+          }
           if(['·','case','case\'','next','|','focus'].includes(v)||/^\d+$/.test(v)&&row[1]?.v===':'){
             const branches=[];
             for(;i<rows.length;i++){
@@ -1577,7 +1898,14 @@ const EnglishProof = (() => {
           let a=0;
           for(let j=0;j<=row.length;j++){
             const x=row[j]?.v;
-            if(j<row.length&&((j>a&&['let','letI','have','haveI','match'].includes(x))||['by','first','solve','all_goals','any_goals','try','repeat','repeat\'','conv','conv_lhs','conv_rhs','focus'].includes(x))){
+            if(x==='by'&&['rcases','rcases!','rcases?'].includes(row[a].v)){
+              const w=ix(row,'with',j+1);
+              if(w>0){j=w;continue}
+            }
+            if(j<row.length&&(x==='by'||j>a&&['let','letI','have','haveI','match'].includes(x)||
+              j===a&&['first','first_success','solve','all_goals','any_goals','try','repeat','repeat\'','conv','conv_lhs','conv_rhs','focus','case','case\'','next'].includes(x)||
+              x==='with'&&['induction','fun_induction','cases'].includes(row[a]?.v)&&freshStep.has(row[j+1]?.v)||
+              x==='|'&&j>a&&row[j-1]?.v==='with'&&ix(row,'=>',j+1)>0)){
               j=row.length;
             }else if(j<row.length&&x!==';'&&x!=='<;>')continue;
             if(j>a){
@@ -1591,7 +1919,24 @@ const EnglishProof = (() => {
         }
         return out.join('');
       }
-      const result=proof(tokens,env,0);
+      // Termination annotations accompany a recursive proof as separate
+      // clauses, even when its last equation ends in a tactic block.
+      const annotations=[];
+      for(let j=1;j<tokens.length;j++){
+        if(onNewLine(tokens,j)&&['termination_by','termination_by?','decreasing_by'].includes(tokens[j].v))annotations.push(j);
+      }
+      let result=proof(annotations.length?tokens.slice(0,annotations[0]):tokens,env,0);
+      for(let j=0;j<annotations.length;j++){
+        const i=annotations[j],a=tokens.slice(i+1,annotations[j+1]??tokens.length),s=side();
+        if(tokens[i].v==='decreasing_by'){
+          result+=p('For each recursive call, verify that the measure decreases.')+numbered([tactics(a,envChild(env),0)]);
+        }else if(a.length){
+          const k=ix(a,'=>');
+          const lead=k>0?'For '+pattern(a.slice(0,k),env,s,0)+', use ':'Use ';
+          const measure=k<0?a:a.slice(k+1);
+          result+=clause(lead+(head(measure)==='structural'?'structural recursion on '+expr(measure.slice(1),env,s,0):expr(measure,env,s,0)+' as the termination measure'),s);
+        }else result+=p('Infer the termination measure.');
+      }
       return result.length>5500000?p(overload):result||p('No proof term is supplied here.');
     }catch(err){
       if(typeof ctx.onError==='function')ctx.onError(err===halt?'limit':err);

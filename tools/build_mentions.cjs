@@ -1,13 +1,17 @@
 'use strict';
 // Build an index of explicit written names and their occurrences. A unique
 // spelling in the import closure is a navigation aid, never an elaboration result.
-// Usage: node --max-old-space-size=3000 tools/build_mentions.cjs path/to/gln
+// Usage: node --max-old-space-size=3000 tools/build_mentions.cjs [path/to/gln] [--mathlib=path/to/mathlib4]
 // --sample=DEST is for an incomplete sandbox checkout. It writes outside library/.
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),lib=path.join(root,'library');
 const argv=process.argv.slice(2),source=argv.find(s=>!s.startsWith('--'));
 const test=argv.find(s=>s.startsWith('--sample='))?.slice(9);
 const dest=test?path.resolve(test):lib;
+const mathDir=argv.find(s=>s.startsWith('--mathlib='))?.slice(10);
+const math=mathDir?require('./mathlib_names.cjs')(mathDir):null;
+let external=0,externalEntries=0;
+const externalTargets=new Map();
 const read=p=>JSON.parse(fs.readFileSync(path.join(lib,p+'.json'),'utf8'));
 const unpack=p=>JSON.parse(z.gunzipSync(fs.readFileSync(path.join(lib,p+'.pack'))));
 const save=(name,value)=>{
@@ -36,7 +40,7 @@ function bytes(i,p,sha){
   return b;
 }
 const batch=1024,base=10000;
-const propositions=new Map(),ids=new Map(),uniqueLeaf=new Map(),files=new Array(total),depth=new Uint16Array(total);
+const propositions=new Map(),sorts=new Map(),ids=new Map(),uniqueLeaf=new Map(),files=new Array(total),depth=new Uint16Array(total);
 const offsets=new Uint32Array(total+1),extras={},taking=new Uint32Array(total);
 const head=new Uint32Array(1800000),stores=[],chunk=1048576;
 let size=0,peak=0,expansions=0,edges=0,targets=0,linked=0,readFiles=0,count=0,loaded=0,withExtras=0;
@@ -142,13 +146,13 @@ function indexFile(i,row){
   function wordNumber(token,id){
     const key=token+' '+id;
     if(positions.has(key))return positions.get(key);
-    const n=dict.length;dict.push([token,id]);positions.set(key,n);return n;
+    const n=dict.length,sort=sorts.get(id);dict.push(sort?[token,id,sort]:[token,id]);positions.set(key,n);return n;
   }
   for(const e of list){
     const code=i*base+e.ordinal,ns=e.namespace;
     const bound=new Set([...e.groups,...e.context].flatMap(g=>g.names));
-    const found=new Set(),hits=[];
-    const rawHeader=[e.type,e.parents,...e.groups.map(g=>g.type+' '+g.defaultValue)].join('\n');
+    const found=new Set(),hits=[];let inside=false,outside=false;
+    const rawHeader=[e.type,e.parents,...[...e.context,...e.groups].map(g=>g.type+' '+g.defaultValue)].join('\n');
     const rawProof=[e.value,...e.helpers].join('\n');
     for(const [raw,role] of [[rawHeader,0],[rawProof,1]]){
       if(!raw)continue;
@@ -182,9 +186,21 @@ function indexFile(i,row){
           }
           terms.pop();if(terms.length)word=terms.join('.');
         }
+        // Library citations use negative addresses and an independent table
+        // of Mathlib locations. Do not reinterpret a local name as an import.
+        if(!target&&math&&t.length>=5&&!locals.has(t)&&!ids.has(t)&&
+           (t.includes('_')||t.includes('.')||t.length>=9)&&!/^((Nat|Int|Real|Complex)\.)?(mk|mk'|of|map|one|zero)$/.test(t)){
+          const id=math.resolve(t,e.opened||[]);
+          if(id&&!found.has(-id)){
+            let pos=externalTargets.get(id);
+            if(pos===undefined){pos=externalTargets.size+1;externalTargets.set(id,pos)}
+            hits.push(wordNumber(t,-pos)*2+role);external++;found.add(-id);outside=true;
+          }
+          continue;
+        }
         if(target<=0||target===code)continue;
         if(found.has(target))continue;
-        found.add(target);
+        found.add(target);inside=true;
         const pos=wordNumber(word,target);
         hits.push(pos*2+role);
         if(role===0&&['theorem','lemma','example'].includes(e.kind)&&word===e.type.trim()&&propositions.has(target)){
@@ -193,8 +209,9 @@ function indexFile(i,row){
         pushEdge(target,code);
       }
     }
-    if(hits.length){uses[e.ordinal-1]=hits;linked++}
+    if(hits.length){uses[e.ordinal-1]=hits;if(inside)linked++;if(outside)externalEntries++}
     if(e.qualified&&e.name){
+      const sort=LeanText.resultSort(e);if(sort)sorts.set(code,sort);
       if(['def','abbrev','irreducible_def'].includes(e.kind)&&e.type==='Prop'&&e.value&&
          !e.groups.length&&!e.context.length&&!e.block&&!e.helpers.length&&!/\b(?:by|sorry|admit)\b/.test(e.value)&&e.value.length<=12000)
         propositions.set(code,e.value);
@@ -234,6 +251,17 @@ for(let i=0;i<total;i++){
   if(out.length===batch||i===total-1){save('uses/'+Math.floor(i/batch),out);out=[]}
 }
 if(edges!==reverse)throw Error('Backlink mismatch');
-const summary={revision:meta.revision,batch,files:readFiles,entries:loaded,links:edges,linked,targets,withExtras,expansions,size,peak};
+let mathlib;
+if(math){
+  const ids=[...externalTargets.keys()],files=[],keys=new Map();
+  const locations=ids.map(id=>{
+    const file=Math.floor(id/math.maxLine)-1;
+    if(!keys.has(file)){keys.set(file,files.length);files.push(math.fileNames[file])}
+    return [keys.get(file),id%math.maxLine];
+  });
+  save('mathlib',[files,locations]);
+  mathlib={revision:math.revision,files:files.length,targets:locations.length,links:external,linked:externalEntries};
+}
+const summary={revision:meta.revision,batch,files:readFiles,entries:loaded,links:edges,linked,targets,withExtras,expansions,mathlib,size,peak};
 fs.writeFileSync(path.join(dest,'mentions.json'),JSON.stringify({...summary,extras})+'\n');
 console.log(summary);

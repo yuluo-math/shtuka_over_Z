@@ -165,6 +165,10 @@ function fieldList(){
     ${proof.split(',').map(range=>src('proof:'+range,'Proof '+range.replace('-','–'))).join('')}</div>
     ${backlinks(id)}</section>`).join('');
 }
+function chapterSource(chapter){
+  const [a,b]=chapter.source.split(':')[1].split('-').map(Number);
+  return textPanel({i:Number(chapter.module)},a,b||a,false,'Lean source for this chapter');
+}
 function reader(chapter) {
   const i=chapters.indexOf(chapter), prev=chapters[i-1], next=chapters[i+1];
   return `<div class="reading"><aside><a class="back" href="#home">← All volumes</a>
@@ -178,6 +182,7 @@ function reader(chapter) {
       ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.G026?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
+      ${chapterSource(chapter)}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
       <div class="pager"><a href="#${prev?.id||'home'}">← ${prev?.title||'All volumes'}</a><a href="#${next?.id||'tags'}">${next?.title||'Tag index'} →</a></div>
     </article></div>`;
@@ -235,7 +240,7 @@ async function route() {
     body=home();
   }
   else if(notes.has(id)){
-    view='guide';const c=notes.get(id).chapter;body=reader(c);title=c.title;
+    view='guide';const c=notes.get(id).chapter;body=reader(c);title=c.title;bind=bindPanels;
     if(id!==c.id)focus=id;
   }
   else if(v){view='volumes';title=v.title;body=volume(v)}

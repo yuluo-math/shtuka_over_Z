@@ -100,7 +100,11 @@ def run(options):
     registry={}
     links=collections.defaultdict(set)
     nrefs=0
+    spec_main={tag(2911,r[2]) for r in json.load(gzip.open(LIB/'concordance.pack')) if r[1]=='main'} if (LIB/'concordance.pack').exists() else set()
     total_proofs=0
+    primary=set()
+    solution_notes=0
+    written_proofs=0
     pending=[]
     for i in sorted(bank):
         m=record(i)
@@ -124,13 +128,28 @@ def run(options):
                 assert parts and int(parts[1])==i,k
                 ordinal=int(parts[2])-1
                 assert 0<=ordinal<len(m[-1]),k
-                line=m[-1][ordinal][0]
+                line,kind,_=m[-1][ordinal]
+                if not parts[3]:
+                    assert key not in primary,('Duplicate note for',key)
+                    primary.add(key)
+                    if i!=2911:
+                        solution_notes+=1
+                        if M['kinds'][kind] in ('theorem','lemma'):
+                            assert row['proof'],('Missing argument for',k)
+                            written_proofs+=1
                 assert line==row['start'] or (parts[3] and line<=row['start']), (k,line,row['start'])
             elif key.startswith('U'):assert int(key[1:7])==i
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
             if row['kind'] in ('Lemma','Proposition','Theorem','Corollary'):assert row['proof'],k
-            if row['proof']:total_proofs+=1
+            if k in spec_main or (i==2911 and row['kind']=='Assumption'):
+                row['placeholder']=True
+                if not row['proof'] and row['body'].startswith('<p><strong>Challenge.lean leaves this proof as a placeholder.'):
+                    status,_,statement=row['body'].partition('</p>')
+                    assert statement and status
+                    row['body']=statement
+                    row['proof']=status+'</p>'
+            elif row['proof']:total_proofs+=1
             try:refs=Body().validate(row['body'])+Body().validate(row['proof'])
             except Exception as ex:raise ValueError(k) from ex
             nrefs+=len(refs)
@@ -152,6 +171,13 @@ def run(options):
                 assert valid_address(v,known) or v in topics or re.fullmatch(r'((div-|vol-|read-)[0-9.]+|statement|fields|theorem-d|assembly|G026|concordance|tags|notes)',v),(k,v)
     archive=optional(LIB/'archive.json')
     register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
+    register['noteHashes']={i:hashlib.sha256((H/f'{i:06d}.json').read_bytes()).hexdigest()[:12] for i in bank}
+    register['coverage']={'expository':len(primary),'solution':solution_notes,
+        'proofs':written_proofs,'arguments':total_proofs,'specification':len(record(2911)[-1])}
+    if (LIB/'parallels.pack').exists():
+        pairs=json.load(gzip.open(LIB/'parallels.pack'))
+        assert len(pairs)==len(record(2911)[-1])
+        register['paired']=sorted({2911}|{int(x[1:7]) for x in pairs if x})
     (ROOT/'edition.js').write_bytes(b'const edition = '+encode(register)+b';\n')
     print(len(known),'English notes in',len(bank),'modules,',total_proofs,'proofs or verifications,',nrefs,'inline links,',len(divisions),'divisions.')
 if __name__=='__main__':

@@ -16,8 +16,9 @@ const api=vm.createContext({
   window:{addEventListener(){},scrollTo(){}},location:{hash:''},setTimeout,clearTimeout,
   crypto,TextEncoder,TextDecoder,btoa,DecompressionStream,Response,
   fetch:async name=>{
+    name=name.replace(/\?v=[0-9a-f]{12}$/,'');
     assert(/^library\/[a-zA-Z0-9./_-]+$/.test(name)&&!name.includes('..'),name);
-    if(linkFixture&&/^library\/(uses|mentions)\//.test(name))return new Response(fs.readFileSync(path.join(linkFixture,name.slice(8))));
+    if(linkFixture&&/^library\/(?:(uses|mentions)\/|mathlib\.pack$)/.test(name))return new Response(fs.readFileSync(path.join(linkFixture,name.slice(8))));
     return new Response(fs.readFileSync(path.join(__dirname,name)));
   },
   document:{querySelector:get,querySelectorAll:()=>[],getElementById:id=>id?get('#'+id):null,addEventListener(){}}
@@ -43,6 +44,13 @@ async function test(){
   const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
     'c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+  const pageCapacity=vm.runInContext('expositoryLength',api);
+  for(const [i,ids] of moduleNotes){
+    for(let n=2;n<=Math.ceil(ids.length/pageCapacity);n++)routes.add('read-'+i+'-'+n);
+  }
+  if(process.argv.includes('--comparisons')){
+    for(let j=1;j<=3858;j++)routes.add('c-'+j);
+  }
   const links=new Set(),refs=new Set(),pages=new Map();
   const validate=async id=>{
     api.location.hash='#'+id;
@@ -56,7 +64,9 @@ async function test(){
       else{
         const u=new URL(href);
         assert.equal(u.origin,'https://github.com');
-        assert(u.pathname.includes('/constantterm/gln/')&&u.pathname.includes(revision),href);
+        if(u.pathname.startsWith('/leanprover-community/mathlib4/')){
+          assert(u.pathname.startsWith('/leanprover-community/mathlib4/blob/'+edition.mentions.mathlib.revision+'/Mathlib/')&&u.hash,href);
+        }else assert(u.pathname.includes('/constantterm/gln/')&&u.pathname.includes(revision),href);
         if(u.hash)assert(/^#L\d+(-L\d+)?$/.test(u.hash),href);
         links.add(href);
       }
@@ -74,7 +84,18 @@ async function test(){
     }
     if(id==='m-000015-2')assert(html.includes('href="#m-000015"')&&html.includes('href="#m-000015-3"'));
     if(id==='m-002911-374')assert(html.includes('X002911N05231'));
-    if(id==='c-1')assert(html.includes('placeholder')&&html.includes('Lean specification'));
+    if(/^read-/.test(id)){
+      const [,moduleNo,page='1']=id.split('-');
+      const tags=moduleNotes.get(+moduleNo).slice((page-1)*pageCapacity,page*pageCapacity);
+      for(const tag of tags)assert(html.includes('id="note-'+tag+'"'),id+' missing '+tag);
+    }
+    if(/^c-\d+$/.test(id)&&edition.paired){
+      assert(html.includes('Lean specification')&&html.includes('Lean source')&&html.includes('Open this result separately'),id);
+      assert(html.includes('paired-solution')&&!html.includes('No matching solution'),id);
+      if(+id.slice(2)<=29)assert(/placeholder/.test(html)&&html.includes('Proof status'),id);
+    }
+    if(chapters.some(c=>c.id===id))assert(html.includes('Lean source for this chapter'),id);
+    if(id==='notes'&&edition.mentions?.entries)assert(html.includes('Coverage of the English edition'));
     if(id==='home'||id==='volumes'){
       const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
       assert.equal(sections.length,volumes.length);
@@ -90,7 +111,7 @@ async function test(){
   for(const id of routes)await validate(id);
   for(const id of [...refs].sort()){
     if(core.has(id))continue;
-    if(/^m-\d{6}(-\d+)?$|^read-\d+$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
+    if(/^m-\d{6}(-\d+)?$|^read-\d+(-\d+)?$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
     if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
     if(/^E\d{6}L\d{6}$/.test(id)){
       const meta=await api.moduleData(+id.slice(1,7));assert(meta&&+id.slice(8)<=meta.lines,id);continue;

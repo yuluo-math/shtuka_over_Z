@@ -201,7 +201,7 @@ const LeanText=(()=>{
         found.add(token);
       }
     };
-    if(!/[∀∃λ]|\{[^{}]*(?:\||\/\/)|\b(?:fun|letI?|haveI?)\b/.test(text)){add(text);return found}
+    if(!/[∀∃λ∑∏∫⨆⨅⋃⋂⨁⨂]|\{[^{}]*(?:\||\/\/)|\b(?:fun|letI?|haveI?|obtain|r?intro|rcases)\b/.test(text)){add(text);return found}
     let from=0;
     for(let i=0;i<text.length;i++){
       const c=text[i];
@@ -220,10 +220,51 @@ const LeanText=(()=>{
         from=end+1;i=end;
         continue;
       }
-      const quant=c==='∀'||c==='∃',lambda=c==='λ'||c==='f'&&word(text,i,'fun');
+      // Recover names bound by a local definition or by destructuring.
+      // Check its type and the assigned value in the enclosing context first.
+      if('hlori'.includes(c)&&(!i||/\s|[;·(]/.test(text[i-1]))){
+        const head=/^(letI?|haveI?|obtain|r?intro|rcases)\s+/.exec(text.slice(i,i+33));
+        if(head){
+          const cmd=head[1],offset=i+head[0].length,rest=text.slice(offset);
+          const patternOnly=['intro','rintro','rcases'].includes(cmd);
+          const indent=tier(text.slice(text.lastIndexOf('\n',i)+1,i));
+          const stop=walk(rest,(s,k,ch)=>ch===';'||ch==='\n'&&
+            (patternOnly||!s.slice(k+1).trim()||tier(s.slice(k+1))<=indent)&&!/(?:=>|:=| by)\s*$/.test(s.slice(0,k)));
+          const part=rest.slice(0,stop<0?rest.length:stop);
+          const eq=patternOnly?part.length:walk(part,(s,k,ch)=>ch===':'&&s[k+1]==='=');
+          if(eq>=0){
+            const cut=cmd==='rcases'?part.indexOf(' with '):-1;
+            const lhs=part.slice(cut<0?0:cut+6,eq).trim();
+            const pat=patternOnly?lhs:lhs.startsWith('⟨')?lhs.slice(0,matchPair(lhs,0)+1):lhs.match(names)?.[0]||'';
+            if(pat&&(cmd!=='rcases'||cut>=0)&&!lhs.startsWith(':')){
+              add(text.slice(from,i));
+              if(cut>=0)freeNames(part.slice(0,cut),found,bound,level+1);
+              if(!patternOnly){
+                const params=binders(lhs.slice(pat.length).trimStart());
+                const right=new Set(bound);
+                for(const g of params.groups){
+                  freeNames(g.type,found,right,level+1);g.names.forEach(n=>right.add(n));
+                }
+                const colon=walk(params.rest,typeColon);
+                if(colon>=0){
+                  for(const x of params.rest.slice(0,colon).match(names)||[])right.add(x);
+                  freeNames(params.rest.slice(colon+1),found,right,level+1);
+                }
+                freeNames(part.slice(eq+2),found,right,level+1);
+              }
+              const child=new Set(bound);
+              for(const n of pat.match(names)||[])if(n!=='rfl')child.add(n);
+              if(stop>=0)freeNames(rest.slice(stop+1),found,child,level+1);
+              return found;
+            }
+          }
+        }
+      }
+      const big='∑∏∫⨆⨅⋃⋂⨁⨂'.includes(c);
+      const quant=big||c==='∀'||c==='∃',lambda=c==='λ'||c==='f'&&word(text,i,'fun');
       if(!quant&&!lambda)continue;
       const start=i+(c==='f'?3:1);
-      const local=text.slice(start).replace(/^[!ᶠᵐᵉᶜᵇ]/,'').trimStart();
+      const local=text.slice(start).replace(/^[!'ᶠᵐᵉᶜᵇ⁻]/,'').trimStart();
       const stop=walk(local,(s,k,t)=>quant?t===',':t==='↦'||t==='='&&s[k+1]==='>');
       if(stop<0)continue;
       add(text.slice(from,i));
@@ -241,7 +282,10 @@ const LeanText=(()=>{
           match[1].trim().split(/\s+/).forEach(n=>child.add(n));
         }else freeNames(rest,found,child,level+1);
       }
-      freeNames(local.slice(stop+(local[stop]==='='?2:1)),found,child,level+1);
+      const restBody=local.slice(stop+(local[stop]==='='?2:1));
+      const end=big?walk(restBody,(s,k,x)=>'≤≥≠=∧∨↔→,;'.includes(x)||x==='+'&&/\s/.test(s[k-1]||'')||x==='-'&&/\s/.test(s[k-1]||'')||x==='e'&&word(s,k,'else')):-1;
+      freeNames(end<0?restBody:restBody.slice(0,end),found,child,level+1);
+      if(end>=0)freeNames(restBody.slice(end+1),found,bound,level+1);
       return found;
     }
     add(text.slice(from));return found;
@@ -249,7 +293,19 @@ const LeanText=(()=>{
   function variablesFor(scope,groups,type,value,kind,fields){
     if(!scope.variables.length)return [];
     const direct=new Set(groups.flatMap(g=>g.names));
-    const visible=scope.variables.filter(g=>!g.names.length||g.names.some(k=>!direct.has(k)));
+    // A nested section may introduce new objects named P, S or H. Its
+    // assumptions apply to the new objects. Keep the outer names available
+    // again when that section ends, without repeating them in this context.
+    const visible=[],hidden=new Set(direct);
+    for(let j=scope.variables.length-1;j>=0;j--){
+      const g=scope.variables[j],keep=g.names.filter(k=>!hidden.has(k));
+      if(keep.length||!g.names.length){
+        if(!g.classLike||!(g.type.match(names)||[]).some(k=>hidden.has(k)))
+          visible.push(keep.length===g.names.length?g:{...g,names:keep});
+      }
+      for(const k of g.names)if(k!=='_')hidden.add(k);
+    }
+    visible.reverse();
     const needed=freeNames(type);
     for(const g of groups){freeNames(g.type,needed);freeNames(g.defaultValue,needed)}
     if(!['theorem','lemma','axiom','example'].includes(kind)){
@@ -337,7 +393,18 @@ const LeanText=(()=>{
     if(!sep&&isInductive&&type.includes('|')){
       const i=type.indexOf('|');value=type.slice(i);type=type.slice(0,i).trim();sep='where';
     }
-    const fields=block?splitBlock(value,isInductive?'variants':'fields').flatMap(raw=>{
+    const fields=block?splitBlock(value,isInductive?'variants':'fields').flatMap(row=>{
+      // A list of short fields such as k followed by k₀ can occupy one line.
+      // Preserve the sequencing operators in proofs and in local definitions.
+      if(isInductive||!row.includes(';'))return [row];
+      const result=[];
+      let text=row,hit;
+      while((hit=/^([\p{L}_][\p{L}\p{M}\p{N}_'′]*)\s*;\s*/u.exec(text))){
+        result.push(hit[1]);text=text.slice(hit[0].length);
+      }
+      if(text)result.push(text);
+      return result;
+    }).flatMap(raw=>{
       const b=binders(raw);
       if(!b.rest&&b.groups.length>1)return b.groups.map(g=>fieldParts(g.raw));
       const f=fieldParts(raw);
@@ -448,5 +515,13 @@ const LeanText=(()=>{
     }
     return {items,examples};
   }
-  return {parse,parseEntry,freeNames,binders,walk,word,split,matchPair,splitBlock,fieldParts,separate,white,comments,stripAttrs};
+  // For bare applications, a proposition and a data structure require
+  // different English. Use an explicit codomain before guessing by spelling.
+  function resultSort(e){
+    if(!e||e.kind==='instance'||e.kind==='example'||e.kind==='alias'||e.kind==='lemma'||e.kind==='theorem')return 0;
+    if(e.type==='Prop')return 1;
+    if(e.isRecord||/^(?:Type|Sort)(?:[ .{*]|$)/.test(e.type)&&!e.type.includes('→'))return -1;
+    return 0;
+  }
+  return {parse,parseEntry,freeNames,resultSort,binders,walk,word,split,matchPair,splitBlock,fieldParts,separate,white,comments,stripAttrs};
 })();

@@ -6,13 +6,13 @@ Browse 15 volumes with all 190 source divisions expanded on the homepage. Choose
 
 Start with [the seven fields of ShtukaOf](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Statement/RepresentationHasShtuka.lean#L30-L47). Follow [Theorem D for a fixed system](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Shtuka/RepresentationHasShtuka.lean#L51-L97), [the existence theorem](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Shtukas.lean#L7-L14) and [the additional clauses of G026](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Definitions.lean#L62-L63).
 
-This repository provides source navigation and reading notes. The links distinguish the specification in Challenge.lean from declarations in the solution. They do not certify mathematical correctness or a local Lean build.
+This repository provides source navigation and reading notes. The links distinguish the specification in Challenge.lean from declarations in the solution. The edition has been checked against the written source. It is neither a proof certification nor a local Lean build.
 
 ## Reading and editing
 
 A module opens with its mathematical text. Each entry gives its statement, definition or construction in English, then the proof when one is provided, then the folded Lean source. Long files are paginated. [A single theorem](https://yuluo-math.github.io/shtuka_over_Z/#X000000N00001) and [a chapter](https://yuluo-math.github.io/shtuka_over_Z/#m-047635) illustrate the two views.
 
-**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. The original text remains available for comparison.
+**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. Each specification links to its solution counterpart. The original text remains available for comparison.
 
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
@@ -21,9 +21,9 @@ Serve this directory with `python3 -m http.server 8000` and open http://localhos
 - `app.js` renders the guide, index and local search. `art.js` draws the cover illustration. New content should preserve existing URL fragments.
 
 - [English notes](https://yuluo-math.github.io/shtuka_over_Z/#notes) combine statements, proofs or proof outlines, citations and the source in one view. The chapter view keeps statements and arguments together. [Theorem D](https://yuluo-math.github.io/shtuka_over_Z/#X051286N00002) and [the seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#X047635N00006) are examples.
-- [The concordance](https://yuluo-math.github.io/shtuka_over_Z/#concordance) maps all 3,858 comparator names to their written parent or deriving clause. The matching is lexical. No claim is made about the numbering of generated terms after elaboration.
-- `#div-11.01` opens a division. `#m-047635` opens a file. `#X047635N00006` selects its sixth header. The ordinal includes unnamed instances, and `F04` denotes a field covered separately in the English notes. The shorter editorial tags remain valid. Press **/** to search topics, module paths, or the last component of a declaration name.
-- `library/` includes the pinned inventory, compressed navigation data, English entries and source texts. Source links point to the upstream commit. Texts are checked against the SHA-256 inventory before display. When an excerpt is not in the local edition, the reader requests it directly from that commit on GitHub.
+- [The concordance](https://yuluo-math.github.io/shtuka_over_Z/#concordance) maps all 3,858 comparator names to their written parent or deriving clause. A [comparison page](https://yuluo-math.github.io/shtuka_over_Z/#c-26) shows both the specification and the submitted argument, each with its source folded. All 5,231 written declarations in the specification have individual counterparts. Matching uses qualified names or the namespace, binders and result type of an anonymous instance. This lexical comparison cannot certify generated terms or definitional equality. The solution sections for [loCP](https://yuluo-math.github.io/shtuka_over_Z/#X076747N00001) and [dCP](https://yuluo-math.github.io/shtuka_over_Z/#X076747N00002) include an extra `[Rank]` variable.
+- `#div-11.01` opens a division. `#m-047635` opens a file. `#X047635N00006` selects its sixth header. The ordinal includes unnamed instances, and `F04` denotes a field covered separately in the English notes. A supplemental ID such as `#E000277L000105` uses the source line of an example or irreducible definition. The shorter editorial tags remain valid. Press **/** to search topics, module paths, or the last component of a declaration name.
+- `library/` includes the pinned inventory, compressed navigation data, English entries and source texts. Source links point to the upstream commit. Texts are checked against the SHA-256 inventory before display. The complete edition carries all 129,496 solution files and the specification in 675 lossless blocks. Only the blocks for the current reading are requested.\n- The English reader covers 1,560,276 written solution entries, including the 660 examples and 135 irreducible definitions added to the inventory. The specification contributes another 5,231. These counts measure source locations. They include aliases and instances.\n- The name index links an entry to occurrences in its file and import closure, with return links. Mathlib references point to line numbers at the [locked revision](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). These are matches of written names. Overloads and inferred dependencies require separate checking.
 - The [notice](library/NOTICE.txt) and [license](library/LICENSE.txt) accompany the source material.
 
 ## Checks and updates
@@ -34,8 +34,21 @@ Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
 python3 -B tools/build_notes.py
 python3 -B tools/refresh.py
 python3 -B tools/check_inventory.py
-node check.cjs
-node tools/audit_reader.cjs path/to/gln --english
+node tools/check_pairs.cjs
+node tools/check_mentions.cjs
+node check.cjs --comparisons
+node tools/audit_reader.cjs --linked
+```
+
+The checks above use the committed archive. The last command renders all declarations and can take several minutes. Its broad technical-notation scan flags words such as `rw` that also occur as ordinary mathematical variable names. For a smaller sample, append `--from=47635 --until=47636`.
+
+To rebuild the archive and the links from source, use the exact revisions in `library/source.lock.json`. Set `GLN` and `MATHLIB` to the two checkout paths, then run the following and repeat the checks above.
+
+```sh
+python3 -B tools/pack_source.py "$GLN"
+python3 -B tools/build_concordance.py --source "$GLN" --challenge "$GLN/Challenge.lean" --comparator "$GLN/comparator.json"
+node --max-old-space-size=3200 tools/build_mentions.cjs --mathlib="$MATHLIB"
+node tools/check_mentions.cjs --mathlib="$MATHLIB"
 ```
 
 To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.

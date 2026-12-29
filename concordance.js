@@ -1,5 +1,44 @@
 'use strict';
 const targetKind={main:'Main result',generated:'Generated proof',auxiliary:'Auxiliary declaration'};
+// G026 also names a guide chapter. The canonical X-address opens the
+// corresponding declaration with the English proof and folded source.
+function solutionId(id){
+  return named(canonical(id));
+}
+let parallels;
+async function parallelLinks(i){
+  if(!edition.paired?.includes(i))return null;
+  if(!parallels){
+    const [matches,targets]=await Promise.all([dataFile('parallels.pack'),dataFile('concordance.pack')]);
+    const bySolution=new Map(),bySpec=new Map();
+    for(const [j,target] of matches.entries())if(target)bySolution.set(target,j);
+    // Prefer a comparator entry for the written declaration itself. Several
+    // numbered proof targets can otherwise share one enclosing definition.
+    for(const [pos,row] of targets.entries()){
+      const index=row[2]-1;
+      if(!bySpec.has(index)||row[1]!=='generated')bySpec.set(index,pos+1);
+    }
+    parallels={matches,bySolution,bySpec};
+  }
+  const {matches,bySolution,bySpec}=parallels;
+  return function pair(j){
+    const at=i===2911?j:bySolution.get(entryId(i,j+1));
+    if(at===undefined||!matches[at])return '';
+    const counterpart=i===2911?named(matches[at]):entryId(2911,at+1);
+    const label=i===2911?'Read the submitted solution →':'Read the specification →';
+    const pos=bySpec.get(at);
+    return `<div class="locator counterpart">${entryRef(counterpart,label)}${pos?entryRef('c-'+pos,'Compare both texts') : ''}</div>`;
+  };
+}
+async function pairedSolution([id,i,ln]){
+  const key=solutionId(id),j=+canonical(id).slice(8)-1,m=await moduleData(i);
+  const [parsed,entries]=await Promise.all([readFile(m),noteData(i)]);
+  const e=entries.find(e=>e.id===key);
+  const text=e?noteText(e,m,true,moreDetails(e,m,parsed)):renderedText(parsed.get(j),m,true);
+  const anonymous=m.headers[j][1]===manifest.kinds.indexOf('instance')&&!m.headers[j][2];
+  return `<div class="paired-solution">${anonymous?'<p class="hint">This instance is anonymous in the solution. The link compares its written namespace and signature with the named specification.</p>':''}
+    <p class="locator">${entryRef(key,'Open this result separately →')} ${moduleRef(i,moduleName(m))} ${pin(m,ln,ln,'Line '+ln)}</p>${text}</div>`;
+}
 async function concordancePage(){
   const rows=await dataFile('concordance.pack');
   const counts={};
@@ -7,8 +46,8 @@ async function concordancePage(){
   const status=rows.filter(r=>r[5].length).length;
   const body=crumb([entryRef('tags','Tag index')])+
     pageHead('Specification and solution','Challenge concordance','The comparator names 29 main results, 492 auxiliary declarations and 3,337 generated proofs. Its order is preserved here.')+
-    `<article class="overview"><p>Each name is linked to its written declaration in ${moduleRef(2911,'Challenge.lean')}. A generated proof is shown with its parent. An instance introduced by <code>deriving</code> is linked to the corresponding command. Placeholders in the specification carry no proof.</p>
-    <p>${number(status)} of ${number(rows.length)} names have a matching solution header or parent in this edition. The links track written names. The generated terms and elaborated types still need separate verification.</p></article>
+    `<article class="overview"><p>Each name is linked to its written declaration in ${moduleRef(2911,'Challenge.lean')}. Each of the 5,231 written specifications links to its counterpart in the solution. A generated proof is shown with its parent. An instance introduced by <code>deriving</code> is linked to the corresponding command. Placeholders in the specification carry no proof.</p>
+    <p>${number(status)} of ${number(rows.length)} names have a matching solution header or parent in this edition. Links follow written names or the signatures of anonymous instances. The generated terms and elaborated types still need separate verification.</p></article>
     <section class="concordance" id="target-list"><h2>Comparator names</h2>
     ${listQuery('Filter by name, namespace or G-tag…',`<select data-kind aria-label="Target category"><option value="">All targets</option>${Object.entries(targetKind).map(([k,v])=>`<option value="${k}">${v} (${number(counts[k])})</option>`).join('')}</select>`)}</section>`;
   return {title:'Challenge concordance',body,view:'tags',bind(){
@@ -32,24 +71,23 @@ async function comparatorTarget(pos){
   const parentNote=(await readFile(m)).get(k-1);
   const end=derive||parentNote.end;
   const related=rows.map((x,j)=>[j+1,x]).filter(([n,x])=>n!==pos&&x[6]===parent);
-  const list=await Promise.all(solutions.map(async ([id,i,ln])=>{
-    const mod=await moduleData(i);
-    return `<li><div>${entryRef(id,edition.notes[id]?.[1]||parent)}
-      <small>${moduleRef(i,mod.path+'.lean')} · ${pin(mod,ln,ln,'Line '+ln)}</small></div></li>`;
-  }));
+  const specId=entryId(2911,k),spec=(await noteData(2911)).find(e=>e.id===specId);
+  const specText=spec?{...spec,proofTitle:spec.placeholder?'Proof status':'Verification',
+    proof:spec.proof||(spec.placeholder?'<p>The specification uses a placeholder. The submitted solution follows below.</p>':'')}:parentNote;
+  const list=await Promise.all(solutions.map(pairedSolution));
   const next=n=>n>0&&n<=rows.length?['c-'+n,'Target '+n]:null;
   return {title:'Target '+pos+' · '+name,view:'tags',body:crumb([entryRef('tags','Tag index'),entryRef('concordance','Challenge concordance')])+
     `<article class="single-target"><div class="eyebrow">Target ${number(pos)} <i></i> ${targetKind[role]}</div>
-      <h1>${esc(parentNote.title)}</h1>
+      <h1>${esc(specText.title)}</h1>
       ${role==='generated'?`<p>The comparator names an auxiliary proof generated for <code>${printed(name.split('._proof_')[0])}</code>. The excerpts locate the enclosing declaration. The numbered proof has no separate written declaration at this location.</p>`:''}
       ${derive?`<p>The corresponding instance comes from the <code>deriving</code> clause of <code>${printed(parent)}</code> at line ${derive}.</p>`:''}
       <h2>Specification</h2>
-      <section class="mathematical-note generated"><div class="eyebrow">Automatic English rendering</div>${englishParts(parentNote)}</section>
+      <section class="mathematical-note generated"><div class="eyebrow">${spec?editorialCaption:'Automatic English rendering'}</div>${englishParts(specText)}
       <p class="target-name">${printed(name)}</p>
-      <p>${entryRef(entryId(2911,k),parent)} · ${pin(m,line,end,'Challenge.lean, lines '+line+'–'+end)}</p>
-      ${textPanel(m,line,end,false,'Lean specification')}
-      <h2>${role==='main'?'Submitted result':'Matching solution headers'}</h2>
-      ${list.length?`<ul class="links">${list.join('')}</ul>`:'<p>No matching solution header has been located in the checked source files.</p>'}
+      <p>${entryRef(specId,parent)} · ${pin(m,line,end,'Challenge.lean, '+(line===end?'line '+line:'lines '+line+'–'+end))}</p>
+      ${textPanel(m,line,end,false,'Lean specification')}</section>
+      <h2>${role==='main'?'Submitted result':role==='generated'?'Enclosing solution declaration':'Matching solution'}</h2>
+      ${list.length?list.join(''):'<p>No matching solution header has been located in the checked source files.</p>'}
       ${related.length?`<details class="connections"><summary>Other targets in this declaration <small>${related.length}</small></summary>
       <ul class="links">${related.map(([n,r])=>`<li>${entryRef('c-'+n,r[0])}</li>`).join('')}</ul></details>`:''}
       ${pagerLinks(next(pos-1),next(pos+1))}</article>`,bind:bindPanels};

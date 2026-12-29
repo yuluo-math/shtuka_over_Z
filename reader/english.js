@@ -51,7 +51,7 @@ const English=(()=>{
         if(s)partial.set(s,partial.has(s)?null:e);
       }
     }
-    function find(name,here){
+    function find(name,here,sort=false){
       if(!name||name===here?.name||name===here?.qualified)return '';
       if(name.startsWith('_root_.'))name=name.slice(7);
       let e=full.get(name);
@@ -66,8 +66,9 @@ const English=(()=>{
       }
       e=e||partial.get(name);
       if(!e||e===here||(e.ln||e.ordinal)>=(here?.ln||here?.ordinal))return '';
-      return link(e,name);
+      return sort?LeanText.resultSort(e):link(e,name);
     }
+    find.sort=(name,e)=>find(name,e,true)||0;
     return find;
   }
   const plural=s=>s.replace(/^(an?|the) /,'').replace(/^([a-z -]+?)( of | on | from | over | in | with |$)/,(m,x,y)=>{
@@ -76,15 +77,24 @@ const English=(()=>{
     if(/s$/.test(x))return x+y;
     return x+'s'+y;
   });
-  function isProp(t,name='',types=new Map()){
+  function isProp(t,name='',types=new Map(),sort=null){
+    const result=EnglishMath.classify(t,{types,sort});
+    if(result)return result===1;
     const s=t.trim(),leaf=s.split(/\s+/)[0].split('.').at(-1);
     if(!s||/^(?:Type|Sort|Prop)(?:[ .{*]|$)/.test(s))return false;
     if(/^[∀∃¬]|^False$|^True$|^(?:Not|And|Or|Iff|Exists|Eq|Ne|LT\.lt|LE\.le|HEq|Pairwise|Disjoint|Nonempty|Subsingleton|Finite|Infinite|Unique|Even|Odd|Prime|Continuous(?:At|On|WithinAt)?|Integrable(?:On|AtFilter)?|StrictMono|StrictAnti|Tendsto|Monotone|Antitone|Measurable|Summable|HasSum|HasProd|Differentiable|InjOn|Irreducible|Covariant|Dense|Nontrivial|PairwiseDisjoint|BddAbove|BddBelow|LinearlyIndependent|LinearIndependent|Exact|Nodup|Injective|Surjective|Bijective|Countable)(?:\s|$)/.test(s))return true;
+    if(sort&&/^[\p{L}_]/u.test(s)){
+      const head=s.split(/\s/,1)[0];
+      if(!types.has(head)&&!types.has(head.split('.')[0])){
+        const k=sort(head);
+        if(k&&walk(s,(v,i,c)=>'=∈∉≤≥≠∧∨↔→×⊕∣⊆<>'.includes(c))===-1)return k>0;
+      }
+    }
     if(/^(?:Is[A-Z]|Has[A-Z]|Nonempty$|Injective$|Surjective$|Bijective$|Prime$|Monotone$|Continuous$|Pairwise$|Nodup$|Disjoint$|Finite$|Antitone$|Tendsto$|NeZero$|Fact$)/.test(leaf))return true;
     if(/(?:→\s*|^|\s)Prop$/.test(types.get(s.split(/\s+/)[0])||''))return true;
     if(walk(s,(v,i,c)=>'↔≤≥≠∈∉⊆⊂∣∧∨≈≡'.includes(c)||c==='='&&v[i-1]!==':'&&v[i+1]!=='>'||'<>'.includes(c)&&/\s/.test(v[i-1])&&/\s/.test(v[i+1]))>=0)return true;
     const arrow=split(s,'→');
-    if(arrow.length>1)return isProp(arrow.at(-1),name,types);
+    if(arrow.length>1)return isProp(arrow.at(-1),name,types,sort);
     return /^(?:h(?:$|[a-zA-Z0-9₀-₉'_])|H[₀-₉0-9_]|hyp|proof|assumption)/.test(name)&&
       !/^(?:ℕ|ℝ|ℂ|ℚ|ℤ|[A-Zα-ω])(?:$|[_⁻ˣ])/.test(s)&&!/[⟶⥤↪≃≅→×]/.test(s)&&
       !/^(?:Hom|Scheme|Module|Submodule|Vector|Basis|Fin|Finset|Set|List|Matrix|Ideal|Fintype|LinearMap|Algebra|Ring|Field)\b/.test(leaf);
@@ -94,6 +104,7 @@ const English=(()=>{
     for(const g of [...e.context||[],...e.groups||[]]){
       for(const n of g.names||[])if(n&&n!=='_'){ctx.locals.add(n);ctx.types.set(n,g.type)}
     }
+    ctx.sort=lookup.sort?s=>lookup.sort(s,e):null;
     ctx.ref=s=>ctx.locals.has(s)?'':lookup(s,e);
     ctx.math=s=>EnglishMath.term(s,ctx);
     ctx.claim=s=>EnglishMath.claim(s,ctx);
@@ -139,7 +150,7 @@ const English=(()=>{
       else if(g.classLike){
         const named=names?' and denote it by '+names:'';
         if(/^Fact\s+/.test(t))sentence='Assume that '+ctx.claim(t.replace(/^Fact\s+/,''))+(names?' ('+names+')':'');
-        else if(isProp(t,'',ctx.types)&&!/^(Classical|Fintype|Unique|Decidable)/.test(t))sentence='Assume that '+ctx.claim(t)+(names?' ('+names+')':'');
+        else if(isProp(t,'',ctx.types,ctx.sort)&&!/^(Classical|Fintype|Unique|Decidable)/.test(t))sentence='Assume that '+ctx.claim(t)+(names?' ('+names+')':'');
         else if(/^DecidableEq\s+/.test(t))sentence='Use decidable equality on '+ctx.math(t.slice(12))+named;
         else {
           const description=ctx.type(t);
@@ -159,7 +170,7 @@ const English=(()=>{
         }
         if(chosen)used.add(chosen[0]);
         sentence=declared(names,chosen?unary.get(chosen[1]):ctx.type(t),false);
-      }else if(isProp(t,g.names[0],ctx.types)){
+      }else if(isProp(t,g.names[0],ctx.types,ctx.sort)){
         sentence='Assume that '+ctx.claim(t)+(names?' ('+names+')':'');
       }else sentence=declared(names,ctx.type(t),many);
       if(g.defaultValue&&!/^by\b/.test(g.defaultValue))sentence+=', with default value '+ctx.math(g.defaultValue);
@@ -199,6 +210,7 @@ const English=(()=>{
           // pattern match are internal to its proof, not tuple separators.
           const prefix=v.slice(clause,n);
           clause=n+1;
+          if(/\b(?:fin_cases|subst_vars|generalize|cases|induction|match)\b[^,;\n]*$/.test(prefix))return false;
           if(/[∀∃∑∏∫⨆⨅⋃⋂⨁⨂⨄⨃][^,;]*$/u.test(prefix)||
              /\b(?:match|fun|obtain|rcases|rintro|cases|induction)\b[^:\n]*$/.test(prefix)&&
              !/(?:=>|↦|\b(?:with|using)\b)/.test(prefix.split('\n').at(-1)))return false;
@@ -209,7 +221,7 @@ const English=(()=>{
         if(c!=='\n'||n<=(first?.[0].length||1)-1)return false;
         const next=v.slice(n+1).match(/^([ \t]*)(\S[^\n]*)/);
         if(!next||next[1].length>=indent)return false;
-        return /^(?:[\p{L}_][\p{L}\p{M}\p{N}_'.]*\s+(?:[\p{L}_]\S*\s+)*:=|let\s|have\s)/u.test(next[2]);
+        return /^(?:else\b|[\p{L}_][\p{L}\p{M}\p{N}_'.]*\s+(?:[\p{L}_]\S*\s+)*:=|let\s|have\s)/u.test(next[2]);
       });
       const end=cut<0?s.length:i+cut;
       const key='π'+String(obligations.length+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d]);
@@ -243,7 +255,7 @@ const English=(()=>{
   }
   function render(e,lookup=()=>'',opts={}){
     const ctx=environment(e,lookup),blocks=[],args=[],obligations=[];
-    const isExample=e.kind==='example',isFact=fact(e.kind)||isExample&&isProp(e.type,'',ctx.types), isAlias=e.kind==='alias';
+    const isExample=e.kind==='example',isFact=fact(e.kind)||isExample&&isProp(e.type,'',ctx.types,ctx.sort), isAlias=e.kind==='alias';
     const phrase=v=>extract(v||'',obligations);
     const math=(s,c=ctx)=>c.math(phrase(s));
     const claim=(s,c=ctx)=>c.claim(phrase(s));
@@ -267,6 +279,7 @@ const English=(()=>{
     const pref=details([...e.context,...e.groups]);
     if(pref)put(pref+'.');
     const hasHole=stopWords.test(e.value);
+    const recursive=/\n[ \t]*(?:termination_by\??|decreasing_by)(?=\s|$)/.test(e.value);
     const ptype=e.type.trim()==='Prop';
     let proofTitle=isFact?'Proof':e.kind==='instance'?'Construction':'Construction and verification';
     if(isAlias){
@@ -286,7 +299,7 @@ const English=(()=>{
         const name=field.name?esc(field.name):'Instance';
         const head='<strong>'+name+'.</strong> ';
         const pre=details(field.groups,fctx);
-        const hypothesis=!e.isInductive&&ptype||isProp(field.type,field.name,ctx.types);
+        const hypothesis=!e.isInductive&&ptype||isProp(field.type,field.name,ctx.types,ctx.sort);
         let text='';
         if(e.isInductive){
           if(field.type)text=(ptype?'This rule yields ':'The constructor has type ')+math(field.type,fctx)+'.';
@@ -316,12 +329,12 @@ const English=(()=>{
         put('We construct '+type(e.type)+(symbol?' and denote it by '+subject:'')+'.');
       }else if(e.kind==='opaque'&&!e.value){
         put('The symbol '+lhs+' denotes '+type(e.type)+'. Its implementation is opaque.');
-      }else if(ptype&&!e.block&&e.sep!=='equations'&&!/^by\b/.test(e.value)&&!hasHole){
+      }else if(ptype&&!e.block&&!recursive&&e.sep!=='equations'&&!/^by\b/.test(e.value)&&!hasHole){
         put('By definition, '+lhs+' holds if and only if '+claim(e.value)+'.');
       }else if(e.type){
         if(e.kind==='abbrev')put('Use '+lhs+' as an abbreviation of type '+math(e.type)+'.');
         else if(ptype)put('Define the condition '+lhs+'.');
-        else if(isProp(e.type,'',ctx.types)&&!/^∀/.test(e.type))put('The term '+lhs+' witnesses the assertion that '+claim(e.type)+'.');
+        else if(isProp(e.type,'',ctx.types,ctx.sort)&&!/^∀/.test(e.type))put('The term '+lhs+' witnesses the assertion that '+claim(e.type)+'.');
         else put('Let '+lhs+' denote '+type(e.type)+'.');
       }else if(!e.value)put('The symbol '+lhs+' is declared without a value.');
       else put((e.kind==='abbrev'?'We abbreviate the following expression by ':'We define ')+lhs+(e.kind==='abbrev'?'.':' as follows.'));
@@ -338,7 +351,7 @@ const English=(()=>{
           const intro='<strong>'+label+'.</strong> '+(pre?pre+'. ':'');
           if(f.pun)rows.push('<li>'+intro+'Use the given value of '+math(f.name,c)+'.</li>');
           else if(!val)rows.push('<li>'+intro+'Use '+math(f.raw,c)+'.</li>');
-          else if(isFact||commonProof.test(val)||isProp(f.type,f.name,c.types)){
+          else if(isFact||commonProof.test(val)||/\bcalc\s/.test(val)||isProp(f.type,f.name,c.types,c.sort)){
             rows.push('<li>'+intro+(f.type?'We need '+claim(f.type,c)+'. ':'')+verify('',val,c)+'</li>');
           }else if(/^\{/.test(val)&&val.includes(':=')&&matchPair(val)===val.length-1){
             rows.push('<li>'+intro+verify('',val,c)+'</li>');
@@ -353,7 +366,7 @@ const English=(()=>{
         }
         if(!rows.length)args.push('<p>The required components are supplied by inherited structures or default fields. No further data are specified here.</p>');
         if(rows.length)args.push('<p>'+(isFact?'We establish the required components separately.':'Specify each component as follows.')+'</p><ol>'+rows.join('')+'</ol>');
-      }else if(e.sep==='equations'&&isFact){
+      }else if(recursive||e.sep==='equations'&&isFact){
         args.push(verify('',e.value));
       }else if(e.sep==='equations'){
         const rows=eqns(e.value).map(([pat,v])=>{
@@ -368,7 +381,7 @@ const English=(()=>{
         args.push(verify('',e.value));
       }else if(e.value&&!ptype){
         const v=e.value.replace(/^\s*open\s+(?:scoped\s+)?Classical\s+in\s+/,'');
-        if(/^⟨/.test(v)&&matchPair(v)===v.length-1||/^\{/.test(v)&&v.includes(':=')&&matchPair(v)===v.length-1||/^(?:letI?|have|match|show|calc)\b/.test(v)&&/\b(?:by|have)\b/.test(v))args.push(verify('',v));
+        if(/^⟨/.test(v)&&matchPair(v)===v.length-1||/^\{/.test(v)&&v.includes(':=')&&matchPair(v)===v.length-1||/^(?:letI?|haveI?|match|show|calc)\b/.test(v)&&/\b(?:by|haveI?)\b/.test(v))args.push(verify('',v));
         else if(e.kind==='instance')args.push('<p>Use '+math(v)+' for this structure.</p>');
         else if(/^fun\b/.test(v))put('Its action is given by '+math(v)+'.');
         else show(lhs+' = '+math(v)+'.');
@@ -378,7 +391,7 @@ const English=(()=>{
       for(const row of LeanText.splitBlock(h)){
         const f=fieldParts(row),c=environment({...e,context:[],groups:f.groups,type:f.type},lookup,ctx);
         const pre=details(f.groups,c);
-        const desc=(pre?pre+'. ':'')+(f.type?(isProp(f.type,f.name,c.types)?'We use that '+claim(f.type,c)+'.':'We need '+type(f.type,c)+'.'):'');
+        const desc=(pre?pre+'. ':'')+(f.type?(isProp(f.type,f.name,c.types,c.sort)?'We use that '+claim(f.type,c)+'.':'We need '+type(f.type,c)+'.'):'');
         const label='Auxiliary construction '+esc(f.name);
         args.push('<p><strong>'+label+'.</strong> '+desc+'</p>'+(commonProof.test(f.value)?verify('',f.value,c):'<p>Use '+math(f.value||f.raw,c)+'.</p>'));
       }

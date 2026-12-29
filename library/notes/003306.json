@@ -1,0 +1,402 @@
+[
+  {
+    "id": "X003306N00001",
+    "start": 6,
+    "end": 10,
+    "name": "GaussianFoundations.RankLattice",
+    "kind": "Definition",
+    "title": "A lattice with a strictly increasing rank",
+    "body": "<p>On a lattice with bottom, a rank is a strictly increasing function r to ℝ such that r(⊥) = 0 and</p><div class=\"formula\">r(a ∨ b) + r(a ∧ b) = r(a) + r(b)</div><p>for every a,b. A rank lattice is supplied with such a function.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003306N00002",
+    "start": 17,
+    "end": 17,
+    "name": "GaussianFoundations.rk_mono",
+    "kind": "Lemma",
+    "title": "Rank respects the order",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. If a ≤ b then r(a) ≤ r(b).</p>",
+    "proof": "<p>The rank is strictly increasing, hence monotone.</p>"
+  },
+  {
+    "id": "X003306N00003",
+    "start": 18,
+    "end": 18,
+    "name": "GaussianFoundations.rk_nonneg",
+    "kind": "Lemma",
+    "title": "Rank is nonnegative",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. Every a satisfies 0 ≤ r(a).</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00002\">monotonicity</a> to ⊥ ≤ a and use r(⊥) = 0.</p>"
+  },
+  {
+    "id": "X003306N00004",
+    "start": 19,
+    "end": 19,
+    "name": "GaussianFoundations.eq_of_le_of_rk_le",
+    "kind": "Lemma",
+    "title": "Comparable elements are separated by rank",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. If a ≤ b and r(b) ≤ r(a), then a = b.</p>",
+    "proof": "<p>Strict inequality a &lt; b would imply r(a) &lt; r(b), contradicting the rank bound.</p>"
+  },
+  {
+    "id": "X003306N00005",
+    "start": 20,
+    "end": 20,
+    "name": "GaussianFoundations.rk_eq_zero",
+    "kind": "Lemma",
+    "title": "Zero rank characterizes the bottom",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. Then r(a) = 0 if and only if a = ⊥.</p>",
+    "proof": "<p>If r(a) = 0, <a href=\"#X003306N00004\">compare</a> ⊥ ≤ a using r(⊥) = 0. The converse is the rank axiom at bottom.</p>"
+  },
+  {
+    "id": "X003306N00006",
+    "start": 21,
+    "end": 21,
+    "name": "GaussianFoundations.rk_sup_le",
+    "kind": "Lemma",
+    "title": "Subadditivity of rank under joins",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. One has r(a ∨ b) ≤ r(a) + r(b).</p>",
+    "proof": "<p>In the defining rank identity subtract the <a href=\"#X003306N00003\">nonnegative</a> rank of a ∧ b.</p>"
+  },
+  {
+    "id": "X003306N00007",
+    "start": 23,
+    "end": 23,
+    "name": "GaussianFoundations.exc",
+    "kind": "Definition",
+    "title": "The excess of one element over another",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. The excess of a over b is E(a,b) = r(a ∨ b) − r(b).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003306N00008",
+    "start": 25,
+    "end": 25,
+    "name": "GaussianFoundations.excess_eq_rank_sub_rank_inf₂",
+    "kind": "Lemma",
+    "title": "Excess as a loss under intersection",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a,b) = r(a) − r(a ∧ b).</p>",
+    "proof": "<p>Rearrange the rank identity for a and b to express r(a ∨ b) − r(b).</p>"
+  },
+  {
+    "id": "X003306N00009",
+    "start": 26,
+    "end": 26,
+    "name": "GaussianFoundations.exc_nonneg",
+    "kind": "Lemma",
+    "title": "Excess is nonnegative",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. One has E(a,b) ≥ 0.</p>",
+    "proof": "<p>Use <a href=\"#X003306N00002\">monotonicity of rank</a> on b ≤ a ∨ b.</p>"
+  },
+  {
+    "id": "X003306N00010",
+    "start": 27,
+    "end": 27,
+    "name": "GaussianFoundations.excess_le_rk₂",
+    "kind": "Lemma",
+    "title": "Excess is bounded by the first rank",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a,b) ≤ r(a).</p>",
+    "proof": "<p>Use <a href=\"#X003306N00008\">the meet expression</a> and <a href=\"#X003306N00003\">nonnegativity</a> of r(a ∧ b).</p>"
+  },
+  {
+    "id": "X003306N00011",
+    "start": 28,
+    "end": 28,
+    "name": "GaussianFoundations.excess_of_ge₂",
+    "kind": "Lemma",
+    "title": "Excess over a smaller element",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. If b ≤ a then E(a,b) = r(a) − r(b).</p>",
+    "proof": "<p>The join a ∨ b equals a, so use the definition.</p>"
+  },
+  {
+    "id": "X003306N00012",
+    "start": 29,
+    "end": 29,
+    "name": "GaussianFoundations.excess_swap₂",
+    "kind": "Lemma",
+    "title": "Reversing an excess",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. One has E(b,a) = E(a,b) + r(b) − r(a).</p>",
+    "proof": "<p>The join in each definition is the same by commutativity. Cancel its rank.</p>"
+  },
+  {
+    "id": "X003306N00013",
+    "start": 30,
+    "end": 30,
+    "name": "GaussianFoundations.rk_le_rk_add_excess",
+    "kind": "Lemma",
+    "title": "Comparing ranks using excess",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then r(a) ≤ r(b) + E(a,b).</p>",
+    "proof": "<p>Rearrange <a href=\"#X003306N00012\">the reversal formula</a> using <a href=\"#X003306N00009\">nonnegativity</a> of E(b,a).</p>"
+  },
+  {
+    "id": "X003306N00014",
+    "start": 31,
+    "end": 31,
+    "name": "GaussianFoundations.excess_bot₂",
+    "kind": "Lemma",
+    "title": "Excess over the bottom",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. One has E(a,⊥) = r(a).</p>",
+    "proof": "<p>Joining with ⊥ leaves a unchanged and r(⊥) = 0.</p>"
+  },
+  {
+    "id": "X003306N00015",
+    "start": 32,
+    "end": 32,
+    "name": "GaussianFoundations.excess_self₃",
+    "kind": "Lemma",
+    "title": "An element has zero excess over itself",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. One has E(a,a) = 0.</p>",
+    "proof": "<p>The join a ∨ a is a, so the two ranks cancel.</p>"
+  },
+  {
+    "id": "X003306N00016",
+    "start": 34,
+    "end": 35,
+    "name": "GaussianFoundations.excess_eq_zero₂",
+    "kind": "Lemma",
+    "title": "Excess detects the order",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a,b) = 0 if and only if a ≤ b.</p>",
+    "proof": "<p>If E(a,b) = 0 then b ≤ a ∨ b and their ranks agree. Hence <a href=\"#X003306N00004\">b = a ∨ b</a>, so a ≤ b. Conversely this order makes the join equal to b.</p>"
+  },
+  {
+    "id": "X003306N00017",
+    "start": 37,
+    "end": 39,
+    "name": "GaussianFoundations.excess_mono₃",
+    "kind": "Lemma",
+    "title": "Monotonicity in the first variable and reversal in the second",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. If a ≤ c and d ≤ b then E(a,b) ≤ E(c,d).</p>",
+    "proof": "<p>The join definition and <a href=\"#X003306N00002\">rank monotonicity</a> give E(a,b) ≤ E(c,b). Use <a href=\"#X003306N00008\">the meet expression</a> and c ∧ d ≤ c ∧ b to bound E(c,b) by E(c,d).</p>"
+  },
+  {
+    "id": "X003306N00018",
+    "start": 41,
+    "end": 44,
+    "name": "GaussianFoundations.excess_triangle₄",
+    "kind": "Lemma",
+    "title": "The triangle inequality for excess",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a,c) ≤ E(a,b) + E(b,c).</p>",
+    "proof": "<p>Use <a href=\"#X003306N00017\">monotonicity</a> to get E(a,b ∨ c) ≤ E(a,b). Since r(a ∨ c) ≤ r(a ∨ b ∨ c), subtracting r(c) gives E(a,c) ≤ E(a,b ∨ c) + E(b,c).</p>"
+  },
+  {
+    "id": "X003306N00019",
+    "start": 46,
+    "end": 48,
+    "name": "GaussianFoundations.excess_sup_right_le",
+    "kind": "Lemma",
+    "title": "Joining a common element decreases excess",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a ∨ c,b ∨ c) ≤ E(a,b).</p>",
+    "proof": "<p>By the join definition, the left side is E(a,b ∨ c). Apply <a href=\"#X003306N00017\">monotonicity</a> to b ≤ b ∨ c.</p>"
+  },
+  {
+    "id": "X003306N00020",
+    "start": 50,
+    "end": 52,
+    "name": "GaussianFoundations.excess_inf_right_le",
+    "kind": "Lemma",
+    "title": "Meeting a common element decreases excess",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a ∧ c,b ∧ c) ≤ E(a,b).</p>",
+    "proof": "<p>By <a href=\"#X003306N00008\">the meet expression</a> the left side is E(a ∧ c,b). Apply <a href=\"#X003306N00017\">monotonicity</a> to a ∧ c ≤ a.</p>"
+  },
+  {
+    "id": "X003306N00021",
+    "start": 54,
+    "end": 55,
+    "name": "GaussianFoundations.excess_sup_sup",
+    "kind": "Lemma",
+    "title": "Excess between two joins",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a ∨ b,c ∨ d) ≤ E(a,c) + E(b,d).</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00018\">the triangle inequality</a> with intermediate element c ∨ b. Remove the common join from each term by <a href=\"#X003306N00019\">contraction</a>, using commutativity for the second.</p>"
+  },
+  {
+    "id": "X003306N00022",
+    "start": 57,
+    "end": 58,
+    "name": "GaussianFoundations.excess_inf_inf",
+    "kind": "Lemma",
+    "title": "Excess between two meets",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a ∧ b,c ∧ d) ≤ E(a,c) + E(b,d).</p>",
+    "proof": "<p>Use <a href=\"#X003306N00018\">the triangle inequality</a> through c ∧ b and <a href=\"#X003306N00020\">contraction under a common meet</a> twice, commuting the second meet.</p>"
+  },
+  {
+    "id": "X003306N00023",
+    "start": 60,
+    "end": 60,
+    "name": "GaussianFoundations.excess_sup_le₂",
+    "kind": "Lemma",
+    "title": "Subadditivity in the first argument",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. One has E(a ∨ b,c) ≤ E(a,c) + E(b,c).</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00021\">the join inequality</a> with d = c and use c ∨ c = c.</p>"
+  },
+  {
+    "id": "X003306N00024",
+    "start": 61,
+    "end": 61,
+    "name": "GaussianFoundations.excess_inf_le₂",
+    "kind": "Lemma",
+    "title": "A meet bound in the second argument",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. Then E(a,b ∧ c) ≤ E(a,b) + E(a,c).</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00022\">the meet inequality</a> with a repeated in the first meet and use a ∧ a = a.</p>"
+  },
+  {
+    "id": "X003306N00025",
+    "start": 63,
+    "end": 69,
+    "name": "GaussianFoundations.RankLattice.metric",
+    "kind": "Construction",
+    "title": "The rank metric",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write E for <a href=\"#X003306N00007\">excess</a> and r for rank. The formula d(a,b) = E(a,b) + E(b,a) defines a metric.</p>",
+    "proof": "<p>The two summands are <a href=\"#X003306N00009\">nonnegative</a>. <a href=\"#X003306N00015\">Self-excess</a> vanishes and exchanging the arguments swaps the summands. Add <a href=\"#X003306N00018\">the two excess triangle inequalities</a> in opposite directions. Finally, zero distance forces both summands to vanish. By <a href=\"#X003306N00016\">the order criterion</a> this gives both inequalities between a and b and hence equality.</p>"
+  },
+  {
+    "id": "X003306N00026",
+    "start": 71,
+    "end": 71,
+    "name": "GaussianFoundations.dist_eq_excess_add_excess",
+    "kind": "Lemma",
+    "title": "Distance as the sum of the two excesses",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Then d(a,b) = <a href=\"#X003306N00007\">E(a,b)</a> + E(b,a).</p>",
+    "proof": "<p>This is the distance specified in the metric construction.</p>"
+  },
+  {
+    "id": "X003306N00027",
+    "start": 72,
+    "end": 72,
+    "name": "GaussianFoundations.dist_eq_rk",
+    "kind": "Lemma",
+    "title": "Distance as a rank interval",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Writing r for rank, d(a,b) = r(a ∨ b) − r(a ∧ b).</p>",
+    "proof": "<p>Expand <a href=\"#X003306N00026\">the two excesses</a>, using <a href=\"#X003306N00007\">the join</a> for E(a,b) and <a href=\"#X003306N00008\">the meet</a> for E(b,a). The terms ±r(b) cancel.</p>"
+  },
+  {
+    "id": "X003306N00028",
+    "start": 73,
+    "end": 73,
+    "name": "GaussianFoundations.dist_eq_two_mul_excess",
+    "kind": "Lemma",
+    "title": "Distance using a single excess",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Writing r for rank, d(a,b) = 2<a href=\"#X003306N00007\">E(a,b)</a> + r(b) − r(a).</p>",
+    "proof": "<p>In <a href=\"#X003306N00026\">the distance formula</a>, replace E(b,a) using <a href=\"#X003306N00012\">reversal</a>.</p>"
+  },
+  {
+    "id": "X003306N00029",
+    "start": 74,
+    "end": 74,
+    "name": "GaussianFoundations.dist_of_le",
+    "kind": "Lemma",
+    "title": "Distance along a chain",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. For a ≤ b one has d(a,b) = r(b) − r(a), where r denotes rank.</p>",
+    "proof": "<p>In <a href=\"#X003306N00027\">the rank expression</a> the join equals b and the meet equals a.</p>"
+  },
+  {
+    "id": "X003306N00030",
+    "start": 75,
+    "end": 75,
+    "name": "GaussianFoundations.excess_le_dist₂",
+    "kind": "Lemma",
+    "title": "Distance majorizes directional excess",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. One has <a href=\"#X003306N00007\">E(a,b)</a> ≤ d(a,b).</p>",
+    "proof": "<p>Discard the <a href=\"#X003306N00009\">nonnegative</a> reverse term in <a href=\"#X003306N00026\">the distance formula</a>.</p>"
+  },
+  {
+    "id": "X003306N00031",
+    "start": 77,
+    "end": 78,
+    "name": "GaussianFoundations.abs_rk_sub_le",
+    "kind": "Lemma",
+    "title": "Rank variation is bounded by distance",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Then |r(a) − r(b)| ≤ d(a,b), where r denotes rank.</p>",
+    "proof": "<p>By <a href=\"#X003306N00012\">reversal</a>, the rank difference is E(a,b) − E(b,a). The absolute difference of these <a href=\"#X003306N00009\">nonnegative</a> terms is bounded by <a href=\"#X003306N00026\">their sum</a>.</p>"
+  },
+  {
+    "id": "X003306N00032",
+    "start": 80,
+    "end": 81,
+    "name": "GaussianFoundations.dist_sup_sup",
+    "kind": "Lemma",
+    "title": "The metric bound on joins",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. One has d(a ∨ b,c ∨ d′) ≤ d(a,c) + d(b,d′).</p>",
+    "proof": "<p>Expand via <a href=\"#X003306N00026\">directional excesses</a> and apply <a href=\"#X003306N00021\">the join inequality</a> in both directions. Regroup opposite excesses as distances.</p>"
+  },
+  {
+    "id": "X003306N00033",
+    "start": 83,
+    "end": 84,
+    "name": "GaussianFoundations.dist_inf_inf",
+    "kind": "Lemma",
+    "title": "The metric bound on meets",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. One has d(a ∧ b,c ∧ d′) ≤ d(a,c) + d(b,d′).</p>",
+    "proof": "<p>Expand via <a href=\"#X003306N00026\">directional excesses</a> and add <a href=\"#X003306N00022\">the meet inequality</a> in the two directions. Pair the terms to obtain the two distances.</p>"
+  },
+  {
+    "id": "X003306N00034",
+    "start": 86,
+    "end": 86,
+    "name": "GaussianFoundations.lipschitz_rk",
+    "kind": "Lemma",
+    "title": "The rank map is nonexpanding",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. The rank map into ℝ is 1-Lipschitz.</p>",
+    "proof": "<p>The real distance is the absolute difference. Apply <a href=\"#X003306N00031\">the rank variation bound</a>.</p>"
+  },
+  {
+    "id": "X003306N00035",
+    "start": 87,
+    "end": 87,
+    "name": "GaussianFoundations.continuous_rk",
+    "kind": "Lemma",
+    "title": "Continuity of rank",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Rank is continuous.</p>",
+    "proof": "<p>Every Lipschitz map is continuous, and the rank map is <a href=\"#X003306N00034\">1-Lipschitz</a>.</p>"
+  },
+  {
+    "id": "X003306N00036",
+    "start": 89,
+    "end": 92,
+    "name": "GaussianFoundations.continuous_two",
+    "kind": "Lemma",
+    "title": "A product continuity criterion",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Suppose a binary operation f on the lattice satisfies d(f(a,b),f(c,d′)) ≤ d(a,c) + d(b,d′) for all four arguments. Then f is continuous on the product.</p>",
+    "proof": "<p>The product distance is the maximum of the coordinate distances. Their sum is at most twice the maximum. Thus f is 2-Lipschitz and continuous.</p>"
+  },
+  {
+    "id": "X003306N00037",
+    "start": 94,
+    "end": 96,
+    "name": "GaussianFoundations.instTopologicalLattice_gaussianModel",
+    "kind": "Construction",
+    "title": "A rank lattice is a topological lattice",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. Meet and join are jointly continuous.</p>",
+    "proof": "<p>Apply <a href=\"#X003306N00036\">the product criterion</a> to the <a href=\"#X003306N00033\">meet bound</a> and the <a href=\"#X003306N00032\">join bound</a>.</p>"
+  },
+  {
+    "id": "X003306N00038",
+    "start": 98,
+    "end": 99,
+    "name": "GaussianFoundations.continuous_excess₃",
+    "kind": "Lemma",
+    "title": "Continuity of excess along continuous maps",
+    "body": "<p>If f,g are continuous maps from a topological space to a <a href=\"#X003306N00001\">rank lattice</a>, then t ↦ <a href=\"#X003306N00007\">E(f(t),g(t))</a> is continuous.</p>",
+    "proof": "<p>Write the excess as the rank of f(t) ∨ g(t) minus the rank of g(t). Use <a href=\"#X003306N00037\">continuity of join</a>, <a href=\"#X003306N00035\">continuity of rank</a> and continuity of subtraction.</p>"
+  },
+  {
+    "id": "X003306N00039",
+    "start": 101,
+    "end": 102,
+    "name": "GaussianFoundations.instOrderClosedTopology_gaussianModel",
+    "kind": "Construction",
+    "title": "The lattice order is closed",
+    "body": "<p>Equip a <a href=\"#X003306N00001\">rank lattice</a> with its <a href=\"#X003306N00025\">rank metric</a> d. The set of pairs (a,b) with a ≤ b is closed in the product.</p>",
+    "proof": "<p>It is the equality set of the <a href=\"#X003306N00038\">continuous excess function</a> and zero by <a href=\"#X003306N00016\">the order criterion</a>.</p>"
+  },
+  {
+    "id": "X003306N00040",
+    "start": 104,
+    "end": 111,
+    "name": "GaussianFoundations.RankLattice.isModular",
+    "kind": "Lemma",
+    "title": "Every rank lattice is modular",
+    "body": "<p>In a <a href=\"#X003306N00001\">rank lattice</a> write r for the rank. If a ≤ c then (a ∨ b) ∧ c = a ∨ (b ∧ c).</p>",
+    "proof": "<p>One always has a ∨ (b ∧ c) ≤ (a ∨ b) ∧ c under the assumption. It suffices by <a href=\"#X003306N00004\">rank separation</a> to compare their ranks. Apply the rank identity to (a ∨ b,c) and (a,b ∧ c), using a ∨ b ∨ c = b ∨ c and a ∧ b ∧ c = a ∧ b. The identities for (a,b) and (b,c) give the common rank r(a) + r(b ∧ c) − r(a ∧ b).</p>"
+  }
+]

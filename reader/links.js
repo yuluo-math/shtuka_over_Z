@@ -10,39 +10,68 @@ const Concordant=(()=>{
     }
     return named(entryId(i,ordinal));
   }
+  let mathlib;
+  function mathUrl(n){
+    if(!mathlib||n>=0)return '';
+    const [paths,table]=mathlib;
+    const [key,ln]=table[-n-1],file=paths[key];
+    return 'https://github.com/leanprover-community/mathlib4/blob/'+edition.mentions.mathlib.revision+'/'+file.split('/').map(encodeURIComponent).join('/')+'#L'+ln;
+  }
+  function mathAnchor(n,name){
+    return `<a href="${mathUrl(n)}" title="Mathlib · ${esc(name)}" target="_blank" rel="noopener">${esc(matchTitle(name))}${outbound}</a>`;
+  }
   async function load(i){
     const links=edition.mentions;
     if(!links||links.revision!==edition.revision)return null;
     const block=Math.floor(i/links.batch),j=i%links.batch;
-    const [forward,back]=await Promise.all(['mentions','uses'].map(key=>dataFile(key+'/'+block+'.pack')));
+    const [forward,back,libraryIndex]=await Promise.all([
+      dataFile('mentions/'+block+'.pack'),dataFile('uses/'+block+'.pack'),
+      links.mathlib?(mathlib||dataFile('mathlib.pack').catch(()=>null)):null
+    ]);
+    return prepare(j,forward,back,libraryIndex);
+  }
+  function prepare(j,forward,back,libraryIndex){
+    if(libraryIndex)mathlib=libraryIndex;
     const [dict,rows]=forward[j]||[[],[]];
     const uses=back[j]||[];
     const table=new Map();
     return function at(k){
       if(table.has(k))return table.get(k);
       const out=rows[k]||[],ins=uses[k]||[];
-      const refs=new Map(out.map(x=>{
+      const refs=new Map(),external=new Map();
+      for(const x of out){
         const [token,n,body]=dict[x>>1];
-        return [token,{token,n,body,source:x&1,id:address(n)}];
-      }));
-      const value={refs,ins};
+        if(n>0)refs.set(token,{token,n,body,source:x&1,id:address(n)});
+        else if(mathlib)external.set(token,{token,n,source:x&1});
+      }
+      const value={refs,external,ins};
       table.set(k,value);
       return value;
     };
   }
   const matchTitle=name=>name.split('.').map(s=>s.replaceAll('_',' ').replace(/([a-z])([A-Z])/g,'$1 $2')).join(' . ');
   function finder(table,local){
-    return function resolve(name,e){
-      const ref=table?.(e.ordinal-1)?.refs.get(name);
-      if(!ref)return local(name,e);
+    function resolve(name,e){
+      const row=table?.(e.ordinal-1),ref=row?.refs.get(name);
+      if(!ref){
+        const internal=local(name,e);
+        if(internal)return internal;
+        const n=row?.external.get(name)?.n;
+        return n?mathAnchor(n,name):'';
+      }
       const label=matchTitle(name);
       return `<a href="#${ref.id}" title="${esc(name)} · ${ref.id}">${esc(label)}</a>`;
+    }
+    resolve.sort=(name,e)=>{
+      const v=table?.(e.ordinal-1)?.refs.get(name)?.body;
+      return (typeof v==='string'?1:v)||local.sort?.(name,e)||0;
     };
+    return resolve;
   }
   function predicate(row,e,links){
     if(!links||!['theorem','lemma','example'].includes(e.kind))return row;
     const hit=links.refs.get(e.type.trim());
-    if(!hit?.body)return row;
+    if(typeof hit?.body!=='string')return row;
     // This is a literal closed Prop definition. Do not substitute arguments
     // into an open predicate, guess its binders or change the proof goal.
     const c=English.environment({type:'',context:[],groups:[],name:'',ordinal:0},()=> '');
@@ -58,14 +87,25 @@ const Concordant=(()=>{
       return `<li>${entryRef(r.id,title)}<small>${esc(r.id)}</small></li>`;
     }).join('')}</ul>`;
   }
+  function mathLinks(external){
+    if(!external.size)return '';
+    return `<details class="connections"><summary>Mathlib references <small>${number(external.size)}</small></summary>
+      <p class="hint">Written names matched in Mathlib at revision ${edition.mentions.mathlib.revision.slice(0,8)}. Each link opens the corresponding source line.</p>
+      <ul class="links">${[...external.values()].map(({n,token,source})=>{
+        const [f,line]=mathlib[1][-n-1];
+        const path=mathlib[0][f].slice(8,-5).replaceAll('/','.');
+        return `<li><div>${mathAnchor(n,token)}<small>${source?'Argument':'Statement'} · ${esc(path)} · L${line}</small></div></li>`;
+      }).join('')}</ul></details>`;
+  }
   function markup(table,j,i){
     if(!table)return '';
-    const {refs,ins}=table(j);
-    if(!refs.size&&!ins.length)return '';
+    const {refs,ins,external}=table(j);
+    if(!refs.size&&!ins.length&&!external.size)return '';
     return `<div class="occurrences">
       ${refs.size?`<details class="connections"><summary>Names in this entry <small>${number(refs.size)}</small></summary>
         <p class="hint">Links match written names in this file or its imports. They can miss inferred arguments and overloaded notation.</p>
         ${outgoing(refs,0)}${outgoing(refs,1)}</details>`:''}
+      ${mathLinks(external)}
       ${ins.length?`<details class="connections" data-citing="${i}" data-ordinal="${j}">
         <summary>Other entries mentioning this name <small>${number(ins.length)}</small></summary>
         <p class="hint">These references come from matching names in statements and arguments.</p><div class="use-list"></div></details>`:''}</div>`;
@@ -107,5 +147,5 @@ const Concordant=(()=>{
       });
     }
   }
-  return {load,markup,address,bind,finder,predicate,matchTitle};
+  return {load,prepare,markup,address,bind,finder,predicate,matchTitle};
 })();

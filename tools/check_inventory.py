@@ -87,13 +87,23 @@ def verify():
                 loaded+=1
         assert loaded==len(paths)
         print(loaded,'source files matched the frozen hashes.')
+    peers=None
+    if (LIB/'parallels.pack').exists():
+        peers=packed('parallels.pack')
+        assert len(peers)==len(set(peers))==modules[2911][2]
+        for key in peers:
+            assert key[0]=='X' and key[7]=='N' and len(key)==13
+            i=int(key[1:7])
+            assert i!=2911 and 1<=int(key[8:])<=modules[i][2]
     if (LIB/'concordance.pack').exists():
         rows=packed('concordance.pack')
         assert len(rows)==3858 and len(set(x[0] for x in rows))==3858
         for name,role,k,line,derived,solutions,parent in rows:
             assert 1<=k<=modules[2911][2] and parent
+            if peers:assert len(solutions)==1
             for id,i,ln in solutions:
                 key=meta['aliases'].get(id,id)
+                if peers:assert peers[k-1]==key
                 assert int(key[1:7])==i and int(key[8:])<=modules[i][2] and ln>=1
     print(len(divis),'solution files,',lines,'lines,',edges,'direct imports,',headercount,'named headers and',anonymous,'anonymous instances. All index checks passed.')
 if __name__=='__main__':verify()

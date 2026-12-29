@@ -43,15 +43,23 @@ async function libraryView(id){
   if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return divisionPage(id.slice(4));
   const moduleRoute=/^m-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
   if(moduleRoute)return modulePage(+moduleRoute[1],false,Number(moduleRoute[2]||1));
-  if(/^read-\d{1,6}$/i.test(id))return modulePage(+id.slice(5),true);
+  const essay=/^read-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
+  if(essay)return modulePage(+essay[1],true,Number(essay[2]||1));
   if(/^([A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
   if(id==='notes')return notesPage();
 }
 function notesPage(){
   const rows=[...moduleNotes.entries()].sort((a,b)=>a[0]-b[0]);
-  const n=Object.keys(edition.notes).length;
-  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',units(n,'entry','entries')+' in '+units(rows.length,'module')+'. These expository notes describe selected statements, constructions and proofs. Every indexed declaration can also be read in its module, with automatic English renderings where a separate note is unavailable. Both kinds of explanation precede the Lean text. Mathematical review is ongoing.')+
+  const n=Object.keys(edition.notes).length,c=edition.coverage;
+  const headline=units(n,'expository note')+' in '+units(rows.length,'module')+'. Each entry opens with an English statement or definition. Its proof or construction follows when the source supplies one. Expand the Lean text underneath to compare.';
+  const total=edition.mentions?.entries;
+  const scope=total&&c?`<details class="connections edition-coverage"><summary>Coverage of the English edition</summary>
+    <p>The solution contains ${number(total-c.specification)} written declarations and examples. ${number(c.solution)} of them have individual notes, including ${number(c.proofs)} theorems and lemmas with arguments. The other ${number(total-c.specification-c.solution)} have automatic English renderings.</p>
+    <p>The ${moduleRef(2911,'specification')} has ${number(c.specification)} entries of its own. The note count above also includes separate explanations of selected fields and generated declarations. The ${entryRef('concordance','concordance')} identifies the corresponding solution headers.</p>
+    <p>Automatic readings follow formulas and proof steps in the written source. They can miss implicit assumptions, the meaning of notation or a tactic’s goal. Links follow written names and can be ambiguous. Mathematical review is ongoing.</p>
+    </details>`:'';
+  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',headline)+scope+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
       bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),

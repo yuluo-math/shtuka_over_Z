@@ -24,7 +24,9 @@ function cachedItem(key,loader){
   return p;
 }
 async function download(file){
-  const res=await fetch(file);
+  const match=/^library\/notes\/(\d+)\.json$/.exec(file);
+  const hash=match&&edition.noteHashes?.[+match[1]];
+  const res=await fetch(hash?file+'?v='+hash:file);
   if(!res.ok)throw Error('Could not open '+file+' ('+res.status+').');
   if(!file.endsWith('.pack'))return res.json();
   if(!('DecompressionStream' in globalThis))throw Error('This source library requires a browser with gzip support.');

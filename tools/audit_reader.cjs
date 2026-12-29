@@ -1,9 +1,9 @@
 'use strict';
-// Usage: node tools/audit_reader.cjs /path/to/gln [--english] [--from=N] [--until=N]
+// Usage: node tools/audit_reader.cjs /path/to/gln [--english] [--linked] [--from=N] [--until=N]
 // Can also check a partial checkout or the compressed edition without a checkout.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),{createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..');
-const options=process.argv.slice(2),english=options.includes('--english'),statements=options.includes('--statements');
+const options=process.argv.slice(2),linked=options.includes('--linked'),english=linked||options.includes('--english'),statements=options.includes('--statements');
 const arg=(k,d)=>Number(options.find(x=>x.startsWith('--'+k+'='))?.split('=')[1]||d);
 const source=options.find(x=>!x.startsWith('--')), samples=arg('samples',4);
 const read=(file)=>fs.readFileSync(path.join(root,file),'utf8');
@@ -14,6 +14,18 @@ const start=arg('from',0),last=arg('until',manifest.last+1);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const scripts=['parse',...english?['formula','proof','english']:statements?['formula','english']:[]].map(x=>read('reader/'+x+'.js')).join('\n');
 const {LeanText,English}=new Function('esc',(statements&&!english?'const EnglishProof={render:()=>""};\n':'')+scripts+'\nreturn {LeanText,English:typeof English==="undefined"?null:English}')(esc);
+const associated=linked?new Function('esc',
+  'const outbound=`<span aria-hidden="true" class="out">↗</span>`;\n'+
+  read('catalog.js')+'\n'+read('edition.js')+'\n'+read('library.js')+'\n'+read('source.js')+'\n'+
+  scripts+'\n'+read('reader/links.js')+'\n'+read('reader/view.js')+
+  '\nreturn {Concordant,English,entryKey,entryRef,extraId,edition,init:m=>{manifest=m}}'
+)(esc):null;
+let group=-1,forward,back,ml,unfolded=0,solutionProofs=0,placeholders=0;
+if(associated){
+  manifest.shortcuts=Object.fromEntries(Object.entries(manifest.aliases).map(([k,v])=>[v,k]));
+  associated.init(manifest);
+  ml=associated.edition.mentions.mathlib?packed('mathlib'):null;
+}
 let files=0,entries=0,exampleCount=0,withBodies=0,types={},forms={},issues={},examples={},slot=-1,pack,slow=[];
 function flag(why,tag,data){
   issues[why]=(issues[why]||0)+1;
@@ -40,7 +52,17 @@ function check(i,row){
   if(!m.headers.length&&!bytes.includes('example')&&!bytes.includes('irreducible_def'))return;
   const before=performance.now();
   const {items,examples:extra}=LeanText.parse(m,bytes.toString('utf8'),manifest.kinds);
-  const refs=english||statements?English.references(items,()=> ''):null;
+  let refs=english||statements?English.references(items,()=> ''):null,links=null;
+  if(associated){
+    const {English:engine,Concordant,entryKey,entryRef,extraId,edition}=associated;
+    const batch=edition.mentions.batch;
+    if(group!==Math.floor(i/batch)){
+      group=Math.floor(i/batch);forward=packed('mentions/'+group);back=packed('uses/'+group);
+    }
+    links=Concordant.prepare(i%batch,forward,back,ml);
+    const local=engine.references([...items,...extra],(e,name)=>entryRef(e.ordinal<=headers.length?entryKey(m,e.ordinal-1):extraId(i,e.ln),Concordant.matchTitle(name)));
+    refs=Concordant.finder(links,local);
+  }
   if(items.length!==headers.length)flag('count',i,items.length);
   exampleCount+=extra.filter(r=>r.kind==='example').length;
   for(const e of [...items,...extra]){
@@ -60,11 +82,26 @@ function check(i,row){
     if(i!==2911&&/\b(?:admit|sorry)\b/.test(e.value))flag('placeholder',tag,e.value);
     if(english||statements){
       try{
-        const {body,proof}=English.render(e,refs);
+        let entry=(associated?.English||English).render(e,refs,{spec:i===2911});
+        if(links){
+          entry=associated.Concordant.predicate(entry,e,links(e.ordinal-1));
+          if(entry.body.includes('class="unfolded"'))unfolded++;
+        }
+        const {body,proof}=entry;
+        if(i===2911&&/\b(?:sorry|admit)\b/.test(e.value)){
+          placeholders++;
+          if(english&&!/placeholder|unproved step/.test(body+proof))flag('unmarked specification',tag,body);
+        }
+        if(i!==2911&&english&&['lemma','theorem'].includes(k)&&proof)solutionProofs++;
         if(!body||body.length<8)flag('short statement',tag,body);
         if(english&&['theorem','lemma'].includes(k)&&!proof)flag('missing proof',tag,e.value);
         const html=body+' '+(proof||'');
-        if(/<(?:script|img|iframe|object|style|form|input|svg|a\s+[^>]*(?:on\w+|javascript:))\b/i.test(html))throw Error('HTML safety');
+        if(/<(?:script|img|iframe|object|style|form|input|svg|embed|base|link)\b|<[^>]+\s(?:on\w+|srcdoc|style)\s*=/i.test(html))throw Error('HTML safety');
+        if(linked)for(const href of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)){
+          if(!/^#(?:[A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5})$/.test(href[1])&&
+             !href[1].startsWith('https://github.com/leanprover-community/mathlib4/blob/'+associated.edition.mentions.mathlib.revision+'/Mathlib/'))
+             throw Error('Unexpected reference '+href[1]);
+        }
         if(/\b(?:undefined|NaN)\b|\[object Object\]/.test(html))flag('undefined',tag,html.slice(-215));
         const visible=html.replace(/<\/(?:li|p|div)>/g,' ').replace(/<[^>]*>/g,'');
         const leak=visible.match(/(?:\b(?:simp_all|rintro|rcases|apply_rules|simpa|rw|aesop|linarith|ring_nf|grind|nlinarith|norm_num)\b|:=|\bby\s+(?:simp|exact|intro|decide|apply)\b)/);
@@ -87,5 +124,9 @@ for(let b=Math.floor(start/manifest.batch);b<Math.ceil(last/manifest.batch);b++)
   }
   if(b%20===0)console.error('Read through block',b,'·',files,'files ·',entries,'declarations');
 }
-console.log(JSON.stringify({files,entries,exampleCount,withBodies,types,forms,issues,examples,slow:slow.sort((a,b)=>b[1]-a[1]).slice(0,8)},null,2));
-if(issues.missing||issues['render error']||issues.count||issues['incomplete reading']||issues['missing proof'])process.exitCode=1;
+console.log(JSON.stringify({files,entries,solutionProofs,placeholders,unfolded,exampleCount,withBodies,types,forms,issues,examples,slow:slow.sort((a,b)=>b[1]-a[1]).slice(0,8)},null,2));
+if(Object.keys(issues).some(k=>k!=='technical notation'))process.exitCode=1;
+if(!source&&start===0&&last===manifest.last+1){
+  if(files!==archive.files||linked&&entries!==associated.edition.mentions.entries)process.exitCode=1;
+  if(english&&solutionProofs!==1151008+48163)process.exitCode=1;
+}

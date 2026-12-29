@@ -6,7 +6,7 @@ Use: python3 tools/build_concordance.py --challenge path/to/Challenge.lean
 Auxiliary proof names are assigned to their parents. A lexical match does not
 verify the generated term, its numbering, or equality of the elaborated types.
 """
-import argparse,collections,gzip,hashlib,json,re
+import argparse,collections,gzip,hashlib,json,re,subprocess
 from pathlib import Path
 from build_index import LIB,read,tag,write_pack
 from build_notes import M,SHORT,PATHS,record,check_source
@@ -65,7 +65,8 @@ def build(challenge,comparator,source):
         forms[role]+=1
         rows.append([name,role,ordinal,line,derived,[],parent])
     assert forms=={'main':29,'generated':3337,'auxiliary':492}
-    names={r[-1] for r in rows}
+    targets={r[-1] for r in rows}
+    names=set(c)
     leaves={s.split('.')[-1] for s in names}
     solutions=collections.defaultdict(list)
     compared=0
@@ -82,6 +83,24 @@ def build(challenge,comparator,source):
             for line,k in locations:
                 ident=tag(i,k)
                 solutions[target].append([SHORT.get(ident,ident),i,line])
+    # Some instances have explicit names only in the challenge. Match the
+    # entire lexical signature, including section variables and all binders,
+    # and reject ambiguous candidates. No guess based on an instance name.
+    linked_instances=0
+    if source:
+        helper=Path(__file__).with_name('instance_matches.cjs')
+        signatures=json.loads(subprocess.check_output(['node',helper,source,challenge]))
+        def sign(ns,ty,b,ctx):return (ns,ty,tuple(b),tuple(ctx))
+        anonymous=collections.defaultdict(list)
+        for i,k,line,sig in signatures['anon']:
+            anonymous[sign(*sig)].append([SHORT.get(tag(i,k),tag(i,k)),i,line])
+        for key,k,sig in signatures['spec']:
+            if key not in names or solutions.get(key):continue
+            assert c[key][0][1]==k
+            matches=anonymous.get(sign(*sig),[])
+            if len(matches)==1:
+                solutions[key]=matches
+                linked_instances+=1
     for pos,row in enumerate(rows,1):
         key=row[-1]
         row[5]=solutions.get(key,[])
@@ -93,9 +112,24 @@ def build(challenge,comparator,source):
             assert decl==key.split('.')[-1]
             assert not row[5] or [k,i,line] in row[5]
             row[5]=[[k,i,line]]
+            solutions[key]=row[5]
+    if source and (LIB/'archive.json').exists():
+        assert all(len(r[5])==1 for r in rows),[r[-1] for r in rows if len(r[5])!=1][:5]
+    if source:
+        matches=[None]*len(c)
+        for key,[(line,k)] in c.items():
+            pairs=solutions.get(key,[])
+            if len(pairs)==1:
+                matches[k-1]=M['aliases'].get(pairs[0][0],pairs[0][0])
+            else:print('Unpaired',key,k,pairs)
+        if (LIB/'archive.json').exists():
+            assert all(matches) and len(set(matches))==len(c)
+        write_pack(LIB/'parallels.pack',matches)
+        print(sum(bool(x) for x in matches),'specifications with a single solution match.')
+    print(linked_instances,'unnamed solution instances matched by namespace, binders and type.')
     write_pack(LIB/'concordance.pack',rows)
     if not (LIB/'archive.json').exists():write_pack(LIB/'texts/2911.pack',texts)
-    print(len(rows),'comparator names,',len(names),'distinct written parents,',sum(bool(r[4]) for r in rows),'deriving locations,',compared,'solution files checked.',sum(bool(r[5]) for r in rows),'rows with solution matches.')
+    print(len(rows),'comparator names,',len(targets),'distinct written parents,',sum(bool(r[4]) for r in rows),'deriving locations,',compared,'solution files checked.',sum(bool(r[5]) for r in rows),'rows with solution matches.')
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--challenge',type=Path,required=True)

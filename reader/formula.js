@@ -10,7 +10,7 @@ const EnglishMath = (() => {
   }));
   const closes = new Set(pairs.values());
   const set = s => new Set(s.split(' ').filter(Boolean));
-  const comparisons = set('= ≠ ≤ < ≥ > ∈ ∉ ⊂ ⊆ ⊃ ⊇ ⊄ ⊈ ∣ ∤ ≡ ≈ ≍ ≺ ≼ ⋖ ≤ᵐ =ᵐ ≠ᵐ =ᶠ ≤ᶠ =ᵇ =ᵒ =ᴼ =o =O =Θ ≪ ≫');
+  const comparisons = set('= ⫫ ≠ ≤ < ≥ > ∈ ∉ ⊂ ⊆ ⊃ ⊇ ⊄ ⊈ ∣ ∤ ≡ ≈ ≍ ≺ ≼ ⋖ ≤ᵐ =ᵐ ≠ᵐ =ᶠ ≤ᶠ =ᵇ =ᵒ =ᴼ =o =O =Θ ≪ ≫');
   const boolOps = set('↔ → ↦ ⇒ ∧ ∨ ⟺ ⟹');
   const quantified = set('∀ ∃ ∃! ∀ᶠ ∃ᶠ ∀ᵐ ∃ᵐ ∀ᵉ ∃ᵉ ∀ᶜ ∃ᵇ');
   const largeOps = set("∑ ∏ ∑' ∏' ∑ᶠ ∏ᶠ ∑ᶜ ∑ᵈ ∑ᵢ ∫ ∫⁻ ∮ ∫ᵒ ∫ᶜ ∬ ∭ ⋃ ⋂ ⨆ ⨅ ⨂ ⨁ ⋁ ⋀ ∐ ∏ᶜ");
@@ -18,8 +18,41 @@ const EnglishMath = (() => {
   const lets = set('let letI have haveI');
   const additive = set('+ - − +ᵥ -ᵥ ∪ ∩ ⊔ ⊓ ∖ \\ ⊕ ∔ ⊞ × ∘ ↦');
   const mathNames = set('𝓝 𝓟 𝓞 Γ Gal π');
+  const moreArrows = {
+    '→ₜ*':'continuous multiplicative homomorphism','→ₜ+':'continuous additive homomorphism',
+    '→ᵣ':'equivariant ring homomorphism','→ₒ':'norm-preserving equivariant ring homomorphism',
+    '→ᵥ':'equivariant field homomorphism preserving both norm and valuation','→ᵍ':'graded ring homomorphism',
+    '→ₛₐ':'semilinear algebra homomorphism','→ₐc':'bialgebra homomorphism','→ₗc':'coalgebra homomorphism',
+    '→A':'continuous algebra homomorphism','→ₗ⋆':'conjugate-linear map','→L⋆':'continuous conjugate-linear map',
+    '→ₗ.':'partially defined linear map','→ₗᵢ⋆':'conjugate-linear isometric embedding','→ₛₗᵢ':'semilinear isometric embedding',
+    '→ₚ':'positive linear map','→P':'positive continuous linear map','→ₚₗ':'polynomial law','→ᵃ':'affine map','→ᴬ':'continuous affine map',
+    '→ₘ':'almost-everywhere equivalence class of almost everywhere strongly measurable maps',
+    '→₁':'class of integrable functions','→₂':'class of square-integrable functions','→₁ₛ':'class of integrable simple functions',
+    '→ₙ*':'multiplication-preserving map','→ₙ+':'addition-preserving map','→ₛₙₐ':'nonunital semilinear algebra homomorphism',
+    '→⋆*':'star-preserving monoid homomorphism','→⋆ₐ':'star-algebra homomorphism',
+    '→⋆ₙₐ':'nonunital star-algebra homomorphism','→⋆ₙ+*':'nonunital star-ring homomorphism',
+    '→+*ᵍ':'graded ring homomorphism','→ₐᵍ':'graded algebra homomorphism','→r':'relation homomorphism',
+    '→o':'order-preserving map','→+o':'order-preserving additive homomorphism','→*o':'order-preserving monoid homomorphism',
+    '→*₀o':'order-preserving monoid homomorphism preserving zero','→+*o':'order-preserving ring homomorphism',
+    '→.':'partial function','→C_c':'compactly supported continuous function','→C₀':'continuous function vanishing at infinity',
+    '→ₑ':'equivariant map','→CP':'completely positive map','→L_c':'continuous linear map with the compact convergence topology',
+    '→SL_c':'continuous semilinear map with the compact convergence topology','→Lₚₜ':'continuous linear map with the pointwise convergence topology',
+    '→SLₚₜ':'continuous semilinear map with the pointwise convergence topology',
+    '↪o':'order embedding','↪r':'relation embedding','↪ₑ':'elementary embedding',
+    '≃ₜ+':'additive homeomorphism','≃A':'continuous algebra isomorphism','≃⋆ₐ':'star-algebra isomorphism',
+    '≃ₐc':'bialgebra isomorphism','≃ₗc':'coalgebra isomorphism','≃ₗᵢ⋆':'conjugate-linear isometric isomorphism',
+    '≃ₛₗᵢ':'semilinear isometric isomorphism','≃ₗ⋆':'conjugate-linear isomorphism','≃SL':'continuous semilinear isomorphism',
+    '≃L⋆':'continuous conjugate-linear isomorphism','≃ᵃ':'affine isomorphism','≃ᴬ':'continuous affine isomorphism',
+    '≃ᵐ':'measurable isomorphism','≃ᵤ':'uniform isomorphism','≃o':'order isomorphism','≃r':'relation isomorphism',
+    '≃*o':'ordered monoid isomorphism','≃+o':'ordered additive monoid isomorphism','≃+*o':'ordered ring isomorphism',
+    '≃.':'partial bijection','⥤ₗ':'left exact functor','⥤ᵣ':'right exact functor','⥤ₑ':'exact functor','⥤+':'additive functor',
+    '⥤q':'prefunctor of quivers','⥤ᵖ':'pseudofunctor','⥤ᴸ':'lax functor','⥤ᵒᵖᴸ':'oplax functor'
+  };
+  const dependent = set('Π Π₀ Σ Σʼ Σ′');
   const typeArrows = set('→ ⟶ →₀ →ₗ →ₛₗ →ₐ →L →Lₗ →ₗᵢ →ₗᵤ →SL →+ →+* →* →*₀ →+₀ →ₙ+* →ₙ* →ₙₐ →ᵢ →ᵢₗ →ᵇ →ᵤ →ₘ →ᵐ ↪ ↪ₗ ↪ₐ ↪+* ↪* ↪ₒ ↪ᵢ ↪ₜ ↪ᵤ ≃ ≃ₐ ≃+* ≃ₗ ≃ₛₗ ≃ₗᵢ ≃L ≃* ≃+ ≃ₜ ≃ₜ* ≃ₒ ≃ᵢ ≃ᵤ ≅ ≌ ⥤ ⥤ₗ ⟹ ⇾');
   const coeffOps = set('⊗ ⊕ ⨂ ⨁ ⧸ ⊛ ⟶ →ₗ →L →ₐ →ₛₗ →ₗᵢ →SL ↪ₗ ↪ₐ ≃ₐ ≃ₗ ≃ₛₗ ≃ₗᵢ ≃L =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =o =O =Θ ≪ ≫ ⤳ ∫');
+  for(const name of Object.keys(moreArrows)){typeArrows.add(name);coeffOps.add(name);}
+  for(const name of ['→','→ₙₐ','↪','≃'])coeffOps.add(name);
   const prefixOps = set('↑ ↑↑ ⇑ ↥ ⇓ ↧ @ - − + ¬ √ ∂ ∇ ∆ # ! ‼ ∁ ~ 𝟙 𝟘');
   const postfixOps = set('⁻¹ ᵀ ᴴ ᶜ ᵒᵖ ˣ ᵐᵒᵖ ᵃᵒᵖ ᵒᵈ ′ ᶠ ᵖ ᵐ ₑ ₊ ₋ ᵁ ⁺ ⁻');
   const infixes = set('<| |> ↔ → ∧ ∨ ⇒ ↦ ⟺ ⟹ ⊆ ⊂ ⊇ ⊃ = ≠ ≤ ≥ < > ∈ ∉ ∣ ∤ ∪ ∩ ∖ \\ ⊓ ⊔ ⊑ ⊐ ⊕ + - − ∔ ⋆ * / • •ₗ ⬝ *ᵥ ᵥ* ⊗ ⊠ ⊞ × ∧ᵢ ‰ % ^ ^^ ** ∙ ∘ ∘ₗ ∘ₐ ≫ ≪ ≪≫ ≪≫ₗ ⋙ ⋊ ⋉ ⊚ ⊣ ⊛ ◎ ⧸ ⁄ ≈ ≍ ≡ ∼ ⊥ ≺ ≼ ⋖ ⊳ ⊳ₗ ◁ ▷ ▸ ₛ ⊲ ▷ ▷ₗ ∘ᵣ +ᵥ -ᵥ +ᵐ ⊞ₗ ×ˢ ×ᵐ ×ₗ ⁻¹\' \'\' ᶜᵐ : := , ; | .. … …< ... ↝ ⟷ ^ᵐ ∝ ↓ ↑ₗ =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =o =O =Θ');
@@ -74,7 +107,12 @@ const EnglishMath = (() => {
         const k=src.indexOf('\n',i); i=k<0?src.length:k+1; continue;
       } else {
         const choices=multByFirst.get(c);
-        if(choices) for(const candidate of choices) if(src.startsWith(candidate,i)) {v=candidate;break;}
+        if(choices) for(const candidate of choices) if(src.startsWith(candidate,i)) {
+          // ASCII suffixes such as the o in →o must not swallow a
+          // letter of the next identifier, as in α→ordinary.
+          if(/[A-Za-z]$/.test(candidate)&&/[A-Za-z0-9_]/.test(src[i+candidate.length]||''))continue;
+          v=candidate;break;
+        }
         if(v&&['ℝ≥0∞','ℝ≥0','ℕ∞','ℝ∞','ℤᵐ⁰'].includes(v))kind='word';
         if(!v && ((nameRe.lastIndex=i,wordHead.test(c)) || c==='«') && (match=nameRe.exec(src))) {
           kind='word';v=match[0];
@@ -142,7 +180,7 @@ const EnglishMath = (() => {
     'Nat.succ':'succ','Nat.gcd':'gcd','Nat.lcm':'lcm','Int.gcd':'gcd','Int.lcm':'lcm',
     'Set.univ':'𝕌','Finset.univ':'𝕌','Set.empty':'∅','Set.id':'id','Function.id':'id','Unit.unit':'∗',
     '⊤':'⊤','⊥':'⊥','True':'⊤','False':'⊥', 'Classical.choice':'choice','AlgebraicGeometry.Spec':'Spec',
-    'Matrix.det':'det','Matrix.trace':'tr','Module.finrank':'dim','Module.rank':'rank','LinearMap.ker':'ker',
+    'WeilReal':'W(ℝ)','Matrix.det':'det','Matrix.trace':'tr','Module.finrank':'dim','Module.rank':'rank','LinearMap.ker':'ker',
     'LinearMap.range':'im','RingHom.ker':'ker','Real.sin':'sin','Real.cos':'cos','Complex.sin':'sin','Complex.cos':'cos',
     'Set.range':'im','Function.comp':'∘','Subtype.val':'val','SetLike.coe':'underlying set','algebraMap':'ι',
     'MeasureTheory.volume':'vol','MeasureTheory.MeasureSpace.volume':'vol','Real.volume':'vol',
@@ -153,7 +191,7 @@ const EnglishMath = (() => {
     'CommRingCat.of':'underlying ring','Set.prod':'Cartesian product','rfl':'reflexivity','inferInstance':'the given structure',
     'HeightedPlaceSystem':'heighted place system','Scheme.ΓSpecIso':'global sections isomorphism for Spec',
     'Function.LeftInverse':'left inverse','Function.RightInverse':'right inverse','IsLocalRing.maximalIdeal':'maximal ideal',
-    'IsLocalRing.ResidueField':'residue field','Polynomial.X':'X','Classical.choose':'chosen witness','Classical.choose_spec':'property of the chosen witness','trivial':'the immediate proof','le_rfl':'reflexivity of the order','byContradiction':'contradiction'
+    'IsLocalRing.ResidueField':'residue field','Polynomial.X':'X','PowerSeries.X':'X','Lie.S3':'S³','Classical.choose':'chosen witness','Classical.choose_spec':'property of the chosen witness','trivial':'the immediate proof','le_rfl':'reflexivity of the order','byContradiction':'contradiction'
   }));
   const classNouns = new Map(Object.entries({
     Field:'field',DivisionRing:'division ring',CommRing:'commutative ring',Ring:'ring',CommSemiring:'commutative semiring',Semiring:'semiring',
@@ -253,7 +291,7 @@ const EnglishMath = (() => {
     '↪ᵢ':'isometric embedding','↪ₜ':'topological embedding','≃':'bijection','≃ₐ':'algebra isomorphism','≃+*':'ring isomorphism','≃ₗ':'linear isomorphism',
     '≃ₛₗ':'semilinear isomorphism','≃ₗᵢ':'linear isometric isomorphism','≃L':'continuous linear isomorphism','≃*':'multiplicative isomorphism',
     '≃+':'additive isomorphism','≃ₜ':'homeomorphism','≃ₜ*':'multiplicative homeomorphism','≃ₒ':'order isomorphism','≃ᵢ':'isometric equivalence',
-    '≅':'isomorphism','≌':'equivalence of categories','⥤':'functor','⥤ₗ':'linear functor','⟹':'natural transformation','⇾':'natural transformation'
+    '≅':'isomorphism','≌':'equivalence of categories','⥤':'functor','⥤ₗ':'linear functor','⟹':'natural transformation','⇾':'natural transformation',...moreArrows
   }));
   const wrappers = new Map(Object.entries({
     'Set':'a subset of','Finset':'a finite subset of','Multiset':'a multiset of elements of','List':'a list of elements of','Array':'an array of elements of',
@@ -302,7 +340,7 @@ const EnglishMath = (() => {
     'Function.comp':'composition','Function.iterate':'iterate','Function.support':'supp','Algebra.norm':'N','Algebra.trace':'Tr'
   }));
   const natural = new Map(Object.entries({
-    '∈':'belongs to','∉':'does not belong to','⊆':'is contained in','⊇':'contains','⊂':'is a proper subset of','⊃':'properly contains',
+    '⫫':'is apart from','∈':'belongs to','∉':'does not belong to','⊆':'is contained in','⊇':'contains','⊂':'is a proper subset of','⊃':'properly contains',
     '⊄':'is not a proper subset of','⊈':'is not contained in','∣':'divides','∤':'does not divide','≡':'is congruent to','≠':'is different from',
     '=':'equals','>':'is greater than','<':'is less than','≥':'is at least','≤':'is at most'
   }));
@@ -403,7 +441,7 @@ const EnglishMath = (() => {
     }
     function displayToken(t){
       if(t.kind==='rendered')return t.html;
-      if(t.kind==='word')return sym(t.v);
+      if(t.kind==='word'&&!postfixOps.has(t.v))return sym(t.v);
       if(t.kind==='number')return safe(t.v.replace(/_/g,''));
       if(t.kind==='string')return '“'+safe(t.v.slice(1,t.v.endsWith('"')?-1:undefined))+'”';
       if(t.kind==='super')return sup(safe(fixDigits(t.v,true)));
@@ -414,6 +452,7 @@ const EnglishMath = (() => {
       if(t.v==='ˣ')return sup('×');
       if(t.v==='ᵀ'||t.v==='ᴴ'||t.v==='ᶜ')return sup(t.v==='ᵀ'?'T':t.v==='ᴴ'?'H':'c');
       if(t.v==='ᵒᵖ'||t.v==='ᵐᵒᵖ'||t.v==='ᵃᵒᵖ'||t.v==='ᵒᵈ')return sup('op');
+      if(t.kind==='word')return sym(t.v);
       if(t.v==='@')return '<span class="math-explicit" title="All arguments displayed">explicit</span> ';
       if(t.v==='↑'||t.v==='↑↑'||t.v==='↑↑↑'||t.v==='⇑'||t.v==='↥'||t.v==='⇓'||t.v==='↧')return '<span class="math-coercion" title="Canonical interpretation in the indicated type">'+safe(t.v)+'</span>';
       return safe(normEsc(t.v));
@@ -542,10 +581,12 @@ const EnglishMath = (() => {
       }
       if(!known(f)){
         if(n===1){
+          if(f==='WeilGroup')return 'W(ℚ'+sub(a)+')';
           if(f==='NumberFieldGaloisGroup')return 'G'+sub(a);
           if(f==='PadicAlgCl')return 'alg.cl.('+('ℚ'+sub(a))+')';
           if(f==='AlgebraicClosure')return 'alg.cl.('+a+')';
           if(f==='ResidueFieldSize')return '#κ('+a+')';
+          if(f==='Fact.mk')return 'the fact supplied by '+a;
           if(f==='Nat.Primes')return 'Primes('+a+')';
           if(f==='IsLocalRing.maximalIdeal')return '𝔪'+sub(a);
           if(f==='IsLocalRing.ResidueField')return 'κ('+a+')';
@@ -593,7 +634,11 @@ const EnglishMath = (() => {
           if(f==='algebraMap')return 'ι'+sub(a+' → '+b);
           if(f==='Matrix.mulVec')return a+' '+b;
           if(f==='Matrix.vecMul')return a+' '+b;
-          if(f==='GL'||f==='SL')return f+sub(a)+'('+b+')';
+          if(['GL','SL','Matrix.GeneralLinearGroup','Matrix.SpecialLinearGroup','Matrix.unitaryGroup','Matrix.specialUnitaryGroup','Matrix.orthogonalGroup','Matrix.specialOrthogonalGroup'].includes(f)){
+            const symbol=({GL:'GL',SL:'SL','Matrix.GeneralLinearGroup':'GL','Matrix.SpecialLinearGroup':'SL','Matrix.unitaryGroup':'U','Matrix.specialUnitaryGroup':'SU','Matrix.orthogonalGroup':'O','Matrix.specialOrthogonalGroup':'SO'})[f];
+            const ix=unwrap(parts[1]),index=head(ix)==='Fin'&&ix.length===2?atomic(ix[1],d+1,true):a;
+            return symbol+sub(index)+'('+b+')';
+          }
           if(f==='MvPolynomial')return b+'[X'+sub('i')+' ∣ i ∈ '+a+']';
           if(f==='dist')return 'd('+a+', '+b+')';
           if(f==='edist')return 'd'+sub('∞')+'('+a+', '+b+')';
@@ -631,16 +676,22 @@ const EnglishMath = (() => {
       const rest=end<0?[]:xs.slice(end+(xs[end]?.v===';'?1:0));
       return {lhs:xs.slice(1,eq),value,rest,kind:head(xs)};
     }
-    function withLet(p,d,asClaim){
+    function withLet(p,d,asClaim,asType=false){
       const tc=(p.kind==='letI'||p.kind==='haveI'),colon=at(p.lhs,':'),anonymous=!p.lhs.length||colon===0||head(p.lhs)==='_';
       const tp=colon>=0?p.lhs.slice(colon+1):[],rawTp=tp.length?source.slice(tp[0].start,tp.at(-1).end):'';
       const names=p.lhs.slice(0,colon<0?undefined:colon),varName=anonymous?'':head(p.lhs);
       const desc=anonymous?(tp.length?type(tp,d+1):tc?'the structure':'the value'):math(names,d+1)+(tp.length?' ∶ '+math(tp,d+1):'');
       const given=math(p.value,d+1);
-      const assignment=tc?'using '+desc+' supplied by '+given:anonymous?'with '+desc+' supplied by '+given:'with '+desc+' = '+given;
+      let assignment=tc?'using '+desc+' supplied by '+given:anonymous?'with '+desc+' supplied by '+given:'with '+desc+' = '+given;
+      if(tc&&anonymous&&!tp.length&&head(p.value)==='Fact.mk'&&p.value.length>1){
+        const witness=unwrap(p.value.slice(1));
+        const base=witness.length===1?head(witness).match(/^([^.]+)\.(?:2|property)$/u)?.[1]:'';
+        const domain=base?asText(named.get(base)??types.get(base)).trim():'';
+        assignment=(domain==='Nat.Primes')?'using the primality of '+sym(base):'using '+math(witness,d+1)+' as a fact';
+      }
       if(!p.rest.length)return assignment;
-      const result=scoped([[varName,rawTp]],()=>asClaim?claim(p.rest,d+1):math(p.rest,d+1));
-      return asClaim?assignment+', '+result:'('+result+', '+assignment+')';
+      const result=scoped([[varName,rawTp]],()=>asType?type(p.rest,d+1):asClaim?claim(p.rest,d+1):math(p.rest,d+1));
+      return asType?result+' ('+assignment+')':asClaim?assignment+', '+result:'('+result+', '+assignment+')';
     }
     function ifParts(xs){
       let i=1, then=-1,depth=0;
@@ -733,8 +784,8 @@ const EnglishMath = (() => {
       if(f==='fun'||f==='λ'){
         const sep=at(xs,'↦');if(sep>0){const b=binder(xs.slice(1,sep),d+1,false);return '('+b.text+' ↦ '+scoped(b.binds,()=>math(xs.slice(sep+1),d+1))+')';}
       }
-      if(quantified.has(f)){
-        const sep=at(xs,',');if(sep>0){const b=binder(xs.slice(1,sep),d+1,false);return safe(f)+' '+b.text+', '+scoped(b.binds,()=>math(xs.slice(sep+1),d+1));}
+      if(quantified.has(f)||dependent.has(f)){
+        const sep=binderComma(xs);if(sep>0){const b=binder(xs.slice(1,sep),d+1,false);return safe(f)+' '+b.text+', '+scoped(b.binds,()=>math(xs.slice(sep+1),d+1));}
       }
       if(largeOps.has(f)){const z=big(xs,d);if(z)return z;}
       let main=-1,priority=100;
@@ -985,6 +1036,13 @@ const EnglishMath = (() => {
     }
     function family(xs,d,asType) {
       if(!xs.length||d>maxDepth)return '';
+      if(xs.length>=3&&xs.at(-2).v==='.'&&!xs.at(-2).gap&&xs.at(-1).kind==='word'&&!xs.at(-1).gap){
+        const target=xs.slice(0,-2),field=xs.at(-1).v;
+        if(predicates.has(field)&&argumentsOf(target).length===1){
+          const subject=(head(target)==='{'?'the set ':'')+math(unwrap(target),d+1);
+          return (asType?'the condition that ':'')+subject+' '+ref(field,predicates.get(field),true);
+        }
+      }
       const full=head(xs),name=lastName(full), postfix=full.includes('.')&&(known(full.split('.')[0])||short(full.split('.')[0]));
       if(full===''||xs[0].kind!=='word'||known(full)&&!postfix)return '';
       const firstBinding=xs.findIndex(t=>isBinding(t.v));
@@ -1011,6 +1069,7 @@ const EnglishMath = (() => {
         if(name==='HCone')return singleton(a,'is a metric cone','a metric cone structure on '+a);
         if(name==='IsArtinianRing')return singleton(a,'is an Artinian ring');
         if(name==='DecidableEq')return singleton(a,'has decidable equality','a decision procedure for equality on '+a);
+        if(name==='NoSmallSubgroups')return singleton(a,'has no small subgroups');
         if(name==='Fintype')return singleton(a,'is finite','a finite enumeration of '+a);
         if(name==='Nonempty')return singleton(a,'is nonempty','the assumption that '+a+' is nonempty');
         if(name==='NeZero')return singleton(a,'is nonzero','the assumption that '+a+' is nonzero');
@@ -1105,6 +1164,7 @@ const EnglishMath = (() => {
         if(name==='IsLocalization')return singleton(b,'is a localization at '+a);
         if(name==='Disjoint')return relation(a+' and '+b+' are disjoint');
         if(name==='IsCoprime'||name==='Coprime')return relation(a+' and '+b+' are coprime');
+        if(name==='IsConj')return relation(a+' is conjugate to '+b);
         if(name==='Commute')return relation(a+' commutes with '+b);
         if(name==='Associated')return relation(a+' and '+b+' are associated');
         if(name==='IsOpposite')return relation(a+' and '+b+' are opposite');
@@ -1179,11 +1239,164 @@ const EnglishMath = (() => {
       if(n===4&&(name==='IsPullback'||name==='IsPushout'))return relation('the square formed by '+join(args)+' is a '+(name==='IsPullback'?'pullback':'pushout'));
       return '';
     }
+    // +1 is a proposition, -1 a data type, and 0 undecided. The third
+    // outcome matters for opaque local notation and unresolved applications.
+    function classify(xs,d=0){
+      xs=unwrap(xs);
+      if(!xs.length||d>maxDepth||xs.length>3800)return 0;
+      const f=head(xs),nm=lastName(f);
+      if(lets.has(f)){
+        const p=letParts(xs);if(!p?.rest.length)return 0;
+        const i=at(p.lhs,':'),tp=i<0?[]:p.lhs.slice(i+1);
+        const domain=tp.length?source.slice(tp[0].start,tp.at(-1).end):'';
+        const name=i===0?'':head(p.lhs);
+        return scoped([[name,domain]],()=>classify(p.rest,d+1));
+      }
+      if(f==='∀'||dependent.has(f)){
+        const sep=binderComma(xs);
+        if(sep>0){
+          if(f.startsWith('Σ')||f==='Π₀')return -1;
+          const {binds}=binder(xs.slice(1,sep),d+1,'binds');
+          return scoped(binds,()=>classify(xs.slice(sep+1),d+1));
+        }
+      }
+      if(quantified.has(f)||f==='type_of%')return 1;
+      if(f==='if'){
+        const parts=ifParts(xs);
+        if(!parts)return 0;
+        const a=classify(parts[1],d+1),b=classify(parts[2],d+1);
+        return a===b?a:0;
+      }
+      let relation=false,data=false;
+      for(let i=0;i<xs.length;i++){
+        const v=xs[i].v;
+        if(xs[i].kind==='group')continue;
+        if(largeOps.has(v)){i=bigSpan(xs,i).end-1;continue;}
+        if(isBinding(v))break;
+        if(!i||i===xs.length-1)continue;
+        if(v==='↔'||v==='⇒'||v==='⟺')return 1;
+        if(v==='→'&&!(xs[i+1].v==='['&&!xs[i+1].gap)){
+          const left=xs.slice(0,i),right=xs.slice(i+1);
+          if(typedParameter(left)){
+            const {binds}=binder(left,d+1,'binds');
+            return scoped(binds,()=>classify(right,d+1));
+          }
+          // A codomain such as α → Prop denotes a predicate as data.
+          // In contrast α → P a is a proposition whenever P a is one.
+          return classify(right,d+1);
+        }
+        if(typeArrows.has(v)||v==='×'||v==='⊕'||v==='⊗'||v==='⧸')data=true;
+        if((comparisons.has(v)&&v!=='≫'&&v!=='≪')||v==='∧'||v==='∨'||v==='⫫')relation=true;
+      }
+      if(relation)return 1;
+      if(data)return -1;
+      if((xs.length===1&&xs[0].kind==='group'&&f==='{')||basicTypes.has(f)||typeName(f)||f==='Prop')return -1;
+      if(xs.length>1&&['[','⟦'].includes(xs.at(-1).v)&&!xs.at(-1).gap&&head(xs.at(-1).kids)==='X')return -1;
+      if(xs.length===1&&(f.endsWith('ˣ')||f.endsWith('ᵐᵒᵖ')))return -1;
+      if(xs.length>=3&&xs.at(-2).v==='.'&&predicates.has(xs.at(-1).v))return 1;
+      const local=asText(named.get(f)??types.get(f)).trim();
+      if(local){
+        if(local==='Prop'&&xs.length===1)return 1;
+        if(/^(?:Type|Sort)(?:[ .{*]|$)/.test(local)&&!local.includes('→')&&xs.length===1)return -1;
+        if(xs.length>1){
+          if(/(?:→|,)\s*Prop\s*$/.test(local))return 1;
+          if(/(?:→|,)\s*(?:Type|Sort)(?:\*|[ .{].*)?$/.test(local))return -1;
+        }
+      }
+      if(known(f)&&!f.includes('.'))return 0;
+      if(typeof ctx?.sort==='function'&&xs[0].kind==='word'&&!known(f)){
+        let n=0;
+        try{n=ctx.sort(f);}catch{}
+        if(n===1||n===-1)return n;
+      }
+      if(f==='¬'||f==='True'||f==='False'||/^(?:Not|And|Or|Iff|Exists|ExistsUnique|Eq|Ne|HEq|Nonempty|Fact|NeZero|Even|Odd|Prime|Finite|Infinite|FiniteDimensional|SetLike\.le|Pairwise|PairwiseDisjoint|Disjoint|IsConj|Tendsto|HasSum|HasProd|IsCoprime|Commute|Associated|IntegrableOn|Injective|Surjective|Bijective|MonotoneOn|AntitoneOn|InjOn|BijOn|BddAbove|BddBelow|LinearIndependent|AlgebraicIndependent|Nodup|CharZero|CharP|NoSmallSubgroups)$/.test(nm))return 1;
+      if(structures.has(nm)&&nm!=='T2Space'||/^(?:Unique|Decidable|DecidableEq|Inhabited|Fintype|DecidablePred|LinearMap|ContinuousLinearMap|Algebra|Module|LieAlgebra|SMul|AddAction|MulAction|NormedSpace|Basis|Submodule|Subalgebra|Matrix|Fin|ZMod|GL|SL|Sum|Prod|Sigma|Subtype|Representation|Valuation|AbsoluteValue|WittVector|MvPolynomial|MvPowerSeries|Scheme|LinearEquiv|TensorProduct|ContinuousMap|Option|Quotient|Equiv|Setoid)$/.test(nm))return -1;
+      if(predicates.has(nm)||/^(?:Is|Has)[A-Z]/.test(nm)||/^(?:CompactSpace|LocallyCompactSpace|T[012]Space|SecondCountableTopology|TotallyDisconnectedSpace|CompleteSpace|Nontrivial|NumberField)$/.test(nm))return 1;
+      if(wrappers.has(nm))return -1;
+      return 0;
+    }
+    function binderComma(xs){
+      let pending=0;
+      for(let i=1;i<xs.length;i++){
+        if(xs[i].kind==='group')continue;
+        const v=xs[i].v;
+        if(quantified.has(v)||largeOps.has(v)||dependent.has(v)&&i>1&&(isOp(xs[i-1])||xs[i-1].v===':')&&xs[i+1]?.v!==',')pending++;
+        if(v===','){if(!pending)return i;pending--;}
+      }
+      return -1;
+    }
+    function typedParameter(xs){
+      if(xs.length!==1||xs[0].kind!=='group'||!['(','{','[','⦃'].includes(head(xs)))return false;
+      const inner=xs[0].kids,i=at(inner,':');
+      return head(xs)==='['||i>0&&inner.slice(0,i).every(t=>t.kind==='word');
+    }
+    function dependentType(params,rhs,d,kind='∀'){
+      const info=binder(params,d+1,true),many=info.parts.length!==1||info.parts[0]?.many;
+      const subject=many?join(info.parts.map(p=>p.exist)):info.text;
+      const cond=join(info.conditions);
+      const body=scoped(info.binds,()=>type(rhs,d+1));
+      if(kind.startsWith('Σ'))return 'a dependent pair consisting of '+(join(info.parts.map(p=>p.exist))||'an index')+(cond?' satisfying '+cond:'')+' and '+body;
+      const domain=subject?(many?'choice of ':'')+subject+(cond?' such that '+cond:''):cond?'proof that '+cond:'index';
+      return (kind==='Π₀'?'a finitely supported family':'a family')+' assigning to each '+domain+' '+body;
+    }
+    function knownGroup(xs){
+      xs=unwrap(xs);const f=head(xs);
+      const domain=asText(named.get(f)??types.get(f)).trim();
+      return named.has('#group '+f)||f==='WeilReal'||f==='WeilGroup'||f==='Lie.S3'||f==='GL'||f==='SL'||f==='Matrix.unitaryGroup'||
+        /^(?:Flow|GroupCat|CommGroupCat|ProfiniteGrp|Subgroup|Group|CommGroup)(?:\s|$)/.test(domain)||xs.at(-1)?.v==='ˣ'||f.endsWith('ˣ');
+    }
     function type(xs,d=0){
       xs=unwrap(xs);
       if(!xs.length)return 'an object of the indicated type';
       const g=protect(xs,d,'type');if(g!==null)return g;
       const f=head(xs), nm=lastName(f);
+      if(lets.has(f)){
+        const p=letParts(xs);
+        if(p&&p.rest.length)return withLet(p,d,false,true);
+      }
+      if(f==='∀'||dependent.has(f)){
+        const i=binderComma(xs);
+        if(i>0){
+          if((f==='∀'||f==='Π')&&classify(xs,d+1)===1)return 'the condition that '+claim(xs,d+1);
+          return dependentType(xs.slice(1,i),xs.slice(i+1),d+1,f);
+        }
+      }
+      const arrowIx=xs.findIndex((t,j)=>j>0&&j<xs.length-1&&typeArrows.has(t.v));
+      if(arrowIx>0){
+        const op=xs[arrowIx].v,token=xs[arrowIx+1];
+        const param=['[','⁅'].includes(token.v)&&!token.gap;
+        const lhs=xs.slice(0,arrowIx),rhs=xs.slice(arrowIx+(param?2:1));
+        const base=param?math(token.kids,d+1):'';
+        const over=param?' over '+base:'';
+        let desc=arrows.get(op);
+        if(op==='→'&&param)desc='structure-preserving map';
+        if((op==='→ₜ*'||op==='→*')&&knownGroup(lhs)&&knownGroup(rhs))desc=(op==='→*'?'':'continuous ')+'group homomorphism';
+        if(op==='→ₒ'&&param)desc='norm-preserving equivariant algebra homomorphism';
+        if(token.v==='⁅'&&param)desc='Lie '+(at(token.kids,',')>=0?'module ':'algebra ')+(op==='≃ₗ'?'isomorphism':'homomorphism');
+        if(op==='→'&&!param&&rhs.length){
+          if(rhs.length===1&&head(rhs)==='Prop'&&!typedParameter(lhs))return 'a predicate on '+math(lhs,d+1);
+          if(classify(xs,d+1)===1)return 'the condition that '+claim(xs,d+1);
+          if(typedParameter(lhs))return dependentType(lhs,rhs,d+1);
+          if(classify(lhs,d+1)===1)return 'a function assigning to each proof that '+claim(lhs,d+1)+' '+type(rhs,d+1);
+          if(at(rhs,'→')>0&&rhs.length<240){
+            const factors=pieces(xs,'→');
+            if(factors.length<=7&&factors.every(p=>p.length&&!typedParameter(p)&&!p.some(t=>t.v===':'||isBinding(t.v)||typeArrows.has(t.v)))){
+              const target=factors.pop();
+              const vals=factors.map(p=>math(p,d+1));
+              return target.length===1&&head(target)==='Prop'?'a relation on '+join(vals):'a function of arguments in '+join(vals)+' with values in '+math(target,d+1);
+            }
+          }
+          if(rhs.some(t=>typeArrows.has(t.v))||head(rhs)==='∀'||dependent.has(head(rhs))||lets.has(head(rhs)))
+            return 'a function assigning to each element of '+math(lhs,d+1)+' '+type(rhs,d+1);
+        }
+        if(desc&&rhs.length){
+          const src=math(lhs,d+1),tgt=math(rhs,d+1);
+          if(op==='→₁'||op==='→₂'||op==='→₁ₛ'||op==='→ₘ')return article(desc)+' from '+src+' to '+tgt+(base?' with respect to '+base:'');
+          if(op==='→ₛₗ'||op==='→ₛₐ'||op==='→ₛₙₐ'||op==='→SL'||op==='≃ₛₗ'||op==='≃SL'||op==='→ₑ')return article(desc)+' from '+src+' to '+tgt+(base?' relative to '+base:'');
+          if(op==='⟶'&&param)return 'an element of the internal hom from '+src+' to '+tgt+' in '+base;
+          return article(desc)+over+' from '+src+' to '+tgt;
+        }
+      }
       if(xs.length===1&&basicTypes.has(f))return basicTypes.get(f);
       if(f==='type_of%'&&xs.length>1)return 'the proposition proved by '+math(unwrap(xs.slice(1)),d+1);
       if(xs[1]?.v==='.'&&xs[2]?.v==='{'&&!xs[1].gap){
@@ -1203,9 +1416,15 @@ const EnglishMath = (() => {
         if(nm==='PrimeSpectrum')return 'a point of the prime spectrum of '+target;
         if(nm==='Place'&&known(base))return 'a place of '+target;
       }
-      if(xs.length>1&&(xs.at(-1)?.v==='ˣ'||xs.at(-1)?.v==='ᵐᵒᵖ'))return xs.at(-1).v==='ˣ'?'a unit of '+math(unwrap(xs.slice(0,-1)),d+1):'an element of '+math(xs,d+1);
-      if(xs.length>=2&&xs.at(-1)?.v==='['&&xs.at(-1).kids?.length===1&&head(xs.at(-1).kids)==='X'&&!xs.at(-1).gap&&(!f.endsWith('_')||xs.length>2))return 'a polynomial over '+math(unwrap(xs.slice(0,-1)),d+1);
-      if(xs.length>=2&&xs.at(-1)?.v==='⟦'&&xs.at(-1).kids?.length===1&&head(xs.at(-1).kids)==='X'&&!xs.at(-1).gap)return 'a formal power series over '+math(unwrap(xs.slice(0,-1)),d+1);
+      // A terminal [X] or ⟦X⟧ binds to its adjacent coefficient argument,
+      // e.g. the entries of Matrix ι ι κ[X], and not to an entire application.
+      if(xs.length>=2&&['ˣ','ᵐᵒᵖ','[','⟦'].includes(xs.at(-1).v)&&argumentsOf(xs).length===1){
+        const last=xs.at(-1);
+        if(last.v==='ˣ')return 'a unit of '+math(unwrap(xs.slice(0,-1)),d+1);
+        if(last.v==='ᵐᵒᵖ')return 'an element of '+math(xs,d+1);
+        if(!last.gap&&last.kids?.length===1&&head(last.kids)==='X'&&(!f.endsWith('_')||xs.length>2))
+          return (last.v==='['?'a polynomial over ':'a formal power series over ')+math(unwrap(xs.slice(0,-1)),d+1);
+      }
       if(xs.length===2&&['ℚ_','ℤ_','ℂ_'].includes(f)&&xs[1].v==='['){
         const p=math(xs[1].kids,d+1);
         return f==='ℚ_'?'a '+p+'-adic number':f==='ℤ_'?'a '+p+'-adic integer':'an element of ℂ'+sub(p);
@@ -1217,27 +1436,6 @@ const EnglishMath = (() => {
       if(xs.length===1&&xs[0].kind==='group'&&xs[0].v==='{'){
         const body=xs[0].kids,i=at(body,'//');
         if(i>0)return 'an element '+binder(body.slice(0,i),d+1,false).text+' satisfying the condition that '+claim(body.slice(i+1),d+1);
-      }
-      if(f==='∀'){
-        const i=at(xs,',');if(i>0)return 'a family of values '+math(xs.slice(i+1),d+1)+' indexed by '+binder(xs.slice(1,i),d+1,false).text;
-      }
-      const arrowIx=xs.findIndex((t,j)=>j>0&&j<xs.length-1&&typeArrows.has(t.v));
-      if(arrowIx>0){
-        const op=xs[arrowIx].v;
-        const param=xs[arrowIx+1]?.v==='['&&!xs[arrowIx+1].gap;
-        const lhs=xs.slice(0,arrowIx),rhs=xs.slice(arrowIx+(param?2:1));
-        const over=param?' over '+math(xs[arrowIx+1].kids,d+1):'';
-        const desc=arrows.get(op);
-        if(op==='→'&&rhs.length===1&&head(rhs)==='Prop')return 'a predicate on '+math(lhs,d+1);
-        if(op==='→'&&at(rhs,'→')>0&&rhs.length<240){
-          const factors=pieces(xs,'→');
-          if(factors.length<=7&&factors.every(p=>p.length&&p[0].v!=='∀'&&p[0].v!=='∃'&&!p.some(t=>t.v===':'))){
-            const target=factors.pop();
-            const vals=factors.map(p=>math(p,d+1));
-            return target.length===1&&head(target)==='Prop'?'a relation on '+join(vals):'a function of arguments in '+join(vals)+' with values in '+math(target,d+1);
-          }
-        }
-        if(desc&&rhs.length)return article(desc)+over+' from '+math(lhs,d+1)+' to '+math(rhs,d+1);
       }
       if(xs.length>1&&xs[0].kind==='word'&&!xs.some(isOp)){
         const ps=argumentsOf(xs.slice(1)),vals=ps.map(p=>p.length===1?atomic(p[0],d+1,true):math(p,d+1));
@@ -1266,14 +1464,19 @@ const EnglishMath = (() => {
           if(nm==='WittVector')return 'a '+a+'-typical Witt vector over '+b;
           if(nm==='ContinuousMap')return 'a continuous function from '+a+' to '+b;
           if(nm==='BilinearForm')return 'a bilinear form on '+b+' over '+a;
-          if(nm==='GL'||nm==='SL')return 'an element of '+math(xs,d+1);
+          if(nm==='GL'||nm==='SL'||/^Matrix\.(?:GeneralLinearGroup|SpecialLinearGroup|(?:specialU|u)nitaryGroup|(?:specialO|o)rthogonalGroup)$/.test(f))return 'an element of '+math(xs,d+1);
           if(nm==='MulEquiv')return 'a multiplicative isomorphism from '+a+' to '+b;
           if(nm==='Map'&&f.includes('.')&&known(f.split('.')[0]))return 'a map from '+a+' to '+b+' in '+sym(f.slice(0,-4));
         }
         if(vals.length===3){
           if(nm==='Representation')return 'a representation of '+b+' on '+c+' over '+a;
           if(nm==='Basis')return 'a basis of '+c+' over '+b+' indexed by '+a;
-          if(nm==='Matrix')return 'a matrix over '+c+' with rows indexed by '+a+' and columns by '+b;
+          if(nm==='Matrix'){
+            const i=unwrap(ps[0]),j=unwrap(ps[1]);
+            if(head(i)==='Fin'&&i.length===2&&head(j)==='Fin'&&j.length===2)
+              return 'a matrix over '+c+' with '+atomic(i[1],d+1,true)+' rows and '+atomic(j[1],d+1,true)+' columns';
+            return 'a matrix over '+c+' with rows indexed by '+a+' and columns by '+b;
+          }
           if(nm==='LinearMap')return 'a linear map over '+a+' from '+b+' to '+c;
           if(nm==='LinearEquiv')return 'a linear equivalence over '+a+' from '+b+' to '+c;
           if(nm==='Derivation')return 'a derivation over '+a+' from '+b+' to '+c;
@@ -1290,7 +1493,7 @@ const EnglishMath = (() => {
     }
     function namedNoun(desc,label,many=false) {
       const bare=desc.replace(/^(?:a|an|the) /,'');
-      const parts=bare.match(/^(.+?)( (?:of|at|over|from|in|on|with|for|to|between|less than|modulo|indexed by|that|satisfying|relative to|equipped with)\b.*)$/u);
+      const parts=bare.match(/^(.+?)( (?:of|at|over|from|in|on|with|for|to|between|less than|modulo|indexed by|assigning|consisting|that|satisfying|relative to|equipped with)\b.*)$/u);
       let noun=parts?parts[1]:bare;
       const rest=parts?parts[2]:'';
       if(many) noun=noun.replace(/([A-Za-z]+)$/,(word)=>{
@@ -1337,6 +1540,7 @@ const EnglishMath = (() => {
         flush();
       }
       collect(xs,d);
+      if(english==='binds')return {binds};
       const symbolic=entry=>{
         const {names,typ,special,domain}=entry;
         const label=names.map(n=>atomic(n,d+1)).join(', ');
@@ -1361,6 +1565,7 @@ const EnglishMath = (() => {
         }
         if(e.key==='CharP'&&e.args.length===2)target=e.tags[0];
         if(!target)continue;
+        if((e.key==='Group'||e.key==='CommGroup')&&e.args.length===1)binds.push(['#group '+target,'Group']);
         if(!attached.has(target))attached.set(target,[]);
         attached.get(target).push(e);
       }
@@ -1400,7 +1605,12 @@ const EnglishMath = (() => {
           if(kind==='CommRing'&&take('IsLocalRing'))adj.push('local');
         }
         if(kind==='Group'&&take('IsCyclic'))adj.push('cyclic');
-        if(kind==='TopologicalSpace'){
+        let topology=kind==='TopologicalSpace';
+        if((kind==='Group'||kind==='CommGroup')&&get('TopologicalSpace')&&get('IsTopologicalGroup')){
+          take('TopologicalSpace');take('IsTopologicalGroup');topology=true;
+          noun=kind==='Group'?'topological group':'abelian topological group';
+        }
+        if(topology){
           if(take('CompactSpace'))adj.push('compact');
           if(take('LocallyCompactSpace'))adj.push('locally compact');
           if(take('T2Space'))adj.push('Hausdorff');
@@ -1451,9 +1661,10 @@ const EnglishMath = (() => {
         }
         if(special&&domain.length){addPart((label||'an element')+' '+safe(normEsc(special))+' '+math(domain,d+1),many);return;}
         if(!typ.length){addPart(label||(many?'objects':'object'),many,!label);return;}
-        const h=head(typ),assumption=quantified.has(h)||h==='¬'||h==='type_of%'||typ.some(t=>comparisons.has(t.v)||['∧','∨','↔'].includes(t.v))||
-          typ.length===1&&(named.get(h)==='Prop'||types.get(h)==='Prop')||
-          /^(?:h|proof|hyp)(?:[_'₀-₉A-Za-z0-9]|$)/u.test(head(names))&&/^(?:Is[A-Z]|Has[A-Z]|[A-Z][a-z]+\.)/.test(h)&&!typ.some(t=>typeArrows.has(t.v));
+        const h=head(typ),kind=classify(typ,d+1);
+        const proofName=/^(?:h|proof|hyp)(?:[_'₀-₉A-Za-z0-9]|$)/u.test(head(names));
+        const assumption=kind===1||kind===0&&proofName&&
+          (quantified.has(h)||/^(?:Is[A-Z]|Has[A-Z]|[A-Z][a-z]+\.)/.test(h)&&!typ.some(t=>typeArrows.has(t.v)));
         if(assumption){
           if(!label){conditions.push(claim(typ,d+1));return;}
           addPart((many?'proofs ':'proof ')+label+' that '+claim(typ,d+1),many,true);return;
@@ -1490,7 +1701,7 @@ const EnglishMath = (() => {
       return {text:join(parts.map(p=>p.text)),binds,parts,conditions};
     }
     function quant(xs,d) {
-      const q=head(xs),sep=at(xs,',');
+      const q=head(xs),sep=binderComma(xs);
       if(sep<1)return '';
       const binders=xs.slice(1,sep),rest=xs.slice(sep+1);
       if(q==='∀ᶠ'||q==='∃ᶠ'||q==='∀ᵐ'||q==='∃ᵐ'){
@@ -1629,14 +1840,16 @@ const EnglishMath = (() => {
     }
     try {
       const {nodes,deep}=lex(source);
-      if(deep||nodes.length>3800)return fallback(nodes,mode);
-      return mode==='claim'?claim(nodes):mode==='type'?type(nodes):math(nodes);
+      if(deep||nodes.length>3800)return mode==='classify'?0:fallback(nodes,mode);
+      return mode==='classify'?classify(nodes):mode==='claim'?claim(nodes):mode==='type'?type(nodes):math(nodes);
     }catch{
       // Keep a legible, escaped symbolic transcription even on malformed input.
+      if(mode==='classify')return 0;
       return safe(source.replaceAll(':=','≔').replaceAll('=>','↦').replace(/\bfun\b/g,'λ'))+(mode==='claim'?' holds':'');
     }
   }
   return Object.freeze({
+    classify:(raw,ctx)=>render(raw,ctx,'classify'),
     term:(raw,ctx)=>render(raw,ctx,'term'),
     claim:(raw,ctx)=>render(raw,ctx,'claim'),
     type:(raw,ctx)=>render(raw,ctx,'type')
