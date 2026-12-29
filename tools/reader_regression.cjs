@@ -77,7 +77,73 @@ async function examples(){
     if(addr===29115231)assert.match(html,/Proof status/);
   }
 }
+async function parallelReadings(){
+  const m=await api.moduleData(2911),parsed=await api.readFile(m);
+  const entries=parsed.model.parallel;
+  const {placeholders}=require('../library/specification.json');
+  const authored=new Map(require('../library/notes/002911.json').map(e=>[e.id,e]));
+  assert.equal(placeholders.length,516);
+  assert.equal(edition.coverage.explainedHoles,516);
+  assert.equal(edition.coverage.pairedProofs,516);
+  for(const i of placeholders){
+    assert.equal(entries[i]?.mode,'solution','Missing submission for specification '+i);
+    const e=parsed.get(i-1);
+    assert(e.proof && e.answer.proof);
+    assert.equal(authored.get(e.id)?.placeholder,true);
+  }
+  assert.equal(Object.values(entries).filter(e=>e.mode==='solution').length,edition.coverage.pairedProofs);
+  assert.equal(Object.values(entries).filter(e=>e.mode==='same').length,edition.coverage.shared);
+  for(const [i,row] of Object.entries(entries)){
+    const e=parsed.get(i-1);
+    if(row.mode==='solution'){
+      assert.match(e.proof,/placeholder/);
+      assert.equal(e.answer.id,row.id);
+      assert(row.proof);
+    }else{
+      assert.equal(e.shared,row.id);
+      assert.equal(e.body,row.body);
+    }
+  }
+  for(const j of [1419,1420,2658,2659,2660])assert(!entries[j]);
+  for(const j of [1419,1420])assert.match(parsed.pairs(j-1),/extra \[Rank\]/);
+  for(const i of [66,...Array.from({length:29},(_,n)=>5203+n)]){
+    const html=(await api.declarationPage('X002911N'+String(i).padStart(5,'0'))).body;
+    const status=html.indexOf(i===66?'Construction status':'Proof status');
+    const proof=html.indexOf('class="argument parallel-argument"');
+    const heading=html.indexOf(i===66?'Submitted construction':'Proof outline in the submitted solution');
+    assert(status>0 && status<proof && proof<heading && heading<html.indexOf('class="source-box"'),'Argument order at '+i);
+  }
+}
+async function exportsInContext(){
+  let commands=0,direct=0,members=0,external=0;
+  for(const i of edition.exports.files){
+    const m=await api.moduleData(i);
+    const parsed=await api.readFile(m),data=await api.moduleExports(parsed.model,parsed);
+    assert(data.html.includes('id="reexports"'));
+    commands+=parsed.reexports.length;
+    for(const r of data.rows){
+      if(r.math){assert.equal(r.token,'Finset.HasAntidiagonal.antidiagonal');external++;continue}
+      assert(r.n&&r.id,'Unresolved '+i+' '+r.token);
+      if(r.member)members++;else direct++;
+    }
+    if(i===47950){
+      assert.equal(data.rows.length,3);
+      assert.equal(data.rows[0].id,'X047482N00010');
+      assert.match(data.html,/data-preview="474820010"/);
+      const view=await Concordant.preview(data.rows[0].n);
+      assert.match(view,/class="argument"/);
+    }
+  }
+  assert.equal(commands,edition.exports.commands);
+  assert.equal(members,edition.exports.members);
+  assert.equal(members+direct,edition.exports.matched);
+  assert.equal(members+direct+external,edition.exports.total);
+  console.log(commands+' exports, '+direct+' declarations, '+members+' members, '+external+' external.');
+}
 function synthetic(){
+  assert.equal(English.title('norm_le_of_pow','lemma'),'A norm bound from a power estimate');
+  assert.equal(English.title('exists_basis','lemma'),'Existence of a basis');
+  assert.equal(English.title('sum_pow_ne_zero','lemma'),'Sum of powers ≠ zero');
   const [t,s,r]=fixture(`namespace Check
 section
 variable {α : Type} (x : α) (h : x = x)
@@ -93,6 +159,10 @@ end Check`);
   assert.match(s.statement,/y equals y/);
   assert.match(r.statement,/a is less than b/);
   assert.match(r.statement,/a is different from b/);
+  const enumFile={i:0,lines:3,headers:[[1,0,'Space']]};
+  const duo=LeanText.parse(enumFile,'inductive Space | 𝔸 | 𝔻\nexport Space (𝔸\n  𝔻)',['inductive']);
+  assert.equal(duo.items[0].fields.map(f=>f.name).join(','),'𝔸,𝔻');
+  assert.equal(duo.reexports[0].names.join(','),'𝔸,𝔻');
   const [term,one]=fixture(`def diagonal (n : ℕ) : { k : ℕ // k = n } := ⟨n, by rfl⟩
 example (n : ℕ) : ∃ k : ℕ, k = n := by
   exact ⟨n, rfl⟩`);
@@ -110,6 +180,8 @@ async function test(){
   await api.inventory();
   await examples();
   synthetic();
+  await parallelReadings();
+  await exportsInContext();
   console.log('Source readings, quantifiers, proof steps, deferred citations, and escaping passed.');
 }
 if(require.main===module)test().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "X018175N00001",
+    "start": 10,
+    "end": 12,
+    "name": "GaussianFoundations.IsGrid",
+    "kind": "Definition",
+    "title": "A weighted grid in a rank lattice",
+    "body": "<p>Let P be a partially ordered set and C a <a href=\"#X003306N00001\">rank lattice</a>. A grid consists here of Q ∶ P → C and weights w ∶ P → ℝ satisfying two conditions. First Q is decreasing. Second, for every finite upper set U ⊆ P,</p><div class=\"formula\">r(⋁<sub>p∈U</sub> Q(p)) = ∑<sub>p∈U</sub> w(p).</div><p>Write Q[U] for the join on the left.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018175N00002",
+    "start": 18,
+    "end": 22,
+    "name": "GaussianFoundations.IsGrid.sup_inter",
+    "kind": "Lemma",
+    "title": "Intersections of upper sets give meets",
+    "body": "<p>For a <a href=\"#X018175N00001\">grid</a> and finite upper sets U,V in a poset with decidable equality, Q[U ∩ V] = Q[U] ∧ Q[V].</p>",
+    "proof": "<p>The left side is at most each term on the right. By <a href=\"#X003306N00001\">the rank identity</a>, the right rank is r(Q[U])+r(Q[V])−r(Q[U ∪ V]). Both union and intersection are upper sets, so the grid formula and inclusion-exclusion for finite sums identify this with r(Q[U ∩ V]). Apply <a href=\"#X003306N00004\">the rank comparison criterion</a>.</p>"
+  },
+  {
+    "id": "X018175N00003",
+    "start": 24,
+    "end": 28,
+    "name": "GaussianFoundations.IsGrid.comp",
+    "kind": "Lemma",
+    "title": "Reindexing a grid",
+    "body": "<p>Let e ∶ P′ → P be a bijection satisfying e(p) ≤ e(q) exactly when p ≤ q. If Q,w form a grid on P and Q′(p) = Q(e(p)), w′(p) = w(e(p)), then Q′,w′ form a grid on P′.</p>",
+    "proof": "<p>Order preservation gives antitonicity of Q′. Order reflection and surjectivity show that the image of a finite upper set U is an upper set. Apply <a href=\"#X018175N00001\">the grid formula</a> to e(U) and reindex its join and sum by e.</p>"
+  },
+  {
+    "id": "X018175N00004",
+    "start": 32,
+    "end": 33,
+    "name": "GaussianFoundations.IsGrid.sup_ge",
+    "kind": "Lemma",
+    "title": "Join over a principal upper set",
+    "body": "<p>For a grid on a finite poset and any p, Q[{q ∣ p ≤ q}] = Q(p).</p>",
+    "proof": "<p>By <a href=\"#X018175N00001\">antitonicity</a> all terms in the join are below Q(p), and Q(p) itself occurs. These give both bounds.</p>"
+  },
+  {
+    "id": "X018175N00005",
+    "start": 35,
+    "end": 36,
+    "name": "GaussianFoundations.IsGrid.rk_eq",
+    "kind": "Lemma",
+    "title": "A grid rank is the sum of weights above it",
+    "body": "<p>For a grid on a finite poset, r(Q(p)) = ∑<sub>q≥p</sub> w(q).</p>",
+    "proof": "<p>By <a href=\"#X018175N00004\">the principal join identity</a> the element is the join over the principal upper set. Apply <a href=\"#X018175N00001\">the grid rank axiom</a>.</p>"
+  },
+  {
+    "id": "X018175N00006",
+    "start": 38,
+    "end": 41,
+    "name": "GaussianFoundations.IsGrid.weight_eq",
+    "kind": "Lemma",
+    "title": "Recovering one grid weight",
+    "body": "<p>For a grid on a finite poset, w(p) = r(Q(p)) − r(Q[{q ∣ p &lt; q}]).</p>",
+    "proof": "<p>Split <a href=\"#X018175N00005\">the rank sum</a> into the term at p and the sum over q &gt; p. The latter is the rank of the join over that strict upper set by <a href=\"#X018175N00001\">the grid axiom</a>. Rearrange.</p>"
+  },
+  {
+    "id": "X018175N00007",
+    "start": 43,
+    "end": 45,
+    "name": "GaussianFoundations.IsGrid.nonneg",
+    "kind": "Lemma",
+    "title": "Grid weights are nonnegative",
+    "body": "<p>In any grid on a finite poset, w(p) ≥ 0 for all p.</p>",
+    "proof": "<p>The strict upper join is at most Q(p) by <a href=\"#X018175N00001\">antitonicity</a>. Apply <a href=\"#X003306N00002\">rank monotonicity</a> and subtract using <a href=\"#X018175N00006\">the weight formula</a>.</p>"
+  },
+  {
+    "id": "X018175N00008",
+    "start": 47,
+    "end": 51,
+    "name": "GaussianFoundations.IsGrid.inf_sup",
+    "kind": "Lemma",
+    "title": "Overlap with the upper set just above a missing point",
+    "body": "<p>Let U be an upper set in a finite grid, with p ∉ U but q ∈ U whenever q &gt; p. Then Q(p) ∧ Q[U] = Q[{q ∣ p &lt; q}].</p>",
+    "proof": "<p>Use <a href=\"#X018175N00004\">the principal upper join</a> in place of Q(p). By <a href=\"#X018175N00002\">the intersection rule</a> the result is indexed by {q ∣ q ≥ p} ∩ U. This is the strict upper set of p by the two hypotheses.</p>"
+  },
+  {
+    "id": "X018175N00009",
+    "start": 55,
+    "end": 61,
+    "name": "GaussianFoundations.isGrid_chain",
+    "kind": "Lemma",
+    "title": "Checking the grid rule on a finite chain",
+    "body": "<p>Let P be a finite linearly ordered set and C ∶ P → A decreasing in a rank lattice. Suppose r(C(p)) = ∑<sub>q≥p</sub> w(q) for every p. Then C,w form a <a href=\"#X018175N00001\">grid</a>.</p>",
+    "proof": "<p>For the empty upper set the join is bottom and its rank is zero. A nonempty upper set has a least element p and equals {q ∣ p ≤ q}. Its join is C(p) by antitonicity. The asserted rank formula is therefore exactly the required grid rule.</p>"
+  },
+  {
+    "id": "X018175N00010",
+    "start": 63,
+    "end": 67,
+    "name": "GaussianFoundations.isGrid_fin",
+    "kind": "Lemma",
+    "title": "The grid of a terminating decreasing sequence",
+    "body": "<p>Let C₀,C₁,… be decreasing in a rank lattice with Cₙ = ⊥. On 0 ≤ i &lt; n, the elements Cᵢ and weights r(Cᵢ)−r(C<sub>i+1</sub>) form a grid.</p>",
+    "proof": "<p>For p &lt; n, the sum of these weights from p through n−1 telescopes to r(Cₚ)−r(Cₙ) = r(Cₚ). Apply <a href=\"#X018175N00009\">the finite chain criterion</a>.</p>"
+  },
+  {
+    "id": "X018175N00011",
+    "start": 74,
+    "end": 83,
+    "name": "GaussianFoundations.IsProduct.rk_stairs",
+    "kind": "Proposition",
+    "title": "Rank of a staircase of products",
+    "body": "<p>Let t be a <a href=\"#X006447N00001\">product</a> on independent pairs, Fᵢ increasing and Cᵢ decreasing, with Fᵢ independent of Cⱼ for all i,j. For n ≥ 0,</p><div class=\"formula\">r(⋁<sub>i≤n</sub> t(Fᵢ,Cᵢ)) = ∑<sub>i&lt;n</sub> r(Fᵢ)(r(Cᵢ)−r(C<sub>i+1</sub>)) + r(Fₙ)r(Cₙ).</div>",
+    "proof": "<p>Write Vₙ for the join. At n = 0 the product rank axiom gives the claim. To add the next term observe that</p><div class=\"formula\">Vₙ ∧ t(F<sub>n+1</sub>,C<sub>n+1</sub>) = t(Fₙ,C<sub>n+1</sub>).</div><p>Indeed Vₙ ≤ t(Fₙ,⊤) by <a href=\"#X006447N00003\">monotonicity</a>, giving the upper bound by the product meet law. The proposed overlap is below both the nth term of Vₙ and the next term by the two sequence inequalities. By <a href=\"#X003306N00001\">the rank identity</a>, the rank increases by (r(F<sub>n+1</sub>)−r(Fₙ))r(C<sub>n+1</sub>). Substitute the induction formula and collect the new difference.</p>"
+  },
+  {
+    "id": "X018175N00012",
+    "start": 88,
+    "end": 105,
+    "name": "GaussianFoundations.IsProduct.rk_grid",
+    "kind": "Theorem",
+    "title": "The weighted rank rule for an increasing family over a grid",
+    "body": "<p>Let Q,w be a grid on a finite poset P. Let t be a <a href=\"#X006447N00001\">product</a> and F ∶ P → A increasing, with F(p) independent of Q(q) for all p,q. For each upper set U write D<sub>U</sub>(F) = ⋁<sub>p∈U</sub> t(F(p),Q(p)). Then</p><div class=\"formula\">r(D<sub>U</sub>(F)) = ∑<sub>p∈U</sub> r(F(p))w(p).</div>",
+    "proof": "<p>Induct by removing a minimal element p of a nonempty U, the empty case being immediate. Put V = U ∖ {p}. Minimality makes V upper, and it contains every q &gt; p. We claim</p><div class=\"formula\">t(F(p),Q(p)) ∧ D<sub>V</sub>(F) = t(F(p),Q[{q ∣ p &lt; q}]).</div><p>For the upper bound use D<sub>V</sub>(F) ≤ t(⊤,Q[V]), the product meet law and <a href=\"#X018175N00008\">the overlap formula</a>. For the reverse, expand the right side by <a href=\"#X006447N00007\">finite join preservation</a> for the <a href=\"#X006447N00002\">reversed product</a>. Each t(F(p),Q(q)) with q &gt; p lies below the new term by decrease of Q and below the old join by increase of F and q ∈ V.</p><p>By <a href=\"#X006447N00006\">independence of finite joins</a> the rank of this overlap factors. The <a href=\"#X003306N00001\">modular rank identity</a> shows that adding the new term increases the rank by r(F(p))(r(Q(p))−r(Q[{q ∣ p &lt; q}])). By <a href=\"#X018175N00006\">the weight formula</a> this is r(F(p))w(p). Add it to the induction formula for V.</p>"
+  },
+  {
+    "id": "X018175N00013",
+    "start": 108,
+    "end": 110,
+    "name": "GaussianFoundations.IsProduct.grid_sup",
+    "kind": "Lemma",
+    "title": "Joins of families under a product construction",
+    "body": "<p>Let t be a product and U any finite index set in a finite poset. With D<sub>U</sub>(F) = ⋁<sub>p∈U</sub> t(F(p),Q(p)), suppose F(p),G(p) are each independent of Q(p) for every p. Then D<sub>U</sub>(F ∨ G) = D<sub>U</sub>(F) ∨ D<sub>U</sub>(G), using the pointwise join.</p>",
+    "proof": "<p>Distribute each product over the join by <a href=\"#X006447N00005\">independent join preservation</a>. Regroup the finite join of these pairs into the two separate joins.</p>"
+  },
+  {
+    "id": "X018175N00014",
+    "start": 116,
+    "end": 119,
+    "name": "GaussianFoundations.IsProduct.excess_grid",
+    "kind": "Lemma",
+    "title": "Directed excess as a weighted sum over the grid",
+    "body": "<p>For a finite grid Q,w and a product t, suppose F,G are increasing and every F(p),G(p) is independent of every Q(q). For an upper set U and <a href=\"#X018175N00012\">the product joins</a> D<sub>U</sub>,</p><div class=\"formula\">exc(D<sub>U</sub>(F),D<sub>U</sub>(G)) = ∑<sub>p∈U</sub> exc(F(p),G(p))w(p).</div>",
+    "proof": "<p>Write the <a href=\"#X003306N00007\">excess</a> as the rank of the join minus that of D<sub>U</sub>(G). Use <a href=\"#X018175N00013\">the join identity</a>. The family F ∨ G increases, and its values remain independent of every grid value by <a href=\"#X006447N00001\">slice closure</a>. Apply <a href=\"#X018175N00012\">weighted rank</a> to F ∨ G and G, then subtract termwise.</p>"
+  },
+  {
+    "id": "X018175N00015",
+    "start": 121,
+    "end": 122,
+    "name": "GaussianFoundations.IsProduct.dist_grid",
+    "kind": "Lemma",
+    "title": "Distance as a weighted grid sum",
+    "body": "<p>For a finite grid Q,w and a product t let F,G increase, with every F(p),G(p) independent of each Q(q). If U is upper, then</p><div class=\"formula\">d(D<sub>U</sub>(F),D<sub>U</sub>(G)) = ∑<sub>p∈U</sub> d(F(p),G(p))w(p),</div><p>with D<sub>U</sub> as in <a href=\"#X018175N00012\">the weighted rank rule</a>.</p>",
+    "proof": "<p>Add <a href=\"#X018175N00014\">the two directed excess identities</a> with inputs swapped. Use <a href=\"#X003306N00026\">the distance formula</a> in both lattices and combine the sums.</p>"
+  },
+  {
+    "id": "X018175N00016",
+    "start": 124,
+    "end": 128,
+    "name": "GaussianFoundations.IsProduct.grid_inf",
+    "kind": "Lemma",
+    "title": "Meets of increasing families under the grid construction",
+    "body": "<p>For a finite grid Q,w and a product t let F,G be increasing with every F(p),G(p) independent of every Q(q). If U is upper, then D<sub>U</sub>(F ∧ G) = D<sub>U</sub>(F) ∧ D<sub>U</sub>(G), using <a href=\"#X018175N00012\">the product joins</a> and the pointwise meet.</p>",
+    "proof": "<p>Product monotonicity gives the inequality from left to right. In <a href=\"#X018175N00014\">the grid excess identity</a> write each excess as the <a href=\"#X003306N00008\">first rank minus the meet rank</a>. Use <a href=\"#X018175N00012\">weighted rank</a> on F and cancel its contribution. The rank of the right side is now ∑<sub>p∈U</sub> r(F(p) ∧ G(p))w(p). This is the rank of the left side by the same rule since the pointwise meet is increasing and remains independent by <a href=\"#X006447N00001\">closure</a>. Apply <a href=\"#X003306N00004\">rank comparison</a>.</p>"
+  },
+  {
+    "id": "X018175N00017",
+    "start": 132,
+    "end": 142,
+    "name": "GaussianFoundations.IsProduct.isGrid",
+    "kind": "Theorem",
+    "title": "Product of two independent grids",
+    "body": "<p>Suppose A,v and Q,w are grids on finite posets P′ and P. Let t be a product such that A(p) and Q(q) are independent for every p,q. Then (p,q) ↦ t(A(p),Q(q)) with weights v(p)w(q) is a grid on P′ × P in the coordinatewise order.</p>",
+    "proof": "<p>Antitonicity follows from <a href=\"#X006447N00003\">monotonicity of the product</a> and decrease of each grid. For an upper set U put U<sub>q</sub> = {p ∣ (p,q) ∈ U} and F(q) = A[U<sub>q</sub>]. These sections are upper and increase with q, so F increases. Each F(q) is independent of every Q(q′) by <a href=\"#X006447N00006\">finite join closure</a>.</p><p>By <a href=\"#X006447N00007\">preservation of independent joins</a>, the product join over U equals D<sub>P</sub>(F). Apply <a href=\"#X018175N00012\">the weighted rule</a> to get ∑<sub>q∈P</sub> r(F(q))w(q). By <a href=\"#X018175N00001\">the grid rule for A</a>, r(F(q)) = ∑<sub>p∈U<sub>q</sub></sub> v(p). Reindex the resulting double sum over U to obtain the prescribed product weights.</p>"
+  },
+  {
+    "id": "X018175N00018",
+    "start": 150,
+    "end": 170,
+    "name": "GaussianFoundations.isGrid_pi",
+    "kind": "Theorem",
+    "title": "The grid of a finite product of choices",
+    "body": "<p>In a tensor structure let Σ be finite with decidable equality. For each a ∈ Σ let Cₐ,wₐ be a grid of singleton subobjects on a finite poset Pₐ. Suppose Cₐ(p) ⟂ Cᵦ(q) whenever a ≠ b, for all p,q. On the pointwise ordered product ∏ₐ Pₐ, the following form a grid</p><div class=\"formula\">Q(i) = ⋀ₐ Cₐ(iₐ), w(i) = ∏ₐ wₐ(iₐ).</div>",
+    "proof": "<p>Enumerate the coordinates and induct on their number. With no coordinates the index product is a singleton, the empty meet is top of rank one by <a href=\"#X006430N00017\">the top rank</a>, and the empty weight product is one. Thus the empty and full upper sets satisfy the rule.</p><p>Separate the first coordinate from the tail. By induction the tail supplies a grid. Its values are independent of each first-coordinate value because the <a href=\"#X015828N00014\">independent class</a> is closed under <a href=\"#X008851N00006\">finite meets</a> and independence is <a href=\"#X015828N00010\">symmetric</a>. Apply <a href=\"#X018175N00017\">the product theorem</a> using <a href=\"#X015828N00034\">the singleton meet product</a>. Reassemble the tuples by the order isomorphism between a first coordinate and tail and the full product. The meet and product combine as indicated. Use <a href=\"#X018175N00003\">reindexing</a> to restore the original coordinate labels.</p>"
+  },
+  {
+    "id": "X018175N00019",
+    "start": 172,
+    "end": 176,
+    "name": "GaussianFoundations.grid_coordinate",
+    "kind": "Lemma",
+    "title": "Recovering a coordinate from a product join",
+    "body": "<p>Let each finite index poset Pᵦ have bottom and decidable order. Let Cᵦ send bottom to the top singleton subobject for every b. For fixed a assume Cₐ is decreasing. Then</p><div class=\"formula\">⋁<sub>i, p≤iₐ</sub> ⋀ᵦ Cᵦ(iᵦ) = Cₐ(p).</div>",
+    "proof": "<p>Each meet is below Cₐ(iₐ) ≤ Cₐ(p), giving the upper bound. For the reverse take the tuple equal to p at a and bottom elsewhere. Every other constraint is top, so its meet is Cₐ(p) itself.</p>"
+  },
+  {
+    "id": "X018175N00020",
+    "start": 178,
+    "end": 183,
+    "name": "GaussianFoundations.isGrid_events",
+    "kind": "Theorem",
+    "title": "A grid indexed by subsets of independent events",
+    "body": "<p>Let Bₐ be pairwise <a href=\"#X015828N00007\">independent</a> singleton subobjects of a tensor structure indexed by a finite set Σ with decidable equality. On the subsets s ⊆ Σ ordered by inclusion, a grid is given by</p><div class=\"formula\">Q(s) = ⋀<sub>a∈s</sub> Bₐ, w(s) = ∏<sub>a∈s</sub> r(Bₐ) · ∏<sub>a∉s</sub> (1−r(Bₐ)).</div>",
+    "proof": "<p>For coordinate a take the two-point chain 0 &lt; 1 with values ⊤ and Bₐ and weights 1−r(Bₐ), r(Bₐ). Its upper weight sums are 1 and r(Bₐ), so <a href=\"#X018175N00009\">the chain rule</a> applies. Across distinct coordinates, independence holds by the given condition and <a href=\"#X015828N00017\">independence of top</a> on <a href=\"#X015828N00019\">either side</a>.</p><p>Use <a href=\"#X018175N00018\">the product of choices</a> and <a href=\"#X018175N00003\">reindex</a> by characteristic functions of subsets. Coordinatewise order is inclusion. The meet drops the top entries and the product chooses exactly the stated weights.</p>"
+  }
+]

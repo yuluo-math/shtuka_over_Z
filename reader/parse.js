@@ -396,7 +396,14 @@ const LeanText=(()=>{
     const fields=block?splitBlock(value,isInductive?'variants':'fields').flatMap(row=>{
       // A list of short fields such as k followed by k₀ can occupy one line.
       // Preserve the sequencing operators in proofs and in local definitions.
-      if(isInductive||!row.includes(';'))return [row];
+      if(isInductive){
+        // An enumeration can put all its constructors on one line. Only
+        // split a run of plain names, keeping bars in a result type intact.
+        if(/^(?:\|\s*[\p{L}_][\p{L}\p{M}\p{N}_'′]*\s*){2,}$/u.test(row))
+          return row.split('|').slice(1).map(part=>'| '+part.trim());
+        return [row];
+      }
+      if(!row.includes(';'))return [row];
       const result=[];
       let text=row,hit;
       while((hit=/^([\p{L}_][\p{L}\p{M}\p{N}_'′]*)\s*;\s*/u.exec(text))){
@@ -444,7 +451,7 @@ const LeanText=(()=>{
   const directive=/^(?:(?:private|public|noncomputable|meta|protected|local|scoped|nonrec|partial|unsafe)\s+)*(p2m_\w+|irreducible_def|unseal|seal|grind_pattern|notation3|later_mathlib|newer_import|namespace|section|end|variable|variables|include|omit|open|set_option|attribute|initialize|universe|universes|export|notation|syntax|macro(?:_rules)?|elab(?:_rules)?|infixl?|infixr|prefix|postfix|deriving|example|new_file|run_cmd|#\w+|if_missing|suppress_compilation|register_option|mutual|declare_syntax_cat|alias|theorem|def|abbrev|instance|lemma|class|structure|opaque|axiom|inductive)(?=\s|$|:)/u;
   function parse(m,source,kinds){
     const lines=comments(source).split(/\r?\n/);
-    const items=[],index=new Map(),examples=[];
+    const items=[],index=new Map(),examples=[],reexports=[];
     let lastItem=null;
     for(let j=0;j<m.headers.length;j++){
       const n=m.headers[j][0]-1;
@@ -492,6 +499,10 @@ const LeanText=(()=>{
           const entry=parseEntry(raw,op,name,scope);
           examples.push(lastItem={...entry,ln:n+1,end,ordinal:m.headers.length+examples.length+1,raw});
           scope.once=[];
+        }else if(op==='export'){
+          const m=/^(\S+)\s*\(([^()]+)\)/u.exec(payload);
+          if(m)reexports.push({line:n+1,scope:scope.namespace.filter(Boolean).join('.'),
+            opened:scope.opened,origin:m[1],names:m[2].trim().split(/\s+/)});
         }else if(op==='namespace'){for(const bit of line.split(/\s+/)[0].split('.'))push(bit)}
         else if(op==='section'||op==='mutual')push('');
         else if(op==='end'){const n=line?line.split(/\s+/)[0].split('.').length:1;for(let j=0;j<n;j++)pop()}
@@ -513,7 +524,7 @@ const LeanText=(()=>{
         else if(op==='deriving'&&lastItem)lastItem.deriving=line;
       }
     }
-    return {items,examples};
+    return {items,examples,reexports};
   }
   // For bare applications, a proposition and a data structure require
   // different English. Use an explicit codomain before guessing by spelling.

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "X033529N00001",
+    "start": 8,
+    "end": 17,
+    "name": "GaussianFoundations.Curve.Point",
+    "kind": "Definition",
+    "title": "Points of a curve in the Gaussian model",
+    "body": "<p>A point y consists of a closed class D and a <a href=\"#X013422N00035\">partial rank embedding</a> y ∶ D → L. Its domain contains every A(z) and is stable under <a href=\"#X032235N00003\">translation</a>. It is contained in any closed class containing D’s constants and those copies gA(z) that belong to D.</p><p>Every value y(X) is constant on the curve. The underlying function fixes all constants and satisfies y(gX) = g y(X) for every site permutation g.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.PartialRankEmbedding",
+        "GaussianModel/Foundations/Classes/PartialEmbeddings.lean",
+        88,
+        89,
+        "X013422N00035"
+      ],
+      [
+        "GaussianFoundations.Curve.tr",
+        "GaussianModel/Foundations/Curve/Translation.lean",
+        23,
+        23,
+        "X032235N00003"
+      ],
+      [
+        "GaussianFoundations.Curve",
+        "GaussianModel/Foundations/Curve/Defs.lean",
+        16,
+        28,
+        "X030805N00002"
+      ]
+    ]
+  },
+  {
+    "id": "X033529N00003",
+    "start": 25,
+    "end": 25,
+    "name": "GaussianFoundations.Curve.Point.alg",
+    "kind": "Theorem",
+    "title": "The domain of a point is algebraic",
+    "body": "<p>If X belongs to the domain D of a <a href=\"#X033529N00001\">point</a> y, then X lies in the algebraic class of the curve.</p>",
+    "proof": "<p>Use the domain condition with the <a href=\"#X030805N00008\">closed algebraic class</a>. It contains the <a href=\"#X030805N00009\">constants</a> in D and every copy gA(z), since the latter is already an expression. Thus it contains D.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Curve.Point",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        8,
+        17,
+        "X033529N00001"
+      ],
+      [
+        "GaussianFoundations.Curve.closed_alg",
+        "GaussianModel/Foundations/Curve/Defs.lean",
+        44,
+        44,
+        "X030805N00008"
+      ],
+      [
+        "GaussianFoundations.Curve.alg_of_const",
+        "GaussianModel/Foundations/Curve/Defs.lean",
+        45,
+        45,
+        "X030805N00009"
+      ],
+      [
+        "GaussianFoundations.Curve.expr_copy",
+        "GaussianModel/Foundations/Curve/Defs.lean",
+        48,
+        48,
+        "X030805N00012"
+      ],
+      [
+        "GaussianFoundations.Curve.alg_of_expr",
+        "GaussianModel/Foundations/Curve/Defs.lean",
+        46,
+        46,
+        "X030805N00010"
+      ]
+    ]
+  },
+  {
+    "id": "X033529N00007",
+    "start": 29,
+    "end": 29,
+    "name": "GaussianFoundations.Curve.Point.on",
+    "kind": "Theorem",
+    "title": "Evaluation at a point preserves support",
+    "body": "<p>If X is <a href=\"#X011158N00005\">supported on S</a>, then y(X) is supported on S for every <a href=\"#X033529N00001\">point</a> y.</p>",
+    "proof": "<p>Keep a countable witness T ⊆ S for the support of X. If a permutation g fixes T pointwise then gX = X. Commutation with evaluation gives g y(X) = y(gX) = y(X), proving the assertion with the same witness.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Curve.Point",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        8,
+        17,
+        "X033529N00001"
+      ],
+      [
+        "GaussianFoundations.On",
+        "GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean",
+        22,
+        28,
+        "X011158N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X033529N00020",
+    "start": 68,
+    "end": 73,
+    "name": "GaussianFoundations.Curve.generic",
+    "kind": "Construction",
+    "title": "The generic filter on points",
+    "body": "<p>A set U of points is generic when some <a href=\"#X013421N00004\">countable</a> subclass P of the algebraic class has the property that y ∈ U whenever P is contained in the domain of y.</p>",
+    "proof": "<p>This criterion passes to larger sets. For a countable collection of such sets take the join of the chosen witnessing classes. The join remains algebraic and is <a href=\"#X013421N00009\">countable</a>. A point whose domain contains the join belongs to every set in the collection. These are the closure properties for the filter defined by countable intersections.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Curve.Point",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        8,
+        17,
+        "X033529N00001"
+      ],
+      [
+        "GaussianFoundations.Curve.eventually_iff",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        77,
+        77,
+        "X033529N00022"
+      ],
+      [
+        "GaussianFoundations.Class.IsCountable",
+        "GaussianModel/Foundations/Classes/Countable.lean",
+        18,
+        18,
+        "X013421N00004"
+      ],
+      [
+        "GaussianFoundations.Class.isCountable_iSup",
+        "GaussianModel/Foundations/Classes/Countable.lean",
+        54,
+        57,
+        "X013421N00009"
+      ]
+    ]
+  },
+  {
+    "id": "X033529N00021",
+    "start": 75,
+    "end": 75,
+    "name": "instance : CountableInterFilter c.generic",
+    "kind": "Construction",
+    "title": "Countable intersections of generic sets are generic",
+    "body": "<p>For a <a href=\"#X030805N00002\">curve</a> c over a <a href=\"#X003290N00001\">flow</a> Z in a <a href=\"#X011158N00019\">world</a> with <a href=\"#X013464N00010\">sheaves</a> and <a href=\"#X015814N00021\">places</a>, the <a href=\"#X033529N00020\">generic filter</a> on <a href=\"#X033529N00001\">its points</a> is closed under countable intersections.</p>",
+    "proof": "<p>For each member of the countable family choose a countable class Pᵢ below the algebraic class of c such that every point whose domain contains Pᵢ belongs to that member. The join P of these classes is countable and still lies below the algebraic class. Any point whose domain contains P has domain containing each Pᵢ and hence lies in the intersection. This is the closure property built into the generic filter.</p>"
+  },
+  {
+    "id": "X033529N00023",
+    "start": 79,
+    "end": 80,
+    "name": "GaussianFoundations.Curve.eventually_dom",
+    "kind": "Theorem",
+    "title": "A generic point is defined on each prescribed algebraic subobject",
+    "body": "<p>For any fixed algebraic X, the set of points y whose domain contains X belongs to the <a href=\"#X033529N00020\">generic filter</a>.</p>",
+    "proof": "<p>Generate a class with the single generator X. It is countable by the countable generation theorem and is contained in the algebraic class. Every point whose domain contains it is defined on X. This gives the required witness.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Curve.generic",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        68,
+        73,
+        "X033529N00020"
+      ],
+      [
+        "GaussianFoundations.Curve.eventually_iff",
+        "GaussianModel/Foundations/Curve/GenericPoint.lean",
+        77,
+        77,
+        "X033529N00022"
+      ],
+      [
+        "GaussianFoundations.Class.isCountable_gen",
+        "GaussianModel/Foundations/Classes/Countable.lean",
+        30,
+        52,
+        "X013421N00008"
+      ]
+    ]
+  }
+]

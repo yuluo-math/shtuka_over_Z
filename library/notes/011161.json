@@ -1,0 +1,275 @@
+[
+  {
+    "id": "X011161N00001",
+    "start": 7,
+    "end": 23,
+    "name": "GaussianFoundations.Agreement",
+    "kind": "Definition",
+    "title": "An agreement function on a flow",
+    "body": "<p>The data consist of a real function s(σ,h) on Z × ℝ for a <a href=\"#X003290N00001\">flow</a> Z and constants 0 &lt; t₁ &lt; γ ≤ 1 and C₀ &gt; 0. They satisfy the following requirements.</p><ol><li>Each s(σ,·) takes values in [0,γ] and is nonincreasing. If s(σ,h) &gt; t there is h′ &gt; h with s(σ,h′) &gt; t.</li><li>The value s(σ,0) equals γ precisely at the identity. If s(σ,0) &gt; t₁ then dist(σ,1) ≤ 1.</li><li>Given ε &gt; 0 there is δ &gt; 0 such that dist(σ,σ′) &lt; δ implies s(σ,h) ≤ s(σ′,h) + ε for all h.</li><li>With Haar volume on the flow, the integral over σ of the integral over h &gt; 0 of max(s(σ,h) − t₁,0) is at most C₀.</li></ol>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Flow",
+        "GaussianModel/Foundations/Flow/Defs.lean",
+        7,
+        22,
+        "X003290N00001"
+      ],
+      [
+        "GaussianFoundations.Flow.measurePreserving_pos",
+        "GaussianModel/Foundations/Flow/HaarVolume.lean",
+        31,
+        42,
+        "X006419N00011"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00003",
+    "start": 30,
+    "end": 30,
+    "name": "GaussianFoundations.Agreement.bump",
+    "kind": "Definition",
+    "title": "The bump associated with a level",
+    "body": "<p>For an <a href=\"#X011161N00001\">agreement function</a> s and a real level t, define</p><div class=\"formula\">B<sub>t</sub>(σ) = ∫<sub>h&gt;0</sub> max(s(σ,h) − t,0) dh.</div><p>The related cutoff time q<sub>t</sub>(σ) is the infimum of h ≥ 0 with s(σ,h) ≤ t.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        7,
+        23,
+        "X011161N00001"
+      ],
+      [
+        "GaussianFoundations.Agreement.q",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        28,
+        28,
+        "X011161N00002"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00032",
+    "start": 136,
+    "end": 141,
+    "name": "GaussianFoundations.Agreement.continuous_bump",
+    "kind": "Theorem",
+    "title": "Continuity of the bump",
+    "body": "<p>If t &gt; t₁, the <a href=\"#X011161N00003\">bump</a> B<sub>t</sub> is continuous on the flow.</p>",
+    "proof": "<p>Use the uniform cutoff bound to choose H &gt; 0 with s(σ,H) ≤ t for all σ. The integrand is zero beyond H by monotonicity, so a common interval (0,H] suffices. The integrand is measurable in h, continuous in σ at fixed h and bounded by max(γ − t,0). This constant is integrable over the finite interval. Apply continuity under a dominated integral.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        7,
+        23,
+        "X011161N00001"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        30,
+        30,
+        "X011161N00003"
+      ],
+      [
+        "GaussianFoundations.Agreement.continuous_s",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        32,
+        34,
+        "X011161N00004"
+      ],
+      [
+        "GaussianFoundations.Agreement.measurable_s",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        36,
+        44,
+        "X011161N00005"
+      ],
+      [
+        "GaussianFoundations.Agreement.exists_bound",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        48,
+        58,
+        "X011161N00007"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump_eq_of_le",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        123,
+        125,
+        "X011161N00029"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00034",
+    "start": 155,
+    "end": 160,
+    "name": "GaussianFoundations.Agreement.bump_pos_iff",
+    "kind": "Theorem",
+    "title": "The positivity set of a bump",
+    "body": "<p>For t &gt; t₁, the <a href=\"#X011161N00003\">bump</a> B<sub>t</sub>(σ) is positive if and only if s(σ,0) &gt; t.</p>",
+    "proof": "<p>If s(σ,0) ≤ t the integral vanishes by monotonicity. For the converse use the agreement axiom to find b &gt; 0 with s(σ,b) &gt; t. The integrand is then positive throughout (0,b]. The integrand is nonnegative and integrable, and its support has positive measure, proving strict positivity.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        7,
+        23,
+        "X011161N00001"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        30,
+        30,
+        "X011161N00003"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump_eq_of_le",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        123,
+        125,
+        "X011161N00029"
+      ],
+      [
+        "GaussianFoundations.Agreement.integrableOn_bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        127,
+        131,
+        "X011161N00030"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00035",
+    "start": 162,
+    "end": 162,
+    "name": "GaussianFoundations.Agreement.bump_one_pos",
+    "kind": "Theorem",
+    "title": "The bump is positive at the identity",
+    "body": "<p>If t₁ &lt; t &lt; γ then B<sub>t</sub>(1) &gt; 0.</p>",
+    "proof": "<p>Since s(1,0) = γ, the inequality t &lt; γ gives the <a href=\"#X011161N00034\">criterion for positivity</a>.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement.bump_pos_iff",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        155,
+        160,
+        "X011161N00034"
+      ],
+      [
+        "GaussianFoundations.Agreement.s_one",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        46,
+        46,
+        "X011161N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00039",
+    "start": 172,
+    "end": 173,
+    "name": "GaussianFoundations.Agreement.isProfile_bump",
+    "kind": "Theorem",
+    "title": "Bumps give profiles",
+    "body": "<p>For every t &gt; t₁, B<sub>t</sub> is a <a href=\"#X008840N00001\">profile</a>.</p>",
+    "proof": "<p>The <a href=\"#X011161N00032\">continuous bump</a> is nonnegative. Its closed support equals the closed support of the <a href=\"#X011161N00003\">cutoff time</a> q<sub>t</sub>, which is compact. Continuity and compact support imply integrability, giving all three conditions.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement.continuous_bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        136,
+        141,
+        "X011161N00032"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump_nonneg",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        121,
+        121,
+        "X011161N00028"
+      ],
+      [
+        "GaussianFoundations.Agreement.tsupport_bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        167,
+        167,
+        "X011161N00037"
+      ],
+      [
+        "GaussianFoundations.Agreement.hasCompactSupport_q",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        90,
+        91,
+        "X011161N00022"
+      ],
+      [
+        "GaussianFoundations.IsProfile",
+        "GaussianModel/Foundations/Graphs/Boxes/Profile.lean",
+        8,
+        11,
+        "X008840N00001"
+      ],
+      [
+        "GaussianFoundations.IsProfile.of_continuous",
+        "GaussianModel/Foundations/Graphs/Boxes/Profile.lean",
+        62,
+        62,
+        "X008840N00023"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        30,
+        30,
+        "X011161N00003"
+      ]
+    ]
+  },
+  {
+    "id": "X011161N00043",
+    "start": 187,
+    "end": 188,
+    "name": "GaussianFoundations.Agreement.exists_bump",
+    "kind": "Theorem",
+    "title": "Bumps inside any prescribed neighborhood",
+    "body": "<p>For any neighborhood V of the identity of the flow there exists t with t₁ &lt; t &lt; γ such that the closed support of B<sub>t</sub> is contained in V.</p>",
+    "proof": "<p>The level selection lemma gives such a t with {σ ∣ s(σ,0) ≥ t} ⊆ V. The closed support of B<sub>t</sub> equals that of q<sub>t</sub> and lies inside this closed superlevel set. The asserted containment follows.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Agreement.exists_level",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        113,
+        119,
+        "X011161N00027"
+      ],
+      [
+        "GaussianFoundations.Agreement.tsupport_bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        167,
+        167,
+        "X011161N00037"
+      ],
+      [
+        "GaussianFoundations.Agreement.tsupport_q_subset",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        169,
+        170,
+        "X011161N00038"
+      ],
+      [
+        "GaussianFoundations.Agreement.bump",
+        "GaussianModel/Foundations/Graphs/Bump.lean",
+        30,
+        30,
+        "X011161N00003"
+      ]
+    ]
+  }
+]

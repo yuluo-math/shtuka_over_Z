@@ -1,0 +1,212 @@
+[
+  {
+    "id": "X015789N00001",
+    "start": 8,
+    "end": 8,
+    "name": "GaussianFoundations.Spot",
+    "kind": "Notation",
+    "title": "Spots of a number field",
+    "body": "<p>A spot of K is either a height-one prime of its ring of integers or a single additional symbol ∞. The latter combines all the archimedean embeddings.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Ideles.Place",
+        "GaussianModel/Foundations/Ideles/Basic.lean",
+        24,
+        24,
+        "X003300N00003"
+      ],
+      [
+        "GaussianFoundations.Spot.abs",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        12,
+        14,
+        "X015789N00002"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00002",
+    "start": 12,
+    "end": 14,
+    "name": "GaussianFoundations.Spot.abs",
+    "kind": "Definition",
+    "title": "Size of an element at a spot",
+    "body": "<p>For x in a number field K and a <a href=\"#X015789N00001\">spot</a> v, write A<sub>v</sub>(x) for the adic absolute value at a finite prime. At the additional spot set</p><div class=\"formula\">A<sub>∞</sub>(x) = house(x)<sup>[K ∶ ℚ]</sup>,</div><p>where the house is the norm of the canonical embedding, the largest absolute value of the complex conjugates of x.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Spot",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        8,
+        8,
+        "X015789N00001"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_nonneg",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        19,
+        19,
+        "X015789N00003"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_mul_le",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        24,
+        27,
+        "X015789N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00009",
+    "start": 47,
+    "end": 47,
+    "name": "GaussianFoundations.Admissible",
+    "kind": "Definition",
+    "title": "Admissibility of a matrix sequence on the factorial scale",
+    "body": "<p>Let aₙ be matrices over K whose row and column sets may depend on n. They are admissible here if some finitely supported real function D on the spots of K satisfies</p><div class=\"formula\">A<sub>v</sub>(aₙ(i,j)) ≤ exp(D(v) n!)</div><p>for every spot v, every n ≥ 0 and every entry. The <a href=\"#X015789N00002\">spot size</a> at ∞ uses the house to the power [K ∶ ℚ].</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Spot.abs",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        12,
+        14,
+        "X015789N00002"
+      ],
+      [
+        "GaussianFoundations.SizeLe",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        49,
+        50,
+        "X015789N00010"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00011",
+    "start": 55,
+    "end": 56,
+    "name": "GaussianFoundations.Admissible.of_zero_one",
+    "kind": "Theorem",
+    "title": "Matrices with entries zero and one",
+    "body": "<p>Any sequence of matrices over K with every entry equal to zero or one is <a href=\"#X015789N00009\">admissible on the factorial scale</a>.</p>",
+    "proof": "<p>Take D = 0. At every spot the sizes of zero and one are zero and one respectively, both at most exp(0).</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Admissible",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        47,
+        47,
+        "X015789N00009"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_zero",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        20,
+        20,
+        "X015789N00004"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_one",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        21,
+        21,
+        "X015789N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00012",
+    "start": 58,
+    "end": 58,
+    "name": "GaussianFoundations.Admissible.neg",
+    "kind": "Theorem",
+    "title": "Negating a matrix sequence",
+    "body": "<p>If a is <a href=\"#X015789N00009\">admissible on the factorial scale</a>, then so is −a.</p>",
+    "proof": "<p>The size at each spot is unchanged by negation. Keep the same bound D.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Admissible",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        47,
+        47,
+        "X015789N00009"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_neg",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        22,
+        22,
+        "X015789N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00013",
+    "start": 60,
+    "end": 66,
+    "name": "GaussianFoundations.Admissible.add",
+    "kind": "Theorem",
+    "title": "Adding two admissible matrix sequences",
+    "body": "<p>For <a href=\"#X015789N00009\">admissible sequences</a> a,b with the same matrix shapes, the termwise sum a + b is admissible.</p>",
+    "proof": "<p>Take bounds D,E for the two sequences. Each summand at spot v has size at most exp(max(D(v),E(v)) n!). Since n! ≥ 1 and 1 + n! ≤ exp(n!), the two-term sum satisfies the spotwise sum estimate with count bounded by exp(n!). It adds at most [K ∶ ℚ] n! to the exponent at ∞ and nothing at the finite spots. Thus use the pointwise maximum of D,E plus [K ∶ ℚ] at ∞.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Admissible",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        47,
+        47,
+        "X015789N00009"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_sum_le",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        29,
+        43,
+        "X015789N00008"
+      ]
+    ]
+  },
+  {
+    "id": "X015789N00014",
+    "start": 68,
+    "end": 74,
+    "name": "GaussianFoundations.Admissible.mul",
+    "kind": "Theorem",
+    "title": "Matrix multiplication with exponentially bounded inner dimension",
+    "body": "<p>Let aₙ,bₙ be compatible <a href=\"#X015789N00009\">admissible matrix sequences</a>. Suppose their finite common inner dimension mₙ satisfies mₙ ≤ exp(c n!) for a fixed real c and every n. Then the sequence of products aₙ bₙ is admissible.</p>",
+    "proof": "<p>If D,E bound a,b, submultiplicativity at v bounds each summand in the product by exp((D(v) + E(v)) n!). The sum estimate for at most exp(c n!) terms leaves this exponent unchanged at finite places and adds [K ∶ ℚ] c n! at ∞. Hence D + E with the extra coefficient [K ∶ ℚ] c at ∞ works.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Admissible",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        47,
+        47,
+        "X015789N00009"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_nonneg",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        19,
+        19,
+        "X015789N00003"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_mul_le",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        24,
+        27,
+        "X015789N00007"
+      ],
+      [
+        "GaussianFoundations.Spot.abs_sum_le",
+        "GaussianModel/Foundations/ChargedBits/LargeMatrices.lean",
+        29,
+        43,
+        "X015789N00008"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "X006711N00003",
+    "start": 17,
+    "end": 18,
+    "name": "instance : IsLocalization.Away (p : WittVector p S) (B0 p hv ρ)",
+    "kind": "Construction",
+    "title": "The dense Witt localization for a Gauss norm",
+    "body": "<p>Let p be prime, F a field with a real-valued multiplicative valuation v, S its valuation ring, perfect of characteristic p, and 0 &lt; ρ &lt; 1. The ring <a href=\"#X006711N00001\">B₀</a> associated to v and ρ is the localization of the p-typical Witt vectors W(S) at powers of p.</p>",
+    "proof": "<p>The defining ring is W(S)[1/p]. Its localization map has the universal property of inverting p. The parameter ρ is used for the subsequent norm and does not change this algebraic localization.</p>"
+  },
+  {
+    "id": "X006711N00006",
+    "start": 41,
+    "end": 41,
+    "name": "PeriodRingTheory.GaussNormCompletionRing",
+    "kind": "Definition",
+    "title": "The completed Gauss ring",
+    "body": "<p>Let S be the perfect valuation ring of a field F with nonnegative real valuation v and characteristic p, and 0 &lt; ρ &lt; 1. Complete W(S)[1/p] for the norm given by the <a href=\"#X003797N00019\">Gauss valuation</a> of radius ρ. Denote this ring by B<sub>ρ</sub>(S) and the map from W(S) by ι. The valuation extends through localization because <a href=\"#X003797N00024\">p has value ρ</a> and gives a norm by <a href=\"#X003797N00025\">detection of zero</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PeriodRingTheory.B0",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        10,
+        12,
+        "X006711N00001"
+      ],
+      [
+        "PeriodRingTheory.gv0",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        20,
+        22,
+        "X006711N00004"
+      ],
+      [
+        "WittGaussValuation.gaussValuation",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        173,
+        179,
+        "X003797N00019"
+      ],
+      [
+        "WittGaussValuation.gaussValuation_p",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        195,
+        196,
+        "X003797N00024"
+      ],
+      [
+        "WittGaussValuation.gaussValuation_ne_zero",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        198,
+        201,
+        "X003797N00025"
+      ]
+    ]
+  },
+  {
+    "id": "X006711N00015",
+    "start": 66,
+    "end": 68,
+    "name": "instance : IsDomain (GaussNormCompletionRing p hv ρ)",
+    "kind": "Construction",
+    "title": "The Gauss norm completion has no zero divisors",
+    "body": "<p>Let p be prime, F a field with a real-valued multiplicative valuation v, S its valuation ring, perfect of characteristic p, and 0 &lt; ρ &lt; 1. The <a href=\"#X006711N00006\">completion</a> of <a href=\"#X006711N00001\">W(S)[1/p]</a> for the Gauss norm of radius ρ is an integral domain.</p>",
+    "proof": "<p>By <a href=\"#X006711N00013\">the norm of 1</a> the completed ring is nontrivial. Its norm is <a href=\"#X006711N00012\">multiplicative</a>, so xy = 0 implies ‖x‖‖y‖ = 0. One factor has zero norm and hence is zero. The commutative ring is therefore a domain.</p>"
+  },
+  {
+    "id": "X006711N00017",
+    "start": 75,
+    "end": 77,
+    "name": "PeriodRingTheory.isUnit_p_gaussCompletion",
+    "kind": "Theorem",
+    "title": "The element p remains invertible in the completion",
+    "body": "<p>The natural image of p is a unit in <a href=\"#X006711N00006\">B<sub>ρ</sub>(S)</a>.</p>",
+    "proof": "<p>The element p is a unit already in W(S)[1/p] by localization. Map this unit along the ring homomorphism into the completion.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.GaussNormCompletionRing",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        41,
+        41,
+        "X006711N00006"
+      ],
+      [
+        "PeriodRingTheory.B0",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        10,
+        12,
+        "X006711N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X006711N00026",
+    "start": 118,
+    "end": 146,
+    "name": "PeriodRingTheory.exists_gaussCompletion_map",
+    "kind": "Theorem",
+    "title": "Extending a contraction to Gauss completions",
+    "body": "<p>Let S,S′ be perfect valuation rings of characteristic p with nonnegative real valuations v,v′. Suppose f ∶ S → S′ is a ring map with |f(x)|<sub>v′</sub> ≤ |x|<sub>v</sub> for all x. At a fixed 0 &lt; ρ &lt; 1 there is a homomorphism g ∶ B<sub>ρ</sub>(S) → B<sub>ρ</sub>(S′) satisfying gι(a) = ι′(W(f)a) and ‖g(x)‖ ≤ ‖x‖.</p>",
+    "proof": "<p>Since <a href=\"#X006711N00017\">p is a unit</a> in the target, first extend ι′ ∘ W(f) to W(S)[1/p]. For an element of this localization, multiply by pᵏ to get a Witt vector. The norm comparison can be made after this multiplication because the same positive factor ρᵏ occurs on both sides.</p><p>For a Witt vector compare the weighted digits. Taking the Teichmüller digit commutes with f and its valuation does not increase by hypothesis. Thus every target term is bounded by the original supremum. This gives the norm bound on the localization. Extend the resulting continuous ring homomorphism to its completion. The norm inequality defines a closed condition, so it holds on the completion as well.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.GaussNormCompletionRing",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        41,
+        41,
+        "X006711N00006"
+      ],
+      [
+        "PeriodRingTheory.isUnit_p_gaussCompletion",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        75,
+        77,
+        "X006711N00017"
+      ],
+      [
+        "PeriodRingTheory.norm_ιB",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        83,
+        84,
+        "X006711N00019"
+      ],
+      [
+        "PeriodRingTheory.norm_B0",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        46,
+        46,
+        "X006711N00009"
+      ],
+      [
+        "PeriodRingTheory.teichmullerCoeff_map",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        111,
+        116,
+        "X006711N00025"
+      ],
+      [
+        "WittGaussValuation.gaussValuation_p",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        195,
+        196,
+        "X003797N00024"
+      ],
+      [
+        "WittGaussValuation.gaussValuation_le_iff",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        181,
+        183,
+        "X003797N00020"
+      ],
+      [
+        "WittGaussValuation.gaussTerm_le",
+        "PadicHodgeTheory/PeriodRings/WittVectorGaussValuation.lean",
+        185,
+        186,
+        "X003797N00021"
+      ]
+    ]
+  },
+  {
+    "id": "X006711N00028",
+    "start": 158,
+    "end": 163,
+    "name": "PeriodRingTheory.exists_fr",
+    "kind": "Theorem",
+    "title": "Existence of a nonexpanding Frobenius on the Gauss completion",
+    "body": "<p>For <a href=\"#X006711N00006\">B<sub>ρ</sub>(S)</a> there is a ring endomorphism fr such that fr(ι(a)) = ι(φ(a)) for every a ∈ W(S), with φ the Witt Frobenius, and ‖fr(x)‖ ≤ ‖x‖ for every x in the completion.</p>",
+    "proof": "<p>Apply the <a href=\"#X006711N00026\">extension theorem for contractions</a> to the Frobenius x ↦ xᵖ on S. The valuation satisfies |xᵖ| = |x|ᵖ ≤ |x| since |x| ≤ 1 and p is positive. Over this characteristic-p ring the induced Witt map is the Witt Frobenius.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.exists_gaussCompletion_map",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        118,
+        146,
+        "X006711N00026"
+      ],
+      [
+        "PeriodRingTheory.GaussNormCompletionRing",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        41,
+        41,
+        "X006711N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X006711N00030",
+    "start": 167,
+    "end": 168,
+    "name": "PeriodRingTheory.fr_ιB",
+    "kind": "Theorem",
+    "title": "Frobenius on the image of the Witt ring",
+    "body": "<p>For a ∈ W(S), the chosen Frobenius on B<sub>ρ</sub>(S) satisfies fr(ι(a)) = ι(φ(a)).</p>",
+    "proof": "<p>Evaluate the first property of the endomorphism chosen by the <a href=\"#X006711N00028\">existence theorem</a> at a.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.exists_fr",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        158,
+        163,
+        "X006711N00028"
+      ],
+      [
+        "PeriodRingTheory.fr",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        165,
+        165,
+        "X006711N00029"
+      ],
+      [
+        "PeriodRingTheory.ιB",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        72,
+        73,
+        "X006711N00016"
+      ]
+    ]
+  },
+  {
+    "id": "X006711N00045",
+    "start": 354,
+    "end": 354,
+    "name": "PeriodRingTheory.Eig",
+    "kind": "Definition",
+    "title": "A Frobenius eigenvector equation",
+    "body": "<p>In a <a href=\"#X006711N00006\">Gauss completion</a> B, let h ∈ ℕ and a ∈ ℤ. The relation Eig(h,a,x) means frʰ(x) = pᵃx, where frʰ is the h-fold iterate. Integer powers use the <a href=\"#X006711N00017\">unit p</a> of B. The relation permits x = 0.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PeriodRingTheory.GaussNormCompletionRing",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        41,
+        41,
+        "X006711N00006"
+      ],
+      [
+        "PeriodRingTheory.isUnit_p_gaussCompletion",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        75,
+        77,
+        "X006711N00017"
+      ],
+      [
+        "PeriodRingTheory.fr",
+        "PadicHodgeTheory/PeriodRings/GaussNormCompletion.lean",
+        165,
+        165,
+        "X006711N00029"
+      ]
+    ]
+  }
+]

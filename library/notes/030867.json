@@ -1,0 +1,221 @@
+[
+  {
+    "id": "X030867N00020",
+    "start": 86,
+    "end": 86,
+    "name": "Maass.Adic.weight_cast_pos",
+    "kind": "Theorem",
+    "title": "The real weight is positive",
+    "body": "<p>The <a href=\"#X018157N00004\">weight</a> of every spot of a number field is positive as a real number.</p>",
+    "proof": "<p>The natural-number weight is positive, by positivity of degree at ∞ and positivity of both ramification index and inertia degree at finite spots. Cast the inequality to ℝ.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.weight",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        20,
+        22,
+        "X018157N00004"
+      ],
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.weight_pos",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        24,
+        26,
+        "X018157N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X030867N00021",
+    "start": 88,
+    "end": 89,
+    "name": "Maass.Adic.sum_weight",
+    "kind": "Theorem",
+    "title": "Total weight above a spot",
+    "body": "<p>For a number field embedding f ∶ K → F and a spot u of K, let π be the map on spots and use real weights. Then</p><div class=\"formula\">∑<sub>π(v)=u</sub> w(v) = ([F ∶ ℚ]/[K ∶ ℚ]) w(u).</div>",
+    "proof": "<p>The chosen set of places above u is the finite fiber from the <a href=\"#X018157N00009\">weighted fiber identity</a>. Cast that identity to ℝ and divide by [K ∶ ℚ], which is positive.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.exists_fibre",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        53,
+        65,
+        "X018157N00009"
+      ],
+      [
+        "Maass.Adic.placesAbove₂",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        82,
+        82,
+        "X030867N00018"
+      ],
+      [
+        "Maass.Adic.mem_placesAbove₂",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        84,
+        84,
+        "X030867N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X030867N00022",
+    "start": 91,
+    "end": 92,
+    "name": "Maass.Adic.liftSize",
+    "kind": "Definition",
+    "title": "Lifting a size bound to an extension",
+    "body": "<p>For a number field embedding f ∶ K → F define a real linear map L<sub>f</sub> on finitely supported functions on spots by its effect on the point masses δ<sub>u</sub>. With π the map on spots, put</p><div class=\"formula\">L<sub>f</sub>(δ<sub>u</sub>) = w(u)⁻¹ ∑<sub>π(v)=u</sub> w(v) δ<sub>v</sub>.</div>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.weight",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        20,
+        22,
+        "X018157N00004"
+      ],
+      [
+        "Maass.Adic.placesAbove₂",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        82,
+        82,
+        "X030867N00018"
+      ],
+      [
+        "Maass.Adic.mem_placesAbove₂",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        84,
+        84,
+        "X030867N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X030867N00023",
+    "start": 94,
+    "end": 99,
+    "name": "Maass.Adic.liftSize_apply",
+    "kind": "Theorem",
+    "title": "The lifted bound at one spot",
+    "body": "<p>For f ∶ K → F and a finitely supported function D on the spots of K, the <a href=\"#X030867N00022\">lifted size bound</a> at v over u = π(v) is</p><div class=\"formula\">L<sub>f</sub>(D)(v) = (w(v)/w(u)) D(u).</div>",
+    "proof": "<p>Both sides vanish for the zero function and respect addition. For a single mass at u′ the formula follows by testing π(v) = u′. If it holds the summand at v supplies the stated ratio of weights. Otherwise all contributions vanish. Linear induction gives the result.</p>",
+    "sources": [
+      [
+        "Maass.Adic.liftSize",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        91,
+        92,
+        "X030867N00022"
+      ],
+      [
+        "Maass.Adic.mem_placesAbove₂",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        84,
+        84,
+        "X030867N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X030867N00026",
+    "start": 110,
+    "end": 113,
+    "name": "Maass.Adic.SizeLe.map",
+    "kind": "Theorem",
+    "title": "Transporting a spotwise size bound",
+    "body": "<p>For a number field embedding f ∶ K → F, suppose a matrix family a over K has <a href=\"#X029350N00009\">size at most D</a>. Mapping every entry by f gives a family of size at most <a href=\"#X030867N00022\">L<sub>f</sub>(D)</a>.</p>",
+    "proof": "<p>Fix v of F and put u = π(v) and r = w(v)/w(u). Both weights are <a href=\"#X030867N00020\">positive</a>. If c &gt; L<sub>f</sub>(D)(v) then c/r &gt; D(u) by the <a href=\"#X030867N00023\">evaluation formula</a>. Apply the bound at u with c/r. The absolute value comparison under f multiplies its exponent by r, giving the desired c N(i) uniformly over the entries on the same set of indices.</p>",
+    "sources": [
+      [
+        "Maass.Adic.SizeLe",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Defs.lean",
+        61,
+        62,
+        "X029350N00009"
+      ],
+      [
+        "Maass.Adic.weight_cast_pos",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        86,
+        86,
+        "X030867N00020"
+      ],
+      [
+        "Maass.Adic.liftSize_apply",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        94,
+        99,
+        "X030867N00023"
+      ],
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.abs_map_le",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        38,
+        51,
+        "X018157N00008"
+      ],
+      [
+        "Maass.Adic.liftSize",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        91,
+        92,
+        "X030867N00022"
+      ]
+    ]
+  },
+  {
+    "id": "X030867N00044",
+    "start": 162,
+    "end": 162,
+    "name": "Maass.Adic.Admissible.map",
+    "kind": "Theorem",
+    "title": "Transporting admissibility under a number field embedding",
+    "body": "<p>If a is <a href=\"#X029350N00008\">adically admissible</a> over K and f ∶ K → F is an embedding of number fields, the entrywise images f(aᵢ) are adically admissible over F.</p>",
+    "proof": "<p>Take a simultaneous bound D on a set of indices belonging to the ultrafilter. The comparison at each v above u sends the exponent D(u) N(i) to (w(v)/w(u))D(u) N(i). By the <a href=\"#X030867N00023\">lift formula</a> this is L<sub>f</sub>(D)(v) N(i). The same indices work for every spot, witnessing admissibility.</p>",
+    "sources": [
+      [
+        "Maass.Adic.Admissible",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Defs.lean",
+        58,
+        59,
+        "X029350N00008"
+      ],
+      [
+        "Maass.Adic.Below",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        20,
+        20,
+        "X030867N00002"
+      ],
+      [
+        "Maass.Adic.Below.admissible",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        22,
+        22,
+        "X030867N00003"
+      ],
+      [
+        "Maass.Adic.Below.map",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        105,
+        106,
+        "X030867N00025"
+      ],
+      [
+        "Maass.Adic.liftSize_apply",
+        "GaussianModel/MaassForms/AdicConstants/LargeMatrices/Size.lean",
+        94,
+        99,
+        "X030867N00023"
+      ],
+      [
+        "GaussianFoundations.Motives.Fields.NumberFieldEmbedding.abs_map_le",
+        "GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean",
+        38,
+        51,
+        "X018157N00008"
+      ]
+    ]
+  }
+]

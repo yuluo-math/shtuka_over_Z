@@ -6,7 +6,7 @@ const Concordant=(()=>{
     const i=Math.floor(n/10000),ordinal=n%10000,extra=edition.mentions?.extras?.[i];
     if(extra&&ordinal>extra[0]){
       const v=extra[ordinal-extra[0]];
-      if(v)return extraId(i,v[0]);
+      if(v)return named(extraId(i,v[0]));
     }
     return named(entryId(i,ordinal));
   }
@@ -277,14 +277,16 @@ const Concordant=(()=>{
     const label=edition.notes[hit.id]?.[1]||matchTitle(hit.token);
     return {...row,body:row.body+`<div class="unfolded"><p>The definition of ${entryRef(hit.id,label)} spells out the assertion.</p><p>We require that ${meaning}.</p></div>`};
   }
+  function referenceRow(r,context='',tag='li'){
+    const title=r.title||edition.notes[r.id]?.[1]||English.title(r.token,'declaration');
+    const link=`<a href="#${r.id}" title="${esc(r.token)}">${esc(title)}</a>`;
+    return `<${tag} class="reference-row"><div class="reference-label">${link} <small>${context||esc(r.id)}</small></div>
+      <details class="read-here" data-preview="${r.n}"><summary aria-label="Read ${esc(title)} here">Read here</summary><div class="preview"></div></details></${tag}>`;
+  }
   function outgoing(refs,role){
     const branch=[...refs.values()].filter(x=>x.source===role);
     if(!branch.length)return '';
-    return `<h4>${role?'In the argument or construction':'In the statement'}</h4><ul class="reference-list">${branch.map(r=>{
-      const title=edition.notes[r.id]?.[1]||matchTitle(r.token);
-      return `<li><div class="reference-label"><a href="#${r.id}" title="${esc(r.token)}">${esc(title)}</a> <small>${esc(r.id)}</small></div>
-        <details class="read-here" data-preview="${r.n}"><summary aria-label="Read ${esc(title)} here">Read here</summary><div class="preview"></div></details></li>`;
-    }).join('')}</ul>`;
+    return `<h4>${role?'In the argument or construction':'In the statement'}</h4><ul class="reference-list">${branch.map(r=>referenceRow(r)).join('')}</ul>`;
   }
   function mathLinks(external){
     if(!external.size)return '';
@@ -326,9 +328,8 @@ const Concordant=(()=>{
     const note=edition.notes[id]?(await noteData(i)).find(x=>x.id===id):null;
     const entry=note||(await readFile(await moduleData(i))).get(j);
     if(entry.id!==id)throw Error('This reference changed. Reload the chapter.');
-    const caption=note?editorialCaption:sourceCaption+' · automatic';
-    const heading=entry.placeholder?'Proof status':entry.proofTitle||
-      (['Theorem','Proposition','Corollary','Lemma'].includes(entry.kind)?'Proof':'Verification');
+    const caption=note?editorialCaption:entry.shared?'Shared expository note':sourceCaption+' · automatic';
+    const heading=argumentHeading(entry);
     return `<div class="eyebrow">${esc(entry.kind)} <i></i> ${caption}</div>
       <h5>${esc(entry.title)}</h5>
       <div class="note-body">${entry.body}</div>
@@ -379,5 +380,5 @@ const Concordant=(()=>{
       });
     }
   }
-  return {load,prepare,markup,address,bind,preview,finder,predicate,matchTitle,libraryLabel};
+  return {load,prepare,markup,address,bind,preview,referenceRow,finder,predicate,matchTitle,libraryLabel};
 })();

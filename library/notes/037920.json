@@ -1,0 +1,255 @@
+[
+  {
+    "id": "X037920N00002",
+    "start": 22,
+    "end": 42,
+    "name": "GaussianFoundations.Rules.exists_induced",
+    "kind": "Theorem",
+    "title": "Inducing a sheaf with controlled loss",
+    "body": "<p>Let X,N be one-coordinate bundles. Let I be a sheaf on sites apart from those of sh(X) and sh(N), with rk(sat I) ≥ 1 − ε and H(I) ≤ |b| + ε, where H is sheaf height. There exists G with sh(X ∧ N) ≤ G ≤ sh(X) and G ≤ sh(N) ∨ I. It satisfies rk(sat G) ≥ rk X − ε and for every w,</p><div class=\"formula\">−H(G) + w rk(sat G) ≥ −ht X − |b| exc(X,N) + w rk X − ε(1 + ht N + |w|).</div>",
+    "proof": "<p>Use G = sh(X ∧ N) ∨ I·sh(X). The action gives I·sh(X) below both I and sh(X). The intersection of the two terms is I·sh(X ∧ N) by separation of supports and <a href=\"#X015826N00012\">preservation of intersections</a>. Apply modularity of sheaf height and rank, using the product identities for the separated factors.</p><p>The rank loss is (1 − rk(sat I)) exc(X,N), at most ε since the excess is between zero and one. In the height calculation the contribution (1 − rk(sat I))(ht(X ∧ N) − ht X) is at most ε ht N, and exc(X,N) H(I) is at most |b| exc(X,N) + ε. The rank loss contributes at most |w| ε. Adding the three estimates gives the displayed inequality.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Sheaf.Core",
+        "GaussianModel/Foundations/Sheaves/Defs.lean",
+        15,
+        35,
+        "X013464N00003"
+      ],
+      [
+        "GaussianFoundations.Sheaf.sheaf_inf",
+        "GaussianModel/Foundations/Sheaves/Basic.lean",
+        25,
+        26,
+        "X015826N00012"
+      ],
+      [
+        "GaussianFoundations.Sheaf.Pres.val",
+        "GaussianModel/Foundations/Sheaves/Presentations.lean",
+        35,
+        35,
+        "X018171N00007"
+      ],
+      [
+        "GaussianFoundations.exc",
+        "GaussianModel/Foundations/LinearAlgebra/Lattice.lean",
+        23,
+        23,
+        "X003306N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X037920N00005",
+    "start": 61,
+    "end": 94,
+    "name": "GaussianFoundations.Rules.HasManyDisjointDivisors.prices",
+    "kind": "Theorem",
+    "title": "The smoothing inequality from disjoint divisors",
+    "body": "<p>In a model with sheaves and places, suppose some sheaf class has <a href=\"#X036974N00003\">many disjoint divisors</a>. Let Y′ ≤ Y be one-coordinate bundles, both independent of A, and suppose Y′ ≤ X ≤ Y. For every b,v,w ∈ ℝ,</p><div class=\"formula\">h⁰(Y′,X,v+w) ≤ h⁰(Y′,Y,v) + (rk Y − rk Y′) h<sub>b</sub>(A,w) + |b| exc(X,Y′ ∨ A).</div><p>Here h⁰(Y′,X,t) is the supremum of ht Y′ − ht B + t(rk B − rk Y′) over bundles Y′ ≤ B ≤ X. The term <a href=\"#X022450N00026\">h<sub>b</sub></a> includes the excess penalty.</p>",
+    "proof": "<ol><li>Choose countable disjoint supports, with Y′,Y supported on S and A on Sᶜ. By the supremum criterion, fix a test bundle B between Y′ and X. Monotonicity allows the stronger penalty term with B in place of X. First suppose A is a bundle.</li><li>For ε &gt; 0 the disjoint-divisor collection lemma gives a sheaf I with rk(sat I) ≥ 1 − ε and H(I) ≤ |b| + ε. Its additional estimate holds for every permutation g and weight w,</li></ol><div class=\"formula\">H⁰(⊥, sh(A) ∨ M<sub>g</sub>I, w) ≤ h<sub>b</sub>(A,w) + ε.</div><ol><li>Enlarge S to a countable support also covering B and N = Y′ ∨ A. Move I by g off this enlarged set and apply the <a href=\"#X037920N00002\">induced sheaf estimate</a> to B,N,M<sub>g</sub>I. Independence gives sh(N) = sh(Y′) ∨ sh(A) by saturation and the height formula. Thus the resulting G lies between sh(Y′) and sh(Y′) ∨ (sh(Y) ∧ F), with F = sh(A) ∨ M<sub>g</sub>I supported off the original S.</li><li>Bound the weighted value of G at v+w from above by the sheaf supremum on this interval. The layer inequality bounds that supremum by h⁰(Y′,Y,v) + (rk Y − rk Y′)H⁰(⊥,F,w). Combine the collection estimate with the lower bound on G. Since the rank difference lies in [0,1], the total error is at most ε(2 + ht N + |v+w|). Let ε decrease to zero.</li><li>For arbitrary A, approximate it by bundles supported on Sᶜ. Replacing A by such a bundle A′ increases the weighted maximum by at most |b| exc(A′,A). The penalty increases by at most |b| exc(A,A′) by the excess triangle inequality. Their sum is bounded by |b| dist(A,A′), which tends to zero. This gives the bound for every test bundle.</li></ol>",
+    "sources": [
+      [
+        "GaussianFoundations.Rules.HasManyDisjointDivisors",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/ImposingZeros.lean",
+        16,
+        17,
+        "X036974N00003"
+      ],
+      [
+        "GaussianFoundations.Rules.HasManyDisjointDivisors.collect",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/ImposingZeros.lean",
+        59,
+        109,
+        "X036974N00012"
+      ],
+      [
+        "GaussianFoundations.Rules.SmoothingHypothesisPrice",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        172,
+        173,
+        "X022450N00046"
+      ],
+      [
+        "GaussianFoundations.Rules.h0_le'",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        14,
+        15,
+        "X022450N00002"
+      ],
+      [
+        "GaussianFoundations.h0",
+        "GaussianModel/Foundations/Slopes/SubquotientSlopes.lean",
+        10,
+        10,
+        "X020407N00001"
+      ],
+      [
+        "GaussianFoundations.HarderNarasimhanLattice.h0",
+        "GaussianModel/Foundations/Slopes/RankDegreeLattice.lean",
+        27,
+        27,
+        "X006454N00005"
+      ],
+      [
+        "GaussianFoundations.Rules.mem_closure_subbundles_on_compl",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SlopeAdditivityPrice.lean",
+        13,
+        20,
+        "X037920N00001"
+      ],
+      [
+        "GaussianFoundations.Rules.exists_induced",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SlopeAdditivityPrice.lean",
+        22,
+        42,
+        "X037920N00002"
+      ],
+      [
+        "GaussianFoundations.Rules.H0_layer_le",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SlopeAdditivityPrice.lean",
+        44,
+        51,
+        "X037920N00003"
+      ],
+      [
+        "GaussianFoundations.Rules.hp_le_hp_add_mul_exc",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        113,
+        114,
+        "X022450N00035"
+      ],
+      [
+        "GaussianFoundations.Rules.hp",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        94,
+        94,
+        "X022450N00026"
+      ]
+    ]
+  },
+  {
+    "id": "X037920N00006",
+    "start": 96,
+    "end": 131,
+    "name": "GaussianFoundations.Rules.HasManyDisjointDivisors.smoothing",
+    "kind": "Theorem",
+    "title": "Preserving a class under smoothing",
+    "body": "<p>Let P be closed and permutation invariant, with <a href=\"#X029338N00003\">Harder–Narasimhan steps</a>. Assume the sheaves obtained as matrix images of sheaves of bundles in P have <a href=\"#X036974N00003\">many disjoint divisors</a>. Suppose for every ε &gt; 0 a one-coordinate bundle B in P satisfies dist(A,B) &lt; ε. Then <a href=\"#X022450N00027\">S<sub>b</sub>(A,w)</a> belongs to P for all real b,w.</p>",
+    "proof": "<ol><li>First reduce to A itself a bundle in P. For a prescribed distance tolerance the stability lemma gives v &gt; w and η &gt; 0 such that any bundle of gap at most η at v for A is close to S<sub>b</sub>(A,w). Choose B as in the hypothesis with |b| dist(A,B) &lt; η. The comparison of weighted maxima and the excess triangle inequality put S<sub>b</sub>(B,v) within this gap. Closedness gives the reduction.</li><li>Now fix a bundle A in P and tolerance η &gt; 0. Write S(s) = S<sub>b</sub>(A,s). By right continuity choose t &gt; 0 with dist(S(w+2t),S(w)) &lt; η/2. Choose ε &gt; 0 such that</li></ol><div class=\"formula\">ε(4 + 2 ht A + |w| + |w+2t| + t) &lt; tη/2.</div><ol><li>Collect a sheaf I as in the disjoint-divisor lemma and move it off a countable support of A. All S(s) share that support. Set F = sh(A) ∨ M<sub>g</sub>I. The collection estimate bounds H⁰(⊥,F,s) by h<sub>b</sub>(A,s) + ε. For s = w and w+2t use the <a href=\"#X037920N00002\">induced sheaf construction</a> with S(s), A and M<sub>g</sub>I to get G(s) ≤ F. Its saturation lies below S(s) with rank loss at most ε. Its weighted value is at least h<sub>b</sub>(A,s) − ε(1 + ht A + |s|).</li><li>Take the sheaf step H in [⊥,F] at threshold −(w+t). It attains the middle weighted maximum. The image-class theorem for sheaf steps keeps H in the sheaf class, whence sat H ∈ P.</li><li>For two subsheaves of F, their weighted gaps at weights v &lt; v′ bound (v′ − v) times the excess of the first saturation over the second. Apply this at w,w+t to G(w),H and at w+t,w+2t to H,G(w+2t). The middle gaps vanish. Adding both bounds and allowing for the rank loss at w gives</li></ol><div class=\"formula\">t dist(S(w),sat H) ≤ ε(4 + 2 ht A + |w| + |w+2t| + t) + t dist(S(w+2t),S(w)).</div><p>The choices make the right side less than tη. Since η is arbitrary, closedness proves membership.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Rules.HasManyDisjointDivisors",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/ImposingZeros.lean",
+        16,
+        17,
+        "X036974N00003"
+      ],
+      [
+        "GaussianFoundations.Rules.HasManyDisjointDivisors.collect",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/ImposingZeros.lean",
+        59,
+        109,
+        "X036974N00012"
+      ],
+      [
+        "GaussianFoundations.Rules.smoothing",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        96,
+        96,
+        "X022450N00027"
+      ],
+      [
+        "GaussianFoundations.Rules.subbundle_smoothing",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        102,
+        102,
+        "X022450N00030"
+      ],
+      [
+        "GaussianFoundations.Rules.hp_eq",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        104,
+        105,
+        "X022450N00031"
+      ],
+      [
+        "GaussianFoundations.Rules.tendsto_smoothing_right",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        111,
+        111,
+        "X022450N00034"
+      ],
+      [
+        "GaussianFoundations.Rules.hp_le_hp_add_mul_exc",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        113,
+        114,
+        "X022450N00035"
+      ],
+      [
+        "GaussianFoundations.Rules.on_smoothing",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/Basic.lean",
+        167,
+        168,
+        "X022450N00044"
+      ],
+      [
+        "GaussianFoundations.Super.exists_dist_best",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        162,
+        170,
+        "X006416N00031"
+      ],
+      [
+        "GaussianFoundations.Rules.exists_induced",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SlopeAdditivityPrice.lean",
+        22,
+        42,
+        "X037920N00002"
+      ],
+      [
+        "GaussianFoundations.Rules.mul_exc_sat_le_H0_sub_add",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SlopeAdditivityPrice.lean",
+        53,
+        57,
+        "X037920N00004"
+      ],
+      [
+        "GaussianFoundations.Sheaf.images_Step",
+        "GaussianModel/Foundations/Sheaves/Slopes/Bundles.lean",
+        77,
+        86,
+        "X022493N00020"
+      ],
+      [
+        "GaussianFoundations.Sheaf.H0_Step",
+        "GaussianModel/Foundations/Sheaves/Slopes/Steps.lean",
+        89,
+        90,
+        "X020401N00027"
+      ],
+      [
+        "GaussianFoundations.Sheaf.images",
+        "GaussianModel/Foundations/Sheaves/Presentations.lean",
+        62,
+        74,
+        "X018171N00014"
+      ],
+      [
+        "GaussianFoundations.Class.HasSteps",
+        "GaussianModel/Foundations/RiemannRoch/Defs.lean",
+        18,
+        18,
+        "X029338N00003"
+      ],
+      [
+        "GaussianFoundations.Class.IsCopyClosedClass",
+        "GaussianModel/Foundations/Sites/PermutationStableClasses.lean",
+        71,
+        73,
+        "X020403N00008"
+      ]
+    ]
+  }
+]

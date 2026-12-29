@@ -1,0 +1,532 @@
+[
+  {
+    "id": "X018137N00001",
+    "start": 15,
+    "end": 16,
+    "name": "GaussianFoundations.Galois.Point",
+    "kind": "Definition",
+    "title": "Points of a sited linear structure",
+    "body": "<p>For <a href=\"#X011158N00004\">sited structures</a> L,Ω a point x of L valued in Ω is a <a href=\"#X008851N00047\">rank-preserving lax morphism</a> L → Ω with x(gX) = g(xX) in every finite arity for each permutation g of the sites.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00002",
+    "start": 18,
+    "end": 19,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding",
+    "kind": "Definition",
+    "title": "Embeddings of sited fields",
+    "body": "<p>For sited L,Ω a sited field embedding σ ∶ L → Ω is a <a href=\"#X008851N00052\">rank-preserving homomorphism</a> satisfying σ(gX) = g(σX) for all finite-arity X and all site permutations g.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00003",
+    "start": 21,
+    "end": 21,
+    "name": "instance : CoeFun (Point L Ω) fun _ => ∀ {ι : Type} [Finite ι], L.Sub ι → Ω.Sub ι",
+    "kind": "Construction",
+    "title": "Evaluating a point",
+    "body": "<p>For a <a href=\"#X018137N00001\">point</a> x ∶ L → Ω, the notation xX gives an Ω-subobject of the same finite arity as X.</p>",
+    "proof": "<p>Use the family of functions underlying its <a href=\"#X008851N00018\">lax morphism</a>.</p>"
+  },
+  {
+    "id": "X018137N00004",
+    "start": 22,
+    "end": 22,
+    "name": "instance : CoeFun (SitedFieldEmbedding L Ω) fun _ => ∀ {ι : Type} [Finite ι], L.Sub ι → Ω.Sub ι",
+    "kind": "Construction",
+    "title": "Evaluating a sited embedding",
+    "body": "<p>For a <a href=\"#X018137N00002\">sited field embedding</a> σ ∶ L → Ω, write σX for its value on an L-subobject X.</p>",
+    "proof": "<p>Take the maps on finite-arity lattices in the underlying homomorphism.</p>"
+  },
+  {
+    "id": "X018137N00005",
+    "start": 25,
+    "end": 26,
+    "name": "GaussianFoundations.Galois.Point.on",
+    "kind": "Lemma",
+    "title": "Points preserve support",
+    "body": "<p>If X is <a href=\"#X011158N00005\">supported on S</a> and x is a point, then xX is supported on S.</p>",
+    "proof": "<p>Choose a countable T ⊆ S whose pointwise stabilizer fixes X. For any g in that stabilizer, <a href=\"#X018137N00001\">equivariance</a> gives g(xX) = x(gX) = xX, so T still works.</p>"
+  },
+  {
+    "id": "X018137N00006",
+    "start": 31,
+    "end": 34,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.ext",
+    "kind": "Lemma",
+    "title": "Extensionality for sited embeddings",
+    "body": "<p>Two <a href=\"#X018137N00002\">sited field embeddings</a> L → Ω are equal if their values agree on every subobject in every finite arity.</p>",
+    "proof": "<p>Function extensionality first identifies their underlying families of maps. All remaining components prove properties of those maps, hence agree by proof irrelevance.</p>"
+  },
+  {
+    "id": "X018137N00007",
+    "start": 36,
+    "end": 36,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.toPoint",
+    "kind": "Construction",
+    "title": "The point of an embedding",
+    "body": "<p>Every <a href=\"#X018137N00002\">sited embedding</a> σ defines a <a href=\"#X018137N00001\">point</a> with the same values.</p>",
+    "proof": "<p>Forget the exact image and inverse-image identities via <a href=\"#X008851N00060\">passage to a rank-preserving lax map</a>. Keep the permutation equation.</p>"
+  },
+  {
+    "id": "X018137N00008",
+    "start": 37,
+    "end": 37,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.id",
+    "kind": "Construction",
+    "title": "Identity embedding",
+    "body": "<p>Every sited L has a canonical <a href=\"#X018137N00002\">embedding</a> into itself acting as the identity.</p>",
+    "proof": "<p>Use <a href=\"#X008851N00061\">the identity ranked embedding</a>. Its permutation equation reads gX = gX.</p>"
+  },
+  {
+    "id": "X018137N00009",
+    "start": 38,
+    "end": 38,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.comp",
+    "kind": "Construction",
+    "title": "Composition of sited embeddings",
+    "body": "<p>For sited field embeddings i ∶ K → L and σ ∶ L → Ω define σ ∘ i ∶ K → Ω.</p>",
+    "proof": "<p>Use <a href=\"#X008851N00062\">composition of ranked embeddings</a>. Moving a permutation through i and then through σ gives σ(i(gX)) = g(σ(iX)).</p>"
+  },
+  {
+    "id": "X018137N00010",
+    "start": 40,
+    "end": 40,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.toPoint_apply",
+    "kind": "Lemma",
+    "title": "Evaluating the point of an embedding",
+    "body": "<p>The <a href=\"#X018137N00007\">point associated to σ</a> sends X to σX.</p>",
+    "proof": "<p>Forgetting the extra identities retains the underlying function.</p>"
+  },
+  {
+    "id": "X018137N00011",
+    "start": 41,
+    "end": 41,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.id_apply",
+    "kind": "Lemma",
+    "title": "Evaluating the identity embedding",
+    "body": "<p>The <a href=\"#X018137N00008\">identity embedding</a> sends X to X.</p>",
+    "proof": "<p>It uses the identity map in the given arity.</p>"
+  },
+  {
+    "id": "X018137N00012",
+    "start": 42,
+    "end": 42,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.comp_apply",
+    "kind": "Lemma",
+    "title": "Evaluating a composite embedding",
+    "body": "<p>For <a href=\"#X018137N00009\">a composite</a>, (σ ∘ i)(X) = σ(iX).</p>",
+    "proof": "<p>The underlying function is the composite of the two underlying functions.</p>"
+  },
+  {
+    "id": "X018137N00013",
+    "start": 44,
+    "end": 45,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.on_iff",
+    "kind": "Lemma",
+    "title": "Sited embeddings reflect support",
+    "body": "<p>For any sited field embedding σ, the image σX is <a href=\"#X011158N00005\">supported on S</a> exactly when X is supported on S.</p>",
+    "proof": "<p>If countable T ⊆ S witnesses support of σX, every g fixing T satisfies σ(gX) = g(σX) = σX. By <a href=\"#X008851N00059\">injectivity of ranked embeddings</a>, gX = X. The converse follows by <a href=\"#X018137N00005\">preservation of support</a> for <a href=\"#X018137N00007\">the associated point</a>.</p>"
+  },
+  {
+    "id": "X018137N00014",
+    "start": 47,
+    "end": 47,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.on",
+    "kind": "Lemma",
+    "title": "Transporting a support along an embedding",
+    "body": "<p>If X is supported on S, so is σX for every sited field embedding σ.</p>",
+    "proof": "<p>Take the forward transport direction of <a href=\"#X018137N00013\">the support equivalence</a>.</p>"
+  },
+  {
+    "id": "X018137N00015",
+    "start": 51,
+    "end": 53,
+    "name": "GaussianFoundations.Galois.SubField",
+    "kind": "Definition",
+    "title": "Subfields of a sited structure",
+    "body": "<p>A subfield F of L is a <a href=\"#X008851N00001\">class of designated subobjects</a> which is <a href=\"#X008851N00017\">closed in each rank metric</a> and stable under all permutations of sites. Thus it contains top and is closed under meets, matrix images and matrix inverse images.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00016",
+    "start": 55,
+    "end": 55,
+    "name": "instance : CoeFun (SubField L) fun _ => ∀ {ι : Type} [Finite ι], L.Sub ι → Prop",
+    "kind": "Construction",
+    "title": "Membership in a subfield",
+    "body": "<p>For a <a href=\"#X018137N00015\">subfield</a> F and a finite-arity subobject X, the assertion F(X) means X ∈ F.</p>",
+    "proof": "<p>Evaluate the membership predicate of its underlying class in the arity of X.</p>"
+  },
+  {
+    "id": "X018137N00017",
+    "start": 60,
+    "end": 61,
+    "name": "GaussianFoundations.Galois.SubField.ext",
+    "kind": "Lemma",
+    "title": "Subfields are determined by membership",
+    "body": "<p>If X ∈ F exactly when X ∈ F′ in every finite arity, then F = F′.</p>",
+    "proof": "<p>The predicates determine equal underlying classes by <a href=\"#X011150N00001\">class extensionality</a>. The remaining closedness and stability components are proofs of the same properties.</p>"
+  },
+  {
+    "id": "X018137N00018",
+    "start": 63,
+    "end": 67,
+    "name": "instance : PartialOrder (SubField L)",
+    "kind": "Construction",
+    "title": "The inclusion order on subfields",
+    "body": "<p>Order <a href=\"#X018137N00015\">subfields</a> by F ≤ F′ when every member of F belongs to F′ in the same arity.</p>",
+    "proof": "<p>Identity and composition of implications give reflexivity and transitivity. Mutual inclusion gives <a href=\"#X018137N00017\">equality by extensionality</a>.</p>"
+  },
+  {
+    "id": "X018137N00019",
+    "start": 69,
+    "end": 71,
+    "name": "instance : InfSet (SubField L)",
+    "kind": "Construction",
+    "title": "Arbitrary intersections of subfields",
+    "body": "<p>Given a set 𝒮 of subfields, take the intersection of their underlying classes as its infimum.</p>",
+    "proof": "<p>This intersection is <a href=\"#X011150N00043\">closed</a>. If X belongs to every member, so does gX by permutation stability in each member. Thus the intersection defines a <a href=\"#X018137N00015\">subfield</a>.</p>"
+  },
+  {
+    "id": "X018137N00020",
+    "start": 73,
+    "end": 73,
+    "name": "GaussianFoundations.Galois.SubField.sInf_apply",
+    "kind": "Lemma",
+    "title": "Membership in an arbitrary intersection",
+    "body": "<p>For a set 𝒮 of subfields, X ∈ inf 𝒮 exactly when X ∈ F for every F ∈ 𝒮.</p>",
+    "proof": "<p>Unfold <a href=\"#X018137N00019\">the intersection</a> and use <a href=\"#X011150N00009\">the indexed intersection test for classes</a>. Quantifying over elements of the subtype 𝒮 is equivalent to quantifying over F with F ∈ 𝒮.</p>"
+  },
+  {
+    "id": "X018137N00021",
+    "start": 75,
+    "end": 83,
+    "name": "GaussianFoundations.Galois.SubField.instCompleteLattice",
+    "kind": "Construction",
+    "title": "The complete lattice of subfields",
+    "body": "<p>The <a href=\"#X018137N00018\">inclusion order</a> on subfields is a complete lattice. Its top contains every subobject and its binary meet is intersection.</p>",
+    "proof": "<p>The <a href=\"#X018137N00020\">membership rule</a> makes every set intersection a lower bound containing every other lower bound. This supplies arbitrary infima, and each supremum is the infimum of all upper bounds. The binary intersection is closed by <a href=\"#X011150N00042\">closedness of meets</a> and stable componentwise. The full class is <a href=\"#X011150N00041\">closed</a> and invariant, and contains every class.</p>"
+  },
+  {
+    "id": "X018137N00022",
+    "start": 85,
+    "end": 85,
+    "name": "GaussianFoundations.Galois.SubField.top_apply",
+    "kind": "Lemma",
+    "title": "Membership in the largest subfield",
+    "body": "<p>Every finite-arity X belongs to the <a href=\"#X018137N00021\">top subfield</a>.</p>",
+    "proof": "<p>Its predicate is true for every designated subgroup.</p>"
+  },
+  {
+    "id": "X018137N00023",
+    "start": 86,
+    "end": 86,
+    "name": "GaussianFoundations.Galois.SubField.inf_apply",
+    "kind": "Lemma",
+    "title": "Membership in the meet of two subfields",
+    "body": "<p>One has X ∈ F ∧ F′, with ∧ denoting the lattice meet, if and only if X belongs to both F and F′.</p>",
+    "proof": "<p>The <a href=\"#X018137N00021\">meet</a> is defined by intersection of the two class predicates.</p>"
+  },
+  {
+    "id": "X018137N00024",
+    "start": 87,
+    "end": 87,
+    "name": "GaussianFoundations.Galois.SubField.iInf_apply",
+    "kind": "Lemma",
+    "title": "Membership in an indexed meet",
+    "body": "<p>For any family (Fᵢ), X ∈ ⋂ᵢ Fᵢ if and only if X ∈ Fᵢ for every i.</p>",
+    "proof": "<p>Apply <a href=\"#X018137N00020\">the infimum test</a> to the range of the family. A statement for every member of that range is equivalent to the statement at every index.</p>"
+  },
+  {
+    "id": "X018137N00025",
+    "start": 88,
+    "end": 88,
+    "name": "GaussianFoundations.Galois.SubField.perm_iff",
+    "kind": "Lemma",
+    "title": "Membership is invariant under site permutations",
+    "body": "<p>For a subfield F, one has gX ∈ F if and only if X ∈ F.</p>",
+    "proof": "<p>One implication is <a href=\"#X018137N00015\">permutation stability</a>. For the other apply stability with g<sup>−1</sup> and use <a href=\"#X013465N00019\">the inverse action identity</a>.</p>"
+  },
+  {
+    "id": "X018137N00026",
+    "start": 89,
+    "end": 89,
+    "name": "GaussianFoundations.Galois.SubField.mono",
+    "kind": "Lemma",
+    "title": "Membership passes to larger subfields",
+    "body": "<p>If F ≤ F′ and X ∈ F, then X ∈ F′.</p>",
+    "proof": "<p>This applies the implication defining <a href=\"#X018137N00018\">the order</a> to X.</p>"
+  },
+  {
+    "id": "X018137N00027",
+    "start": 90,
+    "end": 90,
+    "name": "GaussianFoundations.Galois.SubField.sup_left",
+    "kind": "Lemma",
+    "title": "The left subfield lies in the join",
+    "body": "<p>If X ∈ F then X ∈ F ∨ F′.</p>",
+    "proof": "<p>Use <a href=\"#X018137N00026\">monotonicity of membership</a> and the lattice bound F ≤ F ∨ F′.</p>"
+  },
+  {
+    "id": "X018137N00028",
+    "start": 91,
+    "end": 91,
+    "name": "GaussianFoundations.Galois.SubField.sup_right",
+    "kind": "Lemma",
+    "title": "The right subfield lies in the join",
+    "body": "<p>If X ∈ F′ then X ∈ F ∨ F′.</p>",
+    "proof": "<p>Apply <a href=\"#X018137N00026\">monotonicity of membership</a> to F′ ≤ F ∨ F′.</p>"
+  },
+  {
+    "id": "X018137N00029",
+    "start": 92,
+    "end": 92,
+    "name": "GaussianFoundations.Galois.SubField.mem_iSup",
+    "kind": "Lemma",
+    "title": "Each term lies in the indexed join",
+    "body": "<p>If X ∈ Fᵢ for a given i, then X ∈ ⋁ⱼ Fⱼ.</p>",
+    "proof": "<p>The i-th subfield is below the supremum. Use <a href=\"#X018137N00026\">monotonicity of membership</a>.</p>"
+  },
+  {
+    "id": "X018137N00030",
+    "start": 94,
+    "end": 94,
+    "name": "GaussianFoundations.Galois.SubField.single",
+    "kind": "Definition",
+    "title": "The subfield generated by one subobject",
+    "body": "<p>Let ⟨X⟩ denote the <a href=\"#X018137N00019\">intersection</a> of all subfields F with X ∈ F.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00031",
+    "start": 96,
+    "end": 96,
+    "name": "GaussianFoundations.Galois.SubField.single_self",
+    "kind": "Lemma",
+    "title": "The generator belongs to its subfield",
+    "body": "<p>Every X belongs to <a href=\"#X018137N00030\">⟨X⟩</a>.</p>",
+    "proof": "<p>By <a href=\"#X018137N00020\">the intersection test</a> it suffices that X belong to each subfield containing X, which holds by the indexing condition.</p>"
+  },
+  {
+    "id": "X018137N00032",
+    "start": 97,
+    "end": 97,
+    "name": "GaussianFoundations.Galois.SubField.single_le",
+    "kind": "Lemma",
+    "title": "The universal property of a single generator",
+    "body": "<p>One has <a href=\"#X018137N00030\">⟨X⟩</a> ≤ F if and only if X ∈ F.</p>",
+    "proof": "<p>If ⟨X⟩ ≤ F use <a href=\"#X018137N00031\">membership of the generator</a>. If X ∈ F then F is one of the terms in the intersection defining ⟨X⟩, so it contains that intersection.</p>"
+  },
+  {
+    "id": "X018137N00033",
+    "start": 99,
+    "end": 103,
+    "name": "GaussianFoundations.Galois.SubField.iSup_toClass",
+    "kind": "Proposition",
+    "title": "A join of subfields is a metric closure",
+    "body": "<p>For a family of subfields Fᵢ the class underlying ⋁ᵢ Fᵢ is the <a href=\"#X011150N00031\">metric closure</a> of the join of their underlying classes.</p>",
+    "proof": "<p>Write C for that class join and D for its closure. Each Fᵢ lies in D. For every permutation g the preimage of D under g is <a href=\"#X011150N00046\">closed</a> and contains each Fᵢ by stability of Fᵢ. Hence it contains C and, by <a href=\"#X011150N00037\">the universal property of closure</a>, also D. Thus D is stable, so it is a subfield upper bound.</p><p>Conversely the subfield join is closed and contains each Fᵢ. Its underlying class contains C and hence D. The two inclusions give equality.</p>"
+  },
+  {
+    "id": "X018137N00034",
+    "start": 105,
+    "end": 106,
+    "name": "GaussianFoundations.Galois.SubField.preimage",
+    "kind": "Construction",
+    "title": "Pulling back a subfield",
+    "body": "<p>For a sited embedding σ ∶ K → L and a subfield F of L, let σ<sup>−1</sup>F consist of the X with σX ∈ F.</p>",
+    "proof": "<p>Take <a href=\"#X011150N00011\">the class preimage</a>, which is <a href=\"#X011150N00046\">closed under pullback by an embedding</a>. Equivariance of σ and permutation stability of F give stability of the preimage.</p>"
+  },
+  {
+    "id": "X018137N00035",
+    "start": 108,
+    "end": 109,
+    "name": "GaussianFoundations.Galois.SubField.image",
+    "kind": "Construction",
+    "title": "The image of a subfield under an embedding",
+    "body": "<p>Let σ ∶ L → Ω be a sited embedding with L <a href=\"#X006430N00027\">complete</a>. For a subfield F of L take σF to consist of the σX with X ∈ F.</p>",
+    "proof": "<p>The <a href=\"#X011150N00012\">image class</a> is <a href=\"#X011150N00047\">closed</a> because the source is complete and σ is isometric. A permutation takes σX to σ(gX), with gX ∈ F. Thus the image is a subfield.</p>"
+  },
+  {
+    "id": "X018137N00036",
+    "start": 111,
+    "end": 112,
+    "name": "GaussianFoundations.Galois.SubField.equalizer",
+    "kind": "Construction",
+    "title": "The equalizer of two embeddings",
+    "body": "<p>For sited embeddings σ,τ ∶ L → Ω their equalizer is the subfield of L on which they agree.</p>",
+    "proof": "<p>The <a href=\"#X011150N00013\">class equalizer</a> is <a href=\"#X011150N00048\">closed</a>. If σX = τX then σ(gX) = g(σX) = g(τX) = τ(gX), proving permutation stability.</p>"
+  },
+  {
+    "id": "X018137N00037",
+    "start": 114,
+    "end": 114,
+    "name": "GaussianFoundations.Galois.SubField.preimage_apply",
+    "kind": "Lemma",
+    "title": "Testing a preimage",
+    "body": "<p>For σ ∶ K → L, X belongs to <a href=\"#X018137N00034\">σ<sup>−1</sup>F</a> exactly when σX ∈ F.</p>",
+    "proof": "<p>This is the membership predicate used for the preimage.</p>"
+  },
+  {
+    "id": "X018137N00038",
+    "start": 115,
+    "end": 115,
+    "name": "GaussianFoundations.Galois.SubField.image_apply",
+    "kind": "Lemma",
+    "title": "Testing an image",
+    "body": "<p>For σ ∶ L → Ω with L complete, Y belongs to <a href=\"#X018137N00035\">σF</a> exactly when some X ∈ F satisfies σX = Y.</p>",
+    "proof": "<p>The image predicate records a member of F together with its equation of image.</p>"
+  },
+  {
+    "id": "X018137N00039",
+    "start": 116,
+    "end": 116,
+    "name": "GaussianFoundations.Galois.SubField.equalizer_apply",
+    "kind": "Lemma",
+    "title": "Testing an equalizer",
+    "body": "<p>A subobject X belongs to <a href=\"#X018137N00036\">the equalizer</a> of σ and τ if and only if σX = τX.</p>",
+    "proof": "<p>The equality is precisely the defining class predicate.</p>"
+  },
+  {
+    "id": "X018137N00040",
+    "start": 118,
+    "end": 119,
+    "name": "GaussianFoundations.Galois.SubField.gc",
+    "kind": "Proposition",
+    "title": "The image and preimage adjunction",
+    "body": "<p>For σ ∶ L → Ω with L complete, <a href=\"#X018137N00035\">direct image</a> is left adjoint to <a href=\"#X018137N00034\">preimage</a> on subfields. In other words, σF ≤ G exactly when F ≤ σ<sup>−1</sup>G.</p>",
+    "proof": "<p>If σF ≤ G then any X ∈ F gives σX ∈ G using X as the image witness. Conversely any Y ∈ σF has a witness X ∈ F with σX = Y. The assumption F ≤ σ<sup>−1</sup>G gives σX ∈ G, hence Y ∈ G.</p>"
+  },
+  {
+    "id": "X018137N00041",
+    "start": 121,
+    "end": 121,
+    "name": "GaussianFoundations.Galois.SubField.preimage_image",
+    "kind": "Lemma",
+    "title": "Pulling an image back along an embedding",
+    "body": "<p>For σ ∶ L → Ω with L complete and F a subfield of L one has σ<sup>−1</sup>(σF) = F.</p>",
+    "proof": "<p>By <a href=\"#X018137N00037\">the preimage test</a> and <a href=\"#X018137N00038\">the image test</a>, membership on the left means σX = σY for some Y ∈ F. The embedding is <a href=\"#X008851N00059\">injective</a>, so this means X ∈ F. Use <a href=\"#X018137N00017\">extensionality</a>.</p>"
+  },
+  {
+    "id": "X018137N00042",
+    "start": 128,
+    "end": 128,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.range",
+    "kind": "Definition",
+    "title": "The range subfield of an embedding",
+    "body": "<p>For a sited embedding σ ∶ L → Ω with L complete, its range is the <a href=\"#X018137N00035\">image</a> of the top subfield of L.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00043",
+    "start": 130,
+    "end": 130,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.range_apply",
+    "kind": "Lemma",
+    "title": "Membership in the range",
+    "body": "<p>For σ with complete source, Y belongs to <a href=\"#X018137N00042\">its range</a> exactly when σX = Y for some X.</p>",
+    "proof": "<p>Apply <a href=\"#X018137N00038\">the image test</a> and remove the automatic <a href=\"#X018137N00022\">membership in top</a>.</p>"
+  },
+  {
+    "id": "X018137N00044",
+    "start": 131,
+    "end": 131,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.range_self",
+    "kind": "Lemma",
+    "title": "Every image lies in the range",
+    "body": "<p>For σ with complete source, σX belongs to its range for every X.</p>",
+    "proof": "<p>Use X itself as the witness in <a href=\"#X018137N00043\">the range test</a>.</p>"
+  },
+  {
+    "id": "X018137N00045",
+    "start": 132,
+    "end": 133,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.range_le",
+    "kind": "Lemma",
+    "title": "A criterion for the range to lie in a subfield",
+    "body": "<p>For σ with complete source, its range is contained in F exactly when every σX belongs to F in every finite arity.</p>",
+    "proof": "<p>Containment gives the condition by <a href=\"#X018137N00044\">membership of every image</a>. Conversely any member of the range equals σX by <a href=\"#X018137N00043\">the range test</a>, so the condition gives membership in F.</p>"
+  },
+  {
+    "id": "X018137N00046",
+    "start": 135,
+    "end": 140,
+    "name": "GaussianFoundations.Galois.SitedFieldEmbedding.exists_lift",
+    "kind": "Theorem",
+    "title": "Lifting an embedding through another one",
+    "body": "<p>Let σ ∶ L → Ω and τ ∶ K → Ω be sited embeddings with L complete. If every τX lies in the <a href=\"#X018137N00042\">range of σ</a>, there exists a sited embedding i ∶ K → L with σ(iX) = τX for every X.</p>",
+    "proof": "<p>By <a href=\"#X018137N00043\">the range test</a> choose iX separately for each X. To prove that i preserves meets, images and inverse images, apply σ to each proposed identity. Since both σ and τ preserve these operations, each reduces to the chosen equations. Cancel σ by <a href=\"#X008851N00059\">injectivity</a>. These three operations give a homomorphism by <a href=\"#X008851N00037\">the construction criterion</a>.</p><p>Rank is preserved because r(iX) = r(σ(iX)) = r(τX) = r(X). Finally σ(i(gX)) = τ(gX) = g(τX) = σ(g(iX)), so injectivity again gives equivariance.</p>"
+  },
+  {
+    "id": "X018137N00047",
+    "start": 148,
+    "end": 148,
+    "name": "GaussianFoundations.Galois.SubField.lin",
+    "kind": "Definition",
+    "title": "The linear structure carried by a subfield",
+    "body": "<p>Let L satisfy the tensor axiom and F be a subfield of L. Write L<sub>F</sub> for the <a href=\"#X011198N00017\">restriction of L</a> to the underlying class of F.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018137N00048",
+    "start": 150,
+    "end": 150,
+    "name": "instance : Tensor F.lin",
+    "kind": "Construction",
+    "title": "The tensor structure carried by a subfield",
+    "body": "<p>If L satisfies the tensor axiom and F is a subfield of L, then <a href=\"#X018137N00047\">L<sub>F</sub></a> carries a tensor structure.</p>",
+    "proof": "<p>The subfield is permutation stable, so apply <a href=\"#X015836N00014\">restriction of a tensor structure to a stable class</a>.</p>"
+  },
+  {
+    "id": "X018137N00049",
+    "start": 151,
+    "end": 151,
+    "name": "instance [Complete L] : Complete F.lin",
+    "kind": "Construction",
+    "title": "Completeness of a subfield",
+    "body": "<p>If L is a complete tensor structure and F is a subfield then <a href=\"#X018137N00047\">L<sub>F</sub></a> is complete.</p>",
+    "proof": "<p>The underlying class is closed by <a href=\"#X018137N00015\">the subfield definition</a>. Apply <a href=\"#X011198N00033\">completeness of closed classes</a>.</p>"
+  },
+  {
+    "id": "X018137N00050",
+    "start": 153,
+    "end": 153,
+    "name": "GaussianFoundations.Galois.SubField.incl",
+    "kind": "Construction",
+    "title": "The canonical sited embedding of a subfield",
+    "body": "<p>For a subfield F of a tensor structure L, the inclusion j ∶ <a href=\"#X018137N00047\">L<sub>F</sub></a> → L is a sited field embedding.</p>",
+    "proof": "<p>Take <a href=\"#X011198N00027\">the ranked class inclusion</a> and supply <a href=\"#X015836N00012\">its equivariance</a> for the inherited action.</p>"
+  },
+  {
+    "id": "X018137N00051",
+    "start": 155,
+    "end": 155,
+    "name": "GaussianFoundations.Galois.SubField.incl_mem",
+    "kind": "Lemma",
+    "title": "The subfield contains all values of its inclusion",
+    "body": "<p>For X in L<sub>F</sub> one has <a href=\"#X018137N00050\">j</a>X ∈ F.</p>",
+    "proof": "<p>Use <a href=\"#X011198N00020\">membership of the class inclusion</a> for the underlying class of F.</p>"
+  },
+  {
+    "id": "X018137N00052",
+    "start": 156,
+    "end": 156,
+    "name": "GaussianFoundations.Galois.SubField.exists_incl",
+    "kind": "Lemma",
+    "title": "Every member lifts to the subfield",
+    "body": "<p>If X ∈ F there is a subobject Y in L<sub>F</sub> with <a href=\"#X018137N00050\">j</a>Y = X.</p>",
+    "proof": "<p>Use the <a href=\"#X011198N00019\">restricted member</a> as Y and <a href=\"#X011198N00021\">the inclusion identity</a> to evaluate it.</p>"
+  },
+  {
+    "id": "X018137N00053",
+    "start": 157,
+    "end": 158,
+    "name": "GaussianFoundations.Galois.SubField.range_incl",
+    "kind": "Proposition",
+    "title": "The canonical embedding has range the given subfield",
+    "body": "<p>For a subfield F of a complete tensor structure L, the <a href=\"#X018137N00042\">range</a> of its <a href=\"#X018137N00050\">canonical embedding</a> is F.</p>",
+    "proof": "<p>By <a href=\"#X018137N00049\">completeness of the restriction</a> the range is defined. The inclusion into F follows from <a href=\"#X018137N00045\">the containment test</a> and <a href=\"#X018137N00051\">membership of every image</a>. Conversely <a href=\"#X018137N00052\">every member has a lift</a>, so it belongs to the range by <a href=\"#X018137N00043\">the range criterion</a>.</p>"
+  }
+]

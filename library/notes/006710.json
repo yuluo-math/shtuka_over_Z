@@ -1,0 +1,188 @@
+[
+  {
+    "id": "X006710N00001",
+    "start": 7,
+    "end": 11,
+    "name": "PeriodRingTheory.IsC",
+    "kind": "Definition",
+    "title": "The norm and divisibility assumptions on R in C",
+    "body": "<p>Given a natural number p, a commutative ring R and a normed field C with a ring map ι ∶ R → C, the condition called IsC consists of the following four assertions.</p><ol><li>‖p‖ &lt; 1 in C.</li><li>‖ι(x)‖ ≤ 1 for every x ∈ R.</li><li>If ‖ι(x)‖ ≤ ‖ι(y)‖ for x,y ∈ R, then y divides x in R.</li><li>For every c ∈ C with ‖c‖ ≤ 1 and every ε &gt; 0 there is x ∈ R with ‖c − ι(x)‖ &lt; ε.</li></ol><p>These four conditions concern the ring map. Completeness, algebraic closedness and other field assumptions enter separately.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PeriodRingTheory.exists_theta",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        81,
+        120,
+        "X006710N00011"
+      ],
+      [
+        "PeriodRingTheory.isC",
+        "PadicHodgeTheory/PeriodRings/AbsoluteValue.lean",
+        207,
+        211,
+        "X009114N00035"
+      ]
+    ]
+  },
+  {
+    "id": "X006710N00002",
+    "start": 13,
+    "end": 16,
+    "name": "PeriodRingTheory.IsAct",
+    "kind": "Definition",
+    "title": "Compatibility of actions on R and C",
+    "body": "<p>Suppose a group G acts by ring automorphisms on R and on the normed field C, and ι ∶ R → C is the structural ring map. IsAct means gι(x) = ι(gx) for all g ∈ G, x ∈ R and ‖gc‖ = ‖c‖ for c ∈ C.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PeriodRingTheory.IsC",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        7,
+        11,
+        "X006710N00001"
+      ],
+      [
+        "PeriodRingTheory.exists_tiltCompletion_action",
+        "PadicHodgeTheory/PeriodRings/MapToDeRhamRing.lean",
+        407,
+        425,
+        "X013735N00031"
+      ]
+    ]
+  },
+  {
+    "id": "X006710N00011",
+    "start": 81,
+    "end": 120,
+    "name": "PeriodRingTheory.exists_theta",
+    "kind": "Theorem",
+    "title": "Recovering Fontaine’s map from all its reductions",
+    "body": "<p>Let p be prime, R a commutative ring with p a nonunit and C a complete algebraically closed ultrametric normed field of characteristic zero. Assume ι ∶ R → C satisfies <a href=\"#X006710N00001\">the four norm and divisibility conditions</a>. There exists a ring map θ ∶ A<sub>inf</sub>(R) → C such that for every a, n ∈ ℕ and every r ∈ R lifting <a href=\"#X003793N00002\">θₙ(a)</a>,</p><div class=\"formula\">‖θ(a) − ι(r)‖ ≤ ‖p‖<sup>n+1</sup>.</div>",
+    "proof": "<p>Write δ = ‖p‖ &lt; 1. For every a,n choose a lift sₙ(a) of θₙ(a). Compatibility of successive reductions and the norm criterion for congruence modulo p<sup>n+1</sup> give</p><div class=\"formula\">‖ι(s<sub>n+1</sub>(a)) − ι(sₙ(a))‖ ≤ δ<sup>n+1</sup>.</div><p>These geometric bounds imply the sequence is Cauchy. Let θ(a) be its limit. For any lift r at level n, the same congruence criterion bounds the difference from ι(sₙ(a)) by δ<sup>n+1</sup>. Induction with the ultrametric inequality gives that bound at every later level. Pass to the limit.</p><p>If c ∈ C is within δ<sup>n+1</sup> of the image of some lift at each n, it is within δ<sup>n+1</sup> of θ(a) for every n. Thus c = θ(a). This uniqueness gives preservation of 0 and 1 by taking the corresponding constant lifts. The estimate at n = 0 also gives ‖θ(a)‖ ≤ 1.</p><p>To prove multiplicativity take the product of the two chosen lifts and compare with θ(a)θ(b), inserting the intermediate value ι(sₙ(a))θ(b). Each difference is bounded by δ<sup>n+1</sup> since both multiplier norms are at most one. For addition use the sum of the lifts and bound the sum of the errors by their maximum. In each case apply uniqueness.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.IsC",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        7,
+        11,
+        "X006710N00001"
+      ],
+      [
+        "PeriodRingTheory.Ainf",
+        "PadicHodgeTheory/PeriodRings/Defs.lean",
+        11,
+        11,
+        "X003793N00001"
+      ],
+      [
+        "PeriodRingTheory.kerTheta",
+        "PadicHodgeTheory/PeriodRings/Defs.lean",
+        13,
+        13,
+        "X003793N00002"
+      ],
+      [
+        "PeriodRingTheory.thetaMod_succ",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        65,
+        77,
+        "X006710N00010"
+      ],
+      [
+        "PeriodRingTheory.mk_eq_mk_iff",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        44,
+        51,
+        "X006710N00007"
+      ],
+      [
+        "PeriodRingTheory.norm_sub_le_of",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        24,
+        26,
+        "X006710N00003"
+      ],
+      [
+        "PeriodRingTheory.eq_of_le_pow",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        40,
+        42,
+        "X006710N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X006710N00013",
+    "start": 124,
+    "end": 124,
+    "name": "PeriodRingTheory.sharp",
+    "kind": "Definition",
+    "title": "The multiplicative sharp map",
+    "body": "<p>For the data in <a href=\"#X006710N00011\">Fontaine’s construction</a> set x♯ = θ([x]) for x ∈ Rᵇ, where [x] is the Teichmüller lift. This is a multiplicative map into C.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PeriodRingTheory.theta",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        122,
+        122,
+        "X006710N00012"
+      ],
+      [
+        "PeriodRingTheory.exists_theta",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        81,
+        120,
+        "X006710N00011"
+      ],
+      [
+        "PeriodRingTheory.Ainf",
+        "PadicHodgeTheory/PeriodRings/Defs.lean",
+        11,
+        11,
+        "X003793N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X006710N00042",
+    "start": 347,
+    "end": 351,
+    "name": "PeriodRingTheory.isDomain_tilt",
+    "kind": "Theorem",
+    "title": "The integral pretilt is a domain",
+    "body": "<p>For p prime, R with p a nonunit, and C a complete algebraically closed ultrametric normed field of characteristic zero satisfying <a href=\"#X006710N00001\">IsC</a> with R, the pretilt Rᵇ is an integral domain.</p>",
+    "proof": "<p>Since its characteristic is p ≠ 1, the pretilt is nontrivial. Apply the <a href=\"#X006710N00013\">sharp map</a> to a product zero. Its values multiply to zero in the field C. One value vanishes, and the sharp-zero criterion gives vanishing of the corresponding factor in Rᵇ. This proves the absence of zero divisors.</p>",
+    "sources": [
+      [
+        "PeriodRingTheory.IsC",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        7,
+        11,
+        "X006710N00001"
+      ],
+      [
+        "PeriodRingTheory.Ainf",
+        "PadicHodgeTheory/PeriodRings/Defs.lean",
+        11,
+        11,
+        "X003793N00001"
+      ],
+      [
+        "PeriodRingTheory.sharp",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        124,
+        124,
+        "X006710N00013"
+      ],
+      [
+        "PeriodRingTheory.sharp_eq_zero",
+        "PadicHodgeTheory/PeriodRings/FontaineTheta.lean",
+        255,
+        257,
+        "X006710N00033"
+      ]
+    ]
+  }
+]

@@ -43,7 +43,10 @@ async function test(){
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
   const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
-    'c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+    'imports-47635','imports-51286','m-015828-6','E015828L000210','c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+  for(const i of new Set([...edition.exports.withoutHeaders,...Object.keys(edition.moduleGuides),8,15379,47950,111859]))
+    routes.add('m-'+String(i).padStart(6,'0'));
+  for(const i of [1419,1420,5231])routes.add('X002911N'+String(i).padStart(5,'0'));
   const pageCapacity=vm.runInContext('expositoryLength',api);
   for(const [i,ids] of moduleNotes){
     for(let n=2;n<=Math.ceil(ids.length/pageCapacity);n++)routes.add('read-'+i+'-'+n);
@@ -78,6 +81,27 @@ async function test(){
       assert(body!==-1&&source>body,'Statement must precede source on '+id);
       if(proof!==-1)assert(proof>body&&proof<source,'Proof must follow statement and precede source on '+id);
     }
+    if(/^m-\d{6}$/.test(id)){
+      const i=+id.slice(2);
+      if(edition.exports.withoutEntries.includes(i)){
+        const english=html.indexOf('class="note-body');
+        assert(english>0&&english<html.indexOf('class="source-box"'),id);
+      }
+      if(edition.exports.files.includes(i))assert(html.includes('id="reexports"'),id);
+      if(edition.moduleGuides[i])assert(html.includes(edition.moduleGuides[i]),id);
+    }
+    if(id==='m-015828-6'||id==='E015828L000210')assert(html.includes('id="note-U015828EXAMPLE"'),id);
+    if(id==='imports-51286'||id==='imports-47635'){
+      assert(html.includes('id="focus-list"')&&html.includes(id==='imports-51286'?'4,843':'3,204'),id);
+      const root=+id.split('-')[1];
+      const {rows}=edition.focus[root];
+      assert.equal(rows.length,root===51286?128:90);
+      for(const [i,d,total,covered,proofs,extras,more] of rows){
+        assert.equal(total,covered,'Missing note for '+i);
+        assert.equal(extras,more,'Missing example for '+i);
+        assert(edition.titles[i]&&(!total?edition.moduleGuides[i]:moduleNotes.has(i)));
+      }
+    }
     if(id==='X000000N00001'){
       assert(html.includes('is integrable')&&html.includes('class="argument"')&&html.includes('Lean source'));
       assert(!html.includes('<pre class="lean"'));
@@ -110,7 +134,7 @@ async function test(){
   };
   for(const id of routes)await validate(id);
   for(const id of [...refs].sort()){
-    if(core.has(id))continue;
+    if(core.has(id)||/^imports-(47635|51286)$/.test(id)||id.startsWith('U')&&edition.notes[id])continue;
     if(/^m-\d{6}(-\d+)?$|^read-\d+(-\d+)?$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
     if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
     if(/^E\d{6}L\d{6}$/.test(id)){

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "X049912N00001",
+    "start": 11,
+    "end": 11,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.Bcris",
+    "kind": "Definition",
+    "title": "Inverting the local cyclotomic period",
+    "body": "<p>In the local parameter construction define B<sub>cris</sub> = B<sub>max</sub>[1/T] by localizing the <a href=\"#X035100N00003\">local Gauss ring</a> at powers of <a href=\"#X035100N00027\">the normalized period T</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Periods.Bmax",
+        "Reciprocity/FontaineMazur/Local/Periods/PeriodRing.lean",
+        20,
+        20,
+        "X035100N00003"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.twoPiI",
+        "Reciprocity/FontaineMazur/Local/Periods/PeriodRing.lean",
+        99,
+        99,
+        "X035100N00027"
+      ]
+    ]
+  },
+  {
+    "id": "X049912N00004",
+    "start": 15,
+    "end": 15,
+    "name": "instance : IsLocalization.Away (twoPiI ℓ) (Bcris ℓ)",
+    "kind": "Construction",
+    "title": "Inverting a scaled cyclotomic period",
+    "body": "<p>For prime ℓ write t = ℓ<sup>n</sup>t<sub>B</sub> for <a href=\"#X035100N00027\">the chosen scaled cyclotomic period</a> in B<sub>max</sub>. The exponent n satisfies <a href=\"#X035100N00026\">the bound</a> ‖t‖ ≤ ‖ℓ‖³, where the norm on the right is that of the completed algebraic closure of ℚ<sub>ℓ</sub>. The ring B<sub>cris</sub> used here is the localization of B<sub>max</sub> at powers of t.</p>",
+    "proof": "<p>By <a href=\"#X049912N00001\">the defining localization</a>, B<sub>cris</sub> is B<sub>max</sub>[1/t]. Its canonical map satisfies the universal property of localization away from t.</p>"
+  },
+  {
+    "id": "X049912N00006",
+    "start": 17,
+    "end": 17,
+    "name": "instance : IsScalarTower ℚ_[ℓ] (Bmax ℓ) (Bcris ℓ)",
+    "kind": "Construction",
+    "title": "The scalar tower for ℓ-adic crystalline periods",
+    "body": "<p>For prime ℓ the three algebras ℚ<sub>ℓ</sub> → B<sub>max</sub> → B<sub>cris</sub> form a compatible scalar tower.</p>",
+    "proof": "<p>The <a href=\"#X049912N00005\">ℚ<sub>ℓ</sub>-algebra structure on B<sub>cris</sub></a> is defined by composing the scalar map to B<sub>max</sub> with the <a href=\"#X049912N00004\">localization map</a>. Equality of the direct and composite maps gives scalar compatibility.</p>"
+  },
+  {
+    "id": "X049912N00007",
+    "start": 19,
+    "end": 19,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.Bst",
+    "kind": "Notation",
+    "title": "The local semistable polynomial ring",
+    "body": "<p>For the local parameter construction set B<sub>st</sub> = <a href=\"#X049912N00001\">B<sub>cris</sub></a>[X].</p>",
+    "proof": "",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.Bcris",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        11,
+        11,
+        "X049912N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X049912N00010",
+    "start": 25,
+    "end": 26,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.isUnit_incl",
+    "kind": "Theorem",
+    "title": "The period becomes invertible in the polynomial ring",
+    "body": "<p>Let C(b) denote a constant polynomial. The coefficient extension B<sub>max</sub>[X] → <a href=\"#X049912N00007\">B<sub>st</sub></a> sends C(T) to a unit.</p>",
+    "proof": "<p>The image is the constant polynomial with coefficient the image of <a href=\"#X035100N00027\">T</a> in B<sub>cris</sub>. That coefficient is a unit by localization. The constant polynomial homomorphism preserves units.</p>",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.incl",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        21,
+        21,
+        "X049912N00008"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.incl_C",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        23,
+        23,
+        "X049912N00009"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.Bcris",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        11,
+        11,
+        "X049912N00001"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.Bst",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        19,
+        19,
+        "X049912N00007"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.twoPiI",
+        "Reciprocity/FontaineMazur/Local/Periods/PeriodRing.lean",
+        99,
+        99,
+        "X035100N00027"
+      ]
+    ]
+  },
+  {
+    "id": "X049912N00011",
+    "start": 28,
+    "end": 37,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.extend",
+    "kind": "Construction",
+    "title": "Extending a polynomial endomorphism through period inversion",
+    "body": "<p>Let f be a ℚ<sub>ℓ</sub>-algebra endomorphism of B<sub>max</sub>[X] with f(C(T)) = c C(T) for some nonzero c ∈ ℚ<sub>ℓ</sub>. It induces an endomorphism of <a href=\"#X049912N00007\">B<sub>st</sub></a> by extending the action on coefficients and substituting the image of f(X) for X.</p>",
+    "proof": "<p>On coefficients compose the constant polynomial map, f and extension to B<sub>st</sub>. The image of T is a product of the unit c and <a href=\"#X049912N00010\">the invertible image of C(T)</a>. Thus all its powers go to units. Lift through the localization to obtain a map from B<sub>cris</sub>, then use the polynomial evaluation homomorphism with the stated argument.</p>",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.incl",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        21,
+        21,
+        "X049912N00008"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.isUnit_incl",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        25,
+        26,
+        "X049912N00010"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.Bcris",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        11,
+        11,
+        "X049912N00001"
+      ],
+      [
+        "FontaineMazurTheory.Local.Parameters.AtEll.Bst",
+        "Reciprocity/FontaineMazur/Local/Parameters/AtEll/PeriodRing.lean",
+        19,
+        19,
+        "X049912N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X049912N00012",
+    "start": 39,
+    "end": 40,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.polynomialGaloisAction_twoPiI",
+    "kind": "Theorem",
+    "title": "The Galois multiplier of the constant period polynomial",
+    "body": "<p>For g ∈ Gal(ℚ̄<sub>ℓ</sub>/ℚ<sub>ℓ</sub>), the specified polynomial action sends C(T) to <a href=\"#X048676N00001\">χ(g)</a> C(T), where C(T) is the constant polynomial of the <a href=\"#X035100N00027\">normalized period</a>.</p>",
+    "proof": "<p>Use the action formula for C(Tᵐ) times a polynomial. Take m = 1 and the second factor equal to 1. The action fixes 1, so the formula reduces to the stated identity.</p>",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Periods.Range.polynomialGaloisAction",
+        "Reciprocity/FontaineMazur/Local/Periods/HodgeTateRange/Action.lean",
+        30,
+        32,
+        "X048676N00006"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.polynomialGaloisAction_twoPiI_pow_mul",
+        "Reciprocity/FontaineMazur/Local/Periods/Invariants.lean",
+        26,
+        27,
+        "X049283N00005"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.Range.chi",
+        "Reciprocity/FontaineMazur/Local/Periods/HodgeTateRange/Action.lean",
+        14,
+        15,
+        "X048676N00001"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.twoPiI",
+        "Reciprocity/FontaineMazur/Local/Periods/PeriodRing.lean",
+        99,
+        99,
+        "X035100N00027"
+      ]
+    ]
+  },
+  {
+    "id": "X049912N00013",
+    "start": 42,
+    "end": 43,
+    "name": "FontaineMazurTheory.Local.Parameters.AtEll.polynomialFrobenius_twoPiI",
+    "kind": "Theorem",
+    "title": "The Frobenius multiplier of the constant period polynomial",
+    "body": "<p>The polynomial Frobenius acting on coefficients by fr and sending X to ℓX sends C(T) to ℓ C(T), with <a href=\"#X035100N00027\">T</a> the normalized period.</p>",
+    "proof": "<p>Specialize the formula for the m-fold Frobenius on C(Tᴹ) to m = M = 1 and simplify the first powers.</p>",
+    "sources": [
+      [
+        "FontaineMazurTheory.Local.Periods.frX",
+        "Reciprocity/FontaineMazur/Local/Periods/Invariants.lean",
+        30,
+        32,
+        "X049283N00006"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.polynomialFrobenius_twoPiI_pow",
+        "Reciprocity/FontaineMazur/Local/Periods/Invariants.lean",
+        44,
+        46,
+        "X049283N00011"
+      ],
+      [
+        "FontaineMazurTheory.Local.Periods.twoPiI",
+        "Reciprocity/FontaineMazur/Local/Periods/PeriodRing.lean",
+        99,
+        99,
+        "X035100N00027"
+      ]
+    ]
+  }
+]

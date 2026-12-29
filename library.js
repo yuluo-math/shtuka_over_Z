@@ -25,7 +25,7 @@ function cachedItem(key,loader){
 }
 async function download(file){
   const match=/^library\/notes\/(\d+)\.json$/.exec(file);
-  const hash=match?edition.noteHashes?.[+match[1]]:
+  const hash=file==='library/parallel-notes.pack'?edition.parallelHash:file==='library/exports.pack'?edition.exportsHash:match?edition.noteHashes?.[+match[1]]:
     /^library\/(?:mathlib|(?:uses|mentions)\/\d+)\.pack$/.test(file)?edition.linkHash:null;
   const res=await fetch(hash?file+'?v='+hash:file);
   if(!res.ok)throw Error('Could not open '+file+' ('+res.status+').');
@@ -58,7 +58,7 @@ const fileName=s=>readable(s.split('/').at(-1)).replaceAll('_',' ');
 const moduleName=m=>m.i===2911?'Challenge specifications':fileName(m.path);
 const entryRef=(id,title)=>`<a href="#${id}">${esc(title)}</a>`;
 const moduleRef=(i,title)=>entryRef(moduleId(i),title);
-const named=id=>Object.hasOwn(edition.notes,id)?id:manifest?.shortcuts[id]||id;
+const named=id=>Object.hasOwn(edition.notes,id)?id:edition.exampleNotes?.[id]||manifest?.shortcuts[id]||id;
 const canonical=id=>manifest?.aliases[id]||id;
 const noteData=async i=>moduleNotes.has(i)?dataFile('notes/'+String(i).padStart(6,'0')+'.json'):[];
 const crumb=links=>'<div class="breadcrumbs" aria-label="Location">'+links.join(' <span aria-hidden="true">/</span> ')+'</div>';
@@ -131,7 +131,7 @@ function divRow([i,path,lines,n,anonymous]){
   const dir=path.split('/').slice(0,-1),label=moduleNotes.get(i)?.length;
   return `<a class="row module-row" href="#${moduleId(i)}">
     <div>${dir.length?`<small>${printed(folderTitle(dir.join('/')))}</small>`:''}
-    <h3>${esc(fileName(path))}</h3><code>${printed(path)}.lean</code></div>
+    <h3>${esc(edition.titles[i]||fileName(path))}</h3><code>${printed(path)}.lean</code></div>
     <div class="right">${label?`<strong>${units(label,'reading note')}</strong>`:''}${units(n+anonymous,'header')}<small>${units(lines,'line')}</small></div>${arrow}</a>`;
 }
 function noteHighlights(ids,label){
@@ -150,9 +150,9 @@ async function divisionPage(div){
     <div class="statistics">${lineMeta([units(total,'module'),units(headers,'named header'),units(rows.reduce((n,r)=>n+r[2],0),'line')])}</div></div>
     ${details?`<article class="overview">${details.body}</article>`:''}
     ${noteHighlights(details?.links,'Selected entries')}
-    ${noteHighlights(withNotes.slice(0,10).map(([i,path])=>['read-'+i,edition.titles[i]||folderTitle(path)]),'English notes')}
+    ${noteHighlights(withNotes.slice(0,10).map(([i,path])=>['read-'+i,edition.titles[i]||folderTitle(path)]),'Expository notes')}
     <section id="division-files"><h2>Modules</h2>
-    ${listQuery('Filter by module or folder…',folderOptions(rows)+`<select data-order aria-label="Sort modules"><option value="alpha">By name</option><option value="dependency">By import depth</option><option value="usage">Most imported</option><option value="length">Most headers</option>${withNotes.length?'<option value="notes">With English notes</option>':''}</select>`)}</section>
+    ${listQuery('Filter by module or folder…',folderOptions(rows)+`<select data-order aria-label="Sort modules"><option value="alpha">By name</option><option value="dependency">By import depth</option><option value="usage">Most imported</option><option value="length">Most headers</option>${withNotes.length?'<option value="notes">With expository notes</option>':''}</select>`)}</section>
     ${sectionList('Imports from',data.imports)}${sectionList('Imported by',data.users)}
     <div class="locator">${files.map(f=>src(f,printed(f))).join(' ')}</div>${pagerLinks(near(j-1),near(j+1))}</div>`;
   return {title,body,bind(){

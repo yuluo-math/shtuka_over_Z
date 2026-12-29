@@ -29,7 +29,7 @@ for(let j=0;j<peers.length;j++){
 let anonymous=0,verbatim=0,holes=0;
 const white=s=>s.trim().replace(/\s+/g,' ');
 const shape=e=>[white(e.type),...e.groups.map(g=>white(g.raw)),'context',...e.context.map(g=>white(g.raw))];
-const discrepancies=[];
+const discrepancies=[],placeholders=[],identical=[];
 for(const i of [...queue.keys()].sort((a,b)=>a-b)){
   const items=read(i);
   for(const [j,k] of queue.get(i)){
@@ -49,7 +49,8 @@ for(const i of [...queue.keys()].sort((a,b)=>a-b)){
       assert.deepEqual(shape(given),shape(submitted).filter(s=>s!=='[Rank]'),tag);
       discrepancies.push([tag,given.qualified,'type',shape(given),shape(submitted)]);
     }
-    if(/\b(?:sorry|admit)\b/.test(given.value))holes++;
+    if(/\b(?:sorry|admit)\b/.test(given.value)){holes++;placeholders.push(j+1)}
+    else if(given.kind===submitted.kind&&given.parents===submitted.parents&&given.value===submitted.value&&given.sep===submitted.sep&&JSON.stringify(shape(given))===JSON.stringify(shape(submitted)))identical.push(j+1);
     assert(!/\b(?:sorry|admit)\b/.test(submitted.value),tag);
     pairs.set(tag,submitted.ln);
   }
@@ -63,6 +64,11 @@ for(const [name,role,k,line,derive,solutions,parent] of targets){
   assert.equal(pairs.get(key),ln);
   assert.equal(+key.slice(1,7),i);
 }
+const status={revision:m.revision,placeholders:placeholders.sort((a,b)=>a-b),same:identical.sort((a,b)=>a-b)};
+assert.equal(status.placeholders.length,516);
+if(process.argv.includes('--write'))fs.writeFileSync(path.join(lib,'specification.json'),JSON.stringify(status)+'\n');
+else assert.deepEqual(json('specification'),status);
+console.log(status.same.length+' pairs also have identical declaration bodies after comments are removed.');
 console.log('Compared '+peers.length+' pairs and '+targets.length+' target names with the source. '+anonymous+' anonymous instances, '+holes+' placeholder-bearing specifications.');
 console.log(verbatim+' pairs have the same written result type and binder lists after whitespace normalization.');
 for(const [tag,name] of discrepancies)console.log(tag+' · '+name+' has an additional [Rank] section binder.');

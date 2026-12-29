@@ -1,0 +1,235 @@
+[
+  {
+    "id": "X050234N00004",
+    "start": 15,
+    "end": 15,
+    "name": "EtaleCohomologyTheory.cmp",
+    "kind": "Definition",
+    "title": "Two coefficient descriptions at level ℓⁿ",
+    "body": "<p>Fix a prime ℓ. For a small scheme X and n,i ∈ ℕ put Rₙ = ℤ/ℓⁿℤ. Write Cₙⁱ for Hⁱ(X,Rₙ) in Rₙ-module sheaves and Tₙⁱ for Hⁱ(X,Rₙ) in ℤ<sub>ℓ</sub>-module sheaves via reduction. The additive comparison cₙⁱ ∶ Cₙⁱ ≃ Tₙⁱ uses the <a href=\"#X010998N00060\">restriction bijection</a> for the identity on the underlying additive group of Rₙ.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.ZModSheafCohomology",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        11,
+        11,
+        "X050234N00002"
+      ],
+      [
+        "EtaleCohomologyTheory.zmodPowRestrictScalars",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        12,
+        13,
+        "X050234N00003"
+      ],
+      [
+        "EtaleCohomologyTheory.RestrictScalarsIdentification.chg",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/SkyscraperProducts.lean",
+        550,
+        555,
+        "X010998N00061"
+      ],
+      [
+        "EtaleCohomologyTheory.chg_bij",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/SkyscraperProducts.lean",
+        543,
+        549,
+        "X010998N00060"
+      ],
+      [
+        "EtaleCohomologyTheory.TorsionEtaleCohomology",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/AdicCohomology.lean",
+        315,
+        315,
+        "X049601N00020"
+      ]
+    ]
+  },
+  {
+    "id": "X050234N00005",
+    "start": 16,
+    "end": 17,
+    "name": "EtaleCohomologyTheory.cmp_toZModPow_smul",
+    "kind": "Theorem",
+    "title": "Compatibility of the torsion comparison with scalars",
+    "body": "<p>Let ℓ be prime, a ∈ ℤ<sub>ℓ</sub> and ā its reduction in Rₙ = ℤ/ℓⁿℤ. For z ∈ Cₙⁱ, the <a href=\"#X050234N00004\">comparison</a> satisfies cₙⁱ(āz) = a cₙⁱ(z).</p>",
+    "proof": "<p>Apply the scalar formula for change of coefficients to the reduction map ℤ<sub>ℓ</sub> → Rₙ and the identity identification of the underlying additive groups. The scalar upstairs is precisely ā.</p>",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.cmp",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        15,
+        15,
+        "X050234N00004"
+      ],
+      [
+        "EtaleCohomologyTheory.zmodPowRestrictScalars",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        12,
+        13,
+        "X050234N00003"
+      ],
+      [
+        "EtaleCohomologyTheory.RestrictScalarsIdentification.chg_smul",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/SkyscraperProducts.lean",
+        582,
+        585,
+        "X010998N00066"
+      ]
+    ]
+  },
+  {
+    "id": "X050234N00006",
+    "start": 18,
+    "end": 21,
+    "name": "EtaleCohomologyTheory.cmp_symm_smul_toZModPow",
+    "kind": "Theorem",
+    "title": "Scalars under the inverse torsion comparison",
+    "body": "<p>For ℓ prime, a ∈ ℤ<sub>ℓ</sub> and x ∈ Tₙⁱ, the inverse of the <a href=\"#X050234N00004\">coefficient comparison</a> satisfies (cₙⁱ)⁻¹(ax) = ā(cₙⁱ)⁻¹(x), where ā is the image of a modulo ℓⁿ.</p>",
+    "proof": "<p>Apply the injective map cₙⁱ to both sides. On the right use <a href=\"#X050234N00005\">scalar compatibility</a>. Cancelling both occurrences of the comparison against its inverse gives ax on each side.</p>",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.cmp",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        15,
+        15,
+        "X050234N00004"
+      ],
+      [
+        "EtaleCohomologyTheory.cmp_toZModPow_smul",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        16,
+        17,
+        "X050234N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X050234N00007",
+    "start": 22,
+    "end": 27,
+    "name": "EtaleCohomologyTheory.mulN",
+    "kind": "Construction",
+    "title": "The torsion cohomology product",
+    "body": "<p>For i + j = k, define the ℤ<sub>ℓ</sub>-bilinear map Tₙⁱ × Tₙʲ → Tₙᵏ by taking both classes back through the <a href=\"#X050234N00004\">comparison</a>, composing the resulting Ext classes in the given order, and applying cₙᵏ.</p>",
+    "proof": "<p>Additivity in both arguments follows from the additive equivalences and the two distributivity laws for Ext composition. In either argument, pass a scalar through the <a href=\"#X050234N00006\">inverse comparison</a> by reducing it modulo ℓⁿ. Pull it outside the Ext composition and use the <a href=\"#X050234N00005\">forward scalar rule</a> to recover the ℤ<sub>ℓ</sub>-action.</p>",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.cmp",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        15,
+        15,
+        "X050234N00004"
+      ],
+      [
+        "EtaleCohomologyTheory.cmp_toZModPow_smul",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        16,
+        17,
+        "X050234N00005"
+      ],
+      [
+        "EtaleCohomologyTheory.cmp_symm_smul_toZModPow",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        18,
+        21,
+        "X050234N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X050234N00022",
+    "start": 99,
+    "end": 113,
+    "name": "EtaleCohomologyTheory.chg_symm_reduction_comp",
+    "kind": "Theorem",
+    "title": "Reduction and composition of Ext classes",
+    "body": "<p>Let ℓ be prime and m ≤ n. For Cₙⁱ = Hⁱ(X,ℤ/ℓⁿℤ) formed over ℤ/ℓⁿℤ, write r for the map to Cₘⁱ induced by reducing the coefficient module and then undoing restriction from level m to level n. For i + j = k, r preserves the Ext composition Cₙⁱ × Cₙʲ → Cₙᵏ.</p>",
+    "proof": "<p>Apply the injective change-of-coefficients equivalence from level m to the restricted module. Its composition law rewrites the right side in terms of the changed first class and the restricted Ext class of the second.</p><p>The coefficient map is postcomposition with its degree-zero sheaf map. Associating it to the second class first therefore gives the reduced composite. Since the reduction map takes 1 to 1, the formula for change of coefficients via the unit writes that reduced second class as the same degree-zero map followed by the restricted Ext class of its level-m representative. Reassociate past this degree-zero middle term. This is exactly the expression obtained on the right.</p>",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.zmodPowRestrictIdent",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        74,
+        75,
+        "X050234N00017"
+      ],
+      [
+        "EtaleCohomologyTheory.zmodPowReductionMap",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        76,
+        81,
+        "X050234N00018"
+      ],
+      [
+        "EtaleCohomologyTheory.etaleExt_map_eq_comp_mk",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        59,
+        60,
+        "X050234N00013"
+      ],
+      [
+        "EtaleCohomologyTheory.RestrictScalarsIdentification.chg_comp",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/SkyscraperProducts.lean",
+        591,
+        596,
+        "X010998N00068"
+      ],
+      [
+        "EtaleCohomologyTheory.RestrictScalarsIdentification.chg_eq_ext",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/SkyscraperProducts.lean",
+        609,
+        612,
+        "X010998N00070"
+      ]
+    ]
+  },
+  {
+    "id": "X050234N00023",
+    "start": 114,
+    "end": 116,
+    "name": "EtaleCohomologyTheory.red_mul",
+    "kind": "Theorem",
+    "title": "Reduction preserves the torsion cohomology product",
+    "body": "<p>Let ℓ be prime and m ≤ n. For x ∈ Tₙⁱ and y ∈ Tₙʲ, writing red for the maps on torsion étale cohomology from level n to level m, one has in degree k = i + j</p><div class=\"formula\">red(x · y) = red(x) · red(y).</div>",
+    "proof": "<p>Expand both <a href=\"#X050234N00007\">products</a> through the comparisons with Ext over the residue rings. The inverse comparison after reduction is the residue-ring reduction of the inverse comparison. Use this on x and y, then use <a href=\"#X050234N00022\">compatibility with Ext composition</a> to combine their reductions into one. Compatibility of the forward comparison with reduction gives the left side.</p>",
+    "sources": [
+      [
+        "EtaleCohomologyTheory.mulN",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        22,
+        27,
+        "X050234N00007"
+      ],
+      [
+        "EtaleCohomologyTheory.mulN_def",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        28,
+        29,
+        "X050234N00008"
+      ],
+      [
+        "EtaleCohomologyTheory.symm_red",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        95,
+        98,
+        "X050234N00021"
+      ],
+      [
+        "EtaleCohomologyTheory.chg_symm_reduction_comp",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        99,
+        113,
+        "X050234N00022"
+      ],
+      [
+        "EtaleCohomologyTheory.cmp_red",
+        "Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean",
+        88,
+        94,
+        "X050234N00020"
+      ]
+    ]
+  }
+]

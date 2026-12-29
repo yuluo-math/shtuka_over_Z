@@ -98,7 +98,7 @@ function check(i,row){
         const html=body+' '+(proof||'');
         if(/<(?:script|img|iframe|object|style|form|input|svg|embed|base|link)\b|<[^>]+\s(?:on\w+|srcdoc|style)\s*=/i.test(html))throw Error('HTML safety');
         if(linked)for(const href of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)){
-          if(!/^#(?:[A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5})$/.test(href[1])&&
+          if(!(href[1].startsWith('#U')&&Object.hasOwn(associated.edition.notes,href[1].slice(1)))&&!/^#(?:[A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5})$/.test(href[1])&&
              !href[1].startsWith('https://github.com/leanprover-community/mathlib4/blob/'+associated.edition.mentions.mathlib.revision+'/Mathlib/'))
              throw Error('Unexpected reference '+href[1]);
         }

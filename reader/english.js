@@ -27,20 +27,95 @@ const English=(()=>{
     return s.replace(/^_root_\./,'').replace(/[«»]/g,'').replace(/([a-z])([A-Z])/g,'$1 $2')
       .replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replaceAll('_',' ').replace(/\s+/g,' ').trim();
   }
+  const mathematicalWords=new Map(Object.entries({
+    add:'sum',mul:'product',sub:'difference',div:'quotient',prod:'product',sum:'sum',
+    smul:'scalar multiple',inv:'inverse',pow:'power',rpow:'real power',zpow:'integer power',
+    tr:'trace',ker:'kernel',coker:'cokernel',deg:'degree',rk:'rank',det:'determinant',
+    coeff:'coefficient',eval:'evaluation',aeval:'algebra evaluation',abs:'absolute value',
+    sup:'supremum',inf:'infimum',iSup:'indexed supremum',iInf:'indexed infimum',
+    comp:'composition',id:'identity',hom:'homomorphism',iso:'isomorphism',equiv:'equivalence',
+    dist:'distance',diam:'diameter',finrank:'dimension',card:'cardinality',ncard:'cardinality',
+    linearIndependent:'linear independence',nonempty:'nonemptiness',subsingleton:'uniqueness',
+    continuous:'continuity',measurable:'measurability',integrable:'integrability',
+    differentiable:'differentiability',summable:'summability',tendsto:'convergence',
+    isClosed:'closedness',isOpen:'openness',isCompact:'compactness',isUnit:'unit condition',
+    injective:'injectivity',surjective:'surjectivity',bijective:'bijectivity',mono:'monotonicity',
+    eq_zero:'vanishing',ne_zero:'nonvanishing',eq_one:'equality to one',ne_one:'inequality with one',
+    lt_one:'strict bound by one',le_one:'bound by one',lt_zero:'negativity',le_zero:'nonpositivity',
+    eq:'equality',ne:'inequality',le:'upper bound',lt:'strict bound',ge:'lower bound',gt:'strict lower bound',
+    pos:'positivity',nonneg:'nonnegativity',nonpos:'nonpositivity',mem:'membership',notMem:'nonmembership',
+    natDegree:'polynomial degree',natCast:'natural number cast',intCast:'integer cast',
+    GLn:'GLₙ',SLn:'SLₙ',Zp:'ℤₚ',Qp:'ℚₚ',Frob:'Frobenius',Fintype:'finite type',
+    lim:'limit',coe:'coercion',im:'image',dim:'dimension',
+    gens:'generators',rep:'representation',reps:'representations',proj:'projection',eq_iff:'an equality criterion',
+    norm_le_of_pow:'a norm bound from a power estimate',exists_limit:'existence of a limit',exists_lift:'existence of a lift',
+    exists_level:'existence of a level',exists_form:'existence of a form',exists_inverse:'existence of an inverse',
+    exists_generator:'existence of a generator',exists_basis:'existence of a basis',exists_homotopy:'existence of a homotopy',
+    exists_chart:'existence of a chart',exists_place:'existence of a place',exists_section:'existence of a section',
+    exists_model:'existence of a model',exists_rep:'existence of a representation',exists_hom:'existence of a homomorphism',
+    exists_frame:'existence of a frame',exists_sum:'existence of a sum',exists_pair:'existence of a pair',
+    map_mul:'preservation of multiplication',map_add:'preservation of addition',map_sub:'preservation of subtraction',
+    map_zero:'preservation of zero',map_one:'preservation of one',map_pow:'preservation of powers',
+    map_inv:'preservation of inverses',map_smul:'compatibility with scalar multiplication',map_comp:'compatibility with composition',
+    map_id:'preservation of the identity',map_sum:'preservation of sums',map_prod:'preservation of products',
+    sum_pow:'sum of powers',mul_pow:'power of a product',pow_mul:'power of a power',mem_iff:'a membership criterion',
+    dist_eq_zero_iff:'a criterion for zero distance',act_one:'action of the identity',of_le:'consequence of an upper bound',
+    of_equiv:'transport through an equivalence',of_eq_zero:'consequence of vanishing',sum_le:'an upper bound for the sum',
+    contDiffAt:'smoothness at a point',contDiffOn:'smoothness on a set',contDiff:'smoothness',
+    ofFinite:'finiteness',ae:'almost everywhere',atTop:'at the upper limit',atBot:'at the lower limit',
+    inl:'left inclusion',inr:'right inclusion',fst:'first projection',snd:'second projection',
+    eqOn:'equality on a subset',zero:'zero',one:'one',top:'top',bot:'bottom'
+  }));
+  const relationMarks=new Map(Object.entries({eq:'=',ne:'≠',le:'≤',lt:'<',ge:'≥',gt:'>',mem:'∈',notMem:'∉',subset:'⊆',dvd:'∣',iff:'⇔'}));
+  const endings=new Map(Object.entries({
+    pos:'positivity of',nonneg:'nonnegativity of',nonpos:'nonpositivity of',eq:'an identity for',
+    ne:'an inequality for',le:'an upper bound for',lt:'a strict upper bound for',ge:'a lower bound for',gt:'a strict lower bound for',
+    inj:'injectivity of',injective:'injectivity of',surj:'surjectivity of',surjective:'surjectivity of',
+    bijective:'bijectivity of',mono:'monotonicity of',congr:'congruence for',ext:'extensionality for',
+    iff:'a criterion for',comm:'commutativity of',assoc:'associativity of',continuous:'continuity of',
+    mem:'membership of',notMem:'nonmembership of',spec:'the defining property of'
+  }));
+  const topicWords=s=>mathematicalWords.get(s)||words(s).replace(/\b([a-z])([A-Z])/g,'$1 $2')
+    .replace(/(?<=\p{Ll} )\p{Lu}(?=\p{Ll})/gu,c=>c.toLowerCase())
+    .replace(/\b(Galois|Frobenius|Hecke|Weil|Borel|Haar|Cartan|Artin|Tate|Cauchy|Fourier|Euler|Hilbert|Langlands|Schur|Lie|Gram|Lagrange|Hermitian|Fourier|Witt|Dirichlet|Sylow|Gauss|Lebesgue|Betti|Taylor|Newton|Hodge|Chow|Dedekind|Schwartz|Hadamard|Banach)\b/gi,upper)
+    .replace(/\b(nat|int|rat) Cast\b/gi,'$1 cast');
+  function resultTopic(parts,depth=0){
+    const key=parts.join('_');
+    if(parts.length<2||depth>3||mathematicalWords.has(key))return topicWords(key);
+    const before=j=>topicWords(parts.slice(0,j).join('_')),after=j=>topicWords(parts.slice(j+1).join('_'));
+    const first=parts[0],last=parts.at(-1),end=parts.length-1;
+    const recur=a=>resultTopic(a,depth+1);
+    // Separate the premise before looking for infix signs. In particular,
+    // x_le_of_y does not compare x with an expression named "of y".
+    const of=parts.indexOf('of',1);
+    if(of>0&&of<end&&parts[of+1]!=='of')return recur(parts.slice(0,of))+' from '+recur(parts.slice(of+1));
+    const iff=parts.indexOf('iff',1);
+    if(iff>0&&iff<end)return recur(parts.slice(0,iff))+' ⇔ '+recur(parts.slice(iff+1));
+    if(first==='of')return 'consequence of '+recur(parts.slice(1));
+    if(first==='exists'||first==='existsUnique')
+      return (first==='exists'?'existence':'unique existence')+' · '+recur(parts.slice(1));
+    if(first==='eventually')return 'eventually · '+recur(parts.slice(1));
+    if(last==='iff')return 'a criterion for '+recur(parts.slice(0,-1));
+    if(last==='atEveryPrime')return recur(parts.slice(0,-1))+' at every prime';
+    if(last==='holds'||last==='holds₂')return before(end)+(last==='holds₂'?' II':'');
+    if(last==='of')return before(end)+' under additional assumptions';
+    const rel=parts.findIndex((s,j)=>j>0&&j<end&&relationMarks.has(s));
+    if(rel>0&&!relationMarks.has(parts[rel+1]))return before(rel)+' '+relationMarks.get(parts[rel])+' '+after(rel);
+    if(last==='apply')return 'evaluation of '+before(end);
+    if(endings.has(last))return endings.get(last)+' '+before(end);
+    if(first==='mem'||first==='notMem')return (first==='mem'?'membership in ':'nonmembership in ')+after(0);
+    if(first==='eq')return 'equality with '+after(0);
+    if(first==='ne')return 'inequality with '+after(0);
+    if(first==='le'||first==='lt')return (first==='le'?'a bound by ':'a strict bound by ')+after(0);
+    if(first==='continuous'||first==='measurable'||first==='integrable'||first==='differentiable'||first==='injective'||first==='surjective')return topicWords(first)+' of '+after(0);
+    if(first==='isClosed'||first==='isOpen'||first==='isCompact')return topicWords(first)+' of '+after(0);
+    return topicWords(key).replace(/\b(add|mul|smul|inv|pow|finrank|sub|det|card|natDegree|coeff|ncard|trk|ker|tr|prod|eval|comp|dist|sup|inf|abs|hom|iso|prod|div|deg|dim|rk)\b/g,w=>mathematicalWords.get(w)||w);
+  }
   function title(name,kind,line=0){
     if(!name)return (kind==='example'?'Example':'Instance')+(line?' at line '+line:'');
     const pieces=name.split('.'),key=pieces.at(-1),ns=pieces.at(-2);
-    let text=glossary.get(key);
-    if(!text){
-      const a=key.replace(/^_+|_+$/g,'').split('_');
-      const rels={eq:'=',ne:'≠',le:'≤',lt:'<',ge:'≥',gt:'>',iff:'⇔',of:'from',mem:'∈',subset:'⊆'};
-      const cut=a.findIndex((w,j)=>j>0&&j<a.length-1&&Object.hasOwn(rels,w));
-      if(cut>0)text=words(a.slice(0,cut).join('_'))+' '+rels[a[cut]]+' '+words(a.slice(cut+1).join('_'));
-      else if(a.length>1&&glossary.has(a.at(-1))&&['nonneg','nonpos','pos','ne','le','lt','congr','inj','surj','iff','ext'].includes(a.at(-1)))
-        text=glossary.get(a.at(-1))+' of '+words(a.slice(0,-1).join('_'));
-      else text=words(key);
-    }
-    return upper(text||kindName(kind))+(ns&&ns!=='_root_'?' · '+words(ns):'');
+    const text=glossary.get(key)||resultTopic(key.replace(/^_+|_+$/g,'').split('_').filter(Boolean));
+    return upper(text||kindName(kind))+(ns&&ns!=='_root_'?' · '+topicWords(ns):'');
   }
   function references(items,link){
     const full=new Map(),partial=new Map(),prev=new Map();

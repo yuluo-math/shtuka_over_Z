@@ -1,0 +1,181 @@
+[
+  {
+    "id": "X006416N00001",
+    "start": 8,
+    "end": 16,
+    "name": "GaussianFoundations.Super",
+    "kind": "Definition",
+    "title": "A bounded supermodular optimization problem",
+    "body": "<p>On a bounded ranked lattice, choose a nonempty set P stable under joins and meets and a real function d bounded above on P. Its upper level sets {x ∈ P ∣ d(x) ≥ c} must be closed for all real c. Supermodularity requires</p><div class=\"formula\">d(x) + d(y) ≤ d(x ∨ y) + d(x ∧ y)   for x,y ∈ P.</div><p>For a real weight w write H(w) = sup<sub>x ∈ P</sub>(d(x) + w rk x) and gap(w,x) = H(w) − d(x) − w rk x.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "GaussianFoundations.RankLattice",
+        "GaussianModel/Foundations/LinearAlgebra/Lattice.lean",
+        6,
+        12,
+        "X003306N00001"
+      ],
+      [
+        "GaussianFoundations.Super.H",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        21,
+        21,
+        "X006416N00002"
+      ],
+      [
+        "GaussianFoundations.Super.gap",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        40,
+        40,
+        "X006416N00009"
+      ]
+    ]
+  },
+  {
+    "id": "X006416N00014",
+    "start": 55,
+    "end": 59,
+    "name": "GaussianFoundations.Super.of_tendsto",
+    "kind": "Theorem",
+    "title": "Passing a varying lower bound to the limit",
+    "body": "<p>Consider a <a href=\"#X006416N00001\">bounded supermodular problem</a>. If z tends to x and a tends to c along a common filter, and frequently z ∈ P with a ≤ d(z), then x ∈ P and c ≤ d(x).</p>",
+    "proof": "<p>Fix e &lt; c. Eventually e ≤ a, so frequently z belongs to the closed set {y ∈ P ∣ e ≤ d(y)}. Its limit x belongs to that set. Taking e = c − 1 first gives x ∈ P. Since e was arbitrary below c, density of the real order gives c ≤ d(x).</p>",
+    "sources": [
+      [
+        "GaussianFoundations.Super",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        8,
+        16,
+        "X006416N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X006416N00019",
+    "start": 84,
+    "end": 87,
+    "name": "GaussianFoundations.Super.excess_submodular₃",
+    "kind": "Theorem",
+    "title": "Submodularity of excess over a fixed element",
+    "body": "<p>In a bounded ranked lattice fix a and set e(x) = <a href=\"#X003306N00007\">exc(x,a)</a> = rk(x ∨ a) − rk a. For all x,y one has</p><div class=\"formula\">e(x ∨ y) + e(x ∧ y) ≤ e(x) + e(y).</div>",
+    "proof": "<p>Apply rank modularity to x ∨ a and y ∨ a. Their join is (x ∨ y) ∨ a and their meet dominates (x ∧ y) ∨ a. Use monotonicity of rank on this meet and subtract twice rk a.</p>",
+    "sources": [
+      [
+        "GaussianFoundations.exc",
+        "GaussianModel/Foundations/LinearAlgebra/Lattice.lean",
+        23,
+        23,
+        "X003306N00007"
+      ],
+      [
+        "GaussianFoundations.RankLattice",
+        "GaussianModel/Foundations/LinearAlgebra/Lattice.lean",
+        6,
+        12,
+        "X003306N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X006416N00022",
+    "start": 104,
+    "end": 120,
+    "name": "GaussianFoundations.Super.exists_limsup",
+    "kind": "Theorem",
+    "title": "A limit of tail joins for near-maximizers",
+    "body": "<p>In a complete bounded ranked lattice consider a <a href=\"#X006416N00001\">bounded supermodular problem</a> at fixed weight w. Suppose zₙ ∈ P has gap at most 2<sup>−n</sup> for each n ≥ 0. There is x ∈ P with gap at most zero and exc(zₙ,x) → 0.</p>",
+    "proof": "<ol><li>For fixed n take the successive joins of zₙ,…,z<sub>n+m</sub>. The gap of a join is at most the sum of the gaps. Thus each such join belongs to P and has gap at most 2·2<sup>−n</sup> − 2<sup>−(n+m)</sup>.</li><li>The increasing sequence of joins converges to some uₙ. Closedness of the gap sublevel set gives uₙ ∈ P with gap ≤ 2·2<sup>−n</sup>. Every term of the tail is ≤ uₙ. Deleting the first term can only decrease the limiting join, so the uₙ form a decreasing sequence and converge to x.</li><li>Pass to the limit in the gap bound to obtain x ∈ P and gap ≤ 0. Finally 0 ≤ exc(zₙ,x) ≤ exc(uₙ,x) ≤ dist(uₙ,x), which tends to zero.</li></ol>",
+    "sources": [
+      [
+        "GaussianFoundations.Super",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        8,
+        16,
+        "X006416N00001"
+      ],
+      [
+        "GaussianFoundations.Super.gap_sup_le",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        52,
+        53,
+        "X006416N00013"
+      ],
+      [
+        "GaussianFoundations.Super.gap_of_tendsto",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        61,
+        64,
+        "X006416N00015"
+      ],
+      [
+        "GaussianFoundations.Super.isClosed_gap",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        66,
+        67,
+        "X006416N00016"
+      ],
+      [
+        "GaussianFoundations.Super.exists_tendsto",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        95,
+        102,
+        "X006416N00021"
+      ]
+    ]
+  },
+  {
+    "id": "X006416N00023",
+    "start": 122,
+    "end": 136,
+    "name": "GaussianFoundations.Super.exists_best",
+    "kind": "Theorem",
+    "title": "A greatest maximizer of the weighted degree",
+    "body": "<p>In a complete bounded ranked lattice consider a <a href=\"#X006416N00001\">bounded supermodular problem</a>. For every real w there is a greatest element among the x ∈ P with gap(w,x) ≤ 0, equivalently among the maximizers of d(x) + w rk x.</p>",
+    "proof": "<ol><li>For each n choose zₙ ∈ P with gap ≤ 2<sup>−n</sup>. If this failed then H(w) − 2<sup>−n</sup> would be an upper bound for the objective, contradicting the definition of H. The <a href=\"#X006416N00022\">limit of tail joins</a> yields a maximizer.</li><li>The ranks of maximizers are bounded above by the top rank. Take a sequence of maximizers whose ranks tend to their supremum r. Apply the same tail-join lemma to get a maximizer x with exc(zₙ,x) → 0. Since rk zₙ ≤ rk x + exc(zₙ,x), we have r ≤ rk x.</li><li>For any other maximizer y, its join with x is still a maximizer by the gap inequality for joins. Thus rk(x ∨ y) ≤ r ≤ rk x. Rank equality for comparable elements gives x ∨ y = x and hence y ≤ x.</li></ol>",
+    "sources": [
+      [
+        "GaussianFoundations.Super",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        8,
+        16,
+        "X006416N00001"
+      ],
+      [
+        "GaussianFoundations.Super.H_le",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        30,
+        30,
+        "X006416N00005"
+      ],
+      [
+        "GaussianFoundations.Super.gap",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        40,
+        40,
+        "X006416N00009"
+      ],
+      [
+        "GaussianFoundations.Super.gap_nonneg",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        42,
+        42,
+        "X006416N00010"
+      ],
+      [
+        "GaussianFoundations.Super.gap_sup_le",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        52,
+        53,
+        "X006416N00013"
+      ],
+      [
+        "GaussianFoundations.Super.exists_limsup",
+        "GaussianModel/Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean",
+        104,
+        120,
+        "X006416N00022"
+      ]
+    ]
+  }
+]

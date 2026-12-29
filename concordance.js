@@ -27,7 +27,8 @@ async function parallelLinks(i){
     const counterpart=i===2911?named(matches[at]):entryId(2911,at+1);
     const label=i===2911?'Read the submitted solution →':'Read the specification →';
     const pos=bySpec.get(at);
-    return `<div class="locator counterpart">${entryRef(counterpart,label)}${pos?entryRef('c-'+pos,'Compare both texts') : ''}</div>`;
+    const context=at===1418||at===1419?'<p class="hint">The solution section includes an extra [Rank] variable. It is absent from this specification.</p>':'';
+    return `${context}<div class="locator counterpart">${entryRef(counterpart,label)}${pos?entryRef('c-'+pos,'Compare both texts') : ''}</div>`;
   };
 }
 async function pairedSolution([id,i,ln]){
@@ -72,7 +73,7 @@ async function comparatorTarget(pos){
   const end=derive||parentNote.end;
   const related=rows.map((x,j)=>[j+1,x]).filter(([n,x])=>n!==pos&&x[6]===parent);
   const specId=entryId(2911,k),spec=(await noteData(2911)).find(e=>e.id===specId);
-  const specText=spec?{...spec,proofTitle:spec.placeholder?'Proof status':'Verification',
+  const specText=spec?{...spec,proofTitle:argumentHeading(spec),
     proof:spec.proof||(spec.placeholder?'<p>The specification uses a placeholder. The submitted solution follows below.</p>':'')}:parentNote;
   const list=await Promise.all(solutions.map(pairedSolution));
   const next=n=>n>0&&n<=rows.length?['c-'+n,'Target '+n]:null;
@@ -82,7 +83,7 @@ async function comparatorTarget(pos){
       ${role==='generated'?`<p>The comparator names an auxiliary proof generated for <code>${printed(name.split('._proof_')[0])}</code>. The excerpts locate the enclosing declaration. The numbered proof has no separate written declaration at this location.</p>`:''}
       ${derive?`<p>The corresponding instance comes from the <code>deriving</code> clause of <code>${printed(parent)}</code> at line ${derive}.</p>`:''}
       <h2>Specification</h2>
-      <section class="mathematical-note generated"><div class="eyebrow">${spec?editorialCaption:'Automatic English rendering'}</div>${englishParts(specText)}
+      <section class="mathematical-note generated"><div class="eyebrow">${spec?editorialCaption:specText.shared?'Shared expository note':'Automatic English rendering'}</div>${englishParts(specText)}${sharedNotice(specText.shared)}
       <p class="target-name">${printed(name)}</p>
       <p>${entryRef(specId,parent)} · ${pin(m,line,end,'Challenge.lean, '+(line===end?'line '+line:'lines '+line+'–'+end))}</p>
       ${textPanel(m,line,end,false,'Lean specification')}</section>

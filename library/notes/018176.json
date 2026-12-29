@@ -1,0 +1,712 @@
+[
+  {
+    "id": "X018176N00001",
+    "start": 9,
+    "end": 9,
+    "name": "GaussianFoundations.pack",
+    "kind": "Definition",
+    "title": "Packing by a relation",
+    "body": "<p>In a <a href=\"#X003305N00028\">linear structure</a> let Ψ be a subobject in arity I ⊔ J, with ⊔ here the disjoint union of finite index sets. Write π₁,π₂ for the coordinate projections. For a subobject X of arity I define</p><div class=\"formula\">P<sub>Ψ</sub>(X) = π₂(Ψ ∧ π₁<sup>−1</sup>X).</div><p>This is called packing X by Ψ.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018176N00002",
+    "start": 10,
+    "end": 10,
+    "name": "GaussianFoundations.unpack",
+    "kind": "Definition",
+    "title": "Unpacking by a relation",
+    "body": "<p>With Ψ and π₁,π₂ as in <a href=\"#X018176N00001\">the packing definition</a>, for Y in arity J define U<sub>Ψ</sub>(Y) = π₁(Ψ ∧ π₂<sup>−1</sup>Y).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018176N00003",
+    "start": 12,
+    "end": 12,
+    "name": "GaussianFoundations.packBase",
+    "kind": "Definition",
+    "title": "The base of a packing relation",
+    "body": "<p>For a relation Ψ in arity I ⊔ J let Δ send a singleton coordinate to the constant I-tuple. Define B<sub>Ψ</sub> = Δ<sup>−1</sup>(π₁Ψ), a singleton subobject, using <a href=\"#X003305N00008\">the coordinate pullback matrix</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018176N00004",
+    "start": 14,
+    "end": 15,
+    "name": "GaussianFoundations.packAlong",
+    "kind": "Definition",
+    "title": "Repeating a packing along another index set",
+    "body": "<p>Let Φ have arity I ⊔ {∗}. For finite K define Φ<sub>K</sub> in arity (K × I) ⊔ K by intersecting the inverse images of Φ under all restrictions to a row {k} × I and output coordinate k, one for each k ∈ K.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018176N00005",
+    "start": 17,
+    "end": 18,
+    "name": "GaussianFoundations.exists_elim",
+    "kind": "Lemma",
+    "title": "Splitting a tuple on a disjoint union",
+    "body": "<p>For a predicate p on tuples indexed by I ⊔ J, there exists a tuple z satisfying p exactly when there exist x,y on I,J such that p holds on the concatenated tuple (x,y).</p>",
+    "proof": "<p>In one direction restrict z along the two inclusions. The resulting concatenation equals z because the two blocks exhaust the disjoint union. In the other direction use the given concatenation as z.</p>"
+  },
+  {
+    "id": "X018176N00006",
+    "start": 20,
+    "end": 20,
+    "name": "GaussianFoundations.mem_pack",
+    "kind": "Lemma",
+    "title": "Membership after packing",
+    "body": "<p>A tuple y belongs to P<sub>Ψ</sub>(X) exactly when there is an x ∈ X with (x,y) ∈ Ψ.</p>",
+    "proof": "<p>Expand <a href=\"#X018176N00001\">packing</a> by the <a href=\"#X003305N00039\">matrix image criterion</a> and write the witness as two blocks by <a href=\"#X018176N00005\">tuple decomposition</a>. Its first block must be in X and its second must equal y. These conditions are sufficient by taking the concatenation.</p>"
+  },
+  {
+    "id": "X018176N00007",
+    "start": 21,
+    "end": 21,
+    "name": "GaussianFoundations.mem_unpack",
+    "kind": "Lemma",
+    "title": "Membership after unpacking",
+    "body": "<p>A tuple x belongs to U<sub>Ψ</sub>(Y) exactly when some y ∈ Y satisfies (x,y) ∈ Ψ.</p>",
+    "proof": "<p>Expand <a href=\"#X018176N00002\">unpacking</a> and use <a href=\"#X018176N00005\">tuple decomposition</a> on the image witness. The first projection is x and the second lies in Y, which gives precisely the condition.</p>"
+  },
+  {
+    "id": "X018176N00008",
+    "start": 23,
+    "end": 24,
+    "name": "GaussianFoundations.mem_packAlong",
+    "kind": "Lemma",
+    "title": "Rowwise membership in a repeated relation",
+    "body": "<p>For x indexed by K × I and y by K, (x,y) ∈ Φ<sub>K</sub> if and only if (x(k,·),y(k)) ∈ Φ for all k ∈ K, writing y(k) as a singleton tuple.</p>",
+    "proof": "<p>Expand <a href=\"#X018176N00004\">the repeated relation</a>. Each <a href=\"#X003305N00040\">inverse image condition</a> is the membership in Φ of the indicated row and output coordinate. Take their conjunction over k.</p>"
+  },
+  {
+    "id": "X018176N00009",
+    "start": 26,
+    "end": 26,
+    "name": "GaussianFoundations.pack_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of packing",
+    "body": "<p>If X ≤ X′, then P<sub>Ψ</sub>(X) ≤ P<sub>Ψ</sub>(X′).</p>",
+    "proof": "<p>By <a href=\"#X018176N00006\">the membership test</a>, each witness x ∈ X also belongs to X′. It certifies membership in the larger packed subobject.</p>"
+  },
+  {
+    "id": "X018176N00010",
+    "start": 27,
+    "end": 27,
+    "name": "GaussianFoundations.unpack_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity of unpacking",
+    "body": "<p>If Y ≤ Y′, then U<sub>Ψ</sub>(Y) ≤ U<sub>Ψ</sub>(Y′).</p>",
+    "proof": "<p>In <a href=\"#X018176N00007\">the witness criterion</a>, a witness y ∈ Y belongs to Y′ as well.</p>"
+  },
+  {
+    "id": "X018176N00011",
+    "start": 29,
+    "end": 29,
+    "name": "GaussianFoundations.Class.pack",
+    "kind": "Lemma",
+    "title": "A linear class is closed under packing",
+    "body": "<p>Suppose a <a href=\"#X008851N00001\">linear class</a> 𝒞 contains Ψ and X. Then 𝒞 contains P<sub>Ψ</sub>(X).</p>",
+    "proof": "<p>Form the inverse image of X under π₁, take its meet with Ψ and map by π₂. The three closure properties of the class give <a href=\"#X018176N00001\">the packed subobject</a>.</p>"
+  },
+  {
+    "id": "X018176N00012",
+    "start": 30,
+    "end": 30,
+    "name": "GaussianFoundations.Class.unpack",
+    "kind": "Lemma",
+    "title": "A linear class is closed under unpacking",
+    "body": "<p>If a <a href=\"#X008851N00001\">linear class</a> 𝒞 contains Ψ and Y, then it contains U<sub>Ψ</sub>(Y).</p>",
+    "proof": "<p>Use closure under inverse image by π₂, meet with Ψ and image by π₁, in the order of <a href=\"#X018176N00002\">the unpacking definition</a>.</p>"
+  },
+  {
+    "id": "X018176N00013",
+    "start": 31,
+    "end": 31,
+    "name": "GaussianFoundations.Class.packBase",
+    "kind": "Lemma",
+    "title": "The base belongs to the class of the relation",
+    "body": "<p>If a <a href=\"#X008851N00001\">linear class</a> contains Ψ, it contains B<sub>Ψ</sub>.</p>",
+    "proof": "<p>First map by π₁ and then take the inverse image under the constant-tuple map. Both operations preserve the class, giving <a href=\"#X018176N00003\">the base</a>.</p>"
+  },
+  {
+    "id": "X018176N00014",
+    "start": 32,
+    "end": 32,
+    "name": "GaussianFoundations.Class.packAlong",
+    "kind": "Lemma",
+    "title": "Repeating a relation inside a linear class",
+    "body": "<p>If a linear class 𝒞 contains Φ, then it contains Φ<sub>K</sub> for every finite K.</p>",
+    "proof": "<p>Each restricted inverse image is in 𝒞 by <a href=\"#X008851N00001\">class closure</a>. Use <a href=\"#X008851N00008\">closure under finite intersections</a> in <a href=\"#X018176N00004\">the repeated construction</a>.</p>"
+  },
+  {
+    "id": "X018176N00015",
+    "start": 34,
+    "end": 34,
+    "name": "GaussianFoundations.Hom.map_pack",
+    "kind": "Lemma",
+    "title": "A homomorphism commutes with packing",
+    "body": "<p>For a <a href=\"#X008851N00035\">homomorphism</a> φ of linear structures, φ(P<sub>Ψ</sub>(X)) = P<sub>φΨ</sub>(φX).</p>",
+    "proof": "<p>Expand <a href=\"#X018176N00001\">the packing expression</a>. Move φ through the matrix image and inverse image by the homomorphism axioms and through the <a href=\"#X008851N00039\">meet</a>. The resulting expression defines the packing on the target structure.</p>"
+  },
+  {
+    "id": "X018176N00016",
+    "start": 35,
+    "end": 35,
+    "name": "GaussianFoundations.Hom.map_unpack",
+    "kind": "Lemma",
+    "title": "A homomorphism commutes with unpacking",
+    "body": "<p>For a homomorphism φ, φ(U<sub>Ψ</sub>(Y)) = U<sub>φΨ</sub>(φY).</p>",
+    "proof": "<p>Apply <a href=\"#X008851N00035\">preservation of images and inverse images</a> and <a href=\"#X008851N00039\">preservation of meets</a> to <a href=\"#X018176N00002\">the unpacking expression</a>.</p>"
+  },
+  {
+    "id": "X018176N00017",
+    "start": 36,
+    "end": 36,
+    "name": "GaussianFoundations.Hom.map_packBase",
+    "kind": "Lemma",
+    "title": "A homomorphism preserves the base construction",
+    "body": "<p>For a homomorphism φ, φ(B<sub>Ψ</sub>) = B<sub>φΨ</sub>.</p>",
+    "proof": "<p>By <a href=\"#X008851N00035\">the homomorphism identities</a>, φ commutes with the first projection image and the constant-tuple inverse image used in <a href=\"#X018176N00003\">the definition of the base</a>.</p>"
+  },
+  {
+    "id": "X018176N00018",
+    "start": 37,
+    "end": 37,
+    "name": "GaussianFoundations.Hom.map_packAlong",
+    "kind": "Lemma",
+    "title": "A homomorphism commutes with repetition",
+    "body": "<p>For a homomorphism φ and finite K, φ(Φ<sub>K</sub>) = (φΦ)<sub>K</sub>.</p>",
+    "proof": "<p>Move φ across <a href=\"#X018176N00004\">the rowwise intersection</a> by <a href=\"#X008851N00042\">preservation of intersections</a>. It commutes with each matrix inverse image by <a href=\"#X008851N00035\">the homomorphism property</a>.</p>"
+  },
+  {
+    "id": "X018176N00019",
+    "start": 39,
+    "end": 39,
+    "name": "GaussianFoundations.continuous_pack",
+    "kind": "Lemma",
+    "title": "Continuity of packing in its input",
+    "body": "<p>In a ranked linear structure and for fixed Ψ, X ↦ P<sub>Ψ</sub>(X) is continuous.</p>",
+    "proof": "<p>In <a href=\"#X018176N00001\">the definition</a>, the inverse image map is <a href=\"#X006430N00026\">continuous</a>, meet with a fixed subobject is <a href=\"#X003306N00037\">continuous</a>, and so is <a href=\"#X006430N00025\">the image map</a>. Compose these maps.</p>"
+  },
+  {
+    "id": "X018176N00020",
+    "start": 40,
+    "end": 40,
+    "name": "GaussianFoundations.continuous_unpack",
+    "kind": "Lemma",
+    "title": "Continuity of unpacking in its input",
+    "body": "<p>In a ranked linear structure and for fixed Ψ, Y ↦ U<sub>Ψ</sub>(Y) is continuous.</p>",
+    "proof": "<p>In <a href=\"#X018176N00002\">the unpacking formula</a> compose <a href=\"#X006430N00026\">continuous inverse image</a>, <a href=\"#X003306N00037\">continuous meet</a> with Ψ and <a href=\"#X006430N00025\">continuous image</a>.</p>"
+  },
+  {
+    "id": "X018176N00021",
+    "start": 42,
+    "end": 45,
+    "name": "GaussianFoundations.Packs",
+    "kind": "Definition",
+    "title": "A relation packing a prescribed power",
+    "body": "<p>Say that Ψ in arity I ⊔ J packs the singleton base Q if the following hold. An I-tuple x is related to some y precisely when x belongs to the <a href=\"#X003305N00059\">I-fold power</a> Q<sup>I</sup>. Every J-tuple y is related to some x. For every (x,y) ∈ Ψ, x = 0 exactly when y = 0. Write P and U for <a href=\"#X018176N00001\">packing</a> and <a href=\"#X018176N00002\">unpacking</a> by Ψ.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018176N00022",
+    "start": 51,
+    "end": 52,
+    "name": "GaussianFoundations.Packs.eq_iff",
+    "kind": "Lemma",
+    "title": "Uniqueness of both coordinates",
+    "body": "<p>Suppose Ψ <a href=\"#X018176N00021\">packs Q</a> and (x,y),(x′,y′) belong to Ψ. Then x = x′ if and only if y = y′.</p>",
+    "proof": "<p>The difference (x−x′,y−y′) belongs to Ψ by additive closure. Its two coordinates vanish together by the packing axiom. Replacing zero differences by equalities proves the claim.</p>"
+  },
+  {
+    "id": "X018176N00023",
+    "start": 54,
+    "end": 55,
+    "name": "GaussianFoundations.Packs.mem_pack_iff",
+    "kind": "Lemma",
+    "title": "Packing tested on a related pair",
+    "body": "<p>If Ψ <a href=\"#X018176N00021\">packs Q</a> and (x,y) ∈ Ψ, then y ∈ P(X) if and only if x ∈ X.</p>",
+    "proof": "<p>The given pair is a witness when x ∈ X by <a href=\"#X018176N00006\">the packing test</a>. Conversely any witness x′ ∈ X for y equals x by <a href=\"#X018176N00022\">uniqueness of coordinates</a>.</p>"
+  },
+  {
+    "id": "X018176N00024",
+    "start": 57,
+    "end": 58,
+    "name": "GaussianFoundations.Packs.mem_unpack_iff",
+    "kind": "Lemma",
+    "title": "Unpacking tested on a related pair",
+    "body": "<p>If Ψ <a href=\"#X018176N00021\">packs Q</a> and (x,y) ∈ Ψ, then x ∈ U(Y) if and only if y ∈ Y.</p>",
+    "proof": "<p>Use <a href=\"#X018176N00007\">the unpacking test</a>. A witness y′ ∈ Y for x equals y by <a href=\"#X018176N00022\">coordinate uniqueness</a>, and conversely y itself is a witness.</p>"
+  },
+  {
+    "id": "X018176N00025",
+    "start": 60,
+    "end": 61,
+    "name": "GaussianFoundations.Packs.pack_eq",
+    "kind": "Lemma",
+    "title": "Identifying a packed subobject by graph membership",
+    "body": "<p>Let Ψ <a href=\"#X018176N00021\">pack Q</a>. If for every (x,y) ∈ Ψ one has x ∈ X exactly when y ∈ Y, then P(X) = Y.</p>",
+    "proof": "<p>For any y, target surjectivity supplies x with (x,y) ∈ Ψ. By <a href=\"#X018176N00023\">the related-pair test</a>, y ∈ P(X) exactly when x ∈ X. By hypothesis this is equivalent to y ∈ Y. Use <a href=\"#X003305N00033\">subobject extensionality</a>.</p>"
+  },
+  {
+    "id": "X018176N00026",
+    "start": 63,
+    "end": 63,
+    "name": "GaussianFoundations.Packs.pack_top",
+    "kind": "Lemma",
+    "title": "Packing the full subobject",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, P(⊤) = ⊤.</p>",
+    "proof": "<p>Every related pair has both coordinates in the appropriate top objects. Apply <a href=\"#X018176N00025\">the graph test</a>.</p>"
+  },
+  {
+    "id": "X018176N00027",
+    "start": 64,
+    "end": 64,
+    "name": "GaussianFoundations.Packs.pack_bot",
+    "kind": "Lemma",
+    "title": "Packing the zero subobject",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, P(⊥) = ⊥.</p>",
+    "proof": "<p>By <a href=\"#X003305N00047\">bottom membership</a>, each side of the graph test asks that its coordinate vanish. These are equivalent by the zero axiom in <a href=\"#X018176N00021\">the packing property</a>. Use <a href=\"#X018176N00025\">the graph test</a>.</p>"
+  },
+  {
+    "id": "X018176N00028",
+    "start": 65,
+    "end": 65,
+    "name": "GaussianFoundations.Packs.pack_inf",
+    "kind": "Lemma",
+    "title": "Packing preserves meets",
+    "body": "<p>If Ψ <a href=\"#X018176N00021\">packs Q</a>, then P(X ∧ X′) = P(X) ∧ P(X′).</p>",
+    "proof": "<p>On each (x,y) ∈ Ψ, x belongs to X ∧ X′ precisely when y belongs to both packed subobjects by <a href=\"#X018176N00023\">the related-pair test</a>. Apply <a href=\"#X018176N00025\">the identification criterion</a>.</p>"
+  },
+  {
+    "id": "X018176N00029",
+    "start": 66,
+    "end": 66,
+    "name": "GaussianFoundations.Packs.pack_unpack",
+    "kind": "Lemma",
+    "title": "Packing after unpacking",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, P(U(Y)) = Y for every Y.</p>",
+    "proof": "<p>The equivalence required by <a href=\"#X018176N00025\">the graph test</a> is exactly <a href=\"#X018176N00024\">the unpacking test</a>.</p>"
+  },
+  {
+    "id": "X018176N00030",
+    "start": 67,
+    "end": 67,
+    "name": "GaussianFoundations.Packs.unpack_top",
+    "kind": "Lemma",
+    "title": "Unpacking the full target",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(⊤) = Q<sup>I</sup>.</p>",
+    "proof": "<p>By <a href=\"#X018176N00007\">the witness test</a>, x ∈ U(⊤) if and only if some y is related to x. This is precisely the source axiom in <a href=\"#X018176N00021\">the packing property</a>.</p>"
+  },
+  {
+    "id": "X018176N00031",
+    "start": 68,
+    "end": 68,
+    "name": "GaussianFoundations.Packs.unpack_le",
+    "kind": "Lemma",
+    "title": "Every unpacking lies in the source power",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(Y) ≤ Q<sup>I</sup> for all Y.</p>",
+    "proof": "<p>Apply <a href=\"#X018176N00010\">monotonicity of unpacking</a> to Y ≤ ⊤ and substitute <a href=\"#X018176N00030\">the full-target formula</a>.</p>"
+  },
+  {
+    "id": "X018176N00032",
+    "start": 70,
+    "end": 71,
+    "name": "GaussianFoundations.Packs.unpack_pack",
+    "kind": "Lemma",
+    "title": "Unpacking after packing",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(P(X)) = X ∧ Q<sup>I</sup>.</p>",
+    "proof": "<p>By <a href=\"#X018176N00007\">the witness formula</a>, x lies on the left when some related y belongs to P(X). For a related pair this membership is equivalent to x ∈ X by <a href=\"#X018176N00023\">the packing test</a>. Existence of a related y is equivalent to x ∈ Q<sup>I</sup> by <a href=\"#X018176N00021\">the source axiom</a>. Combine the two conditions.</p>"
+  },
+  {
+    "id": "X018176N00033",
+    "start": 73,
+    "end": 73,
+    "name": "GaussianFoundations.Packs.pack_inf_base",
+    "kind": "Lemma",
+    "title": "Packing depends only on the source power",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, P(X ∧ Q<sup>I</sup>) = P(X).</p>",
+    "proof": "<p>Replace X ∧ Q<sup>I</sup> by U(P(X)) via <a href=\"#X018176N00032\">the source composite</a>, then cancel P ∘ U by <a href=\"#X018176N00029\">the target composite</a>.</p>"
+  },
+  {
+    "id": "X018176N00034",
+    "start": 75,
+    "end": 76,
+    "name": "GaussianFoundations.Packs.gc",
+    "kind": "Proposition",
+    "title": "The packing adjunction",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U is left adjoint to P in the order sense. Thus U(Y) ≤ X if and only if Y ≤ P(X).</p>",
+    "proof": "<p>Both maps are monotone by <a href=\"#X018176N00009\">packing monotonicity</a> and <a href=\"#X018176N00010\">unpacking monotonicity</a>. If U(Y) ≤ X, apply P and use <a href=\"#X018176N00029\">the target identity</a>. Conversely if Y ≤ P(X), apply U to get U(Y) ≤ X ∧ Q<sup>I</sup> by <a href=\"#X018176N00032\">the source composite</a>, hence U(Y) ≤ X.</p>"
+  },
+  {
+    "id": "X018176N00035",
+    "start": 78,
+    "end": 78,
+    "name": "GaussianFoundations.Packs.unpack_bot",
+    "kind": "Lemma",
+    "title": "Unpacking preserves bottom",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(⊥) = ⊥.</p>",
+    "proof": "<p>By <a href=\"#X018176N00034\">the adjunction</a>, U(⊥) ≤ ⊥ follows from ⊥ ≤ P(⊥). The other bound is automatic.</p>"
+  },
+  {
+    "id": "X018176N00036",
+    "start": 79,
+    "end": 79,
+    "name": "GaussianFoundations.Packs.unpack_sup",
+    "kind": "Lemma",
+    "title": "Unpacking preserves joins",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(Y ∨ Y′) = U(Y) ∨ U(Y′).</p>",
+    "proof": "<p>By <a href=\"#X018176N00034\">adjunction</a>, U(Y ∨ Y′) ≤ X means Y ∨ Y′ ≤ P(X), equivalently both Y ≤ P(X) and Y′ ≤ P(X). Applying adjunction again says exactly that U(Y) ∨ U(Y′) ≤ X. The upper bounds coincide.</p>"
+  },
+  {
+    "id": "X018176N00037",
+    "start": 80,
+    "end": 80,
+    "name": "GaussianFoundations.Packs.unpack_le_iff",
+    "kind": "Lemma",
+    "title": "Unpacking reflects order",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(Y) ≤ U(Y′) if and only if Y ≤ Y′.</p>",
+    "proof": "<p>Apply <a href=\"#X018176N00034\">the adjunction</a> to obtain Y ≤ P(U(Y′)). This is Y ≤ Y′ by <a href=\"#X018176N00029\">the target composite</a>.</p>"
+  },
+  {
+    "id": "X018176N00038",
+    "start": 82,
+    "end": 83,
+    "name": "GaussianFoundations.Packs.unpack_inf",
+    "kind": "Lemma",
+    "title": "Unpacking preserves meets",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a>, U(Y ∧ Y′) = U(Y) ∧ U(Y′).</p>",
+    "proof": "<p>Put A = U(Y) ∧ U(Y′). By <a href=\"#X018176N00028\">preservation of meets</a> and <a href=\"#X018176N00029\">the target composite</a>, P(A) = Y ∧ Y′. Also A lies below Q<sup>I</sup> by <a href=\"#X018176N00031\">the source bound</a>. Hence U(P(A)) = A by <a href=\"#X018176N00032\">the source composite</a>, proving the formula.</p>"
+  },
+  {
+    "id": "X018176N00039",
+    "start": 85,
+    "end": 85,
+    "name": "GaussianFoundations.Packs.map_fst",
+    "kind": "Lemma",
+    "title": "First projection of a packing relation",
+    "body": "<p>If Ψ <a href=\"#X018176N00021\">packs Q</a>, then π₁Ψ = Q<sup>I</sup>.</p>",
+    "proof": "<p>By <a href=\"#X018176N00002\">the unpacking definition</a>, π₁Ψ = U(⊤) since the inverse image of top is top. Use <a href=\"#X018176N00030\">the full-target identity</a>.</p>"
+  },
+  {
+    "id": "X018176N00040",
+    "start": 86,
+    "end": 86,
+    "name": "GaussianFoundations.Packs.map_snd",
+    "kind": "Lemma",
+    "title": "Second projection of a packing relation",
+    "body": "<p>If Ψ <a href=\"#X018176N00021\">packs Q</a>, then π₂Ψ = ⊤.</p>",
+    "proof": "<p>By <a href=\"#X018176N00001\">the packing definition</a>, π₂Ψ = P(⊤) since the first projection condition is vacuous. Apply <a href=\"#X018176N00026\">packing of top</a>.</p>"
+  },
+  {
+    "id": "X018176N00041",
+    "start": 91,
+    "end": 96,
+    "name": "GaussianFoundations.Packs.rk_unpack",
+    "kind": "Proposition",
+    "title": "Unpacking preserves rank",
+    "body": "<p>In a ranked structure let Ψ <a href=\"#X018176N00021\">pack Q</a>. Then r(U(Y)) = r(Y) for every Y.</p>",
+    "proof": "<p>Set D = Ψ ∧ π₂<sup>−1</sup>Y. Each projection has zero kernel on D. Indeed by <a href=\"#X018176N00021\">the zero axiom</a>, if one coordinate of a related pair vanishes then both vanish. The <a href=\"#X006430N00008\">injective image rank formula</a> gives r(π₁D) = r(D) = r(π₂D). The first image is U(Y). By <a href=\"#X003305N00081\">the image of a restricted preimage</a>, the second equals π₂Ψ ∧ Y, which is Y by <a href=\"#X018176N00040\">surjectivity</a>.</p>"
+  },
+  {
+    "id": "X018176N00042",
+    "start": 98,
+    "end": 98,
+    "name": "GaussianFoundations.Packs.exc_unpack_unpack",
+    "kind": "Lemma",
+    "title": "Unpacking preserves excess",
+    "body": "<p>In a ranked structure with Ψ <a href=\"#X018176N00021\">packing Q</a>, exc(U(Y),U(Y′)) = exc(Y,Y′).</p>",
+    "proof": "<p>Write <a href=\"#X003306N00007\">excess</a> as the rank of the join minus the rank of the second input. Use <a href=\"#X018176N00036\">preservation of joins</a> and <a href=\"#X018176N00041\">preservation of rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00043",
+    "start": 99,
+    "end": 99,
+    "name": "GaussianFoundations.Packs.dist_unpack",
+    "kind": "Lemma",
+    "title": "Unpacking preserves distance",
+    "body": "<p>In a ranked structure with Ψ <a href=\"#X018176N00021\">packing Q</a>, d(U(Y),U(Y′)) = d(Y,Y′).</p>",
+    "proof": "<p>Add <a href=\"#X018176N00042\">the excess formulas</a> in both orders and apply <a href=\"#X003306N00026\">the distance identity</a>.</p>"
+  },
+  {
+    "id": "X018176N00044",
+    "start": 105,
+    "end": 105,
+    "name": "GaussianFoundations.Packs.rk_pack",
+    "kind": "Lemma",
+    "title": "The rank factor for packing",
+    "body": "<p>In a tensor structure suppose Ψ <a href=\"#X018176N00021\">packs Q</a> and X ⟂ Q. Then r(P(X)) = r(X)r(Q).</p>",
+    "proof": "<p>By <a href=\"#X018176N00041\">preservation of rank under unpacking</a>, the left side is r(U(P(X))). By <a href=\"#X018176N00032\">the source composite</a> this is r(X ∧ Q<sup>I</sup>), equal to r(X)r(Q) by <a href=\"#X015828N00029\">independence</a>.</p>"
+  },
+  {
+    "id": "X018176N00045",
+    "start": 107,
+    "end": 108,
+    "name": "GaussianFoundations.Packs.excess_pack_eq_mul_rank",
+    "kind": "Lemma",
+    "title": "The excess factor for packing",
+    "body": "<p>Suppose Ψ <a href=\"#X018176N00021\">packs Q</a> in a tensor structure, and X,X′ are each independent of Q. Then exc(P(X),P(X′)) = exc(X,X′)r(Q).</p>",
+    "proof": "<p>Apply <a href=\"#X018176N00042\">excess invariance under unpacking</a> to the two packed subobjects. By <a href=\"#X018176N00032\">the source identities</a> the comparison becomes that between X ∧ Q<sup>I</sup> and X′ ∧ Q<sup>I</sup>. Apply <a href=\"#X015828N00054\">excess scaling for independent powers</a>.</p>"
+  },
+  {
+    "id": "X018176N00046",
+    "start": 110,
+    "end": 111,
+    "name": "GaussianFoundations.Packs.dist_pack",
+    "kind": "Lemma",
+    "title": "The distance factor for packing",
+    "body": "<p>Suppose Ψ <a href=\"#X018176N00021\">packs Q</a> and X,X′ are each independent of Q in a tensor structure. Then d(P(X),P(X′)) = d(X,X′)r(Q).</p>",
+    "proof": "<p>By <a href=\"#X003306N00026\">the metric formula</a>, the distance is the sum of the two directed excesses. Apply <a href=\"#X018176N00045\">the packing identity</a> twice and factor out r(Q).</p>"
+  },
+  {
+    "id": "X018176N00047",
+    "start": 113,
+    "end": 114,
+    "name": "GaussianFoundations.Packs.pack_sup",
+    "kind": "Lemma",
+    "title": "Packing a join independent of the base",
+    "body": "<p>In a tensor structure suppose Ψ <a href=\"#X018176N00021\">packs Q</a>, X ⟂ Q and X′ ⟂ Q. Then P(X ∨ X′) = P(X) ∨ P(X′).</p>",
+    "proof": "<p>By <a href=\"#X018176N00033\">restriction to the base</a>, intersect the input with Q<sup>I</sup>. This distributes over the join by <a href=\"#X015828N00049\">the independent intersection identity</a>. Each resulting meet equals U(P(X)) or U(P(X′)) by <a href=\"#X018176N00032\">the source composite</a>. Combine them by <a href=\"#X018176N00036\">unpacking of joins</a>, then apply <a href=\"#X018176N00029\">the target identity</a>.</p>"
+  },
+  {
+    "id": "X018176N00048",
+    "start": 116,
+    "end": 117,
+    "name": "GaussianFoundations.Packs.pack_le_iff",
+    "kind": "Lemma",
+    "title": "When packing reflects order",
+    "body": "<p>In a tensor structure suppose Ψ <a href=\"#X018176N00021\">packs Q</a>, Q ≠ ⊥, and X,X′ are independent of Q. Then P(X) ≤ P(X′) if and only if X ≤ X′.</p>",
+    "proof": "<p>By <a href=\"#X018176N00034\">adjunction</a>, the first inequality is equivalent to U(P(X)) ≤ X′. Use <a href=\"#X018176N00032\">the source composite</a> and <a href=\"#X015828N00058\">order detection by an independent power</a>.</p>"
+  },
+  {
+    "id": "X018176N00049",
+    "start": 119,
+    "end": 123,
+    "name": "GaussianFoundations.Packs.pack_pow",
+    "kind": "Proposition",
+    "title": "Packing preserves an independent coordinate power",
+    "body": "<p>Let Ψ in arity I ⊔ J <a href=\"#X018176N00021\">pack Q</a> in a tensor structure. For a singleton subobject R with Ψ ⟂ R,</p><div class=\"formula\">P(R<sup>I</sup>) = R<sup>J</sup>.</div>",
+    "proof": "<p>Consider D = Ψ ∧ R<sup>I⊔J</sup>. By <a href=\"#X015828N00053\">images of independent power intersections</a> and <a href=\"#X018176N00039\">the first projection</a>, π₁D = Q<sup>I</sup> ∧ R<sup>I</sup>. Similarly <a href=\"#X018176N00040\">the second projection</a> gives π₂D = R<sup>J</sup>. Every pair in D has both blocks in the corresponding powers of R.</p><p>If y ∈ P(R<sup>I</sup>), choose a related x ∈ R<sup>I</sup>. By the source axiom x ∈ Q<sup>I</sup>, hence x ∈ π₁D. There is a pair (x,y′) ∈ D and <a href=\"#X018176N00022\">uniqueness</a> gives y = y′ ∈ R<sup>J</sup>. Conversely any y ∈ R<sup>J</sup> lies in π₂D and therefore has a witness in R<sup>I</sup> by <a href=\"#X018176N00006\">the packing criterion</a>.</p>"
+  },
+  {
+    "id": "X018176N00050",
+    "start": 125,
+    "end": 125,
+    "name": "GaussianFoundations.Packs.pack_inf_pow",
+    "kind": "Lemma",
+    "title": "Packing commutes with restriction to an independent power",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a> and Ψ ⟂ R in a tensor structure, P(X ∧ R<sup>I</sup>) = P(X) ∧ R<sup>J</sup>.</p>",
+    "proof": "<p>Apply <a href=\"#X018176N00028\">preservation of meets</a> and replace P(R<sup>I</sup>) by R<sup>J</sup> using <a href=\"#X018176N00049\">the power formula</a>.</p>"
+  },
+  {
+    "id": "X018176N00051",
+    "start": 127,
+    "end": 128,
+    "name": "GaussianFoundations.Packs.unpack_inf_pow",
+    "kind": "Lemma",
+    "title": "Unpacking commutes with restriction to an independent power",
+    "body": "<p>For Ψ <a href=\"#X018176N00021\">packing Q</a> and Ψ ⟂ R in a tensor structure, U(Y ∧ R<sup>J</sup>) = U(Y) ∧ R<sup>I</sup>.</p>",
+    "proof": "<p>Use <a href=\"#X018176N00038\">preservation of meets</a>. By <a href=\"#X018176N00049\">the power formula</a> and <a href=\"#X018176N00032\">unpacking after packing</a>, U(R<sup>J</sup>) = R<sup>I</sup> ∧ Q<sup>I</sup>. The final Q<sup>I</sup> is redundant by <a href=\"#X018176N00031\">the bound on U(Y)</a>.</p>"
+  },
+  {
+    "id": "X018176N00052",
+    "start": 132,
+    "end": 132,
+    "name": "GaussianFoundations.Indep.base",
+    "kind": "Lemma",
+    "title": "Independence from the relation implies independence from its base",
+    "body": "<p>In a sited structure, if X ⟂ Ψ then X ⟂ B<sub>Ψ</sub>.</p>",
+    "proof": "<p>By <a href=\"#X015828N00010\">symmetry</a>, Ψ lies in <a href=\"#X015828N00014\">the class independent of X</a>. Apply <a href=\"#X018176N00013\">closure under taking the base</a> and use symmetry again.</p>"
+  },
+  {
+    "id": "X018176N00053",
+    "start": 134,
+    "end": 137,
+    "name": "GaussianFoundations.packAlong_natural",
+    "kind": "Lemma",
+    "title": "Matrix compatibility of a repeated relation",
+    "body": "<p>Let f be a matrix from K to J. If (x,y) ∈ Φ<sub>K</sub>, then (f<sub>L</sub>x,fy) ∈ Φ<sub>J</sub>, where f<sub>L</sub> acts in the first coordinate of K × I.</p>",
+    "proof": "<p>By <a href=\"#X018176N00008\">the rowwise test</a>, each row (x(k,·),y(k)) belongs to Φ. By <a href=\"#X008828N00005\">stability of subobjects under matrix combinations</a>, the f-weighted row at each j ∈ J belongs to Φ. Its first block is (f<sub>L</sub>x)(j,·) and its second is (fy)(j). Use <a href=\"#X018176N00008\">the same test</a> in reverse.</p>"
+  },
+  {
+    "id": "X018176N00054",
+    "start": 143,
+    "end": 147,
+    "name": "GaussianFoundations.IsPacking.hom",
+    "kind": "Lemma",
+    "title": "Homomorphisms carry packings to packings",
+    "body": "<p>Let Φ be <a href=\"#X011158N00017\">a packing</a> from I to singleton arity. Every <a href=\"#X008851N00035\">homomorphism</a> φ of linear structures carries Φ to a packing φΦ.</p>",
+    "proof": "<p>If π₁Φ = Q<sup>I</sup>, preservation of images and <a href=\"#X008851N00030\">powers</a> gives π₁(φΦ) = (φQ)<sup>I</sup>. The second projection remains top because φ preserves images and top. Both intersections with projection kernels remain bottom since φ preserves <a href=\"#X008851N00039\">meets</a>, inverse images and bottom. Thus all four conditions hold.</p>"
+  },
+  {
+    "id": "X018176N00055",
+    "start": 149,
+    "end": 149,
+    "name": "GaussianFoundations.IsPacking.perm",
+    "kind": "Lemma",
+    "title": "Permutations preserve packings",
+    "body": "<p>In a sited structure, if Φ is a packing then so is gΦ for every site permutation g.</p>",
+    "proof": "<p>The permutation acts by an <a href=\"#X011158N00004\">embedding</a> and hence by a homomorphism. Apply <a href=\"#X018176N00054\">transport of packings</a>.</p>"
+  },
+  {
+    "id": "X018176N00056",
+    "start": 151,
+    "end": 159,
+    "name": "GaussianFoundations.IsPacking.packs",
+    "kind": "Proposition",
+    "title": "The canonical base of a singleton-target packing",
+    "body": "<p>If Φ satisfies <a href=\"#X011158N00017\">the packing axioms</a>, then Φ <a href=\"#X018176N00021\">packs</a> B<sub>Φ</sub>.</p>",
+    "proof": "<p>Choose Q with π₁Φ = Q<sup>I</sup>. By <a href=\"#X018176N00003\">the diagonal definition of the base</a>, (B<sub>Φ</sub>)<sup>I</sup> = Q<sup>I</sup>. Indeed a tuple x belongs to the left if the constant tuple of each x(i) lies in Q<sup>I</sup>. This means each x(i) belongs to Q, by testing at i in one direction and at all coordinates in the other. This even handles I empty.</p><p>Thus membership in the first projection is the source condition by <a href=\"#X018176N00005\">tuple decomposition</a>. The second projection is top, giving existence for every output. If (x,y) ∈ Φ and x = 0, the pair lies in Φ ∧ ker π₁ = ⊥, forcing y = 0. The other projection kernel gives the converse. These are the three packing conditions.</p>"
+  },
+  {
+    "id": "X018176N00057",
+    "start": 161,
+    "end": 168,
+    "name": "GaussianFoundations.IsPacking.along",
+    "kind": "Proposition",
+    "title": "Repeating a packing preserves its base",
+    "body": "<p>If Φ is a packing from I to singleton arity, then for every finite K its repetition Φ<sub>K</sub> <a href=\"#X018176N00021\">packs</a> the same base B<sub>Φ</sub> from K × I to K.</p>",
+    "proof": "<p>By <a href=\"#X018176N00008\">rowwise membership</a>, an output exists for x exactly when every row has an output for Φ. For the converse choose one per row and assemble them into y. By <a href=\"#X018176N00056\">the canonical packing</a>, this is equivalent to each row lying in (B<sub>Φ</sub>)<sup>I</sup>, hence to x belonging to (B<sub>Φ</sub>)<sup>K×I</sup> by <a href=\"#X008828N00080\">the repeated power identity</a>.</p><p>For any y choose a preimage row for each coordinate using target surjectivity of Φ. These rows assemble into x. Finally x is zero if and only if every row vanishes, exactly when each corresponding y-coordinate is zero by the zero property of Φ.</p>"
+  },
+  {
+    "id": "X018176N00058",
+    "start": 170,
+    "end": 171,
+    "name": "GaussianFoundations.IsPacking.rk_base",
+    "kind": "Lemma",
+    "title": "Rank of the canonical packing base",
+    "body": "<p>In a ranked structure let Φ be a packing from I to singleton arity. Then r(B<sub>Φ</sub>) = 1/card(I).</p>",
+    "proof": "<p>By <a href=\"#X018176N00056\">the canonical packing</a>, <a href=\"#X018176N00030\">the unpacking of top</a> is (B<sub>Φ</sub>)<sup>I</sup>. By <a href=\"#X018176N00041\">preservation of rank</a> and <a href=\"#X006430N00017\">the singleton top rank</a>, it has rank one. By <a href=\"#X006430N00016\">the power rank formula</a>, card(I)r(B<sub>Φ</sub>) = 1. Thus the scalar is nonzero and the inverse formula follows.</p>"
+  },
+  {
+    "id": "X018176N00059",
+    "start": 173,
+    "end": 173,
+    "name": "GaussianFoundations.IsPacking.base_ne_bot",
+    "kind": "Lemma",
+    "title": "The canonical base is nonzero",
+    "body": "<p>In a ranked structure a packing Φ satisfies B<sub>Φ</sub> ≠ ⊥.</p>",
+    "proof": "<p>If the base were bottom, its power would be bottom and have rank zero. Yet <a href=\"#X018176N00030\">unpacking top</a> for <a href=\"#X018176N00056\">the canonical packing</a> gives precisely this power, whose rank is one by <a href=\"#X018176N00041\">preservation of rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00060",
+    "start": 175,
+    "end": 175,
+    "name": "GaussianFoundations.IsPacking.nonempty",
+    "kind": "Lemma",
+    "title": "A packing in a ranked structure has a nonempty source index",
+    "body": "<p>If Φ in arity I ⊔ {∗} is a packing in a ranked structure, then I is nonempty.</p>",
+    "proof": "<p>Were I empty, card(I)r(B<sub>Φ</sub>) = 1 from <a href=\"#X018176N00058\">the base rank calculation</a> would read 0 = 1. Equivalently the inverse formula would give a zero base by <a href=\"#X003306N00005\">zero rank</a>, contrary to <a href=\"#X018176N00059\">nonvanishing</a>.</p>"
+  },
+  {
+    "id": "X018176N00061",
+    "start": 177,
+    "end": 178,
+    "name": "GaussianFoundations.IsPacking.pack_right",
+    "kind": "Lemma",
+    "title": "Packing the right extension",
+    "body": "<p>Let Φ be a singleton-target packing, X of arity I and K finite. Write P<sub>K</sub> for packing by Φ<sub>K</sub>. Then P<sub>K</sub>(R<sub>K</sub>X) = (P<sub>Φ</sub>(X))<sup>K</sup>, where R<sub>K</sub> denotes the right coordinate extension.</p>",
+    "proof": "<p>By <a href=\"#X018176N00057\">the repeated packing</a> use <a href=\"#X018176N00025\">the graph test</a>. For a related pair (x,y), each row is related to its coordinate by <a href=\"#X018176N00008\">rowwise membership</a>. Each row belongs to X exactly when the corresponding y-coordinate belongs to P<sub>Φ</sub>(X), by <a href=\"#X018176N00023\">the packing test</a> for <a href=\"#X018176N00056\">the original packing</a>. Requiring this for every row is the claimed equivalence.</p>"
+  },
+  {
+    "id": "X018176N00062",
+    "start": 180,
+    "end": 181,
+    "name": "GaussianFoundations.IsPacking.pack_comap",
+    "kind": "Lemma",
+    "title": "Repeated packing commutes with inverse images",
+    "body": "<p>Let Φ be a singleton-target packing from I. For f from K to J and X of arity J × I,</p><div class=\"formula\">P<sub>K</sub>(f<sub>L</sub><sup>−1</sup>X) = f<sup>−1</sup>P<sub>J</sub>(X),</div><p>where P<sub>K</sub> and P<sub>J</sub> use <a href=\"#X018176N00004\">the repeated relations</a> and f<sub>L</sub> acts on the first coordinate.</p>",
+    "proof": "<p>By <a href=\"#X018176N00057\">the repeated packing</a> and <a href=\"#X018176N00025\">the graph test</a>, consider (x,y) ∈ Φ<sub>K</sub>. Then (f<sub>L</sub>x,fy) ∈ Φ<sub>J</sub> by <a href=\"#X018176N00053\">matrix compatibility</a>. Thus f<sub>L</sub>x ∈ X exactly when fy ∈ P<sub>J</sub>(X) by <a href=\"#X018176N00023\">the related-pair criterion</a>. This is the required inverse image equivalence.</p>"
+  },
+  {
+    "id": "X018176N00063",
+    "start": 183,
+    "end": 184,
+    "name": "GaussianFoundations.IsPacking.unpack_map",
+    "kind": "Lemma",
+    "title": "Repeated unpacking commutes with images",
+    "body": "<p>For a packing Φ from I, let U<sub>K</sub> denote unpacking by Φ<sub>K</sub>. Given f from K to J and Y of arity K, U<sub>J</sub>(fY) = f<sub>L</sub>(U<sub>K</sub>(Y)).</p>",
+    "proof": "<p>Test against an arbitrary upper bound X in arity J × I. By <a href=\"#X018176N00034\">the packing adjunction</a> and <a href=\"#X003305N00070\">the matrix adjunction</a>, U<sub>J</sub>(fY) ≤ X is equivalent to Y ≤ f<sup>−1</sup>P<sub>J</sub>(X). By <a href=\"#X018176N00062\">inverse image compatibility</a> this says Y ≤ P<sub>K</sub>(f<sub>L</sub><sup>−1</sup>X), equivalently f<sub>L</sub>(U<sub>K</sub>(Y)) ≤ X by the same two adjunctions. The upper bounds agree.</p>"
+  },
+  {
+    "id": "X018176N00064",
+    "start": 188,
+    "end": 190,
+    "name": "GaussianFoundations.IsPacking.pack_map",
+    "kind": "Proposition",
+    "title": "Repeated packing commutes with images under independence",
+    "body": "<p>In a tensor structure let Φ be a packing from I and X a subobject of arity K × I with X ⟂ Φ. If f acts from K to J, then P<sub>J</sub>(f<sub>L</sub>X) = f(P<sub>K</sub>(X)).</p>",
+    "proof": "<p>Set B = B<sub>Φ</sub>. By <a href=\"#X018176N00033\">restriction to the base</a> and <a href=\"#X018176N00057\">the repeated packing</a>, we may intersect f<sub>L</sub>X with B<sup>J×I</sup> before packing. Since X ⟂ B by <a href=\"#X018176N00052\">independence of the base</a>, <a href=\"#X015828N00053\">image compatibility with a power</a> replaces this by f<sub>L</sub>(X ∧ B<sup>K×I</sup>). The input meet is U<sub>K</sub>(P<sub>K</sub>(X)) by <a href=\"#X018176N00032\">the source composite</a>. Apply <a href=\"#X018176N00063\">image compatibility of unpacking</a> and cancel P<sub>J</sub> ∘ U<sub>J</sub> by <a href=\"#X018176N00029\">the target composite</a>.</p>"
+  },
+  {
+    "id": "X018176N00065",
+    "start": 192,
+    "end": 192,
+    "name": "GaussianFoundations.IsPacking.rk_pack",
+    "kind": "Lemma",
+    "title": "Rank after packing by a singleton-target relation",
+    "body": "<p>If Φ packs from I to singleton arity in a tensor structure and X ⟂ Φ, then r(P<sub>Φ</sub>(X)) = r(X)/card(I).</p>",
+    "proof": "<p>The input is independent of B<sub>Φ</sub> by <a href=\"#X018176N00052\">the base lemma</a>. Apply <a href=\"#X018176N00044\">the general rank factor</a> for <a href=\"#X018176N00056\">the canonical packing</a>, then insert <a href=\"#X018176N00058\">the base rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00066",
+    "start": 194,
+    "end": 195,
+    "name": "GaussianFoundations.IsPacking.excess_pack_eq_div_card",
+    "kind": "Lemma",
+    "title": "Excess after packing by a singleton-target relation",
+    "body": "<p>If X ⟂ Φ and X′ ⟂ Φ for a packing Φ from I in a tensor structure, then exc(P<sub>Φ</sub>(X),P<sub>Φ</sub>(X′)) = exc(X,X′)/card(I).</p>",
+    "proof": "<p>Both inputs are independent of the base by <a href=\"#X018176N00052\">the base lemma</a>. Use <a href=\"#X018176N00045\">the excess factor</a> for <a href=\"#X018176N00056\">the canonical packing</a> and <a href=\"#X018176N00058\">the base rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00067",
+    "start": 197,
+    "end": 198,
+    "name": "GaussianFoundations.IsPacking.dist_pack",
+    "kind": "Lemma",
+    "title": "Distance after packing by a singleton-target relation",
+    "body": "<p>In a tensor structure suppose Φ packs from I to singleton arity and X,X′ are independent of Φ. Then d(P<sub>Φ</sub>(X),P<sub>Φ</sub>(X′)) = d(X,X′)/card(I).</p>",
+    "proof": "<p>Pass to independence from the base using <a href=\"#X018176N00052\">the base lemma</a>. Apply <a href=\"#X018176N00046\">the distance factor</a> to <a href=\"#X018176N00056\">the canonical packing</a> and use <a href=\"#X018176N00058\">the reciprocal base rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00068",
+    "start": 200,
+    "end": 201,
+    "name": "GaussianFoundations.IsPacking.rk_packAlong",
+    "kind": "Lemma",
+    "title": "Rank after repeated packing",
+    "body": "<p>Let Φ pack from I to singleton arity in a tensor structure and X be of arity K × I with X ⟂ Φ. Then r(P<sub>K</sub>(X)) = r(X)/card(I).</p>",
+    "proof": "<p>By <a href=\"#X018176N00057\">the repeated packing</a>, Φ<sub>K</sub> packs the base B<sub>Φ</sub>. This base is independent of X by <a href=\"#X018176N00052\">the base lemma</a>. Apply <a href=\"#X018176N00044\">rank scaling</a> and <a href=\"#X018176N00058\">the reciprocal rank</a>.</p>"
+  },
+  {
+    "id": "X018176N00069",
+    "start": 203,
+    "end": 212,
+    "name": "GaussianFoundations.IsPacking.pack_left",
+    "kind": "Proposition",
+    "title": "Packing the left extension of an independent subobject",
+    "body": "<p>For a packing Φ from I in a tensor structure and Y of arity K with Y ⟂ Φ, one has P<sub>K</sub>(L<sub>I</sub>Y) = Y, where L<sub>I</sub> extends Y to K × I in <a href=\"#X003305N00057\">the first coordinate</a>.</p>",
+    "proof": "<p>Let y ∈ Y. Since π₂Φ = ⊤, the array with singleton column y lies in Y ⊗ π₂Φ. By <a href=\"#X015828N00040\">the tensor image theorem</a> for Y ⟂ Φ and π₂, it lifts to z ∈ Y ⊗ Φ. Keep the I-columns of z as x. They all belong to Y, hence x ∈ L<sub>I</sub>Y. Each row of z belongs to Φ with final coordinate y(k), so <a href=\"#X018176N00008\">the row test</a> yields (x,y) ∈ Φ<sub>K</sub>. Therefore Y ≤ P<sub>K</sub>(L<sub>I</sub>Y) by <a href=\"#X018176N00006\">packing membership</a>.</p><p>The left extension is independent of Φ by <a href=\"#X015828N00014\">independence class closure</a> and <a href=\"#X008851N00012\">left extension closure</a>. By <a href=\"#X018176N00068\">the repeated rank formula</a> and <a href=\"#X006430N00015\">the rank of the left extension</a>, the right rank equals card(I)r(Y)/card(I) = r(Y) since <a href=\"#X018176N00060\">I is nonempty</a>. Apply <a href=\"#X003306N00004\">rank comparison</a>.</p>"
+  },
+  {
+    "id": "X018176N00070",
+    "start": 214,
+    "end": 215,
+    "name": "GaussianFoundations.IsPacking.pack_tens",
+    "kind": "Lemma",
+    "title": "Packing a tensor by rows",
+    "body": "<p>Let Φ be a packing from I in a tensor structure. If Y in arity K is independent of Φ, then for arbitrary X of arity I,</p><div class=\"formula\">P<sub>K</sub>(Y ⊗ X) = Y ∧ (P<sub>Φ</sub>(X))<sup>K</sup>.</div>",
+    "proof": "<p>By <a href=\"#X003305N00060\">the tensor definition</a>, Y ⊗ X = L<sub>I</sub>Y ∧ R<sub>K</sub>X. The <a href=\"#X018176N00057\">repeated packing</a> preserves meets by <a href=\"#X018176N00028\">the meet formula</a>. Use <a href=\"#X018176N00069\">the left extension result</a> on Y and <a href=\"#X018176N00061\">the right extension formula</a> on X.</p>"
+  },
+  {
+    "id": "X018176N00071",
+    "start": 219,
+    "end": 223,
+    "name": "GaussianFoundations.exists_fresh_packing",
+    "kind": "Theorem",
+    "title": "A height-zero packing away from countably many sites",
+    "body": "<p>Let L satisfy <a href=\"#X011158N00019\">the world axioms</a>, I be finite nonempty and A a countable set of sites. There is a <a href=\"#X011158N00017\">packing</a> Φ from I to singleton arity in the designated bundle class, of height zero and supported on Ω ∖ A.</p>",
+    "proof": "<p>The packing axiom supplies a bundle packing Φ₀ with height zero. Choose g moving its support off A by <a href=\"#X013465N00048\">the support displacement theorem</a>. Then gΦ₀ is a packing by <a href=\"#X018176N00055\">permutation invariance of packing</a>, and by <a href=\"#X011158N00018\">invariance of the bundle class and height</a> it remains in that class with the same height. It has the required support.</p>"
+  }
+]

@@ -179,10 +179,10 @@ function reader(chapter) {
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
       <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}</div>
-      ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.G026?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
+      ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.X128940N00002?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
-      ${chapterSource(chapter)}
+      ${focusLink(+chapter.module)}${chapterSource(chapter)}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
       <div class="pager"><a href="#${prev?.id||'home'}">← ${prev?.title||'All volumes'}</a><a href="#${next?.id||'tags'}">${next?.title||'Tag index'} →</a></div>
     </article></div>`;

@@ -100,7 +100,10 @@ def run(options):
     registry={}
     links=collections.defaultdict(set)
     nrefs=0
-    spec_main={tag(2911,r[2]) for r in json.load(gzip.open(LIB/'concordance.pack')) if r[1]=='main'} if (LIB/'concordance.pack').exists() else set()
+    specification=optional(LIB/'specification.json')
+    if specification:assert specification['revision']==M['revision']
+    holes={tag(2911,j) for j in specification.get('placeholders',[])}
+    covered_holes=0
     total_proofs=0
     primary=set()
     solution_notes=0
@@ -142,14 +145,18 @@ def run(options):
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
             if row['kind'] in ('Lemma','Proposition','Theorem','Corollary'):assert row['proof'],k
-            if k in spec_main or (i==2911 and row['kind']=='Assumption'):
+            if key in holes:
+                covered_holes+=1
+                if M['kinds'][kind]=='instance':row['construction']=True
                 row['placeholder']=True
-                if not row['proof'] and row['body'].startswith('<p><strong>Challenge.lean leaves this proof as a placeholder.'):
+                if not row['proof'] and row['body'].startswith(('<p><strong>Challenge.lean leaves this proof as a placeholder.','<p><strong>Challenge.lean leaves this instance as a placeholder.')):
                     status,_,statement=row['body'].partition('</p>')
                     assert statement and status
                     row['body']=statement
                     row['proof']=status+'</p>'
-            elif row['proof']:total_proofs+=1
+            else:
+                assert not row.get('placeholder'),k
+                if row['proof']:total_proofs+=1
             try:refs=Body().validate(row['body'])+Body().validate(row['proof'])
             except Exception as ex:raise ValueError(k) from ex
             nrefs+=len(refs)
@@ -171,7 +178,54 @@ def run(options):
                 assert valid_address(v,known) or v in topics or re.fullmatch(r'((div-|vol-|read-)[0-9.]+|statement|fields|theorem-d|assembly|G026|concordance|tags|notes)',v),(k,v)
     archive=optional(LIB/'archive.json')
     register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
+    guides=optional(ROOT/'content/module_guides.json')
+    for key,html in guides.items():
+        assert 0<=int(key)<=M['last'] and html
+        for dest in Body().validate(html):
+            assert valid_address(dest,known) or dest=='concordance',(key,dest)
+    register['moduleGuides']=guides
+    if (LIB/'exports.json').exists():
+        export=read(LIB/'exports.json')
+        assert export['revision']==M['revision']
+        register['exports']=export
+        register['exportsHash']=hashlib.sha256((LIB/'exports.pack').read_bytes()).hexdigest()[:12]
     register['noteHashes']={i:hashlib.sha256((H/f'{i:06d}.json').read_bytes()).hexdigest()[:12] for i in bank}
+    if register['mentions']:
+        more=register['mentions']['extras']
+        extra_notes={}
+        for i,rows in bank.items():
+            for row in rows:
+                if row['id'].startswith('U') and row['kind']=='Example':
+                    assert any(row['start']==ln for ln,*_ in more.get(str(i),[0])[1:])
+                    extra_notes[f"E{i:06d}L{row['start']:06d}"]=row['id']
+        register['exampleNotes']=extra_notes
+        # Compute the two transitive import sets from the actual local edges.
+        # Each set contains its root and is independent of the reading order.
+        groups={}
+        if (LIB/'routes.pack').exists():
+            routes=json.load(gzip.open(LIB/'routes.pack'))
+            for title,route in [('The shtuka statement','shtuka_statement'),('Theorem D','theorem_d')]:
+                wanted=routes[route]
+                root,=wanted['roots']
+                distance={root:0}
+                queue=collections.deque([root])
+                while queue:
+                    i=queue.popleft()
+                    for j in record(i)[3]:
+                        if j not in distance:
+                            distance[j]=distance[i]+1
+                            queue.append(j)
+                assert sorted(distance)==sorted(wanted['ids'])
+                rows=[]
+                for i,steps in sorted(distance.items(),key=lambda kv:kv[1]):
+                    h=record(i)[-1]
+                    count=sum(tag(i,k+1) in primary for k in range(len(h)))
+                    proofs=sum(M['kinds'][kind] in ('theorem','lemma') for _,kind,name in h)
+                    extras=more.get(str(i),[0])[1:]
+                    covered=sum(f'E{i:06d}L{ln:06d}' in extra_notes for ln,*_ in extras)
+                    rows.append([i,steps,len(h),count,proofs,len(extras),covered])
+                groups[str(root)]={'title':title,'route':route,'rows':rows}
+        register['focus']=groups
     if register['mentions']:
         # The numeric Mathlib locations in the packs refer to one shared table.
         # Keep forward links, backlinks and table on the same revision in browsers.
@@ -179,11 +233,32 @@ def run(options):
         if (LIB/'mathlib.pack').exists():digest.update((LIB/'mathlib.pack').read_bytes())
         register['linkHash']=digest.hexdigest()[:12]
     register['coverage']={'expository':len(primary),'solution':solution_notes,
-        'proofs':written_proofs,'arguments':total_proofs,'specification':len(record(2911)[-1])}
+        'proofs':written_proofs,'placeholders':len(holes),'explainedHoles':covered_holes,'arguments':total_proofs,'specification':len(record(2911)[-1])}
     if (LIB/'parallels.pack').exists():
         pairs=json.load(gzip.open(LIB/'parallels.pack'))
         assert len(pairs)==len(record(2911)[-1])
         register['paired']=sorted({2911}|{int(x[1:7]) for x in pairs if x})
+        # The written result and its binders and body coincide for many
+        # definitions. Reuse the same explanation without counting it twice.
+        # Arguments for gaps are displayed as separate submitted solutions.
+        if specification:
+            data={M['aliases'].get(e['id'],e['id']):e for rows in bank.values() for e in rows}
+            parallel={}
+            for mode,indices in [('same',specification['same']),('solution',specification['placeholders'])]:
+                for n in indices:
+                    e=data.get(pairs[n-1])
+                    if not e or (mode=='same' and tag(2911,n) in data):continue
+                    if mode=='solution' and not e['proof']:continue
+                    item={k:e[k] for k in ['id','kind','title','proof']}
+                    if mode=='same':item['body']=e['body']
+                    item['mode']=mode
+                    parallel[n]=item
+            file=LIB/'parallel-notes.pack'
+            write_pack(file,parallel)
+            register['parallelHash']=hashlib.sha256(file.read_bytes()).hexdigest()[:12]
+            register['coverage']['shared']=sum(e['mode']=='same' for e in parallel.values())
+            register['coverage']['pairedProofs']=sum(e['mode']=='solution' for e in parallel.values())
+            print(register['coverage']['shared'],'shared statements,',register['coverage']['pairedProofs'],'parallel arguments.')
     (ROOT/'edition.js').write_bytes(b'const edition = '+encode(register)+b';\n')
     print(len(known),'English notes in',len(bank),'modules,',total_proofs,'proofs or verifications,',nrefs,'inline links,',len(divisions),'divisions.')
 if __name__=='__main__':

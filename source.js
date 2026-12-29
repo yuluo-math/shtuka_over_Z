@@ -98,19 +98,19 @@ function sourceRefs(entry) {
 }
 function noteText(entry,m,chapter=false,steps=''){
   const {id,title,name,kind,start,end,body,proof}=entry;
-  const facts=['Theorem','Proposition','Lemma','Corollary'].includes(kind);
+  const main=isSubmittedMain(id);
   const top=chapter?'h2':'h1';
   return `<section class="mathematical-note" id="note-${id}">
-    <div class="eyebrow">${entry.placeholder?'Challenge statement':id.startsWith('G')?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
+    <div class="eyebrow">${entry.placeholder?'Challenge statement':main?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
     <${top}>${esc(title)}${chapter?anchor(id,title):''}</${top}>
     <div class="note-body">${body}</div>
-    ${entry.placeholder&&!proof?'<div class="argument"><h3>Proof status</h3><p>The proof is a placeholder in the specification. Follow the link below to read the submitted solution.</p></div>':''}
-    ${proof?`<div class="argument"><h3>${entry.placeholder?'Proof status':id.startsWith('G')?'Proof outline in the submitted solution':facts?'Proof':'Verification'}</h3>${proof}</div>`:''}
+    ${entry.placeholder&&!proof?`<div class="argument"><h3>${esc(argumentHeading(entry))}</h3><p>The specification leaves this ${entry.construction?'instance':'proof'} as a placeholder. Follow the link below to read the submitted solution.</p></div>`:''}
+    ${proof?`<div class="argument"><h3>${esc(argumentHeading(entry))}</h3>${proof}</div>`:''}
     ${steps}
     ${references(id)}
     <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
     ${sourceRefs(entry)}${textPanel(m,start,end)}
-    ${id.startsWith('G')?`<p class="hint">This note follows the submitted Lean argument. The statement and its dependencies have not been independently certified here. ${entryRef('c-'+Number(id.slice(1)),'Compare the specification →')}</p>`:''}</section>`;
+    ${main?`<p class="hint">This note follows the submitted Lean argument. The statement and its dependencies have not been independently certified here. ${entryRef('c-'+(id[0]==='G'?Number(id.slice(1)):26),'Compare the specification →')}</p>`:''}</section>`;
 }
 function noteRelated(id){
   const parent=canonical(id).replace(/F\d+$/,'');
@@ -119,7 +119,7 @@ function noteRelated(id){
   const entries=[named(parent),...kids].filter(key=>key!==id&&edition.notes[key]);
   return noteHighlights(entries.map(key=>[key,edition.notes[key][1]]),'In this declaration');
 }
-const entryKey=(m,j)=>m.headers[j]?.[3]||named(entryId(m.i,j+1));
+const entryKey=(m,j)=>named(m.headers[j]?.[3]||entryId(m.i,j+1));
 const writtenTitle=(m,j)=>m.headers[j][2]||'Unnamed instance at line '+m.headers[j][0];
 function entryRow(m,j){
   const [ln,kind,name]=m.headers[j],id=entryKey(m,j);
@@ -178,7 +178,7 @@ async function modulePage(i,continuous,page=1){
       `<div class="reading continuous">${sideNav(m,'',part.map(e=>[e.id,e.title]),true)}<article>
       <div class="eyebrow">Expository notes <i></i> ${moduleRef(i,'Module '+moduleId(i).slice(2))}</div><h1>${esc(title)}</h1>
       <div class="locator">${moduleRef(i,'All declarations in order →')}<span>${units(entries.length,'entry','entries')}</span></div>
-      ${introMark(m)}${pager}${part.map(entry=>noteText(entry,m,true,moreDetails(entry,m,parsed))).join('')}${pager}
+      ${introMark(m)}${page===1?moduleGuide(m)+focusLink(m.i):''}${pager}${part.map(entry=>noteText(entry,m,true,moreDetails(entry,m,parsed))).join('')}${pager}
       <p class="related">${moduleRef(i,'View all declarations and imports →')}</p></article></div>`;
     return {title,body,bind:bindPanels};
   }
@@ -191,9 +191,10 @@ async function modulePage(i,continuous,page=1){
   const toc=m.headers.length>1?`<details class="connections" id="declarations"><summary>Find a declaration <small>${number(m.headers.length)}</small></summary>
       ${m.headers.length>8?listQuery('Filter by name, title or tag…',extra):'<div class="list-results">'+order.map(j=>entryRow(m,j)).join('')+'</div>'}</details>`:'';
   const pager=pagedChapter(m,page);
-  const content=part.length?part.map(j=>chapterEntry(entries,m,j,parsed)).join(''):await importEssay(m);
+  const content=part.length?part.map(j=>chapterEntry(entries,m,j,parsed)).join(''):await importEssay(m,parsed);
+  const exported=await moduleExports(m,parsed);
   const body=crumb(links)+`<div class="reading continuous module-reading">${sideNav(m,'',part.map(j=>inModule(m,j)))}
-    <article class="module-page">${head}${toc}${part.some(j=>!edition.notes[entryKey(m,j)])?readingInfo():''}${pager}${content}${pager}
+    <article class="module-page">${head}${page===1&&part.length?moduleGuide(m)+focusLink(m.i):''}${toc}${part.some(j=>!edition.notes[entryKey(m,j)])?readingInfo():''}${pager}${content}${pager}${exported.html}
     <div class="locator">${pin(m,0,0,printed(m.path+'.lean'))}</div>
     ${textPanel(m,1,m.lines,false,'Complete Lean file')}
     ${relationText(m)}</article></div>`;
@@ -206,6 +207,6 @@ async function modulePage(i,continuous,page=1){
       });
       bindList($('#declarations'),{rows,filters:kind?[kind]:[],noun:'declaration',matches:([,k,txt],q)=>(!kind||!kind.value||k===+kind.value)&&q.every(w=>txt.includes(w)),html:([j])=>entryRow(m,j)});
     }
-    bindEdges(m);bindPanels();
+    exported.bind?.();bindEdges(m);bindPanels();
   }};
 }

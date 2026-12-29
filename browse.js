@@ -38,6 +38,7 @@ async function declarationPage(raw){
   }};
 }
 async function libraryView(id){
+  if(/^imports-\d+$/.test(id))return focusedModules(Number(id.slice(8)));
   if(/^c-\d{1,4}$/.test(id))return comparatorTarget(+id.slice(2));
   if(id.startsWith('U')&&Object.hasOwn(edition.notes,id))return supplemental(id);
   if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return divisionPage(id.slice(4));
@@ -57,9 +58,11 @@ function notesPage(){
   const scope=total&&c?`<details class="connections edition-coverage"><summary>Coverage of the English edition</summary>
     <p>The solution contains ${number(total-c.specification)} written declarations and examples. ${number(c.solution)} of them have individual notes, including ${number(c.proofs)} theorems and lemmas with arguments. The other ${number(total-c.specification-c.solution)} have automatic English renderings.</p>
     <p>The ${moduleRef(2911,'specification')} has ${number(c.specification)} entries of its own. The note count above also includes separate explanations of selected fields and generated declarations. The ${entryRef('concordance','concordance')} identifies the corresponding solution headers.</p>
+    <p>${number(c.pairedProofs)} of the ${number(c.placeholders)} entries with placeholders show the submitted argument directly beneath the specification. Another ${number(c.shared)} entries share a note across the two files because the written declarations match.</p>
     <p>Automatic readings follow formulas and proof steps in the written source. They can miss implicit assumptions, the meaning of notation or a tactic’s goal. Links follow written names and can be ambiguous. Mathematical review is ongoing.</p>
     </details>`:'';
   return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',headline)+scope+
+    `<p class="locator">${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
       bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),
@@ -176,4 +179,39 @@ function searchActions(q,list){
   const jump=direct&&!list.some(item=>item.id===direct)?searchResultHTML({id:direct,title:'Open '+direct,info:'Source index'}):'';
   const button=`<button class="additional" type="button" data-switch="Declarations">Look up “${esc(q)}” in Lean declarations →</button>`;
   return jump+button;
+}
+
+function focusLink(i){
+  const f=edition.focus?.[i];
+  if(!f)return '';
+  return `<p class="related">${entryRef('imports-'+i,'Browse all '+number(f.rows.length)+' files used in '+(i===51286?'Theorem D':'the statement')+' →')}</p>`;
+}
+async function focusedModules(i){
+  const f=edition.focus?.[i];
+  if(!f)return;
+  const paths=await allPaths();
+  const tally=k=>f.rows.reduce((n,r)=>n+r[k],0);
+  const n=tally(2),covered=tally(3),examples=tally(5),proofs=tally(4);
+  const direct=f.rows.filter(r=>r[1]===1).length;
+  const rows=f.rows.map(([j,d,total,notes,theorems,more])=>({
+    j,d,total,notes,theorems,more,label:edition.titles[j]||fileName(paths[j]),
+    key:norm([edition.titles[j],moduleId(j),paths[j],j].join(' '))
+  }));
+  const title=i===51286?'Files used in Theorem D':'Files used in the shtuka statement';
+  const id=i===51286?'theorem-d':'statement';
+  const desc=`This list starts with ${moduleRef(i,'the source module')} and its ${units(direct,'direct import')}. It includes every further import within the solution. The number of steps is the length of a shortest chain of file imports.${covered===n?' Each of the '+units(n,'declaration')+' has an individual English note.':''}${examples?' The files also contain '+units(examples,'example')+'.':''}`;
+  const filters=`<select data-step aria-label="Distance from the source"><option value="all">All files</option><option value="1">Direct imports</option><option value="2">Further imports</option></select><select data-order aria-label="Order"><option value="near">Fewest steps</option><option value="title">By title</option><option value="size">Most declarations</option></select>`;
+  return {title,body:crumb([entryRef('home','Contents'),entryRef(id,f.title)])+
+    pageHead('Source files',title,units(rows.length,'file')+' · '+units(n,'declaration')+' · '+number(proofs)+' theorems and lemmas')+
+    `<article class="overview"><p>${desc}</p><p class="hint">Imports describe which files are available. An individual proof can use just a few of their results. See “Names in this entry” under the proof for specific references.</p></article>
+    <section id="focus-list">${listQuery('Filter by module, folder or title…',filters)}</section>`,
+    bind(){
+      const step=$('[data-step]'),order=$('[data-order]');
+      bindList($('#focus-list'),{rows,noun:'file',filters:[step,order],size:24,
+        matches:(r,q)=>(!step.value||step.value==='all'||(step.value==='1'?r.d===1:r.d>1))&&q.every(w=>r.key.includes(w)),
+        sort:(a,b)=>(order.value==='title'?a.label.localeCompare(b.label):order.value==='size'?b.total-a.total:a.d-b.d)||a.j-b.j,
+        html:r=>`<a class="row module-row" href="#${moduleId(r.j)}"><div><small>${r.d===0?'Source module':r.d===1?'Direct import':units(r.d,'step')}</small>
+          <h3>${esc(r.label)}</h3><code>${printed(paths[r.j])}.lean</code></div>
+          <div class="right">${r.total?units(r.total,'declaration'):'Imports'}${r.more?'<small>'+units(r.more,'example')+'</small>':''}</div>${arrow}</a>`});
+    }};
 }

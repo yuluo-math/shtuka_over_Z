@@ -28,6 +28,10 @@ Serve this directory with `python3 -m http.server 8000` and open http://localhos
 - The name index links an entry to occurrences in its file and import closure, with return links. Expand **Names in this entry** and choose **Read here** for an English statement and, when present, an expandable argument without leaving the current proof. Mathlib references point to line numbers at the [locked revision](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). These are matches of written names. Overloads and inferred dependencies require separate checking.
 - The [notice](library/NOTICE.txt) and [license](library/LICENSE.txt) accompany the source material.
 
+[Theorem D and its imports](https://yuluo-math.github.io/shtuka_over_Z/#imports-51286) and [the corresponding statement](https://yuluo-math.github.io/shtuka_over_Z/#imports-47635) have searchable lists of their source files. The lists include transitive imports. The first covers 128 modules, 4,843 declarations and one example, with individual expository notes. The second covers 90 modules and 3,204 declarations plus the same example.
+
+The reader distinguishes a submitted argument from a placeholder in the specification. A definition may share an expository note across the two files when the parsed type, binders and body match. Counts of individually written notes exclude such duplicates. Modules which re-export existing declarations offer links to their original entries. Fields and generated names lead to the type defining them.
+
 ## Checks and updates
 
 Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
@@ -39,6 +43,7 @@ python3 -B tools/check_inventory.py
 node tools/check_pairs.cjs
 node tools/reader_regression.cjs
 node tools/check_mentions.cjs
+node --max-old-space-size=2900 tools/build_exports.cjs --check
 node check.cjs --comparisons
 node tools/audit_reader.cjs --linked
 ```
@@ -50,10 +55,12 @@ To rebuild the archive and the links from source, use the exact revisions in `li
 ```sh
 python3 -B tools/pack_source.py "$GLN"
 python3 -B tools/build_concordance.py --source "$GLN" --challenge "$GLN/Challenge.lean" --comparator "$GLN/comparator.json"
+node tools/check_pairs.cjs --write
+node --max-old-space-size=2900 tools/build_exports.cjs
 node --max-old-space-size=3200 tools/build_mentions.cjs --mathlib="$MATHLIB"
 node tools/check_mentions.cjs --mathlib="$MATHLIB"
 ```
 
-To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
+To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. File introductions are in `content/module_guides.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
 
 GitHub Pages publishes from the root of `gh-pages`. After checking changes on `main`, fast-forward `gh-pages` to the tested commit to release the site.
