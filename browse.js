@@ -13,37 +13,32 @@ async function declarationPage(raw){
   if(!m||!m.headers[j])return;
   const id=named(full),entries=await noteData(i),note=entries.find(row=>row.id===id||row.id===full);
   if(match[3]&&!note)return;
-  const [ln,k,name]=m.headers[j],next=m.headers[j+1]?.[0],kind=manifest.kinds[k];
-  const end=next?Math.max(ln,next-1):m.lines;
-  const title=note?.title||writtenTitle(m,j);
-  const near=n=>m.headers[n]?[entryKey(m,n),edition.notes[entryKey(m,n)]?.[1]||writtenTitle(m,n)]:null;
+  const parsed=await readFile(m);
+  const title=note?.title||viewTitle(m,j);
+  const near=n=>m.headers[n]?inModule(m,n):null;
   const items=[];
   for(let n=Math.max(0,Math.min(j-10,m.headers.length-23));n<Math.min(m.headers.length,Math.max(j+13,23));n++)items.push(near(n));
   const top=crumb([...ancestry(m.div,true),moduleRef(i,edition.titles[i]||moduleName(m))]);
   const links=Object.hasOwn(tags,id)?targetLinks(id)+relatedTags(id):'';
-  const content=note?noteText(note,m)+noteRelated(id):
-    `<div class="eyebrow">${esc(kind)} <i></i> ${entryRef(id,id)}</div>
-    <h1 class="decl-name">${printed(title)}</h1>
-    <div class="locator">${pin(m,ln,ln,printed(m.path+'.lean')+' · L'+ln)}</div>
-    <div class="exposition" data-exposition></div>
-    ${references(id)}${textPanel(m,ln,end,true,'Lean excerpt')}
-    <p class="hint">The excerpt starts at the indexed header and continues to ${next?'the next header':'the end of the file'}. Surrounding variables, namespaces and attributes may occur earlier. ${moduleRef(i,'Open the full module →')}</p>`;
+  const content=note?noteText(note,m,false,moreDetails(note,m,parsed))+noteRelated(id):
+    renderedText(parsed.get(j),m)+readingInfo();
+  const page=1+Math.floor(j/chapterLength);
   const body=top+`<div class="reading entry-page">${sideNav(m,named(full.replace(/F\d+$/,'')),items)}
     <article>${introMark(m)}${content}${links}
-    ${entries.length?`<p class="related">${entryRef('read-'+i,'Read the English notes together →')}</p>`:''}
+    <p class="related">${entryRef(displayPage(m,page),'Read this in the module →')}</p>
     ${pagerLinks(near(j-1),near(j+1))}</article></div>`;
   return {title:id+' · '+title,body,view:id.startsWith('G')?'tags':'volumes',bind(){
     bindPanels();
     const current=$('aside [aria-current]');
     if(current&&current.offsetTop>current.closest('aside').clientHeight)current.closest('aside').scrollTop=current.offsetTop-90;
-    if(!note&&typeof fillExposition==='function')fillExposition(m,j,$('[data-exposition]'));
   }};
 }
 async function libraryView(id){
   if(/^c-\d{1,4}$/.test(id))return comparatorTarget(+id.slice(2));
   if(id.startsWith('U')&&Object.hasOwn(edition.notes,id))return supplemental(id);
   if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return divisionPage(id.slice(4));
-  if(/^m-\d{1,6}$/i.test(id))return modulePage(+id.slice(2),false);
+  const moduleRoute=/^m-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
+  if(moduleRoute)return modulePage(+moduleRoute[1],false,Number(moduleRoute[2]||1));
   if(/^read-\d{1,6}$/i.test(id))return modulePage(+id.slice(5),true);
   if(/^([A-Z]\d{3}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
@@ -52,7 +47,7 @@ async function libraryView(id){
 function notesPage(){
   const rows=[...moduleNotes.entries()].sort((a,b)=>a[0]-b[0]);
   const n=Object.keys(edition.notes).length;
-  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',units(n,'entry','entries')+' in '+units(rows.length,'module')+'. Each note links to its text in the frozen source. Proofs and proof outlines describe the submitted arguments. Dependencies are still being checked.')+
+  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',units(n,'entry','entries')+' in '+units(rows.length,'module')+'. These expository notes describe selected statements, constructions and proofs. Every indexed declaration can also be read in its module, with automatic English renderings where a separate note is unavailable. Both kinds of explanation precede the Lean text. Mathematical review is ongoing.')+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
       bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),

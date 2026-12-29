@@ -95,15 +95,16 @@ function sourceRefs(entry) {
     <ul class="links">${refs.map(([name,path,start,end,id])=>`<li><div>${id?entryRef(id,name):esc(name)}
       <small>${src(path+'#L'+start+(end>start?'-L'+end:''),printed(path)+' · '+start+(end>start?'–'+end:''))}</small></div></li>`).join('')}</ul></div></details>`;
 }
-function noteText(entry,m,chapter=false){
+function noteText(entry,m,chapter=false,steps=''){
   const {id,title,name,kind,start,end,body,proof}=entry;
   const facts=['Theorem','Proposition','Lemma','Corollary'].includes(kind);
   const top=chapter?'h2':'h1';
   return `<section class="mathematical-note" id="note-${id}">
-    <div class="eyebrow">${id.startsWith('G')?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)}</div>
+    <div class="eyebrow">${id.startsWith('G')?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
     <${top}>${esc(title)}${chapter?anchor(id,title):''}</${top}>
     <div class="note-body">${body}</div>
     ${proof?`<div class="argument"><h3>${id.startsWith('G')?'Proof outline in the submitted solution':facts?'Proof':'Verification'}</h3>${proof}</div>`:''}
+    ${steps}
     ${references(id)}
     <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
     ${sourceRefs(entry)}${textPanel(m,start,end)}
@@ -123,7 +124,7 @@ function entryRow(m,j){
   const note=edition.notes[id];
   return `<a href="#${id}" class="row declaration-row">
     <div><span class="type">${esc(manifest.kinds[kind])} ${note?' · '+esc(id):''}</span>
-    ${note?`<h3>${esc(note[1])}</h3>`:''}<code>${printed(name||'Unnamed instance')}</code></div>
+    <h3>${esc(viewTitle(m,j))}</h3></div>
     <small>L${ln}</small>${arrow}</a>`;
 }
 function introMark(m){
@@ -153,42 +154,47 @@ function sideNav(m,j,items,reading=false){
   return `<aside><a class="back" href="#${reading?moduleId(m.i):m.div?'div-'+m.div:'concordance'}">← ${reading?'Module overview':m.div?'Division '+m.div:'Concordance'}</a>
     <div class="eyebrow">${reading?'In this chapter':'In this module'}</div>
     <ol>${items.map(([id,title])=>`<li><a href="#${id}" ${j===id?'aria-current="page"':''}>${esc(title)}</a></li>`).join('')}</ol>
-    ${items.length<m.headers.length?`<a class="all-entries" href="#${moduleId(m.i)}">All ${number(m.headers.length)} headers →</a>`:''}</aside>`;
+    ${items.length<m.headers.length?`<a class="all-entries" href="#${moduleId(m.i)}">All ${number(m.headers.length)} declarations →</a>`:''}</aside>`;
 }
 function relationText(m){
   if(!m.users.length&&!m.imports.length)return '';
-  return `<section class="edge-panel"><h2>File dependencies</h2><p class="hint">Direct imports within this edition. Proof citations are listed with the English notes.</p>
+  return `<section class="edge-panel"><h2>File dependencies</h2><p class="hint">Direct imports within this edition. Selected notes also cite individual statements and proofs.</p>
     ${moduleEdges('Imports',m.imports,'imports')}${moduleEdges('Imported by',m.users,'users')}</section>`;
 }
-async function modulePage(i,continuous){
+async function modulePage(i,continuous,page=1){
   const m=await moduleData(i);
-  if(!m)return;
-  const entries=await noteData(i);
+  if(!m||page<1||page>Math.max(1,Math.ceil(m.headers.length/chapterLength)))return;
+  const [entries,parsed]=await Promise.all([noteData(i),m.headers.length?readFile(m):null]);
   const title=edition.titles[i]||moduleName(m),links=ancestry(m.div,true);
-  const head=`<div class="pagehead"><div class="eyebrow">${m.i===2911?'Specification':'Module '+moduleId(i).slice(2)}</div>
-    <h1>${esc(title)}</h1><div class="statistics">${lineMeta([units(m.headers.length,'header'),units(m.lines,'line'),m.div?'Import depth '+m.depth:''])}</div></div>
-    <div class="locator">${pin(m,0,0,printed(m.path+'.lean'))}${entries.length?entryRef('read-'+i,'Read '+units(entries.length,'English note')+' →'):''}</div>${introMark(m)}`;
   if(continuous&&entries.length){
     const body=crumb([...links,moduleRef(i,title)])+
       `<div class="reading continuous">${sideNav(m,'',entries.map(e=>[e.id,e.title]),true)}<article>
-      <div class="eyebrow">English notes <i></i> ${moduleRef(i,'Module '+moduleId(i).slice(2))}</div><h1>${esc(title)}</h1>
-      <div class="locator">${pin(m,0,0,printed(m.path+'.lean'))}<span>${units(entries.length,'entry','entries')}</span></div>
-      ${introMark(m)}${entries.map(entry=>noteText(entry,m,true)).join('')}
+      <div class="eyebrow">Expository notes <i></i> ${moduleRef(i,'Module '+moduleId(i).slice(2))}</div><h1>${esc(title)}</h1>
+      <div class="locator">${moduleRef(i,'All declarations in order →')}<span>${units(entries.length,'entry','entries')}</span></div>
+      ${introMark(m)}${entries.map(entry=>noteText(entry,m,true,moreDetails(entry,m,parsed))).join('')}
       <p class="related">${moduleRef(i,'View all declarations and imports →')}</p></article></div>`;
     return {title,body,bind:bindPanels};
   }
+  const start=(page-1)*chapterLength,part=m.headers.slice(start,start+chapterLength).map((_,n)=>n+start);
+  const head=`<div class="pagehead"><div class="eyebrow">${m.i===2911?'Specification':'Module '+moduleId(i).slice(2)}</div>
+    <h1>${esc(title)}</h1><div class="statistics">${lineMeta([units(m.headers.length,'declaration'),units(m.lines,'line'),m.div?'Import depth '+m.depth:''])}</div></div>
+    ${entries.length?`<div class="locator">${entryRef('read-'+i,'Read '+units(entries.length,'expository note')+' together →')}</div>`:''}${introMark(m)}`;
   const kinds=[...new Set(m.headers.map(([,k])=>k))].sort((a,b)=>a-b);
-  const body=crumb(links)+`<div class="module-page">${head}
-    ${m.headers.length?`<section id="declarations"><h2>Declarations</h2>
-      ${m.headers.length>12?listQuery('Filter by name, title or tag…',kinds.length>1?`<select data-kind aria-label="Declaration kind"><option value="">All kinds</option>${kinds.map(k=>`<option value="${k}">${esc(manifest.kinds[k])}</option>`).join('')}</select>`:''):'<div class="list-status" hidden></div><div class="list-results">'+m.headers.map((_,j)=>entryRow(m,j)).join('')+'</div>'}</section>`:
-      '<p class="hint">No declaration headers are recorded in this file. Its Lean text and imports are available below.</p>'}
-    ${textPanel(m,1,m.lines,!m.headers.length&&m.lines<500,'Complete Lean file')}
-    ${relationText(m)}</div>`;
+  const extra=kinds.length>1?`<select data-kind aria-label="Declaration kind"><option value="">All kinds</option>${kinds.map(k=>`<option value="${k}">${esc(English.kindName(manifest.kinds[k]))}</option>`).join('')}</select>`:'';
+  const toc=m.headers.length>1?`<details class="connections" id="declarations"><summary>Find a declaration <small>${number(m.headers.length)}</small></summary>
+      ${m.headers.length>8?listQuery('Filter by name, title or tag…',extra):'<div class="list-results">'+m.headers.map((_,j)=>entryRow(m,j)).join('')+'</div>'}</details>`:'';
+  const pager=pagedChapter(m,page);
+  const content=part.length?part.map(j=>chapterEntry(entries,m,j,parsed)).join(''):await importEssay(m);
+  const body=crumb(links)+`<div class="reading continuous module-reading">${sideNav(m,'',part.map(j=>inModule(m,j)))}
+    <article class="module-page">${head}${toc}${part.some(j=>!edition.notes[entryKey(m,j)])?readingInfo():''}${pager}${content}${pager}
+    <div class="locator">${pin(m,0,0,printed(m.path+'.lean'))}</div>
+    ${textPanel(m,1,m.lines,false,'Complete Lean file')}
+    ${relationText(m)}</article></div>`;
   return {title,body,bind(){
-    if(m.headers.length>12){
+    if(m.headers.length>8){
       const kind=$('[data-kind]');
-      const rows=m.headers.map(([line,k,name],j)=>[j,k,norm([name||'unnamed instance',entryKey(m,j),entryId(i,j+1),edition.notes[entryKey(m,j)]?.[1],line].join(' '))]);
-      bindList($('#declarations'),{rows,filters:kind?[kind]:[],noun:'header',matches:([,k,txt],q)=>(!kind||!kind.value||k===+kind.value)&&q.every(w=>txt.includes(w)),html:([j])=>entryRow(m,j)});
+      const rows=m.headers.map(([line,k,name],j)=>[j,k,norm([name||'unnamed instance',entryKey(m,j),entryId(i,j+1),viewTitle(m,j),line].join(' '))]);
+      bindList($('#declarations'),{rows,filters:kind?[kind]:[],noun:'declaration',matches:([,k,txt],q)=>(!kind||!kind.value||k===+kind.value)&&q.every(w=>txt.includes(w)),html:([j])=>entryRow(m,j)});
     }
     bindEdges(m);bindPanels();
   }};

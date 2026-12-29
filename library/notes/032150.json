@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X032150N00001",
+    "start": 8,
+    "end": 15,
+    "name": "Matrix.mulVec_surjective_fromBlocks_zero₂₁",
+    "kind": "Lemma",
+    "title": "Surjectivity of a triangular block matrix",
+    "body": "<p>Over a commutative ring R take matrices V and V′ with finite column sets, each surjective on scalar tuples. For every compatible block U the matrix [[V,U],[0,V′]] is surjective on scalar tuples.</p>",
+    "proof": "<p>Split a desired output as (y,y′) using <a href=\"#M002\">Lemma M002</a>. First solve V′x′ = y′. Then solve Vx = y − Ux′. The combined tuple (x,x′) has output (Vx + Ux′,V′x′) = (y,y′).</p>"
+  },
+  {
+    "id": "X032150N00002",
+    "start": 17,
+    "end": 21,
+    "name": "Matrix.mulVec_surjective_map",
+    "kind": "Lemma",
+    "title": "Surjectivity survives a change of coefficients",
+    "body": "<p>Let V be a finite matrix over a commutative ring R, surjective on scalar tuples. If τ ∶ R → R′ is any homomorphism of commutative rings, the matrix obtained by applying τ entrywise is surjective over R′.</p>",
+    "proof": "<p>Choose a preimage of every coordinate vector and assemble these columns into a right inverse U with VU = 1. Entrywise application of τ preserves finite matrix products and the identity, so V<sub>τ</sub>U<sub>τ</sub> = 1. Applying U<sub>τ</sub> to any desired output gives a preimage.</p>"
+  },
+  {
+    "id": "X032150N00003",
+    "start": 30,
+    "end": 30,
+    "name": "ValuedModule.LabelledMatrixFun",
+    "kind": "Definition",
+    "title": "Real functions on column-labeled matrices",
+    "body": "<p>For a commutative ring R and a label set E, a labeled matrix function L assigns a real number L(V,a) to each finite rectangular matrix V over R and each labeling a of its columns by E.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032150N00004",
+    "start": 37,
+    "end": 37,
+    "name": "ValuedModule.PositivePrimitiveFormula.degree",
+    "kind": "Definition",
+    "title": "Degree of a formula",
+    "body": "<p>Let w be a <a href=\"#X027642N00015\">positive primitive formula</a> with finite output set I, labels a, equation matrix A and output matrix P. Let B denote its <a href=\"#X027642N00018\">stacked rows</a> with A above P. For a <a href=\"#X032150N00003\">labeled matrix function</a> L put</p><div class=\"formula\">deg<sub>L</sub>(w) = L(B,a) − L(A,a).</div>",
+    "proof": ""
+  },
+  {
+    "id": "X032150N00005",
+    "start": 41,
+    "end": 42,
+    "name": "ValuedModule.PositivePrimitiveFormula.surjective_rows",
+    "kind": "Lemma",
+    "title": "The stacked rows are surjective",
+    "body": "<p>For any <a href=\"#X027642N00015\">positive primitive formula</a> w, its <a href=\"#X027642N00018\">stacked matrix</a> B is surjective on scalar tuples.</p>",
+    "proof": "<p>A tuple on the disjoint union of the equation and output rows is a pair (e,y) by <a href=\"#M002\">Lemma M002</a>. Joint surjectivity gives a variable tuple x with Ax = e and Px = y. Then Bx is the required tuple.</p>"
+  },
+  {
+    "id": "X032150N00006",
+    "start": 44,
+    "end": 44,
+    "name": "ValuedModule.PositivePrimitiveFormula.surjective_eqn",
+    "kind": "Lemma",
+    "title": "The equation rows are surjective",
+    "body": "<p>The equation matrix A of a <a href=\"#X027642N00015\">positive primitive formula</a> is surjective on scalar tuples.</p>",
+    "proof": "<p>Given e, use joint surjectivity with equation values e and desired output zero. Its witness solves Ax = e.</p>"
+  },
+  {
+    "id": "X032150N00007",
+    "start": 48,
+    "end": 56,
+    "name": "ValuedModule.PositivePrimitiveFormula.hom",
+    "kind": "Construction",
+    "title": "A matrix relation between formulas",
+    "body": "<p>Suppose E is preordered. For formulas w and w′ with data (A,P,a) and (A′,P′,a′), let Hom(w,w′) be the matrices T between their output spaces admitting a matrix Θ between the variable spaces that <a href=\"#X013193N00001\">respects labels</a> from a to a′ and satisfies, for every scalar tuple x,</p><div class=\"formula\">Ax = 0 ⇒ A′Θx = 0 and P′Θx = T(Px).</div><p>This set of matrices is an R-submodule.</p>",
+    "proof": "<p>For the zero map take Θ = 0. Given witnesses Θ and Ψ for two matrices, their sum witnesses the sum. A nonzero entry of Θ + Ψ must be nonzero in at least one summand, so the label constraint holds. Both required identities add by linearity. For a scalar multiple use the correspondingly scaled witness. Its nonzero entries can occur only where the original witness was nonzero, and the identities scale as required.</p>"
+  },
+  {
+    "id": "X032150N00008",
+    "start": 58,
+    "end": 61,
+    "name": "ValuedModule.PositivePrimitiveFormula.one_mem_relabel_hom",
+    "kind": "Lemma",
+    "title": "Lowering all labels gives an identity relation",
+    "body": "<p>If f ∶ E → E satisfies f(a) ≤ a for each label, the identity belongs to Hom(fw,w), where fw is <a href=\"#X027642N00017\">the relabeled formula</a>.</p>",
+    "proof": "<p>Take the identity on the variables as witness in <a href=\"#X032150N00007\">the homomorphism condition</a>. It respects the new labels toward the old ones by <a href=\"#X013193N00002\">the identity label criterion</a>. The equation and output matrices have not changed.</p>"
+  },
+  {
+    "id": "X032150N00009",
+    "start": 63,
+    "end": 65,
+    "name": "ValuedModule.PositivePrimitiveFormula.mul_mem_hom",
+    "kind": "Lemma",
+    "title": "Composing maps of formulas",
+    "body": "<p>If T ∈ Hom(w,w′) and U ∈ Hom(w′,w″), then UT ∈ Hom(w,w″).</p>",
+    "proof": "<p>Take variable witnesses Θ and Ψ as in <a href=\"#X032150N00007\">the definition</a>. Their product ΨΘ respects labels by <a href=\"#X013193N00004\">the composition rule</a>. If Ax = 0 then Θx solves the intermediate system, so ΨΘx solves the final one. Its output is U(P′Θx) = U(TPx), as desired.</p>"
+  },
+  {
+    "id": "X032150N00010",
+    "start": 67,
+    "end": 75,
+    "name": "ValuedModule.PositivePrimitiveFormula.mem_mapSup_hom",
+    "kind": "Lemma",
+    "title": "Maps out of a sum of formulas",
+    "body": "<p>For <a href=\"#X027642N00020\">the relative sum formula</a> one has</p><div class=\"formula\">U ∈ Hom(S<sub>T</sub>(w,w′),w″) ⇔ UT ∈ Hom(w,w″) and U ∈ Hom(w′,w″).</div>",
+    "proof": "<p>Split a witness on the left into its two column blocks Θ and Ψ. The label constraints hold in each block. Test the defining equations of <a href=\"#X032150N00007\">Hom</a> first on (x,0) with Ax = 0 and then on (0,x′) with A′x′ = 0. The respective outputs of the sum are TPx and P′x′, so the blocks witness UT and U.</p><p>Conversely concatenate witnesses Θ and Ψ horizontally. On a joint solution (x,x′) the new variable tuple is Θx + Ψx′. It solves the target equations and has output UTPx + UP′x′ = U(TPx + P′x′). The concatenated labels are respected block by block.</p>"
+  },
+  {
+    "id": "X032150N00011",
+    "start": 77,
+    "end": 97,
+    "name": "ValuedModule.PositivePrimitiveFormula.mem_hom_infComap",
+    "kind": "Lemma",
+    "title": "Maps into an inverse-image formula",
+    "body": "<p>For <a href=\"#X027642N00021\">the relative inverse-image formula</a> one has</p><div class=\"formula\">U ∈ Hom(w″,F<sub>T</sub>(w,w′)) ⇔ U ∈ Hom(w″,w) and TU ∈ Hom(w″,w′).</div>",
+    "proof": "<p>A tuple (y,−y′) solves the inverse-image equations with output z precisely when Ay = 0, Py = z, A′y′ = 0 and P′y′ = Tz. Indeed its extra equation is TPy − P′y′ = 0.</p><p>Write a witness on the left in vertical blocks Θ and −Ψ. Negation leaves the support unchanged, so each block respects the required labels. Apply the preceding equivalence to each source solution x, taking y = Θx, y′ = Ψx and z = UP″x. This gives the two witnesses on the right by <a href=\"#X032150N00007\">the formula relation</a>. Conversely stack any two such witnesses as Θ above −Ψ. The same equivalence proves the stacked matrix is a witness on the left.</p>"
+  },
+  {
+    "id": "X032150N00012",
+    "start": 106,
+    "end": 116,
+    "name": "ValuedModule.IsLogVolume",
+    "kind": "Definition",
+    "title": "The axioms for a logarithmic volume",
+    "body": "<p>Let E be preordered. A <a href=\"#X032150N00003\">labeled matrix function</a> L is a <i>logarithmic volume</i> when it satisfies three conditions on finite matrices.</p><p>First, let Θ <a href=\"#X013193N00001\">respect labels</a> from a′ to a. Suppose V and D V Θ are surjective on scalar tuples and have the same number of rows. Then</p><div class=\"formula\">L(D V Θ,a′) ≤ L(V,a).</div><p>Second, if V,V′ are surjective then for any compatible U, with a ⊔ a′ the concatenated column labels,</p><div class=\"formula\">L(V,a) + L(V′,a′) ≤ L([[V,U],[0,V′]],a ⊔ a′).</div><p>Third, when U = 0 the last inequality is an equality.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032150N00013",
+    "start": 123,
+    "end": 135,
+    "name": "ValuedModule.IsLogVolume.vol_le_of_ker_mul_le_ker",
+    "kind": "Proposition",
+    "title": "Logarithmic volume from kernel inclusion",
+    "body": "<p>Let L be a <a href=\"#X032150N00012\">logarithmic volume</a>. Suppose Θ respects labels from a′ to a, VΘ and V′ are surjective, and V and V′ have equally many rows. If ker(VΘ) ⊆ ker V′ on scalar tuples, then</p><div class=\"formula\">L(V′,a′) ≤ L(V,a).</div>",
+    "proof": "<p>Choose a right inverse U of VΘ as in <a href=\"#X032150N00002\">the right-inverse argument</a>. For each x, the vector UVΘx − x lies in ker(VΘ). The assumed inclusion gives V′UVΘx = V′x for every x, hence V′UVΘ = V′. Also V is surjective since VΘ is surjective. The first volume axiom with left multiplier V′U and right multiplier Θ gives the result.</p>"
+  },
+  {
+    "id": "X032150N00014",
+    "start": 137,
+    "end": 142,
+    "name": "ValuedModule.IsLogVolume.eq_of_ker",
+    "kind": "Lemma",
+    "title": "Equal kernels give equal logarithmic volumes",
+    "body": "<p>Let V and V′ be surjective matrices on the same columns, with equally many rows and the same kernel on scalar tuples. For the same labeling a one has L(V,a) = L(V′,a).</p>",
+    "proof": "<p>Use <a href=\"#X032150N00013\">the kernel comparison</a> in each direction with the right multiplier equal to the identity. This respects labels by <a href=\"#X013193N00002\">the identity criterion</a>. Equality of kernels supplies the two inclusions.</p>"
+  },
+  {
+    "id": "X032150N00015",
+    "start": 144,
+    "end": 150,
+    "name": "ValuedModule.IsLogVolume.of_isEmpty",
+    "kind": "Lemma",
+    "title": "The volume of a matrix with no rows",
+    "body": "<p>If V has no rows, then L(V,a) = 0 for every column labeling.</p>",
+    "proof": "<p>Let D = diag(V,V) with the concatenated labels. Both V and D are surjective, since each target has just the empty tuple. In <a href=\"#X032150N00013\">the kernel comparison</a> use a zero matrix Θ of the required shape, first from the columns of D to those of V and then in the other direction. It respects labels vacuously. All the relevant kernels are full and all row counts are zero, so L(D,a ⊔ a) = L(V,a). By <a href=\"#X032150N00012\">block additivity</a> the first side also equals 2L(V,a). This forces the result.</p>"
+  },
+  {
+    "id": "X032150N00016",
+    "start": 152,
+    "end": 156,
+    "name": "ValuedModule.IsLogVolume.degree_of_isEmpty",
+    "kind": "Lemma",
+    "title": "Degree when there are no equations",
+    "body": "<p>If w has no equation rows, then its degree equals L(P,a), the volume of the output matrix with the given variable labels.</p>",
+    "proof": "<p>In <a href=\"#X032150N00004\">the degree formula</a> the equation term is zero by <a href=\"#X032150N00015\">the empty-row normalization</a>. The stacked rows and P have equal row counts and the same kernel. Both are surjective by <a href=\"#X032150N00005\">joint surjectivity</a> and by taking arbitrary output with the unique empty equation tuple. Use <a href=\"#X032150N00014\">the equal-kernel identity</a>.</p>"
+  },
+  {
+    "id": "X032150N00017",
+    "start": 158,
+    "end": 180,
+    "name": "ValuedModule.IsLogVolume.degree_le_degree_of_one_mem_hom",
+    "kind": "Proposition",
+    "title": "An identity relation increases degree",
+    "body": "<p>Suppose 1 ∈ Hom(w,w′) for formulas with the same output set. For every logarithmic volume L,</p><div class=\"formula\">deg<sub>L</sub>(w) ≤ deg<sub>L</sub>(w′).</div>",
+    "proof": "<p>Take a label-respecting witness Θ by <a href=\"#X032150N00007\">the matrix relation</a>. For Ax = 0 it satisfies A′Θx = 0 and P′Θx = Px. Use the joined variable labeling on (x,y). Let B and B′ denote the stacked rows of w and w′. Define three matrices by their actions,</p><div class=\"formula\">H(x,y) = (Ax, Px + P′y, A′y),</div><div class=\"formula\">D(x,y) = (Ax,A′y,P′y), Q(x,y) = (x,Θx + y).</div><p>The matrix H is upper triangular with diagonal B,A′. The matrix D is block diagonal with blocks A,B′. By <a href=\"#X032150N00005\">stacked surjectivity</a>, <a href=\"#X032150N00006\">equation surjectivity</a> and <a href=\"#X032150N00001\">triangular surjectivity</a> both are onto. They have equally many rows. The shear Q respects labels and is invertible by replacing Θ with −Θ, so DQ is onto.</p><p>If DQ(x,y) = 0 then Ax = 0, A′(Θx + y) = 0 and P′(Θx + y) = 0. The witness identities now give A′y = 0 and Px + P′y = 0, hence H(x,y) = 0. By <a href=\"#X032150N00013\">the kernel comparison</a> one has L(H) ≤ L(D), suppressing the common labels. With <a href=\"#X032150N00012\">the block axioms</a> this gives</p><div class=\"formula\">L(B,a) + L(A′,a′) ≤ L(H) ≤ L(D) = L(A,a) + L(B′,a′).</div><p>Rearrange using <a href=\"#X032150N00004\">the degree definition</a>.</p>"
+  },
+  {
+    "id": "X032150N00018",
+    "start": 182,
+    "end": 189,
+    "name": "ValuedModule.IsLogVolume.degree_add",
+    "kind": "Proposition",
+    "title": "The modular degree identity",
+    "body": "<p>For every compatible T and every pair of formulas w,w′,</p><div class=\"formula\">deg<sub>L</sub>(S<sub>T</sub>(w,w′)) + deg<sub>L</sub>(F<sub>T</sub>(w,w′)) = deg<sub>L</sub>(w) + deg<sub>L</sub>(w′).</div>",
+    "proof": "<p>The equation matrix of <a href=\"#X027642N00021\">the inverse-image formula</a> is the stacked matrix of <a href=\"#X027642N00020\">the sum formula</a>. On adding the two degree differences in <a href=\"#X032150N00004\">the definition</a> these volume terms cancel. The sum equation matrix is diag(A,A′).</p><p>The stacked rows of the inverse-image formula act by (x,y) ↦ (Ax,A′y,TPx + P′y,Px). Their kernel consists exactly of pairs with Ax = Px = A′y = P′y = 0, the kernel of diag(B,B′). The row counts agree. Both matrices are surjective by <a href=\"#X032150N00005\">joint surjectivity</a> and <a href=\"#X032150N00001\">block surjectivity</a>, so <a href=\"#X032150N00014\">equal kernels</a> give equal volumes. By <a href=\"#X032150N00012\">block additivity</a> the remaining difference is</p><div class=\"formula\">L(B,a) + L(B′,a′) − L(A,a) − L(A′,a′),</div><p>which is the sum of the two original degrees.</p>"
+  },
+  {
+    "id": "X032150N00019",
+    "start": 193,
+    "end": 205,
+    "name": "ValuedModule.IsLogVolume.premodule",
+    "kind": "Construction",
+    "title": "The premodule attached to a logarithmic volume",
+    "body": "<p>Assume the preordered label set E is nonempty. Each <a href=\"#X032150N00012\">logarithmic volume</a> L determines a <a href=\"#P001\">premodule</a> over R. Its objects on I are the <a href=\"#X027642N00015\">positive primitive formulas</a> with output I. Take the <a href=\"#X032150N00007\">homomorphism submodules</a>, the <a href=\"#X027642N00020\">sum</a> and <a href=\"#X027642N00021\">inverse-image</a> formulas and <a href=\"#X032150N00004\">degree</a> as valuation.</p>",
+    "proof": "<p>A constant label gives a <a href=\"#X027642N00016\">box formula</a> in every arity. The identity relation comes from <a href=\"#X032150N00008\">relabeling</a> by the identity on labels. Composition is <a href=\"#X032150N00009\">composition of witnesses</a>. The universal tests for maps out of sums and into inverse images are <a href=\"#X032150N00010\">the sum criterion</a> and <a href=\"#X032150N00011\">the inverse-image criterion</a>. Finally <a href=\"#X032150N00017\">monotonicity of degree</a> and <a href=\"#X032150N00018\">the modular identity</a> are exactly the two valuation axioms.</p>"
+  },
+  {
+    "id": "X032150N00020",
+    "start": 211,
+    "end": 211,
+    "name": "ValuedModule.IsLogVolume.lattice",
+    "kind": "Definition",
+    "title": "The singleton subspace attached to a label",
+    "body": "<p>Complete the <a href=\"#X032150N00019\">formula premodule</a> by <a href=\"#X030723N00011\">the completion construction</a> and denote its <a href=\"#X030723N00014\">canonical map</a> by j. For a label a ∈ E define Λ(a) to be j applied to the <a href=\"#X027642N00016\">box formula</a> on a singleton with constant label a.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032150N00021",
+    "start": 215,
+    "end": 221,
+    "name": "ValuedModule.IsLogVolume.toSub_box",
+    "kind": "Lemma",
+    "title": "Boxes commute with passage to the completion",
+    "body": "<p>For labels b on a finite set K,</p><div class=\"formula\">j(Box(b)) = box(Λ(b(k))).</div>",
+    "proof": "<p>For two box formulas every label-respecting matrix T is itself a witness to the required relation in <a href=\"#X032150N00007\">the formula homomorphism condition</a>, since there are no equations and both output matrices are identities. By <a href=\"#X030723N00016\">preservation of relations under completion</a> the same matrix acts between their completed subspaces.</p><p>For each k the inclusion of the kth singleton coordinate and its projection have nonzero entries only where both labels equal b(k). Thus both maps exist between Λ(b(k)) from <a href=\"#X032150N00020\">the singleton construction</a> and j(Box(b)). Apply <a href=\"#X024180N00008\">the product recognition criterion</a> with singleton blocks.</p>"
+  },
+  {
+    "id": "X032150N00022",
+    "start": 223,
+    "end": 225,
+    "name": "ValuedModule.IsLogVolume.val_box",
+    "kind": "Lemma",
+    "title": "Value of a labeled box",
+    "body": "<p>For labels b on K one has</p><div class=\"formula\">v(box(Λ(b(k)))) = L(1<sub>K</sub>,b).</div>",
+    "proof": "<p>By <a href=\"#X032150N00021\">the completed box identity</a> this is the value of j(Box(b)), hence the degree of Box(b) by <a href=\"#X030723N00019\">preservation of values</a>. There are no equation rows and the output is the identity, so <a href=\"#X032150N00016\">the empty-equation formula</a> gives the result.</p>"
+  },
+  {
+    "id": "X032150N00023",
+    "start": 227,
+    "end": 232,
+    "name": "ValuedModule.IsLogVolume.val_mapSup_box",
+    "kind": "Lemma",
+    "title": "Value of a relative sum of two boxes",
+    "body": "<p>For labels a on I and b on K and any K × I matrix V,</p><div class=\"formula\">v(S<sub>V</sub>(box(Λ(a(i))),box(Λ(b(k))))) = L([V 1<sub>K</sub>],a ⊔ b).</div>",
+    "proof": "<p>Use <a href=\"#X032150N00021\">the box identity</a> for both boxes. By <a href=\"#X030723N00017\">preservation of relative sums</a> and <a href=\"#X030723N00019\">preservation of values</a> the left side is the degree of the relative sum of the two box formulas. By <a href=\"#X027642N00020\">its block construction</a> this formula has no equations and output [V 1<sub>K</sub>]. Apply <a href=\"#X032150N00016\">the degree formula without equations</a>.</p>"
+  },
+  {
+    "id": "X032150N00024",
+    "start": 234,
+    "end": 266,
+    "name": "ValuedModule.IsLogVolume.exists_action",
+    "kind": "Theorem",
+    "title": "Extending an action on labels to the completed module",
+    "body": "<p>Let a monoid G act on the nonempty preordered label set E. Suppose d ∶ G → ℝ satisfies, for every g, every surjective matrix V with row set K and every column labeling a,</p><div class=\"formula\">L(V,ga) = L(V,a) − d(g) #K,</div><p>where (ga)(i) = g·a(i). There is an <a href=\"#X026032N00024\">action</a> c of G on the completed valued module of <a href=\"#X032150N00019\">the formula premodule</a> satisfying c(g)Λ(a) = Λ(g·a) for each label a. Moreover, if a fixed g satisfies g·a ≤ a for every label a, then c(g)S ≤ S for every subspace S in every arity.</p>",
+    "proof": "<p>Write j for <a href=\"#X030723N00014\">the canonical map</a> and set ψ<sub>g</sub>(w) = j(gw), where gw <a href=\"#X027642N00017\">relabels</a> each variable by the action. Both the stacked and equation matrices are surjective by <a href=\"#X032150N00005\">stacked surjectivity</a> and <a href=\"#X032150N00006\">equation surjectivity</a>. Subtracting their shift formulas and using <a href=\"#X030723N00019\">preservation of values</a> gives, for output set I,</p><div class=\"formula\">v(ψ<sub>g</sub>(w)) = v(jw) − d(g) #I.</div><p>This shift cancels in differences of values in a fixed arity. Relabeling commutes with the <a href=\"#X027642N00021\">inverse-image formula</a> because it acts separately on each variable block. By <a href=\"#X030723N00018\">preservation of relative inverse images</a>, both j and ψ<sub>g</sub> therefore satisfy the inverse-image compatibility required in <a href=\"#X030723N00020\">the extension theorem</a>. Since j is dense by <a href=\"#X030723N00015\">density</a> and the target spaces are complete by <a href=\"#X030723N00013\">completeness</a>, that theorem with the identity coefficient maps gives a reduction preserving relative inverse images exactly. It is a <a href=\"#X026032N00013\">homomorphism</a> c(g), and c(g)(jw) = ψ<sub>g</sub>(w).</p><p>On every jw, the identity and multiplication laws follow from the corresponding laws on labels and <a href=\"#X026032N00018\">the composition formula</a>. Both sides are continuous by <a href=\"#X026032N00010\">continuity of reductions</a>, hence agree on every subspace by density. By <a href=\"#X026032N00015\">extensionality</a> this gives an action. Applying agreement to the one-variable boxes gives c(g)Λ(a) = Λ(g·a).</p><p>Finally suppose g·a ≤ a on E. By <a href=\"#X032150N00008\">the identity relation after relabeling</a> and <a href=\"#X030723N00016\">preservation of matrix relations</a>, the identity sends j(gw) into jw. Thus c(g)(jw) ≤ jw by <a href=\"#O017\">Lemma O017</a>. Since the order relation is closed by <a href=\"#V046\">Proposition V046</a> and c(g) is continuous, the inequality extends from the dense image to every S.</p>"
+  }
+]

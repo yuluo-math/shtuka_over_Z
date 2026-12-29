@@ -1,0 +1,85 @@
+'use strict';
+// Usage: node tools/audit_reader.cjs /path/to/gln [--english] [--from=N] [--until=N]
+// Can also check a partial checkout or the compressed edition without a checkout.
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),{createHash}=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const options=process.argv.slice(2),english=options.includes('--english'),statements=options.includes('--statements');
+const arg=(k,d)=>Number(options.find(x=>x.startsWith('--'+k+'='))?.split('=')[1]||d);
+const source=options.find(x=>!x.startsWith('--')), samples=arg('samples',4);
+const read=(file)=>fs.readFileSync(path.join(root,file),'utf8');
+const packed=file=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'library',file+'.pack'))));
+const manifest=JSON.parse(read('library/index.json'));
+const archive=!source&&JSON.parse(read('library/archive.json'));
+const start=arg('from',0),last=arg('until',manifest.last+1);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const scripts=['parse',...english?['formula','proof','english']:statements?['formula','english']:[]].map(x=>read('reader/'+x+'.js')).join('\n');
+const {LeanText,English}=new Function('esc',(statements&&!english?'const EnglishProof={render:()=>""};\n':'')+scripts+'\nreturn {LeanText,English:typeof English==="undefined"?null:English}')(esc);
+let files=0,entries=0,withBodies=0,types={},forms={},issues={},examples={},slot=-1,pack,slow=[];
+function flag(why,tag,data){
+  issues[why]=(issues[why]||0)+1;
+  const a=examples[why]??=[];
+  if(a.length<samples)a.push([tag,String(data).trim().slice(0,220)]);
+  if(options.includes('--trace'))console.error(why,tag);
+}
+function check(i,row){
+  const [name,lines,div,imports,users,depth,sha,headers]=row,m={i,path:name,lines,div,imports,users,depth,sha,headers};
+  let bytes;
+  if(source){
+    const filename=path.join(source,name+'.lean');
+    if(!fs.existsSync(filename))return;
+    bytes=fs.readFileSync(filename);
+  }else{
+    if(slot!==Math.floor(i/archive.batch)){
+      slot=Math.floor(i/archive.batch);
+      pack=packed('lean/'+slot);
+    }
+    bytes=Buffer.from(pack[i%archive.batch],'utf8');
+  }
+  if(createHash('sha256').update(bytes).digest('base64')!==sha)throw Error('Digest mismatch at '+name);
+  files++;
+  if(!m.headers.length)return;
+  const before=performance.now();
+  const {items}=LeanText.parse(m,bytes.toString('utf8'),manifest.kinds);
+  const refs=english||statements?English.references(items,()=> ''):null;
+  if(items.length!==headers.length)flag('count',i,items.length);
+  for(const e of items){
+    const tag=i+'.'+e.ordinal,k=e.kind;
+    entries++;
+    types[k]=(types[k]||0)+1;
+    forms[k+' '+(e.sep||'–')]=(forms[k+' '+(e.sep||'–')]||0)+1;
+    if(e.missing)flag('missing',tag,headers[e.ordinal-1]+' | '+e.raw);
+    if(e.value)withBodies++;
+    if(!e.value&&e.sep!=='where'&&!['opaque','axiom','structure','inductive','class','class inductive'].includes(k))flag('no body '+k,tag,e.raw);
+    if(!e.type&&['theorem','lemma','instance','axiom'].includes(k))flag('no type '+k,tag,e.raw);
+    if(e.type.match(/^(?:[:=]|def\b|lemma\b|variable\b|theorem\b|instance\b)/))flag('bad type',tag,e.type);
+    if(/(?:^|\n)\s*(?:theorem|lemma|def|abbrev|structure|instance|inductive|alias|axiom|opaque|namespace|attribute|variable)\s+/m.test(e.value))flag('next command',tag,e.value.slice(-230));
+    if(e.block&&e.fields.some(f=>!f.name||!f.type&&!f.value&&!e.isInductive))flag('field split',tag,e.fields.filter(f=>!f.name||!f.type&&!f.value).map(f=>f.raw).join(' | '));
+    if(/^\s*(?:by\s*)?$/.test(e.value)&&e.value)flag('empty by',tag,e.raw);
+    if(e.type.includes(':=')&&!/\b(letI?|haveI?|suffices)\b/.test(e.type)&&!/[{(]/.test(e.type))flag('type assignment',tag,e.type);
+    if(i!==2911&&/\b(?:admit|sorry)\b/.test(e.value))flag('placeholder',tag,e.value);
+    if(english||statements){
+      try{
+        const {body,proof}=English.render(e,refs);
+        if(!body||body.length<8)flag('short statement',tag,body);
+        if(english&&['theorem','lemma'].includes(k)&&!proof)flag('missing proof',tag,e.value);
+        const html=body+' '+(proof||'');
+        if(/<(?:script|img|iframe|object|style|form|input|svg|a\s+[^>]*(?:on\w+|javascript:))\b/i.test(html))throw Error('HTML safety');
+        if(/\b(?:undefined|NaN)\b|\[object Object\]/.test(html))flag('undefined',tag,html.slice(-215));
+        if(/(?:\b(?:simp_all|exact|rintro|rcases|refine|simpa|omega|aesop|funext|rw|apply_rules)\b|:=|\bby\s+(?:simp|exact|intro|decide|apply|contradiction)\b)/.test(html.replace(/<[^>]*>/g,'')))flag('technical notation',tag,html.slice(-225));
+        if(options.includes('--print'))console.log(JSON.stringify({tag,...{body,proof}}));
+      }catch(err){flag('render error',tag,err.stack);if(options.includes('--fail'))throw err}
+    }
+  }
+  const elapsed=performance.now()-before;
+  if(elapsed>150)slow.push([i,Math.round(elapsed),items.length]);
+}
+for(let b=Math.floor(start/manifest.batch);b<Math.ceil(last/manifest.batch);b++){
+  const records=packed('modules/'+b);
+  for(let j=0;j<records.length;j++){
+    const i=b*manifest.batch+j;
+    if(i>=start&&i<last)check(i,records[j]);
+  }
+  if(b%20===0)console.error('Read through block',b,'·',files,'files ·',entries,'declarations');
+}
+console.log(JSON.stringify({files,entries,withBodies,types,forms,issues,examples,slow:slow.sort((a,b)=>b[1]-a[1]).slice(0,8)},null,2));
+if(issues.missing||issues['render error']||issues.count||issues['missing proof'])process.exitCode=1;

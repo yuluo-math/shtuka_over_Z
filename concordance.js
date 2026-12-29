@@ -29,7 +29,8 @@ async function comparatorTarget(pos){
   if(!row)return;
   const [name,role,k,line,derive,solutions,parent]=row;
   const m=await moduleData(2911);
-  const end=derive||Math.max(line,(m.headers[k]?.[0]||m.lines+1)-1);
+  const parentNote=(await readFile(m)).get(k-1);
+  const end=derive||parentNote.end;
   const related=rows.map((x,j)=>[j+1,x]).filter(([n,x])=>n!==pos&&x[6]===parent);
   const list=await Promise.all(solutions.map(async ([id,i,ln])=>{
     const mod=await moduleData(i);
@@ -39,12 +40,14 @@ async function comparatorTarget(pos){
   const next=n=>n>0&&n<=rows.length?['c-'+n,'Target '+n]:null;
   return {title:'Target '+pos+' · '+name,view:'tags',body:crumb([entryRef('tags','Tag index'),entryRef('concordance','Challenge concordance')])+
     `<article class="single-target"><div class="eyebrow">Target ${number(pos)} <i></i> ${targetKind[role]}</div>
-      <h1 class="decl-name">${printed(name)}</h1>
+      <h1>${esc(parentNote.title)}</h1>
       ${role==='generated'?`<p>The comparator names an auxiliary proof generated for <code>${printed(name.split('._proof_')[0])}</code>. The excerpts locate the enclosing declaration. The numbered proof has no separate written declaration at this location.</p>`:''}
       ${derive?`<p>The corresponding instance comes from the <code>deriving</code> clause of <code>${printed(parent)}</code> at line ${derive}.</p>`:''}
       <h2>Specification</h2>
+      <section class="mathematical-note generated"><div class="eyebrow">Automatic English rendering</div>${englishParts(parentNote)}</section>
+      <p class="target-name">${printed(name)}</p>
       <p>${entryRef(entryId(2911,k),parent)} · ${pin(m,line,end,'Challenge.lean, lines '+line+'–'+end)}</p>
-      ${textPanel(m,line,end,true,'Specification excerpt')}
+      ${textPanel(m,line,end,false,'Lean specification')}
       <h2>${role==='main'?'Submitted result':'Matching solution headers'}</h2>
       ${list.length?`<ul class="links">${list.join('')}</ul>`:'<p>No matching solution header has been located in the checked source files.</p>'}
       ${related.length?`<details class="connections"><summary>Other targets in this declaration <small>${related.length}</small></summary>

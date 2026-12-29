@@ -50,7 +50,7 @@ const fileName=s=>readable(s.split('/').at(-1)).replaceAll('_',' ');
 const moduleName=m=>m.i===2911?'Challenge specifications':fileName(m.path);
 const entryRef=(id,title)=>`<a href="#${id}">${esc(title)}</a>`;
 const moduleRef=(i,title)=>entryRef(moduleId(i),title);
-const named=id=>manifest?.shortcuts[id]||id;
+const named=id=>Object.hasOwn(edition.notes,id)?id:manifest?.shortcuts[id]||id;
 const canonical=id=>manifest?.aliases[id]||id;
 const noteData=async i=>moduleNotes.has(i)?dataFile('notes/'+String(i).padStart(6,'0')+'.json'):[];
 const crumb=links=>'<div class="breadcrumbs" aria-label="Location">'+links.join(' <span aria-hidden="true">/</span> ')+'</div>';

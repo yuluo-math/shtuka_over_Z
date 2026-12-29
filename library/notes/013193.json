@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X013193N00001",
+    "start": 9,
+    "end": 10,
+    "name": "Matrix.RespectsLabels",
+    "kind": "Definition",
+    "title": "When a matrix respects labels",
+    "body": "<p>Fix a commutative ring R and a preordered set Λ. Give the columns I labels a ∶ I → Λ and the rows K labels b ∶ K → Λ. A matrix Θ over R <i>respects the labels from a to b</i> when</p><div class=\"formula\">Θ<sub>ki</sub> ≠ 0 ⇒ a(i) ≤ b(k).</div>",
+    "proof": ""
+  },
+  {
+    "id": "X013193N00002",
+    "start": 12,
+    "end": 14,
+    "name": "Matrix.RespectsLabels.one",
+    "kind": "Lemma",
+    "title": "Identity matrices between labeled coordinates",
+    "body": "<p>For two labelings a,b of I with a(i) ≤ b(i) for every i, the identity matrix <a href=\"#X013193N00001\">respects the labels</a> from a to b.</p>",
+    "proof": "<p>A nonzero identity entry has the same row and column index i, where the assumed comparison applies.</p>"
+  },
+  {
+    "id": "X013193N00003",
+    "start": 16,
+    "end": 17,
+    "name": "Matrix.RespectsLabels.const",
+    "kind": "Lemma",
+    "title": "Constant equal labels",
+    "body": "<p>If both sides have the same constant label, every matrix <a href=\"#X013193N00001\">respects the labels</a>.</p>",
+    "proof": "<p>Each required comparison is reflexivity of the common label.</p>"
+  },
+  {
+    "id": "X013193N00004",
+    "start": 19,
+    "end": 23,
+    "name": "Matrix.RespectsLabels.mul",
+    "kind": "Lemma",
+    "title": "Products respect labels",
+    "body": "<p>Suppose Θ respects labels from a to b and Ψ from b to c, and the intermediate index set is finite. Then ΨΘ <a href=\"#X013193N00001\">respects labels</a> from a to c.</p>",
+    "proof": "<p>If (ΨΘ)<sub>mi</sub> ≠ 0, at least one summand Ψ<sub>mk</sub>Θ<sub>ki</sub> is nonzero. Both its factors must then be nonzero. Thus a(i) ≤ b(k) ≤ c(m), as required.</p>"
+  },
+  {
+    "id": "X013193N00005",
+    "start": 27,
+    "end": 38,
+    "name": "SylvesterRank",
+    "kind": "Definition",
+    "title": "Sylvester ranks with row and column labels",
+    "body": "<p>A <i>Sylvester rank</i> over a commutative ring O with a preordered label set Λ assigns a real number ρ(b,a,M) to each matrix M over O with finite rows labeled by b and finite columns labeled by a. It satisfies three requirements.</p><p>First, for compatible matrices P and Q such that P<sup>t</sup> <a href=\"#X013193N00001\">respects labels</a> from b′ to b and Q respects labels from a′ to a,</p><div class=\"formula\">ρ(b′,a′,PMQ) ≤ ρ(b,a,M).</div><p>Second, for any finite family with common labels,</p><div class=\"formula\">ρ(b,a,∑<sub>j</sub>M<sub>j</sub>) ≤ ∑<sub>j</sub>ρ(b,a,M<sub>j</sub>).</div><p>Third, partition rows and columns by maps c and c′ into the same finite set J, with integer weights n(j). Suppose every nonzero entry M<sub>ki</sub> in different blocks satisfies n(c(k)) &lt; n(c′(i)). Let D<sub>j</sub> retain only the entries with c(k) = c′(i) = j, putting zero elsewhere in the original shape. Then</p><div class=\"formula\">∑<sub>j</sub>ρ(b,a,D<sub>j</sub>) ≤ ρ(b,a,M).</div>",
+    "proof": ""
+  },
+  {
+    "id": "X013193N00006",
+    "start": 45,
+    "end": 47,
+    "name": "SylvesterRank.rank_add_le",
+    "kind": "Lemma",
+    "title": "Subadditivity for two matrices",
+    "body": "<p>With common row and column labels, write ρ(M) for the <a href=\"#X013193N00005\">labeled rank</a>. Then ρ(M + N) ≤ ρ(M) + ρ(N).</p>",
+    "proof": "<p>Apply the finite-sum inequality to a family indexed by two elements, with entries M and N.</p>"
+  },
+  {
+    "id": "X013193N00007",
+    "start": 49,
+    "end": 52,
+    "name": "SylvesterRank.rank_mul_right_le",
+    "kind": "Lemma",
+    "title": "Postmultiplication by a label-respecting matrix",
+    "body": "<p>If Q respects labels from a′ to a, then ρ(b,a′,MQ) ≤ ρ(b,a,M).</p>",
+    "proof": "<p>Use the first axiom of <a href=\"#X013193N00005\">a Sylvester rank</a> with P the identity on the rows. Its transpose respects b by <a href=\"#X013193N00002\">the identity criterion</a>.</p>"
+  },
+  {
+    "id": "X013193N00008",
+    "start": 54,
+    "end": 67,
+    "name": "SylvesterRank.rank_submatrix_le",
+    "kind": "Lemma",
+    "title": "Selecting and repeating rows and columns",
+    "body": "<p>Let g ∶ K′ → K and f ∶ I′ → I be arbitrary maps. Suppose b′(k) ≤ b(g(k)) and a′(i) ≤ a(f(i)). For the matrix N<sub>ki</sub> = M<sub>g(k),f(i)</sub>,</p><div class=\"formula\">ρ(b′,a′,N) ≤ ρ(b,a,M).</div>",
+    "proof": "<p>Let P consist of the rows of the identity selected by g and Q of its column counterpart selected by f. Then PMQ = N by the entry formula for multiplication. Any nonzero entry in P<sup>t</sup> or Q lies at a selected coordinate, so the two label hypotheses give precisely the comparisons in <a href=\"#X013193N00001\">the label criterion</a>. Apply <a href=\"#X013193N00005\">the multiplication axiom</a>.</p>"
+  },
+  {
+    "id": "X013193N00009",
+    "start": 73,
+    "end": 79,
+    "name": "SylvesterRank.le_rank_triangular",
+    "kind": "Lemma",
+    "title": "Lower bound for an upper triangular block matrix",
+    "body": "<p>For matrices M and N with their own row and column labels and any upper right block U, use the concatenated labelings on the larger matrix. Then</p><div class=\"formula\">ρ(M) + ρ(N) ≤ ρ([[M,U],[0,N]]).</div>",
+    "proof": "<p>Use two block indices, the first of weight zero and the second of weight one. The only possible off-diagonal entries go from rows of weight zero to columns of weight one. Thus the last axiom of <a href=\"#X013193N00005\">a Sylvester rank</a> bounds the sum of the two masked ranks by the whole rank. Selecting the original blocks from those masks by <a href=\"#X013193N00008\">the submatrix inequality</a> bounds ρ(M) and ρ(N) by the respective masked ranks.</p>"
+  },
+  {
+    "id": "X013193N00010",
+    "start": 81,
+    "end": 91,
+    "name": "SylvesterRank.rank_fromBlocks_zero_zero",
+    "kind": "Proposition",
+    "title": "Additivity on block diagonals",
+    "body": "<p>With concatenated row and column labels,</p><div class=\"formula\">ρ(diag(M,N)) = ρ(M) + ρ(N).</div>",
+    "proof": "<p>The lower bound is <a href=\"#X013193N00009\">the triangular inequality</a> with U = 0. For the reverse bound write the diagonal matrix as the sum of M and N each padded by zeros in the larger shape. Each padded block is a product of the corresponding inclusion, the original matrix and the coordinate projection. The transpose of each inclusion and each projection preserve labels on their nonzero entries. Apply <a href=\"#X013193N00005\">the multiplication axiom</a> to each block and <a href=\"#X013193N00006\">subadditivity</a> to their sum.</p>"
+  },
+  {
+    "id": "X013193N00011",
+    "start": 93,
+    "end": 102,
+    "name": "SylvesterRank.add_le_rank_fromBlocks_add",
+    "kind": "Lemma",
+    "title": "The cost of a lower left block",
+    "body": "<p>For compatible M,N,U,W, give all blocks the labels induced by the row and column partitions. Then</p><div class=\"formula\">ρ(M) + ρ(N) ≤ ρ([[M,U],[W,N]]) + ρ(W).</div>",
+    "proof": "<p>Correct the lower left block by adding a padded copy of −W. It is obtained by multiplying W on the left by the negative inclusion of the second row block and on the right by the projection to the first column block. The nonzero entries still compare the same labels, so its rank is at most ρ(W) by <a href=\"#X013193N00005\">the multiplication axiom</a>. Apply <a href=\"#X013193N00009\">the triangular bound</a> to the corrected matrix and <a href=\"#X013193N00006\">subadditivity</a> to this decomposition.</p>"
+  },
+  {
+    "id": "X013193N00012",
+    "start": 104,
+    "end": 116,
+    "name": "SylvesterRank.add_rank_fromCols_le",
+    "kind": "Proposition",
+    "title": "A common block of columns",
+    "body": "<p>Let M,N and W have the same row set and row labels. For each concatenation use the given column labels in their displayed order. Then</p><div class=\"formula\">ρ(W) + ρ([M N]) ≤ ρ([M W]) + ρ([N W]).</div>",
+    "proof": "<p>Put D = diag([M W],[N W]). Use the column matrix Q acting by (z,x,y) ↦ ((x,z),(y,−z)), and the row matrix P acting by (u,v) ↦ (u,u + v). On these inputs PDQ gives</p><div class=\"formula\">(Mx + Wz, Mx + Ny).</div><p>Thus PDQ is upper triangular with diagonal blocks W and [M N], upper right block [M 0] and zero lower left block. By <a href=\"#X013193N00009\">the triangular bound</a> its rank is at least the left side. Every nonzero entry of Q copies a coordinate with its original label, possibly changing sign, and P<sup>t</sup> compares two copies of the same row labels. The multiplication axiom of <a href=\"#X013193N00005\">a Sylvester rank</a> gives ρ(PDQ) ≤ ρ(D). Finally <a href=\"#X013193N00010\">diagonal additivity</a> identifies ρ(D) with the right side.</p>"
+  },
+  {
+    "id": "X013193N00013",
+    "start": 120,
+    "end": 138,
+    "name": "SylvesterRank.rank_one",
+    "kind": "Lemma",
+    "title": "The rank of the identity splits coordinatewise",
+    "body": "<p>Let b and a be any two labelings of the same finite set I. Write ρ<sub>i</sub> for the rank of the 1 × 1 identity with row label b(i) and column label a(i). Then</p><div class=\"formula\">ρ(b,a,1<sub>I</sub>) = ∑<sub>i∈I</sub> ρ<sub>i</sub>.</div>",
+    "proof": "<p>Each matrix unit E<sub>ii</sub> is a singleton identity inserted between the inclusion of row i and projection to column i. By <a href=\"#X013193N00005\">the multiplication axiom</a> its rank is at most ρ<sub>i</sub>. Sum the units to get the identity, and use finite subadditivity for the upper bound.</p><p>For the reverse bound use the last axiom of <a href=\"#X013193N00005\">a Sylvester rank</a> with both block maps the identity on I and all weights zero. There are no nonzero entries across blocks. Each mask is E<sub>ii</sub>, from which <a href=\"#X013193N00008\">the submatrix inequality</a> recovers the singleton identity with rank at least ρ<sub>i</sub> for the mask. Summing gives the lower bound.</p>"
+  }
+]

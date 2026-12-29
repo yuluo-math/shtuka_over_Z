@@ -20,7 +20,7 @@ const api=vm.createContext({
   },
   document:{querySelector:get,querySelectorAll:()=>[],getElementById:id=>id?get('#'+id):null,addEventListener(){}}
 });
-for(const [,file] of read('index.html').matchAll(/<script defer src="([\w.-]+\.js)(?:\?[^"]*)?"/g)){
+for(const [,file] of read('index.html').matchAll(/<script defer src="([\w.\/-]+\.js)(?:\?[^"]*)?"/g)){
   vm.runInContext(read(file),api,{filename:file});
 }
 const {volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions}=
@@ -39,7 +39,7 @@ async function test(){
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
   const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
-    'c-1','c-26','c-30','c-3858','m-000000','m-002911','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+    'c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
   const links=new Set(),refs=new Set(),pages=new Map();
   const validate=async id=>{
     api.location.hash='#'+id;
@@ -59,6 +59,19 @@ async function test(){
       }
     }
     assert(!html.includes('Reading path'));
+    assert(!/<details class="source-box"[^>]*\sopen(?:\s|>)/.test(html),'Unfolded source on '+id);
+    for(const section of html.split('<section class="mathematical-note').slice(1)){
+      const body=section.indexOf('class="note-body"'),proof=section.indexOf('class="argument"'),source=section.indexOf('class="source-box"');
+      assert(body!==-1&&source>body,'Statement must precede source on '+id);
+      if(proof!==-1)assert(proof>body&&proof<source,'Proof must follow statement and precede source on '+id);
+    }
+    if(id==='X000000N00001'){
+      assert(html.includes('is integrable')&&html.includes('class="argument"')&&html.includes('Lean source'));
+      assert(!html.includes('<pre class="lean"'));
+    }
+    if(id==='m-000015-2')assert(html.includes('href="#m-000015"')&&html.includes('href="#m-000015-3"'));
+    if(id==='m-002911-374')assert(html.includes('X002911N05231'));
+    if(id==='c-1')assert(html.includes('placeholder')&&html.includes('Lean specification'));
     if(id==='home'||id==='volumes'){
       const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
       assert.equal(sections.length,volumes.length);
@@ -74,7 +87,7 @@ async function test(){
   for(const id of routes)await validate(id);
   for(const id of [...refs].sort()){
     if(core.has(id))continue;
-    if(/^m-\d{6}$|^read-\d+$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
+    if(/^m-\d{6}(-\d+)?$|^read-\d+$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
     if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
     const k=manifest.aliases[id]||id;
     assert(/^X\d{6}N\d{5}$/.test(k),id);

@@ -10,6 +10,10 @@ This repository provides source navigation and reading notes. The links distingu
 
 ## Reading and editing
 
+A module opens with its mathematical text. Each entry gives its statement, definition or construction in English, then the proof when one is provided, then the folded Lean source. Long files are paginated. [A single theorem](https://yuluo-math.github.io/shtuka_over_Z/#X000000N00001) and [a chapter](https://yuluo-math.github.io/shtuka_over_Z/#m-047635) illustrate the two views.
+
+**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. The original text remains available for comparison.
+
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
 - `guide.js` contains the four chapters and the statement–proof pairs for the seven fields. A citation such as `[Theorem D](#theorem-d)` creates a backlink. A locator like `[trace bound](weights:23)` opens the pinned source.
@@ -31,6 +35,7 @@ python3 -B tools/build_notes.py
 python3 -B tools/refresh.py
 python3 -B tools/check_inventory.py
 node check.cjs
+node tools/audit_reader.cjs path/to/gln --english
 ```
 
 To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
