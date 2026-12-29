@@ -12,7 +12,7 @@ def main():
     metadata = read(LIB/'index.json')
     assert metadata['revision']==directory['revision']==report['revision']==edition['revision']
     for name, expected in directory['hashes'].items():
-        assert digest(BOOK/name)==expected, name
+        assert digest(LIB/'words/index.json' if name=='words' else BOOK/name)==expected, name
     n = metadata['last'] + 1
     assert report['byVolume']==directory['counts']
     where = unpack(BOOK/'where.pack')

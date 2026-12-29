@@ -56,6 +56,7 @@ async function libraryView(id){
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
   if(id==='shtuka-files'){await inventory();return shtukaFiles()}
   if(id==='challenge')return challengePage();
+  if(id==='full-text')return FullText.page();
   if(id==='find-notes')return findNotesPage();
   if(id==='notes')return notesPage();
 }
@@ -132,8 +133,8 @@ async function extendedSearch(query,stamp){
   const size=30,from=searchPage*size,valid=()=>stamp===searchEpoch;
   if(!query){
     if(searchTab==='Notes'){
-      info.textContent='Search the English statements and proofs';
-      panel.innerHTML=searchResultHTML({id:'find-notes',title:'Browse the English text by volume',info:'Full search →'});
+      info.textContent='Search titles, statements and proofs across the entire book';
+      panel.innerHTML=searchResultHTML({id:'full-text',title:'Search the full text by volume',info:'Full search →'});
       return;
     }
     info.textContent=searchTab==='Modules'?'Enter a file name or path':'Enter a declaration name or prefix';
@@ -144,7 +145,7 @@ async function extendedSearch(query,stamp){
   panel.innerHTML='';
   try{
     let hits=[],more=false,count;
-    if(searchTab==='Notes')return await quickNoteSearch(query,valid,from,size,panel,info);
+    if(searchTab==='Notes')return await FullText.quick(query,valid,from,size,panel,info);
     if(searchTab==='Modules'){
       const paths=await allPaths();
       if(!valid())return;
@@ -192,7 +193,7 @@ function queueSearch(nextPage=0){
 }
 function searchActions(q,list){
   if(!q)return '';
-  const direct=/^x\d{6}n\d{5}(?:f\d+)?$/i.test(q)?q.toUpperCase():/^(m-)?\d{6}$/i.test(q)?moduleId(+q.slice(-6)):'';
+  const direct=/^(?:x\d{6}n\d{5}(?:f\d+)?|e\d{6}l\d{6})$/i.test(q)?q.toUpperCase():/^(m-)?\d{6}$/i.test(q)?moduleId(+q.slice(-6)):'';
   const jump=direct&&!list.some(item=>item.id===direct)?searchResultHTML({id:direct,title:'Open '+direct,info:'Source index'}):'';
   const button=`<button class="additional" type="button" data-switch="Declarations">Look up “${esc(q)}” in Lean declarations →</button>`;
   return jump+button+`<button class="additional" type="button" data-switch="Notes">Search for “${esc(q)}” in the English text →</button>`;

@@ -109,14 +109,14 @@ async function notePreview(node){
 async function findNotesPage(){
   const rows=await englishIndex();
   const title='Search English text';
-  const subtitle=`Search the statements and arguments of ${units(rows.length,'individual expository note')}. Put a phrase in quotation marks to find it in order. Automatic readings are available through the declaration index.`;
+  const subtitle=`Search the statements and arguments of ${units(rows.length,'individual expository note')}. Put a phrase in quotation marks to find it in order. Use the full-text index to include automatic drafts.`;
   const byVolume=new Map();
   for(const row of rows)byVolume.set(row.volume,(byVolume.get(row.volume)||0)+1);
   const volumeOptions=[...volumes.map(v=>[v.number,roman[v.number]+' · '+v.title]),[0,'Challenge']].filter(([n])=>byVolume.has(n));
   const filters=`<select data-region aria-label="Text to search"><option value="">All text</option><option value="body">Statements and definitions</option><option value="argument">Proofs and constructions</option><option value="name">Titles, names and tags</option></select>
     <select data-book aria-label="Source volume"><option value="">All volumes</option>${volumeOptions.map(([n,name])=>`<option value="${n}">${esc(name)} (${number(byVolume.get(n))})</option>`).join('')}</select>`;
   return {title,view:'tags',body:crumb([entryRef('main-results','Main Results'),entryRef('notes','Mathematical notes')])+pageHead('Expository notes',title,subtitle)+
-    `<p class="locator">${entryRef('challenge','All Challenge pairs')} ${entryRef('shtuka-files','Shtukas directory')} ${entryRef('notes','Browse by file')}</p>
+    `<p class="locator">${entryRef('full-text','Search the full text')} ${entryRef('challenge','All Challenge pairs')} ${entryRef('shtuka-files','Shtukas directory')} ${entryRef('notes','Browse by file')}</p>
      <section id="note-search">${listQuery('Try “integral trace” or a theorem name…',filters)}</section>`,
     bind(){
       const box=$('#note-search'),book=box.querySelector('[data-book]'),part=box.querySelector('[data-region]'),search=box.querySelector('[data-filter]');

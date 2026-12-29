@@ -99,6 +99,11 @@ async function run(){
     for(const [k,e] of Object.entries({...edition.topics,...edition.divisions})){
       passage(k,e.body);passage(k,e.summary);passage(k,e.title);
     }
+    const plan=vm.runInContext('monograph',api);
+    for(const [id,h] of Object.entries(plan.heads)){
+      for(const k of ['title','objective','background','remark'])passage(id,h[k]);
+    }
+    for(const [id,[digest,flags,report]] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'content/reviews.json')))))passage(id,report);
     const {chapters,fields}=vm.runInContext('({chapters,fields})',api);
     for(const c of chapters)for(const s of c.sections)passage(s.id,api.paragraphs(s.text));
     for(const [id,,,,text] of fields)passage(id,vm.runInContext('prose',api)(text));

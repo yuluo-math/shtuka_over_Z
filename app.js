@@ -51,6 +51,7 @@ for(const [id,[i,title,kind]] of Object.entries(edition.notes)){
   if(!notes.has(id)&&!Object.hasOwn(tags,id))directory.push({id,title,info:kind+' · '+id,keywords:edition.titles[i]||''});
 }
 directory.push({id:'shtuka-files',title:'Shtukas over ℤ directory',info:'Volume XI',keywords:'Shtukas modules source files AbelianVarieties Theorem D Frobenius'});
+directory.push({id:'full-text',title:'Search the full text',info:'All volumes',keywords:'full text search theorem title words statements proofs definitions'});
 directory.push({id:'find-notes',title:'Search English statements and proofs',info:'English text',keywords:'expository full text word search mathematical argument construction'});
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
 directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});

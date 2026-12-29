@@ -6,7 +6,7 @@
     "name": "Weil.NuclearAt",
     "kind": "Definition",
     "title": "A local Fitting condition for an endomorphism",
-    "body": "<p>Let a be an endomorphism of a vector space A over a field K. Write E for the maximal generalized eigenspace at λ ∈ K. The source calls a nuclear at λ on a subspace U if U ∩ E is finite-dimensional and, for every k ≥ 0 and x ∈ U, some y ∈ U satisfies</p><div class=\"formula\">x − (a − λ id)<sup>k</sup>y ∈ E.</div><p>When U is omitted, take U = A. The condition does not assume that all of A is finite-dimensional.</p>",
+    "body": "<p>Let \\(A\\) be a vector space over a field \\(K\\), let \\(a\\in\\operatorname{End}_K(A)\\) and \\(\\lambda\\in K\\), and put \\(T=a-\\lambda\\,\\mathrm{id}_A\\). The maximal generalized eigenspace is \\(E_\\lambda(a)=\\bigcup_{m\\geq0}\\ker T^m\\). To use a finite-dimensional spectral contribution even when \\(A\\) is infinite-dimensional, impose the following local condition on a subspace \\(U\\subseteq A\\).</p><p>We call \\(a\\) nuclear at \\(\\lambda\\) on \\(U\\) if \\(U\\cap E_\\lambda(a)\\) is finite-dimensional and if, for every integer \\(k\\geq0\\) and every \\(x\\in U\\), some \\(y\\in U\\) satisfies \\(x-T^k y\\in E_\\lambda(a)\\). When \\(U\\) is omitted it means \\(A\\). The second requirement says that every vector of \\(U\\) can be represented modulo the generalized eigenspace by an element of \\(T^kU\\). Invariance of \\(U\\) is not part of the definition.</p>",
     "proof": ""
   },
   {
@@ -16,7 +16,7 @@
     "name": "Weil.multiplicity",
     "kind": "Notation",
     "title": "Multiplicity in a subspace",
-    "body": "<p>For an endomorphism a and scalar λ, use the finite rank of U ∩ E as the multiplicity, with E the maximal generalized eigenspace at λ. Under <a href=\"#X003714N00001\">the nuclearity condition</a> this is the dimension of a finite-dimensional K-space. The default choice of U is the whole space.</p>",
+    "body": "<p>For an endomorphism \\(a\\) of a vector space \\(A\\) over \\(K\\), a scalar \\(\\lambda\\) and a subspace \\(U\\), put</p><div class=\"formula\">\\(m_\\lambda(a;U)=\\operatorname{finrank}_K\\bigl(U\\cap E_\\lambda(a)\\bigr),\\qquad m_\\lambda(a)=m_\\lambda(a;A).\\)</div><p>Here <a href=\"#X003714N00001\">the maximal generalized eigenspace</a> accounts for higher powers of the shifted operator. The natural-number rank is the usual dimension when finite and has value zero for an infinite-dimensional space. Under the local Fitting condition it always has the intended finite-dimensional meaning.</p>",
     "proof": ""
   },
   {
@@ -25,8 +25,68 @@
     "end": 23,
     "name": "Weil.nuclearAt_of_finiteDimensional",
     "kind": "Theorem",
-    "title": "Nuclearity in finite dimension",
-    "body": "<p>Every endomorphism a of a finite-dimensional K-vector space satisfies the <a href=\"#X003714N00001\">nuclearity condition</a> on the whole space at every λ ∈ K.</p>",
-    "proof": "<p>Put b = a − λ id. The maximal generalized eigenspace E is the increasing union of the kernels of the powers of b, and is finite-dimensional. By the Fitting decomposition, E and the intersection of the images of all powers of b span the whole space. For any fixed k the latter intersection is contained in im b<sup>k</sup>. Thus x = e + b<sup>k</sup>y for some e ∈ E and y in the space, which gives the required difference.</p>"
+    "title": "The local Fitting condition in finite dimension",
+    "body": "<p>Let \\(A\\) be a finite-dimensional vector space over a field \\(K\\). Every endomorphism \\(a\\) of \\(A\\) is <a href=\"#X003714N00001\">nuclear at every scalar</a> \\(\\lambda\\in K\\) on the whole space.</p>",
+    "proof": "<p>Put \\(T=a-\\lambda\\,\\mathrm{id}\\). The generalized eigenspace \\(E=\\bigcup_{m\\ge0}\\ker T^m\\) is finite-dimensional as a subspace of \\(A\\). The finite-dimensional Fitting decomposition gives complementary subspaces \\(E\\) and \\(\\bigcap_{m\\ge0}T^m A\\). The latter is contained in \\(T^k A\\) for each fixed \\(k\\). Thus \\(A=E+T^kA\\), so every \\(x\\in A\\) can be written as \\(x=e+T^ky\\) with \\(e\\in E\\) and \\(y\\in A\\). This is the required condition for every \\(k\\).</p>"
+  },
+  {
+    "id": "X003714N00004",
+    "start": 25,
+    "end": 28,
+    "name": "Weil.mem_of_pow_mem",
+    "kind": "Theorem",
+    "title": "Recovering a generalized eigenvector from a shifted power",
+    "body": "<p>Let \\(a\\) be an endomorphism of a \\(K\\)-vector space \\(A\\), let \\(\\lambda\\in K\\) and put \\(T=a-\\lambda\\,\\mathrm{id}\\). If \\(T^k x\\in E_\\lambda(a)\\) for \\(x\\in A\\) and \\(k\\geq0\\), then \\(x\\in E_\\lambda(a)\\).</p>",
+    "proof": "<p>By <a href=\"#X003714N00001\">the definition of the generalized eigenspace</a> some \\(m\\) satisfies \\(T^m(T^k x)=0\\). This is \\(T^{m+k}x=0\\), which exhibits the required exponent for \\(x\\).</p>"
+  },
+  {
+    "id": "X003714N00005",
+    "start": 30,
+    "end": 33,
+    "name": "Weil.NuclearAt.exists_pow",
+    "kind": "Theorem",
+    "title": "One exponent on the finite spectral part",
+    "body": "<p>Let \\(a\\) be an endomorphism of a vector space \\(A\\) over \\(K\\) satisfying <a href=\"#X003714N00001\">the nuclearity condition</a> at \\(\\lambda\\in K\\) on a subspace \\(U\\). Then for some \\(n\\geq0\\)</p><div class=\"formula\">\\(U\\cap E_\\lambda(a)=U\\cap\\ker(a-\\lambda\\,\\mathrm{id})^n.\\)</div>",
+    "proof": "<p>The intersections of \\(U\\) with the successive kernels form an increasing chain whose union is \\(U\\cap E_\\lambda(a)\\). This union is finite-dimensional by the first nuclearity condition. Take a finite generating set of the union. Each generator belongs to one of the kernels, and a common upper bound on those finitely many exponents puts all generators in a single kernel. The resulting intersection is the union, as desired. For the zero subspace one may take \\(n=0\\).</p>"
+  },
+  {
+    "id": "X003714N00006",
+    "start": 39,
+    "end": 40,
+    "name": "Weil.map_sub_pow",
+    "kind": "Theorem",
+    "title": "Intertwining shifted powers",
+    "body": "<p>Let \\(A,B\\) be vector spaces over \\(K\\), let \\(a,b\\) be their respective endomorphisms, and let \\(f:A\\to B\\) be linear with \\(fa=bf\\). For every \\(\\lambda\\in K\\), \\(k\\geq0\\) and \\(x\\in A\\) one has</p><div class=\"formula\">\\(f\\bigl((a-\\lambda\\,\\mathrm{id})^kx\\bigr)=(b-\\lambda\\,\\mathrm{id})^kf(x).\\)</div>",
+    "proof": "<p>For \\(k=0\\) both sides are \\(f(x)\\). For any \\(z\\in A\\), linearity and the intertwining hypothesis give \\(f(az-\\lambda z)=bf(z)-\\lambda f(z)\\). Apply this to \\(z=(a-\\lambda\\,\\mathrm{id})^kx\\) and use the identity at \\(k\\) to obtain the case \\(k+1\\).</p>"
+  },
+  {
+    "id": "X003714N00007",
+    "start": 42,
+    "end": 44,
+    "name": "Weil.map_mem",
+    "kind": "Theorem",
+    "title": "Images of generalized eigenvectors",
+    "body": "<p>Let \\(f:A\\to B\\) be a \\(K\\)-linear map intertwining endomorphisms \\(a\\) and \\(b\\), so that \\(fa=bf\\). For \\(\\lambda\\in K\\), if \\(x\\in E_\\lambda(a)\\) then \\(f(x)\\in E_\\lambda(b)\\).</p>",
+    "proof": "<p>Choose \\(k\\) killing \\(x\\) by the \\(k\\)-th power of \\(a-\\lambda\\,\\mathrm{id}\\). By <a href=\"#X003714N00006\">intertwining shifted powers</a>, the \\(k\\)-th power of \\(b-\\lambda\\,\\mathrm{id}\\) sends \\(f(x)\\) to \\(f(0)=0\\). Thus the same exponent works in the target.</p>"
+  },
+  {
+    "id": "X003714N00008",
+    "start": 46,
+    "end": 52,
+    "name": "Weil.NuclearAt.map_eq",
+    "kind": "Theorem",
+    "title": "Lifting generalized eigenvectors through a map",
+    "body": "<p>Let \\(f:A\\to B\\) be linear over \\(K\\), let \\(fa=bf\\) for endomorphisms \\(a,b\\), and let \\(\\lambda\\in K\\). If \\(a\\) is <a href=\"#X003714N00001\">nuclear at \\(\\lambda\\) on \\(\\ker f\\)</a>, then \\(f(E_\\lambda(a))=\\operatorname{im}f\\cap E_\\lambda(b)\\).</p>",
+    "proof": "<p>The forward inclusion follows from <a href=\"#X003714N00007\">preservation of generalized eigenvectors</a>. Conversely write a vector in the intersection as \\(f(x)\\), and choose \\(k\\) with \\((b-\\lambda\\,\\mathrm{id})^k f(x)=0\\). Put \\(T=a-\\lambda\\,\\mathrm{id}\\). By <a href=\"#X003714N00006\">intertwining</a> we have \\(T^k x\\in\\ker f\\). Apply the Fitting condition on the kernel to this vector and exponent \\(k\\) to obtain \\(y\\in\\ker f\\) with \\(T^k x-T^k y\\in E_\\lambda(a)\\). Now \\(x-y\\in E_\\lambda(a)\\) by <a href=\"#X003714N00004\">recovery from a shifted power</a>, and \\(f(x-y)=f(x)\\).</p>"
+  },
+  {
+    "id": "X003714N00009",
+    "start": 54,
+    "end": 61,
+    "name": "Weil.NuclearAt.range",
+    "kind": "Theorem",
+    "title": "Passing the local Fitting condition to an image",
+    "body": "<p>Let \\(f:A\\to B\\) be a linear map over \\(K\\) intertwining \\(a,b\\). Suppose \\(a\\) is nuclear at \\(\\lambda\\) on \\(A\\) and \\(\\operatorname{im}f\\cap E_\\lambda(b)\\) is finite-dimensional. Then \\(b\\) is <a href=\"#X003714N00001\">nuclear at \\(\\lambda\\)</a> on \\(\\operatorname{im}f\\).</p>",
+    "proof": "<p>The dimension condition is given. For any \\(k\\ge0\\) and any \\(f(x)\\) in the image, choose \\(y\\in A\\) by nuclearity of \\(a\\) with \\(x-(a-\\lambda\\,\\mathrm{id})^k y\\in E_\\lambda(a)\\). Apply \\(f\\). By <a href=\"#X003714N00006\">the relation on powers</a> and <a href=\"#X003714N00007\">preservation of generalized eigenvectors</a>, the difference \\(f(x)-(b-\\lambda\\,\\mathrm{id})^k f(y)\\) belongs to \\(E_\\lambda(b)\\). The required witness \\(f(y)\\) lies in the image.</p>"
   }
 ]

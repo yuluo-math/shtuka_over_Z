@@ -359,6 +359,10 @@ def build(options):
     report = dict(revision=meta['revision'], byVolume=counts,total=total,kinds=dict(kinds),bySection={k:totalize([v]) for k,v in stats.items()})
     (BOOK/'coverage.json').write_bytes(encode(report)+b'\n')
     hashes['coverage.json']=digest(BOOK/'coverage.json')
+    if (LIB/'words/index.json').exists():
+        search = read(LIB/'words/index.json')
+        assert search['entries']==total['entries'] and search['revision']==meta['revision']
+        hashes['words']=digest(LIB/'words/index.json')
     directory = dict(revision=meta['revision'],volumes=volumes,heads=heads,legacy=legacy,
                      counts=counts,total=total,hashes=hashes)
     (ROOT/'monograph.js').write_bytes(b'const monograph = '+encode(directory)+b';\n')

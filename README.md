@@ -39,7 +39,8 @@ Serve this directory with `python3 -m http.server 8000` and open http://localhos
 - `app.js` renders the guide, index and local search. `art.js` draws the cover illustration. New content should preserve existing URL fragments.
 
 - [English notes](https://yuluo-math.github.io/shtuka_over_Z/#notes) combine statements, proofs or proof outlines, citations and the source in one view. The chapter view keeps statements and arguments together. [Theorem D](https://yuluo-math.github.io/shtuka_over_Z/#X051286N00002) and [the seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#X047635N00006) are examples.
-- [Search English text](https://yuluo-math.github.io/shtuka_over_Z/#find-notes) searches the expository notes by volume, subject, statement or argument. Quotation marks keep words together. Choose **Read here** to expand a statement and proof in the results. The main search dialog also includes an **English text** tab. The searchable pack loads on demand and keeps mathematical subscripts and superscripts.
+- [Full text](https://yuluo-math.github.io/shtuka_over_Z/#full-text) matches all words of a query in titles, statements or proofs throughout the edition. Select a volume or a part of the entry to narrow the results. The search includes automatic drafts. When a note replaces a draft, only the new wording participates. Search downloads only the postings for the required word groups and the editorial overlay.
+- [Search English text](https://yuluo-math.github.io/shtuka_over_Z/#find-notes) searches the expository notes by volume, subject, statement or argument. Quotation marks keep words together. Choose **Read here** to expand a statement and proof in the results. The main search dialog also includes a **Full text** tab. The searchable pack loads on demand and keeps mathematical subscripts and superscripts.
 - [The Challenge index](https://yuluo-math.github.io/shtuka_over_Z/#challenge) searches the English notes, proof text, names and tags of all 5,231 written entries. It can restrict results to a solution volume, the 29 main results, the other 400 submitted proofs or the 87 instance constructions. These 516 submitted arguments appear after the original placeholder status and before the source. The two source panels on comparison pages follow both English readings.
 - [The concordance](https://yuluo-math.github.io/shtuka_over_Z/#concordance) maps all 3,858 comparator names to their written parent or deriving clause. A [comparison page](https://yuluo-math.github.io/shtuka_over_Z/#c-26) shows both the specification and the submitted argument, each with its source folded. All 5,231 written declarations in the specification have individual counterparts. Matching uses qualified names or the namespace, binders and result type of an anonymous instance. This lexical comparison cannot certify generated terms or definitional equality. The solution sections for [loCP](https://yuluo-math.github.io/shtuka_over_Z/#X076747N00001) and [dCP](https://yuluo-math.github.io/shtuka_over_Z/#X076747N00002) include an extra `[Rank]` variable.
 - `#div-11.01` opens a division. `#m-047635` opens a file. `#X047635N00006` selects its sixth header. The ordinal includes unnamed instances, and `F04` denotes a field covered separately in the English notes. A supplemental ID such as `#E000277L000105` uses the source line of an example or irreducible definition. The shorter editorial tags remain valid. Press **/** to search topics, module paths, or the last component of a declaration name.
@@ -68,11 +69,18 @@ node tools/check_pairs.cjs
 node tools/reader_regression.cjs
 node tools/check_mentions.cjs
 node --max-old-space-size=2900 tools/build_exports.cjs --check
+node tools/check_search.cjs
 node check.cjs --comparisons
 node tools/audit_reader.cjs --linked
 ```
 
 The checks above use the committed archive. The last command renders all declarations and can take several minutes. Its broad technical-notation scan flags words such as `rw` that also occur as ordinary mathematical variable names. For a smaller sample, append `--from=47635 --until=47636`.
+
+To refresh the automatic full-text index after changes to the English renderer or its source archive, run the following before generating the book. The engine fingerprint changes with the parser, formula, proof, English or word-tokenization code. Adding an individual note only requires rebuilding the notes and book.
+
+```sh
+node tools/audit_reader.cjs --linked --corpus --fail | node --max-old-space-size=3800 tools/build_search.cjs
+```
 
 To rebuild the archive and the links from source, use the exact revisions in `library/source.lock.json`. Set `GLN` and `MATHLIB` to the two checkout paths, then run the following and repeat the checks above.
 

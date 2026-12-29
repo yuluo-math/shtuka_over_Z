@@ -12,7 +12,7 @@ function contentsTree(){
     monograph.volumes[v.number].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
       ch.sections.map(sid=>child('s-'+sid,sid.slice(sid.indexOf('.')+1),monograph.heads[sid].title)).join(''))).join(''))).join('');
   const guide=chapters.map((c,i)=>child(chapterId(c),pad(i+1),c.title)).join('')+child('shtuka-files','↳','Shtukas directory');
-  const links=[['progress','Editorial progress'],['ch-0.1','Appendix'],['find-notes','Search English text'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
+  const links=[['progress','Editorial progress'],['ch-0.1','Appendix'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
   return `<ol class="rail-list">${branch('results','main-results','','Main Results',results,true)}</ol>
     <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}</ol>
     <div class="rail-label">Guide &amp; indexes</div>

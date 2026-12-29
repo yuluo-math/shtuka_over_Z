@@ -14,7 +14,7 @@ function get(selector){
 }
 const api=vm.createContext({
   window:{addEventListener(){},scrollTo(){}},location:{hash:''},setTimeout,clearTimeout,
-  crypto,TextEncoder,TextDecoder,btoa,DecompressionStream,Response,
+  crypto,TextEncoder,TextDecoder,atob,btoa,DecompressionStream,Response,
   fetch:async name=>{
     name=name.replace(/\?v=[0-9a-f]{12}$/,'');
     assert(/^library\/[a-zA-Z0-9./_-]+$/.test(name)&&!name.includes('..'),name);

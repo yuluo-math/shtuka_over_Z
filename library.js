@@ -14,7 +14,7 @@ for(const [id,[i,title,kind,refs]] of Object.entries(edition.notes)){
   }
 }
 // Compressed archive and concordance pages expand to several MB each.
-const shelves={lean:new Map(),mentions:new Map(),uses:new Map(),modules:new Map()};
+const shelves={words:new Map(),lean:new Map(),mentions:new Map(),uses:new Map(),modules:new Map()};
 function cachedItem(key,loader){
   const bucket=key.split('/',1)[0];
   const cache=Object.hasOwn(shelves,bucket)?shelves[bucket]:shelf;
@@ -23,10 +23,10 @@ function cachedItem(key,loader){
   if(cache.size>(cache===shelf?28:bucket==='modules'?6:3))cache.delete(cache.keys().next().value);
   return p;
 }
-async function download(file){
+async function download(file,version){
   const match=/^library\/notes\/(\d+)\.json$/.exec(file);
-  const hash=file.startsWith('library/book/')?monograph.hashes[file.slice(13)]:file==='library/english.pack'?edition.englishHash:file==='library/parallel-notes.pack'?edition.parallelHash:file==='library/exports.pack'?edition.exportsHash:match?edition.noteHashes?.[+match[1]]:
-    /^library\/(?:mathlib|(?:uses|mentions)\/\d+)\.pack$/.test(file)?edition.linkHash:null;
+  const hash=version||((file==='library/words/index.json'&&monograph.hashes.words)||null)||(file.startsWith('library/book/')?monograph.hashes[file.slice(13)]:file==='library/english.pack'?edition.englishHash:file==='library/parallel-notes.pack'?edition.parallelHash:file==='library/exports.pack'?edition.exportsHash:match?edition.noteHashes?.[+match[1]]:
+    /^library\/(?:mathlib|(?:uses|mentions)\/\d+)\.pack$/.test(file)?edition.linkHash:null);
   const res=await fetch(hash?file+'?v='+hash:file);
   if(!res.ok)throw Error('Could not open '+file+' ('+res.status+').');
   if(!file.endsWith('.pack'))return res.json();
