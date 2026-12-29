@@ -201,7 +201,7 @@ const LeanText=(()=>{
         found.add(token);
       }
     };
-    if(!/[∀∃λ]|\b(?:fun|letI?|haveI?)\b/.test(text)){add(text);return found}
+    if(!/[∀∃λ]|\{[^{}]*(?:\||\/\/)|\b(?:fun|letI?|haveI?)\b/.test(text)){add(text);return found}
     let from=0;
     for(let i=0;i<text.length;i++){
       const c=text[i];
@@ -210,7 +210,14 @@ const LeanText=(()=>{
         const end=matchPair(text,i);
         if(end<0)continue;
         add(text.slice(from,i));
-        freeNames(text.slice(i+1,end),found,bound,level+1);from=end+1;i=end;
+        const inner=text.slice(i+1,end);
+        const set=c==='{'&&inner.match(/^\s*([\p{L}_][\p{L}\p{N}\p{M}'_]*)(?:\s*:\s*([^|{}]+?))?\s*(?:\||\/\/)/u);
+        if(set){
+          if(set[2])freeNames(set[2],found,bound,level+1);
+          const child=new Set(bound);child.add(set[1]);
+          freeNames(inner.slice(set[0].length),found,child,level+1);
+        }else freeNames(inner,found,bound,level+1);
+        from=end+1;i=end;
         continue;
       }
       const quant=c==='∀'||c==='∃',lambda=c==='λ'||c==='f'&&word(text,i,'fun');
@@ -332,7 +339,13 @@ const LeanText=(()=>{
     }
     const fields=block?splitBlock(value,isInductive?'variants':'fields').flatMap(raw=>{
       const b=binders(raw);
-      return !b.rest&&b.groups.length>1?b.groups.map(g=>fieldParts(g.raw)):[fieldParts(raw)];
+      if(!b.rest&&b.groups.length>1)return b.groups.map(g=>fieldParts(g.raw));
+      const f=fieldParts(raw);
+      // A structure literal may fill a field from a variable with the same name.
+      if(!isRecord&&!isInductive&&f.name&&f.raw===f.name&&!f.type&&!f.value){
+        f.value=f.name;f.pun=true;
+      }
+      return [f];
     }):[];
     const extra=scope.once.join('\n')+'\n'+prefix;
     const guard=extra.match(/\bif_missing\s+([^\s=]+)\s*=>/)?.[1]||'';
@@ -351,10 +364,17 @@ const LeanText=(()=>{
     const ns=scope.namespace.filter(Boolean).join('.');
     const qualified=name.startsWith('_root_.')?name.slice(7):ns&&name?ns+'.'+name:name;
     const aux=!block&&value.includes('where')?cutAux(value):{body:value,parts:[]};
-    return {name,qualified,namespace:ns,kind,rawName,prefix,guard,groups,type,parents,sep,fields,context,
+    const extraOpens=[];
+    for(const [,s] of extra.matchAll(/(?:^|\n)\s*open\s+(.+?)\s+in\b/gu))extraOpens.push(...openedNames(s));
+    return {name,qualified,namespace:ns,opened:extraOpens.length?[...scope.opened,...extraOpens]:scope.opened,kind,rawName,prefix,guard,groups,type,parents,sep,fields,context,
       value:aux.body.trim(),helpers:aux.parts,aliasSource,missing,isRecord,isInductive,block};
   }
-  const directive=/^(?:(?:private|public|noncomputable|meta|protected|local|scoped|nonrec|partial|unsafe)\s+)*(p2m_\w+|unseal|seal|grind_pattern|notation3|later_mathlib|newer_import|namespace|section|end|variable|variables|include|omit|open|set_option|attribute|initialize|universe|universes|export|notation|syntax|macro(?:_rules)?|elab(?:_rules)?|infixl?|infixr|prefix|postfix|deriving|example|new_file|run_cmd|#\w+|if_missing|suppress_compilation|register_option|mutual|declare_syntax_cat|alias|theorem|def|abbrev|instance|lemma|class|structure|opaque|axiom|inductive)(?=\s|$|:)/u;
+  function openedNames(s){
+    if(/^\s*scoped\b/.test(s))return [];
+    const names=s.split(/\s+(?:hiding|renaming|in)\b|\(/u)[0].replaceAll('"','').trim().split(/\s+/);
+    return names.filter(n=>/^[\p{L}_][\p{L}\p{M}\p{N}_'.]*$/u.test(n));
+  }
+  const directive=/^(?:(?:private|public|noncomputable|meta|protected|local|scoped|nonrec|partial|unsafe)\s+)*(p2m_\w+|irreducible_def|unseal|seal|grind_pattern|notation3|later_mathlib|newer_import|namespace|section|end|variable|variables|include|omit|open|set_option|attribute|initialize|universe|universes|export|notation|syntax|macro(?:_rules)?|elab(?:_rules)?|infixl?|infixr|prefix|postfix|deriving|example|new_file|run_cmd|#\w+|if_missing|suppress_compilation|register_option|mutual|declare_syntax_cat|alias|theorem|def|abbrev|instance|lemma|class|structure|opaque|axiom|inductive)(?=\s|$|:)/u;
   function parse(m,source,kinds){
     const lines=comments(source).split(/\r?\n/);
     const items=[],index=new Map(),examples=[];
@@ -364,16 +384,16 @@ const LeanText=(()=>{
       if(!index.has(n))index.set(n,[]);
       index.get(n).push(j);
     }
-    const scope={variables:[],namespace:[],omit:new Set(),include:new Set(),once:[]};
+    const scope={variables:[],namespace:[],opened:[],omit:new Set(),include:new Set(),once:[]};
     const frames=[];
     function push(s){
-      frames.push({v:scope.variables.length,inc:scope.include,omit:scope.omit});
+      frames.push({v:scope.variables.length,inc:scope.include,omit:scope.omit,opened:scope.opened});
       scope.namespace.push(s);
       scope.include=new Set(scope.include);scope.omit=new Set(scope.omit);
     }
     function pop(){
       const old=frames.pop();if(!old)return;
-      scope.variables.length=old.v;scope.namespace.pop();scope.omit=old.omit;scope.include=old.inc;
+      scope.variables.length=old.v;scope.namespace.pop();scope.opened=old.opened;scope.omit=old.omit;scope.include=old.inc;
     }
     const boundary=new Set();
     for(let i=0;i<lines.length;i++){
@@ -399,9 +419,10 @@ const LeanText=(()=>{
         const command=stripAttrs(raw),hit=directive.exec(command),op=hit?.[1];
         const payload=hit?command.slice(hit[0].length).trim():'';
         const line=payload.split('\n')[0].trim();
-        if(op==='example'){
+        if(op==='example'||op==='irreducible_def'){
           let end=stop;while(end>n&&!lines[end-1].trim())end--;
-          const entry=parseEntry(raw,'example','',scope);
+          const name=op==='example'?'':(payload.match(/^(?:«[^»]+»|[^\s()[\]{}⦃⦄:]+)/u)?.[0]||'');
+          const entry=parseEntry(raw,op,name,scope);
           examples.push(lastItem={...entry,ln:n+1,end,ordinal:m.headers.length+examples.length+1,raw});
           scope.once=[];
         }else if(op==='namespace'){for(const bit of line.split(/\s+/)[0].split('.'))push(bit)}
@@ -411,6 +432,11 @@ const LeanText=(()=>{
           const group=binders(payload);
           if(group.rest==='in')scope.once.push(command);
           else scope.variables.push(...group.groups.filter(b=>b.type));
+        }else if(op==='open'||op==='p2m_open'){
+          if(/\bin\s*$/.test(payload))scope.once.push(command);
+          else scope.opened=[...new Set([...scope.opened,...openedNames(payload)])];
+        }else if(op==='new_file'){
+          scope.opened=[];scope.once=[];
         }else if(op==='include'||op==='omit'){
           if(/\bin\s*$/.test(payload))scope.once.push(command);
           else for(const k of payload.split(/\s+/)){

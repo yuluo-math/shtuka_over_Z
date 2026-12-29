@@ -8,31 +8,33 @@ const editorialCaption='Expository note';
 const inModule=(m,j)=>[entryKey(m,j),viewTitle(m,j)];
 const displayPage=(m,page)=>moduleId(m.i)+(page>1?'-'+page:'');
 const chapterLength=14;
-const exampleId=(i,ln)=>'E'+String(i).padStart(6,'0')+'L'+String(ln).padStart(6,'0');
+const extraId=(i,ln)=>'E'+String(i).padStart(6,'0')+'L'+String(ln).padStart(6,'0');
 const readingOrder=m=>m.headers.map((r,j)=>j).sort((a,b)=>m.headers[a][0]-m.headers[b][0]);
 async function readFile(m){
   let result=parsedFiles.get(m.i);
   if(!result){
     result=(async()=>{
-      const text=await textOf(m);
+      const [text,links]=await Promise.all([textOf(m),Concordant.load(m.i).catch(()=>null)]);
       const {items,examples}=LeanText.parse(m,text,manifest.kinds);
-      const model=examples.length?{...m,headers:[...m.headers,...examples.map(e=>[e.ln,manifest.kinds.indexOf('example'),'',exampleId(m.i,e.ln)])]}:m;
+      const model=examples.length?{...m,headers:[...m.headers,...examples.map(e=>[e.ln,manifest.kinds.indexOf(e.kind),e.name,extraId(m.i,e.ln)])]}:m;
       items.push(...examples);
-      const resolve=English.references(items,(item,name)=>{
-        const id=entryKey(m,item.ordinal-1);
-        return entryRef(id,name);
+      const local=English.references(items,(item,name)=>{
+        const id=entryKey(model,item.ordinal-1);
+        return entryRef(id,Concordant.matchTitle(name));
       });
+      const resolve=Concordant.finder(links,local);
       const readings=new Map();
       function get(j){
         if(readings.has(j))return readings.get(j);
         const e=items[j];
-        const row=English.render(e,resolve,{spec:m.i===2911});
-        const r={...row,id:entryKey(model,j),name:e.qualified||e.name||(e.kind==='example'?'Example':'Anonymous instance'),start:e.ln,end:e.end};
+        const text=English.render(e,resolve,{spec:m.i===2911});
+        const row=Concordant.predicate(text,e,links?.(j));
+        const r={...row,mentions:Concordant.markup(links,j,m.i),id:entryKey(model,j),name:e.qualified||e.name||(e.kind==='example'?'Example':'Anonymous instance'),start:e.ln,end:e.end};
         if(readings.size>74)readings.delete(readings.keys().next().value);
         readings.set(j,r);
         return r;
       }
-      return {items,get,model};
+      return {items,get,model,links};
     })().catch(e=>{parsedFiles.delete(m.i);throw e});
   }
   parsedFiles.delete(m.i);parsedFiles.set(m.i,result);
@@ -50,11 +52,16 @@ function renderedText(entry,m,chapter=false){
     <div class="eyebrow">${esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${sourceCaption} · automatic</span></div>
     <${heading}>${esc(title)}${chapter?anchor(id,title):''}</${heading}>
     ${englishParts(entry)}
-    ${references(id)}
+    ${references(id)}${entry.mentions||''}
     <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
     ${textPanel(m,start,end,false,'Lean source')}</section>`;
 }
 function moreDetails(e,m,parsed){
+  const k=canonical(e.id);
+  const mentions=/^X\d{6}N\d{5}$/.test(k)?Concordant.markup(parsed?.links,Number(k.slice(8))-1,m.i):'';
+  return stepDetails(e,m,parsed)+mentions;
+}
+function stepDetails(e,m,parsed){
   if(!parsed||!e)return '';
   const k=canonical(e.id);
   if(!/^X\d{6}N\d{5}$/.test(k))return '';

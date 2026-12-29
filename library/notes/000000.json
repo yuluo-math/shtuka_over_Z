@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X000000N00001",
+    "start": 11,
+    "end": 29,
+    "name": "AbcFoundations.ChainGeodesics.fatou_real",
+    "kind": "Theorem",
+    "title": "Fatou’s lemma with an eventual integral bound",
+    "body": "<p>Let μ be a measure on ℝ. For each natural number n, let f<sub>n</sub> be a nonnegative real-valued μ-integrable function. Suppose that f<sub>n</sub>(x) tends to g(x) for every x, and that ∫ f<sub>n</sub> dμ ≤ c for all sufficiently large n, where c is real. Then g is integrable and</p><div class=\"formula\">∫ g dμ ≤ c.</div>",
+    "proof": "<p>Pointwise convergence gives g ≥ 0. Taking any index at which the eventual bound holds also gives c ≥ 0, since the integral of the corresponding function is nonnegative.</p><p>First work with integrals of nonnegative functions taking values in the extended reals. The integral of |f<sub>n</sub>| agrees with the given real integral, embedded in the extended nonnegative reals. Therefore</p><div class=\"formula\">lim inf<sub>n</sub> ∫ |f<sub>n</sub>| dμ ≤ c &lt; ∞.</div><p>The limit is almost everywhere strongly measurable, as a pointwise limit of almost everywhere strongly measurable functions. Fatou’s lemma bounds ∫ |g| dμ by this finite lower limit, giving integrability. Since g ≥ 0, the same inequality, read in ℝ, gives the asserted bound.</p>"
+  },
+  {
+    "id": "X000000N00002",
+    "start": 31,
+    "end": 44,
+    "name": "AbcFoundations.ChainGeodesics.tendsto_mul_of_antitone",
+    "kind": "Theorem",
+    "title": "Decay of a decreasing integrable function",
+    "body": "<p>Let e ∶ ℝ → ℝ be nonnegative and nonincreasing. If e is Lebesgue integrable on (0, ∞), then b e(b) → 0 as b → ∞.</p>",
+    "proof": "<p>On (b/2, b] the value of e is at least e(b). Integrate this comparison and use nonnegativity to enlarge the interval. For b &gt; 0 this gives</p><div class=\"formula\">0 ≤ (b/2) e(b) ≤ ∫<sub>b/2</sub><sup>b</sup> e(x) dx ≤ ∫<sub>b/2</sub><sup>∞</sup> e(x) dx.</div><p>The rightmost integral tends to zero because e is integrable and b/2 tends to infinity. Multiplying by two and squeezing proves the claim.</p>"
+  },
+  {
+    "id": "X000000N00003",
+    "start": 46,
+    "end": 49,
+    "name": "AbcFoundations.ChainGeodesics.tendsto_integral_sub_mul",
+    "kind": "Theorem",
+    "title": "Removing the endpoint rectangle",
+    "body": "<p>Suppose e ∶ ℝ → ℝ is nonnegative, nonincreasing and integrable on (0, ∞). As b tends to infinity,</p><div class=\"formula\">∫<sub>0</sub><sup>b</sup> e(x) dx − b e(b) → ∫<sub>0</sub><sup>∞</sup> e(x) dx.</div>",
+    "proof": "<p>The interval integral tends to the integral on the whole positive half-line by integrability. The <a href=\"#X000000N00002\">decay estimate</a> shows that the subtracted term tends to zero. Subtract the two limits.</p>"
+  },
+  {
+    "id": "X000000N00004",
+    "start": 54,
+    "end": 61,
+    "name": "AbcFoundations.ChainGeodesics.exists_slope",
+    "kind": "Lemma",
+    "title": "A mean-value identity including the zero step",
+    "body": "<p>Let G, g ∶ ℝ → ℝ with G′ = g everywhere. For x ∈ ℝ and t ≥ 0, some ξ ∈ [x − t, x] satisfies</p><div class=\"formula\">G(x) − G(x − t) = t g(ξ).</div>",
+    "proof": "<p>When t = 0, choose ξ = x. Otherwise differentiability gives continuity on the closed interval and differentiability on its interior. The mean value theorem gives an interior point where g equals the slope of the secant. Multiplying by the interval length t gives the formula.</p>"
+  },
+  {
+    "id": "X000000N00005",
+    "start": 63,
+    "end": 81,
+    "name": "AbcFoundations.ChainGeodesics.exists_offset",
+    "kind": "Lemma",
+    "title": "One shift reduces a sum of differences to two endpoint values",
+    "body": "<p>Suppose G′ = g on ℝ. Fix a ∈ ℝ, δ &gt; 0, 0 ≤ τ ≤ 1 and a natural number k. For a shift θ put x<sub>j</sub> = a + θ + jδ. There are θ ∈ [0, δ], ξ ∈ [a, a + δ] and ζ ∈ [a + kδ, a + (k + 1)δ] such that</p><div class=\"formula\">∑<sub>j=1</sub><sup>k</sup> (g(x<sub>j</sub>) − g(x<sub>j</sub> − τδ)) = τ(g(ζ) − g(ξ)).</div>",
+    "proof": "<p>Set D(x) = G(x) − G(x − τδ) and Φ(s) = ∑<sub>j=1</sub><sup>k</sup> D(a + s + jδ). Differentiating the finite sum shows that Φ′(θ) is the left side of the desired identity.</p><p>Apply the <a href=\"#X000000N00004\">mean-value identity</a> to Φ on [0, δ]. For some θ in that interval, δΦ′(θ) = Φ(δ) − Φ(0). The shift by exactly one mesh interval makes the difference telescope to</p><div class=\"formula\">D(a + (k + 1)δ) − D(a + δ).</div><p>Apply the same identity to the two differences defining these D-values, each with step τδ. They are τδ g(ζ) and τδ g(ξ), respectively. Since 0 ≤ τδ ≤ δ, the two points lie in the stated intervals. Cancel δ &gt; 0.</p>"
+  },
+  {
+    "id": "X000000N00006",
+    "start": 83,
+    "end": 110,
+    "name": "AbcFoundations.ChainGeodesics.exists_grid",
+    "kind": "Theorem",
+    "title": "A fine shifted grid with controlled total increment",
+    "body": "<p>Let f and g be continuous real functions on ℝ. Suppose a &lt; b, 0 ≤ τ ≤ 1 and ε &gt; 0. There are real a′ and δ and a natural number k with 0 &lt; δ ≤ ε, a′ ≤ a + ε and b ≤ a′ + kδ such that, writing x<sub>j</sub> = a′ + jδ,</p><div class=\"formula\">f(a′) + ∑<sub>j=1</sub><sup>k</sup> (g(x<sub>j</sub>) − g(x<sub>j</sub> − τδ)) ≤ f(a) + τ(g(b) − g(a)) + ε.</div>",
+    "proof": "<p>By continuity choose three radii controlling the oscillation of f at a and of g at a and b, each to within ε/3 of its value at the centre. Choose k &gt; 0 so large that δ = (b − a)/k is less than ε and all three radii.</p><p>Apply the <a href=\"#X000000N00005\">shift lemma</a> to the primitive G(x) = ∫<sub>0</sub><sup>x</sup> g(t) dt. Put a′ = a + θ. Since θ ∈ [0, δ] and a + kδ = b, the first and last nodes meet the required bounds. The sum is exactly τ(g(ζ) − g(ξ)), with ξ within δ of a and ζ within δ of b.</p><p>Replacing f(a′) by f(a) costs at most ε/3. Replacing g(ζ) and g(ξ) by the endpoint values costs at most 2τε/3. Their sum is at most ε because τ ≤ 1.</p>"
+  },
+  {
+    "id": "X000000N00007",
+    "start": 112,
+    "end": 118,
+    "name": "AbcFoundations.ChainGeodesics.exists_near_grid",
+    "kind": "Theorem",
+    "title": "A grid point within one mesh interval",
+    "body": "<p>Let a, δ and t be real, with δ &gt; 0, and let k be a natural number. If a ≤ t ≤ a + kδ, then some natural number j ≤ k satisfies |t − (a + jδ)| ≤ δ.</p>",
+    "proof": "<p>Set j = ⌊(t − a)/δ⌋. The quantity inside the floor lies in [0, k], so j is nonnegative and at most k. Multiply j ≤ (t − a)/δ &lt; j + 1 by δ to get 0 ≤ t − (a + jδ) &lt; δ, which gives the desired absolute-value bound.</p>"
+  }
+]

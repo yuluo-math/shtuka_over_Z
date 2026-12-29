@@ -37,12 +37,12 @@ function check(i,row){
   }
   if(createHash('sha256').update(bytes).digest('base64')!==sha)throw Error('Digest mismatch at '+name);
   files++;
-  if(!m.headers.length&&!bytes.includes('example'))return;
+  if(!m.headers.length&&!bytes.includes('example')&&!bytes.includes('irreducible_def'))return;
   const before=performance.now();
   const {items,examples:extra}=LeanText.parse(m,bytes.toString('utf8'),manifest.kinds);
   const refs=english||statements?English.references(items,()=> ''):null;
   if(items.length!==headers.length)flag('count',i,items.length);
-  exampleCount+=extra.length;
+  exampleCount+=extra.filter(r=>r.kind==='example').length;
   for(const e of [...items,...extra]){
     const k=e.kind,tag=k==='example'?i+'.L'+e.ln:i+'.'+e.ordinal;
     entries++;

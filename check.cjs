@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
+const linkFixture=process.argv.find(s=>s.startsWith('--mentions='))?.slice(11);
 const elements=new Map();
 function get(selector){
   if(selector==='canvas'||selector==='aside [aria-current]')return null;
@@ -16,6 +17,7 @@ const api=vm.createContext({
   crypto,TextEncoder,TextDecoder,btoa,DecompressionStream,Response,
   fetch:async name=>{
     assert(/^library\/[a-zA-Z0-9./_-]+$/.test(name)&&!name.includes('..'),name);
+    if(linkFixture&&/^library\/(uses|mentions)\//.test(name))return new Response(fs.readFileSync(path.join(linkFixture,name.slice(8))));
     return new Response(fs.readFileSync(path.join(__dirname,name)));
   },
   document:{querySelector:get,querySelectorAll:()=>[],getElementById:id=>id?get('#'+id):null,addEventListener(){}}
@@ -26,6 +28,7 @@ for(const [,file] of read('index.html').matchAll(/<script defer src="([\w.\/-]+\
 const {volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions}=
   vm.runInContext('({volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions})',api);
 async function test(){
+  if(linkFixture)edition.mentions=JSON.parse(fs.readFileSync(path.join(linkFixture,"mentions.json")));
   const manifest=await api.inventory();
   assert.equal(manifest.revision,revision);
   assert.equal(edition.revision,revision);

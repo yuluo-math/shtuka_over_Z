@@ -72,6 +72,7 @@ async function initViewer(box){
   }
 }
 function bindPanels(){
+  Concordant.bind();
   for(const el of document.querySelectorAll('details.source-box')){
     el.addEventListener('toggle',()=>initViewer(el));
     if(el.open)initViewer(el);

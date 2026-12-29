@@ -7,7 +7,7 @@ const English=(()=>{
   const join=(a,word='and')=>a.length<2?(a[0]||''):a.length===2?a.join(' '+word+' '):a.slice(0,-1).join(', ')+', '+word+' '+a.at(-1);
   const {white,binders:parseBinders,split,walk,matchPair,fieldParts}=LeanText;
   const fact=k=>k==='theorem'||k==='lemma';
-  const kindName=k=>({def:'Definition',abbrev:'Abbreviation',opaque:'Opaque declaration','class inductive':'Inductive class'})[k]||upper(k);
+  const kindName=k=>({def:'Definition',irreducible_def:'Irreducible definition',abbrev:'Abbreviation',opaque:'Opaque declaration','class inductive':'Inductive class'})[k]||upper(k);
   const glossary=new Map(Object.entries({
     eq:'equality',ne:'inequality',le:'upper bound',lt:'strict bound',iff:'equivalence',of:'of',
     add:'addition',mul:'multiplication',div:'division',sub:'subtraction',inv:'inversion',subsingleton:'uniqueness',
@@ -65,7 +65,7 @@ const English=(()=>{
         for(const start of parts){e=full.get(start+name);if(e)break}
       }
       e=e||partial.get(name);
-      if(!e||e===here||e.ordinal>=here?.ordinal)return '';
+      if(!e||e===here||(e.ln||e.ordinal)>=(here?.ln||here?.ordinal))return '';
       return link(e,name);
     }
     return find;
@@ -172,7 +172,7 @@ const English=(()=>{
   const containsProof=s=>/\bby\b/.test(s)&&!/^by\b/.test(s.trim());
   // A tuple can contain proofs of membership, bounds or well-definedness.
   // Give each proof a local symbol and state its argument below the definition.
-  function extract(s,obligations,offset=0){
+  function extract(s,obligations,offset=0,enclosing=''){
     if(!/\bby\b/.test(s)||offset>60)return s;
     let pos=0,out='';
     for(let i=0;i<s.length;i++){
@@ -180,7 +180,7 @@ const English=(()=>{
         const j=matchPair(s,i);if(j<0)continue;
         const sub=s.slice(i+1,j);
         if(s[i]!=='«'&&/\bby\b/.test(sub)){
-          out+=s.slice(pos,i+1)+extract(sub,obligations,offset+1)+s[j];pos=j+1;
+          out+=s.slice(pos,i+1)+extract(sub,obligations,offset+1,s[i])+s[j];pos=j+1;
         }
         i=j;continue;
       }
@@ -192,8 +192,20 @@ const English=(()=>{
       const tail=s.slice(i);
       const first=tail.match(/^by[ \t]*(?:\r?\n)?([ \t]*)[^\n]*/);
       const indent=first?.[1]?.length||0;
+      let clause=0;
       const cut=walk(tail,(v,n,c)=>{
-        if(c===','&&!/\b(?:have|let|show|suffices)[^\n]*[∀∃][^,\n]*$/.test(v.slice(0,n)))return true;
+        if(c===','&&'⟨⟪⟦[({'.includes(enclosing)&&enclosing){
+          // Commas in the quantified type of a local lemma, a sum or a
+          // pattern match are internal to its proof, not tuple separators.
+          const prefix=v.slice(clause,n);
+          clause=n+1;
+          if(/[∀∃∑∏∫⨆⨅⋃⋂⨁⨂⨄⨃][^,;]*$/u.test(prefix)||
+             /\b(?:match|fun|obtain|rcases|rintro|cases|induction)\b[^:\n]*$/.test(prefix)&&
+             !/(?:=>|↦|\b(?:with|using)\b)/.test(prefix.split('\n').at(-1)))return false;
+          if(enclosing==='('&&indent&&/\b(?:have|show|simp|obtain|suffices)\b/.test(prefix)&&
+             /(?:^|\n)\s*(?:have|show|obtain|let|suffices)\b/.test(prefix))return false;
+          return true;
+        }
         if(c!=='\n'||n<=(first?.[0].length||1)-1)return false;
         const next=v.slice(n+1).match(/^([ \t]*)(\S[^\n]*)/);
         if(!next||next[1].length>=indent)return false;
@@ -208,9 +220,16 @@ const English=(()=>{
     return out+s.slice(pos);
   }
   function eqns(value){
-    let start=0;const list=[];
+    let start=0,outer=null;const list=[];
     walk(value,(s,i,c)=>{
       if(c!=='|'||!/\s/.test(s[i+1])||i&&s[i-1]&&!/\s/.test(s[i-1]))return;
+      const lead=s.slice(s.lastIndexOf('\n',i)+1,i);
+      // The first pattern can be left-trimmed by the declaration parser.
+      // Align subsequent branches by the least indentation among line starts.
+      if(!lead.trim()&&i>0){
+        if(outer===null)outer=Math.min(...[...s.matchAll(/\n([ \t]*)\|[ \t]+[^\n|]*?=>/g)].map(v=>v[1].length));
+        if(lead.length>outer)return;
+      }
       const next=s.slice(i+1,i+520).match(/^[^|\n]*?=>/);
       if(!next||/\b(?:fun|match|with|let)\b/.test(next[0]))return;
       if(i>start)list.push(s.slice(start,i).trim());
@@ -317,7 +336,8 @@ const English=(()=>{
           const pre=details(f.groups,c);
           const val=f.value||f.type;
           const intro='<strong>'+label+'.</strong> '+(pre?pre+'. ':'');
-          if(!val)rows.push('<li>'+intro+'Use '+math(f.raw,c)+'.</li>');
+          if(f.pun)rows.push('<li>'+intro+'Use the given value of '+math(f.name,c)+'.</li>');
+          else if(!val)rows.push('<li>'+intro+'Use '+math(f.raw,c)+'.</li>');
           else if(isFact||commonProof.test(val)||isProp(f.type,f.name,c.types)){
             rows.push('<li>'+intro+(f.type?'We need '+claim(f.type,c)+'. ':'')+verify('',val,c)+'</li>');
           }else if(/^\{/.test(val)&&val.includes(':=')&&matchPair(val)===val.length-1){
@@ -333,6 +353,8 @@ const English=(()=>{
         }
         if(!rows.length)args.push('<p>The required components are supplied by inherited structures or default fields. No further data are specified here.</p>');
         if(rows.length)args.push('<p>'+(isFact?'We establish the required components separately.':'Specify each component as follows.')+'</p><ol>'+rows.join('')+'</ol>');
+      }else if(e.sep==='equations'&&isFact){
+        args.push(verify('',e.value));
       }else if(e.sep==='equations'){
         const rows=eqns(e.value).map(([pat,v])=>{
           const intro=pat?'For the pattern '+math(pat)+', ':'';
@@ -362,10 +384,10 @@ const English=(()=>{
       }
     }
     for(const g of e.groups){
-      if(/^by\b/.test(g.defaultValue))args.push(verify('Default for '+labelNames(g,ctx),g.defaultValue));
+      if(/^by\b/.test(g.defaultValue))args.push(verify('Default for '+labelNames(g,ctx),g.defaultValue,{...ctx,goal:g.type}));
     }
     if(obligations.length){
-      for(const [key,v] of obligations)args.push(verify('Justification of '+key,v,ctx));
+      for(const [key,v] of obligations)args.push(verify('Justification of '+key,v,{...ctx,goal:''}));
     }
     return {body:blocks.join(''),proof:args.join(''),proofTitle,kind:kindName(e.kind),title:title(e.name,e.kind,e.ln)};
   }

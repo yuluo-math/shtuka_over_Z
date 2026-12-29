@@ -151,7 +151,7 @@ def run(options):
             for v in Body().validate(item['body'])+[r[0] for r in item.get('links',[])]:
                 assert valid_address(v,known) or v in topics or re.fullmatch(r'((div-|vol-|read-)[0-9.]+|statement|fields|theorem-d|assembly|G026|concordance|tags|notes)',v),(k,v)
     archive=optional(LIB/'archive.json')
-    register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
+    register={'revision':M['revision'],'titles':labels,'notes':registry,'topics':topics,'divisions':divisions,'archive':archive,'mentions':optional(LIB/'mentions.json'),'local':sorted(int(f.stem) for f in (LIB/'texts').glob('*.pack'))}
     (ROOT/'edition.js').write_bytes(b'const edition = '+encode(register)+b';\n')
     print(len(known),'English notes in',len(bank),'modules,',total_proofs,'proofs or verifications,',nrefs,'inline links,',len(divisions),'divisions.')
 if __name__=='__main__':

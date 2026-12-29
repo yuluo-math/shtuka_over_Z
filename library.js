@@ -13,10 +13,14 @@ for(const [id,[i,title,kind,refs]] of Object.entries(edition.notes)){
     noteLinks.get(to).add(id);
   }
 }
-function cachedItem(key,loader,limit=36){
-  const p=shelf.get(key)||loader().catch(e=>{shelf.delete(key);throw e});
-  shelf.delete(key);shelf.set(key,p);
-  if(shelf.size>limit)shelf.delete(shelf.keys().next().value);
+// Compressed archive and concordance pages expand to several MB each.
+const shelves={lean:new Map(),mentions:new Map(),uses:new Map(),modules:new Map()};
+function cachedItem(key,loader){
+  const bucket=key.split('/',1)[0];
+  const cache=Object.hasOwn(shelves,bucket)?shelves[bucket]:shelf;
+  const p=cache.get(key)||loader().catch(e=>{if(cache.get(key)===p)cache.delete(key);throw e});
+  cache.delete(key);cache.set(key,p);
+  if(cache.size>(cache===shelf?28:bucket==='modules'?6:3))cache.delete(cache.keys().next().value);
   return p;
 }
 async function download(file){
@@ -32,7 +36,7 @@ async function inventory(){
   if(!manifest){
     const m=await dataFile('index.json');
     if(m.revision!==catalog.revision)throw Error('The source editions do not match. Reload this page.');
-    if(!m.kinds.includes('example'))m.kinds.push('example');
+    for(const extra of ['example','irreducible_def'])if(!m.kinds.includes(extra))m.kinds.push(extra);
     m.shortcuts=Object.fromEntries(Object.entries(m.aliases).map(([k,v])=>[v,k]));
     manifest=m;
   }
