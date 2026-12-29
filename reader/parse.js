@@ -239,13 +239,27 @@ const LeanText=(()=>{
     }
     add(text.slice(from));return found;
   }
-  function variablesFor(scope,groups,type,value,kind){
+  function variablesFor(scope,groups,type,value,kind,fields){
     if(!scope.variables.length)return [];
     const direct=new Set(groups.flatMap(g=>g.names));
     const visible=scope.variables.filter(g=>!g.names.length||g.names.some(k=>!direct.has(k)));
     const needed=freeNames(type);
     for(const g of groups){freeNames(g.type,needed);freeNames(g.defaultValue,needed)}
-    if(!['theorem','lemma','axiom'].includes(kind))freeNames(value,needed);
+    if(!['theorem','lemma','axiom','example'].includes(kind)){
+      if(fields.length){
+        const parts=new Set(direct);
+        for(const field of fields){
+          const hidden=new Set(parts);
+          for(const group of field.groups){
+            freeNames(group.type,needed,hidden);
+            group.names.forEach(key=>hidden.add(key));
+          }
+          freeNames(field.type,needed,hidden);
+          freeNames(field.value,needed,hidden);
+          for(const key of field.name.split(/\s+/))parts.add(key);
+        }
+      }else freeNames(value,needed);
+    }
     for(const k of direct)needed.delete(k);
     for(const k of scope.include)needed.add(k);
     for(const k of scope.omit)needed.delete(k);
@@ -328,7 +342,7 @@ const LeanText=(()=>{
         oneScope[op].add(key);oneScope[op==='include'?'omit':'include'].delete(key);
       }
     }
-    const context=variablesFor(oneScope,groups,type+' '+parents,value,kind);
+    const context=variablesFor(oneScope,groups,type+' '+parents,value,kind,fields);
     const local=extra.matchAll(/\bvariable\s+([^;\n]+?)\s+in\b/g);
     for(const m of local){
       const tmp=binders(m[1]);
@@ -340,10 +354,11 @@ const LeanText=(()=>{
     return {name,qualified,namespace:ns,kind,rawName,prefix,guard,groups,type,parents,sep,fields,context,
       value:aux.body.trim(),helpers:aux.parts,aliasSource,missing,isRecord,isInductive,block};
   }
-  const directive=/^(?:(?:private|public|noncomputable|meta|protected|local|scoped|nonrec|partial|unsafe)\s+)*(p2m_\w+|namespace|section|end|variable|variables|include|omit|open|set_option|attribute|initialize|universe|universes|export|notation|syntax|macro(?:_rules)?|elab(?:_rules)?|infixl?|infixr|prefix|postfix|deriving|example|new_file|run_cmd|#\w+|if_missing|suppress_compilation|register_option|mutual|declare_syntax_cat|alias|theorem|def|abbrev|instance|lemma|class|structure|opaque|axiom|inductive)(?=\s|$|:)/u;
+  const directive=/^(?:(?:private|public|noncomputable|meta|protected|local|scoped|nonrec|partial|unsafe)\s+)*(p2m_\w+|unseal|seal|grind_pattern|notation3|later_mathlib|newer_import|namespace|section|end|variable|variables|include|omit|open|set_option|attribute|initialize|universe|universes|export|notation|syntax|macro(?:_rules)?|elab(?:_rules)?|infixl?|infixr|prefix|postfix|deriving|example|new_file|run_cmd|#\w+|if_missing|suppress_compilation|register_option|mutual|declare_syntax_cat|alias|theorem|def|abbrev|instance|lemma|class|structure|opaque|axiom|inductive)(?=\s|$|:)/u;
   function parse(m,source,kinds){
     const lines=comments(source).split(/\r?\n/);
-    const items=[],index=new Map();
+    const items=[],index=new Map(),examples=[];
+    let lastItem=null;
     for(let j=0;j<m.headers.length;j++){
       const n=m.headers[j][0]-1;
       if(!index.has(n))index.set(n,[]);
@@ -366,7 +381,7 @@ const LeanText=(()=>{
       const l=lines[i].trimStart();
       if(!l)continue;
       const t=stripAttrs(l);
-      if(tier(lines[i])===0&&(directive.test(t)||l.startsWith('@['))||/^(?:namespace|section|end|variable|include|omit)\b/.test(t)&&tier(lines[i])<=2)boundary.add(i);
+      if(tier(lines[i])===0&&(directive.test(t)||l.startsWith('@['))||/^(?:namespace|section|end|variable|include|omit|deriving)\b/.test(t)&&tier(lines[i])<=2)boundary.add(i);
     }
     const steps=[...boundary];steps.push(lines.length);
     for(let z=0;z<steps.length-1;z++){
@@ -377,14 +392,19 @@ const LeanText=(()=>{
         for(const j of index.get(n)){
           const [ln,k,name]=m.headers[j];
           const e=parseEntry(raw,kinds[k],name,scope);
-          items[j]={...e,ln,end,ordinal:j+1,raw};
+          items[j]=lastItem={...e,ln,end,ordinal:j+1,raw};
         }
         scope.once=[];
       }else{
         const command=stripAttrs(raw),hit=directive.exec(command),op=hit?.[1];
         const payload=hit?command.slice(hit[0].length).trim():'';
         const line=payload.split('\n')[0].trim();
-        if(op==='namespace'){for(const bit of line.split(/\s+/)[0].split('.'))push(bit)}
+        if(op==='example'){
+          let end=stop;while(end>n&&!lines[end-1].trim())end--;
+          const entry=parseEntry(raw,'example','',scope);
+          examples.push(lastItem={...entry,ln:n+1,end,ordinal:m.headers.length+examples.length+1,raw});
+          scope.once=[];
+        }else if(op==='namespace'){for(const bit of line.split(/\s+/)[0].split('.'))push(bit)}
         else if(op==='section'||op==='mutual')push('');
         else if(op==='end'){const n=line?line.split(/\s+/)[0].split('.').length:1;for(let j=0;j<n;j++)pop()}
         else if(op==='variable'||op==='variables'){
@@ -397,10 +417,10 @@ const LeanText=(()=>{
             scope[op].add(k);scope[op==='include'?'omit':'include'].delete(k);
           }
         }else if(op==='if_missing'||raw.includes('@['))scope.once.push(raw);
-        else if(op==='deriving'&&items.length)items.at(-1).deriving=line;
+        else if(op==='deriving'&&lastItem)lastItem.deriving=line;
       }
     }
-    return {items};
+    return {items,examples};
   }
   return {parse,parseEntry,freeNames,binders,walk,word,split,matchPair,splitBlock,fieldParts,separate,white,comments,stripAttrs};
 })();

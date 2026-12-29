@@ -14,7 +14,7 @@ const start=arg('from',0),last=arg('until',manifest.last+1);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const scripts=['parse',...english?['formula','proof','english']:statements?['formula','english']:[]].map(x=>read('reader/'+x+'.js')).join('\n');
 const {LeanText,English}=new Function('esc',(statements&&!english?'const EnglishProof={render:()=>""};\n':'')+scripts+'\nreturn {LeanText,English:typeof English==="undefined"?null:English}')(esc);
-let files=0,entries=0,withBodies=0,types={},forms={},issues={},examples={},slot=-1,pack,slow=[];
+let files=0,entries=0,exampleCount=0,withBodies=0,types={},forms={},issues={},examples={},slot=-1,pack,slow=[];
 function flag(why,tag,data){
   issues[why]=(issues[why]||0)+1;
   const a=examples[why]??=[];
@@ -37,13 +37,14 @@ function check(i,row){
   }
   if(createHash('sha256').update(bytes).digest('base64')!==sha)throw Error('Digest mismatch at '+name);
   files++;
-  if(!m.headers.length)return;
+  if(!m.headers.length&&!bytes.includes('example'))return;
   const before=performance.now();
-  const {items}=LeanText.parse(m,bytes.toString('utf8'),manifest.kinds);
+  const {items,examples:extra}=LeanText.parse(m,bytes.toString('utf8'),manifest.kinds);
   const refs=english||statements?English.references(items,()=> ''):null;
   if(items.length!==headers.length)flag('count',i,items.length);
-  for(const e of items){
-    const tag=i+'.'+e.ordinal,k=e.kind;
+  exampleCount+=extra.length;
+  for(const e of [...items,...extra]){
+    const k=e.kind,tag=k==='example'?i+'.L'+e.ln:i+'.'+e.ordinal;
     entries++;
     types[k]=(types[k]||0)+1;
     forms[k+' '+(e.sep||'–')]=(forms[k+' '+(e.sep||'–')]||0)+1;
@@ -65,7 +66,12 @@ function check(i,row){
         const html=body+' '+(proof||'');
         if(/<(?:script|img|iframe|object|style|form|input|svg|a\s+[^>]*(?:on\w+|javascript:))\b/i.test(html))throw Error('HTML safety');
         if(/\b(?:undefined|NaN)\b|\[object Object\]/.test(html))flag('undefined',tag,html.slice(-215));
-        if(/(?:\b(?:simp_all|exact|rintro|rcases|refine|simpa|omega|aesop|funext|rw|apply_rules)\b|:=|\bby\s+(?:simp|exact|intro|decide|apply|contradiction)\b)/.test(html.replace(/<[^>]*>/g,'')))flag('technical notation',tag,html.slice(-225));
+        const visible=html.replace(/<\/(?:li|p|div)>/g,' ').replace(/<[^>]*>/g,'');
+        const leak=visible.match(/(?:\b(?:simp_all|rintro|rcases|apply_rules|simpa|rw|aesop|linarith|ring_nf|grind|nlinarith|norm_num)\b|:=|\bby\s+(?:simp|exact|intro|decide|apply)\b)/);
+        if(leak)flag('technical notation',tag,visible.slice(Math.max(0,leak.index-85),leak.index+129));
+        const missing=visible.match(/(?:could not recover the structure|No proof term is supplied|exceeds the size or nesting|remains untranslated)/i);
+        if(missing)flag('incomplete reading',tag,visible.slice(Math.max(0,missing.index-65),missing.index+121));
+        if(/\b(?:sorry|admit)\b/.test(visible)&&!/\b(?:sorry|admit)\b/.test(e.name))flag('untranslated hole',tag,visible.slice(-200));
         if(options.includes('--print'))console.log(JSON.stringify({tag,...{body,proof}}));
       }catch(err){flag('render error',tag,err.stack);if(options.includes('--fail'))throw err}
     }
@@ -81,5 +87,5 @@ for(let b=Math.floor(start/manifest.batch);b<Math.ceil(last/manifest.batch);b++)
   }
   if(b%20===0)console.error('Read through block',b,'·',files,'files ·',entries,'declarations');
 }
-console.log(JSON.stringify({files,entries,withBodies,types,forms,issues,examples,slow:slow.sort((a,b)=>b[1]-a[1]).slice(0,8)},null,2));
-if(issues.missing||issues['render error']||issues.count||issues['missing proof'])process.exitCode=1;
+console.log(JSON.stringify({files,entries,exampleCount,withBodies,types,forms,issues,examples,slow:slow.sort((a,b)=>b[1]-a[1]).slice(0,8)},null,2));
+if(issues.missing||issues['render error']||issues.count||issues['incomplete reading']||issues['missing proof'])process.exitCode=1;

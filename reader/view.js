@@ -8,12 +8,16 @@ const editorialCaption='Expository note';
 const inModule=(m,j)=>[entryKey(m,j),viewTitle(m,j)];
 const displayPage=(m,page)=>moduleId(m.i)+(page>1?'-'+page:'');
 const chapterLength=14;
+const exampleId=(i,ln)=>'E'+String(i).padStart(6,'0')+'L'+String(ln).padStart(6,'0');
+const readingOrder=m=>m.headers.map((r,j)=>j).sort((a,b)=>m.headers[a][0]-m.headers[b][0]);
 async function readFile(m){
   let result=parsedFiles.get(m.i);
   if(!result){
     result=(async()=>{
       const text=await textOf(m);
-      const {items}=LeanText.parse(m,text,manifest.kinds);
+      const {items,examples}=LeanText.parse(m,text,manifest.kinds);
+      const model=examples.length?{...m,headers:[...m.headers,...examples.map(e=>[e.ln,manifest.kinds.indexOf('example'),'',exampleId(m.i,e.ln)])]}:m;
+      items.push(...examples);
       const resolve=English.references(items,(item,name)=>{
         const id=entryKey(m,item.ordinal-1);
         return entryRef(id,name);
@@ -23,12 +27,12 @@ async function readFile(m){
         if(readings.has(j))return readings.get(j);
         const e=items[j];
         const row=English.render(e,resolve,{spec:m.i===2911});
-        const r={...row,id:entryKey(m,j),name:e.qualified||e.name||'Anonymous instance',start:e.ln,end:e.end};
+        const r={...row,id:entryKey(model,j),name:e.qualified||e.name||(e.kind==='example'?'Example':'Anonymous instance'),start:e.ln,end:e.end};
         if(readings.size>74)readings.delete(readings.keys().next().value);
         readings.set(j,r);
         return r;
       }
-      return {items,get};
+      return {items,get,model};
     })().catch(e=>{parsedFiles.delete(m.i);throw e});
   }
   parsedFiles.delete(m.i);parsedFiles.set(m.i,result);

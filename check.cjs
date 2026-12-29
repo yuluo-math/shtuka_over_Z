@@ -39,7 +39,7 @@ async function test(){
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
   const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
-    'c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+    'c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
   const links=new Set(),refs=new Set(),pages=new Map();
   const validate=async id=>{
     api.location.hash='#'+id;
@@ -89,6 +89,9 @@ async function test(){
     if(core.has(id))continue;
     if(/^m-\d{6}(-\d+)?$|^read-\d+$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
     if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
+    if(/^E\d{6}L\d{6}$/.test(id)){
+      const meta=await api.moduleData(+id.slice(1,7));assert(meta&&+id.slice(8)<=meta.lines,id);continue;
+    }
     const k=manifest.aliases[id]||id;
     assert(/^X\d{6}N\d{5}$/.test(k),id);
     assert((await api.moduleData(+k.slice(1,7)))?.headers[+k.slice(8)-1],id);

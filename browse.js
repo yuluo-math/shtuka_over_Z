@@ -7,26 +7,30 @@ function locationEntry(m,ln){
 async function declarationPage(raw){
   await inventory();
   const full=canonical(raw.toUpperCase());
-  const match=/^X(\d{6})N(\d{5})(F\d+)?$/.exec(full);
+  const example=/^E(\d{6})L(\d{6})$/.exec(full);
+  const match=example||/^X(\d{6})N(\d{5})(F\d+)?$/.exec(full);
   if(!match)return;
-  const i=+match[1],j=+match[2]-1,m=await moduleData(i);
-  if(!m||!m.headers[j])return;
+  const i=+match[1],mod=await moduleData(i);
+  if(!mod||!example&&!mod.headers[+match[2]-1])return;
+  const parsed=await readFile(mod),m=parsed.model,order=readingOrder(m);
+  const j=example?m.headers.findIndex(row=>row[3]===full):+match[2]-1;
+  if(j<0)return;
   const id=named(full),entries=await noteData(i),note=entries.find(row=>row.id===id||row.id===full);
   if(match[3]&&!note)return;
-  const parsed=await readFile(m);
   const title=note?.title||viewTitle(m,j);
-  const near=n=>m.headers[n]?inModule(m,n):null;
+  const place=order.indexOf(j);
+  const near=n=>n>=0&&n<order.length?inModule(m,order[n]):null;
   const items=[];
-  for(let n=Math.max(0,Math.min(j-10,m.headers.length-23));n<Math.min(m.headers.length,Math.max(j+13,23));n++)items.push(near(n));
+  for(let n=Math.max(0,Math.min(place-10,order.length-23));n<Math.min(order.length,Math.max(place+13,23));n++)items.push(near(n));
   const top=crumb([...ancestry(m.div,true),moduleRef(i,edition.titles[i]||moduleName(m))]);
   const links=Object.hasOwn(tags,id)?targetLinks(id)+relatedTags(id):'';
   const content=note?noteText(note,m,false,moreDetails(note,m,parsed))+noteRelated(id):
     renderedText(parsed.get(j),m)+readingInfo();
-  const page=1+Math.floor(j/chapterLength);
+  const page=1+Math.floor(place/chapterLength);
   const body=top+`<div class="reading entry-page">${sideNav(m,named(full.replace(/F\d+$/,'')),items)}
     <article>${introMark(m)}${content}${links}
     <p class="related">${entryRef(displayPage(m,page),'Read this in the module →')}</p>
-    ${pagerLinks(near(j-1),near(j+1))}</article></div>`;
+    ${pagerLinks(near(place-1),near(place+1))}</article></div>`;
   return {title:id+' · '+title,body,view:id.startsWith('G')?'tags':'volumes',bind(){
     bindPanels();
     const current=$('aside [aria-current]');
@@ -40,7 +44,7 @@ async function libraryView(id){
   const moduleRoute=/^m-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
   if(moduleRoute)return modulePage(+moduleRoute[1],false,Number(moduleRoute[2]||1));
   if(/^read-\d{1,6}$/i.test(id))return modulePage(+id.slice(5),true);
-  if(/^([A-Z]\d{3}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
+  if(/^([A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
   if(id==='notes')return notesPage();
 }

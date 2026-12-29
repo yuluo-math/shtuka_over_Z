@@ -32,6 +32,7 @@ async function inventory(){
   if(!manifest){
     const m=await dataFile('index.json');
     if(m.revision!==catalog.revision)throw Error('The source editions do not match. Reload this page.');
+    if(!m.kinds.includes('example'))m.kinds.push('example');
     m.shortcuts=Object.fromEntries(Object.entries(m.aliases).map(([k,v])=>[v,k]));
     manifest=m;
   }

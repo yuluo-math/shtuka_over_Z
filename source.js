@@ -117,7 +117,7 @@ function noteRelated(id){
   const entries=[named(parent),...kids].filter(key=>key!==id&&edition.notes[key]);
   return noteHighlights(entries.map(key=>[key,edition.notes[key][1]]),'In this declaration');
 }
-const entryKey=(m,j)=>named(entryId(m.i,j+1));
+const entryKey=(m,j)=>m.headers[j]?.[3]||named(entryId(m.i,j+1));
 const writtenTitle=(m,j)=>m.headers[j][2]||'Unnamed instance at line '+m.headers[j][0];
 function entryRow(m,j){
   const [ln,kind,name]=m.headers[j],id=entryKey(m,j);
@@ -162,9 +162,11 @@ function relationText(m){
     ${moduleEdges('Imports',m.imports,'imports')}${moduleEdges('Imported by',m.users,'users')}</section>`;
 }
 async function modulePage(i,continuous,page=1){
-  const m=await moduleData(i);
-  if(!m||page<1||page>Math.max(1,Math.ceil(m.headers.length/chapterLength)))return;
-  const [entries,parsed]=await Promise.all([noteData(i),m.headers.length?readFile(m):null]);
+  const mod=await moduleData(i);
+  if(!mod||page<1)return;
+  const [entries,parsed]=await Promise.all([noteData(i),readFile(mod)]);
+  const m=parsed.model,order=readingOrder(m);
+  if(page>Math.max(1,Math.ceil(m.headers.length/chapterLength)))return;
   const title=edition.titles[i]||moduleName(m),links=ancestry(m.div,true);
   if(continuous&&entries.length){
     const body=crumb([...links,moduleRef(i,title)])+
@@ -175,14 +177,14 @@ async function modulePage(i,continuous,page=1){
       <p class="related">${moduleRef(i,'View all declarations and imports →')}</p></article></div>`;
     return {title,body,bind:bindPanels};
   }
-  const start=(page-1)*chapterLength,part=m.headers.slice(start,start+chapterLength).map((_,n)=>n+start);
+  const start=(page-1)*chapterLength,part=order.slice(start,start+chapterLength);
   const head=`<div class="pagehead"><div class="eyebrow">${m.i===2911?'Specification':'Module '+moduleId(i).slice(2)}</div>
     <h1>${esc(title)}</h1><div class="statistics">${lineMeta([units(m.headers.length,'declaration'),units(m.lines,'line'),m.div?'Import depth '+m.depth:''])}</div></div>
     ${entries.length?`<div class="locator">${entryRef('read-'+i,'Read '+units(entries.length,'expository note')+' together →')}</div>`:''}${introMark(m)}`;
   const kinds=[...new Set(m.headers.map(([,k])=>k))].sort((a,b)=>a-b);
   const extra=kinds.length>1?`<select data-kind aria-label="Declaration kind"><option value="">All kinds</option>${kinds.map(k=>`<option value="${k}">${esc(English.kindName(manifest.kinds[k]))}</option>`).join('')}</select>`:'';
   const toc=m.headers.length>1?`<details class="connections" id="declarations"><summary>Find a declaration <small>${number(m.headers.length)}</small></summary>
-      ${m.headers.length>8?listQuery('Filter by name, title or tag…',extra):'<div class="list-results">'+m.headers.map((_,j)=>entryRow(m,j)).join('')+'</div>'}</details>`:'';
+      ${m.headers.length>8?listQuery('Filter by name, title or tag…',extra):'<div class="list-results">'+order.map(j=>entryRow(m,j)).join('')+'</div>'}</details>`:'';
   const pager=pagedChapter(m,page);
   const content=part.length?part.map(j=>chapterEntry(entries,m,j,parsed)).join(''):await importEssay(m);
   const body=crumb(links)+`<div class="reading continuous module-reading">${sideNav(m,'',part.map(j=>inModule(m,j)))}
@@ -193,7 +195,10 @@ async function modulePage(i,continuous,page=1){
   return {title,body,bind(){
     if(m.headers.length>8){
       const kind=$('[data-kind]');
-      const rows=m.headers.map(([line,k,name],j)=>[j,k,norm([name||'unnamed instance',entryKey(m,j),entryId(i,j+1),viewTitle(m,j),line].join(' '))]);
+      const rows=order.map(j=>{
+        const [line,k,name,example]=m.headers[j];
+        return [j,k,norm([name||(example?'example':'unnamed instance'),entryKey(m,j),example||entryId(i,j+1),viewTitle(m,j),line].join(' '))];
+      });
       bindList($('#declarations'),{rows,filters:kind?[kind]:[],noun:'declaration',matches:([,k,txt],q)=>(!kind||!kind.value||k===+kind.value)&&q.every(w=>txt.includes(w)),html:([j])=>entryRow(m,j)});
     }
     bindEdges(m);bindPanels();

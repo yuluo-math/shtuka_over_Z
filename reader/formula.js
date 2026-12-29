@@ -9,18 +9,21 @@ const EnglishMath = (() => {
     '⦋':'⦌','⁅':'⁆','⸨':'⸩','⟬':'⟭','⟅':'⟆','⦇':'⦈'
   }));
   const closes = new Set(pairs.values());
-  const set = s => new Set(s.split(' '));
-  const comparisons = set('= ≠ ≤ < ≥ > ∈ ∉ ⊂ ⊆ ⊃ ⊇ ⊄ ⊈ ∣ ∤ ≡ ≈ ≍ ≺ ≼ ⋖ ≤ᵐ =ᵐ ≠ᵐ =ᶠ ≤ᶠ =ᵇ =ᵒ =ᴼ =Θ ≪ ≫');
+  const set = s => new Set(s.split(' ').filter(Boolean));
+  const comparisons = set('= ≠ ≤ < ≥ > ∈ ∉ ⊂ ⊆ ⊃ ⊇ ⊄ ⊈ ∣ ∤ ≡ ≈ ≍ ≺ ≼ ⋖ ≤ᵐ =ᵐ ≠ᵐ =ᶠ ≤ᶠ =ᵇ =ᵒ =ᴼ =o =O =Θ ≪ ≫');
   const boolOps = set('↔ → ↦ ⇒ ∧ ∨ ⟺ ⟹');
   const quantified = set('∀ ∃ ∃! ∀ᶠ ∃ᶠ ∀ᵐ ∃ᵐ ∀ᵉ ∃ᵉ ∀ᶜ ∃ᵇ');
-  const largeOps = set('∑ ∏ ∑ᶠ ∏ᶠ ∑ᶜ ∑ᵈ ∑ᵢ ∫ ∫⁻ ∮ ∫ᵒ ∫ᶜ ∬ ∭ ⋃ ⋂ ⨆ ⨅ ⨂ ⨁ ⋁ ⋀ ∐ ∏ᶜ ∀ᶠ ∃ᶠ');
+  const largeOps = set("∑ ∏ ∑' ∏' ∑ᶠ ∏ᶠ ∑ᶜ ∑ᵈ ∑ᵢ ∫ ∫⁻ ∮ ∫ᵒ ∫ᶜ ∬ ∭ ⋃ ⋂ ⨆ ⨅ ⨂ ⨁ ⋁ ⋀ ∐ ∏ᶜ");
   const lambdas = set('fun λ');
+  const lets = set('let letI have haveI');
+  const additive = set('+ - − +ᵥ -ᵥ ∪ ∩ ⊔ ⊓ ∖ \\ ⊕ ∔ ⊞ × ∘ ↦');
+  const mathNames = set('𝓝 𝓟 𝓞 Γ Gal π');
   const typeArrows = set('→ ⟶ →₀ →ₗ →ₛₗ →ₐ →L →Lₗ →ₗᵢ →ₗᵤ →SL →+ →+* →* →*₀ →+₀ →ₙ+* →ₙ* →ₙₐ →ᵢ →ᵢₗ →ᵇ →ᵤ →ₘ →ᵐ ↪ ↪ₗ ↪ₐ ↪+* ↪* ↪ₒ ↪ᵢ ↪ₜ ↪ᵤ ≃ ≃ₐ ≃+* ≃ₗ ≃ₛₗ ≃ₗᵢ ≃L ≃* ≃+ ≃ₜ ≃ₜ* ≃ₒ ≃ᵢ ≃ᵤ ≅ ≌ ⥤ ⥤ₗ ⟹ ⇾');
-  const coeffOps = set('⊗ ⊕ ⨂ ⨁ ⧸ ⊛ ⟶ →ₗ →L →ₐ →ₛₗ →ₗᵢ →SL ↪ₗ ↪ₐ ≃ₐ ≃ₗ ≃ₛₗ ≃ₗᵢ ≃L =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =Θ ≪ ≫ ⤳ ∫');
+  const coeffOps = set('⊗ ⊕ ⨂ ⨁ ⧸ ⊛ ⟶ →ₗ →L →ₐ →ₛₗ →ₗᵢ →SL ↪ₗ ↪ₐ ≃ₐ ≃ₗ ≃ₛₗ ≃ₗᵢ ≃L =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =o =O =Θ ≪ ≫ ⤳ ∫');
   const prefixOps = set('↑ ↑↑ ⇑ ↥ ⇓ ↧ @ - − + ¬ √ ∂ ∇ ∆ # ! ‼ ∁ ~ 𝟙 𝟘');
   const postfixOps = set('⁻¹ ᵀ ᴴ ᶜ ᵒᵖ ˣ ᵐᵒᵖ ᵃᵒᵖ ᵒᵈ ′ ᶠ ᵖ ᵐ ₑ ₊ ₋ ᵁ ⁺ ⁻');
-  const infixes = set('↔ → ∧ ∨ ⇒ ↦ ⟺ ⟹ ⊆ ⊂ ⊇ ⊃ = ≠ ≤ ≥ < > ∈ ∉ ∣ ∤ ∪ ∩ ∖ \\ ⊓ ⊔ ⊑ ⊐ ⊕ + - − ∔ ⋆ * / • •ₗ ⬝ *ᵥ ᵥ* ⊗ ⊠ ⊞ × ∧ᵢ ‰ % ^ ^^ ** ∙ ∘ ∘ₗ ∘ₐ ≫ ≪ ⋙ ⋊ ⋉ ⊚ ⊣ ⊛ ◎ ⧸ ⁄ ≈ ≍ ≡ ∼ ⊥ ≺ ≼ ⋖ ⊳ ⊳ₗ ◁ ▷ ▸ ₛ ⊲ ▷ ▷ₗ ∘ᵣ +ᵥ -ᵥ +ᵐ ⊞ₗ ×ˢ ×ᵐ ×ₗ ⁻¹\' \'\' ᶜᵐ : := , ; | .. … …< ... ↝ ⟷ ^ᵐ ∝ ↓ ↑ₗ =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =Θ');
-  const multi = [...new Set([...comparisons,...boolOps,...quantified,...largeOps,...typeArrows,...prefixOps,...postfixOps,...infixes,'=>','<-','->','<->','!=','>=','<=','∑ᶠ','∏ᶠ','ᵐᵒᵖ','‖₊','!!','//','ℝ≥0∞','ℝ≥0','ℕ∞','ℝ∞','ℤᵐ⁰','...','∑ᵢ','.+','⁻¹\'','↑↑↑','∞₊','¬¬'])].filter(x=>x.length>1 && !/^[A-Za-z]/.test(x) && x!=='‖₊').sort((a,b)=>b.length-a.length);
+  const infixes = set('<| |> ↔ → ∧ ∨ ⇒ ↦ ⟺ ⟹ ⊆ ⊂ ⊇ ⊃ = ≠ ≤ ≥ < > ∈ ∉ ∣ ∤ ∪ ∩ ∖ \\ ⊓ ⊔ ⊑ ⊐ ⊕ + - − ∔ ⋆ * / • •ₗ ⬝ *ᵥ ᵥ* ⊗ ⊠ ⊞ × ∧ᵢ ‰ % ^ ^^ ** ∙ ∘ ∘ₗ ∘ₐ ≫ ≪ ≪≫ ≪≫ₗ ⋙ ⋊ ⋉ ⊚ ⊣ ⊛ ◎ ⧸ ⁄ ≈ ≍ ≡ ∼ ⊥ ≺ ≼ ⋖ ⊳ ⊳ₗ ◁ ▷ ▸ ₛ ⊲ ▷ ▷ₗ ∘ᵣ +ᵥ -ᵥ +ᵐ ⊞ₗ ×ˢ ×ᵐ ×ₗ ⁻¹\' \'\' ᶜᵐ : := , ; | .. … …< ... ↝ ⟷ ^ᵐ ∝ ↓ ↑ₗ =ᶠ ≤ᶠ =ᵐ ≤ᵐ ≠ᵐ =ᵒ =ᴼ =o =O =Θ');
+  const multi = [...new Set([...comparisons,...boolOps,...quantified,...largeOps,...typeArrows,...prefixOps,...postfixOps,...infixes,'<;>','<|','|>','=>','<-','->','<->','!=','>=','<=','∑ᶠ','∏ᶠ','ᵐᵒᵖ','‖₊','!!','//','ℝ≥0∞','ℝ≥0','ℕ∞','ℝ∞','ℤᵐ⁰','...','∑ᵢ','.+','⁻¹\'','↑↑↑','∞₊','¬¬'])].filter(x=>x.length>1 && !/^[A-Za-z]/.test(x) && x!=='‖₊').sort((a,b)=>b.length-a.length);
   const multByFirst = new Map();
   for(const m of multi) {
     const ch=m[0];
@@ -54,7 +57,8 @@ const EnglishMath = (() => {
       const layer=levels[levels.length-1], cur=layer.kids, prev=cur[cur.length-1];
       const gap=i>previous;
       let kind='op',v='',match;
-      if(c==='"') {
+      if(c==='?'&&src[i+1]==='_'){kind='word';v='_';i+=2;}
+      else if(c==='"') {
         i++;
         while(i<src.length) { const q=src[i++]; if(q==='\\'&&i<src.length)i++; else if(q==='"')break; }
         kind='string';v=src.slice(start,i);
@@ -75,7 +79,9 @@ const EnglishMath = (() => {
         if(!v && ((nameRe.lastIndex=i,wordHead.test(c)) || c==='«') && (match=nameRe.exec(src))) {
           kind='word';v=match[0];
           if((v==='Type'||v==='Sort')&&src[i+v.length]==='*')v+='*';
+          if(v==='type_of'&&src[i+v.length]==='%')v+='%';
         }
+        if((v==='=o'||v==='=O')&&src[i+v.length]!=='[')v='';
         if(!v && digit.test(c)) { numRe.lastIndex=i;match=numRe.exec(src);if(match){v=match[0];kind='number';} }
         if(!v && /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾]/.test(c)) {superRe.lastIndex=i;v=superRe.exec(src)[0];kind='super';}
         if(!v && /[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]/.test(c)) {subRe.lastIndex=i;v=subRe.exec(src)[0];kind='sub';}
@@ -85,12 +91,13 @@ const EnglishMath = (() => {
       previous=i;
       if(v==='=>'||v==='->'||v==='<->'||v==='!='||v==='>='||v==='<=')v=normEsc(v);
       const delimiter = v==='‖'||v==='|'||v==='∥';
-      if(v===layer.end && (closes.has(v)||delimiter)) {
+      const operand=!prev||prev.v===','||prev.v==='↦'||prev.v==='then'||prev.v==='else'||prev.v==='in'||prev.v==='if'||prev.v==='¬'||(prev.kind==='op'&&infixes.has(prev.v));
+      if(v===layer.end && (closes.has(v)||delimiter&&!operand)) {
         layer.node.end=i;layer.node.close=v;
         levels.pop();continue;
       }
-      let isAbs = (v==='|'||v==='∥')&&(!prev||prev.v===','||prev.v==='↦'||prev.v==='then'||prev.v==='else'||(prev.kind==='op'&&infixes.has(prev.v)));
-      if(v==='|'&&layer.node?.v==='{'&&prev&&!layer.hasBar){isAbs=false;layer.hasBar=true;}
+      let isAbs=(v==='|'||v==='∥')&&(operand||(gap&&!white.test(src[i]||' ')&&prev?.v!=='with'&&prev?.v!=='match'&&src.indexOf(v,i)>=0));
+      if(v==='|'&&layer.node?.v==='{'&&prev&&!layer.hasBar&&!operand){isAbs=false;layer.hasBar=true;}
       if(pairs.has(v)||v==='‖'||isAbs) {
         const node={v,kind:'group',kids:[],gap,start,end:i,close:''};
         cur.push(node);
@@ -112,10 +119,9 @@ const EnglishMath = (() => {
   const head = a => a[0]?.v||'';
   const lastName = s => s.slice(s.lastIndexOf('.')+1);
   const unwrap = xs => {while(xs.length===1&&xs[0].kind==='group'&&xs[0].v==='('&&xs[0].close)xs=xs[0].kids;return xs;};
-  const isBinding = v => quantified.has(v)||lambdas.has(v)||v==='let'||v==='letI'||v==='have'||v==='if'||v==='match'||v==='by';
+  const isBinding = v => quantified.has(v)||lambdas.has(v)||lets.has(v)||v==='if'||v==='match'||v==='show'||v==='by';
   const isOp = t => t&&t.kind!=='group'&&(infixes.has(t.v)||typeArrows.has(t.v)||comparisons.has(t.v));
   const isPrefix = (xs,i) => i===0||isOp(xs[i-1])||prefixOps.has(xs[i-1].v);
-  const count = (s,unit) => s===1 ? unit : unit+'s';
   const basicTypes = new Map(Object.entries({
     'Type':'a type','Type*':'a type','Sort':'a sort','Sort*':'a sort','Prop':'a proposition',
     'ℕ':'a natural number',Nat:'a natural number','ℤ':'an integer',Int:'an integer','ℚ':'a rational number',Rat:'a rational number',
@@ -124,6 +130,9 @@ const EnglishMath = (() => {
     'ℝ∞':'an extended real number',EReal:'an extended real number','ℕ∞':'an extended natural number',ENat:'an extended natural number',
     'ℤᵐ⁰':'an element of the multiplicative integers with zero',Unit:'the unique point of the singleton type',PUnit:'the unique point of the singleton type',
     Empty:'an element of the empty type',PEmpty:'an element of the empty type',Bool:'a Boolean value',String:'a string',
+    HeightedPlaceSystem:'a heighted place system', 'Nat.Primes':'a prime number', 'NumberField.InfinitePlace':'an infinite place',
+    ProfiniteGrp:'a profinite group',Profinite:'a profinite space', 'CategoryTheory.Profinite':'a profinite space',
+    'CompHaus':'a compact Hausdorff space','LightProfinite':'a light profinite space',
     Scheme:'a scheme',CommRingCat:'a commutative ring',TopCat:'a topological space',GrpCat:'a group',AddCommGrpCat:'an abelian group',
     'CategoryTheory.Cat':'a category', 'AlgebraicGeometry.Scheme':'a scheme', 'ZMod':'a ring of integers modulo a natural number'
   }));
@@ -138,7 +147,13 @@ const EnglishMath = (() => {
     'Set.range':'im','Function.comp':'∘','Subtype.val':'val','SetLike.coe':'underlying set','algebraMap':'ι',
     'MeasureTheory.volume':'vol','MeasureTheory.MeasureSpace.volume':'vol','Real.volume':'vol',
     'Matrix.transpose':'transpose','Nat.factorial':'factorial','EuclideanSpace':'Euclidean space','Algebra.trace':'Tr','Algebra.norm':'N',
-    'Real.negativePart':'negative part','id':'id'
+    'Real.negativePart':'negative part','id':'id','Filter.atTop':'at infinity','atTop':'at infinity','Filter.atBot':'at negative infinity','atBot':'at negative infinity',
+    'Filter.cofinite':'cofinite filter','cofinite':'cofinite filter','Nat.Primes':'rational primes','AlgebraicClosure':'algebraic closure',
+    'LinearMap.trace':'tr','Module.End':'End','NumberFieldGaloisGroup':'absolute Galois group','volume':'vol',
+    'CommRingCat.of':'underlying ring','Set.prod':'Cartesian product','rfl':'reflexivity','inferInstance':'the given structure',
+    'HeightedPlaceSystem':'heighted place system','Scheme.ΓSpecIso':'global sections isomorphism for Spec',
+    'Function.LeftInverse':'left inverse','Function.RightInverse':'right inverse','IsLocalRing.maximalIdeal':'maximal ideal',
+    'IsLocalRing.ResidueField':'residue field','Polynomial.X':'X','Classical.choose':'chosen witness','Classical.choose_spec':'property of the chosen witness','trivial':'the immediate proof','le_rfl':'reflexivity of the order','byContradiction':'contradiction'
   }));
   const classNouns = new Map(Object.entries({
     Field:'field',DivisionRing:'division ring',CommRing:'commutative ring',Ring:'ring',CommSemiring:'commutative semiring',Semiring:'semiring',
@@ -157,7 +172,7 @@ const EnglishMath = (() => {
     LinearOrderedField:'linearly ordered field',LinearOrderedRing:'linearly ordered ring',LinearOrderedCommMonoidWithZero:'linearly ordered commutative monoid with zero',
     RCLike:'real or complex scalar field',Quiver:'quiver',Subsingleton:'subsingleton',Inhabited:'pointed type',Unique:'singleton type',
     Zero:'distinguished zero',One:'distinguished unit',Add:'addition operation',Mul:'multiplication operation',Neg:'negation operation',Inv:'inversion operation',
-    Bot:'least element',Top:'greatest element',OrderBot:'order with a least element',OrderTop:'order with a greatest element',
+    Bot:'least element',Top:'greatest element',OrderBot:'order with a least element',
     CompactSpace:'compact space',LocallyCompactSpace:'locally compact space',T2Space:'Hausdorff space',T1Space:'T₁ space',T0Space:'T₀ space',CompleteSpace:'complete space',
     TotallyDisconnectedSpace:'totally disconnected space',ConnectedSpace:'connected space',PreconnectedSpace:'preconnected space',SecondCountableTopology:'second-countable topology',
     IsDomain:'integral domain',IsLocalRing:'local ring',IsNoetherianRing:'Noetherian ring',IsDedekindDomain:'Dedekind domain',IsPrincipalIdealRing:'principal ideal ring',
@@ -165,6 +180,11 @@ const EnglishMath = (() => {
     IsAlgClosed:'algebraically closed field',IsSepClosed:'separably closed field',IsCMField:'CM field',IsTotallyReal:'totally real field',
     IsTopologicalGroup:'topological group',IsTopologicalAddGroup:'topological additive group',IsTopologicalRing:'topological ring',
     IsPreImmersion:'preimmersion',IsOpenImmersion:'open immersion',IsClosedImmersion:'closed immersion',IsImmersion:'immersion',
+    StarRing:'star ring',Star:'star operation',StarMul:'multiplicative star structure',Abelian:'abelian category',
+    Ranked:'ranked structure',HCone:'metric cone',RkLat:'complete valued lattice with normalized rank',
+    PerfectField:'perfect field',PerfectRing:'perfect ring',RankLattice:'rank lattice',World:'world',BooleanAlgebra:'Boolean algebra',
+    LinearOrderedCommGroupWithZero:'linearly ordered abelian group with zero',OrderTop:'order with a greatest element',
+    OrderedRing:'ordered ring',CommGroupCat:'abelian group',TopologicalGroup:'topological group',MonoidalCategory:'monoidal category',
     IsIso:'isomorphism',Mono:'monomorphism',Epi:'epimorphism',IsIntegralClosure:'integral closure',IsCurve:'curve',IsAffine:'affine scheme',
     IsLocallyNoetherian:'locally Noetherian scheme',IsProjective:'projective object',IsScalarTower:'compatible scalar tower'
   }));
@@ -172,25 +192,56 @@ const EnglishMath = (() => {
     Continuous:'is continuous',UniformContinuous:'is uniformly continuous',Measurable:'is measurable',StronglyMeasurable:'is strongly measurable',Differentiable:'is differentiable',
     Injective:'is injective',Surjective:'is surjective',Bijective:'is bijective',StrictMono:'is strictly increasing',StrictAnti:'is strictly decreasing',
     Monotone:'is order-preserving',Antitone:'is order-reversing',Isometry:'is an isometry',IsOpenMap:'is an open map',IsClosedMap:'is a closed map',IsEmbedding:'is an embedding',
-    IsOpenEmbedding:'is an open embedding',IsClosedEmbedding:'is a closed embedding',DenseRange:'has dense image',Dense:'is dense',
-    IsOpen:'is open',IsClosed:'is closed',IsCompact:'is compact',IsConnected:'is connected',IsPreconnected:'is preconnected',IsClopen:'is both open and closed',IsConvex:'is convex',
+    DenseRange:'has dense image',Dense:'is dense',
+    IsOpen:'is open',IsClosed:'is closed',IsCompact:'is compact',IsConnected:'is connected',IsClopen:'is both open and closed',IsConvex:'is convex',
     IsBounded:'is bounded',BddAbove:'is bounded above',BddBelow:'is bounded below',IsEmpty:'is empty',Finite:'is finite',Infinite:'is infinite',Countable:'is countable',
     Uncountable:'is uncountable',Nonempty:'is nonempty',Nontrivial:'is nontrivial',Subsingleton:'has at most one element',Pairwise:'holds pairwise',
     IsUnit:'is a unit',IsCyclic:'is cyclic',IsNilpotent:'is nilpotent',IsIrreducible:'is irreducible',Irreducible:'is irreducible',Prime:'is prime',IsPrime:'is prime',
-    IsMaximal:'is maximal',IsPrincipal:'is principal',IsRadical:'is radical',IsSimple:'is simple',IsReduced:'is reduced',IsNormal:'is normal',IsCommutative:'is commutative',
-    IsAffine:'is affine',IsAffineOpen:'is an affine open subset',IsProper:'is proper',IsSeparated:'is separated',Smooth:'is smooth',Etale:'is étale',IsEtale:'is étale',
+    IsMaximal:'is maximal',IsPrincipal:'is principal',IsRadical:'is radical',IsSimple:'is simple',IsCommutative:'is commutative',
+    IsAffine:'is affine',IsAffineOpen:'is an affine open subset',Smooth:'is smooth',Etale:'is étale',IsEtale:'is étale',
     Flat:'is flat',FaithfullyFlat:'is faithfully flat',IsFinite:'is finite',FiniteType:'is of finite type',FinitePresentation:'is of finite presentation',
     LocallyOfFiniteType:'is locally of finite type',LocallyOfFinitePresentation:'is locally of finite presentation',QuasiCompact:'is quasi-compact',QuasiSeparated:'is quasi-separated',
     IsQuasiFinite:'is quasi-finite',QuasiFinite:'is quasi-finite',IsDominant:'is dominant',IsSurjective:'is surjective',IsInjective:'is injective',IsIntegral:'is integral',
     IsElliptic:'is elliptic',IsInvertible:'is invertible',IsGalois:'is Galois',IsSeparable:'is separable',IsAlgebraic:'is algebraic',IsTotallyReal:'is totally real',
-    IsUnramified:'is unramified',IsRamified:'is ramified',IsArchimedean:'is Archimedean',IsReal:'is real',IsComplex:'is complex',IsIso:'is an isomorphism',
+    IsRamified:'is ramified',IsArchimedean:'is Archimedean',IsReal:'is real',IsComplex:'is complex',IsIso:'is an isomorphism',
     IsHaarMeasure:'is a Haar measure',IsAddHaarMeasure:'is an additive Haar measure',IsProbabilityMeasure:'is a probability measure',IsFiniteMeasure:'is a finite measure',
     SigmaFinite:'is σ-finite',HasCompactSupport:'has compact support',ContinuousAt:'is continuous',Integrable:'is integrable',Summable:'is summable',
     IsCauchy:'is Cauchy',CauchySeq:'is a Cauchy sequence',IsClosedUnderMatrices:'is closed under matrices',IsFlat:'is flat',IsSubcone:'is a subcone',
     IsZero:'is zero',IsSquare:'is a square',Even:'is even',Odd:'is odd',Positive:'is positive',IsPositive:'is positive',IsSelfAdjoint:'is self-adjoint',
     IsDiagonal:'is diagonal',IsSymm:'is symmetric',IsHermitian:'is Hermitian',IsPositiveDefinite:'is positive definite',PosDef:'is positive definite',
-    PosSemidef:'is positive semidefinite',IsIdempotentElem:'is idempotent',CharZero:'has characteristic zero',NeZero:'is nonzero',NoZeroDivisors:'has no zero divisors',
+    PosSemidef:'is positive semidefinite',IsIdempotentElem:'is idempotent',CharZero:'has characteristic zero',NoZeroDivisors:'has no zero divisors',
     IsUltrametricDist:'has an ultrametric distance',CompleteSpace:'is complete',CompactSpace:'is compact',DecidableEq:'has decidable equality',IsNoetherian:'is Noetherian',
+    IsArtinianRing:'is an Artinian ring',IsArtinian:'is Artinian',IsJacobsonRing:'is a Jacobson ring',IsIntegrallyClosed:'is integrally closed',
+    IsLocalizationAtPrime:'is a localization at a prime ideal',IsFiniteLength:'has finite length',IsSimpleModule:'is simple',
+    IsOpenEmbedding:'is an open embedding',NoetherianSpace:'is Noetherian as a topological space',IsPreconnected:'is preconnected',
+    IsHausdorff:'is Hausdorff',IsUniformInducing:'is uniformly inducing',IsNonarchimedean:'is nonarchimedean',Hadamard:'is a Hadamard space',
+    NormedStarGroup:'has norm preserved by the star operation',ContinuousMul:'has continuous multiplication',ContinuousAdd:'has continuous addition',
+    ContinuousInv:'has continuous inversion',ContinuousNeg:'has continuous negation',ContinuousStar:'has a continuous star operation',
+    IsTopologicalSemiring:'is a topological semiring',IsTopologicalMonoid:'is a topological monoid',IsTopologicalAddMonoid:'is a topological additive monoid',
+    IsSubsingleton:'has at most one element',IsSimpleGroup:'is a simple group',IsSolvable:'is solvable',IsNormal:'is normal',
+    IsQuotientMap:'is a quotient map',IsCoreducible:'is coreducible',IsHomeomorph:'is a homeomorphism',IsProper:'is proper',
+    IsQuasiCompact:'is quasi-compact',IsQuasiSeparated:'is quasi-separated',IsFiniteType:'is of finite type',IsOpenImmersion:'is an open immersion',
+    IsClosedImmersion:'is a closed immersion',IsSeparated:'is separated',IsUnramified:'is unramified',IsReduced:'is reduced',
+    IsLocallyClosed:'is locally closed',IsPreirreducible:'is preirreducible',IsGeometricallyConnected:'is geometrically connected',
+    GeometricallyConnected:'is geometrically connected',GeometricallyReduced:'is geometrically reduced',GeometricallyIrreducible:'is geometrically irreducible',
+    IsIntegralScheme:'is an integral scheme',IsMonic:'is monic',IsEpimorphism:'is an epimorphism',IsMonomorphism:'is a monomorphism',
+    IsContinuous:'is continuous',AEStronglyMeasurable:'is almost everywhere strongly measurable',AEMeasurable:'is almost everywhere measurable',
+    IsSemisimpleRepresentation:'is semisimple',IsIrreducibleRepresentation:'is irreducible',IsNumberFieldGaloisRepresentation:'is a continuous Galois representation unramified at all but finitely many finite places',
+    IsGaloisRep:'satisfies the Galois representation conditions',NeBot:'is a nontrivial filter',NeTop:'is different from the top element',
+    IsLocalHom:'is a local homomorphism',NeZero:'is nonzero',IsMulRightInvariant:'is right-invariant under multiplication',
+    IsMulLeftInvariant:'is left-invariant under multiplication',IsAddRightInvariant:'is right-invariant under addition',
+    IsAddLeftInvariant:'is left-invariant under addition',IsAffineHom:'is an affine morphism',IsRegularLocalRing:'is a regular local ring',
+    Normal:'is normal',IsOpenNormal:'is open and normal',IsTotallyComplex:'is totally complex',IsPerfect:'is perfect',
+    IsCenter:'is the center',PreservesFiniteLimits:'preserves finite limits',PreservesFiniteColimits:'preserves finite colimits',
+    IsClosedEmbedding:'is a closed embedding',Mono:'is a monomorphism',Epi:'is an epimorphism',IsIntegralDomain:'is an integral domain',
+    IsProperMap:'is a proper map',IsDiscrete:'is discrete',SFinite:'is s-finite',IsCompactlyGeneratedSpace:'is compactly generated',
+    IsBoundedUnder:'is bounded',IsLowerSet:'is a lower set',IsUpperSet:'is an upper set',IsDirected:'is directed',
+    IsStrongLimit:'is a strong limit',IsRegular:'is regular',IsDedekindDomain:'is a Dedekind domain',IsLocalRing:'is a local ring',
+    IsNoetherianRing:'is a Noetherian ring',IsDiscreteValuationRing:'is a discrete valuation ring',IsPrincipalIdealRing:'is a principal ideal ring',
+    IsPerfectoid:'is perfectoid',IsCompactOpen:'is compact and open',IsPGroup:'is a p-group',MeasurableSet:'is measurable',
+    ContDiff:'is continuously differentiable',DifferentiableOn:'is differentiable',ContinuousLinearMap:'is a continuous linear map',
+    IsStrictlyPositive:'is strictly positive',IsSquarefree:'is squarefree',Squarefree:'is squarefree',IsFiniteSet:'is finite',
+    NonemptyInterior:'has nonempty interior',Monic:'is monic',Separable:'is separable',IsSemisimple:'is semisimple',
     Fintype:'is finite',BorelSpace:'has the Borel measurable structure',DiscreteTopology:'has the discrete topology',IsTorsion:'is torsion',IsTorsionFree:'is torsion-free'
   }));
   const arrows = new Map(Object.entries({
@@ -208,7 +259,7 @@ const EnglishMath = (() => {
     'Set':'a subset of','Finset':'a finite subset of','Multiset':'a multiset of elements of','List':'a list of elements of','Array':'an array of elements of',
     'Filter':'a filter on','Ideal':'an ideal of','PrimeSpectrum':'a point of the prime spectrum of','MaximalSpectrum':'a maximal ideal of',
     'HeightOneSpectrum':'a height-one prime of','InfinitePlace':'an infinite place of','FinitePlace':'a finite place of','Subgroup':'a subgroup of',
-    'AddSubgroup':'an additive subgroup of','Submonoid':'a submonoid of','AddSubmonoid':'an additive submonoid of','Subring':'a subring of',
+    'AddSubgroup':'an additive subgroup of','Submonoid':'a submonoid of','Subring':'a subring of',
     'Subfield':'a subfield of','Subsemiring':'a subsemiring of','OpenSubgroup':'an open subgroup of','ClosedSubgroup':'a closed subgroup of',
     'Measure':'a measure on','SignedMeasure':'a signed measure on','OuterMeasure':'an outer measure on','ProbabilityMeasure':'a probability measure on',
     'Opens':'an open subset of','Closeds':'a closed subset of','Compacts':'a compact subset of','NonemptyCompacts':'a nonempty compact subset of',
@@ -220,15 +271,19 @@ const EnglishMath = (() => {
     'WeierstrassCurve':'a Weierstrass curve over','EllipticCurve':'an elliptic curve over','ProjectivePlane':'a point of the projective plane over',
     'AdicCompletion':'an element of the adic completion of','Chain':'a chain of','RealFiltration':'a real filtration on',
     'RankModule':'a rank module over','ValuedModule':'a valued module over','Premodule':'a premodule over','Sublattice':'a sublattice of',
+    'ValuationSubring':'a valuation subring of','Place':'a place of','Clopens':'a clopen subset of','PrimeDivisors':'a prime divisor of',
+    'ResidueField':'an element of the residue field of','RingOfIntegers':'an algebraic integer in','PadicAlgCl':'an element of the algebraic closure of the field of adic numbers for',
+    'NumberFieldGaloisGroup':'an element of the absolute Galois group of','RepresentationTheory':'a representation theory for',
+    'Subrepresentation':'a subrepresentation of','ModuleCat':'a module over','AddSubmonoid':'an additive submonoid of',
     'GradedRing':'a graded ring on','NumberField':'a number field structure on'
   }));
   const simpleDomains=set('ℕ ℤ ℚ ℝ ℂ ℝ≥0 ℝ≥0∞ ℕ∞ ℝ∞ Nat Int Rat Real Complex NNReal ENNReal EReal ENat');
   const implicitNames=set('Type Type* Prop Sort Sort* fun by have let else then if match with return in do show from inferInstance rfl _');
-  const opStrings = set('∑ ∏ ⋃ ⋂ ⨆ ⨅ ⨁ ⨂ ∫ ∫⁻ ∮ ∑ᶠ ∏ᶠ');
   const prettify = s=>s.replace(/^_root_\./,'').replace(/^«|»$/g,'').replace(/_+/g,' ').replace(/([a-z\d])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replace(/\s+/g,' ').trim();
   const short = s=> /^[\p{L}\p{Nl}](?:[0-9₀-₉'′″]*)$/u.test(s);
   const article = s => (/^(?:[aeiou]|[A-Z](?:[- ]|$))/i.test(s)&&!/^(?:uni(?:t|v|f)|one|eu|u[- ]|Y[- ]|X[- ])/i.test(s)?'an ':'a ')+s;
   const typeName = s=>/^(?:Type|Sort)(?:\*)?$/.test(s);
+  const structures = set('Field DivisionRing CommRing Ring CommSemiring Semiring Group CommGroup AddGroup AddCommGroup AddMonoid AddCommMonoid Monoid CommMonoid GroupWithZero CommGroupWithZero NormedField NontriviallyNormedField NormedAddCommGroup SeminormedAddCommGroup NormedRing NormedCommRing NormedDivisionRing LinearOrder PartialOrder Preorder CompleteLinearOrder Lattice CompleteLattice MetricSpace PseudoMetricSpace MeasurableSpace TopologicalSpace UniformSpace MeasureSpace Category SmallCategory LargeCategory Fintype T2Space OrderedRing');
   const baseClassTerm = new Map(Object.entries({
     Algebra:'algebra',Module:'module',NormedSpace:'normed space',InnerProductSpace:'inner product space',NormedAlgebra:'normed algebra',
     LieAlgebra:'Lie algebra',LinearOrderedCommRing:'linearly ordered commutative ring',Coalgebra:'coalgebra',Bialgebra:'bialgebra',
@@ -260,7 +315,7 @@ const EnglishMath = (() => {
     const types=ctx?.types&&typeof ctx.types.get==='function'?ctx.types:new Map();
     const named=new Map(),refCache=new Map();
     function known(s){return locals.has(s)||locals.has(s.split('.')[0])||types.has?.(s)||named.has(s)||named.has(s.split('.')[0]);}
-    function ref(s,label) {
+    function ref(s,label,preferLabel=false) {
       if(!s||typeof ctx?.ref!=='function'||known(s)||short(s)||implicitNames.has(s)||s.length>210||!/^[\p{L}\p{Nl}_][\p{L}\p{M}\p{N}.'′_!?]*$/u.test(s))return label;
       if(!refCache.has(s)){
         let t='';
@@ -278,12 +333,13 @@ const EnglishMath = (() => {
         }else t='';
         refCache.set(s,t);
       }
-      const open=refCache.get(s);return open?open.open+(open.title||label)+'</a>':label;
+      const open=refCache.get(s);return open?open.open+(preferLabel?label:open.title||label)+'</a>':label;
     }
     function simpleName(s){
       if(!s)return '';
       if(s==='_')return '<span class="math-implicit" title="Determined by the surrounding expression">⋯</span>';
       if(s==='·')return '·';
+      if(mathNames.has(s))return safe(s);
       if(s==='()')return '∗';
       if(!known(s)&&typeSymbols.has(s))return safe(typeSymbols.get(s));
       if(s==='Type*'||s==='Sort*')return safe(s.slice(0,-1));
@@ -303,6 +359,8 @@ const EnglishMath = (() => {
       if(digitSubs){extra=sub(fixDigits(digitSubs[1]))+extra;s=s.slice(0,-digitSubs[1].length);}
       const supDigits=s.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
       if(supDigits){extra=sup(fixDigits(supDigits[1],true))+extra;s=s.slice(0,-supDigits[1].length);}
+      if(/^[ℕℤℚℝℂ𝕂]_$/.test(s))return safe(s.slice(0,-1))+primes+extra;
+      if(/^[ℕℤℚℝℂ𝕂]$/u.test(s))return safe(s)+primes+extra;
       if(short(s))return italic(safe(s))+primes+extra;
       if(/^[\p{L}][_]([\p{L}\d]{1,5})$/u.test(s))return italic(safe(s.split('_')[0]))+sub(safe(s.split('_')[1]))+primes+extra;
       if(known(s)&&s.length<15)return italic(safe(s))+primes+extra;
@@ -310,44 +368,52 @@ const EnglishMath = (() => {
       const clean=prettify(s);
       return (clean?safe(clean):safe(s))+primes+extra;
     }
+    function projection(text,part,base='') {
+      if(!text)return simpleName(part);
+      if(/^\d+$/.test(part)||part==='fst'||part==='snd')return 'π'+sub(safe(part==='fst'?'1':part==='snd'?'2':part))+'('+text+')';
+      if(part==='symm'){
+        const tp=asText(named.get(base)||types.get(base));
+        return /(?:≃|≅|Equiv|Iso\b|Homeomorph)/.test(tp)?text+sup('−1'):'reverse('+text+')';
+      }
+      if(part==='transpose')return text+sup('T');
+      if(part==='conjTranspose')return text+sup('H');
+      if(part==='card')return '#('+text+')';
+      if(part==='op'||part==='unop')return text+sup(part);
+      const names={det:'det',ker:'ker',range:'im',re:'Re',im:'Im',charpoly:'charpoly',natDegree:'deg',trace:'tr',abs:'abs',norm:'norm',
+        toString:'string',toNat:'natural value',val:'val',carrier:'carrier',asIdeal:'ideal',obj:'object',coeff:'coeff',
+        inv:'inverse',Sub:'Sub',Boxes:'Boxes',Hom:'Hom',Opens:'opens',presheaf:'presheaf',Modules:'modules',top:'top'};
+      const label=Object.hasOwn(names,part)?names[part]:simpleName(part);
+      if(['Sub','Boxes','Hom','Map','map','eval','comp','toFun','label','ι','char','frob'].includes(part)||short(part))return label+sub(text);
+      return label+'('+text+')';
+    }
     function sym(s) {
       s=s.replace(/^_root_\./,'');
       if(!s)return '';
       if(known(s)&&!s.includes('.'))return simpleName(s);
       if(typeSymbols.has(s)&&!known(s))return ref(s,safe(typeSymbols.get(s)));
       const ns=s.split('.');
-      const tail=ns[ns.length-1];
+      const tail=ns.at(-1);
       let text='';
       if(ns.length===1)text=simpleName(s);
       else if(known(ns[0])||short(ns[0])||/^\d+$/.test(tail)||ns[0]===''){
         text=ns[0]?simpleName(ns[0]):'';
-        for(let i=1;i<ns.length;i++){
-          const part=ns[i];
-          if(/^\d+$/.test(part))text+=sub(safe(part));
-          else if(part==='symm'&&i===ns.length-1)text+=sup('−1');
-          else if(part==='transpose')text+=sup('T');
-          else if(part==='card')text='#('+text+')';
-          else if(part==='det')text='det('+text+')';
-          else if(part==='ker')text='ker('+text+')';
-          else if(part==='range')text='im('+text+')';
-          else if(part==='fst'||part==='snd')text+=sub(part==='fst'?'1':'2');
-          else if(part==='op')text+=sup('op');
-          else if(part==='re'||part==='im')text=(part==='re'?'Re':'Im')+'('+text+')';
-          else text+=(text?' . ':'')+simpleName(part);
-        }
-      } else {
-        const parts=ns.map(simpleName);
-        text=parts.join(' · ');
-      }
+        for(let i=1;i<ns.length;i++)text=projection(text,ns[i],i===1?ns[0]:'');
+      }else text=ns.map(simpleName).join(' . ');
       return ref(s,text);
     }
     function displayToken(t){
+      if(t.kind==='rendered')return t.html;
       if(t.kind==='word')return sym(t.v);
       if(t.kind==='number')return safe(t.v.replace(/_/g,''));
       if(t.kind==='string')return '“'+safe(t.v.slice(1,t.v.endsWith('"')?-1:undefined))+'”';
       if(t.kind==='super')return sup(safe(fixDigits(t.v,true)));
       if(t.kind==='sub')return sub(safe(fixDigits(t.v)));
       if(t.v==='⁻¹')return sup('−1');
+      if(t.v==='ₑ')return sub('e');
+      if(t.v==='*ᵥ'||t.v==='ᵥ*')return '·'+sub('v');
+      if(t.v==='ˣ')return sup('×');
+      if(t.v==='ᵀ'||t.v==='ᴴ'||t.v==='ᶜ')return sup(t.v==='ᵀ'?'T':t.v==='ᴴ'?'H':'c');
+      if(t.v==='ᵒᵖ'||t.v==='ᵐᵒᵖ'||t.v==='ᵃᵒᵖ'||t.v==='ᵒᵈ')return sup('op');
       if(t.v==='@')return '<span class="math-explicit" title="All arguments displayed">explicit</span> ';
       if(t.v==='↑'||t.v==='↑↑'||t.v==='↑↑↑'||t.v==='⇑'||t.v==='↥'||t.v==='⇓'||t.v==='↧')return '<span class="math-coercion" title="Canonical interpretation in the indicated type">'+safe(t.v)+'</span>';
       return safe(normEsc(t.v));
@@ -365,6 +431,7 @@ const EnglishMath = (() => {
           for(let j=t.kids.length-1;j>=0;j--)stack.push(t.kids[j]);
         }else if(t.v==='fun')out.push('λ');
         else if(t.v==='by')out.push('using ');
+        else if(t.v==='letI'||t.v==='haveI')out.push('using the instance ');
         else if(t.v==='rfl')out.push('reflexivity');
         else out.push(displayToken(t));
       }
@@ -383,20 +450,55 @@ const EnglishMath = (() => {
       try{r=thunk();}finally{for(let i=old.length-1;i>=0;i--){const [k,was,t]=old[i];if(was)named.set(k,t);else named.delete(k);}}
       return r;
     }
+    function separated(xs) {
+      const result=[];let start=0,pending=0,match=0;
+      for(let i=0;i<xs.length;i++){
+        const x=xs[i];
+        if(x.kind==='group')continue;
+        if(quantified.has(x.v)||largeOps.has(x.v)){pending++;continue;}
+        if(x.v==='match'){match++;continue;}
+        if(match&&x.v==='with'){match--;continue;}
+        if(x.v!==','||match)continue;
+        if(pending){pending--;continue;}
+        if(i>start)result.push(xs.slice(start,i));
+        start=i+1;
+      }
+      if(start<xs.length)result.push(xs.slice(start));
+      return result;
+    }
     function group(t,d,asArg=false) {
       const xs=t.kids,op=t.v;
       if(d>=maxDepth)return flat([t]);
       if(!xs.length)return op==='('? '∗':safe(op+t.close);
       if(op==='{'||op==='⦃'){
+        const first=at(xs,':=');
+        if(first===1&&xs[0].kind==='word'){
+          const indexes=[0];
+          const col=x=>x.start-1-source.lastIndexOf('\n',x.start-1);
+          for(let j=2;j<xs.length-1;j++){
+            if(xs[j].kind!=='word'||xs[j+1].v!==':=')continue;
+            if(xs[j-1].v===','||source.slice(xs[j-1].end,xs[j].start).includes('\n')&&col(xs[j])<=col(xs[0]))indexes.push(j);
+          }
+          if(indexes.length>1)return '{'+indexes.map((j,k)=>{
+            const end=indexes[k+1]||xs.length,tail=xs.slice(j+2,xs[end-1].v===','?end-1:end);
+            return sym(xs[j].v)+' ≔ '+math(tail,d+1);
+          }).join(', ')+'}';
+        }
         const bar=at(xs,'|'), dual=at(xs,'//');
         if(dual>0||bar>0){
           const pos=dual>0?dual:bar;
           const domain=xs.slice(0,pos),rest=xs.slice(pos+1);
-          return '{'+binder(domain,d+1,false).text+' ∣ '+math(rest,d+1)+'}';
+          const bound=binder(domain,d+1,false);
+          return '{'+bound.text+' ∣ '+scoped(bound.binds,()=>math(rest,d+1))+'}';
         }
         const withIx=at(xs,'with');
         if(withIx>=0)return '{'+math(xs.slice(0,withIx),d+1)+' with '+math(xs.slice(withIx+1),d+1)+'}';
       }
+      if(at(xs,',')>=0&&['(','⟨','[','{','⟪'].includes(op)){
+        const parts=separated(xs);
+        if(parts.length>1)return safe(op)+parts.map(p=>math(p,d+1)).join(', ')+safe(t.close);
+      }
+      if(op==='('&&asArg&&at(xs,':=')>0)return math(xs,d+1);
       const ins=math(xs,d+1);
       if(op==='('&&asArg&&t.close&&at(xs,',')<0&&at(xs,':')<0&&at(xs,':=')<0)return ins;
       return safe(op)+ins+safe(t.close);
@@ -411,13 +513,15 @@ const EnglishMath = (() => {
         const t=xs[i];
         if(isBinding(t.v)||largeOps.has(t.v)){a.push(xs.slice(i));break;}
         let end=i+1;
+        if(t.v==='.'&&xs[end]?.kind==='word'&&!xs[end].gap)end++;
         if(prefixOps.has(t.v)&&end<xs.length){
           while(end<xs.length&&prefixOps.has(xs[end].v))end++;
           if(end<xs.length)end++;
         }
         while(end<xs.length){
           if(xs[end].v==='.'&&xs[end+1]&&!xs[end].gap){end+=2;continue;}
-          if(xs[end].v==='['&&!xs[end].gap){end++;continue;}
+          if((xs[end].v==='['||xs[end].v==='⟦'||xs[end].v==='(')&&!xs[end].gap){end++;continue;}
+          if(xs[end].kind==='word'&&/^_[\p{L}]/u.test(xs[end].v)&&!xs[end].gap&&xs[end-1].v==='⟪'){end++;continue;}
           if(postfixOps.has(xs[end].v)||xs[end].kind==='sub'||xs[end].kind==='super'){end++;continue;}
           break;
         }
@@ -427,23 +531,44 @@ const EnglishMath = (() => {
     }
     function app(xs,d) {
       const parts=argumentsOf(xs);
-      if(parts.length<2||parts[0].length!==1||!['word','group'].includes(parts[0][0].kind))return '';
+      if(parts.length<2||!['word','group','rendered'].includes(parts[0][0].kind)&&head(parts[0])!=='.')return '';
       const f=head(parts[0]), n=parts.length-1,t=parts[0][0];
       const args=parts.slice(1).map(p=>p.length===1?atomic(p[0],d+1,true):math(p,d+1));
       const [a,b,c,h]=args;
+      if(parts[0].length>1){
+        const prefix=parts[0];
+        if(head(prefix)==='.'&&prefix.length===2&&prefix[1].v==='of'&&n===1)return 'of('+a+')';
+        return math(prefix,d+1)+'('+args.join(', ')+')';
+      }
       if(!known(f)){
         if(n===1){
+          if(f==='NumberFieldGaloisGroup')return 'G'+sub(a);
+          if(f==='PadicAlgCl')return 'alg.cl.('+('ℚ'+sub(a))+')';
+          if(f==='AlgebraicClosure')return 'alg.cl.('+a+')';
+          if(f==='ResidueFieldSize')return '#κ('+a+')';
+          if(f==='Nat.Primes')return 'Primes('+a+')';
+          if(f==='IsLocalRing.maximalIdeal')return '𝔪'+sub(a);
+          if(f==='IsLocalRing.ResidueField')return 'κ('+a+')';
+          if(f==='Real.norm'||f==='Complex.norm')return '‖'+a+'‖';
+          if(f==='CommRingCat.of'||f==='ModuleCat.of')return 'of('+a+')';
+          if(f==='type_of%')return 'the proposition proved by '+a;
+          if(f==='Matrix.of')return 'matrix('+a+')';
           if(f==='Fintype.card'||f==='Nat.card'||f==='Set.ncard'||f==='Set.encard'||f==='Finset.card')return '#('+a+')';
           if(f==='Real.sqrt')return '√('+a+')';
           if(f==='abs'||f==='Int.natAbs'||f==='Complex.abs')return '|'+a+'|';
           if(f==='norm')return '‖'+a+'‖';
           if(f==='Nat.factorial')return '('+a+')!';
           if(f==='Nat.succ')return '('+a+' + 1)';
-          if(f==='Nat.cast'||f==='Int.cast'||f==='Rat.cast'||f==='NNReal.toReal'||f==='ENNReal.toReal')return '↑('+a+')';
+          if(f==='Nat.cast'||f==='Int.cast'||f==='Rat.cast'||f==='NNReal.toReal')return '↑('+a+')';
+          if(f==='ENNReal.toReal')return 'real part with ∞ sent to 0 ('+a+')';
           if(f==='Set'||f==='Finset')return (f==='Set'?'𝒫':'𝒫'+sub('fin'))+'('+a+')';
           if(f==='Polynomial')return a+'[X]';
           if(f==='PowerSeries')return a+'⟦X⟧';
-          if(f==='ZMod')return 'ℤ/'+a+'ℤ';
+          if(f==='ZMod')return 'ℤ/'+(unwrap(parts[1]).some(isOp)?'('+a+')':a)+'ℤ';
+          if((f==='Spec'||f==='AlgebraicGeometry.Spec')&&head(unwrap(parts[1]))==='.'){
+            const u=unwrap(parts[1]);
+            if(u[1]?.v==='of'&&u.length>2)return 'Spec('+math(u.slice(2),d+1)+')';
+          }
           if(f==='Set.Ioi'||f==='Ioi')return '('+a+', +∞)';
           if(f==='Set.Ici'||f==='Ici')return '['+a+', +∞)';
           if(f==='Set.Iio'||f==='Iio')return '(−∞, '+a+')';
@@ -457,7 +582,11 @@ const EnglishMath = (() => {
         }
         if(n===2){
           if(/^(?:Set\.)?I[oc][oc]$/.test(f))return (f.at(-2)==='c'?'[':'(')+a+', '+b+(f.at(-1)==='c'?']':')');
+          if(/^Finset\.I[oc][oc]$/.test(f))return (f.at(-2)==='c'?'[':'(')+a+', '+b+(f.at(-1)==='c'?']':')')+sub('fin');
           if(f==='Set.image')return a+'['+b+']';
+          if(f==='Module.End'||f==='LinearMap.End')return 'End'+sub(a)+'('+b+')';
+          if(f==='Nat.choose')return 'binom('+a+', '+b+')';
+          if(f==='Nat.gcd'||f==='Int.gcd')return 'gcd('+a+', '+b+')';
           if(f==='Set.preimage')return a+sup('−1')+'['+b+']';
           if(f==='Function.comp')return a+' ∘ '+b;
           if(f==='Module.finrank'||f==='finrank'||f==='Module.rank'||f==='Submodule.span'||f==='Algebra.trace'||f==='Algebra.norm')return (appTerms.get(f)||'dim')+sub(a)+'('+b+')';
@@ -470,6 +599,9 @@ const EnglishMath = (() => {
           if(f==='edist')return 'd'+sub('∞')+'('+a+', '+b+')';
         }
         if(n===3){
+          if(f==='LinearMap.trace')return 'tr'+sub(a+', '+b)+'('+c+')';
+          if(f==='Algebra.trace'||f==='Algebra.norm')return (f==='Algebra.trace'?'Tr':'N')+sub(b+' / '+a)+'('+c+')';
+          if(f==='Representation')return 'Rep'+sub(a)+'('+b+', '+c+')';
           if(f==='Matrix')return 'Mat'+sub(a+' × '+b)+'('+c+')';
           if(f==='algebraMap')return 'ι'+sub(a+' → '+b)+'('+c+')';
           if(f==='inner')return '⟨'+b+', '+c+'⟩'+sub(a);
@@ -482,21 +614,33 @@ const EnglishMath = (() => {
       }
       const tp=known(f)?asText(named.get(f)||types.get(f)):'';
       if(n===2&&/^(?:(?:[a-zA-Z0-9_]+)\.)?(?:Matrix|Mat)\b/.test(tp))return atomic(t,d+1)+sub(a+', '+b);
-      const functor=t.kind==='group'?atomic(t,d+1):(!known(f)&&appTerms.has(f)?ref(f,appTerms.get(f)):sym(f));
+      const functor=t.kind==='group'||t.kind==='rendered'?atomic(t,d+1):(!known(f)&&appTerms.has(f)?ref(f,appTerms.get(f)):sym(f));
       return functor+'('+args.join(', ')+')';
     }
     function letParts(xs){
-      const eq=at(xs,':='), stop=at(xs,';',eq+1);
+      const eq=at(xs,':=');
       if(eq<1)return null;
-      let end=stop;
-      if(end<0){
-        for(let j=eq+2;j<xs.length;j++){
-          if(source.slice(xs[j-1].end,xs[j].start).includes('\n')&&!isOp(xs[j-1])&&!isOp(xs[j])){end=j;break;}
-        }
+      let end=at(xs,';',eq+1);
+      const col=x=>x.start-1-source.lastIndexOf('\n',x.start-1);
+      for(let j=eq+2;j<(end<0?xs.length:end);j++){
+        if(!source.slice(xs[j-1].end,xs[j].start).includes('\n'))continue;
+        if(isOp(xs[j-1])||isOp(xs[j])||['then','else','by','in'].includes(xs[j-1].v)||['then','else'].includes(xs[j].v))continue;
+        if(lets.has(xs[j].v)||col(xs[j])<=Math.max(col(xs[0]),col(xs[eq+1]))){end=j;break;}
       }
       const value=xs.slice(eq+1,end<0?undefined:end);
       const rest=end<0?[]:xs.slice(end+(xs[end]?.v===';'?1:0));
       return {lhs:xs.slice(1,eq),value,rest,kind:head(xs)};
+    }
+    function withLet(p,d,asClaim){
+      const tc=(p.kind==='letI'||p.kind==='haveI'),colon=at(p.lhs,':'),anonymous=!p.lhs.length||colon===0||head(p.lhs)==='_';
+      const tp=colon>=0?p.lhs.slice(colon+1):[],rawTp=tp.length?source.slice(tp[0].start,tp.at(-1).end):'';
+      const names=p.lhs.slice(0,colon<0?undefined:colon),varName=anonymous?'':head(p.lhs);
+      const desc=anonymous?(tp.length?type(tp,d+1):tc?'the structure':'the value'):math(names,d+1)+(tp.length?' ∶ '+math(tp,d+1):'');
+      const given=math(p.value,d+1);
+      const assignment=tc?'using '+desc+' supplied by '+given:anonymous?'with '+desc+' supplied by '+given:'with '+desc+' = '+given;
+      if(!p.rest.length)return assignment;
+      const result=scoped([[varName,rawTp]],()=>asClaim?claim(p.rest,d+1):math(p.rest,d+1));
+      return asClaim?assignment+', '+result:'('+result+', '+assignment+')';
     }
     function ifParts(xs){
       let i=1, then=-1,depth=0;
@@ -511,41 +655,81 @@ const EnglishMath = (() => {
       }
       return null;
     }
-    function big(xs,d){
-      const op=head(xs), sep=at(xs,',');
-      if(sep<0)return '';
-      let params=xs.slice(1,sep),body=xs.slice(sep+1),measure='';
-      if(op.startsWith('∫')||op==='∮'){
-        let by=at(body,'∂');
-        if(by>=0){
-          if(at(body,'∫')>=0||at(body,'∫⁻')>=0){
-            for(let k=body.length-1;k>by;k--)if(body[k].v==='∂'){by=k;break;}
-          }
-          measure=' d'+math(body.slice(by+1),d+1);
-          body=body.slice(0,by);
+    // The finite sum and product take a body of precedence 67. An
+    // integral takes a body of precedence 60, then an optional measure.
+    // In particular, relations inside a summation binder belong to that
+    // binder, and do not form the main assertion of the theorem.
+    function bigSpan(xs,i,depth=0) {
+      const op=xs[i]?.v,sep=at(xs,',',i+1);
+      if(sep<0||depth>maxDepth)return {sep:-1,end:i+1,measure:-1};
+      const integral=op.startsWith('∫')||op==='∮',tight=op.startsWith('∑')||op.startsWith('∏')||op==='∫ᶜ';
+      let j=sep+1,measure=-1;
+      for(;j<xs.length;j++){
+        const x=xs[j],v=x.v;
+        if(x.kind==='group')continue;
+        if(largeOps.has(v)){
+          const span=bigSpan(xs,j,depth+1);
+          if(span.sep>j){j=span.end-1;continue;}
         }
-        const ix=at(params,'in');
-        const lo=ix>0?params.slice(ix+1):[];
-        const dots=at(lo,'..');
-        const label=dots>0?sub(math(lo.slice(0,dots),d+1))+sup(math(lo.slice(dots+1),d+1)):lo.length?sub(math(lo,d+1)):'';
-        const variable=math(params.slice(0,ix>0?ix:undefined),d+1);
-        return safe(op)+label+' '+math(body,d+1)+(measure?measure+'('+variable+')':' d'+variable);
+        if(isBinding(v)){j=xs.length;break;}
+        if(v==='∂'){
+          if(!integral||measure>=0)break;
+          measure=j;continue;
+        }
+        if(j<=sep+1||j===measure+1)continue;
+        if((comparisons.has(v)&&v!=='≫'&&v!=='≪')||boolOps.has(v)||typeArrows.has(v)||v===':'||v===';'||v===','||v===':=')break;
+        if((tight||measure>=0)&&additive.has(v)&&!isPrefix(xs,j))break;
       }
-      return safe(op)+sub(math(params,d+1))+' '+math(body,d+1);
+      return {sep,end:j,measure};
+    }
+    function big(xs,d){
+      const op=head(xs),{sep,end,measure:by}=bigSpan(xs,0);
+      if(sep<0||end<=sep+1)return '';
+      const params=xs.slice(1,sep),body=xs.slice(sep+1,by<0?end:by);
+      let answer='';
+      if(op.startsWith('∫')||op==='∮'){
+        const ix=at(params,'in'),lo=ix>0?params.slice(ix+1):[];
+        const dots=at(lo,'..'),typed=params.slice(0,ix>0?ix:undefined),colon=at(typed,':');
+        const variable=math(typed.slice(0,colon>0?colon:undefined),d+1);
+        const dom=colon>0?math(typed.slice(colon+1),d+1):'';
+        const label=dots>0?sub(math(lo.slice(0,dots),d+1))+sup(math(lo.slice(dots+1),d+1)):lo.length?sub(math(lo,d+1)):dom?sub(dom):'';
+        const measure=by>=0?' d'+math(xs.slice(by+1,end),d+1):'';
+        let integrand=math(body,d+1);
+        if(body.some((x,k)=>k>0&&additive.has(x.v)))integrand='('+integrand+')';
+        answer=safe(op)+label+' '+integrand+(measure?measure+'('+variable+')':' d'+variable);
+      }else{
+        const withIx=at(params,'with');
+        const bound=withIx<1?math(params,d+1):math(params.slice(0,withIx),d+1)+', '+math(params.slice(withIx+1),d+1);
+        const glyph=op==="∑'"?'∑':op==="∏'"?'∏':safe(op);
+        answer=glyph+sub(bound)+(op.endsWith("'")?sup('∞'):'')+' '+math(body,d+1);
+      }
+      return end===xs.length?answer:math([{kind:'rendered',html:answer,v:'',gap:false},...xs.slice(end)],d+1);
     }
     function math(xs,d=0) {
       if(!xs.length)return '…';
       const guarded=protect(xs,d);if(guarded!==null)return guarded;
+      if(xs.length===1&&xs[0].v==='by')return 'the indicated proof';
       if(xs.length===1)return atomic(xs[0],d+1);
       const f=head(xs);
-      if(f==='let'||f==='letI'||f==='have'||f==='haveI'){
-        const p=letParts(xs);
-        if(p)return '('+math(p.lhs,d+1)+' ≔ '+math(p.value,d+1)+(p.rest.length?', '+math(p.rest,d+1):'')+')';
-      }
+      if(lets.has(f)){const p=letParts(xs);if(p)return withLet(p,d,false);}
       if(f==='if'){
         const p=ifParts(xs);if(p)return '('+math(p[1],d+1)+' if '+math(p[0],d+1)+', '+math(p[2],d+1)+' otherwise)';
       }
-      if(f==='by')return 'by '+evidence(xs.slice(1),d+1);
+      if(f==='by')return 'a proof by '+evidence(xs.slice(1),d+1);
+      if(f==='show'){
+        const from=at(xs,'from'),by=at(xs,'by'),i=from>0?from:by;
+        if(i>1)return 'the assertion that '+claim(xs.slice(1,i),d+1)+(from>0?', by '+math(xs.slice(i+1),d+1):', by '+evidence(xs.slice(i+1),d+1));
+      }
+      if(f==='match'){
+        const i=at(xs,'with');
+        if(i>1){
+          const branches=pieces(xs.slice(i+1),'|').filter(p=>p.length);
+          if(branches.length&&branches.every(p=>at(p,'↦')>0)){
+            const alternatives=branches.map(p=>{const j=at(p,'↦');return math(p.slice(j+1),d+1)+' for '+math(p.slice(0,j),d+1);});
+            return '(according to '+math(xs.slice(1,i),d+1)+', '+join(alternatives)+')';
+          }
+        }
+      }
       if(f==='fun'||f==='λ'){
         const sep=at(xs,'↦');if(sep>0){const b=binder(xs.slice(1,sep),d+1,false);return '('+b.text+' ↦ '+scoped(b.binds,()=>math(xs.slice(sep+1),d+1))+')';}
       }
@@ -559,13 +743,17 @@ const EnglishMath = (() => {
         if(i>0&&isBinding(v))break;
         if(xs[i].kind==='group')continue;
         if((i===0||i===xs.length-1)&&v!==',')continue;
-        const q=v===';'?0:v===','?1:v===':='?2:v===':'?3:v==='↔'?4:typeArrows.has(v)||v==='↦'?5:v==='∨'?6:v==='∧'?7:comparisons.has(v)&&v!=='≫'&&v!=='≪'?8:100;
+        const q=v===';'?0:v===','?1:v===':='?2:v===':'?3:v==='<|'||v==='|>'?3.5:v==='↔'?4:typeArrows.has(v)||v==='↦'?5:v==='∨'?6:v==='∧'?7:comparisons.has(v)&&v!=='≫'&&v!=='≪'?8:100;
         if(q<priority){main=i;priority=q;}
         if(largeOps.has(v)&&i===0)break;
         if(largeOps.has(v)&&i>0)break;
       }
       if(main>=0) {
         const v=xs[main].v;
+        if(v==='<|'||v==='|>'){
+          const left=math(xs.slice(0,main),d+1),right=math(xs.slice(main+1),d+1);
+          return v==='<|'?left+'('+right+')':right+'('+left+')';
+        }
         let skip=1;
         let sep=safe(normEsc(v));
         if(coeffOps.has(v)&&xs[main+1]?.v==='['&&!xs[main+1].gap){sep+=sub(math(xs[main+1].kids,d+1));skip++;}
@@ -591,16 +779,21 @@ const EnglishMath = (() => {
           const x=p[j],next=p[j+1],v=x.v;
           if(x.kind==='group'&&v==='['&&value&&!x.gap){
             const b=math(x.kids,d+1);
-            if(p[j-1].v.endsWith('_'))value+=sub(b);
+            if(p[j-1].v.endsWith('_')||p[j-1].v==='𝓝')value+=sub(b);
             else value+='['+b+']';
           } else if(v==='.'&&next&&!x.gap){
             j++;
             if(next.v==='{')value+=sup(math(next.kids,d+1));
-            else if(next.kind==='number')value+=sub(displayToken(next));
-            else if(next.v==='symm')value+=sup('−1');
-            else value+=' . '+atomic(next,d+1);
+            else if(next.kind==='word'||next.kind==='number'){
+              const parts=next.v.split('.');
+              for(const part of parts)value=projection(value,part);
+            }else value+=' . '+atomic(next,d+1);
+          } else if(v==='.'&&next&&j===0&&next.kind==='word'){
+            value=displayToken(next);j++;
+          } else if(x.kind==='word'&&/^_[\p{L}]/u.test(v)&&!x.gap&&p[j-1]?.v==='⟪'){
+            value+=sub(sym(v.slice(1)));
           } else {
-            const item=atomic(x,d+1);
+            const item=atomic(x,d+1,v==='('&&next?.v==='.');
             value+=(x.gap&&value&&!postfixOps.has(v)&&!prefixOps.has(p[j-1]?.v)?' ':'')+item;
           }
         }
@@ -613,7 +806,16 @@ const EnglishMath = (() => {
           break;
         }
         if((v==="⁻¹'"||v==="''")&&i>pos&&i+1<xs.length){
-          flush(i);out.push((v==="⁻¹'"?sup('−1'):'')+'['+math(xs.slice(i+1),d+1)+']');pos=xs.length;break;
+          let k=i+1;
+          for(;k<xs.length;k++){
+            const a=xs[k];
+            if(a.kind==='group')continue;
+            if(isBinding(a.v)||largeOps.has(a.v)){k=xs.length;break;}
+            if(a.v==="⁻¹'"||a.v==="''"||a.v==='^')continue;
+            if(isOp(a)&&k>i+1)break;
+          }
+          flush(i);out.push((v==="⁻¹'"?sup('−1'):'')+'['+math(xs.slice(i+1,k),d+1)+']');
+          i=k-1;pos=k;continue;
         }
         if(x.kind==='group')continue;
         const unary=(v==='-'||v==='−'||v==='+'||v==='⊥')&&(i===0||isPrefix(xs,i)||i===xs.length-1);
@@ -621,10 +823,15 @@ const EnglishMath = (() => {
         if(v==='^'&&i>pos&&xs[i+1]){
           flush(i);
           let k=i+1;
-          while(k<xs.length&&(prefixOps.has(xs[k].v)||xs[k].v==='^'))k++;
-          k=Math.min(k+1,xs.length);
-          while(k<xs.length&&!xs[k].gap&&xs[k].v!=='.'&&!isOp(xs[k]))k++;
-          if(xs[k]?.v==='^')k=xs.length;
+          for(;k<xs.length;k++){
+            const token=xs[k];
+            if(token.kind==='group')continue;
+            if(isBinding(token.v)||largeOps.has(token.v)){k=xs.length;break;}
+            if(token.v==='^')continue;
+            if(prefixOps.has(token.v)&&(k===i+1||isPrefix(xs,k)))continue;
+            if(isOp(token)||token.v==='in'||token.v==='then'||token.v==='else'||token.v==='∂')break;
+          }
+          if(k===i+1)k++;
           const e=xs.slice(i+1,k);
           out.push(sup(e.length===1?atomic(e[0],d+1,true):math(e,d+1)));
           i=k-1;pos=k;continue;
@@ -633,6 +840,7 @@ const EnglishMath = (() => {
           flush(i);let sym=safe(normEsc(v));
           if(coeffOps.has(v)&&xs[i+1].v==='['&&!xs[i+1].gap){sym+=sub(math(xs[i+1].kids,d+1));i++;}
           if(v==='in')sym='∈';
+          if(v==='*ᵥ'||v==='ᵥ*')sym='·'+sub('v');
           out.push(' '+sym+' ');pos=i+1;
         }
       }
@@ -640,32 +848,168 @@ const EnglishMath = (() => {
       return out.join('');
     }
     function evidence(xs,d) {
-      const names={simp:'simplification',simp_all:'simplification with the hypotheses',simpa:'simplification',ring:'polynomial normalization',rfl:'reflexivity',
-        omega:'integer arithmetic',linarith:'linear arithmetic',nlinarith:'polynomial inequalities',decide:'decidability',infer_instance:'the given structures',
-        inferInstance:'the given structures',exact:'application of',apply:'application of',positivity:'positivity',assumption:'the stated hypothesis',
-        aesop:'the available hypotheses',grind:'the stated relations',fun_prop:'the mapping properties',norm_num:'numerical evaluation',constructor:'the defining clauses',
-        ext:'extensionality',rw:'rewriting',trivial:'the immediate case',contradiction:'contradiction'};
       if(!xs.length)return 'the stated conditions';
-      if(d>maxDepth)return flat(xs);
-      return (Object.hasOwn(names,head(xs))?names[head(xs)]:atomic(xs[0],d+1))+(xs.length>1?' '+math(xs.slice(1),d+1):'');
+      if(d>maxDepth||xs.length>1800)return flat(xs);
+      const groups=[];let start=0,adverb='';
+      const starts=set('simp simp_all simpa rw rwa exact apply refine have let obtain rcases subst intro intros constructor ext funext cases decide omega linarith nlinarith ring ring_nf positivity aesop grind trivial contradiction rfl norm_num norm_cast change show by_cases by_contra induction fin_cases split assumption infer_instance exact_mod_cast congr congrm all_goals first');
+      function finish(j){
+        if(j>start)groups.push({args:xs.slice(start,j),adverb});
+        start=j;adverb='';
+      }
+      for(let j=0;j<xs.length;j++){
+        const v=xs[j].v;
+        if(v===';'||v==='<;>'){
+          finish(j);start=j+1;
+          adverb=v==='<;>'?' in every resulting case':'';
+          continue;
+        }
+        if(j>start&&starts.has(v)&&source.slice(xs[j-1].end,xs[j].start).includes('\n')&&!isOp(xs[j-1])&&xs[j-1].v!=='by')finish(j);
+      }
+      finish(xs.length);
+      function piece(ts){
+        const name=head(ts);
+        let tail=ts.slice(1);
+        const val=x=>x.length?math(x,d+1):'';
+        const namesOf=x=>join(x.filter(t=>t.v!==',').map(t=>atomic(t,d+1)));
+        const rules=x=>{
+          if(x.length===1&&x[0]?.v==='['){
+            const items=separated(x[0].kids);
+            return join(items.map(p=>{
+              if(head(p)==='←')return val(p.slice(1))+' in reverse';
+              if(head(p)==='*')return 'the available hypotheses';
+              if(head(p)==='-'&&p.length>1)return 'excluding '+val(p.slice(1));
+              return val(p);
+            }));
+          }
+          return val(x);
+        };
+        if(name==='by')return evidence(tail,d+1);
+        if(name==='show')return 'the assertion that '+claim(tail,d+1);
+        if(name==='simp'||name==='simp_all'||name==='simpa'||name==='dsimp'){
+          const ix=at(tail,'using'),location=at(tail,'at');
+          const sourceProof=ix>=0?' applied to '+val(tail.slice(ix+1)):'';
+          const loc=location>=0?' in '+namesOf(tail.slice(location+1)):'';
+          if(ix>=0||location>=0)tail=tail.slice(0,ix>=0?ix:location);
+          const only=head(tail)==='only';
+          if(only)tail=tail.slice(1);
+          const list=rules(tail);
+          return (name==='dsimp'?'definitional simplification':name==='simp_all'?'simplification of all hypotheses and the goal':'simplification')+
+            (list?' using '+(only?'only ':'')+list:'')+loc+sourceProof;
+        }
+        if(name==='rw'||name==='rwa'||name==='erw'||name==='simp_rw'||name==='rewrite'){
+          const loc=at(tail,'at'),where=loc<0?'':' in '+namesOf(tail.slice(loc+1));
+          const list=rules(loc<0?tail:tail.slice(0,loc));
+          return 'rewriting'+(list?' with '+list:'')+where+(name==='rwa'?' and applying the resulting hypothesis':'');
+        }
+        if(name==='intro'||name==='intros'||name==='rintro')return 'introducing '+(namesOf(tail)||'the variables and assumptions');
+        if(name==='ext'||name==='funext'||name==='ext1'){
+          const k=at(tail,':');
+          const names=namesOf(k<0?tail:tail.slice(0,k));
+          return 'extensionality'+(names?' at '+names:'')+(k>=0?' to depth '+val(tail.slice(k+1)):'');
+        }
+        if(name==='obtain'||name==='rcases'||name==='have'||name==='let'||name==='suffices'){
+          const sep=at(tail,':='),withIx=at(tail,'with');
+          if(withIx>=0&&name==='rcases')return 'decomposing '+val(tail.slice(0,withIx))+' as '+val(tail.slice(withIx+1));
+          const before=tail.slice(0,sep<0?undefined:sep),colon=at(before,':');
+          const first=colon<0?val(before):(colon>0?val(before.slice(0,colon))+' asserting that ':'the fact that ')+claim(before.slice(colon+1),d+1);
+          const reason=sep<0?'':(name==='let'?' as ':' from ')+val(tail.slice(sep+1));
+          return (name==='let'?'defining ':name==='suffices'?'reduction to ':name==='obtain'?'obtaining ':'establishing ')+first+reason;
+        }
+        if(name==='fin_cases'||name==='cases'||name==='induction'||name==='by_cases'||name==='by_contra'){
+          const lead={fin_cases:'exhausting the finite possibilities for',cases:'a case split on',induction:'induction on',by_cases:'splitting according to',by_contra:'contradiction under the assumption'};
+          return lead[name]+(tail.length?' '+val(tail):'');
+        }
+        if(name==='all_goals')return 'applying '+evidence(tail,d+1)+' in every case';
+        if(name==='exact'||name==='apply'||name==='refine'||name==='convert'||name==='exact_mod_cast'){
+          const arg=val(tail);
+          return (name==='convert'?'conversion of ':name==='exact_mod_cast'?'transporting across the canonical casts in ':name==='refine'?'reduction using ':'application of ')+(arg||'the given argument');
+        }
+        if(name==='subst')return 'substitution'+(tail.length?' for '+namesOf(tail):'');
+        if(name==='change')return 'restating the goal as '+val(tail);
+        if(name==='unfold')return 'expansion of '+namesOf(tail);
+        const words={ring:'polynomial normalization',ring_nf:'polynomial normalization',rfl:'reflexivity',refl:'reflexivity',omega:'integer arithmetic',
+          linarith:'linear arithmetic',nlinarith:'polynomial inequalities',decide:'decidability',native_decide:'finite computation',
+          infer_instance:'the given structures',inferInstance:'the given structures',positivity:'positivity',assumption:'the stated hypothesis',
+          aesop:'the applicable inference rules',grind:'the stated relations',fun_prop:'the mapping properties',norm_num:'numerical evaluation',
+          norm_cast:'normalization of casts',push_cast:'distributing the canonical casts',constructor:'the defining clauses',trivial:'the immediate case',
+          contradiction:'contradiction',tauto:'propositional logic',continuity:'the continuity rules',measurability:'the measurability rules',
+          split:'a case split',split_ifs:'splitting the conditional expressions',congr:'congruence',congrm:'congruence',field_simp:'clearing denominators',
+          classical:'classical reasoning',calc:'a chain of equalities or inequalities',ac_rfl:'associativity and commutativity',module:'the module identities',
+          group:'the group identities',noncomm_ring:'noncommutative ring identities','linarith!':'linear arithmetic',norm_num1:'numerical evaluation'};
+        const base=Object.hasOwn(words,name)?words[name]:atomic(ts[0],d+1);
+        return base+(tail.length?' using '+rules(tail):'');
+      }
+      return groups.map(g=>piece(g.args)+g.adverb).join(', followed by ');
+    }
+    function filterInfo(xs,d){
+      xs=unwrap(xs);
+      const k=lastName(head(xs));
+      if(!xs.length||d>maxDepth)return {kind:'filter',value:flat(xs)};
+      if(xs.length===1){
+        if(k==='atTop'||k==='atBot')return {kind:k,value:k==='atTop'?'+∞':'−∞'};
+        if(k==='cofinite')return {kind:k,value:'the cofinite filter'};
+        if(k==='cocompact')return {kind:k,value:'the cocompact filter'};
+      }
+      if((k==='𝓝'||k==='nhds')&&xs.length>=2){
+        const within=xs[1].v==='['?xs[1].kids:[],raw=unwrap(xs.slice(within.length?2:1));
+        let restriction='';
+        if(within.length)restriction=within.length===1&&head(within)==='≠'?' through distinct points':within.length===1&&head(within)==='>'?' from above':within.length===1&&head(within)==='<'?' from below':' within '+math(within,d+1);
+        return {kind:'nhds',value:math(raw,d+1),restriction};
+      }
+      if(k==='nhdsWithin'){
+        const pieces=argumentsOf(xs.slice(1));
+        if(pieces.length===2)return {kind:'nhds',value:math(unwrap(pieces[0]),d+1),restriction:' within '+math(unwrap(pieces[1]),d+1)};
+      }
+      if(k==='ae'&&xs.length>1)return {kind:'ae',value:math(unwrap(xs.slice(1)),d+1)};
+      return {kind:'filter',value:math(xs,d+1)};
+    }
+    function limit(fn,from,to,d){
+      const src=filterInfo(from,d+1),tgt=filterInfo(to,d+1);
+      const xs=unwrap(fn),sep=at(xs,'↦');
+      let expr='',variable='its argument',domain='';
+      if(lambdas.has(head(xs))&&sep>1&&d<maxDepth){
+        const vars=unwrap(xs.slice(1,sep)),b=binder(vars,d+1,false);
+        if(b.binds.length===1&&b.binds[0][0]!=='_'){
+          variable=sym(b.binds[0][0]);
+          if(b.binds[0][1])domain=' in '+math(vars.slice(at(vars,':')+1),d+1);
+          expr=scoped(b.binds,()=>math(xs.slice(sep+1),d+1));
+        }
+      }
+      if(!expr)expr=math(xs,d+1);
+      const verb=tgt.kind==='nhds'?' converges to '+tgt.value+tgt.restriction:
+        tgt.kind==='atTop'||tgt.kind==='atBot'?' tends to '+tgt.value:' converges to '+(tgt.kind==='filter'?'the filter ':'')+tgt.value;
+      if(src.kind==='atTop'||src.kind==='atBot'||src.kind==='nhds')return expr+verb+' as '+variable+' tends to '+src.value+(src.restriction||'')+domain;
+      if(src.kind==='cofinite')return expr+verb+' as '+variable+' leaves every finite set'+domain;
+      if(src.kind==='cocompact')return expr+verb+' as '+variable+' leaves every compact set'+domain;
+      return expr+verb+' as '+variable+' varies along '+(src.kind==='ae'?'the almost-everywhere filter for ':'')+src.value+domain;
     }
     function family(xs,d,asType) {
       if(!xs.length||d>maxDepth)return '';
       const full=head(xs),name=lastName(full), postfix=full.includes('.')&&(known(full.split('.')[0])||short(full.split('.')[0]));
       if(full===''||xs[0].kind!=='word'||known(full)&&!postfix)return '';
-      if(xs.slice(1).some(t=>isOp(t)&&!prefixOps.has(t.v)))return '';
-      const args=argumentsOf(xs.slice(1)).map(p=>p.length===1?atomic(p[0],d+1,true):math(p,d+1));
+      const firstBinding=xs.findIndex(t=>isBinding(t.v));
+      if(xs.slice(1,firstBinding<0?undefined:firstBinding).some(t=>isOp(t)&&!prefixOps.has(t.v)))return '';
+      const pieces=argumentsOf(xs.slice(1));
+      const args=pieces.map(p=>p.length===1?atomic(p[0],d+1,true):math(p,d+1));
       if(postfix)args.unshift(sym(full.slice(0,full.lastIndexOf('.'))));
       const [a,b,c,l,m]=args;
       const n=args.length;
       const noun=classNouns.get(name), prop=predicates.get(name);
       const singleton = (subject,verb,txt) => asType ? (txt||'the condition that '+subject+' '+verb) : subject+' '+verb;
       const relation = (v,t) => asType ? t||'the condition that '+v : v;
+      if(!postfix&&name==='type_of%'&&n===1)return 'the proposition proved by '+a+(asType?'':' holds');
       if(!postfix&&name==='Fact'&&n===1){
         const arg=unwrap(xs.slice(1));
         return (asType?'the assumption that ':'')+claim(arg,d+1);
       }
       if(n===1){
+        if(name==='NormOneClass')return relation('the identity of '+a+' has norm one');
+        if(name==='StarRing')return singleton(a,'has a star operation compatible with its ring operations','a compatible star operation on '+a);
+        if(name==='Abelian')return singleton(a,'is an abelian category','an abelian category structure on '+a);
+        if(name==='RkLat')return singleton(a,'is a complete valued lattice with value zero at the least element','a complete valued lattice structure on '+a+' with value zero at the least element');
+        if(name==='Ranked')return singleton(a,'carries a rank','a rank on '+a);
+        if(name==='HCone')return singleton(a,'is a metric cone','a metric cone structure on '+a);
+        if(name==='IsArtinianRing')return singleton(a,'is an Artinian ring');
         if(name==='DecidableEq')return singleton(a,'has decidable equality','a decision procedure for equality on '+a);
         if(name==='Fintype')return singleton(a,'is finite','a finite enumeration of '+a);
         if(name==='Nonempty')return singleton(a,'is nonempty','the assumption that '+a+' is nonempty');
@@ -677,27 +1021,73 @@ const EnglishMath = (() => {
         if(name==='SetLike'||name==='Zero'||name==='One'||name==='Inv'||name==='Neg'||name==='Add'||name==='Mul'||name==='Top'||name==='Bot')
           return singleton(a,'has '+article(noun||prettify(name).toLowerCase()),article(noun||prettify(name).toLowerCase())+' on '+a);
         if(name==='IsEmpty')return singleton(a,'is empty');
+        if(name==='PerfectField')return singleton(a,'is a perfect field');
+        if(name==='IsSepClosed')return singleton(a,'is separably closed');
+        if(name==='IsCMField')return singleton(a,'is a CM field');
+        if(name==='IsTotallyReal')return singleton(a,'is totally real');
+        if(name==='IsTopologicalRing')return singleton(a,'is a topological ring');
+        if(name==='IsTopologicalGroup')return singleton(a,'is a topological group');
+        if(name==='IsTopologicalAddGroup')return singleton(a,'is a topological additive group');
+        if(name==='IsIntegrallyClosed')return singleton(a,'is integrally closed');
+        if(name==='IsOpenImmersion'||name==='IsClosedImmersion'||name==='IsImmersion'||name==='IsPreImmersion')return singleton(a,'is '+article(noun));
+        if(name==='DecidablePred')return singleton(a,'is a decidable predicate','a decision procedure for '+a);
+        if(name==='Decidable')return singleton(a,'is decidable','a decision procedure for '+a);
+        if(name==='HasCompactMulSupport')return singleton(a,'has compact multiplicative support');
+        if(name==='World')return singleton(a,'carries the world structure','a world structure on '+a);
+        if(name==='RankLattice')return singleton(a,'is a ranked lattice','a lattice rank on '+a);
         if(name==='Not')return (asType?'the assumption that ':'')+'it is not the case that '+claim(unwrap(xs.slice(1)),d+1);
         if(name==='IsUnit')return singleton(a,'is a unit');
         if(name==='IsAlgClosed')return singleton(a,'is algebraically closed');
         if(name==='IsDomain')return singleton(a,'is an integral domain');
         if(name==='Inhabited')return singleton(a,'has a distinguished element','a distinguished element of '+a);
         if(name==='Unique')return singleton(a,'has exactly one element','a choice of the unique element of '+a);
-        if(prop)return singleton(a,prop);
+        if(prop)return singleton(a,ref(full,prop,true));
         if(noun){
           const bare=article(noun);
           return singleton(a,'is '+bare, /^(?:Is|T[012]Space|Nontrivial|CompactSpace|ConnectedSpace|CompleteSpace)/.test(name)?'the assumption that '+a+' is '+bare:bare+' structure on '+a);
         }
         if(!asType&&name==='Fin')return '';
-        if(!asType&&name.startsWith('Is')&&/^Is[A-Z]/.test(name))return singleton(a,'satisfies the '+ref(full,safe(prettify(name.slice(2)).toLowerCase()))+' condition');
+        if(name.startsWith('Is')&&/^Is[A-Z]/.test(name))return singleton(a,'satisfies the '+ref(full,safe(prettify(name.slice(2)).toLowerCase()))+' condition');
       }
       if(n===2){
         if(name==='CharP')return singleton(a,'has characteristic '+b);
+        if(name==='ExpChar')return singleton(a,'has exponential characteristic '+b);
+        if(name==='IsCentralScalar')return relation('the left and right scalar actions of '+a+' on '+b+' coincide');
+        if(name==='StarModule')return relation('the star operations on '+a+' and '+b+' are compatible with scalar multiplication');
+        if(name==='HopfAlgebra')return singleton(b,'is a Hopf algebra over '+a,'a Hopf algebra structure on '+b+' over '+a);
+        if(name==='SmoothOfRelativeDimension'||name==='IsSmoothOfRelativeDimension')return singleton(b,'is smooth of relative dimension '+a);
+        if(name==='IsArtinian'||name==='IsFiniteLength')return singleton(b,name==='IsArtinian'?'is Artinian over '+a:'has finite length over '+a);
+        if(name==='IsSimpleModule')return singleton(b,'is a simple module over '+a);
+        if(name==='IsTorsion')return singleton(b,'is a torsion module over '+a);
+        if(name==='IsFaithfulSMul'||name==='FaithfulSMul')return relation(a+' acts faithfully on '+b);
+        if(name==='IsAdicComplete')return singleton(b,'is complete and separated for the '+a+'-adic topology');
+        if(name==='IsAlgClosure')return singleton(b,'is an algebraic closure of '+a);
+        if(name==='IsSepClosure')return singleton(b,'is a separable closure of '+a);
+        if(name==='IsFunctionField')return singleton(b,'is a function field over '+a);
+        if(name==='IsCurveOver')return singleton(b,'satisfies the curve axioms over '+a);
+        if(name==='PerfectRing')return singleton(a,'is perfect for exponent '+b);
+        if(name==='Transcendental')return singleton(b,'is transcendental over '+a);
+        if(name==='IsPurelyInseparable')return singleton(b,'is purely inseparable over '+a);
+        if(name==='IsIntegralExtension')return singleton(b,'is integral over '+a);
+        if(name==='IsFrobeniusAt')return singleton(b,'is a Frobenius element at '+a);
+        if(name==='IsInertiaAt')return singleton(b,'is an inertia element at '+a);
+        if(name==='IsFrobenius')return singleton(b,'is a Frobenius element at '+a);
+        if(name==='IsInertia')return singleton(b,'is an inertia element at '+a);
+        if(name==='SmallTrace')return relation('the '+ref(full,'trace',true)+' of '+a+' comes from an integer of absolute value at most '+b);
+        if(name==='LiesOver')return singleton(a,'lies over '+b);
+        if(name==='IsUnramifiedAt')return singleton(b,'is unramified at '+a);
+        if(name==='LeftInverse'||name==='RightInverse')return singleton(a,'is a '+(name==='LeftInverse'?'left':'right')+' inverse of '+b);
+        if(name==='IsLocalHomeomorph')return '';
+        if(name==='ContinuousConstSMul')return relation('each scalar in '+a+' acts continuously on '+b);
+        if(name==='NormSMulClass')return relation('the norm on '+b+' is multiplicative under scaling by '+a);
+        if(name==='MulSemiringAction')return relation(a+' acts on '+b+' by semiring endomorphisms','an action of '+a+' on '+b+' by semiring endomorphisms');
+        if(name==='MulDistribMulAction')return relation(a+' acts on '+b+' by multiplicative endomorphisms','an action of '+a+' on '+b+' by multiplicative endomorphisms');
         if(name==='Module'||name==='NormedSpace'||name==='Algebra'||name==='NormedAlgebra'||name==='InnerProductSpace'||name==='LieAlgebra'||name==='Coalgebra'||name==='Bialgebra'){
           const k=baseClassTerm.get(name);
           return singleton(b,'is '+article(k)+' over '+a,article(k)+' structure on '+b+' over '+a);
         }
         if(name==='FiniteDimensional')return singleton(b,'is finite-dimensional over '+a,'the assumption that '+b+' is finite-dimensional over '+a);
+        if(full==='Module.FinitePresentation')return singleton(b,'is finitely presented as a module over '+a);
         if(full==='Module.Finite')return singleton(b,'is finitely generated over '+a);
         if(full==='Module.Free')return singleton(b,'is free over '+a);
         if(full==='Module.Projective')return singleton(b,'is projective over '+a);
@@ -706,7 +1096,6 @@ const EnglishMath = (() => {
         if(full==='Algebra.FiniteType'||full==='Algebra.FinitePresentation'||full==='Algebra.EssFiniteType')return singleton(b,'is '+(name==='FiniteType'?'of finite type':name==='FinitePresentation'?'finitely presented':'essentially of finite type')+' over '+a);
         if(name==='IsFractionRing')return singleton(b,'is the total ring of fractions of '+a);
         if(name==='IsGalois')return singleton(b+' over '+a,'is a Galois extension');
-        if(name==='IsScalarTower')return '';
         if(name==='IsIntegral'||name==='IsAlgebraic'||name==='IsSeparable'||name==='IsNoetherian'||name==='IsTorsionFree')return singleton(b,prop+' over '+a);
         if(name==='SMul'||name==='MulAction'||name==='AddAction'||name==='DistribMulAction'){
           const act=baseClassTerm.get(name);
@@ -726,6 +1115,14 @@ const EnglishMath = (() => {
         if(name==='ContinuousOn')return singleton(a,'is continuous on '+b);
         if(name==='MonotoneOn'||name==='AntitoneOn')return singleton(a,'is '+(name==='MonotoneOn'?'order-preserving':'order-reversing')+' on '+b);
         if(name==='Integrable')return singleton(a,'is integrable with respect to '+b);
+        if(name==='IntegrableOn')return singleton(a,'is integrable on '+b);
+        if(name==='AEStronglyMeasurable')return singleton(a,'is almost everywhere strongly measurable with respect to '+b);
+        if(name==='ContinuousWithinAt')return '';
+        if(name==='AnalyticOn'||name==='AnalyticOnNhd')return '';
+        if(name==='CauchySeq')return '';
+        if(name==='Convex')return singleton(b,'is convex over '+a);
+        if(name==='StrictConvex')return singleton(b,'is strictly convex over '+a);
+        if(name==='HolderWith')return '';
         if(name==='AEMeasurable')return singleton(a,'is almost everywhere measurable with respect to '+b);
         if(name==='LipschitzWith')return singleton(b,'is Lipschitz with constant '+a);
         if(name==='ContDiff')return '';
@@ -738,13 +1135,23 @@ const EnglishMath = (() => {
         if(name==='IsPrincipalIdealRing')return '';
         if(name==='IsCurveOver')return '';
         if(name==='IsClosedUnderMatrices')return '';
-        if(name==='IsScalarTower')return '';
         if(name==='AnalyticAt')return '';
         if(name==='RespectsLabels'&&postfix)return '';
         if(name==='IsFixedPt')return singleton(b,'is fixed by '+a);
       }
       if(n===3){
-        if(name==='Tendsto')return singleton(a,'tends along '+b+' to '+c);
+        if(name==='Tendsto')return relation(!postfix&&pieces.length===3?limit(pieces[0],pieces[1],pieces[2],d+1):a+' tends along '+b+' to '+c);
+        if(name==='ContinuousWithinAt')return singleton(a,'is continuous at '+c+' within '+b);
+        if(name==='ConvexOn'||name==='ConcaveOn')return singleton(c,'is '+(name==='ConvexOn'?'convex':'concave')+' on '+b+' over '+a);
+        if(name==='ContDiff')return singleton(c,'is of class C'+sup(b)+' over '+a);
+        if(name==='AnalyticOn')return singleton(b,'is analytic on '+c+' over '+a);
+        if(name==='AnalyticOnNhd')return singleton(b,'is analytic over '+a+' at every point of '+c);
+        if(name==='HasFDerivAt')return singleton(a,'has Fréchet derivative '+b+' at '+c);
+        if(name==='IntervalIntegrable')return '';
+        if(name==='MemLp')return singleton(a,'belongs to L'+sup(b)+' with respect to '+c);
+        if(name==='HasSum'||name==='HasProd')return relation('the '+(name==='HasSum'?'sum':'product')+' of '+a+' is '+b+' for the summation filter '+c);
+        if(name==='SMulCommClass')return relation('the scalar actions of '+a+' and '+b+' on '+c+' commute');
+        if(name==='IsCentralScalar')return '';
         if(name==='MapsTo')return singleton(a,'maps '+b+' into '+c);
         if(name==='SurjOn')return singleton(a,'maps '+b+' onto '+c);
         if(name==='BijOn')return singleton(a,'restricts to a bijection from '+b+' to '+c);
@@ -760,6 +1167,15 @@ const EnglishMath = (() => {
         if(name==='IsGradientOn')return singleton(c,'is a gradient of '+b+' on '+a);
         if(name==='IsLax')return singleton(c,'is lax for the scalar maps '+a+' and '+b);
       }
+      if(n===4){
+        if(name==='ContDiffOn')return singleton(c,'is of class C'+sup(b)+' on '+l+' over '+a);
+        if(name==='ContDiffAt')return singleton(c,'is of class C'+sup(b)+' at '+l+' over '+a);
+        if(name==='DifferentiableWithinAt')return singleton(b,'is differentiable over '+a+' at '+l+' within '+c);
+        if(name==='HasDerivWithinAt'||name==='HasFDerivWithinAt')return singleton(a,'has '+(name==='HasFDerivWithinAt'?'Fréchet ':'')+'derivative '+b+' at '+l+' within '+c);
+        if(name==='IntervalIntegrable')return singleton(a,'is interval integrable between '+c+' and '+l+' with respect to '+b);
+        if(name==='IsLipschitz')return '';
+      }
+      if(n===7&&name==='ShtukaOf')return relation('the '+ref(full,'shtuka conditions',true)+' for '+b+' with place system '+a+', exponent '+c+', trace '+l+', boxes '+m+', index '+args[5]+', and scale '+args[6]+' hold');
       if(n===4&&(name==='IsPullback'||name==='IsPushout'))return relation('the square formed by '+join(args)+' is a '+(name==='IsPullback'?'pullback':'pushout'));
       return '';
     }
@@ -769,13 +1185,34 @@ const EnglishMath = (() => {
       const g=protect(xs,d,'type');if(g!==null)return g;
       const f=head(xs), nm=lastName(f);
       if(xs.length===1&&basicTypes.has(f))return basicTypes.get(f);
+      if(f==='type_of%'&&xs.length>1)return 'the proposition proved by '+math(unwrap(xs.slice(1)),d+1);
+      if(xs[1]?.v==='.'&&xs[2]?.v==='{'&&!xs[1].gap){
+        const u=math(xs[2].kids,d+1);
+        if(nm==='Category'&&xs.length>3)return 'a category structure on '+math(xs.slice(3),d+1)+' with morphisms in universe '+u;
+        return type([xs[0],...xs.slice(3)],d+1)+' in universe '+u;
+      }
+      if(xs.length===1&&f.includes('.')){
+        const base=f.slice(0,f.lastIndexOf('.')),target=sym(base);
+        if(nm==='Opens')return 'an open subset of '+target;
+        if(nm==='Closeds')return 'a closed subset of '+target;
+        if(nm==='Modules')return 'a sheaf of modules on '+target;
+        if(nm==='Over')return 'an object over '+target;
+        if(nm==='ResidueField')return 'an element of the residue field of '+target;
+        if(nm==='asIdeal')return 'an element of the ideal of '+target;
+        if(nm==='Carrier')return 'an element of the underlying type of '+target;
+        if(nm==='PrimeSpectrum')return 'a point of the prime spectrum of '+target;
+        if(nm==='Place'&&known(base))return 'a place of '+target;
+      }
+      if(xs.length>1&&(xs.at(-1)?.v==='ˣ'||xs.at(-1)?.v==='ᵐᵒᵖ'))return xs.at(-1).v==='ˣ'?'a unit of '+math(unwrap(xs.slice(0,-1)),d+1):'an element of '+math(xs,d+1);
+      if(xs.length>=2&&xs.at(-1)?.v==='['&&xs.at(-1).kids?.length===1&&head(xs.at(-1).kids)==='X'&&!xs.at(-1).gap&&(!f.endsWith('_')||xs.length>2))return 'a polynomial over '+math(unwrap(xs.slice(0,-1)),d+1);
+      if(xs.length>=2&&xs.at(-1)?.v==='⟦'&&xs.at(-1).kids?.length===1&&head(xs.at(-1).kids)==='X'&&!xs.at(-1).gap)return 'a formal power series over '+math(unwrap(xs.slice(0,-1)),d+1);
       if(xs.length===2&&['ℚ_','ℤ_','ℂ_'].includes(f)&&xs[1].v==='['){
         const p=math(xs[1].kids,d+1);
         return f==='ℚ_'?'a '+p+'-adic number':f==='ℤ_'?'a '+p+'-adic integer':'an element of ℂ'+sub(p);
       }
       if(xs.length===1&&f==='_')return 'an object of the inferred type';
-      if(typeName(f))return 'a type'+(xs.length>1?' in universe '+math(xs.slice(1),d+1):'');
-      if(f==='Prop')return 'a proposition';
+      if(typeName(f)&&!xs.some(t=>typeArrows.has(t.v)))return (f.startsWith('Sort')?'a sort':'a type')+(xs.length>1?' in universe '+math(xs.slice(1),d+1):'');
+      if(f==='Prop'&&xs.length===1)return 'a proposition';
       if(xs.length===1&&xs[0].kind==='group'&&xs[0].v==='[')return type(xs[0].kids,d+1);
       if(xs.length===1&&xs[0].kind==='group'&&xs[0].v==='{'){
         const body=xs[0].kids,i=at(body,'//');
@@ -791,99 +1228,299 @@ const EnglishMath = (() => {
         const lhs=xs.slice(0,arrowIx),rhs=xs.slice(arrowIx+(param?2:1));
         const over=param?' over '+math(xs[arrowIx+1].kids,d+1):'';
         const desc=arrows.get(op);
+        if(op==='→'&&rhs.length===1&&head(rhs)==='Prop')return 'a predicate on '+math(lhs,d+1);
+        if(op==='→'&&at(rhs,'→')>0&&rhs.length<240){
+          const factors=pieces(xs,'→');
+          if(factors.length<=7&&factors.every(p=>p.length&&p[0].v!=='∀'&&p[0].v!=='∃'&&!p.some(t=>t.v===':'))){
+            const target=factors.pop();
+            const vals=factors.map(p=>math(p,d+1));
+            return target.length===1&&head(target)==='Prop'?'a relation on '+join(vals):'a function of arguments in '+join(vals)+' with values in '+math(target,d+1);
+          }
+        }
         if(desc&&rhs.length)return article(desc)+over+' from '+math(lhs,d+1)+' to '+math(rhs,d+1);
       }
-      if(f==='Matrix'&&xs.length===4)return 'a matrix over '+atomic(xs[3],d+1,true)+' with rows indexed by '+atomic(xs[1],d+1,true)+' and columns by '+atomic(xs[2],d+1,true);
+      if(xs.length>1&&xs[0].kind==='word'&&!xs.some(isOp)){
+        const ps=argumentsOf(xs.slice(1)),vals=ps.map(p=>p.length===1?atomic(p[0],d+1,true):math(p,d+1));
+        const [a,b,c,z]=vals;
+        if(vals.length===1){
+          if(nm==='PadicAlgCl')return 'an element of the algebraic closure of ℚ'+sub(a);
+          if(f==='𝓞')return 'an algebraic integer in '+a;
+          if(nm==='ModuleCat')return 'a module over '+a;
+          if(nm==='NumberFieldGaloisGroup')return 'an element of the absolute Galois group of '+a;
+          if(nm==='Subrepresentation')return 'a subrepresentation of '+a;
+          if(nm==='Spanned')return 'an element of the algebra spanned by '+a;
+          if(nm==='Sub'&&f.includes('.'))return 'a subobject of '+sym(f.slice(0,-4))+' indexed by '+a;
+          if(wrappers.has(nm)&&!known(f))return wrappers.get(nm)+' '+a;
+        }
+        if(vals.length===2){
+          if(f==='Module.End'||f==='LinearMap.End')return 'a linear endomorphism of '+b+' over '+a;
+          if(nm==='SylvesterRank')return 'a Sylvester rank over '+a+' with labels in '+b;
+          if(nm==='Submodule')return 'a submodule of '+b+' over '+a;
+          if(nm==='Subalgebra')return 'a subalgebra of '+b+' over '+a;
+          if(nm==='IntermediateField')return 'an intermediate field between '+a+' and '+b;
+          if(nm==='Valuation')return 'a valuation on '+a+' with values in '+b;
+          if(nm==='AbsoluteValue')return 'an absolute value on '+a+' with values in '+b;
+          if(nm==='MvPolynomial')return 'a polynomial over '+b+' with variables indexed by '+a;
+          if(nm==='MvPowerSeries')return 'a formal power series over '+b+' with variables indexed by '+a;
+          if(nm==='FractionalIdeal')return 'a fractional ideal in '+b+' relative to '+a;
+          if(nm==='WittVector')return 'a '+a+'-typical Witt vector over '+b;
+          if(nm==='ContinuousMap')return 'a continuous function from '+a+' to '+b;
+          if(nm==='BilinearForm')return 'a bilinear form on '+b+' over '+a;
+          if(nm==='GL'||nm==='SL')return 'an element of '+math(xs,d+1);
+          if(nm==='MulEquiv')return 'a multiplicative isomorphism from '+a+' to '+b;
+          if(nm==='Map'&&f.includes('.')&&known(f.split('.')[0]))return 'a map from '+a+' to '+b+' in '+sym(f.slice(0,-4));
+        }
+        if(vals.length===3){
+          if(nm==='Representation')return 'a representation of '+b+' on '+c+' over '+a;
+          if(nm==='Basis')return 'a basis of '+c+' over '+b+' indexed by '+a;
+          if(nm==='Matrix')return 'a matrix over '+c+' with rows indexed by '+a+' and columns by '+b;
+          if(nm==='LinearMap')return 'a linear map over '+a+' from '+b+' to '+c;
+          if(nm==='LinearEquiv')return 'a linear equivalence over '+a+' from '+b+' to '+c;
+          if(nm==='Derivation')return 'a derivation over '+a+' from '+b+' to '+c;
+          if(nm==='PositivePrimitiveFormula')return 'a positive primitive formula over '+a+' with labels in '+b+' and outputs indexed by '+c;
+        }
+      }
       if(f==='Fin'&&xs.length===2)return 'a natural number less than '+atomic(xs[1],d+1,true);
-      if((f==='ZMod'||f==='Finset')&&xs.length===2)return f==='ZMod'?'a residue class modulo '+atomic(xs[1],d+1,true):'a finite subset of '+atomic(xs[1],d+1,true);
+      if(f==='ZMod'&&xs.length===2)return 'a residue class modulo '+atomic(xs[1],d+1,true);
       if(xs.length===1&&(f.endsWith('ˣ')||f.endsWith('ᵐᵒᵖ')))return f.endsWith('ˣ')?'a unit of '+sym(f.slice(0,-1)):'an element of '+sym(f);
-      if(xs.length===2&&f.endsWith('.Sub'))return 'a subspace of '+sym(f.slice(0,-4))+' indexed by '+atomic(xs[1],d+1,true);
       if(xs.length===2&&nm==='Obj'&&f.includes('.'))return 'an object of '+sym(f.slice(0,-4))+' indexed by '+atomic(xs[1],d+1,true);
-      if(xs.length===2&&wrappers.has(nm)&&!known(f))return wrappers.get(nm)+' '+atomic(xs[1],d+1,true);
-      if(xs.length===3){
-        const a=atomic(xs[1],d+1,true),b=atomic(xs[2],d+1,true);
-        if(nm==='Submodule')return 'a submodule of '+b+' over '+a;
-        if(nm==='Subalgebra')return 'a subalgebra of '+b+' over '+a;
-        if(nm==='IntermediateField')return 'an intermediate field between '+a+' and '+b;
-        if(nm==='MvPolynomial')return 'a polynomial over '+b+' with variables indexed by '+a;
-        if(nm==='MvPowerSeries')return 'a formal power series over '+b+' with variables indexed by '+a;
-        if(nm==='GL'||nm==='SL')return 'an element of '+math(xs,d+1);
-        if(nm==='Valuation')return 'a valuation on '+a+' with values in '+b;
-        if(nm==='AbsoluteValue')return 'an absolute value on '+a+' with values in '+b;
-        if(nm==='WittVector')return 'a '+a+'-typical Witt vector over '+b;
-        if(nm==='FractionalIdeal')return 'a fractional ideal in '+b+' relative to '+a;
-        if(nm==='SylvesterRank')return 'a Sylvester rank over '+a+' with labels in '+b;
-      }
-      if(xs.length===4){
-        const a=atomic(xs[1],d+1,true),b=atomic(xs[2],d+1,true),c=atomic(xs[3],d+1,true);
-        if(nm==='PositivePrimitiveFormula')return 'a positive primitive formula over '+a+' with labels in '+b+' and outputs indexed by '+c;
-        if(nm==='Basis')return 'a basis of '+c+' over '+b+' indexed by '+a;
-        if(nm==='Derivation')return 'a derivation over '+a+' from '+b+' to '+c;
-        if(nm==='LinearMap')return 'a linear map over '+a+' from '+b+' to '+c;
-      }
       const phrase=family(xs,d+1,true);if(phrase)return phrase;
       if(xs.some(t=>comparisons.has(t.v)||['∧','∨','↔'].includes(t.v))||quantified.has(f))return 'the condition that '+claim(xs,d+1);
       return 'an element of '+math(xs,d+1);
     }
+    function namedNoun(desc,label,many=false) {
+      const bare=desc.replace(/^(?:a|an|the) /,'');
+      const parts=bare.match(/^(.+?)( (?:of|at|over|from|in|on|with|for|to|between|less than|modulo|indexed by|that|satisfying|relative to|equipped with)\b.*)$/u);
+      let noun=parts?parts[1]:bare;
+      const rest=parts?parts[2]:'';
+      if(many) noun=noun.replace(/([A-Za-z]+)$/,(word)=>{
+        if(word==='matrix')return 'matrices';
+        if(word==='basis')return 'bases';
+        if(word==='integer')return 'integers';
+        if(word==='hypothesis')return 'hypotheses';
+        if(word==='index')return 'indices';
+        if(/[^aeiou]y$/.test(word))return word.slice(0,-1)+'ies';
+        return word+(/(?:s|x|sh|ch)$/.test(word)?'es':'s');
+      });
+      return noun+(label?' '+label:'')+rest;
+    }
     function binder(xs,d,english=true){
-      const binds=[],phrases=[];
-      if(!xs.length||d>maxDepth)return {text:flat(xs),binds};
-      let pending=[];
+      const binds=[],entries=[],parts=[],conditions=[];
+      if(!xs.length||d>maxDepth)return {text:flat(xs),binds,parts,conditions};
+      const rawOf=ts=>ts.length?source.slice(ts[0].start,ts.at(-1).end):'';
+      const rawKey=ts=>rawOf(unwrap(ts)).replace(/\s+/g,'');
       function add(names,typ=[],special='',domain=[]){
         if(!names.length&&special!=='class')return;
-        const txt=names.map(n=>atomic(n,d+1)),str=english?join(txt):txt.join(', ');
-        const inferred=typ.length?source.slice(typ[0].start,typ.at(-1).end):'';
-        names.forEach(n=>{if(n.kind==='word')binds.push([n.v,inferred]);});
-        if(special==='class'){
-          const val=type(typ,d+1);phrases.push((str?str+' ('+val+')':val));return;
+        const inferred=rawOf(typ);
+        names.forEach(n=>{if(n.kind==='word'&&n.v!=='_')binds.push([n.v,inferred]);});
+        entries.push({names,typ,special,domain,index:entries.length,used:false});
+      }
+      function collect(seq,level){
+        if(level>maxDepth){add(seq);return;}
+        let pending=[];
+        const flush=()=>{if(pending.length){add(pending);pending=[];}};
+        for(let i=0;i<seq.length;i++){
+          const x=seq[i];
+          if(x.kind==='group'&&['(','{','[','⦃'].includes(x.v)){
+            flush();
+            const inner=x.kids,colon=at(inner,':');
+            if(x.v==='[')add(colon>0?inner.slice(0,colon):[],inner.slice(colon+1),'class');
+            else if(colon>0)add(inner.slice(0,colon),inner.slice(colon+1));
+            else if(inner.length)collect(inner,level+1);
+          }else if(x.v===':'||comparisons.has(x.v)||x.v==='in'){
+            const rest=seq.slice(i+1);
+            if(x.v===':')add(pending,rest);
+            else add(pending,[],x.v==='in'?'∈':x.v,rest);
+            pending=[];break;
+          }else if(x.v!==',')pending.push(x);
         }
-        if(special&&domain.length){phrases.push(str+' '+safe(normEsc(special))+' '+math(domain,d+1));return;}
-        if(!typ.length){phrases.push(str);return;}
-        if(typ.length===1&&typeName(head(typ)))phrases.push(english?(txt.length>1?'types ':'type ')+str:str+' ∶ Type');
-        else if(typ.length===1&&head(typ)==='Prop')phrases.push(english?(txt.length>1?'propositions ':'proposition ')+str:str+' ∶ Prop');
-        else if(typ.length===1&&head(typ)==='_')phrases.push(str+' (of inferred type)');
-        else if(typ[0].kind==='word'&&(typ.length===1||head(typ)==='Fin')&&head(typ)!=='Prop')phrases.push(str+' ∈ '+math(typ,d+1));
-        else if(english&&typ.some(t=>comparisons.has(t.v)||t.v==='∧'||t.v==='↔'))phrases.push(str+' (a proof that '+claim(typ,d+1)+')');
-        else phrases.push(str+' ∶ '+math(typ,d+1));
+        flush();
       }
-      function flush(){if(pending.length){add(pending);pending=[];}}
-      for(let i=0;i<xs.length;i++){
-        const x=xs[i];
-        if(x.kind==='group'&&['(','{','[','⦃'].includes(x.v)){
-          flush();
-          const inner=x.kids,colon=at(inner,':');
-          if(x.v==='[')add(colon>0?inner.slice(0,colon):[],inner.slice(colon+1),'class');
-          else if(colon>0)add(inner.slice(0,colon),inner.slice(colon+1));
-          else if(inner.length){const b=binder(inner,d+1,english);phrases.push(b.text);binds.push(...b.binds);}
-        } else if(x.v===':'||comparisons.has(x.v)||x.v==='in'){
-          const rest=xs.slice(i+1);
-          if(x.v===':')add(pending,rest);
-          else add(pending,[],x.v==='in'?'∈':x.v,rest);
-          pending=[];break;
-        }else if(x.v!==',')pending.push(x);
+      collect(xs,d);
+      const symbolic=entry=>{
+        const {names,typ,special,domain}=entry;
+        const label=names.map(n=>atomic(n,d+1)).join(', ');
+        if(special==='class')return '['+(label?label+' ∶ ':'')+math(typ,d+1)+']';
+        if(special&&domain.length)return label+' '+safe(normEsc(special))+' '+math(domain,d+1);
+        if(!typ.length)return label;
+        const asSet=typ[0].kind==='word'&&((typ.length===1&&!bigType.has(head(typ)))||(head(typ)==='Fin'&&typ.length===2));
+        return label+(asSet?' ∈ ':' ∶ ')+math(typ,d+1);
+      };
+      if(!english)return {text:entries.map(symbolic).join(', '),binds,parts,conditions};
+      const attached=new Map();
+      for(const e of entries){
+        if(e.special!=='class'||e.names.length)continue;
+        const typ=unwrap(e.typ);
+        if(!typ.length||typ[0].kind!=='word'||typ.some(isOp))continue;
+        e.key=head(typ);e.args=argumentsOf(typ.slice(1));e.tags=e.args.map(rawKey);
+        let target=e.tags.at(-1)||'';
+        if(e.key==='Fact'&&e.args.length===1){
+          const prop=unwrap(e.args[0]);
+          if(prop.length===1&&head(prop).endsWith('.Prime')){e.key='primeNumber';target=head(prop).slice(0,-6);}
+          if(prop.length===2&&head(prop)==='Nat.Prime'){e.key='primeNumber';target=rawKey(prop.slice(1));}
+        }
+        if(e.key==='CharP'&&e.args.length===2)target=e.tags[0];
+        if(!target)continue;
+        if(!attached.has(target))attached.set(target,[]);
+        attached.get(target).push(e);
       }
-      flush();
-      return {text:english?join(phrases):phrases.join(', '),binds};
+      function addPart(text,many=false,noun=false,singular='',plural=''){
+        if(!text)return;
+        parts.push({text,many,noun,plural,exist:singular||(noun&&!many?article(text):text)});
+      }
+      const collapse=(e,v)=>{
+        const key=v.v,items=(attached.get(key)||[]).filter(t=>!t.used&&t.index>e.index);
+        if(!items.length||key==='_')return false;
+        const label=atomic(v,d+1);
+        const get=(name,n=1)=>items.find(t=>!t.used&&t.key===name&&t.args.length===n);
+        const take=(name,n=1)=>{const t=get(name,n);if(t)t.used=true;return t;};
+        if((head(e.typ)==='ℕ'||head(e.typ)==='Nat')&&e.typ.length===1&&take('primeNumber')){
+          addPart('prime number '+label,false,true);return true;
+        }
+        if(!typeName(head(e.typ))||e.typ.some(isOp))return false;
+        const principal=items.find(t=>!t.used&&t.args.length===1&&structures.has(t.key)&&classNouns.has(t.key));
+        if(!principal)return false;
+        principal.used=true;
+        const u=e.typ.length>1?' in universe '+math(e.typ.slice(1),d+1):'';
+        const kind=principal.key,extras=[],adj=[];
+        let noun=classNouns.get(kind),suffix='';
+        if(kind==='Field'){
+          if(take('NumberField'))noun='number field';
+          if(take('PerfectField'))adj.push('perfect');
+          if(take('IsAlgClosed'))adj.push('algebraically closed');
+          if(take('IsSepClosed'))adj.push('separably closed');
+          if(take('IsTotallyReal'))adj.push('totally real');
+          if(take('IsCMField'))adj.push('CM');
+        }
+        if(kind==='CommRing'||kind==='Ring'){
+          if(kind==='CommRing'&&take('IsDiscreteValuationRing')){noun='discrete valuation ring';take('IsDomain');}
+          else if(kind==='CommRing'&&take('IsDedekindDomain')){noun='Dedekind domain';take('IsDomain');}
+          else if(kind==='CommRing'&&take('IsDomain'))noun='integral domain';
+          if(take('IsNoetherianRing'))adj.push('Noetherian');
+          if(kind==='CommRing'&&take('IsLocalRing'))adj.push('local');
+        }
+        if(kind==='Group'&&take('IsCyclic'))adj.push('cyclic');
+        if(kind==='TopologicalSpace'){
+          if(take('CompactSpace'))adj.push('compact');
+          if(take('LocallyCompactSpace'))adj.push('locally compact');
+          if(take('T2Space'))adj.push('Hausdorff');
+          if(take('TotallyDisconnectedSpace'))adj.push('totally disconnected');
+          if(take('SecondCountableTopology'))adj.push('second-countable');
+        }
+        if(take('Nontrivial'))adj.unshift('nontrivial');
+        if(take('Finite'))adj.unshift('finite');
+        if(take('Infinite'))adj.unshift('infinite');
+        if(take('Nonempty'))adj.unshift('nonempty');
+        if(take('CharZero'))suffix+=' of characteristic zero';
+        const cp=take('CharP',2);
+        if(cp)suffix+=' of characteristic '+math(cp.args[1],d+1);
+        const modules=items.filter(t=>!t.used&&t.key==='Module'&&t.args.length===2);
+        if(kind==='AddCommGroup'&&modules.length){
+          const finite=items.find(t=>!t.used&&t.key==='FiniteDimensional'&&t.args.length===2&&modules.some(m=>m.tags[0]===t.tags[0]));
+          if(finite){
+            const primary=modules.find(t=>t.tags[0]===finite.tags[0]);
+            finite.used=true;primary.used=true;
+            noun='finite-dimensional vector space';
+            suffix+=' over '+math(primary.args[0],d+1);
+          }
+        }
+        for(const mod of modules)if(!mod.used){
+          mod.used=true;
+          extras.push('a module structure over '+math(mod.args[0],d+1));
+        }
+        const alg=take('Algebra',2);
+        if(alg)extras.push('an algebra structure over '+math(alg.args[0],d+1));
+        const tower=take('IsScalarTower',3);
+        if(tower)extras.push('compatible scalar actions along '+tower.args.map(p=>math(p,d+1)).join(' → '));
+        if(extras.length)suffix+=' with '+join(extras);
+        addPart([...adj,noun,label].join(' ')+u+suffix,false,true);
+        return true;
+      };
+      const ordinary=(e,names)=>{
+        const {typ,special,domain}=e;
+        const many=names.length>1;
+        const labels=names.filter(n=>n.v!=='_').map(n=>atomic(n,d+1)),label=join(labels);
+        if(special==='class'){
+          const description=type(typ,d+1);
+          const assume=/^the (?:assumption|condition) that /.test(description);
+          if(assume&&!names.length){conditions.push(description.replace(/^the (?:assumption|condition) that /,''));return;}
+          if(assume){addPart('proof '+label+' that '+description.replace(/^the (?:assumption|condition) that /,''),many,true);return;}
+          if(!label&&/^an element of /.test(description)){addPart('choice of structure of type '+math(typ,d+1),false,true);return;}
+          addPart(namedNoun(description,label,many),many,true);
+          return;
+        }
+        if(special&&domain.length){addPart((label||'an element')+' '+safe(normEsc(special))+' '+math(domain,d+1),many);return;}
+        if(!typ.length){addPart(label||(many?'objects':'object'),many,!label);return;}
+        const h=head(typ),assumption=quantified.has(h)||h==='¬'||h==='type_of%'||typ.some(t=>comparisons.has(t.v)||['∧','∨','↔'].includes(t.v))||
+          typ.length===1&&(named.get(h)==='Prop'||types.get(h)==='Prop')||
+          /^(?:h|proof|hyp)(?:[_'₀-₉A-Za-z0-9]|$)/u.test(head(names))&&/^(?:Is[A-Z]|Has[A-Z]|[A-Z][a-z]+\.)/.test(h)&&!typ.some(t=>typeArrows.has(t.v));
+        if(assumption){
+          if(!label){conditions.push(claim(typ,d+1));return;}
+          addPart((many?'proofs ':'proof ')+label+' that '+claim(typ,d+1),many,true);return;
+        }
+        if(h==='_'&&typ.length===1){addPart((label||'an object')+' of inferred type',many);return;}
+        if(!many&&label&&typ.length===1&&!bigType.has(h)&&!basicTypes.has(h)&&!h.includes('.')&&!h.endsWith('ˣ')&&typ[0].kind==='word'){
+          addPart(label+' ∈ '+math(typ,d+1));return;
+        }
+        const desc=type(typ,d+1);
+        if(/^the (?:condition|assumption) that /.test(desc)){
+          const cond=desc.replace(/^the (?:condition|assumption) that /,'');
+          if(!label){conditions.push(cond);return;}
+          addPart((many?'proofs ':'proof ')+label+' that '+cond,many,true);return;
+        }
+        if(/^an element of /.test(desc)&&label&&typ.length>1&&/^(?:h|hyp|proof)(?:[_'₀-₉A-Za-z0-9]|$)/u.test(head(names))){
+          addPart(label+' ∶ '+math(typ,d+1),many);return;
+        }
+        if(/^an element of /.test(desc)&&label){
+          addPart(label+' ∈ '+desc.slice('an element of '.length),many);return;
+        }
+        if(/^an element /.test(desc)&&label){addPart(label+' ∈ '+math(typ,d+1),many);return;}
+        addPart(namedNoun(desc,label,many),many,true,'',namedNoun(desc,label,true));
+      };
+      scoped(binds,()=>{
+        for(const e of entries){
+          if(e.used)continue;
+          if(!e.special&&e.names.length&&e.names.some(n=>attached.has(n.v))){
+            const uncombined=[];
+            for(const v of e.names)if(!collapse(e,v))uncombined.push(v);
+            if(uncombined.length)ordinary(e,uncombined);
+          }else ordinary(e,e.names);
+        }
+      });
+      return {text:join(parts.map(p=>p.text)),binds,parts,conditions};
     }
     function quant(xs,d) {
       const q=head(xs),sep=at(xs,',');
       if(sep<1)return '';
       const binders=xs.slice(1,sep),rest=xs.slice(sep+1);
-      const info=binder(binders,d+1,true),body=scoped(info.binds,()=>claim(rest,d+1));
-      const b=info.text||'the indicated object';
       if(q==='∀ᶠ'||q==='∃ᶠ'||q==='∀ᵐ'||q==='∃ᵐ'){
-        const i=at(binders,'in'),v=i<0?math(binders,d+1):math(binders.slice(0,i),d+1),filter=i<0?'':math(binders.slice(i+1),d+1);
-        if(q==='∀ᵐ')return 'for almost every '+v+(filter?' with respect to '+filter:'')+', '+body;
-        if(q==='∃ᵐ')return 'on a set of positive measure'+(filter?' for '+filter:'')+', '+body;
-        return (q==='∀ᶠ'?'eventually':'frequently')+(filter?' along '+filter:'')+' in '+v+', '+body;
+        const i=binders.findIndex(t=>t.v==='in'||t.v==='∂'),bound=i<0?binders:binders.slice(0,i);
+        const info=binder(bound,d+1,true),body=scoped(info.binds,()=>claim(rest,d+1));
+        const filter=i<0?[]:binders.slice(i+1),raw=math(filter,d+1);
+        const v=info.text||math(bound,d+1);
+        if(q==='∀ᵐ')return 'for almost every '+v+(filter.length?' with respect to '+raw:'')+', '+body;
+        if(q==='∃ᵐ')return 'the set of '+v+' for which ('+body+') has nonzero measure'+(filter.length?' with respect to '+raw:'');
+        const desc=filterInfo(filter,d+1),positive=q==='∀ᶠ';
+        const many=info.parts.length===1&&info.parts[0].plural?info.parts[0].plural:v;
+        if(desc.kind==='atTop'||desc.kind==='atBot')return (positive?'for all sufficiently ':'for arbitrarily ')+(desc.kind==='atTop'?'large ':'small ')+many+', '+body;
+        if(desc.kind==='cofinite')return (positive?'for all but finitely many ':'for infinitely many ')+many+', '+body;
+        if(desc.kind==='nhds')return (positive?'for every '+v+' sufficiently near ':'for '+v+' arbitrarily near ')+desc.value+desc.restriction+', '+body;
+        if(desc.kind==='ae')return positive?'for almost every '+v+' with respect to '+desc.value+', '+body:'the set of '+v+' for which ('+body+') has nonzero measure with respect to '+desc.value;
+        return (positive?'eventually':'frequently')+' as '+v+' varies'+(filter.length?' along '+raw:'')+', '+body;
       }
+      const info=binder(binders,d+1,true),body=scoped(info.binds,()=>claim(rest,d+1));
+      const assumptions=join(info.conditions);
       if(q==='∀'||q==='∀ᵉ'||q==='∀ᶜ'){
-        const begins=/^(?:type |proposition |a |an |the )/.test(b);
-        const intro=begins?'for every choice of ':info.binds.length>1?'for all ':'for every ';
-        return intro+b+', '+body;
+        if(!info.parts.length&&assumptions)return 'if '+assumptions+', then '+body;
+        const each=join(info.parts.map(p=>(p.many?'all ':'every ')+p.text));
+        const prefix=each||'every '+(info.text||'object under consideration');
+        return 'for '+prefix+(assumptions?' such that '+assumptions:'')+', '+body;
       }
-      if(q==='∃!')return 'there exists a unique '+b+' such that '+body;
-      return (info.binds.length>1?'there exist ':'there exists ')+b+' such that '+body;
+      const many=info.parts.length>1||info.parts[0]?.many;
+      const desc=join(info.parts.map(p=>p.exist))||info.text||'an object under consideration';
+      const conclusion=assumptions?assumptions+' and ('+body+')':body;
+      if(q==='∃!')return 'there exists a unique '+desc.replace(/^(?:a|an) /,'')+' such that '+conclusion;
+      return (many?'there exist ':'there exists ')+desc+' such that '+conclusion;
     }
     function claim(xs,d=0) {
       xs=unwrap(xs);
@@ -893,40 +1530,52 @@ const EnglishMath = (() => {
       if(f==='True'&&xs.length===1)return 'the assertion is true';
       if(f==='False'&&xs.length===1)return 'a contradiction follows';
       if(quantified.has(f)){const t=quant(xs,d+1);if(t)return t;}
-      if(f==='let'||f==='letI'||f==='have'||f==='haveI'){
+      if(lets.has(f)){
         const p=letParts(xs);
         if(p){
-          const tc=(p.kind==='letI'||p.kind==='haveI');
-          const colon=at(p.lhs,':');
-          const lhs=colon===0?type(p.lhs.slice(1),d+1):math(p.lhs,d+1);
-          const assignment=(tc?'using ':'with ')+lhs+' given by '+math(p.value,d+1);
-          return assignment+(p.rest.length?', '+scoped([[head(p.lhs),'']],()=>claim(p.rest,d+1)):'');
+          return withLet(p,d,true);
         }
       }
       if(f==='if'){
         const p=ifParts(xs);
-        if(p)return 'if '+claim(p[0],d+1)+', then '+claim(p[1],d+1)+', and otherwise '+claim(p[2],d+1);
+        if(p){
+          const colon=at(p[0],':');
+          const guard=colon===1?claim(p[0].slice(2),d+1)+' (with proof '+atomic(p[0][0],d+1)+')':claim(p[0],d+1);
+          return 'if '+guard+', then '+claim(p[1],d+1)+', and otherwise '+claim(p[2],d+1);
+        }
       }
       let pivot=-1,prec=99;
-      for(let j=1;j<xs.length-1;j++){
+      for(let j=0;j<xs.length-1;j++){
         const v=xs[j].v;
+        if(largeOps.has(v)){j=bigSpan(xs,j).end-1;continue;}
         if(isBinding(v))break;
+        if(!j)continue;
         const q=v==='↔'?1:v==='→'||v==='⇒'?2:v==='∨'?3:v==='∧'?4:99;
         if(q<prec){prec=q;pivot=j;}
       }
       if(pivot>0){
         const op=xs[pivot].v, left=xs.slice(0,pivot),right=xs.slice(pivot+1);
-        const side=a=>{
+        const side=(a,antecedent=false)=>{
           const x=unwrap(a),grouped=a!==x;
           const text=claim(a,d+1);
-          return grouped&&(quantified.has(head(x))||x.some(t=>['↔','→','∨','∧'].includes(t.v)))?'('+text+')':text;
+          const wrapped=grouped&&(quantified.has(head(x))||x.some(t=>['↔','→','∨','∧'].includes(t.v)));
+          const mixed=antecedent&&x.some(t=>t.v==='∨')||op==='∨'&&x.some(t=>t.v==='∧')||op==='∧'&&x.some(t=>t.v==='∨');
+          return wrapped||mixed?'('+text+')':text;
         };
         if(op==='→'||op==='⇒'){
-          const parts=[side(left)];let tail=right;
+          const typed=a=>a.length===1&&a[0].kind==='group'&&['(','{','[','⦃'].includes(head(a))&&
+            (head(a)==='['||at(a[0].kids,':')>0&&a[0].kids.slice(0,at(a[0].kids,':')).every(t=>t.kind==='word'));
+          if(typed(left)){
+            const info=binder(left,d+1,true),lead=join(info.parts.map(p=>(p.many?'all ':'every ')+p.text));
+            const body=scoped(info.binds,()=>claim(right,d+1));
+            if(!lead&&info.conditions.length)return 'if '+join(info.conditions)+', then '+body;
+            if(lead)return 'for '+lead+(info.conditions.length?' such that '+join(info.conditions):'')+', '+body;
+          }
+          const parts=[side(left,true)];let tail=right;
           while(tail.length&&parts.length<14&&!isBinding(head(tail))){
             const n=tail.findIndex(t=>isBinding(t.v)||['→','⇒','↔'].includes(t.v));
-            if(n<=0||!['→','⇒'].includes(tail[n].v))break;
-            parts.push(side(tail.slice(0,n)));tail=tail.slice(n+1);
+            if(n<=0||!['→','⇒'].includes(tail[n].v)||typed(tail.slice(0,n)))break;
+            parts.push(side(tail.slice(0,n),true));tail=tail.slice(n+1);
           }
           return 'if '+join(parts)+', then '+side(tail);
         }
@@ -935,17 +1584,32 @@ const EnglishMath = (() => {
       if(f==='¬'||f==='Not'){
         const body=unwrap(xs.slice(1));
         if(quantified.has(head(body))&&head(body)==='∃'){
-          const txt=quant(body,d+1);if(txt)return txt.replace(/^there exists? /,'there exists no ');
+          const txt=quant(body,d+1);if(txt)return txt.replace(/^there exists (?:an? )?/,'there is no ').replace(/^there exist /,'there are no ');
         }
         return 'it is not the case that '+claim(body,d+1);
       }
       let ix=-1;
-      for(let i=1;i<xs.length-1;i++){
+      for(let i=0;i<xs.length-1;i++){
+        if(largeOps.has(xs[i].v)){i=bigSpan(xs,i).end-1;continue;}
         if(isBinding(xs[i].v))break;
+        if(!i)continue;
         if(comparisons.has(xs[i].v)&&xs[i].v!=='≫'&&xs[i].v!=='≪'){ix=i;break;}
       }
       if(ix>0){
         const v=xs[ix].v;
+        if(xs[ix+1]?.v==='['&&xs[ix+1].kind==='group'&&ix+2<xs.length&&coeffOps.has(v)){
+          const a=math(xs.slice(0,ix),d+1),b=math(xs.slice(ix+2),d+1),data=xs[ix+1].kids;
+          const raw=math(data,d+1),info=filterInfo(data,d+1);
+          const where=info.kind==='atTop'?' for all sufficiently large arguments':info.kind==='atBot'?' for all sufficiently small arguments':info.kind==='cofinite'?' outside a finite set':info.kind==='nhds'?' near '+info.value+info.restriction:info.kind==='ae'?' almost everywhere with respect to '+info.value:' eventually along '+raw;
+          if(v==='=ᶠ')return a+' and '+b+' agree'+where;
+          if(v==='≤ᶠ')return a+' is at most '+b+where;
+          if(v==='=ᵐ')return a+' and '+b+' agree almost everywhere with respect to '+raw;
+          if(v==='≤ᵐ'||v==='≠ᵐ')return a+(v==='≤ᵐ'?' is at most ':' differs from ')+b+' almost everywhere with respect to '+raw;
+          const asymptote=info.kind==='atTop'||info.kind==='atBot'?' at '+info.value:info.kind==='nhds'?' near '+info.value+info.restriction:' along '+raw;
+          if(v==='=o'||v==='=ᵒ')return a+' is little-o of '+b+asymptote;
+          if(v==='=O'||v==='=ᴼ')return a+' is big-O of '+b+asymptote;
+          if(v==='=Θ')return a+' and '+b+' have the same order of growth'+asymptote;
+        }
         if(natural.has(v)){
           const a=math(xs.slice(0,ix),d+1),b=math(xs.slice(ix+1),d+1);
           if(v==='≠'&&b==='0')return a+' is nonzero';

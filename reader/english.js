@@ -28,7 +28,7 @@ const English=(()=>{
       .replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replaceAll('_',' ').replace(/\s+/g,' ').trim();
   }
   function title(name,kind,line=0){
-    if(!name)return 'Instance'+(line?' at line '+line:'');
+    if(!name)return (kind==='example'?'Example':'Instance')+(line?' at line '+line:'');
     const pieces=name.split('.'),key=pieces.at(-1),ns=pieces.at(-2);
     let text=glossary.get(key);
     if(!text){
@@ -168,7 +168,7 @@ const English=(()=>{
     return clauses.join('. ');
   }
   const stopWords=/\b(?:sorry|admit)\b/;
-  const commonProof=/^(?:by\b|rfl\b|(?:False|True|And|Eq|Or|Iff)\.|(?:le|lt|ne|eq|not|iff|is)_\w+|(?:Subsingleton|propext|funext|congrArg)\b)/;
+  const commonProof=/^(?:by\b|rfl\b|(?:have|haveI|calc|obtain|suffices)\b|Subtype\.ext\b|(?:False|True|And|Eq|Or|Iff)\.|(?:le|lt|ne|eq|not|iff|is)_\w+|(?:Subsingleton|propext|funext|congrArg)\b)/;
   const containsProof=s=>/\bby\b/.test(s)&&!/^by\b/.test(s.trim());
   // A tuple can contain proofs of membership, bounds or well-definedness.
   // Give each proof a local symbol and state its argument below the definition.
@@ -224,7 +224,7 @@ const English=(()=>{
   }
   function render(e,lookup=()=>'',opts={}){
     const ctx=environment(e,lookup),blocks=[],args=[],obligations=[];
-    const isFact=fact(e.kind), isAlias=e.kind==='alias';
+    const isExample=e.kind==='example',isFact=fact(e.kind)||isExample&&isProp(e.type,'',ctx.types), isAlias=e.kind==='alias';
     const phrase=v=>extract(v||'',obligations);
     const math=(s,c=ctx)=>c.math(phrase(s));
     const claim=(s,c=ctx)=>c.claim(phrase(s));
@@ -287,7 +287,9 @@ const English=(()=>{
       if(rows.length)blocks.push('<ol class="fields">'+rows.join('')+'</ol>');
       if(e.deriving)put('The declaration also derives '+math(e.deriving)+'.');
     }else{
-      if(isFact||e.kind==='axiom'){
+      if(isExample&&!isFact){
+        put(e.type?'We exhibit '+type(e.type)+'.':'We make the following construction.');
+      }else if(isFact||e.kind==='axiom'){
         const start=e.kind==='axiom'?'Take as an axiom that ':pref?'Then ':'';
         const text=claim(e.type);
         put(start+(start?text:upper(text))+'.');
@@ -338,7 +340,7 @@ const English=(()=>{
         });
         const clause='<p>We distinguish the following cases.</p><ol>'+rows.join('')+'</ol>';
         (isFact?args:blocks).push(clause);
-      }else if(isFact){
+      }else if(isFact||isExample){
         args.push(verify('',e.value));
       }else if(e.value&&(/^by\b/.test(e.value)||e.kind==='instance'&&commonProof.test(e.value))){
         args.push(verify('',e.value));
