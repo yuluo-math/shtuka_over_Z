@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Independently expand the published ranges and compare to the source inventory."""
+from collections import Counter
+from build_book import BOOK, CHALLENGE, LIB, REVIEW, js, unpack, digest, read, tag
+from build_index import encode
+from hashlib import sha256
+
+def main():
+    directory = js('monograph')
+    edition = js('edition')
+    report = read(BOOK/'coverage.json')
+    metadata = read(LIB/'index.json')
+    assert metadata['revision']==directory['revision']==report['revision']==edition['revision']
+    for name, expected in directory['hashes'].items():
+        assert digest(BOOK/name)==expected, name
+    n = metadata['last'] + 1
+    assert report['byVolume']==directory['counts']
+    where = unpack(BOOK/'where.pack')
+    assert len(where)==n
+    extra = edition['mentions']['extras']
+    expected, imports, keys = [], [], {}
+    proof, placeholders = Counter(), Counter()
+    for b in range(metadata['last']//metadata['batch']+1):
+        for path,lines,division,uses,_,_,sha,h in unpack(LIB/'modules'/f'{b}.pack'):
+            i = len(expected)
+            sid = where[i][0]
+            if i==CHALLENGE:
+                assert sid=='0.1.1' and path=='Challenge'
+            else:
+                assert sid in directory['legacy'][division], (sid,path)
+            for j,(ln,kind,name) in enumerate(h,1):
+                if kind in (0,2):
+                    proof[sid]+=1
+            extras=extra.get(str(i),[len(h)])
+            assert extras[0]==len(h)
+            event=[(ln,tag(i,j)) for j,(ln,_,_) in enumerate(h,1)]
+            event.extend((ln,f'E{i:06d}L{ln:06d}') for ln,name,kind in extras[1:])
+            event.sort(key=lambda r:r[0])
+            if len(extras)>1:
+                assert len(set(k for _,k in event))==len(event)
+                keys[i]=[k for _,k in event]
+            expected.append(len(event))
+            imports.append(uses)
+    assert len(expected)==n
+    assert sum(expected)==edition['mentions']['entries']
+    assert expected[CHALLENGE]==edition['coverage']['specification']
+    for addr in metadata['aliases'].values():
+        i=int(addr[1:7])
+        assert 1<=int(addr[8:])<=expected[i]-len(extra.get(str(i),[0]))+1
+    cursor=[0]*n
+    file_count=[0]*n
+    checked=set()
+    quality=read(REVIEW)
+    bysection=report['bySection']
+    for file in sorted((LIB/'notes').glob('*.json')):
+        for e in read(file):
+            k=metadata['aliases'].get(e['id'],e['id'])
+            if k not in quality:
+                continue
+            val=sha256(encode([metadata['revision']]+[e.get(a) for a in
+                ('id','title','kind','name','start','end','body','proof')])).hexdigest()
+            assert val==quality[k][0],k
+    for vol, chapters in directory['volumes'].items():
+        data=unpack(BOOK/f'{vol}.pack')
+        for key,val in data['reviews'].items():
+            assert key in quality and quality[key][1:]==val
+            assert key not in checked
+            checked.add(key)
+        ids=[sid for ch in chapters for sid in ch['sections']]
+        assert ids==list(data['sections'])
+        for sid,section in data['sections'].items():
+            head=directory['heads'][sid]
+            count=bysection[sid]
+            positions={i:at for at,i in enumerate(section['files'])}
+            assert len(positions)==len(section['files'])==count['files']==head['files']
+            for i in section['files']:
+                file_count[i]+=1
+                assert where[i][0]==sid
+                assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
+            assert len(section['steps'])==count['subsections']==head['steps']
+            pos=0
+            last=-1
+            for step,(title,anchor,offset,segments) in enumerate(section['steps'],1):
+                assert offset==pos and segments and title,(sid,step)
+                hit=False
+                for i,start,stop in segments:
+                    assert i in positions and last<=positions[i]
+                    last=positions[i]
+                    assert start==cursor[i]<stop<=expected[i],(i,sid,step,start,stop,cursor[i])
+                    if start==0:
+                        assert where[i]==[sid,step,pos]
+                    if i in keys:
+                        hit |= anchor in keys[i][start:stop]
+                    else:
+                        hit |= int(anchor[1:7])==i and start<int(anchor[8:])<=stop
+                    pos+=stop-start
+                    cursor[i]=stop
+                assert hit,(sid,step,anchor)
+            assert pos==head['count']==count['entries']==count['integrated']
+            assert count['theorems']==proof[sid]
+            assert count['untouched']+count['notes']==pos
+            assert count['outstanding']+count['reviewed']==pos
+            assert count['reviewed']<=count['statements']<=count['notes']
+        for field,v in report['byVolume'][vol].items():
+            assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
+    assert checked==quality.keys()
+    assert all(x==1 for x in file_count)
+    assert expected==cursor
+    for field,v in report['total'].items():
+        assert v==sum(row[field] for row in report['byVolume'].values())
+    print(f'{sum(cursor):,} entries across {n:,} files. All ranges contiguous, all reverse addresses exact, no duplicate or missing owner.')
+    print(f"{len(checked):,} editorial records. Volume XI contains {report['byVolume']['11']['entries']:,} entries.")
+if __name__=='__main__':
+    main()

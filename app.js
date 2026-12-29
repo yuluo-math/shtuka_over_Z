@@ -55,6 +55,8 @@ directory.push({id:'find-notes',title:'Search English statements and proofs',inf
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
 directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});
 directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
+Book.register(directory);
+Book.install();
 function readable(str){
   const title = {
     AbsolutelyContinuousLemmas:'Absolute continuity', Compatibility02:'Compatibility II',
@@ -83,11 +85,11 @@ function book(v) {
   return `<details id="book-${n}" class="book" ${collapsed.has(n)?'':'open'}>
     <summary>
       <h2><span class="num">${roman[n]}</span><span>${esc(v.title)}</span></h2>
-      <span class="book-count">${v.sections.length} divisions</span>
+      <span class="book-count">${units(monograph.volumes[n].length,'chapter')}</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
     </summary>
     <div class="book-body">
-      <ol class="subdirs">${v.sections.map(([id,title])=>`<li><a href="#div-${id}"><span>${id}</span>${esc(readable(title))}</a></li>`).join('')}</ol>
+      ${Book.contents(n)}
       ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${n===11?'<a href="#shtuka-files">All source folders →</a>':''}${related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
       <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
     </div>
@@ -96,25 +98,29 @@ function book(v) {
 function home(){
   return mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
     <div class="vol-heading"><h2>Volumes</h2>
-      <p>${volumes.length} volumes · ${divisionCount} divisions · ${number(moduleCount)} Lean modules</p>
+      <p>${volumes.length} volumes · ${Object.values(monograph.volumes).flat().length-1} chapters · ${number(monograph.total.entries)} entries including the appendix · <a href="#progress">Editorial progress</a></p>
     </div>
     <div class="catalog-list">
       <div class="catalog-tools">
-        <div class="eyebrow">Divisions</div>
+        <div class="eyebrow">Chapters</div>
         <select aria-label="Jump to volume" id="jump-volume"><option value="">Jump to volume</option>${volumes.map(v=>`<option value="book-${v.number}">${roman[v.number]} · ${esc(v.title)}</option>`).join('')}</select>
         <div class="toggles"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>
       </div>
       ${volumes.map(book).join('')}
     </div>
   </section>
-  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#main-results">Main Results</a> section pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#challenge">Challenge index</a> pairs all 5,231 written entries with their solutions. The <a href="#concordance">concordance</a> lists comparator names. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
+  <section class="edition"><h2>About the English edition</h2><p>Each entry opens with its statement. Proofs, constructions, Lean code and references unfold independently. The <a href="#progress">editorial register</a> distinguishes automatic drafts, individual notes and entries compared against the source. Unreviewed text may misread notation or omit implicit hypotheses.</p>
+  <p>The <a href="#s-0.1.1">appendix</a> pairs all 5,231 specifications with the submitted solutions. The <a href="#concordance">concordance</a> and <a href="#notes">English notes</a> index the source material at <a href="${project}">constantterm/gln · 9924a353</a>.</p></section>`;
 }
 function bindContents(){
   const books=Array.from(document.querySelectorAll('.catalog-list details.book'));
   if(!books.length)return;
   const buttons=document.querySelectorAll('[data-fold]');
   function sync() {
-    for(const button of buttons) button.disabled=books.every(b=>b.open===(button.dataset.fold==='open'));
+    for(const button of buttons){
+      const on=button.dataset.fold==='open';
+      button.disabled=books.every(b=>b.open===on)&&(!on||Array.from(main.querySelectorAll('[data-sections]')).every(b=>b.getAttribute('aria-expanded')==='true'));
+    }
   }
   for(const [i,b] of books.entries()){
     b.addEventListener('toggle',()=>{
@@ -124,9 +130,14 @@ function bindContents(){
       sync();
     });
   }
+  for(const b of main.querySelectorAll('[data-sections]'))b.addEventListener('click',()=>queueMicrotask(sync));
   for(const button of buttons)button.onclick=()=>{
     const expand=button.dataset.fold==='open';
     for(const b of books)b.open=expand;
+    for(const b of main.querySelectorAll('[data-sections]')){
+      b.setAttribute('aria-expanded',String(expand));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!expand;
+    }
     sync();
     Array.from(buttons).find(b=>!b.disabled)?.focus({preventScroll:true});
   };
@@ -188,12 +199,8 @@ function pageHead(kicker,title,subtitle){
 }
 function volume(v) {
   return `<a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number],esc(v.title),esc(v.scope))+
-    `<div class="locator">${src(v.root,v.root)}<span>${v.sections.length} divisions</span></div>`+
-    (v.number===11?'<p class="related"><a href="#statement">Shtukas over ℤ →</a></p>':v.number===15?'<p class="related"><a href="#G026">The full statement of G026 →</a></p>':'')+
-    v.sections.map(([id,title,n,files])=>`<div id="div-${id}" class="row division" tabindex="-1">
-      <a class="num" href="#div-${id}">${id}</a>
-      <div><h2><a href="#div-${id}">${esc(readable(title))}</a></h2>${files.map(f=>src(f,esc(f),'file')).join(' ')}</div>
-      <span class="count">${number(n)} module${n===1?'':'s'}</span></div>`).join('');
+    `<div class="locator">${src(v.root,v.root)}<span>${units(monograph.volumes[v.number].length,'chapter')}</span><span>${units(monograph.counts[v.number].entries,'entry','entries')}</span>${entryRef('progress','Editorial progress')}</div>`+
+    Book.contents(v.number,true);
 }
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');
@@ -208,6 +215,7 @@ const updateContents=installContents();
 let viewEpoch=0;
 async function route() {
   const stamp=++viewEpoch;
+  Book.detach();
   if(modal.open)modal.close();
   const hash=location.hash.slice(1)||'home';
   const id=/^([a-z]\d{3}|x\d{6}n\d{5}(f\d+)?)$/i.test(hash)?hash.toUpperCase():hash;

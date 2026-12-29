@@ -111,6 +111,10 @@ function check(i,row){
         if(/\b(?:sorry|admit)\b/.test(visible)&&!/\b(?:sorry|admit)\b/.test(e.name))flag('untranslated hole',tag,visible.slice(-200));
         // Use blocking writes for bulk export to the mathematics audit. The
         // producer may run much faster than the TeX renderer on long proofs.
+        if(options.includes('--corpus')){
+          const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&(?:[a-z]+|#\d+);/gi,' ').replace(/\s+/g,' ').trim();
+          fs.writeSync(1,JSON.stringify([i,e.ordinal,e.ln,entry.title,clean(body),clean(proof)])+'\n');
+        }
         if(options.includes('--print'))fs.writeSync(1,JSON.stringify({tag,body,proof})+'\n');
       }catch(err){flag('render error',tag,err.stack);if(options.includes('--fail'))throw err}
     }

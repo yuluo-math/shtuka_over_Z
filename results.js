@@ -22,6 +22,7 @@ function mainResults(){
       <div class="group-shortcuts">${Object.entries(resultGroups).map(([key,label])=>`<a href="#group-${key}">${key==='G'?'Statements':label}</a>`).join('')}</div>
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
     </div>
+    ${Book.toolbar()}
     ${groups.join('')}
   </section>`;
 }
@@ -54,13 +55,14 @@ async function resultBody(id){
   await inventory();
   return `<article class="mathematical-note">
     <div class="result-byline"><code>${printed(e.name)}</code>${share}</div>
-    ${englishParts(e)}
+    <div class="note-body">${e.body}</div>
+    ${Book.proofMarkup(e,null,null,null,true)}
     <p class="hint">The specification leaves a proof placeholder. This note follows the submitted argument. Its dependencies have not been independently verified here.</p>
     ${id==='G026'?'<p class="related"><a href="#guide-G026">Read the full G026 guide →</a> &nbsp; <a href="#statement">The seven conditions on a shtuka →</a></p>':''}
     ${relatedTags(id,false)}
-    ${sourceRefs(e)}
-    ${textPanel({i},e.start,e.end,false,'Lean source · submitted solution')}
-    ${resultSource(tag.links[0],'Lean source · specification')}
+    ${textPanel({i},e.start,e.end,false,'Lean code · submitted solution')}
+    ${resultSource(tag.links[0],'Lean code · specification')}
+    ${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,false)}${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,true)}
     <div class="result-foot">${entryRef('c-'+Number(id.slice(1)),'Compare both texts')} ${directLink(canonical(id),'Full entry and references →')}</div>
   </article>`;
 }
@@ -69,6 +71,8 @@ async function resultBody(id){
 async function citationBody(id){
   if(Object.hasOwn(tags,id))return resultBody(id);
   await inventory();
+  const rendered=await Book.single(id,'inline');
+  if(rendered)return rendered;
   const key=canonical(id),short=named(key);
   const meta=edition.notes[short]||edition.notes[id];
   const i=meta?.[0]??Number(key.slice(1,7));
@@ -141,7 +145,7 @@ function toggleCitation(a){
   card.setAttribute('aria-label','Reference '+id);
   const heading=Object.hasOwn(tags,id)?id+' · '+resultName(id):id;
   card.innerHTML=`<div class="citation-head"><strong>${esc(heading)}</strong><button type="button" aria-label="Close ${id}">Close ×</button></div><div class="citation-body"></div>`;
-  const parent=a.closest('.challenge-row')||a.closest('p,.formula,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,li');
+  const parent=a.closest('.challenge-row')||a.closest('.formula,p,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,h5,li');
   const block=parent&&parent.closest('.citation')===a.closest('.citation')?parent:a;
   if(block.matches('li'))block.append(card);
   else block.after(card);

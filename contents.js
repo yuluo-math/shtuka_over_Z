@@ -9,9 +9,10 @@ function contentsTree(){
     <ol id="rail-${key}" ${open?'':'hidden'}>${items}</ol></li>`;
   const results=Object.entries(resultGroups).map(([k,label])=>child('group-'+k,k,label)).join('');
   const books=volumes.map(v=>branch(v.number,'book-'+v.number,roman[v.number],v.title,
-    v.sections.map(([id,title])=>child('div-'+id,id,readable(title))).join(''))).join('');
+    monograph.volumes[v.number].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
+      ch.sections.map(sid=>child('s-'+sid,sid.slice(sid.indexOf('.')+1),monograph.heads[sid].title)).join(''))).join(''))).join('');
   const guide=chapters.map((c,i)=>child(chapterId(c),pad(i+1),c.title)).join('')+child('shtuka-files','↳','Shtukas directory');
-  const links=[['find-notes','Search English text'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
+  const links=[['progress','Editorial progress'],['ch-0.1','Appendix'],['find-notes','Search English text'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
   return `<ol class="rail-list">${branch('results','main-results','','Main Results',results,true)}</ol>
     <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}</ol>
     <div class="rail-label">Guide &amp; indexes</div>
@@ -106,10 +107,11 @@ function installContents(){
     const link=Array.from(index.querySelectorAll('a')).find(a=>a.hash==='#'+key);
     if(link){
       link.setAttribute('aria-current','location');
-      const branch=link.closest('.rail-branch');
-      if(branch){
+      let branch=link.closest('.rail-branch');
+      while(branch){
         branch.classList.add('in-branch');
         if(intoView)expand(branch.querySelector('button'),true);
+        branch=branch.parentElement.closest('.rail-branch');
       }
     }
     if(intoView)reveal();
@@ -148,7 +150,11 @@ function installContents(){
     if(home){
       if(Object.hasOwn(tags,id))key='group-'+id[0];
       else if(!/^(group-|book-|volumes$)/.test(id))key='main-results';
-    }else if(crumb&&!id.startsWith('div-'))key=crumb.hash.slice(1);
+    }else if(main.querySelector('[data-section]')){
+      const sid=main.querySelector('[data-section]').dataset.section;
+      key=sid.startsWith('0.')?'ch-0.1':'s-'+sid;
+    }else if(id.startsWith('ch-'))key=id;
+    else if(crumb&&!id.startsWith('div-'))key=crumb.hash.slice(1);
     else if(id.startsWith('vol-'))key='book-'+id.slice(4);
     else if(notes.has(id))key=chapterId(notes.get(id).chapter);
     else if(id.startsWith('c-'))key='concordance';

@@ -31,6 +31,7 @@ const {volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,mod
 async function test(){
   if(linkFixture)edition.mentions=JSON.parse(fs.readFileSync(path.join(linkFixture,"mentions.json")));
   const manifest=await api.inventory();
+  const book=vm.runInContext('monograph',api);
   assert.equal(manifest.revision,revision);
   assert.equal(edition.revision,revision);
   assert.equal(chapters.length,4);
@@ -84,14 +85,21 @@ async function test(){
       assert(body!==-1&&source>body,'Statement must precede source on '+id);
       if(proof!==-1)assert(proof>body&&proof<source,'Proof must follow statement and precede source on '+id);
     }
-    if(id.startsWith('div-')){
-      const key=edition.divisions[id.slice(4)].selection;
-      if(key){
-        assert(html.includes('id="note-'+key+'"'),'Missing division selection '+id);
-        assert((await api.moduleData(edition.notes[key][0])).div===id.slice(4),'Cross-division example '+id);
-        if(['Theorem','Lemma','Corollary','Proposition'].includes(edition.notes[key][2]))
-          assert(html.includes('class="argument"'),'Missing selected proof '+id);
-      }
+    if(id.startsWith('div-')||id.startsWith('s-')){
+      const ids=id.startsWith('s-')?[id.split('-')[1]]:book.legacy[id.slice(4)];
+      assert(ids?.length,id);
+      assert(html.includes('>Lean source files <small>'),id);
+      assert(!html.includes('<h2>Modules</h2>'),id);
+      if(ids.length===1){
+        const head=book.heads[ids[0]];
+        assert(html.includes('Main objective.')&&html.includes('Background and notation'),id);
+        assert(html.includes('Expand all proofs')&&html.includes('Collapse all proofs'),id);
+        if(head.count){
+          const row=html.indexOf('class="mathematical-note book-entry"');
+          assert(row>=0&&row<html.indexOf('>Lean source files <small>'),id);
+          assert(html.includes('<summary>Lean code')&&html.includes('<summary>Dependencies</summary>')&&html.includes('<summary>Used by</summary>'),id);
+        }
+      }else for(const sid of ids)assert(html.includes('href="#s-'+sid+'"'),id);
     }
     if(/^m-\d{6}$/.test(id)){
       const i=+id.slice(2);
@@ -170,10 +178,11 @@ async function test(){
     if(id==='home'||id==='volumes'){
       const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
       assert.equal(sections.length,volumes.length);
-      for(const [i,[,book,body]] of sections.entries()){
-        assert.equal(+book,volumes[i].number);
-        const targets=Array.from(body.matchAll(/href="#div-([\d.]+)"/g),m=>m[1]);
-        assert.equal(targets.join(','),volumes[i].sections.map(s=>s[0]).join(','));
+      for(const [i,[,bookNum,body]] of sections.entries()){
+        assert.equal(+bookNum,volumes[i].number);
+        const targets=Array.from(body.matchAll(/href="#ch-([\d.]+)"/g),m=>m[1]);
+        assert.equal(targets.join(','),book.volumes[i+1].map(c=>c.id).join(','));
+        for(const c of book.volumes[i+1])for(const sid of c.sections)assert(body.includes('href="#s-'+sid+'"'));
       }
       for(const c of chapters)assert(html.includes('href="#'+api.chapterId(c)+'"'));
     }
@@ -181,7 +190,7 @@ async function test(){
     else if(id!=='G026'&&notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
   };
   const tree=api.contentsTree();
-  for(const div of allDivisions.keys())assert(tree.includes('href="#div-'+div+'"'));
+  for(const sid of Object.keys(book.heads))if(sid[0]!=='0')assert(tree.includes('href="#s-'+sid+'"'));
   for(const id of ['main-results',...volumes.map(v=>'book-'+v.number)])assert(tree.includes('href="#'+id+'"'));
   for(const id of [...Object.keys(tags),...Object.keys(manifest.aliases).filter(k=>!Object.hasOwn(tags,k))]){
     const body=await api.citationBody(id);
@@ -215,6 +224,9 @@ async function test(){
     if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
     if(/^E\d{6}L\d{6}$/.test(id)){
       const meta=await api.moduleData(+id.slice(1,7));assert(meta&&+id.slice(8)<=meta.lines,id);continue;
+    }
+    if(/^s-[\d.]+-\d+$/.test(id)){
+      const [,sid,step]=id.split('-');assert(book.heads[sid]?.steps>=Number(step),id);continue;
     }
     const k=manifest.aliases[id]||id;
     assert(/^X\d{6}N\d{5}$/.test(k),id);

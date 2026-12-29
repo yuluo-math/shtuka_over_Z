@@ -1,0 +1,468 @@
+'use strict';
+// The printed numbers describe this arrangement. X…N… and E…L… always
+// address the pinned source, independently of chapter or subsection order.
+const Book=(()=>{
+  const {heads,volumes:plan,legacy,counts}=monograph;
+  const byChapter=new Map(Object.values(plan).flat().map(c=>[c.id,c]));
+  const sids=Object.keys(heads);
+  const cids=[...byChapter.keys()].filter(c=>c[0]!=='0').concat('0.1');
+  const vOf=sid=>Number(sid.split('.')[0]);
+  const cOf=sid=>sid.split('.').slice(0,2).join('.');
+  const short=sid=>sid.slice(sid.indexOf('.')+1);
+  const vTitle=v=>v?'Volume '+roman[v]:'Appendix';
+  const heading=sid=>(vOf(sid)?'§'+short(sid):'Appendix')+' · '+heads[sid].title;
+  const readVolume=v=>dataFile('book/'+v+'.pack');
+  const where=i=>dataFile('book/where.pack').then(rows=>rows[i]);
+  const loc=(sid,k=1)=>'s-'+sid+(k>1?'-'+k:'');
+  const xExamples=new Map(Object.entries(edition.exampleNotes||{}).map(([x,u])=>[u,x]));
+  const canon=id=>xExamples.get(id)||canonical(id);
+  const isTagKey=id=>/^X\d{6}N\d{5}$|^E\d{6}L\d{6}$/.test(id);
+  const chapterLink=c=>entryRef('ch-'+c.id,(vOf(c.id)?'Chapter '+short(c.id)+' · ':'')+c.title);
+  const vlink=v=>v?entryRef('vol-'+v,vTitle(v)+' · '+volumes[v-1].title):entryRef('challenge','Challenge');
+  const trail=(sid,inside=false)=>crumb([entryRef('volumes','Contents'),vlink(vOf(sid)),chapterLink(byChapter.get(cOf(sid))),...(inside?[entryRef(loc(sid),heading(sid))]:[])]);
+  let openProofs=false;
+  try{openProofs=localStorage.getItem('handbook:proofs')==='open'}catch{}
+  const toolbar=()=>`<div class="proof-switch" role="group" aria-label="Proofs throughout the book"><button type="button" data-proofs="open">Expand all proofs</button><span>·</span><button type="button" data-proofs="close">Collapse all proofs</button></div>`;
+  function switchProofs(expand){
+    openProofs=expand;
+    try{localStorage.setItem('handbook:proofs',expand?'open':'closed')}catch{}
+    for(const box of main.querySelectorAll('details.book-proof,details.preview-proof'))box.open=expand;
+  }
+  function qualityMark(k,q,e,authored,kind){
+    if(e.placeholder)return 'Specification · placeholder';
+    if(kind==='axiom')return 'Axiom · assumed';
+    if(kind==='opaque')return 'Opaque declaration';
+    if(!authored)return 'Automatic draft · unreviewed';
+    if(!q)return (e.shared?'Shared text':'Editorial draft')+' · unreviewed';
+    if(q[1]&&(q[0]&1)&&((q[0]&2)||!['theorem','lemma','example'].includes(kind)))return 'Source comparison recorded';
+    return 'Editorial draft · review in progress';
+  }
+  function proofPanel(e,content,title='Proof',draft=false){
+    if(!content)return '';
+    return `<details class="book-proof" ${openProofs?'open':''}><summary>${esc(title)}${draft?'<small>Draft</small>':''}</summary><div class="argument">${content}</div></details>`;
+  }
+  function reviewMark(label,q){
+    if(!q?.[1])return `<span class="book-status">${esc(label)}</span>`;
+    return `<details class="book-review"><summary>${esc(label)}</summary><p>${esc(q[1])}</p><small>Internal comparison with the pinned source. No independent certification.</small></details>`;
+  }
+  function proofMarkup(e,auto,solution,q,authored){
+    const type=e.kind||auto?.kind;
+    const proof=e.proof||auto?.proof||'';
+    const heading=e.placeholder?'Proof status':['Definition','Construction','Instance','Notation','Abbreviation','Structure','Class'].includes(type)?'Construction and verification':'Proof';
+    let body=proof;
+    if(e.placeholder&&!proof)body='<p>The specification leaves this assertion open.</p>';
+    if(authored&&e.proof&&auto?.proof&&!e.placeholder&&!(q?.[0]&2)&&auto.proof!==e.proof&&!/status/i.test(auto.proofTitle||'')){
+      body+=`<details class="connections step-reading"><summary>Compare the automatic draft <small>Unreviewed</small></summary>${auto.proof}</details>`;
+    }
+    return proofPanel(e,body,heading,!e.placeholder&&!(q?.[0]&2))+
+      (solution?.mode==='solution'?proofPanel(e,`<p>See ${entryRef(solution.id,solution.title)} for the submitted solution.</p>${solution.proof}`,'Submitted argument',true):'');
+  }
+  function citationKeys(id,back){
+    const names=new Set([id,canon(id),named(canon(id))]);
+    return new Set([...names].flatMap(k=>back?[...(noteLinks.get(k)||[])]:edition.notes[k]?.[3]||[]).map(canon).filter(k=>!names.has(k)));
+  }
+  function linksBox(key,j,back){
+    return `<details class="entry-links connections" data-book-links="${back?'in':'out'}" data-key="${key}" data-ordinal="${j}"><summary>${back?'Used by':'Dependencies'}</summary><div class="links-body"></div></details>`;
+  }
+  async function showLinks(box){
+    if(!box.open||box.dataset.loaded)return;
+    box.dataset.loaded='yes';
+    const node=box.querySelector('.links-body'),key=box.dataset.key,back=box.dataset.bookLinks==='in';
+    node.innerHTML='<p class="hint" role="status">Opening references…</p>';
+    try{
+      const i=+key.slice(1,7),j=+box.dataset.ordinal;
+      const table=await Concordant.load(i);
+      if(!table)throw Error('Reference data are unavailable.');
+      const {refs,ins,external}=table(j);
+      const note=(await noteData(i)).find(row=>canon(row.id)===key);
+      const all=new Map();
+      for(const k of citationKeys(note?.id||key,back))all.set(k,{k,role:'Text'});
+      if(!back)for(const [label,,,,id] of note?.sources||[])if(id&&isTagKey(canon(id)))all.set(canon(id),{k:canon(id),role:'Source',label});
+      const items=back?ins.map(n=>({id:Concordant.address(n),n})):refs.values();
+      for(const {id,n,source,token} of items){
+        const k=canon(id);
+        if(k!==key&&!all.has(k))all.set(k,{k,n,token,role:back?'Mention':source?'Argument':'Statement'});
+      }
+      const rows=[...all.values()],size=12;
+      let stamp=0;
+      const math=!back?Concordant.mathLinks(external):'';
+      async function draw(page){
+        const current=++stamp;
+        const body=await Promise.all(rows.slice((page-1)*size,page*size).map(async r=>{
+          const k=named(r.k),stamp=edition.notes[k];
+          let label=stamp?.[1]||r.label;
+          if(!label&&r.n)label=(await Concordant.label(r.n))[1];
+          if(!label&&isTagKey(r.k)){
+            const m=await moduleData(+r.k.slice(1,7));
+            if(r.k[0]==='X')label=viewTitle(m,+r.k.slice(8)-1);
+            else label='Example at line '+Number(r.k.slice(8));
+          }
+          label=label||tags[k]?.title||r.token||k;
+          return `<li><div class="reference-label">${entryRef(k,label)} <small>${esc(k)} · ${r.role}</small></div></li>`;
+        }));
+        if(current!==stamp||!node.isConnected)return;
+        node.innerHTML=`<p class="hint">${rows.length?units(rows.length,'reference')+'. ':'No local reference recorded. '}Links include editorial citations and written names. Inferred dependencies may be missing.</p>${body.length?'<ul class="entry-ref-list">'+body.join('')+'</ul>':''}${resultsPager(rows.length,page,size)}${math}${!back&&note?sourceRefs(note):''}`;
+        bindPanels(node);
+      }
+      node.onclick=event=>{
+        const b=event.target.closest('[data-page]');
+        if(b&&b.closest('.links-body')===node)draw(+b.dataset.page).then(()=>box.querySelector('summary').scrollIntoView({block:'start'})).catch(failed);
+      };
+      await draw(1);
+    }catch(error){failed(error)}
+    function failed(err){
+      delete box.dataset.loaded;
+      node.textContent=err.message+' Close and reopen to retry.';
+    }
+  }
+  function entry(parsed,entries,j,sid,step,numberInSection,pack,mode='chapter'){
+    const m=parsed.model,raw=m.headers[j][3]||entryId(m.i,j+1);
+    const here=entries.filter(e=>canon(e.id)===raw||canon(e.id).startsWith(raw+'F'));
+    const note=here.find(e=>canon(e.id)===raw),q=pack.reviews[raw];
+    const kind=manifest.kinds[m.headers[j][1]];
+    const auto=(!note||(!(q?.[0]&2)&&!note.placeholder))?parsed.get(j):null;
+    const e=note||auto;
+    const authored=!!note||!!e.shared;
+    const answer=m.i===2911?m.parallel?.[j+1]:null;
+    const label=qualityMark(raw,q,e,authored,kind);
+    const tag=e.id,level=mode==='page'?'h1':mode==='inline'?'h3':'h4';
+    const position=(vOf(sid)?short(sid):'A')+'.'+numberInSection;
+    const key=mode==='inline'?'':` id="note-${tag}" tabindex="-1"`;
+    const pairing=parsed.pairs?.(j)||'';
+    const printedTag=Object.hasOwn(tags,tag)?tag:raw[0]==='E'?raw:tag;
+    const showSource=textPanel(m,e.start,e.end,false,'Lean code');
+    const mention=kind==='axiom'?'<p>This assertion is assumed without proof.</p>':'';
+    const supplements=here.filter(a=>a!==note).map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${proofPanel(a,a.proof,'Verification',true)}${textPanel(m,a.start,a.end,false,'Lean code')}</section>`).join('');
+    return `<section class="mathematical-note book-entry"${key} data-address="${raw}">
+      <div class="book-byline"><a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>
+        <span class="entry-kind">${esc(e.kind)} ${position}</span>${reviewMark(label,q)}</div>
+      <${level}>${esc(e.title)}</${level}>
+      <div class="note-body">${mention}${e.body}</div>${sharedNotice(e.shared)}
+      ${proofMarkup(e,auto,answer,q,authored)}
+      ${showSource}
+      ${linksBox(raw,j,false)}${linksBox(raw,j,true)}
+      <div class="book-foot">${directLink(raw,'Permalink')} ${entryRef(loc(sid,step),'§ '+heading(sid).replace(/^§/,'')+' · '+step)} ${pin(m,e.start,e.end,'Lean source · '+e.start+'–'+e.end)}</div>
+      ${pairing}${supplements}</section>`;
+  }
+  async function address(id){
+    await inventory();
+    const key=canon(id);
+    if(!isTagKey(key))return null;
+    const i=Number(key.slice(1,7));
+    if(i>manifest.last)return null;
+    const [m,entries,[sid,first,offset]]=await Promise.all([moduleData(i),noteData(i),where(i)]);
+    const [parsed,pack]=await Promise.all([readFile(m),readVolume(vOf(sid))]);
+    const j=key[0]==='E'?parsed.model.headers.findIndex(row=>row[3]===key):Number(key.slice(8))-1;
+    if(j<0||!parsed.model.headers[j])return null;
+    const at=readingOrder(parsed.model).indexOf(j);
+    const steps=pack.sections[sid].steps;
+    let step=first;
+    while(steps[step]&&steps[step][2]<=offset+at)step++;
+    return {parsed,entries,j,sid,step,n:offset+at+1,pack};
+  }
+  async function single(id,mode='page'){
+    const info=await address(id);
+    if(!info)return;
+    const {parsed,entries,j,sid,step,n,pack}=info;
+    const html=entry(parsed,entries,j,sid,step,n,pack,mode);
+    if(mode==='inline')return `<article class="inline-reading">${html}</article>`;
+    const model=parsed.model,seq=pack.sections[sid].steps;
+    const surround=`<div class="reading single-reading" data-section="${sid}"><article>${toolbar()}${html}<p class="related">${entryRef(loc(sid,step),'Read the surrounding subsection →')}</p>${turn(sid,step,seq.length)}</article></div>`;
+    return {title:id+' · '+viewTitle(model,j),body:trail(sid,true)+surround,view:'volumes',bind:()=>bindPanels()};
+  }
+
+
+  function turn(sid,step,total){
+    const pos=sids.indexOf(sid),prev=sids[pos-1],next=sids[pos+1];
+    const a=step>1?loc(sid,step-1):prev?loc(prev,heads[prev].steps):'';
+    const b=step<total?loc(sid,step+1):next?loc(next):'';
+    const link=(key,title,hint)=>key?`<a href="#${key}" title="${esc(hint)}">${title}</a>`:'<span></span>';
+    return `<nav class="chapter-turn" aria-label="Reading order">${link(a,'← Previous',step>1?'Previous subsection':heads[prev]?.title)}${link(step>1?loc(sid):'ch-'+cOf(sid),'↑ Up',step>1?heads[sid].title:byChapter.get(cOf(sid)).title)}${link(b,'Next →',step<total?'Next subsection':heads[next]?.title)}</nav>`;
+  }
+  function contents(v,expand=false){
+    return `<ol class="chapter-list">${plan[v].map(ch=>`<li>
+      <div class="chapter-row"><a href="#ch-${ch.id}"><span>${pad(short(ch.id))}</span>${esc(ch.title)}</a>
+      <button type="button" aria-expanded="${expand}" aria-controls="list-${ch.id}" aria-label="Sections of ${esc(ch.title)}" data-sections>${units(ch.sections.length,'section')} ${resultChevron}</button></div>
+      <ol class="subdirs" id="list-${ch.id}" ${expand?'':'hidden'}>${ch.sections.map(sid=>`<li><a href="#${loc(sid)}"><span>${short(sid)}</span>${esc(heads[sid].title)}</a></li>`).join('')}</ol>
+    </li>`).join('')}</ol>`;
+  }
+  function sectionList(ids){
+    return `<ol class="book-sections">${ids.map(sid=>{
+      const head=heads[sid];
+      return `<li><a href="#${loc(sid)}">${esc(heading(sid))}</a> <small>${units(head.count,'entry','entries')}</small>${head.objective?'<p>'+esc(head.objective)+'</p>':''}</li>`;
+    }).join('')}</ol>`;
+  }
+  function chapter(cid){
+    const ch=byChapter.get(cid);
+    if(!ch)return;
+    const v=vOf(cid),j=cids.indexOf(cid);
+    const bar=`<nav class="chapter-turn" aria-label="Chapters">${j?entryRef('ch-'+cids[j-1],'← Previous'):'<span></span>'}${entryRef(v?'vol-'+v:'challenge','↑ Up')}${cids[j+1]?entryRef('ch-'+cids[j+1],'Next →'):'<span></span>'}</nav>`;
+    return {title:ch.title,body:crumb([entryRef('volumes','Contents'),vlink(v)])+
+      `<div class="reading"><article>${bar}${pageHead(v?vTitle(v)+' · Chapter '+short(cid):'Appendix',esc(ch.title),esc(ch.objective))}${sectionList(ch.sections)}${bar}</article></div>`};
+  }
+  function sTitle(sid,step,k){
+    const text=step[0].trim();
+    return text?text.charAt(0).toUpperCase()+text.slice(1):heads[sid].title+' · '+k;
+  }
+  function sublist(sid,steps,current,side=false){
+    const total=steps.length,perPage=36;
+    const render=(a,b)=>steps.slice(a,b).map((step,j)=>{
+      const n=a+j+1;
+      return `<a href="#${loc(sid,n)}" data-step-link="${n}" ${n===current?'aria-current="location"':''}><span>${short(sid)}.${n}</span>${esc(sTitle(sid,step,n))}</a>`;
+    }).join('');
+    const from=Math.floor((current-1)/perPage)*perPage;
+    return `<div class="subsection-menu" data-from="${from}">${total>perPage?'<input type="search" placeholder="Find a subsection…" aria-label="Find a subsection">':''}<div class="step-links">${render(from,from+perPage)}</div>${resultsPager(total,1+from/perPage,perPage)}</div>`;
+  }
+  function stepIndex(sid,steps,k){
+    return `<aside class="step-index"><a class="back" href="#ch-${cOf(sid)}">↑ ${esc(byChapter.get(cOf(sid)).title)}</a><div class="eyebrow">${esc(heading(sid))}</div>${sublist(sid,steps,k,true)}<a href="#progress">Editorial progress</a></aside>`;
+  }
+  function attachMenu(box,sid,steps,k){
+    if(!box)return;
+    const search=box.querySelector('input'),perPage=36;
+    const links=box.querySelector('.step-links');
+    const items=steps.map((step,j)=>[j+1,sTitle(sid,step,j+1)]);
+    function draw(page){
+      const terms=norm(search?.value||'').split(/\s+/);
+      const rows=search?.value?items.filter(([n,t])=>terms.every(s=>norm(n+' '+t).includes(s))):items;
+      const from=perPage*(page-1);
+      box.dataset.from=from;
+      links.innerHTML=rows.slice(from,from+perPage).map(([n,t])=>`<a href="#${loc(sid,n)}" data-step-link="${n}" ${n===k?'aria-current="location"':''}><span>${short(sid)}.${n}</span>${esc(t)}</a>`).join('')||'<p>No matching subsection.</p>';
+      box.querySelector('.pagination')?.remove();
+      box.insertAdjacentHTML('beforeend',resultsPager(rows.length,page,perPage));
+    }
+    box.addEventListener('click',ev=>{
+      const b=ev.target.closest('[data-page]');
+      if(b){draw(+b.dataset.page);box.scrollIntoView({block:'nearest'})}
+      const link=ev.target.closest('[data-step-link]');
+      if(link){
+        const target=document.getElementById('sub-'+sid+'-'+link.dataset.stepLink);
+        if(target&&link.dataset.stepLink!=='1'){
+          ev.preventDefault();
+          target.scrollIntoView({block:'start'});
+          target.focus({preventScroll:true});
+        }
+      }
+    });
+    search?.addEventListener('input',()=>draw(1));
+    return next=>{
+      k=next;
+      if(!search?.value&&Math.floor((k-1)/perPage)!==Number(box.dataset.from)/perPage)draw(Math.ceil(k/perPage));
+      for(const a of links.querySelectorAll('[aria-current]'))a.removeAttribute('aria-current');
+      const target=links.querySelector('[data-step-link="'+k+'"]');
+      if(!target)return;
+      target.setAttribute('aria-current','location');
+      const rail=box.closest('#rail-context');
+      if(rail&&!rail.hidden){
+        const item=target.getBoundingClientRect(),view=rail.getBoundingClientRect();
+        if(item.top<view.top||item.bottom>view.bottom)rail.scrollTop+=item.top-view.top-64;
+      }
+    };
+  }
+  function sourceIndex(files){
+    return `<details class="connections book-files"><summary>Lean source files <small>${number(files)}</small></summary>
+      <p class="hint">Open a file for its original source, line numbers, imports and reverse imports.</p>
+      <div class="book-file-content"></div></details>`;
+  }
+  async function fillFiles(container,sid,ids,div){
+    const target=container.querySelector('.book-file-content');
+    if(!container.open||container.dataset.started)return;
+    container.dataset.started='yes';
+    target.innerHTML='<p class="hint" role="status">Opening file index…</p>';
+    try{
+      const tables=div?[div]:Object.keys(legacy).filter(k=>legacy[k].includes(sid));
+      const rows=new Map();
+      for(const t of tables){
+        const block=await dataFile('divisions/'+t+'.pack');
+        for(const row of block.rows)rows.set(row[0],row);
+      }
+      if(sid==='0.1.1'){
+        const m=await moduleData(2911);
+        rows.set(m.i,[m.i,m.path,m.lines,m.headers.length,0]);
+      }
+      const files=ids?ids.map(i=>rows.get(i)):[...rows.values()];
+      if(!files.length||!files.every(Boolean))throw Error('The file index is incomplete.');
+      const normalized=files.map(([i,path])=>norm(path+' '+i+' '+(edition.titles[i]||'')));
+      target.innerHTML=listQuery('Find a source file…');
+      bindList(target,{rows:files.map((row,i)=>[row,normalized[i]]),html:([r])=>divRow(r),matches:([r,s],q)=>q.every(w=>s.includes(w)),size:25,noun:'source file'});
+    }catch(e){delete container.dataset.started;target.textContent=e.message+' Close and reopen to retry.'}
+  }
+  function intro(sid,steps,k){
+    const head=heads[sid],guide=edition.divisions[head.division];
+    const chapter=byChapter.get(cOf(sid));
+    const requires=head.requires.filter(([s])=>heads[s].count>0);
+    const principal=guide?.links?.at(-1);
+    const goal=head.objective?esc(head.objective):principal?'Establish the result on '+entryRef(...principal)+'.':esc(chapter.objective);
+    const dependency=requires.length?`<details class="section-prereqs"><summary>${units(requires.length,'related section')}</summary><ul>${requires.map(([id,n])=>`<li>${entryRef(loc(id),heading(id))} <small>${units(n,'source import')}</small></li>`).join('')}</ul></details>`:'';
+    const links=guide?.links||[];
+    const landmarks=links.length?links:steps.length?[steps[0],steps[Math.floor(steps.length/2)],steps.at(-1)].filter((x,j,a)=>a.indexOf(x)===j).map(([title,key])=>[key,title]):[];
+    const path=landmarks.length?`<div class="section-links"><h3>Results in this section</h3><ol>${landmarks.filter(([key,title])=>key&&title).map(([key,title])=>`<li>${entryRef(key,title)}</li>`).join('')}</ol></div>`:'';
+    const context=guide?.body||'<p>'+esc(head.background||'')+'</p>';
+    const first=steps.length?`<p class="start-reading">${entryRef(loc(sid),'Read from the beginning →')}</p>`:'';
+    const text=`<div class="section-intro"><p><strong>Main objective.</strong> ${goal}</p>
+      <h3>Background and notation</h3>${context}${path}${dependency}
+      ${head.remark?'<p class="book-remark"><em>Remark.</em> '+esc(head.remark)+'</p>':''}
+      </div>`;
+    return (k>1?`<details class="section-summary"><summary>Introduction and notation</summary>${text}${first}</details>`:text)+
+      (steps.length>1?`<details class="section-summary"><summary>Subsections <small>${number(steps.length)}</small></summary>${sublist(sid,steps,k)}</details>`:'');
+  }
+  async function renderStep(pack,sid,k){
+    const step=pack.sections[sid].steps[k-1];
+    const title=sTitle(sid,step,k);
+    let pos=step[2];
+    const tasks=step[3].map(([i,a,b])=>{
+      const offset=pos;
+      pos+=b-a;
+      return (async()=>{
+        const [parsed,entries]=await Promise.all([moduleData(i).then(readFile),noteData(i)]);
+        const order=readingOrder(parsed.model);
+        if(b>order.length)throw Error('The source and section ranges differ. Reload this page.');
+        return order.slice(a,b).map((j,t)=>entry(parsed,entries,j,sid,k,offset+t+1,pack)).join('');
+      })();
+    });
+    const groups=await Promise.all(tasks);
+    return `<section class="book-step" id="sub-${sid}-${k}" data-step="${k}" tabindex="-1"><h2><span>${short(sid)}.${k}</span> ${esc(title)}${anchor(loc(sid,k),title)}</h2>${groups.join('')}</section>`;
+  }
+  function bindReading(sid,pack,k){
+    const box=main.querySelector('.book-reading');
+    if(!document.createElement||!box)return;
+    const {steps,files}=pack.sections[sid];
+    bindPanels(box);
+    const tech=box.querySelector('.book-files');
+    tech.addEventListener('toggle',()=>fillFiles(tech,sid,files));
+    if(!steps.length)return;
+    const menus=Array.from(box.querySelectorAll('.subsection-menu'),m=>attachMenu(m,sid,steps,k));
+    let active=k,busy=false,last=k;
+    const start=box.querySelector('.section-turn'),end=box.querySelector('.last-turn');
+    const container=box.querySelector('.chapter-text'),more=box.querySelector('.continue');
+    function observeStep(){
+      if(!box.isConnected)return;
+      const top=$('.mast').offsetHeight+105;
+      let n=k;
+      for(const el of container.querySelectorAll('.book-step')){
+        if(el.getBoundingClientRect().top>top)break;
+        n=+el.dataset.step;
+      }
+      if(n===active)return;
+      active=n;
+      menus.forEach(fn=>fn(n));
+      start.innerHTML=turn(sid,n,steps.length);
+    }
+    let queue=false;
+    const scroll=()=>{
+      if(!queue){
+        queue=true;
+        requestAnimationFrame(()=>{queue=false;observeStep()});
+      }
+    };
+    window.addEventListener('scroll',scroll,{passive:true});
+    const obs=more&&'IntersectionObserver' in window?new IntersectionObserver(events=>{
+      if(events.some(x=>x.isIntersecting))advance();
+    },{rootMargin:'900px 0px'}):null;
+    async function advance(){
+      if(busy||last>=steps.length||!box.isConnected)return;
+      busy=true;
+      obs?.unobserve(more);
+      more.textContent='Opening next subsection…';
+      try{
+        const markup=await renderStep(pack,sid,last+1);
+        if(!box.isConnected)return;
+        container.insertAdjacentHTML('beforeend',markup);
+        bindPanels(container.lastElementChild);
+        last++;
+        end.innerHTML=turn(sid,last,steps.length);
+        if(last===steps.length){more.remove();obs?.disconnect()}
+        else {more.textContent='Continue reading ↓';obs?.observe(more)}
+        scroll();
+      }catch(err){more.textContent=err.message+' Try again ↓'}
+      finally{busy=false}
+    }
+    if(more){more.onclick=advance;obs?.observe(more)}
+    cleanup=()=>{window.removeEventListener('scroll',scroll);obs?.disconnect()};
+  }
+  let cleanup;
+  function detach(){cleanup?.();cleanup=null}
+  async function section(sid,k=1,old=''){
+    const head=heads[sid];
+    if(!head||k<1||k>Math.max(1,head.steps))return;
+    const v=vOf(sid),pack=await readVolume(v);
+    const {steps,files}=pack.sections[sid];
+    const text=steps.length?await renderStep(pack,sid,k):
+      files.map(i=>edition.moduleGuides[i]?`<div class="note-body">${edition.moduleGuides[i]}</div>`:'').join('')+
+      '<p class="hint">This section collects earlier material. Its sources introduce no new declaration.</p>';
+    const turner=turn(sid,k,steps.length);
+    const body=trail(sid)+`<div class="reading book-reading" data-section="${sid}" ${old?'id="div-'+old+'"':''}>
+      ${steps.length?stepIndex(sid,steps,k):''}<article>
+      <div class="section-turn">${turner}</div>
+      <header class="section-title"><div class="eyebrow">${vTitle(v)} · ${v?'Section '+short(sid):'Specifications'}</div>
+      <h1>${esc(head.title)}</h1><div class="book-tools"><span>${units(head.count,'entry','entries')}</span>${toolbar()}</div></header>
+      ${intro(sid,steps,k)}
+      <div class="chapter-text">${text}</div>
+      ${steps.length>k?'<button class="continue" type="button">Continue reading ↓</button>':''}
+      ${sourceIndex(head.files)}<div class="last-turn">${turner}</div>
+      </article></div>`;
+    return {title:head.title,body,bind:()=>bindReading(sid,pack,k)};
+  }
+  async function oldSection(div){
+    const ids=legacy[div];
+    if(!ids)return;
+    if(ids.length===1)return section(ids[0],1,div);
+    const {v,row:[,raw,n]}=allDivisions.get(div);
+    const title=readable(raw);
+    return {title,body:crumb(ancestry(div))+`<div id="div-${div}" class="reading" data-section="${ids[0]}"><article>
+      ${pageHead(vTitle(v.number),esc(title),'This material is now organized in '+units(ids.length,'section')+'.')}
+      ${edition.divisions[div].body}${sectionList(ids)}${sourceIndex(n)}</article></div>`,bind(){
+        if(!document.createElement)return;
+        const tech=main.querySelector('.book-files');
+        tech.addEventListener('toggle',()=>fillFiles(tech,null,null,div));
+      }};
+  }
+
+
+  function progress(){
+    const t=monograph.total;
+    const fields=[['entries','Total'],['integrated','In text'],['notes','Individual notes'],['statements','Statements'],['proofs','Proofs'],['reviewed','Reviewed'],['untouched','Automatic only'],['outstanding','To review']];
+    const row=(title,stats)=>`<tr><th scope="row">${title}</th>${fields.map(([k])=>`<td>${number(stats[k])}</td>`).join('')}</tr>`;
+    const table=rows=>`<div class="coverage-table" role="region" tabindex="0" aria-label="Coverage figures"><table><thead><tr><th>Part</th>${fields.map(([,name])=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    const all=volumes.map(v=>row(entryRef('vol-'+v.number,roman[v.number]),counts[v.number])).join('')+row(entryRef('s-0.1.1','Appendix'),counts[0])+row('Total',t);
+    const desc=`<div class="edition-notes"><p><strong>In text</strong> counts declarations assigned to exactly one subsection, including anonymous instances and examples. The appendix keeps specifications separate from their solutions.</p>
+      <p><strong>Individual notes</strong> include first drafts and shared explanations of identical statements. <strong>Automatic only</strong> counts entries still awaiting an individual note. Unreviewed drafts may misstate hypotheses, notation or proof steps.</p>
+      <p><strong>Statements</strong> and <strong>Proofs</strong> count explicit completion records for the current wording. Proofs include verifications of constructions. A definition may need no proof. Summaries and automatic readings earn no completion credit.</p>
+      <p><strong>Reviewed</strong> requires a recorded internal comparison with the source, including the argument for proved assertions. These are AI-assisted editorial checks. No independent mathematical certification or recompilation of the development is implied. <strong>To review</strong> includes all other entries.</p>
+      <p>The specification contains ${number(t.placeholders)} placeholders. Each remains marked and paired with its submitted solution. The inventory counts ${units(t.axioms,'explicit axiom')} in these files. This count says nothing about axioms inherited from imported libraries.</p></div>`;
+    const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'written entry','written entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+
+      table(all)+desc+`<div class="coverage-by-volume">${[11,...volumes.filter(v=>v.number!==11).map(v=>v.number),0].map(v=>`<details class="connections" data-coverage="${v}"><summary>${v?vTitle(v)+' · '+esc(volumes[v-1].title):'Appendix'} <small>${number(counts[v].reviewed)} / ${number(counts[v].entries)} reviewed</small></summary><div></div></details>`).join('')}</div>`;
+    return {title:'Editorial progress',body,bind(){
+      for(const d of main.querySelectorAll('[data-coverage]'))d.addEventListener('toggle',async()=>{
+        const content=d.querySelector('div');
+        if(!d.open||content.querySelector('table'))return;
+        try{
+          const data=await dataFile('book/coverage.json');
+          const ids=plan[d.dataset.coverage].flatMap(ch=>ch.sections);
+          content.innerHTML=table(ids.map(id=>row(entryRef(loc(id),heading(id)),data.bySection[id])).join(''));
+        }catch(e){content.textContent=e.message}
+      });
+    }};
+  }
+  function install(){
+    main.addEventListener('click',ev=>{
+      const btn=ev.target.closest('[data-proofs]');
+      if(btn)switchProofs(btn.dataset.proofs==='open');
+      const b=ev.target.closest('[data-sections]');
+      if(b){
+        const box=document.getElementById(b.getAttribute('aria-controls'));
+        box.hidden=!box.hidden;
+        b.setAttribute('aria-expanded',String(!box.hidden));
+      }
+    });
+    main.addEventListener('toggle',ev=>{
+      const box=ev.target;
+      if(box.matches?.('[data-book-links]'))showLinks(box);
+    },true);
+  }
+  function register(directory){
+    for(const c of byChapter.values())directory.push({id:'ch-'+c.id,title:c.title,info:vTitle(vOf(c.id))+' · Chapter '+short(c.id),keywords:c.objective});
+    for(const [id,h] of Object.entries(heads))directory.push({id:loc(id),title:h.title,info:vTitle(vOf(id))+' · §'+short(id),keywords:[h.objective,h.background,h.remark].join(' ')});
+    directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});
+  }
+  return {section,chapter,single,oldSection,toolbar,contents,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
+})();

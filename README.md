@@ -2,9 +2,9 @@
 
 [Main Results](https://yuluo-math.github.io/shtuka_over_Z/) · [Volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Full G026 guide](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026)
 
-The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar separates volume links from the buttons that reveal their divisions. **This page** lists local entries while reading a chapter.
+The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar separates volume links from the buttons that reveal chapters and sections. **This page** lists local entries while reading a chapter.
 
-Browse 15 volumes with all 190 source divisions expanded on the homepage. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
+Browse all 15 volumes and their chapters on the homepage. Each chapter opens to show its sections. The 190 original division links still work. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
 
 Start with [the seven fields of ShtukaOf](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Statement/RepresentationHasShtuka.lean#L30-L47). Follow [Theorem D for a fixed system](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Shtuka/RepresentationHasShtuka.lean#L51-L97), [the existence theorem](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Shtukas.lean#L7-L14) and [the additional clauses of G026](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Definitions.lean#L62-L63).
 
@@ -22,11 +22,15 @@ Editors can write LaTeX inside `\( … \)` and `\[ … \]`, with doubled backsla
 
 ## Reading and editing
 
-A module opens with its mathematical text. Each entry gives its statement, definition or construction in English, then the proof when one is provided, then the folded Lean source. Long files are paginated. [A single theorem](https://yuluo-math.github.io/shtuka_over_Z/#X000000N00001) and [a chapter](https://yuluo-math.github.io/shtuka_over_Z/#m-047635) illustrate the two views.
+Open [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), then [Places, readings and the shtuka problem](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) or [the two existence problems](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.4). Statements run continuously in the body of the chapter. Further subsections load as the reader approaches them. The right-hand control beside a chapter title reveals its sections.
 
-Every division opens with a subject introduction. In 176 divisions a selected statement and proof appear above the module index, with the Lean source folded. Ten more divisions illustrate a definition, notation or construction. Four have no independent declaration. The module count at the top of each page jumps to its file search. The selections in `content/selections.json` refer directly to notes in the same division.
+**Expand all proofs** and **Collapse all proofs** also set the initial state for subsequent passages. The Lean code, dependencies and backlinks have independent controls. **Lean source files** at the end of a section preserves its technical index. The source matches and editorial citations in the reference lists do not capture all inferred dependencies.
 
-**Expository note** identifies individually written prose. **English rendering · automatic** identifies a source-based reading generated in the browser by the scripts in `reader/`. The reader tracks section binders, displays fields and witness choices, and describes the written proof steps. It does not run Lean. Inferred types, overloaded names, tactic goals and nested terms can be misread. A placeholder in a specification has no proof. Each of the 5,231 specifications links to its solution counterpart. There are 558 dedicated notes and 4,673 shared with matching declarations in the solution. The 516 placeholder entries show the submitted argument separately. The original text remains available for comparison.
+[Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) separates placement in the text from completion of the mathematics. Every source entry has an address. Many passages are still automatic drafts, and individual editorial notes may be incomplete. Source comparisons are internal, AI-assisted checks. They do not certify the mathematics or a successful Lean build.
+
+- `content/chapters.json` gives the thematic plan. Within each section supporting imports precede their uses. The ordering leaves the source ordinals unchanged. `monograph.js` and `library/book/` contain the generated directory, body ranges, reverse lookup and [per-section counts](library/book/coverage.json).
+- `content/reviews.json` records the content fingerprint, completion flags (1 for a statement, 2 for a proof or verification) and the mathematical comparison for a tag. Editing the mathematical text invalidates its check. A matched declaration or a successful typesetting test earns no review credit.
+- `tools/check_book.py` unpacks the published ranges and checks assignment, ordering, gaps, overlaps, reverse addresses, progress totals and review records. Its input includes anonymous instances, examples, irreducible definitions and the separate [specification appendix](https://yuluo-math.github.io/shtuka_over_Z/#s-0.1.1).
 
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
@@ -56,6 +60,8 @@ Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
 
 ```sh
 python3 -B tools/build_notes.py
+python3 -B tools/build_book.py
+python3 -B tools/check_book.py
 python3 -B tools/refresh.py
 python3 -B tools/check_inventory.py
 node tools/check_pairs.cjs

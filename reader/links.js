@@ -380,5 +380,5 @@ const Concordant=(()=>{
       });
     }
   }
-  return {load,prepare,markup,address,bind,preview,referenceRow,finder,predicate,matchTitle,libraryLabel};
+  return {load,prepare,markup,address,bind,preview,mathLinks,label,referenceRow,finder,predicate,matchTitle,libraryLabel};
 })();

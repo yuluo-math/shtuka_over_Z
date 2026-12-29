@@ -36,10 +36,18 @@ async function declarationPage(raw){
   }};
 }
 async function libraryView(id){
+  const section=/^s-(\d+\.\d+\.\d+)(?:-(\d+))?$/.exec(id);
+  if(section)return Book.section(section[1],+(section[2]||1));
+  if(id.startsWith('ch-'))return Book.chapter(id.slice(3));
+  if(id==='progress')return Book.progress();
+  if(/^(?:[A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5}|U\d{6}EXAMPLE)$/.test(id)){
+    const page=await Book.single(id);
+    if(page)return page;
+  }
   if(/^imports-\d+$/.test(id))return focusedModules(Number(id.slice(8)));
   if(/^c-\d{1,4}$/.test(id))return comparatorTarget(+id.slice(2));
   if(id.startsWith('U')&&Object.hasOwn(edition.notes,id))return supplemental(id);
-  if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return divisionPage(id.slice(4));
+  if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return Book.oldSection(id.slice(4));
   const moduleRoute=/^m-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
   if(moduleRoute)return modulePage(+moduleRoute[1],false,Number(moduleRoute[2]||1));
   const essay=/^read-(\d{1,6})(?:-(\d{1,5}))?$/i.exec(id);
