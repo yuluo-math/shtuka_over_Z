@@ -25,7 +25,7 @@ function cachedItem(key,loader){
 }
 async function download(file){
   const match=/^library\/notes\/(\d+)\.json$/.exec(file);
-  const hash=file==='library/parallel-notes.pack'?edition.parallelHash:file==='library/exports.pack'?edition.exportsHash:match?edition.noteHashes?.[+match[1]]:
+  const hash=file==='library/english.pack'?edition.englishHash:file==='library/parallel-notes.pack'?edition.parallelHash:file==='library/exports.pack'?edition.exportsHash:match?edition.noteHashes?.[+match[1]]:
     /^library\/(?:mathlib|(?:uses|mentions)\/\d+)\.pack$/.test(file)?edition.linkHash:null;
   const res=await fetch(hash?file+'?v='+hash:file);
   if(!res.ok)throw Error('Could not open '+file+' ('+res.status+').');
@@ -92,12 +92,12 @@ function resultsPager(n,page,size){
 }
 const listQuery=(label,extra='')=>`<div class="list-tools"><input type="search" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off" data-filter>${extra}</div>
   <div class="list-status" role="status"></div><div class="list-results"></div>`;
-function bindList(box,{rows,html,filters=[],matches,count,noun='item',sort,size=36,startPage=1,onPage}){
+function bindList(box,{rows,html,filters=[],matches,count,noun='item',sort,size=36,startPage=1,onPage,terms}){
   const search=box.querySelector('[data-filter]');
   let page=startPage;
   const output=box.querySelector('.list-results'),info=box.querySelector('.list-status');
   function show(move=false){
-    const q=norm(search?.value||'').split(/\s+/).filter(Boolean);
+    const q=terms?terms(search?.value||''):norm(search?.value||'').split(/\s+/).filter(Boolean);
     const list=rows.filter(r=>matches(r,q));
     if(sort)list.sort(sort);
     page=Math.max(1,Math.min(Math.ceil(list.length/size),page));

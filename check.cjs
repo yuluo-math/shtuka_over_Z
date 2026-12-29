@@ -125,6 +125,19 @@ async function test(){
       const tags=moduleNotes.get(+moduleNo).slice((page-1)*pageCapacity,page*pageCapacity);
       for(const tag of tags)assert(html.includes('id="note-'+tag+'"'),id+' missing '+tag);
     }
+    if(id==='find-notes'){
+      const index=await api.englishIndex();
+      assert.equal(index.length,Object.keys(edition.notes).length);
+      assert(index.every(r=>r.s&&(r.volume>0||r.i===2911)));
+      assert.equal(index.filter(r=>api.noteMatches(r,['x048655n00001'],'name','11')).length,1);
+      const words=api.noteTerms('“integral trace”');
+      assert.equal(words.length,1);
+      assert(index.some(r=>api.noteMatches(r,words,'argument','11')));
+      assert(get('.list-results').innerHTML.includes('data-note-preview'));
+      assert.match(api.noteQuote('f\x01n\x03 and ℤₚ < 3',['zp']),/f<sub>n<\/sub> and <mark>ℤₚ<\/mark> &lt; 3/);
+      assert.match(api.noteQuote('a\x02b\x01i\x03\x03',['i']),/<mark><sup><sub>i<\/sub><\/sup><\/mark>/);
+      assert(!api.noteQuote('<img src=x>',['img']).includes('<img'));
+    }
     if(id==='shtuka-files'){
       const all=api.shtukaDirectories(),files=all.flatMap(d=>d.files);
       assert.equal(new Set(files.map(f=>f.i)).size,453);

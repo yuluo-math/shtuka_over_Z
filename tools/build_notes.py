@@ -11,6 +11,7 @@ checks links, coordinates and file hashes, not the mathematical reasoning itself
 """
 import argparse,base64,collections,functools,gzip,hashlib,json,re
 from html.parser import HTMLParser
+from html import unescape
 from pathlib import Path
 from build_index import LIB,ROOT,encode,read,write_pack,tag
 M=read(LIB/'index.json')
@@ -73,6 +74,28 @@ def check_source(i,roots):
             assert base64.b64encode(hashlib.sha256(data).digest()).decode()==record(i)[6],p
             return data.decode('utf-8')
     raise FileNotFoundError(p)
+def searchable(html):
+    # Retain displayed prose only, including subscripts and link labels.
+    spaced=re.sub(r'</(?:li|p|div|ul|ol)>',' ',html or '')
+    assert not re.search(r'[\x01-\x03]',spaced)
+    spaced=spaced.replace('<sub>','\x01').replace('<sup>','\x02').replace('</sub>','\x03').replace('</sup>','\x03')
+    return ' '.join(unescape(re.sub(r'<[^>]+>','',spaced)).split())
+
+def search_index(bank):
+    # Keep the large search table out of the initial page load. Sources and
+    # links remain exclusively in the per-file notes used for reading.
+    text=[]
+    for i,entries in sorted(bank.items()):
+        div=record(i)[2]
+        for e in entries:
+            statement=searchable(e['body'])
+            proof='' if e.get('placeholder') else searchable(e.get('proof'))
+            assert statement and (proof or not e.get('proof') or e.get('placeholder'))
+            text.append([e['id'],div,e['name'],statement,proof])
+    table=LIB/'english.pack'
+    write_pack(table,text)
+    return hashlib.sha256(table.read_bytes()).hexdigest()[:12]
+
 def run(options):
     H.mkdir(exist_ok=True)
     bank=collections.defaultdict(dict)
@@ -193,6 +216,7 @@ def run(options):
         for dest in Body().validate(html):
             assert valid_address(dest,known) or dest=='concordance',(key,dest)
     register['moduleGuides']=guides
+    register['englishHash']=search_index(bank)
     if (LIB/'exports.json').exists():
         export=read(LIB/'exports.json')
         assert export['revision']==M['revision']

@@ -51,6 +51,7 @@ for(const [id,[i,title,kind]] of Object.entries(edition.notes)){
   if(!notes.has(id)&&!Object.hasOwn(tags,id))directory.push({id,title,info:kind+' · '+id,keywords:edition.titles[i]||''});
 }
 directory.push({id:'shtuka-files',title:'Shtukas over ℤ directory',info:'Volume XI',keywords:'Shtukas modules source files AbelianVarieties Theorem D Frobenius'});
+directory.push({id:'find-notes',title:'Search English statements and proofs',info:'English text',keywords:'expository full text word search mathematical argument construction'});
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
 directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});
 directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
@@ -203,7 +204,7 @@ function volume(v) {
 }
 function tagIndex(){
   return pageHead('Source concordance','Tag index','Each main tag pairs the specification in Challenge.lean with its submitted solution. The thematic tags retain the original source locations.')+
-    '<div class="jump"><a href="#notes">English notes →</a><a href="#challenge">All Challenge entries →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
+    '<div class="jump"><a href="#notes">English notes →</a><a href="#find-notes">Search English text →</a><a href="#challenge">All Challenge entries →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
     Object.entries({G:'Main results',S:'Shtukas',A:'Adelic models',W:'Weights'}).map(([letter,title])=>`
       <section id="group-${letter}" tabindex="-1" class="taggroup"><h2>${title}</h2>
       ${Object.entries(tags).filter(([id])=>id.startsWith(letter)).map(([id,t])=>`

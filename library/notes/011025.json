@@ -1,5 +1,62 @@
 [
   {
+    "id": "X011025N00001",
+    "start": 10,
+    "end": 10,
+    "name": "PadicHodge.PadicCoeffField",
+    "kind": "Notation",
+    "title": "Coefficient fields inside the local algebraic closure",
+    "body": "<p>Fix a prime p. A coefficient field is any intermediate field ℚₚ ⊆ E ⊆ <a href=\"#X003080N00008\">ℚ̄ₚ</a>. Finite degree is imposed separately when needed.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Qp",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        45,
+        45,
+        "X003080N00008"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00002",
+    "start": 11,
+    "end": 17,
+    "name": "PadicHodge.OE",
+    "kind": "Definition",
+    "title": "The integral subalgebra of a coefficient field",
+    "body": "<p>For a <a href=\"#X011025N00001\">coefficient field</a> E take 𝓞<sub>E</sub> = {x ∈ E ∣ ‖x‖ ≤ 1}, viewed as a ℤₚ-subalgebra of ℚ̄ₚ.</p>",
+    "proof": "<p>Products stay in E and have norm at most one by multiplicativity. Sums stay in E and the ultrametric inequality bounds their norm by the maximum of the two norms. Every element of ℤₚ maps into E through ℚₚ and retains its norm in the algebraic closure.</p>",
+    "sources": [
+      [
+        "PadicHodge.PadicCoeffField",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        10,
+        10,
+        "X011025N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00003",
+    "start": 18,
+    "end": 19,
+    "name": "PadicHodge.IsUnif",
+    "kind": "Definition",
+    "title": "A uniformizer detected by its norm",
+    "body": "<p>For a <a href=\"#X011025N00001\">coefficient field K</a> and π ∈ ℚ̄ₚ, require π ∈ K, π ≠ 0 and ‖π‖ &lt; 1. Among elements of K of norm strictly below one, π must attain the largest norm.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.PadicCoeffField",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        10,
+        10,
+        "X011025N00001"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00004",
     "start": 21,
     "end": 21,
@@ -10,6 +67,32 @@
     "proof": "<p>Apply the pretilt domain theorem to ℂₚ and <a href=\"#X003080N00010\">its valuation ring</a>, where <a href=\"#X003080N00021\">p is a nonunit</a>. The induced multiplicative valuation on the pretilt vanishes only at zero. Hence a product of nonzero elements is nonzero. The ring is nontrivial because it has prime characteristic p.</p>"
   },
   {
+    "id": "X011025N00005",
+    "start": 23,
+    "end": 23,
+    "name": "PadicHodge.Cfl",
+    "kind": "Notation",
+    "title": "The tilt field",
+    "body": "<p>Take the fraction field C<sup>♭</sup> of the <a href=\"#X003080N00024\">integral tilt</a> 𝓞<sub>C<sup>♭</sup></sub>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "instance : IsDomain (Fl p)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        21,
+        21,
+        "X011025N00004"
+      ],
+      [
+        "PadicHodge.Fl",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        130,
+        130,
+        "X003080N00024"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00006",
     "start": 24,
     "end": 24,
@@ -18,6 +101,390 @@
     "title": "Characteristic of the tilt field",
     "body": "<p>For prime p, let C<sup>♭</sup> be the <a href=\"#X011025N00005\">fraction field</a> of the integral tilt of ℂₚ. Then C<sup>♭</sup> has characteristic p.</p>",
     "proof": "<p>The integral tilt has characteristic p and is <a href=\"#X011025N00004\">a domain</a>. Its canonical map to the fraction field is injective. Thus a natural multiple of 1 vanishes in the fraction field exactly when it vanishes in the tilt ring.</p>"
+  },
+  {
+    "id": "X011025N00007",
+    "start": 26,
+    "end": 26,
+    "name": "PadicHodge.WittVectorsOfTilt",
+    "kind": "Notation",
+    "title": "Witt vectors of the tilt field",
+    "body": "<p>Use the p-typical Witt ring W(<a href=\"#X011025N00005\">C<sup>♭</sup></a>). This allows Witt coordinates of negative valuation.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Cfl",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        23,
+        23,
+        "X011025N00005"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00008",
+    "start": 27,
+    "end": 27,
+    "name": "instance : Algebra ℤ_[p] (WittVectorsOfTilt p)",
+    "kind": "Construction",
+    "title": "Integral scalars on the Witt vectors of the tilt field",
+    "body": "<p>Equip <a href=\"#X011025N00007\">W(C<sup>♭</sup>)</a> with its ℤₚ-algebra structure.</p>",
+    "proof": "<p>Use the <a href=\"#X003080N00027\">canonical ring map from ℤₚ to Witt vectors</a> with coefficient ring C<sup>♭</sup> as the scalar map.</p>",
+    "sources": [
+      [
+        "PadicHodge.WittVectorsOfTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        26,
+        26,
+        "X011025N00007"
+      ],
+      [
+        "PadicHodge.zpW",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        133,
+        134,
+        "X003080N00027"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00009",
+    "start": 28,
+    "end": 28,
+    "name": "PadicHodge.ainfToWittTilt",
+    "kind": "Definition",
+    "title": "From integral Witt coordinates to the tilt field",
+    "body": "<p>Send <a href=\"#X003080N00025\">A<sub>inf</sub></a> to <a href=\"#X011025N00007\">W(C<sup>♭</sup>)</a> by applying the fraction-field inclusion to each Witt coordinate.</p>",
+    "proof": "<p>Witt functoriality gives the ring homomorphism. Its <a href=\"#X003080N00029\">compatibility with p-adic integers</a> makes it a ℤₚ-algebra map.</p>",
+    "sources": [
+      [
+        "PadicHodge.Ainf",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        131,
+        131,
+        "X003080N00025"
+      ],
+      [
+        "PadicHodge.WittVectorsOfTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        26,
+        26,
+        "X011025N00007"
+      ],
+      [
+        "PadicHodge.wittVector_map_padicInt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        138,
+        142,
+        "X003080N00029"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00010",
+    "start": 29,
+    "end": 30,
+    "name": "PadicHodge.σW",
+    "kind": "Definition",
+    "title": "Galois action on Witt vectors of the tilt field",
+    "body": "<p>For g ∈ <a href=\"#X003080N00009\">Γₚ</a>, let σ<sub>W</sub>(g) act on <a href=\"#X011025N00007\">W(C<sup>♭</sup>)</a> by extending the <a href=\"#X003080N00031\">action on the integral tilt</a> to fractions and then to Witt vectors.</p>",
+    "proof": "<p>The action on the integral tilt is injective, so it takes nonzero denominators to nonzero denominators. Apply Witt functoriality to the induced field map and use <a href=\"#X003080N00029\">compatibility with ℤₚ</a>.</p>",
+    "sources": [
+      [
+        "PadicHodge.σF_injective",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        85,
+        86,
+        "X006273N00036"
+      ],
+      [
+        "PadicHodge.Γ",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        46,
+        46,
+        "X003080N00009"
+      ],
+      [
+        "PadicHodge.WittVectorsOfTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        26,
+        26,
+        "X011025N00007"
+      ],
+      [
+        "PadicHodge.σF",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        146,
+        146,
+        "X003080N00031"
+      ],
+      [
+        "PadicHodge.wittVector_map_padicInt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        138,
+        142,
+        "X003080N00029"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00011",
+    "start": 31,
+    "end": 31,
+    "name": "PadicHodge.φW",
+    "kind": "Definition",
+    "title": "Frobenius on Witt vectors of the tilt field",
+    "body": "<p>Define φ<sub>W</sub> on <a href=\"#X011025N00007\">W(C<sup>♭</sup>)</a> by applying x ↦ xᵖ to each Witt coordinate.</p>",
+    "proof": "<p>The p-power map is a ring endomorphism in characteristic p. Its Witt map <a href=\"#X003080N00029\">preserves the ℤₚ-scalars</a>.</p>",
+    "sources": [
+      [
+        "PadicHodge.WittVectorsOfTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        26,
+        26,
+        "X011025N00007"
+      ],
+      [
+        "PadicHodge.wittVector_map_padicInt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        138,
+        142,
+        "X003080N00029"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00012",
+    "start": 32,
+    "end": 34,
+    "name": "PadicHodge.coeffTensorMap",
+    "kind": "Definition",
+    "title": "Change of the second tensor factor",
+    "body": "<p>For commutative ℤₚ-algebras A, B, B′ and a ℤₚ-algebra map f ∶ B → B′, take the A-algebra map A ⊗<sub>ℤₚ</sub> B → A ⊗<sub>ℤₚ</sub> B′ induced by the identity of A and f. Thus a ⊗ b goes to a ⊗ f(b).</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.coeffTensorMap",
+        "Challenge.lean",
+        5092,
+        5094,
+        "X002911N00790"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00013",
+    "start": 36,
+    "end": 37,
+    "name": "PadicHodge.WittResidueFieldSet",
+    "kind": "Definition",
+    "title": "Residue-field conditions on Witt coordinates",
+    "body": "<p>For a <a href=\"#X011025N00001\">coefficient field K</a> take those a ∈ <a href=\"#X003080N00025\">A<sub>inf</sub></a> for which every Witt coordinate x satisfies both conditions. There is an integer f &gt; 0, possibly depending on the coordinate, with x<sup>p<sup>f</sup></sup> = x. Every g ∈ Gal(ℚ̄ₚ/K) fixes x under the <a href=\"#X003080N00031\">action on the tilt</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.PadicCoeffField",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        10,
+        10,
+        "X011025N00001"
+      ],
+      [
+        "PadicHodge.Ainf",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        131,
+        131,
+        "X003080N00025"
+      ],
+      [
+        "PadicHodge.σF",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        146,
+        146,
+        "X003080N00031"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00014",
+    "start": 38,
+    "end": 39,
+    "name": "PadicHodge.Sfr",
+    "kind": "Definition",
+    "title": "Power series in a Teichmüller lift",
+    "body": "<p>Given K and a tilt element u, write [u] for its <a href=\"#X003080N00034\">Teichmüller representative</a>. Admit x ∈ A<sub>inf</sub> when a single sequence (aᵢ) of <a href=\"#X011025N00013\">residue-field Witt vectors for K</a> satisfies x ≡ ∑<sub>i &lt; N</sub> aᵢ[u]ⁱ modulo [u]<sup>N</sup> for every natural number N.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.tm",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        149,
+        149,
+        "X003080N00034"
+      ],
+      [
+        "PadicHodge.WittResidueFieldSet",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        36,
+        37,
+        "X011025N00013"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00015",
+    "start": 40,
+    "end": 41,
+    "name": "PadicHodge.BreuilKisinCoeffSubmodule",
+    "kind": "Definition",
+    "title": "The coefficient module for a Breuil–Kisin matrix",
+    "body": "<p>For fields K and E and a tilt element u, take the <a href=\"#X011025N00002\">𝓞<sub>E</sub></a>-submodule of 𝓞<sub>E</sub> ⊗<sub>ℤₚ</sub> A<sub>inf</sub> generated by all 1 ⊗ x with x a <a href=\"#X011025N00014\">power series in the lift of u over the residue coefficients for K</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.OE",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        11,
+        17,
+        "X011025N00002"
+      ],
+      [
+        "PadicHodge.Sfr",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        38,
+        39,
+        "X011025N00014"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00016",
+    "start": 43,
+    "end": 43,
+    "name": "PadicHodge.xi",
+    "kind": "Definition",
+    "title": "The distinguished difference in the Witt ring",
+    "body": "<p>Put ξ = p − [p<sup>♭</sup>] in A<sub>inf</sub>, using the <a href=\"#X003080N00034\">Teichmüller representative</a> of the <a href=\"#X006273N00046\">chosen tilt element above p</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.tm",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        149,
+        149,
+        "X003080N00034"
+      ],
+      [
+        "PadicHodge.pb",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        162,
+        162,
+        "X006273N00046"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00017",
+    "start": 46,
+    "end": 60,
+    "name": "PadicHodge.EmertonGeeBreuilKisinModules",
+    "kind": "Definition",
+    "title": "Breuil–Kisin matrices for a crystalline lattice of bounded weight",
+    "body": "<p>Fix p. Quantify over n,h ∈ ℕ, finite <a href=\"#X011025N00001\">extensions</a> K,E of ℚₚ with γ(K) ⊆ E for all γ ∈ Γₚ, and maps ρ ∶ Γₚ → GLₙ(<a href=\"#X011025N00002\">𝓞<sub>E</sub></a>). After extending the entries to ℚ̄ₚ suppose ρ is <a href=\"#X008702N00006\">crystalline</a> on G<sub>K</sub> = Gal(ℚ̄ₚ/K). For every γ and i ∈ ℤ require that a nonzero ℚ̄ₚ-finrank of the <a href=\"#X008702N00011\">Hodge–Tate space</a> at (γ,i) implies 0 ≤ i ≤ h.</p><p>For each <a href=\"#X011025N00003\">uniformizer</a> π of K take any u,e in the integral tilt with u<sup>♯</sup> = π, (eᵖ)<sup>♯</sup> = 1 and e<sup>♯</sup> ≠ 1. Put R = 𝓞<sub>E</sub> ⊗<sub>ℤₚ</sub> A<sub>inf</sub> and S = 𝓞<sub>E</sub> ⊗<sub>ℤₚ</sub> <a href=\"#X011025N00007\">W(C<sup>♭</sup>)</a>. Use i ∶ R → S for the <a href=\"#X011025N00012\">base change</a> of the <a href=\"#X011025N00009\">Witt map</a>, and act on S through its second factor. The assertion asks for Y ∈ GLₙ(S) and n by n matrices 𝒜, ℬ over R satisfying all of the following.</p><ol><li>Each entry of 𝒜 belongs to the <a href=\"#X011025N00015\">Breuil–Kisin coefficient module</a> for (K,E,u).</li><li>For the <a href=\"#X011025N00011\">Witt Frobenius</a>, φ<sub>W</sub>(Y) = Y i(𝒜).</li><li>With <a href=\"#X011025N00016\">ξ</a> as above, 𝒜ℬ = (1 ⊗ ξʰ) Iₙ.</li><li>For each g ∈ G<sub>K</sub> there is an n by n matrix U over R such that ρ(g) <a href=\"#X011025N00010\">σ<sub>W</sub>(g)</a>(Y) = Y i(Iₙ + (1 ⊗ (([e] − 1)[u])) U). Whenever <a href=\"#X003080N00031\">σ<sub>F</sub>(g)</a> fixes u, this U must be zero.</li></ol>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.PadicCoeffField",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        10,
+        10,
+        "X011025N00001"
+      ],
+      [
+        "PadicHodge.OE",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        11,
+        17,
+        "X011025N00002"
+      ],
+      [
+        "PadicHodge.Crys",
+        "Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Defs.lean",
+        25,
+        25,
+        "X008702N00006"
+      ],
+      [
+        "PadicHodge.HodgeTateSpace",
+        "Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Defs.lean",
+        38,
+        55,
+        "X008702N00011"
+      ],
+      [
+        "PadicHodge.IsUnif",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        18,
+        19,
+        "X011025N00003"
+      ],
+      [
+        "PadicHodge.WittVectorsOfTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        26,
+        26,
+        "X011025N00007"
+      ],
+      [
+        "PadicHodge.coeffTensorMap",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        32,
+        34,
+        "X011025N00012"
+      ],
+      [
+        "PadicHodge.ainfToWittTilt",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        28,
+        28,
+        "X011025N00009"
+      ],
+      [
+        "PadicHodge.BreuilKisinCoeffSubmodule",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        40,
+        41,
+        "X011025N00015"
+      ],
+      [
+        "PadicHodge.φW",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        31,
+        31,
+        "X011025N00011"
+      ],
+      [
+        "PadicHodge.xi",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        43,
+        43,
+        "X011025N00016"
+      ],
+      [
+        "PadicHodge.σW",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        29,
+        30,
+        "X011025N00010"
+      ],
+      [
+        "PadicHodge.σF",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        146,
+        146,
+        "X003080N00031"
+      ]
+    ]
   },
   {
     "id": "X011025N00018",
@@ -72,6 +539,25 @@
     ]
   },
   {
+    "id": "X011025N00020",
+    "start": 76,
+    "end": 77,
+    "name": "PadicHodge.TensorAinfIdeal",
+    "kind": "Definition",
+    "title": "The ideal for completing the tensor product",
+    "body": "<p>For a commutative ℤₚ-algebra A, extend <a href=\"#X011025N00019\">J₀</a> = (p) + ker θ to A ⊗<sub>ℤₚ</sub> A<sub>inf</sub> along x ↦ 1 ⊗ x. This is the ideal generated by 1 ⊗ x for x ∈ J₀.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.J0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        75,
+        75,
+        "X011025N00019"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00021",
     "start": 78,
     "end": 78,
@@ -108,6 +594,174 @@
         83,
         84,
         "X011025N00025"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00022",
+    "start": 79,
+    "end": 79,
+    "name": "instance : CommRing (AinfWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Ring operations on the completed coefficient ring",
+    "body": "<p>Equip R = <a href=\"#X011025N00021\">A<sub>inf</sub> with coefficients in A</a> with its commutative ring structure.</p>",
+    "proof": "<p>Unfold R as the adic completion of A ⊗<sub>ℤₚ</sub> A<sub>inf</sub> at the <a href=\"#X011025N00020\">extended ideal</a>. The ring operations are the ones on this completion.</p>",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "PadicHodge.TensorAinfIdeal",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        76,
+        77,
+        "X011025N00020"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00023",
+    "start": 80,
+    "end": 81,
+    "name": "instance : Algebra (A ⊗[ℤ_[p]] Ainf p) (AinfWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "The tensor product acting on its completion",
+    "body": "<p>View <a href=\"#X011025N00021\">R</a> as an algebra over A ⊗<sub>ℤₚ</sub> A<sub>inf</sub>.</p>",
+    "proof": "<p>Take the canonical algebra structure of the completion at the <a href=\"#X011025N00020\">extended ideal</a>, whose structure map sends a tensor to its compatible family of residue classes.</p>",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "PadicHodge.TensorAinfIdeal",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        76,
+        77,
+        "X011025N00020"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00024",
+    "start": 82,
+    "end": 82,
+    "name": "PadicHodge.aR",
+    "kind": "Definition",
+    "title": "Coefficients in the completed ring",
+    "body": "<p>Map A to <a href=\"#X011025N00021\">R</a> by a ↦ a ⊗ 1 followed by the <a href=\"#X011025N00023\">completion map</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "instance : Algebra (A ⊗[ℤ_[p]] Ainf p) (AinfWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        80,
+        81,
+        "X011025N00023"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00025",
+    "start": 83,
+    "end": 84,
+    "name": "PadicHodge.iR",
+    "kind": "Definition",
+    "title": "Witt vectors in the completed ring",
+    "body": "<p>Map A<sub>inf</sub> to <a href=\"#X011025N00021\">R</a> by x ↦ 1 ⊗ x followed by the <a href=\"#X011025N00023\">completion map</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "instance : Algebra (A ⊗[ℤ_[p]] Ainf p) (AinfWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        80,
+        81,
+        "X011025N00023"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00026",
+    "start": 85,
+    "end": 85,
+    "name": "PadicHodge.RP",
+    "kind": "Definition",
+    "title": "The completed coefficient ring with p inverted",
+    "body": "<p>Write R<sub>P</sub> for the localization of <a href=\"#X011025N00021\">R</a> at the powers of p.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00027",
+    "start": 86,
+    "end": 86,
+    "name": "instance : CommRing (RP p A)",
+    "kind": "Construction",
+    "title": "Ring operations after inverting p in the completed ring",
+    "body": "<p>Give <a href=\"#X011025N00026\">R<sub>P</sub></a> its commutative ring structure.</p>",
+    "proof": "<p>Use the commutative ring operations of the localization of R at p.</p>",
+    "sources": [
+      [
+        "PadicHodge.RP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        85,
+        85,
+        "X011025N00026"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00028",
+    "start": 87,
+    "end": 87,
+    "name": "instance : Algebra (AinfWithCoefficients p A) (RP p A)",
+    "kind": "Construction",
+    "title": "Scalar extension from the completed ring after localization",
+    "body": "<p>View <a href=\"#X011025N00026\">R<sub>P</sub></a> as an algebra over <a href=\"#X011025N00021\">R</a>.</p>",
+    "proof": "<p>Use the canonical algebra map r ↦ r/1 into the localization at p.</p>",
+    "sources": [
+      [
+        "PadicHodge.RP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        85,
+        85,
+        "X011025N00026"
+      ],
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
       ]
     ]
   },
@@ -181,6 +835,105 @@
     ]
   },
   {
+    "id": "X011025N00032",
+    "start": 93,
+    "end": 93,
+    "name": "instance : CommRing (AmaxWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "The ring structure on the maximal integral period ring",
+    "body": "<p>Give <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a> its commutative ring structure.</p>",
+    "proof": "<p>It is the <a href=\"#X003080N00006\">p-adic completion</a> of the subalgebra <a href=\"#X011025N00030\">M₀</a> generated over R by the fractions i<sub>R</sub>(x)/p for x ∈ J₀. Take the operations of this completion.</p>",
+    "sources": [
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
+      ],
+      [
+        "PadicHodge.PadicCompletionRing₂",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        39,
+        39,
+        "X003080N00006"
+      ],
+      [
+        "PadicHodge.M0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        90,
+        91,
+        "X011025N00030"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00033",
+    "start": 94,
+    "end": 94,
+    "name": "instance : Algebra (M0 p A) (AmaxWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Scalars from the subalgebra generated by fractions",
+    "body": "<p>View <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a> as an algebra over <a href=\"#X011025N00030\">M₀</a>.</p>",
+    "proof": "<p>The p-adic completion comes with its canonical homomorphism on M₀. Use that homomorphism for the algebra structure.</p>",
+    "sources": [
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
+      ],
+      [
+        "PadicHodge.M0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        90,
+        91,
+        "X011025N00030"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00034",
+    "start": 95,
+    "end": 95,
+    "name": "instance : Algebra (AinfWithCoefficients p A) (AmaxWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Scalars from the completed coefficient ring on maximal periods",
+    "body": "<p>View <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a> as an algebra over <a href=\"#X011025N00021\">R</a>.</p>",
+    "proof": "<p>Use the algebra structure of the p-adic completion of <a href=\"#X011025N00030\">M₀</a> over R, induced by the R-algebra structure of M₀ and the <a href=\"#X011025N00033\">completion map</a>.</p>",
+    "sources": [
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
+      ],
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "PadicHodge.M0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        90,
+        91,
+        "X011025N00030"
+      ],
+      [
+        "instance : Algebra (M0 p A) (AmaxWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        94,
+        94,
+        "X011025N00033"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00035",
     "start": 96,
     "end": 96,
@@ -207,6 +960,58 @@
     ]
   },
   {
+    "id": "X011025N00036",
+    "start": 97,
+    "end": 97,
+    "name": "instance : CommRing (BmaxPlusWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Commutative ring structure on positive maximal periods",
+    "body": "<p>Give <a href=\"#X011025N00035\">B<sub>max</sub>⁺(A)</a> its commutative ring structure.</p>",
+    "proof": "<p>Unfold it as <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a>[1/p] and use the ring operations of the localization.</p>",
+    "sources": [
+      [
+        "PadicHodge.BmaxPlusWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        96,
+        96,
+        "X011025N00035"
+      ],
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00037",
+    "start": 98,
+    "end": 98,
+    "name": "instance : Algebra (AmaxWithCoefficients p A) (BmaxPlusWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Integral scalars on positive maximal periods",
+    "body": "<p>View <a href=\"#X011025N00035\">B<sub>max</sub>⁺(A)</a> as an algebra over <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a>.</p>",
+    "proof": "<p>The scalar map is the canonical homomorphism from the ring to its localization at powers of p.</p>",
+    "sources": [
+      [
+        "PadicHodge.BmaxPlusWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        96,
+        96,
+        "X011025N00035"
+      ],
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00038",
     "start": 99,
     "end": 100,
@@ -215,6 +1020,72 @@
     "title": "The positive maximal period ring with coefficients",
     "body": "<p>For a prime p and a commutative ℤₚ-algebra A, B<sub>max,A</sub><sup>+</sup> is the localization of <a href=\"#X011025N00031\">A<sub>max,A</sub></a> at powers of p.</p>",
     "proof": "<p>Expand <a href=\"#X011025N00035\">the positive period ring</a>. Its defining ring is the ordinary localization of the p-adically completed coefficient ring A<sub>max,A</sub> away from p, so the standard localization property applies.</p>"
+  },
+  {
+    "id": "X011025N00039",
+    "start": 101,
+    "end": 101,
+    "name": "PadicHodge.rB",
+    "kind": "Definition",
+    "title": "The map from completed coefficients to maximal periods",
+    "body": "<p>Define r<sub>B</sub> ∶ <a href=\"#X011025N00021\">R</a> → B<sub>max</sub>⁺(A) by composing the <a href=\"#X011025N00034\">map into A<sub>max</sub>(A)</a> with the <a href=\"#X011025N00037\">map inverting p</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "instance : Algebra (AinfWithCoefficients p A) (AmaxWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        95,
+        95,
+        "X011025N00034"
+      ],
+      [
+        "instance : Algebra (AmaxWithCoefficients p A) (BmaxPlusWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        98,
+        98,
+        "X011025N00037"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00040",
+    "start": 102,
+    "end": 102,
+    "name": "PadicHodge.ThetaKernelIdeal",
+    "kind": "Definition",
+    "title": "The de Rham ideal after scalar extension",
+    "body": "<p>In <a href=\"#X011025N00026\">R<sub>P</sub></a> take the ideal generated by images of elements of ker <a href=\"#X003080N00026\">θ</a> under the composite A<sub>inf</sub> → <a href=\"#X011025N00025\">R</a> → R<sub>P</sub>. Only the θ-kernel contributes generators here.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.RP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        85,
+        85,
+        "X011025N00026"
+      ],
+      [
+        "PadicHodge.θ",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        132,
+        132,
+        "X003080N00026"
+      ],
+      [
+        "PadicHodge.iR",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        83,
+        84,
+        "X011025N00025"
+      ]
+    ]
   },
   {
     "id": "X011025N00041",
@@ -253,6 +1124,98 @@
         106,
         106,
         "X011025N00044"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00042",
+    "start": 104,
+    "end": 104,
+    "name": "instance : CommRing (BdRPlusWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Ring operations on de Rham periods with coefficients",
+    "body": "<p>Give <a href=\"#X011025N00041\">B<sub>dR</sub>⁺(A)</a> its commutative ring structure.</p>",
+    "proof": "<p>Take the operations of the adic completion of R<sub>P</sub> for the <a href=\"#X011025N00040\">extended θ-kernel</a>.</p>",
+    "sources": [
+      [
+        "PadicHodge.BdRPlusWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        103,
+        103,
+        "X011025N00041"
+      ],
+      [
+        "PadicHodge.ThetaKernelIdeal",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        102,
+        102,
+        "X011025N00040"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00043",
+    "start": 105,
+    "end": 105,
+    "name": "instance : Algebra (RP p A) (BdRPlusWithCoefficients p A)",
+    "kind": "Construction",
+    "title": "Localized coefficients acting on de Rham periods",
+    "body": "<p>View <a href=\"#X011025N00041\">B<sub>dR</sub>⁺(A)</a> as an algebra over <a href=\"#X011025N00026\">R<sub>P</sub></a>.</p>",
+    "proof": "<p>The canonical map into the completion at the <a href=\"#X011025N00040\">de Rham ideal</a> gives this algebra structure.</p>",
+    "sources": [
+      [
+        "PadicHodge.BdRPlusWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        103,
+        103,
+        "X011025N00041"
+      ],
+      [
+        "PadicHodge.RP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        85,
+        85,
+        "X011025N00026"
+      ],
+      [
+        "PadicHodge.ThetaKernelIdeal",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        102,
+        102,
+        "X011025N00040"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00044",
+    "start": 106,
+    "end": 106,
+    "name": "PadicHodge.coeffAinfToBdRPlus",
+    "kind": "Definition",
+    "title": "From completed Witt coefficients to de Rham periods",
+    "body": "<p>Map <a href=\"#X011025N00021\">R</a> to B<sub>dR</sub>⁺(A) by first <a href=\"#X011025N00028\">inverting p</a> and then applying the <a href=\"#X011025N00043\">de Rham completion map</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.AinfWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        78,
+        78,
+        "X011025N00021"
+      ],
+      [
+        "instance : Algebra (AinfWithCoefficients p A) (RP p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        87,
+        87,
+        "X011025N00028"
+      ],
+      [
+        "instance : Algebra (RP p A) (BdRPlusWithCoefficients p A)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        105,
+        105,
+        "X011025N00043"
       ]
     ]
   },
@@ -356,6 +1319,39 @@
     ]
   },
   {
+    "id": "X011025N00050",
+    "start": 129,
+    "end": 131,
+    "name": "PadicHodge.Mor.P",
+    "kind": "Definition",
+    "title": "Extending a coefficient morphism after inverting p",
+    "body": "<p>For a <a href=\"#X011025N00045\">morphism</a> m from A to A′ extend <a href=\"#X011025N00046\">m<sub>R</sub></a> to a ring homomorphism between the <a href=\"#X011025N00026\">p-localizations</a> R<sub>P</sub>(A) → R<sub>P</sub>(A′), sending r/pⁿ to m<sub>R</sub>(r)/pⁿ.</p>",
+    "proof": "<p>A ring homomorphism preserves the numeral p and all its powers. Thus every allowed denominator maps to an allowed denominator with the same exponent.</p>",
+    "sources": [
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.Mor.R",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        117,
+        122,
+        "X011025N00046"
+      ],
+      [
+        "PadicHodge.RP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        85,
+        85,
+        "X011025N00026"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00051",
     "start": 132,
     "end": 133,
@@ -436,6 +1432,140 @@
     ]
   },
   {
+    "id": "X011025N00053",
+    "start": 143,
+    "end": 143,
+    "name": "PadicHodge.Mor.M",
+    "kind": "Definition",
+    "title": "Induced map on maximal integral periods",
+    "body": "<p>For a <a href=\"#X011025N00045\">morphism</a> m from A to A′ restrict <a href=\"#X011025N00050\">m<sub>P</sub></a> to <a href=\"#X011025N00030\">M₀</a> and take the <a href=\"#X003080N00007\">p-adic completion map</a>. This gives m<sub>M</sub> ∶ A<sub>max</sub>(A) → A<sub>max</sub>(A′).</p>",
+    "proof": "<p>To restrict the map, check the generators first. The relation py = i<sub>R</sub>(x) for x ∈ J₀ becomes p m<sub>P</sub>(y) = i′<sub>R</sub>(m.f(x)), with m.f(x) ∈ J₀ by hypothesis. The map also carries base scalars to base scalars and preserves sums and products. Induction on the generated algebra supplies the required containment.</p>",
+    "sources": [
+      [
+        "PadicHodge.Mor.P_mem",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        134,
+        142,
+        "X011025N00052"
+      ],
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.Mor.P",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        129,
+        131,
+        "X011025N00050"
+      ],
+      [
+        "PadicHodge.M0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        90,
+        91,
+        "X011025N00030"
+      ],
+      [
+        "PadicHodge.padicCompletionMap₂",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        40,
+        41,
+        "X003080N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00054",
+    "start": 144,
+    "end": 146,
+    "name": "PadicHodge.Mor.B",
+    "kind": "Definition",
+    "title": "Induced map on positive maximal periods",
+    "body": "<p>For a <a href=\"#X011025N00045\">morphism</a> m from A to A′ take m<sub>B</sub> ∶ B<sub>max</sub>⁺(A) → B<sub>max</sub>⁺(A′) to be the localization of <a href=\"#X011025N00053\">m<sub>M</sub></a> at p.</p>",
+    "proof": "<p>The map on integral periods takes each pⁿ to pⁿ. It therefore induces a ring homomorphism between the two localizations.</p>",
+    "sources": [
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.Mor.M",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        143,
+        143,
+        "X011025N00053"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00055",
+    "start": 147,
+    "end": 152,
+    "name": "PadicHodge.Mor.D",
+    "kind": "Definition",
+    "title": "Induced map on de Rham periods with coefficients",
+    "body": "<p>For a <a href=\"#X011025N00045\">morphism</a> m from A to A′ additionally suppose θ(x) = 0 implies θ(m.f(x)) = 0. Take m<sub>D</sub> to be the <a href=\"#X003080N00003\">map on adic completions</a> induced by <a href=\"#X011025N00050\">m<sub>P</sub></a> between the two positive de Rham rings.</p>",
+    "proof": "<p>It suffices to check that the generators of the <a href=\"#X011025N00040\">de Rham ideal</a> map into the target ideal. On a generator coming from x ∈ ker θ, the localization formula and compatibility of m<sub>R</sub> with <a href=\"#X011025N00025\">the second tensor factor</a> identify the image with the generator coming from m.f(x). This belongs to the target ideal by the additional hypothesis.</p>",
+    "sources": [
+      [
+        "PadicHodge.Mor.P_alg",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        132,
+        133,
+        "X011025N00051"
+      ],
+      [
+        "PadicHodge.Mor.morphism_map_ainf",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        125,
+        126,
+        "X011025N00048"
+      ],
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.compMap",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        26,
+        27,
+        "X003080N00003"
+      ],
+      [
+        "PadicHodge.Mor.P",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        129,
+        131,
+        "X011025N00050"
+      ],
+      [
+        "PadicHodge.ThetaKernelIdeal",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        102,
+        102,
+        "X011025N00040"
+      ],
+      [
+        "PadicHodge.iR",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        83,
+        84,
+        "X011025N00025"
+      ]
+    ]
+  },
+  {
     "id": "X011025N00056",
     "start": 155,
     "end": 160,
@@ -451,6 +1581,152 @@
         75,
         75,
         "X011025N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00057",
+    "start": 162,
+    "end": 163,
+    "name": "PadicHodge.mσ",
+    "kind": "Definition",
+    "title": "Galois action as a coefficient morphism",
+    "body": "<p>For g ∈ Γₚ take the <a href=\"#X011025N00045\">morphism</a> m<sub>σ</sub>(g) that fixes A and induces <a href=\"#X003080N00032\">σ<sub>A</sub>(g)</a> on A<sub>inf</sub>.</p>",
+    "proof": "<p>The Witt action fixes p. It commutes with θ in the sense that θ(σ<sub>A</sub>(g)x) = gθ(x), so it preserves ker θ as well. Together these facts give preservation of <a href=\"#X011025N00019\">J₀</a>.</p>",
+    "sources": [
+      [
+        "PadicHodge.J0_map",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        155,
+        160,
+        "X011025N00056"
+      ],
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.σA",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        147,
+        147,
+        "X003080N00032"
+      ],
+      [
+        "PadicHodge.J0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        75,
+        75,
+        "X011025N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00058",
+    "start": 165,
+    "end": 169,
+    "name": "PadicHodge.mφ",
+    "kind": "Definition",
+    "title": "Frobenius as a coefficient morphism",
+    "body": "<p>Take the <a href=\"#X011025N00045\">morphism</a> m<sub>φ</sub> that fixes A and acts on A<sub>inf</sub> by <a href=\"#X003080N00033\">Frobenius</a>.</p>",
+    "proof": "<p>Frobenius fixes p. For x ∈ ker θ write <a href=\"#X006273N00040\">φ(x) = xᵖ + pw</a>. The positive exponent puts xᵖ in ker θ, and pw belongs to (p). Their sum belongs to <a href=\"#X011025N00019\">J₀</a>, which proves that φ maps J₀ into itself.</p>",
+    "sources": [
+      [
+        "PadicHodge.J0_map",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        155,
+        160,
+        "X011025N00056"
+      ],
+      [
+        "PadicHodge.Mor",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        110,
+        114,
+        "X011025N00045"
+      ],
+      [
+        "PadicHodge.φA",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        148,
+        148,
+        "X003080N00033"
+      ],
+      [
+        "PadicHodge.φA_sub",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        118,
+        123,
+        "X006273N00040"
+      ],
+      [
+        "PadicHodge.J0",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        75,
+        75,
+        "X011025N00019"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00060",
+    "start": 172,
+    "end": 174,
+    "name": "PadicHodge.gD",
+    "kind": "Definition",
+    "title": "Galois action on positive de Rham periods with coefficients",
+    "body": "<p>For g ∈ Γₚ let g<sub>D</sub> act on B<sub>dR</sub>⁺(A) by the <a href=\"#X011025N00055\">map induced</a> by <a href=\"#X011025N00057\">m<sub>σ</sub>(g)</a>.</p>",
+    "proof": "<p>The necessary kernel condition follows from θ(σ<sub>A</sub>(g)x) = gθ(x). If θ(x) = 0, the right side is zero.</p>",
+    "sources": [
+      [
+        "PadicHodge.Mor.D",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        147,
+        152,
+        "X011025N00055"
+      ],
+      [
+        "PadicHodge.mσ",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        162,
+        163,
+        "X011025N00057"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00062",
+    "start": 178,
+    "end": 178,
+    "name": "PadicHodge.xiD",
+    "kind": "Definition",
+    "title": "The de Rham image of the distinguished difference",
+    "body": "<p>Write ξ<sub>D</sub> for the image of <a href=\"#X011025N00016\">ξ</a> under A<sub>inf</sub> → <a href=\"#X011025N00025\">R</a> → <a href=\"#X011025N00044\">B<sub>dR</sub>⁺(A)</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.xi",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        43,
+        43,
+        "X011025N00016"
+      ],
+      [
+        "PadicHodge.iR",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        83,
+        84,
+        "X011025N00025"
+      ],
+      [
+        "PadicHodge.coeffAinfToBdRPlus",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        106,
+        106,
+        "X011025N00044"
       ]
     ]
   },
@@ -484,6 +1760,32 @@
         43,
         43,
         "X011025N00016"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00064",
+    "start": 180,
+    "end": 180,
+    "name": "PadicHodge.IsPowMultipleOfAmax",
+    "kind": "Definition",
+    "title": "Divisibility relative to the integral maximal ring",
+    "body": "<p>For m ∈ ℕ and y ∈ <a href=\"#X011025N00035\">B<sub>max</sub>⁺(A)</a> require y = pᵐ z for some z in the image of <a href=\"#X011025N00031\">A<sub>max</sub>(A)</a>. The condition records which integral lattice contains y even though p is invertible in the ambient ring.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.BmaxPlusWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        96,
+        96,
+        "X011025N00035"
+      ],
+      [
+        "PadicHodge.AmaxWithCoefficients",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        92,
+        92,
+        "X011025N00031"
       ]
     ]
   },
@@ -550,6 +1852,280 @@
         161,
         176,
         "X024161N00040"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00067",
+    "start": 198,
+    "end": 198,
+    "name": "PadicHodge.ep",
+    "kind": "Definition",
+    "title": "A tilt element above a nontrivial p-th root of unity",
+    "body": "<p>Choose e in the <a href=\"#X003080N00024\">integral tilt</a> satisfying (eᵖ)♯ = 1 and e♯ ≠ 1 whenever such an element exists. Here ♯ denotes untilting.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Fl",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        130,
+        130,
+        "X003080N00024"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00068",
+    "start": 199,
+    "end": 199,
+    "name": "PadicHodge.mu1",
+    "kind": "Definition",
+    "title": "The first cyclotomic difference",
+    "body": "<p>For the <a href=\"#X011025N00067\">chosen e</a> put μ₁ = [e] − 1 in <a href=\"#X003080N00025\">A<sub>inf</sub></a>, where brackets denote <a href=\"#X003080N00034\">Teichmüller representatives</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.ep",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        198,
+        198,
+        "X011025N00067"
+      ],
+      [
+        "PadicHodge.Ainf",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        131,
+        131,
+        "X003080N00025"
+      ],
+      [
+        "PadicHodge.tm",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        149,
+        149,
+        "X003080N00034"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00069",
+    "start": 200,
+    "end": 200,
+    "name": "PadicHodge.mu",
+    "kind": "Definition",
+    "title": "The cyclotomic difference after Frobenius",
+    "body": "<p>For the <a href=\"#X011025N00067\">chosen e</a> put μ = [eᵖ] − 1 in A<sub>inf</sub>, using the <a href=\"#X003080N00034\">Teichmüller representative</a> of eᵖ.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.ep",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        198,
+        198,
+        "X011025N00067"
+      ],
+      [
+        "PadicHodge.tm",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        149,
+        149,
+        "X003080N00034"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00070",
+    "start": 201,
+    "end": 201,
+    "name": "PadicHodge.tC",
+    "kind": "Definition",
+    "title": "The crystalline logarithmic period",
+    "body": "<p>Let t<sub>C</sub> ∈ <a href=\"#X006273N00010\">A<sub>cris</sub></a> be the <a href=\"#X006273N00045\">chosen logarithm</a> of [eᵖ] for the <a href=\"#X011025N00067\">chosen e</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Acris",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        21,
+        21,
+        "X006273N00010"
+      ],
+      [
+        "PadicHodge.logT",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        160,
+        160,
+        "X006273N00045"
+      ],
+      [
+        "PadicHodge.ep",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        198,
+        198,
+        "X011025N00067"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00071",
+    "start": 203,
+    "end": 203,
+    "name": "PadicHodge.nF",
+    "kind": "Definition",
+    "title": "Norm on the integral tilt",
+    "body": "<p>For x in the <a href=\"#X003080N00024\">integral tilt</a> put n<sub>F</sub>(x) = ‖x♯‖, taking the norm of its untilt in ℂₚ.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Fl",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        130,
+        130,
+        "X003080N00024"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00075",
+    "start": 208,
+    "end": 210,
+    "name": "PadicHodge.thP",
+    "kind": "Definition",
+    "title": "Fontaine’s map with values in the completed closure",
+    "body": "<p>Define θ<sub>P</sub> ∶ <a href=\"#X006273N00001\">A<sub>inf</sub> with p inverted</a> → ℂₚ by the localized <a href=\"#X003080N00026\">Fontaine map</a> followed by the canonical map 𝓞<sub>ℂₚ</sub>[1/p] → ℂₚ.</p>",
+    "proof": "<p>The inclusion of 𝓞<sub>ℂₚ</sub> sends p to a nonzero element in the field ℂₚ. It therefore extends to the localization, which makes the composite well defined.</p>",
+    "sources": [
+      [
+        "PadicHodge.AinfP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        10,
+        10,
+        "X006273N00001"
+      ],
+      [
+        "PadicHodge.θ",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        132,
+        132,
+        "X003080N00026"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00076",
+    "start": 211,
+    "end": 216,
+    "name": "PadicHodge.thD",
+    "kind": "Definition",
+    "title": "Specialization of positive de Rham periods",
+    "body": "<p>Let θ<sub>D</sub> ∶ <a href=\"#X006273N00023\">B<sub>dR</sub>⁺</a> → ℂₚ be the map obtained by evaluating the completion at level one, then applying the descent of <a href=\"#X011025N00075\">θ<sub>P</sub></a> to the quotient by the <a href=\"#X006273N00007\">localized kernel</a>.</p>",
+    "proof": "<p>An element of the ideal already maps to zero under the localized Fontaine map. Composing with the map on localized integers still gives zero, so θ<sub>P</sub> factors through that quotient.</p>",
+    "sources": [
+      [
+        "PadicHodge.BdRPlus",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        36,
+        36,
+        "X006273N00023"
+      ],
+      [
+        "PadicHodge.thP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        208,
+        210,
+        "X011025N00075"
+      ],
+      [
+        "PadicHodge.kerP",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        17,
+        17,
+        "X006273N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00077",
+    "start": 217,
+    "end": 217,
+    "name": "PadicHodge.aD",
+    "kind": "Definition",
+    "title": "Integral Witt vectors as positive de Rham periods",
+    "body": "<p>Define a<sub>D</sub> ∶ A<sub>inf</sub> → <a href=\"#X006273N00023\">B<sub>dR</sub>⁺</a> by the <a href=\"#X006273N00003\">localization map at p</a> followed by the <a href=\"#X006273N00024\">de Rham completion map</a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.BdRPlus",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        36,
+        36,
+        "X006273N00023"
+      ],
+      [
+        "instance : Algebra (Ainf p) (AinfP p)",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        12,
+        12,
+        "X006273N00003"
+      ],
+      [
+        "PadicHodge.instAlgebraAinfPBdRp",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/CrystallineDeRhamRings.lean",
+        37,
+        38,
+        "X006273N00024"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00078",
+    "start": 219,
+    "end": 220,
+    "name": "PadicHodge.IsAlg",
+    "kind": "Definition",
+    "title": "Lifting algebraic p-adic numbers to positive de Rham periods",
+    "body": "<p>For a ring map f ∶ <a href=\"#X003080N00008\">ℚ̄ₚ</a> → B<sub>dR</sub>⁺ require <a href=\"#X011025N00076\">θ<sub>D</sub></a>(f(a)) = a in ℂₚ for every a ∈ ℚ̄ₚ. On ℤₚ require f to agree with the scalar map through A<sub>inf</sub> and <a href=\"#X011025N00077\">a<sub>D</sub></a>.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.Qp",
+        "Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/TiltAndAinf.lean",
+        45,
+        45,
+        "X003080N00008"
+      ],
+      [
+        "PadicHodge.thD",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        211,
+        216,
+        "X011025N00076"
+      ],
+      [
+        "PadicHodge.aD",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        217,
+        217,
+        "X011025N00077"
+      ]
+    ]
+  },
+  {
+    "id": "X011025N00079",
+    "start": 221,
+    "end": 221,
+    "name": "PadicHodge.algClosureToBdRPlus",
+    "kind": "Definition",
+    "title": "The selected lift of algebraic p-adic numbers",
+    "body": "<p>Use a ring homomorphism ℚ̄ₚ → B<sub>dR</sub>⁺ satisfying the <a href=\"#X011025N00078\">two lifting conditions</a> whenever one exists. If none exists, take the zero function.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "PadicHodge.IsAlg",
+        "Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean",
+        219,
+        220,
+        "X011025N00078"
       ]
     ]
   },
