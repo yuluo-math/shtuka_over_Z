@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X003715N00001",
+    "start": 9,
+    "end": 9,
+    "name": "Weil.sign",
+    "kind": "Definition",
+    "title": "The sign of an ordered pair of indices",
+    "body": "<p>For an index set \\(\\Sigma\\), fix the chosen well-order \\(\\prec\\) on it. Put \\(\\epsilon(v,w)=-1\\) if \\(w\\prec v\\) and \\(\\epsilon(v,w)=1\\) otherwise, as an element of \\(\\mathbf Z^\\times\\). For a finite subset \\(I\\) write \\(\\epsilon_I(v)=\\prod_{w\\in I}\\epsilon(v,w)\\). Thus the exponent of \\(-1\\) counts the indices in \\(I\\) preceding \\(v\\). This is the sign needed when inserting or deleting an index.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00002",
+    "start": 11,
+    "end": 11,
+    "name": "Weil.sign_self",
+    "kind": "Theorem",
+    "title": "The diagonal sign",
+    "body": "<p>For every index \\(v\\in\\Sigma\\) one has \\(\\epsilon(v,v)=1\\).</p>",
+    "proof": "<p>The strict well-order is irreflexive. Thus \\(v\\prec v\\) is false, so <a href=\"#X003715N00001\">the defining rule</a> gives the positive sign.</p>"
+  },
+  {
+    "id": "X003715N00003",
+    "start": 13,
+    "end": 14,
+    "name": "Weil.sign_swap",
+    "kind": "Theorem",
+    "title": "Reversing two distinct indices",
+    "body": "<p>If \\(v,w\\in\\Sigma\\) and \\(v\\ne w\\), then \\(\\epsilon(w,v)=-\\epsilon(v,w)\\).</p>",
+    "proof": "<p>By trichotomy exactly one of \\(v\\prec w\\) and \\(w\\prec v\\) holds. Consequently exactly one of <a href=\"#X003715N00001\">the two signs</a> is negative.</p>"
+  },
+  {
+    "id": "X003715N00004",
+    "start": 16,
+    "end": 27,
+    "name": "Weil.exists_sign_map",
+    "kind": "Theorem",
+    "title": "Changing the order and the signs of the generators",
+    "body": "<p>Let \\(e:\\Omega\\hookrightarrow\\Sigma\\) be an injection between two index sets, each with its own chosen well-order, and let \\(t:\\Omega\\to\\mathbf Z^\\times\\). There exists a function \\(s\\) from finite subsets of \\(\\Omega\\) to \\(\\mathbf Z^\\times\\) such that, for every finite \\(I\\subseteq\\Omega\\) and \\(v\\in I\\),</p><div class=\"formula\">\\(s(I)\\left(\\prod_{w\\in I}\\epsilon(ev,ew)\\right)t(v)=\\epsilon_I(v)\\,s(I\\setminus\\{v\\}).\\)</div>",
+    "proof": "<p>Set \\(u(v,w)=\\epsilon(ev,ew)\\epsilon(v,w)\\). It is symmetric, since for distinct indices injectivity allows <a href=\"#X003715N00003\">sign reversal</a> in both factors. On the diagonal <a href=\"#X003715N00002\">both factors equal one</a>. Define \\(s(I)\\) to be the product of all \\(t(v)\\) for \\(v\\in I\\) multiplied by the product of \\(u(v,w)\\) over unordered pairs in \\(I\\), repetitions allowed. Symmetry makes the latter product well-defined.</p><p>On removing \\(v\\) from \\(I\\), the lost unordered pairs are exactly \\(\\{v,w\\}\\) with \\(w\\in I\\), each once. Thus</p><div class=\"formula\">\\(s(I)=s(I\\setminus\\{v\\})\\,t(v)\\prod_{w\\in I}u(v,w).\\)</div><p>Multiply this identity by \\(t(v)\\prod_{w\\in I}\\epsilon(ev,ew)\\). Every integer unit has square one, so the two copies of each of these factors cancel, leaving the desired equality.</p>"
+  },
+  {
+    "id": "X003715N00005",
+    "start": 33,
+    "end": 33,
+    "name": "Weil.inDegree",
+    "kind": "Notation",
+    "title": "Testing a subspace in a given degree",
+    "body": "<p>Let \\(M\\) be a vector space over \\(K\\), \\(W\\subseteq M\\) a subspace and \\(\\mathcal I\\) the set of finite subsets of \\(\\Sigma\\). For an integer \\(n\\), let the degree-\\(n\\) condition on a family \\(b\\in M^{\\mathcal I}\\) mean \\(b_I\\in W\\) for every \\(I\\) of cardinality \\(n\\). These families form a subspace. The condition imposes no restriction in other degrees, so for negative \\(n\\) the subspace is all of \\(M^{\\mathcal I}\\). This convention lets one check a differential one degree at a time.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00006",
+    "start": 36,
+    "end": 37,
+    "name": "Weil.koszul",
+    "kind": "Definition",
+    "title": "The Koszul differential on subset-indexed families",
+    "body": "<p>Let \\(M\\) be a vector space over \\(K\\) and let \\(\\gamma_v\\) be an endomorphism of \\(M\\) for each \\(v\\in\\Sigma\\). Write \\(\\mathcal I\\) for the finite subsets of \\(\\Sigma\\). Define \\(d_\\gamma:M^{\\mathcal I}\\to M^{\\mathcal I}\\) by</p><div class=\"formula\">\\((d_\\gamma b)_I=\\sum_{v\\in I}\\epsilon_I(v)\\,\\gamma_v(b_{I\\setminus\\{v\\}}).\\)</div><p>Here <a href=\"#X003715N00001\">the sign</a> acts by multiplication by \\(1\\) or \\(-1\\). Each output coordinate is a finite sum of linear maps. The formula uses one fewer input index, so the differential raises degree by one. Pairwise commutativity will enter <a href=\"#X003715N00009\">the square-zero assertion</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00007",
+    "start": 41,
+    "end": 44,
+    "name": "Weil.koszul_apply",
+    "kind": "Theorem",
+    "title": "Evaluation at a finite subset",
+    "body": "<p>For a family of endomorphisms \\(\\gamma_v\\) of a \\(K\\)-vector space \\(M\\), a family \\(b\\) of vectors indexed by finite subsets of \\(\\Sigma\\) and a finite subset \\(I\\), the <a href=\"#X003715N00006\">Koszul operator</a> satisfies</p><div class=\"formula\">\\((d_\\gamma b)_I=\\sum_{v\\in I}\\left(\\prod_{w\\in I}\\epsilon(v,w)\\right)\\gamma_v(b_{I\\setminus\\{v\\}}).\\)</div>",
+    "proof": "<p>Taking the coordinate at \\(I\\) selects the sum defining that component. The projection indexed by \\(I\\setminus\\{v\\}\\) takes \\(b\\) to \\(b_{I\\setminus\\{v\\}}\\). Expand <a href=\"#X003715N00001\">the product sign</a> to obtain the formula.</p>"
+  },
+  {
+    "id": "X003715N00008",
+    "start": 46,
+    "end": 47,
+    "name": "Weil.koszul_mem",
+    "kind": "Theorem",
+    "title": "A subspace test for the differential",
+    "body": "<p>Let \\(M\\) be a \\(K\\)-vector space with subspace \\(W\\), let \\(\\gamma_v\\) be endomorphisms indexed by \\(\\Sigma\\), and let \\(b\\) be a family indexed by its finite subsets. For a fixed finite \\(I\\), if \\(\\gamma_v(b_{I\\setminus\\{v\\}})\\in W\\) for every \\(v\\in I\\), then \\((d_\\gamma b)_I\\in W\\).</p>",
+    "proof": "<p>Each summand in <a href=\"#X003715N00007\">the coordinate formula</a> lies in \\(W\\) because changing the sign preserves a subspace. The finite sum belongs to \\(W\\), including the empty sum if \\(I\\) is empty.</p>"
+  },
+  {
+    "id": "X003715N00009",
+    "start": 49,
+    "end": 55,
+    "name": "Weil.koszul_koszul",
+    "kind": "Theorem",
+    "title": "The square of a Koszul differential",
+    "body": "<p>Let \\((\\gamma_v)_{v\\in\\Sigma}\\) be pairwise commuting endomorphisms of a \\(K\\)-vector space \\(M\\). For every family \\(b\\) indexed by finite subsets of \\(\\Sigma\\), one has \\(d_\\gamma(d_\\gamma b)=0\\).</p>",
+    "proof": "<p>Fix \\(I\\) and apply <a href=\"#X003715N00007\">the evaluation formula</a> twice. By linearity the result is a sum indexed by ordered pairs of distinct elements \\(v,w\\in I\\). The vector for such a pair is \\(\\gamma_v\\gamma_w(b_{I\\setminus\\{v,w\\}})\\) with coefficient \\(\\epsilon_I(v)\\epsilon_{I\\setminus\\{v\\}}(w)\\). Since the signs square to one this coefficient equals \\(\\epsilon_I(v)\\epsilon_I(w)\\epsilon(w,v)\\). Exchanging \\(v\\) and \\(w\\) preserves the vector by commutativity and changes the coefficient to its negative by <a href=\"#X003715N00003\">sign reversal</a>. The interchange is a fixed-point-free involution, so the terms cancel in pairs at every \\(I\\).</p>"
+  },
+  {
+    "id": "X003715N00010",
+    "start": 57,
+    "end": 57,
+    "name": "Weil.twist",
+    "kind": "Definition",
+    "title": "Twisting an operator by the degree",
+    "body": "<p>Let \\(q\\in K\\) and \\(\\Phi\\in\\operatorname{End}_K(M)\\). On families indexed by the finite subsets of \\(\\Sigma\\) set \\((T_{q,\\Phi} b)_I=q^{\\#I}\\Phi(b_I)\\). This diagonal operator inserts one factor of \\(q\\) at each degree increase. It allows an intertwining relation with a scalar factor to become a relation between differentials.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00011",
+    "start": 59,
+    "end": 63,
+    "name": "Weil.koszul_twist",
+    "kind": "Theorem",
+    "title": "Moving a degree twist through the differential",
+    "body": "<p>Let \\(M\\) be a \\(K\\)-vector space with endomorphisms \\(\\Phi,\\gamma_v,c_v\\) for \\(v\\in\\Sigma\\), and let \\(q\\in K\\). Suppose the family \\(b\\) indexed by finite subsets satisfies \\(\\gamma_v(\\Phi(b_I))=q\\,\\Phi(c_v(b_I))\\) for every \\(v,I\\). Then</p><div class=\"formula\">\\(d_\\gamma(T_{q,\\Phi}b)=T_{q,\\Phi}(d_c b).\\)</div>",
+    "proof": "<p>By <a href=\"#X003715N00007\">evaluation</a> and the <a href=\"#X003715N00010\">definition of the twist</a>, each term of the left side at \\(I\\) has the factor \\(q^{\\#(I\\setminus\\{v\\})}\\) for \\(v\\in I\\). Use the given relation on \\(b_{I\\setminus\\{v\\}}\\) to gain one additional factor of \\(q\\). The resulting exponent is \\(\\#I\\). Pull the common scalar and the linear map \\(\\Phi\\) through the signed sum. What remains is \\((d_cb)_I\\), proving the equality. Both sums are zero at the empty subset.</p>"
+  },
+  {
+    "id": "X003715N00012",
+    "start": 68,
+    "end": 69,
+    "name": "Weil.contract",
+    "kind": "Definition",
+    "title": "Contraction in the finite Koszul complex",
+    "body": "<p>Let \\(\\Sigma\\) be finite and let \\((c_v)_{v\\in\\Sigma}\\) be endomorphisms of a \\(K\\)-vector space \\(M\\). For a family \\(b\\) indexed by subsets of \\(\\Sigma\\), define</p><div class=\"formula\">\\((h_c b)_I=\\sum_{v\\notin I}\\epsilon_I(v)c_v(b_{I\\cup\\{v\\}}).\\)</div><p>Here \\(\\epsilon_I(v)\\) is <a href=\"#X003715N00001\">the insertion sign</a>. This operation takes input from the next higher degree. Finiteness of \\(\\Sigma\\) makes the sum over the complement finite.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00013",
+    "start": 71,
+    "end": 72,
+    "name": "Weil.contract_mem",
+    "kind": "Theorem",
+    "title": "A subspace test for contraction",
+    "body": "<p>Let \\(\\Sigma\\) be finite, \\(W\\) a subspace of a \\(K\\)-vector space \\(M\\), \\((c_v)\\) a family of endomorphisms and \\(b\\) a family of vectors indexed by subsets of \\(\\Sigma\\). Fix \\(I\\subseteq\\Sigma\\). If \\(c_v(b_{I\\cup\\{v\\}})\\in W\\) whenever \\(v\\notin I\\), then \\((h_c b)_I\\in W\\).</p>",
+    "proof": "<p>In <a href=\"#X003715N00012\">the definition of contraction</a> every summand is a vector of \\(W\\) multiplied by a sign. Closure under negation and finite summation gives the claim.</p>"
+  },
+  {
+    "id": "X003715N00014",
+    "start": 74,
+    "end": 82,
+    "name": "Weil.koszul_contract",
+    "kind": "Theorem",
+    "title": "The anticommutator of differential and contraction",
+    "body": "<p>Let \\(\\Sigma\\) be finite and \\(\\gamma_v,c_v\\) endomorphisms of a \\(K\\)-vector space \\(M\\). Suppose that \\(\\gamma_v c_w=c_w\\gamma_v\\) for every \\(v,w\\in\\Sigma\\). Then the <a href=\"#X003715N00006\">differential</a> and <a href=\"#X003715N00012\">contraction</a> satisfy, for every family \\(b\\) and \\(I\\subseteq\\Sigma\\),</p><div class=\"formula\">\\(\\bigl((d_\\gamma h_c+h_cd_\\gamma)b\\bigr)_I=\\left(\\sum_{v\\in\\Sigma}\\gamma_v c_v\\right)b_I.\\)</div>",
+    "proof": "<p>Expand the two composites at \\(I\\). In \\(d_\\gamma h_c\\), deleting \\(v\\in I\\) and putting it back gives \\(\\gamma_v c_v b_I\\), with coefficient one since \\(\\epsilon(v,v)=1\\) and \\(\\epsilon_I(v)^2=1\\). In \\(h_cd_\\gamma\\), adjoining \\(w\\notin I\\) and removing it gives \\(c_w\\gamma_w b_I=\\gamma_w c_w b_I\\), with the same coefficient. These diagonal terms give the stated sum.</p><p>The remaining terms in each composite correspond to \\(v\\in I\\) and \\(w\\notin I\\). Both involve \\(b_{(I\\setminus\\{v\\})\\cup\\{w\\}}\\) acted on by the same operator, by the assumed commutation. The two coefficients are</p><div class=\"formula\">\\(\\epsilon_I(v)\\epsilon_I(w)\\epsilon(w,v),\\qquad\\epsilon_I(w)\\epsilon_I(v)\\epsilon(v,w).\\)</div><p>Indeed, deleting \\(v\\) or inserting \\(w\\) alters just the corresponding factor of the sign product. The coefficients are opposite by <a href=\"#X003715N00003\">sign reversal</a>. Thus all off-diagonal terms cancel.</p>"
+  },
+  {
+    "id": "X003715N00015",
+    "start": 86,
+    "end": 87,
+    "name": "Weil.pairing",
+    "kind": "Definition",
+    "title": "A bilinear form in complementary degrees",
+    "body": "<p>Let \\(\\Sigma\\) be finite and let \\(\\beta\\) be a bilinear form on a \\(K\\)-vector space \\(M\\). For \\(I\\subseteq\\Sigma\\) set \\(\\eta(I)=\\prod_{v\\in I}(-\\epsilon_\\Sigma(v))\\), using <a href=\"#X003715N00001\">the ordering signs</a>. Define a bilinear form on subset-indexed families by</p><div class=\"formula\">\\(\\langle b,b'\\rangle_\\beta=\\sum_{I\\subseteq\\Sigma}\\eta(I)\\,\\beta(b_{I^c},b'_I).\\)</div><p>The two arguments occur in complementary degrees. The extra minus sign for each member of \\(I\\) is what permits a skew-adjoint relation on individual operators to give an adjoint relation on <a href=\"#X003715N00017\">the differentials</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003715N00016",
+    "start": 89,
+    "end": 93,
+    "name": "Weil.pairing_twist",
+    "kind": "Theorem",
+    "title": "Dual twists and the dimension factor",
+    "body": "<p>Let \\(\\Sigma\\) be finite of size \\(N\\), \\(\\beta\\) a bilinear form on a \\(K\\)-vector space \\(M\\), \\(q\\in K^\\times\\) and \\(\\Phi,\\Psi\\) endomorphisms of \\(M\\). For subset-indexed families \\(b,b'\\) suppose \\(\\beta(\\Phi b_I,b'_J)=\\beta(b_I,\\Psi b'_J)\\) for all \\(I,J\\). Then</p><div class=\"formula\">\\(\\langle T_{q,\\Phi} b,b'\\rangle_\\beta=q^N\\langle b,T_{q^{-1},\\Psi} b'\\rangle_\\beta.\\)</div>",
+    "proof": "<p>The term indexed by \\(I\\) of <a href=\"#X003715N00015\">the complementary pairing</a> on the left has the scalar \\(q^{\\#I^c}\\) by <a href=\"#X003715N00010\">the definition of a twist</a>. Move \\(\\Phi\\) to the other side of the form using the stated adjoint identity. Since \\(\\#I^c=N-\\#I\\) and \\(q\\ne0\\), the scalar is \\(q^N(q^{-1})^{\\#I}\\). Pull \\(q^N\\) outside the sum. The remaining factors are exactly those of the indicated inverse twist on \\(b'\\).</p>"
+  },
+  {
+    "id": "X003715N00017",
+    "start": 95,
+    "end": 101,
+    "name": "Weil.pairing_koszul",
+    "kind": "Theorem",
+    "title": "Adjointness of the two Koszul differentials",
+    "body": "<p>Let \\(\\Sigma\\) be finite and \\(\\beta\\) a bilinear form on a \\(K\\)-vector space \\(M\\). Let \\(\\gamma_v,c_v\\) be endomorphisms and \\(b,b'\\) subset-indexed families satisfying \\(\\beta(b_I,c_v b'_J)=-\\beta(\\gamma_v b_I,b'_J)\\) for every \\(v,I,J\\). Then</p><div class=\"formula\">\\(\\langle d_\\gamma b,b'\\rangle_\\beta=\\langle b,d_c b'\\rangle_\\beta.\\)</div>",
+    "proof": "<p>Expand the <a href=\"#X003715N00015\">pairing</a> and the <a href=\"#X003715N00007\">differential</a> on the left. Its terms are indexed by \\((I,v)\\) with \\(v\\notin I\\). Match this pair to \\((J,v)\\) on the right with \\(J=I\\cup\\{v\\}\\). This is a bijection, inverted by erasing \\(v\\). The left term is</p><div class=\"formula\">\\(\\eta(I)\\epsilon_{I^c}(v)\\,\\beta(\\gamma_v b_{J^c},b'_I).\\)</div><p>The right term has coefficient \\(\\eta(J)\\epsilon_J(v)\\) and pairing \\(\\beta(b_{J^c},c_v b'_I)\\). The hypothesis negates the latter when one moves \\(c_v\\) across. By <a href=\"#X003715N00002\">the diagonal sign</a>, \\(\\epsilon_J(v)=\\epsilon_I(v)\\), and \\(\\eta(J)=-\\eta(I)\\epsilon_\\Sigma(v)\\). Since \\(\\epsilon_\\Sigma(v)=\\epsilon_I(v)\\epsilon_{I^c}(v)\\) and signs square to one, \\(-\\eta(J)\\epsilon_J(v)=\\eta(I)\\epsilon_{I^c}(v)\\). The matched terms agree, proving the sum identity.</p>"
+  }
+]
