@@ -113,8 +113,14 @@ async function test(){
       const tags=moduleNotes.get(+moduleNo).slice((page-1)*pageCapacity,page*pageCapacity);
       for(const tag of tags)assert(html.includes('id="note-'+tag+'"'),id+' missing '+tag);
     }
+    if(id==='challenge'){
+      assert(html.includes('id="challenge-index"')&&html.includes('5,231')&&html.includes('516'),id);
+      assert(get('.list-results').innerHTML.includes('#X002911N00001'),id);
+      assert(get('.list-status').textContent.includes('5,231 entries'),id);
+    }
     if(/^c-\d+$/.test(id)&&edition.paired){
       assert(html.includes('Lean specification')&&html.includes('Lean source')&&html.includes('Open this result separately'),id);
+      assert(html.indexOf('class="paired-solution"')<html.indexOf('class="source-box"'),id);
       assert(html.includes('paired-solution')&&!html.includes('No matching solution'),id);
       if(+id.slice(2)<=29)assert(/placeholder/.test(html)&&html.includes('Proof status'),id);
     }

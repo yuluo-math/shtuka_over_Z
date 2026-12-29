@@ -51,6 +51,7 @@ for(const [id,[i,title,kind]] of Object.entries(edition.notes)){
   if(!notes.has(id)&&!Object.hasOwn(tags,id))directory.push({id,title,info:kind+' · '+id,keywords:edition.titles[i]||''});
 }
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
+directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});
 directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
 function readable(str){
   const title = {
@@ -111,7 +112,7 @@ function home(){
       ${volumes.map(book).join('')}
     </div>
   </section>
-  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#concordance">Challenge concordance</a> links the specification to submitted solutions. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
+  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#challenge">Challenge index</a> pairs all 5,231 written entries with their solutions. The <a href="#concordance">concordance</a> lists comparator names. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
 }
 function bindContents(){
   const books=Array.from(document.querySelectorAll('details.book'));
@@ -201,7 +202,7 @@ function volume(v) {
 }
 function tagIndex(){
   return pageHead('Source concordance','Tag index','Each main tag pairs the specification in Challenge.lean with its submitted solution. The thematic tags retain the original source locations.')+
-    '<div class="jump"><a href="#notes">English notes →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
+    '<div class="jump"><a href="#notes">English notes →</a><a href="#challenge">All Challenge entries →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
     Object.entries({G:'Main results',S:'Shtukas',A:'Adelic models',W:'Weights'}).map(([letter,title])=>`
       <section id="group-${letter}" tabindex="-1" class="taggroup"><h2>${title}</h2>
       ${Object.entries(tags).filter(([id])=>id.startsWith(letter)).map(([id,t])=>`

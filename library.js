@@ -63,7 +63,7 @@ const canonical=id=>manifest?.aliases[id]||id;
 const noteData=async i=>moduleNotes.has(i)?dataFile('notes/'+String(i).padStart(6,'0')+'.json'):[];
 const crumb=links=>'<div class="breadcrumbs" aria-label="Location">'+links.join(' <span aria-hidden="true">/</span> ')+'</div>';
 function ancestry(div,selected=false){
-  if(!div)return [entryRef('tags','Tag index'),entryRef('concordance','Challenge')];
+  if(!div)return [entryRef('tags','Tag index'),entryRef('challenge','Challenge')];
   const {v,row}=allDivisions.get(div);
   return [entryRef('book-'+v.number,'Contents'),entryRef('vol-'+v.number,roman[v.number]+' · '+v.title),
     ...(selected?[entryRef('div-'+div,div+' '+readable(row[1]))]:[])];
@@ -92,15 +92,16 @@ function resultsPager(n,page,size){
 }
 const listQuery=(label,extra='')=>`<div class="list-tools"><input type="search" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off" data-filter>${extra}</div>
   <div class="list-status" role="status"></div><div class="list-results"></div>`;
-function bindList(box,{rows,html,filters=[],matches,count,noun='item',sort,size=36}){
+function bindList(box,{rows,html,filters=[],matches,count,noun='item',sort,size=36,startPage=1,onPage}){
   const search=box.querySelector('[data-filter]');
-  let page=1;
+  let page=startPage;
   const output=box.querySelector('.list-results'),info=box.querySelector('.list-status');
   function show(move=false){
     const q=norm(search?.value||'').split(/\s+/).filter(Boolean);
     const list=rows.filter(r=>matches(r,q));
     if(sort)list.sort(sort);
     page=Math.max(1,Math.min(Math.ceil(list.length/size),page));
+    onPage?.(page);
     const offset=(page-1)*size;
     info.textContent=(count?count(list):units(list.length,noun))+(list.length>size?' · '+number(offset+1)+'–'+number(Math.min(offset+size,list.length)):'');
     const part=list.slice(offset,offset+size);

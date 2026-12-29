@@ -130,7 +130,7 @@ function entryRow(m,j){
     <small>L${ln}</small>${arrow}</a>`;
 }
 function introMark(m){
-  return m.i===2911?'<p class="notice">Challenge.lean is a specification file. Its placeholders are not proofs. Use the <a href="#concordance">concordance</a> to find the submitted results.</p>':'';
+  return m.i===2911?'<p class="notice">Challenge.lean states the requirements. A placeholder marks an omitted proof or construction. Search the <a href="#challenge">5,231 entries and their solutions</a> or compare <a href="#concordance">target names</a>.</p>':'';
 }
 function moduleEdges(label,ids,key){
   if(!ids.length)return '';
@@ -153,10 +153,10 @@ function bindEdges(m){
   }
 }
 function sideNav(m,j,items,reading=false){
-  return `<aside><a class="back" href="#${reading?moduleId(m.i):m.div?'div-'+m.div:'concordance'}">← ${reading?'Module overview':m.div?'Division '+m.div:'Concordance'}</a>
+  return `<aside><a class="back" href="#${reading?moduleId(m.i):m.div?'div-'+m.div:'challenge'}">← ${reading?'Module overview':m.div?'Division '+m.div:'Challenge index'}</a>
     <div class="eyebrow">${reading?'In this chapter':'In this module'}</div>
     <ol>${items.map(([id,title])=>`<li><a href="#${id}" ${j===id?'aria-current="page"':''}>${esc(title)}</a></li>`).join('')}</ol>
-    ${items.length<m.headers.length?`<a class="all-entries" href="#${moduleId(m.i)}">All ${number(m.headers.length)} declarations →</a>`:''}</aside>`;
+    ${items.length<m.headers.length?`<a class="all-entries" href="#${m.i===2911?'challenge':moduleId(m.i)}">All ${number(m.headers.length)} declarations →</a>`:''}</aside>`;
 }
 function relationText(m){
   if(!m.users.length&&!m.imports.length)return '';

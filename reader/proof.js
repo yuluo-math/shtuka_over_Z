@@ -458,6 +458,215 @@ const EnglishProof = (() => {
     'MeasureTheory.integrableOn_univ':'the criterion for integrability on the whole space',
     'Filter.Eventually.of_forall':'the eventual consequence of a pointwise assertion'
   }))facts.set(name,label);
+  // Use the same mathematical descriptions for terms without external links
+  // and for citations that point to the locked version of Mathlib.
+  for(const [name,label] of Object.entries({
+    "neg_lt_neg": "reversal of a strict inequality by negation",
+    "neg_le_neg": "reversal of a weak inequality by negation",
+    "Fin.ext": "equality of finite indices from equality of their values",
+    "Fin.ext_iff": "the equality criterion for finite indices",
+    "Fin.val_injective": "injectivity of the value map on finite indices",
+    "Fin.ofNat": "the index obtained by reduction modulo its bound",
+    "Nat.cast_injective": "injectivity of the natural number embedding",
+    "Nat.cast_zero": "the image of zero under the natural number map",
+    "Nat.cast_add": "additivity of the natural number map",
+    "Int.cast_natCast": "compatibility of the integer and natural number maps",
+    "Nat.card_congr": "invariance of cardinality under an equivalence",
+    "Nat.strong_induction_on": "strong induction on the natural number",
+    "Fintype.equivFin": "an enumeration of the finite type by consecutive indices",
+    "card_univ": "the size of the full finite set",
+    "mem_univ": "membership in the full set",
+    "exists_nat_gt": "the Archimedean property of the natural numbers",
+    "lt_add_one": "the strict increase obtained by adding one",
+    "one_lt_two": "the inequality 1 < 2",
+    "one_le_two": "the inequality 1 ≤ 2",
+    "le_of_tendsto": "passage of an eventual upper bound to the limit",
+    "squeeze_zero": "the squeeze theorem at zero",
+    "exists_pow_lt_of_lt_one": "the existence of a sufficiently small power",
+    "tendsto_pow_atTop_nhds_zero_of_lt_one": "convergence to zero of powers with nonnegative base less than one",
+    "eventually_atTop": "the eventual lower threshold criterion",
+    "eventually_countable_forall": "the countable conjunction of eventual assertions",
+    "tendsto_id": "convergence of the identity map",
+    "Metric.tendsto_nhds": "the distance criterion for convergence",
+    "ContinuousOn": "continuity on a set",
+    "continuous_iff_continuousAt": "the pointwise criterion for continuity",
+    "Differentiable": "differentiability",
+    "dist_nonneg": "nonnegativity of distance",
+    "isClosed_iInter": "closedness of an arbitrary intersection of closed sets",
+    "isClosed_le": "closedness of the weak inequality locus",
+    "closure_minimal": "minimality of the closure among closed supersets",
+    "MeasurableSet": "measurability of a set",
+    "Set.mem_of_eq_of_mem": "transport of membership along equality",
+    "Set.mem_singleton_iff": "the equality criterion for singleton membership",
+    "Set.mem_iInter": "membership in every set of the intersection",
+    "Set.forall_mem_range": "quantification over the elements of a range",
+    "Set.range_comp": "the range of a composite as an image",
+    "Set.Icc": "the closed interval",
+    "Set.countable_empty": "countability of the empty set",
+    "mem_range": "the existence of a preimage",
+    "mem_of_superset": "passage to a larger set",
+    "mem_filter": "the membership criterion for the filtered set",
+    "Finset.le_sup": "the bound of a term by the finite supremum",
+    "Finset.mem_coe": "membership in the set underlying a finite set",
+    "Finset.mem_singleton_self": "membership in one’s own singleton",
+    "Finset.mem_union_right": "inclusion of the right finite set in the union",
+    "Finset.mem_union_left": "inclusion of the left finite set in the union",
+    "Finset.ne_of_mem_erase": "exclusion of the deleted element",
+    "Multiset.map_cons": "mapping after adjoining an element to a multiset",
+    "Function.update_self": "evaluation of an updated function at the changed argument",
+    "Function.update_of_ne": "invariance of an updated function away from the changed argument",
+    "Fin.cons": "extension of a finite tuple by a first entry",
+    "if_congr": "congruence of the two branches of a conditional",
+    "dif_pos": "the true branch with its supporting proof",
+    "dif_neg": "the false branch with the proof of negation",
+    "dite_true": "the true branch of a dependent conditional",
+    "dite_false": "the false branch of a dependent conditional",
+    "mul_ite": "distribution of multiplication over a conditional",
+    "sup_le_sup_left": "monotonicity of the join with a fixed first argument",
+    "sup_le_sup": "monotonicity of the join in both arguments",
+    "le_sup_of_le_right": "the join bound from its second term",
+    "top_unique": "the characterization of the greatest element",
+    "sub_div": "division of a difference by a common denominator",
+    "div_lt_iff₀": "clearing a positive denominator in a strict upper bound",
+    "div_le_iff₀'": "clearing a positive denominator in an upper bound",
+    "div_le_one_of_le₀": "the unit bound for a quotient",
+    "inv_mul_le_iff₀": "moving the inverse of a positive factor across an inequality",
+    "eq_div_iff": "the equality criterion after clearing a nonzero denominator",
+    "div_eq_inv_mul": "division expressed by multiplication by the inverse",
+    "one_div": "the reciprocal as an inverse",
+    "zero_div": "division of zero",
+    "mul_div_cancel_left₀": "cancellation of a nonzero left factor with the divisor",
+    "mul_inv_cancel_right": "cancellation of a right factor with its inverse",
+    "inv_mul_cancel_left₀": "cancellation of a nonzero factor against its inverse on the left",
+    "eq_inv_of_mul_eq_one_left": "identification of an inverse from a product equal to one",
+    "inv_mul_eq_one": "the equality criterion for an inverse times an element to be one",
+    "mul_eq_zero_of_right": "vanishing of a product with zero right factor",
+    "mul_le_one₀": "the unit bound for a product",
+    "mul_le_mul'": "order preservation by multiplication",
+    "le_mul_of_one_le_right": "the lower bound obtained by a right factor at least one",
+    "one_le_mul_of_one_le_of_one_le": "the unit lower bound for a product of factors at least one",
+    "neg_mul": "multiplication by a negative on the left",
+    "dvd_rfl": "reflexivity of divisibility",
+    "dvd_zero": "divisibility of zero",
+    "map_dvd": "preservation of divisibility",
+    "pow_two": "the square as a product",
+    "zpow_one": "the integer power with exponent one",
+    "zpow_mul": "the power law for a product of integer exponents",
+    "pow_le_pow_of_le_one": "comparison of powers of a nonnegative base bounded by one",
+    "map_zpow": "preservation of integer powers",
+    "map_zpow₀": "preservation of integer powers by a map preserving zero",
+    "smul_nonneg": "nonnegativity of a scalar multiple",
+    "smul_inv_smul": "cancellation of a scalar action with its inverse",
+    "inv_smul_smul₀": "cancellation of a nonzero scalar action by its inverse",
+    "zsmul_eq_mul": "integer scalar multiplication as a product",
+    "norm_sum_le": "the triangle inequality for a finite sum",
+    "norm_prod": "multiplicativity of the norm over a finite product",
+    "norm_algebraMap'": "the norm of an element transported by the algebra map",
+    "Real.rpow_natCast": "agreement of real powers with natural powers",
+    "Real.rpow_add": "the product formula for addition of real exponents",
+    "Real.rpow_pos_of_pos": "positivity of a real power with positive base",
+    "Real.rpow_nonneg": "nonnegativity of a real power with nonnegative base",
+    "Real.rpow_le_rpow_of_exponent_le": "monotonicity in the exponent for a base at least one",
+    "Real.exp_le_exp": "comparison of real exponentials by their exponents",
+    "Real.exp_log": "cancellation of the logarithm by the exponential",
+    "exp_pos": "positivity of the exponential",
+    "Complex.exp": "the complex exponential",
+    "Complex.exp_add": "the addition law for the complex exponential",
+    "ENNReal.ofReal": "the nonnegative part in the extended nonnegative reals",
+    "ENNReal.ofReal_mul": "the product formula for the nonnegative real embedding",
+    "integral_sub": "linearity of integration over differences",
+    "integral_mul_const": "extraction of a constant right factor from an integral",
+    "integral_finsetSum": "interchange of integration and finite summation",
+    "integrable_const": "integrability of the constant function",
+    "Lagrange.eval_basis_self": "the value one of a Lagrange basis polynomial at its own node",
+    "Lagrange.eval_basis_of_ne": "vanishing of a Lagrange basis polynomial at a different node",
+    "Lagrange.eq_interpolate": "recovery of a polynomial by Lagrange interpolation",
+    "Lagrange.interpolate_apply": "the expansion in the Lagrange basis",
+    "degree_le_natDegree": "the bound of the polynomial degree by its natural-number degree",
+    "natDegree": "the polynomial degree with zero assigned degree zero",
+    "eval_C": "evaluation of a constant polynomial",
+    "eval_X": "evaluation of the indeterminate",
+    "aeval_C": "algebra evaluation of a constant polynomial",
+    "coeff_C_mul": "coefficients after multiplication by a constant polynomial",
+    "constantCoeff": "the constant coefficient",
+    "MvPolynomial.aeval": "algebra evaluation of a multivariate polynomial",
+    "MvPolynomial.C": "the inclusion of scalars as constant multivariate polynomials",
+    "MvPowerSeries": "the multivariate formal power series ring",
+    "IsScalarTower.of_algebraMap_eq": "compatibility of the scalar actions from equality of the algebra maps",
+    "algebraMap_smul": "compatibility of scalar multiplication with the algebra map",
+    "Submodule.mem_comap": "the inverse image criterion for submodule membership",
+    "Submodule.mem_span_range_iff_exists_fun": "expression of a vector in the span as a linear combination",
+    "Submodule.zero_mem": "membership of zero in a submodule",
+    "Submodule.coe_smul": "compatibility of the inclusion of a submodule with scalar multiplication",
+    "Submodule.Quotient.mk": "the projection to the quotient module",
+    "subset_span": "containment of the generators in their span",
+    "sub_mem": "closure under subtraction",
+    "LinearMap.ker_eq_bot": "the trivial-kernel criterion for injectivity",
+    "LinearMap.mulLeft": "left multiplication as a linear map",
+    "Module.End.one_apply": "evaluation of the identity endomorphism",
+    "Module.finrank_pos": "positivity of the finite dimension",
+    "TensorProduct.induction_on": "induction on sums of pure tensors",
+    "Finsupp.add_apply": "pointwise addition of finitely supported functions",
+    "Finsupp.mem_support_iff": "the nonvanishing criterion for membership in the support",
+    "Matrix.sum_apply": "evaluation of a sum of matrices entry by entry",
+    "Matrix.diagonal": "the diagonal matrix construction",
+    "Matrix.add_mul": "right distributivity of matrix multiplication",
+    "Matrix.mul_add": "left distributivity of matrix multiplication",
+    "Matrix.one_apply_ne": "vanishing of an off-diagonal entry of the identity matrix",
+    "Matrix.mulVec_smul": "linearity of the matrix action in the vector",
+    "smul_mulVec": "compatibility of scalar multiplication of a matrix with its action",
+    "dotProduct_mulVec": "the dot product identity for a matrix acting on a vector",
+    "dotProduct_smul": "extraction of a scalar from the dot product",
+    "Matrix.trace": "the matrix trace",
+    "GeneralLinearGroup.map": "the induced map on invertible matrices",
+    "NeZero.pos": "positivity from nonvanishing",
+    "isUnit_iff_ne_zero": "the nonvanishing criterion for invertibility",
+    "isUnit_one": "invertibility of one",
+    "Units.ne_zero": "nonvanishing of a unit",
+    "Units.val_inv_eq_inv_val": "agreement of the two inverse operations on units",
+    "nonZeroDivisors": "the set of non-zero-divisors",
+    "Ideal.mem_span_singleton_self": "membership of the generator in its principal ideal",
+    "Ideal.pow_le_pow_right": "reverse inclusion for successive ideal powers",
+    "Ideal.map_span": "the image of a generated ideal",
+    "IsLocalRing.ResidueField": "the residue field",
+    "IsLocalRing.residue": "the residue homomorphism",
+    "IsLocalRing.maximalIdeal": "the maximal ideal of the local ring",
+    "Derivation.leibniz": "the product rule for a derivation",
+    "IsAlgClosed.lift": "extension of the embedding into an algebraically closed field",
+    "IsAlgClosure": "the algebraic closure property",
+    "IsAlgebraic": "algebraicity",
+    "IsPrimitiveRoot": "the primitive root condition",
+    "IntermediateField.mem_fixingSubgroup_iff": "the pointwise criterion for membership in the fixing subgroup",
+    "InfinitePlace": "an infinite place",
+    "FractionRing": "the ring of fractions",
+    "ValuationSubring.mem_comap": "membership in the inverse image of a valuation subring",
+    "Valuation.ne_zero_iff": "the nonvanishing criterion for a valuation",
+    "PadicInt.toZModPow": "reduction of a p-adic integer modulo a power of p",
+    "ZMod.natCast_zmod_val": "recovery of the residue class from its natural representative",
+    "Subgroup.mem_comap": "membership in the inverse image subgroup",
+    "Subgroup.subset_closure": "inclusion of the generating set in the generated subgroup",
+    "Subgroup.mem_subgroupOf": "the membership criterion for a subgroup inside a subgroup",
+    "Subgroup.mem_iInf": "membership in every subgroup of the intersection",
+    "Subgroup.mem_top": "membership in the full subgroup",
+    "Subgroup.inclusion": "inclusion of one subgroup in another",
+    "Subgroup.zpowers": "the subgroup of integer powers",
+    "Subgroup.quotient_finite_of_isOpen": "finiteness of the quotient by an open subgroup",
+    "Subgroup.isClosed_of_isOpen": "closedness of an open subgroup",
+    "MulAction.stabilizer": "the stabilizer of a point",
+    "ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one": "the existence of an open normal subgroup inside a neighbourhood of the identity",
+    "OpenSubgroup": "an open subgroup",
+    "MonoidHom.id": "the identity monoid homomorphism",
+    "Multiplicative.toAdd": "passage to additive notation",
+    "MulSemiringAction.toRingHom": "the ring homomorphism induced by the action",
+    "starRingEnd": "conjugation as a ring endomorphism",
+    "AddChar.map_add_eq_mul": "the product formula for an additive character",
+    "AlgHom.comp_apply": "evaluation of a composite of algebra homomorphisms",
+    "CommRingCat.ofHom": "the morphism associated to a commutative ring homomorphism",
+    "pullback.fst": "the first projection of the pullback",
+    "pullback.snd": "the second projection of the pullback",
+    "Spec.map": "the morphism of spectra induced by a ring homomorphism",
+    "Classical.arbitrary": "a choice of an element of a nonempty type"
+  }))if(!facts.has(name))facts.set(name,label);
   const knownIffs = new Set(['abs_lt','abs_le','abs_eq_zero','sub_ne_zero','sub_eq_zero','mul_eq_zero','not_lt','not_le','Set.mem_range','Set.mem_image','Set.mem_union','Finset.mem_filter','Finset.mem_image','Finset.mem_insert','Finset.mem_union','Submodule.span_le']);
   const viewOps = new Map(Object.entries({
     'injOn':'the restriction of injectivity to a subset supplied by ',
@@ -673,6 +882,57 @@ const EnglishProof = (() => {
           }else if(aname.test(v.v)&&!['_','rfl','with','in','at'].includes(v.v))e.vars[v.v]=type;
         }
       }
+      // Recover the obligation hidden by a few standard predicates only
+      // when the written argument count and the simple binders agree.
+      function propertyIntro(groups,e){
+        if(!e.goal || e.goal.length>3000 ||
+          !/^\s*(?:(?:Function|Set)\.)?(?:Injective|InjOn|Surjective|(?:Strict)?(?:Mono|Anti)(?:tone)?(?:On)?)\s/.test(e.goal))return '';
+        const goal=lex(e.goal),pred=head(goal).replace(/^(Function|Set)\./,'');
+        if(isVar(head(goal),e))return '';
+        const on=pred.endsWith('On'),inj=pred==='Injective'||pred==='InjOn',onto=pred==='Surjective';
+        if(!inj&&!onto&&!/^(?:StrictMono|StrictAnti|Monotone|Antitone)(?:On)?$/.test(pred))return '';
+        if(goal.length!==(on?3:2)||goal.slice(1).some(x=>!x.kids&&!tname.test(x.v)))return '';
+        const ns=[];
+        for(const a of groups){
+          if(a.length!==1)return '';
+          const v=a[0];
+          if(v.kids&&!['{','⦃','('].includes(v.v))return '';
+          for(const k of v.kids||a){
+            if(!aname.test(k.v)||['rfl','this'].includes(k.v))return '';
+            ns.push(k.v);
+          }
+        }
+        if(ns.length!==(onto?1:on?5:3))return '';
+        const fn=e.goal.slice(goal[1].a,goal[1].b);
+        const f=math(fn);
+        const domain=on?' in '+math(e.goal.slice(goal[2].a,goal[2].b)):'';
+        for(const n of ns)if(n!=='_')e.vars[n]='';
+        e.goal='';
+        const annot=n=>n==='_'?'':' ('+math(n)+')';
+        if(onto){
+          if(ns[0]!=='_'&&!fn.includes('preimage')&&!fn.includes(ns[0])&&ns[0]!=='preimage')
+            e.goal='∃ preimage, '+fn+' preimage = '+ns[0];
+          return p('Take an arbitrary element'+annot(ns[0])+' of the target. We must find a preimage under '+f+'.');
+        }
+        const x=ns[0],y=ns[on?2:1],both=x!=='_'&&y!=='_',equal=annot(ns.at(-1));
+        const label=both?' '+math(x)+' and '+math(y):x!=='_'?', the first called '+math(x)+',':y!=='_'?', the second called '+math(y)+',':'';
+        let out='Take two elements'+label+domain+'.';
+        if(on&&(ns[1]!=='_'||ns[3]!=='_')){
+          const info=[];
+          if(ns[1]!=='_')info.push(math(ns[1])+' for the first');
+          if(ns[3]!=='_')info.push(math(ns[3])+' for the second');
+          out+=' Denote the membership hypotheses by '+info.join(' and ')+'.';
+        }
+        if(inj){
+          out+=' Suppose their images under '+f+' agree'+equal+'. We must show that the two elements are equal.';
+          if(both)e.goal=x+' = '+y;
+        }else{
+          const strict=pred.startsWith('Strict'),reverse=pred.includes('Anti');
+          out+=' Suppose '+(both?math(x):'the first')+(strict?' is less than ':' is at most ')+(both?math(y):'the second')+equal+'.';
+          out+=' We must show that '+f+(reverse?' reverses':' preserves')+' this '+(strict?'strict ':'')+'inequality.';
+        }
+        return p(out);
+      }
       function introduce(t,e,d,destruct=false){
         room(t,d);
         const s=side(),pieces=[],loose=[];
@@ -687,6 +947,8 @@ const EnglishProof = (() => {
           return clause(bind('('+clean(t,e,s,d)+')'),s);
         }
         const groups=args(t);
+        const intro=propertyIntro(groups,e);
+        if(intro)return intro;
         let skipped=0;
         for(const a of groups){
           const first=a[0],v=first.v, g=shape(e.goal);

@@ -33,6 +33,13 @@ async function examples(){
   assert.match(fatou.statement,/for every x, f\(n, x\) converges to g\(x\)/);
   assert.match(fatou.statement,/Then g is integrable/);
   assert.match(fatou.text,/Fatou|liminf/);
+  const node=await entry(40,2);
+  assert.match(node.text,/their images under .* agree/);
+  assert.match(node.text,/injectivity of the natural number embedding/);
+  const basis=await entry(40,4);
+  assert.match(basis.statement,/natural numbers less than N/);
+  assert.match(basis.text,/at its own node/);
+  assert.match(basis.text,/at a different node/);
   const fields=await entry(47635,6);
   assert.equal(fields.item.fields.map(e=>e.name).join(' '),'low scale value frobenius short unique algebra');
   assert.match(fields.statement,/compatible/);
@@ -114,6 +121,29 @@ async function parallelReadings(){
     assert(status>0 && status<proof && proof<heading && heading<html.indexOf('class="source-box"'),'Argument order at '+i);
   }
 }
+async function challengeIndex(){
+  const rows=await api.challengeRows();
+  const query=(role='',volume='',q='')=>rows.filter(r=>api.challengeMatch(r,q?q.split(' '):[],role,volume));
+  assert.equal(rows.length,5231);
+  assert.equal(new Set(rows.map(r=>r.id)).size,5231);
+  assert.equal(new Set(rows.map(r=>r.sol)).size,5231);
+  assert(rows.every(r=>r.volume&&r.title));
+  assert.equal(query('submitted').length,516);
+  assert.equal(query('main').length,29);
+  assert.equal(query('instance').length,87);
+  assert.equal(query('proof').length,400);
+  assert.equal(query('other').length,4715);
+  assert.equal(query('','12').length,44);
+  assert.equal(query('','','g026').length,1);
+  assert.equal(query('main','','g026')[0].sol,'X128940N00002');
+  assert.equal(query('','12','p curvature').some(r=>r.sol==='X003741N00005'),true);
+  for(let k=1;k<=29;k++){
+    const html=(await api.comparatorTarget(k)).body;
+    const proof=html.indexOf('Proof outline in the submitted solution');
+    assert(proof>html.indexOf('Proof status')&&proof<html.indexOf('class="source-box"'));
+    assert(html.indexOf('Lean specification')>proof);
+  }
+}
 async function exportsInContext(){
   let commands=0,direct=0,members=0,external=0;
   for(const i of edition.exports.files){
@@ -170,6 +200,15 @@ example (n : ℕ) : ∃ k : ℕ, k = n := by
   assert.equal(one.item.kind,'example');
   assert.match(one.statement,/there exists/i);
   assert.match(one.text,/n/);
+  const [injection,onto,reverse]=fixture(`theorem one (S : Set ℕ) : Set.InjOn id S := fun x hx y hy h => h
+lemma two : Function.Surjective (fun n : ℕ => n) := fun a => ⟨a,rfl⟩
+lemma three : StrictAnti (fun n : ℤ => -n) := by
+  intro _ _ h
+  exact neg_lt_neg h`);
+  assert.match(injection.text,/two elements x and y in S/);
+  assert.match(onto.text,/find a preimage/);
+  assert.match(onto.text,/Choose a as the witness/);
+  assert.match(reverse.text,/reverses this strict inequality/);
   const [unsafe]=fixture('def label : String := "<script>alert(1)</script>"');
   assert.doesNotMatch(unsafe.body+unsafe.proof,/<script>/i);
   const [defaults]=fixture('def value (a : ℕ := 4) : ℕ := a');
@@ -181,6 +220,7 @@ async function test(){
   await examples();
   synthetic();
   await parallelReadings();
+  await challengeIndex();
   await exportsInContext();
   console.log('Source readings, quantifiers, proof steps, deferred citations, and escaping passed.');
 }

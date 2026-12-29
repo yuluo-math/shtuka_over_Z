@@ -33,6 +33,9 @@ const English=(()=>{
     tr:'trace',ker:'kernel',coker:'cokernel',deg:'degree',rk:'rank',det:'determinant',
     coeff:'coefficient',eval:'evaluation',aeval:'algebra evaluation',abs:'absolute value',
     sup:'supremum',inf:'infimum',iSup:'indexed supremum',iInf:'indexed infimum',
+    poly:'polynomial',lagrangeBasisPoly:'Lagrange basis polynomial',sum_eval:'sum of evaluations',
+    eval_lagrangeBasisPoly:'evaluation of a Lagrange basis polynomial',coeff_eq_sum_eval:'a coefficient as a sum of evaluations',
+    le_of_mul_le_add:'an upper bound from a family of product inequalities',
     comp:'composition',id:'identity',hom:'homomorphism',iso:'isomorphism',equiv:'equivalence',
     dist:'distance',diam:'diameter',finrank:'dimension',card:'cardinality',ncard:'cardinality',
     linearIndependent:'linear independence',nonempty:'nonemptiness',subsingleton:'uniqueness',
@@ -48,6 +51,7 @@ const English=(()=>{
     GLn:'GLₙ',SLn:'SLₙ',Zp:'ℤₚ',Qp:'ℚₚ',Frob:'Frobenius',Fintype:'finite type',
     lim:'limit',coe:'coercion',im:'image',dim:'dimension',
     gens:'generators',rep:'representation',reps:'representations',proj:'projection',eq_iff:'an equality criterion',
+    statesAdmitSmallMoves_sum:'small moves for a pair of states',statesAdmitSmallMoves_const:'small moves for constant states',
     norm_le_of_pow:'a norm bound from a power estimate',exists_limit:'existence of a limit',exists_lift:'existence of a lift',
     exists_level:'existence of a level',exists_form:'existence of a form',exists_inverse:'existence of an inverse',
     exists_generator:'existence of a generator',exists_basis:'existence of a basis',exists_homotopy:'existence of a homotopy',
@@ -146,7 +150,8 @@ const English=(()=>{
     find.sort=(name,e)=>find(name,e,true)||0;
     return find;
   }
-  const plural=s=>s.replace(/^(an?|the) /,'').replace(/^([a-z -]+?)( of | on | from | over | in | with |$)/,(m,x,y)=>{
+  const plural=s=>s.replace(/^(an?|the) /,'').replace(/^([a-z -]+?)( less than | at most | greater than | at least | of | on | from | over | in | with |$)/,(m,x,y)=>{
+    if(/matrix$/.test(x))return x.slice(0,-2)+'ices'+y;
     if(/(?:ss|ch|sh|x)$/.test(x))return x+'es'+y;
     if(/[^aeiou]y$/.test(x))return x.slice(0,-1)+'ies'+y;
     if(/s$/.test(x))return x+y;

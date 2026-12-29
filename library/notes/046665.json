@@ -1,5 +1,45 @@
 [
   {
+    "id": "X046665N00001",
+    "start": 11,
+    "end": 14,
+    "name": "ShtukaTheory.Model.rename",
+    "kind": "Definition",
+    "title": "Renaming variables in lattice formulas",
+    "body": "<p>For f ∶ A → B let f∗ send <a href=\"#X046172N00036\">lattice formulas</a> on A to formulas on B. Replace each variable a by f(a) and apply the rule recursively to the two operands of each meet or join.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046665N00002",
+    "start": 19,
+    "end": 20,
+    "name": "ShtukaTheory.Model.eval_rename",
+    "kind": "Lemma",
+    "title": "Evaluation of a renamed formula",
+    "body": "<p>For a lattice M and g ∶ B → M, <a href=\"#X046172N00037\">evaluating</a> the <a href=\"#X046665N00001\">renamed formula</a> f∗p at g gives p evaluated at g ∘ f.</p>",
+    "proof": "<p>It holds on variables by definition. Both evaluations take the meet or join of the corresponding values, so induction completes the proof.</p>"
+  },
+  {
+    "id": "X046665N00003",
+    "start": 22,
+    "end": 23,
+    "name": "ShtukaTheory.Model.rename_rename",
+    "kind": "Lemma",
+    "title": "Composition of renamings",
+    "body": "<p>For f ∶ A → B and g ∶ B → C we have <a href=\"#X046665N00001\">g∗(f∗p)</a> = (g ∘ f)∗p.</p>",
+    "proof": "<p>The variable a becomes g(f(a)). Both constructions preserve meets and joins, so induct on p.</p>"
+  },
+  {
+    "id": "X046665N00004",
+    "start": 25,
+    "end": 27,
+    "name": "ShtukaTheory.Model.map_eval",
+    "kind": "Lemma",
+    "title": "Passing a lattice map through evaluation",
+    "body": "<p>If g ∶ M → N preserves binary meets and joins, then g(p(f)) = p(g ∘ f) for every <a href=\"#X046172N00037\">evaluation</a> f ∶ A → M.</p>",
+    "proof": "<p>The identity is immediate for variables. In the meet and join cases apply the respective preservation property and the induction hypotheses.</p>"
+  },
+  {
     "id": "X046665N00005",
     "start": 29,
     "end": 33,
@@ -130,6 +170,46 @@
     ]
   },
   {
+    "id": "X046665N00010",
+    "start": 55,
+    "end": 55,
+    "name": "ShtukaTheory.Model.Free.mk_surjective",
+    "kind": "Lemma",
+    "title": "Every free element has a formula",
+    "body": "<p>The map <a href=\"#X046665N00009\">p ↦ [p]</a> onto <a href=\"#X046665N00008\">Free(L)</a> is surjective.</p>",
+    "proof": "<p>The free lattice is a quotient of formulas, and each class has a representative.</p>"
+  },
+  {
+    "id": "X046665N00011",
+    "start": 57,
+    "end": 57,
+    "name": "ShtukaTheory.Model.Free.eval",
+    "kind": "Construction",
+    "title": "Evaluation on the free lattice",
+    "body": "<p>A monotone f ∶ L → M to any lattice defines a map <a href=\"#X046665N00008\">Free(L)</a> → M by [p] ↦ <a href=\"#X046172N00037\">p(f)</a>.</p>",
+    "proof": "<p>The equivalence relation tests all monotone evaluations. In particular equivalent representatives have the same value for f.</p>"
+  },
+  {
+    "id": "X046665N00012",
+    "start": 59,
+    "end": 71,
+    "name": "instance : Lattice (Free L)",
+    "kind": "Construction",
+    "title": "Lattice structure on formula classes",
+    "body": "<p>On <a href=\"#X046665N00008\">Free(L)</a> put x ≤ y if every <a href=\"#X046665N00011\">monotone evaluation</a> sends x below y. Take joins and meets by forming them on representatives.</p>",
+    "proof": "<p>Reflexivity and transitivity follow under every evaluation. Mutual comparison means equality under all evaluations and hence equality in the quotient. Evaluation respects the two operations on formulas, so they descend to classes and satisfy the universal upper and lower bound laws pointwise.</p>"
+  },
+  {
+    "id": "X046665N00013",
+    "start": 73,
+    "end": 77,
+    "name": "instance : BoundedOrder (Free L)",
+    "kind": "Construction",
+    "title": "Bounds of the free lattice",
+    "body": "<p>The top and bottom of <a href=\"#X046665N00012\">the free lattice</a> are the classes of the variables indexed by ⊤ and ⊥ in L.</p>",
+    "proof": "<p>Under any monotone evaluation, all variable values lie between the images of the original bounds. By <a href=\"#X046665N00005\">the upper bound</a> and <a href=\"#X046665N00006\">the lower bound</a> for formulas, the same holds for every class.</p>"
+  },
+  {
     "id": "X046665N00014",
     "start": 82,
     "end": 86,
@@ -196,6 +276,46 @@
     ]
   },
   {
+    "id": "X046665N00016",
+    "start": 96,
+    "end": 96,
+    "name": "ShtukaTheory.Model.Shares.Lat",
+    "kind": "Definition",
+    "title": "The rank lattice of a share function",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> s on a complete rank lattice L, write L<sub>s</sub> for <a href=\"#X045593N00005\">the completion</a> of <a href=\"#X046665N00008\">Free(L)</a> with respect to <a href=\"#X046665N00015\">the induced valuation</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046665N00017",
+    "start": 98,
+    "end": 98,
+    "name": "instance : CompleteLattice s.Lat",
+    "kind": "Construction",
+    "title": "Completeness of the lattice operations",
+    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> L<sub>s</sub> is a complete lattice.</p>",
+    "proof": "<p>Use <a href=\"#X045593N00006\">the complete lattice structure</a> of the valuation completion.</p>"
+  },
+  {
+    "id": "X046665N00018",
+    "start": 99,
+    "end": 99,
+    "name": "instance : GaussianFoundations.RankLattice s.Lat",
+    "kind": "Construction",
+    "title": "Rank on the share lattice",
+    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> L<sub>s</sub> carries a rank lattice structure.</p>",
+    "proof": "<p>It inherits <a href=\"#X045593N00007\">the rank structure</a> of the valuation completion, with rank on the dense image given by <a href=\"#X045593N00010\">valuation relative to the bottom</a>.</p>"
+  },
+  {
+    "id": "X046665N00019",
+    "start": 100,
+    "end": 100,
+    "name": "instance : CompleteSpace s.Lat",
+    "kind": "Construction",
+    "title": "Metric completeness of the share lattice",
+    "body": "<p>The rank metric on <a href=\"#X046665N00016\">L<sub>s</sub></a> is complete.</p>",
+    "proof": "<p>Use <a href=\"#X045593N00008\">metric completeness</a> of the valuation completion.</p>"
+  },
+  {
     "id": "X046665N00020",
     "start": 102,
     "end": 104,
@@ -227,5 +347,95 @@
         "X046665N00009"
       ]
     ]
+  },
+  {
+    "id": "X046665N00021",
+    "start": 106,
+    "end": 108,
+    "name": "ShtukaTheory.Model.Shares.sub",
+    "kind": "Construction",
+    "title": "The canonical map into the share lattice",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> s send X ∈ L to j(X) in <a href=\"#X046665N00016\">L<sub>s</sub></a> by taking the free class of the variable X and then its <a href=\"#X045593N00009\">completion image</a>. This defines a flag map.</p>",
+    "proof": "<p>Monotone evaluations show the variable map is monotone. The free top is <a href=\"#X046665N00013\">the top variable</a> and the completion map preserves top. By <a href=\"#X045593N00010\">the completion rank formula</a> and <a href=\"#X046665N00020\">normalization</a>, the rank is s(X) = rk X, so use <a href=\"#X015800N00010\">the rank-preserving construction</a>.</p>"
+  },
+  {
+    "id": "X046665N00022",
+    "start": 110,
+    "end": 114,
+    "name": "ShtukaTheory.Model.Shares.eval_sub",
+    "kind": "Lemma",
+    "title": "A formula in the canonical images",
+    "body": "<p>For every formula p, evaluation at <a href=\"#X046665N00021\">j</a> equals the <a href=\"#X045593N00009\">completion image</a> of <a href=\"#X046665N00009\">[p]</a>.</p>",
+    "proof": "<p>The two constructions agree on variables. The completion map preserves meets and joins. Apply induction to the operands of each formula.</p>"
+  },
+  {
+    "id": "X046665N00023",
+    "start": 116,
+    "end": 117,
+    "name": "ShtukaTheory.Model.Shares.len_eval",
+    "kind": "Lemma",
+    "title": "The rank of a formula is its share",
+    "body": "<p>For every p, rk(p(<a href=\"#X046665N00021\">j</a>)) = <a href=\"#X046665N00014\">s(p)</a>.</p>",
+    "proof": "<p>Use <a href=\"#X046665N00022\">evaluation in the completion</a>, then <a href=\"#X045593N00010\">the rank formula</a> and <a href=\"#X046665N00020\">the normalized valuation</a>.</p>"
+  },
+  {
+    "id": "X046665N00024",
+    "start": 119,
+    "end": 121,
+    "name": "ShtukaTheory.Model.Shares.dense",
+    "kind": "Lemma",
+    "title": "Formula values are dense",
+    "body": "<p>The values p(<a href=\"#X046665N00021\">j</a>) for all formulas p form a dense subset of <a href=\"#X046665N00016\">L<sub>s</sub></a>.</p>",
+    "proof": "<p>By <a href=\"#X046665N00022\">the evaluation identity</a> and <a href=\"#X046665N00010\">surjectivity of formula classes</a>, their range is the <a href=\"#X045593N00011\">dense image of the free lattice</a>.</p>"
+  },
+  {
+    "id": "X046665N00025",
+    "start": 123,
+    "end": 123,
+    "name": "ShtukaTheory.Model.Shares.grade",
+    "kind": "Lemma",
+    "title": "The canonical map preserves rank",
+    "body": "<p>The map <a href=\"#X046665N00021\">j</a> is a <a href=\"#X015800N00046\">specialization</a>. Thus rk(j(X)) = rk X for every X.</p>",
+    "proof": "<p>Apply <a href=\"#X046665N00023\">the formula rank identity</a> to the variable X and use <a href=\"#X046665N00014\">the variable axiom</a>.</p>"
+  },
+  {
+    "id": "X046665N00026",
+    "start": 125,
+    "end": 132,
+    "name": "ShtukaTheory.Model.Shares.exists_lift",
+    "kind": "Theorem",
+    "title": "The extension property of a share lattice",
+    "body": "<p>Let g ∶ L → M be a monotone map of complete rank lattices with complete rank metrics, preserving top. Suppose rk(p(g)) = <a href=\"#X046665N00014\">s(p)</a> for every formula p. Then there is a <a href=\"#X015800N00047\">flag embedding</a> e ∶ <a href=\"#X046665N00016\">L<sub>s</sub></a> → M satisfying e(<a href=\"#X046665N00021\">j</a>(X)) = g(X) for every X.</p>",
+    "proof": "<p>Use <a href=\"#X046665N00011\">evaluation at g</a> on the free lattice. It preserves meets and top. By <a href=\"#X046665N00010\">representing each class by a formula</a> and <a href=\"#X046665N00020\">normalization</a>, its output rank is the valuation difference from the bottom. Apply <a href=\"#X045593N00020\">the embedding theorem for completions</a>. The rank formula supplies <a href=\"#X045593N00018\">the gap estimate</a>, so <a href=\"#X045593N00017\">evaluation of the lift</a> at the variable classes gives the required identities.</p>"
+  },
+  {
+    "id": "X046665N00027",
+    "start": 134,
+    "end": 135,
+    "name": "ShtukaTheory.Model.Shares.lift",
+    "kind": "Definition",
+    "title": "Choosing a lift",
+    "body": "<p>For a map g ∶ L → M let lift<sub>s</sub>(g) be a chosen function <a href=\"#X046665N00016\">L<sub>s</sub></a> → M underlying a <a href=\"#X015800N00047\">flag embedding</a> and satisfying e(<a href=\"#X046665N00021\">j</a>(X)) = g(X), whenever such a function exists. Otherwise the choice imposes no condition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046665N00028",
+    "start": 137,
+    "end": 140,
+    "name": "ShtukaTheory.Model.Shares.lift_spec",
+    "kind": "Lemma",
+    "title": "When the chosen lift is an embedding",
+    "body": "<p>If g is monotone, preserves top and satisfies rk(p(g)) = <a href=\"#X046665N00014\">s(p)</a> for all p, then <a href=\"#X046665N00027\">lift<sub>s</sub>(g)</a> underlies an embedding and takes j(X) to g(X).</p>",
+    "proof": "<p>By <a href=\"#X046665N00026\">the extension theorem</a> the selection condition is satisfiable. The chosen function therefore has both properties.</p>"
+  },
+  {
+    "id": "X046665N00029",
+    "start": 142,
+    "end": 144,
+    "name": "ShtukaTheory.Model.Shares.ext",
+    "kind": "Theorem",
+    "title": "Uniqueness of an embedding on the generators",
+    "body": "<p>If <a href=\"#X015800N00047\">flag embeddings</a> e,f ∶ <a href=\"#X046665N00016\">L<sub>s</sub></a> → M agree on all <a href=\"#X046665N00021\">j(X)</a>, then e = f.</p>",
+    "proof": "<p>They preserve meets and <a href=\"#X015800N00072\">joins</a>, so <a href=\"#X046665N00004\">compatibility with evaluation</a> gives agreement on all formula values. These values are <a href=\"#X046665N00024\">dense</a> and both maps are <a href=\"#X015800N00008\">continuous</a>. Their equality set is closed.</p>"
   }
 ]

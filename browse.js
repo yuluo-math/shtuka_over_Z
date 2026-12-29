@@ -48,6 +48,7 @@ async function libraryView(id){
   if(essay)return modulePage(+essay[1],true,Number(essay[2]||1));
   if(/^([A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
+  if(id==='challenge')return challengePage();
   if(id==='notes')return notesPage();
 }
 function notesPage(){
@@ -62,7 +63,7 @@ function notesPage(){
     <p>Automatic readings follow formulas and proof steps in the written source. They can miss implicit assumptions, the meaning of notation or a tactic’s goal. Links follow written names and can be ambiguous. Mathematical review is ongoing.</p>
     </details>`:'';
   return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',headline)+scope+
-    `<p class="locator">${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
+    `<p class="locator">${entryRef('challenge','Challenge statements and solutions')} ${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
       bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),

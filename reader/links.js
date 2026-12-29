@@ -256,7 +256,7 @@ const Concordant=(()=>{
         const n=row?.external.get(name)?.n;
         return n?mathAnchor(n,name):'';
       }
-      const title=asFact&&edition.notes[ref.id]?.[1];
+      const title=asFact&&(edition.notes[ref.id]?.[1]||(/[_]/.test(name)&&name.length<125?English.title(name,'lemma'):''));
       const label=title?'“'+title+'”':matchTitle(name);
       return `<a href="#${ref.id}" title="${esc(name)} · ${ref.id}">${esc(label)}</a>`;
     }
