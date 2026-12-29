@@ -47,28 +47,96 @@ for(const v of volumes){
   directory.push({id:'vol-'+v.number,title:v.title,info:'Volume '+roman[v.number],keywords:v.root+' '+v.scope});
   for(const [id,title] of v.sections) directory.push({id:'div-'+id,title:readable(title),info:'§ '+id+' · '+v.title,keywords:v.root+'/'+title});
 }
-function readable(str){return str.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replace('Padic','p-adic').replace('P Curvature','p-curvature')}
+function readable(str){
+  const title = {
+    AbsolutelyContinuousLemmas:'Absolute continuity', Compatibility02:'Compatibility II',
+    LogDerivLemmas:'Logarithmic derivatives', SumInjOnLemmas:'Sums over injections',
+    WithTopLemmas:'Lemmas on WithTop', CatZeroCone:'CAT(0) cone', LFunction:'L-function',
+    BlowUps:'Blow-ups', DeRham:'de Rham', AbcAndZeta:'abc and zeta', Defs:'Definitions',
+    GrothendieckTeichmuller:'Grothendieck–Teichmüller', TeichmullerForms:'Teichmüller Forms'
+  };
+  if(Object.hasOwn(title,str))return title[str];
+  return str.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2')
+    .replace('Padic','p-adic').replace('Pro P ','Pro-p ').replace('Mumford Tate','Mumford–Tate')
+    .replace('Fontaine Mazur','Fontaine–Mazur').replace('Grothendieck Katz','Grothendieck–Katz')
+    .replace('Riemann Hilbert','Riemann–Hilbert').replace(/ (And|Of|To|As) /g,s=>s.toLowerCase());
+}
 function backlinks(id) {
   const refs=[...(reverse.get(id)||[])];
   return refs.length?'<div class="backlinks"><span>Cited by</span>'+refs.map(k=>'<a href="#'+k+'">'+notes.get(k).title+'</a>').join('')+'</div>':'';
 }
+const collapsed = new Set();
+const divisionCount = volumes.reduce((n,v)=>n+v.sections.length,0);
+const moduleCount = volumes.reduce((n,v)=>n+v.sections.reduce((sum,d)=>sum+d[2],0),0);
+function book(v) {
+  const n=v.number;
+  const related=n===11?chapters.slice(0,3):n===15?chapters.slice(3):[];
+  return `<details id="book-${n}" class="book" ${collapsed.has(n)?'':'open'}>
+    <summary>
+      <h2><span class="num">${roman[n]}</span><span>${esc(v.title)}</span></h2>
+      <span class="book-count">${v.sections.length} divisions</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+    </summary>
+    <div class="book-body">
+      <ol class="subdirs">${v.sections.map(([id,title])=>`<li><a href="#div-${id}"><span>${id}</span>${esc(readable(title))}</a></li>`).join('')}</ol>
+      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${related.map(c=>`<a href="#${c.id}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
+      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} sources ${arrow}</a>
+    </div>
+  </details>`;
+}
 function home(){
   return `<section class="hero">
     <div class="intro">
-      <a class="eyebrow" href="#vol-11">Volume XI <i></i> Motives and shtukas</a>
-      <h1>Shtukas over ℤ</h1>
-      <p>How does an ℓ‑adic Galois representation give rise to a shtuka? Trace the seven conditions through Theorem D and the full statement of G026.</p>
-      <div class="actions"><a class="primary" href="#statement">Start reading ${arrow}</a>${src('result:62-63','View Lean source','secondary')}</div>
+      <h1>Table of contents</h1>
+      <p>${volumes.length} volumes <span>·</span> ${divisionCount} divisions <span>·</span> ${number(moduleCount)} Lean modules</p>
     </div>
     <canvas width="1668" height="1170" aria-hidden="true"></canvas>
   </section>
-  <section class="path">
-    <div class="headline"><h2>Reading path</h2><a href="#volumes">All volumes ${arrow}</a></div>
-    <ol class="chapters">${chapters.map((c,i)=>`<li><a href="#${c.id}"><span class="num">${pad(i+1)}</span>
-      <div><h3>${c.title}</h3><p>${c.summary}</p></div>
-      <span class="kind">${c.kind}</span>${arrow}</a></li>`).join('')}</ol>
+  <section class="contents" aria-label="Volumes">
+    <div class="volume-jump">
+      <div class="eyebrow">Volumes</div>
+      <ol>${volumes.map(v=>`<li><a href="#book-${v.number}"><span>${roman[v.number]}</span>${esc(v.title)}</a></li>`).join('')}</ol>
+    </div>
+    <div class="catalog-list">
+      <div class="catalog-tools">
+        <div class="eyebrow">Divisions</div>
+        <select aria-label="Jump to volume" id="jump-volume"><option value="">Jump to volume</option>${volumes.map(v=>`<option value="book-${v.number}">${roman[v.number]} · ${esc(v.title)}</option>`).join('')}</select>
+        <div class="toggles"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>
+      </div>
+      ${volumes.map(book).join('')}
+    </div>
   </section>
-  <section class="edition"><h2>About this guide</h2><p>These notes follow the Lean declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#tags">tag index</a> pairs specifications with their solution files. The <a href="#volumes">volume index</a> groups source modules by subject. These are reading aids. No independent proof review or local Lean build is claimed.</p></section>`;
+  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Each division links to its sources at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. The counts describe the source files. They do not certify proof review or a local Lean build.</p></section>`;
+}
+function bindContents(){
+  const books=Array.from(document.querySelectorAll('details.book'));
+  if(!books.length)return;
+  const buttons=document.querySelectorAll('[data-fold]');
+  function sync() {
+    for(const button of buttons) button.disabled=books.every(b=>b.open===(button.dataset.fold==='open'));
+  }
+  for(const [i,b] of books.entries()){
+    b.addEventListener('toggle',()=>{
+      if(!b.isConnected)return;
+      if(b.open)collapsed.delete(volumes[i].number);
+      else collapsed.add(volumes[i].number);
+      sync();
+    });
+  }
+  for(const button of buttons)button.onclick=()=>{
+    const expand=button.dataset.fold==='open';
+    for(const b of books)b.open=expand;
+    sync();
+    Array.from(buttons).find(b=>!b.disabled)?.focus({preventScroll:true});
+  };
+  $('#jump-volume').onchange=e=>{
+    const dest=e.target.value;
+    e.target.value='';
+    if(!dest)return;
+    if(location.hash==='#'+dest)route();
+    else location.hash=dest;
+  };
+  sync();
 }
 function paragraphs(lines) {
   let out='',list=false;
@@ -93,8 +161,8 @@ function fieldList(){
 }
 function reader(chapter) {
   const i=chapters.indexOf(chapter), prev=chapters[i-1], next=chapters[i+1];
-  return `<div class="reading"><aside><a class="back" href="#home">← Reading guide</a>
-    <div class="eyebrow">Reading path</div>
+  return `<div class="reading"><aside><a class="back" href="#home">← All volumes</a>
+    <div class="eyebrow">Shtukas over ℤ</div>
     <ol>${chapters.map((c,j)=>`<li><a href="#${c.id}" ${i===j?'aria-current="page"':''}><span>${pad(j+1)}</span>${c.title}</a></li>`).join('')}</ol>
     <div class="onpage"><div class="eyebrow">On this page</div>${chapter.sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</div></aside>
     <article>
@@ -104,21 +172,16 @@ function reader(chapter) {
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
-      <div class="pager"><a href="#${prev?.id||'home'}">← ${prev?.title||'Reading guide'}</a><a href="#${next?.id||'tags'}">${next?.title||'Tag index'} →</a></div>
+      <div class="pager"><a href="#${prev?.id||'home'}">← ${prev?.title||'All volumes'}</a><a href="#${next?.id||'tags'}">${next?.title||'Tag index'} →</a></div>
     </article></div>`;
 }
 function pageHead(kicker,title,subtitle){
   return `<div class="pagehead"><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${subtitle}</p></div>`;
 }
-function contents(){
-  return pageHead('The GLₙ Handbook','Volumes','Browse 15 volumes and 190 source divisions. Counts refer to Lean modules in the import closure of Results.All.')+
-    volumes.map(v=>`<a class="row volume" href="#vol-${v.number}"><span class="num">${roman[v.number]}</span><h2>${esc(v.title)}</h2>
-    <span class="count">${number(v.sections.reduce((n,d)=>n+d[2],0))} modules</span>${arrow}</a>`).join('');
-}
 function volume(v) {
-  return '<a class="back" href="#volumes">← All volumes</a>'+pageHead('Volume '+roman[v.number],esc(v.title),esc(v.scope))+
+  return `<a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number],esc(v.title),esc(v.scope))+
     `<div class="locator">${src(v.root,v.root)}<span>${v.sections.length} divisions</span></div>`+
-    (v.number===11?'<p class="related">Read the <a href="#statement">shtuka statement →</a></p>':v.number===15?'<p class="related">Explore the <a href="#tags">tag index →</a></p>':'')+
+    (v.number===11?'<p class="related"><a href="#statement">Shtukas over ℤ →</a></p>':v.number===15?'<p class="related"><a href="#G026">The full statement of G026 →</a></p>':'')+
     v.sections.map(([id,title,n,files])=>`<div id="div-${id}" class="row division" tabindex="-1">
       <a class="num" href="#div-${id}">${id}</a>
       <div><h2>${esc(readable(title))}</h2>${files.map(f=>src(f,esc(f),'file')).join(' ')}</div>
@@ -149,13 +212,17 @@ function route() {
   const hash=location.hash.slice(1)||'home';
   const id=/^[gasw]\d{3}$/i.test(hash)?hash.toUpperCase():hash;
   if(id==='main' && main.querySelector('h1')){main.focus();return}
-  let view='home',title='Shtukas over ℤ',body,focus='';
+  let view='volumes',title='Table of contents',body,focus='';
+  const jumpTo=volumes.find(v=>'book-'+v.number===id);
   const v=volumes.find(v=>'vol-'+v.number===id||v.sections.some(([n])=>'div-'+n===id));
-  if(id==='home'||id==='main')body=home();
+  if(id==='home'||id==='main'||id==='volumes'||jumpTo){
+    if(jumpTo){collapsed.delete(jumpTo.number);focus=id}
+    body=home();
+  }
   else if(notes.has(id)){
-    const c=notes.get(id).chapter;body=reader(c);title=c.title;
+    view='guide';const c=notes.get(id).chapter;body=reader(c);title=c.title;
     if(id!==c.id)focus=id;
-  } else if(id==='volumes'){view='volumes';title='Volumes';body=contents()}
+  }
   else if(v){view='volumes';title=v.title;body=volume(v);if(id.startsWith('div-'))focus=id}
   else if(id==='tags'||/^group-[GSAW]$/.test(id)){
     view='tags';title='Tag index';body=tagIndex();if(id!=='tags')focus=id;
@@ -165,7 +232,8 @@ function route() {
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   main.innerHTML=body;
   if($('canvas'))drawKnot($('canvas'));
-  const target=document.getElementById(focus)||main;
+  bindContents();
+  const target=jumpTo?$('#'+focus+' summary'):document.getElementById(focus)||main;
   target.focus({preventScroll:true});
   if(focus)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
@@ -175,8 +243,8 @@ function search(){
   const list=q?directory.map(rec=>{
     const [id,title,all]=[norm(rec.id),norm(rec.title),norm([rec.id,rec.title,rec.info,rec.keywords].join(' '))];
     return [rec,id===q||id==='div '+q?5:title===q?4:id.startsWith(q)||title.startsWith(q)?3:title.includes(q)?2:words.every(w=>all.includes(w))?1:0];
-  }).filter(([,score])=>score).sort((a,b)=>b[1]-a[1]).map(([rec])=>rec):chapters.map(c=>directory.find(x=>x.id===c.id));
-  $('.search-info').textContent=q?(list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try G026, Frobenius or a volume title.'):'Reading path';
+  }).filter(([,score])=>score).sort((a,b)=>b[1]-a[1]).map(([rec])=>rec):directory.filter(r=>r.id.startsWith('vol-'));
+  $('.search-info').textContent=q?(list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try G026, Frobenius or a volume title.'):'Volumes';
   $('#hits').innerHTML=list.map(r=>`<a href="#${r.id}"><span>${esc(r.title)}</span><small>${esc(r.info)}</small></a>`).join('');
   $('#hits').scrollTop=0;
 }

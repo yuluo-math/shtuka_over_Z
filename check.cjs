@@ -26,7 +26,7 @@ assert.equal(volumes.flatMap(v=>v.sections).reduce((n,d)=>n+d[2],0),129496);
 assert.equal(Object.keys(tags).length,45);
 assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
 assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-const routes=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...directory.map(x=>x.id)]);
+const routes=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>"book-"+v.number),...directory.map(x=>x.id)]);
 const links=new Set();
 const pages=new Map();
 for (const id of routes) {
@@ -35,7 +35,7 @@ for (const id of routes) {
   const html=get('#main').innerHTML;
   assert(html.includes('<h1>')&&!html.includes('Page not found')&&!html.includes('undefined'),id);
   assert(!/\[[^\]]+\]\(/.test(html),'Unresolved citation '+id);
-  if(notes.has(id)&&notes.get(id).chapter.id!==id || /^(group|div)-/.test(id))
+  if(notes.has(id)&&notes.get(id).chapter.id!==id || /^(group|div|book)-/.test(id))
     assert(html.includes('id="'+id+'"'),'No target '+id);
   for(const [,href] of html.matchAll(/href="([^"]+)"/g)) {
     if(href.startsWith('#')) assert(routes.has(href.slice(1)),id+' → '+href);
@@ -46,6 +46,17 @@ for (const id of routes) {
       if(u.hash)assert(/^#L\d+(-L\d+)?$/.test(u.hash),href);
       links.add(href);
     }
+  }
+  assert(!html.includes('Reading path'));
+  if(id==='home'||id==='volumes'){
+    const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
+    assert.equal(sections.length,volumes.length);
+    for(const [i,[,book,body]] of sections.entries()){
+      assert.equal(+book,volumes[i].number);
+      const targets=Array.from(body.matchAll(/href="#div-([\d.]+)"/g),m=>m[1]);
+      assert.equal(targets.join(','),volumes[i].sections.map(s=>s[0]).join(','));
+    }
+    for(const c of chapters)assert(html.includes('href="#'+c.id+'"'));
   }
   if(notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
 }
