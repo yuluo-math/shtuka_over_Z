@@ -48,6 +48,7 @@ async function libraryView(id){
   if(essay)return modulePage(+essay[1],true,Number(essay[2]||1));
   if(/^([A-Z]\d{3}|E\d{6}L\d{6}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
   if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
+  if(id==='shtuka-files'){await inventory();return shtukaFiles()}
   if(id==='challenge')return challengePage();
   if(id==='notes')return notesPage();
 }
@@ -63,7 +64,7 @@ function notesPage(){
     <p>Automatic readings follow formulas and proof steps in the written source. They can miss implicit assumptions, the meaning of notation or a tactic’s goal. Links follow written names and can be ambiguous. Mathematical review is ongoing.</p>
     </details>`:'';
   return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',headline)+scope+
-    `<p class="locator">${entryRef('challenge','Challenge statements and solutions')} ${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
+    `<p class="locator">${entryRef('challenge','Challenge statements and solutions')} ${entryRef('shtuka-files','Shtukas directory')} ${entryRef('imports-47635','Files used in the shtuka statement')} ${entryRef('imports-51286','Files used in Theorem D')}</p>`+
     '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
       const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
       bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),
@@ -205,6 +206,7 @@ async function focusedModules(i){
   return {title,body:crumb([entryRef('home','Contents'),entryRef(id,f.title)])+
     pageHead('Source files',title,units(rows.length,'file')+' · '+units(n,'declaration')+' · '+number(proofs)+' theorems and lemmas')+
     `<article class="overview"><p>${desc}</p><p class="hint">Imports describe which files are available. An individual proof can use just a few of their results. See “Names in this entry” under the proof for specific references.</p></article>
+    <p class="related"><a href="#shtuka-files">Browse the complete Shtukas directory →</a></p>
     <section id="focus-list">${listQuery('Filter by module, folder or title…',filters)}</section>`,
     bind(){
       const step=$('[data-step]'),order=$('[data-order]');
@@ -214,5 +216,87 @@ async function focusedModules(i){
         html:r=>`<a class="row module-row" href="#${moduleId(r.j)}"><div><small>${r.d===0?'Source module':r.d===1?'Direct import':units(r.d,'step')}</small>
           <h3>${esc(r.label)}</h3><code>${printed(paths[r.j])}.lean</code></div>
           <div class="right">${r.total?units(r.total,'declaration'):'Imports'}${r.more?'<small>'+units(r.more,'example')+'</small>':''}</div>${arrow}</a>`});
+    }};
+}
+
+// Show the source folders independently of the two transitive import lists.
+const folderState={query:'',open:new Set(['Statement','Main'])};
+function shtukaDirectories(){
+  return edition.shtukas.map(([dir,title,summary,to,label,files])=>({
+    dir,title,summary,to,label,files:files.map(([i,path,total,covered,theorems,examples,names])=>{
+      const name=edition.titles[i]||folderTitle(path);
+      const base=norm([moduleId(i),i,path,readable(path),name].join(' '));
+      const items=new Map(names.map((raw,j)=>{
+        const id=entryId(i,j+1),key=named(id);
+        return [key,[key,edition.notes[key]?.[1]||raw||'Entry '+(j+1),norm([id,key,raw,readable(raw),edition.notes[key]?.[1]].join(' '))]];
+      }));
+      for(const id of moduleNotes.get(i)||[]){
+        if(!items.has(id))items.set(id,[id,edition.notes[id][1],norm([id,edition.notes[id][1]].join(' '))]);
+      }
+      const notes=[...items.values()];
+      return {i,path,name,total,covered,theorems,examples,base,notes};
+    })
+  }));
+}
+function shtukaMatches(groups,value){
+  const words=norm(value.replace(/\.lean$/i,'')).split(/\s+/).filter(Boolean);
+  if(!words.length)return groups;
+  return groups.map(g=>{
+    const folder=norm([g.dir,g.title].join(' ')),files=[];
+    for(const f of g.files){
+      const left=words.filter(w=>!folder.includes(w)&&!f.base.includes(w));
+      const found=left.length?f.notes.filter(n=>left.every(w=>n[2].includes(w))):[];
+      if(!left.length||found.length)files.push({...f,found});
+    }
+    return {...g,files};
+  }).filter(g=>g.files.length);
+}
+function shtukaFiles(){
+  const groups=shtukaDirectories(),files=groups.flatMap(g=>g.files);
+  const sum=k=>files.reduce((n,r)=>n+r[k],0);
+  const n=sum('total'),covered=sum('covered'),examples=sum('examples');
+  const title='Shtukas over ℤ';
+  const headline=units(files.length,'source file')+' · '+units(n-examples,'declaration')+' · '+units(examples,'example');
+  const nav=[entryRef('statement','The seven conditions'),entryRef('theorem-d','Theorem D'),entryRef('imports-51286','All imports of Theorem D'),entryRef('G026','G026')];
+  const blurb='Every file opens with English statements and proofs, followed by the corresponding Lean source. '+(n===covered?'Every entry in this directory has an individual expository note.':number(covered)+' entries have individual expository notes. The rest use automatic English renderings.');
+  return {title,body:crumb(ancestry('11.01',true))+pageHead('Source directory',title,headline)+
+    `<article class="overview"><p>${blurb}</p><p class="hint">The folders below belong to the Shtukas directory. The import list for Theorem D also includes files from other directories.</p></article>
+    <p class="locator">${nav.join(' ')}</p>
+    <div id="shtuka-files"><div class="list-tools">
+    <input type="search" autocomplete="off" aria-label="Search the Shtukas directory" placeholder="Filter by file, Lean name, tag or note title…" data-shtuka-search>
+    <div class="toggles"><button type="button" data-unfold-all>Expand all</button><button type="button" data-fold-all>Collapse all</button></div></div>
+    <div class="list-status" role="status"></div><div class="file-groups"></div></div>`,
+    bind(){
+      const box=$('#shtuka-files'),search=box.querySelector('[data-shtuka-search]');
+      const info=box.querySelector('.list-status'),target=box.querySelector('.file-groups');
+      search.value=folderState.query;
+      const row=f=>`<li><div><a class="file-name" href="#${moduleId(f.i)}">${esc(f.name)}</a>
+          <code>${printed(f.path)}.lean</code>
+          ${f.found?.length?`<div class="hit-links">${f.found.slice(0,4).map(([id,title])=>entryRef(id,title)).join('')}${f.found.length>4?moduleRef(f.i,'Open the full file →'):''}</div>`:''}
+          </div><small>${units(f.total,'entry','entries')}</small></li>`;
+      function update(){
+        const value=search.value.trim(),selected=shtukaMatches(groups,value);
+        folderState.query=search.value;
+        const count=selected.reduce((n,g)=>n+g.files.length,0);
+        info.textContent=units(count,'file')+' in '+units(selected.length,'section');
+        target.innerHTML=selected.map(g=>`<details class="book file-group" data-dir="${esc(g.dir)}" ${value||folderState.open.has(g.dir)?'open':''}>
+          <summary><h2>${esc(g.title)}</h2><span>${units(g.files.length,'file')}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></summary>
+          <div class="group-intro">${esc(g.summary)} ${entryRef(g.to,g.label+' →')}</div>
+          <ul>${g.files.map(row).join('')}</ul></details>`).join('')||'<p class="empty">No matching files. Clear the filter or try another title.</p>';
+      }
+      function toggleAll(open){
+        for(const item of target.querySelectorAll('details'))item.open=open;
+      }
+      target.addEventListener('toggle',e=>{
+        if(e.target.dataset.dir&&!search.value.trim()&&target.contains(e.target)){
+          if(e.target.open)folderState.open.add(e.target.dataset.dir);
+          else folderState.open.delete(e.target.dataset.dir);
+        }
+      },true);
+      box.querySelector('[data-unfold-all]').onclick=()=>toggleAll(true);
+      box.querySelector('[data-fold-all]').onclick=()=>toggleAll(false);
+      search.addEventListener('input',update);
+      update();
     }};
 }

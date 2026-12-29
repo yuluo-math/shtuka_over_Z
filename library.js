@@ -170,6 +170,7 @@ async function divisionPage(div){
     <div class="pagehead"><div class="eyebrow">Division ${div}</div><h1>${esc(title)}</h1>
     <div class="statistics">${lineMeta([`<button type="button" data-jump-modules aria-controls="division-files">${units(total,'module')} <span aria-hidden="true">↓</span></button>`,units(headers,'named header'),units(rows.reduce((n,r)=>n+r[2],0),'line')])}</div></div>
     ${details?`<article class="overview">${details.body}</article>`:''}
+    ${div==='11.01'?'<p class="related"><a href="#shtuka-files">Browse the Shtukas directory by subject →</a></p>':''}
     ${example}
     ${noteHighlights(also,example?'Related entries':'Selected entries')}
     ${noteHighlights(withNotes.slice(0,6).map(([i,path])=>['read-'+i,edition.titles[i]||folderTitle(path)]),'Expository notes')}

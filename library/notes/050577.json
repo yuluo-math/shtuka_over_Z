@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X050577N00001",
+    "start": 15,
+    "end": 15,
+    "name": "ShtukaTheory.Scaling.flagStepPairing",
+    "kind": "Definition",
+    "title": "Pairing two lattice paths by steps",
+    "body": "<p>For functions V,V′ from the real line to a complete <a href=\"#X003306N00001\">rank lattice</a> define B(V,V′) by integrating 1−rk(V(u) ∨ V′(v)) over 0 ≤ v ≤ 1 and then over 0 ≤ u ≤ 1.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X050577N00002",
+    "start": 17,
+    "end": 18,
+    "name": "ShtukaTheory.Scaling.int_colen",
+    "kind": "Lemma",
+    "title": "Integrability of the corank function",
+    "body": "<p>For a nondecreasing lattice path V the function u ↦ 1−rk V(u) is interval integrable on [0,1].</p>",
+    "proof": "<p>Rank is order preserving, hence the integrand is nonincreasing and therefore interval integrable.</p>"
+  },
+  {
+    "id": "X050577N00003",
+    "start": 20,
+    "end": 21,
+    "name": "ShtukaTheory.Scaling.int_inner",
+    "kind": "Lemma",
+    "title": "Integrability in the inner variable",
+    "body": "<p>For fixed X and nondecreasing V′, the function v ↦ 1−rk(X ∨ V′(v)) is interval integrable on [0,1].</p>",
+    "proof": "<p>Join with X preserves monotonicity, so apply <a href=\"#X050577N00002\">the corank result</a>.</p>"
+  },
+  {
+    "id": "X050577N00004",
+    "start": 23,
+    "end": 26,
+    "name": "ShtukaTheory.Scaling.int_outer",
+    "kind": "Lemma",
+    "title": "Integrability in the outer variable",
+    "body": "<p>If V,V′ are nondecreasing, the inner integral in <a href=\"#X050577N00001\">B(V,V′)</a> is interval integrable as a function of u on [0,1].</p>",
+    "proof": "<p>Increasing u decreases the integrand pointwise. By <a href=\"#X050577N00003\">inner integrability</a> this order passes to the integral, making the outer integrand nonincreasing.</p>"
+  },
+  {
+    "id": "X050577N00005",
+    "start": 28,
+    "end": 31,
+    "name": "ShtukaTheory.Scaling.Near",
+    "kind": "Definition",
+    "title": "Proximity of lattice paths",
+    "body": "<p>Call V,M near with bound x when both are nondecreasing and some real function D integrable on [0,1] satisfies dist(V(u),M(u)) ≤ D(u) throughout that interval and ∫ D ≤ x there.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X050577N00006",
+    "start": 33,
+    "end": 33,
+    "name": "ShtukaTheory.Scaling.Near.symm",
+    "kind": "Lemma",
+    "title": "Symmetry of proximity",
+    "body": "<p>If V,M are <a href=\"#X050577N00005\">near</a> with bound x then M,V are near with the same bound.</p>",
+    "proof": "<p>Keep the majorant and use symmetry of distance.</p>"
+  },
+  {
+    "id": "X050577N00007",
+    "start": 35,
+    "end": 50,
+    "name": "ShtukaTheory.Scaling.Near.flagStepPairing_le",
+    "kind": "Lemma",
+    "title": "Perturbing both paths",
+    "body": "<p>If V,M are <a href=\"#X050577N00005\">near</a> with bound x and V′,M′ near with bound x′, then <a href=\"#X050577N00001\">B</a>(V,V′) ≤ B(M,M′)+x+x′.</p>",
+    "proof": "<p>Choose majorants D,D′. The difference in ranks is bounded by <a href=\"#X003306N00031\">distance</a>, and <a href=\"#X003306N00032\">distance between joins</a> is bounded by D(u)+D′(v). Integrate in v then u, justified by <a href=\"#X050577N00003\">inner</a> and <a href=\"#X050577N00004\">outer integrability</a>. Both intervals have length one, so the two errors contribute at most x and x′.</p>"
+  },
+  {
+    "id": "X050577N00008",
+    "start": 52,
+    "end": 57,
+    "name": "ShtukaTheory.Scaling.near_step",
+    "kind": "Lemma",
+    "title": "Step paths are close in the first distance",
+    "body": "<p>For flags Y,Z the paths <a href=\"#X048126N00001\">step</a>(Y,·) and step(Z,·) are <a href=\"#X050577N00005\">near</a> with bound d₁(Y,Z).</p>",
+    "proof": "<p>They are <a href=\"#X048126N00003\">increasing</a>. Use their actual pointwise distance as majorant. It is integrable by the cut formula, and its integral over [0,1] is at most its full integral. Substitution t = −u identifies the latter with <a href=\"#X042596N00006\">the first distance</a>.</p>"
+  },
+  {
+    "id": "X050577N00009",
+    "start": 59,
+    "end": 75,
+    "name": "ShtukaTheory.Scaling.flagStepPairing_step",
+    "kind": "Lemma",
+    "title": "Recovering the flag pairing from paths",
+    "body": "<p>On a lattice of total rank one, for flags Y,Z capped in [−1,0], <a href=\"#X050577N00001\">B</a>(step Y,step Z) equals the pairing of Y and Z.</p>",
+    "proof": "<p>For fixed X apply <a href=\"#X046169N00036\">the indicator pairing formula</a> and put t = −v. By rank valuation, rk(X ∧ step(Z,v)) equals 1−rk(X ∨ step(Z,v))−tail(Z,v)+rk X. The constant rank term cancels the lower-endpoint term, and the integral of the tail is <a href=\"#X046173N00031\">minus the mean</a> of Z. Thus the indicator pairing equals the inner integral plus mean Z. Substitute this into <a href=\"#X046169N00035\">the cut formula for Y</a> and reverse the sign of the variable again. The added mean cancels the remaining endpoint term. Use <a href=\"#X050577N00004\">outer integrability</a> to split the integral.</p>"
+  },
+  {
+    "id": "X050577N00010",
+    "start": 77,
+    "end": 80,
+    "name": "ShtukaTheory.Scaling.integral_expect",
+    "kind": "Lemma",
+    "title": "Integrating finite averages",
+    "body": "<p>For a finite set J and functions gᵢ interval integrable on [0,1], the pointwise average is interval integrable and its integral equals the average of the integrals, using zero for an empty average.</p>",
+    "proof": "<p>Express the average as the finite sum divided by the cardinality. Use additivity and constant scaling for interval integrals, with both empty expressions zero.</p>"
+  },
+  {
+    "id": "X050577N00011",
+    "start": 87,
+    "end": 90,
+    "name": "ShtukaTheory.Scaling.exists_place",
+    "kind": "Lemma",
+    "title": "A place over every prime",
+    "body": "<p>For any <a href=\"#X046666N00009\">heighted place system</a> and prime p there exists a place of characteristic p.</p>",
+    "proof": "<p>By the place law the preimage of the p-fibre has the mass of the corresponding product set. This mass is positive by <a href=\"#X003702N00008\">the prime counting measure</a> and normalized Haar measure, so the preimage is nonempty.</p>"
+  },
+  {
+    "id": "X050577N00012",
+    "start": 92,
+    "end": 94,
+    "name": "ShtukaTheory.Scaling.Fine.mono",
+    "kind": "Lemma",
+    "title": "Refining a fine precision",
+    "body": "<p>If <a href=\"#X048647N00009\">fineness</a> holds at ε it holds at every δ with 0 &lt; δ ≤ ε.</p>",
+    "proof": "<p>The membership and cost sign conditions stay fixed. Both products decrease because the prime logarithm and the cost are nonnegative.</p>"
+  },
+  {
+    "id": "X050577N00013",
+    "start": 101,
+    "end": 138,
+    "name": "ShtukaTheory.Scaling.IsHorizontalMarking.colen_le",
+    "kind": "Theorem",
+    "title": "Corank of a section enlarged by a neutral curve",
+    "body": "<p>Let S be a <a href=\"#X047632N00002\">stage</a> with colouring r to G, and take a <a href=\"#X049890N00009\">horizontal marking</a> on a finite nonempty flag set with height bound zero and support set A₀ ⊆ A. Write d for its density and Z(s,σ) for its <a href=\"#X047184N00008\">horizontal average</a>. Let q outside A₀ satisfy <a href=\"#X048647N00009\">fineness</a> at ε and ε∑<sub>l∈A₀</sub> log l ≤ 1. Fix v₀ above A₀ with d(v₀) = 0 and let n be its <a href=\"#X047632N00001\">local degree</a>. Suppose N is a <a href=\"#X049890N00010\">horizontal section</a> at mesh ε. For a ≥ 0 and x ∈ [0,1] set V = (N ∧ F<sub>q</sub>(x)) ∨ curve(v₀,a). For e = (j,τ) in <a href=\"#X048647N00007\">the q-grid</a> let Zₑ = Z(exp(j mesh(q,ε)),ℓ(τ)). Then</p><div class=\"formula\">1−rk V ≤ na · averageₑ tail(Zₑ,x−na)+61ε.</div>",
+    "proof": "<p>Choose by <a href=\"#X050577N00011\">existence</a> a place over q and work at depth ε⁷. The section height is zero. If N′ ≤ N is neutral and lies below curve(v₀,b) whenever b ≠ 0, use <a href=\"#X049890N00021\">the extra curve constraint</a> with shift 7ε−nb. By <a href=\"#X048647N00048\">neutral tightness</a>, <a href=\"#X048647N00051\">local control</a> and <a href=\"#X048647N00053\">counting</a>, the increment on any subinterval [u,v] of [0,1] of the average integrated tail shifted by 7ε−nb is at most the increment of E(F<sub>q</sub>(·),N′) plus 27ε. The ranks here can be taken before specialization by neutrality and preservation of step ranks.</p><p>Apply this first to N on [x,1] with b = 0, then to N ∧ curve(v₀,a) on [0,x] with b = a. The second element is neutral by <a href=\"#X048647N00040\">the meet bound</a>. At 1+7ε the first average is at least 1−rk N by <a href=\"#X046173N00031\">the plateau</a>, <a href=\"#X049890N00018\">the common mean</a> and the section bound. The second initial average is at most 7ε−na by <a href=\"#X046173N00030\">comparison with the identity</a>. At x the difference of the two shifted averages is at most na times the displayed average tail by <a href=\"#X046173N00024\">the left-endpoint estimate</a> and monotonicity of tails.</p><p>Add the bounds, using F<sub>q</sub>(1) = ⊤ and discarding the nonnegative initial excess. The rank valuation for N ∧ F<sub>q</sub>(x) and curve(v₀,a), whose rank is at least 1−na, gives the claimed corank. The error is 27ε+27ε+7ε.</p>"
+  },
+  {
+    "id": "X050577N00014",
+    "start": 140,
+    "end": 231,
+    "name": "ShtukaTheory.Scaling.IsHorizontalMarking.exists_chain",
+    "kind": "Theorem",
+    "title": "A neutral path approximating the local value conditions",
+    "body": "<p>Let S be a <a href=\"#X047632N00002\">stage</a> with colouring r to G, and take a <a href=\"#X049890N00009\">horizontal marking</a> on a finite nonempty flag set with height bound zero and support set A₀ ⊆ A. Write d for its density and Z(s,σ) for its <a href=\"#X047184N00008\">horizontal average</a>. Let q outside A₀ satisfy <a href=\"#X048647N00009\">fineness</a> at ε and ε∑<sub>l∈A₀</sub> log l ≤ 1. Fix v₀ above A₀ with d(v₀) = 0 and let n be its <a href=\"#X047632N00001\">local degree</a>. Suppose v₀ lies above p, p is fine at ε and 0 &lt; n ≤ 1. Put m = ε⁵ log p · n. There exists a path V in the stage lattice of height zero everywhere with the following property. Choose ω of characteristic p, base t, depth 0 &lt; Δ ≤ ε⁷ exp t and a set C ⊆ G with ∣C∣/∣G∣ = n. Require each τ ∈ C to lift to an element sending v₀ to the prime of ω.</p><p>For e = (j,τ) over all p-bands and τ ∈ C put Zₑ = Z(exp(t+j mesh(p,ε)),ℓ(τ)). At u let M(u) be the meet of the <a href=\"#X048647N00037\">local values</a> at w = 1 for the probes of base t and height ε⁵ with inputs step(red Zₑ,u). Then sp V and M are <a href=\"#X050577N00005\">near</a> with bound 60εm.</p>",
+    "proof": "<p>Write a for the <a href=\"#X048647N00005\">pitch</a> at p. Then na = (1+2ε)m ≤ ε. Choose reciprocal integer δ &gt; 0 at most ε and εm/61 and use <a href=\"#X049890N00020\">the section construction</a> for a neutral horizontal section N at mesh δ. Set x(u) = max(0,min(u−8ε,1)) and V(u) = (N ∧ F<sub>q</sub>(x(u))) ∨ curve(v₀,a). This path increases. The meet is neutral by <a href=\"#X048647N00040\">subadditivity</a> and the curve and join are neutral by the stage laws.</p><p>Let μ = ∫ d(v)mean C(v) dv, writing C(v) here for the original marks. By <a href=\"#X049890N00018\">constancy of the horizontal mean</a> and <a href=\"#X049259N00002\">the cap bound</a>, μ ≥ −1. Apply <a href=\"#X050577N00013\">the corank bound</a> at the <a href=\"#X050577N00012\">finer precision</a> δ. Since x(u)−na ≥ u−9ε on [0,1], the decreasing tails there are bounded above by tails at u−9ε. Integrating and using <a href=\"#X050577N00010\">finite averaging</a>, <a href=\"#X046173N00029\">the negative half-line formula</a> and <a href=\"#X046173N00032\">the plateau bound</a> gives ∫(1−rk V) ≤ (1+2ε)m(−μ+9ε)+εm. By <a href=\"#X048647N00043\">the exact local loss</a> and the label fraction, 1−rk M(u) equals m times the average tail of the Zₑ at u. The grid is nonempty since n &gt; 0. Thus ∫(1−rk M) = −mμ.</p><p>For the pointwise comparison, sp preserves the join defining V because both inputs are neutral, so their intersection rank is unchanged and rank valuation gives equality. The transported curve lies below M(u) by the chosen lifts, stage curve vanishing and <a href=\"#X048647N00035\">the depth bound</a>. The other summand has rank zero when u ≤ 8ε. Otherwise use the filtration at q and w = u−7ε ≥ ε, which dominates F<sub>q</sub>(x(u)). By <a href=\"#X049890N00021\">horizontal obedience</a> with no extra curve and <a href=\"#X048647N00044\">the global estimate</a> at height zero the excess is at most 20εm against the global conditions at w+3ε+4δ ≤ u. Enlarging their filtration to F<sub>p</sub>(1) = ⊤ and raising the step to u can only decrease excess. Apply <a href=\"#X048647N00045\">specialization</a> and <a href=\"#X003306N00023\">the join bound</a> to get E(sp V(u),M(u)) ≤ 20εm.</p><p>Both paths increase. By <a href=\"#X003306N00026\">the distance formula</a> and <a href=\"#X037883N00009\">the difference of opposite excesses</a>, the distance is bounded by (1−rk V(u))−(1−rk M(u))+40εm. This is integrable by <a href=\"#X050577N00002\">monotonicity</a>. The two integral estimates, μ ≥ −1 and ε ≤ 1/4 bound its integral by 60εm.</p>"
+  }
+]

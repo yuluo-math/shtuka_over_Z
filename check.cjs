@@ -125,6 +125,17 @@ async function test(){
       const tags=moduleNotes.get(+moduleNo).slice((page-1)*pageCapacity,page*pageCapacity);
       for(const tag of tags)assert(html.includes('id="note-'+tag+'"'),id+' missing '+tag);
     }
+    if(id==='shtuka-files'){
+      const all=api.shtukaDirectories(),files=all.flatMap(d=>d.files);
+      assert.equal(new Set(files.map(f=>f.i)).size,453);
+      assert.equal(files.reduce((n,r)=>n+r.total,0),7832);
+      assert.equal(files.reduce((n,r)=>n+r.theorems,0),6311);
+      assert(get('.file-groups').innerHTML.includes('href="#m-051286"'));
+      assert.equal(api.shtukaMatches(all,'Theta/Matrix/AverageCount.lean').flatMap(g=>g.files)[0].i,53944);
+      assert(api.shtukaMatches(all,'X047635N00007').length);
+      assert.equal(api.shtukaMatches(all,'LangTheoremOverIntegers').flatMap(g=>g.files)[0].i,48655);
+      assert.equal(api.shtukaMatches(all,'no-match-xyz9876543').length,0);
+    }
     if(id==='challenge'){
       assert(html.includes('id="challenge-index"')&&html.includes('5,231')&&html.includes('516'),id);
       assert(get('.list-results').innerHTML.includes('#X002911N00001'),id);

@@ -235,13 +235,34 @@ def run(options):
                     rows.append([i,steps,len(h),count,proofs,len(extras),covered])
                 groups[str(root)]={'title':title,'route':route,'rows':rows}
         register['focus']=groups
+        # The Shtukas source directory and the import closures overlap, but
+        # neither contains the other. Record the former independently.
+        prefix='Motives/AbelianVarieties/Shtukas/'
+        descriptions=read(ROOT/'content/shtukas.json')
+        folders={key:[] for key in descriptions}
+        for i,path in enumerate(PATHS):
+            if not path.startswith(prefix):continue
+            base=path[len(prefix):]
+            h=record(i)[-1]
+            extras=more.get(str(i),[0])[1:]
+            total=len(h)+len(extras)
+            count=sum(tag(i,k+1) in primary for k in range(len(h)))
+            count+=sum(f'E{i:06d}L{ln:06d}' in extra_notes for ln,*_ in extras)
+            proofs=sum(M['kinds'][kind] in ('theorem','lemma') for _,kind,name in h)
+            folders[base.split('/')[0]].append([i,base,total,count,proofs,len(extras),[name for _,_,name in h]])
+        sections=[]
+        for key,rows in folders.items():
+            title,summary,i,k,text=descriptions[key]
+            assert rows and any(j==i for j,*_ in rows) and 1<=k<=len(record(i)[-1])
+            sections.append([key,title,summary,tag(i,k),text,sorted(rows,key=lambda r:r[1])])
+        register['shtukas']=sections
     if register['mentions']:
         # The numeric Mathlib locations in the packs refer to one shared table.
         # Keep forward links, backlinks and table on the same revision in browsers.
         digest=hashlib.sha256((LIB/'mentions.json').read_bytes())
         if (LIB/'mathlib.pack').exists():digest.update((LIB/'mathlib.pack').read_bytes())
         register['linkHash']=digest.hexdigest()[:12]
-    register['coverage']={'expository':len(primary),'solution':solution_notes,
+    register['coverage']={'expository':len(primary),'solution':solution_notes+len(register.get('exampleNotes',{})),
         'proofs':written_proofs,'placeholders':len(holes),'explainedHoles':covered_holes,'arguments':total_proofs,'specification':len(record(2911)[-1])}
     if (LIB/'parallels.pack').exists():
         pairs=json.load(gzip.open(LIB/'parallels.pack'))

@@ -50,6 +50,7 @@ for(const v of volumes){
 for(const [id,[i,title,kind]] of Object.entries(edition.notes)){
   if(!notes.has(id)&&!Object.hasOwn(tags,id))directory.push({id,title,info:kind+' · '+id,keywords:edition.titles[i]||''});
 }
+directory.push({id:'shtuka-files',title:'Shtukas over ℤ directory',info:'Volume XI',keywords:'Shtukas modules source files AbelianVarieties Theorem D Frobenius'});
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
 directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});
 directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
@@ -85,7 +86,7 @@ function book(v) {
     </summary>
     <div class="book-body">
       <ol class="subdirs">${v.sections.map(([id,title])=>`<li><a href="#div-${id}"><span>${id}</span>${esc(readable(title))}</a></li>`).join('')}</ol>
-      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${related.map(c=>`<a href="#${c.id}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
+      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${n===11?'<a href="#shtuka-files">All source folders →</a>':''}${related.map(c=>`<a href="#${c.id}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
       <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
     </div>
   </details>`;
@@ -115,7 +116,7 @@ function home(){
   <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. Each declaration opens with an English statement or definition. Proofs and constructions precede the folded Lean source. The <a href="#notes">expository notes</a> cover selected arguments. Other entries use automatic English renderings, which may miss implicit hypotheses or the meaning of a tactic. The <a href="#challenge">Challenge index</a> pairs all 5,231 written entries with their solutions. The <a href="#concordance">concordance</a> lists comparator names. Counts refer to written headers. Mathematical review is ongoing.</p></section>`;
 }
 function bindContents(){
-  const books=Array.from(document.querySelectorAll('details.book'));
+  const books=Array.from(document.querySelectorAll('.catalog-list details.book'));
   if(!books.length)return;
   const buttons=document.querySelectorAll('[data-fold]');
   function sync() {
@@ -179,7 +180,7 @@ function reader(chapter) {
     <article>
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
-      <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}</div>
+      <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}${chapter.id==='G026'?'':entryRef('shtuka-files','Shtukas directory')}</div>
       ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.X128940N00002?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
