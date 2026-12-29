@@ -1,0 +1,282 @@
+[
+  {
+    "id": "D001",
+    "start": 12,
+    "end": 12,
+    "name": "ValuedModule.Sub",
+    "kind": "Definition",
+    "title": "Subspaces of a valued module",
+    "body": "<p>Let R be a commutative ring and let M be a valued module over R as in <a href=\"#P002\">Definition P002</a>. For each finite set I, the <i>subspaces</i> of M indexed by I are the objects of M indexed by I. We write Sub(I) = Obj(I). Let W denote the carrier of M from <a href=\"#Q016\">Definition Q016</a> and P(A) ⊆ W<sup>I</sup> the submodule of points of A from <a href=\"#Q020\">Definition Q020</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D002",
+    "start": 16,
+    "end": 20,
+    "name": "ValuedModule.points_injective",
+    "kind": "Lemma",
+    "title": "An object is determined by its points",
+    "body": "<p>For each finite set I, the map A ↦ P(A) from Sub(I) to the R-submodules of W<sup>I</sup> is injective.</p>",
+    "proof": "<p>Suppose P(A) = P(B) in the notation of <a href=\"#D001\">Definition D001</a>. Use classical logic to decide equality on I. The identity matrix acts as the identity on tuples by <a href=\"#M009\">Lemma M009</a>. It therefore carries P(A) into P(B), and <a href=\"#Q022\">Theorem Q022</a> gives 1 ∈ Hom(A, B). Interchanging A and B gives 1 ∈ Hom(B, A). By the monotonicity axiom in <a href=\"#P001\">Definition P001</a> the second relation implies v(B) ≤ v(A). Together with the first relation this gives A = B by <a href=\"#P002\">Definition P002</a>.</p>"
+  },
+  {
+    "id": "D003",
+    "start": 22,
+    "end": 24,
+    "name": "instance : SetLike (M.Sub ι) (ι → M.Carrier)",
+    "kind": "Construction",
+    "title": "Subspaces as sets of tuples",
+    "body": "<p>Using <a href=\"#D001\">Definition D001</a>, regard each A ∈ Sub(I) as the subset P(A) of W<sup>I</sup>. Thus x ∈ A means x ∈ P(A), and this convention identifies distinct subspaces with distinct subsets.</p>",
+    "proof": "<p>An R-submodule is determined by its underlying set. Hence equality of the sets of tuples gives equality of the submodules P(A) and P(B), which gives A = B by <a href=\"#D002\">Lemma D002</a>.</p>"
+  },
+  {
+    "id": "D004",
+    "start": 26,
+    "end": 26,
+    "name": "instance : Nonempty (M.Sub ι)",
+    "kind": "Lemma",
+    "title": "Existence of an object on every finite set",
+    "body": "<p>For every finite set I, the collection Sub(I) is nonempty.</p>",
+    "proof": "<p>By <a href=\"#D001\">Definition D001</a> this is Obj(I), which is nonempty by the premodule axiom of <a href=\"#P001\">Definition P001</a>.</p>"
+  },
+  {
+    "id": "D005",
+    "start": 30,
+    "end": 30,
+    "name": "ValuedModule.Sub.mapSup",
+    "kind": "Definition",
+    "title": "The relative sum",
+    "body": "<p>Let I and K be finite sets, A ∈ Sub(I), B ∈ Sub(K) and T ∈ Mat<sub>K × I</sub>(R). We use the operation S of the underlying premodule to define the <i>relative sum</i> S<sub>T</sub>(A, B) ∈ Sub(K), as in <a href=\"#P001\">Definition P001</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D006",
+    "start": 32,
+    "end": 32,
+    "name": "ValuedModule.Sub.infComap",
+    "kind": "Definition",
+    "title": "The relative inverse image",
+    "body": "<p>For finite sets I and K, A ∈ Sub(I), B ∈ Sub(K) and T ∈ Mat<sub>K × I</sub>(R), take the <i>relative inverse image</i> F<sub>T</sub>(A, B) ∈ Sub(I) to be the result of the operation F in <a href=\"#P001\">Definition P001</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D007",
+    "start": 34,
+    "end": 36,
+    "name": "ValuedModule.Sub.hom",
+    "kind": "Definition",
+    "title": "The homomorphism submodule",
+    "body": "<p>For A ∈ Sub(I) and B ∈ Sub(K), take Hom(A, B) to be the R-submodule of Mat<sub>K × I</sub>(R) from <a href=\"#P001\">Definition P001</a>, with its underlying set written as</p>\n<div class=\"formula\">{T ∈ Mat<sub>K × I</sub>(R) ∣ T x ∈ B for every x ∈ A}.</div>\n",
+    "proof": "<p>By <a href=\"#Q022\">Theorem Q022</a> and the membership convention of <a href=\"#D003\">Construction D003</a>, a matrix belongs to the original submodule precisely when it lies in the displayed set. The two underlying sets are therefore equal, and the zero, addition and scalar multiplication laws transfer unchanged.</p>"
+  },
+  {
+    "id": "D008",
+    "start": 42,
+    "end": 43,
+    "name": "ValuedModule.Sub.mem_mapSup",
+    "kind": "Lemma",
+    "title": "Points of a relative sum",
+    "body": "<p>Let A ∈ Sub(I), B ∈ Sub(K), T ∈ Mat<sub>K × I</sub>(R) and y ∈ W<sup>K</sup>. Then</p>\n<div class=\"formula\">y ∈ S<sub>T</sub>(A, B) ⇔ there exist x ∈ A and z ∈ B with T x + z = y.</div>",
+    "proof": "<p>By <a href=\"#D005\">Definition D005</a> and <a href=\"#D003\">Construction D003</a> the left side means y ∈ P(S<sub>T</sub>(A, B)). By <a href=\"#Q024\">Lemma Q024</a> this holds exactly for sums T x + z with x ∈ P(A) and z ∈ P(B). Applying the same membership convention to A and B gives the assertion.</p>"
+  },
+  {
+    "id": "D009",
+    "start": 45,
+    "end": 46,
+    "name": "ValuedModule.Sub.mem_infComap",
+    "kind": "Lemma",
+    "title": "Points of a relative inverse image",
+    "body": "<p>Let A ∈ Sub(I), B ∈ Sub(K), T ∈ Mat<sub>K × I</sub>(R) and x ∈ W<sup>I</sup>. Then</p>\n<div class=\"formula\">x ∈ F<sub>T</sub>(A, B) ⇔ x ∈ A and T x ∈ B.</div>",
+    "proof": "<p>By <a href=\"#D006\">Definition D006</a> and <a href=\"#D003\">Construction D003</a> the left side means x ∈ P(F<sub>T</sub>(A, B)). By <a href=\"#Q023\">Lemma Q023</a> this is equivalent to x ∈ P(A) and T x ∈ P(B), as required.</p>"
+  },
+  {
+    "id": "D010",
+    "start": 51,
+    "end": 57,
+    "name": "instance : Lattice (M.Sub ι)",
+    "kind": "Construction",
+    "title": "The lattice of subspaces",
+    "body": "<p>For each finite I, order Sub(I) by inclusion of the submodules of points. This is a lattice with</p>\n<div class=\"formula\">A ∨ B = S<sub>1</sub>(A, B), A ∧ B = F<sub>1</sub>(A, B),</div>\n<p>where 1 is the identity matrix on I.</p>",
+    "proof": "<p>Use classical equality on I for the identity matrix. Pull back the inclusion order on the submodules of W<sup>I</sup> along A ↦ P(A). Reflexivity and transitivity follow from inclusion, and antisymmetry follows from <a href=\"#D002\">Lemma D002</a>.</p>\n<p>By <a href=\"#D008\">Lemma D008</a> and <a href=\"#M009\">Lemma M009</a>, the points of S<sub>1</sub>(A, B) are precisely the sums x + z with x ∈ P(A) and z ∈ P(B). Thus its point submodule is the sum P(A) + P(B), the join of the two submodules. By <a href=\"#D009\">Lemma D009</a> and <a href=\"#M009\">Lemma M009</a>, the points of F<sub>1</sub>(A, B) form P(A) ∩ P(B), their meet.</p>\n<p>Since the order is defined by inclusion of point submodules, the least upper bound and greatest lower bound properties of these two submodules give the corresponding properties in Sub(I).</p>"
+  },
+  {
+    "id": "D011",
+    "start": 62,
+    "end": 74,
+    "name": "ValuedModule.Sub.exists_pi",
+    "kind": "Lemma",
+    "title": "An object admitting all block inclusions and projections",
+    "body": "<p>Let J and I be finite sets. For each j ∈ J let I<sub>j</sub> be finite and let A<sub>j</sub> ∈ Sub(I<sub>j</sub>). Fix a bijection e from the disjoint union of the I<sub>j</sub> onto I, and write e<sub>j</sub>(i) = e(j, i).</p>\n<p>Use classical equality on the finite index sets. Let i<sub>j</sub> be the I × I<sub>j</sub> matrix obtained from the identity on I by selecting the columns indexed by e<sub>j</sub>. Let p<sub>j</sub> = S(e<sub>j</sub>) be the I<sub>j</sub> × I selection matrix of <a href=\"#M005\">Definition M005</a>. There exists D ∈ Sub(I) such that for every j ∈ J,</p>\n<div class=\"formula\">i<sub>j</sub> ∈ Hom(A<sub>j</sub>, D), p<sub>j</sub> ∈ Hom(D, A<sub>j</sub>).</div>",
+    "proof": "<p>By <a href=\"#D007\">Definition D007</a> these are the homomorphism submodules of the underlying premodule. In view of <a href=\"#P005\">Lemma P005</a> it suffices to check that p<sub>k</sub>i<sub>j</sub> ∈ Hom(A<sub>j</sub>, A<sub>k</sub>) for every j, k ∈ J.</p>\n<p>By <a href=\"#M019\">Lemma M019</a>, multiplying i<sub>j</sub> on the left by p<sub>k</sub> selects the rows indexed by e<sub>k</sub>. Thus the entry of p<sub>k</sub>i<sub>j</sub> in row u ∈ I<sub>k</sub> and column w ∈ I<sub>j</sub> is the entry of the identity on I in row e(k, u) and column e(j, w).</p>\n<p>If k = j, injectivity of e<sub>j</sub> implies that this submatrix is the identity on I<sub>j</sub>, which belongs to Hom(A<sub>j</sub>, A<sub>j</sub>) by <a href=\"#P001\">Definition P001</a>. If k ≠ j, the indices e(k, u) and e(j, w) are distinct by injectivity of e. All entries are then zero, and the zero matrix belongs to Hom(A<sub>j</sub>, A<sub>k</sub>) since this is a submodule. Thus <a href=\"#P005\">Lemma P005</a> supplies the required D.</p>"
+  },
+  {
+    "id": "D012",
+    "start": 76,
+    "end": 76,
+    "name": "ValuedModule.Sub.pi",
+    "kind": "Definition",
+    "title": "Finite products with a chosen indexing",
+    "body": "<p>Given a finite family (A<sub>j</sub>) and a bijection e as in <a href=\"#D011\">Lemma D011</a>, define Π<sub>e</sub>(A<sub>j</sub>) ∈ Sub(I) by choosing an object D furnished by that lemma. In particular, each block inclusion i<sub>j</sub> carries A<sub>j</sub> into Π<sub>e</sub>(A<sub>j</sub>) and each block projection p<sub>j</sub> carries Π<sub>e</sub>(A<sub>j</sub>) into A<sub>j</sub>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D013",
+    "start": 78,
+    "end": 79,
+    "name": "ValuedModule.Sub.directSum",
+    "kind": "Definition",
+    "title": "Direct sums",
+    "body": "<p>For A ∈ Sub(I) and B ∈ Sub(K), their <i>direct sum</i> A ⊕ B ∈ Sub(I ⊔ K) is the product of <a href=\"#D012\">Definition D012</a> for the Boolean family of <a href=\"#P006\">Construction P006</a>, taking A at false and B at true. The indexing bijection sends (false, i) to the left copy of i ∈ I and (true, k) to the right copy of k ∈ K.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D014",
+    "start": 81,
+    "end": 81,
+    "name": "ValuedModule.Sub.box",
+    "kind": "Definition",
+    "title": "Boxes of singleton objects",
+    "body": "<p>Let I be finite and let U<sub>i</sub> ∈ Sub({∗}) for every i ∈ I. Define box(U<sub>i</sub>) ∈ Sub(I) to be the product in <a href=\"#D012\">Definition D012</a> for this family of singleton objects, using the bijection (i, ∗) ↦ i.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D015",
+    "start": 83,
+    "end": 83,
+    "name": "ValuedModule.Sub.pow",
+    "kind": "Definition",
+    "title": "Powers of a singleton object",
+    "body": "<p>For U ∈ Sub({∗}) and a finite set I, define U<sup>I</sup> ∈ Sub(I) to be the box of <a href=\"#D014\">Definition D014</a> for the constant family U<sub>i</sub> = U indexed by I.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D016",
+    "start": 85,
+    "end": 86,
+    "name": "ValuedModule.Sub.toSubmodule",
+    "kind": "Definition",
+    "title": "The submodule of the carrier attached to a singleton object",
+    "body": "<p>Let U ∈ Sub({∗}). Consider the R-linear map c ∶ W → W<sup>{∗}</sup> taking w to the constant tuple with value w. The associated submodule of W is the inverse image</p>\n<div class=\"formula\">L(U) = c<sup>−1</sup>(P(U))</div>\n<p>of the point submodule in <a href=\"#Q020\">Definition Q020</a>.</p>",
+    "proof": "<p>Addition and scalar multiplication of constant tuples are computed in their single coordinate, so c is linear. Since P(U) is a submodule, the preimage contains zero and is closed under sums and scalar multiplication.</p>"
+  },
+  {
+    "id": "D017",
+    "start": 91,
+    "end": 99,
+    "name": "instance : MetricLattice (M.Sub ι)",
+    "kind": "Construction",
+    "title": "The metric lattice of subspaces",
+    "body": "<p>For each finite set I the lattice Sub(I) of <a href=\"#D010\">Construction D010</a> is a metric lattice. Its valuation is the given v, and its distance is the premodule distance</p>\n<div class=\"formula\">d(A, B) = 2v(A ∨ B) − v(A) − v(B) = v(A ∨ B) − v(A ∧ B).</div>",
+    "proof": "<p>Start with the pseudometric of <a href=\"#P011\">Construction P011</a>, whose formula in <a href=\"#P012\">Lemma P012</a> gives the first equality because A ∨ B = S<sub>1</sub>(A, B). Applying the modular identity of <a href=\"#P001\">Definition P001</a> to the identity matrix gives</p>\n<div class=\"formula\">v(A ∨ B) + v(A ∧ B) = v(A) + v(B).</div>\n<p>Substitution gives the second equality for d(A, B).</p>\n<p>It remains to check that zero distance forces equality. Put C = S<sub>1</sub>(A, B). By <a href=\"#P003\">Lemma P003</a> the identity belongs to both Hom(A, C) and Hom(B, C), so <a href=\"#P001\">Definition P001</a> gives v(A) ≤ v(C) and v(B) ≤ v(C). If d(A, B) = 0, then</p>\n<div class=\"formula\">0 = (v(C) − v(A)) + (v(C) − v(B)).</div>\n<p>Both summands are nonnegative, so each vanishes. Applying <a href=\"#P002\">Definition P002</a> to the two identity morphisms gives A = C and B = C. Thus A = B, and the pseudometric is a metric. The two displayed identities now give the metric lattice structure of <a href=\"#V007\">Definition V007</a>. In particular, when A &lt; B the positive distance is v(B) − v(A), so v is strictly increasing.</p>"
+  },
+  {
+    "id": "D018",
+    "start": 102,
+    "end": 103,
+    "name": "ValuedModule.val_mapSup_add_val_infComap",
+    "kind": "Lemma",
+    "title": "The valuation identity for a matrix",
+    "body": "<p>For finite I and K, A ∈ Sub(I), B ∈ Sub(K) and T ∈ Mat<sub>K × I</sub>(R), one has</p>\n<div class=\"formula\">v(S<sub>T</sub>(A, B)) + v(F<sub>T</sub>(A, B)) = v(A) + v(B).</div>",
+    "proof": "<p>The valuation of <a href=\"#D017\">Construction D017</a> and the operations in <a href=\"#D005\">Definition D005</a> and <a href=\"#D006\">Definition D006</a> are those of the underlying premodule. The formula is its modular identity from <a href=\"#P001\">Definition P001</a> applied to A, T and B.</p>"
+  },
+  {
+    "id": "D019",
+    "start": 105,
+    "end": 109,
+    "name": "RankModule",
+    "kind": "Definition",
+    "title": "Rank modules",
+    "body": "<p>A <i>rank module</i> over a commutative ring R is a valued module M as in <a href=\"#P002\">Definition P002</a> with the following additional structure and properties. For every finite set I, the lattice Sub(I) has a least element ⊥<sub>I</sub> and a greatest element ⊤<sub>I</sub>, and its metric from <a href=\"#D017\">Construction D017</a> is complete. The valuation satisfies</p>\n<div class=\"formula\">v(⊥<sub>I</sub>) = 0, v(⊤<sub>I</sub>) = |I|,</div>\n<p>where |I| is the cardinality of I viewed as a real number.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D020",
+    "start": 113,
+    "end": 113,
+    "name": "instance : CoeOut (RankModule R) (ValuedModule R)",
+    "kind": "Definition",
+    "title": "The underlying valued module",
+    "body": "<p>We regard any rank module M over R as a valued module over R by retaining the valued module data in <a href=\"#D019\">Definition D019</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D021",
+    "start": 115,
+    "end": 115,
+    "name": "instance : CompleteMetricLattice (M.Sub ι)",
+    "kind": "Construction",
+    "title": "Complete metric lattices of subspaces",
+    "body": "<p>If M is a rank module over R, use its underlying valued module as in <a href=\"#D020\">Definition D020</a>. Then Sub(I) is a complete metric lattice for every finite set I.</p>",
+    "proof": "<p>Apply <a href=\"#V055\">Construction V055</a> to the metric lattice in <a href=\"#D017\">Construction D017</a>. By <a href=\"#D019\">Definition D019</a> it is bounded, complete as a metric space, and has v(⊥<sub>I</sub>) = 0. These are precisely the hypotheses of the construction.</p>"
+  },
+  {
+    "id": "D022",
+    "start": 121,
+    "end": 121,
+    "name": "ValuedModule.Sub.map",
+    "kind": "Definition",
+    "title": "The image under a matrix",
+    "body": "<p>Let M be a valued module as in <a href=\"#P002\">Definition P002</a>. Assume that the lattice of <a href=\"#D010\">Construction D010</a> has least and greatest elements for every finite index set. Given T ∈ Mat<sub>K × I</sub>(R) and A ∈ Sub(I), define the image of A under T by the relative sum of <a href=\"#D005\">Definition D005</a> with the least object of Sub(K),</p>\n<div class=\"formula\">map<sub>T</sub>(A) = S<sub>T</sub>(A, ⊥<sub>K</sub>) ∈ Sub(K).</div>",
+    "proof": ""
+  },
+  {
+    "id": "D023",
+    "start": 123,
+    "end": 123,
+    "name": "ValuedModule.Sub.infKer",
+    "kind": "Definition",
+    "title": "The restricted kernel",
+    "body": "<p>Under the boundedness assumption of <a href=\"#D022\">Definition D022</a>, for A ∈ Sub(I) and T ∈ Mat<sub>K × I</sub>(R) the restricted kernel is the relative inverse image of <a href=\"#D006\">Definition D006</a> with the least target object,</p>\n<div class=\"formula\">ker<sub>T</sub>(A) = F<sub>T</sub>(A, ⊥<sub>K</sub>) ∈ Sub(I).</div>",
+    "proof": ""
+  },
+  {
+    "id": "D024",
+    "start": 125,
+    "end": 125,
+    "name": "ValuedModule.Sub.comap",
+    "kind": "Definition",
+    "title": "The inverse image under a matrix",
+    "body": "<p>Under the boundedness assumption of <a href=\"#D022\">Definition D022</a>, for T ∈ Mat<sub>K × I</sub>(R) and B ∈ Sub(K) the inverse image is the relative inverse image of <a href=\"#D006\">Definition D006</a> with the greatest source object,</p>\n<div class=\"formula\">comap<sub>T</sub>(B) = F<sub>T</sub>(⊤<sub>I</sub>, B) ∈ Sub(I).</div>",
+    "proof": ""
+  },
+  {
+    "id": "D025",
+    "start": 127,
+    "end": 127,
+    "name": "ValuedModule.Sub.span",
+    "kind": "Definition",
+    "title": "The span of a family of singleton objects along a matrix",
+    "body": "<p>Under the boundedness assumption of <a href=\"#D022\">Definition D022</a>, let T ∈ Mat<sub>K × I</sub>(R) and let U<sub>i</sub> ∈ Sub({∗}) for i ∈ I. The span is the image under T of the box in <a href=\"#D014\">Definition D014</a>,</p>\n<div class=\"formula\">span<sub>T</sub>(U<sub>i</sub>) = map<sub>T</sub>(box(U<sub>i</sub>)) ∈ Sub(K).</div>",
+    "proof": ""
+  },
+  {
+    "id": "D026",
+    "start": 132,
+    "end": 132,
+    "name": "ValuedModule.SubspaceFamily",
+    "kind": "Definition",
+    "title": "Families of subspaces",
+    "body": "<p>For a valued module M, a <i>family of subspaces</i> 𝒲 assigns to each finite set I a subset 𝒲(I) ⊆ Sub(I), where Sub(I) is as in <a href=\"#D001\">Definition D001</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D027",
+    "start": 136,
+    "end": 139,
+    "name": "ValuedModule.SubspaceFamily.IsClosedUnderMatrices",
+    "kind": "Definition",
+    "title": "Closure under matrices",
+    "body": "<p>Let M be a rank module as in <a href=\"#D019\">Definition D019</a> and let 𝒲 be a family of subspaces as in <a href=\"#D026\">Definition D026</a>. We say that 𝒲 is <i>closed under matrices</i> if ⊥<sub>I</sub> ∈ 𝒲(I) for every finite set I and if, for all finite I and K, all A ∈ 𝒲(I), every T ∈ Mat<sub>K × I</sub>(R) and every B ∈ 𝒲(K), we have</p>\n<div class=\"formula\">S<sub>T</sub>(A, B) ∈ 𝒲(K), F<sub>T</sub>(A, B) ∈ 𝒲(I).</div>\n<p>The operations are the relative sum of <a href=\"#D005\">Definition D005</a> and the relative inverse image of <a href=\"#D006\">Definition D006</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "D028",
+    "start": 141,
+    "end": 142,
+    "name": "ValuedModule.definableFrom",
+    "kind": "Definition",
+    "title": "Subspaces definable from singleton objects",
+    "body": "<p>Let M be a rank module as in <a href=\"#D019\">Definition D019</a> and let (U<sub>a</sub>)<sub>a ∈ E</sub> be a family of objects in Sub({∗}) indexed by an arbitrary set E. The family of subspaces <i>definable from</i> (U<sub>a</sub>) is the intersection of all families 𝒲 closed under matrices in the sense of <a href=\"#D027\">Definition D027</a> and satisfying U<sub>a</sub> ∈ 𝒲({∗}) for every a ∈ E. The intersection is taken separately for each finite index set I. Thus A ∈ Sub(I) belongs to this family precisely when A ∈ 𝒲(I) for every such 𝒲.</p>",
+    "proof": ""
+  }
+]

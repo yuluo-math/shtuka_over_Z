@@ -1,0 +1,172 @@
+
+function locationEntry(m,ln){
+  let found=-1;
+  for(let i=0;i<m.headers.length&&m.headers[i][0]<=ln;i++)found=i;
+  return found>=0?entryKey(m,found):moduleId(m.i);
+}
+async function declarationPage(raw){
+  await inventory();
+  const full=canonical(raw.toUpperCase());
+  const match=/^X(\d{6})N(\d{5})(F\d+)?$/.exec(full);
+  if(!match)return;
+  const i=+match[1],j=+match[2]-1,m=await moduleData(i);
+  if(!m||!m.headers[j])return;
+  const id=named(full),entries=await noteData(i),note=entries.find(row=>row.id===id||row.id===full);
+  if(match[3]&&!note)return;
+  const [ln,k,name]=m.headers[j],next=m.headers[j+1]?.[0],kind=manifest.kinds[k];
+  const end=next?Math.max(ln,next-1):m.lines;
+  const title=note?.title||writtenTitle(m,j);
+  const near=n=>m.headers[n]?[entryKey(m,n),edition.notes[entryKey(m,n)]?.[1]||writtenTitle(m,n)]:null;
+  const items=[];
+  for(let n=Math.max(0,Math.min(j-10,m.headers.length-23));n<Math.min(m.headers.length,Math.max(j+13,23));n++)items.push(near(n));
+  const top=crumb([...ancestry(m.div,true),moduleRef(i,edition.titles[i]||moduleName(m))]);
+  const links=Object.hasOwn(tags,id)?targetLinks(id)+relatedTags(id):'';
+  const content=note?noteText(note,m)+noteRelated(id):
+    `<div class="eyebrow">${esc(kind)} <i></i> ${entryRef(id,id)}</div>
+    <h1 class="decl-name">${printed(title)}</h1>
+    <div class="locator">${pin(m,ln,ln,printed(m.path+'.lean')+' · L'+ln)}</div>
+    <div class="exposition" data-exposition></div>
+    ${references(id)}${textPanel(m,ln,end,true,'Lean excerpt')}
+    <p class="hint">The excerpt starts at the indexed header and continues to ${next?'the next header':'the end of the file'}. Surrounding variables, namespaces and attributes may occur earlier. ${moduleRef(i,'Open the full module →')}</p>`;
+  const body=top+`<div class="reading entry-page">${sideNav(m,named(full.replace(/F\d+$/,'')),items)}
+    <article>${introMark(m)}${content}${links}
+    ${entries.length?`<p class="related">${entryRef('read-'+i,'Read the English notes together →')}</p>`:''}
+    ${pagerLinks(near(j-1),near(j+1))}</article></div>`;
+  return {title:id+' · '+title,body,view:id.startsWith('G')?'tags':'volumes',bind(){
+    bindPanels();
+    const current=$('aside [aria-current]');
+    if(current&&current.offsetTop>current.closest('aside').clientHeight)current.closest('aside').scrollTop=current.offsetTop-90;
+    if(!note&&typeof fillExposition==='function')fillExposition(m,j,$('[data-exposition]'));
+  }};
+}
+async function libraryView(id){
+  if(/^c-\d{1,4}$/.test(id))return comparatorTarget(+id.slice(2));
+  if(id.startsWith('U')&&Object.hasOwn(edition.notes,id))return supplemental(id);
+  if(id.startsWith('div-')&&allDivisions.has(id.slice(4)))return divisionPage(id.slice(4));
+  if(/^m-\d{1,6}$/i.test(id))return modulePage(+id.slice(2),false);
+  if(/^read-\d{1,6}$/i.test(id))return modulePage(+id.slice(5),true);
+  if(/^([A-Z]\d{3}|X\d{6}N\d{5}(F\d+)?)$/i.test(id))return declarationPage(id);
+  if(id==='concordance'&&typeof concordancePage==='function')return concordancePage();
+  if(id==='notes')return notesPage();
+}
+function notesPage(){
+  const rows=[...moduleNotes.entries()].sort((a,b)=>a[0]-b[0]);
+  const n=Object.keys(edition.notes).length;
+  return {title:'English notes',view:'tags',body:crumb([entryRef('tags','Tag index')])+pageHead('English edition','Mathematical notes',units(n,'entry','entries')+' in '+units(rows.length,'module')+'. Each note links to its text in the frozen source. Proofs and proof outlines describe the submitted arguments. Dependencies are still being checked.')+
+    '<div id="note-list">'+listQuery('Filter by chapter, tag or topic…')+'</div>',bind(){
+      const key=new Map(rows.map(([i,ids])=>[i,norm([i,edition.titles[i],...ids.flatMap(id=>[id,edition.notes[id][1]])].join(' '))]));
+      bindList($('#note-list'),{rows,noun:'module',matches:([i],q)=>q.every(w=>key.get(i).includes(w)),
+        html:([i,ids])=>`<a class="row module-row" href="#read-${i}"><div><small>Module ${moduleId(i).slice(2)}</small><h3>${esc(edition.titles[i]||edition.notes[ids[0]][1])}</h3>
+          <code>${esc(ids[0])}${ids.length>1?' – '+esc(ids.at(-1)):''}</code></div><small>${units(ids.length,'entry','entries')}</small>${arrow}</a>`});
+    }};
+}
+// Prefix lookups are done on the last source-name component. Equal keys never cross shards.
+const normalizeName=s=>{
+  const leaf=s.split('.').at(-1)||s;
+  return leaf.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\s_\-'’«»]+/g,'')||leaf.toLowerCase();
+};
+const codepointCompare=(a,b)=>{
+  if(a===b)return 0;
+  const la=Array.from(a),lb=Array.from(b);
+  for(let i=0;i<Math.min(la.length,lb.length);i++){
+    const d=la[i].codePointAt(0)-lb[i].codePointAt(0);
+    if(d)return d;
+  }
+  return la.length-lb.length;
+};
+async function nameResults(query,offset,limit,valid){
+  const meta=await inventory(),q=normalizeName(query),cut=q+String.fromCodePoint(0x10ffff);
+  const results=[];
+  let skipped=0;
+  for(const [part,[start,end]] of meta.index.entries()){
+    if(codepointCompare(start,cut)>0||codepointCompare(end,q)<0)continue;
+    const rows=await dataFile('names/'+part+'.pack');
+    if(!valid())return [];
+    for(const [k,matches] of rows){
+      if(!k.startsWith(q))continue;
+      for(const [name,codes] of matches){
+        if(skipped+codes.length<=offset){skipped+=codes.length;continue}
+        for(const code of codes){
+          if(skipped++<offset)continue;
+          const i=Math.floor(code/10000),id=named(entryId(i,code%10000));
+          results.push({id,title:name,i});
+          if(results.length===limit)return results;
+        }
+      }
+    }
+  }
+  return results;
+}
+let searchEpoch=0,searchTimer,searchTab='Topics',searchPage=0,searchKeys;
+function searchResultHTML(r){
+  return `<a href="#${r.id}"><span>${esc(r.title)}</span><small>${esc(r.info)}</small></a>`;
+}
+function tabSelect(name){
+  searchTab=name;
+  document.querySelectorAll('[data-search]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.search===name)));
+  search();
+}
+async function extendedSearch(query,stamp){
+  const panel=$('#hits'),info=$('.search-info');
+  const size=30,from=searchPage*size,valid=()=>stamp===searchEpoch;
+  if(!query){
+    info.textContent=searchTab==='Modules'?'Enter a file name or path':'Enter a declaration name or prefix';
+    panel.innerHTML='';
+    return;
+  }
+  info.textContent='Searching '+searchTab.toLowerCase()+'…';
+  panel.innerHTML='';
+  try{
+    let hits=[],more=false,count;
+    if(searchTab==='Modules'){
+      const paths=await allPaths();
+      if(!valid())return;
+      const normalized=norm(query.replace(/\.lean$/i,'')),words=normalized.split(/\s+/);
+      if(!searchKeys)searchKeys=paths.map(norm);
+      const exact=[],last=[],all=[];
+      const numeric=/^(?:m[- ])?\d+$/i.test(query)?Number(query.replace(/^m[- ]/i,'')):-1;
+      for(let i=0;i<paths.length;i++){
+        const value=searchKeys[i];
+        if(value===normalized||i===numeric)exact.push(i);
+        else if(value.endsWith(' '+normalized))last.push(i);
+        else if(words.every(w=>value.includes(w)))all.push(i);
+      }
+      const ids=exact.concat(last,all);
+      count=ids.length;
+      more=count>from+size;
+      hits=ids.slice(from,from+size).map(i=>({id:moduleId(i),title:paths[i]+'.lean',info:moduleId(i)}));
+    }else{
+      const rows=await nameResults(query,from,size+1,valid);
+      if(!valid())return;
+      if(rows.length){
+        const paths=await allPaths();
+        hits=rows.slice(0,size).map(({id,title,i})=>({id,title,info:paths[i]+' · '+id}));
+      }
+      more=rows.length>size;
+    }
+    if(!valid())return;
+    info.textContent=hits.length?(searchTab==='Modules'?units(count,'module')+' · ':'Written names · ')+(from+1)+'–'+number(from+hits.length):'No matches';
+    panel.innerHTML=hits.map(searchResultHTML).join('')+((more||from)?`<div class="pagination">${from?'<button type="button" data-move="-1">← Previous</button>':''}${more?'<button type="button" data-move="1">Next →</button>':''}</div>`:'');
+    panel.scrollTop=0;
+  }catch(e){if(valid())info.textContent='Search unavailable. '+e.message}
+}
+function queueSearch(nextPage=0){
+  const stamp=++searchEpoch;
+  clearTimeout(searchTimer);
+  searchPage=nextPage;
+  const query=input.value.trim();
+  if(searchTab!=='Topics'){
+    $('#hits').innerHTML='';
+    $('.search-info').textContent='Searching…';
+    searchTimer=setTimeout(()=>extendedSearch(query,stamp),query?170:0);
+    return true;
+  }
+  return false;
+}
+function searchActions(q,list){
+  if(!q)return '';
+  const direct=/^x\d{6}n\d{5}(?:f\d+)?$/i.test(q)?q.toUpperCase():/^(m-)?\d{6}$/i.test(q)?moduleId(+q.slice(-6)):'';
+  const jump=direct&&!list.some(item=>item.id===direct)?searchResultHTML({id:direct,title:'Open '+direct,info:'Source index'}):'';
+  const button=`<button class="additional" type="button" data-switch="Declarations">Look up “${esc(q)}” in Lean declarations →</button>`;
+  return jump+button;
+}

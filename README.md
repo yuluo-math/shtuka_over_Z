@@ -10,12 +10,29 @@ This repository provides source navigation and reading notes. The links distingu
 
 ## Reading and editing
 
-Open `index.html` locally, or serve this directory with `python3 -m http.server 8000`. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
+Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
 - `guide.js` contains the four chapters and the statement–proof pairs for the seven fields. A citation such as `[Theorem D](#theorem-d)` creates a backlink. A locator like `[trace bound](weights:23)` opens the pinned source.
 - `catalog.js` records the source revision, 15 volumes, 190 source divisions and 45 persistent tags. Module counts measure import coverage. They carry no proof-review status.
 - `app.js` renders the guide, index and local search. `art.js` draws the cover illustration. New content should preserve existing URL fragments.
 
-Use `node check.cjs` to test the guide and its links. The tests require only Node.js.
+- [English notes](https://yuluo-math.github.io/shtuka_over_Z/#notes) combine statements, proofs or proof outlines, citations and the source in one view. The chapter view keeps statements and arguments together. [Theorem D](https://yuluo-math.github.io/shtuka_over_Z/#X051286N00002) and [the seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#X047635N00006) are examples.
+- [The concordance](https://yuluo-math.github.io/shtuka_over_Z/#concordance) maps all 3,858 comparator names to their written parent or deriving clause. The matching is lexical. No claim is made about the numbering of generated terms after elaboration.
+- `#div-11.01` opens a division. `#m-047635` opens a file. `#X047635N00006` selects its sixth header. The ordinal includes unnamed instances, and `F04` denotes a field covered separately in the English notes. The shorter editorial tags remain valid. Press **/** to search topics, module paths, or the last component of a declaration name.
+- `library/` includes the pinned inventory, compressed navigation data, English entries and source texts. Source links point to the upstream commit. Texts are checked against the SHA-256 inventory before display. When an excerpt is not in the local edition, the reader requests it directly from that commit on GitHub.
+- The [notice](library/NOTICE.txt) and [license](library/LICENSE.txt) accompany the source material.
+
+## Checks and updates
+
+Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
+
+```sh
+python3 -B tools/build_notes.py
+python3 -B tools/refresh.py
+python3 -B tools/check_inventory.py
+node check.cjs
+```
+
+To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
 
 GitHub Pages publishes from the root of `gh-pages`. After checking changes on `main`, fast-forward `gh-pages` to the tested commit to release the site.

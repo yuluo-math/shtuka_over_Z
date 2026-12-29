@@ -1,0 +1,262 @@
+[
+  {
+    "id": "Q001",
+    "kind": "Construction",
+    "title": "The dense open filter",
+    "body": "<p>Let Z be a topological space. A subset E ⊆ Z belongs to the <i>dense open filter</i> if some dense open subset V of Z satisfies V ⊆ E.</p>",
+    "proof": "<p>The whole space is dense and open. If E contains a dense open set, so does every superset. Given dense open subsets V ⊆ E and V′ ⊆ E′, their intersection is open and contained in E ∩ E′. Every nonempty open set meets V in a nonempty open set, which in turn meets V′. Thus V ∩ V′ is dense.</p>",
+    "start": 7,
+    "end": 11,
+    "name": "Filter.denseOpen"
+  },
+  {
+    "id": "Q002",
+    "kind": "Definition",
+    "title": "Covers of an object",
+    "body": "<p>Let M be a valued module over R as in <a href=\"#P002\">Definition P002</a>, and let X ∈ Obj(K). A <i>cover</i> c of X consists of a finite set L, an object Y ∈ Obj(L) and a matrix p<sub>c</sub> ∈ Mat<sub>K × L</sub>(R) with the following property. For every finite set I, every U ∈ Mat<sub>I × K</sub>(R) and every D ∈ Obj(I),</p>\n<div class=\"formula\">Up<sub>c</sub> ∈ Hom(Y, D) ⇔ U ∈ Hom(X, D).</div>\n<p>We call Y the object of the cover and p<sub>c</sub> its matrix. The condition tests morphisms out of X by precomposition with p<sub>c</sub>.</p>",
+    "proof": "",
+    "start": 21,
+    "end": 26,
+    "name": "ValuedModule.Cover"
+  },
+  {
+    "id": "Q003",
+    "kind": "Lemma",
+    "title": "A cover with a prescribed direct summand",
+    "body": "<p>Let X ∈ Obj(K) and A ∈ Obj(I), with decidable equality on I. There is a cover of X with object D and matrix p, together with a ∈ Hom(D, A) and j ∈ Hom(A, D) such that</p>\n<div class=\"formula\">aj = 1, pj = 0.</div>",
+    "proof": "<p>Use classical equality on K. On the disjoint union K ⊔ I take the block projections p and a and the block inclusions i and j. In block notation,</p>\n<div class=\"formula\">p = [1 0], a = [0 1], i = [1 0]<sup>T</sup>, j = [0 1]<sup>T</sup>.</div>\n<p>Block multiplication gives pi = 1, pj = 0, ai = 0 and aj = 1. These four products lie in their respective Hom submodules. The two diagonal products are identities and the other two are zero, so this follows from <a href=\"#P001\">Definition P001</a>. Apply <a href=\"#P005\">Lemma P005</a> to the two objects X and A, indexed as in <a href=\"#P006\">Construction P006</a>. We obtain D ∈ Obj(K ⊔ I) such that</p>\n<div class=\"formula\">i ∈ Hom(X, D), p ∈ Hom(D, X), j ∈ Hom(A, D), a ∈ Hom(D, A).</div>\n<p>Take any target E and matrix U of the appropriate size. If Up ∈ Hom(D, E), composition with i gives U = (Up)i ∈ Hom(X, E). Conversely, if U ∈ Hom(X, E), composition with p gives Up ∈ Hom(D, E). Thus p satisfies <a href=\"#Q002\">Definition Q002</a>, and the block identities give the desired equations.</p>",
+    "start": 31,
+    "end": 45,
+    "name": "ValuedModule.exists_cover_directSum"
+  },
+  {
+    "id": "Q004",
+    "kind": "Lemma",
+    "title": "Decomposing a map into a sum after passing to a cover",
+    "body": "<p>Let A ∈ Obj(I), B ∈ Obj(J), X ∈ Obj(K) and T ∈ Mat<sub>J × I</sub>(R). If s ∈ Hom(X, S<sub>T</sub>(A, B)), there is a cover of X with object Y and matrix p and a map a ∈ Hom(Y, A) such that</p>\n<div class=\"formula\">sp − Ta ∈ Hom(Y, B).</div>",
+    "proof": "<p>Use classical equality on the finite index sets. Take the cover (D, p) and maps a, j of <a href=\"#Q003\">Lemma Q003</a>. Put d = sp − Ta and Y = F<sub>d</sub>(D, B). By <a href=\"#P004\">Lemma P004</a>, Y ≤ D and d ∈ Hom(Y, B). Use the preorder of <a href=\"#P007\">Construction P007</a>. We first prove</p>\n<div class=\"formula\">S<sub>d</sub>(D, B) ≤ S<sub>T</sub>(A, B), F<sub>j</sub>(A, Y) ≤ F<sub>T</sub>(A, B).</div>\n<p>For the first inequality, the cover property in <a href=\"#Q002\">Definition Q002</a> gives sp ∈ Hom(D, S<sub>T</sub>(A, B)). The same holds for Ta by <a href=\"#P003\">Lemma P003</a> and composition. It follows that d belongs to this submodule. Since B ≤ S<sub>T</sub>(A, B), the criterion for maps out of a sum in <a href=\"#P001\">Definition P001</a> proves the first inequality.</p>\n<p>For the second, put H = F<sub>j</sub>(A, Y). By <a href=\"#P004\">Lemma P004</a>, H ≤ A and j ∈ Hom(H, Y). Composing with d gives dj ∈ Hom(H, B). But dj = s(pj) − T(aj) = −T, so closure of Hom(H, B) under negation yields T ∈ Hom(H, B). The criterion for maps into an intersection in <a href=\"#P001\">Definition P001</a> proves H ≤ F<sub>T</sub>(A, B).</p>\n<p>By the sum criterion of <a href=\"#P001\">Definition P001</a>, j ∈ Hom(A, D) and Y ≤ D imply S<sub>j</sub>(A, Y) ≤ D. The modular identity from <a href=\"#P001\">Definition P001</a> gives</p>\n<div class=\"formula\">v(S<sub>j</sub>(A, Y)) = v(A) + v(Y) − v(H),</div>\n<div class=\"formula\">v(Y) = v(D) + v(B) − v(S<sub>d</sub>(D, B)).</div>\n<p>Substitute the second formula into the first. Monotonicity of v bounds the two subtracted terms using the inequalities above. A third use of the modular identity, this time for A, T and B, gives</p>\n<div class=\"formula\">v(S<sub>j</sub>(A, Y)) ≥ v(D) + v(A) + v(B) − v(S<sub>T</sub>(A, B)) − v(F<sub>T</sub>(A, B)) = v(D).</div>\n<p>Hence S<sub>j</sub>(A, Y) = D by <a href=\"#P002\">Definition P002</a>.</p>\n<p>For every object E and suitable matrix U, the original cover gives U ∈ Hom(X, E) exactly when Up ∈ Hom(D, E). Replace D by S<sub>j</sub>(A, Y) and use <a href=\"#P001\">Definition P001</a>. The latter condition is equivalent to Upj ∈ Hom(A, E) and Up ∈ Hom(Y, E). The first is automatic because pj = 0. Thus (Y, p) is a cover by <a href=\"#Q002\">Definition Q002</a>. Finally, a ∈ Hom(Y, A) follows by composing a ∈ Hom(D, A) with the identity from Y to D, and d ∈ Hom(Y, B) by construction.</p>",
+    "start": 47,
+    "end": 66,
+    "name": "ValuedModule.exists_cover_sub_mem"
+  },
+  {
+    "id": "Q005",
+    "kind": "Definition",
+    "title": "Chains ending at a given object",
+    "body": "<p>Define chains with a specified terminal object inductively. For each object Y there is an empty chain ending at Y. Given a chain ending at Y and a cover c of Y as in <a href=\"#Q002\">Definition Q002</a>, append c to obtain a chain ending at the object of c.</p>",
+    "proof": "",
+    "start": 68,
+    "end": 70,
+    "name": "ValuedModule.ChainTo"
+  },
+  {
+    "id": "Q006",
+    "kind": "Definition",
+    "title": "The set of all chains",
+    "body": "<p>For a valued module M, a <i>chain</i> σ consists of a finite set I<sub>σ</sub>, an object X<sub>σ</sub> ∈ Obj(I<sub>σ</sub>) and a chain ending at X<sub>σ</sub> in the sense of <a href=\"#Q005\">Definition Q005</a>. Denote the set of all chains by Ch(M).</p>",
+    "proof": "",
+    "start": 73,
+    "end": 77,
+    "name": "ValuedModule.Chain"
+  },
+  {
+    "id": "Q007",
+    "kind": "Definition",
+    "title": "Extension of a chain",
+    "body": "<p>Let σ ∈ Ch(M) as in <a href=\"#Q006\">Definition Q006</a> and let c be a cover of X<sub>σ</sub> as in <a href=\"#Q002\">Definition Q002</a>. Write σc for the chain obtained by appending c to σ as in <a href=\"#Q005\">Definition Q005</a>. Thus X<sub>σc</sub> is the object of c and its matrix p<sub>c</sub> has rows indexed by I<sub>σ</sub> and columns indexed by I<sub>σc</sub>.</p>",
+    "proof": "",
+    "start": 81,
+    "end": 81,
+    "name": "ValuedModule.Chain.extend"
+  },
+  {
+    "id": "Q008",
+    "kind": "Construction",
+    "title": "The topology of extension",
+    "body": "<p>On Ch(M) of <a href=\"#Q006\">Definition Q006</a> declare a subset U open if σ ∈ U implies σc ∈ U for every cover c of X<sub>σ</sub>. We say that a property holds <i>generically</i> in σ if it holds on a dense open subset of this space, as in <a href=\"#Q001\">Construction Q001</a>.</p>",
+    "proof": "<p>The whole space is closed under the extensions of <a href=\"#Q007\">Definition Q007</a>. If two sets are closed under extension, a chain in their intersection has every extension in both sets. A chain in a union of open sets lies in one of them, which also contains every extension of the chain. These are the topology axioms.</p>",
+    "start": 83,
+    "end": 87,
+    "name": "instance : TopologicalSpace M.Chain"
+  },
+  {
+    "id": "Q009",
+    "kind": "Lemma",
+    "title": "A criterion for a property to hold generically",
+    "body": "<p>Let P be a property of chains, and take the dense open filter of <a href=\"#Q008\">Construction Q008</a>. Assume that generically in σ one has both</p>\n<div class=\"formula\">P(σ) ⇒ (∀ covers c of X<sub>σ</sub>, P(σc)),</div>\n<div class=\"formula\">∃ a cover c of X<sub>σ</sub> with P(σc).</div>\n<p>Then P holds generically.</p>",
+    "proof": "<p>Choose a dense open V on which both hypotheses hold. Let W consist of those σ ∈ V satisfying P. If σ ∈ W, openness of V and the first hypothesis give σc ∈ W for every c. Thus W is open by <a href=\"#Q008\">Construction Q008</a>.</p>\n<p>Every nonempty open U contains a chain σ ∈ V by density. Choose c with P(σc) by the second hypothesis. Since U and V are open, σc belongs to U ∩ V and therefore to U ∩ W. Thus W is dense, proving the assertion.</p>",
+    "start": 91,
+    "end": 100,
+    "name": "ValuedModule.eventually_of_extend"
+  },
+  {
+    "id": "Q010",
+    "kind": "Lemma",
+    "title": "The dense open filter on chains is proper",
+    "body": "<p>The dense open filter on Ch(M) is proper, meaning that each of its members is nonempty.</p>",
+    "proof": "<p>Choose an object indexed by the one-element set using <a href=\"#P001\">Definition P001</a>. Its empty chain from <a href=\"#Q005\">Definition Q005</a> shows that Ch(M) is nonempty. Each member of the filter contains a dense subset by <a href=\"#Q001\">Construction Q001</a>, and a dense subset of a nonempty space is nonempty.</p>",
+    "start": 102,
+    "end": 104,
+    "name": "instance : (generic).NeBot"
+  },
+  {
+    "id": "Q011",
+    "kind": "Definition",
+    "title": "Compatible rows",
+    "body": "<p>For each σ ∈ Ch(M) let w(σ) be a row vector with entries in R indexed by I<sub>σ</sub>. The family w is <i>compatible</i> if, generically in σ in the sense of <a href=\"#Q008\">Construction Q008</a>, one has</p>\n<div class=\"formula\">w(σc) = w(σ)p<sub>c</sub> for every cover c of X<sub>σ</sub>.</div>\n<p>Write C for the R-submodule of all compatible families in the product of these row spaces.</p>",
+    "proof": "<p>The zero family satisfies the equality everywhere. Two compatible families satisfy their equalities simultaneously on a dense open set by <a href=\"#Q001\">Construction Q001</a>. Right multiplication by p<sub>c</sub> distributes over addition, so the sum also satisfies the equality there. The same multiplication commutes with scalar multiplication, proving closure under scalars.</p>",
+    "start": 109,
+    "end": 113,
+    "name": "ValuedModule.CompatibleRows"
+  },
+  {
+    "id": "Q012",
+    "kind": "Definition",
+    "title": "Evaluation at a chain",
+    "body": "<p>For any index set I and chain σ, evaluation is the R-linear map</p>\n<div class=\"formula\">E<sub>σ</sub> ∶ C<sup>I</sup> → Mat<sub>I × I<sub>σ</sub></sub>(R), E<sub>σ</sub>(x)<sub>ik</sub> = x<sub>i</sub>(σ)<sub>k</sub>.</div>\n<p>Here C is the module of <a href=\"#Q011\">Definition Q011</a>. The map includes each compatible row family into the product, projects onto its component at σ and assembles the resulting rows into a matrix.</p>",
+    "proof": "<p>Each inclusion and projection is R-linear because addition and scalar multiplication in the product are defined componentwise. Applying their composition in every row preserves both operations. Assembling these rows into a matrix is the linear identification of a family of rows with its array of entries. This proves linearity.</p>",
+    "start": 115,
+    "end": 116,
+    "name": "ValuedModule.Chain.eval"
+  },
+  {
+    "id": "Q013",
+    "kind": "Lemma",
+    "title": "Evaluation commutes with the action of a matrix",
+    "body": "<p>Let I be finite, let J be any index set, and take T ∈ Mat<sub>J × I</sub>(R) and x ∈ C<sup>I</sup>. For the action on tuples of <a href=\"#M004\">Definition M004</a> one has</p>\n<div class=\"formula\">E<sub>σ</sub>(Tx) = T E<sub>σ</sub>(x).</div>",
+    "proof": "<p>For j ∈ J and k ∈ I<sub>σ</sub>, <a href=\"#Q012\">Definition Q012</a> and <a href=\"#M006\">Lemma M006</a> give</p>\n<div class=\"formula\">E<sub>σ</sub>(Tx)<sub>jk</sub> = ∑<sub>i ∈ I</sub> T<sub>ji</sub> x<sub>i</sub>(σ)<sub>k</sub> = ∑<sub>i ∈ I</sub> T<sub>ji</sub> E<sub>σ</sub>(x)<sub>ik</sub>.</div>\n<p>This is the (j, k) entry of the product.</p>",
+    "start": 119,
+    "end": 122,
+    "name": "ValuedModule.Chain.eval_onTuples"
+  },
+  {
+    "id": "Q014",
+    "kind": "Lemma",
+    "title": "Realizing a generic matrix condition by evaluation",
+    "body": "<p>Let I be any index set. For each chain σ let Q(σ, a) be a condition on matrices a with rows indexed by I and columns by I<sub>σ</sub>. Assume that both of the following conditions hold on a single dense open set of chains as in <a href=\"#Q008\">Construction Q008</a>.</p>\n<p>For every a and every cover c of X<sub>σ</sub>, Q(σ, a) implies Q(σc, ap<sub>c</sub>). Also, for some cover c of X<sub>σ</sub> and some matrix b, Q(σc, b) holds.</p>\n<p>There is a tuple x ∈ C<sup>I</sup> such that Q(σ, E<sub>σ</sub>(x)) holds generically in σ.</p>",
+    "proof": "<p>Using classical choice, define matrices a<sub>σ</sub> recursively along the chains of <a href=\"#Q005\">Definition Q005</a>. On every empty chain set a<sub>σ</sub> = 0. If Q(σ, a<sub>σ</sub>) holds, set a<sub>σc</sub> = a<sub>σ</sub>p<sub>c</sub>. Otherwise choose a matrix satisfying Q(σc, −) if one exists, and an arbitrary matrix of the proper size if none exists.</p>\n<p>At each σ where both hypotheses hold, the property Q(σ, a<sub>σ</sub>) persists under every extension by the first hypothesis and the recursion. Choose c for which Q(σc, −) is solvable by the second hypothesis. If Q(σ, a<sub>σ</sub>) holds, the prescribed product solves the condition at σc. Otherwise the choice at σc supplies a solution. In either case Q(σc, a<sub>σc</sub>) holds. By <a href=\"#Q009\">Lemma Q009</a>, Q(σ, a<sub>σ</sub>) holds generically.</p>\n<p>Wherever it holds, a<sub>σc</sub> = a<sub>σ</sub>p<sub>c</sub> for every c. The i-th row of a product is the product of the i-th row with the right factor. Thus for each i, the family of i-th rows of a<sub>σ</sub> is compatible by <a href=\"#Q011\">Definition Q011</a>. The same dense open set works for all i, even if I is infinite. Take these families as the coordinates of x. By <a href=\"#Q012\">Definition Q012</a> its evaluation is a<sub>σ</sub>, as required.</p>",
+    "start": 125,
+    "end": 142,
+    "name": "ValuedModule.exists_eventually_eval"
+  },
+  {
+    "id": "Q015",
+    "kind": "Definition",
+    "title": "Tuples mapping into an object",
+    "body": "<p>Let I be finite and let A ∈ Obj(I). With C as in <a href=\"#Q011\">Definition Q011</a>, define H(A) to be the submodule of C<sup>I</sup> consisting of the tuples x such that</p>\n<div class=\"formula\">E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, A) generically in σ.</div>",
+    "proof": "<p>By <a href=\"#Q012\">Definition Q012</a> evaluation is linear, and by <a href=\"#P001\">Definition P001</a> each Hom is an R-submodule. Thus the zero tuple satisfies the condition everywhere. For addition, intersect the two sets where the conditions hold using <a href=\"#Q001\">Construction Q001</a>. For a scalar multiple use the same set as for the original tuple.</p>",
+    "start": 145,
+    "end": 149,
+    "name": "ValuedModule.tuplesInto"
+  },
+  {
+    "id": "Q016",
+    "kind": "Definition",
+    "title": "The carrier of a valued module",
+    "body": "<p>Write 𝟙 = {∗} for a one-element set and δ ∶ C → C<sup>𝟙</sup> for the linear map taking w to the constant tuple with value w. Using <a href=\"#Q011\">Definition Q011</a> and <a href=\"#Q015\">Definition Q015</a>, put</p>\n<div class=\"formula\">N = ⋂<sub>U ∈ Obj(𝟙)</sub> δ<sup>−1</sup>(H(U)).</div>\n<p>The <i>carrier</i> of M is W = C/N with its quotient abelian group and R-module structures.</p>",
+    "proof": "<p>Each H(U) is an R-submodule, so its inverse image under the linear map δ is a submodule of C. Their intersection N is again a submodule. Consequently the operations on C descend to its quotient by N.</p>",
+    "start": 152,
+    "end": 153,
+    "name": "ValuedModule.Carrier"
+  },
+  {
+    "id": "Q017",
+    "kind": "Definition",
+    "title": "The point of a compatible row",
+    "body": "<p>The R-linear map π ∶ C → W sending w to its class w + N in the quotient of <a href=\"#Q016\">Definition Q016</a> is the point map.</p>",
+    "proof": "<p>The quotient operations satisfy (w + N) + (w′ + N) = (w + w′) + N and r(w + N) = rw + N. These identities give additivity and scalar compatibility.</p>",
+    "start": 155,
+    "end": 155,
+    "name": "ValuedModule.point"
+  },
+  {
+    "id": "Q018",
+    "kind": "Lemma",
+    "title": "Lifting tuples to compatible rows",
+    "body": "<p>For every index set I, the map C<sup>I</sup> → W<sup>I</sup> given by x ↦ π ∘ x is surjective.</p>",
+    "proof": "<p>The quotient map in <a href=\"#Q017\">Definition Q017</a> is surjective. Choose a preimage of each coordinate of a tuple in W<sup>I</sup> to obtain a lift in C<sup>I</sup>.</p>",
+    "start": 158,
+    "end": 159,
+    "name": "ValuedModule.surjective_point"
+  },
+  {
+    "id": "Q019",
+    "kind": "Lemma",
+    "title": "When a compatible row gives zero",
+    "body": "<p>For w ∈ C,</p>\n<div class=\"formula\">π(w) = 0 ⇔ δ(w) ∈ H(U) for every U ∈ Obj(𝟙).</div>",
+    "proof": "<p>By <a href=\"#Q017\">Definition Q017</a>, π(w) = 0 exactly when w ∈ N. Membership in the intersection defining N in <a href=\"#Q016\">Definition Q016</a> is precisely the condition on the right.</p>",
+    "start": 161,
+    "end": 162,
+    "name": "ValuedModule.point_eq_zero"
+  },
+  {
+    "id": "Q020",
+    "kind": "Definition",
+    "title": "The points of an object",
+    "body": "<p>For A ∈ Obj(I), the <i>points</i> of A form the R-submodule P(A) of W<sup>I</sup> obtained as the image of H(A) from <a href=\"#Q015\">Definition Q015</a> under the coordinatewise point map of <a href=\"#Q018\">Lemma Q018</a>. Thus</p>\n<div class=\"formula\">P(A) = {π ∘ x ∣ x ∈ H(A)}.</div>",
+    "proof": "<p>The point map is linear by <a href=\"#Q017\">Definition Q017</a>. Its coordinatewise application is linear too, so the image of the submodule H(A) is closed under zero, sums and scalar multiples.</p>",
+    "start": 164,
+    "end": 165,
+    "name": "ValuedModule.points"
+  },
+  {
+    "id": "Q021",
+    "kind": "Lemma",
+    "title": "Testing membership using any lift",
+    "body": "<p>Let I be finite, A ∈ Obj(I) and x ∈ C<sup>I</sup>. Then π ∘ x ∈ P(A) if and only if E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, A) generically in σ.</p>",
+    "proof": "<p>We first show that the kernel of the coordinatewise point map lies in H(A). Suppose π ∘ z = 0. For each i ∈ I let e<sub>i</sub> be the I × 𝟙 matrix with a single 1 in row i and zeros elsewhere. Choose D ∈ Obj(𝟙) using <a href=\"#P001\">Definition P001</a>, and set U<sub>i</sub> = F<sub>e<sub>i</sub></sub>(D, A).</p>\n<p>Since π(z<sub>i</sub>) = 0, <a href=\"#Q019\">Lemma Q019</a> gives δ(z<sub>i</sub>) ∈ H(U<sub>i</sub>). By <a href=\"#Q015\">Definition Q015</a> and the criterion for maps into U<sub>i</sub> in <a href=\"#P001\">Definition P001</a>, we have generically</p>\n<div class=\"formula\">e<sub>i</sub> E<sub>σ</sub>(δ(z<sub>i</sub>)) ∈ Hom(X<sub>σ</sub>, A).</div>\n<p>By <a href=\"#Q013\">Lemma Q013</a>, the left side is E<sub>σ</sub>(e<sub>i</sub> δ(z<sub>i</sub>)), so e<sub>i</sub> δ(z<sub>i</sub>) ∈ H(A). The coordinate formula of <a href=\"#M006\">Lemma M006</a> gives</p>\n<div class=\"formula\">z = ∑<sub>i ∈ I</sub> e<sub>i</sub> δ(z<sub>i</sub>).</div>\n<p>Indeed, at coordinate k every term is zero except possibly the term i = k, whose value is z<sub>k</sub>. The sum is finite and belongs to H(A) because it is a submodule.</p>\n<p>By <a href=\"#Q020\">Definition Q020</a>, π ∘ x ∈ P(A) means that some y ∈ H(A) has π ∘ y = π ∘ x. The difference x − y belongs to the kernel, hence to H(A), so x ∈ H(A). Conversely x ∈ H(A) suffices by the image definition. Now apply <a href=\"#Q015\">Definition Q015</a>.</p>",
+    "start": 167,
+    "end": 179,
+    "name": "ValuedModule.mem_points"
+  },
+  {
+    "id": "Q022",
+    "kind": "Theorem",
+    "title": "Matrices preserving points are exactly the morphisms",
+    "body": "<p>Let I and J be finite. For A ∈ Obj(I), B ∈ Obj(J) and T ∈ Mat<sub>J × I</sub>(R), the point submodules of <a href=\"#Q020\">Definition Q020</a> detect morphisms in the following sense.</p>\n<div class=\"formula\">T ∈ Hom(A, B) ⇔ Tx ∈ P(B) for every x ∈ P(A).</div>",
+    "proof": "<p>Use <a href=\"#Q018\">Lemma Q018</a> to lift tuples of points to tuples of compatible rows. By <a href=\"#M013\">Lemma M013</a> the action of T commutes with the coordinatewise point map. Thus <a href=\"#Q021\">Lemma Q021</a> and <a href=\"#Q013\">Lemma Q013</a> translate preservation of points into the following implication for each x ∈ C<sup>I</sup>. If E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, A) generically, then T E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, B) generically. When T ∈ Hom(A, B), this follows from composition in <a href=\"#P001\">Definition P001</a>.</p>\n<p>Conversely, suppose the implication holds. For each chain σ impose two conditions on a matrix a ∈ Mat<sub>I × I<sub>σ</sub></sub>(R).</p>\n<div class=\"formula\">a ∈ Hom(X<sub>σ</sub>, A) and (Ta ∈ Hom(X<sub>σ</sub>, B) ⇒ T ∈ Hom(A, B)).</div>\n<p>These conditions persist on replacing σ by σc and a by ap<sub>c</sub>, since T(ap<sub>c</sub>) = (Ta)p<sub>c</sub> and <a href=\"#Q002\">Definition Q002</a> applies to both matrices. In detail, the cover carries the first membership forward, and membership of (Ta)p<sub>c</sub> in Hom(X<sub>σc</sub>, B) implies membership of Ta in Hom(X<sub>σ</sub>, B). This lets us apply the second condition at σ. To solve them on some extension of σ, take the cover of X<sub>σ</sub> given by <a href=\"#Q003\">Lemma Q003</a> with a ∈ Hom(X<sub>σc</sub>, A) and j ∈ Hom(A, X<sub>σc</sub>) satisfying aj = 1. If Ta belongs to Hom(X<sub>σc</sub>, B), composition with j gives T = (Ta)j ∈ Hom(A, B).</p>\n<p>By <a href=\"#Q014\">Lemma Q014</a> there is a tuple x whose evaluation satisfies both conditions generically. By the first condition and preservation of points, T E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, B) generically. The two generic assertions hold together by <a href=\"#Q001\">Construction Q001</a>, and by <a href=\"#Q010\">Lemma Q010</a> there is a chain where both hold. The second condition at this chain gives T ∈ Hom(A, B).</p>",
+    "start": 181,
+    "end": 195,
+    "name": "ValuedModule.mem_hom_iff_mapsTo_points"
+  },
+  {
+    "id": "Q023",
+    "kind": "Lemma",
+    "title": "Points of an intersection with an inverse image",
+    "body": "<p>For A ∈ Obj(I), B ∈ Obj(J), T ∈ Mat<sub>J × I</sub>(R) and x ∈ W<sup>I</sup>,</p>\n<div class=\"formula\">x ∈ P(F<sub>T</sub>(A, B)) ⇔ x ∈ P(A) and Tx ∈ P(B).</div>",
+    "proof": "<p>Write x = π ∘ u using <a href=\"#Q018\">Lemma Q018</a>. By <a href=\"#Q021\">Lemma Q021</a> and <a href=\"#P001\">Definition P001</a>, membership on the left amounts to the two conditions</p>\n<div class=\"formula\">E<sub>σ</sub>(u) ∈ Hom(X<sub>σ</sub>, A), T E<sub>σ</sub>(u) ∈ Hom(X<sub>σ</sub>, B)</div>\n<p>holding generically together. By <a href=\"#Q001\">Construction Q001</a> this is equivalent to each holding generically. By <a href=\"#Q013\">Lemma Q013</a> the second matrix is E<sub>σ</sub>(Tu), and <a href=\"#M013\">Lemma M013</a> gives π ∘ (Tu) = Tx. Applying <a href=\"#Q021\">Lemma Q021</a> to the two conditions proves the equivalence.</p>",
+    "start": 197,
+    "end": 200,
+    "name": "ValuedModule.mem_points_infComap"
+  },
+  {
+    "id": "Q024",
+    "kind": "Lemma",
+    "title": "Points of a sum with an image",
+    "body": "<p>For A ∈ Obj(I), B ∈ Obj(J) and T ∈ Mat<sub>J × I</sub>(R), a tuple y ∈ W<sup>J</sup> belongs to P(S<sub>T</sub>(A, B)) if and only if there are x ∈ P(A) and z ∈ P(B) with</p>\n<div class=\"formula\">Tx + z = y.</div>",
+    "proof": "<p>Take classical equality on J. By <a href=\"#P003\">Lemma P003</a> and <a href=\"#Q022\">Theorem Q022</a>, T takes P(A) into P(S<sub>T</sub>(A, B)) and the identity takes P(B) into the same submodule. Since the identity acts as the identity by <a href=\"#M009\">Lemma M009</a>, the submodule contains every sum Tx + z of the stated form.</p>\n<p>Conversely, suppose y ∈ P(S<sub>T</sub>(A, B)). Lift y to u ∈ C<sup>J</sup> by <a href=\"#Q018\">Lemma Q018</a>. By <a href=\"#Q021\">Lemma Q021</a>, E<sub>σ</sub>(u) ∈ Hom(X<sub>σ</sub>, S<sub>T</sub>(A, B)) generically. Since J is finite, <a href=\"#Q001\">Construction Q001</a> and <a href=\"#Q011\">Definition Q011</a> allow us to require at the same time that all rows of u satisfy compatibility. Thus generically in σ we have, for every cover c,</p>\n<div class=\"formula\">E<sub>σc</sub>(u) = E<sub>σ</sub>(u)p<sub>c</sub>.</div>\n<p>At such a chain σ consider the following two conditions on a matrix a ∈ Mat<sub>I × I<sub>σ</sub></sub>(R).</p>\n<div class=\"formula\">a ∈ Hom(X<sub>σ</sub>, A), E<sub>σ</sub>(u) − Ta ∈ Hom(X<sub>σ</sub>, B).</div>\n<p>Both conditions persist under extension when a is replaced by ap<sub>c</sub>, since</p>\n<div class=\"formula\">E<sub>σc</sub>(u) − T(ap<sub>c</sub>) = (E<sub>σ</sub>(u) − Ta)p<sub>c</sub></div>\n<p>and <a href=\"#Q002\">Definition Q002</a> applies. By <a href=\"#Q004\">Lemma Q004</a> with s = E<sub>σ</sub>(u), some cover c admits a matrix a′ with a′ ∈ Hom(X<sub>σc</sub>, A) and E<sub>σ</sub>(u)p<sub>c</sub> − Ta′ ∈ Hom(X<sub>σc</sub>, B). Compatibility gives precisely the two conditions at σc.</p>\n<p>Apply <a href=\"#Q014\">Lemma Q014</a> to obtain w ∈ C<sup>I</sup> such that a = E<sub>σ</sub>(w) satisfies the conditions generically. By linearity of evaluation in <a href=\"#Q012\">Definition Q012</a> and <a href=\"#Q013\">Lemma Q013</a>, the second matrix is E<sub>σ</sub>(u − Tw). Hence <a href=\"#Q021\">Lemma Q021</a> gives</p>\n<div class=\"formula\">x = π ∘ w ∈ P(A), z = π ∘ (u − Tw) ∈ P(B).</div>\n<p>Linearity of π in <a href=\"#Q017\">Definition Q017</a> and <a href=\"#M013\">Lemma M013</a> yield Tx + z = π ∘ u = y.</p>",
+    "start": 202,
+    "end": 220,
+    "name": "ValuedModule.mem_points_mapSup"
+  },
+  {
+    "id": "Q025",
+    "kind": "Lemma",
+    "title": "A criterion for the zero point submodule",
+    "body": "<p>Let A ∈ Obj(I). Suppose that for every U ∈ Obj(𝟙), every 𝟙 × I matrix belongs to Hom(A, U). Then P(A) = {0}.</p>",
+    "proof": "<p>Take π ∘ x ∈ P(A), which represents an arbitrary point by <a href=\"#Q018\">Lemma Q018</a>. Fix i ∈ I and U ∈ Obj(𝟙). Let f ∶ 𝟙 → I have value i. Its selection matrix S(f) from <a href=\"#M005\">Definition M005</a> belongs to Hom(A, U) by hypothesis. Generically E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, A) by <a href=\"#Q021\">Lemma Q021</a>. Composing these morphisms as in <a href=\"#P001\">Definition P001</a> and using <a href=\"#M019\">Lemma M019</a> to select row i gives</p>\n<div class=\"formula\">E<sub>σ</sub>(δ(x<sub>i</sub>)) = S(f) E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, U).</div>\n<p>Thus δ(x<sub>i</sub>) ∈ H(U) by <a href=\"#Q015\">Definition Q015</a>. Since U was arbitrary, <a href=\"#Q019\">Lemma Q019</a> gives π(x<sub>i</sub>) = 0. This holds at every coordinate, so every point of A is zero.</p>",
+    "start": 222,
+    "end": 226,
+    "name": "ValuedModule.points_eq_bot"
+  },
+  {
+    "id": "Q026",
+    "kind": "Lemma",
+    "title": "A criterion for the full point submodule",
+    "body": "<p>Let A ∈ Obj(I). Suppose that for every finite set K and every X ∈ Obj(K), every I × K matrix belongs to Hom(X, A). Then P(A) = W<sup>I</sup>.</p>",
+    "proof": "<p>Lift an arbitrary tuple in W<sup>I</sup> to x ∈ C<sup>I</sup> by <a href=\"#Q018\">Lemma Q018</a>. At every chain σ the hypothesis gives E<sub>σ</sub>(x) ∈ Hom(X<sub>σ</sub>, A). Hence <a href=\"#Q021\">Lemma Q021</a> gives π ∘ x ∈ P(A).</p>",
+    "start": 228,
+    "end": 229,
+    "name": "ValuedModule.points_eq_top"
+  }
+]

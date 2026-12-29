@@ -1,0 +1,162 @@
+[
+  {
+    "id": "P001",
+    "kind": "Definition",
+    "title": "Premodules over a commutative ring",
+    "body": "<p>Let R be a commutative ring. A <em>premodule</em> C over R assigns to each finite set I a nonempty collection Obj(I) of objects. For A ∈ Obj(I) and B ∈ Obj(J) it specifies an R-submodule</p><div class=\"formula\">Hom(A, B) ⊆ Mat<sub>J × I</sub>(R).</div><p>We call its elements morphisms from A to B. For each T ∈ Mat<sub>J × I</sub>(R) the data include two objects, called here the sum and the intersection for T, respectively,</p><div class=\"formula\">S<sub>T</sub>(A, B) ∈ Obj(J), F<sub>T</sub>(A, B) ∈ Obj(I).</div><p>Each object A also has a real value v(A). These data satisfy the following conditions.</p><p>Whenever an identity matrix is used, take decidable equality on its index set. One has 1 ∈ Hom(A, A). If T ∈ Hom(A, B) and U ∈ Hom(B, D), then UT ∈ Hom(A, D).</p><p>Let Y ∈ Obj(K). For U ∈ Mat<sub>K × J</sub>(R), the criterion for a morphism out of the sum is</p><div class=\"formula\">U ∈ Hom(S<sub>T</sub>(A, B), Y) ⇔ UT ∈ Hom(A, Y) and U ∈ Hom(B, Y).</div><p>For V ∈ Mat<sub>I × K</sub>(R), the criterion for a morphism into the intersection is</p><div class=\"formula\">V ∈ Hom(Y, F<sub>T</sub>(A, B)) ⇔ V ∈ Hom(Y, A) and TV ∈ Hom(Y, B).</div><p>If A, A′ ∈ Obj(I) and 1 ∈ Hom(A, A′), then v(A) ≤ v(A′). For every A, T and B as above one has the modular identity</p><div class=\"formula\">v(S<sub>T</sub>(A, B)) + v(F<sub>T</sub>(A, B)) = v(A) + v(B).</div>",
+    "proof": "",
+    "start": 6,
+    "end": 22,
+    "name": "Premodule"
+  },
+  {
+    "id": "P002",
+    "kind": "Definition",
+    "title": "Valued modules",
+    "body": "<p>A <i>valued module</i> over R is a premodule as in <a href=\"#P001\">Definition P001</a> with the following additional property. For objects A and B indexed by the same finite set with decidable equality, if 1 ∈ Hom(A, B) and v(B) ≤ v(A), then A = B.</p>",
+    "proof": "",
+    "start": 24,
+    "end": 26,
+    "name": "ValuedModule"
+  },
+  {
+    "id": "P003",
+    "kind": "Lemma",
+    "title": "The two maps into the sum",
+    "body": "<p>Let C be a premodule, A ∈ Obj(I), B ∈ Obj(J) and T ∈ Mat<sub>J × I</sub>(R). Assume decidable equality on J. Put S = S<sub>T</sub>(A, B). Then</p>\n<div class=\"formula\">T ∈ Hom(A, S), 1 ∈ Hom(B, S).</div>",
+    "proof": "<p>Apply the criterion for maps out of S in <a href=\"#P001\">Definition P001</a> to 1 ∈ Hom(S, S). The first composite is 1T = T.</p>",
+    "start": 35,
+    "end": 37,
+    "name": "Premodule.mem_mapSup_self"
+  },
+  {
+    "id": "P004",
+    "kind": "Lemma",
+    "title": "The two maps out of the intersection",
+    "body": "<p>Let A ∈ Obj(I), B ∈ Obj(J) and T ∈ Mat<sub>J × I</sub>(R) in a premodule. Assume decidable equality on I. Put F = F<sub>T</sub>(A, B). Then</p>\n<div class=\"formula\">1 ∈ Hom(F, A), T ∈ Hom(F, B).</div>",
+    "proof": "<p>Apply the criterion for maps into F in <a href=\"#P001\">Definition P001</a> to 1 ∈ Hom(F, F) and use T1 = T.</p>",
+    "start": 39,
+    "end": 41,
+    "name": "Premodule.mem_infComap_self"
+  },
+  {
+    "id": "P005",
+    "kind": "Lemma",
+    "title": "Simultaneous factorization of a finite family",
+    "body": "<p>In a premodule as in <a href=\"#P001\">Definition P001</a>, let I and J be finite sets. For each j ∈ J let I<sub>j</sub> be finite and choose an object A<sub>j</sub> ∈ Obj(I<sub>j</sub>) and matrices</p>\n<div class=\"formula\">i<sub>j</sub> ∈ Mat<sub>I × I<sub>j</sub></sub>(R), p<sub>j</sub> ∈ Mat<sub>I<sub>j</sub> × I</sub>(R).</div>\n<p>Suppose p<sub>k</sub>i<sub>j</sub> ∈ Hom(A<sub>j</sub>, A<sub>k</sub>) for every j, k ∈ J. There is an object D ∈ Obj(I) such that for every j ∈ J,</p>\n<div class=\"formula\">i<sub>j</sub> ∈ Hom(A<sub>j</sub>, D), p<sub>j</sub> ∈ Hom(D, A<sub>j</sub>).</div>",
+    "proof": "<p>Use classical equality for the finite index sets. We prove the assertion for each subset of J by induction. For the empty subset, take any object of Obj(I), which is nonempty by <a href=\"#P001\">Definition P001</a>.</p>\n<p>Suppose D works for a subset E and let j ∈ J ∖ E. Set</p>\n<div class=\"formula\">D′ = F<sub>p<sub>j</sub></sub>(D, A<sub>j</sub>), D″ = S<sub>i<sub>j</sub></sub>(A<sub>j</sub>, D′).</div>\n<p>By <a href=\"#P004\">Lemma P004</a> and <a href=\"#P003\">Lemma P003</a>,</p>\n<div class=\"formula\">1 ∈ Hom(D′, D), p<sub>j</sub> ∈ Hom(D′, A<sub>j</sub>),</div>\n<div class=\"formula\">i<sub>j</sub> ∈ Hom(A<sub>j</sub>, D″), 1 ∈ Hom(D′, D″).</div>\n<p>Since p<sub>j</sub>i<sub>j</sub> ∈ Hom(A<sub>j</sub>, A<sub>j</sub>), the criterion for maps out of D″ in <a href=\"#P001\">Definition P001</a>, together with p<sub>j</sub> ∈ Hom(D′, A<sub>j</sub>), gives p<sub>j</sub> ∈ Hom(D″, A<sub>j</sub>).</p>\n<p>Now take k ∈ E. We have i<sub>k</sub> ∈ Hom(A<sub>k</sub>, D) and p<sub>j</sub>i<sub>k</sub> ∈ Hom(A<sub>k</sub>, A<sub>j</sub>). By the criterion for maps into an intersection in <a href=\"#P001\">Definition P001</a>, i<sub>k</sub> belongs to Hom(A<sub>k</sub>, D′). Composing with the identity from D′ to D″ places it in Hom(A<sub>k</sub>, D″). Composing p<sub>k</sub> ∈ Hom(D, A<sub>k</sub>) with the identity from D′ to D gives p<sub>k</sub> ∈ Hom(D′, A<sub>k</sub>). Together with p<sub>k</sub>i<sub>j</sub> ∈ Hom(A<sub>j</sub>, A<sub>k</sub>), this gives p<sub>k</sub> ∈ Hom(D″, A<sub>k</sub>) by the criterion for the sum in <a href=\"#P001\">Definition P001</a>. Thus D″ works for E ∪ {j}. Applying the assertion to the full set J proves the result.</p>",
+    "start": 43,
+    "end": 64,
+    "name": "Premodule.exists_factorization_of_mul_mem_hom"
+  },
+  {
+    "id": "P006",
+    "kind": "Construction",
+    "title": "A finite set chosen by a Boolean parameter",
+    "body": "<p>Given finite sets I and J, let K<sub>b</sub> be J when b is true and I when b is false. Equip each K<sub>b</sub> with a finite set structure.</p>",
+    "proof": "<p>There are two cases. For b false use the given enumeration of I, and for b true use that of J. In either case the enumeration covers K<sub>b</sub>.</p>",
+    "start": 66,
+    "end": 66,
+    "name": "instance (b : Bool) : Fintype (bif b then κ else ι)"
+  },
+  {
+    "id": "P007",
+    "kind": "Construction",
+    "title": "The preorder on objects",
+    "body": "<p>Fix a finite index set I and use classical logic to decide equality on I. On the objects of a premodule indexed by I, define</p>\n<div class=\"formula\">A ≤ B ⇔ 1 ∈ Hom(A, B).</div>\n<p>This is a preorder. For the calculations below, abbreviate the two operations with identity matrix by A ∨ B = S<sub>1</sub>(A, B) and A ∧ B = F<sub>1</sub>(A, B). This notation makes no assumption of antisymmetry.</p>",
+    "proof": "<p>Reflexivity is the identity axiom of <a href=\"#P001\">Definition P001</a>. If A ≤ B and B ≤ D, composition gives 1 · 1 ∈ Hom(A, D), so A ≤ D.</p>",
+    "start": 70,
+    "end": 73,
+    "name": "Premodule.preorder"
+  },
+  {
+    "id": "P008",
+    "kind": "Lemma",
+    "title": "Monotonicity of the sum",
+    "body": "<p>Fix T ∈ Mat<sub>J × I</sub>(R). Take A, A′ ∈ Obj(I) and B, B′ ∈ Obj(J). If A ≤ A′ and B ≤ B′ in the respective preorders of <a href=\"#P007\">Construction P007</a>, then</p>\n<div class=\"formula\">S<sub>T</sub>(A, B) ≤ S<sub>T</sub>(A′, B′).</div>",
+    "proof": "<p>Write D = S<sub>T</sub>(A′, B′). By <a href=\"#P003\">Lemma P003</a>, T ∈ Hom(A′, D) and B′ ≤ D. Composing with the identity from A to A′ gives T ∈ Hom(A, D), and B ≤ B′ ≤ D. By <a href=\"#P001\">Definition P001</a> these two conditions put 1 in Hom(S<sub>T</sub>(A, B), D).</p>",
+    "start": 77,
+    "end": 79,
+    "name": "Premodule.mapSup_mono"
+  },
+  {
+    "id": "P009",
+    "kind": "Lemma",
+    "title": "Monotonicity of the intersection",
+    "body": "<p>Fix T ∈ Mat<sub>J × I</sub>(R). Take A, A′ ∈ Obj(I) and B, B′ ∈ Obj(J). If A ≤ A′ and B ≤ B′ in the preorders of <a href=\"#P007\">Construction P007</a>, then</p>\n<div class=\"formula\">F<sub>T</sub>(A, B) ≤ F<sub>T</sub>(A′, B′).</div>",
+    "proof": "<p>Write D = F<sub>T</sub>(A, B). By <a href=\"#P004\">Lemma P004</a>, D ≤ A ≤ A′ and T ∈ Hom(D, B). Composition with the identity from B to B′ gives T ∈ Hom(D, B′). By <a href=\"#P001\">Definition P001</a> these conditions put 1 in Hom(D, F<sub>T</sub>(A′, B′)).</p>",
+    "start": 81,
+    "end": 83,
+    "name": "Premodule.infComap_mono"
+  },
+  {
+    "id": "P010",
+    "kind": "Lemma",
+    "title": "The value of a join under a common bound",
+    "body": "<p>If A ≤ D and A′ ≤ D in Obj(I), then v(A ∨ A′) ≤ v(D).</p>",
+    "proof": "<p>By <a href=\"#P007\">Construction P007</a> both identities into D are morphisms. Since 1 · 1 = 1, the condition for maps out of S<sub>1</sub>(A, A′) in <a href=\"#P001\">Definition P001</a> yields A ∨ A′ ≤ D. Apply the monotonicity axiom of <a href=\"#P001\">Definition P001</a>.</p>",
+    "start": 85,
+    "end": 86,
+    "name": "Premodule.val_mapSup_le"
+  },
+  {
+    "id": "P011",
+    "kind": "Construction",
+    "title": "The pseudometric on objects",
+    "body": "<p>For a finite set I, use the notation of <a href=\"#P007\">Construction P007</a> on Obj(I). The following formula defines a pseudometric.</p>\n<div class=\"formula\">d(A, B) = 2v(A ∨ B) − v(A) − v(B).</div>",
+    "proof": "<p>By <a href=\"#P010\">Lemma P010</a> with common upper bound A, we have v(A ∨ A) ≤ v(A). By <a href=\"#P003\">Lemma P003</a>, A ≤ A ∨ A, so monotonicity of v in <a href=\"#P001\">Definition P001</a> gives equality and d(A, A) = 0.</p>\n<p>Both B and A lie below A ∨ B by <a href=\"#P003\">Lemma P003</a>. Hence <a href=\"#P010\">Lemma P010</a> gives v(B ∨ A) ≤ v(A ∨ B). Interchanging A and B gives the reverse inequality, so the distance is symmetric.</p>\n<p>For the triangle inequality, put U = A ∨ B and V = B ∨ D. By <a href=\"#P003\">Lemma P003</a> we have A ≤ U, B ≤ U, B ≤ V and D ≤ V. The condition for maps into an intersection in <a href=\"#P001\">Definition P001</a> gives B ≤ U ∧ V. By <a href=\"#P008\">Lemma P008</a>, A ∨ D ≤ U ∨ V. Monotonicity and the modular identity of <a href=\"#P001\">Definition P001</a> now yield</p>\n<div class=\"formula\">v(A ∨ D) + v(B) ≤ v(U ∨ V) + v(U ∧ V) = v(U) + v(V).</div>\n<p>Doubling this inequality and rearranging gives d(A, D) ≤ d(A, B) + d(B, D). In particular 0 = d(A, A) ≤ d(A, B) + d(B, A) = 2d(A, B), so the formula is nonnegative.</p>",
+    "start": 88,
+    "end": 102,
+    "name": "Premodule.pseudoMetricSpace"
+  },
+  {
+    "id": "P012",
+    "kind": "Lemma",
+    "title": "The distance formula",
+    "body": "<p>For A, A′ ∈ Obj(I),</p>\n<div class=\"formula\">d(A, A′) = 2v(S<sub>1</sub>(A, A′)) − v(A) − v(A′).</div>",
+    "proof": "<p>This is the definition in <a href=\"#P011\">Construction P011</a>, with A ∨ A′ written as S<sub>1</sub>(A, A′).</p>",
+    "start": 106,
+    "end": 107,
+    "name": "Premodule.dist_def"
+  },
+  {
+    "id": "P013",
+    "kind": "Lemma",
+    "title": "A joint bound for the two distances",
+    "body": "<p>Let A, A′ ∈ Obj(I), B, B′ ∈ Obj(J) and T ∈ Mat<sub>J × I</sub>(R). Write S = S<sub>T</sub>(A, B), S′ = S<sub>T</sub>(A′, B′), F = F<sub>T</sub>(A, B) and F′ = F<sub>T</sub>(A′, B′). Then</p>\n<div class=\"formula\">d(S, S′) + d(F, F′) ≤ d(A, A′) + d(B, B′).</div>",
+    "proof": "<p>In the notation of <a href=\"#P007\">Construction P007</a>, put U = A ∨ A′ and V = B ∨ B′. By <a href=\"#P003\">Lemma P003</a> these are upper bounds of their respective pairs. By <a href=\"#P008\">Lemma P008</a> both S and S′ lie below S<sub>T</sub>(U, V). By <a href=\"#P009\">Lemma P009</a> both F and F′ lie below F<sub>T</sub>(U, V). Apply <a href=\"#P010\">Lemma P010</a> to both pairs and then use the modular identity in <a href=\"#P001\">Definition P001</a> to get</p>\n<div class=\"formula\">v(S ∨ S′) + v(F ∨ F′) ≤ v(S<sub>T</sub>(U, V)) + v(F<sub>T</sub>(U, V)) = v(U) + v(V).</div>\n<p>Double this inequality and subtract v(S) + v(F) + v(S′) + v(F′) on both sides. By the modular identity of <a href=\"#P001\">Definition P001</a> applied separately to (A, B) and (A′, B′), this sum is v(A) + v(B) + v(A′) + v(B′). The result follows from <a href=\"#P012\">Lemma P012</a>.</p>",
+    "start": 109,
+    "end": 116,
+    "name": "Premodule.dist_mapSup_add_dist_infComap_le"
+  },
+  {
+    "id": "P014",
+    "kind": "Lemma",
+    "title": "Uniform continuity of the sum",
+    "body": "<p>For fixed T ∈ Mat<sub>J × I</sub>(R), use the pseudometrics of <a href=\"#P011\">Construction P011</a>. The function (A, B) ↦ S<sub>T</sub>(A, B) from Obj(I) × Obj(J) to Obj(J) is uniformly continuous.</p>",
+    "proof": "<p>The distance between F<sub>T</sub>(A, B) and F<sub>T</sub>(A′, B′) is nonnegative. Dropping it from the left side of <a href=\"#P013\">Lemma P013</a> bounds the distance between the two sums by d(A, A′) + d(B, B′). Apply <a href=\"#V001\">Lemma V001</a>.</p>",
+    "start": 118,
+    "end": 120,
+    "name": "Premodule.uniformContinuous_mapSup"
+  },
+  {
+    "id": "P015",
+    "kind": "Lemma",
+    "title": "Uniform continuity of the intersection",
+    "body": "<p>For fixed T ∈ Mat<sub>J × I</sub>(R), use the pseudometrics of <a href=\"#P011\">Construction P011</a>. The function (A, B) ↦ F<sub>T</sub>(A, B) from Obj(I) × Obj(J) to Obj(I) is uniformly continuous.</p>",
+    "proof": "<p>The distance between S<sub>T</sub>(A, B) and S<sub>T</sub>(A′, B′) is nonnegative. Dropping it from the left side of <a href=\"#P013\">Lemma P013</a> bounds the distance between the two intersections by d(A, A′) + d(B, B′). Apply <a href=\"#V001\">Lemma V001</a>.</p>",
+    "start": 122,
+    "end": 124,
+    "name": "Premodule.uniformContinuous_infComap"
+  },
+  {
+    "id": "P016",
+    "kind": "Lemma",
+    "title": "Uniform continuity of the value",
+    "body": "<p>For each finite set I, the value function v ∶ Obj(I) → ℝ is uniformly continuous.</p>",
+    "proof": "<p>By <a href=\"#P003\">Lemma P003</a> and monotonicity in <a href=\"#P001\">Definition P001</a>, v(A) ≤ v(A ∨ A′). Hence <a href=\"#P012\">Lemma P012</a> gives</p>\n<div class=\"formula\">v(A) − v(A′) ≤ 2v(A ∨ A′) − v(A) − v(A′) = d(A, A′).</div>\n<p>Reverse the arguments and use symmetry of the pseudometric in <a href=\"#P011\">Construction P011</a>. The two inequalities give |v(A) − v(A′)| ≤ d(A, A′), so v is 1-Lipschitz and hence uniformly continuous.</p>",
+    "start": 126,
+    "end": 128,
+    "name": "Premodule.uniformContinuous_val"
+  }
+]

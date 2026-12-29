@@ -1,0 +1,682 @@
+[
+  {
+    "id": "O001",
+    "kind": "Lemma",
+    "title": "Extensionality for objects",
+    "body": "<p>Let M be a valued module (<a href=\"#P002\">Definition P002</a>) over a commutative ring R, with carrier W (<a href=\"#Q016\">Definition Q016</a>). For a finite set I, let A and A′ belong to the collection Obj(I) in <a href=\"#D001\">Definition D001</a>. If each tuple x ∈ W<sup>I</sup> belongs to A exactly when it belongs to A′, then A = A′.</p>",
+    "proof": "<p>The hypothesis gives P(A) = P(A′) by the membership convention of <a href=\"#D003\">Construction D003</a> and extensionality of submodules. The point assignment is injective by <a href=\"#D002\">Lemma D002</a>.</p>",
+    "start": 13,
+    "end": 13,
+    "name": "ValuedModule.Sub.ext"
+  },
+  {
+    "id": "O002",
+    "kind": "Lemma",
+    "title": "Order and inclusion",
+    "body": "<p>For A and A′ indexed by the same finite set, A ≤ A′ if and only if every point of A belongs to A′.</p>",
+    "proof": "<p>The order in <a href=\"#D010\">Construction D010</a> is induced by inclusion of the point submodules. Unfolding inclusion gives the assertion.</p>",
+    "start": 15,
+    "end": 15,
+    "name": "ValuedModule.Sub.le_def"
+  },
+  {
+    "id": "O003",
+    "kind": "Construction",
+    "title": "The additive subgroup of tuples",
+    "body": "<p>For each A ∈ Obj(I), its points form an additive subgroup of W<sup>I</sup>.</p>",
+    "proof": "<p>Under <a href=\"#D003\">Construction D003</a>, membership in A means membership in the submodule P(A) of <a href=\"#Q020\">Definition Q020</a>. This submodule contains zero and is closed under addition and negation, giving all three required properties.</p>",
+    "start": 17,
+    "end": 20,
+    "name": "instance : AddSubgroupClass (M.Sub ι) (ι → M.Carrier)"
+  },
+  {
+    "id": "O004",
+    "kind": "Lemma",
+    "title": "Membership in the homomorphism submodule",
+    "body": "<p>Let I and K be finite sets, A ∈ Obj(I), B ∈ Obj(K), and T a K × I matrix over R. Then T ∈ Hom(A, B) if and only if T x ∈ B for every x ∈ A.</p>",
+    "proof": "<p>This is the membership condition in <a href=\"#D007\">Definition D007</a>, with the action on tuples from <a href=\"#M004\">Definition M004</a>.</p>",
+    "start": 22,
+    "end": 22,
+    "name": "ValuedModule.Sub.mem_hom"
+  },
+  {
+    "id": "O005",
+    "kind": "Lemma",
+    "title": "Membership in a meet",
+    "body": "<p>Let A and A′ be objects indexed by the same finite set I. A tuple x ∈ W<sup>I</sup> belongs to A ∧ A′ if and only if x ∈ A and x ∈ A′.</p>",
+    "proof": "<p>The meet is F<sub>1</sub>(A, A′) by <a href=\"#D010\">Construction D010</a>. By <a href=\"#D009\">Lemma D009</a> one needs x ∈ A and 1 x ∈ A′. The identity acts as the identity by <a href=\"#M009\">Lemma M009</a>.</p>",
+    "start": 24,
+    "end": 24,
+    "name": "ValuedModule.Sub.mem_inf"
+  },
+  {
+    "id": "O006",
+    "kind": "Lemma",
+    "title": "Membership in a join",
+    "body": "<p>For A, A′ ∈ Obj(I), a tuple x ∈ W<sup>I</sup> belongs to A ∨ A′ if and only if x = y + z for some y ∈ A and z ∈ A′.</p>",
+    "proof": "<p>The join is S<sub>1</sub>(A, A′) by <a href=\"#D010\">Construction D010</a>. Its points have the form 1 y + z by <a href=\"#D008\">Lemma D008</a>, and 1 y = y by <a href=\"#M009\">Lemma M009</a>.</p>",
+    "start": 26,
+    "end": 26,
+    "name": "ValuedModule.Sub.mem_sup"
+  },
+  {
+    "id": "O007",
+    "kind": "Lemma",
+    "title": "Membership in a finite product",
+    "body": "<p>Let I and J be finite, with finite sets I<sub>j</sub> and objects A<sub>j</sub> ∈ Obj(I<sub>j</sub>). Let e be a bijection from the disjoint union of the I<sub>j</sub> onto I, and put e<sub>j</sub>(i) = e(j, i). Then x ∈ Π<sub>e</sub>(A<sub>j</sub>) if and only if x ∘ e<sub>j</sub> ∈ A<sub>j</sub> for every j ∈ J.</p>",
+    "proof": "<p>Use classical equality on I. Take the inclusions and projections of <a href=\"#D011\">Lemma D011</a> for the product chosen in <a href=\"#D012\">Definition D012</a>. If x is a point of the product, applying the projection at j gives x ∘ e<sub>j</sub> by <a href=\"#M018\">Lemma M018</a>, and this belongs to A<sub>j</sub> by <a href=\"#O004\">Lemma O004</a>. Conversely, assume all the restrictions belong to their respective objects. Write x = 1 x by <a href=\"#M009\">Lemma M009</a>. The decomposition in <a href=\"#M017\">Lemma M017</a> expresses this tuple as the sum, over j, of the images of x ∘ e<sub>j</sub> under the inclusion at j. The inclusion at j consists exactly of the columns of the identity along e<sub>j</sub>. Each summand belongs to the product by <a href=\"#O004\">Lemma O004</a>, so their sum belongs to it by <a href=\"#O003\">Construction O003</a>.</p>",
+    "start": 28,
+    "end": 35,
+    "name": "ValuedModule.Sub.mem_pi"
+  },
+  {
+    "id": "O008",
+    "kind": "Lemma",
+    "title": "Membership in a direct sum",
+    "body": "<p>Let A ∈ Obj(I) and B ∈ Obj(K). For a tuple x on I ⊔ K, write ι₁ and ι₂ for the two injections. Then x ∈ A ⊕ B if and only if x ∘ ι₁ ∈ A and x ∘ ι₂ ∈ B.</p>",
+    "proof": "<p>In <a href=\"#D013\">Definition D013</a> the family has two indices. Applying <a href=\"#O007\">Lemma O007</a> at these two indices gives exactly the stated restrictions.</p>",
+    "start": 37,
+    "end": 38,
+    "name": "ValuedModule.Sub.mem_directSum"
+  },
+  {
+    "id": "O009",
+    "kind": "Lemma",
+    "title": "The constant tuple of a point",
+    "body": "<p>Let U be an object on a singleton {∗}, and write L(U) for its submodule of W from <a href=\"#D016\">Definition D016</a>. An element w of W belongs to L(U) if and only if the constant tuple with value w belongs to U.</p>",
+    "proof": "<p>The submodule is the inverse image of P(U) under the map sending w to that constant tuple. This is the defining condition for its inverse image.</p>",
+    "start": 40,
+    "end": 40,
+    "name": "ValuedModule.Sub.mem_toSubmodule"
+  },
+  {
+    "id": "O010",
+    "kind": "Lemma",
+    "title": "Evaluation at the unique coordinate",
+    "body": "<p>For a singleton object U, a tuple x on {∗} belongs to U if and only if x(∗) ∈ L(U).</p>",
+    "proof": "<p>The constant tuple with value x(∗) is x, since ∗ is the only coordinate. Apply <a href=\"#O009\">Lemma O009</a>.</p>",
+    "start": 42,
+    "end": 42,
+    "name": "ValuedModule.Sub.mem_iff_toSubmodule"
+  },
+  {
+    "id": "O011",
+    "kind": "Lemma",
+    "title": "Membership in a box",
+    "body": "<p>For a family of singleton objects U<sub>i</sub> indexed by a finite set I, a tuple x belongs to box(U<sub>i</sub>) exactly when x(i) ∈ L(U<sub>i</sub>) for all i ∈ I.</p>",
+    "proof": "<p>The product in <a href=\"#D014\">Definition D014</a> has one singleton for each i. Each restriction in <a href=\"#O007\">Lemma O007</a> is the constant tuple with value x(i), so <a href=\"#O009\">Lemma O009</a> gives the condition.</p>",
+    "start": 44,
+    "end": 45,
+    "name": "ValuedModule.Sub.mem_box"
+  },
+  {
+    "id": "O012",
+    "kind": "Lemma",
+    "title": "Membership in a power",
+    "body": "<p>For a singleton object U and a finite set I, a tuple x belongs to the power U<sup>I</sup> if and only if x(i) ∈ L(U) for every i ∈ I.</p>",
+    "proof": "<p>The power in <a href=\"#D015\">Definition D015</a> is the box for the constant family with value U. Apply <a href=\"#O011\">Lemma O011</a> to that family.</p>",
+    "start": 47,
+    "end": 47,
+    "name": "ValuedModule.Sub.mem_pow"
+  },
+  {
+    "id": "O013",
+    "kind": "Lemma",
+    "title": "The order on singleton objects",
+    "body": "<p>For singleton objects U and V, one has L(U) ≤ L(V) if and only if U ≤ V.</p>",
+    "proof": "<p>By <a href=\"#O002\">Lemma O002</a> we may test order using points. If L(U) ≤ L(V) and x ∈ U, then x(∗) lies in L(U) and hence in L(V). Thus x ∈ V by <a href=\"#O010\">Lemma O010</a>. Conversely, if U ≤ V, the constant tuple of each w ∈ L(U) belongs to U and therefore to V. By <a href=\"#O009\">Lemma O009</a> this gives w ∈ L(V).</p>",
+    "start": 49,
+    "end": 50,
+    "name": "ValuedModule.Sub.toSubmodule_le_toSubmodule"
+  },
+  {
+    "id": "O014",
+    "kind": "Lemma",
+    "title": "Joins of singleton objects",
+    "body": "<p>For singleton objects U and V, one has L(U ∨ V) = L(U) ∨ L(V).</p>",
+    "proof": "<p>By <a href=\"#O009\">Lemma O009</a> and <a href=\"#O006\">Lemma O006</a>, w belongs to the left side exactly when its constant tuple is the sum of a point of U and a point of V. By <a href=\"#O010\">Lemma O010</a> each summand is determined by its unique value, say u and v respectively. The equality of tuples means u + v = w, and the two membership conditions mean u ∈ L(U) and v ∈ L(V). Conversely, any such decomposition gives the required constant tuples. This is precisely membership in the sum of the two submodules.</p>",
+    "start": 52,
+    "end": 57,
+    "name": "ValuedModule.Sub.toSubmodule_sup"
+  },
+  {
+    "id": "O015",
+    "kind": "Lemma",
+    "title": "Meets of singleton objects",
+    "body": "<p>For singleton objects U and V, one has L(U ∧ V) = L(U) ∧ L(V).</p>",
+    "proof": "<p>For w ∈ W, apply <a href=\"#O005\">Lemma O005</a> to its constant tuple. By <a href=\"#O009\">Lemma O009</a> the resulting two conditions are w ∈ L(U) and w ∈ L(V), which characterize the intersection.</p>",
+    "start": 59,
+    "end": 60,
+    "name": "ValuedModule.Sub.toSubmodule_inf"
+  },
+  {
+    "id": "O016",
+    "kind": "Proposition",
+    "title": "Objects with no coordinates",
+    "body": "<p>If I is empty, any two objects in Obj(I) are equal.</p>",
+    "proof": "<p>Every tuple on I equals the zero tuple, which belongs to every object by <a href=\"#O003\">Construction O003</a>. The result follows from <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 62,
+    "end": 63,
+    "name": "instance [IsEmpty ι] : Subsingleton (M.Sub ι)"
+  },
+  {
+    "id": "O017",
+    "kind": "Lemma",
+    "title": "The identity matrix and the order",
+    "body": "<p>Let I be a finite set with decidable equality. For A, A′ ∈ Obj(I), the identity matrix belongs to Hom(A, A′) if and only if A ≤ A′.</p>",
+    "proof": "<p>By <a href=\"#O004\">Lemma O004</a> and <a href=\"#M009\">Lemma M009</a>, the condition says that every point of A is a point of A′. Apply <a href=\"#O002\">Lemma O002</a>.</p>",
+    "start": 76,
+    "end": 76,
+    "name": "ValuedModule.Sub.one_mem_hom_iff_le"
+  },
+  {
+    "id": "O018",
+    "kind": "Lemma",
+    "title": "Composition of homomorphisms",
+    "body": "<p>Take A ∈ Obj(I), B ∈ Obj(K) and C ∈ Obj(H) for finite I, K and H. If U ∈ Hom(B, C) and T ∈ Hom(A, B), then UT ∈ Hom(A, C).</p>",
+    "proof": "<p>Each x ∈ A satisfies T x ∈ B and hence U(T x) ∈ C by <a href=\"#O004\">Lemma O004</a>. Since U(T x) = (UT)x by <a href=\"#M008\">Lemma M008</a>, the same membership criterion proves the assertion.</p>",
+    "start": 78,
+    "end": 79,
+    "name": "ValuedModule.Sub.mul_mem_hom"
+  },
+  {
+    "id": "O019",
+    "kind": "Lemma",
+    "title": "Changing the source and target",
+    "body": "<p>For A, A′ ∈ Obj(I) and B, B′ ∈ Obj(K), if A′ ≤ A and B ≤ B′, then Hom(A, B) ≤ Hom(A′, B′).</p>",
+    "proof": "<p>Take T ∈ Hom(A, B) and x ∈ A′. By <a href=\"#O002\">Lemma O002</a>, x ∈ A. Hence T x ∈ B by <a href=\"#O004\">Lemma O004</a>, and so T x ∈ B′. Applying <a href=\"#O004\">Lemma O004</a> again proves the inclusion.</p>",
+    "start": 81,
+    "end": 82,
+    "name": "ValuedModule.Sub.hom_mono"
+  },
+  {
+    "id": "O020",
+    "kind": "Lemma",
+    "title": "Maps out of a relative sum",
+    "body": "<p>Let A ∈ Obj(I), B ∈ Obj(K) and T ∈ Mat<sub>K × I</sub>(R). For C ∈ Obj(H) and an H × K matrix U, one has</p>\n<div class=\"formula\">U ∈ Hom(S<sub>T</sub>(A, B), C) ⇔ UT ∈ Hom(A, C) and U ∈ Hom(B, C).</div>",
+    "proof": "<p>By <a href=\"#D007\">Definition D007</a> the submodule of matrices is the one supplied by the premodule. Replacing the relative sum by its definition in <a href=\"#D005\">Definition D005</a>, the axiom of <a href=\"#P001\">Definition P001</a> for maps out of this object gives precisely the two conditions.</p>",
+    "start": 84,
+    "end": 85,
+    "name": "ValuedModule.Sub.mem_mapSup_hom"
+  },
+  {
+    "id": "O021",
+    "kind": "Lemma",
+    "title": "Maps into a relative inverse image",
+    "body": "<p>Let A ∈ Obj(I), B ∈ Obj(K) and T ∈ Mat<sub>K × I</sub>(R). For C ∈ Obj(H) and an I × H matrix U, one has</p>\n<div class=\"formula\">U ∈ Hom(C, F<sub>T</sub>(A, B)) ⇔ U ∈ Hom(C, A) and TU ∈ Hom(C, B).</div>",
+    "proof": "<p>By <a href=\"#D007\">Definition D007</a> the homomorphism submodule agrees with that of the premodule. Substituting <a href=\"#D006\">Definition D006</a>, the axiom of <a href=\"#P001\">Definition P001</a> for maps into this object gives the asserted equivalence.</p>",
+    "start": 87,
+    "end": 88,
+    "name": "ValuedModule.Sub.mem_hom_infComap_iff"
+  },
+  {
+    "id": "O022",
+    "kind": "Lemma",
+    "title": "Upper bounds for a relative sum",
+    "body": "<p>Let A ∈ Obj(I), B, B′ ∈ Obj(K) and T ∈ Mat<sub>K × I</sub>(R). The following conditions are equivalent.</p>\n<div class=\"formula\">S<sub>T</sub>(A, B) ≤ B′ ⇔ T ∈ Hom(A, B′) and B ≤ B′.</div>",
+    "proof": "<p>Use classical equality on K. By <a href=\"#O017\">Lemma O017</a> the left side is equivalent to 1 ∈ Hom(S<sub>T</sub>(A, B), B′). Apply <a href=\"#O020\">Lemma O020</a> with U = 1, use 1T = T, and translate 1 ∈ Hom(B, B′) back into B ≤ B′ by <a href=\"#O017\">Lemma O017</a>.</p>",
+    "start": 90,
+    "end": 91,
+    "name": "ValuedModule.Sub.mapSup_le_iff"
+  },
+  {
+    "id": "O023",
+    "kind": "Lemma",
+    "title": "Lower bounds for a relative inverse image",
+    "body": "<p>Let A, A′ ∈ Obj(I), B ∈ Obj(K) and T ∈ Mat<sub>K × I</sub>(R). The following conditions are equivalent.</p>\n<div class=\"formula\">A′ ≤ F<sub>T</sub>(A, B) ⇔ A′ ≤ A and T ∈ Hom(A′, B).</div>",
+    "proof": "<p>By <a href=\"#O002\">Lemma O002</a> and <a href=\"#D009\">Lemma D009</a>, each x ∈ A′ must satisfy both x ∈ A and T x ∈ B. Taking these requirements separately gives exactly the two conditions by <a href=\"#O002\">Lemma O002</a> and <a href=\"#O004\">Lemma O004</a>.</p>",
+    "start": 93,
+    "end": 94,
+    "name": "ValuedModule.Sub.le_infComap_iff"
+  },
+  {
+    "id": "O024",
+    "kind": "Lemma",
+    "title": "The matrix into its relative sum",
+    "body": "<p>For A ∈ Obj(I), T ∈ Mat<sub>K × I</sub>(R) and B ∈ Obj(K), T ∈ Hom(A, S<sub>T</sub>(A, B)).</p>",
+    "proof": "<p>Apply <a href=\"#O022\">Lemma O022</a> to the reflexive inequality S<sub>T</sub>(A, B) ≤ S<sub>T</sub>(A, B) and take the first condition.</p>",
+    "start": 96,
+    "end": 97,
+    "name": "ValuedModule.Sub.mem_hom_mapSup"
+  },
+  {
+    "id": "O025",
+    "kind": "Lemma",
+    "title": "The second summand lies in the relative sum",
+    "body": "<p>For each matrix T from the coordinates of A to those of B, one has B ≤ S<sub>T</sub>(A, B).</p>",
+    "proof": "<p>Apply <a href=\"#O022\">Lemma O022</a> with B′ = S<sub>T</sub>(A, B). Reflexivity gives its left side, and the second condition gives the claim.</p>",
+    "start": 99,
+    "end": 100,
+    "name": "ValuedModule.Sub.right_le_mapSup"
+  },
+  {
+    "id": "O026",
+    "kind": "Lemma",
+    "title": "The relative inverse image lies in its source",
+    "body": "<p>For A ∈ Obj(I), T ∈ Mat<sub>K × I</sub>(R) and B ∈ Obj(K), one has F<sub>T</sub>(A, B) ≤ A.</p>",
+    "proof": "<p>Take A′ = F<sub>T</sub>(A, B) in <a href=\"#O023\">Lemma O023</a>. The left side holds by reflexivity, so its first consequence is the stated inclusion.</p>",
+    "start": 102,
+    "end": 103,
+    "name": "ValuedModule.Sub.infComap_le_left"
+  },
+  {
+    "id": "O027",
+    "kind": "Lemma",
+    "title": "The matrix on its relative inverse image",
+    "body": "<p>The defining matrix T of the relative inverse image satisfies T ∈ Hom(F<sub>T</sub>(A, B), B).</p>",
+    "proof": "<p>Take A′ = F<sub>T</sub>(A, B) in <a href=\"#O023\">Lemma O023</a>. By reflexivity the left side holds, so its second consequence gives the assertion.</p>",
+    "start": 105,
+    "end": 107,
+    "name": "ValuedModule.Sub.mem_hom_infComap"
+  },
+  {
+    "id": "O028",
+    "kind": "Lemma",
+    "title": "Changing a matrix by a homomorphism in a relative sum",
+    "body": "<p>Let T and T′ be K × I matrices over R. If T − T′ ∈ Hom(A, B), then S<sub>T</sub>(A, B) = S<sub>T′</sub>(A, B).</p>",
+    "proof": "<p>Compare upper bounds D using <a href=\"#O022\">Lemma O022</a>. Both tests require B ≤ D. Under this condition <a href=\"#O019\">Lemma O019</a> gives T − T′ ∈ Hom(A, D). Adding or subtracting this element in the submodule of <a href=\"#D007\">Definition D007</a> shows that T′ lies in Hom(A, D) exactly when (T − T′) + T′ = T does. Thus the two objects have the same upper bounds. Taking each object in turn as an upper bound gives equality.</p>",
+    "start": 109,
+    "end": 113,
+    "name": "ValuedModule.Sub.mapSup_eq_of_sub_mem_hom"
+  },
+  {
+    "id": "O029",
+    "kind": "Lemma",
+    "title": "Multiplication by a unit in a relative sum",
+    "body": "<p>Let c be a unit of R. For any T ∈ Mat<sub>K × I</sub>(R), S<sub>cT</sub>(A, B) = S<sub>T</sub>(A, B).</p>",
+    "proof": "<p>For every prospective upper bound D, <a href=\"#O022\">Lemma O022</a> requires B ≤ D and membership of the given matrix in Hom(A, D). The submodule of <a href=\"#D007\">Definition D007</a> is closed under multiplication by c and by its inverse. Hence the tests for cT and T agree. Each object is therefore an upper bound for the other.</p>",
+    "start": 115,
+    "end": 118,
+    "name": "ValuedModule.Sub.mapSup_smul_of_isUnit"
+  },
+  {
+    "id": "O030",
+    "kind": "Lemma",
+    "title": "Multiplication by a unit in a relative inverse image",
+    "body": "<p>Let c be a unit of R. For any T ∈ Mat<sub>K × I</sub>(R), F<sub>cT</sub>(A, B) = F<sub>T</sub>(A, B).</p>",
+    "proof": "<p>By <a href=\"#O023\">Lemma O023</a>, a lower bound D must lie below A and the given matrix must belong to Hom(D, B). Multiplication by c preserves membership in the submodule of <a href=\"#D007\">Definition D007</a> in both directions because c has an inverse. The two objects therefore have the same lower bounds and are equal.</p>",
+    "start": 120,
+    "end": 123,
+    "name": "ValuedModule.Sub.infComap_smul_of_isUnit"
+  },
+  {
+    "id": "O031",
+    "kind": "Lemma",
+    "title": "Changing a matrix by a homomorphism in a relative inverse image",
+    "body": "<p>Let T and T′ be K × I matrices over R. If T − T′ ∈ Hom(A, B), then F<sub>T</sub>(A, B) = F<sub>T′</sub>(A, B).</p>",
+    "proof": "<p>Compare lower bounds D by <a href=\"#O023\">Lemma O023</a>. Both tests require D ≤ A. With this inequality, <a href=\"#O019\">Lemma O019</a> gives T − T′ ∈ Hom(D, B). Adding and subtracting this difference inside the submodule of <a href=\"#D007\">Definition D007</a> shows that T′ belongs to Hom(D, B) exactly when T does. The lower bounds coincide, so each object lies below the other.</p>",
+    "start": 125,
+    "end": 129,
+    "name": "ValuedModule.Sub.infComap_eq_of_sub_mem_hom"
+  },
+  {
+    "id": "O032",
+    "kind": "Lemma",
+    "title": "Monotonicity of the relative sum",
+    "body": "<p>Fix T ∈ Mat<sub>K × I</sub>(R). If A ≤ A′ in Obj(I) and B ≤ B′ in Obj(K), then S<sub>T</sub>(A, B) ≤ S<sub>T</sub>(A′, B′).</p>",
+    "proof": "<p>Write D = S<sub>T</sub>(A′, B′). By <a href=\"#O024\">Lemma O024</a>, T ∈ Hom(A′, D), so <a href=\"#O019\">Lemma O019</a> gives T ∈ Hom(A, D). Also B ≤ B′ ≤ D by <a href=\"#O025\">Lemma O025</a>. Apply <a href=\"#O022\">Lemma O022</a>.</p>",
+    "start": 131,
+    "end": 132,
+    "name": "ValuedModule.Sub.mapSup_mono"
+  },
+  {
+    "id": "O033",
+    "kind": "Lemma",
+    "title": "Monotonicity of the relative inverse image",
+    "body": "<p>Fix T ∈ Mat<sub>K × I</sub>(R). If A ≤ A′ in Obj(I) and B ≤ B′ in Obj(K), then F<sub>T</sub>(A, B) ≤ F<sub>T</sub>(A′, B′).</p>",
+    "proof": "<p>Write D = F<sub>T</sub>(A, B). By <a href=\"#O026\">Lemma O026</a>, D ≤ A ≤ A′. By <a href=\"#O027\">Lemma O027</a>, T ∈ Hom(D, B), hence T ∈ Hom(D, B′) by <a href=\"#O019\">Lemma O019</a>. Apply <a href=\"#O023\">Lemma O023</a>.</p>",
+    "start": 134,
+    "end": 136,
+    "name": "ValuedModule.Sub.infComap_mono"
+  },
+  {
+    "id": "O034",
+    "kind": "Lemma",
+    "title": "Adjoining a summand",
+    "body": "<p>For A ∈ Obj(I), T ∈ Mat<sub>K × I</sub>(R) and B, B′ ∈ Obj(K), S<sub>T</sub>(A, B) ∨ B′ = S<sub>T</sub>(A, B ∨ B′).</p>",
+    "proof": "<p>By <a href=\"#O006\">Lemma O006</a> and <a href=\"#D008\">Lemma D008</a> the left side consists of tuples (T x + y) + z, with x ∈ A, y ∈ B and z ∈ B′. The right side consists of T x + (y + z) with the same choices. Associativity and <a href=\"#O001\">Lemma O001</a> give equality.</p>",
+    "start": 138,
+    "end": 140,
+    "name": "ValuedModule.Sub.mapSup_sup"
+  },
+  {
+    "id": "O035",
+    "kind": "Lemma",
+    "title": "Iterated relative sums",
+    "body": "<p>Take A ∈ Obj(I), B ∈ Obj(K) and C ∈ Obj(H). Suppose U ∈ Hom(B, C). Then for every T ∈ Mat<sub>K × I</sub>(R),</p>\n<div class=\"formula\">S<sub>U</sub>(S<sub>T</sub>(A, B), C) = S<sub>UT</sub>(A, C).</div>",
+    "proof": "<p>By <a href=\"#O022\">Lemma O022</a> and <a href=\"#O020\">Lemma O020</a> an upper bound D for the left side is characterized by C ≤ D, UT ∈ Hom(A, D), and U ∈ Hom(B, D). The last condition follows from C ≤ D and the hypothesis by <a href=\"#O019\">Lemma O019</a>. The remaining two conditions characterize upper bounds for the right side by <a href=\"#O022\">Lemma O022</a>. Hence the objects are equal.</p>",
+    "start": 142,
+    "end": 146,
+    "name": "ValuedModule.Sub.mapSup_mapSup"
+  },
+  {
+    "id": "O036",
+    "kind": "Lemma",
+    "title": "The relative sum for the identity",
+    "body": "<p>Let I be a finite set with decidable equality and take A, A′ ∈ Obj(I). For the identity matrix on I, S<sub>1</sub>(A, A′) = A ∨ A′.</p>",
+    "proof": "<p>By <a href=\"#D008\">Lemma D008</a> and <a href=\"#M009\">Lemma M009</a>, a point on the left is exactly a sum of a point of A and a point of A′. This characterizes the right side by <a href=\"#O006\">Lemma O006</a>, so <a href=\"#O001\">Lemma O001</a> applies.</p>",
+    "start": 148,
+    "end": 150,
+    "name": "ValuedModule.Sub.mapSup_one"
+  },
+  {
+    "id": "O037",
+    "kind": "Lemma",
+    "title": "The relative inverse image for the identity",
+    "body": "<p>Let I be a finite set with decidable equality and take A, A′ ∈ Obj(I). For the identity matrix on I, F<sub>1</sub>(A, A′) = A ∧ A′.</p>",
+    "proof": "<p>By <a href=\"#D009\">Lemma D009</a> and <a href=\"#M009\">Lemma M009</a>, a tuple belongs to the left side exactly when it belongs to both A and A′. By <a href=\"#O005\">Lemma O005</a> this is membership in the right side. Apply <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 152,
+    "end": 154,
+    "name": "ValuedModule.Sub.infComap_one"
+  },
+  {
+    "id": "O038",
+    "kind": "Lemma",
+    "title": "The relative inverse image for zero",
+    "body": "<p>For A ∈ Obj(I), B ∈ Obj(K) and the zero K × I matrix, F<sub>0</sub>(A, B) = A.</p>",
+    "proof": "<p>By <a href=\"#D009\">Lemma D009</a>, a point x must belong to A and satisfy 0 x ∈ B. The second condition always holds by <a href=\"#M010\">Lemma M010</a> and <a href=\"#O003\">Construction O003</a>. Thus the point sets coincide, and <a href=\"#O001\">Lemma O001</a> gives equality.</p>",
+    "start": 156,
+    "end": 158,
+    "name": "ValuedModule.Sub.infComap_zero"
+  },
+  {
+    "id": "O039",
+    "kind": "Lemma",
+    "title": "Interchanging a relative sum and a relative inverse image",
+    "body": "<p>Take A ∈ Obj(I), B ∈ Obj(K) and C ∈ Obj(H). Suppose U ∈ Hom(B, C). Then for every T ∈ Mat<sub>K × I</sub>(R),</p>\n<div class=\"formula\">F<sub>U</sub>(S<sub>T</sub>(A, B), C) = S<sub>T</sub>(F<sub>UT</sub>(A, C), B).</div>",
+    "proof": "<p>Take a point y of the left side. By <a href=\"#D009\">Lemma D009</a> and <a href=\"#D008\">Lemma D008</a> there exist x ∈ A and z ∈ B with y = T x + z and U y ∈ C. By linearity in <a href=\"#M004\">Definition M004</a> and <a href=\"#M008\">Lemma M008</a>, U y = (UT)x + U z. Since U z ∈ C by <a href=\"#O004\">Lemma O004</a>, subtracting it gives (UT)x ∈ C by <a href=\"#O003\">Construction O003</a>. Hence by <a href=\"#D009\">Lemma D009</a> we have x ∈ F<sub>UT</sub>(A, C), and the same decomposition places y in the right side.</p>\n<p>Conversely, let y = T x + z with x ∈ F<sub>UT</sub>(A, C) and z ∈ B. Then x ∈ A and (UT)x ∈ C by <a href=\"#D009\">Lemma D009</a>. Thus y ∈ S<sub>T</sub>(A, B) by <a href=\"#D008\">Lemma D008</a>. Also U z ∈ C by <a href=\"#O004\">Lemma O004</a>, so U y = (UT)x + U z belongs to C by <a href=\"#O003\">Construction O003</a>. This places y in the left side by <a href=\"#D009\">Lemma D009</a>. Apply <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 160,
+    "end": 168,
+    "name": "ValuedModule.Sub.mapSup_infComap"
+  },
+  {
+    "id": "O040",
+    "kind": "Lemma",
+    "title": "Points of the least object",
+    "body": "<p>For this result and the remaining results in this chapter, let M be a valued module and suppose that the lattice Obj(I) of <a href=\"#D010\">Construction D010</a> has a least and a greatest element for every finite set I. A tuple x belongs to ⊥ exactly when x = 0.</p>",
+    "proof": "<p>By <a href=\"#Q025\">Lemma Q025</a> it suffices to show that every row matrix T maps ⊥ to any prescribed singleton object U. By <a href=\"#O027\">Lemma O027</a>, T ∈ Hom(F<sub>T</sub>(⊥, U), U). Since ⊥ ≤ F<sub>T</sub>(⊥, U), restriction of the source by <a href=\"#O019\">Lemma O019</a> gives T ∈ Hom(⊥, U). Via <a href=\"#O004\">Lemma O004</a> and <a href=\"#Q022\">Theorem Q022</a>, this gives the required morphism in the underlying valued module. Hence P(⊥) is the zero submodule, as required.</p>",
+    "start": 174,
+    "end": 176,
+    "name": "ValuedModule.Sub.mem_bot"
+  },
+  {
+    "id": "O041",
+    "kind": "Lemma",
+    "title": "Points of the greatest object",
+    "body": "<p>Under the boundedness hypothesis of <a href=\"#O040\">Lemma O040</a>, every tuple x ∈ W<sup>I</sup> belongs to ⊤.</p>",
+    "proof": "<p>For every object X and every matrix U of the appropriate size, <a href=\"#O024\">Lemma O024</a> gives U ∈ Hom(X, S<sub>U</sub>(X, ⊤)). Because S<sub>U</sub>(X, ⊤) ≤ ⊤, enlarging the target by <a href=\"#O019\">Lemma O019</a> gives U ∈ Hom(X, ⊤). By <a href=\"#O004\">Lemma O004</a> and <a href=\"#Q022\">Theorem Q022</a> the same matrix belongs to the underlying morphism submodule. The criterion in <a href=\"#Q026\">Lemma Q026</a> now gives P(⊤) = W<sup>I</sup>.</p>",
+    "start": 178,
+    "end": 180,
+    "name": "ValuedModule.Sub.mem_top"
+  },
+  {
+    "id": "O042",
+    "kind": "Lemma",
+    "title": "Membership in an image",
+    "body": "<p>For T ∈ Mat<sub>K × I</sub>(R) and A ∈ Obj(I), a tuple y ∈ W<sup>K</sup> belongs to the image map<sub>T</sub>(A) if and only if y = T x for some x ∈ A.</p>",
+    "proof": "<p>By <a href=\"#D022\">Definition D022</a> and <a href=\"#D008\">Lemma D008</a>, membership means y = T x + z for some x ∈ A and z ∈ ⊥. By <a href=\"#O040\">Lemma O040</a> the only possible z is zero, which is allowed. This gives both directions.</p>",
+    "start": 182,
+    "end": 183,
+    "name": "ValuedModule.Sub.mem_map"
+  },
+  {
+    "id": "O043",
+    "kind": "Lemma",
+    "title": "The image of a point",
+    "body": "<p>For any K × I matrix T and point x of A ∈ Obj(I), T x ∈ map<sub>T</sub>(A).</p>",
+    "proof": "<p>Use x as the witness for the criterion of <a href=\"#O042\">Lemma O042</a>. The required equation is T x = T x.</p>",
+    "start": 185,
+    "end": 185,
+    "name": "ValuedModule.Sub.mem_map_of_mem"
+  },
+  {
+    "id": "O044",
+    "kind": "Lemma",
+    "title": "Membership in a restricted kernel",
+    "body": "<p>Let T be a K × I matrix. A tuple x ∈ W<sup>I</sup> belongs to the restricted kernel ker<sub>T</sub>(A) if and only if x ∈ A and T x = 0.</p>",
+    "proof": "<p>By <a href=\"#D023\">Definition D023</a> and <a href=\"#D009\">Lemma D009</a> one needs x ∈ A and T x ∈ ⊥. The second condition is T x = 0 by <a href=\"#O040\">Lemma O040</a>.</p>",
+    "start": 187,
+    "end": 188,
+    "name": "ValuedModule.Sub.mem_infKer"
+  },
+  {
+    "id": "O045",
+    "kind": "Lemma",
+    "title": "Membership in an inverse image",
+    "body": "<p>For B ∈ Obj(K) and a K × I matrix T, a tuple x ∈ W<sup>I</sup> belongs to the inverse image comap<sub>T</sub>(B) if and only if T x ∈ B.</p>",
+    "proof": "<p>By <a href=\"#D024\">Definition D024</a> and <a href=\"#D009\">Lemma D009</a> the conditions are x ∈ ⊤ and T x ∈ B. The first is automatic by <a href=\"#O041\">Lemma O041</a>.</p>",
+    "start": 190,
+    "end": 191,
+    "name": "ValuedModule.Sub.mem_comap"
+  },
+  {
+    "id": "O046",
+    "kind": "Lemma",
+    "title": "The image under a selection matrix",
+    "body": "<p>Let A ∈ Obj(I) and let f be any function from K to I, with selection matrix S(f). A tuple y belongs to map<sub>S(f)</sub>(A) if and only if y = x ∘ f for some x ∈ A.</p>",
+    "proof": "<p>Use <a href=\"#O042\">Lemma O042</a> with the matrix of <a href=\"#M005\">Definition M005</a>. By <a href=\"#M018\">Lemma M018</a> its action takes x to x ∘ f, giving exactly the stated criterion.</p>",
+    "start": 193,
+    "end": 195,
+    "name": "ValuedModule.Sub.mem_map_selectionMatrix"
+  },
+  {
+    "id": "O047",
+    "kind": "Lemma",
+    "title": "Membership in a finite meet",
+    "body": "<p>Let E be a finite subset of an arbitrary index set J and let A<sub>j</sub> ∈ Obj(I) for j ∈ J. A tuple belongs to the meet of the A<sub>j</sub> over j ∈ E if and only if it belongs to A<sub>j</sub> for every j ∈ E.</p>",
+    "proof": "<p>Induct on E. The empty meet is ⊤, so membership holds by <a href=\"#O041\">Lemma O041</a> and there are no conditions to check. When a new index k is inserted, the meet becomes the meet of A<sub>k</sub> with the previous meet. By <a href=\"#O005\">Lemma O005</a>, membership now requires membership in A<sub>k</sub> and in the previous meet. The induction hypothesis gives the remaining conditions.</p>",
+    "start": 197,
+    "end": 199,
+    "name": "ValuedModule.Sub.mem_finset_inf"
+  },
+  {
+    "id": "O048",
+    "kind": "Lemma",
+    "title": "The submodule of the least singleton object",
+    "body": "<p>For the least singleton object, L(⊥) is the zero submodule of W.</p>",
+    "proof": "<p>By <a href=\"#O009\">Lemma O009</a> and <a href=\"#O040\">Lemma O040</a>, w belongs to L(⊥) precisely when its constant tuple is zero. Evaluating at ∗ shows this is equivalent to w = 0, so the two submodules have the same elements.</p>",
+    "start": 201,
+    "end": 202,
+    "name": "ValuedModule.Sub.toSubmodule_bot"
+  },
+  {
+    "id": "O049",
+    "kind": "Lemma",
+    "title": "A relative sum as a join",
+    "body": "<p>For the image of <a href=\"#D022\">Definition D022</a> and any T ∈ Mat<sub>K × I</sub>(R), S<sub>T</sub>(A, B) = map<sub>T</sub>(A) ∨ B.</p>",
+    "proof": "<p>By <a href=\"#D022\">Definition D022</a> the right side is S<sub>T</sub>(A, ⊥) ∨ B. Apply <a href=\"#O034\">Lemma O034</a> to write this as S<sub>T</sub>(A, ⊥ ∨ B), which equals S<sub>T</sub>(A, B) because ⊥ ∨ B = B.</p>",
+    "start": 208,
+    "end": 209,
+    "name": "ValuedModule.Sub.mapSup_eq"
+  },
+  {
+    "id": "O050",
+    "kind": "Lemma",
+    "title": "A relative sum with the least object",
+    "body": "<p>The relative sum with the least object in the target is the image, S<sub>T</sub>(A, ⊥<sub>K</sub>) = map<sub>T</sub>(A).</p>",
+    "proof": "<p>This is the definition of the image in <a href=\"#D022\">Definition D022</a>.</p>",
+    "start": 211,
+    "end": 211,
+    "name": "ValuedModule.Sub.mapSup_bot"
+  },
+  {
+    "id": "O051",
+    "kind": "Lemma",
+    "title": "Monotonicity of the image",
+    "body": "<p>For fixed T ∈ Mat<sub>K × I</sub>(R), if A ≤ A′ in Obj(I), then map<sub>T</sub>(A) ≤ map<sub>T</sub>(A′).</p>",
+    "proof": "<p>Apply <a href=\"#O032\">Lemma O032</a> to A ≤ A′ and ⊥ ≤ ⊥. By <a href=\"#D022\">Definition D022</a> the two relative sums are the stated images.</p>",
+    "start": 213,
+    "end": 214,
+    "name": "ValuedModule.Sub.map_mono"
+  },
+  {
+    "id": "O052",
+    "kind": "Lemma",
+    "title": "An upper bound for an image",
+    "body": "<p>Let T ∈ Mat<sub>K × I</sub>(R), A ∈ Obj(I) and B ∈ Obj(K). The inequality map<sub>T</sub>(A) ≤ B holds exactly when T x ∈ B for every x ∈ A.</p>",
+    "proof": "<p>By <a href=\"#O002\">Lemma O002</a> this inequality requires every point of the image to lie in B. By <a href=\"#O042\">Lemma O042</a>, those points are exactly the tuples T x with x ∈ A. Thus either condition implies the other.</p>",
+    "start": 216,
+    "end": 217,
+    "name": "ValuedModule.Sub.map_le_iff_forall_onTuples_mem"
+  },
+  {
+    "id": "O053",
+    "kind": "Lemma",
+    "title": "Image of the least object",
+    "body": "<p>For every K × I matrix T, map<sub>T</sub>(⊥<sub>I</sub>) = ⊥<sub>K</sub>.</p>",
+    "proof": "<p>By <a href=\"#O040\">Lemma O040</a> every point of ⊥ is zero, and T sends zero to zero by linearity in <a href=\"#M004\">Definition M004</a>. Hence <a href=\"#O052\">Lemma O052</a> gives map<sub>T</sub>(⊥) ≤ ⊥. The reverse inequality follows from leastness.</p>",
+    "start": 219,
+    "end": 220,
+    "name": "ValuedModule.Sub.map_bot"
+  },
+  {
+    "id": "O054",
+    "kind": "Lemma",
+    "title": "The image of a meet",
+    "body": "<p>For T ∈ Mat<sub>K × I</sub>(R) and A, A′ ∈ Obj(I), map<sub>T</sub>(A ∧ A′) ≤ map<sub>T</sub>(A) ∧ map<sub>T</sub>(A′).</p>",
+    "proof": "<p>Apply <a href=\"#O051\">Lemma O051</a> to A ∧ A′ ≤ A and A ∧ A′ ≤ A′. The resulting image lies below both images, hence below their meet.</p>",
+    "start": 222,
+    "end": 223,
+    "name": "ValuedModule.Sub.map_inf_le"
+  },
+  {
+    "id": "O055",
+    "kind": "Lemma",
+    "title": "Composition of images",
+    "body": "<p>Let T be a K × I matrix and U an H × K matrix over R, where H, I and K are finite sets. Then</p>\n<div class=\"formula\">map<sub>U</sub>(map<sub>T</sub>(A)) = map<sub>UT</sub>(A).</div>",
+    "proof": "<p>By two applications of <a href=\"#O042\">Lemma O042</a>, the points on the left are exactly U(T x) for x ∈ A. By <a href=\"#M008\">Lemma M008</a> these are the tuples (UT)x for x ∈ A. By <a href=\"#O042\">Lemma O042</a> they are precisely the points on the right. Apply <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 225,
+    "end": 227,
+    "name": "ValuedModule.Sub.map_map"
+  },
+  {
+    "id": "O056",
+    "kind": "Lemma",
+    "title": "Image under the identity",
+    "body": "<p>Let I be a finite set with decidable equality. For the identity matrix on I and A ∈ Obj(I), map<sub>1</sub>(A) = A.</p>",
+    "proof": "<p>By <a href=\"#O042\">Lemma O042</a> a point in this image is 1 x for some x ∈ A. By <a href=\"#M009\">Lemma M009</a> this is x, and every x ∈ A occurs. The assertion follows from <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 229,
+    "end": 230,
+    "name": "ValuedModule.Sub.map_one"
+  },
+  {
+    "id": "O057",
+    "kind": "Lemma",
+    "title": "Image under the zero matrix",
+    "body": "<p>For A ∈ Obj(I) and the zero K × I matrix, map<sub>0</sub>(A) = ⊥<sub>K</sub>.</p>",
+    "proof": "<p>By <a href=\"#M010\">Lemma M010</a>, every x ∈ A is sent to zero, which lies in ⊥ by <a href=\"#O040\">Lemma O040</a>. Thus <a href=\"#O052\">Lemma O052</a> gives map<sub>0</sub>(A) ≤ ⊥, and the opposite inequality is automatic.</p>",
+    "start": 232,
+    "end": 233,
+    "name": "ValuedModule.Sub.map_zero"
+  },
+  {
+    "id": "O058",
+    "kind": "Lemma",
+    "title": "Scaling a matrix and its image",
+    "body": "<p>For every c ∈ R, T ∈ Mat<sub>K × I</sub>(R) and A ∈ Obj(I), map<sub>cT</sub>(A) ≤ map<sub>T</sub>(A).</p>",
+    "proof": "<p>By <a href=\"#O024\">Lemma O024</a> and <a href=\"#D022\">Definition D022</a>, T belongs to Hom(A, map<sub>T</sub>(A)). This is a submodule by <a href=\"#D007\">Definition D007</a>, so it also contains cT. By <a href=\"#O004\">Lemma O004</a> every x ∈ A satisfies (cT)x ∈ map<sub>T</sub>(A). Now use <a href=\"#O052\">Lemma O052</a>.</p>",
+    "start": 235,
+    "end": 236,
+    "name": "ValuedModule.Sub.map_smul_le"
+  },
+  {
+    "id": "O059",
+    "kind": "Lemma",
+    "title": "Scaling a matrix by a unit preserves its image",
+    "body": "<p>If c is a unit of R, then for every K × I matrix T and A ∈ Obj(I), map<sub>cT</sub>(A) = map<sub>T</sub>(A).</p>",
+    "proof": "<p>Set B = ⊥ in <a href=\"#O029\">Lemma O029</a> and identify the relative sums with the images by <a href=\"#D022\">Definition D022</a>.</p>",
+    "start": 238,
+    "end": 239,
+    "name": "ValuedModule.Sub.map_smul_of_isUnit"
+  },
+  {
+    "id": "O060",
+    "kind": "Lemma",
+    "title": "The image of the greatest object under a matrix with a right inverse",
+    "body": "<p>Let T be a K × I matrix, with decidable equality on K. Suppose U is an I × K matrix with TU = 1. Then map<sub>T</sub>(⊤<sub>I</sub>) = ⊤<sub>K</sub>.</p>",
+    "proof": "<p>Take any y ∈ W<sup>K</sup>. By <a href=\"#O041\">Lemma O041</a> the tuple U y is a point of the greatest object in Obj(I). By <a href=\"#M008\">Lemma M008</a>, the hypothesis, and <a href=\"#M009\">Lemma M009</a>, T(U y) = (TU)y = y. So y belongs to the image by <a href=\"#O042\">Lemma O042</a>. The image therefore contains the greatest object and must equal it.</p>",
+    "start": 241,
+    "end": 244,
+    "name": "ValuedModule.Sub.map_top_of_mul_eq_one"
+  },
+  {
+    "id": "O061",
+    "kind": "Lemma",
+    "title": "Monotonicity of the restricted kernel",
+    "body": "<p>For fixed T ∈ Mat<sub>K × I</sub>(R), if A ≤ A′ in Obj(I), then ker<sub>T</sub>(A) ≤ ker<sub>T</sub>(A′).</p>",
+    "proof": "<p>Apply <a href=\"#O033\">Lemma O033</a> to A ≤ A′ and ⊥ ≤ ⊥. By <a href=\"#D023\">Definition D023</a> this is exactly the required inclusion of restricted kernels.</p>",
+    "start": 250,
+    "end": 250,
+    "name": "ValuedModule.Sub.infKer_mono"
+  },
+  {
+    "id": "O062",
+    "kind": "Lemma",
+    "title": "A relative inverse image as a meet",
+    "body": "<p>For A ∈ Obj(I), T ∈ Mat<sub>K × I</sub>(R) and B ∈ Obj(K), one has F<sub>T</sub>(A, B) = A ∧ comap<sub>T</sub>(B).</p>",
+    "proof": "<p>By <a href=\"#D009\">Lemma D009</a> a tuple on the left is characterized by x ∈ A and T x ∈ B. By <a href=\"#O045\">Lemma O045</a> the second condition means x ∈ comap<sub>T</sub>(B). Together these conditions characterize the meet by <a href=\"#O005\">Lemma O005</a>. Apply <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 252,
+    "end": 254,
+    "name": "ValuedModule.Sub.infComap_eq_inf_comap"
+  },
+  {
+    "id": "O063",
+    "kind": "Lemma",
+    "title": "The image and inverse image inequalities",
+    "body": "<p>For A ∈ Obj(I), B ∈ Obj(K) and T ∈ Mat<sub>K × I</sub>(R),</p>\n<div class=\"formula\">map<sub>T</sub>(A) ≤ B ⇔ A ≤ comap<sub>T</sub>(B).</div>",
+    "proof": "<p>By <a href=\"#O052\">Lemma O052</a> the first inequality means that T x ∈ B for every x ∈ A. By <a href=\"#O045\">Lemma O045</a> this says that every x ∈ A belongs to comap<sub>T</sub>(B), which is the second inequality by <a href=\"#O002\">Lemma O002</a>.</p>",
+    "start": 256,
+    "end": 257,
+    "name": "ValuedModule.Sub.map_le_iff_le_comap"
+  },
+  {
+    "id": "O064",
+    "kind": "Lemma",
+    "title": "The Galois connection of image and inverse image",
+    "body": "<p>For fixed T ∈ Mat<sub>K × I</sub>(R), the image map from Obj(I) to Obj(K) is left adjoint to the inverse image map from Obj(K) to Obj(I).</p>",
+    "proof": "<p>A Galois connection requires map<sub>T</sub>(A) ≤ B if and only if A ≤ comap<sub>T</sub>(B) for every pair A, B. This is exactly <a href=\"#O063\">Lemma O063</a>.</p>",
+    "start": 259,
+    "end": 260,
+    "name": "ValuedModule.Sub.gc_map_comap"
+  },
+  {
+    "id": "O065",
+    "kind": "Lemma",
+    "title": "Monotonicity of the inverse image",
+    "body": "<p>For fixed T ∈ Mat<sub>K × I</sub>(R), if B ≤ B′ in Obj(K), then comap<sub>T</sub>(B) ≤ comap<sub>T</sub>(B′).</p>",
+    "proof": "<p>Use <a href=\"#O033\">Lemma O033</a> with ⊤ ≤ ⊤ and B ≤ B′. The resulting relative inverse images are the inverse images of <a href=\"#D024\">Definition D024</a>.</p>",
+    "start": 262,
+    "end": 263,
+    "name": "ValuedModule.Sub.comap_mono"
+  },
+  {
+    "id": "O066",
+    "kind": "Lemma",
+    "title": "Inverse images preserve meets",
+    "body": "<p>For T ∈ Mat<sub>K × I</sub>(R) and B, B′ ∈ Obj(K),</p>\n<div class=\"formula\">comap<sub>T</sub>(B ∧ B′) = comap<sub>T</sub>(B) ∧ comap<sub>T</sub>(B′).</div>",
+    "proof": "<p>By the Galois connection of <a href=\"#O064\">Lemma O064</a>, an object A lies below comap<sub>T</sub>(B ∧ B′) exactly when map<sub>T</sub>(A) ≤ B ∧ B′. This means map<sub>T</sub>(A) ≤ B and map<sub>T</sub>(A) ≤ B′. Apply <a href=\"#O064\">Lemma O064</a> to each inequality. The condition is equivalent to A ≤ comap<sub>T</sub>(B) and A ≤ comap<sub>T</sub>(B′). Thus comap<sub>T</sub>(B ∧ B′) is a greatest lower bound of the two inverse images. Uniqueness of the greatest lower bound proves the formula.</p>",
+    "start": 265,
+    "end": 266,
+    "name": "ValuedModule.Sub.comap_inf"
+  },
+  {
+    "id": "O067",
+    "kind": "Lemma",
+    "title": "Inverse image of the greatest object",
+    "body": "<p>For every K × I matrix T, comap<sub>T</sub>(⊤<sub>K</sub>) = ⊤<sub>I</sub>.</p>",
+    "proof": "<p>By <a href=\"#O064\">Lemma O064</a>, the inequality ⊤ ≤ comap<sub>T</sub>(⊤) is equivalent to map<sub>T</sub>(⊤) ≤ ⊤. The latter holds by greatestness, which also gives the reverse inequality comap<sub>T</sub>(⊤) ≤ ⊤.</p>",
+    "start": 268,
+    "end": 268,
+    "name": "ValuedModule.Sub.comap_top"
+  },
+  {
+    "id": "O068",
+    "kind": "Lemma",
+    "title": "Inverse image under the identity",
+    "body": "<p>Let I be a finite set with decidable equality. For the identity matrix on I and A ∈ Obj(I), comap<sub>1</sub>(A) = A.</p>",
+    "proof": "<p>By <a href=\"#O045\">Lemma O045</a> a tuple x belongs to the inverse image exactly when 1 x ∈ A. Since 1 x = x by <a href=\"#M009\">Lemma M009</a>, the point sets agree. Apply <a href=\"#O001\">Lemma O001</a>.</p>",
+    "start": 270,
+    "end": 271,
+    "name": "ValuedModule.Sub.comap_one"
+  }
+]

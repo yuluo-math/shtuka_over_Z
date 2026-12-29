@@ -41,12 +41,17 @@ for(const c of chapters) {
   for(const s of c.sections) record(s.id,s.title,c,s.text,c.title);
 }
 for(const [id,title,,,text] of fields) record(id,title,chapters[0],[text,'ShtukaOf '+id],'ShtukaOf · '+id);
-for(const id of reverse.keys()) if(!notes.has(id)) throw Error('Unresolved reference '+id);
-for(const [id,t] of Object.entries(tags)) if(!notes.has(id)) directory.push({id,title:t.title,info:id,keywords:t.name+' '+t.links.join(' ')});
+for(const id of reverse.keys()) if(!notes.has(id)&&!edition.notes[id]&&!tags[id]) throw Error('Unresolved reference '+id);
+for(const [id,t] of Object.entries(tags)) if(!notes.has(id)) directory.push({id,title:edition.topics[id]?.title||t.title,info:id,keywords:t.name+' '+t.links.join(' ')+' '+(edition.notes[id]?.[1]||'')});
 for(const v of volumes){
   directory.push({id:'vol-'+v.number,title:v.title,info:'Volume '+roman[v.number],keywords:v.root+' '+v.scope});
   for(const [id,title] of v.sections) directory.push({id:'div-'+id,title:readable(title),info:'§ '+id+' · '+v.title,keywords:v.root+'/'+title});
 }
+for(const [id,[i,title,kind]] of Object.entries(edition.notes)){
+  if(!notes.has(id)&&!Object.hasOwn(tags,id))directory.push({id,title,info:kind+' · '+id,keywords:edition.titles[i]||''});
+}
+directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
+directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
 function readable(str){
   const title = {
     AbsolutelyContinuousLemmas:'Absolute continuity', Compatibility02:'Compatibility II',
@@ -80,7 +85,7 @@ function book(v) {
     <div class="book-body">
       <ol class="subdirs">${v.sections.map(([id,title])=>`<li><a href="#div-${id}"><span>${id}</span>${esc(readable(title))}</a></li>`).join('')}</ol>
       ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${related.map(c=>`<a href="#${c.id}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
-      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} sources ${arrow}</a>
+      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
     </div>
   </details>`;
 }
@@ -106,7 +111,7 @@ function home(){
       ${volumes.map(book).join('')}
     </div>
   </section>
-  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Each division links to its sources at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. The counts describe the source files. They do not certify proof review or a local Lean build.</p></section>`;
+  <section class="edition"><h2>About the handbook</h2><p>The volumes group the Lean modules imported by <a href="${url('Results/All.lean')}">Results.All</a> and the root file itself by subject. Open any division to browse its modules and declarations at <a href="${project}">constantterm/gln · 9924a353</a>. The <a href="#statement">Shtukas over ℤ guide</a> follows G026 through Volumes XI and XV. The <a href="#tags">tag index</a> pairs specifications with their solutions. Read the <a href="#notes">English notes</a> alongside the corresponding Lean text, or explore the <a href="#concordance">Challenge concordance</a>. The source counts are lexical. Mathematical review and verification of dependencies are ongoing.</p></section>`;
 }
 function bindContents(){
   const books=Array.from(document.querySelectorAll('details.book'));
@@ -155,6 +160,7 @@ function fieldList(){
   <section id="${id}" class="field" tabindex="-1">
     <h3><span class="num">${pad(i+1)}</span>${title}${anchor(id,title)}</h3>
     <p>${prose(content)}</p><div class="pair"><code>${id}</code>
+    ${entryRef('X047635N00006F'+pad(i+1),'Detailed condition')}
     ${src('statement:'+def,'Definition '+def.replace('-','–'))}
     ${proof.split(',').map(range=>src('proof:'+range,'Proof '+range.replace('-','–'))).join('')}</div>
     ${backlinks(id)}</section>`).join('');
@@ -168,7 +174,8 @@ function reader(chapter) {
     <article>
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
-      <div class="locator">${src(chapter.source,esc(chapter.name))}<span>Module ${chapter.module}</span></div>
+      <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}</div>
+      ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.G026?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
       ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
@@ -184,37 +191,45 @@ function volume(v) {
     (v.number===11?'<p class="related"><a href="#statement">Shtukas over ℤ →</a></p>':v.number===15?'<p class="related"><a href="#G026">The full statement of G026 →</a></p>':'')+
     v.sections.map(([id,title,n,files])=>`<div id="div-${id}" class="row division" tabindex="-1">
       <a class="num" href="#div-${id}">${id}</a>
-      <div><h2>${esc(readable(title))}</h2>${files.map(f=>src(f,esc(f),'file')).join(' ')}</div>
+      <div><h2><a href="#div-${id}">${esc(readable(title))}</a></h2>${files.map(f=>src(f,esc(f),'file')).join(' ')}</div>
       <span class="count">${number(n)} module${n===1?'':'s'}</span></div>`).join('');
 }
 function tagIndex(){
-  return pageHead('Source concordance','Tag index','The 29 main tags pair a specification in Challenge.lean with its solution. The other 16 tags retain their original source locations.')+
-    '<div class="jump">'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
+  return pageHead('Source concordance','Tag index','Each main tag pairs the specification in Challenge.lean with its submitted solution. The thematic tags retain the original source locations.')+
+    '<div class="jump"><a href="#notes">English notes →</a><a href="#concordance">Challenge concordance →</a>'+['Main results','Shtukas','Adelic models','Weights'].map((s,j)=>`<a href="#group-${'GSAW'[j]}">${s}</a>`).join('')+'</div>'+
     Object.entries({G:'Main results',S:'Shtukas',A:'Adelic models',W:'Weights'}).map(([letter,title])=>`
       <section id="group-${letter}" tabindex="-1" class="taggroup"><h2>${title}</h2>
       ${Object.entries(tags).filter(([id])=>id.startsWith(letter)).map(([id,t])=>`
-        <a class="row tagrow" href="#${id}"><span class="num">${id}</span><div><h3>${esc(t.title)}</h3>
+        <a class="row tagrow" href="#${id}"><span class="num">${id}</span><div><h3>${esc(edition.topics[id]?.title||t.title)}</h3>
         <code>${esc(t.name||t.links[0])}</code></div>${arrow}</a>`).join('')}</section>`).join('');
 }
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');
   return '<div class="source-list">'+t.links.map((s,i)=>src(s,'<b>'+(isMain?['Specification','Solution'][i]:'Source '+pad(i+1))+'</b><code>'+esc(s)+'</code>','row')).join('')+'</div>';
 }
-function tag(id){
+function relatedTags(id){
   const t=tags[id];
   const links=(label,arr)=>arr.length?'<div class="backlinks"><span>'+label+'</span>'+arr.map(k=>`<a href="#${k}">${k} · ${esc(tags[k].title)}</a>`).join('')+'</div>':'';
-  return '<a class="back" href="#tags">← Tag index</a>'+pageHead('Tag '+id,esc(t.title),esc(t.name||'This tag is reserved. Only the original source references are listed.'))+
-    targetLinks(id)+links(id==='G020'?'Alias of':'Conjuncts',t.refs)+links('Referenced by',Object.keys(tags).filter(k=>tags[k].refs.includes(id)))+
+  return links(id==='G020'?'Alias of':'Conjuncts',t.refs)+links('Referenced by',Object.keys(tags).filter(k=>tags[k].refs.includes(id)))+'<p class="related"><a href="#tags">← Tag index</a></p>';
+}
+function tag(id){
+  const t=tags[id];
+  const topic=edition.topics[id];
+  return '<a class="back" href="#tags">← Tag index</a>'+pageHead('Tag '+id,esc(topic?.title||t.title),esc(topic?.summary||t.name||'This tag records the original source references.'))+
+    (topic?'<article class="overview">'+topic.body+'</article>'+noteHighlights(topic.links,'Related entries'):'')+
+    targetLinks(id)+relatedTags(id)+
     (id.startsWith('S')?'<p class="related"><a href="#G026">Read the G026 guide →</a></p>':'');
 }
-function route() {
+let viewEpoch=0;
+async function route() {
+  const stamp=++viewEpoch;
   if(modal.open)modal.close();
   const hash=location.hash.slice(1)||'home';
-  const id=/^[gasw]\d{3}$/i.test(hash)?hash.toUpperCase():hash;
+  const id=/^([a-z]\d{3}|x\d{6}n\d{5}(f\d+)?)$/i.test(hash)?hash.toUpperCase():hash;
   if(id==='main' && main.querySelector('h1')){main.focus();return}
-  let view='volumes',title='Table of contents',body,focus='';
+  let view='volumes',title='Table of contents',body,bind,focus='';
   const jumpTo=volumes.find(v=>'book-'+v.number===id);
-  const v=volumes.find(v=>'vol-'+v.number===id||v.sections.some(([n])=>'div-'+n===id));
+  const v=volumes.find(v=>'vol-'+v.number===id);
   if(id==='home'||id==='main'||id==='volumes'||jumpTo){
     if(jumpTo){collapsed.delete(jumpTo.number);focus=id}
     body=home();
@@ -223,39 +238,62 @@ function route() {
     view='guide';const c=notes.get(id).chapter;body=reader(c);title=c.title;
     if(id!==c.id)focus=id;
   }
-  else if(v){view='volumes';title=v.title;body=volume(v);if(id.startsWith('div-'))focus=id}
+  else if(v){view='volumes';title=v.title;body=volume(v)}
   else if(id==='tags'||/^group-[GSAW]$/.test(id)){
     view='tags';title='Tag index';body=tagIndex();if(id!=='tags')focus=id;
-  } else if(Object.hasOwn(tags,id)){view='tags';title=id+' · '+tags[id].title;body=tag(id)}
-  else {title='Page not found';body=pageHead('The GLₙ Handbook',title,'This address is not in the reading guide.')+'<a href="#home">Return to the guide →</a>'}
+  } else if(Object.hasOwn(tags,id)&&!Object.hasOwn(edition.notes,id)){view='tags';title=id+' · '+(edition.topics[id]?.title||tags[id].title);body=tag(id)}
+  else {
+    main.setAttribute('aria-busy','true');
+    const timer=setTimeout(()=>{if(viewEpoch===stamp)main.innerHTML='<p class="loading" role="status">Opening the handbook…</p>'},225);
+    try{
+      const result=await libraryView(id);
+      if(stamp!==viewEpoch)return;
+      if(result){({title,body,bind}=result);view=result.view||'volumes'}
+      else {title='Page not found';body=pageHead('The GLₙ Handbook',title,'This address is not in the current edition.')+'<a href="#home">Return to contents →</a>'}
+    }catch(e){
+      if(stamp!==viewEpoch)return;
+      title='Unable to open this page';
+      body=pageHead('The GLₙ Handbook',title,esc(e.message))+'<button class="retry" type="button">Retry</button> · <a href="#home">Return to contents</a>';
+      bind=()=>{$('.retry').onclick=route};
+    }finally{clearTimeout(timer)}
+  }
+  main.removeAttribute('aria-busy');
   document.title=title+' · The GLₙ Handbook';
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   main.innerHTML=body;
   if($('canvas'))drawKnot($('canvas'));
   bindContents();
+  if(bind)bind();
   const target=jumpTo?$('#'+focus+' summary'):document.getElementById(focus)||main;
   target.focus({preventScroll:true});
   if(focus)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 const norm = s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[_./-]/g,' ').trim();
 function search(){
+  if(queueSearch())return;
   const q=norm(input.value), words=q.split(/\s+/);
   const list=q?directory.map(rec=>{
     const [id,title,all]=[norm(rec.id),norm(rec.title),norm([rec.id,rec.title,rec.info,rec.keywords].join(' '))];
     return [rec,id===q||id==='div '+q?5:title===q?4:id.startsWith(q)||title.startsWith(q)?3:title.includes(q)?2:words.every(w=>all.includes(w))?1:0];
   }).filter(([,score])=>score).sort((a,b)=>b[1]-a[1]).map(([rec])=>rec):directory.filter(r=>r.id.startsWith('vol-'));
   $('.search-info').textContent=q?(list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try G026, Frobenius or a volume title.'):'Volumes';
-  $('#hits').innerHTML=list.map(r=>`<a href="#${r.id}"><span>${esc(r.title)}</span><small>${esc(r.info)}</small></a>`).join('');
+  $('#hits').innerHTML=list.map(searchResultHTML).join('')+searchActions(input.value.trim(),list);
   $('#hits').scrollTop=0;
 }
-function openSearch(){input.value='';search();modal.showModal();input.focus()}
+function openSearch(){input.value='';tabSelect('Topics');modal.showModal();input.focus()}
+for(const b of document.querySelectorAll('[data-search]'))b.onclick=()=>{tabSelect(b.dataset.search);input.focus()};
+$('#hits').addEventListener('click',e=>{
+  const move=e.target.closest('[data-move]'),change=e.target.closest('[data-switch]');
+  if(move)queueSearch(searchPage+Number(move.dataset.move));
+  if(change){tabSelect(change.dataset.switch);input.focus()}
+});
 $('#open-search').onclick=openSearch;
 $('#close-search').onclick=()=>modal.close();
 input.addEventListener('input',search);
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('a'))modal.close()});
 document.addEventListener('keydown',e=>{
-  if(!modal.open && (e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){e.preventDefault();openSearch();return}
-  if(!modal.open)return;
+  if(!modal.open && (!e.target.closest?.('input,textarea,select,[contenteditable]')||e.ctrlKey||e.metaKey) && (e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){e.preventDefault();openSearch();return}
+  if(!modal.open||e.target.closest?.('button'))return;
   const items=Array.from(document.querySelectorAll('#hits a')),i=items.indexOf(document.activeElement);
   if(e.key==='Enter'&&document.activeElement===input){e.preventDefault();items[0]?.click()}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(items[i+(e.key==='ArrowDown'?1:-1)]||input).focus()}

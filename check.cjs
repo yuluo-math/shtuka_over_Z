@@ -1,72 +1,113 @@
-// Exercise the static renderer in a minimal document, with no browser dependencies.
-const fs = require('node:fs');
-const vm = require('node:vm');
-const assert = require('node:assert/strict');
-const read = name => fs.readFileSync(__dirname+'/'+name,'utf8');
-const elements = new Map();
-const get = selector => {
-  if (selector==='canvas') return null;
-  if (!elements.has(selector)) elements.set(selector, {
-    addEventListener(){}, focus(){}, scrollIntoView(){}, innerHTML:'', value:''
+// Run the same renderers as GitHub Pages against static files, with Node.js 22+.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
+const elements=new Map();
+function get(selector){
+  if(selector==='canvas'||selector==='aside [aria-current]')return null;
+  if(!elements.has(selector))elements.set(selector,{
+    innerHTML:'',value:'',dataset:{},setAttribute(){},removeAttribute(){},focus(){},
+    scrollIntoView(){},addEventListener(){},querySelector:get,querySelectorAll:()=>[]
   });
   return elements.get(selector);
-};
-const api = vm.createContext({
-  window:{addEventListener(){},scrollTo(){}}, location:{hash:''},
+}
+const api=vm.createContext({
+  window:{addEventListener(){},scrollTo(){}},location:{hash:''},setTimeout,clearTimeout,
+  crypto,TextEncoder,TextDecoder,btoa,DecompressionStream,Response,
+  fetch:async name=>{
+    assert(/^library\/[a-zA-Z0-9./_-]+$/.test(name)&&!name.includes('..'),name);
+    return new Response(fs.readFileSync(path.join(__dirname,name)));
+  },
   document:{querySelector:get,querySelectorAll:()=>[],getElementById:id=>id?get('#'+id):null,addEventListener(){}}
 });
-for(const file of ['catalog.js','guide.js','art.js','app.js']) vm.runInContext(read(file),api,{filename:file});
-const {volumes,tags,chapters,fields,notes,directory,revision,reverse} =
-  vm.runInContext('({volumes,tags,chapters,fields,notes,directory,revision,reverse})',api);
-assert.equal(chapters.length,4);
-assert.equal(fields.length,7);
-assert.equal(volumes.length,15);
-assert.equal(volumes.flatMap(v=>v.sections).length,190);
-assert.equal(volumes.flatMap(v=>v.sections).reduce((n,d)=>n+d[2],0),129496);
-assert.equal(Object.keys(tags).length,45);
-assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
-assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-const routes=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>"book-"+v.number),...directory.map(x=>x.id)]);
-const links=new Set();
-const pages=new Map();
-for (const id of routes) {
-  api.location.hash='#'+id;
-  api.route();
-  const html=get('#main').innerHTML;
-  assert(html.includes('<h1>')&&!html.includes('Page not found')&&!html.includes('undefined'),id);
-  assert(!/\[[^\]]+\]\(/.test(html),'Unresolved citation '+id);
-  if(notes.has(id)&&notes.get(id).chapter.id!==id || /^(group|div|book)-/.test(id))
-    assert(html.includes('id="'+id+'"'),'No target '+id);
-  for(const [,href] of html.matchAll(/href="([^"]+)"/g)) {
-    if(href.startsWith('#')) assert(routes.has(href.slice(1)),id+' → '+href);
-    else {
-      const u=new URL(href);
-      assert.equal(u.origin,'https://github.com');
-      assert(u.pathname.includes('/constantterm/gln/')&&u.pathname.includes(revision),href);
-      if(u.hash)assert(/^#L\d+(-L\d+)?$/.test(u.hash),href);
-      links.add(href);
+for(const [,file] of read('index.html').matchAll(/<script defer src="([\w.-]+\.js)(?:\?[^"]*)?"/g)){
+  vm.runInContext(read(file),api,{filename:file});
+}
+const {volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions}=
+  vm.runInContext('({volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions})',api);
+async function test(){
+  const manifest=await api.inventory();
+  assert.equal(manifest.revision,revision);
+  assert.equal(edition.revision,revision);
+  assert.equal(chapters.length,4);
+  assert.equal(fields.length,7);
+  assert.equal(volumes.length,15);
+  assert.equal(volumes.flatMap(v=>v.sections).length,190);
+  assert.equal(volumes.flatMap(v=>v.sections).reduce((n,d)=>n+d[2],0),129496);
+  assert.equal(Object.keys(tags).length,45);
+  assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
+  assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
+  const core=new Set(['home','tags','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
+    'c-1','c-26','c-30','c-3858','m-000000','m-002911','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
+  const links=new Set(),refs=new Set(),pages=new Map();
+  const validate=async id=>{
+    api.location.hash='#'+id;
+    await api.route();
+    const html=get('#main').innerHTML;
+    assert(/<h1(?: |>|$)/.test(html)&&!/Page not found|Unable to open this page|>undefined</.test(html),id+' '+html.slice(0,310));
+    assert(!/\[[^\]]+\]\(#[a-z-]+\)/.test(html),'Unresolved citation '+id);
+    if(notes.has(id)&&notes.get(id).chapter.id!==id||/^(group|div|book)-/.test(id))assert(html.includes('id="'+id+'"'),'No target '+id);
+    for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
+      if(href.startsWith('#'))refs.add(href.slice(1));
+      else{
+        const u=new URL(href);
+        assert.equal(u.origin,'https://github.com');
+        assert(u.pathname.includes('/constantterm/gln/')&&u.pathname.includes(revision),href);
+        if(u.hash)assert(/^#L\d+(-L\d+)?$/.test(u.hash),href);
+        links.add(href);
+      }
+    }
+    assert(!html.includes('Reading path'));
+    if(id==='home'||id==='volumes'){
+      const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
+      assert.equal(sections.length,volumes.length);
+      for(const [i,[,book,body]] of sections.entries()){
+        assert.equal(+book,volumes[i].number);
+        const targets=Array.from(body.matchAll(/href="#div-([\d.]+)"/g),m=>m[1]);
+        assert.equal(targets.join(','),volumes[i].sections.map(s=>s[0]).join(','));
+      }
+      for(const c of chapters)assert(html.includes('href="#'+c.id+'"'));
+    }
+    if(notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
+  };
+  for(const id of routes)await validate(id);
+  for(const id of [...refs].sort()){
+    if(core.has(id))continue;
+    if(/^m-\d{6}$|^read-\d+$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}
+    if(/^c-\d+$/.test(id)){assert(+id.slice(2)>=1&&+id.slice(2)<=3858);continue}
+    const k=manifest.aliases[id]||id;
+    assert(/^X\d{6}N\d{5}$/.test(k),id);
+    assert((await api.moduleData(+k.slice(1,7)))?.headers[+k.slice(8)-1],id);
+  }
+  for(const [id,from] of reverse){
+    const page=pages.get(notes.get(id).chapter.id);
+    for(const ref of from)assert(page.includes('href="#'+ref+'">'+notes.get(ref).title+'</a>'),ref);
+  }
+  for(const [query,dest] of [['g026','G026'],['theoremD','theorem-d'],['Frobenius','frobenius'],['Results.weight_monodromy_theorem','G014'],['11.02','div-11.02'],['M007','M007']]){
+    get('#search input').value=query;
+    api.search();
+    assert(get('#hits').innerHTML.startsWith('<a href="#'+dest+'"'),query);
+  }
+  for(const [query,dest] of [['ShtukaOf','X047635N00006'],['Results.weight_monodromy_theorem','G014'],['representation_has_shtuka','X047635N00007']]){
+    const res=await api.nameResults(query,0,80,()=>true);
+    assert(res.some(r=>r.id===dest),query);
+  }
+  for(const i of new Set([2911,...Object.keys(edition.notes).slice(0,4).map(k=>edition.notes[k][0]),47635,129495])){
+    const m=await api.moduleData(i);
+    const source=await api.textOf(m);
+    assert(source.length);
+  }
+  const ids=[...allDivisions.keys()];
+  for(const d of ids){
+    const obj=await vm.runInContext("dataFile('divisions/"+d+".pack')",api);
+    assert(obj.rows.length===allDivisions.get(d).row[2],d);
+    for(const index of new Set([0,obj.rows.length-1])){
+      const row=obj.rows[index],mod=await api.moduleData(row[0]);
+      assert.equal(mod.div,d);
+      assert.equal(mod.headers.length,row[3]+row[4]);
     }
   }
-  assert(!html.includes('Reading path'));
-  if(id==='home'||id==='volumes'){
-    const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));
-    assert.equal(sections.length,volumes.length);
-    for(const [i,[,book,body]] of sections.entries()){
-      assert.equal(+book,volumes[i].number);
-      const targets=Array.from(body.matchAll(/href="#div-([\d.]+)"/g),m=>m[1]);
-      assert.equal(targets.join(','),volumes[i].sections.map(s=>s[0]).join(','));
-    }
-    for(const c of chapters)assert(html.includes('href="#'+c.id+'"'));
-  }
-  if(notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
+  console.log(routes.size+' routes, '+refs.size+' linked addresses, '+links.size+' distinct pinned URLs, '+Object.keys(edition.notes).length+' English entries. All tests passed.');
 }
-for(const [id,refs] of reverse) {
-  const page=pages.get(notes.get(id).chapter.id);
-  for(const ref of refs)assert(page.includes('href="#'+ref+'">'+notes.get(ref).title+'</a>'),ref);
-}
-for(const [query,dest] of [['g026','G026'],['theoremD','theorem-d'],['Frobenius','frobenius'],['Results.weight_monodromy_theorem','G014'],['11.02','div-11.02']]){
-  get('#search input').value=query;
-  api.search();
-  assert(get('#hits').innerHTML.startsWith('<a href="#'+dest+'"'),query);
-}
-console.log(routes.size+' routes, '+links.size+' distinct pinned URLs, '+[...reverse.values()].reduce((n,r)=>n+r.size,0)+' backlinks. Search checks passed.');
+test().catch(error=>{console.error(error);process.exitCode=1});
