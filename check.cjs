@@ -65,6 +65,31 @@ async function test(){
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
   const core=new Set(['home','main-results','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const {survey,resultGroups}=vm.runInContext('({survey,resultGroups})',api);
+  const sections=await vm.runInContext("dataFile('book/where.pack')",api);
+  const sequence=Object.values(resultGroups).flatMap(row=>row[3]);
+  assert.deepEqual(sequence.slice().sort(),Object.keys(tags).sort());
+  assert.deepEqual(Object.keys(survey).sort(),Object.keys(tags).sort());
+  assert.equal(sequence[0],'G026');
+  for(const key of Object.keys(resultGroups))core.add('group-'+key);
+  for(const [id,r] of Object.entries(survey)){
+    assert(r.title && r.lead && r.links.length>=2,id);
+    const text=id[0]==='G'?api.surveyBody(id):api.readingLinks(id);
+    if(id[0]==='G'){
+      assert.equal(r.section,sections[+manifest.aliases[id].slice(1,7)][0],id);
+      assert(text.includes('href="#s-'+r.section+'"'),id);
+      assert(r.conclusion.length && r.idea.length>=2,id);
+      assert(text.includes('Idea of the proof')&&text.includes('Full statement and proof'),id);
+      assert(api.paragraphs(r.idea).includes('href="#X'),id);
+    }
+    assert(!/\]\(|\$\$|undefined/.test(text),id);
+    for(const [sid,tag] of r.links){
+      assert(book.heads[sid]&&sections[+tag.slice(1,7)][0]===sid,id+' '+tag);
+      assert(text.includes('href="#s-'+sid+'"'));
+    }
+    for(const [,tag] of text.matchAll(/href="#(X\d{6}N\d{5})"/g))
+      assert((await api.moduleData(+tag.slice(1,7))).headers[+tag.slice(8)-1],id+' '+tag);
+  }
   const routes=new Set([...core,...[...moduleNotes.keys()].flatMap(i=>['read-'+i,'m-'+String(i).padStart(6,'0')]),
     'imports-47635','imports-51286','m-015828-6','E015828L000210','c-1','c-26','c-30','c-3858','m-000000','m-000015-2','m-000331','m-000277','E000277L000105','m-002911','m-002911-374','m-129496','X000000N00001','X047635N00006F04','X002911N05231']);
   for(const i of new Set([...edition.exports.withoutHeaders,...Object.keys(edition.moduleGuides),8,15379,47950,111859]))
@@ -192,7 +217,7 @@ async function test(){
     if(['home','volumes','tags','main-results'].includes(id)||Object.hasOwn(tags,id)){
       assert(html.includes('>Main Results</h1>')&&!/tag index/i.test(html));
       assert(html.indexOf('id="main-results"')<html.indexOf('id="volumes"'));
-      assert.deepEqual([...html.matchAll(/<details class="result" id="([GSAW]\d{3})">/g)].map(m=>m[1]),Object.keys(tags));
+      assert.deepEqual([...html.matchAll(/<details class="result" id="([GSAW]\d{3})">/g)].map(m=>m[1]),sequence);
     }
     if(id==='home'||id==='volumes'){
       const sections=Array.from(html.matchAll(/<details id="book-(\d+)" class="book" open>([\s\S]*?)<\/details>/g));

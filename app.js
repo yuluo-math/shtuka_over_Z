@@ -43,7 +43,15 @@ for(const c of chapters) {
 }
 for(const [id,title,,,text] of fields) record(id,title,chapters[0],[text.replaceAll('~P~',' '),'ShtukaOf '+id],'ShtukaOf · '+id);
 for(const id of reverse.keys()) if(!notes.has(id)&&!edition.notes[id]&&!tags[id]) throw Error('Unresolved reference '+id);
-for(const [id,t] of Object.entries(tags)) if(!notes.has(id)) directory.push({id,title:edition.topics[id]?.title||t.title,info:id,keywords:t.name+' '+t.links.join(' ')+' '+(edition.notes[id]?.[1]||'')});
+for(const [id,t] of Object.entries(tags)){
+  const {title,lead,conclusion=[],idea=[],links}=survey[id];
+  const keywords=[t.title,t.name,...t.links,edition.notes[id]?.[1],edition.topics[id]?.title,lead,...conclusion,...idea,...links.map(row=>row[2])];
+  if(!notes.has(id))directory.push({id,title,info:id,keywords:plain(keywords.join(' '))});
+  else {
+    const old=directory.find(x=>x.id===id);
+    old.keywords+=' '+old.title+' '+plain(keywords.join(' '));old.title=title;
+  }
+}
 for(const v of volumes){
   directory.push({id:'vol-'+v.number,title:v.title,info:'Volume '+roman[v.number],keywords:v.root+' '+v.scope});
   for(const [id,title] of v.sections) directory.push({id:'div-'+id,title:readable(title),info:'§ '+id+' · '+v.title,keywords:v.root+'/'+title});
@@ -222,7 +230,7 @@ function targetLinks(id) {
 }
 function relatedTags(id,back=true){
   const t=tags[id];
-  const links=(label,arr)=>arr.length?'<div class="backlinks"><span>'+label+'</span>'+arr.map(k=>`<a href="#${k}">${k} · ${esc(tags[k].title)}</a>`).join('')+'</div>':'';
+  const links=(label,arr)=>arr.length?'<div class="backlinks"><span>'+label+'</span>'+arr.map(k=>`<a href="#${k}">${k} · ${esc(resultName(k))}</a>`).join('')+'</div>':'';
   return links(id==='G020'?'Alias of':'Conjuncts',t.refs)+links('Referenced by',Object.keys(tags).filter(k=>tags[k].refs.includes(id)))+(back?'<p class="related"><a href="#main-results">← Main Results</a></p>':'');
 }
 const updateContents=installContents();
@@ -241,7 +249,7 @@ async function route() {
   let view='volumes',title='Volumes',body,bind,focus='';
   const jumpTo=volumes.find(v=>'book-'+v.number===id);
   const v=volumes.find(v=>'vol-'+v.number===id);
-  const isTag=Object.hasOwn(tags,id),group=/^group-[GSAW]$/.test(id);
+  const isTag=Object.hasOwn(tags,id),group=id.startsWith('group-')&&Object.hasOwn(resultGroups,id.slice(6));
   const isHome=['home','main','tags','main-results','volumes'].includes(id)||!!jumpTo||group||isTag;
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);

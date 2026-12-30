@@ -1,30 +1,79 @@
 'use strict';
-// A result is a disclosure in the table of contents. Its hash also works as
-// a bookmark. The English text loads independently of the Lean source viewer.
-const resultGroups={G:'Main statements',S:'Shtukas',A:'Adelic models',W:'Weights'};
-const resultName=id=>edition.topics[id]?.title||tags[id].title;
+// The key is a public anchor. Keep it independent of the order within a theme.
+const resultGroups={
+  G:['Shtukas and Frobenius','Shtukas and Frobenius over the integers',
+    'The trace of Frobenius is a single number. How can bounds on these numbers control an entire algebra of operators? At fixed precision, a shtuka gives a filtration for each choice of level and scale. The first theorem explains how changing scale records the action of Frobenius. The next two comparisons ask what one can recover from point classes and from a labelled cover.',
+    ['G026','G025','G002']],
+  transfer:['Reciprocity','How local parameters determine global forms',
+    'At a good finite place, a Hecke eigenform gives a polynomial. The same polynomial can arise from the action of Frobenius. We first ask when the polynomials determine a global representation. We then follow their roots through base change, descent and more general lifts.',
+    ['G001','G008','G005','G009']],
+  spectrum:['The spectrum','From Hecke eigenvalues to temperedness',
+    'The absolute values of the roots are as important as the roots themselves. For a unitary cusp form, the proposed bounds at finite places have a counterpart in the spectrum of the Laplacian. For other split groups we must distinguish spherical vectors from vectors fixed only by an Iwahori subgroup.',
+    ['G003','G020','G028','G029']],
+  periods:['Periods and weights','What a Galois representation remembers',
+    'A list of characteristic polynomials survives passage to the associated graded of a filtration. Monodromy can change in the process. Period rings supply local invariants that let us ask how much information a comparison at almost all primes preserves at the remaining primes.',
+    ['G027','G013','G010','G012','G014']],
+  geometry:['Cohomology','From modular forms to the cohomology of varieties',
+    'When do Hodge–Tate weights force the image to be finite? Which pure systems of weight one come from the Tate modules of abelian varieties? In higher degrees the trace formula records the contributions of several weights in one point count. Varying the residue field extension helps separate them.',
+    ['G007','G015','G024','G016','G017','G022']],
+  zeros:['Zeros and primes','Zeros of completed functions and the distribution of primes',
+    'A norm twist translates the variable of an Euler product. This simple observation relates the weight of a representation to the position of its central line. Looking instead at the poles leads to a second question. Which characters contribute to the average of Frobenius classes over primes?',
+    ['G004','G006','G021','G011','G023']],
+  curves:['Curves and connections','Recovering geometry from arithmetic data',
+    'Two reconstruction problems bring the survey to a close. Can a section of a fundamental group recover a rational point? Can reductions at almost every prime tell us when a differential equation has a full set of algebraic solutions?',
+    ['G018','G019']],
+  S:['Shtuka construction','Constructing the flags of a shtuka',
+    'Start with division in a residue ring. Its quotient and remainder define the scalar flags. The following notes explain how to transport these flags to a representation algebra and how to compare the resulting filtrations.',
+    ['S001','S002','S003','S004','S005']],
+  A:['Adelic heights','How local discrepancies contribute to height',
+    'Reduction and taking an image need not commute. We measure the discrepancy one prime at a time, then use the height of a kernel intersection to control the weighted sum over primes.',
+    Object.keys(survey).filter(id=>id[0]==='A')],
+  W:['Local purity','Reading purity from monodromy',
+    'Group the generalized eigenspaces of Frobenius according to the sizes of their eigenvalues. Purity relates the groups on opposite sides of a central weight through powers of the monodromy operator.',
+    Object.keys(survey).filter(id=>id[0]==='W')]
+};
+const resultGroup=id=>Object.keys(resultGroups).find(key=>resultGroups[key][3].includes(id));
+const resultName=id=>survey[id].title;
 const resultChevron='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>';
+function surveyRow(id){
+  return `<details class="result" id="${id}"><summary><span class="result-label"><strong>${esc(resultName(id))}</strong><span class="result-lead">${esc(survey[id].lead)}</span></span><a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a>${resultChevron}</summary>
+    <div class="result-content"></div></details>`;
+}
 function mainResults(){
-  const groups=Object.entries(resultGroups).map(([key,label])=>{
-    const group=Object.keys(tags).filter(id=>id[0]===key);
-    return `<section class="result-group" id="group-${key}" aria-labelledby="heading-${key}" tabindex="-1">
-      <div class="group-heading"><h2 id="heading-${key}">${label}</h2><span>${group[0]}–${group.at(-1)}</span></div>
-      ${group.map(id=>`<details class="result" id="${id}"><summary><span>${esc(resultName(id))}</span><a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a>${resultChevron}</summary>
-        <div class="result-content"></div></details>`).join('')}</section>`;
-  });
+  const groups=Object.entries(resultGroups).map(([key,[short,title,intro,ids]],i)=>
+    `<section class="result-group" id="group-${key}" aria-labelledby="heading-${key}" tabindex="-1">
+      <div class="group-heading"><h2 id="heading-${key}">${esc(title)}</h2><span>${i<7?'Survey '+pad(i+1):'Notes · '+key}</span></div>
+      <p class="survey-intro">${esc(intro)}</p>${ids.map(surveyRow).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
     <div class="hero">
       <div class="intro"><h1 id="results-title">Main Results</h1>
       <p>29 statements <span>·</span> 16 thematic notes <span>·</span> <a href="#volumes">15 volumes ↓</a></p></div>
       <canvas width="1668" height="1170" aria-hidden="true"></canvas>
     </div>
+    <p class="survey-opening">What can the action of Frobenius at almost every prime tell us about a global object? We begin with a shtuka over \\(\\mathbb Z\\) and follow the same question through automorphic forms, Galois representations and the cohomology of varieties.</p>
+    <p class="survey-status">This survey describes claims in the cited development. The specifications contain proof placeholders. The arguments below follow the submitted proofs and await <a href="#progress">independent mathematical review</a>.</p>
     <div class="result-tools">
-      <div class="group-shortcuts">${Object.entries(resultGroups).map(([key,label])=>`<a href="#group-${key}">${key==='G'?'Statements':label}</a>`).join('')}</div>
+      <div class="group-shortcuts">${Object.entries(resultGroups).slice(0,7).map(([key,[label]])=>`<a href="#group-${key}">${label}</a>`).join('')}<a href="#group-S">Thematic notes</a></div>
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
+      ${Book.toolbar()}
     </div>
-    ${Book.toolbar()}
     ${groups.join('')}
   </section>`;
+}
+function readingLinks(id){
+  const rows=survey[id].links.map(([sid,tag,label])=>{
+    const [v,...sec]=sid.split('.');
+    return `<li><a class="section-location" href="#s-${sid}" title="${esc(monograph.heads[sid].title)}">Vol. ${roman[v]} · §${sec.join('.')}</a> <a href="#${tag}">${esc(label)}</a></li>`;
+  });
+  const sid=survey[id].section;
+  const section=sid?'<a class="result-section" href="#s-'+sid+'" title="'+esc(monograph.heads[sid].title)+'">Main statement in Vol. '+roman[sid.split('.')[0]]+' · §'+sid.split('.').slice(1).join('.')+' →</a>':'';
+  return `<div class="reading-links"><h3>Where to read</h3>${section}<ul>${rows.join('')}</ul></div>`;
+}
+function surveyBody(id){
+  const item=survey[id];
+  return `<article class="survey-text"><h3>${id==='G026'?'Definition and existence':'Conclusion'}</h3>${paragraphs(item.conclusion)}
+      <h3>Idea of the proof</h3>${paragraphs(item.idea)}${readingLinks(id)}</article>
+      <details class="full-reading"><summary>Full statement and proof</summary><div class="full-content"></div></details>`;
 }
 function resultSource(path,label){
   const [file,range]=path.split('#L'),[a,b]=range.split('-L').map(Number);
@@ -43,6 +92,7 @@ async function resultBody(id){
     return `<article class="mathematical-note">
       <div class="result-byline"><span>Thematic note · ${id}</span>${share}</div>
       <div class="note-body">${id==='S001'?openingDefinition():''}${topic.body}</div>
+      ${readingLinks(id)}
       ${tagSuggestions(topic.links)}
       ${tag.links.map((path,i)=>resultSource(path,'Lean source '+pad(i+1)+' · '+esc(path.split('#')[0].split('/').at(-1)))).join('')}
       <details class="connections"><summary>Source locations on GitHub</summary>${targetLinks(id)}</details>
@@ -93,6 +143,16 @@ async function citationBody(id){
     <div class="result-foot">${directLink(key,'Full entry and references →')}</div></article>`;
 }
 async function fillCitation(box,id){
+  if(box.classList.contains('result-content')&&survey[id]?.conclusion){
+    // The overview is self-contained. Defer the long statement until requested.
+    if(!box.querySelector('.full-reading')){
+      box.innerHTML=surveyBody(id);
+      const full=box.querySelector('.full-reading');
+      full.addEventListener('toggle',()=>{if(full.open)fillCitation(full.querySelector('.full-content'),id)});
+      full.open=Book.proofsOpen();
+    }
+    return;
+  }
   if(box.dataset.started)return;
   box.dataset.started='yes';
   box.innerHTML='<p class="hint" role="status">Opening the English text…</p>';

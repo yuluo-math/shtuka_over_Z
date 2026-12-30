@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X007000N00001",
+    "start": 7,
+    "end": 7,
+    "name": "MumfordTateTateForms.AW.sx",
+    "kind": "Definition",
+    "title": "The discrete simplex",
+    "body": "<p>For naturals \\(n,k\\), let \\(\\Delta_n(k)\\) be the finite collection of functions \\(d\\colon\\{0,\\ldots,n-1\\}\\to\\{0,\\ldots,k\\}\\) whose coordinate sum is at most \\(k\\), viewed as natural tuples. This realizes the simplex within a finite product.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007000N00002",
+    "start": 8,
+    "end": 11,
+    "name": "MumfordTateTateForms.AW.mem_simplex_iff_sum_le",
+    "kind": "Theorem",
+    "title": "The coordinate bounds are redundant",
+    "body": "<p>For any natural \\(n\\)-tuple \\(d\\), \\(d\\in\\Delta_n(k)\\) if and only if \\(\\sum_i d_i\\le k\\).</p>",
+    "proof": "<p>The inequality is part of <a href=\"#X007000N00001\">the definition</a>. Conversely each coordinate is at most the sum by nonnegativity, hence lies in the required range.</p>"
+  },
+  {
+    "id": "X007000N00003",
+    "start": 12,
+    "end": 12,
+    "name": "MumfordTateTateForms.AW.lv",
+    "kind": "Definition",
+    "title": "A binomial level count",
+    "body": "<p>For natural \\(n,k\\) write \\(L_n(k)=\\binom{k+n-1}{k}\\), using truncated subtraction in the top argument. This convention also gives \\(L_0(0)=1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007000N00004",
+    "start": 13,
+    "end": 16,
+    "name": "MumfordTateTateForms.AW.simplexCount_succ_succ",
+    "kind": "Theorem",
+    "title": "Recurrence for level counts",
+    "body": "<p>For all \\(n,k\\ge0\\), <a href=\"#X007000N00003\">the binomial counts</a> satisfy \\(L_{n+1}(k+1)=L_{n+1}(k)+L_n(k+1)\\).</p>",
+    "proof": "<p>The binomial coefficient on the left is \\(\\binom{k+n+1}{k+1}\\). Pascal's identity gives \\(\\binom{k+n}{k}+\\binom{k+n}{k+1}\\), the two stated terms.</p>"
+  },
+  {
+    "id": "X007000N00005",
+    "start": 17,
+    "end": 23,
+    "name": "MumfordTateTateForms.AW.sum_simplexCount",
+    "kind": "Theorem",
+    "title": "Summing the level counts",
+    "body": "<p>For all \\(n,k\\ge0\\), \\(\\sum_{a=0}^k L_n(k-a)=L_{n+1}(k)\\).</p>",
+    "proof": "<p>First sum \\(L_n(a)\\) in increasing order. At \\(k=0\\) both sides are one by <a href=\"#X007000N00003\">definition</a>. Passing to \\(k+1\\) adds \\(L_n(k+1)\\), giving \\(L_{n+1}(k+1)\\) by <a href=\"#X007000N00004\">the recurrence</a>. Reverse the order of the finite sum.</p>"
+  },
+  {
+    "id": "X007000N00006",
+    "start": 24,
+    "end": 31,
+    "name": "MumfordTateTateForms.AW.mul_levelCount_le",
+    "kind": "Theorem",
+    "title": "A weighted comparison of consecutive counts",
+    "body": "<p>For all natural \\(n,k\\), \\(kL_n(k)\\le nL_{n+1}(k)\\).</p>",
+    "proof": "<p>The left side vanishes for \\(k=0\\). Otherwise the binomial identity \\((k+n)\\binom{k+n-1}{k}=n\\binom{k+n}{k}\\) follows by counting a chosen \\(k\\)-subset and a distinguished point outside it, choosing the point first or last. By <a href=\"#X007000N00003\">definition</a>, dropping \\(nL_n(k)\\ge0\\) gives the inequality.</p>"
+  },
+  {
+    "id": "X007000N00007",
+    "start": 32,
+    "end": 39,
+    "name": "MumfordTateTateForms.AW.levelCount_add_le",
+    "kind": "Theorem",
+    "title": "Growth over several levels",
+    "body": "<p>For natural \\(n,k,j\\), \\(L_{n+2}(k+j)\\le L_{n+2}(k)+jL_{n+1}(k+j)\\).</p>",
+    "proof": "<p>At \\(j=0\\) equality holds. Increasing \\(j\\) by one adds \\(L_{n+1}(k+j+1)\\) on the left by <a href=\"#X007000N00004\">the recurrence</a>. The previous \\(j\\) summands are bounded by \\(jL_{n+1}(k+j+1)\\), since the same recurrence shows \\(L_{n+1}(k+j)\\le L_{n+1}(k+j+1)\\).</p>"
+  },
+  {
+    "id": "X007000N00008",
+    "start": 41,
+    "end": 58,
+    "name": "MumfordTateTateForms.AW.card_filter_simplex_tail",
+    "kind": "Theorem",
+    "title": "Counting tails in a simplex",
+    "body": "<p>For any condition \\(P\\) on natural \\(n\\)-tuples,</p><div class=\"formula\">\\(\\#\\{d\\in\\Delta_{n+1}(k)\\mid P(\\operatorname{tail}d)\\}=\\sum_{a=0}^k\\#\\{d'\\in\\Delta_n(k-a)\\mid P(d')\\}.\\)</div>",
+    "proof": "<p>Send \\(d\\) to \\((d_0,\\operatorname{tail}d)\\). By <a href=\"#X007000N00002\">the sum criterion</a> its first entry \\(a\\) lies between zero and \\(k\\), and its remaining sum is at most \\(k-a\\). Conversely adjoining \\(a\\) in front of any such tail gives a tuple with sum at most \\(k\\). These maps are inverse and preserve the tested condition.</p>"
+  },
+  {
+    "id": "X007000N00009",
+    "start": 59,
+    "end": 67,
+    "name": "MumfordTateTateForms.AW.card_simplex_eq_simplexCount",
+    "kind": "Theorem",
+    "title": "Cardinality of the discrete simplex",
+    "body": "<p>For all natural \\(n,k\\), \\(\\#\\Delta_n(k)=L_{n+1}(k)\\).</p>",
+    "proof": "<p>When \\(n=0\\) only the empty tuple occurs and \\(L_1(k)=1\\). For the induction step count <a href=\"#X007000N00008\">tails</a> with the always true condition. The induction hypothesis gives \\(\\sum_{a=0}^k L_{n+1}(k-a)\\), equal to \\(L_{n+2}(k)\\) by <a href=\"#X007000N00005\">summation</a>.</p>"
+  },
+  {
+    "id": "X007000N00010",
+    "start": 70,
+    "end": 129,
+    "name": "MumfordTateTateForms.AW.zero_fin",
+    "kind": "Theorem",
+    "title": "Zeros on a simplex with numbered coordinates",
+    "body": "<p>For a field \\(F\\), naturals \\(n,k\\), and each \\(i&lt;n\\) let \\(t_i\\colon\\mathbb N\\to F\\) have distinct values on \\(0,\\ldots,k\\). For a nonzero polynomial \\(g\\) over \\(F\\) in these \\(n\\) variables,</p><div class=\"formula\">\\(\\#\\{d\\in\\Delta_n(k)\\mid g((t_i(d_i))_i)=0\\}\\le\\deg(g)L_n(k),\\)</div><p>with total degree and <a href=\"#X007000N00003\">the binomial count</a>.</p>",
+    "proof": "<p>Induct on \\(n\\), allowing \\(k\\) to vary. With no variables a nonzero constant has no zeros. For \\(n+1\\) variables write \\(g\\) as a polynomial \\(G\\) in the first variable with coefficients polynomials in the remaining \\(n\\). It is nonzero. If \\(r=\\deg G\\) and \\(h\\) is its leading coefficient, then \\(\\deg h+r\\le\\deg g\\) since every monomial of \\(h\\) occurs with first exponent \\(r\\).</p><p>First count all tuples whose tail makes \\(h\\) vanish. By <a href=\"#X007000N00008\">the tail formula</a>, induction at bounds \\(k-a\\) and <a href=\"#X007000N00005\">summation</a>, their number is at most \\(\\sum_{a=0}^k\\deg h\\,L_n(k-a)=\\deg h\\,L_{n+1}(k)\\). On every other tail the specialization of \\(G\\) is nonzero since its leading coefficient survives. Each zero with this tail gives a root \\(t_0(d_0)\\) of that polynomial. Distinct tuples in the same fibre give distinct roots since \\(d_0\\le k\\) and the grid values are distinct there. Thus the fibre has at most \\(r\\) elements by the univariate root bound. Every tail lies in \\(\\Delta_n(k)\\) and there are <a href=\"#X007000N00009\">at most \\(L_{n+1}(k)\\)</a> such tails. Adding the two bounds and using \\(\\deg h+r\\le\\deg g\\) proves the claim.</p>"
+  },
+  {
+    "id": "X007000N00011",
+    "start": 132,
+    "end": 137,
+    "name": "MumfordTateTateForms.AW.card_tr",
+    "kind": "Theorem",
+    "title": "Changing from arbitrary to numbered coordinates",
+    "body": "<p>Let \\(e\\colon I\\simeq\\{0,\\ldots,n-1\\}\\) be a bijection of finite sets and \\(P\\) a condition on natural \\(I\\)-tuples. Then</p><div class=\"formula\">\\(\\#\\{d\\in\\mathbb N^I\\mid\\sum_i d_i\\le k,\\ P(d)\\}=\\#\\{d'\\in\\Delta_n(k)\\mid P(d'\\circ e)\\}.\\)</div>",
+    "proof": "<p>The maps \\(d'\\mapsto d'\\circ e\\) and \\(d\\mapsto d\\circ e^{-1}\\) are inverse. Reindexing the sum along the bijection preserves it, so <a href=\"#X007000N00002\">simplex membership</a> matches exactly and the conditions correspond.</p>"
+  },
+  {
+    "id": "X007000N00012",
+    "start": 138,
+    "end": 141,
+    "name": "MumfordTateTateForms.AW.card_simplex",
+    "kind": "Theorem",
+    "title": "Cardinality for arbitrary finite coordinates",
+    "body": "<p>For finite \\(I\\) and natural \\(k\\), \\(\\#\\{d\\in\\mathbb N^I\\mid\\sum_i d_i\\le k\\}=L_{\\#I+1}(k)\\).</p>",
+    "proof": "<p>Number \\(I\\) and apply <a href=\"#X007000N00011\">the change of coordinates</a> with the always true condition. The resulting cardinal is given by <a href=\"#X007000N00009\">the numbered simplex calculation</a>.</p>"
+  },
+  {
+    "id": "X007000N00013",
+    "start": 143,
+    "end": 161,
+    "name": "MumfordTateTateForms.AW.zeroStmt",
+    "kind": "Theorem",
+    "title": "Relative bound for the zero set",
+    "body": "<p>For finite \\(I\\), a field \\(F\\), \\(k\\ge0\\), nonzero \\(g\\in F[X_i\\mid i\\in I]\\) and functions \\(t_i\\colon\\mathbb N\\to F\\) injective through \\(k\\), put \\(\\Delta=\\{d\\in\\mathbb N^I\\mid\\sum_i d_i\\le k\\}\\). Then</p><div class=\"formula\">\\(k\\#\\{d\\in\\Delta\\mid g((t_i(d_i))_i)=0\\}\\le\\#I\\,\\deg g\\,\\#\\Delta.\\)</div><p>This is <a href=\"#X004257N00016\">the simplex zero assertion</a>.</p>",
+    "proof": "<p>Choose a numbering \\(e\\) of \\(I\\). Rename the variables of \\(g\\) by \\(e\\) and put \\(t'_{j}=t_{e^{-1}j}\\). Renaming is injective and cannot increase total degree. Evaluation commutes with this reindexing, so <a href=\"#X007000N00011\">the counting transfer</a> and <a href=\"#X007000N00010\">the numbered zero bound</a> bound the number of zeros by \\(\\deg g\\,L_{\\#I}(k)\\). Multiply by \\(k\\), apply <a href=\"#X007000N00006\">the level comparison</a> and use <a href=\"#X007000N00012\">the cardinality formula</a>.</p>"
+  }
+]

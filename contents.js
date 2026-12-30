@@ -10,7 +10,7 @@ function contentsTree(){
     const h=monograph.heads[sid],n=sid.slice(sid.indexOf('.')+1);
     return h.steps?branch('s-'+sid,'s-'+sid,n,h.title,`<li class="step-index" id="steps-${sid}" data-steps="${sid}"></li>`,'Introduction'):child('s-'+sid,n,h.title);
   };
-  const results=Object.entries(resultGroups).map(([k,label])=>child('group-'+k,k,label)).join('');
+  const results=Object.entries(resultGroups).map(([k,[label]],i)=>child('group-'+k,i<7?pad(i+1):k,label)).join('');
   const books=volumes.map(v=>branch(v.number,'book-'+v.number,roman[v.number],v.title,
     monograph.volumes[v.number].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
       ch.sections.map(section).join(''),'Chapter overview')).join(''),'Volume overview')).join('');
@@ -172,7 +172,7 @@ function installContents(){
       tracked=Array.from(aside.querySelectorAll('li a'),a=>[a.hash.slice(1),document.getElementById('note-'+a.hash.slice(1))]).filter(([,el])=>el);
     }
     if(home){
-      if(Object.hasOwn(tags,id))key='group-'+id[0];
+      if(Object.hasOwn(tags,id))key='group-'+resultGroup(id);
       else if(!/^(group-|book-|volumes$)/.test(id))key='main-results';
     }else if(sid){
       key='s-'+sid;

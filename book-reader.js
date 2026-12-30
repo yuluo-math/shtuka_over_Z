@@ -29,6 +29,7 @@ const Book=(()=>{
   const toolbar=()=>`<div class="proof-switch" role="group" aria-label="Proofs throughout the book"><button type="button" data-proofs="open">Expand all proofs</button><span>·</span><button type="button" data-proofs="close">Collapse all proofs</button></div>`;
   function switchProofs(expand){
     openProofs=expand;
+    if(expand)for(const el of main.querySelectorAll('details.result[open] .full-reading'))el.open=true;
     try{localStorage.setItem('handbook:proofs',expand?'open':'closed')}catch{}
     for(const box of main.querySelectorAll('details.book-proof,details.preview-proof'))box.open=expand;
   }
@@ -556,5 +557,5 @@ const Book=(()=>{
     }
     directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});
   }
-  return {section,chapter,single,oldSection,toolbar,contents,mountSteps,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
+  return {proofsOpen:()=>openProofs,section,chapter,single,oldSection,toolbar,contents,mountSteps,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
 })();

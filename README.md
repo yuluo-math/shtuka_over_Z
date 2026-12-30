@@ -2,7 +2,11 @@
 
 [Main Results](https://yuluo-math.github.io/shtuka_over_Z/) · [Volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Full G026 guide](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026)
 
-The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar is a single outline. Open a volume, chapter or section to see the next level without leaving your place. Choose a subsection to read it. When you move within a section, the reader keeps previously opened passages and proofs.
+The survey starts with [the definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#G026). Its seven themes connect 29 statements, followed by 16 thematic notes. Select a title to read the conclusion and the idea of the proof. Under **Where to read**, a volume and section number takes you to the surrounding chapter. A mathematical title opens the cited entry in place. Use **Full statement and proof** to inspect the hypotheses and the submitted argument.
+
+Choose **Aa** in the header to set text size, line spacing and text width. The browser saves these choices locally when storage is available. **Restore defaults** returns to the original typography.
+
+Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar is a single outline. Open a volume, chapter or section to see the next level without leaving your place. Choose a subsection to read it. When you move within a section, the reader keeps previously opened passages and proofs.
 
 Browse all 15 volumes and their chapters on the homepage. Each chapter opens to show its sections. The 190 original division links still work. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
 

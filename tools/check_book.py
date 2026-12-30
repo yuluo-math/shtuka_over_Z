@@ -36,7 +36,7 @@ def main():
         definitions.add(key)
     individual={key:Counter() for key in (
         '1','3','4.1.1','11','12',
-        '13','15.2.2','15.2.3'
+        '13','15.1.3','15.2.1','15.2.2','15.2.3'
     )}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
