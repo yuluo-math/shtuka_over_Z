@@ -18,7 +18,8 @@ function contentsTree(){
     c.sections.map(s=>s.fields?branch('conditions',s.id,'',s.title,
       fields.map(([id,title],j)=>child(id,String(j+1),title)).join(''),'Definition'):child(s.id,'',s.title)).join(''),'Read from the beginning')).join('');
   const links=[['progress','Editorial progress'],['shtuka-files','Shtukas directory'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
-  return `<ol class="rail-list">${branch('results','main-results','','Main Results',results,'All results',true)}
+  return `<ol class="rail-list"><li class="rail-title"><a href="#home">Home</a></li>
+    ${branch('results','main-results','','Main Results',child('survey','','Survey and proof ideas')+results,'Conjectures and theorems',true)}
     ${branch('guide','','','Shtukas over ℤ',guide,'')}</ol>
     <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}
     ${branch('appendix','ch-0.1','','Appendix',section('0.1.1'),'Appendix overview')}</ol>
@@ -92,6 +93,11 @@ function installContents(){
     if(e.defaultPrevented)return;
     const key=a.hash.slice(1),reading=main.querySelector('.reading');
     let target;
+    if(homeView&&InlineBook.fromRail(key,a.hasAttribute('data-step-link'))){
+      e.preventDefault();
+      active(key.replace(/^(s-[\d.]+)-\d+$/,'$1'));
+      return;
+    }
     if(a.closest('[data-source-index]'))target=document.getElementById('note-'+key);
     else if(reading?.dataset.guide){
       target=key===reading.dataset.guide?reading:document.getElementById(key);
@@ -100,7 +106,7 @@ function installContents(){
       const details=reading.querySelector('.section-intro')?.closest('details');
       if(details)details.open=true;
       target=reading;
-    }else if(homeView&&/^(group-|book-|main-results|volumes)/.test(key)){
+    }else if(homeView&&/^(group-|book-|main-results|volumes|home|survey)/.test(key)){
       target=document.getElementById(key);
       if(target?.matches('details'))target.open=true;
     }
@@ -139,9 +145,13 @@ function installContents(){
       if(section.getBoundingClientRect().top>margin)break;
       key=id;
     }
+    if(homeView){
+      const passage=document.elementFromPoint?.(main.getBoundingClientRect().left+main.offsetWidth/2,margin)?.closest('.passage');
+      if(passage)key=passage.dataset.key.replace(/^(s-[\d.]+)-\d+$/,'$1');
+    }
     active(key);
     if(!homeView)return;
-    const current=key==='volumes'||key.startsWith('book-')?'volumes':'tags';
+    const current=key==='home'?'home':/^(volumes|book-|s-)/.test(key)?'volumes':'tags';
     for(const a of document.querySelectorAll('[data-nav]')){
       if(a.dataset.nav===current)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
@@ -160,7 +170,7 @@ function installContents(){
     const reading=main.querySelector('.reading');
     const aside=main.querySelector('aside[data-source-index]');
     aside?.remove();
-    tracked=home?Array.from(main.querySelectorAll('#main-results,.result-group,#volumes,.book'),el=>[el.id,el]):[];
+    tracked=home?Array.from(main.querySelectorAll('#home,#main-results,#survey,.result-group,#volumes,.book'),el=>[el.id,el]):[];
     let key=id,sid=reading?.dataset.section,step=Number(reading?.dataset.start||0);
     if(aside){
       try{[sid,step]=await Book.where(+aside.dataset.sourceIndex)}catch{sid=null}
@@ -173,7 +183,7 @@ function installContents(){
     }
     if(home){
       if(Object.hasOwn(tags,id))key='group-'+resultGroup(id);
-      else if(!/^(group-|book-|volumes$)/.test(id))key='main-results';
+      else if(!/^(home$|survey$|group-|book-|volumes$)/.test(id))key='main-results';
     }else if(sid){
       key='s-'+sid;
       host=document.getElementById('steps-'+sid);

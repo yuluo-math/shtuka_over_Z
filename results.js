@@ -45,13 +45,9 @@ function mainResults(){
       <div class="group-heading"><h2 id="heading-${key}">${esc(title)}</h2><span>${i<7?'Survey '+pad(i+1):'Notes · '+key}</span></div>
       <p class="survey-intro">${esc(intro)}</p>${ids.map(surveyRow).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
-    <div class="hero">
-      <div class="intro"><h1 id="results-title">Main Results</h1>
-      <p>29 statements <span>·</span> 16 thematic notes <span>·</span> <a href="#volumes">15 volumes ↓</a></p></div>
-      <canvas width="1668" height="1170" aria-hidden="true"></canvas>
-    </div>
-    <p class="survey-opening">What can the action of Frobenius at almost every prime tell us about a global object? We begin with a shtuka over \\(\\mathbb Z\\) and follow the same question through automorphic forms, Galois representations and the cohomology of varieties.</p>
-    <p class="survey-status">This survey describes claims in the cited development. The specifications contain proof placeholders. The arguments below follow the submitted proofs and await <a href="#progress">independent mathematical review</a>.</p>
+    ${problemDirectory()}
+    <h2 class="survey-title" id="survey" tabindex="-1">Survey of the main results</h2>
+    <p class="survey-intro">The following seven essays connect 29 statements. Open a title for the conclusion, the idea of the proof and the relevant sections. Sixteen further notes trace the constructions in detail.</p>
     <div class="result-tools">
       <div class="group-shortcuts">${Object.entries(resultGroups).slice(0,7).map(([key,[label]])=>`<a href="#group-${key}">${label}</a>`).join('')}<a href="#group-S">Thematic notes</a></div>
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
@@ -207,7 +203,7 @@ function toggleCitation(a){
   card.setAttribute('aria-label','Reference '+id);
   const heading=Object.hasOwn(tags,id)?id+' · '+resultName(id):id;
   card.innerHTML=`<div class="citation-head"><strong>${esc(heading)}</strong><button type="button" aria-label="Close ${id}">Close ×</button></div><div class="citation-body"></div>`;
-  const parent=a.closest('.challenge-row')||a.closest('.formula,p,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,h5,li');
+  const parent=a.closest('.challenge-row')||a.closest('.formula,p,.problem-meta,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,h5,li');
   const block=parent&&parent.closest('.citation')===a.closest('.citation')?parent:a;
   if(block.matches('li'))block.append(card);
   else block.after(card);

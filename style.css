@@ -152,7 +152,7 @@ body:has(dialog[open]){overflow:hidden}
 .hero p{margin-top:14px;font-size:17px;color:var(--muted);line-height:1.6}
 .hero p span{color:var(--copper);padding-inline:6px}
 .contents{position:relative;display:grid;grid-template-columns:minmax(232px,24%) minmax(0,1fr);gap:clamp(28px,4.5vw,68px);border-top:1px solid #aab6c5;padding-top:18px}
-.contents ol{list-style:none;padding:0}
+.contents .subdirs{list-style:none;padding:0}
 .volume-jump{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;padding-right:10px}
 .volume-jump .eyebrow,.catalog-tools{min-height:38px;margin-bottom:11px}
 .volume-jump ol{border-top:1px solid var(--rule);padding-top:12px}
@@ -160,7 +160,7 @@ body:has(dialog[open]){overflow:hidden}
 .volume-jump a span{font:15px var(--serif);color:var(--copper)}
 .volume-jump a:hover,.volume-jump a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .volume-jump a:focus-visible{outline-offset:-1px}
-.catalog-tools,.toggles,.book summary,.book h2,.volume-link,.related-notes{display:flex;align-items:center}
+.catalog-tools,.toggles,.book>summary,.book>summary h2,.volume-link,.related-notes{display:flex;align-items:center}
 .catalog-tools{justify-content:space-between;gap:10px}
 #jump-volume{display:none}
 .toggles{gap:16px}
@@ -170,20 +170,20 @@ body:has(dialog[open]){overflow:hidden}
 .toggles:before{content:'';width:1px;height:14px;background:var(--rule);order:1}
 .toggles button:last-child{order:2}
 .book{border-top:1px solid var(--rule)}
-.book summary{list-style:none;gap:22px;padding:21px 0;cursor:pointer;color:var(--ink)}
-.book summary::-webkit-details-marker{display:none}
-.book h2{flex:1;align-items:baseline;gap:12px;font-size:clamp(23px,2.15vw,30px)}
-.book h2 .num{min-width:42px;font-size:.85em}
-.book summary svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.book[open] summary svg{transform:rotate(180deg)}
-.book summary:hover h2{color:var(--accent)}
+.book>summary{list-style:none;gap:22px;padding:21px 0;cursor:pointer;color:var(--ink)}
+.book>summary::-webkit-details-marker{display:none}
+.book>summary h2{flex:1;align-items:baseline;gap:12px;font-size:clamp(23px,2.15vw,30px)}
+.book>summary h2 .num{min-width:42px;font-size:.85em}
+.book>summary svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.book[open]>summary svg{transform:rotate(180deg)}
+.book>summary:hover h2{color:var(--accent)}
 .book-count{font-size:13px;color:var(--muted)}
 .book-body{margin:0 0 25px 54px}
 .subdirs{columns:2;column-gap:clamp(22px,3.2vw,51px)}
-.subdirs li{break-inside:avoid}
-.subdirs a{display:grid;grid-template-columns:49px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.subdirs a>span:not(.tex-math){font:12px var(--mono);color:#677489}
-.subdirs a:hover{text-decoration:underline;text-underline-offset:3px}
+.subdirs>li{break-inside:avoid}
+.subdirs>li>a{display:grid;grid-template-columns:49px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.subdirs>li>a>span:not(.tex-math){font:12px var(--mono);color:#677489}
+.subdirs>li>a:hover{text-decoration:underline;text-underline-offset:3px}
 .volume-link{width:max-content;gap:8px;margin-top:14px;font-size:14px;font-weight:500}
 .related-notes{flex-wrap:wrap;align-items:baseline;gap:10px 25px;border-left:2px solid #b9c5d6;margin:18px 0;padding:2px 15px;font-size:15px}
 .related-notes>span:first-child:not(.tex-math){font-weight:600;flex-basis:100%}
@@ -191,8 +191,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:761px) and (max-width:950px){
   .contents{grid-template-columns:202px minmax(0,1fr);gap:25px}
   .hero canvas{margin:0}
-  .subdirs a{grid-template-columns:42px 1fr;font-size:14px}
-  .book h2 .num{min-width:34px}
+  .subdirs>li>a{grid-template-columns:42px 1fr;font-size:14px}
+  .book>summary h2 .num{min-width:34px}
   .book-body{margin-left:0}
   .book-count{display:none}
 }
@@ -208,11 +208,11 @@ body:has(dialog[open]){overflow:hidden}
   #jump-volume{display:block;min-width:0;width:154px;padding:8px 5px;border-radius:5px;border:1px solid var(--rule);color:var(--ink);background:transparent;font:14px var(--sans)}
   .toggles{flex:none;gap:10px}
   .toggles button{font-size:13px}
-  .book summary{gap:10px;padding:18px 0;scroll-margin-top:45px}
-  .book h2{gap:7px;font-size:23px}
-  .book h2 .num{min-width:34px;font-size:18px}
+  .book>summary{gap:10px;padding:18px 0;scroll-margin-top:45px}
+  .book>summary h2{gap:7px;font-size:23px}
+  .book>summary h2 .num{min-width:34px;font-size:18px}
   .book-body{margin:0 0 21px}
-  .subdirs a{padding:9px 0;font-size:15px;grid-template-columns:45px 1fr}
+  .subdirs>li>a{padding:9px 0;font-size:15px;grid-template-columns:45px 1fr}
   .volume-link{margin-top:12px}
   .book-count{display:none}
 }
@@ -220,7 +220,7 @@ body:has(dialog[open]){overflow:hidden}
   .hero canvas{display:none}
   .hero p{font-size:clamp(12px,3.52vw,15px)}
   .subdirs{columns:1}
-  .subdirs a{padding:10px 0}
+  .subdirs>li>a{padding:10px 0}
   .catalog-tools{gap:8px}
   #jump-volume{width:142px;font-size:13px}
   .toggles{gap:8px}

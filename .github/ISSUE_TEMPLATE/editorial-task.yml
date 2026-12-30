@@ -1,0 +1,52 @@
+name: Mathematical exposition
+description: Propose or claim one small group of related mathematical entries.
+title: "[Editorial] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Find entries with `python3 -B tools/queue.py --volume 2` or select another volume.
+        Search issues and pull requests for **each exact tag** before opening an issue. Check closed work too.
+        If an existing task is available, claim it in a comment naming the tags and the person or agent doing the work.
+        If someone is already working on it, coordinate there. Open one issue per new group.
+  - type: textarea
+    id: tags
+    attributes:
+      label: Exact tags
+      description: List every tag on its own line. Include the first tag and mathematical topic in the title.
+      placeholder: |
+        X014066N00001
+        X014066N00002
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Mathematical goal
+      description: Identify the statement, construction or proof to explain. Include the relevant Lean source and any known gap.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Task status
+      options:
+        - Available
+        - In progress
+        - Blocked
+        - Ready for review
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Contributor and handoff
+      description: If claimed, name the person or agent. For a handoff, list completed tags, remaining work, blockers and any branch or PR.
+  - type: markdown
+    attributes:
+      value: |
+        Post status changes in comments. When claiming, comment with **In progress** before starting.
+        Run `node tools/contribute.cjs start TAG` for each tag. Edit only `contributions/X*.json`.
+        Check the mathematics against the source and run `node tools/contribute.cjs check`.
+        Leave review metadata to maintainers. Link this issue in the PR and comment here with **Ready for review** and the PR link.
+        If you stop early, comment with a handoff and mark the remaining work available or blocked.

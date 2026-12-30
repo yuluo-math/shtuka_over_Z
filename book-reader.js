@@ -97,6 +97,9 @@ const Book=(()=>{
       async function draw(page){
         const current=++stamp;
         const body=await Promise.all(rows.slice((page-1)*size,page*size).map(async r=>{
+          if(r.role==='Topic'){
+            return `<li><div class="reference-label"><a data-problem href="#${r.k}" aria-expanded="false">${esc(r.label)}</a> <small>Main Results</small></div></li>`;
+          }
           if(r.role==='Survey'){
             return `<li><div class="reference-label survey-reference">${entryRef(r.k,r.label)} <small>${esc(r.k)} · Main Results</small></div></li>`;
           }
@@ -197,9 +200,11 @@ const Book=(()=>{
   }
   function contents(v,expand=false){
     return `<ol class="chapter-list">${plan[v].map(ch=>`<li>
-      <div class="chapter-row"><a href="#ch-${ch.id}"><span>${pad(short(ch.id))}</span>${esc(ch.title)}</a>
+      <div class="chapter-row"><a href="#ch-${ch.id}" aria-controls="list-${ch.id}" aria-expanded="${expand}"><span>${pad(short(ch.id))}</span>${esc(ch.title)}</a>
       <button type="button" aria-expanded="${expand}" aria-controls="list-${ch.id}" aria-label="Sections of ${esc(ch.title)}" data-sections>${units(ch.sections.length,'section')} ${resultChevron}</button></div>
-      <ol class="subdirs" id="list-${ch.id}" ${expand?'':'hidden'}>${ch.sections.map(sid=>`<li><a href="#${loc(sid)}"><span>${short(sid)}</span>${esc(heads[sid].title)}</a></li>`).join('')}</ol>
+      <div class="chapter-outline" id="list-${ch.id}" ${expand?'':'hidden'}>
+      <div class="chapter-aim"><p>${esc(ch.objective)}</p><a data-direct href="#ch-${ch.id}">Chapter permalink</a></div>
+      <ol class="subdirs">${ch.sections.map(sid=>`<li><a href="#${loc(sid)}"><span>${short(sid)}</span>${esc(heads[sid].title)}</a></li>`).join('')}</ol></div>
     </li>`).join('')}</ol>`;
   }
   function sectionList(ids){
@@ -265,7 +270,7 @@ const Book=(()=>{
       if(b){draw(+b.dataset.page);box.scrollIntoView({block:'nearest'})}
       const link=ev.target.closest('[data-step-link]');
       if(link&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&!ev.shiftKey){
-        const reading=main.querySelector('.book-reading');
+        const reading=link.closest('.inset-reader')||main.querySelector('.book-reading');
         if(reading?.dataset.section===sid&&reading.goToStep){
           ev.preventDefault();
           reading.goToStep(+link.dataset.stepLink);
@@ -334,7 +339,7 @@ const Book=(()=>{
     return (k>1?`<details class="section-summary"><summary>Introduction and notation</summary>${text}${first}</details>`:text)+
       (steps.length>1?`<details class="section-summary"><summary>Subsections <small>${number(steps.length)}</small></summary>${sublist(sid,steps,k)}</details>`:'');
   }
-  async function renderStep(pack,sid,k){
+  async function renderStep(pack,sid,k,inset=false){
     const step=pack.sections[sid].steps[k-1];
     const title=sTitle(sid,step,k);
     let pos=step[2];
@@ -345,16 +350,16 @@ const Book=(()=>{
         const [parsed,entries]=await Promise.all([moduleData(i).then(readFile),noteData(i)]);
         const order=bookOrder(pack.sections[sid],parsed.model);
         if(b>order.length)throw Error('The source and section ranges differ. Reload this page.');
-        return order.slice(a,b).map((j,t)=>entry(parsed,entries,j,sid,k,offset+t+1,pack)).join('');
+        return order.slice(a,b).map((j,t)=>entry(parsed,entries,j,sid,k,offset+t+1,pack,inset?'inline':'chapter')).join('');
       })();
     });
     const groups=await Promise.all(tasks);
     const lines=heads[sid].transitions?.[k]?.slice(1);
     const lead=lines?'<div class="step-intro">'+paragraphs(lines)+'</div>':'';
-    return `<section class="book-step" id="sub-${sid}-${k}" data-step="${k}" tabindex="-1"><h2><span>${short(sid)}.${k}</span> ${esc(title)}${anchor(loc(sid,k),title)}</h2>${lead}${groups.join('')}</section>`;
+    return `<section class="book-step" ${inset?'':'id="sub-'+sid+'-'+k+'"'} data-step="${k}" tabindex="-1"><h2><span>${short(sid)}.${k}</span> ${esc(title)}${anchor(loc(sid,k),title)}</h2>${lead}${groups.join('')}</section>`;
   }
-  function bindReading(sid,pack,k){
-    const box=main.querySelector('.book-reading');
+  function bindReading(sid,pack,k,host){
+    const box=host||main.querySelector('.book-reading');
     if(!document.createElement||!box)return;
     const {steps,files}=pack.sections[sid];
     bindPanels(box);
@@ -387,23 +392,24 @@ const Book=(()=>{
         requestAnimationFrame(()=>{queue=false;observeStep()});
       }
     };
-    window.addEventListener('scroll',scroll,{passive:true});
-    const obs=more&&'IntersectionObserver' in window?new IntersectionObserver(events=>{
+    if(!host)window.addEventListener('scroll',scroll,{passive:true});
+    const obs=!host&&more&&'IntersectionObserver' in window?new IntersectionObserver(events=>{
       if(events.some(x=>x.isIntersecting))advance();
     },{rootMargin:'900px 0px'}):null;
     const pending=new Map();
     // Keep already read passages, disclosures and annotations live. A jump
     // across a large section need only fetch the requested subsection.
     function loadStep(n){
-      const existing=document.getElementById('sub-'+sid+'-'+n);
+      const find=()=>container.querySelector(':scope > [data-step="'+n+'"]');
+      const existing=find();
       if(existing)return Promise.resolve(existing);
       if(pending.has(n))return pending.get(n);
-      const job=renderStep(pack,sid,n).then(markup=>{
+      const job=renderStep(pack,sid,n,!!host).then(markup=>{
         if(!box.isConnected)return;
         const next=Array.from(container.querySelectorAll('.book-step')).find(el=>+el.dataset.step>n);
         if(next)next.insertAdjacentHTML('beforebegin',markup);
         else container.insertAdjacentHTML('beforeend',markup);
-        const target=document.getElementById('sub-'+sid+'-'+n);
+        const target=find();
         bindPanels(target);
         box.querySelectorAll('.step-gap').forEach(gap=>gap.remove());
         let prev=0;
@@ -420,9 +426,9 @@ const Book=(()=>{
           prev=pos;
         }
         last=prev;
-        end.innerHTML=turn(sid,last,steps.length);
+        if(end)end.innerHTML=turn(sid,last,steps.length);
         if(last===steps.length){more?.remove();obs?.disconnect()}
-        scroll();
+        if(!host)scroll();
         return target;
       }).finally(()=>pending.delete(n));
       pending.set(n,job);
@@ -436,9 +442,19 @@ const Book=(()=>{
         if(!el||ticket!==jump||!box.isConnected)return;
         el.focus({preventScroll:true});
         el.scrollIntoView({block:'start'});
-        scroll();
+        if(host)menus.forEach(fn=>fn(n));
+        else scroll();
       }catch{
-        if(box.isConnected&&ticket===jump)location.hash=loc(sid,n);
+        if(!box.isConnected||ticket!==jump)return;
+        if(!host)location.hash=loc(sid,n);
+        else{
+          const retry=document.createElement('button');
+          retry.type='button';
+          retry.className='continue';
+          retry.textContent='Unable to open subsection '+n+'. Retry';
+          retry.onclick=()=>{retry.remove();box.goToStep(n)};
+          container.before(retry);
+        }
       }
     };
     async function advance(){
@@ -451,32 +467,33 @@ const Book=(()=>{
       }catch(err){more.textContent=err.message+' Try again ↓'}
     }
     if(more){more.onclick=advance;obs?.observe(more)}
-    cleanup=()=>{window.removeEventListener('scroll',scroll);obs?.disconnect()};
+    if(!host)cleanup=()=>{window.removeEventListener('scroll',scroll);obs?.disconnect()};
   }
   let cleanup;
   function detach(){cleanup?.();cleanup=null}
-  async function section(sid,k=1,old=''){
+  async function section(sid,k=1,old='',inset=false){
     const head=heads[sid];
     if(!head||k<1||k>Math.max(1,head.steps))return;
     const v=vOf(sid),pack=await readVolume(v);
     const {steps,files}=pack.sections[sid];
-    const text=steps.length?await renderStep(pack,sid,k):
+    const text=steps.length?await renderStep(pack,sid,k,inset):
       '<details class="connections formalization"><summary>Formalization details</summary>'+
       files.map(i=>edition.moduleGuides[i]?`<div class="note-body">${edition.moduleGuides[i]}</div>`:'').join('')+
       '</details>';
     const turner=turn(sid,k,steps.length);
-    const body=trail(sid)+`<div class="reading book-reading" data-section="${sid}" data-start="${k}" ${old?'id="div-'+old+'"':''}>
+    const titleTag=inset?'h2':'h1';
+    const body=(inset?'':trail(sid))+`<div class="${inset?'inset-reader':'reading book-reading'}" data-section="${sid}" data-start="${k}" ${old?'id="div-'+old+'"':''}>
       <article>
-      <div class="section-turn">${turner}</div>
+      ${inset?'':'<div class="section-turn">'+turner+'</div>'}
       <header class="section-title"><div class="eyebrow">${vTitle(v)} · ${v?'Section '+short(sid):'Specifications'}</div>
-      <h1>${esc(head.title)}</h1><div class="book-tools">${head.count?'<span>'+units(head.count,'entry','entries')+'</span>':''}${toolbar()}</div></header>
+      <${titleTag}>${esc(head.title)}</${titleTag}><div class="book-tools">${head.count?'<span>'+units(head.count,'entry','entries')+'</span>':''}${toolbar()}</div></header>
       ${sid==='11.4.1'&&k===1?openingDefinition():''}
       ${intro(sid,steps,k)}
       <div class="chapter-text">${text}</div>
       ${steps.length>k?'<button class="continue" type="button">Continue reading ↓</button>':''}
-      ${sourceIndex(head.files)}<div class="last-turn">${turner}</div>
+      ${sourceIndex(head.files)}${inset?'':'<div class="last-turn">'+turner+'</div>'}
       </article></div>`;
-    return {title:head.title,body,bind:()=>bindReading(sid,pack,k)};
+    return {title:head.title,body,bind:host=>bindReading(sid,pack,k,host)};
   }
   async function oldSection(div){
     const ids=legacy[div];
@@ -528,6 +545,7 @@ const Book=(()=>{
         const box=document.getElementById(b.getAttribute('aria-controls'));
         box.hidden=!box.hidden;
         b.setAttribute('aria-expanded',String(!box.hidden));
+        b.previousElementSibling.setAttribute('aria-expanded',String(!box.hidden));
       }
     });
     main.addEventListener('toggle',ev=>{
@@ -546,6 +564,9 @@ const Book=(()=>{
     for(const [k,row] of Object.entries(survey)){
       const prose=[...row.conclusion||[],...row.idea||[]].join(' ');
       addReferences(prose,{k,role:'Survey',label:row.title},row.links.map(([,tag])=>tag));
+    }
+    for(const {id,name,tag,source,idea} of problemById.values()){
+      addReferences(idea||'',{k:id,role:'Topic',label:name},[tag,source].filter(k=>k?.startsWith('X')));
     }
     for(const c of byChapter.values())directory.push({id:'ch-'+c.id,title:c.title,info:vTitle(vOf(c.id))+' · Chapter '+short(c.id),keywords:c.objective});
     for(const [id,h] of Object.entries(heads)){

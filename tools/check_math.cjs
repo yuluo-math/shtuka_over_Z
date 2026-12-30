@@ -117,6 +117,10 @@ async function run(){
     for(const [k,e] of Object.entries({...edition.topics,...edition.divisions})){
       passage(k,e.body);passage(k,e.summary);passage(k,e.title);
     }
+    for(const {id,name,scope,idea} of vm.runInContext('problemById.values()',api)){
+      passage(id,name);passage(id,scope);
+      if(idea)passage(id,api.paragraphs([idea]));
+    }
     const survey=vm.runInContext('survey',api);
     for(const [id,row] of Object.entries(survey)){
       passage(id,row.title);passage(id,row.lead);

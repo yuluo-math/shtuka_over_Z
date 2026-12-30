@@ -1,18 +1,116 @@
 # Shtukas over ℤ
 
-[Main Results](https://yuluo-math.github.io/shtuka_over_Z/) · [Volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Full G026 guide](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026)
+[Home](https://yuluo-math.github.io/shtuka_over_Z/) · [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) · [15 volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) · [Contribute](#contribute)
 
-The survey starts with [the definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#G026). Its seven themes connect 29 statements, followed by 16 thematic notes. Select a title to read the conclusion and the idea of the proof. Under **Where to read**, a volume and section number takes you to the surrounding chapter. A mathematical title opens the cited entry in place. Use **Full statement and proof** to inspect the hypotheses and the submitted argument.
+An English mathematical reading edition of the [pinned GLₙ development](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). The aim is a self-contained book in which every definition and proof can be read before opening the underlying Lean.
 
-Choose **Aa** in the header to set text size, line spacing and text width. The browser saves these choices locally when storage is available. **Restore defaults** returns to the original typography.
+**Mathematical status.** The index reports the formulations and arguments in this particular submission. A familiar name can refer to a restricted case. Specification placeholders, conditional implications, submitted proofs and independent mathematical reviews carry different meanings. Many entries still have only an automatic draft. No completeness count or automated site check certifies a proof.
 
-Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar is a single outline. Open a volume, chapter or section to see the next level without leaving your place. Choose a subsection to read it. When you move within a section, the reader keeps previously opened passages and proofs.
+On the [homepage](https://yuluo-math.github.io/shtuka_over_Z/), select a name such as [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc) or [Mumford–Tate](https://yuluo-math.github.io/shtuka_over_Z/#problem-mumford-tate). Each opens in place with its scope and sources. The [extended survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) connects 29 main statements in seven themes and includes 16 further notes.
 
-Browse all 15 volumes and their chapters on the homepage. Each chapter opens to show its sections. The 190 original division links still work. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
+Choose a chapter title to begin reading. The section count toggles the outline alone. Select any section to unfold its introduction, statements, proofs and source files. **Continue reading** adds passages without closing earlier proofs. Use **Permalink** for a separate address. **Aa** adjusts size, spacing and line width. Press **/** to search.
 
-Start with [the definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement). The [construction and proof of Theorem D](https://yuluo-math.github.io/shtuka_over_Z/#theorem-d) use a fixed system of places. The next chapter [constructs a common system](https://yuluo-math.github.io/shtuka_over_Z/#assembly) for the arithmetic applications. The last chapter explains the [additional assertion for every base](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026). Each mathematical citation expands in place and the source is available with the entry.
+## Contribute
 
-This repository provides source navigation and reading notes. The links distinguish the specification in Challenge.lean from declarations in the solution. The checks compare the edition with the written source. They do not run Lean or certify the proofs.
+Human authors and agents can take one small task at a time. Start with [AGENTS.md](AGENTS.md). The public clone includes the reader, the source archive, the current English texts, the review registers, and the tools to prepare a proposal. An agent with read access can work offline and deliver a patch. Posting a claim and submitting a pull request require a GitHub identity authorized to do so.
+
+### 1. Find and claim a task
+
+Use Python 3.11 or later and Node.js 22 or later. No package install, Lean checkout, private working directory or API key is needed for a writing task. A shallow clone avoids downloading historical editions.
+
+~~~sh
+git clone --depth 1 https://github.com/yuluo-math/shtuka_over_Z.git
+cd shtuka_over_Z
+python3 -B tools/queue.py --stats
+python3 -B tools/queue.py --limit 10
+python3 -B tools/queue.py --section 2.1.1 --limit 5 --json
+~~~
+
+The queue lists missing individual notes in book order. It excludes existing notes and pending files in this checkout. The command supports `--volume 2` or a single section and defaults to XI when it has work, then the first volume with available tags. **The queue cannot see other forks or live reservations.**
+
+1. Pick one declaration or a few closely related ones. Look up each exact tag in [issues](https://github.com/yuluo-math/shtuka_over_Z/issues) and [pull requests](https://github.com/yuluo-math/shtuka_over_Z/pulls), including closed work.
+2. Comment **In progress** with the exact tags and contributor on the available issue, or [open a task](https://github.com/yuluo-math/shtuka_over_Z/issues/new?template=editorial-task.yml). Recheck for simultaneous claims. Coordinate overlapping work in that thread.
+3. Use a branch in your fork. Keep one proposal per canonical tag so contributors can work independently within the same section. Use the issue for questions and for corrections to existing notes, anonymous examples, or tasks that need a wider change.
+
+### 2. Read and write
+
+Replace the example address with an available tag. The first command prints the exact declaration with its source URL and inferred context. Read the surrounding file as well. Check imports, section variables, quantifier order, hypotheses and the actual proof terms.
+
+~~~sh
+TAG=X014066N00001
+node tools/contribute.cjs show "$TAG"
+python3 -B tools/archive.py "$TAG"
+node tools/contribute.cjs start "$TAG"
+~~~
+
+Edit the resulting `contributions/TAG.json`. The filename must match the tag. Each string is a paragraph. Use doubled backslashes in JSON and one display per paragraph. Link supporting declarations with `[descriptive label](TAG)`. For example, the following proposal explains the empty-set convention of [a small counting lemma](https://yuluo-math.github.io/shtuka_over_Z/#X000001N00004).
+
+~~~json
+{
+  "tag": "X000001N00004",
+  "title": "Nonnegativity of uniform probability",
+  "statement": [
+    "Let \\(\\Omega\\) be a finite set and let \\(p\\) be a predicate on it. Its [uniform probability](X000001N00001) satisfies",
+    "\\[0\\leq \\operatorname{pr}(p).\\]"
+  ],
+  "proof": [
+    "The numerator counts the elements satisfying \\(p\\). Both this count and the cardinality of \\(\\Omega\\) are nonnegative. For nonempty \\(\\Omega\\) the denominator is positive, so the quotient is nonnegative. For the empty set the convention \\(0/0=0\\) gives the same conclusion."
+  ]
+}
+~~~
+
+Give a precise English statement followed by a complete argument. Explain why each key result applies. For a definition, motivate the construction and explain the conditions. Use an empty proof array when no proof is applicable. Describe assumptions and unresolved steps honestly. Never supply a fictitious argument for a placeholder. See [the writing standards](AGENTS.md#read-the-source-and-write-the-proposal).
+
+### 3. Check and submit
+
+~~~sh
+node tools/contribute.cjs check "contributions/$TAG.json"
+node tools/contribute.cjs check
+git diff --check
+~~~
+
+The checker verifies the pinned source digest, declaration, schema, required proof fields, citations and formula rendering. It cannot evaluate mathematical truth. Re-read every statement and proof against the source. Never run code from an untrusted proposal.
+
+Open a PR against `main` with only the claimed JSON files. Link the issue, describe source comparisons and AI assistance, and list uncertainties using [the PR template](.github/PULL_REQUEST_TEMPLATE.md). Comment **Ready for review** with the PR link. If stopping, leave completed and remaining tags and say **Available** or **Blocked**. If you lack posting access, send the proposal files and a proposed issue description to your collaborator through your authorized channel.
+
+### A task brief for another agent
+
+> Read README.md and AGENTS.md. Choose one available group of at most three related tags in the requested section. Check for duplicate claims and coordinate through the issue when authorized. Read the pinned source, write textbook English with complete proofs and clickable citations, run the proposal checker, and give a tag-by-tag handoff with source lines, checks and uncertainties. Return the proposal files or an authorized pull request. Leave all review records and release branches untouched.
+
+## Integrating accepted proposals
+
+Maintainers should inspect the proposed JSON with the trusted tools on the target branch. Review the mathematical arguments and citations before publication. The staging command exports **all** pending JSON files from this checkout. Use a clean integration branch with just the approved batch. The export directory must be new or empty and outside the clone.
+
+~~~sh
+node tools/test_contribute.cjs
+node tools/contribute.cjs check
+PACK=$(mktemp -d)
+node tools/contribute.cjs stage "$PACK"
+python3 -B tools/build_notes.py --authors "$PACK" --archive
+python3 -B tools/build_book.py
+python3 -B tools/build_survey.py
+python3 -B tools/refresh.py
+python3 -B tools/check_book.py
+node tools/check_math.cjs
+node check.cjs --comparisons
+~~~
+
+Inspect the resulting notes and review counts. Retire only the successfully imported proposal files in the same integration change, then run `node tools/contribute.cjs check` again. The published text now lives in `library/notes/`. Git history retains the proposal. Do not leave a file in the queue after its tag has an individual note. Rebuild shared indexes once per merged batch to minimize conflicts.
+
+Staging awards no review credit. For a separate internal source comparison, a maintainer can supply `$PACK/community/quality/NNNNNN.json` alongside the corresponding content file, keyed by canonical tag with boolean `statement` and `proof` and a specific `review` report. Run `python3 -B tools/build_book.py --authors "$PACK"` in place of the ordinary book build. Never reuse a comparison for changed mathematical text. A stale fingerprint requires a fresh comparison or removal of the obsolete credit. Independent reviews require separate evidence in `content/independent-reviews.json`.
+
+### Source and editing map
+
+| Task | Files |
+| --- | --- |
+| Inspect the original Lean | `library/lean/*.pack`, `library/modules/*.pack`, [revision lock](library/source.lock.json) |
+| Write a new entry | `contributions/XnnnnnnNnnnnn.json` from `tools/contribute.cjs start` |
+| Edit the subject index and the opening guide | `problems.js`, `home.js`, `guide.js` |
+| Edit the 29 statements and 16 notes | `content/survey.json` and `content/topics.json`. Use the syntax in [build_survey.py](tools/build_survey.py) and regenerate `survey.js`. |
+| Arrange a section | `content/chapters.json`, `content/subsections.json`, `content/previous-steps.json` |
+| Check published text and editorial records | `library/notes/`, `content/reviews.json`, `content/independent-reviews.json` |
+
+Run `python3 -B tools/archive.py --verify` to check all 129,497 archived files. On POSIX systems, `python3 -B tools/archive.py --all --output ../lean-texts` recreates the source tree in a separate directory. This extracts Lean texts only. To compile Lean or regenerate upstream tables from scratch, use the pinned project and external inputs described below.
 
 ## Mathematical notation
 
@@ -71,6 +169,7 @@ Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
 ```sh
 python3 -B tools/build_notes.py
 python3 -B tools/build_book.py
+python3 -B tools/build_survey.py --check
 python3 -B tools/check_book.py
 python3 -B tools/refresh.py
 python3 -B tools/check_inventory.py
@@ -102,6 +201,19 @@ node --max-old-space-size=3200 tools/build_mentions.cjs --mathlib="$MATHLIB"
 node tools/check_mentions.cjs --mathlib="$MATHLIB"
 ```
 
-To add English notes, edit the JSON entries in `library/notes` and the chapter titles in `content/titles.json`. File introductions are in `content/module_guides.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
+For new English notes use the [proposal workflow](#contribute). Maintainers can revise existing entries in `library/notes` and the chapter titles in `content/titles.json`. File introductions are in `content/module_guides.json`. `tools/build_notes.py` checks the tag, source range, allowed markup and cross-references. The note register and the HTML asset hashes are generated files. The source index can be rebuilt from the matching frozen inventory with `tools/build_index.py`. The concordance uses the upstream comparator file, Challenge file and solution checkout. See `tools/build_concordance.py --help` for the inputs. Do not treat the specification placeholders as proof terms.
 
 GitHub Pages publishes from the root of `gh-pages`. After checking changes on `main`, fast-forward `gh-pages` to the tested commit to release the site.
+
+### Optional interaction tests
+
+The writing and static checks above use bundled dependencies. The DOM tests additionally use Node.js 22.12+ or 24+ and jsdom. Keep this optional install outside the repository.
+
+~~~sh
+DEPS=$(mktemp -d)
+npm install --prefix "$DEPS" --ignore-scripts --no-audit --no-fund jsdom@27.4.0
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --topics
+~~~
+
+These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. A DOM test cannot assess visual layout or browser-specific font metrics.

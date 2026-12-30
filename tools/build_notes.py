@@ -3,11 +3,18 @@
 
     python3 tools/build_notes.py
     python3 tools/build_notes.py --authors WORKDIR --source CHECKOUT
+    python3 -B tools/build_notes.py --authors WORKDIR --archive
 
 No drafts or work logs are read from the upstream project. When --authors is used,
 WORKDIR has an editor's content/ subdirectory per contributor. Select only content
 already compared to the cited source for publication as explanatory notes. This
 checks links, coordinates and file hashes, not the mathematical reasoning itself.
+
+Choose --source to check against a checkout, or --archive to verify each noted
+module against the bundled Lean source and its pinned SHA-256 without consulting
+any checkout or contributor source directories. With no --authors, --archive
+also works on the published notes alone. Both modes rebuild the register.
+For a read-only check of every archived module use tools/archive.py --verify.
 """
 import argparse,base64,collections,functools,gzip,hashlib,json,re
 from html.parser import HTMLParser
@@ -97,13 +104,18 @@ def search_index(bank):
     return hashlib.sha256(table.read_bytes()).hexdigest()[:12]
 
 def run(options):
+    archive_reader=None
+    if getattr(options,'archive',False):
+        from archive import Archive
+        archive_reader=Archive(LIB,index=M,paths=PATHS)
+    if options.authors and not (options.source or archive_reader):
+        raise ValueError('--authors requires --source CHECKOUT or --archive')
     H.mkdir(exist_ok=True)
     bank=collections.defaultdict(dict)
     if not options.fresh:
         for path in sorted(H.glob('*.json')):
             for item in read(path):bank[int(path.stem)][item['id']]=item
     if options.authors:
-        assert options.source
         for folder in sorted(options.authors.iterdir()):
             if not folder.is_dir():continue
             refs=optional(folder/'refs.json')
@@ -134,7 +146,11 @@ def run(options):
     pending=[]
     for i in sorted(bank):
         m=record(i)
-        if options.source:
+        if archive_reader:
+            # Sorted file numbers let the reader decompress each text batch
+            # once. Reuse the module index batch already cached by record().
+            text=archive_reader.source(i,m)
+        elif options.source:
             roots=[options.source]
             if options.authors:
                 roots.extend(options.authors.glob('*/source'))
@@ -170,7 +186,7 @@ def run(options):
                     # An expression of type Prop defines a proposition. It
                     # supplies no inhabitant of that proposition.
                     assert not row['proof'] and int(key[8:])==row['start']
-                    if options.source:
+                    if options.source or archive_reader:
                         assert re.match(r'\s*example\s*:\s*Prop\s*:=',text.splitlines()[row['start']-1]),k
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
@@ -349,10 +365,15 @@ def run(options):
     (ROOT/'edition.js').write_bytes(b'const edition = '+encode(register)+b';\n')
     print(len(known),'English notes in',len(bank),'modules,',total_proofs,'proofs or verifications,',nrefs,'inline links,',len(divisions),'divisions.')
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--source',type=Path)
+    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
+    sources=ap.add_mutually_exclusive_group()
+    sources.add_argument('--source',type=Path,metavar='CHECKOUT',help='validate against a Lean checkout')
+    sources.add_argument('--archive',action='store_true',help='validate against the bundled pinned Lean archive')
     ap.add_argument('--authors',type=Path)
     ap.add_argument('--skip',nargs='*',type=int,default=[])
     ap.add_argument('--fresh',action='store_true')
     ap.add_argument('--no-local',action='store_true')
-    run(ap.parse_args())
+    options=ap.parse_args()
+    if options.authors and not (options.source or options.archive):
+        ap.error('--authors requires --source CHECKOUT or --archive')
+    run(options)

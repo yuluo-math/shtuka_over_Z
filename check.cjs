@@ -64,9 +64,26 @@ async function test(){
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-  const core=new Set(['home','main-results','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const core=new Set(['home','main-results','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const {survey,resultGroups}=vm.runInContext('({survey,resultGroups})',api);
   const sections=await vm.runInContext("dataFile('book/where.pack')",api);
+  const names=vm.runInContext('Array.from(problemById.values())',api);
+  assert.deepEqual([...new Set(names.map(x=>x.tag).filter(k=>k.startsWith('G')))].sort(),Object.keys(tags).filter(k=>k.startsWith('G')).sort());
+  for(const {id,name,scope,tag,source,idea} of names){
+    assert(name&&scope&&/^problem-[a-z-]+$/.test(id),id);
+    const support=Array.from((idea||'').matchAll(/\]\(#([^)]+)\)/g),m=>m[1]);
+    if(tag.startsWith('X'))assert(idea&&support.some(k=>k!==tag),'Missing argument '+id);
+    for(const dest of [tag,source,...support].filter(Boolean)){
+      if(Object.hasOwn(survey,dest))continue;
+      if(dest.startsWith('Challenge.lean#L')){
+        const [,a,b]=dest.match(/#L(\d+)(?:-L(\d+))?$/);
+        assert(+a>=1&&+(b||a)>=+a&&+(b||a)<=(await api.moduleData(2911)).lines,dest);
+      }else{
+        assert(/^X\d{6}N\d{5}$/.test(dest),dest);
+        assert((await api.moduleData(+dest.slice(1,7)))?.headers[+dest.slice(8)-1],dest);
+      }
+    }
+  }
   const sequence=Object.values(resultGroups).flatMap(row=>row[3]);
   assert.deepEqual(sequence.slice().sort(),Object.keys(tags).sort());
   assert.deepEqual(Object.keys(survey).sort(),Object.keys(tags).sort());
@@ -114,6 +131,7 @@ async function test(){
       if(href.startsWith('#'))refs.add(href.slice(1));
       else{
         const u=new URL(href);
+        if(href==='https://github.com/yuluo-math/shtuka_over_Z#contribute')continue;
         assert.equal(u.origin,'https://github.com');
         if(u.pathname.startsWith('/leanprover-community/mathlib4/')){
           assert(u.pathname.startsWith('/leanprover-community/mathlib4/blob/'+edition.mentions.mathlib.revision+'/Mathlib/')&&u.hash,href);
@@ -215,7 +233,7 @@ async function test(){
     if(chapters.some(c=>api.chapterId(c)===id))assert(html.includes('Lean source for this chapter'),id);
     if(id==='notes'&&edition.mentions?.entries)assert(html.includes('Coverage of the English edition'));
     if(['home','volumes','tags','main-results'].includes(id)||Object.hasOwn(tags,id)){
-      assert(html.includes('>Main Results</h1>')&&!/tag index/i.test(html));
+      assert(html.includes('>Main Results</h2>')&&html.includes('id="home"')&&!/tag index/i.test(html));
       assert(html.indexOf('id="main-results"')<html.indexOf('id="volumes"'));
       assert.deepEqual([...html.matchAll(/<details class="result" id="([GSAW]\d{3})">/g)].map(m=>m[1]),sequence);
     }
@@ -225,7 +243,7 @@ async function test(){
       for(const [i,[,bookNum,body]] of sections.entries()){
         assert.equal(+bookNum,volumes[i].number);
         const targets=Array.from(body.matchAll(/href="#ch-([\d.]+)"/g),m=>m[1]);
-        assert.equal(targets.join(','),book.volumes[i+1].map(c=>c.id).join(','));
+        assert.equal([...new Set(targets)].join(','),book.volumes[i+1].map(c=>c.id).join(','));
         for(const c of book.volumes[i+1])for(const sid of c.sections)assert(body.includes('href="#s-'+sid+'"'));
       }
       for(const c of chapters)assert(html.includes('href="#'+api.chapterId(c)+'"'));

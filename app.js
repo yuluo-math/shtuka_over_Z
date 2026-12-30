@@ -65,6 +65,9 @@ directory.push({id:'find-notes',title:'Search English statements and proofs',inf
 directory.push({id:'notes',title:'Mathematical notes',info:'English edition',keywords:'proofs theorems definitions chapters'});
 directory.push({id:'challenge',title:'Challenge statements and solutions',info:'5,231 entries',keywords:'Challenge.lean submitted proofs specification definitions instances p-curvature'});
 directory.push({id:'concordance',title:'Challenge concordance',info:'3,858 targets',keywords:'specification comparator'});
+for(const {id,name,tag,subject,scope,idea} of problemById.values()){
+  directory.push({id,title:name,info:subject+' · '+tag,keywords:scope+' '+tag+' '+plain(idea||'')});
+}
 Book.register(directory);
 Book.install();
 function readable(str){
@@ -99,10 +102,11 @@ function book(v) {
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
     </summary>
     <div class="book-body">
+      <p class="volume-aim">${esc(v.scope)}</p>
       ${n===11?shtukaContents():''}
       ${Book.contents(n)}
       ${n===15?related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join(''):''}
-      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
+      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} permalink ${arrow}</a>
     </div>
   </details>`;
 }
@@ -110,7 +114,7 @@ function shtukaContents(){
   return `<nav class="shtuka-contents" aria-label="Shtukas over ℤ">${chapters.map((c,i)=>`<a href="#${chapterId(c)}"><span>${i+1}</span>${c.title}</a>`).join('')}<a href="#shtuka-files">Lean source files</a></nav>`;
 }
 function home(){
-  return mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
+  return frontPage()+mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
     <div class="vol-heading"><h2>Volumes</h2>
       <p>${volumes.length} volumes · ${Object.values(monograph.volumes).flat().length-1} chapters · ${number(monograph.total.entries)} entries including the appendix · <a href="#progress">Editorial progress</a></p>
     </div>
@@ -150,6 +154,7 @@ function bindContents(){
     for(const b of books)b.open=expand;
     for(const b of main.querySelectorAll('[data-sections]')){
       b.setAttribute('aria-expanded',String(expand));
+      b.previousElementSibling.setAttribute('aria-expanded',String(expand));
       document.getElementById(b.getAttribute('aria-controls')).hidden=!expand;
     }
     sync();
@@ -250,13 +255,15 @@ async function route() {
   const jumpTo=volumes.find(v=>'book-'+v.number===id);
   const v=volumes.find(v=>'vol-'+v.number===id);
   const isTag=Object.hasOwn(tags,id),group=id.startsWith('group-')&&Object.hasOwn(resultGroups,id.slice(6));
-  const isHome=['home','main','tags','main-results','volumes'].includes(id)||!!jumpTo||group||isTag;
+  const problem=problemById.get(id);
+  const isHome=!!problem||['home','main','tags','main-results','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);
     if(!jumpTo&&id!=='volumes'){
-      title=isTag?id+' · '+resultName(id):'Main Results';view='tags';
+      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':'Main Results';
+      view=id==='home'?'home':'tags';
     }
-    if(jumpTo||id==='volumes'||group||isTag)focus=id;
+    if(jumpTo||['volumes','main-results','survey'].includes(id)||group||isTag||problem)focus=id;
     // Preserve other disclosures when following a bookmark within the contents.
     if(!main.querySelectorAll('#main-results').length)body=home();
   }
@@ -299,10 +306,11 @@ async function route() {
     if(isTag&&document.createElement)fillCitation(target.querySelector('.result-content'),id);
     target=target.querySelector('summary');
   }
+  if(problem&&document.createElement)openProblem(target,true);
   target.focus({preventScroll:true});
   if(focus)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
-const norm = s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[_./-]/g,' ').trim();
+const norm = s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[_./‐‑–—-]/g,' ').trim();
 function search(){
   if(queueSearch())return;
   const q=norm(input.value), words=q.split(/\s+/);
@@ -337,6 +345,8 @@ document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   const a=e.target.closest('a[href^="#"]');
   if(!a)return;
+  if(a.hasAttribute('data-problem')){e.preventDefault();openProblem(a);return}
+  if(InlineBook.choose(a)){e.preventDefault();return}
   if(toggleCitation(a)){e.preventDefault();return}
   if(a.hash===location.hash){e.preventDefault();route()}
 });
