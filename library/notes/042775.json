@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X042775N00001",
+    "start": 11,
+    "end": 18,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.grid",
+    "kind": "Theorem",
+    "title": "Choosing a grid interval",
+    "body": "<p>Let \\(r,x,L\\in\\mathbf R\\), \\(A\\in\\mathbf N\\) with \\(r&gt;0\\), \\(0\\le x\\le L\\) and \\(L/r&lt;A\\). There is an integer \\(0\\le i&lt;A\\) with \\(ir\\le x&lt;ir+r\\).</p>",
+    "proof": "<p>Take \\(i=\\lfloor x/r\\rfloor\\). Nonnegativity of \\(x/r\\) gives \\(i\\ge0\\), while \\(i\\le x/r\\le L/r&lt;A\\). Multiply \\(i\\le x/r&lt;i+1\\) by \\(r&gt;0\\) to obtain both inequalities.</p>"
+  },
+  {
+    "id": "X042775N00002",
+    "start": 20,
+    "end": 60,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.pieces",
+    "kind": "Theorem",
+    "title": "A finite cover reaching the cusp",
+    "body": "<p>Assume <a href=\"#X038193N00041\">\\(J_2\\)</a> and <a href=\"#X038193N00042\">\\(J_3\\)</a>. There exist \\(n\\le65536^{100}\\) <a href=\"#X038193N00039\">algebraic chain pieces</a> \\(D_i\\) whose domains cover \\(\\{z:\\lvert\\Re z\\rvert&lt;1,\\ \\Im z&gt;3/4\\}\\).</p>",
+    "proof": "<p>Set \\(A=10^{226}\\) and \\(r=10^{-224}/2\\). Then \\(20/r&lt;A\\). For \\(0\\le i,k&lt;A\\) form centers \\(z_{ik}=-1+ir+\\mathrm i(3/4+kr)\\). If the height is at most twenty, take a piece containing \\(B(z_{ik},2r)\\) by \\(J_2\\). For larger heights use any piece from \\(J_3\\), for instance the one centered at zero. Additionally choose the seventeen pieces of \\(J_3\\) at \\(a_j=-1+j/8\\) for \\(0\\le j&lt;17\\). Reindex these finite families together. Their size is \\(A^2+17=10^{452}+17\\le65536^{100}\\).</p><p>For a point of height at least twenty apply the <a href=\"#X042775N00001\">grid lemma</a> to \\(\\Re z+1\\in[0,2]\\) with step \\(1/8\\) and seventeen indices. One obtains \\(\\lvert\\Re z-a_j\\rvert\\le1/8\\), placing the point in the corresponding cusp piece. Below height twenty, apply the grid lemma to \\(\\Re z+1\\) and \\(\\Im z-3/4\\), both in \\([0,20]\\), with step \\(r\\). The resulting center has height at most \\(\\Im z\\) and the real and imaginary differences are each in \\([0,r)\\). Thus the distance is below \\(2r\\), placing the point in the chosen bounded height piece.</p>"
+  },
+  {
+    "id": "X042775N00003",
+    "start": 62,
+    "end": 64,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.bb",
+    "kind": "Definition",
+    "title": "The recursive product bound",
+    "body": "<p>For \\(c,N,M\\in\\mathbf N\\) define \\(B_c(N,M)\\) recursively by</p><div class=\"formula\">\\(B_c(0,M)=(M+2)^{4(M+1)^2},\\qquad B_c(N+1,M)=(M+100)^c B_c(N,(M+100)^c).\\)</div><p>The initial count is the one for the <a href=\"#X038193N00018\">chain without generators</a>. Each new factor changes both the prefactor and the argument of the preceding count by the same power of \\(M+100\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X042775N00004",
+    "start": 66,
+    "end": 73,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.auxBound_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of the recursive bound",
+    "body": "<p>For every \\(c,N\\in\\mathbf N\\), the <a href=\"#X042775N00003\">bound</a> \\(B_c(N,M)\\) is nondecreasing in \\(M\\).</p>",
+    "proof": "<p>Induct on \\(N\\). At zero, \\(M+2\\) and \\(4(M+1)^2\\) are nondecreasing and the base is at least one. First increase the base and then the exponent to compare two inputs. At the next stage \\((M+100)^c\\) is nondecreasing, hence so is its image under \\(B_c(N,\\cdot)\\) by induction. Their product is nondecreasing since both factors are nonnegative.</p>"
+  },
+  {
+    "id": "X042775N00005",
+    "start": 75,
+    "end": 94,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.bb_le_pow_mul",
+    "kind": "Theorem",
+    "title": "Replacing intermediate arguments by a single bound",
+    "body": "<p>For \\(c,N,M,y\\in\\mathbf N\\) with \\(c\\ge1\\), if \\((M+100)^{(c+1)^N}\\le y\\), then</p><div class=\"formula\">\\(B_c(N,M)\\le y^N B_c(0,y).\\)</div>",
+    "proof": "<p>For \\(N=0\\) the hypothesis reads \\(M+100\\le y\\), so <a href=\"#X042775N00004\">monotonicity</a> proves the assertion. For the successor let \\(u=(M+100)^c\\). Since \\(c\\ge1\\), we have \\(u\\ge M+100\\) and \\(u+100\\le u(M+100)=(M+100)^{c+1}\\). Thus</p><div class=\"formula\">\\((u+100)^{(c+1)^N}\\le(M+100)^{(c+1)^{N+1}}\\le y.\\)</div><p>In particular \\(u\\le y\\) because the exponent on \\(u+100\\) is positive. By the <a href=\"#X042775N00003\">recursion</a> and induction, \\(B_c(N+1,M)=uB_c(N,u)\\le y\\cdot y^NB_c(0,y)=y^{N+1}B_c(0,y)\\).</p>"
+  },
+  {
+    "id": "X042775N00006",
+    "start": 96,
+    "end": 127,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.final",
+    "kind": "Theorem",
+    "title": "Absorbing the cover and product costs in six exponentials",
+    "body": "<p>For \\(c,n,N,M\\in\\mathbf N\\) suppose \\(1\\le c\\), \\(c+1\\le2^{11}\\), \\(n\\le65536^{100}\\) and \\(N\\le M\\). Then with the <a href=\"#X018547N00001\">tower</a> \\(T_k\\) and <a href=\"#X042775N00003\">recursive bound</a> one has</p><div class=\"formula\">\\(n^N B_c(N,6M)\\le T_6(M+16).\\)</div>",
+    "proof": "<p>Set \\(M'=2^{M+16}=65536\\cdot2^M\\). Since \\(M&lt;2^M\\), we have \\(M'\\ge65536\\), \\(N\\le M'\\) and \\(6M+100\\le M'\\). By <a href=\"#X037257N00001\">tower composition</a>, \\(T_6(M+16)=T_5(M')\\). We have</p><div class=\"formula\">\\((c+1)^N\\le(2^{11})^N=(2^N)^{11}\\le(M')^{11}.\\)</div><p>With \\(6M+100\\le T_1(M')\\), the <a href=\"#X037257N00011\">power estimate</a> at level zero and exponent parameter eleven gives \\((6M+100)^{(c+1)^N}\\le Y=T_2(M')\\). By <a href=\"#X042775N00005\">the preceding lemma</a>, \\(B_c(N,6M)\\le Y^N B_c(0,Y)\\).</p><p>Each of \\(n^N,Y^N,B_c(0,Y)\\) is bounded by \\(T_4(M')\\). Indeed \\(n\\le(M')^{100}\\le T_1(M')\\) by <a href=\"#X037257N00010\">power absorption</a>. Since \\(N\\le M'\\), the power estimate at level zero gives \\(n^N\\le T_2(M')\\le T_4(M')\\). At level two, \\(Y\\le T_3(M')\\) and \\(N\\le Y\\), giving \\(Y^N\\le T_4(M')\\). For the last factor, \\(Y\\ge65536\\) by <a href=\"#X037257N00007\">tower growth</a>, so \\(Y+2\\le Y^2\\le T_3(M')\\) and \\(4(Y+1)^2\\le Y^3\\). Apply the power estimate at level two with exponent parameter three to get \\((Y+2)^{4(Y+1)^2}\\le T_4(M')\\). Multiply the three bounds and use power absorption at level four to get \\(T_4(M')^3\\le T_5(M')\\).</p>"
+  },
+  {
+    "id": "X042775N00007",
+    "start": 129,
+    "end": 132,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.Step",
+    "kind": "Definition",
+    "title": "The cost of adding one complex factor",
+    "body": "<p>For \\(c\\in\\mathbf N\\) and a chain \\(D\\) on \\(\\mathbf C\\), the one factor condition requires the <a href=\"#X038193N00012\">frame conditions</a> for \\(30,\\xi_0\\) and the following property. For every chain \\(C\\) on a finite dimensional real normed space \\(X\\) satisfying the frame conditions for \\(30,\\xi\\) and every nondecreasing <a href=\"#X038193N00007\">Khovanskii bound</a> \\(b\\) on \\(C\\), the product \\(C\\times D\\) must have bound</p><div class=\"formula\">\\(M\\longmapsto (M+100)^c b((M+100)^c).\\)</div><p>This gives the induction step in <a href=\"#X042775N00003\">the recursive product bound</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X042775N00008",
+    "start": 134,
+    "end": 162,
+    "name": "ModularCurvesEffective.K.KhovanskiiModularBound.tower",
+    "kind": "Theorem",
+    "title": "Iterating the addition of complex factors",
+    "body": "<p>Assume <a href=\"#X038193N00018\">\\(K_3\\)</a>. Let \\(c,N\\in\\mathbf N\\) and suppose \\(D_i\\) for \\(0\\le i&lt;N\\) are chains on \\(\\mathbf C\\) satisfying the <a href=\"#X042775N00007\">one factor condition</a> at \\(c\\). There exist a finite dimensional real normed space \\(X\\), a chain \\(C\\) on \\(X\\), a frame \\(\\xi\\) satisfying the frame conditions for degree thirty, and a bijective continuous real linear map \\(\\varphi:\\mathbf C^N\\to X\\) such that \\(C\\) has bound \\(B_c(N,\\cdot)\\) and \\(\\varphi\\) sends tuples with \\(z_i\\in U_{D_i}\\) into \\(U_C\\). Moreover for every \\(i,d\\) and \\(g\\in\\operatorname{Pol}_{D_i}(d)\\) there is \\(f\\in\\operatorname{Pol}_C(d)\\) with \\(g(z_i)=f(\\varphi(z))\\) for every \\(z\\in\\mathbf C^N\\).</p>",
+    "proof": "<p>Induct on \\(N\\). For zero take \\(X=\\mathbf C^0\\) with the full domain, no generators and the identity frame and map. The frame derivative conditions are vacuous. Zero is a nonnegative polynomial exhaustion since every subset of this singleton is compact, and no nonzero tangent direction exists. The bound is \\(K_3\\), and the coordinate claim is vacuous.</p><p>For \\(N+1\\) apply induction to the tail \\(D_1,\\ldots,D_N\\), obtaining \\(X,C,\\xi,\\varphi\\). Take \\(X\\times\\mathbf C\\), the chain \\(C\\times D_0\\) with its <a href=\"#X042178N00008\">product frame</a>, and</p><div class=\"formula\">\\(z\\longmapsto\\big(\\varphi(z_1,\\ldots,z_N),z_0\\big).\\)</div><p>This map is continuous real linear. Equality of images fixes the first coordinate \\(z_0\\) and the entire tail by injectivity of \\(\\varphi\\). Given any pair, lift its first component by \\(\\varphi\\) and prepend the second component, proving surjectivity. The domain inclusion follows separately for both factors. Because \\(B_c(N,\\cdot)\\) is <a href=\"#X042775N00004\">nondecreasing</a>, the one factor condition for \\(D_0\\) gives exactly \\(B_c(N+1,\\cdot)\\) by <a href=\"#X042775N00003\">recursion</a>. Finally a polynomial of coordinate zero lifts by the <a href=\"#X042178N00005\">second projection</a>. For any other coordinate take its inductive lift on \\(C\\) and compose with the <a href=\"#X042178N00004\">first projection</a>, proving the global equality and preserving degree.</p>"
+  },
+  {
+    "id": "X042775N00009",
+    "start": 170,
+    "end": 205,
+    "name": "ModularCurvesEffective.K.khovanskiiBoundEisenstein_of",
+    "kind": "Theorem",
+    "title": "A uniform Khovanskii bound for Eisenstein coordinates",
+    "body": "<p>Assume <a href=\"#X038193N00018\">\\(K_3\\)</a>, <a href=\"#X038193N00040\">\\(J_1\\)</a>, <a href=\"#X038193N00041\">\\(J_2\\)</a> and <a href=\"#X038193N00042\">\\(J_3\\)</a>. Then the <a href=\"#X038193N00044\">Eisenstein bound</a> holds. For every \\(N\\in\\mathbf N\\), the chain on the region \\(\\lvert\\Re z_i\\rvert&lt;1\\), \\(\\Im z_i&gt;3/4\\) of \\(\\mathbf C^N\\) generated by the real and imaginary parts of \\(z_i,E_2(z_i),E_4(z_i),E_6(z_i),\\Delta(z_i)^{-1}\\) has <a href=\"#X038193N00007\">Khovanskii bound</a> \\(M\\mapsto T_6(M+16)\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X042775N00002\">finite cover</a> by \\(n\\le65536^{100}\\) algebraic pieces \\(D_j\\). By \\(J_1\\) enlarge each to a chain \\(D'_j\\) on the same domain satisfying the <a href=\"#X042775N00007\">one factor condition</a> for \\(c=2000\\), with all five complex functions of degree at most six. The original region is open by continuity of coordinate projections and the finite intersection of strict inequalities. Cover it by intersecting it with the products \\(\\prod_i U_{D'_{\\alpha(i)}}\\), one for each of \\(n^N\\) choices of a piece at every coordinate. The pieces cover because the choices can be made independently. Each intersection is open by the frame conditions on \\(D'_j\\).</p><p>For a fixed choice apply <a href=\"#X042775N00008\">the product construction</a>. It gives a smooth chain \\(C\\) with bound \\(B_{2000}(N,\\cdot)\\) and a bijective continuous linear map \\(\\varphi\\) taking the chosen region into \\(U_C\\). Its derivative is itself, so is bijective. Every generator on the region comes from the real or imaginary part of one of the five degree six functions on a selected piece. The <a href=\"#X039898N00012\">coordinate criterion</a> and the last clause of the product construction give each generator a lift of degree at most six on \\(C\\). Thus <a href=\"#X041491N00005\">change of coordinates</a> gives bound \\(B_{2000}(N,6M)\\) on this intersection. The <a href=\"#X041491N00009\">covering theorem</a> gives \\(n^NB_{2000}(N,6M)\\) on the entire region.</p><p>In every test for the bound the dimension hypothesis implies \\(2N=\\dim_{\\mathbf R}\\mathbf C^N\\le M\\) and hence \\(N\\le M\\). Since \\(2001\\le2^{11}\\), <a href=\"#X042775N00006\">the six exponential estimate</a> applies, proving the announced bound for each such test.</p>"
+  }
+]

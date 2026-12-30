@@ -23,7 +23,7 @@ def main():
     assert len(where)==n
     extra = edition['mentions']['extras']
     expected, imports, keys = [], [], {}
-    # Check fully written volumes, including anonymous examples, against the
+    # Check fully written volumes and sections, including anonymous examples, against the
     # source inventory independently of the progress ledger.
     examples={v:k for k,v in edition['exampleNotes'].items()}
     definitions=set()
@@ -34,7 +34,10 @@ def main():
         assert row['kind']=='Definition' and not row['proof'] and row['start']==int(key[8:])
         assert row['start'] in {ln for ln,_,kind in extra[str(i)][1:] if kind=='example'}
         definitions.add(key)
-    individual={vol:Counter() for vol in ('1','3','11','12')}
+    individual={key:Counter() for key in (
+        '1','3','11','12',
+        '13.1.1','13.2.2','13.2.3','13.2.4','13.2.6','13.3.1','13.3.3','13.4.1'
+    )}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
     for key,record in independent.items():
@@ -66,8 +69,9 @@ def main():
                     if key in quality and quality[key][1]==3 and quality[key][2]:
                         proof_texts[sid]+=1
             volume=sid.split('.')[0]
-            if volume in individual and event:
-                written=individual[volume]
+            scope=volume if volume in individual else sid
+            if scope in individual and event:
+                written=individual[scope]
                 entries=read(LIB/'notes'/f'{i:06d}.json')
                 by_id={metadata['aliases'].get(e['id'],examples.get(e['id'],e['id'])):e for e in entries}
                 assert len(by_id)==len(entries),('Duplicate entry',i)
@@ -122,7 +126,8 @@ def main():
         assert ids==list(data['sections'])
         for sid,section in data['sections'].items():
             head=directory['heads'][sid]
-            if vol in individual or not section['steps']:
+            complete=vol in individual or sid in individual
+            if complete or not section['steps']:
                 assert all(head.get(f) for f in ('opening', 'objective', 'exposition', 'remark')), sid
                 if section['steps']:
                     assert sid in captions and head.get('landmarks'),sid
@@ -149,14 +154,14 @@ def main():
                             assert len(segments)==1 and anchor==keys[i][a],file
                             actual.append([title,[j+1 for j in order[a:z]]])
                 assert actual==plans[file],file
-            if vol in individual:
+            if complete:
                 assert len(head.get('transitions',{}))==len(section['steps']), (sid,'missing introduction')
             if sid in captions:
                 assert len(captions[sid])==len(section['steps']),sid
                 for row,(title,_,_,segments) in zip(captions[sid],section['steps']):
                     assert row[:2]==segments[0][:2],sid
                     if row[2] is None:
-                        assert len(row)==3 and vol not in individual,sid
+                        assert len(row)==3 and not complete,sid
                     else:
                         assert row[2]==title,sid
                 assert head.get('transitions',{})=={str(j):row[2:] for j,row in enumerate(captions[sid],1) if len(row)>3},sid
@@ -215,13 +220,14 @@ def main():
     assert checked==quality.keys()==digests
     assert all(x==1 for x in file_count)
     assert expected==cursor
-    for vol,written in individual.items():
-        counts=report['byVolume'][vol]
-        assert written['text']==counts['notes']==counts['entries'],vol
-        assert written['theorem']+written['lemma']==counts['theorems'],vol
-        assert counts['reviewed']==counts['entries']==counts['statements'],vol
-        assert counts['proofTexts']==counts['proofTargets']==counts['theorems']+written['example'],vol
-        print(f'Volume {vol} individual texts and nonempty argument fields',dict(written))
+    for scope,written in individual.items():
+        unit='Section' if '.' in scope else 'Volume'
+        counts=report['by'+unit][scope]
+        assert written['text']==counts['notes']==counts['entries'],scope
+        assert written['theorem']+written['lemma']==counts['theorems'],scope
+        assert counts['reviewed']==counts['entries']==counts['statements'],scope
+        assert counts['proofTexts']==counts['proofTargets']==counts['theorems']+written['example'],scope
+        print(f'{unit} {scope} individual texts and nonempty argument fields',dict(written))
     for field,v in report['total'].items():
         assert v==sum(row[field] for row in report['byVolume'].values())
     print(f'{sum(cursor):,} entries across {n:,} files. All ranges contiguous, all reverse addresses exact, no duplicate or missing owner.')

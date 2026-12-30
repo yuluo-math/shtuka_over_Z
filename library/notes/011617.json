@@ -1,0 +1,222 @@
+[
+  {
+    "id": "X011617N00001",
+    "start": 15,
+    "end": 24,
+    "name": "SiegelZilberPink.F.eval_smul_of_isHomogeneous",
+    "kind": "Lemma",
+    "title": "Scaling a homogeneous polynomial",
+    "body": "<p>For any index set \\(\\kappa\\), let \\(Q\\in\\mathbb C[X_i:i\\in\\kappa]\\) be homogeneous of degree \\(k\\). For \\(s\\in\\mathbb C\\) and \\(x\\in\\mathbb C^\\kappa\\) one has \\(Q(sx)=s^k Q(x)\\).</p>",
+    "proof": "<p>Expand evaluation as a sum over the monomials in the support. For each exponent vector \\(d\\) the sum of its exponents on its finite support is \\(k\\). Thus \\(\\prod_i(sx_i)^{d_i}=s^{\\sum_i d_i}\\prod_i x_i^{d_i}=s^k\\prod_i x_i^{d_i}\\), and the common factor comes out of the sum.</p>"
+  },
+  {
+    "id": "X011617N00002",
+    "start": 26,
+    "end": 27,
+    "name": "SiegelZilberPink.F.homogenize",
+    "kind": "Definition",
+    "title": "Homogenizing in a chart coordinate",
+    "body": "<p>Fix a coordinate \\(c_0\\in\\kappa\\). For \\(F\\in\\mathbb C[X_i:i\\in\\kappa]\\) of total degree \\(d\\), let \\(F_i\\) denote its homogeneous component of degree \\(i\\). Define</p><div class=\"formula\">\\(H_{c_0}(F)=\\sum_{i=0}^d X_{c_0}^{d-i}F_i.\\)</div><p>This uses the chosen variable already present in the ring. It preserves the values on \\(X_{c_0}=1\\) while giving every summand the same degree.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011617N00003",
+    "start": 29,
+    "end": 36,
+    "name": "SiegelZilberPink.F.homogenize_isHomogeneous",
+    "kind": "Lemma",
+    "title": "Degree of the homogenization",
+    "body": "<p>For every coordinate \\(c_0\\) and polynomial \\(F\\) of total degree \\(d\\), the <a href=\"#X011617N00002\">homogenization</a> \\(H_{c_0}(F)\\) is homogeneous of degree \\(d\\).</p>",
+    "proof": "<p>Each component \\(F_i\\) in the sum has degree \\(i\\) in the homogeneous grading. Its multiplier \\(X_{c_0}^{d-i}\\) has degree \\(d-i\\), so their product belongs to the homogeneous part of degree \\((d-i)+i=d\\). The sum stays in that part.</p>"
+  },
+  {
+    "id": "X011617N00004",
+    "start": 38,
+    "end": 48,
+    "name": "SiegelZilberPink.F.eval_homogenize",
+    "kind": "Lemma",
+    "title": "Evaluating a homogenized equation",
+    "body": "<p>Let \\(y\\in\\mathbb C^\\kappa\\) satisfy \\(y_{c_0}=1\\). For any \\(s\\in\\mathbb C\\) and \\(F\\) of total degree \\(d\\),</p><div class=\"formula\">\\(H_{c_0}(F)(sy)=s^d F(y).\\)</div>",
+    "proof": "<p>Evaluate the <a href=\"#X011617N00002\">defining sum</a>. The multiplier on the \\(i\\)th term evaluates to \\(s^{d-i}\\), and <a href=\"#X011617N00001\">homogeneous scaling</a> gives \\(F_i(sy)=s^i F_i(y)\\). Thus the sum equals \\(s^d\\sum_{i=0}^d F_i(y)=s^d F(y)\\).</p>"
+  },
+  {
+    "id": "X011617N00005",
+    "start": 50,
+    "end": 62,
+    "name": "SiegelZilberPink.F.homogenize_mem",
+    "kind": "Lemma",
+    "title": "Homogenizing inside a chart ideal",
+    "body": "<p>If an ideal \\(P\\) of the complex polynomial ring contains \\(X_{c_0}-1\\) and \\(F\\), then it contains \\(H_{c_0}(F)\\).</p>",
+    "proof": "<p>For \\(d=\\deg F\\), subtract the homogeneous decomposition of \\(F\\) from the <a href=\"#X011617N00002\">defining sum</a> to get</p><div class=\"formula\">\\(H_{c_0}(F)-F=\\sum_{i=0}^d(X_{c_0}^{d-i}-1)F_i.\\)</div><p>Every multiplier is divisible by \\(X_{c_0}-1\\), including the zero multiplier when \\(i=d\\). Thus the difference belongs to \\(P\\). Add \\(F\\in P\\) to conclude.</p>"
+  },
+  {
+    "id": "X011617N00006",
+    "start": 70,
+    "end": 72,
+    "name": "SiegelZilberPink.F.mem_forms_iff₂",
+    "kind": "Lemma",
+    "title": "Forms in a system of coordinates",
+    "body": "<p>Let \\(\\theta\\colon A\\to\\mathbb C^\\kappa\\). A function \\(f\\colon A\\to\\mathbb C\\) is a <a href=\"#X009281N00016\">form</a> in these coordinates if and only if there exist \\(k\\in\\mathbb N\\) and a homogeneous polynomial \\(P\\) of degree \\(k\\) with complex coefficients such that \\(f(\\tau)=P(\\theta(\\tau))\\) on \\(A\\).</p>",
+    "proof": "<p>The definition is that of <a href=\"#X009281N00015\">forms over a coefficient set</a> with coefficient set all of \\(\\mathbb C\\). The coefficient restriction is automatic, leaving precisely this representation.</p>"
+  },
+  {
+    "id": "X011617N00007",
+    "start": 74,
+    "end": 76,
+    "name": "SiegelZilberPink.F.eval_mem_forms",
+    "kind": "Lemma",
+    "title": "Evaluating a homogeneous polynomial gives a form",
+    "body": "<p>For any \\(\\theta\\colon A\\to\\mathbb C^\\kappa\\) and homogeneous polynomial \\(Q\\) over \\(\\mathbb C\\), the function \\(Q\\circ\\theta\\) is a form.</p>",
+    "proof": "<p>Use the <a href=\"#X011617N00006\">representation criterion</a> with \\(Q\\) itself and its prescribed degree of homogeneity. Every coefficient belongs to \\(\\mathbb C\\).</p>"
+  },
+  {
+    "id": "X011617N00008",
+    "start": 78,
+    "end": 80,
+    "name": "SiegelZilberPink.F.mem_homogeneousZeros_iff",
+    "kind": "Lemma",
+    "title": "Homogeneous zeros of an ideal",
+    "body": "<p>For \\(X\\subseteq A\\), \\(\\theta\\colon A\\to\\mathbb C^\\kappa\\) and an ideal \\(P\\), write \\(Z_h(P)\\) for its <a href=\"#X009281N00020\">homogeneous zero set</a> in \\(X\\). Then \\(\\tau\\in Z_h(P)\\) if and only if \\(\\tau\\in X\\) and \\(Q(\\theta(\\tau))=0\\) for every \\(Q\\in P\\) homogeneous of any degree.</p>",
+    "proof": "<p>By definition the equations imposed inside \\(X\\) are exactly the evaluations of those members of \\(P\\) that are homogeneous in some degree. This gives both directions.</p>"
+  },
+  {
+    "id": "X011617N00009",
+    "start": 82,
+    "end": 84,
+    "name": "SiegelZilberPink.F.closed_zero",
+    "kind": "Lemma",
+    "title": "Closedness of a single form equation",
+    "body": "<p>For \\(X\\subseteq A\\) and a form \\(f\\) in the coordinates \\(\\theta\\), the set \\(\\{\\tau\\in X:f(\\tau)=0\\}\\) is <a href=\"#X009281N00001\">closed</a> for these forms.</p>",
+    "proof": "<p>Take the singleton family \\(\\{f\\}\\) of equations. Its common zero set in \\(X\\) consists exactly of the indicated points.</p>"
+  },
+  {
+    "id": "X011617N00010",
+    "start": 86,
+    "end": 88,
+    "name": "SiegelZilberPink.F.subset_of_closed",
+    "kind": "Lemma",
+    "title": "Closed sets lie in the model space",
+    "body": "<p>For any family \\(\\mathcal F\\) of complex functions on \\(A\\) and \\(X\\subseteq A\\), if \\(W\\) is <a href=\"#X009281N00001\">closed</a> in \\(X\\) for \\(\\mathcal F\\), then \\(W\\subseteq X\\).</p>",
+    "proof": "<p>Write \\(W\\) as the common zero set in \\(X\\) of a subfamily of \\(\\mathcal F\\). Every such zero is required to belong to \\(X\\).</p>"
+  },
+  {
+    "id": "X011617N00011",
+    "start": 90,
+    "end": 94,
+    "name": "SiegelZilberPink.F.theta_eq_smul_rat",
+    "kind": "Lemma",
+    "title": "Recovering a vector from its ratios",
+    "body": "<p>For \\(\\theta\\colon A\\to\\mathbb C^\\kappa\\), write \\(r_{c_0}(\\tau)\\) for the <a href=\"#X009281N00018\">ratio vector</a> with entries \\(\\theta_c(\\tau)/\\theta_{c_0}(\\tau)\\). If \\(\\theta_{c_0}(\\tau)\\ne0\\), then \\(\\theta(\\tau)=\\theta_{c_0}(\\tau) r_{c_0}(\\tau)\\).</p>",
+    "proof": "<p>In every coordinate, multiplication by the nonzero denominator cancels the division in the ratio.</p>"
+  },
+  {
+    "id": "X011617N00012",
+    "start": 96,
+    "end": 97,
+    "name": "SiegelZilberPink.F.rat_self",
+    "kind": "Lemma",
+    "title": "The normalized coordinate",
+    "body": "<p>For every \\(\\tau\\) with \\(\\theta_{c_0}(\\tau)\\ne0\\), one has \\(r_{c_0}(\\tau)_{c_0}=1\\).</p>",
+    "proof": "<p>The <a href=\"#X009281N00018\">ratio</a> in the indicated coordinate is the nonzero number \\(\\theta_{c_0}(\\tau)\\) divided by itself.</p>"
+  },
+  {
+    "id": "X011617N00013",
+    "start": 99,
+    "end": 106,
+    "name": "SiegelZilberPink.F.mem_aff_iff",
+    "kind": "Lemma",
+    "title": "Testing membership in an affine ideal",
+    "body": "<p>For a subset \\(W\\subseteq A\\) let \\(I_{c_0}(W)\\) denote its <a href=\"#X009281N00019\">affine chart ideal</a>. A complex polynomial \\(F\\) lies in \\(I_{c_0}(W)\\) exactly when \\(F(r_{c_0}(\\tau))=0\\) for all \\(\\tau\\in W\\) with \\(\\theta_{c_0}(\\tau)\\ne0\\).</p>",
+    "proof": "<p>The ideal is the vanishing ideal of the image under \\(r_{c_0}\\) of this part of \\(W\\). Each such point contributes one vector to the image, and every vector there comes from such a point. Thus vanishing on the image and the stated test are equivalent.</p>"
+  },
+  {
+    "id": "X011617N00014",
+    "start": 108,
+    "end": 113,
+    "name": "SiegelZilberPink.F.mem_aff_iff_of_isHomogeneous",
+    "kind": "Lemma",
+    "title": "Homogeneous equations on an affine chart",
+    "body": "<p>If \\(Q\\) is homogeneous of degree \\(k\\), then \\(Q\\in I_{c_0}(W)\\) if and only if \\(Q(\\theta(\\tau))=0\\) at every \\(\\tau\\in W\\) with \\(\\theta_{c_0}(\\tau)\\ne0\\).</p>",
+    "proof": "<p>On this chart <a href=\"#X011617N00011\">vector recovery</a> and <a href=\"#X011617N00001\">scaling</a> yield \\(Q(\\theta(\\tau))=\\theta_{c_0}(\\tau)^k Q(r_{c_0}(\\tau))\\). Since the scalar is nonzero, vanishing is equivalent to the <a href=\"#X011617N00013\">affine ideal test</a>.</p>"
+  },
+  {
+    "id": "X011617N00015",
+    "start": 115,
+    "end": 121,
+    "name": "SiegelZilberPink.F.mem_aff_of_homogenize",
+    "kind": "Lemma",
+    "title": "Returning to an affine equation",
+    "body": "<p>Suppose \\(H_{c_0}(F)(\\theta(\\tau))=0\\) for every \\(\\tau\\in W\\) with \\(\\theta_{c_0}(\\tau)\\ne0\\). Then \\(F\\in I_{c_0}(W)\\).</p>",
+    "proof": "<p>On the chart write \\(\\theta(\\tau)=s y\\) with \\(s=\\theta_{c_0}(\\tau)\\ne0\\) and \\(y=r_{c_0}(\\tau)\\) by <a href=\"#X011617N00011\">recovery</a>. By <a href=\"#X011617N00012\">normalization</a>, \\(y_{c_0}=1\\). The <a href=\"#X011617N00004\">evaluation formula</a> gives \\(s^{\\deg F}F(y)=0\\), hence \\(F(y)=0\\). Apply the <a href=\"#X011617N00013\">affine test</a>.</p>"
+  },
+  {
+    "id": "X011617N00016",
+    "start": 123,
+    "end": 127,
+    "name": "SiegelZilberPink.F.X_sub_one_mem_aff",
+    "kind": "Lemma",
+    "title": "The normalization equation in the chart ideal",
+    "body": "<p>For every \\(W\\subseteq A\\) and coordinate \\(c_0\\) one has \\(X_{c_0}-1\\in I_{c_0}(W)\\).</p>",
+    "proof": "<p>Use the <a href=\"#X011617N00013\">affine test</a>. The value at any ratio vector in the chart is zero by <a href=\"#X011617N00012\">normalization</a>.</p>"
+  },
+  {
+    "id": "X011617N00017",
+    "start": 129,
+    "end": 143,
+    "name": "SiegelZilberPink.F.vanish_of_chart",
+    "kind": "Lemma",
+    "title": "Vanishing extends from a nonempty chart",
+    "body": "<p>Let \\(W\\) be a <a href=\"#X009281N00002\">subvariety</a> of \\(X\\) for the forms in \\(\\theta\\), and suppose some point of \\(W\\) has \\(\\theta_{c_0}\\ne0\\). If a form \\(f\\) vanishes on this chart of \\(W\\), it vanishes on all of \\(W\\).</p>",
+    "proof": "<p>The coordinate \\(\\theta_{c_0}\\) is a <a href=\"#X011617N00007\">form</a> from a homogeneous variable. The two <a href=\"#X011617N00009\">closed sets</a> in \\(X\\) defined by \\(\\theta_{c_0}=0\\) and \\(f=0\\) cover \\(W\\), since every point outside the first is in the chart. Irreducibility forces \\(W\\) into one of the sets. The given point excludes the first, so \\(W\\) lies in the zero set of \\(f\\).</p>"
+  },
+  {
+    "id": "X011617N00018",
+    "start": 151,
+    "end": 179,
+    "name": "SiegelZilberPink.F.subvariety_closure",
+    "kind": "Lemma",
+    "title": "A product criterion for the irreducibility of a closure",
+    "body": "<p>Let \\(\\theta\\colon A\\to\\mathbb C^\\kappa\\) and \\(\\varnothing\\ne Y\\subseteq X\\subseteq A\\). Suppose that whenever two forms have product zero throughout \\(Y\\), one of them vanishes throughout \\(Y\\). Then the common zero set in \\(X\\) of all forms vanishing on \\(Y\\) is a <a href=\"#X009281N00002\">subvariety</a>.</p>",
+    "proof": "<p>Write \\(D\\) for this common zero set. Its defining family consists of forms, so \\(D\\) is closed, and \\(Y\\subseteq D\\) makes it nonempty. Suppose \\(D\\subseteq Z_1\\cup Z_2\\) with both \\(Z_i\\) closed and neither containing \\(D\\). For each \\(i\\) choose a point in \\(D\\setminus Z_i\\). It lies in \\(X\\), so a defining form \\(f_i\\) of \\(Z_i\\) is nonzero at that point. By definition of \\(D\\), the form \\(f_i\\) cannot vanish throughout \\(Y\\). But every \\(y\\in Y\\) lies in at least one \\(Z_i\\), hence \\(f_1(y)f_2(y)=0\\). The assumed product criterion contradicts the choices of \\(f_1,f_2\\). Thus \\(D\\) is irreducible.</p>"
+  },
+  {
+    "id": "X011617N00019",
+    "start": 181,
+    "end": 189,
+    "name": "SiegelZilberPink.F.closure_eq_of_closed",
+    "kind": "Lemma",
+    "title": "Closure by all vanishing forms",
+    "body": "<p>For \\(W\\) <a href=\"#X009281N00001\">closed</a> in \\(X\\) for the forms in \\(\\theta\\), the common zero set in \\(X\\) of all forms vanishing on \\(W\\) equals \\(W\\).</p>",
+    "proof": "<p>Every point of \\(W\\) lies in \\(X\\) and satisfies all these equations. Conversely the family includes each member of any chosen defining family for \\(W\\). Thus a common zero in \\(X\\) lies in \\(W\\).</p>"
+  },
+  {
+    "id": "X011617N00020",
+    "start": 197,
+    "end": 249,
+    "name": "SiegelZilberPink.F.chart_of_subvariety",
+    "kind": "Lemma",
+    "title": "The chart ideal of a subvariety",
+    "body": "<p>Let \\((X,\\theta,\\mathcal T)\\) be a <a href=\"#X009281N00017\">model</a> and \\(W\\) a subvariety meeting the chart \\(\\theta_{c_0}\\ne0\\). Then \\(I=I_{c_0}(W)\\) is prime, \\(Z_h(I)=W\\), and there exists \\(T\\in\\mathcal T\\) with \\(\\chi_T=\\prod_{i\\in T}X_i\\notin I\\).</p>",
+    "proof": "<p>A point on the chart shows by the <a href=\"#X011617N00013\">affine test</a> that \\(1\\notin I\\). Suppose \\(FG\\in I\\), and abbreviate \\(H=H_{c_0}\\). On the chart of \\(W\\) one of \\(F,G\\) vanishes at each ratio vector. By <a href=\"#X011617N00004\">evaluation of homogenizations</a>, <a href=\"#X011617N00011\">recovery</a> and <a href=\"#X011617N00012\">normalization</a>, either \\(H(F)\\) or \\(H(G)\\) therefore vanishes on the original vector there. At points outside the chart the factor \\(X_{c_0}\\) vanishes. Consequently \\(W\\) is covered by the two zero sets of</p><div class=\"formula\">\\(X_{c_0}H(F),\\qquad H(G).\\)</div><p>They are closed by <a href=\"#X011617N00003\">homogeneity</a> and <a href=\"#X011617N00009\">closedness of form equations</a>. Irreducibility puts \\(W\\) in one of them. On the chart we may cancel \\(X_{c_0}\\) in the first case, so <a href=\"#X011617N00015\">the return to affine equations</a> gives \\(F\\in I\\) or \\(G\\in I\\). This proves primality.</p><p>Every homogeneous member of \\(I\\) vanishes on the original vectors on the chart by <a href=\"#X011617N00014\">the homogeneous test</a>, hence on all of \\(W\\) by <a href=\"#X011617N00017\">extension of vanishing</a>. This proves \\(W\\subseteq Z_h(I)\\). Conversely each defining form for \\(W\\) is represented by a homogeneous polynomial which lies in \\(I\\) by the same test. Thus all points of \\(Z_h(I)\\) lie in \\(W\\). Finally choose a point \\(\\tau\\) on the chart and \\(T\\in\\mathcal T\\) with \\(\\chi_T(\\theta(\\tau))\\ne0\\) by the model hypothesis. The product on the ratio vector equals this value divided by \\(\\theta_{c_0}(\\tau)^{\\#T}\\), so it is nonzero and \\(\\chi_T\\notin I\\).</p>"
+  },
+  {
+    "id": "X011617N00021",
+    "start": 251,
+    "end": 336,
+    "name": "SiegelZilberPink.F.chart_of_ideal",
+    "kind": "Lemma",
+    "title": "Recovering a subvariety from a chart prime",
+    "body": "<p>Let \\((X,\\theta,\\mathcal T)\\) be a <a href=\"#X009281N00017\">model</a> with finite coordinate set \\(\\kappa\\). Fix \\(c_0\\) and an ideal \\(P\\supseteq I_{c_0}(X)\\). Every \\(x\\in V(P)\\) with \\(\\chi_T(x)\\ne0\\) for some \\(T\\in\\mathcal T\\), where \\(\\chi_T=\\prod_{i\\in T}X_i\\), is \\(r_{c_0}(\\tau)\\) for some \\(\\tau\\in Z_h(P)\\) with \\(\\theta_{c_0}(\\tau)\\ne0\\). If \\(P\\) is prime and some \\(\\chi_T\\notin P\\), then \\(Z_h(P)\\) is a subvariety and \\(I_{c_0}(Z_h(P))=P\\).</p>",
+    "proof": "<p>The <a href=\"#X011617N00016\">normalization equation</a> belongs to \\(P\\), so \\(x_{c_0}=1\\) and \\(x\\ne0\\). Every homogeneous polynomial vanishing on \\(\\theta(X)\\) belongs to \\(I_{c_0}(X)\\) by <a href=\"#X011617N00014\">the homogeneous test</a>, hence vanishes at \\(x\\). The model image condition now gives \\(\\tau\\in X\\) and \\(s\\ne0\\) with \\(x=s\\theta(\\tau)\\). Thus \\(s\\theta_{c_0}(\\tau)=1\\) and \\(x=r_{c_0}(\\tau)\\). For homogeneous \\(Q\\in P\\), <a href=\"#X011617N00001\">scaling</a> gives \\(0=Q(x)=s^{\\deg Q}Q(\\theta(\\tau))\\) when \\(Q\\) is nonzero, and the zero polynomial vanishes as well. Hence \\(\\tau\\in Z_h(P)\\).</p><p>Suppose now \\(P\\) is prime and choose \\(T\\) with \\(\\chi_T\\notin P\\). Write \\(W=Z_h(P)\\). For any \\(F\\in P\\) its <a href=\"#X011617N00005\">homogenization belongs to</a> \\(P\\), hence vanishes on \\(\\theta(W)\\) by <a href=\"#X011617N00003\">homogeneity</a>. Thus <a href=\"#X011617N00015\">dehomogenization</a> gives \\(F\\in I_{c_0}(W)\\). Conversely for \\(F\\in I_{c_0}(W)\\) the polynomial \\(F\\chi_T\\) vanishes on \\(V(P)\\). Indeed where \\(\\chi_T\\) is nonzero the first part represents the point by a ratio vector from \\(W\\), so \\(F\\) vanishes by <a href=\"#X011617N00013\">the affine test</a>. On the complement the product vanishes automatically. The Nullstellensatz gives \\(I(V(P))=P\\) since \\(P\\) is prime. Hence \\(F\\chi_T\\in P\\), and \\(\\chi_T\\notin P\\) implies \\(F\\in P\\).</p><p>The set \\(W\\) is closed by the family of homogeneous members of \\(P\\) evaluated on \\(\\theta\\). As \\(\\chi_T\\notin I(V(P))\\), there is a point of \\(V(P)\\) where it is nonzero, and the first part gives a point of \\(W\\). If two forms given by homogeneous \\(F,G\\) have product zero on \\(W\\), then \\(FG\\in I_{c_0}(W)=P\\) by <a href=\"#X011617N00014\">the homogeneous test</a>. Primality puts one factor in \\(P\\), so it vanishes on all of \\(W\\) by definition. The <a href=\"#X011617N00018\">product criterion</a> gives a subvariety as the closure of \\(W\\), which <a href=\"#X011617N00019\">equals</a> \\(W\\) by closedness.</p>"
+  },
+  {
+    "id": "X011617N00022",
+    "start": 342,
+    "end": 345,
+    "name": "SiegelZilberPink.F.K2_holds",
+    "kind": "Theorem",
+    "title": "The affine chart correspondence for a model",
+    "body": "<p>For every <a href=\"#X009281N00017\">model</a> \\((X,\\theta,\\mathcal T)\\) on finitely many coordinates the <a href=\"#X009281N00053\">affine chart properties</a> hold. The closure of any nonempty \\(Y\\subseteq X\\) satisfying the product criterion for forms is a subvariety. In each chart \\(c_0\\), a subvariety \\(W\\) meeting the chart gives a prime \\(I_{c_0}(W)\\) avoiding some model monomial \\(\\chi_T\\), and \\(Z_h(I_{c_0}(W))=W\\). For an ideal \\(P\\supseteq I_{c_0}(X)\\), every zero with some \\(\\chi_T\\ne0\\) lifts to a chart point of \\(Z_h(P)\\) with that ratio vector. When \\(P\\) is prime and avoids some \\(\\chi_T\\), this set is a subvariety with chart ideal \\(P\\).</p>",
+    "proof": "<p>For \\(Y\\) the condition that a vanishing product of forms have a factor vanishing on \\(Y\\) is precisely the hypothesis of the <a href=\"#X011617N00018\">closure criterion</a>. Fixing any \\(c_0\\), the <a href=\"#X011617N00020\">chart of a subvariety</a> gives primality, the monomial condition and recovery of \\(W\\). The <a href=\"#X011617N00021\">construction from an ideal</a> proves the lifting assertion and then recovers the prime under its additional assumptions. These arguments apply to every chart.</p>"
+  }
+]

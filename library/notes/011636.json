@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X011636N00001",
+    "start": 13,
+    "end": 14,
+    "name": "SiegelZilberPink.F.coordPoly",
+    "kind": "Definition",
+    "title": "Polynomial coordinates in a field basis",
+    "body": "<p>Let \\(K\\subseteq\\mathbb C\\) be a subfield and \\((b_i)_{i\\in I}\\) a \\(K\\)-basis of \\(\\mathbb C\\) with coordinate maps \\(\\lambda_i\\). For a complex polynomial \\(Q\\) in variables indexed by \\(\\kappa\\), set</p><div class=\"formula\">\\(Q_i=\\sum_{m\\in\\operatorname{supp}Q}\\lambda_i([X^m]Q)X^m\\ \\in K[X_c:c\\in\\kappa].\\)</div><p>These polynomials separate the contributions of the basis elements to the equations of a point.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011636N00002",
+    "start": 16,
+    "end": 21,
+    "name": "SiegelZilberPink.F.coeff_coordPoly",
+    "kind": "Lemma",
+    "title": "Coefficients of a coordinate polynomial",
+    "body": "<p>With the <a href=\"#X011636N00001\">field basis notation</a>, \\([X^m]Q_i=\\lambda_i([X^m]Q)\\) for every exponent vector \\(m\\).</p>",
+    "proof": "<p>In the defining sum the only possible contribution to this coefficient is the term indexed by \\(m\\). If \\(m\\) is absent, its coefficient in \\(Q\\) is zero, and \\(\\lambda_i(0)=0\\) as well.</p>"
+  },
+  {
+    "id": "X011636N00003",
+    "start": 23,
+    "end": 26,
+    "name": "SiegelZilberPink.F.coordPoly_add",
+    "kind": "Lemma",
+    "title": "Additivity of polynomial coordinates",
+    "body": "<p>For any two complex polynomials \\(Q,Q'\\) in the same variables and any <a href=\"#X011636N00001\">basis index</a> \\(i\\), one has \\((Q+Q')_i=Q_i+Q'_i\\).</p>",
+    "proof": "<p>By the <a href=\"#X011636N00002\">coefficient formula</a>, each coefficient on the left is the image under \\(\\lambda_i\\) of a sum. Additivity of \\(\\lambda_i\\) gives the corresponding coefficient of the right side.</p>"
+  },
+  {
+    "id": "X011636N00004",
+    "start": 28,
+    "end": 33,
+    "name": "SiegelZilberPink.F.coordPoly_monomial",
+    "kind": "Lemma",
+    "title": "Coordinates of a monomial",
+    "body": "<p>With the <a href=\"#X011636N00001\">basis notation</a>, for \\(z\\in\\mathbb C\\) and exponent vector \\(u\\) one has \\((zX^u)_i=\\lambda_i(z)X^u\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X011636N00002\">coefficient formula</a>. At \\(u\\) it gives \\(\\lambda_i(z)\\) and at every other exponent it gives \\(\\lambda_i(0)=0\\).</p>"
+  },
+  {
+    "id": "X011636N00005",
+    "start": 35,
+    "end": 45,
+    "name": "SiegelZilberPink.F.coordPoly_mul_map",
+    "kind": "Lemma",
+    "title": "Multiplication by a polynomial over the subfield",
+    "body": "<p>Write \\(P_{\\mathbb C}\\) for coefficient extension of \\(P\\in K[X_c:c\\in\\kappa]\\). For any complex polynomial \\(a\\) and each <a href=\"#X011636N00001\">basis index</a> \\(i\\), one has \\((aP_{\\mathbb C})_i=a_iP\\).</p>",
+    "proof": "<p>First take \\(P=kX^v\\). At exponent \\(m\\) the product coefficient is zero unless \\(v\\le m\\) coordinatewise. Otherwise it is \\(k[X^{m-v}]a\\). The <a href=\"#X011636N00002\">coefficient formula</a> and \\(K\\)-linearity of \\(\\lambda_i\\) give exactly the coefficient of \\(a_i k X^v\\). The result for sums follows from distributivity and <a href=\"#X011636N00003\">additivity</a>, and every polynomial is a finite sum of monomials.</p>"
+  },
+  {
+    "id": "X011636N00006",
+    "start": 47,
+    "end": 56,
+    "name": "SiegelZilberPink.F.eval_coordPoly",
+    "kind": "Lemma",
+    "title": "Coordinates commute with evaluation at a rational point",
+    "body": "<p>For \\(p\\in K^\\kappa\\), a complex polynomial \\(Q\\) and a <a href=\"#X011636N00001\">basis index</a> \\(i\\), one has \\(Q_i(p)=\\lambda_i(Q(p))\\), viewing \\(p\\) inside \\(\\mathbb C^\\kappa\\) on the right.</p>",
+    "proof": "<p>For a monomial \\(zX^u\\), the product \\(p^u\\) lies in \\(K\\) and has the same image in \\(\\mathbb C\\) whether formed before or after inclusion. Hence \\(\\lambda_i(zp^u)=\\lambda_i(z)p^u\\) by \\(K\\)-linearity. This is the evaluation of its <a href=\"#X011636N00004\">coordinate monomial</a>. Sum using <a href=\"#X011636N00003\">additivity</a>.</p>"
+  },
+  {
+    "id": "X011636N00007",
+    "start": 58,
+    "end": 71,
+    "name": "SiegelZilberPink.F.exists_sum_coordPoly",
+    "kind": "Lemma",
+    "title": "Finite expansion in coordinate polynomials",
+    "body": "<p>For every complex polynomial \\(Q\\) and <a href=\"#X011636N00001\">field basis</a> there is a finite \\(S\\subseteq I\\) with</p><div class=\"formula\">\\(Q=\\sum_{i\\in S} b_i (Q_i)_{\\mathbb C}.\\)</div>",
+    "proof": "<p>Take \\(S\\) to be the union, over the finite support of \\(Q\\), of the finite basis supports of its coefficients. By the <a href=\"#X011636N00002\">coefficient formula</a>, the right side has coefficient \\(\\sum_{i\\in S}b_i\\lambda_i([X^m]Q)\\) at \\(m\\). On the support this is the full basis expansion of the coefficient, and elsewhere it is zero. Equality follows in all degrees.</p>"
+  },
+  {
+    "id": "X011636N00008",
+    "start": 73,
+    "end": 77,
+    "name": "SiegelZilberPink.F.coordPoly_rename",
+    "kind": "Lemma",
+    "title": "Renaming variables commutes with coordinate extraction",
+    "body": "<p>For any map \\(j\\colon\\sigma\\to\\kappa\\) and complex polynomial \\(R\\) on \\(\\sigma\\), write \\(R^j\\) for substitution of \\(X_{j(a)}\\) for each \\(X_a\\). Then \\((R^j)_i=(R_i)^j\\) for each <a href=\"#X011636N00001\">basis index</a> \\(i\\).</p>",
+    "proof": "<p>For a monomial the substitution changes the exponent vector by collecting the exponents with common image under \\(j\\), leaving the coefficient unchanged. The <a href=\"#X011636N00004\">monomial formula</a> therefore gives the identity. Extend by <a href=\"#X011636N00003\">additivity</a> over sums, which also handles collisions of monomials.</p>"
+  },
+  {
+    "id": "X011636N00009",
+    "start": 85,
+    "end": 91,
+    "name": "SiegelZilberPink.F.map_mem_relOver",
+    "kind": "Lemma",
+    "title": "Subfield equations generate complex relations",
+    "body": "<p>For a subfield \\(K\\subseteq\\mathbb C\\) and \\(x\\in\\mathbb C^\\kappa\\) write \\(J_K(x)\\) for the <a href=\"#X009281N00029\">ideal of relations</a>. If \\(P\\) is a polynomial over \\(K\\) with \\(P(x)=0\\), then \\(P_{\\mathbb C}\\in J_K(x)\\).</p>",
+    "proof": "<p>Each coefficient after extension belongs to the included copy of \\(K\\), and complex evaluation at \\(x\\) gives the original value \\(P(x)=0\\). Thus \\(P_{\\mathbb C}\\) itself belongs to the defining generating set.</p>"
+  },
+  {
+    "id": "X011636N00010",
+    "start": 93,
+    "end": 100,
+    "name": "SiegelZilberPink.F.exists_map_of_mem",
+    "kind": "Lemma",
+    "title": "Recovering an equation over the subfield",
+    "body": "<p>Let \\(P\\) be a complex polynomial with all coefficients in \\(K\\subseteq\\mathbb C\\) and \\(P(x)=0\\). There is a polynomial \\(P'\\) over \\(K\\) with \\(P'(x)=0\\) and \\((P')_{\\mathbb C}=P\\).</p>",
+    "proof": "<p>Regard each coefficient on the finite support as an element of \\(K\\) and use the same monomials to form \\(P'\\). Coefficient inclusion recovers \\(P\\), and evaluation after inclusion agrees with evaluation of \\(P'\\) in the \\(K\\)-algebra \\(\\mathbb C\\).</p>"
+  },
+  {
+    "id": "X011636N00011",
+    "start": 102,
+    "end": 113,
+    "name": "SiegelZilberPink.F.aeval_coordPoly_of_mem",
+    "kind": "Lemma",
+    "title": "Extracting subfield equations from the ideal of relations",
+    "body": "<p>Let \\(K\\subseteq\\mathbb C\\) be a subfield, \\(x\\in\\mathbb C^\\kappa\\), and \\(Q\\in J_K(x)\\). For every <a href=\"#X011636N00001\">basis</a> of \\(\\mathbb C\\) over \\(K\\) and each \\(i\\), the polynomial \\(Q_i\\) satisfies \\(Q_i(x)=0\\).</p>",
+    "proof": "<p>Prove the stronger statement \\((aQ)_i(x)=0\\) for every complex polynomial \\(a\\). If \\(Q\\) is a defining generator of \\(J_K(x)\\), <a href=\"#X011636N00010\">lift</a> it to \\(P'\\) over \\(K\\) with \\(P'(x)=0\\). By <a href=\"#X011636N00005\">compatibility with multiplication</a>, \\((aQ)_i(x)=a_i(x)P'(x)=0\\). The statement holds for zero and is stable under addition by <a href=\"#X011636N00003\">additivity</a>. It is stable under multiplying \\(Q\\) by another polynomial \\(b\\) since one may replace \\(a\\) by \\(ab\\). It therefore holds on the generated ideal. Take \\(a=1\\).</p>"
+  },
+  {
+    "id": "X011636N00012",
+    "start": 115,
+    "end": 124,
+    "name": "SiegelZilberPink.F.eval_eq_zero_of_mem",
+    "kind": "Lemma",
+    "title": "Common zeros over the subfield",
+    "body": "<p>Let \\(x\\in\\mathbb C^\\kappa\\), \\(K\\subseteq\\mathbb C\\) a subfield and \\(p\\in K^\\kappa\\) a point satisfying every polynomial equation over \\(K\\) satisfied by \\(x\\). Then \\(Q(p)=0\\) for every \\(Q\\in J_K(x)\\), viewing \\(p\\) as a complex vector.</p>",
+    "proof": "<p>By <a href=\"#X011636N00010\">coefficient lifting</a>, every generator of \\(J_K(x)\\) is \\((P')_{\\mathbb C}\\) with \\(P'\\) over \\(K\\) and \\(P'(x)=0\\). Its evaluation at \\(p\\) is the image of \\(P'(p)\\), which is zero by hypothesis. The kernel of complex evaluation at \\(p\\) is an ideal, so it contains the entire generated ideal.</p>"
+  },
+  {
+    "id": "X011636N00013",
+    "start": 131,
+    "end": 190,
+    "name": "SiegelZilberPink.F.P1_holds",
+    "kind": "Theorem",
+    "title": "Relations over a subfield and independent coordinates",
+    "body": "<p>For finite \\(\\kappa\\), any subfield \\(K\\subseteq\\mathbb C\\) and \\(x\\in\\mathbb C^\\kappa\\), let \\(J=J_K(x)\\) be the <a href=\"#X009281N00029\">relation ideal</a>. If \\(K\\) is algebraically closed, \\(J\\) is prime. For any \\(K\\), each homogeneous \\(Q\\in J\\) of degree \\(k\\) is a complex linear combination of homogeneous degree \\(k\\) equations over \\(K\\) vanishing at \\(x\\). For every finite tuple of indices \\(j\\), <a href=\"#X009281N00027\">independence modulo</a> \\(J\\) is equivalent to algebraic independence of \\(x\\circ j\\) over \\(K\\). These are the <a href=\"#X009281N00044\">subfield relation laws</a>.</p>",
+    "proof": "<p>Choose a <a href=\"#X011636N00001\">field basis</a> and put \\(I=\\ker(K[X_c:c\\in\\kappa]\\to\\mathbb C)\\) for evaluation at \\(x\\). This is prime. Suppose first \\(K\\) is algebraically closed. Then the Nullstellensatz gives \\(I(V_K(I))=I\\). Also \\(J\\) is proper because all its generators vanish at \\(x\\). If \\(FG\\in J\\), every \\(p\\in V_K(I)\\) satisfies \\(F(p)G(p)=0\\) by <a href=\"#X011636N00012\">common vanishing</a>. By <a href=\"#X011636N00006\">evaluation of coordinates</a>, \\(F_i(p)G_l(p)=0\\) for all \\(i,l\\), since either \\(F(p)\\) or \\(G(p)\\) is zero. Thus \\(F_iG_l\\in I\\). If every \\(F_i\\in I\\), the <a href=\"#X011636N00007\">finite expansion</a> and <a href=\"#X011636N00009\">extension of equations</a> give \\(F\\in J\\). Otherwise fix \\(i\\) with \\(F_i\\notin I\\). Primality of \\(I\\) gives \\(G_l\\in I\\) for all \\(l\\), and the same expansion gives \\(G\\in J\\).</p><p>Now let \\(K\\) be arbitrary. For a homogeneous \\(Q\\in J\\), every \\(Q_i\\) is homogeneous of the same degree since its support is contained in that of \\(Q\\) by the <a href=\"#X011636N00002\">coefficient formula</a>. Each vanishes at \\(x\\) by <a href=\"#X011636N00011\">coordinate extraction</a>. The <a href=\"#X011636N00007\">basis expansion</a> expresses \\(Q\\) in the required span.</p><p>If \\(j\\) is independent modulo \\(J\\) and \\(R\\) over \\(K\\) vanishes at \\(x\\circ j\\), renaming its variables by \\(j\\) gives an equation at \\(x\\). Its complex extension belongs to \\(J\\) by <a href=\"#X011636N00009\">extension of equations</a>. Coefficient extension commutes with renaming, so independence gives \\(R_{\\mathbb C}=0\\), hence \\(R=0\\). Conversely suppose \\(x\\circ j\\) is independent over \\(K\\). If a complex \\(R\\) satisfies \\(R^j\\in J\\), <a href=\"#X011636N00011\">coordinate extraction</a> and <a href=\"#X011636N00008\">renaming</a> give \\(R_i(x\\circ j)=0\\) for every \\(i\\). Then \\(R_i=0\\) by independence and \\(R=0\\) by <a href=\"#X011636N00007\">the finite expansion</a>.</p>"
+  }
+]

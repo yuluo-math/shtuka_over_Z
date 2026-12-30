@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X031174N00001",
+    "start": 13,
+    "end": 15,
+    "name": "SiegelZilberPink.padBlock",
+    "kind": "Definition",
+    "title": "Extending a principal block by diagonal weights",
+    "body": "<p>Let \\(I\\) be finite, \\(S\\subseteq I\\), \\(Q\\) a real matrix on \\(I\\) and \\(\\chi\\in\\mathbf R^I\\). Retain the principal block on \\(S\\) and fill in the complementary diagonal with the weights by setting</p><div class=\"formula\">\\(P_{ij}=\\begin{cases}Q_{ij}&amp;i,j\\in S,\\\\\\chi_i&amp;i=j\\notin S,\\\\0&amp;\\text{otherwise}.\\end{cases}\\)</div><p>This keeps the matrix on the original index set while separating the coordinates outside \\(S\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X031174N00002",
+    "start": 17,
+    "end": 30,
+    "name": "SiegelZilberPink.padBlock_mulVec",
+    "kind": "Lemma",
+    "title": "Action of the extended block",
+    "body": "<p>For the <a href=\"#X031174N00001\">extended matrix</a> \\(P\\) and \\(m\\in\\mathbf R^I\\) write \\(m_S\\) for \\(m\\) on \\(S\\) extended by zero. Then \\((Pm)_i=(Qm_S)_i\\) for \\(i\\in S\\) and \\((Pm)_i=\\chi_i m_i\\) otherwise.</p>",
+    "proof": "<p>If \\(i\\in S\\), every index \\(j\\notin S\\) is different from \\(i\\), so these entries vanish and the sum over \\(j\\in S\\) is \\((Qm_S)_i\\). If \\(i\\notin S\\), only the diagonal term can contribute, giving the second formula.</p>"
+  },
+  {
+    "id": "X031174N00003",
+    "start": 32,
+    "end": 43,
+    "name": "SiegelZilberPink.padBlock_quad",
+    "kind": "Lemma",
+    "title": "Energy of the extended block",
+    "body": "<p>For <a href=\"#X031174N00001\">the extension</a> and any \\(m\\in\\mathbf R^I\\) one has</p><div class=\"formula\">\\(m^{\\mathsf T}Pm=m_S^{\\mathsf T}Qm_S+\\sum_{i\\notin S}\\chi_i m_i^2,\\)</div><p>where \\(m_S\\) vanishes off \\(S\\) and agrees with \\(m\\) on \\(S\\).</p>",
+    "proof": "<p>Use <a href=\"#X031174N00002\">the action on a vector</a> in \\(\\sum_i m_i(Pm)_i\\). The terms on \\(S\\) give the first summand because \\(m_S\\) is zero elsewhere, and each remaining term is \\(m_i\\chi_i m_i\\).</p>"
+  },
+  {
+    "id": "X031174N00004",
+    "start": 45,
+    "end": 79,
+    "name": "SiegelZilberPink.wt_padBlock",
+    "kind": "Lemma",
+    "title": "Preservation of the weighted comparison",
+    "body": "<p>If \\(Q\\sim_c\\chi\\) in the sense of <a href=\"#X011637N00001\">weighted comparison</a>, then for every \\(S\\subseteq I\\) the <a href=\"#X031174N00001\">extended matrix</a> satisfies \\(P\\sim_{\\min(c,1)}\\chi\\).</p>",
+    "proof": "<p>The principal block is symmetric and all added entries preserve symmetry. The weights are unchanged and positive. With \\(t=\\min(c,1)\\), the bound \\(t\\lvert P_{ij}\\rvert\\le\\chi_i\\) follows inside \\(S\\) from \\(t\\le c\\), on the complementary diagonal from \\(t\\le1\\) and elsewhere from vanishing. Finally <a href=\"#X031174N00003\">the energy identity</a> gives</p><div class=\"formula\">\\(m^{\\mathsf T}Pm\\ge c\\sum_{i\\in S}\\chi_i m_i^2+\\sum_{i\\notin S}\\chi_i m_i^2\\ge t\\sum_i\\chi_i m_i^2,\\)</div><p>since all weighted squares are nonnegative.</p>"
+  },
+  {
+    "id": "X031174N00005",
+    "start": 81,
+    "end": 185,
+    "name": "SiegelZilberPink.annihilated_vector_bound_small_weights",
+    "kind": "Theorem",
+    "title": "Controlling a vector on the small weights",
+    "body": "<p>Let \\(I\\) be finite of size \\(n\\), \\(c&gt;0\\) and \\(R\\ge65536\\) an integer with \\(n,c^{-1}\\le R\\). There exists \\(C\\le E_2(R)\\) such that whenever \\(Q\\sim_c\\chi\\), \\(v\\in\\mathbf R^I\\), \\(T&gt;0\\) and \\(\\nu\\in\\mathbf R\\) satisfy</p><div class=\"formula\">\\(v^{\\mathsf T}Qv\\le\\nu,\\qquad (Qv)_i=0\\ \\text{if }T\\chi_i&lt;1,\\)</div><p>one has \\(v_i^2\\le C\\nu T\\) for all \\(i\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X029667N00003\">inverse estimate</a> with \\(\\min(c,1)\\), whose reciprocal is at most \\(R\\). Obtain \\(c'&gt;0\\) with \\((c')^{-1}\\le E_1(R)\\). Set</p><div class=\"formula\">\\(A=\\frac{n^2}{cc'},\\qquad C=\\frac{A^2+1}{c}.\\)</div><p>Indeed \\(C\\le E_2(R)\\) by the <a href=\"#X026468N00050\">tower estimate</a>, since with \\(L=E_1(R)\\) the expression is at most \\((L^8+1)L\\).</p><p>The lower bound \\(c\\sum_j\\chi_j v_j^2\\le\\nu\\) shows \\(\\nu\\ge0\\). Put \\(s=\\sqrt{\\nu T/c}\\) and \\(S=\\{j:T\\chi_j&lt;1\\}\\). Off \\(S\\) each term gives \\(c\\chi_jv_j^2\\le\\nu\\), hence \\(v_j^2\\le s^2\\). Let \\(u=v_S\\) be zero off \\(S\\) and put \\(P\\) equal to the <a href=\"#X031174N00001\">extended principal block</a>. By <a href=\"#X031174N00004\">preservation of comparison</a> and the inverse estimate, \\(P\\) is positive definite and \\(P^{-1}\\sim_{c'}\\chi^{-1}\\). In particular \\(u=P^{-1}(Pu)\\). By the <a href=\"#X031174N00002\">action formula</a> and the vanishing hypothesis, \\((Pu)_j=-(Q(v-u))_j\\) on \\(S\\) and is zero elsewhere.</p><p>Symmetry of \\(P^{-1}\\) allows us to use its bound in row \\(j\\) against the bound for row \\(j\\) of \\(Q\\), giving</p><div class=\"formula\">\\(\\lvert(P^{-1})_{ij}\\rvert\\lvert Q_{jk}\\rvert\\le\\frac{\\chi_j^{-1}}{c'}\\frac{\\chi_j}{c}=\\frac1{cc'}.\\)</div><p>Every coordinate of \\(v-u\\) has absolute value at most \\(s\\). Thus</p><div class=\"formula\">\\(\\lvert u_i\\rvert\\le\\sum_{j,k}\\lvert(P^{-1})_{ij}\\rvert\\lvert Q_{jk}\\rvert\\lvert(v-u)_k\\rvert\\le As.\\)</div><p>For \\(i\\in S\\) this gives \\(v_i^2\\le A^2s^2\\), while off \\(S\\) we have \\(v_i^2\\le s^2\\). Both bounds are at most \\((A^2+1)s^2=C\\nu T\\).</p>"
+  }
+]
