@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X011427N00001",
+    "start": 8,
+    "end": 9,
+    "name": "PCurvatureTheory.Diag.Action.sum_det_updateRow",
+    "kind": "Theorem",
+    "title": "A trace as a sum of row replacements",
+    "body": "<p>Let \\(A,B\\) be square matrices over a commutative ring \\(S\\), indexed by the same finite set \\(\\kappa\\). Write \\(A[a\\leftarrow B_{a*}]\\) for the replacement of row \\(a\\) by the corresponding row of \\(B\\). Then</p><div class=\"formula\">\\(\\sum_{a\\in\\kappa}\\det A[a\\leftarrow B_{a*}]=\\operatorname{tr}(B\\operatorname{adj}A).\\)</div>",
+    "proof": "<p>Transpose the replaced matrix and use the cofactor formula for the determinant with column \\(a\\) replaced. Since \\(\\operatorname{adj}(A^{\\mathsf T})=(\\operatorname{adj}A)^{\\mathsf T}\\), the result is \\(\\sum_b B_{ab}(\\operatorname{adj}A)_{ba}\\). This is the diagonal entry \\((B\\operatorname{adj}A)_{aa}\\). Sum over \\(a\\).</p>"
+  },
+  {
+    "id": "X011427N00002",
+    "start": 11,
+    "end": 25,
+    "name": "PCurvatureTheory.Diag.Action.det_add_vecMulVec",
+    "kind": "Theorem",
+    "title": "The determinant under a rank-one perturbation",
+    "body": "<p>For a finite square matrix \\(A\\) over a commutative ring \\(S\\) and column vectors \\(v,z\\) of matching length,</p><div class=\"formula\">\\(\\det(A+vz^{\\mathsf T})=\\det A+\\operatorname{tr}(vz^{\\mathsf T}\\operatorname{adj}A).\\)</div>",
+    "proof": "<p>For a subset \\(s\\) of row indices let \\(B_s\\) be obtained by adding \\(v_a z^{\\mathsf T}\\) to row \\(a\\) of \\(A\\) for \\(a\\in s\\). We claim</p><div class=\"formula\">\\(\\det B_s=\\det A+\\sum_{a\\in s}\\det A[a\\leftarrow v_a z^{\\mathsf T}].\\)</div><p>This holds for the empty set. Adjoining \\(a\\notin s\\) increases the determinant by \\(v_a\\det B_s[a\\leftarrow z^{\\mathsf T}]\\) by linearity in row \\(a\\). In this latter determinant subtract the appropriate multiples of row \\(a\\) from all rows in \\(s\\). This gives \\(\\det A[a\\leftarrow z^{\\mathsf T}]\\) with unchanged value. Moving the factor \\(v_a\\) back into the row proves the induction step. For the full set the claim and the <a href=\"#X011427N00001\">row replacement formula</a> give the result.</p>"
+  },
+  {
+    "id": "X011427N00003",
+    "start": 27,
+    "end": 39,
+    "name": "PCurvatureTheory.Diag.Action.derivation_det",
+    "kind": "Theorem",
+    "title": "Differentiating a determinant over a ring",
+    "body": "<p>Let \\(R\\) be commutative, \\(S\\) a commutative \\(R\\)-algebra and \\(d\\colon S\\to S\\) an \\(R\\)-derivation. For any finite square matrix \\(A\\) over \\(S\\), let \\(dA\\) denote entrywise differentiation. Then</p><div class=\"formula\">\\(d(\\det A)=\\operatorname{tr}((dA)\\operatorname{adj}A).\\)</div>",
+    "proof": "<p>For a finite product, the Leibniz rule gives a sum of products with exactly one factor differentiated. This follows by induction, since adjoining one factor gives its derivative times the old product plus the new factor times the old derivative. Apply the rule to the permutation expansion of \\(\\det A^{\\mathsf T}=\\det A\\). The signs are integers and pass through the additive map \\(d\\). Interchange the finite sums over permutations and differentiated rows of \\(A\\). For a fixed row \\(a\\) the inner expansion is \\(\\det A[a\\leftarrow(dA)_{a*}]\\). Use the <a href=\"#X011427N00001\">trace identity</a> to sum these determinants.</p>"
+  },
+  {
+    "id": "X011427N00004",
+    "start": 41,
+    "end": 41,
+    "name": "PCurvatureTheory.Diag.Action.adj",
+    "kind": "Definition",
+    "title": "Coefficients of the characteristic adjugate",
+    "body": "<p>Let \\(L\\) be a finite square matrix over a commutative ring \\(S\\). Write \\(C_L(T)=TI-L\\) and \\(\\chi_L(T)=\\det C_L(T)\\). For \\(i\\geq0\\) define</p><div class=\"formula\">\\(A_i(L)=[T^i]\\operatorname{adj}C_L(T),\\)</div><p>where the coefficient is taken in every matrix entry. These matrices record the response of individual characteristic coefficients to changes in \\(L\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011427N00005",
+    "start": 46,
+    "end": 49,
+    "name": "PCurvatureTheory.Diag.Action.adj_map",
+    "kind": "Theorem",
+    "title": "Base change of adjugate coefficients",
+    "body": "<p>Let \\(L\\) be a finite square matrix over a commutative ring \\(S\\) and \\(f\\colon S\\to T\\) a homomorphism of commutative rings. For all \\(i\\geq0\\), the <a href=\"#X011427N00004\">adjugate coefficients</a> satisfy \\(A_i(f_*L)=f_*(A_i(L))\\), with \\(f_*\\) acting entrywise.</p>",
+    "proof": "<p>Extend \\(f\\) coefficientwise to polynomials. It carries the characteristic matrix of \\(L\\) to that of \\(f_*L\\) and commutes with the adjugate since cofactors are signed determinants. Taking the coefficient of degree \\(i\\) commutes with this extension, proving the claim.</p>"
+  },
+  {
+    "id": "X011427N00006",
+    "start": 51,
+    "end": 52,
+    "name": "PCurvatureTheory.Diag.Action.adj_transpose",
+    "kind": "Theorem",
+    "title": "Transposing adjugate coefficients",
+    "body": "<p>For a finite square matrix \\(L\\) over a commutative ring \\(S\\) and \\(i\\geq0\\), the <a href=\"#X011427N00004\">adjugate coefficients</a> satisfy \\(A_i(L^{\\mathsf T})=A_i(L)^{\\mathsf T}\\).</p>",
+    "proof": "<p>The characteristic matrix of \\(L^{\\mathsf T}\\) is the transpose of that of \\(L\\). The adjugate commutes with transpose, and extracting a coefficient entrywise preserves this equality.</p>"
+  },
+  {
+    "id": "X011427N00007",
+    "start": 54,
+    "end": 57,
+    "name": "PCurvatureTheory.Diag.Action.adjugate_mul_map",
+    "kind": "Theorem",
+    "title": "The characteristic adjugate multiplied by the original matrix",
+    "body": "<p>For a finite square matrix \\(L\\) over a commutative ring \\(S\\), write \\(B(T)=\\operatorname{adj}(TI-L)\\). Over the polynomial ring, with \\(L\\) embedded by constants,</p><div class=\"formula\">\\(B(T)L=TB(T)-\\chi_L(T)I.\\)</div>",
+    "proof": "<p>The adjugate identity gives \\(B(T)(TI-L)=\\det(TI-L)I\\). Distribute the left side, use \\(B(T)(TI)=TB(T)\\), and rearrange.</p>"
+  },
+  {
+    "id": "X011427N00008",
+    "start": 59,
+    "end": 65,
+    "name": "PCurvatureTheory.Diag.Action.adj_comm",
+    "kind": "Theorem",
+    "title": "Adjugate coefficients commute with the matrix",
+    "body": "<p>Let \\(L\\) be a finite square matrix over a commutative ring \\(S\\). Then \\(A_i(L)L=LA_i(L)\\) for every <a href=\"#X011427N00004\">adjugate coefficient</a>.</p>",
+    "proof": "<p>Write \\(B(T)=\\operatorname{adj}(TI-L)\\). The <a href=\"#X011427N00007\">right product formula</a> gives \\(B(T)L=TB(T)-\\chi_L I\\). Expanding \\((TI-L)B(T)=\\chi_L I\\) gives the same expression for \\(LB(T)\\). Compare the coefficients of degree \\(i\\) in each entry, using that \\(L\\) is constant in \\(T\\).</p>"
+  },
+  {
+    "id": "X011427N00009",
+    "start": 67,
+    "end": 68,
+    "name": "PCurvatureTheory.Diag.Action.coeff_trace",
+    "kind": "Theorem",
+    "title": "Trace coefficients of an adjugate product",
+    "body": "<p>Let \\(L,B\\) be finite square matrices of equal size over a commutative ring \\(S\\). For \\(i\\geq0\\) one has</p><div class=\"formula\">\\([T^i]\\operatorname{tr}(B\\operatorname{adj}(TI-L))=\\operatorname{tr}(B A_i(L)),\\)</div><p>where \\(B\\) is viewed as a constant polynomial matrix.</p>",
+    "proof": "<p>Expand the trace as \\(\\sum_{a,b}B_{ab}\\operatorname{adj}(TI-L)_{ba}\\). The factors \\(B_{ab}\\) pass through coefficient extraction, and the remaining coefficients are the entries of <a href=\"#X011427N00004\">\\(A_i(L)\\)</a>.</p>"
+  },
+  {
+    "id": "X011427N00010",
+    "start": 70,
+    "end": 76,
+    "name": "PCurvatureTheory.Diag.Action.charpoly_add_vecMulVec",
+    "kind": "Theorem",
+    "title": "Rank-one variation of characteristic coefficients",
+    "body": "<p>For a finite square matrix \\(L\\) over a commutative ring \\(S\\), vectors \\(v,z\\) of matching length and \\(i\\geq0\\),</p><div class=\"formula\">\\([T^i]\\chi_{L+vz^{\\mathsf T}}=[T^i]\\chi_L-\\operatorname{tr}(vz^{\\mathsf T} A_i(L)).\\)</div>",
+    "proof": "<p>The perturbed characteristic matrix is \\((TI-L)+(-v)z^{\\mathsf T}\\) over \\(S[T]\\). Apply the <a href=\"#X011427N00002\">rank-one determinant identity</a> and use the minus sign from the vector \\(-v\\) to get \\(\\chi_L-\\operatorname{tr}(vz^{\\mathsf T}\\operatorname{adj}(TI-L))\\). Take coefficients by <a href=\"#X011427N00009\">the trace formula</a>.</p>"
+  },
+  {
+    "id": "X011427N00011",
+    "start": 81,
+    "end": 83,
+    "name": "PCurvatureTheory.Diag.Action.grad_comm",
+    "kind": "Theorem",
+    "title": "Commutation of the recursive matrices",
+    "body": "<p>Let \\(L\\) be a \\((k+1)\\times(k+1)\\) matrix over a commutative ring \\(S\\). Each <a href=\"#X009106N00010\">recursive matrix</a> \\(G_N\\) commutes with \\(L\\).</p>",
+    "proof": "<p>The zero matrix \\(G_0\\) commutes with \\(L\\). If \\(G_N\\) commutes with \\(L\\), so does \\(LG_N\\). Adding the scalar matrix \\(([T^k]r_N)I\\) preserves commutation, giving the result for \\(G_{N+1}\\).</p>"
+  },
+  {
+    "id": "X011427N00012",
+    "start": 85,
+    "end": 87,
+    "name": "PCurvatureTheory.Diag.Action.rem_of_le",
+    "kind": "Theorem",
+    "title": "Powers before the first reduction",
+    "body": "<p>Let \\(L\\) be a \\((k+1)\\times(k+1)\\) matrix over a commutative ring \\(S\\). For \\(0\\leq N\\leq k\\), the <a href=\"#X009106N00009\">remainder</a> is \\(r_N=T^N\\).</p>",
+    "proof": "<p>The equality holds for \\(N=0\\). When \\(N+1\\leq k\\), the induction hypothesis gives \\(r_N=T^N\\) with \\(N&lt;k\\). Thus \\([T^k]r_N=0\\), leaving only \\(Tr_N=T^{N+1}\\) in the recursion.</p>"
+  },
+  {
+    "id": "X011427N00013",
+    "start": 89,
+    "end": 89,
+    "name": "PCurvatureTheory.Diag.Action.rem_succ",
+    "kind": "Theorem",
+    "title": "The first nontrivial remainder",
+    "body": "<p>For a \\((k+1)\\times(k+1)\\) matrix \\(L\\) over a commutative ring \\(S\\), the <a href=\"#X009106N00009\">remainder</a> at its size is \\(r_{k+1}=T^{k+1}-\\chi_L(T)\\).</p>",
+    "proof": "<p>By <a href=\"#X011427N00012\">the low powers formula</a>, \\(r_k=T^k\\). The coefficient of \\(T^k\\) is one, so the recursion subtracts precisely \\(\\chi_L\\).</p>"
+  },
+  {
+    "id": "X011427N00014",
+    "start": 91,
+    "end": 120,
+    "name": "PCurvatureTheory.Diag.Action.derivation_rem",
+    "kind": "Theorem",
+    "title": "A trace formula for the derivative of a remainder coefficient",
+    "body": "<p>Let \\(S\\) be a commutative algebra over a commutative ring \\(R\\), \\(d\\colon S\\to S\\) an \\(R\\)-derivation, and \\(L\\) a \\((k+1)\\times(k+1)\\) matrix over \\(S\\). For \\(N,i\\geq0\\), the <a href=\"#X009106N00009\">remainders</a>, <a href=\"#X009106N00010\">recursive matrices</a> and <a href=\"#X011427N00004\">adjugate coefficients</a> satisfy</p><div class=\"formula\">\\(d([T^i]r_N)=\\operatorname{tr}(G_N(dL)A_i(L)).\\)</div>",
+    "proof": "<p>Extend \\(d\\) coefficientwise to a derivation \\(D\\) on \\(S[T]\\). Then \\(D(T)=0\\) and \\(D\\) acts as \\(d\\) on constants. Put \\(B=\\operatorname{adj}(TI-L)\\) and \\(\\chi=\\chi_L\\). By <a href=\"#X011427N00003\">differentiating the determinant</a> we obtain \\(D\\chi=-\\operatorname{tr}((dL)B)\\). By <a href=\"#X011427N00009\">coefficient extraction</a> it suffices to prove</p><div class=\"formula\">\\(Dr_N=\\operatorname{tr}(G_N(dL)B).\\)</div><p>For every constant matrix \\(C\\) of this size, cyclicity of trace and the <a href=\"#X011427N00007\">adjugate identity</a> yield</p><div class=\"formula\">\\(\\operatorname{tr}(LCB)=\\operatorname{tr}(CBL)=T\\operatorname{tr}(CB)-\\chi\\operatorname{tr}C.\\)</div><p>We also need \\([T^k]B=I\\). This is automatic over the zero ring. Otherwise view \\(B\\) as a polynomial with matrix coefficients. The relation \\(B(TI-L)=\\chi I\\) has a monic right side of degree \\(k+1\\). Multiplication by the monic matrix polynomial \\(TI-L\\) raises the degree by one and retains the leading coefficient. Therefore \\(B\\) is monic of degree \\(k\\).</p><p>At \\(N=0\\) both sides of the polynomial identity vanish. Assume it for \\(N\\), and put \\(c=[T^k]r_N\\), \\(C=G_N(dL)\\). Taking the coefficient of degree \\(k\\) in the induction hypothesis gives \\(d(c)=\\operatorname{tr}C\\). Differentiating the remainder recursion now gives</p><div class=\"formula\">\\(\\begin{aligned}Dr_{N+1}&amp;=T\\operatorname{tr}(CB)-\\chi\\operatorname{tr}C+c\\operatorname{tr}((dL)B)\\\\&amp;=\\operatorname{tr}\\big((LG_N+cI)(dL)B\\big)\\\\&amp;=\\operatorname{tr}(G_{N+1}(dL)B).\\end{aligned}\\)</div><p>This proves the polynomial identity by induction and hence its coefficient formula.</p>"
+  }
+]

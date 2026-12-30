@@ -1,0 +1,122 @@
+[
+  {
+    "id": "X028004N00001",
+    "start": 12,
+    "end": 12,
+    "name": "PCurvatureTheory.Zero.Expo.minor",
+    "kind": "Definition",
+    "title": "Minors indexed by ordered columns",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(I\\) a finite set and \\(h_k\\in R^I\\) for \\(k\\in[j]=\\{0,\\ldots,j-1\\}\\). For any map \\(a:[j]\\to I\\) put \\(m_h(a)=\\det(h_k(a_l))_{k,l\\in[j]}\\). Keeping the column order makes the sign of the minor unambiguous, and repeated columns are allowed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X028004N00002",
+    "start": 14,
+    "end": 18,
+    "name": "PCurvatureTheory.Zero.Expo.minor_cons",
+    "kind": "Theorem",
+    "title": "Expanding a minor in its first column",
+    "body": "<p>For \\(j+1\\) rows \\(h_k\\) and \\(a:[j]\\to I\\), write \\((b,a)\\) for the column list obtained by placing \\(b\\) first. Let \\(h^{\\widehat k}\\) denote the rows in their original order with row \\(k\\) omitted. Then</p><div class=\"formula\">\\(\\bigl(m_h(b,a)\\bigr)_{b\\in I}=\\sum_{k=0}^{j}(-1)^k m_{h^{\\widehat k}}(a)\\,h_k.\\)</div>",
+    "proof": "<p>For each \\(b\\), expand the <a href=\"#X028004N00001\">determinant</a> in column zero. The entry from row \\(k\\) is \\(h_k(b)\\), with sign \\((-1)^k\\) and remaining determinant \\(m_{h^{\\widehat k}}(a)\\). Commuting the scalar factors gives exactly the indicated row component.</p>"
+  },
+  {
+    "id": "X028004N00003",
+    "start": 20,
+    "end": 23,
+    "name": "PCurvatureTheory.Zero.Expo.minor_vecMul",
+    "kind": "Theorem",
+    "title": "Minors of rows multiplied by a matrix",
+    "body": "<p>Let \\(h\\) consist of \\(j\\) rows over \\(R\\) and let \\(Y\\in M_I(R)\\). For each \\(b:[j]\\to I\\),</p><div class=\"formula\">\\(m_{hY}(b)=\\sum_{a:[j]\\to I}m_h(a)\\prod_{l\\in[j]}Y_{a_l b_l}.\\)</div>",
+    "proof": "<p>In the <a href=\"#X028004N00001\">minor</a> on the left, column \\(l\\) is the sum over \\(a_l\\in I\\) of column \\(a_l\\) of \\(h\\) times \\(Y_{a_l b_l}\\). Expand the determinant by permutations and distribute each product over these sums. Grouping by the choices \\(a_l\\) leaves their product of \\(Y\\) entries times the signed permutation sum for \\(m_h(a)\\), as claimed.</p>"
+  },
+  {
+    "id": "X028004N00004",
+    "start": 25,
+    "end": 27,
+    "name": "PCurvatureTheory.Zero.Expo.dvd_minor_sub",
+    "kind": "Theorem",
+    "title": "Passing an entrywise congruence to minors",
+    "body": "<p>Let \\(h,h'\\) be two lists of \\(j\\) rows over \\(R\\) and suppose \\(x\\mid h_k(b)-h'_k(b)\\) for every \\(k,b\\). Then \\(x\\mid m_h(a)-m_{h'}(a)\\) for each \\(a:[j]\\to I\\).</p>",
+    "proof": "<p>In \\(R/(x)\\) the corresponding entries coincide. Thus the two chosen matrices are equal in the quotient. Their determinants coincide there since the quotient map preserves determinants. Returning to \\(R\\) yields the stated divisibility of the <a href=\"#X028004N00001\">minor difference</a>.</p>"
+  },
+  {
+    "id": "X028004N00005",
+    "start": 29,
+    "end": 32,
+    "name": "PCurvatureTheory.Zero.Expo.minor_le",
+    "kind": "Theorem",
+    "title": "Degree of a polynomial minor",
+    "body": "<p>Suppose all entries of \\(j\\) rows \\(h_k\\) in \\(R[X]^I\\) have degree at most \\(D\\), using degree zero for zero. For every \\(a:[j]\\to I\\) one has \\(\\deg m_h(a)\\le jD\\).</p>",
+    "proof": "<p>Expand the <a href=\"#X028004N00001\">minor</a> by permutations. A signed product has degree at most the sum of the degrees of its \\(j\\) factors, at most \\(jD\\). The finite sum cannot exceed this bound.</p>"
+  },
+  {
+    "id": "X028004N00006",
+    "start": 34,
+    "end": 39,
+    "name": "PCurvatureTheory.Zero.Expo.sat",
+    "kind": "Construction",
+    "title": "Saturation of the polynomial row span",
+    "body": "<p>Over a field \\(\\kappa\\), given polynomial rows \\(h_k\\) for \\(k\\in[j]\\), let \\(U=\\langle h_k\\rangle_{\\kappa[X]}\\). Define</p><div class=\"formula\">\\(\\operatorname{Sat}(h)=\\{x\\in\\kappa[X]^I:\\text{ some }0\\ne g\\in\\kappa[X]\\text{ satisfies }gx\\in U\\}.\\)</div><p>This submodule allows the clearing of a polynomial denominator before taking a linear combination.</p>",
+    "proof": "<p>The zero row has witness \\(1\\). If \\(fx,gy\\in U\\) with \\(f,g\\ne0\\), then \\(fg(x+y)=g(fx)+f(gy)\\in U\\) and \\(fg\\ne0\\). For any scalar \\(a\\in\\kappa[X]\\), the same \\(f\\) witnesses \\(ax\\) since \\(f(ax)=a(fx)\\).</p>"
+  },
+  {
+    "id": "X028004N00007",
+    "start": 41,
+    "end": 46,
+    "name": "PCurvatureTheory.Zero.Expo.mem_sat",
+    "kind": "Theorem",
+    "title": "A vanishing minor criterion for saturation",
+    "body": "<p>Suppose \\(m_h(a)\\ne0\\) for some column list \\(a\\) of length \\(j\\). If every minor of length \\(j+1\\) of the rows \\((x,h)\\) obtained by placing \\(x\\) first vanishes, then \\(x\\in\\operatorname{Sat}(h)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X028004N00002\">first column expansion</a> to the rows \\((x,h)\\) and columns \\((b,a)\\) for variable \\(b\\). The left hand row is zero by hypothesis. The term from row zero is \\(m_h(a)x\\), and the others are polynomial multiples of the original rows. Moving them to the other side exhibits \\(m_h(a)x\\) in their span. The multiplier is nonzero as required for <a href=\"#X028004N00006\">saturation</a>.</p>"
+  },
+  {
+    "id": "X028004N00008",
+    "start": 48,
+    "end": 58,
+    "name": "PCurvatureTheory.Zero.Expo.sat_stable",
+    "kind": "Theorem",
+    "title": "Stability of the saturation under divided derivatives",
+    "body": "<p>Let \\(\\kappa\\) have prime characteristic \\(p\\), and let \\(\\mathcal D_i\\) be the <a href=\"#X003770N00003\">divided operators</a> for \\(q,G\\) over \\(\\kappa\\). If \\(\\mathcal D_i h_k\\in\\operatorname{Sat}(h)\\) for each \\(i\\le p\\) and every generator \\(h_k\\), then \\(\\mathcal D_i x\\in\\operatorname{Sat}(h)\\) for all \\(i\\le p\\) and all \\(x\\in\\operatorname{Sat}(h)\\).</p>",
+    "proof": "<p>Choose \\(g\\ne0\\) with \\(gx\\) in the polynomial row span. Multiply by \\(g^{p^2-1}\\) and write \\(g^{p^2}x=\\sum_k c_k h_k\\). For \\(i\\le p&lt;p^2\\), <a href=\"#X003770N00010\">linearity over these powers</a>, <a href=\"#X003770N00007\">additivity</a> and the <a href=\"#X003770N00006\">scalar product formula</a> give</p><div class=\"formula\">\\(g^{p^2}\\mathcal D_i x=\\sum_k\\sum_{a+b=i}q^a D^{[a]}c_k\\,\\mathcal D_b h_k.\\)</div><p>The right side is in the <a href=\"#X028004N00006\">saturation</a> by hypothesis, since \\(b\\le p\\). Some nonzero \\(f\\) then puts this sum in the original span. The nonzero product \\(fg^{p^2}\\) witnesses saturation of \\(\\mathcal D_i x\\).</p>"
+  },
+  {
+    "id": "X028004N00009",
+    "start": 60,
+    "end": 79,
+    "name": "PCurvatureTheory.Zero.Expo.sat_zero",
+    "kind": "Theorem",
+    "title": "The space of constant terms of a saturation",
+    "body": "<p>For \\(j\\) rows \\(h_k\\in\\kappa[X]^I\\) there exist \\(j\\) constant rows \\(c_k\\in\\kappa^I\\) such that \\(x(0)\\in\\langle c_k\\rangle_\\kappa\\) for every \\(x\\in\\operatorname{Sat}(h)\\).</p>",
+    "proof": "<p>Choose a basis \\(c_1,\\ldots,c_m\\) of the span of all these constant terms from the set of such terms. Choose \\(x_k\\in\\operatorname{Sat}(h)\\) with \\(x_k(0)=c_k\\), and nonzero \\(g_k\\) such that \\(g_k x_k\\) lies in the original span by <a href=\"#X028004N00006\">definition</a>. We show the \\(g_k x_k\\) are independent over \\(\\kappa[X]\\).</p><p>Suppose \\(\\sum_k f_k g_k x_k=0\\). By induction on \\(n\\), \\(X^n\\) divides each \\(f_k g_k\\). This is true for \\(n=0\\). Writing \\(f_k g_k=X^n u_k\\), the coefficient of \\(X^n\\) in the relation gives \\(\\sum_k u_k(0)c_k=0\\). Independence forces all \\(u_k(0)=0\\), proving divisibility by \\(X^{n+1}\\). Therefore each \\(f_k g_k\\) has every coefficient zero, and \\(g_k\\ne0\\) gives \\(f_k=0\\).</p><p>The rank of the original span is at most its number \\(j\\) of generators, so \\(m\\le j\\). Extend the list of constant rows by zeros to length \\(j\\). Its span contains all the required constant terms.</p>"
+  },
+  {
+    "id": "X028004N00010",
+    "start": 81,
+    "end": 101,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.constant",
+    "kind": "Theorem",
+    "title": "A stable set has its solution coefficients in a fixed subspace",
+    "body": "<p>Let \\(q,G,Y\\) be <a href=\"#X003770N00013\">reduced data</a> over a field \\(\\kappa\\) of prime characteristic \\(p\\). Suppose a set \\(N\\subseteq\\kappa[X]^I\\) is stable under every \\(\\mathcal D_i\\) with \\(i\\le p\\), and let \\(N_0\\subseteq\\kappa^I\\) be a linear subspace containing \\(x(0)\\) for all \\(x\\in N\\). Then \\([X^n]\\bigl(xY\\bigr)\\in N_0\\) for every \\(x\\in N\\) and \\(0\\le n&lt;p^2\\).</p>",
+    "proof": "<p>Induct strongly on \\(n\\), simultaneously for all \\(x\\). At zero use the <a href=\"#X003770N00015\">initial value formula</a>. For \\(0&lt;n&lt;p^2\\) the <a href=\"#X003770N00012\">two digit criterion</a> gives \\(i\\in\\{1,p\\}\\) with \\(\\binom ni\\ne0\\) in \\(\\kappa\\), so \\(i\\le n\\). Write \\(m=n-i\\). Stability and induction give \\([X^m]\\bigl((\\mathcal D_i x)Y\\bigr)\\in N_0\\). By the <a href=\"#X003770N00016\">divided equation</a>, since \\(m&lt;p^2-i\\), this row equals</p><div class=\"formula\">\\(\\sum_{a+b=m}([X^a]q^i)\\binom{b+i}{i}[X^{b+i}]\\bigl(xY\\bigr).\\)</div><p>All terms except \\((a,b)=(0,m)\\) lie in \\(N_0\\) by induction because \\(b+i&lt;n\\). The remaining term is \\(q(0)^i\\binom ni[X^n]\\bigl(xY\\bigr)\\) and its scalar is nonzero. Subtract the other terms and divide by this scalar in \\(\\kappa\\).</p>"
+  },
+  {
+    "id": "X028004N00011",
+    "start": 103,
+    "end": 120,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.exists_bounded",
+    "kind": "Theorem",
+    "title": "Extracting a bounded row from a stable span",
+    "body": "<p>Let \\(q,G,Y\\) be <a href=\"#X003770N00013\">reduced data</a> in prime characteristic \\(p\\), and \\(h\\) a list of \\(j+1\\) polynomial rows with \\(m_h(a)\\ne0\\) for some \\(a\\). Assume \\(\\deg m_h(b)\\le D\\) for every column list \\(b\\) and \\(\\mathcal D_i h_k\\in\\operatorname{Sat}(h)\\) for \\(i\\le p\\) and all \\(k\\). Suppose a polynomial matrix \\(Z\\) indexed by maps \\([j+1]\\to I\\) satisfies</p><div class=\"formula\">\\(Z_{ab}\\equiv\\prod_{l\\in[j+1]}Y_{a_l b_l}\\pmod{X^{p^2}}\\)</div><p>and has the <a href=\"#X026383N00014\">line bound</a> at \\(p,D,B\\). Then there are a nonzero \\(g\\in\\kappa[X]\\) and a nonzero row \\(x\\) such that \\(\\deg g\\le D\\), \\(\\deg x_b\\le B\\) for every \\(b\\in I\\), and \\(gx\\in\\langle h_k\\rangle_{\\kappa[X]}\\).</p>",
+    "proof": "<p>Choose \\(j+1\\) <a href=\"#X028004N00009\">constant rows</a> \\(c_l\\) spanning all constant terms of the saturation. The <a href=\"#X028004N00008\">saturation is stable</a>, so the <a href=\"#X028004N00010\">coefficient theorem</a> gives \\([X^n]\\bigl(h_kY\\bigr)=\\sum_l f_{nkl} c_l\\) for all \\(n&lt;p^2\\). Put \\(\\Phi_{kl}=\\sum_{n&lt;p^2} f_{nkl}X^n\\). Then \\(hY\\equiv\\Phi c\\) modulo \\(X^{p^2}\\).</p><p>View \\(m_h\\) and \\(m_c\\) as rows indexed by all column lists. By the assumption on \\(Z\\), the <a href=\"#X028004N00003\">minor product identity</a>, <a href=\"#X028004N00004\">preservation of congruences</a> and multiplicativity of the determinant,</p><div class=\"formula\">\\(\\bigl(m_h Z\\bigr)_b\\equiv m_{hY}(b)\\equiv m_{\\Phi c}(b)=\\det(\\Phi)m_c(b)\\pmod{X^{p^2}}.\\)</div><p>The line bound yields \\(m_h=gw\\) with \\(\\deg w_b\\le B\\). Since \\(m_h(a)=gw_a\\ne0\\), \\(g\\ne0\\), \\(w_a\\ne0\\) and \\(\\deg g\\le D\\). Keep the tail \\(a'\\) of \\(a\\) fixed and put \\(x_b=w_{(b,a')}\\). Then \\(x_{a_0}=w_a\\ne0\\), the degree bounds hold, and \\(gx\\) is the row of minors \\(m_h(b,a')\\). Its <a href=\"#X028004N00002\">cofactor expansion</a> lies in the original span.</p>"
+  },
+  {
+    "id": "X028004N00012",
+    "start": 122,
+    "end": 153,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.exists_relation",
+    "kind": "Theorem",
+    "title": "A bounded degree relation from a high order zero",
+    "body": "<p>Let \\(q,G,Y\\) be <a href=\"#X003770N00013\">reduced data</a> at \\(p,d\\) in prime characteristic \\(p\\) with \\(\\#I\\le r\\). Put \\(E=r(D+rpd)\\). For each \\(j&lt;r\\) suppose a matrix \\(Z\\) on maps \\([j+1]\\to I\\) has \\(Z_{ab}\\equiv\\prod_l Y_{a_l b_l}\\pmod{X^{p^2}}\\) and the <a href=\"#X026383N00014\">line bound</a> at \\(p,E,B\\). Assume \\(E+M+rp\\le W\\le p^2\\). If for some column \\(c\\in\\kappa^I\\) there is a nonzero polynomial row \\(x\\) with degrees at most \\(D\\) and \\(X^W\\mid xYc\\), then there is a nonzero row \\(z\\) with degrees at most \\(B\\) and \\(X^M\\mid zYc\\).</p>",
+    "proof": "<p>Say a row has property \\(V_j\\) when its degrees are at most \\(D+jpd\\) and its pairing with \\(Yc\\) is divisible by \\(X^{W-jp}\\), interpreting subtraction in the natural numbers. These conditions weaken as \\(j\\) increases. Consider those \\(j\\) for which there are \\(j+1\\) rows satisfying \\(V_j\\) with some minor of size \\(j+1\\) nonzero. The original \\(x\\) gives \\(j=0\\) using a nonzero component. A nonzero minor requires distinct columns, so \\(j+1\\le\\#I\\le r\\). Choose such a \\(j\\) for which \\(j+1\\) fails and denote the witnessing rows by \\(h_k\\).</p><p>For each \\(i\\le p\\) the row \\(\\mathcal D_i h_k\\) satisfies \\(V_{j+1}\\). Indeed the <a href=\"#X003770N00014\">degree increment</a> is at most \\(pd\\). The <a href=\"#X003770N00017\">paired divided equation</a> holds modulo \\(X^{p^2-i}\\), and the <a href=\"#X003770N00011\">Hasse derivative estimate</a> loses at most \\(i\\) powers from \\(X^{W-jp}\\). Both exponents are at least \\(W-(j+1)p\\) because \\(i\\le p\\), \\(W\\le p^2\\) and \\((j+1)p\\le rp\\le W\\). If adjoining this row produced a nonzero larger minor, \\(j+1\\) would qualify. Thus every larger minor vanishes and the <a href=\"#X028004N00007\">saturation test</a> gives \\(\\mathcal D_i h_k\\in\\operatorname{Sat}(h)\\).</p><p>All minors of \\(h\\) have <a href=\"#X028004N00005\">degree</a> at most \\((j+1)(D+jpd)\\le E\\). Apply the <a href=\"#X028004N00011\">bounded row result</a> with the matrix \\(Z\\) for this \\(j\\). It gives \\(g,z\\) nonzero with \\(\\deg g\\le E\\), \\(\\deg z_b\\le B\\), and \\(gz=\\sum_k f_kh_k\\). Pairing with \\(Yc\\) shows \\(X^{W-rp}\\mid g zYc\\) because each row satisfies \\(V_r\\). Since \\(\\deg g+M\\le W-rp\\), <a href=\"#X026383N00002\">cancellation with bounded loss</a> yields \\(X^M\\mid zYc\\).</p>"
+  }
+]

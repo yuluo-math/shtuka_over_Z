@@ -125,7 +125,13 @@ def main():
                 assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
             assert len(section['steps'])==count['subsections']==head['steps']
             if sid in captions:
-                assert [row[:3] for row in captions[sid]] == [[*segments[0][:2], title] for title, _, _, segments in section['steps']],sid
+                assert len(captions[sid])==len(section['steps']),sid
+                for row,(title,_,_,segments) in zip(captions[sid],section['steps']):
+                    assert row[:2]==segments[0][:2],sid
+                    if row[2] is None:
+                        assert len(row)==3 and vol not in individual,sid
+                    else:
+                        assert row[2]==title,sid
                 assert head.get('transitions',{})=={str(j):row[2:] for j,row in enumerate(captions[sid],1) if len(row)>3},sid
             for key, label in head.get('landmarks', []):
                 assert label and where[int(key[1:7])][0] == sid, (sid,key)
@@ -133,7 +139,10 @@ def main():
             for j,(_, *paragraphs) in head.get('transitions',{}).items():
                 passage=' '.join(paragraphs)
                 step=section['steps'][int(j)-1]
-                assert any(f'](#{tag(i,n+1)})' in passage for i,a,b in step[3] for n in range(a,b)),(sid,j,'no local reference')
+                # Anonymous examples occupy a position in the reading order but
+                # do not increment the ordinal of the next named declaration.
+                assert any(f'](#{keys[i][n] if i in keys else tag(i,n+1)})' in passage
+                           for i,a,b in step[3] for n in range(a,b)),(sid,j,'no local reference')
                 text+=' '+passage
             targets = [k for k, _ in head.get('landmarks', [])]
             targets.extend(re.findall(r'\]\(#([^)]+)\)',text))

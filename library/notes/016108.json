@@ -1,12 +1,52 @@
 [
   {
+    "id": "X016108N00001",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.Zero.Filling.tensor",
+    "kind": "Definition",
+    "title": "A product in separate variables",
+    "body": "<p>For a field \\(K\\) and \\(n\\) polynomials \\(f_l\\in K[X]\\) indexed by \\([n]=\\{0,\\ldots,n-1\\}\\), put</p><div class=\"formula\">\\(\\mathcal T(f)=\\prod_{l\\in[n]} f_l(X_l)\\in K[X_l:l\\in[n]].\\)</div><p>Each factor is evaluated at its own variable, so a coefficient of the product records a product of univariate coefficients.</p>",
+    "proof": ""
+  },
+  {
     "id": "X016108N00002",
     "start": 15,
     "end": 19,
     "name": "PCurvatureTheory.Zero.Filling.totalDegree_tensor",
     "kind": "Theorem",
     "title": "Total degree of the product in separate variables",
-    "body": "<p>Let f₁,…,fₙ be polynomials over a field K, each of natural degree at most d. The <a href=\"#X016108N00001\">product</a> of the n evaluations fᵢ(Xᵢ) in the polynomial ring on n variables has total degree at most nd.</p>",
-    "proof": "<p>Expand fᵢ(Xᵢ) as a sum of scalar multiples of powers Xᵢᵏ. Each exponent is at most d, so the total degree of the sum is at most d. Total degree is subadditive under multiplication. Adding these n bounds gives nd.</p>"
+    "body": "<p>If \\(\\deg f_l\\le d\\) for every \\(l\\in[n]\\), then the <a href=\"#X016108N00001\">separate product</a> has total degree at most \\(nd\\), counting zero as degree zero.</p>",
+    "proof": "<p>Expand \\(f_l(X_l)\\) as a sum of scalar multiples of \\(X_l^i\\) with \\(i\\le\\deg f_l\\le d\\). Each term has total degree at most \\(d\\), hence so does the sum. The total degree of the product is bounded by the sum of these \\(n\\) bounds.</p>"
+  },
+  {
+    "id": "X016108N00003",
+    "start": 21,
+    "end": 26,
+    "name": "PCurvatureTheory.Zero.Filling.tensor_sub_mem",
+    "kind": "Theorem",
+    "title": "A congruence for the product in separate variables",
+    "body": "<p>Let \\(\\mathfrak m=(X_l:l\\in[n])\\) in the multivariate polynomial ring over \\(K\\). If \\(X^v\\mid f_l-g_l\\) for every \\(l\\), then \\(\\mathcal T(f)-\\mathcal T(g)\\in\\mathfrak m^v\\).</p>",
+    "proof": "<p>Substitution of \\(X_l\\) for \\(X\\) gives a difference divisible by \\(X_l^v\\in\\mathfrak m^v\\). Thus the corresponding factors are equal in the quotient by \\(\\mathfrak m^v\\). Taking their products gives equality of the two <a href=\"#X016108N00001\">separate products</a> in the quotient, which proves the inclusion.</p>"
+  },
+  {
+    "id": "X016108N00004",
+    "start": 28,
+    "end": 60,
+    "name": "PCurvatureTheory.Zero.Filling.equation",
+    "kind": "Theorem",
+    "title": "A differential equation from a deficit in jet rank",
+    "body": "<p>Let \\(K/\\kappa\\) be a field extension of characteristic zero and \\(q\\in\\kappa[X]\\). For \\(S=(q_K,A_0)\\) over \\(K\\) with fundamental matrix \\(Y\\), write \\(\\nabla=\\nabla_{q_K,A_0}\\). Suppose \\(G(0)=1\\) for a polynomial matrix \\(G\\) and \\(0\\ne\\Delta\\in K[X]\\). Assume for every \\(i\\ge0\\) there are polynomial matrices \\(A_i\\) with \\(\\Delta\\nabla^iG=A_iG\\) and \\(\\deg(A_i)_{ab}\\le C(i+1)\\). Put \\(Z=GY\\) and let \\(s=J_\\kappa(n,u;Z)\\) be the <a href=\"#X011434N00004\">jet rank</a>. If \\(v+m\\le u\\) and</p><div class=\"formula\">\\(m^n\\cdot nCm&lt;v\\max(m^n-s,0),\\)</div><p>then \\((q,A_0,G)\\) satisfies a <a href=\"#X011434N00012\">differential equation</a> in \\(n\\) variables.</p>",
+    "proof": "<p>Use the <a href=\"#X013721N00006\">simultaneous approximation</a> to choose \\(H\\) for \\(\\Delta,u,v\\). Put \\(J=\\{a:[n]\\to I\\}\\), and index rows by \\(\\beta:[n]\\to[m]\\) and columns by \\((a,b)\\in J^2\\). Form</p><div class=\"formula\">\\(P_{\\beta,(a,b)}=\\prod_l (A_{\\beta_l})_{a_l b_l}(X_l),\\qquad g_{\\beta\\gamma}=\\prod_l (\\delta_q^{\\beta_l} X^{\\gamma_l})(X_l),\\)</div><p>where \\(\\gamma:[n]\\to[u]\\) and \\(\\delta_q(f)=qf'\\). The \\(g_{\\beta\\gamma}\\) have coefficients in \\(\\kappa\\), and each \\(P_{\\beta,(a,b)}\\) has <a href=\"#X016108N00002\">total degree</a> at most \\(nCm\\) since \\(\\beta_l+1\\le m\\). Take the arrays \\(w_\\gamma(a,b)=\\prod_l [X^{\\gamma_l}]Z_{a_l b_l}\\) whose span has dimension \\(s\\) over \\(\\kappa\\), and the \\(\\kappa\\)-linear maps</p><div class=\"formula\">\\(L_{a,b}(w)=\\sum_{c\\in J} w(a,c)\\prod_l H_{c_l b_l}(X_l).\\)</div><p>The single variable approximation applies at every \\(\\beta_l\\) since \\(v+\\beta_l\\le u\\). Apply the <a href=\"#X016108N00003\">product congruence</a> and distribute the product of sums over \\(\\gamma,c\\). The result is \\(P_{\\beta,(a,b)}\\equiv\\sum_\\gamma g_{\\beta\\gamma}L_{a,b}(w_\\gamma)\\pmod{\\mathfrak m^v}\\), with the smaller field coefficients extended to \\(K\\). There are \\(m^n\\) rows, so the <a href=\"#X013720N00004\">polynomial dependence theorem</a> gives a nonzero array \\(D_\\beta\\) over \\(\\kappa[X_l:l\\in[n]]\\) with \\(\\sum_\\beta D_\\beta P_{\\beta,(a,b)}=0\\) for all \\(a,b\\).</p><p>For fixed \\(a,b\\) multiply the proposed differential relation by \\(\\prod_l\\Delta(X_l)\\). Each summand then uses the identities \\(\\Delta\\nabla^{\\beta_l}G=A_{\\beta_l}G\\). Expanding their matrix products and interchanging the sums gives</p><div class=\"formula\">\\(\\sum_{c\\in J}\\Bigl(\\sum_\\beta D_\\beta P_{\\beta,(a,c)}\\Bigr)\\prod_l G_{c_l b_l}(X_l)=0.\\)</div><p>Each factor \\(\\Delta(X_l)\\) is nonzero since sending every variable to \\(X\\) recovers \\(\\Delta\\). The product is therefore nonzero in the polynomial domain and can be cancelled. This leaves the required common equation.</p>"
+  },
+  {
+    "id": "X016108N00005",
+    "start": 64,
+    "end": 84,
+    "name": "PCurvatureTheory.Zero.exists_equation",
+    "kind": "Theorem",
+    "title": "A uniform threshold for the existence of an equation",
+    "body": "<p>Fix a finite index set \\(I\\), \\(C\\in\\mathbb N\\) and \\(n&gt;0\\). There is a real \\(c&gt;0\\) such that for every sufficiently large \\(u\\) the following holds uniformly over all characteristic zero field extensions \\(K/\\kappa\\). Let \\(q\\in\\kappa[X]\\), \\(S=(q_K,A_0)\\) over \\(K\\) with fundamental matrix \\(Y\\), \\(G\\in M_I(K[X])\\) with \\(G(0)=1\\) and \\(0\\ne\\Delta\\in K[X]\\). Suppose for every \\(i\\) there is a matrix \\(A_i\\) with entries of degrees at most \\(C(i+1)\\) satisfying \\(\\Delta\\nabla_{q_K,A_0}^iG=A_iG\\). If the <a href=\"#X011434N00004\">jet rank</a> \\(s=J_\\kappa(n,u;GY)\\) satisfies \\(s&lt;cu^n\\), then \\((q,A_0,G)\\) satisfies a <a href=\"#X011434N00012\">differential equation</a> in \\(n\\) variables.</p>",
+    "proof": "<p>Take \\(N=2nC+2\\), \\(c=1/(2(2N)^n)\\) and \\(u\\ge N\\). Set \\(m=\\lfloor u/N\\rfloor\\ge1\\) and \\(v=(2nC+1)m\\). Then \\(v+m=Nm\\le u\\) and \\(u&lt;N(m+1)\\le2Nm\\). The rank hypothesis gives</p><div class=\"formula\">\\(2(2N)^n s&lt;u^n\\le(2N)^nm^n,\\qquad 2s&lt;m^n.\\)</div><p>Hence \\(m^n\\le2(m^n-s)\\) and \\(m(m^n-s)&gt;0\\). Multiply the first inequality by \\(nCm\\) and use the second to get</p><div class=\"formula\">\\(m^n nCm\\le 2nCm(m^n-s)&lt;v(m^n-s).\\)</div><p>Choose the matrices \\(A_i\\) from the hypothesis and apply the <a href=\"#X016108N00004\">jet rank deficit criterion</a>. The threshold and constant used only \\(n,C\\).</p>"
   }
 ]

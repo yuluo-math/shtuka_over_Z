@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X022696N00001",
+    "start": 10,
+    "end": 12,
+    "name": "PCurvatureTheory.Diag.Action.high",
+    "kind": "Definition",
+    "title": "Matrices for successive derivatives",
+    "body": "<p>Let \\(A\\) be a finite square matrix over \\(R[[X]]\\) for a commutative ring \\(R\\). Define</p><div class=\"formula\">\\(P_0(A)=I,\\qquad P_{N+1}(A)=P_N(A)'+P_N(A)A,\\)</div><p>where the derivative is taken entrywise. The multiplication on the right by \\(A\\) comes from differentiating the solution factor in a product \\(P_N(A)Y\\) when \\(Y'=AY\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022696N00002",
+    "start": 14,
+    "end": 14,
+    "name": "PCurvatureTheory.Diag.Action.high_one",
+    "kind": "Theorem",
+    "title": "The first derivative matrix",
+    "body": "<p>For a finite square matrix \\(A\\) over \\(R[[X]]\\) with \\(R\\) commutative, the <a href=\"#X022696N00001\">recursion</a> gives \\(P_1(A)=A\\).</p>",
+    "proof": "<p>The derivative of the identity matrix is zero entrywise, so \\(P_1=I'+IA=A\\).</p>"
+  },
+  {
+    "id": "X022696N00003",
+    "start": 16,
+    "end": 18,
+    "name": "PCurvatureTheory.Diag.Action.high_mul",
+    "kind": "Theorem",
+    "title": "Successive derivatives of a fundamental matrix",
+    "body": "<p>Let \\(R\\) be commutative, \\(A\\) a finite square matrix over \\(R[[X]]\\) and \\(Y\\) a <a href=\"#X006703N00003\">normalized fundamental matrix</a> for \\(A\\). For each \\(N\\geq0\\),</p><div class=\"formula\">\\(P_N(A)Y=Y^{(N)},\\)</div><p>where the superscript denotes entrywise iteration of the derivative.</p>",
+    "proof": "<p>At zero the identity is \\(IY=Y\\). Differentiate the identity at \\(N\\) and use <a href=\"#X013709N00008\">the matrix product rule</a> and \\(Y'=AY\\). This gives \\(Y^{(N+1)}=P_N'Y+P_NAY=P_{N+1}Y\\) by the <a href=\"#X022696N00001\">recursion</a>.</p>"
+  },
+  {
+    "id": "X022696N00004",
+    "start": 23,
+    "end": 27,
+    "name": "PCurvatureTheory.Diag.Action.coeff_fund",
+    "kind": "Theorem",
+    "title": "Recovering a Taylor coefficient at the origin",
+    "body": "<p>Let \\(K\\) be a field of characteristic zero, \\(R\\) a commutative \\(K\\)-algebra and \\(Y\\) a <a href=\"#X006703N00003\">normalized fundamental matrix</a> for a finite square matrix \\(A\\) over \\(R[[X]]\\). For \\(n\\geq0\\) and every entry,</p><div class=\"formula\">\\([X^n]Y_{ab}=\\frac{1}{n!}[X^0]P_n(A)_{ab}.\\)</div>",
+    "proof": "<p>Take the constant coefficient of <a href=\"#X022696N00003\">the derivative identity</a>. The left side of \\(P_nY=Y^{(n)}\\) gives \\(P_n(0)\\) since \\(Y(0)=I\\). The constant coefficient of the \\(n\\)th formal derivative is \\(n!\\) times the coefficient of \\(X^n\\). Divide by the nonzero scalar \\(n!\\) in \\(K\\).</p>"
+  },
+  {
+    "id": "X022696N00005",
+    "start": 29,
+    "end": 51,
+    "name": "PCurvatureTheory.Diag.Action.coeff_inv",
+    "kind": "Theorem",
+    "title": "Taylor coefficients of the inverse solution",
+    "body": "<p>Let \\(K\\) be a field of characteristic zero, \\(R\\) a commutative \\(K\\)-algebra and \\(Y\\) a <a href=\"#X006703N00003\">normalized fundamental matrix</a> for a finite square system \\(A\\) over \\(R[[X]]\\). For \\(n\\geq0\\) and all entries,</p><div class=\"formula\">\\([X^n](Y^{-1})_{ab}=\\sum_{N+m=n}\\frac{(-1)^N}{N!}[X^m]P_N(A)_{ab}.\\)</div>",
+    "proof": "<p>Form the finite matrix sum \\(W=\\sum_{N=0}^n(-1)^N X^N P_N(A)/N!\\). For any \\(y\\in R[[X]]\\),</p><div class=\"formula\">\\(\\frac1{N!}[X^m]\\big(X^Ny^{(N)}\\big)=\\binom mN[X^m]y.\\)</div><p>Both sides vanish when \\(m&lt;N\\). Otherwise the derivative contributes \\(m(m-1)\\cdots(m-N+1)=N!\\binom mN\\). By <a href=\"#X022696N00003\">the derivative identity</a> we obtain for \\(m\\leq n\\),</p><div class=\"formula\">\\([X^m](WY)=\\left(\\sum_{N=0}^n(-1)^N\\binom mN\\right)[X^m]Y=0^m[X^m]Y.\\)</div><p>Indeed the terms beyond \\(m\\) vanish and the binomial theorem gives \\((1-1)^m\\). This yields \\(I\\) in degree zero by normalization, and zero for \\(1\\leq m\\leq n\\). Every entry of \\(WY-I\\) is therefore divisible by \\(X^{n+1}\\). By the <a href=\"#X013709N00007\">unit determinant</a>, \\((WY-I)Y^{-1}=W-Y^{-1}\\), whose entries retain this divisibility since they are finite sums of multiples. Thus \\([X^n]Y^{-1}=[X^n]W\\). Taking the coefficient in each summand of \\(W\\) gives the displayed formula.</p>"
+  },
+  {
+    "id": "X022696N00006",
+    "start": 56,
+    "end": 60,
+    "name": "PCurvatureTheory.Diag.Action.high_succ",
+    "kind": "Theorem",
+    "title": "A column recurrence for companion systems",
+    "body": "<p>Let \\(R\\) be commutative, \\(H_0,\\ldots,H_k\\in R[[X]]\\), and \\(P_N\\) the <a href=\"#X022696N00001\">derivative matrices</a> of the <a href=\"#X006703N00002\">companion matrix</a> \\(A\\) of size \\(k+1\\) associated to \\(H\\). For \\(0\\leq a,b\\leq k\\) and \\(N\\geq0\\),</p><div class=\"formula\">\\((P_{N+1})_{ab}=(P_N)_{a,b-1}+(P_N)'_{ab}+H_{k-b}(P_N)_{ak},\\)</div><p>where the first term is zero at \\(b=0\\).</p>",
+    "proof": "<p>In the product \\(P_N A\\), column \\(b\\) of \\(A\\) has the last entry \\(H_{k-b}\\). Its other entries are zero except for a one in row \\(b-1\\) when \\(b&gt;0\\). Hence the matrix product contributes the first and last terms. The derivative in the recursion contributes the middle term.</p>"
+  },
+  {
+    "id": "X022696N00007",
+    "start": 62,
+    "end": 64,
+    "name": "PCurvatureTheory.Diag.Action.high_row",
+    "kind": "Theorem",
+    "title": "Stepping down one row increases the derivative order",
+    "body": "<p>Let \\(R\\) be commutative and \\(P_N\\) the <a href=\"#X022696N00001\">derivative matrices</a> of a <a href=\"#X006703N00002\">companion system</a> with \\(H_0,\\ldots,H_k\\in R[[X]]\\). For each \\(a&lt;k\\) and all \\(N\\geq0\\),</p><div class=\"formula\">\\((P_N)_{a+1,*}=(P_{N+1})_{a,*}.\\)</div>",
+    "proof": "<p>For \\(N=0\\), row \\(a+1\\) of \\(I\\) is row \\(a\\) of the companion matrix, which is <a href=\"#X022696N00002\">\\(P_1\\)</a>. If two rows in the asserted identity agree, their derivatives, last entries and preceding-column entries agree. The <a href=\"#X022696N00006\">column recurrence</a> therefore advances the identity by one order in every column.</p>"
+  },
+  {
+    "id": "X022696N00008",
+    "start": 68,
+    "end": 68,
+    "name": "PCurvatureTheory.Diag.Action.Divided",
+    "kind": "Definition",
+    "title": "Geometricity after dividing by factorials",
+    "body": "<p>Let \\(p\\) be prime, \\(R\\) a commutative \\(\\mathbb C_p\\)-algebra and \\(\\rho\\colon R\\to\\operatorname{End}_{\\mathbb C_p}(\\mathbb C_p[z_i:i\\in\\iota])\\) an algebra homomorphism with \\(\\iota\\) finite. For a sequence \\(f_N\\in R[[X]]\\), write \\(\\operatorname{Div}_\\rho(f)\\) if</p><div class=\"formula\">\\((N,m)\\longmapsto\\frac1{N!}\\rho([X^m]f_N)\\)</div><p>is a <a href=\"#X003765N00015\">geometric family of operators</a>. The factorial belongs to the sequence index \\(N\\), which will be the number of derivatives.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022696N00009",
+    "start": 74,
+    "end": 75,
+    "name": "PCurvatureTheory.Diag.Action.Divided.comp",
+    "kind": "Theorem",
+    "title": "Reindexing the divided coefficients",
+    "body": "<p>For a prime \\(p\\) and an action \\(\\rho\\) on a polynomial ring in finitely many variables over \\(\\mathbb C_p\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>, suppose \\(\\operatorname{Div}_\\rho(f)\\). If \\(a,b\\colon S\\to\\mathbb N\\) are <a href=\"#X003765N00012\">affine</a> on an index set \\(S\\), then</p><div class=\"formula\">\\(x\\longmapsto\\frac{1}{a(x)!}\\rho([X^{b(x)}]f_{a(x)})\\)</div><p>is a geometric operator family.</p>",
+    "proof": "<p>The <a href=\"#X006702N00012\">pair of affine maps</a> \\(x\\mapsto(a(x),b(x))\\) is affine. <a href=\"#X020620N00022\">Reindex</a> the joint family from the hypothesis along this map.</p>"
+  },
+  {
+    "id": "X022696N00010",
+    "start": 77,
+    "end": 77,
+    "name": "PCurvatureTheory.Diag.Action.Divided.sub",
+    "kind": "Theorem",
+    "title": "Subtracting sequences with divided coefficients",
+    "body": "<p>For \\(p\\) prime and \\(\\rho\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>, suppose \\(\\operatorname{Div}_\\rho(f)\\) and \\(\\operatorname{Div}_\\rho(g)\\). Then \\(\\operatorname{Div}_\\rho((f_N-g_N)_N)\\) holds.</p>",
+    "proof": "<p>Apply <a href=\"#X020620N00029\">subtraction of geometric operator families</a>. Taking coefficients and applying \\(\\rho\\) commute with subtraction, and the common factor \\(1/N!\\) distributes across the difference.</p>"
+  },
+  {
+    "id": "X022696N00011",
+    "start": 79,
+    "end": 83,
+    "name": "PCurvatureTheory.Diag.Action.Divided.mul",
+    "kind": "Theorem",
+    "title": "Multiplication by the series of index one",
+    "body": "<p>For \\(p\\) prime and an action \\(\\rho\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>, let \\(\\operatorname{Div}_\\rho(f)\\) and \\(\\operatorname{Div}_\\rho(g)\\) hold. Then \\(\\operatorname{Div}_\\rho((g_1 f_N)_N)\\) holds.</p>",
+    "proof": "<p>For every \\(N,m\\),</p><div class=\"formula\">\\(\\frac1{N!}\\rho([X^m](g_1 f_N))=\\sum_{a+b=m}\\rho([X^a]g_1)\\frac1{N!}\\rho([X^b]f_N).\\)</div><p>By <a href=\"#X022696N00009\">reindexing</a> both factors are geometric in \\((N,m,a,b)\\), since the first index of \\(g\\) is fixed to \\(1\\) and \\(1!=1\\). Apply <a href=\"#X020620N00031\">composition</a> and <a href=\"#X020620N00037\">antidiagonal summation</a> to this convolution.</p>"
+  },
+  {
+    "id": "X022696N00012",
+    "start": 87,
+    "end": 89,
+    "name": "PCurvatureTheory.Diag.Action.Divided.shift",
+    "kind": "Theorem",
+    "title": "Shifting the derivative index",
+    "body": "<p>Let \\(p\\) be an odd prime and \\(\\rho\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>. If \\(\\operatorname{Div}_\\rho(f)\\) holds then so does \\(\\operatorname{Div}_\\rho((f_{N+1})_N)\\).</p>",
+    "proof": "<p>By <a href=\"#X022696N00009\">reindexing</a>, \\((N,m)\\mapsto\\rho([X^m]f_{N+1})/(N+1)!\\) is geometric. <a href=\"#X020620N00030\">Multiply</a> it by the <a href=\"#X018416N00005\">geometric scalar</a> \\(N+1\\). Since \\((N+1)!=(N+1)N!\\) and \\(N+1\\) is nonzero in \\(\\mathbb C_p\\), the resulting factor is \\(1/N!\\).</p>"
+  },
+  {
+    "id": "X022696N00013",
+    "start": 91,
+    "end": 93,
+    "name": "PCurvatureTheory.Diag.Action.Divided.deriv",
+    "kind": "Theorem",
+    "title": "Differentiating the divided series",
+    "body": "<p>For an odd prime \\(p\\) and an action \\(\\rho\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>, \\(\\operatorname{Div}_\\rho(f)\\) implies \\(\\operatorname{Div}_\\rho((f_N')_N)\\).</p>",
+    "proof": "<p>By <a href=\"#X022696N00009\">reindexing</a>, \\(\\rho([X^{m+1}]f_N)/N!\\) is geometric in \\((N,m)\\). <a href=\"#X020620N00030\">Scale</a> by the <a href=\"#X018416N00005\">geometric successor</a> \\(m+1\\). The coefficient identity \\([X^m]f_N'=(m+1)[X^{m+1}]f_N\\) and scalar linearity of \\(\\rho\\) give the required family.</p>"
+  },
+  {
+    "id": "X022696N00014",
+    "start": 98,
+    "end": 109,
+    "name": "PCurvatureTheory.Diag.Action.divided_high",
+    "kind": "Theorem",
+    "title": "Propagation from the upper right corner",
+    "body": "<p>Let \\(p\\) be an odd prime and \\(\\rho\\) an action of a commutative \\(\\mathbb C_p\\)-algebra \\(R\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>. For \\(H_0,\\ldots,H_k\\in R[[X]]\\) write \\(P_N\\) for the <a href=\"#X022696N00001\">derivative matrices</a> of the <a href=\"#X006703N00002\">companion system</a> \\(A\\). If \\(\\operatorname{Div}_\\rho(((P_N)_{0k})_N)\\) holds, then \\(\\operatorname{Div}_\\rho(((P_N)_{ab})_N)\\) holds for every \\(a,b\\leq k\\).</p>",
+    "proof": "<p>For a fixed column, the condition at row zero gives it at each successive row by <a href=\"#X022696N00007\">the row identity</a> and <a href=\"#X022696N00012\">shifting</a>. It therefore suffices to prove the condition in row zero by descending induction on the column, starting at \\(k\\) by hypothesis.</p><p>Suppose it holds in column \\(b+1\\). The <a href=\"#X022696N00006\">column recurrence</a> gives</p><div class=\"formula\">\\((P_N)_{0b}=(P_{N+1})_{0,b+1}-(P_N)'_{0,b+1}-H_{k-b-1}(P_N)_{0k}.\\)</div><p>The first two sequences satisfy the condition by <a href=\"#X022696N00012\">shifting</a> and <a href=\"#X022696N00013\">differentiation</a>. For the last one, the column hypothesis propagates to row \\(k\\). At \\(N=1\\) its entry equals \\(A_{k,b+1}=H_{k-b-1}\\) by <a href=\"#X022696N00002\">the first derivative matrix</a>. Hence <a href=\"#X022696N00011\">multiplication at index one</a> and the corner hypothesis give the condition on the product. Use <a href=\"#X022696N00010\">subtraction</a> twice to finish the induction.</p>"
+  },
+  {
+    "id": "X022696N00015",
+    "start": 111,
+    "end": 116,
+    "name": "PCurvatureTheory.Diag.Action.geo_of_corner",
+    "kind": "Theorem",
+    "title": "Geometric coefficients of a solution and its inverse from one corner",
+    "body": "<p>Let \\(p\\) be an odd prime and \\(\\rho\\) an action of a commutative \\(\\mathbb C_p\\)-algebra \\(R\\) as in the <a href=\"#X022696N00008\">divided coefficient condition</a>. Let \\(A\\) be the <a href=\"#X006703N00002\">companion system</a> of size \\(k+1\\) for \\(H_0,\\ldots,H_k\\in R[[X]]\\), and \\(Y\\) its <a href=\"#X006703N00003\">normalized fundamental matrix</a>. Suppose \\(\\operatorname{Div}_\\rho(((P_N(A))_{0k})_N)\\) holds. For all entries \\(a,b\\) both operator families</p><div class=\"formula\">\\(n\\longmapsto\\rho([X^n]Y_{ab}),\\qquad n\\longmapsto\\rho([X^n](Y^{-1})_{ab})\\)</div><p>are geometric.</p>",
+    "proof": "<p>By <a href=\"#X022696N00014\">corner propagation</a>, the divided coefficient condition holds for the sequence \\((P_N)_{ab}\\) in every entry. <a href=\"#X022696N00009\">Reindexing</a> at \\((n,0)\\) and the <a href=\"#X022696N00004\">Taylor coefficient identity</a> give the first family. For the inverse use <a href=\"#X022696N00005\">the inverse coefficient formula</a> and linearity,</p><div class=\"formula\">\\(\\rho([X^n](Y^{-1})_{ab})=\\sum_{N+m=n}(-1)^N\\frac1{N!}\\rho([X^m](P_N)_{ab}).\\)</div><p>The divided factor is geometric in \\((n,N,m)\\) by reindexing. <a href=\"#X020620N00030\">Scale</a> by the <a href=\"#X018416N00002\">geometric sign</a> and apply <a href=\"#X020620N00037\">antidiagonal summation</a>. This proves the second assertion.</p>"
+  }
+]

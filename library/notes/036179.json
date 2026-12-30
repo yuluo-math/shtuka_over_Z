@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X036179N00001",
+    "start": 15,
+    "end": 16,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.mean",
+    "kind": "Definition",
+    "title": "A normalized mean over section lengths and reader cutoffs",
+    "body": "<p>For a marked line \\(X\\), natural \\(g,k\\) and \\(f:\\mathbb N^2\\to\\mathbb R\\), set \\(m=gk\\), \\(n=\\#P_X\\) and</p><div class=\"formula\">\\(\\mathcal A_{X,g,k}(f)=\\frac{\\sum_{\\alpha&lt;m}\\sum_{j=0}^g f(\\alpha,jk)}{m^2(g+1)n}.\\)</div><p>The reader cutoff is sampled at multiples of \\(k\\), including both endpoints \\(0,m\\). This normalization averages over the \\(m(g+1)\\) choices and divides by the size \\(mn\\). A zero denominator gives zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X036179N00002",
+    "start": 18,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.mean_le",
+    "kind": "Theorem",
+    "title": "A uniform estimate for the normalized mean",
+    "body": "<p>Let \\(C\\ge0\\) and suppose \\(f(\\alpha,\\ell)\\le Cm\\#P_X\\) whenever \\(\\alpha&lt;m=gk\\) and \\(\\ell\\le m\\). Then \\(\\mathcal A_{X,g,k}(f)\\le C\\).</p>",
+    "proof": "<p>In <a href=\"#X036179N00001\">the defining sum</a>, \\(j\\le g\\) gives \\(jk\\le gk=m\\), so the bound applies to every term. There are \\(m(g+1)\\) terms, and their sum is at most \\(Cm^2(g+1)\\#P_X\\). Divide by the normalization when it is positive. When it vanishes, the mean is zero and \\(C\\) is nonnegative.</p>"
+  },
+  {
+    "id": "X036179N00003",
+    "start": 24,
+    "end": 30,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.drop_eq",
+    "kind": "Theorem",
+    "title": "The change in count is the mean rank loss",
+    "body": "<p>For any \\(X,p,\\theta,g,k\\) and \\(m=gk\\), the <a href=\"#X027995N00019\">change in count</a> satisfies</p><div class=\"formula\">\\(\\Delta_X(g,k;p,\\theta)=\\mathcal A_{X,g,k}\\bigl((\\alpha,\\ell)\\mapsto L_{\\alpha,\\ell}\\bigr),\\)</div><p>where \\(L\\) is the <a href=\"#X035057N00011\">rank loss</a> associated with \\(m,p,\\theta\\).</p>",
+    "proof": "<p>For a line \\(Y\\) put \\(d_Y(\\alpha,\\ell)=\\max(\\alpha\\#P_Y-\\ell\\#R_Y,0)\\) and</p><div class=\"formula\">\\(f(Y)=\\frac{\\sum_{\\alpha&lt;m}\\sum_{j=0}^g\\operatorname{rk}S_Y(m,d_Y(\\alpha,jk))}{m^2(g+1)}.\\)</div><p>Expanding the two uniform averages in <a href=\"#X027995N00014\">the count</a> gives \\(c_Y(g,k)=f(Y)/\\#P_Y\\). Thus the mean over centers of the bubble counts is \\(\\sum_{B\\in\\mathcal B}f(B)/\\#P_X\\) by <a href=\"#X035057N00010\">the center summation formula</a>. Subtract \\(f(X)/\\#P_X\\), distribute the common denominator and interchange the finite sums. Each numerator difference is precisely \\(L_{\\alpha,jk}\\), giving <a href=\"#X036179N00001\">the normalized mean</a>.</p>"
+  },
+  {
+    "id": "X036179N00004",
+    "start": 35,
+    "end": 40,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.loss_bounds",
+    "kind": "Theorem",
+    "title": "Upper and lower bounds on the rank loss",
+    "body": "<p>Assume the <a href=\"#X027995N00020\">line identities</a> in a world with reductions, a radius \\((\\rho,r)\\) of \\(P_X\\), and \\(C\\ge2[K:\\mathbb Q]+10\\). Suppose the <a href=\"#X027995N00018\">bubbling conditions</a> hold at \\((\\rho,p,\\theta,m,s,h)\\) and \\(\\alpha,\\ell\\le m\\). Write \\(n=\\#P_X\\) and \\(V_h=hms\\log Np\\,\\mathcal M(p)\\). Then</p><div class=\"formula\">\\(-Chmn\\le L_{\\alpha,\\ell}\\le\\delta_{X,\\ell}(V_h;\\rho)+Chmn,\\)</div><p>where the defect is taken at \\((m,\\alpha)\\).</p>",
+    "proof": "<p>By <a href=\"#X035057N00021\">the defect comparison</a>, the difference between the loss and the global defect has absolute value at most \\(([K:\\mathbb Q]+4)hmn\\). This is at most \\(Chmn\\) since \\(h&gt;0\\) and \\(C\\ge[K:\\mathbb Q]+4\\). The upper inequality follows directly. For the lower one use <a href=\"#X033828N00006\">nonnegativity of the defect</a>.</p>"
+  },
+  {
+    "id": "X036179N00005",
+    "start": 42,
+    "end": 44,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.drop_nonneg",
+    "kind": "Theorem",
+    "title": "A lower bound for the change in count",
+    "body": "<p>Under the line, radius and constant hypotheses of <a href=\"#X036179N00004\">the rank loss bounds</a>, suppose the bubbling conditions hold with \\(m=gk\\). Then \\(\\Delta_X(g,k;p,\\theta)+Ch\\ge0\\).</p>",
+    "proof": "<p>At each \\(\\alpha&lt;m\\) and \\(\\ell\\le m\\), <a href=\"#X036179N00004\">the lower rank loss bound</a> gives \\(-L_{\\alpha,\\ell}\\le Chm\\#P_X\\). Since \\(Ch\\ge0\\), <a href=\"#X036179N00002\">the mean estimate</a> yields \\(\\mathcal A_{X,g,k}(-L)\\le Ch\\). Pulling the minus sign through both sums and using <a href=\"#X036179N00003\">the count identity</a> gives \\(-\\Delta_X(g,k;p,\\theta)\\le Ch\\).</p>"
+  },
+  {
+    "id": "X036179N00006",
+    "start": 46,
+    "end": 62,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.sum_drop",
+    "kind": "Theorem",
+    "title": "A weighted bound for the changes at several primes",
+    "body": "<p>Assume the <a href=\"#X027995N00020\">line identities</a>, reductions, a radius \\((\\rho,r)\\) for \\(P_X\\) with \\(r\\ge0\\), and \\(C\\ge2[K:\\mathbb Q]+10\\). For a finite set \\(S\\) of primes suppose \\(X\\) satisfies the <a href=\"#X027995N00018\">bubbling conditions</a> at \\((\\rho,p,\\theta_p,gk,s_p,h)\\) for each \\(p\\in S\\). Then</p><div class=\"formula\">\\(\\sum_{p\\in S}hs_p\\log Np\\,\\bigl(\\Delta_X(g,k;p,\\theta_p)-Ch\\bigr)\\le Cr.\\)</div>",
+    "proof": "<p>Put \\(m=gk\\), \\(n=\\#P_X\\), \\(w_p=hs_p\\log Np\\ge0\\) and denote the loss at \\(p\\) by \\(L^p\\). By <a href=\"#X036179N00003\">the count identity</a> and interchange of finite sums, \\(\\sum_p w_p\\Delta_X(g,k;p,\\theta_p)\\) is <a href=\"#X036179N00001\">the normalized mean</a> of \\(\\sum_p w_pL^p_{\\alpha,\\ell}\\). We apply <a href=\"#X036179N00002\">the mean estimate</a> with the nonnegative constant \\(Cr+\\sum_pw_pCh\\).</p><p>For fixed \\(\\alpha&lt;m\\) and \\(\\ell\\le m\\) apply <a href=\"#X036179N00004\">the upper loss bound</a> at each \\(p\\). With \\(V_p=mw_p\\mathcal M(p)\\), the weighted sum is at most</p><div class=\"formula\">\\(\\sum_{p\\in S}w_p\\delta_{X,\\ell}(V_p;\\rho)+mn\\sum_{p\\in S}w_pCh.\\)</div><p>Here \\(m&gt;0\\) since \\(\\alpha&lt;m\\). The <a href=\"#X033828N00009\">weighted defect bound</a> at the <a href=\"#X035057N00017\">positive weights</a> \\(mw_p\\) bounds \\(m\\) times the first sum by \\([K:\\mathbb Q]rm^2n\\le Crm^2n\\). Divide by \\(m\\) to establish the pointwise estimate needed for the mean. Taking the mean and subtracting \\(\\sum_p w_pCh\\) proves the assertion.</p>"
+  },
+  {
+    "id": "X036179N00007",
+    "start": 64,
+    "end": 100,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Bubble.congruent",
+    "kind": "Theorem",
+    "title": "Congruence of global and bubble values",
+    "body": "<p>Assume the <a href=\"#X027995N00020\">line identities</a>, reductions, a radius \\((\\rho,r)\\) of \\(P_X\\), \\(C\\ge2[K:\\mathbb Q]+10\\) and the <a href=\"#X027995N00018\">bubbling conditions</a> at \\((\\rho,p,\\theta,gk,s,h)\\). Suppose \\(h'\\ge h\\) and \\(\\lvert\\beta_{B_a}-\\beta_X\\rvert\\le1/g\\) for each \\(a\\in P_X\\), with \\(B_a=X(p,\\theta,a)\\). Put \\(m=gk\\), \\(n=\\#P_X\\), \\(V=h'ms\\log Np\\,\\mathcal M(p)\\) and \\(\\Delta=\\Delta_X(g,k;p,\\theta)\\). Then</p><div class=\"formula\">\\(\\sum_{a\\in R_X}\\mathbb E_{i&lt;m}d_V(V_X(m,a,i),V_{B_a}(m,a,i))\\le Cn\\bigl(g^{-1}+h'+g(\\Delta+Ch)\\bigr).\\)</div>",
+    "proof": "<p>If \\(P_X\\) is empty both sides vanish. Otherwise \\(hms\\ge1\\) implies \\(g,k&gt;0\\). By <a href=\"#X035057N00018\">monotonicity of bubbling</a> and <a href=\"#X035057N00017\">weight positivity</a>, \\(V\\) is positive, so the local distances are distances of reductions. Let \\(A\\) denote the left side. For each \\(j&lt;g\\) use <a href=\"#X035057N00016\">the comparison of sampled values</a> with cutoff \\(\\ell=jk\\). Indeed \\(\\ell+k\\le m\\), and each bubble has a <a href=\"#X035057N00002\">center</a>, so \\(\\ell\\lvert\\beta_B-\\beta_X\\rvert\\le jk/g\\le k\\). Sum the resulting inequalities over \\(j\\). Their left sides add up to \\(gkmA=m^2A\\), and the accumulated rank gain bound is \\(10gk^2n\\).</p><p>Fix \\(\\alpha&lt;m\\) and write \\(F_\\ell,D_\\ell,L_\\ell\\) for the <a href=\"#X035057N00012\">comparison distance</a>, <a href=\"#X035057N00013\">total defect</a> and <a href=\"#X035057N00011\">loss</a> at this \\(\\alpha\\) and divisor \\(V\\) where applicable. The differences \\(F_{jk}-F_{(j+1)k}\\) telescope to \\(F_0-F_m\\le4h'mn\\) by <a href=\"#X035057N00020\">the distance bound</a> at \\(h'\\). The adjacent defect sums count each end term once and each internal one twice. All are <a href=\"#X035057N00014\">nonnegative</a>, so <a href=\"#X035057N00022\">the larger weight estimate</a> gives</p><div class=\"formula\">\\(\\sum_{j&lt;g}(D_{jk}+D_{(j+1)k})\\le2\\sum_{j=0}^gD_{jk}\\le2\\sum_{j=0}^g(L_{jk}+Chmn).\\)</div><p>Now sum over \\(\\alpha\\). The total of the losses is \\(m^2(g+1)n\\Delta\\) by <a href=\"#X036179N00003\">the mean loss formula</a>. Dividing by \\(m^2\\) yields</p><div class=\"formula\">\\(A\\le n\\bigl(10/g+4h'+2(g+1)(\\Delta+Ch)\\bigr).\\)</div><p>By <a href=\"#X036179N00005\">the lower count bound</a>, \\(\\Delta+Ch\\ge0\\). Since \\(C\\ge10\\) and \\(g\\ge1\\), the coefficients \\(10,4,2(g+1)\\) are bounded by \\(C,C,Cg\\), respectively. Substitution gives the result.</p>"
+  },
+  {
+    "id": "X036179N00008",
+    "start": 106,
+    "end": 113,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.bubbles",
+    "kind": "Theorem",
+    "title": "The bubble estimates for a large matrix system",
+    "body": "<p>Let \\(\\mathcal M\\) be a large matrix system over \\(K\\) in a linear world with reductions. Assuming <a href=\"#X027995N00020\">the line identities</a>, all the <a href=\"#X027995N00021\">bubble estimates</a> hold with \\(C=2[K:\\mathbb Q]+10\\).</p>",
+    "proof": "<p>The stated \\(C\\) is at least one. For a radius of nonnegative size, <a href=\"#X032512N00015\">the approximation by bundles</a> gives the distance bound with constant five and the height bound with coefficient \\([K:\\mathbb Q]\\), both at most \\(C\\). For the rank assertion use <a href=\"#X036179N00004\">the lower loss bound</a> with \\(\\ell=0\\). By <a href=\"#X035057N00011\">the loss definition</a>, it gives</p><div class=\"formula\">\\(\\operatorname{rk}S_X(m,\\alpha\\#P_X)\\le\\sum_{B\\in\\mathcal B}\\operatorname{rk}S_B(m,\\alpha\\#P_B)+Chm\\#P_X.\\)</div><p>Apply <a href=\"#X035057N00010\">the center summation formula</a> to the rank term and distribute the final error as one \\(Chm\\) per center. These are exactly the terms of the required rank estimate. The remaining three conclusions are <a href=\"#X036179N00005\">the corrected count lower bound</a>, <a href=\"#X036179N00006\">the weighted prime bound</a> and <a href=\"#X036179N00007\">the congruence estimate</a>, all with this choice of \\(C\\).</p>"
+  }
+]

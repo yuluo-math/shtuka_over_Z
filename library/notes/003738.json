@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X003738N00001",
+    "start": 11,
+    "end": 20,
+    "name": "PCurvatureTheory.Gain.Minors.norm_det_le",
+    "kind": "Theorem",
+    "title": "Bounding a minor by absolute row sums",
+    "body": "<p>Let \\(I\\) be finite and \\(M\\in M_I(\\mathbf C)\\). If \\(\\sum_j\\lvert M_{ij}\\rvert\\le\\Lambda\\) for every \\(i\\in I\\) and a real \\(\\Lambda\\), then \\(\\lvert\\det M\\rvert\\le\\Lambda^{\\#I}\\).</p>",
+    "proof": "<p>Expand the determinant of the transpose and take absolute values. Since each permutation sign has norm one,</p><div class=\"formula\">\\(\\lvert\\det M\\rvert\\le\\sum_{\\pi\\in\\operatorname{Sym}(I)}\\prod_i\\lvert M_{i,\\pi(i)}\\rvert\\le\\sum_{f:I\\to I}\\prod_i\\lvert M_{i,f(i)}\\rvert=\\prod_i\\sum_j\\lvert M_{ij}\\rvert.\\)</div><p>Permutations are distinct as functions and every added term is nonnegative. Bounding the nonnegative row sums by \\(\\Lambda\\) gives the claim.</p>"
+  },
+  {
+    "id": "X003738N00002",
+    "start": 22,
+    "end": 43,
+    "name": "PCurvatureTheory.Gain.Minors.exchange",
+    "kind": "Theorem",
+    "title": "Exchanging rows in decreasing order of degree",
+    "body": "<p>Let \\(I\\) be finite, \\(J\\) a set, \\(c:J\\to\\mathbf C^I\\), \\(d:J\\to\\mathbf N\\) and \\(\\Theta&gt;0\\). For \\(f:I\\to J\\) write \\(C_f\\) for the matrix with rows \\(c(f(k))\\). Suppose \\(\\det C_{f_0}=1\\) and let \\(T\\subseteq J\\) be finite. Assume that for each \\(t\\in T\\), every injective \\(f:I\\to J\\) satisfying</p><div class=\"formula\">\\(f(k)\\in f_0(I)\\quad\\text{or}\\quad(f(k)\\ne t\\text{ and }d(t)\\le d(f(k)))\\)</div><p>for all \\(k\\), and every expansion \\(c(t)=\\sum_k x_k c(f(k))\\), some \\(\\lvert x_k\\rvert&gt;\\Theta\\). Then there exists \\(f:I\\to J\\) with values in \\(f_0(I)\\cup T\\) and \\(\\lvert\\det C_f\\rvert\\ge\\Theta^{\\#T}\\).</p>",
+    "proof": "<p>Induct on the finite set, removing an element of minimum \\(d\\) at each step. For the empty set use \\(f_0\\). Otherwise take such a \\(t\\) and apply induction to \\(T\\setminus\\{t\\}\\), on which the hypothesis still holds. The resulting \\(C_f\\) has determinant of norm at least \\(\\Theta^{\\#T-1}&gt;0\\). Thus \\(f\\) is injective, since repeated labels would give equal rows. Every chosen label outside \\(f_0(I)\\) lies in \\(T\\setminus\\{t\\}\\) and has degree at least \\(d(t)\\).</p><p>Expand \\(c(t)\\) in these rows by solving \\(C_f^{\\mathsf T}x=c(t)^{\\mathsf T}\\). By Cramer's rule, \\(x_k\\) is the determinant with row \\(k\\) replaced by \\(c(t)\\) divided by \\(\\det C_f\\). Some coefficient has norm greater than \\(\\Theta\\), so this replacement raises the determinant norm by a factor greater than \\(\\Theta\\). Updating \\(f(k)\\) to \\(t\\) gives only permitted labels and a norm at least \\(\\Theta^{\\#T}\\).</p>"
+  },
+  {
+    "id": "X003738N00003",
+    "start": 48,
+    "end": 49,
+    "name": "PCurvatureTheory.Gain.Minors.solutions",
+    "kind": "Definition",
+    "title": "Bounded solutions to finite order",
+    "body": "<p>Let \\(I,K\\) be finite, \\(J=I\\sqcup K\\) and \\(A\\in M_{I\\times J}(\\mathbf C[[X]])\\). For \\(\\Theta\\in\\mathbf R\\) and \\(m\\in\\mathbf N\\) let \\(\\mathcal S_m(A,\\Theta)\\) consist of arrays \\(x_j(n)\\in\\mathbf C\\) with \\(\\lvert x_j(n)\\rvert\\le\\Theta\\) for all \\(j,n\\) and</p><div class=\"formula\">\\(X^m\\mid\\sum_{j\\in J}A_{aj}x_j(X)\\quad(a\\in I),\\qquad x_j(X)=\\sum_{n\\ge0}x_j(n)X^n.\\)</div><p>These are equations on the first \\(m\\) coefficients, while the bound applies to the entire array.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003738N00004",
+    "start": 51,
+    "end": 61,
+    "name": "PCurvatureTheory.Gain.Minors.shift",
+    "kind": "Theorem",
+    "title": "Shifting away initial zeros",
+    "body": "<p>Assume that the constant block of \\(A\\) on the columns \\(I\\) is the identity. For \\(m,i\\in\\mathbf N\\), suppose \\(x\\in\\mathcal S_{m+i}(A,\\Theta)\\) and \\(x_b(n)=0\\) for \\(b\\in K\\) and \\(n&lt;i\\). Then the shifted array \\((x_j(n+i))_{j,n}\\) belongs to <a href=\"#X003738N00003\">the solution set</a> \\(\\mathcal S_m(A,\\Theta)\\).</p>",
+    "proof": "<p>Induct on \\(i\\). No shift is needed at \\(i=0\\). For \\(i+1\\) all constant coefficients on \\(K\\) vanish. Divisibility by \\(X^{m+i+1}\\) forces the constant coefficient of each row sum to vanish. Since the constant block on \\(I\\) is the identity, this gives \\(x_a(0)=0\\) for every \\(a\\in I\\) too.</p><p>Hence \\(x_j(X)=X\\sum_{n\\ge0}x_j(n+1)X^n\\) for all \\(j\\). Factor out \\(X\\) from each equation and cancel it in the domain \\(\\mathbf C[[X]]\\). The new array solves the equations modulo \\(X^{m+i}\\), has the same bound, and vanishes in its first \\(i\\) positions on \\(K\\). Apply induction to shift the remaining \\(i\\) places.</p>"
+  },
+  {
+    "id": "X003738N00005",
+    "start": 63,
+    "end": 68,
+    "name": "PCurvatureTheory.Gain.Minors.sum_shift_le",
+    "kind": "Theorem",
+    "title": "Absolute coefficient sums after a shift",
+    "body": "<p>Suppose \\(p\\in\\mathbf C[[X]]\\) and \\(\\Lambda\\in\\mathbf R\\) satisfy \\(\\sum_{n&lt;m}\\lvert[X^n]p\\rvert\\le\\Lambda\\) for every \\(m\\in\\mathbf N\\). For all \\(q,m\\in\\mathbf N\\),</p><div class=\"formula\">\\(\\sum_{n&lt;m}\\left\\lvert[X^n]\\,(pX^q)\\right\\rvert\\le\\Lambda.\\)</div>",
+    "proof": "<p>Induct on \\(q\\) allowing \\(m\\) to vary. For \\(q=0\\) this is the given estimate. For \\(q+1\\) and \\(m=0\\) use the same estimate at zero. For a cutoff \\(m+1\\), multiplication of \\(pX^q\\) by \\(X\\) gives zero constant coefficient and shifts the remaining entries by one. The sum equals the sum up to \\(m\\) terms for \\(pX^q\\), bounded by induction.</p>"
+  },
+  {
+    "id": "X003738N00006",
+    "start": 74,
+    "end": 114,
+    "name": "PCurvatureTheory.Gain.Minors.exists_approx",
+    "kind": "Theorem",
+    "title": "A normalized approximate solution at every order",
+    "body": "<p>Let \\(I,K\\) be finite, \\(r=\\#I\\), \\(k=\\#K\\), \\(J=I\\sqcup K\\) and \\(A\\in M_{I\\times J}(\\mathbf C[[X]])\\). Suppose the constant block on \\(I\\) is the identity and for all \\(a,j,l\\), \\(\\sum_{n&lt;l}\\lvert[X^n]A_{aj}\\rvert\\le\\Lambda\\). Assume \\(\\Theta\\ge1\\) and</p><div class=\"formula\">\\((r\\Lambda)^{2r}&lt;\\Theta^k.\\)</div><p>For each positive integer \\(m\\) there is \\(x\\in\\mathcal S_m(A,\\Theta)\\) with \\(x_b(0)=1\\) for some \\(b\\in K\\).</p>",
+    "proof": "<p>Suppose there is no such solution. Use vectors indexed by \\((n,a)\\) with \\(0\\le n&lt;2m\\) and \\(a\\in I\\). For a label \\((i,j)\\in\\mathbf N\\times J\\) take degree \\(i\\) and row</p><div class=\"formula\">\\(c(i,j)_{n,a}=[X^n]\\,(A_{aj}X^i).\\)</div><p>The initial labels \\((i,b)\\) with \\(i&lt;2m\\), \\(b\\in I\\) give a block triangular matrix, since entries vanish for \\(n&lt;i\\). Each diagonal block is the transpose of the identity constant block, so the determinant is one. Use <a href=\"#X003738N00002\">the exchange lemma</a> with \\(T=\\{(i,b):0\\le i&lt;m,\\ b\\in K\\}\\).</p><p>To check its hypothesis, take a label \\((i,b)\\in T\\) and a permitted injective selection \\(f\\). Suppose \\(c(i,b)=\\sum_l x_l c(f(l))\\) with \\(\\lvert x_l\\rvert\\le\\Theta\\) for all \\(l\\). Define</p><div class=\"formula\">\\(y_j(n)=\\mathbf1_{(n,j)=(i,b)}-\\sum_{l:\\,f(l)=(n,j)}x_l.\\)</div><p>Every selected label on the \\(K\\) side differs from \\((i,b)\\) and has degree at least \\(i\\). Injectivity therefore ensures \\(\\lvert y_j(n)\\rvert\\le\\Theta\\), using \\(1\\le\\Theta\\) for the distinguished entry. Also \\(y_b(i)=1\\) and \\(y_{b'}(n)=0\\) for \\(b'\\in K\\), \\(n&lt;i\\). In series form the array is \\(X^ie_b-\\sum_l x_lX^{d(f(l))}e_{j(l)}\\) with \\(j(l)\\) the second component of \\(f(l)\\). Thus the assumed row relation says exactly that every coefficient of \\(Ay\\) below \\(2m\\) vanishes. As \\(m+i\\le2m\\), we have \\(y\\in\\mathcal S_{m+i}(A,\\Theta)\\). By <a href=\"#X003738N00004\">shifting away the first \\(i\\) coefficients</a> we get a solution to order \\(m\\) with constant entry one at \\(b\\), contrary to assumption.</p><p>The exchange lemma now supplies a matrix of size \\(2mr\\) with absolute determinant at least \\(\\Theta^{mk}\\). Each row has absolute sum at most \\(r\\Lambda\\), by <a href=\"#X003738N00005\">the shift estimate</a> with cutoff \\(2m\\) in each of the \\(r\\) components. The <a href=\"#X003738N00001\">row sum determinant bound</a> gives</p><div class=\"formula\">\\(\\Theta^{mk}\\le(r\\Lambda)^{2mr}=\\big((r\\Lambda)^{2r}\\big)^m,\\)</div><p>contradicting the strict hypothesis raised to \\(m&gt;0\\).</p>"
+  },
+  {
+    "id": "X003738N00007",
+    "start": 116,
+    "end": 128,
+    "name": "PCurvatureTheory.Gain.Minors.exists_solution",
+    "kind": "Theorem",
+    "title": "A bounded nonzero formal solution",
+    "body": "<p>Let \\(A\\) be a matrix of formal series with rows indexed by a finite set \\(I\\) and columns by \\(I\\sqcup K\\) with \\(K\\) finite. Assume the constant \\(I\\)-block is the identity, all entrywise partial sums of absolute coefficients are at most \\(\\Lambda\\), \\(\\Theta\\ge1\\) and \\((\\#I\\cdot\\Lambda)^{2\\#I}&lt;\\Theta^{\\#K}\\). There are series \\(x_j=\\sum_{n\\ge0}x_j(n)X^n\\) satisfying</p><div class=\"formula\">\\(\\lvert x_j(n)\\rvert\\le\\Theta\\quad\\text{for all }j,n,\\qquad x_b(0)=1\\text{ for some }b\\in K,\\qquad Ax=0.\\)</div>",
+    "proof": "<p>For each \\(m\\ge0\\) let \\(E_m\\) consist of <a href=\"#X003738N00003\">solutions to order \\(m+1\\)</a> with the stated normalization. By <a href=\"#X003738N00006\">the finite-order result</a> each is nonempty. These sets decrease with \\(m\\). In the product topology on coefficient arrays, coordinate bounds are closed and each required vanishing is a finite linear equation in coefficients. The normalization is a finite union over \\(b\\in K\\) of closed conditions. Thus each \\(E_m\\) is closed.</p><p>The product of closed complex discs of radius \\(\\Theta\\) over all coordinates is compact, so \\(E_0\\) is compact. The nested nonempty closed sets have a common point \\(x\\). Its bound and normalization follow from \\(E_0\\). Membership in \\(E_n\\) forces the coefficient of degree \\(n\\) in every row of \\(Ax\\) to vanish, so the formal series equations hold identically.</p>"
+  }
+]

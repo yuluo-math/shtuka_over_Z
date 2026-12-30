@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X018407N00001",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.Hull.Use.poly",
+    "kind": "Definition",
+    "title": "A polynomial from a finite coefficient vector",
+    "body": "<p>For \\(W\\in\\mathbf N\\) put \\(D_W=\\{0,\\ldots,W-1\\}\\). Given an index set \\(J\\) and \\(v\\in\\mathbf C^{J\\times D_W}\\), form the tuple of polynomials in one variable</p><div class=\"formula\">\\(P(v)_j=\\sum_{k\\in D_W}v(j,k)X^k.\\)</div><p>Here the single variable is indexed by a singleton, so it can subsequently be renamed in any specified factor.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018407N00002",
+    "start": 15,
+    "end": 19,
+    "name": "PCurvatureTheory.Hull.Use.coeff_poly",
+    "kind": "Theorem",
+    "title": "Reading back the finite vector",
+    "body": "<p>For every \\(v\\in\\mathbf C^{J\\times D_W}\\), \\(j\\in J\\) and exponent \\(k\\in\\mathbf N\\),</p><div class=\"formula\">\\([X^k]P(v)_j=\\begin{cases}v(j,k)&amp;k&lt;W,\\\\0&amp;k\\ge W.\\end{cases}\\)</div>",
+    "proof": "<p>Apply coefficient extraction to <a href=\"#X018407N00001\">the defining sum</a>. A power \\(X^l\\) has coefficient one exactly at \\(l=k\\) and zero otherwise. If \\(k&lt;W\\) there is exactly one such summand. For \\(k\\ge W\\) there is none.</p>"
+  },
+  {
+    "id": "X018407N00003",
+    "start": 21,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.Use.products",
+    "kind": "Definition",
+    "title": "A multilinear product in disjoint variables",
+    "body": "<p>Let \\(\\sigma\\) be finite and \\(m\\) any index set. Define \\(\\Pi\\) from a family of tuples \\(f_s\\in\\mathbf C[X]^m\\), with each variable indexed by a singleton, to a tuple in \\(\\mathbf C[X_s:s\\in\\sigma]^{m^\\sigma}\\). In component \\(\\mu:\\sigma\\to m\\) project \\(f_s\\) to its \\(\\mu(s)\\) entry, rename its variable \\(X_s\\), and multiply the resulting factors. Each projection and renaming is complex linear, and multiplication is multilinear in the factors. This makes \\(\\Pi\\) a complex multilinear map.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018407N00004",
+    "start": 25,
+    "end": 25,
+    "name": "PCurvatureTheory.Hull.Use.products_apply",
+    "kind": "Theorem",
+    "title": "Evaluation of the multilinear product",
+    "body": "<p>For any family \\((f_s)_{s\\in\\sigma}\\) of one-variable tuples and \\(\\mu:\\sigma\\to m\\), one has</p><div class=\"formula\">\\((\\Pi(f))_\\mu=\\prod_{s\\in\\sigma} f_{s,\\mu(s)}(X_s).\\)</div>",
+    "proof": "<p>In <a href=\"#X018407N00003\">the product construction</a>, factor \\(s\\) contributes the renaming \\(X\\mapsto X_s\\) of the projected polynomial \\(f_{s,\\mu(s)}\\). Multiplying these renamed entries gives the formula.</p>"
+  },
+  {
+    "id": "X018407N00005",
+    "start": 27,
+    "end": 29,
+    "name": "PCurvatureTheory.Hull.Use.sum_pairs",
+    "kind": "Theorem",
+    "title": "Separating component and exponent indices",
+    "body": "<p>For finite \\(\\sigma\\), finite sets \\(J_s\\), width \\(W\\) and \\(g:\\prod_s(J_s\\times D_W)\\to M\\) in an additive commutative monoid \\(M\\),</p><div class=\"formula\">\\(\\sum_x g(x)=\\sum_{j\\in\\prod_s J_s}\\sum_{k\\in D_W^\\sigma} g\\big((j_s,k_s)_s\\big).\\)</div>",
+    "proof": "<p>The map \\(x\\mapsto((\\operatorname{pr}_1x_s)_s,(\\operatorname{pr}_2x_s)_s)\\) is a bijection with inverse \\((j,k)\\mapsto((j_s,k_s)_s)\\). Reindex the finite sum by this bijection and expand the sum over the product as an iterated sum.</p>"
+  },
+  {
+    "id": "X018407N00006",
+    "start": 31,
+    "end": 32,
+    "name": "PCurvatureTheory.Hull.Use.box",
+    "kind": "Definition",
+    "title": "Polynomial tuples subject to degree and evaluation bounds",
+    "body": "<p>For finite \\(J,\\sigma\\), a set \\(I\\), \\(d_{js},b_i\\ge0\\), \\(A_{ij},c_{is}\\in\\mathbf C\\), \\(r_{is}\\in\\mathbf R\\) and \\(N\\in\\mathbf N\\), let \\(B(d,A,c,r,b;N)\\) be the tuples \\(f\\in\\mathbf C[X_s:s\\in\\sigma]^J\\) satisfying \\(\\deg_{X_s} f_j\\le d_{js}N\\) and</p><div class=\"formula\">\\(\\left\\lvert\\sum_j A_{ij}f_j(z)\\right\\rvert\\le b_i^N\\quad\\text{whenever }\\lvert z_s-c_{is}\\rvert\\le r_{is}\\text{ for every }s.\\)</div><p>The evaluation bound applies for each \\(i\\in I\\). Keeping the <a href=\"#X009091N00010\">degree conditions</a> separate will let us express both types of constraint by linear tests.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018407N00007",
+    "start": 37,
+    "end": 38,
+    "name": "PCurvatureTheory.Hull.Use.great",
+    "kind": "Definition",
+    "title": "A multivariable box built from one-variable data",
+    "body": "<p>For finite \\(\\sigma\\) and each \\(s\\in\\sigma\\), let \\(B_s\\) denote <a href=\"#X018407N00006\">the one-variable constraint set</a> with finite component set \\(J_s\\), test set \\(I_s\\), data \\(d_{s,j},A_{s,i,j},c_{s,i},r_{s,i},b_{s,i}\\) and common size \\(N\\). Define \\(G\\) by the same construction with components \\(j\\in\\prod_s J_s\\), rows \\(i\\in\\prod_s I_s\\) and</p><div class=\"formula\">\\(d_{j,s}=d_{s,j_s},\\qquad A_{ij}=\\prod_s A_{s,i_s,j_s},\\qquad b_i=\\prod_s b_{s,i_s}.\\)</div><p>The center and radius in variable \\(s\\) of row \\(i\\) are \\(c_{s,i_s},r_{s,i_s}\\). Thus every combination of one-variable tests gives one polydisc test.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018407N00008",
+    "start": 40,
+    "end": 41,
+    "name": "PCurvatureTheory.Hull.Use.simple",
+    "kind": "Definition",
+    "title": "The set of pure polynomial products",
+    "body": "<p>With the one-variable sets \\(B_s\\) of <a href=\"#X018407N00007\">the preceding construction</a>, define</p><div class=\"formula\">\\(P=\\left\\{\\left(\\prod_s f_{s,j_s}(X_s)\\right)_{j\\in\\prod_s J_s}: f_s\\in B_s\\text{ for all }s\\right\\}.\\)</div><p>A single choice of \\(f_s\\) in each factor determines all components at once.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018407N00009",
+    "start": 43,
+    "end": 53,
+    "name": "PCurvatureTheory.Hull.Use.simple_subset",
+    "kind": "Theorem",
+    "title": "Pure products satisfy every combined test",
+    "body": "<p>For all data in <a href=\"#X018407N00007\">the product construction</a>, the <a href=\"#X018407N00008\">pure product set</a> satisfies \\(P\\subseteq G\\).</p>",
+    "proof": "<p>Write an element as \\(g_j=\\prod_s f_{s,j_s}(X_s)\\). In the degree bound for a product, the factor with variable \\(X_k\\) contributes zero to \\(\\deg_{X_s}\\) for \\(k\\ne s\\). The remaining factor has its original one-variable degree because renaming the singleton is injective. Thus \\(\\deg_{X_s}g_j\\le d_{s,j_s}N\\).</p><p>For a row \\(i\\) and allowed \\(z\\), distribute the product of sums to obtain</p><div class=\"formula\">\\(\\sum_j\\left(\\prod_s A_{s,i_s,j_s}\\right)g_j(z)=\\prod_s\\left(\\sum_{j_s\\in J_s} A_{s,i_s,j_s}f_{s,j_s}(z_s)\\right).\\)</div><p>Each \\(z_s\\) is in the required disc. Taking absolute values gives the bound \\(\\prod_s b_{s,i_s}^N=(\\prod_s b_{s,i_s})^N\\), completing both sets of conditions.</p>"
+  },
+  {
+    "id": "X018407N00010",
+    "start": 56,
+    "end": 100,
+    "name": "PCurvatureTheory.Hull.Use.great_combo",
+    "kind": "Theorem",
+    "title": "Recovering pure products and bounding all coefficients",
+    "body": "<p>Use <a href=\"#X018407N00007\">the combined box</a> \\(G\\) and <a href=\"#X018407N00008\">the pure product set</a> \\(P\\). Let \\(W\\in\\mathbf N\\) satisfy \\(d_{s,j}N&lt;W\\) for every \\(s,j\\). Suppose \\(M_s\\ge0\\) bounds the absolute values of all coefficients of all components of every tuple in \\(B_s\\). Put \\(X_s=J_s\\times D_W\\) and \\(X=\\prod_s X_s\\). Then for every \\(f\\in G\\),</p><div class=\"formula\">\\(\\mathcal C_P(\\#X,f),\\qquad \\lvert[X^k]f_j\\rvert\\le\\prod_s M_s\\quad\\text{for all }j,k.\\)</div>",
+    "proof": "<p>Define two kinds of tests on \\(\\mathbf C^{X_s}\\). For \\(i\\in I_s\\) and \\(z\\) in its disc use the form with entries \\(A_{s,i,j}z^l\\) at \\((j,l)\\) and bound \\(b_{s,i}^N\\). For \\((j,l)\\) with \\(d_{s,j}N&lt;l\\) use the corresponding coordinate form with bound zero. Denote their <a href=\"#X013693N00003\">polar</a> by \\(Q_s\\). All bounds are nonnegative. For \\(v\\in Q_s\\), the tuple \\(P(v)\\) of <a href=\"#X018407N00001\">finite polynomials</a> belongs to \\(B_s\\). Indeed <a href=\"#X018407N00002\">its coefficients</a> above the permitted degree vanish by the second tests or by truncation, and the first tests give exactly the evaluations after summing over \\(j,l\\). Thus \\(\\lvert v(j,l)\\rvert\\le M_s\\) by reading the coefficient of degree \\(l\\), so \\(\\Vert v\\Vert_\\infty\\le M_s\\).</p><p>Consider the array \\(t((j_s,k_s)_s)=[X^k]f_j\\). Each \\(f_j\\) has <a href=\"#X016085N00012\">its full expansion</a> using only \\(k\\in D_W^\\sigma\\). For a tuple of evaluation tests, <a href=\"#X018407N00005\">separate the two indices</a> in the tensor pairing. The sum over \\(k\\) evaluates \\(f_j\\) at the selected \\(z\\), leaving the combined row test in \\(G\\), bounded by the product of the given bounds. If a coordinate test occurs at \\(s\\), each term either has the wrong coordinate and vanishes in the test, or has the prescribed index above the allowed degree and vanishes in \\(t\\) by <a href=\"#X013692N00002\">the degree criterion</a>. The pairing is then zero, as required.</p><p>Apply <a href=\"#X013693N00006\">the bounded tensor decomposition</a> to \\(t\\). Map arrays \\(u\\) linearly to the polynomials</p><div class=\"formula\">\\(R(u)_j=\\sum_{k\\in D_W^\\sigma}u((j_s,k_s)_s)\\prod_s X_s^{k_s}.\\)</div><p>Then \\(R(t)=f\\). Distributing the finite product of the sums defining \\(P(v_s)\\) shows that \\(R(\\bigotimes_s v_s)\\) is their pure polynomial product, in \\(P\\) whenever \\(v_s\\in Q_s\\). The <a href=\"#X011410N00004\">linear image rule</a> and <a href=\"#X011410N00003\">enlargement of the generating set</a> give weight at most \\(\\#X\\) over \\(P\\).</p><p>For a coefficient with every \\(k_s&lt;W\\), use <a href=\"#X013693N00005\">the tensor test estimate</a> with the coordinate forms at \\((j_s,k_s)\\), bounded on \\(Q_s\\) by \\(M_s\\). Their pairing with \\(t\\) is that coefficient, giving the product bound. If some \\(k_s\\ge W\\), the coefficient is zero by the degree restriction, and the product bound is nonnegative.</p>"
+  },
+  {
+    "id": "X018407N00011",
+    "start": 106,
+    "end": 130,
+    "name": "PCurvatureTheory.Hull.IsBox.products",
+    "kind": "Theorem",
+    "title": "Products of exact boxes are boxed",
+    "body": "<p>On a <a href=\"#X009091N00003\">scale</a> \\((\\mathcal F,N,\\mathcal A)\\) let \\(\\sigma\\) be finite and \\(S_{s,t}\\) families of one-variable polynomial tuples indexed by \\(m\\), each <a href=\"#X009091N00012\">defined by a box</a>. Then \\(t\\mapsto\\Pi(\\prod_s S_{s,t})\\) is <a href=\"#X009091N00013\">boxed</a>.</p>",
+    "proof": "<p>For each \\(s\\), choose finite auxiliary and row sets \\(J_s,I_s\\), an output map \\(o_s\\), a degree array and polydisc data, together with a rate \\(C_s\\) bounding the auxiliary coefficients. Eventually the auxiliary family is the set \\(B_s\\) of <a href=\"#X018407N00006\">degree and evaluation constraints</a> at size \\(N=N(t)\\), with array entries evaluated at \\(t\\). Intersect these events over \\(s\\). Choose a natural number \\(w\\) strictly greater than every degree parameter, possible by finiteness. Eventually \\(N&gt;0\\), so \\(W=wN\\) satisfies \\(d_{s,j}N&lt;W\\).</p><p>Use the corresponding \\(G_t\\) and \\(P_t\\) from <a href=\"#X018407N00007\">the combined box</a> and <a href=\"#X018407N00008\">pure products</a>. By <a href=\"#X018407N00010\">the coefficient and weight bounds</a> with \\(M_s=e^{C_sN}\\), every coefficient of \\(G_t\\) is eventually bounded by \\(\\prod_s e^{C_sN}=e^{(\\sum_s C_s)N}\\). Thus \\(G\\) is defined by a box with identity output. Its arrays are products in the scale ring, and its radii are the original positive radii. The same result bounds the weight of \\(G_t\\) over \\(P_t\\) by</p><div class=\"formula\">\\(\\prod_s(\\#J_s\\cdot wN)=\\left(\\prod_s(\\#J_s\\cdot w)\\right)N^{\\#\\sigma}.\\)</div><p>This <a href=\"#X011410N00015\">polynomial bound</a> gives \\(G\\preceq P\\). Conversely \\(P\\preceq G\\) by <a href=\"#X018407N00009\">inclusion</a>. Hence \\(P\\) is boxed.</p><p>Apply <a href=\"#X016085N00003\">the output map rule</a> to \\(P\\) with \\(\\mu\\mapsto(o_s(\\mu(s)))_s\\). Eventually the result equals \\(\\Pi(\\prod_s S_{s,t})\\), since one can choose an auxiliary lift of each output tuple in its own factor. Eventual equality gives <a href=\"#X011410N00017\">both comparisons</a>, preserving boxedness.</p>"
+  },
+  {
+    "id": "X018407N00012",
+    "start": 132,
+    "end": 134,
+    "name": "PCurvatureTheory.Hull.Boxed.products",
+    "kind": "Theorem",
+    "title": "Products respect mutual comparison",
+    "body": "<p>Let \\(\\sigma\\) be finite. If for each \\(s\\in\\sigma\\) the family \\(S_{s,t}\\) of one-variable tuples indexed by \\(m\\) is <a href=\"#X009091N00013\">boxed</a> on the same scale, then \\(t\\mapsto\\Pi(\\prod_s S_{s,t})\\) is boxed.</p>",
+    "proof": "<p>Choose exact box families \\(B_s\\) with \\(S_s\\preceq B_s\\) and \\(B_s\\preceq S_s\\). The product of the \\(B_s\\) under \\(\\Pi\\) is <a href=\"#X018407N00011\">boxed</a>. Since \\(\\Pi\\) is <a href=\"#X018407N00003\">multilinear</a>, the <a href=\"#X011410N00023\">multilinear comparison theorem</a> carries both systems of comparisons to the product images. This transfers boxedness by <a href=\"#X016085N00002\">mutual comparison</a>.</p>"
+  },
+  {
+    "id": "X018407N00013",
+    "start": 136,
+    "end": 140,
+    "name": "PCurvatureTheory.Hull.Boxed₁.prod",
+    "kind": "Theorem",
+    "title": "Products of ordinary univariate families",
+    "body": "<p>For finite \\(\\sigma\\) let \\(S_{s,t}\\subseteq\\mathbf C[X]^m\\) be <a href=\"#X009091N00018\">boxed in one variable</a> on a common scale for every \\(s\\). Then the multivariate family</p><div class=\"formula\">\\(\\left\\{\\left(\\prod_s f_{s,\\mu(s)}(X_s)\\right)_{\\mu:\\sigma\\to m}:f_s\\in S_{s,t}\\text{ for all }s\\right\\}\\)</div><p>is <a href=\"#X009091N00013\">boxed</a>.</p>",
+    "proof": "<p>Convert each ordinary polynomial tuple into one indexed by a singleton variable via <a href=\"#X016085N00017\">the canonical identification</a>. By hypothesis these image families are boxed. Apply <a href=\"#X018407N00012\">the product theorem</a>. Taking the product of images is equivalent to choosing a preimage separately in each factor. By <a href=\"#X018407N00004\">the component formula</a>, renaming the singleton variable to \\(X_s\\) after conversion sends each ordinary polynomial exactly to its value in the variable \\(X_s\\). Thus the resulting family is the stated one.</p>"
+  }
+]
