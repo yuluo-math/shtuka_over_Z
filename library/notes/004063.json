@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X004063N00001",
+    "start": 10,
+    "end": 12,
+    "name": "SiegelZilberPink.IntegralMatrixEigenvalues.scalar_mulVec",
+    "kind": "Lemma",
+    "title": "Scalar matrices acting on complex vectors",
+    "body": "<p>For any finite index set \\(\\kappa\\), \\(z\\in\\mathbb C\\) and \\(w\\in\\mathbb C^\\kappa\\), the scalar matrix \\(zI\\) satisfies \\((zI)w=zw\\).</p>",
+    "proof": "<p>In the \\(i\\)th row of \\(zI\\) only the diagonal entry can contribute to the product. That entry is \\(z\\), so the \\(i\\)th component of the product is \\(zw_i\\).</p>"
+  },
+  {
+    "id": "X004063N00002",
+    "start": 14,
+    "end": 17,
+    "name": "SiegelZilberPink.IntegralMatrixEigenvalues.eig",
+    "kind": "Lemma",
+    "title": "Roots of the characteristic polynomial",
+    "body": "<p>For a square complex matrix \\(A\\) on finite \\(\\kappa\\) and \\(z\\in\\mathbb C\\), the characteristic polynomial \\(\\chi_A\\) satisfies \\(\\chi_A(z)=0\\) exactly when some \\(w\\in\\mathbb C^\\kappa\\setminus\\{0\\}\\) satisfies \\(Aw=zw\\).</p>",
+    "proof": "<p>The value \\(\\chi_A(z)\\) is \\(\\det(zI-A)\\). It is zero precisely when \\(zI-A\\) has a nonzero kernel vector. By <a href=\"#X004063N00001\">the scalar matrix identity</a>, the kernel equation is \\(zw-Aw=0\\), equivalent to the given eigenvector equation.</p>"
+  },
+  {
+    "id": "X004063N00003",
+    "start": 19,
+    "end": 51,
+    "name": "SiegelZilberPink.IntegralMatrixEigenvalues.trace_int",
+    "kind": "Lemma",
+    "title": "Integrality of a rational trace",
+    "body": "<p>Let \\(S\\) be an integral square matrix and \\(p\\) a real square matrix on the same finite index set. Suppose \\(p(Sp)=Sp\\) and \\(\\operatorname{tr}(Sp)=r\\) for \\(r\\in\\mathbb Q\\), using the real inclusion for \\(S\\) and \\(r\\). Then \\(\\operatorname{tr}(Sp)\\) equals an integer.</p>",
+    "proof": "<p>Extend both matrices to \\(\\mathbb C\\), writing \\(S',p'\\). Since extension commutes with multiplication, \\(p'(S'p')=S'p'\\). The trace of \\(S'p'\\) is the sum of its characteristic roots counted with multiplicity. Zero is an algebraic integer. For a nonzero root \\(z\\) choose a <a href=\"#X004063N00002\">nonzero eigenvector</a> \\(w\\). The matrix identity gives</p><div class=\"formula\">\\(zp'w=p'(S'p'w)=S'p'w=zw.\\)</div><p>Thus \\(p'w=w\\) and \\(S'w=zw\\). By <a href=\"#X004063N00002\">the eigenvalue criterion</a>, \\(z\\) is a root of the characteristic polynomial of \\(S'\\), obtained by extending the monic integer polynomial \\(\\chi_S\\). Hence every characteristic root of \\(S'p'\\) is an algebraic integer and so is their sum. Trace commutes with extension, so this sum equals the rational number \\(r\\). Since \\(\\mathbb Z\\) is integrally closed in \\(\\mathbb Q\\), \\(r\\) is an integer. Returning to the real trace proves the result.</p>"
+  },
+  {
+    "id": "X004063N00004",
+    "start": 53,
+    "end": 85,
+    "name": "SiegelZilberPink.IntegralMatrixEigenvalues.roots_le",
+    "kind": "Lemma",
+    "title": "Bounding complex eigenvalues by a real quadratic estimate",
+    "body": "<p>Let \\(T\\) be a real square matrix on finite \\(\\kappa\\) and \\(B\\colon\\mathbb R^\\kappa\\to\\mathbb R\\) be nonnegative with \\(B(x)=0\\) implying \\(x=0\\). Suppose that for all real \\(a,b\\) and vectors \\(x,y\\),</p><div class=\"formula\">\\(B(ax-by)+B(bx+ay)=(a^2+b^2)(B(x)+B(y)).\\)</div><p>If \\(R\\ge0\\) and \\(B(Tx)\\le R^2B(x)\\) for all \\(x\\), then every complex characteristic root \\(z\\) of \\(T\\) has \\(\\lvert z\\rvert\\le R\\).</p>",
+    "proof": "<p>Write \\(z=a+ib\\) and a <a href=\"#X004063N00002\">nonzero eigenvector</a> as \\(w=x+iy\\) with \\(x,y\\) real. Equating real and imaginary parts gives \\(Tx=ax-by\\) and \\(Ty=bx+ay\\). Nonnegativity gives \\(B(x)+B(y)\\ge0\\), and equality would force both terms zero, hence \\(w=0\\). The assumed identity and estimate give</p><div class=\"formula\">\\(\\lvert z\\rvert^2(B(x)+B(y))=B(Tx)+B(Ty)\\le R^2(B(x)+B(y)).\\)</div><p>Cancel the positive factor and take nonnegative square roots, using \\(R\\ge0\\).</p>"
+  },
+  {
+    "id": "X004063N00005",
+    "start": 87,
+    "end": 123,
+    "name": "SiegelZilberPink.IntegralMatrixEigenvalues.fitting",
+    "kind": "Theorem",
+    "title": "An integral inverse on the stable image up to a bounded factor",
+    "body": "<p>Let \\(T\\) be an integral square matrix of size \\(n\\) and \\(R\\ge1\\). Suppose every root of its complex characteristic polynomial has modulus at most \\(R\\). Then there exist \\(D,k\\in\\mathbb N\\) and an integral matrix \\(U\\) such that</p><div class=\"formula\">\\(0&lt;D\\le(2R)^n,\\qquad TU=UT,\\qquad T^k(DI-TU)=0.\\)</div>",
+    "proof": "<p>Let \\(\\chi=\\chi_T\\) and \\(k\\) be the least exponent of a nonzero coefficient. The polynomial is monic, hence nonzero. Factor \\(\\chi=X^kq\\) over \\(\\mathbb Z\\) and set \\(a=q(0)=[X^k]\\chi\\ne0\\). Take \\(D=\\lvert a\\rvert\\). The coefficient bound from the roots gives</p><div class=\"formula\">\\(D\\le R^n\\binom{n}{\\lfloor n/2\\rfloor}\\le R^n 2^n.\\)</div><p>Indeed the coefficient is a signed elementary symmetric sum of the roots. Each product has modulus at most \\(R^n\\) since \\(R\\ge1\\), and the number of terms is bounded by the central binomial coefficient, itself at most the sum of all the binomial coefficients.</p><p>Write \\(q=a+Xq_1\\) with \\(q_1\\in\\mathbb Z[X]\\) and put \\(u=-\\operatorname{sgn}(a)q_1\\), \\(U=u(T)\\). This matrix commutes with \\(T\\) because both are polynomial evaluations at \\(T\\). As \\(D=\\operatorname{sgn}(a)a\\),</p><div class=\"formula\">\\(X^k(D-Xu)=\\operatorname{sgn}(a)\\chi.\\)</div><p>Evaluation at \\(T\\) and Cayley–Hamilton give the final identity.</p>"
+  }
+]
