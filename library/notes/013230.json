@@ -1,12 +1,82 @@
 [
   {
+    "id": "X013230N00001",
+    "start": 9,
+    "end": 9,
+    "name": "MvPowerSeries.isDomain",
+    "kind": "Instance",
+    "title": "Power series over a domain",
+    "body": "<p>If \\(A\\) is a commutative integral domain and \\(\\sigma\\) is any set, the multivariate formal power series ring \\(A[[X_i:i\\in\\sigma]]\\) is an integral domain.</p>",
+    "proof": "<p>The no zero divisors theorem for multivariate power series applies since \\(A\\) has no zero divisors. The power series ring is nontrivial since its zero and one have distinct constant coefficients. Together with commutativity these are the domain axioms.</p>"
+  },
+  {
+    "id": "X013230N00002",
+    "start": 11,
+    "end": 12,
+    "name": "MvPowerSeries.charZero",
+    "kind": "Instance",
+    "title": "Characteristic zero passes to power series",
+    "body": "<p>If a commutative ring \\(A\\) has characteristic zero, so does \\(A[[X_i:i\\in\\sigma]]\\) for any set \\(\\sigma\\).</p>",
+    "proof": "<p>The constant coefficient homomorphism takes each natural number in the series ring to the same natural number in \\(A\\). Equality of two such constants therefore implies equality of the integers by characteristic zero of \\(A\\).</p>"
+  },
+  {
+    "id": "X013230N00003",
+    "start": 14,
+    "end": 18,
+    "name": "MvPowerSeries.mem_range_map_iff",
+    "kind": "Theorem",
+    "title": "Image of a coefficient homomorphism",
+    "body": "<p>For a homomorphism \\(\\varphi\\colon A\\to B\\) of commutative rings, let \\(\\varphi_*\\) act coefficientwise on series in variables indexed by \\(\\sigma\\). A series \\(F\\) over \\(B\\) belongs to the image of \\(\\varphi_*\\) if and only if \\([X^\\alpha]F\\in\\varphi(A)\\) for every finitely supported multi-index \\(\\alpha\\colon\\sigma\\to\\mathbf N\\).</p>",
+    "proof": "<p>If \\(F=\\varphi_*G\\), the coefficient in question is \\(\\varphi([X^\\alpha]G)\\). Conversely, choose \\(a_\\alpha\\in A\\) mapping to each coefficient of \\(F\\). These choices define a formal series \\(G\\) with coefficients \\(a_\\alpha\\), and coefficientwise equality gives \\(\\varphi_*G=F\\).</p>"
+  },
+  {
+    "id": "X013230N00004",
+    "start": 20,
+    "end": 21,
+    "name": "MvPowerSeries.withCoeffsIn",
+    "kind": "Definition",
+    "title": "Series over a subring",
+    "body": "<p>For a subring \\(O\\) of a commutative ring \\(A\\), regard \\(O[[X_i:i\\in\\sigma]]\\) as the subring of \\(A[[X_i:i\\in\\sigma]]\\) given by the image of the map on series induced by \\(O\\hookrightarrow A\\). The image description supplies the subring operations and keeps the ambient coefficients in \\(A\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013230N00005",
+    "start": 23,
+    "end": 25,
+    "name": "MvPowerSeries.mem_withCoeffsIn",
+    "kind": "Theorem",
+    "title": "Testing membership in the coefficient subring",
+    "body": "<p>For \\(O\\subseteq A\\) a subring and \\(F\\in A[[X_i:i\\in\\sigma]]\\), membership in the <a href=\"#X013230N00004\">series subring over \\(O\\)</a> is equivalent to \\([X^\\alpha]F\\in O\\) for every multi-index \\(\\alpha\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X013230N00003\">image criterion</a> to the inclusion \\(O\\hookrightarrow A\\), whose range is \\(O\\).</p>"
+  },
+  {
+    "id": "X013230N00006",
+    "start": 28,
+    "end": 44,
+    "name": "MvPowerSeries.det_coeff_mul_monomial_ne_zero",
+    "kind": "Theorem",
+    "title": "Invertibility of a finite coefficient matrix",
+    "body": "<p>Let \\(k\\) be a field, \\(I,J\\) finite sets and \\(e\\colon J\\hookrightarrow\\mathbf N^{(\\sigma)}\\) an injection into the finitely supported multi-indices. Let \\(M\\) be an \\(I\\times I\\) matrix over \\(k[[X_i:i\\in\\sigma]]\\) whose constant coefficient matrix \\(M_0\\) has nonzero determinant. Then the matrix \\(H\\) indexed by \\(I\\times J\\) with entries</p><div class=\"formula\">\\(H_{(i,\\alpha),(j,\\beta)}=[X^{e(\\alpha)}]\\bigl(M_{ij}X^{e(\\beta)}\\bigr)\\)</div><p>has nonzero determinant.</p>",
+    "proof": "<p>Suppose \\(Hr=0\\). Write \\(r_\\beta=(r_{j,\\beta})_{j\\in I}\\). We show \\(r_\\alpha=0\\) by well founded induction on \\(e(\\alpha)\\) in the componentwise order. The coefficient in the displayed entry vanishes unless \\(e(\\beta)\\le e(\\alpha)\\). When this inequality holds with \\(\\beta\\ne\\alpha\\), injectivity makes it strict and induction gives \\(r_\\beta=0\\). For \\(\\beta=\\alpha\\) the coefficient is \\((M_0)_{ij}\\). Thus the equations with second row index \\(\\alpha\\) reduce to \\(M_0r_\\alpha=0\\). Invertibility gives \\(r_\\alpha=0\\). All blocks vanish, so the square matrix \\(H\\) has trivial kernel over \\(k\\).</p>"
+  },
+  {
+    "id": "X013230N00007",
+    "start": 46,
+    "end": 53,
+    "name": "MvPowerSeries.C_dvd_iff_forall_dvd_coeff",
+    "kind": "Theorem",
+    "title": "Divisibility by a constant series",
+    "body": "<p>For a commutative ring \\(A\\), \\(a\\in A\\) and \\(f\\in A[[X_i:i\\in\\sigma]]\\), the constant series \\(C(a)\\) divides \\(f\\) exactly when \\(a\\) divides every coefficient of \\(f\\).</p>",
+    "proof": "<p>If \\(f=C(a)g\\), coefficient extraction gives \\([X^\\alpha]f=a[X^\\alpha]g\\). Conversely, choose a quotient \\(b_\\alpha\\) with \\([X^\\alpha]f=ab_\\alpha\\) for each \\(\\alpha\\). The series with these coefficients multiplied by \\(C(a)\\) equals \\(f\\).</p>"
+  },
+  {
     "id": "X013230N00008",
     "start": 55,
     "end": 58,
     "name": "MvPowerSeries.pderiv_map",
     "kind": "Theorem",
-    "title": "Partial differentiation commutes with a change of coefficients",
-    "body": "<p>Let f ∶ A → B be a homomorphism of commutative rings and F a formal power series in variables indexed by σ over A. For i ∈ σ, write f<sub>∗</sub> for applying f to each coefficient. Then</p><div class=\"formula\">∂<sub>i</sub>(f<sub>∗</sub>F) = f<sub>∗</sub>(∂<sub>i</sub>F).</div>",
-    "proof": "<p>Compare the coefficients at each multi-index α. The partial derivative uses the coefficient at α + eᵢ multiplied by αᵢ + 1. Applying the ring homomorphism commutes with this natural-number multiple, so the coefficients agree.</p>"
+    "title": "Partial differentiation and coefficient change",
+    "body": "<p>Let \\(\\varphi\\colon A\\to B\\) be a homomorphism of commutative rings, \\(F\\in A[[X_i:i\\in\\sigma]]\\) and \\(i\\in\\sigma\\). For the coefficient map \\(\\varphi_*\\) one has \\(\\partial_i(\\varphi_*F)=\\varphi_*(\\partial_i F)\\).</p>",
+    "proof": "<p>Write \\(e_i\\) for the multi-index with a single one at \\(i\\). The coefficient of \\(X^\\alpha\\) on the left is \\((\\alpha_i+1)\\varphi([X^{\\alpha+e_i}]F)\\). The coefficient on the right is \\(\\varphi((\\alpha_i+1)[X^{\\alpha+e_i}]F)\\). Since a ring homomorphism respects natural number multiples, these agree for every \\(\\alpha\\).</p>"
   }
 ]

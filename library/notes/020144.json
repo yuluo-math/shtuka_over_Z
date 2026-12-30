@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X020144N00001",
+    "start": 8,
+    "end": 8,
+    "name": "Circuit.imp_iff_not_and",
+    "kind": "Theorem",
+    "title": "Removing implication",
+    "body": "<p>For propositions \\(P,Q\\), \\((P\\Rightarrow Q)\\Leftrightarrow\\neg(P\\land\\neg Q)\\).</p>",
+    "proof": "<p>An implication precludes a witness to \\(P\\) together with \\(\\neg Q\\). Conversely, given this exclusion and \\(P\\), any \\(\\neg Q\\) is contradictory, so classical double negation yields \\(Q\\).</p>"
+  },
+  {
+    "id": "X020144N00002",
+    "start": 10,
+    "end": 10,
+    "name": "Circuit.forall_iff_not_exists",
+    "kind": "Theorem",
+    "title": "Universal quantification by exclusion",
+    "body": "<p>For a predicate \\(P\\) on any set \\(A\\),</p><div class=\"formula\">\\((\\forall a,\\ P(a))\\quad\\Longleftrightarrow\\quad\\neg\\exists a,\\ \\neg P(a).\\)</div>",
+    "proof": "<p>A universal assertion rules out every counterexample. Conversely, absence of a counterexample gives \\(\\neg\\neg P(a)\\) at each \\(a\\), hence \\(P(a)\\) by classical logic.</p>"
+  },
+  {
+    "id": "X020144N00003",
+    "start": 12,
+    "end": 13,
+    "name": "Circuit.exists_mem_iff_elim",
+    "kind": "Theorem",
+    "title": "Existence in an optional value",
+    "body": "<p>Treat an optional value \\(o\\) in \\(A\\) as the empty set when absent and a singleton when present. For any predicate \\(P\\) on \\(A\\), \\(\\exists a\\in o,\\ P(a)\\) equals the case distinction returning false on absence and \\(P(a)\\) on presence of \\(a\\).</p>",
+    "proof": "<p>If \\(o\\) is absent there is no possible witness. If \\(o\\) contains \\(a\\), every witness must equal \\(a\\), and \\(a\\) itself is a witness exactly when \\(P(a)\\) holds.</p>"
+  },
+  {
+    "id": "X020144N00004",
+    "start": 18,
+    "end": 20,
+    "name": "Circuit.optionElim_eq_ite",
+    "kind": "Theorem",
+    "title": "Optional case distinction by a flag",
+    "body": "<p>Let \\(B\\) be <a href=\"#X015571N00010\">coded</a>, \\(g:B\\to D\\), \\(d\\in D\\), and let \\(b_0\\) be the default used for <a href=\"#X015571N00023\">optional values</a>. Write \\(v(o)\\) for the present value or \\(b_0\\) and \\(p(o)\\) for the presence bit. Returning \\(d\\) on absence and \\(g(b)\\) on presence equals choosing \\(g(v(o))\\) if \\(p(o)=1\\) and \\(d\\) otherwise.</p>",
+    "proof": "<p>When \\(o\\) is absent, \\(p(o)=0\\) selects \\(d\\). For \\(o\\) containing \\(b\\), the bit is one and \\(v(o)=b\\), so the result is \\(g(b)\\).</p>"
+  },
+  {
+    "id": "X020144N00005",
+    "start": 22,
+    "end": 22,
+    "name": "Circuit.optionMap_eq_elim",
+    "kind": "Theorem",
+    "title": "Mapping an optional value by cases",
+    "body": "<p>For \\(f:A\\to D\\), mapping \\(f\\) over an optional value \\(o\\) is the case distinction returning absence if \\(o\\) is absent and the present value \\(f(a)\\) if \\(o\\) contains \\(a\\).</p>",
+    "proof": "<p>Evaluate the optional map at the absent value and at each present \\(a\\). Its defining clauses agree with the two stated returns.</p>"
+  },
+  {
+    "id": "X020144N00006",
+    "start": 24,
+    "end": 26,
+    "name": "Circuit.sumElim_eq_elim",
+    "kind": "Theorem",
+    "title": "Case distinction on a disjoint union",
+    "body": "<p>Let \\(f:A\\to D\\), \\(g:B\\to D\\) with \\(B\\) coded. Write \\(L(e),R(e)\\) for the two optional components of \\(e\\in A\\sqcup B\\). The function acting by \\(f\\) on the left and \\(g\\) on the right equals the optional case distinction on \\(L(e)\\) returning \\(f(a)\\) on presence and \\(g(v(R(e)))\\) on absence, with the <a href=\"#X020144N00004\">fixed default extraction</a> on \\(B\\).</p>",
+    "proof": "<p>For a left entry \\(a\\), the left component contains \\(a\\) and the result is \\(f(a)\\). For a right entry \\(b\\) the left component is absent and the right one contains \\(b\\), so the result is \\(g(b)\\). These cases exhaust the domain.</p>"
+  },
+  {
+    "id": "X020144N00007",
+    "start": 60,
+    "end": 63,
+    "name": "Circuit.HasCircuitOfLevel.table₂",
+    "kind": "Theorem",
+    "title": "A two-argument table",
+    "body": "<p>Use <a href=\"#X017899N00005\">the circuit condition</a> \\(C_s\\) at fixed \\(\\ell,\\sigma\\) and write \\(s(A)\\) for <a href=\"#X015571N00011\">code size</a>. For coded sets and \\(f:X\\to A\\), \\(g:X\\to B\\) satisfying \\(C_s\\), if \\(s(A)+s(B)\\le8\\) then for any \\(c:A\\times B\\to D\\) one has \\(C_{s+2}(x\\mapsto c(f(x),g(x)))\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00020\">product width</a> is at most \\(8\\le\\ell+8\\). Thus <a href=\"#X017899N00020\">table lookup</a> computes \\(c\\) at level \\(s+1\\). At that same level <a href=\"#X017899N00012\">pairing</a> computes \\((f,g)\\). <a href=\"#X017899N00011\">Composition</a> costs one more level.</p>"
+  },
+  {
+    "id": "X020144N00008",
+    "start": 69,
+    "end": 69,
+    "name": "Circuit.HasCircuitOfLevel.not",
+    "kind": "Theorem",
+    "title": "Negating a circuit predicate",
+    "body": "<p>For a predicate \\(P\\) on a coded \\(X\\) with \\(C_s(P)\\), one has \\(C_{s+2}(x\\mapsto\\neg P(x))\\).</p>",
+    "proof": "<p>Use <a href=\"#X020144N00007\">the two-argument table</a> twice fed by \\(P\\), with table \\((p,q)\\mapsto\\neg p\\). The two <a href=\"#X015571N00019\">truth-value inputs</a> use two bits in total, within the limit of eight.</p>"
+  },
+  {
+    "id": "X020144N00009",
+    "start": 73,
+    "end": 73,
+    "name": "Circuit.HasCircuitOfLevel.and",
+    "kind": "Theorem",
+    "title": "Conjoining two circuit predicates",
+    "body": "<p>If \\(P,Q\\) on a coded set satisfy \\(C_s(P)\\) and \\(C_s(Q)\\) then \\(C_{s+2}(x\\mapsto P(x)\\land Q(x))\\).</p>",
+    "proof": "<p>The conjunction table takes two one-bit truth values. Their combined width is two, so <a href=\"#X020144N00007\">the binary table bound</a> applies with inputs \\(P,Q\\).</p>"
+  },
+  {
+    "id": "X020144N00010",
+    "start": 75,
+    "end": 75,
+    "name": "Circuit.HasCircuitOfLevel.or",
+    "kind": "Theorem",
+    "title": "Disjoining two circuit predicates",
+    "body": "<p>If \\(P,Q\\) on a coded set satisfy \\(C_s(P)\\) and \\(C_s(Q)\\) then \\(C_{s+2}(x\\mapsto P(x)\\lor Q(x))\\).</p>",
+    "proof": "<p>Apply <a href=\"#X020144N00007\">the binary table bound</a> to the disjunction operation and \\(P,Q\\). The two proposition codes occupy a total of two bits, at most eight.</p>"
+  },
+  {
+    "id": "X020144N00011",
+    "start": 79,
+    "end": 85,
+    "name": "Circuit.HasCircuitOfLevel.any",
+    "kind": "Theorem",
+    "title": "Existential quantification over a small set",
+    "body": "<p>Let \\(J\\) be finite with \\(\\#J\\le\\sigma(s)\\), and \\(R_j\\) predicates on coded \\(X\\) with \\(C_s(R_j)\\) for every \\(j\\). Then \\(x\\mapsto\\exists j,\\ R_j(x)\\) has level \\(s+10\\).</p>",
+    "proof": "<p>List the elements of \\(J\\) once. Fold the list from the right starting with false and using \\((x,p)\\mapsto R_j(x)\\lor p\\) at \\(j\\). Projection to \\(x\\) and <a href=\"#X017899N00011\">composition</a> give \\(R_j(x)\\) on this product at level \\(s+1\\), and the accumulator is a projection. By <a href=\"#X020144N00010\">disjunction</a> and <a href=\"#X017899N00007\">monotonicity</a> each step has level at most \\(s+9\\). The list length is at most \\(\\sigma(s)\\le\\sigma(s+9)\\), so <a href=\"#X017899N00019\">the fold bound</a> gives level \\(s+10\\). Induction identifies the fold on any list with existence of a satisfying entry, since the empty list contributes false and each head adds one disjunct.</p>"
+  },
+  {
+    "id": "X020144N00012",
+    "start": 91,
+    "end": 92,
+    "name": "Circuit.HasCircuitOfLevel.bit",
+    "kind": "Theorem",
+    "title": "Reading one output bit",
+    "body": "<p>If \\(f:X\\to A\\) on coded sets has level \\(s\\), then \\(x\\mapsto c_A(f(x))_i\\) has level \\(s\\) for every bit index \\(i\\).</p>",
+    "proof": "<p>Use <a href=\"#X017899N00013\">copying</a> with the constant map from the singleton bit index of the Boolean output to \\(i\\). This supplies its sole bit without new words.</p>"
+  },
+  {
+    "id": "X020144N00013",
+    "start": 96,
+    "end": 99,
+    "name": "Circuit.HasCircuitOfLevel.eq",
+    "kind": "Theorem",
+    "title": "Testing equality of coded outputs",
+    "body": "<p>Let \\(f,g:X\\to A\\) have level \\(s\\) on coded sets with \\(s(A)\\le\\sigma(s)\\). Then the predicate \\(f(x)=g(x)\\) has level \\(s+14\\).</p>",
+    "proof": "<p>For each bit, <a href=\"#X020144N00012\">read</a> the two values and apply <a href=\"#X020144N00007\">the binary table</a> for inequality at level \\(s+2\\). Since \\(\\#B_A=s(A)\\le\\sigma(s+2)\\), <a href=\"#X020144N00011\">existential quantification</a> tests for a differing bit at level \\(s+12\\). <a href=\"#X020144N00008\">Negate</a> at level \\(s+14\\). This says the codes agree at every bit, hence the values agree by <a href=\"#X015571N00010\">injectivity</a>.</p>"
+  },
+  {
+    "id": "X020144N00014",
+    "start": 101,
+    "end": 106,
+    "name": "Circuit.HasCircuitOfLevel.ite",
+    "kind": "Theorem",
+    "title": "Selecting between two coded outputs",
+    "body": "<p>Let \\(f,g:X\\to A\\) and a decidable predicate \\(P\\) have level \\(s\\) on coded sets with \\(s(A)\\le\\sigma(s)\\). Choosing \\(f(x)\\) when \\(P(x)\\) holds and \\(g(x)\\) otherwise has level \\(s+4\\).</p>",
+    "proof": "<p>For each \\(i\\), <a href=\"#X017899N00012\">pair</a> the two <a href=\"#X020144N00012\">output bits</a> at level \\(s+1\\). Raise \\(P\\) to this level and use <a href=\"#X020144N00007\">a table</a> on the truth value and bit pair to choose the desired bit at level \\(s+3\\). The table sees three bits. In each branch the result is exactly bit \\(i\\) of the selected output. Since \\(s(A)\\le\\sigma(s+3)\\), <a href=\"#X017899N00018\">reassembly</a> gives level \\(s+4\\).</p>"
+  },
+  {
+    "id": "X020144N00015",
+    "start": 110,
+    "end": 116,
+    "name": "Circuit.HasCircuitOfLevel.codeOrder_lt",
+    "kind": "Theorem",
+    "title": "Comparing codes lexicographically",
+    "body": "<p>For coded \\(A\\) with \\(s(A)\\le\\sigma(s)\\), the strict <a href=\"#X015571N00028\">lexicographic code order</a> on \\(A\\times A\\) is a circuit predicate of level \\(s+50\\).</p>",
+    "proof": "<p>Enumerate the bit indices as \\(p_0,\\ldots,p_{s(A)-1}\\). Strict order holds precisely if some \\(i\\) has first bit zero and second bit one at \\(p_i\\), while the two codes agree at all \\(p_j\\) for \\(j&lt;i\\). For fixed \\(i,j\\), projection, <a href=\"#X020144N00012\">bit reading</a> and <a href=\"#X020144N00007\">binary tables</a> test bit inequality and the ordered pair \\((0,1)\\) at level \\(s+2\\). Conjoin the former with the constant condition \\(j&lt;i\\) at level \\(s+4\\). By <a href=\"#X020144N00011\">existence</a> over \\(j\\) and <a href=\"#X020144N00008\">negation</a>, absence of such an earlier disagreement has level \\(s+16\\). <a href=\"#X020144N00009\">Conjunction</a> with the test at \\(i\\) gives level \\(s+18\\), and existence over \\(i\\) gives \\(s+28\\). Both ranges have size at most \\(\\sigma(s)\\). <a href=\"#X017899N00007\">Raise the level</a> to \\(s+50\\).</p>"
+  },
+  {
+    "id": "X020144N00016",
+    "start": 118,
+    "end": 118,
+    "name": "Circuit.HasCircuitOfLevel.some",
+    "kind": "Theorem",
+    "title": "Introducing a present value",
+    "body": "<p>For coded \\(A\\), the inclusion \\(A\\to A\\sqcup\\{\\bot\\}\\) as present values has level \\(s+1\\).</p>",
+    "proof": "<p>By <a href=\"#X015571N00023\">the optional encoding</a> the code is the pair of the constant true bit and the input. Both have level \\(s\\), so <a href=\"#X017899N00012\">pairing</a> gives \\(s+1\\).</p>"
+  },
+  {
+    "id": "X020144N00017",
+    "start": 120,
+    "end": 120,
+    "name": "Circuit.HasCircuitOfLevel.isSome",
+    "kind": "Theorem",
+    "title": "Reading a presence flag",
+    "body": "<p>For coded \\(A\\), testing whether an optional value in \\(A\\) is present gives a Boolean output at level \\(s\\).</p>",
+    "proof": "<p>The flag is the left block of <a href=\"#X015571N00023\">the optional code</a>. <a href=\"#X017899N00013\">Copy</a> this block from the identity circuit at level \\(s\\).</p>"
+  },
+  {
+    "id": "X020144N00018",
+    "start": 122,
+    "end": 123,
+    "name": "Circuit.HasCircuitOfLevel.getD",
+    "kind": "Theorem",
+    "title": "Reading data with the fixed default",
+    "body": "<p>For coded \\(A\\), the map from optional values to \\(A\\) returning the present entry or the default \\(a_0\\) chosen in <a href=\"#X015571N00023\">the code</a> has level \\(s\\).</p>",
+    "proof": "<p>The right block of the code stores the present value's bits or \\(c_A(a_0)\\) on absence. <a href=\"#X017899N00013\">Copying</a> this block from the identity circuit gives the required result.</p>"
+  },
+  {
+    "id": "X020144N00019",
+    "start": 125,
+    "end": 125,
+    "name": "Circuit.HasCircuitOfLevel.inl",
+    "kind": "Theorem",
+    "title": "Introducing the left summand",
+    "body": "<p>For coded \\(A,B\\), the left inclusion \\(A\\to A\\sqcup B\\) has level \\(s+2\\).</p>",
+    "proof": "<p>By <a href=\"#X015571N00024\">the union encoding</a> its two blocks are <a href=\"#X020144N00016\">the present input</a> at level \\(s+1\\) and a constant absent right component. <a href=\"#X017899N00012\">Pair</a> them at level \\(s+2\\).</p>"
+  },
+  {
+    "id": "X020144N00020",
+    "start": 127,
+    "end": 127,
+    "name": "Circuit.HasCircuitOfLevel.inr",
+    "kind": "Theorem",
+    "title": "Introducing the right summand",
+    "body": "<p>For coded \\(A,B\\), the right inclusion \\(B\\to A\\sqcup B\\) has level \\(s+2\\).</p>",
+    "proof": "<p>Use <a href=\"#X015571N00024\">the union code</a>, pairing a constant absent left component with <a href=\"#X020144N00016\">the present right input</a>. Both have level \\(s+1\\), so <a href=\"#X017899N00012\">the pair</a> has level \\(s+2\\).</p>"
+  },
+  {
+    "id": "X020144N00021",
+    "start": 129,
+    "end": 129,
+    "name": "Circuit.HasCircuitOfLevel.getLeft?",
+    "kind": "Theorem",
+    "title": "Extracting the optional left component",
+    "body": "<p>For coded \\(A,B\\), the map \\(A\\sqcup B\\to A\\sqcup\\{\\bot\\}\\) retaining left entries and returning absence on right entries has level \\(s\\).</p>",
+    "proof": "<p>Its bits form the first block of <a href=\"#X015571N00024\">the union code</a>. <a href=\"#X017899N00013\">Copy</a> these positions from the identity circuit.</p>"
+  },
+  {
+    "id": "X020144N00022",
+    "start": 131,
+    "end": 131,
+    "name": "Circuit.HasCircuitOfLevel.getRight?",
+    "kind": "Theorem",
+    "title": "Extracting the optional right component",
+    "body": "<p>For coded \\(A,B\\), the map \\(A\\sqcup B\\to B\\sqcup\\{\\bot\\}\\) retaining right entries and returning absence on left entries has level \\(s\\).</p>",
+    "proof": "<p>The right optional value is recorded in the second block of <a href=\"#X015571N00024\">the union code</a>. The <a href=\"#X017899N00013\">copying lemma</a> reads the whole block at the original level.</p>"
+  },
+  {
+    "id": "X020144N00023",
+    "start": 136,
+    "end": 139,
+    "name": "Circuit.HasCircuitOfLevel.getElem?",
+    "kind": "Theorem",
+    "title": "Reading a position of a short list",
+    "body": "<p>Let \\(L:X\\to\\mathcal S(A)\\) have level \\(s\\) on coded sets. For every fixed natural \\(i\\), the optional entry at position \\(i\\) of \\(L(x)\\) has level \\(s\\).</p>",
+    "proof": "<p>If \\(i&lt;4\\), <a href=\"#X017899N00013\">copy</a> the entire block \\((i,-)\\) in <a href=\"#X015571N00027\">the short-list code</a>. Otherwise every list has <a href=\"#X013151N00015\">length at most four</a>, so the desired value is the <a href=\"#X017899N00010\">constant</a> absent entry.</p>"
+  },
+  {
+    "id": "X020144N00024",
+    "start": 141,
+    "end": 146,
+    "name": "Circuit.HasCircuitOfLevel.shortList_map",
+    "kind": "Theorem",
+    "title": "Mapping a short list with a circuit",
+    "body": "<p>Let \\(L:X\\to\\mathcal S(A)\\) and \\(f:X\\times A\\to B\\) on coded sets have level \\(s\\) with \\(s(B)\\le\\sigma(s)\\). Mapping \\(a\\mapsto f(x,a)\\) over \\(L(x)\\) gives a circuit of level \\(s+25\\).</p>",
+    "proof": "<p>For each \\(i&lt;4\\) take the <a href=\"#X020144N00023\">optional entry</a> \\(o_i\\) at level \\(s\\). Its <a href=\"#X020144N00017\">flag</a> and <a href=\"#X020144N00018\">default data</a> have level \\(s+1\\) by composition. Pairing the data with \\(x\\) and composing with \\(f\\) gives level \\(s+3\\). Marking the result <a href=\"#X020144N00016\">present</a> by adjoining a constant flag costs one more level. By <a href=\"#X020144N00005\">the optional mapping formula</a> this present value is selected when the original flag is true, and absence otherwise. The output width is \\(1+s(B)\\le\\sigma(s+1)\\) by <a href=\"#X013178N00026\">scale addition</a>, so <a href=\"#X020144N00014\">selection</a> at level \\(s+4\\) gives each mapped position by level \\(s+8\\).</p><p>There are four positions, at most \\(\\sigma(s+8)\\) since the scale starts at two and dominates its previous square. <a href=\"#X017899N00017\">Parallel assembly</a> at level \\(s+9\\) yields exactly the four-block record of the mapped list, which is its code by <a href=\"#X015571N00027\">construction</a>. Copy these bits and <a href=\"#X017899N00007\">raise the level</a> to \\(s+25\\).</p>"
+  }
+]

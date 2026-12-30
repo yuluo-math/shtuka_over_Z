@@ -1,0 +1,202 @@
+[
+  {
+    "id": "X024094N00001",
+    "start": 12,
+    "end": 15,
+    "name": "Circuit.IsListed",
+    "kind": "Definition",
+    "title": "Listing a multiset by a circuit",
+    "body": "<p>Let \\(X,A\\) be <a href=\"#X015571N00010\">coded sets</a>, write \\(s(A)\\) for the code width, and fix \\(\\ell,\\sigma\\). For natural \\(s,Q\\), write \\(L_{s,Q}(m)\\) for the following condition on a family \\(m\\) of multisets on \\(A\\) indexed by \\(x\\in X\\). Both \\(s(A)\\) and \\(Q\\) must be at most \\(\\sigma(s)\\), and there must be a <a href=\"#X017899N00005\">level \\(s\\) circuit</a> for a table \\(g:X\\to(A\\sqcup\\{\\bot\\})^Q\\) with <a href=\"#X015571N00002\">multiset of present entries</a> \\(M(g(x))=m(x)\\) for every \\(x\\). The positions may contain gaps.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024094N00002",
+    "start": 21,
+    "end": 26,
+    "name": "Circuit.IsListed.of_table",
+    "kind": "Theorem",
+    "title": "Using an arbitrary finite set of positions",
+    "body": "<p>Let \\(g:X\\to(A\\sqcup\\{\\bot\\})^J\\) satisfy \\(C_s\\) with \\(J\\) finite of size \\(Q\\), and let \\(s(A),Q\\le\\sigma(s)\\). If \\(M(g(x))=m(x)\\) for all \\(x\\), then <a href=\"#X024094N00001\">the listing bound</a> \\(L_{s,Q}(m)\\) holds.</p>",
+    "proof": "<p>Choose a bijection \\(e:\\{0,\\dots,Q-1\\}\\to J\\). <a href=\"#X017899N00013\">Copy</a> bit \\((e(i),p)\\) into \\((i,p)\\) to obtain \\(g(x)\\circ e\\) at level \\(s\\). Reindexing <a href=\"#X015571N00005\">the singleton sum</a> along \\(e\\) preserves the multiset, giving the required table.</p>"
+  },
+  {
+    "id": "X024094N00003",
+    "start": 32,
+    "end": 33,
+    "name": "Circuit.IsListed.items",
+    "kind": "Theorem",
+    "title": "Listing a table's own entries",
+    "body": "<p>For finite \\(J\\) with \\(\\#J\\le\\sigma(s)\\) and coded \\(A\\) with \\(s(A)\\le\\sigma(s)\\), the map \\(x\\mapsto M(x)\\) on optional \\(J\\)-tuples satisfies \\(L_{s,\\#J}\\).</p>",
+    "proof": "<p>Take <a href=\"#X017899N00009\">the identity circuit</a> on the tuple as its table. Its entries have exactly the stipulated multiset, so <a href=\"#X024094N00002\">reindexing</a> gives the listing.</p>"
+  },
+  {
+    "id": "X024094N00004",
+    "start": 35,
+    "end": 39,
+    "name": "Circuit.IsListed.map_univ",
+    "kind": "Theorem",
+    "title": "Listing a finite family of values",
+    "body": "<p>Let \\(f:X\\to A^J\\) with \\(\\#J,s(A)\\le\\sigma(s)\\), where \\(J\\) is finite. Suppose every coordinate \\(x\\mapsto f(x)_j\\) has level \\(s\\). The multiset of values \\((f(x)_j)_{j\\in J}\\) counted with repetitions satisfies \\(L_{s+3,\\#J}\\).</p>",
+    "proof": "<p>Compose each coordinate with <a href=\"#X020144N00016\">the present-value inclusion</a>, obtaining level \\(s+2\\). By <a href=\"#X017899N00017\">parallel assembly</a> their table has level \\(s+3\\). There are no absent entries, so the multiset is the image of all of \\(J\\) under \\(f(x)\\). <a href=\"#X024094N00002\">Use this table</a> with the raised size bounds.</p>"
+  },
+  {
+    "id": "X024094N00005",
+    "start": 41,
+    "end": 42,
+    "name": "Circuit.IsListed.singleton",
+    "kind": "Theorem",
+    "title": "Listing a singleton",
+    "body": "<p>For coded \\(A\\) with \\(s(A)\\le\\sigma(s)\\) the map \\(a\\mapsto\\{a\\}\\) to singleton multisets satisfies \\(L_{s+3,1}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X024094N00004\">the family listing</a> with a one-element index set and the identity as its sole coordinate. The index bound holds by <a href=\"#X013178N00012\">positivity of the scale</a>, and the multiset has exactly the given entry.</p>"
+  },
+  {
+    "id": "X024094N00006",
+    "start": 44,
+    "end": 46,
+    "name": "Circuit.IsListed.ofList",
+    "kind": "Theorem",
+    "title": "Listing the entries of a short list",
+    "body": "<p>Let \\(s(A)\\le\\sigma(s)\\) and let \\(L:X\\to\\mathcal S(A)\\) have level \\(s\\). Its underlying multiset satisfies \\(L_{s+2,4}\\).</p>",
+    "proof": "<p>Use the <a href=\"#X015571N00027\">four optional positions</a> of the code itself as the table, raising the circuit to level \\(s+2\\). This allows four positions since \\(\\sigma(s)\\ge2\\) and \\(\\sigma(s+1)\\ge\\sigma(s)^2\\). <a href=\"#X015571N00008\">Recovery of multiplicities</a> applies by the length bound four.</p>"
+  },
+  {
+    "id": "X024094N00007",
+    "start": 53,
+    "end": 55,
+    "name": "Circuit.IsListed.mono",
+    "kind": "Theorem",
+    "title": "Increasing a listing level",
+    "body": "<p>If \\(L_{s,Q}(m)\\) and \\(s\\le t\\), then \\(L_{t,Q}(m)\\).</p>",
+    "proof": "<p>Take the table in <a href=\"#X024094N00001\">the definition</a> and <a href=\"#X017899N00007\">raise its circuit level</a> to \\(t\\). Both numerical bounds persist by <a href=\"#X013178N00016\">scale monotonicity</a>, and the table has the same entries.</p>"
+  },
+  {
+    "id": "X024094N00008",
+    "start": 57,
+    "end": 60,
+    "name": "Circuit.IsListed.comp",
+    "kind": "Theorem",
+    "title": "Precomposing a listing",
+    "body": "<p>Suppose \\(L_{s,Q}(m)\\) on \\(X\\) and \\(f:Y\\to X\\) is a level \\(s\\) circuit on coded sets. Then \\(L_{s+1,Q}(m\\circ f)\\).</p>",
+    "proof": "<p>For a witnessing table \\(g\\) use \\(g\\circ f\\), of level \\(s+1\\) by <a href=\"#X017899N00011\">composition</a>. Its multiset at \\(y\\) is \\(m(f(y))\\), and the original numerical bounds remain valid at the increased level.</p>"
+  },
+  {
+    "id": "X024094N00009",
+    "start": 62,
+    "end": 68,
+    "name": "Circuit.IsListed.add",
+    "kind": "Theorem",
+    "title": "Adding two listed multisets",
+    "body": "<p>If \\(L_{s,Q}(m)\\) and \\(L_{s,Q'}(m')\\) hold for multisets over the same \\(A\\) on \\(X\\), then \\(L_{s+2,Q+Q'}(m+m')\\).</p>",
+    "proof": "<p>Let \\(g,g'\\) be the two tables. Use the disjoint union of their position sets, selecting the corresponding table on each summand. Each fixed position is obtained by <a href=\"#X017899N00016\">evaluation</a> after its table, at level \\(s+1\\). There are \\(Q+Q'\\le\\sigma(s+1)\\) indices by <a href=\"#X013178N00026\">scale addition</a>, so <a href=\"#X017899N00017\">parallel assembly</a> gives level \\(s+2\\). <a href=\"#X015571N00005\">Expansion into singletons</a> splits over the two summands, giving \\(m(x)+m'(x)\\). Apply <a href=\"#X024094N00002\">the table criterion</a>.</p>"
+  },
+  {
+    "id": "X024094N00010",
+    "start": 70,
+    "end": 74,
+    "name": "Circuit.IsListed.nsmul",
+    "kind": "Theorem",
+    "title": "Repeating a listed multiset",
+    "body": "<p>If \\(L_{s,Q}(m)\\) and \\(n\\in\\mathbb N\\) satisfies \\(n\\le\\sigma(s)\\), then the multiset sum of \\(n\\) copies of \\(m\\) satisfies \\(L_{s+1,nQ}\\).</p>",
+    "proof": "<p>Index the new table by pairs \\((i,j)\\) with \\(i&lt;n\\), \\(j&lt;Q\\) and <a href=\"#X017899N00013\">copy</a> the \\(j\\)-th entry of the old table for every \\(i\\). This requires no added words. The <a href=\"#X015571N00005\">singleton expansion</a> sums \\(m(x)\\) once per \\(i\\). Since \\(nQ\\le\\sigma(s+1)\\) by <a href=\"#X013178N00027\">scale multiplication</a>, <a href=\"#X024094N00002\">the table criterion</a> at that level applies.</p>"
+  },
+  {
+    "id": "X024094N00011",
+    "start": 76,
+    "end": 84,
+    "name": "Circuit.IsListed.bind",
+    "kind": "Theorem",
+    "title": "Replacing each entry by a listed multiset",
+    "body": "<p>Suppose \\(L_{s,Q}(m)\\) on \\(X\\) with values in multisets on \\(A\\), and \\(L_{s,Q'}(f)\\) on \\(X\\times A\\) with values in multisets on \\(B\\). Then</p><div class=\"formula\">\\(x\\longmapsto\\sum_{a\\in m(x)} f(x,a)\\)</div><p>counting all occurrences satisfies \\(L_{s+23,QQ'}\\).</p>",
+    "proof": "<p>Choose tables \\(g,g'\\). At position \\((i,j)\\) put absence when \\(g(x)_i\\) is absent, and otherwise use \\(g'(x,a)_j\\) for \\(a=g(x)_i\\). By <a href=\"#X015571N00007\">the nested multiset identity</a> this lists exactly the indicated sum.</p><p>For fixed \\(i,j\\), the outer entry is a copy of a block of \\(g\\). Its <a href=\"#X020144N00017\">flag</a> and <a href=\"#X020144N00018\">default data</a> have level \\(s+1\\). Pair the data with \\(x\\), compose with \\(g'\\) and copy entry \\(j\\), reaching level \\(s+3\\). Its optional width \\(1+s(B)\\) is at most \\(\\sigma(s+1)\\). A <a href=\"#X020144N00014\">conditional</a> with absence as the other branch gives level \\(s+7\\). Since \\(QQ'\\le\\sigma(s+1)\\) by <a href=\"#X013178N00027\">scale multiplication</a>, <a href=\"#X017899N00017\">parallel assembly</a> and <a href=\"#X017899N00007\">raising the level</a> give a table at \\(s+23\\). Its width and position count meet <a href=\"#X024094N00002\">the listing bounds</a>.</p>"
+  },
+  {
+    "id": "X024094N00012",
+    "start": 86,
+    "end": 90,
+    "name": "Circuit.IsListed.map",
+    "kind": "Theorem",
+    "title": "Mapping the entries of a listing",
+    "body": "<p>Suppose \\(L_{s,Q}(m)\\) and \\(f:X\\times A\\to B\\) has level \\(s\\) with \\(s(B)\\le\\sigma(s)\\). Then applying \\(f(x,-)\\) to the multiset \\(m(x)\\) gives a listing \\(L_{s+27,Q}\\).</p>",
+    "proof": "<p>For each position of a witnessing table \\(g\\), retain absence and replace a present \\(a\\) by the present value \\(f(x,a)\\). Filtering out the blanks and then mapping gives precisely the same multiset as this operation. To compute a position, <a href=\"#X020144N00018\">extract the data</a> and <a href=\"#X020144N00017\">flag</a> at level \\(s+1\\), pair the data with \\(x\\) and compose with \\(f\\) at \\(s+3\\). Pair that output with a true flag at \\(s+4\\). <a href=\"#X020144N00014\">Select</a> between it and absence at \\(s+8\\), since the optional width \\(1+s(B)\\le\\sigma(s+1)\\). <a href=\"#X017899N00017\">Assemble</a> the \\(Q\\) positions at \\(s+9\\) and raise the bound to \\(s+27\\).</p>"
+  },
+  {
+    "id": "X024094N00013",
+    "start": 92,
+    "end": 100,
+    "name": "Circuit.IsListed.filter",
+    "kind": "Theorem",
+    "title": "Filtering a listed multiset",
+    "body": "<p>Let \\(L_{s,Q}(m)\\) hold and \\(R(x,a)\\) be a decidable predicate on \\(X\\times A\\) of level \\(s\\). Keeping exactly the occurrences \\(a\\) of \\(m(x)\\) satisfying \\(R(x,a)\\) gives a listing \\(L_{s+31,Q}\\).</p>",
+    "proof": "<p>For each position in a table for \\(m\\), <a href=\"#X020144N00017\">read its flag</a> and <a href=\"#X020144N00018\">default data</a> by level \\(s+1\\). Pair the data with \\(x\\) and compute \\(R\\) by \\(s+3\\). <a href=\"#X020144N00009\">Conjoin</a> this result with the flag by \\(s+5\\). <a href=\"#X020144N00014\">Select</a> the original optional entry when true and absence otherwise, by \\(s+9\\), using \\(1+s(A)\\le\\sigma(s+1)\\). The \\(Q\\) positions <a href=\"#X017899N00017\">assemble</a> by \\(s+10\\), hence by \\(s+31\\). An absent position stays absent, and a present one survives exactly on success, which proves that <a href=\"#X024094N00002\">the resulting table</a> has the required multiset.</p>"
+  },
+  {
+    "id": "X024094N00014",
+    "start": 102,
+    "end": 109,
+    "name": "Circuit.IsListed.ite",
+    "kind": "Theorem",
+    "title": "A conditional choice of multisets",
+    "body": "<p>Suppose \\(L_{s,Q}(m)\\) and \\(L_{s,Q'}(m')\\) on \\(X\\) and let \\(P\\) be a decidable level \\(s\\) predicate on \\(X\\). Choosing \\(m(x)\\) if \\(P(x)\\) and \\(m'(x)\\) otherwise gives a listing \\(L_{s+40,Q+Q'}\\).</p>",
+    "proof": "<p>Filter \\(m(x)\\) by the constant-in-entry predicate \\(P(x)\\) and \\(m'(x)\\) by \\(\\neg P(x)\\), and add the resulting multisets. For each truth value exactly the selected multiset remains. Projection to \\(x\\) and composition, followed by <a href=\"#X020144N00008\">negation</a> when needed, give both filters' tests by \\(s+3\\). <a href=\"#X024094N00007\">Raise</a> the listings to that level. <a href=\"#X024094N00013\">Filtering</a> gives level \\(s+34\\) and <a href=\"#X024094N00009\">addition</a> gives \\(s+36\\), which suffices for the asserted bound.</p>"
+  },
+  {
+    "id": "X024094N00015",
+    "start": 111,
+    "end": 117,
+    "name": "Circuit.IsListed.exists_mem",
+    "kind": "Theorem",
+    "title": "Searching a listed multiset",
+    "body": "<p>If \\(L_{s,Q}(m)\\) and \\(R:X\\times A\\to\\mathrm{Prop}\\) has level \\(s\\), then \\(x\\mapsto\\exists a\\in m(x),\\ R(x,a)\\) has level \\(s+31\\).</p>",
+    "proof": "<p>For a table \\(g\\) of \\(m\\), <a href=\"#X015571N00003\">membership</a> reduces the question to whether some position \\(i\\) is present and its value satisfies \\(R\\). For each \\(i\\) take <a href=\"#X020144N00017\">the flag</a> and <a href=\"#X020144N00018\">the data</a> by level \\(s+1\\). Evaluate \\(R\\) on the pair of \\(x\\) and the data by \\(s+3\\), and <a href=\"#X020144N00009\">conjoin</a> with the flag by \\(s+5\\). This ignores the default in absent positions. Since \\(Q\\le\\sigma(s)\\), <a href=\"#X020144N00011\">existence over positions</a> gives level \\(s+15\\), hence \\(s+31\\).</p>"
+  },
+  {
+    "id": "X024094N00016",
+    "start": 119,
+    "end": 123,
+    "name": "Circuit.IsListed.mem",
+    "kind": "Theorem",
+    "title": "Membership of a circuit output",
+    "body": "<p>Let \\(L_{s,Q}(m)\\) on \\(X\\) and \\(f:X\\to A\\) have level \\(s\\). Then testing \\(f(x)\\in m(x)\\) has level \\(s+50\\).</p>",
+    "proof": "<p>On \\(X\\times A\\) compute \\(f(x)\\) by composition with projection at \\(s+1\\). Testing \\(a=f(x)\\) has level \\(s+15\\) by <a href=\"#X020144N00013\">coded equality</a>, since \\(s(A)\\le\\sigma(s)\\) from the listing. <a href=\"#X024094N00007\">Raise the listing</a> accordingly and <a href=\"#X024094N00015\">search</a> for such an \\(a\\) at \\(s+46\\). This is precisely membership, and increasing to \\(s+50\\) is allowed.</p>"
+  },
+  {
+    "id": "X024094N00017",
+    "start": 125,
+    "end": 134,
+    "name": "Circuit.IsListed.sum",
+    "kind": "Theorem",
+    "title": "Summing a listed multiset",
+    "body": "<p>Suppose \\(A\\) is a coded additive commutative monoid with a level \\(s\\) addition map on \\(A^2\\), and \\(L_{s,Q}(m)\\) holds. Then \\(x\\mapsto\\sum_{a\\in m(x)}a\\) has level \\(s+25\\).</p>",
+    "proof": "<p>For a witnessing table \\(g\\), <a href=\"#X015571N00004\">the sum formula</a> with the identity map writes the sum as that of the \\(Q\\) entries with zero in every blank position. Fold their indices from the right beginning with zero. On the pair of \\(x\\) and the accumulator, compute the table by \\(s+1\\) and take the <a href=\"#X020144N00017\">flag</a> and <a href=\"#X020144N00018\">default data</a> at a fixed position by \\(s+2\\). <a href=\"#X020144N00014\">Choose</a> the data or zero at \\(s+6\\) using \\(s(A)\\le\\sigma(s)\\). Pair with the accumulator and apply addition by \\(s+8\\). Each step therefore has level \\(s+24\\), and \\(Q\\le\\sigma(s+24)\\). The <a href=\"#X017899N00019\">fold estimate</a> gives \\(s+25\\), with the fold equal to the sum by the recursion for list sums.</p>"
+  },
+  {
+    "id": "X024094N00018",
+    "start": 136,
+    "end": 138,
+    "name": "Circuit.IsListed.card_le_places",
+    "kind": "Theorem",
+    "title": "The number of places bounds the count",
+    "body": "<p>If \\(L_{s,Q}(m)\\), then \\(\\#m(x)\\le Q\\) for every \\(x\\), with multiplicities counted.</p>",
+    "proof": "<p>For a witnessing table \\(g\\), the multiset is \\(M(g(x))\\). By <a href=\"#X015571N00006\">the occupied position bound</a> its cardinality is at most the number \\(Q\\) of positions.</p>"
+  },
+  {
+    "id": "X024094N00019",
+    "start": 141,
+    "end": 146,
+    "name": "Circuit.IsListed.card_le",
+    "kind": "Theorem",
+    "title": "Testing a fixed bound on cardinality",
+    "body": "<p>Let \\(L_{s,Q}(m)\\) hold. For every natural \\(n\\), the predicate \\(\\#m(x)\\le n\\) has level \\(s+70\\).</p>",
+    "proof": "<p>Write \\(t=\\sigma(s)\\). By <a href=\"#X024094N00018\">the place bound</a> one has \\(\\#m(x)\\le Q\\le t&lt;2^t\\). Map each occurrence to \\(1\\) in the additive group of \\(t\\)-bit integers and sum. The result has natural representative \\(\\#m(x)\\) because reduction modulo \\(2^t\\) does not change this count.</p><p>The constant map has level \\(s\\) and the width \\(t\\) is allowed, so <a href=\"#X024094N00012\">mapping</a> gives a listing at \\(s+27\\). <a href=\"#X022287N00004\">Modular addition</a> on a pair is available by \\(s+8\\), hence at \\(s+27\\). The <a href=\"#X024094N00017\">sum circuit</a> has level \\(s+52\\). <a href=\"#X022287N00005\">Compare</a> its natural value with \\(n+1\\) by \\(s+59\\) and raise to \\(s+70\\). Strict comparison with \\(n+1\\) is the required weak inequality.</p>"
+  },
+  {
+    "id": "X024094N00020",
+    "start": 148,
+    "end": 155,
+    "name": "Circuit.IsListed.card_le_card",
+    "kind": "Theorem",
+    "title": "Comparing two listed cardinalities",
+    "body": "<p>For \\(L_{s,Q}(m)\\) and \\(L_{s,Q'}(m')\\) over the same alphabet, \\(\\#m(x)\\le\\#m'(x)\\) has level \\(s+90\\).</p>",
+    "proof": "<p>The inequality is equivalent to</p><div class=\"formula\">\\(\\forall n\\in\\{0,\\ldots,Q'\\},\\quad \\#m'(x)\\le n\\ \\Longrightarrow\\ \\#m(x)\\le n.\\)</div><p>The forward implication is transitivity, and the reverse uses \\(n=\\#m'(x)\\), permitted by <a href=\"#X024094N00018\">the place bound</a>. Both comparisons at fixed \\(n\\) have <a href=\"#X024094N00019\">level \\(s+70\\)</a>. Negate the second and conjoin with the first to detect a counterexample by \\(s+74\\). Since \\(Q'+1\\le\\sigma(s+1)\\), <a href=\"#X020144N00011\">existence</a> costs ten more levels. <a href=\"#X020144N00008\">Negate</a> the result by \\(s+86\\) and raise to \\(s+90\\).</p>"
+  }
+]

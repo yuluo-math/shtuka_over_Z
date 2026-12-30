@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X015572N00001",
+    "start": 16,
+    "end": 16,
+    "name": "Fermion.sign",
+    "kind": "Definition",
+    "title": "The sign of an occupation change",
+    "body": "<p>Enumerate the finite set \\(I\\) of modes by \\(0,\\ldots,\\#I-1\\), and use this order throughout. Write \\(h:I\\to\\{0,1\\}\\) for an occupation pattern. The integer</p><div class=\"formula\">\\(\\epsilon_\\mu(h)=\\prod_{\\nu&lt;\\mu}(-1)^{h(\\nu)}\\)</div><p>records the parity of the occupied modes preceding \\(\\mu\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00002",
+    "start": 18,
+    "end": 19,
+    "name": "Fermion.ladderOperator",
+    "kind": "Definition",
+    "title": "A ladder matrix",
+    "body": "<p>For a mode \\(\\mu\\) of a finite ordered set \\(I\\) and \\(b\\in\\{0,1\\}\\) let \\(L_{\\mu,b}\\) be the integer matrix on occupation patterns defined by</p><div class=\"formula\">\\(L_{\\mu,b}(g,h)=\\begin{cases}\\epsilon_\\mu(h)&amp;h(\\mu)\\ne b,\\quad g=h[\\mu\\gets b],\\\\0&amp;\\text{otherwise}.\\end{cases}\\)</div><p>Here the <a href=\"#X015572N00001\">sign</a> is evaluated before the change, and \\(h[\\mu\\gets b]\\) replaces the single entry at \\(\\mu\\). The options \\(b=1,0\\) give creation and annihilation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00003",
+    "start": 21,
+    "end": 23,
+    "name": "Fermion.mul_ladderOperator_apply",
+    "kind": "Theorem",
+    "title": "Right multiplication by a ladder matrix",
+    "body": "<p>Let \\(A\\) be any integer matrix on the occupation patterns of \\(I\\). For all patterns \\(g,h\\), modes \\(\\mu\\) and bits \\(b\\),</p><div class=\"formula\">\\((A L_{\\mu,b})(g,h)=\\begin{cases}A(g,h[\\mu\\gets b])\\epsilon_\\mu(h)&amp;h(\\mu)\\ne b,\\\\0&amp;h(\\mu)=b.\\end{cases}\\)</div>",
+    "proof": "<p>In the sum over intermediate states, <a href=\"#X015572N00002\">column \\(h\\)</a> vanishes if the requested bit is already present. Otherwise only the indicated updated state contributes, with coefficient \\(\\epsilon_\\mu(h)\\).</p>"
+  },
+  {
+    "id": "X015572N00004",
+    "start": 25,
+    "end": 29,
+    "name": "Fermion.sign_update",
+    "kind": "Theorem",
+    "title": "How the sign changes",
+    "body": "<p>For an occupation pattern \\(h\\) on \\(I\\) with \\(h(\\nu)\\ne b\\) and any mode \\(\\mu\\),</p><div class=\"formula\">\\(\\epsilon_\\mu(h[\\nu\\gets b])=(-1)^{\\mathbf1_{\\nu&lt;\\mu}}\\epsilon_\\mu(h).\\)</div>",
+    "proof": "<p>At each index \\(i\\) the new factor is the old factor multiplied by \\((-1)^{\\mathbf1_{i=\\nu}}\\), since the change flips a bit. In the <a href=\"#X015572N00001\">defining product</a> this introduces a minus sign exactly when \\(\\nu\\) precedes \\(\\mu\\).</p>"
+  },
+  {
+    "id": "X015572N00005",
+    "start": 31,
+    "end": 43,
+    "name": "Fermion.ladderOperator_mul_same_apply",
+    "kind": "Theorem",
+    "title": "Two successive operations in the same mode",
+    "body": "<p>For all modes \\(\\mu\\), bits \\(b,c\\) and occupation patterns \\(g,h\\),</p><div class=\"formula\">\\((L_{\\mu,b}L_{\\mu,c})(g,h)=\\mathbf1_{\\{b\\ne c,\\ h(\\mu)=b,\\ g=h\\}}.\\)</div>",
+    "proof": "<p>By <a href=\"#X015572N00003\">column evaluation</a> the first change requires \\(h(\\mu)\\ne c\\), and the second requires \\(c\\ne b\\). Thus \\(h(\\mu)=b\\) and the second operation returns to \\(h\\). The <a href=\"#X015572N00004\">sign change formula</a> leaves the sign at \\(\\mu\\) fixed, so the coefficient is the square of a product of signs, equal to one. In all other cases a change is impossible or the final row is different.</p>"
+  },
+  {
+    "id": "X015572N00006",
+    "start": 45,
+    "end": 50,
+    "name": "Fermion.ladderOperator_mul_apply_of_ne",
+    "kind": "Theorem",
+    "title": "Two successive operations in distinct modes",
+    "body": "<p>For distinct modes \\(\\mu,\\nu\\), bits \\(b,c\\) and patterns \\(g,h\\), the entry \\((L_{\\mu,b}L_{\\nu,c})(g,h)\\) is zero unless</p><div class=\"formula\">\\(h(\\mu)\\ne b,\\quad h(\\nu)\\ne c,\\quad g=h[\\nu\\gets c][\\mu\\gets b].\\)</div><p>Under these conditions it equals \\((-1)^{\\mathbf1_{\\nu&lt;\\mu}}\\epsilon_\\mu(h)\\epsilon_\\nu(h)\\).</p>",
+    "proof": "<p>The <a href=\"#X015572N00003\">right factor</a> contributes \\(\\epsilon_\\nu(h)\\) if it can change \\(\\nu\\). This leaves the bit at \\(\\mu\\) intact, while <a href=\"#X015572N00004\">the new sign at \\(\\mu\\)</a> is \\((-1)^{\\mathbf1_{\\nu&lt;\\mu}}\\epsilon_\\mu(h)\\). The left factor now imposes the remaining change and row condition.</p>"
+  },
+  {
+    "id": "X015572N00007",
+    "start": 52,
+    "end": 76,
+    "name": "Fermion.ladderOperator_anticomm",
+    "kind": "Theorem",
+    "title": "Canonical anticommutation relations",
+    "body": "<p>For any modes \\(\\mu,\\nu\\) and bits \\(b,c\\) the <a href=\"#X015572N00002\">ladder matrices</a> satisfy</p><div class=\"formula\">\\(L_{\\mu,b}L_{\\nu,c}+L_{\\nu,c}L_{\\mu,b}=\\mathbf1_{\\{\\mu=\\nu,\\ b\\ne c\\}}\\,\\mathrm{Id}.\\)</div>",
+    "proof": "<p>In one mode, <a href=\"#X015572N00005\">the product formula</a> makes both terms zero for \\(b=c\\). For \\(b\\ne c\\) they are diagonal projections onto the two complementary sets of input patterns. In distinct modes the two updates commute, so the <a href=\"#X015572N00006\">conditions for nonzero entries</a> coincide in either order. Exactly one of \\(\\nu&lt;\\mu\\) and \\(\\mu&lt;\\nu\\) holds, making the two coefficients opposite.</p>"
+  },
+  {
+    "id": "X015572N00008",
+    "start": 78,
+    "end": 84,
+    "name": "Fermion.transpose_ladderOperator",
+    "kind": "Theorem",
+    "title": "Creation and annihilation are transposes",
+    "body": "<p>For every mode \\(\\mu\\) one has \\(L_{\\mu,1}^{\\mathsf T}=L_{\\mu,0}\\).</p>",
+    "proof": "<p>A nonzero creation entry \\((h,g)\\) requires \\(g(\\mu)=0\\) and \\(h=g[\\mu\\gets1]\\). Equivalently \\(h(\\mu)=1\\) and \\(g=h[\\mu\\gets0]\\), the condition on the annihilation entry \\((g,h)\\). Their signs coincide by <a href=\"#X015572N00004\">the update formula</a> at the changed mode. If either condition fails both entries vanish.</p>"
+  },
+  {
+    "id": "X015572N00009",
+    "start": 88,
+    "end": 88,
+    "name": "Fermion.create",
+    "kind": "Definition",
+    "title": "Creation with coefficients in a ring",
+    "body": "<p>For any ring \\(R\\) and mode \\(\\mu\\), let \\(C_\\mu\\) be the matrix over \\(R\\) obtained from <a href=\"#X015572N00002\">the integral creation matrix</a> \\(L_{\\mu,1}\\) by the canonical homomorphism \\(\\mathbb Z\\to R\\) on each entry. This retains the integral signs in every characteristic.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00010",
+    "start": 90,
+    "end": 92,
+    "name": "Fermion.create_anticomm",
+    "kind": "Theorem",
+    "title": "Anticommuting creation matrices",
+    "body": "<p>For every ring \\(R\\) and all modes \\(\\mu,\\nu\\), the <a href=\"#X015572N00009\">creation matrices</a> satisfy \\(C_\\mu C_\\nu+C_\\nu C_\\mu=0\\).</p>",
+    "proof": "<p>Take \\(b=c=1\\) in <a href=\"#X015572N00007\">the integral relation</a>. Applying \\(\\mathbb Z\\to R\\) entrywise preserves both sums and products of matrices and sends the zero matrix to zero.</p>"
+  },
+  {
+    "id": "X015572N00011",
+    "start": 94,
+    "end": 100,
+    "name": "Fermion.transpose_create_mul",
+    "kind": "Theorem",
+    "title": "Interchanging a transpose and a creation matrix",
+    "body": "<p>For any ring \\(R\\) and modes \\(\\mu,\\nu\\),</p><div class=\"formula\">\\(C_\\mu^{\\mathsf T} C_\\nu=\\mathbf1_{\\mu=\\nu}\\mathrm{Id}-C_\\nu C_\\mu^{\\mathsf T}.\\)</div>",
+    "proof": "<p>Transposition commutes with passage to \\(R\\) entrywise, so <a href=\"#X015572N00008\">the transpose identity</a> identifies \\(C_\\mu^{\\mathsf T}\\) with the image of \\(L_{\\mu,0}\\). Map <a href=\"#X015572N00007\">the mixed integral relation</a> for \\(b=0,c=1\\) to \\(R\\) and subtract the second product.</p>"
+  },
+  {
+    "id": "X015572N00012",
+    "start": 106,
+    "end": 106,
+    "name": "Fermion.State",
+    "kind": "Notation",
+    "title": "States over a finite alphabet",
+    "body": "<p>Given \\(M\\in\\mathbb N\\) and an alphabet \\(X\\), set \\(I_M=\\{0,\\ldots,2M\\}\\times X\\). A state is an occupation pattern \\(h:I_M\\to\\{0,1\\}\\). The first coordinate is a level, and each letter has its own mode at every level.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00013",
+    "start": 108,
+    "end": 108,
+    "name": "Fermion.modeEnergy",
+    "kind": "Definition",
+    "title": "Energy of a single mode",
+    "body": "<p>At level \\(0\\le k\\le 2M\\) prescribe the nonnegative cost</p><div class=\"formula\">\\(e_k(1)=\\max(k-M,0),\\qquad e_k(0)=\\max(M-k,0).\\)</div><p>Occupying a level below \\(M\\) or leaving one above \\(M\\) empty costs zero. Either choice is free at \\(M\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00014",
+    "start": 110,
+    "end": 110,
+    "name": "Fermion.energy",
+    "kind": "Definition",
+    "title": "Energy of a tuple of states",
+    "body": "<p>Let \\(X\\) be finite. For an \\(N\\)-tuple \\(h\\) of <a href=\"#X015572N00012\">states</a>, sum the <a href=\"#X015572N00013\">mode costs</a> over all positions and modes,</p><div class=\"formula\">\\(E(h)=\\sum_{i=0}^{N-1}\\sum_{(k,x)\\in I_M}e_k(h_i(k,x)).\\)</div><p>Every individual cost is bounded by this total.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00015",
+    "start": 113,
+    "end": 113,
+    "name": "Fermion.annihilateLetter",
+    "kind": "Definition",
+    "title": "Annihilation of a letter",
+    "body": "<p>For a finite alphabet \\(X\\) and \\(x\\in X\\), define the integer matrix on states</p><div class=\"formula\">\\(A_x=\\sum_{k=0}^{2M}L_{(k,x),0}.\\)</div><p>Thus annihilation may occur at any level carrying \\(x\\), with the sign fixed by the common enumeration of modes.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00016",
+    "start": 115,
+    "end": 116,
+    "name": "Fermion.createDifference",
+    "kind": "Definition",
+    "title": "A difference of adjacent creation matrices",
+    "body": "<p>For \\(y\\) in a finite alphabet \\(X\\) and \\(0\\le j&lt;2M\\), put</p><div class=\"formula\">\\(D_{j,y}=L_{(j+1,y),1}-L_{(j,y),1}.\\)</div><p>Summing these differences will retain only the two endpoint levels.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00017",
+    "start": 118,
+    "end": 122,
+    "name": "Fermion.annihilateLetter_mul_ladderOperator",
+    "kind": "Theorem",
+    "title": "Annihilating after creation at a fixed level",
+    "body": "<p>For all letters \\(x,y\\in X\\) and \\(0\\le k\\le 2M\\),</p><div class=\"formula\">\\(A_xL_{(k,y),1}=\\mathbf1_{x=y}\\mathrm{Id}-L_{(k,y),1}A_x.\\)</div>",
+    "proof": "<p>Expand <a href=\"#X015572N00015\">letter annihilation</a>. The <a href=\"#X015572N00007\">mixed relation</a> for \\((r,x)\\) and \\((k,y)\\) gives the identity exactly when \\(r=k\\) and \\(x=y\\), and zero otherwise. Summing the anticommutators over \\(r\\) and moving the second product to the right gives the claim.</p>"
+  },
+  {
+    "id": "X015572N00018",
+    "start": 124,
+    "end": 127,
+    "name": "Fermion.annihilateLetter_mul_createDifference",
+    "kind": "Theorem",
+    "title": "Annihilation anticommutes with each difference",
+    "body": "<p>For every \\(x,y\\in X\\) and \\(0\\le j&lt;2M\\), one has \\(A_xD_{j,y}=D_{j,y}(-A_x)\\).</p>",
+    "proof": "<p>Subtract the <a href=\"#X015572N00017\">interchange equations</a> at levels \\(j+1\\) and \\(j\\). The scalar terms are equal, so their difference vanishes. The remaining products equal \\(-D_{j,y}A_x\\) by <a href=\"#X015572N00016\">the definition of the difference</a>.</p>"
+  },
+  {
+    "id": "X015572N00019",
+    "start": 129,
+    "end": 152,
+    "name": "Fermion.sum_annihilateLetter_mul_createDifference",
+    "kind": "Theorem",
+    "title": "Recovering the identity between states of small mode cost",
+    "body": "<p>Let \\(g,h\\) be states for which every mode in each has energy strictly less than \\(M\\). For letters \\(x,y\\in X\\),</p><div class=\"formula\">\\(\\sum_{j=0}^{2M-1}(A_xD_{j,y})(g,h)=\\mathbf1_{\\{h=g,\\ x=y\\}}.\\)</div>",
+    "proof": "<p>Write \\(C_k=L_{(k,y),1}\\). The differences telescope to \\(C_{2M}-C_0\\). The bounds at \\((0,y)\\) in \\(h\\) and \\((2M,y)\\) in \\(g\\) force \\(M&gt;0\\), \\(h(0,y)=1\\) and \\(g(2M,y)=0\\) by the <a href=\"#X015572N00013\">cost formula</a>. Thus column \\(h\\) of \\(C_0\\) is zero and row \\(g\\) of \\(C_{2M}\\) is zero. Consequently</p><div class=\"formula\">\\(\\sum_j(A_xD_{j,y})(g,h)=(A_xC_{2M})(g,h)=(\\mathbf1_{x=y}\\mathrm{Id})(g,h),\\)</div><p>where the last equality uses <a href=\"#X015572N00017\">the interchange equation</a> and the zero row of \\(C_{2M}\\).</p>"
+  },
+  {
+    "id": "X015572N00020",
+    "start": 154,
+    "end": 176,
+    "name": "Fermion.energy_mem_Icc_of_createDifference_ne_zero",
+    "kind": "Theorem",
+    "title": "Energy change along a product of differences",
+    "body": "<p>Let \\(g,h\\) be \\(N\\)-tuples of states, \\(y\\in X^N\\) and \\(0\\le j_i&lt;2M\\). Suppose \\(D_{j_i,y_i}(g_i,h_i)\\ne0\\) for every \\(i\\). With \\(K=\\sum_i j_i\\),</p><div class=\"formula\">\\(E(h)+K\\le E(g)+NM\\le E(h)+K+N.\\)</div>",
+    "proof": "<p>Write \\(e(u)\\) for the sum of mode costs in one state. If a creation entry at \\((k,x)\\) from \\(u\\) to \\(v\\) is nonzero, the bit there changes from zero to one, with all other costs unchanged. The <a href=\"#X015572N00013\">two costs</a> satisfy \\(e_k(1)+M=e_k(0)+k\\), so \\(e(v)+M=e(u)+k\\). A nonzero <a href=\"#X015572N00016\">difference entry</a> has at least one nonzero creation entry, at \\(k=j_i\\) or \\(k=j_i+1\\). Thus</p><div class=\"formula\">\\(e(h_i)+j_i\\le e(g_i)+M\\le e(h_i)+j_i+1.\\)</div><p>Sum over \\(i\\) to obtain both inequalities.</p>"
+  },
+  {
+    "id": "X015572N00021",
+    "start": 181,
+    "end": 181,
+    "name": "Fermion.lowEnergyStates",
+    "kind": "Notation",
+    "title": "States below an energy threshold",
+    "body": "<p>For \\(M,N,m\\in\\mathbb N\\) and finite \\(X\\), define \\(H_m\\) to be the finite set of all \\(N\\)-tuples \\(h\\) of <a href=\"#X015572N00012\">states</a> with <a href=\"#X015572N00014\">total energy</a> \\(E(h)\\le m\\). This allows the number of states to be estimated with a single cutoff.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015572N00022",
+    "start": 183,
+    "end": 185,
+    "name": "Fermion.lowEnergyStates_nonempty",
+    "kind": "Theorem",
+    "title": "Existence of a ground state",
+    "body": "<p>For all \\(M,N,m\\in\\mathbb N\\) and finite alphabets \\(X\\), the set <a href=\"#X015572N00021\">of states below the threshold</a> \\(H_m\\) is nonempty.</p>",
+    "proof": "<p>At each position fill exactly the modes with \\(k&lt;M\\). For these modes \\(e_k(1)=0\\), and for \\(k\\ge M\\) one has \\(e_k(0)=0\\). Hence the tuple has energy zero, which is at most \\(m\\).</p>"
+  },
+  {
+    "id": "X015572N00023",
+    "start": 187,
+    "end": 207,
+    "name": "Fermion.log_card_lowEnergyStates_le",
+    "kind": "Theorem",
+    "title": "An exponential bound for the number of states",
+    "body": "<p>For any finite \\(X\\), natural \\(M,N,m\\) and real \\(\\beta&gt;0\\),</p><div class=\"formula\">\\(\\log\\#H_m\\le\\beta m+N\\#X(1+2/\\beta).\\)</div>",
+    "proof": "<p>Set \\(q=e^{-\\beta}\\in(0,1)\\). For each \\(k\\), the <a href=\"#X015572N00013\">mode costs</a> give</p><div class=\"formula\">\\(\\sum_{b=0}^1 q^{e_k(b)}=1+q^{\\lvert k-M\\rvert}\\le\\exp(q^{\\lvert k-M\\rvert}).\\)</div><p>The integers \\(k-M\\) are distinct, so the <a href=\"#X013145N00002\">exponential sum estimate</a> bounds \\(\\sum_k q^{\\lvert k-M\\rvert}\\) by \\(1+2/\\beta\\). Since \\(q^m\\le q^{E(h)}\\) on \\(H_m\\), expanding the product over independent bits gives</p><div class=\"formula\">\\(\\#H_m\\,q^m\\le\\sum_h q^{E(h)}=\\left(\\prod_{(k,x)\\in I_M}\\sum_b q^{e_k(b)}\\right)^N.\\)</div><p>The right side is at most \\(\\exp(N\\#X(1+2/\\beta))\\) by the two estimates. Take logarithms using <a href=\"#X015572N00022\">nonemptiness</a> and add \\(\\beta m\\).</p>"
+  },
+  {
+    "id": "X015572N00024",
+    "start": 211,
+    "end": 227,
+    "name": "Fermion.exists_log_card_lowEnergyStates_le",
+    "kind": "Theorem",
+    "title": "An optimal energy cutoff",
+    "body": "<p>Given natural \\(M,N\\), finite \\(X\\) and \\(0&lt;\\beta\\le1\\), some \\(m\\in\\mathbb N\\) maximizes \\(F(k)=\\log\\#H_k-\\beta k\\) over \\(k\\in\\mathbb N\\) and satisfies</p><div class=\"formula\">\\(\\beta m\\le\\log\\#H_m\\le 12\\#X\\,N/\\beta.\\)</div>",
+    "proof": "<p>Apply <a href=\"#X015572N00023\">the exponential bound</a> with \\(\\beta/2\\). Since \\(1\\le2/\\beta\\),</p><div class=\"formula\">\\(F(k)\\le-\\tfrac{\\beta}{2}k+6\\#X\\,N/\\beta.\\)</div><p>This tends to \\(-\\infty\\) as \\(k\\) grows, so the maximum is attained at a finite \\(m\\). By <a href=\"#X015572N00022\">nonemptiness</a>, \\(F(m)\\ge F(0)\\ge0\\), giving the lower bound. Rearranging the displayed estimate at \\(m\\) yields \\(\\log\\#H_m+F(m)\\le12\\#X\\,N/\\beta\\), which proves the upper bound.</p>"
+  }
+]

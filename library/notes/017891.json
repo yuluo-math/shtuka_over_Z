@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X017891N00001",
+    "start": 9,
+    "end": 9,
+    "name": "laplace",
+    "kind": "Definition",
+    "title": "The Laplace transform on the positive half-line",
+    "body": "<p>For \\(f:\\mathbb R\\to\\mathbb C\\) and \\(s\\in\\mathbb C\\) define</p><div class=\"formula\">\\(\\mathcal Lf(s)=\\int_{(0,\\infty)}f(u)e^{-su}\\,du.\\)</div><p>Here the measure is Lebesgue measure. The integral is taken as zero in the absence of integrability, so convergence is recorded separately.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017891N00002",
+    "start": 11,
+    "end": 12,
+    "name": "LaplaceConvergent",
+    "kind": "Notation",
+    "title": "Convergence of the Laplace integral",
+    "body": "<p>For \\(f:\\mathbb R\\to\\mathbb C\\) the <a href=\"#X017891N00001\">Laplace integral</a> converges at \\(s\\in\\mathbb C\\) when \\(u\\mapsto f(u)e^{-su}\\) is Lebesgue integrable on \\((0,\\infty)\\). Thus convergence includes absolute integrability of the weighted function.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017891N00003",
+    "start": 14,
+    "end": 21,
+    "name": "laplace_const_mul_exp",
+    "kind": "Theorem",
+    "title": "The transform of a single exponential",
+    "body": "<p>Let \\(c,\\rho,s\\in\\mathbb C\\) with \\(\\Re\\rho&lt;\\Re s\\). The <a href=\"#X017891N00001\">Laplace integral</a> of \\(f(u)=ce^{\\rho u}\\) converges at \\(s\\) and \\(\\mathcal Lf(s)=c/(s-\\rho)\\).</p>",
+    "proof": "<p>The weighted integrand equals \\(ce^{(\\rho-s)u}\\). Its exponential has negative real exponent coefficient, giving absolute integrability on \\((0,\\infty)\\). The integral of \\(e^{(\\rho-s)u}\\) over this half-line is \\(-1/(\\rho-s)\\) by evaluation of its antiderivative at zero and at infinity. Multiplying by \\(c\\) yields the formula.</p>"
+  },
+  {
+    "id": "X017891N00004",
+    "start": 23,
+    "end": 38,
+    "name": "hasDerivAt_laplace",
+    "kind": "Theorem",
+    "title": "Differentiation of the Laplace transform",
+    "body": "<p>Let \\(f:\\mathbb R\\to\\mathbb C\\) have a <a href=\"#X017891N00002\">convergent Laplace integral</a> at every \\(s\\) with \\(\\Re s&gt;\\beta\\), where \\(\\beta\\in\\mathbb R\\). For each such \\(s\\), the transform of \\(u\\mapsto-u f(u)\\) converges and</p><div class=\"formula\">\\((\\mathcal Lf)'(s)=\\mathcal L\\big(u\\mapsto-u f(u)\\big)(s).\\)</div>",
+    "proof": "<p>Choose \\(x\\) with \\(\\beta&lt;x&lt;\\Re s\\). The weighted integrals converge at both real endpoints \\(x\\) and \\(\\Re s+1\\). Apply the <a href=\"#X013141N00013\">strip differentiation theorem</a> for Lebesgue measure restricted to \\((0,\\infty)\\) with \\(X(u)=-u\\) and \\(\\phi=f\\). Its derivative integrand is \\(f(u)e^{-su}(-u)\\), which is \\((-u f(u))e^{-su}\\). The theorem gives its integrability as well as the derivative identity.</p>"
+  },
+  {
+    "id": "X017891N00005",
+    "start": 40,
+    "end": 50,
+    "name": "laplace_neg_pow_mul",
+    "kind": "Theorem",
+    "title": "Higher derivatives as weighted moments",
+    "body": "<p>Let \\(\\beta\\in\\mathbb R\\), \\(f:\\mathbb R\\to\\mathbb C\\) and \\(F:\\mathbb C\\to\\mathbb C\\). Suppose that for every \\(\\Re s&gt;\\beta\\) the Laplace integral converges and \\(\\mathcal Lf(s)=F(s)\\). For every \\(n\\ge0\\) and every such \\(s\\), the transform of \\(u\\mapsto(-u)^n f(u)\\) converges at \\(s\\) and equals \\(F^{(n)}(s)\\).</p>",
+    "proof": "<p>For \\(n=0\\) this is the hypothesis. Suppose the assertion holds for \\(n\\) throughout the half-plane. By <a href=\"#X017891N00004\">differentiation</a> of the transform of \\((-u)^nf(u)\\), the transform with exponent \\(n+1\\) converges and gives its derivative. Since \\(\\Re s&gt;\\beta\\) is open, the preceding transform agrees with \\(F^{(n)}\\) in a neighborhood of \\(s\\), so the derivatives agree at \\(s\\). The next transform is therefore \\(F^{(n+1)}(s)\\).</p>"
+  },
+  {
+    "id": "X017891N00006",
+    "start": 53,
+    "end": 82,
+    "name": "laplaceConvergent_of_nonneg",
+    "kind": "Theorem",
+    "title": "Continuing a nonnegative Laplace integral to the left",
+    "body": "<p>Let \\(f:\\mathbb R\\to\\mathbb C\\) take nonnegative real values on \\((0,\\infty)\\). Suppose its Laplace integral converges and equals \\(F(s)\\) for every \\(\\Re s&gt;\\beta\\). Let \\(a,r,x\\in\\mathbb R\\) with \\(\\beta&lt;a\\), suppose \\(F\\) is holomorphic on the disk \\(B(a,r)\\), and assume \\(a-r&lt;x\\). Then the integral converges at the real point \\(x\\) and \\(\\mathcal Lf(x)=F(x)\\).</p>",
+    "proof": "<p>For \\(x&gt;a\\) use the given half-plane identity. Otherwise \\(a-r&lt;x\\le a\\), so \\(x\\in B(a,r)\\). For \\(u&gt;0\\) define</p><div class=\"formula\">\\(M_n(u)=f(u)e^{-au}\\frac{((x-a)(-u))^n}{n!}.\\)</div><p>Each term is nonnegative and the exponential series gives \\(\\sum_n M_n(u)=f(u)e^{-xu}\\). By the <a href=\"#X017891N00005\">moment identity</a> at \\(a\\), each \\(M_n\\) is integrable with</p><div class=\"formula\">\\(\\int_0^\\infty M_n(u)\\,du=\\frac{(x-a)^n}{n!}F^{(n)}(a).\\)</div><p>Taylor's theorem in the disk shows that the sum of these integrals converges to \\(F(x)\\). Since \\(\\lvert M_n\\rvert=\\Re M_n\\) on the positive half-line, the integrals of the norms are the real parts of these integrals and are summable. The <a href=\"#X013141N00001\">integrability theorem for sums</a> and termwise integration therefore give convergence at \\(x\\) and the asserted equality.</p>"
+  },
+  {
+    "id": "X017891N00007",
+    "start": 84,
+    "end": 86,
+    "name": "HasTemperedLaplace",
+    "kind": "Definition",
+    "title": "Tempered growth at a Laplace boundary",
+    "body": "<p>For \\(f:\\mathbb R\\to\\mathbb C\\) and \\(\\beta\\in\\mathbb R\\), say that \\(f\\) has a tempered Laplace transform at \\(\\beta\\) if the <a href=\"#X017891N00001\">Laplace integral</a> converges throughout \\(\\Re s&gt;\\beta\\) and there exists \\(A\\in\\mathbb R\\) with</p><div class=\"formula\">\\(\\lvert\\mathcal Lf(s)\\rvert\\le\\frac A{(\\Re s-\\beta)^2}\\qquad(\\beta&lt;\\Re s\\le\\beta+1).\\)</div><p>The bound is uniform in the imaginary part.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017891N00008",
+    "start": 88,
+    "end": 93,
+    "name": "HasTemperedLaplace.analyticOnNhd",
+    "kind": "Theorem",
+    "title": "Analyticity of a tempered transform",
+    "body": "<p>If \\(f:\\mathbb R\\to\\mathbb C\\) has a <a href=\"#X017891N00007\">tempered Laplace transform</a> at \\(\\beta\\in\\mathbb R\\), then \\(\\mathcal Lf\\) is analytic at every point of \\(\\Re s&gt;\\beta\\).</p>",
+    "proof": "<p>The convergence clause supplies the hypothesis of <a href=\"#X017891N00004\">differentiation of the transform</a> at each point of this half-plane. Thus the transform is complex differentiable on an open set, and consequently analytic there.</p>"
+  },
+  {
+    "id": "X017891N00009",
+    "start": 95,
+    "end": 97,
+    "name": "HasLaplaceSingularPart",
+    "kind": "Definition",
+    "title": "The singular part modulo an analytic remainder",
+    "body": "<p>For \\(f:\\mathbb R\\to\\mathbb C\\) and \\(F:\\mathbb C\\to\\mathbb C\\), say that \\(F\\) is a Laplace singular part of \\(f\\) if there exists \\(J:\\mathbb C\\to\\mathbb C\\) analytic at every point of \\(\\Re s&gt;0\\) such that the <a href=\"#X017891N00001\">Laplace integral</a> converges and</p><div class=\"formula\">\\(\\mathcal Lf(s)=F(s)+J(s)\\qquad(\\Re s&gt;1).\\)</div><p>This condition specifies an analytic remainder on the larger half-plane and the identity on the smaller one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017891N00010",
+    "start": 101,
+    "end": 103,
+    "name": "HasLaplaceSingularPart.congr",
+    "kind": "Theorem",
+    "title": "Replacing the singular part on its defining domain",
+    "body": "<p>Suppose \\(F\\) is a <a href=\"#X017891N00009\">Laplace singular part</a> of \\(f\\) and \\(G:\\mathbb C\\to\\mathbb C\\) satisfies \\(F(s)=G(s)\\) whenever \\(\\Re s&gt;1\\). Then \\(G\\) is a Laplace singular part of \\(f\\).</p>",
+    "proof": "<p>Use the same analytic remainder \\(J\\) as for \\(F\\). For \\(\\Re s&gt;1\\) convergence is unchanged, and replacing \\(F(s)\\) by \\(G(s)\\) in the identity gives \\(\\mathcal Lf(s)=G(s)+J(s)\\).</p>"
+  },
+  {
+    "id": "X017891N00011",
+    "start": 105,
+    "end": 113,
+    "name": "HasLaplaceSingularPart.add_mul",
+    "kind": "Theorem",
+    "title": "Linear combinations of singular parts",
+    "body": "<p>Let \\(F,G\\) be <a href=\"#X017891N00009\">Laplace singular parts</a> of \\(f,g:\\mathbb R\\to\\mathbb C\\) respectively. For every \\(c\\in\\mathbb C\\), \\(F+cG\\) is a singular part of \\(f+cg\\).</p>",
+    "proof": "<p>Take remainders \\(I,J\\) for \\(f,g\\). Then \\(I+cJ\\) is analytic on \\(\\Re s&gt;0\\). On \\(\\Re s&gt;1\\) both weighted functions are integrable, and so is their linear combination. Linearity of the integral gives</p><div class=\"formula\">\\(\\mathcal L(f+cg)=(F+I)+c(G+J)=(F+cG)+(I+cJ)\\)</div><p>there, proving the claim.</p>"
+  },
+  {
+    "id": "X017891N00012",
+    "start": 115,
+    "end": 117,
+    "name": "HasLaplaceSingularPart.one",
+    "kind": "Theorem",
+    "title": "The constant function has zero singular part",
+    "body": "<p>For \\(f(u)=1\\) the zero function is a <a href=\"#X017891N00009\">Laplace singular part</a>.</p>",
+    "proof": "<p>Take the analytic remainder \\(J(s)=1/s\\), which is analytic on \\(\\Re s&gt;0\\) since \\(s\\ne0\\) there. On \\(\\Re s&gt;1\\) the <a href=\"#X017891N00003\">exponential formula</a> with \\(\\rho=0\\) and \\(c=1\\) gives convergence and \\(\\mathcal Lf(s)=1/s=0+J(s)\\).</p>"
+  },
+  {
+    "id": "X017891N00013",
+    "start": 119,
+    "end": 125,
+    "name": "HasLaplaceSingularPart.const_mul_exp",
+    "kind": "Theorem",
+    "title": "An entire numerator in a simple pole term",
+    "body": "<p>Let \\(K:\\mathbb C\\to\\mathbb C\\) be entire and \\(\\Re\\rho\\le1\\). A <a href=\"#X017891N00009\">Laplace singular part</a> of \\(u\\mapsto K(\\rho)e^{\\rho u}\\) is \\(s\\mapsto K(s)/(s-\\rho)\\).</p>",
+    "proof": "<p>The divided difference \\(D(s)=(K(s)-K(\\rho))/(s-\\rho)\\) for \\(s\\ne\\rho\\), filled in by \\(K'(\\rho)\\) at \\(\\rho\\), is entire by the removable singularity formula for an analytic function. Take \\(J=-D\\). For \\(\\Re s&gt;1\\) we have \\(\\Re s&gt;\\Re\\rho\\), so the <a href=\"#X017891N00003\">exponential transform</a> converges and equals</p><div class=\"formula\">\\(\\frac{K(\\rho)}{s-\\rho}=\\frac{K(s)}{s-\\rho}+J(s).\\)</div>"
+  },
+  {
+    "id": "X017891N00014",
+    "start": 127,
+    "end": 131,
+    "name": "HasLaplaceSingularPart.neg_mul_const_mul_exp",
+    "kind": "Theorem",
+    "title": "A double pole from an exponential moment",
+    "body": "<p>For \\(c,\\rho\\in\\mathbb C\\) with \\(\\Re\\rho\\le1\\), the function \\(u\\mapsto-u c e^{\\rho u}\\) has <a href=\"#X017891N00009\">Laplace singular part</a> \\(s\\mapsto-c/(s-\\rho)^2\\).</p>",
+    "proof": "<p>The <a href=\"#X017891N00003\">single exponential</a> has transform \\(c/(s-\\rho)\\) throughout \\(\\Re s&gt;\\Re\\rho\\). By the <a href=\"#X017891N00005\">first moment formula</a> the stated weighted exponential has convergent transform there given by the derivative \\(-c/(s-\\rho)^2\\). This includes \\(\\Re s&gt;1\\), and the remainder can be taken to be zero.</p>"
+  },
+  {
+    "id": "X017891N00015",
+    "start": 133,
+    "end": 142,
+    "name": "norm_laplace_le",
+    "kind": "Theorem",
+    "title": "Comparison with a dominating Laplace integral",
+    "body": "<p>Let \\(f,g:\\mathbb R\\to\\mathbb C\\) with \\(f\\) measurable and \\(\\lvert f(u)\\rvert\\le\\Re g(u)\\) for all \\(u&gt;0\\). If the Laplace integral of \\(g\\) converges at \\(\\sigma=\\Re s\\), then that of \\(f\\) converges at \\(s\\) and \\(\\lvert\\mathcal Lf(s)\\rvert\\le\\lvert\\mathcal Lg(\\sigma)\\rvert\\).</p>",
+    "proof": "<p>For positive \\(u\\),</p><div class=\"formula\">\\(\\lvert f(u)e^{-su}\\rvert\\le(\\Re g(u))e^{-\\sigma u}=\\Re\\big(g(u)e^{-\\sigma u}\\big).\\)</div><p>The right side is integrable by convergence of the transform of \\(g\\). The weighted \\(f\\) is measurable, so domination proves integrability. Taking the norm of the integral and integrating the bound gives at most \\(\\Re\\mathcal Lg(\\sigma)\\), hence at most its modulus.</p>"
+  },
+  {
+    "id": "X017891N00016",
+    "start": 145,
+    "end": 177,
+    "name": "HasLaplaceSingularPart.hasTemperedLaplace",
+    "kind": "Theorem",
+    "title": "A tempered transform from an analytic majorant",
+    "body": "<p>Let \\(g:\\mathbb R\\to\\mathbb C\\) have <a href=\"#X017891N00009\">Laplace singular part</a> \\(G\\), and let \\(0&lt;\\beta\\le1\\). Assume \\(G\\) is analytic at each point of the closed disk \\(\\overline B(\\beta+1,1)\\). Suppose \\(f:\\mathbb R\\to\\mathbb C\\) is measurable and \\(C,c\\in\\mathbb C\\) satisfy, for all \\(u&gt;0\\),</p><div class=\"formula\">\\(\\lvert f(u)\\rvert\\le b(u)=Cu e^{\\beta u}+c g(u),\\)</div><p>where the inequality requires \\(b(u)\\) to be real. Then \\(f\\) has a <a href=\"#X017891N00007\">tempered Laplace transform</a> at \\(\\beta\\).</p>",
+    "proof": "<p>By the <a href=\"#X017891N00014\">double pole formula</a> with coefficient \\(-C\\) and <a href=\"#X017891N00011\">linearity</a>, \\(b\\) has singular part \\(C/(s-\\beta)^2+cG(s)\\). Let \\(J\\) be its analytic remainder, and put</p><div class=\"formula\">\\(H(s)=C+(cG(s)+J(s))(s-\\beta)^2.\\)</div><p>On \\(\\Re s&gt;1\\) the transform of \\(b\\) converges and equals \\(H(s)/(s-\\beta)^2\\). Every point of the closed disk has real part at least \\(\\beta&gt;0\\), so \\(J\\) and therefore \\(H\\) are analytic there. By compactness choose \\(A\\) bounding \\(\\lvert H\\rvert\\) on the disk. The quotient \\(H(s)/(s-\\beta)^2\\) is holomorphic in the open disk because \\(\\beta\\) lies on its boundary.</p><p>Since \\(b(u)\\ge0\\) for \\(u&gt;0\\), the <a href=\"#X017891N00006\">continuation theorem for nonnegative integrands</a>, centered at \\(\\beta+1&gt;1\\) with radius one, gives convergence and the same quotient formula for every real \\(x&gt;\\beta\\). Now <a href=\"#X017891N00015\">comparison</a> gives convergence for \\(f\\) on \\(\\Re s&gt;\\beta\\). When \\(\\beta&lt;\\sigma=\\Re s\\le\\beta+1\\), the real point \\(\\sigma\\) lies in the disk, whence</p><div class=\"formula\">\\(\\lvert\\mathcal Lf(s)\\rvert\\le\\lvert\\mathcal Lb(\\sigma)\\rvert=\\frac{\\lvert H(\\sigma)\\rvert}{(\\sigma-\\beta)^2}\\le\\frac A{(\\sigma-\\beta)^2}.\\)</div><p>This is the required bound.</p>"
+  },
+  {
+    "id": "X017891N00017",
+    "start": 179,
+    "end": 191,
+    "name": "HasLaplaceSingularPart.isBigO_laplace_sub",
+    "kind": "Theorem",
+    "title": "Local boundedness after subtracting a singular part",
+    "body": "<p>Let \\(f:\\mathbb R\\to\\mathbb C\\) have <a href=\"#X017891N00009\">Laplace singular part</a> \\(F\\) and a <a href=\"#X017891N00007\">tempered Laplace transform</a> at \\(0\\le\\beta\\le1\\). Suppose \\(F\\) is meromorphic on \\(\\mathbb C\\) and \\(\\rho\\in\\mathbb C\\) satisfies \\(\\Re\\rho&gt;0\\). Then</p><div class=\"formula\">\\(\\mathcal Lf(s)-F(s)=O(1)\\qquad(s\\to\\rho,\\ \\Re s&gt;\\beta,\\ s\\ne\\rho).\\)</div>",
+    "proof": "<p>Choose the analytic remainder \\(J\\) on \\(\\Re s&gt;0\\). Set \\(D=\\{s:\\Re s&gt;\\beta\\}\\). The transform is <a href=\"#X017891N00008\">analytic</a> on \\(D\\), and \\(F+J\\) is meromorphic there because \\(\\beta\\ge0\\). They agree on \\(\\Re s&gt;1\\), which is contained in \\(D\\) since \\(\\beta\\le1\\). The <a href=\"#X015579N00002\">meromorphic identity theorem</a> on the convex half-plane \\(D\\) therefore identifies their values wherever both are analytic in \\(D\\).</p><p>Meromorphicity of \\(F\\) at \\(\\rho\\) makes it analytic in a sufficiently small punctured neighborhood. Thus within that neighborhood and \\(D\\), the difference equals \\(J(s)\\). Since \\(J\\) is analytic at \\(\\rho\\), it is locally bounded there, giving the asserted estimate.</p>"
+  }
+]

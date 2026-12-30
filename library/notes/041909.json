@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X041909N00001",
+    "start": 12,
+    "end": 33,
+    "name": "Real.poisson_summation",
+    "kind": "Theorem",
+    "title": "Poisson summation with a uniform majorant for translates",
+    "body": "<p>Let \\(I\\) be finite, \\(f:\\mathbb R^I\\to\\mathbb C\\) continuous and integrable. Suppose that for each \\(R\\in\\mathbb R\\) there is a summable \\(b:\\mathbb Z^I\\to\\mathbb R\\) with \\(\\lvert f(x+n)\\rvert\\le b(n)\\) for all \\(n\\) and all \\(\\lVert x\\rVert_\\infty\\le R\\). Write \\(e(t)=\\exp(2\\pi\\mathrm i t)\\). Suppose the family</p><div class=\"formula\">\\(g(m)=\\int_{\\mathbb R^I}e(-m\\cdot x)f(x)\\,dx,\\qquad m\\in\\mathbb Z^I,\\)</div><p>is summable. For every \\(a\\in\\mathbb R^I\\) we have the convergent sum</p><div class=\"formula\">\\(\\sum_{m\\in\\mathbb Z^I}g(m)e(m\\cdot a)=\\sum_{n\\in\\mathbb Z^I}f(a+n).\\)</div>",
+    "proof": "<p>Set \\(F(x)=\\sum_n f(x+n)\\). Translation by any integer vector permutes the indices, so \\(F\\) is periodic. At a fixed \\(x\\), take the majorant with \\(R=\\lVert x\\rVert_\\infty+1\\). It gives uniform convergence of the continuous summands on a closed ball containing \\(x\\) in its interior. Thus \\(F\\) is continuous everywhere.</p><p>For each \\(m\\), the twist \\(x\\mapsto e(-m\\cdot x)f(x)\\) is integrable since the continuous character has norm one. Apply <a href=\"#X020137N00012\">unfolding on the cube</a> to this twist. The <a href=\"#X020137N00006\">kernel is periodic</a>, so it factors out of the translated sum, giving</p><div class=\"formula\">\\(g(m)=\\int_{[0,1]^I}e(-m\\cdot x)F(x)\\,dx=\\widehat F(m).\\)</div><p>These coefficients are summable. Apply <a href=\"#X020137N00015\">Fourier inversion</a> to \\(F\\) at \\(a\\).</p>"
+  },
+  {
+    "id": "X041909N00002",
+    "start": 35,
+    "end": 35,
+    "name": "Real.standardGaussian",
+    "kind": "Definition",
+    "title": "The standard Gaussian",
+    "body": "<p>For a finite index set \\(I\\) define \\(G:\\mathbb R^I\\to\\mathbb R\\) by \\(G(x)=\\exp(-\\pi\\sum_i x_i^2)\\). The factor \\(\\pi\\) matches the Fourier character \\(e(t)=\\exp(2\\pi\\mathrm i t)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X041909N00003",
+    "start": 39,
+    "end": 40,
+    "name": "Real.standardGaussian_zero",
+    "kind": "Theorem",
+    "title": "The value of the Gaussian at the origin",
+    "body": "<p>For finite \\(I\\), the <a href=\"#X041909N00002\">standard Gaussian</a> on \\(\\mathbb R^I\\) satisfies \\(G(0)=1\\).</p>",
+    "proof": "<p>Every coordinate of the zero vector vanishes. Their squares sum to zero, and \\(\\exp(0)=1\\).</p>"
+  },
+  {
+    "id": "X041909N00004",
+    "start": 42,
+    "end": 42,
+    "name": "Real.abs_standardGaussian",
+    "kind": "Theorem",
+    "title": "The absolute value of the Gaussian",
+    "body": "<p>For finite \\(I\\) and \\(x\\in\\mathbb R^I\\) the <a href=\"#X041909N00002\">standard Gaussian</a> satisfies \\(\\lvert G(x)\\rvert=G(x)\\).</p>",
+    "proof": "<p>The exponential of a real number is positive. Applying this to \\(-\\pi\\sum_i x_i^2\\) proves the equality.</p>"
+  },
+  {
+    "id": "X041909N00005",
+    "start": 47,
+    "end": 65,
+    "name": "Real.integral_fourierChar_mul_standardGaussian",
+    "kind": "Theorem",
+    "title": "Fourier transform of a Gaussian in dual coordinates",
+    "body": "<p>Let \\(M,M'\\) be real square matrices indexed by a finite set \\(I\\) with \\(M(M')^{\\mathsf T}=I\\). Write vectors as rows, \\(G\\) for the <a href=\"#X041909N00002\">standard Gaussian</a> and \\(e(t)=\\exp(2\\pi\\mathrm i t)\\). For \\(y\\in\\mathbb R^I\\),</p><div class=\"formula\">\\(\\int_{\\mathbb R^I} e(-y\\cdot x)G(xM)\\,dx=\\lvert\\det M\\rvert^{-1}G(yM').\\)</div>",
+    "proof": "<p>The duality equation and its transpose give \\((yM')\\cdot(xM)=y\\cdot x\\). Put \\(c_i=-2\\pi\\mathrm i(yM')_i\\) and \\(h(v)=\\exp(-\\pi\\sum_i v_i^2+\\sum_i c_iv_i)\\). The integrand is then \\(h(xM)\\). The matrix \\(M\\) has a right inverse, hence nonzero determinant. Apply <a href=\"#X041195N00002\">linear change of variables</a> with \\(M^{\\mathsf T}\\) in column notation. The Gaussian integral with complex linear term gives</p><div class=\"formula\">\\(\\int h(xM)\\,dx=\\lvert\\det M\\rvert^{-1}\\exp\\left(\\frac{\\sum_i c_i^2}{4\\pi}\\right).\\)</div><p>Indeed the normalization factor in the product Gaussian integral is one at quadratic coefficient \\(\\pi&gt;0\\). Since \\(c_i^2=-4\\pi^2(yM')_i^2\\), the remaining exponential is \\(G(yM')\\).</p>"
+  },
+  {
+    "id": "X041909N00006",
+    "start": 67,
+    "end": 78,
+    "name": "Real.exists_summable_standardGaussian_le",
+    "kind": "Theorem",
+    "title": "Uniform domination after a linear substitution",
+    "body": "<p>Let \\(I\\) be finite and \\(M,M'\\) real square matrices with \\(M(M')^{\\mathsf T}=I\\). For every \\(R\\in\\mathbb R\\) there is a summable \\(b:\\mathbb Z^I\\to\\mathbb R\\) such that \\(G((x+n)M)\\le b(n)\\) for every \\(n\\in\\mathbb Z^I\\) and \\(\\lVert x\\rVert_\\infty\\le R\\), with \\(G\\) the <a href=\"#X041909N00002\">standard Gaussian</a>.</p>",
+    "proof": "<p>Since right multiplication by \\(M\\) is injective, \\(MM^{\\mathsf T}\\) is positive definite. The <a href=\"#X013191N00015\">lower bound for a positive definite form</a> gives \\(s&gt;0\\) with</p><div class=\"formula\">\\(s\\sum_i v_i^2\\le\\sum_i(vM)_i^2\\)</div><p>for all \\(v\\). Taking \\(v=x+n\\) gives \\(G((x+n)M)\\le\\exp(-\\pi s\\sum_i(x_i+n_i)^2)\\). Use the <a href=\"#X041195N00001\">summable Gaussian majorant</a> with linear coefficient zero, this \\(s\\) and the prescribed \\(R\\).</p>"
+  },
+  {
+    "id": "X041909N00007",
+    "start": 80,
+    "end": 83,
+    "name": "Real.summable_standardGaussian",
+    "kind": "Theorem",
+    "title": "Summability of a shifted lattice Gaussian",
+    "body": "<p>Let \\(I\\) be finite, \\(M,M'\\) real square matrices with \\(M(M')^{\\mathsf T}=I\\), and \\(x\\in\\mathbb R^I\\). The family \\(n\\mapsto G((x+n)M)\\) is summable over \\(\\mathbb Z^I\\).</p>",
+    "proof": "<p>Take the <a href=\"#X041909N00006\">summable majorant</a> for \\(R=\\lVert x\\rVert_\\infty\\). It bounds every term of this family. Since the <a href=\"#X041909N00002\">Gaussian</a> is nonnegative, comparison gives summability.</p>"
+  },
+  {
+    "id": "X041909N00008",
+    "start": 85,
+    "end": 109,
+    "name": "Real.exists_hasSum_standardGaussian",
+    "kind": "Theorem",
+    "title": "Deviation of a shifted Gaussian sum from its mean",
+    "body": "<p>For real matrices \\(M,M'\\) of a common finite size indexed by \\(I\\) with \\(M(M')^{\\mathsf T}=I\\), and \\(a\\in\\mathbb R^I\\), the real sums</p><div class=\"formula\">\\(S=\\sum_{n\\in\\mathbb Z^I}G((a+n)M),\\qquad R=\\sum_{n\\in\\mathbb Z^I}G(nM')\\)</div><p>converge and satisfy \\(\\big\\lvert\\lvert\\det M\\rvert S-1\\big\\rvert\\le R-1\\).</p>",
+    "proof": "<p>Convergence follows from <a href=\"#X041909N00007\">Gaussian summability</a>, using the transpose identity \\(M'M^{\\mathsf T}=I\\) and shift zero for \\(R\\). Let \\(f(x)=G(xM)\\) regarded as complex valued. It is continuous, and the <a href=\"#X041909N00005\">Fourier transform formula</a> at \\(y=0\\) gives its integral as \\(\\lvert\\det M\\rvert^{-1}\\ne0\\). Thus \\(f\\) is integrable under the convention of zero for nonintegrable integrals. The <a href=\"#X041909N00006\">majorant</a> and <a href=\"#X041909N00004\">positivity</a> give the uniform bounds for Poisson summation. Its transformed values are summable since they equal \\(\\lvert\\det M\\rvert^{-1}G(mM')\\).</p><p>By <a href=\"#X041909N00001\">Poisson summation</a>, after multiplying by \\(\\lvert\\det M\\rvert\\) we have</p><div class=\"formula\">\\(\\lvert\\det M\\rvert S=\\sum_m t_m,\\qquad t_m=G(mM')e(m\\cdot a).\\)</div><p>The character has norm one, so \\(\\sum_m\\lvert t_m\\rvert=R\\), and \\(t_0=1\\) by the <a href=\"#X041909N00003\">value at the origin</a>. Removing this term from both sums and applying the triangle inequality gives the stated real estimate.</p>"
+  }
+]

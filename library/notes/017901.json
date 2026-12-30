@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X017901N00001",
+    "start": 9,
+    "end": 21,
+    "name": "Fermion.CrossingDecomposition",
+    "kind": "Definition",
+    "title": "A crossing decomposition of the identity",
+    "body": "<p>For a set \\(W\\) with decidable equality, choose a finite nonempty alphabet \\(H\\) with decidable equality, a finite index set \\(J\\) and finite sets \\(B_{i,s}\\) for \\(i\\in J\\) and \\(s\\in\\{0,1\\}\\). A crossing decomposition gives integer functions \\(T_i\\) on \\(H^2\\times W^2\\) satisfying</p><div class=\"formula\">\\(\\sum_{i\\in J}T_i(h,x,y)=\\mathbf1_{\\{h_0=h_1,\\ x=y\\}}.\\)</div><p>For each \\(i,s\\) there must exist integer functions \\(U,V\\) on \\(B_{i,s}\\times H\\times W\\) such that for every \\(h,x,y\\),</p><div class=\"formula\">\\(T_i(h,x,y)=\\sum_{b\\in B_{i,s}} U(b,h_s,y)V(b,h_{1-s},x).\\)</div><p>Thus each term factors in two ways, with either alphabet coordinate paired with \\(y\\). The sets indexing the intermediate values are called bonds.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017901N00002",
+    "start": 29,
+    "end": 31,
+    "name": "Fermion.levelTerm",
+    "kind": "Definition",
+    "title": "Grouping creation differences by level",
+    "body": "<p>Fix natural \\(M,N,m\\), a finite set \\(X\\) and the <a href=\"#X015572N00021\">alphabet</a> \\(H_m\\). For \\(K\\in\\mathbb N\\), \\(h=(h_0,h_1)\\in H_m^2\\) and \\(x,y\\in X^N\\), set</p><div class=\"formula\">\\(T_K(h,x,y)=\\sum_{\\substack{0\\le j_i&lt;2M\\\\\\sum_i j_i=K}}\\prod_i(A_{x_i}D_{j_i,y_i})((h_1)_i,(h_0)_i).\\)</div><p>The matrices are <a href=\"#X015572N00015\">letter annihilation</a> and <a href=\"#X015572N00016\">creation differences</a>. The total level \\(K\\) will control the energy of intermediate states.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017901N00003",
+    "start": 33,
+    "end": 55,
+    "name": "Fermion.sum_levelTerm",
+    "kind": "Theorem",
+    "title": "Summing the levels gives the identity",
+    "body": "<p>Suppose \\(m&lt;M\\) and \\(D&gt;2MN\\) is a natural number. For every \\(h\\in H_m^2\\) and \\(x,y\\in X^N\\),</p><div class=\"formula\">\\(\\sum_{K=0}^{D-1} T_K(h,x,y)=\\mathbf1_{\\{h_0=h_1,\\ x=y\\}}.\\)</div>",
+    "proof": "<p>All individual mode costs in either tuple are bounded by its total energy and hence by \\(m&lt;M\\). Each tuple of levels satisfies \\(\\sum_i j_i\\le 2MN&lt;D\\). Summing the <a href=\"#X017901N00002\">level terms</a> therefore includes each tuple once. By distributivity this gives</p><div class=\"formula\">\\(\\prod_i\\sum_{j&lt;2M}(A_{x_i}D_{j,y_i})((h_1)_i,(h_0)_i).\\)</div><p>The <a href=\"#X015572N00019\">one-position identity</a> makes each inner sum the indicator of equality of the two states and letters at that position. Their product tests equality of both tuples and both words.</p>"
+  },
+  {
+    "id": "X017901N00004",
+    "start": 58,
+    "end": 60,
+    "name": "Fermion.bond",
+    "kind": "Definition",
+    "title": "The two sets of intermediate states",
+    "body": "<p>With \\(M,N,m,X\\) as above and level \\(K\\in\\mathbb N\\), let \\(B_{K,0}\\) and \\(B_{K,1}\\) consist of \\(N\\)-tuples \\(g\\) of states subject respectively to</p><div class=\"formula\">\\(E(g)+NM\\le m+K+N,\\qquad E(g)+K\\le m+NM.\\)</div><p>These finite sets use the two ends of the <a href=\"#X015572N00020\">energy interval</a> to restrict the possible intermediate states for the two orders of multiplication.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017901N00005",
+    "start": 62,
+    "end": 93,
+    "name": "Fermion.exists_levelTerm_eq_sum_bond",
+    "kind": "Theorem",
+    "title": "Two factorizations at a fixed level",
+    "body": "<p>For \\(K\\in\\mathbb N\\) and \\(s=0,1\\), there are integer functions \\(U,V\\) on \\(B_{K,s}\\times H_m\\times X^N\\) such that</p><div class=\"formula\">\\(T_K(h,x,y)=\\sum_{g\\in B_{K,s}}U(g,h_s,y)V(g,h_{1-s},x)\\)</div><p>for all \\(h\\in H_m^2\\), \\(x,y\\in X^N\\).</p>",
+    "proof": "<p>For a single position and states \\(g,u\\), set</p><div class=\"formula\">\\(\\begin{aligned}P^0_{j,y}(g,u)&amp;=D_{j,y}(g,u),&amp;Q^0_x(g,u)&amp;=A_x(u,g),\\\\P^1_{j,y}(g,u)&amp;=D_{j,y}(u,g),&amp;Q^1_x(g,u)&amp;=-A_x(g,u).\\end{aligned}\\)</div><p>Matrix multiplication gives \\((A_xD_{j,y})(u_1,u_0)=\\sum_g P^s_{j,y}(g,u_s)Q^s_x(g,u_{1-s})\\), using <a href=\"#X015572N00018\">anticommutation</a> when \\(s=1\\). For tuples define</p><div class=\"formula\">\\(U(g,u,y)=\\sum_{\\sum_i j_i=K}\\prod_i P^s_{j_i,y_i}(g_i,u_i),\\qquad V(g,u,x)=\\prod_i Q^s_{x_i}(g_i,u_i),\\)</div><p>where \\(0\\le j_i&lt;2M\\). Expand the product of the single-position sums in <a href=\"#X017901N00002\">the level term</a> and interchange the finite sums. This gives the desired expression initially over all \\(g\\).</p><p>If \\(U(g,u,y)\\ne0\\), some tuple of total level \\(K\\) has every \\(P\\)-factor nonzero. For \\(s=0\\) the <a href=\"#X015572N00020\">energy interval</a> gives \\(E(g)+NM\\le E(u)+K+N\\). For \\(s=1\\) it gives \\(E(g)+K\\le E(u)+NM\\). Since \\(E(u)\\le m\\), these are precisely the bounds ensuring \\(g\\in B_{K,s}\\). All omitted terms vanish.</p>"
+  },
+  {
+    "id": "X017901N00006",
+    "start": 96,
+    "end": 145,
+    "name": "Fermion.eventually_exists_crossingDecomposition",
+    "kind": "Theorem",
+    "title": "Small crossing decompositions for long words",
+    "body": "<p>For every finite alphabet \\(X\\), real \\(0&lt;\\beta\\le1\\) and \\(C\\in\\mathbb R\\), all sufficiently large \\(n\\) admit a <a href=\"#X017901N00001\">crossing decomposition</a> on \\(W=X^n\\) with</p><div class=\"formula\">\\(\\log\\#H\\le12\\#X\\,n/\\beta,\\qquad C\\log\\#J\\le\\beta n,\\)</div><p>and, whenever \\(T_i\\) is not identically zero,</p><div class=\"formula\">\\(\\sum_{s=0}^1\\log\\#B_{i,s}\\le 2\\log\\#H+\\beta n.\\)</div>",
+    "proof": "<p>Choose \\(n&gt;12\\#X/\\beta^2\\) sufficiently large for \\(4C\\log(n+1)\\le\\beta n\\) by <a href=\"#X013146N00002\">logarithmic growth</a>. Put \\(N=n\\), \\(M=n^2\\) and take the <a href=\"#X015572N00024\">maximizing cutoff</a> \\(m\\). Its bounds give</p><div class=\"formula\">\\(\\beta m\\le\\log\\#H_m\\le12\\#X\\,n/\\beta,\\qquad m\\le12\\#X\\,n/\\beta^2&lt;M.\\)</div><p>Use the <a href=\"#X015572N00022\">nonempty</a> alphabet \\(H=H_m\\), the levels \\(0\\le K&lt;(n+1)^4\\) as \\(J\\) and <a href=\"#X017901N00004\">the two bonds</a>. Since \\((n+1)^4&gt;2n^3\\), <a href=\"#X017901N00003\">the sum identity</a> and <a href=\"#X017901N00005\">the two factorizations</a> give the decomposition. The bound on \\(C\\log\\#J\\) follows from the choice of \\(n\\).</p><p>Assume \\(T_K\\ne0\\). Each bond is nonempty, since an empty sum in either factorization would force \\(T_K=0\\). A bond described by \\(E(g)+v\\le u\\) therefore has \\(v\\le u\\) and equals \\(H_{u-v}\\). Maximality at \\(m\\) gives</p><div class=\"formula\">\\(\\log\\#B_{K,s}\\le\\log\\#H_m+\\beta(u-v-m).\\)</div><p>Use \\((u,v)=(m+K+n,nM)\\) and \\((m+nM,K)\\) respectively. The corrections add to \\(\\beta n\\), as asserted.</p>"
+  }
+]

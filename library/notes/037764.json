@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X037764N00001",
+    "start": 15,
+    "end": 21,
+    "name": "NumberField.sum_mul_embedding_eq",
+    "kind": "Theorem",
+    "title": "Reconstructing a tuple of conjugates by the trace dual",
+    "body": "<p>Let \\(K\\) be a number field, \\((b_i)_{i\\in I}\\) a finite rational basis and \\((b_i^*)\\) its trace dual. For arbitrary complex numbers \\(x_\\tau\\) indexed by \\(\\tau:K\\hookrightarrow\\mathbb C\\), every embedding \\(\\sigma\\) satisfies</p><div class=\"formula\">\\(\\sum_i\\left(\\sum_\\tau x_\\tau\\tau(b_i^*)\\right)\\sigma(b_i)=x_\\sigma.\\)</div>",
+    "proof": "<p>By <a href=\"#X013173N00002\">trace dual orthogonality</a>, \\(\\sum_i\\tau(b_i^*)\\sigma(b_i)\\) is one if \\(\\sigma=\\tau\\) and zero otherwise, since these embeddings fix \\(\\mathbb Q\\). Expand the two sums and interchange their finite index sets. The resulting sum \\(\\sum_\\tau x_\\tau\\sum_i\\tau(b_i^*)\\sigma(b_i)\\) has only the contribution \\(x_\\sigma\\).</p>"
+  },
+  {
+    "id": "X037764N00002",
+    "start": 23,
+    "end": 33,
+    "name": "NumberField.exists_eq_sum_real_mul_embedding_of_conj",
+    "kind": "Theorem",
+    "title": "Real coordinates for a conjugation invariant tuple",
+    "body": "<p>Let \\((b_i)\\) be a finite rational basis of a number field \\(K\\). If complex numbers \\(x_\\sigma\\) satisfy \\(x_{\\bar\\sigma}=\\overline{x_\\sigma}\\) for all \\(\\sigma:K\\hookrightarrow\\mathbb C\\), there exist real numbers \\(c_i\\) such that \\(x_\\sigma=\\sum_i c_i\\sigma(b_i)\\) for every \\(\\sigma\\).</p>",
+    "proof": "<p>Set \\(u_i=\\sum_\\tau x_\\tau\\tau(b_i^*)\\) using the trace dual basis. By <a href=\"#X037764N00001\">the reconstruction formula</a>, \\(\\sum_i u_i\\sigma(b_i)=x_\\sigma\\). Apply this also at \\(\\bar\\sigma\\) and take complex conjugates. The given symmetry yields \\(\\sum_i\\overline{u_i}\\sigma(b_i)=x_\\sigma\\). Averaging the two identities shows that \\(c_i=(u_i+\\overline{u_i})/2\\) gives the required real coordinates.</p>"
+  },
+  {
+    "id": "X037764N00003",
+    "start": 35,
+    "end": 39,
+    "name": "NumberField.exists_forall_embedding_eq",
+    "kind": "Theorem",
+    "title": "Recognizing the conjugates of a field element",
+    "body": "<p>Suppose \\(x_\\sigma\\in\\mathbb C\\) for each embedding \\(\\sigma\\) of a number field \\(K\\), and that \\(\\sum_\\sigma x_\\sigma\\sigma(a)\\) belongs to \\(\\mathbb Q\\) for every \\(a\\in K\\). Then some \\(z\\in K\\) has \\(\\sigma(z)=x_\\sigma\\) for every \\(\\sigma\\).</p>",
+    "proof": "<p>Write \\(q(a)\\in\\mathbb Q\\) for that sum. Choose a rational basis \\(b_i\\) with trace dual \\(b_i^*\\) and put \\(z=\\sum_i q(b_i^*)b_i\\). Every \\(\\sigma\\) fixes the rational coefficients. Substituting their sums into \\(\\sigma(z)\\) gives \\(x_\\sigma\\) by <a href=\"#X037764N00001\">trace dual reconstruction</a>.</p>"
+  },
+  {
+    "id": "X037764N00004",
+    "start": 45,
+    "end": 51,
+    "name": "NumberField.AdelicNorm.lattice",
+    "kind": "Definition",
+    "title": "The subgroup defined by finite unit balls",
+    "body": "<p>For <a href=\"#X030688N00004\">an adelic norm</a> \\(N\\) on a \\(K\\)-vector space \\(V\\) with finite coordinate set \\(I\\), define</p><div class=\"formula\">\\(\\Lambda_N=\\{x\\in V:N_v(x)\\le1\\text{ for every finite prime }v\\}.\\)</div><p>This additive subgroup records the finite conditions independently of any archimedean size bound.</p>",
+    "proof": "<p>Zero belongs by <a href=\"#X030688N00009\">the zero formula</a>, and <a href=\"#X030688N00010\">negation</a> preserves membership. For \\(x,y\\) in the set and each finite \\(v\\), <a href=\"#X030688N00024\">the coordinate test</a> bounds each coordinate of \\(F_v(x),F_v(y)\\) by \\(\\exp(a_{vi})\\). The <a href=\"#X020164N00025\">ultrametric inequality</a> retains this bound for each coordinate of \\(F_v(x+y)\\), proving closure under addition.</p>"
+  },
+  {
+    "id": "X037764N00005",
+    "start": 53,
+    "end": 55,
+    "name": "NumberField.AdelicNorm.smul_mem_lattice",
+    "kind": "Theorem",
+    "title": "Integral scalar multiples remain in the finite unit balls",
+    "body": "<p>Let \\(N\\) have finite coordinate set. If \\(x\\in\\Lambda_N\\) and \\(a\\in K\\) is integral over \\(\\mathbb Z\\), then \\(ax\\in\\Lambda_N\\).</p>",
+    "proof": "<p>By <a href=\"#X030688N00008\">homogeneity</a> one has \\(N_v(ax)=\\lvert a\\rvert_vN_v(x)\\). The first factor is at most one by <a href=\"#X020164N00033\">integrality</a> and the second by <a href=\"#X037764N00004\">membership</a>. Both are nonnegative, so each finite bound persists.</p>"
+  },
+  {
+    "id": "X037764N00006",
+    "start": 57,
+    "end": 70,
+    "name": "NumberField.AdelicNorm.exists_smul_mem_lattice",
+    "kind": "Theorem",
+    "title": "Scaling a vector to attain a prescribed local bound",
+    "body": "<p>Let \\(N\\) be an adelic norm on \\(V\\) with finite coordinate set and let \\(0\\ne x\\in V\\). For each finite prime \\(v\\) there is \\(a\\in K^\\times\\) with \\(ax\\in\\Lambda_N\\) and \\(N_v(ax)=1\\).</p>",
+    "proof": "<p>By <a href=\"#X030688N00030\">finite support</a> and <a href=\"#X030688N00029\">logarithmic membership</a>, choose <a href=\"#X030688N00003\">integral exponents</a> \\(n_u\\) of finite support with \\(\\log N_u(x)=n_us_u\\) at each finite prime \\(u\\). Take <a href=\"#X015632N00021\">a nonzero fractional ideal</a> \\(J\\) with these prime exponents. At \\(v\\) choose <a href=\"#X015632N00022\">a nonzero element</a> \\(a\\in J\\) of order exactly \\(n_v\\). At every \\(u\\) we have \\(\\operatorname{ord}_u(a)\\ge n_u\\) by <a href=\"#X015632N00019\">ideal membership</a>.</p><p>Using <a href=\"#X030688N00027\">positivity of \\(N_u(x)\\)</a>, <a href=\"#X030688N00008\">homogeneity</a> and <a href=\"#X020164N00026\">the finite absolute value</a>, we obtain</p><div class=\"formula\">\\(N_u(ax)=\\exp((n_u-\\operatorname{ord}_u(a))s_u)\\le1.\\)</div><p>Here \\(s_u\\ge0\\), and equality holds at the chosen \\(v\\). This proves both claims.</p>"
+  },
+  {
+    "id": "X037764N00007",
+    "start": 72,
+    "end": 79,
+    "name": "NumberField.AdelicNorm.exists_zsmul_mem_lattice",
+    "kind": "Theorem",
+    "title": "Clearing the finite conditions by an integer",
+    "body": "<p>For every \\(x\\in V\\) and adelic norm \\(N\\) with finite coordinate set there exists \\(0\\ne m\\in\\mathbb Z\\) such that \\(mx\\in\\Lambda_N\\).</p>",
+    "proof": "<p>For \\(x=0\\) take \\(m=1\\). Otherwise choose any finite prime, which exists by <a href=\"#X017938N00039\">infinitude</a>, and <a href=\"#X037764N00006\">scale</a> to obtain \\(a\\ne0\\) with \\(ax\\in\\Lambda_N\\). Since \\(a^{-1}\\) is algebraic over \\(\\mathbb Q\\), clearing denominators yields a nonzero integer \\(m\\) with \\(ma^{-1}\\) integral over \\(\\mathbb Z\\). By <a href=\"#X037764N00005\">integral scalar closure</a>, \\((ma^{-1})(ax)=mx\\) belongs to \\(\\Lambda_N\\).</p>"
+  },
+  {
+    "id": "X037764N00008",
+    "start": 81,
+    "end": 94,
+    "name": "NumberField.AdelicNorm.abs_le_of_trace_eq_intCast",
+    "kind": "Theorem",
+    "title": "A finite place bound from integer traces",
+    "body": "<p>Let \\(N\\) be an adelic norm with finite coordinates on \\(V\\), and let \\(\\phi:V\\to K\\) be \\(K\\)-linear. Assume \\(\\operatorname{Tr}_{K/\\mathbb Q}(\\phi(z))\\in\\mathbb Z\\) for every \\(z\\in\\Lambda_N\\). Then for every finite prime \\(v\\) and every \\(x\\in V\\),</p><div class=\"formula\">\\(\\lvert\\phi(x)\\rvert_v\\le\\exp(\\delta_{K/\\mathbb Q}(v))N_v(x),\\)</div><p>where \\(\\delta_{K/\\mathbb Q}\\) is <a href=\"#X036833N00014\">the local size of the different</a>.</p>",
+    "proof": "<p>The case \\(x=0\\) is immediate. Otherwise <a href=\"#X037764N00006\">choose \\(a\\)</a> with \\(ax\\in\\Lambda_N\\), \\(a\\ne0\\) and \\(N_v(ax)=1\\). For every \\(b\\in\\mathcal O_K\\) the vector \\(bax\\) belongs to \\(\\Lambda_N\\) by <a href=\"#X037764N00005\">integral scalar closure</a>. Thus \\(\\operatorname{Tr}_{K/\\mathbb Q}(a\\phi(x)b)\\) is an integer. The <a href=\"#X036833N00008\">trace criterion</a> gives \\(V_v(a\\phi(x))\\le\\mathbf e^{d_{v/\\mathbb Q}}\\). By <a href=\"#X020164N00032\">comparison at integral levels</a>,</p><div class=\"formula\">\\(\\lvert a\\rvert_v\\lvert\\phi(x)\\rvert_v\\le\\exp(\\delta_{K/\\mathbb Q}(v))=\\exp(\\delta_{K/\\mathbb Q}(v))\\lvert a\\rvert_v N_v(x),\\)</div><p>where the last equality uses homogeneity and the normalization at \\(v\\). Cancel \\(\\lvert a\\rvert_v&gt;0\\).</p>"
+  },
+  {
+    "id": "X037764N00009",
+    "start": 98,
+    "end": 101,
+    "name": "NumberField.AdelicNorm.conjugates",
+    "kind": "Definition",
+    "title": "The vector of scaled conjugates",
+    "body": "<p>For an adelic norm \\(N\\) with finite coordinates \\(I\\), let \\(\\Sigma\\) be the complex embeddings of \\(K\\), and write \\(w_\\sigma\\) for the infinite place induced by \\(\\sigma\\). Define an additive map \\(C_N:V\\to E=\\mathbb C^{\\Sigma\\times I}\\) by</p><div class=\"formula\">\\(C_N(x)_{\\sigma i}=\\exp(-a_{w_\\sigma i})\\,\\sigma(F_{w_\\sigma}(x)_i).\\)</div><p>Equip \\(E\\) with its Euclidean norm and use its real inner product for duality.</p>",
+    "proof": "<p>Each \\(F_w\\) is linear, each embedding additive and each factor \\(\\exp(-a_{wi})\\) fixed. The displayed formula therefore preserves sums coordinatewise, so it gives an additive map.</p>"
+  },
+  {
+    "id": "X037764N00010",
+    "start": 103,
+    "end": 105,
+    "name": "NumberField.AdelicNorm.le_iff_norm_conjugates_le",
+    "kind": "Theorem",
+    "title": "Local size at an embedding by the scaled conjugates",
+    "body": "<p>For \\(r\\ge0\\), \\(x\\in V\\) and \\(\\sigma\\in\\Sigma\\), one has</p><div class=\"formula\">\\(N_{w_\\sigma}(x)\\le r\\quad\\Longleftrightarrow\\quad \\lvert C_N(x)_{\\sigma i}\\rvert\\le r\\quad(i\\in I).\\)</div>",
+    "proof": "<p>By <a href=\"#X037764N00009\">the conjugate formula</a>, the modulus of the indicated coordinate is \\(\\exp(-a_{w_\\sigma i})\\lvert F_{w_\\sigma}(x)_i\\rvert_{w_\\sigma}\\). Multiply the coordinate inequality by the positive \\(\\exp(a_{w_\\sigma i})\\) and apply <a href=\"#X030688N00024\">the local coordinate test</a>.</p>"
+  },
+  {
+    "id": "X037764N00011",
+    "start": 109,
+    "end": 114,
+    "name": "NumberField.AdelicNorm.isShort_of_norm_conjugates_le",
+    "kind": "Theorem",
+    "title": "Short vectors from a Euclidean bound",
+    "body": "<p>Let \\(N\\) have finite coordinate set and let \\(x\\in\\Lambda_N\\). If \\(\\lVert C_N(x)\\rVert_2\\le\\exp(t)\\) then \\(x\\) is <a href=\"#X030688N00014\">short at level \\(t\\)</a>.</p>",
+    "proof": "<p>At any infinite place choose a representing embedding \\(\\sigma\\). Each coordinate modulus of \\(C_N(x)\\) is at most the Euclidean norm and hence at most \\(\\exp(t)\\). By <a href=\"#X037764N00010\">the coordinate comparison</a> this bounds \\(N_{w_\\sigma}(x)\\). At every finite prime <a href=\"#X037764N00004\">membership in \\(\\Lambda_N\\)</a> gives \\(N_v(x)\\le1\\). These are the two shortness conditions.</p>"
+  },
+  {
+    "id": "X037764N00012",
+    "start": 116,
+    "end": 146,
+    "name": "NumberField.AdelicNorm.exists_trace_eq_inner",
+    "kind": "Theorem",
+    "title": "Representing a rational inner product by a trace",
+    "body": "<p>Let \\(N\\) have finite coordinate set \\(I\\) of size \\(m\\) and let \\(c\\in E\\) in <a href=\"#X037764N00009\">the Euclidean space of conjugates</a>. Suppose the real inner product \\(\\langle c,C_N(x)\\rangle\\) is rational for every \\(x\\in V\\). There is a \\(K\\)-linear form \\(\\phi:V\\to K\\) such that for all \\(x\\in V\\) and every infinite place \\(w\\),</p><div class=\"formula\">\\(\\operatorname{Tr}_{K/\\mathbb Q}(\\phi(x))=\\langle c,C_N(x)\\rangle,\\qquad \\lvert\\phi(x)\\rvert_w\\le m N_w(x)\\lVert c\\rVert_2.\\)</div>",
+    "proof": "<p>Set \\(u_{\\sigma i}=(\\overline{c_{\\sigma i}}+c_{\\bar\\sigma i})/2\\) and \\(\\gamma_\\sigma(x)=\\sum_i C_N(x)_{\\sigma i}u_{\\sigma i}\\). The embeddings \\(\\sigma\\) and \\(\\bar\\sigma\\) induce the same infinite place, so \\(C_N(x)_{\\bar\\sigma i}=\\overline{C_N(x)_{\\sigma i}}\\). Consequently</p><div class=\"formula\">\\(\\sum_\\sigma\\gamma_\\sigma(x)=\\operatorname{Re}\\sum_{\\sigma,i}C_N(x)_{\\sigma i}\\overline{c_{\\sigma i}}=\\langle c,C_N(x)\\rangle.\\)</div><p>Indeed, in the second half of the sum defining \\(\\gamma\\) replace \\(\\sigma\\) by \\(\\bar\\sigma\\), giving the conjugate of the first half.</p><p>Linearity of the local maps gives \\(\\gamma_\\sigma(ax)=\\gamma_\\sigma(x)\\sigma(a)\\) for \\(a\\in K\\). The sum over \\(\\sigma\\) is rational by the hypothesis applied to \\(ax\\). Thus <a href=\"#X037764N00003\">the conjugate criterion</a> produces \\(\\phi(x)\\in K\\) with \\(\\sigma(\\phi(x))=\\gamma_\\sigma(x)\\) for every \\(\\sigma\\). Additivity of each \\(\\gamma_\\sigma\\) and its scalar rule imply \\(K\\)-linearity of \\(\\phi\\) by injectivity of any one embedding. Summing the conjugates of \\(\\phi(x)\\) proves the trace identity.</p><p>Finally \\(\\lvert u_{\\sigma i}\\rvert\\le(\\lvert c_{\\sigma i}\\rvert+\\lvert c_{\\bar\\sigma i}\\rvert)/2\\le\\lVert c\\rVert_2\\). For \\(\\sigma\\) inducing \\(w\\), <a href=\"#X037764N00010\">the local comparison</a> bounds \\(\\lvert C_N(x)_{\\sigma i}\\rvert\\) by \\(N_w(x)\\). The triangle inequality on the \\(m\\) terms of \\(\\gamma_\\sigma(x)\\) gives the desired estimate.</p>"
+  },
+  {
+    "id": "X037764N00013",
+    "start": 148,
+    "end": 170,
+    "name": "NumberField.AdelicNorm.exists_isShortForm_trace_eq_inner",
+    "kind": "Theorem",
+    "title": "A short linear form from a small dual vector",
+    "body": "<p>Let \\(N\\) have \\(m\\) coordinates and let \\(c\\in E\\) satisfy \\(\\langle c,C_N(z)\\rangle\\in\\mathbb Z\\) for all \\(z\\in\\Lambda_N\\). If \\(s\\in\\mathbb R\\) and</p><div class=\"formula\">\\(m\\lVert c\\rVert_2\\le\\exp(-(s+\\rho_K)),\\)</div><p>there is a <a href=\"#X030688N00015\">short linear form</a> \\(\\phi\\) on all of \\(V\\) at level \\(-s\\) satisfying \\(\\operatorname{Tr}_{K/\\mathbb Q}(\\phi(x))=\\langle c,C_N(x)\\rangle\\) for all \\(x\\in V\\). Here \\(\\rho_K\\) is <a href=\"#X020162N00001\">the logarithmic root discriminant</a>.</p>",
+    "proof": "<p>By <a href=\"#X037764N00007\">clearing finite conditions</a>, for any \\(x\\) some nonzero integer \\(b\\) gives \\(bx\\in\\Lambda_N\\). The pairing at \\(bx\\) is an integer and equals \\(b\\langle c,C_N(x)\\rangle\\) by additivity. Thus the pairing is rational on all of \\(V\\). Obtain \\(\\phi\\) from <a href=\"#X037764N00012\">the trace representation</a>. Its trace is integral on \\(\\Lambda_N\\).</p><p>Take \\(\\beta(w)=\\delta_{K/\\mathbb Q}(w)-\\epsilon_w(s+\\rho_K)\\). This has finite support by <a href=\"#X036833N00002\">finite support of the different exponents</a>, <a href=\"#X022301N00025\">the divisor support property</a> and <a href=\"#X022301N00007\">finite support of the indicator</a>. Using <a href=\"#X036833N00015\">the average of the different</a>, <a href=\"#X020162N00008\">the rational discriminant</a> and <a href=\"#X022301N00030\">the infinite place average</a> gives</p><div class=\"formula\">\\(\\mathcal A_K(\\beta)=\\rho_K-0-(s+\\rho_K)=-s.\\)</div><p>At finite primes <a href=\"#X037764N00008\">the trace bound</a> yields \\(\\lvert\\phi(x)\\rvert_w\\le\\exp(\\beta(w))N_w(x)\\). At infinity the different contribution vanishes, and the estimate in the trace representation together with the smallness hypothesis gives this same inequality. Thus \\(\\beta\\) establishes shortness at level \\(-s\\).</p>"
+  },
+  {
+    "id": "X037764N00014",
+    "start": 176,
+    "end": 220,
+    "name": "NumberField.AdelicNorm.mem_span_isShort_of_le",
+    "kind": "Theorem",
+    "title": "Spanning by short vectors through dual vanishing",
+    "body": "<p>Let \\(V,W\\) be \\(K\\)-vector spaces over a number field \\(K\\), \\(N\\) an adelic norm on \\(V\\) with \\(m\\) coordinates, \\(p:W\\to V\\) linear and \\(T\\subseteq W\\) a \\(K\\)-subspace. Suppose \\(y\\in T\\) and \\(\\phi(p(y))=0\\) for every \\(K\\)-linear form \\(\\phi\\) <a href=\"#X030688N00015\">short on \\(p(T)\\)</a> at level \\(-s\\). Let \\(F\\) be any characteristic zero field also acting on \\(W\\) as a vector space. Write \\(d=[K:\\mathbb Q]\\). If</p><div class=\"formula\">\\(s+\\rho_K+6(1+\\log d+\\log m)\\le t,\\)</div><p>then \\(y\\in\\operatorname{span}_F\\{u\\in T:p(u)\\text{ is short for }N\\text{ at level }t\\}\\). We use \\(\\log0=0\\).</p>",
+    "proof": "<p>Form the additive subgroup \\(G=\\{u\\in T:p(u)\\in\\Lambda_N\\}\\) and write \\(f:G\\to E\\) for \\(u\\mapsto C_N(p(u))\\). By <a href=\"#X037764N00007\">integer scaling</a> take a nonzero integer \\(b\\) with \\(g=by\\in G\\). Put</p><div class=\"formula\">\\(L=\\log d+\\log m,\\qquad D=2\\exp(L),\\qquad R=D^2\\exp(s+\\rho_K).\\)</div><p>The real dimension of \\(E\\) is \\(2dm\\le D\\), since there are \\(d\\) complex embeddings and \\(m\\) coordinates. Also \\(m\\le D\\) and both \\(D,R\\) are positive.</p><p>Suppose \\(c\\in E\\) has \\(R\\lVert c\\rVert_2\\le D\\) and pairs integrally with \\(f(G)\\). Then \\(m\\lVert c\\rVert_2\\le D\\lVert c\\rVert_2\\le\\exp(-(s+\\rho_K))\\). Write \\(H=p(T)\\). For the <a href=\"#X030688N00012\">restricted norm</a> on \\(H\\), every vector in its finite unit subgroup is \\(p(u)\\) with \\(u\\in T\\) and \\(p(u)\\in\\Lambda_N\\), hence arises from \\(G\\). Its conjugate vector is \\(f(u)\\). The <a href=\"#X037764N00013\">short form construction</a> on \\(H\\) gives a linear form there with the prescribed trace pairing and shortness at level \\(-s\\). Extend it linearly to \\(V\\) by a basis extension. The extended form \\(\\phi\\) remains short on \\(H\\) because that condition only tests \\(H\\). The vanishing hypothesis therefore gives</p><div class=\"formula\">\\(\\langle c,f(g)\\rangle=\\operatorname{Tr}_{K/\\mathbb Q}(\\phi(p(by)))=0.\\)</div><p>By <a href=\"#X022298N00003\">additive transference</a>, \\(g\\) lies in the subgroup generated by \\(u\\in G\\) with \\(\\lVert f(u)\\rVert_2\\le3D(2D^2R)\\). The numerical bound is</p><div class=\"formula\">\\(\\begin{aligned}3D(2D^2R)&amp;=192\\exp(s+\\rho_K)\\exp(5L)\\\\&amp;\\le\\exp(s+\\rho_K+6+6L)\\le\\exp(t),\\end{aligned}\\)</div><p>since \\(192\\le\\exp(6)\\) and \\(L\\ge0\\). Each such \\(u\\) lies in \\(T\\) and <a href=\"#X037764N00011\">the Euclidean bound</a> makes \\(p(u)\\) short at level \\(t\\). The stated \\(F\\)-span contains the generated additive subgroup in \\(W\\), hence contains \\(by\\). Since \\(F\\) has characteristic zero, \\(b\\) is invertible in \\(F\\). It follows that \\(y\\) belongs to the span.</p>"
+  },
+  {
+    "id": "X037764N00015",
+    "start": 222,
+    "end": 226,
+    "name": "NumberField.AdelicNorm.mem_span_isShort",
+    "kind": "Theorem",
+    "title": "A spanning bound using degree and discriminant",
+    "body": "<p>Let \\(p:W\\to V\\) be linear over a number field \\(K\\), \\(T\\subseteq W\\) a subspace, \\(N\\) an adelic norm on \\(V\\) with \\(m\\) coordinates, and \\(y\\in T\\). Suppose \\(\\phi(p(y))=0\\) for every linear form short on \\(p(T)\\) at level \\(-s\\). If \\(s+(m+1)D_K\\le t\\), with \\(D_K\\) the <a href=\"#X020162N00002\">combined degree and discriminant measure</a>, then</p><div class=\"formula\">\\(y\\in\\operatorname{span}_K\\{u\\in T:p(u)\\text{ is short for }N\\text{ at level }t\\}.\\)</div>",
+    "proof": "<p>Use <a href=\"#X037764N00014\">the general spanning theorem</a> with \\(F=K\\). Write \\(d=[K:\\mathbb Q]\\). Since \\(\\log m\\le m\\) with the convention at zero, \\(\\log d\\ge0\\) and <a href=\"#X020162N00005\">the root discriminant logarithm is nonnegative</a>,</p><div class=\"formula\">\\(\\rho_K+6(1+\\log d+\\log m)\\le\\rho_K+6(m+1)(1+\\log d)\\le(m+1)D_K.\\)</div><p>Adding \\(s\\) gives the required threshold.</p>"
+  }
+]

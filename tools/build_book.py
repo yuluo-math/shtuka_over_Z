@@ -207,6 +207,8 @@ def build(options):
     assert edition['mentions']['revision'] == meta['revision']
     volumes, heads, by_old, prefixes = layout(catalog)
     captions = read(ROOT/'content'/'subsections.json')
+    plans = {int(i): groups for i,groups in read(ROOT/'content'/'reading-order.json').items()}
+    orders = {}
     assert set(captions) <= set(heads), 'Subsection captions for an unknown section'
     aliases = meta['aliases']
     examples = {v:k for k,v in edition['exampleNotes'].items()}
@@ -290,7 +292,24 @@ def build(options):
                         ledger['reviewed'] += 1
                         ledger['independent'] += int(key in independent)
             lengths.append(len(rows))
-            chunks.append([(a,z,label_for((i,entries),titles,edition['titles'],a,z)) for a,z in pieces(len(rows),entries)])
+            if i in plans:
+                # The editorial order lists named ordinals. Keep original
+                # ordinals for links, the concordance and source display.
+                assert str(i) not in extras, (i, 'order must include examples')
+                order = [j-1 for title,group in plans[i] for j in group]
+                assert sorted(order)==list(range(len(entries))), (i, 'incomplete or repeated ordinal')
+                orders[i] = order
+                spans = []
+                a = 0
+                for title,group in plans[i]:
+                    assert title.strip() and group
+                    z = a + len(group)
+                    spans.append((a,z,(0,title,entries[order[a]][0])))
+                    a = z
+                chunks.append(spans)
+            else:
+                chunks.append([(a,z,label_for((i,entries),titles,edition['titles'],a,z)) for a,z in pieces(len(rows),entries)])
+    assert plans.keys()==orders.keys()
     assert len(paths)==len(owner)==n
     assert seen_quality==quality.keys(), quality.keys()-seen_quality
     assert set(prefixes)==visited, set(prefixes)-visited
@@ -324,7 +343,7 @@ def build(options):
         for i in seq:
             addresses[i] = [sid, len(steps)+1, position]
             for start,end,(weight,title,key) in chunks[i]:
-                same = prev is not None and (family[prev]==family[i] or prev in deps[i])
+                same = prev is not None and i not in plans and prev not in plans and (family[prev]==family[i] or prev in deps[i])
                 if not steps or not same or len(steps[-1][3])>=4 or position-steps[-1][2]+end-start>33:
                     steps.append([title, key, position, []])
                     score = weight
@@ -363,6 +382,9 @@ def build(options):
         head.update(count=position,steps=len(steps),files=len(seq))
         head['requires'] = [[other,n] for other,n in edge[sid].most_common()]
         parts[v][sid] = dict(steps=steps, files=seq)
+        custom = {str(i):orders[i] for i in seq if i in orders}
+        if custom:
+            parts[v][sid]['order'] = custom
     assert all(addresses)
     counts = {}
     def totalize(rows):

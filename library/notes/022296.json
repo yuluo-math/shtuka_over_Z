@@ -1,12 +1,282 @@
 [
   {
+    "id": "X022296N00001",
+    "start": 7,
+    "end": 12,
+    "name": "LinearIndependent.exists_linearMap",
+    "kind": "Theorem",
+    "title": "Prescribing values of a linear map",
+    "body": "<p>Let \\(V,W\\) be vector spaces over a field \\(k\\), let \\((v_i)_{i\\in I}\\) be independent in \\(V\\) and \\((w_i)_{i\\in I}\\) arbitrary in \\(W\\). There is a \\(k\\)-linear map \\(T\\colon V\\to W\\) with \\(T(v_i)=w_i\\) for every \\(i\\).</p>",
+    "proof": "<p>The linear combination map \\(P\\colon k^{(I)}\\to V\\) with columns \\(v_i\\) is injective by independence. An injection of vector spaces has a linear left inverse \\(\\pi\\colon V\\to k^{(I)}\\). Follow \\(\\pi\\) by the linear combination map with columns \\(w_i\\). Since \\(v_i=P(e_i)\\), the composite sends \\(v_i\\) to \\(w_i\\).</p>"
+  },
+  {
     "id": "X022296N00002",
     "start": 19,
     "end": 22,
     "name": "IntermediateField.LinearDisjoint.linearIndepOn",
     "kind": "Theorem",
-    "title": "Linear independence after extending the scalar field",
-    "body": "<p>Let K ⊆ A ⊆ M be a compatible tower of fields and B an intermediate field of M/K linearly disjoint from A over K. Let C be a commutative ring mapping to M with image contained in B. If the images of a family indexed by a subset S of C are linearly independent over K, then they are linearly independent over A.</p>",
-    "proof": "<p>Use the containment of the image to regard the indexed family as a family in B. Composing with the inclusion B → M recovers the original linearly independent family, so the family in B is linearly independent over K. Linear disjointness extends this independence to A.</p>"
+    "title": "Independence inside a disjoint intermediate field",
+    "body": "<p>Let \\(K\\subseteq A\\subseteq M\\) be fields and \\(B\\) an intermediate field of \\(M/K\\) linearly disjoint from \\(A\\) over \\(K\\). Let \\(j\\colon C\\to M\\) be a homomorphism from a commutative ring whose image lies in \\(B\\). If \\((j(t))_{t\\in s}\\) for \\(s\\subseteq C\\) is linearly independent over \\(K\\), it is linearly independent over \\(A\\).</p>",
+    "proof": "<p>Regard \\(j(t)\\) for \\(t\\in s\\) as members of \\(B\\). They are \\(K\\)-independent there since a relation would persist under \\(B\\hookrightarrow M\\). The preservation of independence under extension of scalars from \\(K\\) to \\(A\\) for linearly disjoint fields gives independence of their images over \\(A\\).</p>"
+  },
+  {
+    "id": "X022296N00003",
+    "start": 25,
+    "end": 26,
+    "name": "Submodule.smul_algebraMap_comm",
+    "kind": "Theorem",
+    "title": "Interchanging two scalar actions",
+    "body": "<p>Let \\(M\\) be a field over a commutative ring \\(C\\) and a field \\(A\\) via maps \\(j\\colon C\\to M\\) and \\(i\\colon A\\to M\\). For \\(t\\in C\\) and \\(a\\in A\\),</p><div class=\"formula\">\\(t\\cdot i(a)=a\\cdot j(t).\\)</div>",
+    "proof": "<p>The left side is \\(j(t)i(a)\\) and the right side is \\(i(a)j(t)\\). Commutativity of \\(M\\) gives equality.</p>"
+  },
+  {
+    "id": "X022296N00004",
+    "start": 29,
+    "end": 36,
+    "name": "Submodule.apply_mem_span_of_forall_mem_one",
+    "kind": "Theorem",
+    "title": "A functional carrying one span into another",
+    "body": "<p>Let \\(K\\subseteq A\\) be fields and let a field \\(M\\) have algebra maps \\(i\\colon A\\to M\\), \\(j\\colon C\\to M\\) for a commutative ring \\(C\\). Suppose an \\(A\\)-linear functional \\(\\rho\\colon M\\to A\\) satisfies \\(\\rho(j(t))\\in K\\cdot1\\) for every \\(t\\in C\\). For \\(S\\subseteq A\\) and \\(y\\in\\operatorname{span}_C i(S)\\) one has \\(\\rho(y)\\in\\operatorname{span}_K S\\).</p>",
+    "proof": "<p>Write \\(y\\) as a finite sum of terms \\(t\\cdot i(a)\\) with \\(a\\in S\\). Each term is \\(a\\cdot j(t)\\) by <a href=\"#X022296N00003\">interchanging scalar actions</a>. By \\(A\\)-linearity its image is \\(a\\rho(j(t))\\), a \\(K\\)-multiple of \\(a\\) by hypothesis. Adding these images proves the inclusion.</p>"
+  },
+  {
+    "id": "X022296N00005",
+    "start": 42,
+    "end": 75,
+    "name": "Submodule.exists_sum_smul_coefficient_eq",
+    "kind": "Theorem",
+    "title": "Coefficient functionals adapted to a subset",
+    "body": "<p>Let \\(K\\subseteq A\\subseteq M\\) be fields and \\(j\\colon C\\to M\\) a map from a commutative ring. Suppose every subset of \\(C\\) with \\(K\\)-independent images under \\(j\\) has \\(A\\)-independent images. Let \\(T\\subseteq C\\) and \\(x\\in\\operatorname{span}_C S_0\\) in \\(M\\) for some \\(S_0\\subseteq A\\). There are a finite set \\(s\\subseteq C\\) and \\(A\\)-linear functionals \\(\\rho_u\\colon M\\to A\\) indexed by \\(u\\in C\\) such that</p><div class=\"formula\">\\(x=\\sum_{u\\in s}j(u)\\rho_u(x).\\)</div><p>For \\(u\\notin T\\), \\(\\rho_u\\) kills \\(j(T)\\). For all \\(u\\in C\\) and \\(S\\subseteq A\\) one has \\(\\rho_u(\\operatorname{span}_C S)\\subseteq\\operatorname{span}_K S\\).</p>",
+    "proof": "<p>Choose \\(B_0\\subseteq T\\) with images forming a \\(K\\)-basis of the span of \\(j(T)\\), then extend to \\(B\\subseteq C\\) with images a \\(K\\)-basis of the span of \\(j(C)\\). The latter family remains \\(A\\)-independent by hypothesis. By <a href=\"#X022296N00001\">prescribing linear values</a> choose an \\(A\\)-linear map \\(g\\colon M\\to A^{(C)}\\) sending \\(j(t)\\) to \\(e_t\\) for \\(t\\in B\\). Put \\(\\rho_u(y)=g(y)_u\\).</p><p>Because \\(x\\) is a sum of terms \\(j(t)a\\) with \\(a\\in A\\), it belongs to the \\(A\\)-span of \\(j(B)\\). On this span the composite of \\(g\\) with the combination map \\((a_u)\\mapsto\\sum_u a_u j(u)\\) is the identity, as it is so on the generators. Taking \\(s\\) to be the support of \\(g(x)\\) gives the formula.</p><p>If \\(u\\notin T\\) then \\(\\rho_u\\) vanishes on \\(j(B_0)\\), hence on its \\(K\\)-span containing \\(j(T)\\). For any \\(u\\) the values on \\(j(B)\\) are zero or one, so the values on \\(j(C)\\) lie in \\(K\\cdot1\\) by \\(K\\)-linearity. Apply <a href=\"#X022296N00004\">the functional span bound</a> to conclude.</p>"
+  },
+  {
+    "id": "X022296N00006",
+    "start": 77,
+    "end": 86,
+    "name": "Submodule.exists_dual_apply_ne_zero",
+    "kind": "Theorem",
+    "title": "Separating a vector from a span with control of coefficients",
+    "body": "<p>Let \\(K\\subseteq A\\subseteq M\\) be fields and \\(j\\colon C\\to M\\) a map from a commutative ring. Suppose every subset of \\(C\\) with \\(K\\)-independent images under \\(j\\) has \\(A\\)-independent images. Suppose \\(x\\in\\operatorname{span}_C S_0\\) for \\(S_0\\subseteq A\\), but \\(x\\notin\\operatorname{span}_A j(T)\\) for \\(T\\subseteq C\\). There is an \\(A\\)-linear functional \\(\\rho\\colon M\\to A\\) with \\(\\rho(x)\\ne0\\), vanishing on \\(j(T)\\) and satisfying \\(\\rho(\\operatorname{span}_C S)\\subseteq\\operatorname{span}_K S\\) for every \\(S\\subseteq A\\).</p>",
+    "proof": "<p>Use the <a href=\"#X022296N00005\">adapted coefficient decomposition</a> of \\(x\\). At least one term \\(j(u)\\rho_u(x)\\) is outside \\(\\operatorname{span}_A j(T)\\), since otherwise the sum would be inside. That term has \\(\\rho_u(x)\\ne0\\) and \\(u\\notin T\\), as either failure would put it in the span. The two additional properties follow for this \\(\\rho_u\\) from the same decomposition.</p>"
+  },
+  {
+    "id": "X022296N00007",
+    "start": 88,
+    "end": 95,
+    "name": "Submodule.mem_span_of_algebraMap_mem",
+    "kind": "Theorem",
+    "title": "Descending span membership to the base field",
+    "body": "<p>Let \\(K\\subseteq A\\subseteq M\\) be fields and \\(j\\colon C\\to M\\) a map from a commutative ring. Suppose every subset of \\(C\\) with \\(K\\)-independent images under \\(j\\) has \\(A\\)-independent images. If \\(S\\subseteq A\\) and \\(a\\in A\\) belongs in \\(M\\) to \\(\\operatorname{span}_C S\\), then \\(a\\in\\operatorname{span}_K S\\).</p>",
+    "proof": "<p>The element \\(1\\) belongs to \\(\\operatorname{span}_C\\{1\\}\\) and lies outside the \\(A\\)-span of the empty set. Thus <a href=\"#X022296N00006\">separation with coefficient control</a> gives a functional \\(\\rho\\) with \\(\\rho(1)\\ne0\\) and \\(\\rho(1)\\in K\\cdot1\\). Write \\(\\rho(1)=b\\cdot1\\) for \\(0\\ne b\\in K\\). Since \\(\\rho\\) is \\(A\\)-linear, \\(\\rho(a)=b a\\). By the span bound this lies in \\(\\operatorname{span}_K S\\). Multiplication by \\(b^{-1}\\) gives the assertion.</p>"
+  },
+  {
+    "id": "X022296N00008",
+    "start": 97,
+    "end": 102,
+    "name": "Submodule.mem_span_image_iInf",
+    "kind": "Theorem",
+    "title": "Spans and arbitrary intersections",
+    "body": "<p>Let \\(K\\subseteq A\\subseteq M\\) be fields and \\(j\\colon C\\to M\\) a map from a commutative ring. Suppose every subset of \\(C\\) with \\(K\\)-independent images under \\(j\\) has \\(A\\)-independent images. Let \\((V_i)_{i\\in I}\\) be \\(K\\)-subspaces of \\(A\\). Suppose \\(x\\in\\operatorname{span}_C S\\) in \\(M\\) for some \\(S\\subseteq A\\) and \\(x\\in\\operatorname{span}_C V_i\\) for every \\(i\\). Then</p><div class=\"formula\">\\(x\\in\\operatorname{span}_C\\left(\\bigcap_{i\\in I}V_i\\right).\\)</div>",
+    "proof": "<p>Use <a href=\"#X022296N00005\">the coefficient decomposition</a> for \\(x\\) with \\(T=\\varnothing\\). Each coefficient \\(\\rho_u(x)\\) lies in \\(\\operatorname{span}_K V_i=V_i\\) for every \\(i\\), by the control of spans. Hence every coefficient belongs to the intersection. The finite sum representing \\(x\\) with these coefficients places it in the asserted \\(C\\)-span.</p>"
+  },
+  {
+    "id": "X022296N00009",
+    "start": 110,
+    "end": 116,
+    "name": "Field.IsDisjointCompositum",
+    "kind": "Definition",
+    "title": "A linearly disjoint compositum with specified embeddings",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\), \\(\\varphi\\colon K\\to L\\) be homomorphisms of fields. These maps exhibit \\(L\\) as a linearly disjoint compositum if \\(\\varphi b=ca\\), every finite \\(k\\)-linearly independent tuple in \\(K\\) has \\(F\\)-linearly independent image under \\(\\varphi\\) in \\(L\\), and the subfield generated by \\(c(F)\\cup\\varphi(K)\\) is all of \\(L\\). The actions of \\(k\\) on \\(K\\) and of \\(F\\) on \\(L\\) use \\(b\\) and \\(c\\), respectively. This describes a compositum without requiring the given fields to be literal subfields.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022296N00010",
+    "start": 122,
+    "end": 123,
+    "name": "Field.IsDisjointCompositum.refl",
+    "kind": "Theorem",
+    "title": "The trivial compositum",
+    "body": "<p>For any field embedding \\(b\\colon k\\to K\\), the maps \\(\\mathrm{id}_k,b,b,\\mathrm{id}_K\\) in that order give a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of \\(k\\) and \\(K\\) over \\(k\\) in \\(K\\).</p>",
+    "proof": "<p>Both composites equal \\(b\\). The independence condition leaves a tuple unchanged and tests it over the same field \\(k\\). Finally the image of \\(\\mathrm{id}_K\\) already equals \\(K\\), proving generation.</p>"
+  },
+  {
+    "id": "X022296N00011",
+    "start": 125,
+    "end": 126,
+    "name": "Field.IsDisjointCompositum.commutes",
+    "kind": "Theorem",
+    "title": "Compatibility on base elements",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. For every \\(t\\in k\\) one has \\(\\varphi(b(t))=c(a(t))\\).</p>",
+    "proof": "<p>Evaluate the equality \\(\\varphi b=ca\\) in the definition at \\(t\\).</p>"
+  },
+  {
+    "id": "X022296N00012",
+    "start": 128,
+    "end": 131,
+    "name": "Field.IsDisjointCompositum.mem_of_forall_mem",
+    "kind": "Theorem",
+    "title": "Testing a subfield on the two images",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. Let \\(S\\subseteq L\\) be a subfield. If \\(c(t)\\in S\\) for all \\(t\\in F\\) and \\(\\varphi(x)\\in S\\) for all \\(x\\in K\\), every \\(y\\in L\\) belongs to \\(S\\).</p>",
+    "proof": "<p>The two containments put \\(c(F)\\cup\\varphi(K)\\) in \\(S\\). By the universal property of the generated subfield, its field closure also lies in \\(S\\). This closure is \\(L\\) by the compositum condition.</p>"
+  },
+  {
+    "id": "X022296N00013",
+    "start": 139,
+    "end": 140,
+    "name": "Field.IsDisjointCompositum.adjoin_eq_top",
+    "kind": "Theorem",
+    "title": "Generation over the first field",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. One has \\(F(\\varphi(K))=L\\).</p>",
+    "proof": "<p>The underlying subfield of \\(F(\\varphi(K))\\) is the subfield generated by \\(F\\cup\\varphi(K)\\), which is all of \\(L\\) by <a href=\"#X022296N00012\">the compositum criterion</a>. Therefore it is the largest intermediate field of \\(L/F\\).</p>"
+  },
+  {
+    "id": "X022296N00014",
+    "start": 142,
+    "end": 148,
+    "name": "Field.IsDisjointCompositum.linearIndependent",
+    "kind": "Theorem",
+    "title": "Preservation of independence for arbitrary families",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. For any \\(k\\)-linearly independent family \\((x_i)_{i\\in I}\\) in \\(K\\), the family \\((\\varphi(x_i))_{i\\in I}\\) in \\(L\\) is linearly independent over \\(F\\).</p>",
+    "proof": "<p>It suffices to check every finite restriction. Reindex a finite subset \\(J\\) by \\(\\{1,\\ldots,\\#J\\}\\). The restricted original tuple remains independent over \\(k\\) since the indexing map is injective. The finite independence condition in <a href=\"#X022296N00009\">the definition</a> gives independence of the image over \\(F\\). Undo the reindexing and use finite support of every linear relation.</p>"
+  },
+  {
+    "id": "X022296N00015",
+    "start": 150,
+    "end": 152,
+    "name": "Field.IsDisjointCompositum.linearIndepOn",
+    "kind": "Theorem",
+    "title": "Independence of a set of mapped elements",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. Suppose the \\(K\\)-algebra structure on \\(L\\) is given by \\(\\varphi\\), with compatible \\(k\\)-structure through \\(K\\). If \\((\\varphi(t))_{t\\in s}\\) for \\(s\\subseteq K\\) is \\(k\\)-independent in \\(L\\), it is \\(F\\)-independent there.</p>",
+    "proof": "<p>The structure map \\(K\\to L\\) is \\(k\\)-linear by tower compatibility. Any \\(k\\)-linear relation on the elements of \\(s\\) in \\(K\\) would persist after applying it. Hence the indexed family in \\(K\\) is independent. Apply <a href=\"#X022296N00014\">preservation for arbitrary families</a>.</p>"
+  },
+  {
+    "id": "X022296N00016",
+    "start": 155,
+    "end": 161,
+    "name": "Field.IsDisjointCompositum.symm",
+    "kind": "Theorem",
+    "title": "Symmetry of a disjoint compositum",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. Then \\(b,a,\\varphi,c\\) exhibit \\(L\\) as a linearly disjoint compositum of \\(K\\) and \\(F\\) over \\(k\\).</p>",
+    "proof": "<p>The two base composites remain equal after interchange, and the union of the images generating \\(L\\) is unchanged. Use the embeddings to give \\(L\\) its scalar structures, compatible over \\(k\\) by <a href=\"#X022296N00011\">commutation</a>.</p><p>For a finite \\(k\\)-independent tuple in \\(F\\), no member lies in the \\(k\\)-span of the remaining members. If an image under \\(c\\) lay in the \\(K\\)-span of the other images, <a href=\"#X022296N00007\">descent of span membership</a> would put the original member in that \\(k\\)-span. Indeed, its hypothesis on the images of subsets of \\(K\\) is <a href=\"#X022296N00015\">preservation of independence</a> for the original compositum. Thus no such membership can occur and the images under \\(c\\) are \\(K\\)-independent.</p>"
+  },
+  {
+    "id": "X022296N00017",
+    "start": 163,
+    "end": 166,
+    "name": "Field.IsDisjointCompositum.algebraicIndependent",
+    "kind": "Theorem",
+    "title": "Preservation of algebraic independence",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. If a family \\(x=(x_i)_{i\\in I}\\) in \\(K\\) is algebraically independent over \\(k\\), then \\(\\varphi(x)\\) is algebraically independent over \\(F\\).</p>",
+    "proof": "<p>By <a href=\"#X020155N00005\">the monomial criterion</a> the family of monomials \\(x^m\\) is linearly independent over \\(k\\). By <a href=\"#X022296N00014\">preservation of independence</a>, their images are independent over \\(F\\). Since \\(\\varphi\\) preserves powers and finite products, these are precisely the monomials in \\(\\varphi(x)\\). Apply the criterion again.</p>"
+  },
+  {
+    "id": "X022296N00018",
+    "start": 168,
+    "end": 170,
+    "name": "Field.IsDisjointCompositum.transcendental",
+    "kind": "Theorem",
+    "title": "Preservation of transcendence",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. For \\(t\\in K\\) transcendental over \\(k\\), the element \\(\\varphi(t)\\) is transcendental over \\(F\\).</p>",
+    "proof": "<p>A singleton family is algebraically independent precisely when its sole member is transcendental. Apply <a href=\"#X022296N00017\">preservation of algebraic independence</a> to the singleton with value \\(t\\).</p>"
+  },
+  {
+    "id": "X022296N00019",
+    "start": 172,
+    "end": 176,
+    "name": "Field.IsDisjointCompositum.span_range_eq_top_of_isAlgebraic",
+    "kind": "Theorem",
+    "title": "An algebraic factor spans the compositum",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. If \\(K/k\\) is algebraic, then \\(\\operatorname{span}_F\\varphi(K)=L\\).</p>",
+    "proof": "<p>Every \\(x\\in K\\) is integral over \\(k\\). Transport a monic relation along the <a href=\"#X022296N00011\">commuting square</a> to see that \\(\\varphi(x)\\) is algebraic over \\(F\\). For a set of algebraic elements, the generated \\(F\\)-algebra is already the generated field, since inverses of nonzero algebraic elements are polynomial expressions in them. Thus \\(F[\\varphi(K)]=F(\\varphi(K))=L\\) by <a href=\"#X022296N00013\">generation</a>. This algebra is the \\(F\\)-span of products of generators, and \\(\\varphi(K)\\) contains \\(1\\) and is closed under multiplication. The span is therefore as claimed.</p>"
+  },
+  {
+    "id": "X022296N00020",
+    "start": 178,
+    "end": 182,
+    "name": "Field.IsDisjointCompositum.adjoin_image_eq_top",
+    "kind": "Theorem",
+    "title": "Transporting a set of field generators",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. If \\(S\\subseteq K\\) satisfies \\(k(S)=K\\), then \\(F(\\varphi(S))=L\\).</p>",
+    "proof": "<p>The <a href=\"#X022296N00011\">compatibility on base elements</a> makes \\(\\varphi\\) a \\(k\\)-embedding for the structure on \\(L\\) through \\(F\\). Apply <a href=\"#X017919N00019\">the compositum formula for generators</a> to the inclusion family indexed by \\(S\\). It gives \\(F(\\varphi(S))=F(\\varphi(K))\\), and the latter is <a href=\"#X022296N00013\">all of \\(L\\)</a>.</p>"
+  },
+  {
+    "id": "X022296N00021",
+    "start": 184,
+    "end": 189,
+    "name": "Field.IsDisjointCompositum.isTranscendenceBasis",
+    "kind": "Theorem",
+    "title": "Transporting a transcendence basis",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. If \\(x=(x_i)_{i\\in I}\\) is a transcendence basis of \\(K/k\\), then \\(\\varphi(x)\\) is a transcendence basis of \\(L/F\\).</p>",
+    "proof": "<p>The image family is <a href=\"#X022296N00017\">algebraically independent</a>. Let \\(B=F[\\varphi(x)]\\). The map \\(\\varphi\\) respects \\(k\\) by <a href=\"#X022296N00011\">compatibility</a>, and every \\(\\varphi(x_i)\\) belongs to \\(B\\). By <a href=\"#X020155N00014\">algebraicity over the images of a basis</a>, every member of \\(\\varphi(K)\\) is algebraic over \\(B\\). This image <a href=\"#X022296N00013\">generates \\(L\\) over \\(F\\)</a>, so <a href=\"#X017919N00027\">testing on field generators</a> makes \\(L\\) algebraic over \\(B\\). Together with independence this proves the basis property.</p>"
+  },
+  {
+    "id": "X022296N00022",
+    "start": 197,
+    "end": 203,
+    "name": "Field.IsDisjointCompositum.of_linearDisjoint",
+    "kind": "Theorem",
+    "title": "Recognizing a compositum from a disjoint image field",
+    "body": "<p>Let \\(k\\subseteq F\\subseteq L\\) be a tower of fields, \\(K/k\\) a field extension and \\(j\\colon K\\to L\\) a \\(k\\)-embedding. Suppose \\(j(K)\\) is linearly disjoint from \\(F\\) over \\(k\\) and \\(F(j(K))=L\\). Then the structure maps together with \\(j\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of \\(F\\) and \\(K\\) over \\(k\\).</p>",
+    "proof": "<p>The two base maps agree by the tower property and \\(k\\)-linearity of \\(j\\). The isomorphism \\(K\\simeq j(K)\\) carries a finite \\(k\\)-independent tuple to a \\(k\\)-independent tuple in \\(j(K)\\). Linear disjointness makes it independent over \\(F\\) in \\(L\\). Finally, the underlying field of \\(F(j(K))\\) is generated by \\(F\\) and \\(j(K)\\) and equals \\(L\\) by hypothesis.</p>"
+  },
+  {
+    "id": "X022296N00023",
+    "start": 208,
+    "end": 216,
+    "name": "Field.IsDisjointCompositum.exists_algHom_tensorProduct_injective",
+    "kind": "Theorem",
+    "title": "Embedding the tensor product by multiplication",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. There is an injective \\(F\\)-algebra map</p><div class=\"formula\">\\(\\mu\\colon F\\otimes_k K\\longrightarrow L,\\qquad t\\otimes x\\longmapsto t\\varphi(x).\\)</div>",
+    "proof": "<p>By <a href=\"#X022296N00011\">compatibility on the base</a>, multiplication of the two images induces the indicated \\(F\\)-algebra map by the universal property of the tensor product. Choose a \\(k\\)-basis \\((v_i)\\) of \\(K\\). Then \\((1\\otimes v_i)\\) is an \\(F\\)-basis of the tensor product, and its image \\((\\varphi(v_i))\\) is \\(F\\)-independent by <a href=\"#X022296N00014\">preservation of independence</a>. A linear map taking a basis to an independent family is injective.</p>"
+  },
+  {
+    "id": "X022296N00024",
+    "start": 218,
+    "end": 224,
+    "name": "Field.IsDisjointCompositum.finrank_span_image",
+    "kind": "Theorem",
+    "title": "Dimension of the extended span",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. For a \\(k\\)-subspace \\(V\\subseteq K\\), the \\(F\\)-dimension of \\(\\operatorname{span}_F\\varphi(V)\\) equals the \\(k\\)-dimension of \\(V\\), with infinite dimensions recorded as zero.</p>",
+    "proof": "<p>In \\(F\\otimes_k K\\) the scalar extension of \\(V\\) is spanned by the tensors \\(1\\otimes v\\) for \\(v\\in V\\). The <a href=\"#X022296N00023\">injective multiplication map</a> sends this subspace exactly onto \\(\\operatorname{span}_F\\varphi(V)\\). Its restriction is a linear isomorphism onto the image. The subspace identifies with \\(F\\otimes_k V\\), whose dimension over \\(F\\) equals that of \\(V\\) over \\(k\\) by extension of a basis.</p>"
+  },
+  {
+    "id": "X022296N00025",
+    "start": 226,
+    "end": 235,
+    "name": "Field.IsDisjointCompositum.exists_algEquiv",
+    "kind": "Theorem",
+    "title": "The tensor product is the compositum for an algebraic factor",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X022296N00009\">linearly disjoint compositum</a> of fields \\(F,K\\) over \\(k\\), with \\(F\\subseteq L\\) and \\(\\varphi\\colon K\\to L\\) the other embedding. If \\(F/k\\) is algebraic, there exists an \\(F\\)-algebra isomorphism</p><div class=\"formula\">\\(F\\otimes_k K\\xrightarrow{\\ \\sim\\ } L,\\qquad t\\otimes x\\longmapsto t\\varphi(x).\\)</div>",
+    "proof": "<p>Take the <a href=\"#X022296N00023\">injective multiplication map</a>. By <a href=\"#X022296N00016\">symmetry</a> and <a href=\"#X022296N00019\">the span theorem for an algebraic factor</a>, the image of \\(F\\) spans \\(L\\) over \\(K\\), where \\(K\\) acts via \\(\\varphi\\). Thus each \\(y\\in L\\) is a finite sum of terms \\(\\varphi(x)t\\). Each term is the image of \\(t\\otimes x\\) by commutativity. Hence the map is surjective and is an isomorphism.</p>"
+  },
+  {
+    "id": "X022296N00026",
+    "start": 244,
+    "end": 253,
+    "name": "Field.IsDisjointCompositum.exists_ringHom",
+    "kind": "Theorem",
+    "title": "Extending a pair of compatible maps",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. Suppose \\(a\\) is integral. If \\(M\\) is a commutative ring and \\(f\\colon F\\to M\\), \\(g\\colon K\\to M\\) are ring maps with \\(gb=fa\\), there is a ring map \\(\\chi\\colon L\\to M\\) satisfying \\(\\chi c=f\\) and \\(\\chi\\varphi=g\\).</p>",
+    "proof": "<p>Give \\(M\\) its \\(k\\)-algebra structure via the common composite. The two maps define a product map \\(F\\otimes_k K\\to M\\) taking \\(t\\otimes x\\) to \\(f(t)g(x)\\). The <a href=\"#X022296N00025\">tensor product isomorphism</a> applies since \\(a\\) is integral. Compose its inverse with the product map to obtain \\(\\chi\\), so that \\(\\chi(c(t)\\varphi(x))=f(t)g(x)\\). Taking \\(x=1\\) and then \\(t=1\\) gives the two identities.</p>"
+  },
+  {
+    "id": "X022296N00027",
+    "start": 255,
+    "end": 270,
+    "name": "Field.IsDisjointCompositum.exists_lift",
+    "kind": "Theorem",
+    "title": "Lifting the compositum after enlarging the first field",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. Suppose \\(a\\) is integral. Suppose \\(a'\\colon F\\to F'\\), \\(c'\\colon F'\\to L'\\) and \\(\\psi\\colon K\\to L'\\) are field embeddings such that \\(a'a,b,c',\\psi\\) exhibit \\(L'\\) as a linearly disjoint compositum. Then some \\(\\varphi'\\colon L\\to L'\\) satisfies \\(\\varphi'\\varphi=\\psi\\) and makes \\(a',c,c',\\varphi'\\) a linearly disjoint compositum over \\(F\\).</p>",
+    "proof": "<p>By <a href=\"#X022296N00026\">extension of compatible maps</a> applied to \\(c'a'\\) and \\(\\psi\\), obtain \\(\\varphi'\\) with \\(\\varphi' c=c'a'\\) and \\(\\varphi'\\varphi=\\psi\\). The first identity makes this an \\(F\\)-embedding. Choose a \\(k\\)-basis \\((v_i)\\) of \\(K\\). The <a href=\"#X022296N00025\">tensor product isomorphism</a> carries the scalar extension of that basis to \\((\\varphi(v_i))\\), an \\(F\\)-basis of \\(L\\). Transport it into \\(\\varphi'(L)\\). Its images in \\(L'\\) are \\(\\psi(v_i)\\), independent over \\(F'\\) by <a href=\"#X022296N00014\">preservation of independence</a> for the second compositum. This proves linear disjointness of \\(\\varphi'(L)\\) and \\(F'\\) over \\(F\\) by the basis criterion.</p><p>Since \\(\\psi(K)\\subseteq\\varphi'(L)\\) and \\(\\psi(K)\\) <a href=\"#X022296N00013\">generates \\(L'\\) over \\(F'\\)</a>, the larger image also generates \\(L'\\). Apply <a href=\"#X022296N00022\">recognition of a disjoint compositum</a> to finish.</p>"
+  },
+  {
+    "id": "X022296N00028",
+    "start": 272,
+    "end": 278,
+    "name": "Field.IsDisjointCompositum.exists_ringEquiv_extends",
+    "kind": "Theorem",
+    "title": "Extending an automorphism while fixing the second field",
+    "body": "<p>Let \\(a\\colon k\\to F\\), \\(b\\colon k\\to K\\), \\(c\\colon F\\to L\\) and \\(\\varphi\\colon K\\to L\\) exhibit \\(L\\) as a <a href=\"#X022296N00009\">linearly disjoint compositum</a>. Suppose \\(a\\) is integral. If \\(\\gamma\\) is an automorphism of \\(F\\) with \\(\\gamma a=a\\), there is an automorphism \\(\\tau\\) of \\(L\\) satisfying \\(\\tau c=c\\gamma\\) and \\(\\tau\\varphi=\\varphi\\).</p>",
+    "proof": "<p>The maps \\(c\\gamma\\) and \\(\\varphi\\) agree on \\(k\\) by \\(\\gamma a=a\\) and <a href=\"#X022296N00011\">compatibility</a>. Apply <a href=\"#X022296N00026\">the extension theorem</a> with target \\(L\\) to obtain a field endomorphism \\(\\tau\\) with the two identities. Its image contains \\(c(F)\\) because \\(\\gamma\\) is surjective, and contains \\(\\varphi(K)\\) since \\(\\tau\\) fixes it pointwise. By <a href=\"#X022296N00012\">generation from both images</a> the image is all of \\(L\\). Thus the injective field endomorphism \\(\\tau\\) is an automorphism.</p>"
   }
 ]

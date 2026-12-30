@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X020187N00001",
+    "start": 9,
+    "end": 10,
+    "name": "taylorMatrix",
+    "kind": "Definition",
+    "title": "A Taylor matrix on bounded exponents",
+    "body": "<p>Let \\(I\\) be finite, \\(A\\) a commutative ring, \\(g\\in A^I\\) and \\(d\\ge0\\). On the set \\(E=\\{0,\\ldots,d-1\\}^I\\) of exponent vectors define</p><div class=\"formula\">\\(M(g)_{e,e'}=\\prod_{i\\in I}\\binom{e'_i}{e_i}g_i^{\\max(e'_i-e_i,0)}.\\)</div><p>The factors are the one-variable binomial coefficients for translating a monomial.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020187N00002",
+    "start": 14,
+    "end": 14,
+    "name": "taylorMatrix_self",
+    "kind": "Theorem",
+    "title": "Diagonal entries of the Taylor matrix",
+    "body": "<p>For every \\(e\\in E\\) in <a href=\"#X020187N00001\">the Taylor matrix</a>, \\(M(g)_{e,e}=1\\).</p>",
+    "proof": "<p>Each factor is \\(\\binom{e_i}{e_i}g_i^0=1\\), so their product is one.</p>"
+  },
+  {
+    "id": "X020187N00003",
+    "start": 16,
+    "end": 17,
+    "name": "le_of_taylorMatrix_ne_zero",
+    "kind": "Theorem",
+    "title": "The order restriction on a nonzero Taylor entry",
+    "body": "<p>If \\(M(g)_{e,e'}\\ne0\\) in <a href=\"#X020187N00001\">the Taylor matrix</a>, then \\(e_i\\le e'_i\\) for every \\(i\\in I\\).</p>",
+    "proof": "<p>If \\(e'_i&lt;e_i\\) for some \\(i\\), the corresponding binomial number vanishes. This would make the entire product zero.</p>"
+  },
+  {
+    "id": "X020187N00004",
+    "start": 19,
+    "end": 25,
+    "name": "det_submatrix_taylorMatrix",
+    "kind": "Theorem",
+    "title": "Every principal minor of the Taylor matrix is one",
+    "body": "<p>Let \\(M(g)\\) be <a href=\"#X020187N00001\">the Taylor matrix</a> and \\(\\iota:S\\hookrightarrow E\\) an injection from a finite set. Then \\(\\det(M(g)_{\\iota(a),\\iota(b)})_{a,b\\in S}=1\\).</p>",
+    "proof": "<p>Choose a linear ordering of \\(I\\), order exponent vectors lexicographically, and use \\(\\iota\\) to order \\(S\\). This order extends componentwise comparison. By <a href=\"#X020187N00003\">the nonzero-entry criterion</a>, the indicated matrix is upper triangular. Its determinant is the product of its <a href=\"#X020187N00002\">unit diagonal entries</a>, hence one.</p>"
+  },
+  {
+    "id": "X020187N00005",
+    "start": 31,
+    "end": 33,
+    "name": "MvPolynomial.boxExponent",
+    "kind": "Definition",
+    "title": "Extending bounded exponents by zero",
+    "body": "<p>Let \\(I\\) be finite, \\(v:I\\hookrightarrow J\\) injective, and \\(e\\in E=\\{0,\\ldots,d-1\\}^I\\). Define \\(\\widehat e\\) on \\(J\\) by \\(\\widehat e_{v(i)}=e_i\\) and zero outside the image of \\(v\\). It has finite support. Evaluation at each \\(v(i)\\) recovers \\(e_i\\), so \\(e\\mapsto\\widehat e\\) is injective.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020187N00006",
+    "start": 36,
+    "end": 38,
+    "name": "MvPolynomial.prod_boxExponent",
+    "kind": "Theorem",
+    "title": "Factoring a product over an extended exponent",
+    "body": "<p>Let \\(v:I\\hookrightarrow J\\) with \\(I\\) finite, and \\(e\\) a bounded exponent vector as in <a href=\"#X020187N00005\">extension by zero</a>. If \\(f:J\\times\\mathbb N\\to M\\) takes values in a commutative monoid and \\(f(j,0)=1\\) for all \\(j\\), then</p><div class=\"formula\">\\(\\prod_{j\\in\\operatorname{supp}\\widehat e}f(j,\\widehat e_j)=\\prod_{i\\in I}f(v(i),e_i).\\)</div>",
+    "proof": "<p>The support of \\(\\widehat e\\) is the image under \\(v\\) of the nonzero positions of \\(e\\). Reindex the product by those positions, using injectivity. The omitted positions contribute one and can be included.</p>"
+  },
+  {
+    "id": "X020187N00007",
+    "start": 40,
+    "end": 49,
+    "name": "MvPolynomial.prod_X_add_C_pow_eq_sum",
+    "kind": "Theorem",
+    "title": "Expanding a translated product over the exponent box",
+    "body": "<p>For a commutative ring \\(A\\), finite \\(I\\), \\(v:I\\hookrightarrow J\\), \\(g\\in A^I\\) and \\(e'\\in E\\) as in <a href=\"#X020187N00001\">the Taylor matrix</a>,</p><div class=\"formula\">\\(\\prod_i(X_{v(i)}+g_i)^{e'_i}=\\sum_{e\\in E}M(g)_{e,e'} X^{\\widehat e}.\\)</div>",
+    "proof": "<p>For fixed \\(i\\) expand the factor by the binomial theorem, extending the index \\(k\\) from \\(0\\le k\\le e'_i\\) to \\(0\\le k&lt;d\\) by zero binomial numbers. Its \\(k\\)th term is \\(\\binom{e'_i}k g_i^{\\max(e'_i-k,0)}X_{v(i)}^k\\). Distribute the product of the sums, choosing one index \\(e_i\\) per factor. The scalars multiply to \\(M(g)_{e,e'}\\), and the powers multiply to \\(X^{\\widehat e}\\) by <a href=\"#X020187N00006\">the support formula</a>.</p>"
+  },
+  {
+    "id": "X020187N00008",
+    "start": 51,
+    "end": 71,
+    "name": "MvPolynomial.coeff_taylor_boxExponent",
+    "kind": "Theorem",
+    "title": "The coefficient vector of a translated polynomial",
+    "body": "<p>Let \\(I\\) be finite, \\(v:I\\hookrightarrow J\\), \\(A\\) a commutative ring, \\(a\\in A^J\\) and \\(P\\in A[X_j:j\\in J]\\). Suppose every exponent in its support is supported on \\(v(I)\\) and has total degree less than \\(d\\). For \\(e\\in E=\\{0,\\ldots,d-1\\}^I\\) one has</p><div class=\"formula\">\\([X^{\\widehat e}]\\tau_aP=\\sum_{e'\\in E}M(a\\circ v)_{e,e'}[X^{\\widehat{e'}}]P.\\)</div>",
+    "proof": "<p>For each supported exponent \\(\\mu\\), the values \\(\\mu_{v(i)}\\) are bounded by its total degree and hence are less than \\(d\\). They give a vector \\(e'\\) with \\(\\widehat{e'}=\\mu\\) by the support condition. By <a href=\"#X020187N00005\">injectivity of extension</a>, expanding \\(P\\) over all \\(\\widehat{e'}\\) counts every term once, with zero coefficients elsewhere. Apply <a href=\"#X017962N00005\">monomial translation</a> and <a href=\"#X020187N00007\">the binomial expansion</a> to each term. Extracting the coefficient at \\(\\widehat e\\) gives the displayed matrix product.</p>"
+  }
+]

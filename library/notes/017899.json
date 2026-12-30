@@ -1,0 +1,202 @@
+[
+  {
+    "id": "X017899N00001",
+    "start": 9,
+    "end": 9,
+    "name": "Circuit.Bits",
+    "kind": "Notation",
+    "title": "Words of bits",
+    "body": "<p>For a natural number \\(n\\), put \\(\\mathbb B^n=\\{0,1\\}^{\\{0,\\ldots,n-1\\}}\\). Such a word collects the \\(n\\) Boolean inputs read together by a gate.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017899N00002",
+    "start": 13,
+    "end": 17,
+    "name": "Circuit.Computes",
+    "kind": "Definition",
+    "title": "Computing a Boolean output from specified words",
+    "body": "<p>Let \\(A\\) be <a href=\"#X015571N00010\">coded</a> and \\(G\\) a finite set of maps \\(A\\to\\mathbb B^n\\). Write \\(G\\vdash u\\) for the least class of Boolean functions on \\(A\\) containing all constants and all input bits \\(x\\mapsto c_A(x)_p\\), and closed under the following rule. For \\(w\\in G\\), if \\(G\\vdash w_i\\) for every \\(i&lt;n\\), then \\(G\\vdash F\\circ w\\) for every \\(F:\\mathbb B^n\\to\\mathbb B\\). Each use of a gate thus requires earlier computations of all its inputs.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017899N00003",
+    "start": 19,
+    "end": 24,
+    "name": "Circuit.Computes.mono",
+    "kind": "Theorem",
+    "title": "Enlarging the allowed set of words",
+    "body": "<p>For coded \\(A\\) and finite \\(G\\subseteq H\\) of maps \\(A\\to\\mathbb B^n\\), if \\(G\\vdash u\\) then \\(H\\vdash u\\).</p>",
+    "proof": "<p>Induct on the <a href=\"#X017899N00002\">computation</a>. Constants and input bits are available for \\(H\\). A gate word in \\(G\\) lies in \\(H\\), and all its coordinates are computable using \\(H\\) by induction. The same Boolean table therefore produces the output.</p>"
+  },
+  {
+    "id": "X017899N00004",
+    "start": 26,
+    "end": 32,
+    "name": "Circuit.Computes.comp",
+    "kind": "Theorem",
+    "title": "Substitution in a Boolean computation",
+    "body": "<p>Let \\(A,B\\) be coded, \\(g:A\\to B\\), and \\(G,H\\) finite sets of \\(n\\)-bit words on \\(A,B\\) respectively. Suppose \\(H\\vdash u\\) and \\(G\\vdash(x\\mapsto c_B(g(x))_p)\\) for every \\(p\\). Then</p><div class=\"formula\">\\(G\\cup\\{w\\circ g:w\\in H\\}\\vdash u\\circ g.\\)</div>",
+    "proof": "<p>Induct on the <a href=\"#X017899N00002\">computation</a> of \\(u\\). A constant stays constant. A bit of the input from \\(B\\) becomes one of the assumed computations for \\(G\\), which <a href=\"#X017899N00003\">remain valid</a> in the union. If \\(u=F\\circ w\\) is a gate, the union contains \\(w\\circ g\\) and the induction hypotheses give each of its coordinates. The table \\(F\\) now computes \\(u\\circ g\\).</p>"
+  },
+  {
+    "id": "X017899N00005",
+    "start": 37,
+    "end": 38,
+    "name": "Circuit.HasCircuitOfLevel",
+    "kind": "Definition",
+    "title": "Circuits at a prescribed level",
+    "body": "<p>Fix a <a href=\"#X013178N00006\">growth scale</a> with size function \\(\\sigma\\) and \\(\\ell,s\\in\\mathbb N\\). For coded \\(A,B\\) write \\(C_s(g)\\), at the fixed \\(\\ell,\\sigma\\), if a finite set \\(G\\) of maps \\(A\\to\\mathbb B^{\\ell+8}\\) satisfies</p><div class=\"formula\">\\(\\#G\\le\\sigma(s),\\qquad G\\vdash(x\\mapsto c_B(g(x))_p)\\quad(p\\in B_B).\\)</div><p>All output bits of \\(g:A\\to B\\) share the same allowed words in <a href=\"#X017899N00002\">the computation rule</a>. The level controls the number of these words.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017899N00006",
+    "start": 40,
+    "end": 50,
+    "name": "Circuit.exists_padding",
+    "kind": "Theorem",
+    "title": "Padding a code with zeros",
+    "body": "<p>If \\(A\\) is coded and \\(J\\) finite with \\(s(A)\\le\\#J\\), some injective \\(e:A\\to\\mathbb B^J\\) satisfies <a href=\"#X017899N00005\">the circuit bound</a> \\(C_s(e)\\) for every \\(\\ell,\\sigma,s\\).</p>",
+    "proof": "<p>Choose an injection \\(i:B_A\\hookrightarrow J\\) by the cardinal bound. Put \\(e(x)_{i(p)}=c_A(x)_p\\) and use zero elsewhere. Restriction recovers the code, giving injectivity. Each bit of the <a href=\"#X015571N00016\">output family</a> is an input bit or a constant, so the empty set of words suffices at every arity and level.</p>"
+  },
+  {
+    "id": "X017899N00007",
+    "start": 54,
+    "end": 57,
+    "name": "Circuit.HasCircuitOfLevel.mono",
+    "kind": "Theorem",
+    "title": "Raising the circuit level",
+    "body": "<p>At fixed \\(\\ell,\\sigma\\) let \\(g:A\\to B\\) between coded sets satisfy \\(C_s(g)\\). If \\(s\\le t\\) then \\(C_t(g)\\).</p>",
+    "proof": "<p>The same witnessing set in <a href=\"#X017899N00005\">the level bound</a> has cardinality at most \\(\\sigma(s)\\le\\sigma(t)\\) by <a href=\"#X013178N00016\">monotonicity of the scale</a>. Its bit computations remain unchanged.</p>"
+  },
+  {
+    "id": "X017899N00008",
+    "start": 59,
+    "end": 60,
+    "name": "Circuit.HasCircuitOfLevel.congr",
+    "kind": "Theorem",
+    "title": "Replacing a function by an equal one",
+    "body": "<p>For maps \\(f,g:A\\to B\\) on coded sets, \\(C_s(g)\\) and \\(f(x)=g(x)\\) for every \\(x\\) imply \\(C_s(f)\\).</p>",
+    "proof": "<p>Pointwise equality gives equality of functions. Substituting in <a href=\"#X017899N00005\">the circuit condition</a> preserves both the word set and all the output bits.</p>"
+  },
+  {
+    "id": "X017899N00009",
+    "start": 62,
+    "end": 62,
+    "name": "Circuit.HasCircuitOfLevel.id",
+    "kind": "Theorem",
+    "title": "The identity circuit",
+    "body": "<p>For every coded set \\(A\\), \\(C_s(\\mathrm{id}_A)\\) holds at any \\(\\ell,\\sigma,s\\).</p>",
+    "proof": "<p>Every output bit is an input bit by <a href=\"#X017899N00002\">the computation rules</a>. Thus the empty word set witnesses the bound.</p>"
+  },
+  {
+    "id": "X017899N00010",
+    "start": 64,
+    "end": 65,
+    "name": "Circuit.HasCircuitOfLevel.const",
+    "kind": "Theorem",
+    "title": "Constant output circuits",
+    "body": "<p>For coded \\(A,B\\) and \\(b\\in B\\), the constant \\(A\\to B\\) with value \\(b\\) satisfies \\(C_s\\) at every \\(\\ell,\\sigma,s\\).</p>",
+    "proof": "<p>Each output bit has the fixed Boolean value \\(c_B(b)_p\\). All such constants are available from <a href=\"#X017899N00002\">the empty word set</a>, which satisfies the size bound.</p>"
+  },
+  {
+    "id": "X017899N00011",
+    "start": 67,
+    "end": 72,
+    "name": "Circuit.HasCircuitOfLevel.comp",
+    "kind": "Theorem",
+    "title": "Composition costs one level",
+    "body": "<p>For coded \\(A,B,D\\), let \\(g:A\\to B\\) and \\(f:B\\to D\\) satisfy \\(C_s(g)\\) and \\(C_s(f)\\) at the same \\(\\ell,\\sigma\\). Then \\(C_{s+1}(f\\circ g)\\).</p>",
+    "proof": "<p>Let \\(G,F\\) witness the two bounds. The <a href=\"#X017899N00004\">substitution lemma</a> computes each output bit with \\(G\\cup\\{w\\circ g:w\\in F\\}\\). Its size is at most \\(\\#G+\\#F\\), since taking an image cannot increase cardinality. This sum is at most \\(\\sigma(s+1)\\) by <a href=\"#X013178N00026\">the scale addition bound</a>.</p>"
+  },
+  {
+    "id": "X017899N00012",
+    "start": 74,
+    "end": 81,
+    "name": "Circuit.HasCircuitOfLevel.prodMk",
+    "kind": "Theorem",
+    "title": "Forming a pair of outputs",
+    "body": "<p>For coded \\(A,B,D\\) and \\(f:D\\to A\\), \\(g:D\\to B\\) satisfying \\(C_s(f)\\) and \\(C_s(g)\\), one has \\(C_{s+1}(x\\mapsto(f(x),g(x)))\\).</p>",
+    "proof": "<p>Take the union of the witnessing sets. Its size is bounded by the sum of their sizes and hence by \\(\\sigma(s+1)\\) via <a href=\"#X013178N00026\">scale addition</a>. A <a href=\"#X015571N00015\">product bit</a> belongs to one of the two parts. Its computation in the corresponding set extends to the union by <a href=\"#X017899N00003\">enlargement</a>.</p>"
+  },
+  {
+    "id": "X017899N00013",
+    "start": 83,
+    "end": 87,
+    "name": "Circuit.HasCircuitOfLevel.copy",
+    "kind": "Theorem",
+    "title": "Copying output bits",
+    "body": "<p>Let \\(f:D\\to A\\), \\(g:D\\to B\\) be maps of coded sets with \\(C_s(f)\\). If \\(r:B_B\\to B_A\\) satisfies \\(c_A(f(x))_{r(p)}=c_B(g(x))_p\\) for every \\(x,p\\), then \\(C_s(g)\\).</p>",
+    "proof": "<p>Use exactly the witnessing set for \\(f\\) in <a href=\"#X017899N00005\">the circuit definition</a>. For every requested bit \\(p\\) the existing computation at \\(r(p)\\) agrees with that bit by hypothesis.</p>"
+  },
+  {
+    "id": "X017899N00014",
+    "start": 89,
+    "end": 90,
+    "name": "Circuit.HasCircuitOfLevel.fst",
+    "kind": "Theorem",
+    "title": "Projecting a first output",
+    "body": "<p>If \\(f:D\\to A\\times B\\) on coded sets satisfies \\(C_s(f)\\), then \\(C_s(\\pi_1\\circ f)\\).</p>",
+    "proof": "<p>In the <a href=\"#X015571N00015\">product code</a> the first part is indexed by the left inclusion \\(B_A\\to B_A\\sqcup B_B\\). Use this inclusion in <a href=\"#X017899N00013\">the copying lemma</a>.</p>"
+  },
+  {
+    "id": "X017899N00015",
+    "start": 92,
+    "end": 93,
+    "name": "Circuit.HasCircuitOfLevel.snd",
+    "kind": "Theorem",
+    "title": "Projecting a second output",
+    "body": "<p>If \\(f:D\\to A\\times B\\) on coded sets satisfies \\(C_s(f)\\), then \\(C_s(\\pi_2\\circ f)\\).</p>",
+    "proof": "<p>The right inclusion \\(B_B\\to B_A\\sqcup B_B\\) selects exactly the second output bits of the <a href=\"#X015571N00015\">product code</a>. Apply <a href=\"#X017899N00013\">the copying lemma</a> with that inclusion.</p>"
+  },
+  {
+    "id": "X017899N00016",
+    "start": 95,
+    "end": 95,
+    "name": "Circuit.HasCircuitOfLevel.apply",
+    "kind": "Theorem",
+    "title": "Reading a fixed coordinate",
+    "body": "<p>For finite \\(J\\), coded \\(A\\) and fixed \\(j\\in J\\), evaluation \\(A^J\\to A\\), \\(x\\mapsto x_j\\), satisfies \\(C_s\\) at every level.</p>",
+    "proof": "<p>In the <a href=\"#X015571N00016\">family code</a>, coordinate \\(p\\) of \\(x_j\\) is bit \\((j,p)\\) of \\(x\\). Apply <a href=\"#X017899N00013\">copying</a> to the <a href=\"#X017899N00009\">identity circuit</a> with \\(p\\mapsto(j,p)\\).</p>"
+  },
+  {
+    "id": "X017899N00017",
+    "start": 97,
+    "end": 101,
+    "name": "Circuit.HasCircuitOfLevel.pi",
+    "kind": "Theorem",
+    "title": "Computing a finite family in parallel",
+    "body": "<p>Let \\(J\\) be finite with \\(\\#J\\le\\sigma(s)\\) and \\(f:D\\to A^J\\) on coded sets. If \\(C_s(x\\mapsto f(x)_j)\\) holds for every \\(j\\), then \\(C_{s+1}(f)\\).</p>",
+    "proof": "<p>Choose sets \\(G_j\\) witnessing the hypotheses. For bit \\((j,p)\\) of <a href=\"#X015571N00016\">the family</a> use the computation at \\(p\\) with \\(G_j\\), <a href=\"#X017899N00003\">enlarged</a> to \\(\\bigcup_jG_j\\). The union has size at most \\(\\#J\\,\\sigma(s)\\le\\sigma(s+1)\\) by <a href=\"#X013178N00027\">the scale product bound</a>.</p>"
+  },
+  {
+    "id": "X017899N00018",
+    "start": 103,
+    "end": 105,
+    "name": "Circuit.HasCircuitOfLevel.of_bits",
+    "kind": "Theorem",
+    "title": "Reassembling a coded output from bits",
+    "body": "<p>Let \\(g:A\\to B\\) be a map of coded sets with \\(s(B)\\le\\sigma(s)\\). If each Boolean function \\(x\\mapsto c_B(g(x))_p\\) satisfies \\(C_s\\), then \\(C_{s+1}(g)\\).</p>",
+    "proof": "<p>The bit index set has <a href=\"#X015571N00017\">size \\(s(B)\\)</a>. By <a href=\"#X017899N00017\">parallel computation</a> the whole family of bits has level \\(s+1\\). Each Boolean has one bit, so <a href=\"#X017899N00013\">copying</a> from the position \\((p,*)\\) gives precisely output bit \\(p\\) of \\(g\\).</p>"
+  },
+  {
+    "id": "X017899N00019",
+    "start": 108,
+    "end": 123,
+    "name": "Circuit.HasCircuitOfLevel.foldr",
+    "kind": "Theorem",
+    "title": "A right fold of bounded length",
+    "body": "<p>Let \\(D,A\\) be coded and \\(J\\) any set. For \\(f:D\\times J\\times A\\to A\\) suppose every step \\((x,u)\\mapsto f(x,j,u)\\) has \\(C_s\\) for fixed \\(j\\). Given \\(a\\in A\\) and a list \\(L\\) in \\(J\\) of length at most \\(\\sigma(s)\\), its right fold \\(F_L(x)\\) with initial value \\(a\\) and these steps satisfies \\(C_{s+1}\\).</p>",
+    "proof": "<p>Prove by induction that \\(\\operatorname{length}(L)\\sigma(s)\\) words suffice. For the empty list the output is <a href=\"#X017899N00010\">constant</a>. For \\(j::L\\), let \\(G\\) compute \\(F_L\\) and \\(H\\) compute the step at \\(j\\). The input \\((x,F_L(x))\\) to this step is computed with \\(G\\) alone, since the first part consists of input bits. By <a href=\"#X017899N00004\">substitution</a> we need at most</p><div class=\"formula\">\\(\\#G+\\#H\\le(\\operatorname{length}(L)+1)\\sigma(s)\\)</div><p>words to obtain \\(f(x,j,F_L(x))\\). This proves the induction. The length bound and <a href=\"#X013178N00027\">scale multiplication</a> give the claimed level without any finiteness assumption on \\(J\\).</p>"
+  },
+  {
+    "id": "X017899N00020",
+    "start": 125,
+    "end": 131,
+    "name": "Circuit.HasCircuitOfLevel.table",
+    "kind": "Theorem",
+    "title": "A table on a short input",
+    "body": "<p>Suppose \\(A,B\\) are coded and \\(s(A)\\le\\ell+8\\). Every map \\(g:A\\to B\\) satisfies \\(C_{s+1}(g)\\) for any \\(\\sigma,s\\).</p>",
+    "proof": "<p>Use <a href=\"#X017899N00006\">padding</a> to embed \\(A\\) by \\(e\\) into \\(\\mathbb B^{\\ell+8}\\). Extend \\(g\\) along \\(e\\) to a function \\(F\\) on all words, using injectivity for consistency and nonemptiness of \\(B\\) off the image. For \\(F\\) use the singleton set containing the identity word. Its inputs are the word's own bits, so <a href=\"#X017899N00002\">the gate rule</a> reads each desired output bit by the table \\(w\\mapsto c_B(F(w))_p\\). The singleton is allowed since <a href=\"#X013178N00012\">\\(1\\le\\sigma(s)\\)</a>. Both \\(F\\) and \\(e\\) thus have level \\(s\\), and <a href=\"#X017899N00011\">composition</a> computes \\(g=F\\circ e\\) at level \\(s+1\\).</p>"
+  }
+]

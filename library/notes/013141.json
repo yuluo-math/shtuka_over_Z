@@ -5,9 +5,129 @@
     "end": 17,
     "name": "MeasureTheory.integrable_tsum_of_summable_integral_norm",
     "kind": "Theorem",
-    "title": "Integrability of the sum of a countable family",
-    "body": "<p>Let μ be a measure on a measurable space, I a countable index type and E a complete normed abelian group. For each i ∈ I, let Fᵢ be μ-integrable with values in E. If ∑ᵢ ∫ ‖Fᵢ(x)‖ dμ(x) is summable, then x ↦ ∑ᵢ Fᵢ(x) is μ-integrable.</p>",
-    "proof": "<p>The sum is almost everywhere strongly measurable because the summands are. For its norm, use the triangle inequality for a countable sum and integrate in the extended nonnegative reals.</p><div class=\"formula\">∫ ‖∑ᵢ Fᵢ(x)‖ dμ(x) ≤ ∫ ∑ᵢ ‖Fᵢ(x)‖ dμ(x) = ∑ᵢ ∫ ‖Fᵢ(x)‖ dμ(x).</div><p>The interchange uses nonnegativity and almost everywhere measurability of the norms. Each term on the right is the image of the corresponding real norm integral, by integrability. The summability hypothesis makes the right side finite.</p>"
+    "title": "Integrability from summable integrals of norms",
+    "body": "<p>Let \\((A,\\mu)\\) be a measure space, \\(I\\) countable and \\(E\\) a complete normed additive commutative group. Suppose each \\(F_i:A\\to E\\) is integrable and the family \\(\\big(\\int_A\\lVert F_i\\rVert\\,d\\mu\\big)_{i\\in I}\\) is summable. Then \\(x\\mapsto\\sum_{i\\in I}F_i(x)\\) is integrable.</p>",
+    "proof": "<p>A countable sum of almost everywhere strongly measurable functions is almost everywhere strongly measurable, with the sum assigned zero where it fails to converge. The extended norm of the sum is bounded by the sum of extended norms. Therefore Tonelli's theorem for nonnegative functions gives</p><div class=\"formula\">\\(\\int_A\\left\\lVert\\sum_i F_i(x)\\right\\rVert\\,d\\mu(x)\\le\\int_A\\sum_i\\lVert F_i(x)\\rVert\\,d\\mu(x)=\\sum_i\\int_A\\lVert F_i(x)\\rVert\\,d\\mu(x).\\)</div><p>Each nonnegative integral on the right agrees with the ordinary integral of the norm by integrability of \\(F_i\\). Their sum is finite by assumption, proving the assertion.</p>"
+  },
+  {
+    "id": "X013141N00002",
+    "start": 19,
+    "end": 29,
+    "name": "MeasureTheory.Integrable.tsum_mul_comp_add",
+    "kind": "Theorem",
+    "title": "Integrating a weighted sum of translates",
+    "body": "<p>Let \\(E\\) be an additive group with measurable translations and a left translation-invariant measure \\(\\mu\\). Let \\(W:E\\to\\mathbb C\\) be integrable, \\((a_i)_{i\\in I}\\) a summable complex family over a countable set and \\(v_i\\in E\\). Then \\(u\\mapsto\\sum_i a_iW(v_i+u)\\) is integrable and</p><div class=\"formula\">\\(\\int_E\\sum_i a_iW(v_i+u)\\,d\\mu(u)=\\left(\\sum_i a_i\\right)\\int_E W\\,d\\mu.\\)</div>",
+    "proof": "<p>Each translated and scaled function is integrable by left invariance. The integral of its norm is \\(\\lvert a_i\\rvert\\int_E\\lvert W\\rvert\\,d\\mu\\). These quantities are summable by absolute summability of the complex family. The <a href=\"#X013141N00001\">integrability criterion</a> applies, and the same norm bound permits integration term by term. By left invariance each integral is \\(a_i\\int_E W\\,d\\mu\\). Summing gives the displayed equality.</p>"
+  },
+  {
+    "id": "X013141N00003",
+    "start": 31,
+    "end": 44,
+    "name": "MeasureTheory.Integrable.tsum_comp_of_sum_map_eq",
+    "kind": "Theorem",
+    "title": "Integration over a countable sum of image measures",
+    "body": "<p>Let \\((A,\\mu)\\) and \\((B,\\rho)\\) be measure spaces, \\(I\\) countable and \\(T_i:A\\to B\\) measurable embeddings such that \\(\\rho=\\sum_i(T_i)_*\\mu\\). For a real Banach space \\(E\\) and an integrable \\(f:B\\to E\\), the function \\(x\\mapsto\\sum_i f(T_i x)\\) is integrable on \\(A\\) and</p><div class=\"formula\">\\(\\int_A\\sum_i f(T_i x)\\,d\\mu(x)=\\int_B f(y)\\,d\\rho(y).\\)</div>",
+    "proof": "<p>Each image measure is dominated by \\(\\rho\\), so \\(f\\) is integrable for it. The measurable embedding criterion for a pushforward then gives integrability of \\(f\\circ T_i\\). Moreover</p><div class=\"formula\">\\(\\sum_i\\int_A\\lVert f(T_i x)\\rVert\\,d\\mu(x)=\\sum_i\\int_B\\lVert f\\rVert\\,d((T_i)_*\\mu)=\\int_B\\lVert f\\rVert\\,d\\rho&lt;\\infty.\\)</div><p>By <a href=\"#X013141N00001\">integrability of the sum</a> and termwise integration, its integral is the sum of the integrals of \\(f\\circ T_i\\). Converting each back to the image measure and summing the measures yields the result.</p>"
+  },
+  {
+    "id": "X013141N00004",
+    "start": 50,
+    "end": 54,
+    "name": "AddMonoidHom.periodize",
+    "kind": "Definition",
+    "title": "Periodization along a homomorphism",
+    "body": "<p>Let \\(p:\\Gamma\\to A\\) be a homomorphism of abelian groups, \\(E\\) a topologized additive commutative monoid and \\(g:A\\to E\\). Define the periodization on \\(A/p(\\Gamma)\\) by</p><div class=\"formula\">\\(\\mathcal P_p g([a])=\\sum_{\\gamma\\in\\Gamma}g(p(\\gamma)+a),\\)</div><p>using the unordered sum with the convention of zero for a nonsummable family.</p>",
+    "proof": "<p>If \\([a]=[b]\\), then \\(b=a+p(\\eta)\\) for some \\(\\eta\\in\\Gamma\\). The family at \\(b\\) has terms \\(g(p(\\gamma+\\eta)+a)\\). Translation by \\(\\eta\\) permutes \\(\\Gamma\\), so the unordered sum is unchanged. Hence the definition descends to the quotient.</p>"
+  },
+  {
+    "id": "X013141N00005",
+    "start": 56,
+    "end": 59,
+    "name": "AddMonoidHom.periodize_mul",
+    "kind": "Theorem",
+    "title": "Pulling a quotient factor out of periodization",
+    "body": "<p>Let \\(p:\\Gamma\\to A\\) be a homomorphism of abelian groups, \\(\\pi:A\\to A/p(\\Gamma)\\) the quotient, \\(g:A\\to\\mathbb C\\) and \\(F:A/p(\\Gamma)\\to\\mathbb C\\). Then</p><div class=\"formula\">\\(\\mathcal P_p\\big(g\\,(F\\circ\\pi)\\big)=(\\mathcal P_p g)F.\\)</div>",
+    "proof": "<p>Evaluate at \\([a]\\). Since \\(\\pi(p(\\gamma)+a)=[a]\\), the second factor in every term of the <a href=\"#X013141N00004\">periodization</a> is \\(F([a])\\). A fixed complex scalar factors out of the unordered sum. For a nonzero scalar this also preserves nonsummability, and for the zero scalar both sides vanish.</p>"
+  },
+  {
+    "id": "X013141N00006",
+    "start": 67,
+    "end": 71,
+    "name": "instMeasurableAddQuotientAddSubgroup",
+    "kind": "Proposition",
+    "title": "Measurability of translations on a quotient",
+    "body": "<p>Let \\(A\\) be an abelian group with a measurable space structure for which translations are measurable, and \\(H\\subseteq A\\) a subgroup. Left and right translation by each fixed class in \\(A/H\\) are measurable for the quotient measurable structure.</p>",
+    "proof": "<p>Represent the class by \\(b\\in A\\) and write \\(\\pi:A\\to A/H\\). On precomposing the two translations with \\(\\pi\\) we obtain \\(a\\mapsto\\pi(b+a)\\) and \\(a\\mapsto\\pi(a+b)\\). Both are measurable. The defining property of the quotient measurable structure now proves the two claims.</p>"
+  },
+  {
+    "id": "X013141N00007",
+    "start": 73,
+    "end": 74,
+    "name": "instMeasurableNegQuotientAddSubgroup",
+    "kind": "Proposition",
+    "title": "Measurability of negation on a quotient",
+    "body": "<p>Let \\(A\\) be an abelian group with measurable negation and \\(H\\subseteq A\\) a subgroup. Negation on \\(A/H\\) is measurable for the quotient measurable structure.</p>",
+    "proof": "<p>For the quotient projection \\(\\pi\\), negation on classes precomposed with \\(\\pi\\) sends \\(a\\) to \\(\\pi(-a)\\). This map is measurable by the assumed measurability of negation and that of the projection. Apply the quotient measurability criterion.</p>"
+  },
+  {
+    "id": "X013141N00008",
+    "start": 77,
+    "end": 91,
+    "name": "MeasureTheory.sum_map_add_withDensity_of_tsum_eq_one",
+    "kind": "Theorem",
+    "title": "A partition of unity by translated densities",
+    "body": "<p>Let \\(A\\) be an abelian group with measurable translations and left translation-invariant measure \\(\\mu\\). For a countable set \\(\\Gamma\\), let \\(v:\\Gamma\\to A\\) and let \\(h:A\\to[0,\\infty]\\) be measurable with \\(\\sum_{\\gamma}h(a-v_\\gamma)=1\\) for every \\(a\\). If \\(\\rho=h\\mu\\) and \\(\\tau_v(a)=a+v\\), then</p><div class=\"formula\">\\(\\sum_{\\gamma\\in\\Gamma}(\\tau_{v_\\gamma})_*\\rho=\\mu.\\)</div>",
+    "proof": "<p>Test the measures on a nonnegative measurable function \\(g\\). Integrating over the sum of image measures, then inserting the density and translating, gives</p><div class=\"formula\">\\(\\begin{aligned}\\sum_\\gamma\\int_A g(a+v_\\gamma)h(a)\\,d\\mu(a)&amp;=\\sum_\\gamma\\int_A h(a-v_\\gamma)g(a)\\,d\\mu(a)\\\\&amp;=\\int_A\\left(\\sum_\\gamma h(a-v_\\gamma)\\right)g(a)\\,d\\mu(a).\\end{aligned}\\)</div><p>The second equality is the exchange of a countable nonnegative sum and an integral. The factor in parentheses is one by assumption, yielding the integral of \\(g\\) against \\(\\mu\\).</p>"
+  },
+  {
+    "id": "X013141N00009",
+    "start": 93,
+    "end": 131,
+    "name": "AddMonoidHom.exists_invariant_measure_integral_periodize",
+    "kind": "Theorem",
+    "title": "An invariant quotient measure that integrates periodizations",
+    "body": "<p>Let \\(p:\\Gamma\\to A\\) be a homomorphism of abelian groups with \\(\\Gamma\\) countable. Suppose translations and negation are measurable on \\(A\\) and \\(\\mu\\) is invariant under both. Let \\(f:A\\to\\mathbb C\\) be measurable. Assume that for every \\(a\\in A\\) the family \\(\\big(f(p(\\gamma)+a)\\big)_\\gamma\\) is summable and has some nonzero term. Then there is a translation- and negation-invariant measure \\(\\nu\\) on \\(Q=A/p(\\Gamma)\\) such that for every measurable integrable \\(g:A\\to\\mathbb C\\), the <a href=\"#X013141N00004\">periodization</a> is integrable and</p><div class=\"formula\">\\(\\int_Q\\mathcal P_p g\\,d\\nu=\\int_A g\\,d\\mu.\\)</div>",
+    "proof": "<p>Write \\(\\pi:A\\to Q\\) and set</p><div class=\"formula\">\\(H([a])=\\sum_\\gamma\\lvert f(p(\\gamma)+a)\\rvert,\\qquad h(a)=\\frac{\\lvert f(a)\\rvert}{H([a])}.\\)</div><p>The denominator is finite by absolute summability and positive by the nonvanishing assumption. The countable sum defining \\(H\\circ\\pi\\) is measurable, hence so is \\(h\\). The denominator is constant on each coset. Reindexing by \\(\\gamma\\mapsto-\\gamma\\) gives \\(\\sum_\\gamma h(a-p(\\gamma))=1\\). Put \\(\\rho=h\\mu\\) and \\(\\nu=\\pi_*\\rho\\). By the <a href=\"#X013141N00008\">density identity</a>, \\(\\mu=\\sum_\\gamma(\\tau_{p(\\gamma)})_*\\rho\\).</p><p>For \\(b\\in A\\) the reflection \\(x\\mapsto[b]-x\\) is measurable by <a href=\"#X013141N00006\">translation</a> and <a href=\"#X013141N00007\">negation</a>. For any nonnegative measurable \\(F\\) on \\(Q\\), invariance of \\(\\mu\\) under \\(a\\mapsto b-a\\) gives</p><div class=\"formula\">\\(\\begin{aligned}\\int_Q F([b]-x)\\,d\\nu(x)&amp;=\\int_A h(a)F([b-a])\\,d\\mu(a)\\\\&amp;=\\int_A h(b-a)F([a])\\,d\\mu(a)\\\\&amp;=\\sum_\\gamma\\int_A h(b-a-p(\\gamma))F([a])\\,d\\rho(a).\\end{aligned}\\)</div><p>The last equality uses the decomposition of \\(\\mu\\) and \\(\\pi(a+p(\\gamma))=\\pi(a)\\). Bring the sum inside. The partition of unity gives \\(\\int_A F([a])\\,d\\rho(a)=\\int_Q F\\,d\\nu\\). Thus every reflection preserves \\(\\nu\\). Taking \\(b=0\\) gives negation, and composing a reflection with negation gives each translation.</p><p>Finally \\(\\mathcal P_p g\\) is measurable by the quotient criterion, since its pullback is a countable sum of measurable functions. Integrability and the integral against \\(\\nu\\) can therefore be checked after pullback to \\(\\rho\\). The translations by \\(p(\\gamma)\\) are measurable embeddings, so <a href=\"#X013141N00003\">integration over the sum of image measures</a> applies to the decomposition of \\(\\mu\\). It gives integrability and the stated equality.</p>"
+  },
+  {
+    "id": "X013141N00010",
+    "start": 137,
+    "end": 142,
+    "name": "Complex.norm_exp_mul_le",
+    "kind": "Theorem",
+    "title": "A bound for the complex exponential in a strip",
+    "body": "<p>Let \\(a,b,t\\in\\mathbb R\\) and \\(s\\in\\mathbb C\\) with \\(a\\le\\Re s\\le b\\). Then \\(\\lvert e^{st}\\rvert\\le\\lvert e^{at}\\rvert+\\lvert e^{bt}\\rvert\\).</p>",
+    "proof": "<p>The left side equals \\(e^{(\\Re s)t}\\). For \\(t\\ge0\\) the exponent is at most \\(bt\\), while for \\(t\\le0\\) it is at most \\(at\\). The exponential is increasing and both terms on the right are nonnegative, proving the bound in either case.</p>"
+  },
+  {
+    "id": "X013141N00011",
+    "start": 144,
+    "end": 158,
+    "name": "norm_integral_mul_exp_le",
+    "kind": "Theorem",
+    "title": "A maximum bound for an exponential integral",
+    "body": "<p>Let \\((A,\\nu)\\) be a measure space, \\(X:A\\to\\mathbb R\\) and \\(\\phi:A\\to\\mathbb C\\). Put \\(F_z(u)=\\phi(u)e^{zX(u)}\\). If \\(F_a,F_b\\) are integrable for real \\(a,b\\) and \\(a\\le\\Re s\\le b\\), then</p><div class=\"formula\">\\(\\left\\lvert\\int_A F_s\\,d\\nu\\right\\rvert\\le\\max\\left\\{\\int_A\\lvert F_a\\rvert\\,d\\nu,\\int_A\\lvert F_b\\rvert\\,d\\nu\\right\\}.\\)</div><p>The integral is taken as zero for a nonintegrable function.</p>",
+    "proof": "<p>Write \\(\\Re s=pa+qb\\) with \\(p,q\\ge0\\) and \\(p+q=1\\). Convexity of the real exponential, applied at \\(aX(u),bX(u)\\) and multiplied by \\(\\lvert\\phi(u)\\rvert\\), gives \\(\\lvert F_s(u)\\rvert\\le p\\lvert F_a(u)\\rvert+q\\lvert F_b(u)\\rvert\\). The right side is integrable. The norm of the integral is bounded by its integral, which is a convex combination of the two endpoint norm integrals and therefore at most their maximum. If \\(F_s\\) is nonintegrable, the convention gives the bound directly.</p>"
+  },
+  {
+    "id": "X013141N00012",
+    "start": 163,
+    "end": 165,
+    "name": "aestronglyMeasurable_of_mul_exp",
+    "kind": "Theorem",
+    "title": "Recovering measurability from an exponential weight",
+    "body": "<p>Let \\((A,\\nu)\\) be a measure space, \\(X:A\\to\\mathbb R\\) measurable, \\(\\phi:A\\to\\mathbb C\\) and \\(s\\in\\mathbb C\\). If \\(u\\mapsto\\phi(u)e^{sX(u)}\\) is integrable, then \\(\\phi\\) is almost everywhere strongly measurable.</p>",
+    "proof": "<p>The integrable function is almost everywhere strongly measurable. Multiply it by the measurable function \\(u\\mapsto e^{-sX(u)}\\), which is strongly measurable as a complex-valued measurable function. The product is almost everywhere strongly measurable and equals \\(\\phi\\) by the exponential addition law.</p>"
+  },
+  {
+    "id": "X013141N00013",
+    "start": 167,
+    "end": 191,
+    "name": "hasDerivAt_integral_mul_exp",
+    "kind": "Theorem",
+    "title": "Differentiation of an exponential integral inside a strip",
+    "body": "<p>Let \\((A,\\nu)\\) be a measure space, \\(X:A\\to\\mathbb R\\) measurable and \\(\\phi:A\\to\\mathbb C\\). Write \\(F_z(u)=\\phi(u)e^{zX(u)}\\) and \\(I(z)=\\int_A F_z\\,d\\nu\\). Let \\(a,b\\in\\mathbb R\\) with \\(F_a,F_b\\) integrable. If \\(a&lt;\\Re s&lt;b\\), then \\(F_s X\\) is integrable and \\(I\\) has complex derivative</p><div class=\"formula\">\\(I'(s)=\\int_A \\phi(u)e^{sX(u)} X(u)\\,d\\nu(u).\\)</div>",
+    "proof": "<p>Choose \\(r&gt;0\\) so the closed disk \\(\\overline B(s,r)\\) lies in \\(a\\le\\Re z\\le b\\). For every \\(z\\) in this disk the <a href=\"#X013141N00010\">strip estimate</a> gives \\(\\lvert F_z(u)\\rvert\\le M(u)\\), where \\(M=\\lvert F_a\\rvert+\\lvert F_b\\rvert\\) is integrable. By <a href=\"#X013141N00012\">removing one weight</a>, \\(\\phi\\) is almost everywhere strongly measurable. Thus every \\(F_z\\) is almost everywhere strongly measurable and in particular \\(F_s\\) is integrable.</p><p>For fixed \\(u\\) the integrand is entire in \\(z\\) with derivative \\(F_z(u)X(u)\\). When \\(\\lvert z-s\\rvert&lt;r/2\\), the circle of radius \\(r/2\\) about \\(z\\) lies in \\(\\overline B(s,r)\\). Cauchy's derivative estimate therefore gives</p><div class=\"formula\">\\(\\lvert F_z(u)X(u)\\rvert\\le\\frac{M(u)}{r/2}.\\)</div><p>This bound is integrable and independent of \\(z\\) in the smaller disk. The derivative at \\(s\\) is almost everywhere strongly measurable as a product with \\(X\\). The local dominated differentiation theorem now gives its integrability and the displayed derivative of \\(I\\).</p>"
   },
   {
     "id": "X013141N00014",
@@ -15,8 +135,8 @@
     "end": 199,
     "name": "differentiable_integral_mul_exp",
     "kind": "Theorem",
-    "title": "Holomorphy from integrability on two half-planes",
-    "body": "<p>Let ν be a measure on a measurable space, X a measurable real-valued function and φ complex-valued. For each s with Re(s) &gt; 1, suppose both φ exp(sX) and φ exp((1 − s)X) are integrable. Then the function</p><div class=\"formula\">s ↦ ∫ φ(u) exp(sX(u)) dν(u)</div><p>is complex differentiable everywhere.</p>",
-    "proof": "<p>Fix s and put b = |Re(s)| + 2 and a = 1 − b. Then b &gt; 1 and a &lt; Re(s) &lt; b. Apply the two hypotheses at the real parameter b. They give integrability at exponents a and b respectively, using the second hypothesis for a.</p><p>The <a href=\"#X013141N00013\">differentiation theorem inside a strip</a> gives the derivative at s, with integrand φ(u) exp(sX(u)) X(u). Since s was arbitrary, differentiability holds on ℂ.</p>"
+    "title": "Entire continuation from two half-plane bounds",
+    "body": "<p>Let \\((A,\\nu)\\) be a measure space, \\(X:A\\to\\mathbb R\\) measurable and \\(\\phi:A\\to\\mathbb C\\). For every \\(z\\in\\mathbb C\\) with \\(\\Re z&gt;1\\), suppose both \\(u\\mapsto\\phi(u)e^{zX(u)}\\) and \\(u\\mapsto\\phi(u)e^{(1-z)X(u)}\\) are integrable. Then</p><div class=\"formula\">\\(s\\longmapsto\\int_A\\phi(u)e^{sX(u)}\\,d\\nu(u)\\)</div><p>is entire.</p>",
+    "proof": "<p>Fix \\(s\\in\\mathbb C\\) and put \\(b=\\lvert\\Re s\\rvert+2\\) and \\(a=1-b\\). Then \\(b&gt;1\\), so the two hypotheses at the real parameter \\(b\\) give integrability at \\(b\\) and \\(a\\). Since \\(a&lt;\\Re s&lt;b\\), the <a href=\"#X013141N00013\">strip differentiation theorem</a> gives complex differentiability at \\(s\\). This holds at every \\(s\\).</p>"
   }
 ]

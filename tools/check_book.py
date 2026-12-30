@@ -9,6 +9,7 @@ import re
 def main():
     directory = js('monograph')
     captions = read(ROOT/'content'/'subsections.json')
+    plans = read(ROOT/'content'/'reading-order.json')
     assert set(captions) <= set(directory['heads'])
     edition = js('edition')
     report = read(BOOK/'coverage.json')
@@ -124,6 +125,18 @@ def main():
                 assert where[i][0]==sid
                 assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
             assert len(section['steps'])==count['subsections']==head['steps']
+            assert set(section.get('order',{}))==set(map(str,section['files'])) & plans.keys()
+            for file,order in section.get('order',{}).items():
+                i=int(file)
+                assert i not in keys and sorted(order)==list(range(expected[i])),file
+                keys[i]=[tag(i,j+1) for j in order]
+                actual=[]
+                for title,anchor,_,segments in section['steps']:
+                    for m,a,z in segments:
+                        if m==i:
+                            assert len(segments)==1 and anchor==keys[i][a],file
+                            actual.append([title,[j+1 for j in order[a:z]]])
+                assert actual==plans[file],file
             if vol=='12' or sid.startswith('11.4.') or sid in {f'3.2.{i}' for i in range(21,27)}:
                 assert len(head.get('transitions',{}))==len(section['steps']), (sid,'missing introduction')
             if sid in captions:

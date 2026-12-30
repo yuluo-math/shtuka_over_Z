@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X020138N00001",
+    "start": 7,
+    "end": 10,
+    "name": "HasSmoothMean",
+    "kind": "Definition",
+    "title": "A smooth mean under dilation",
+    "body": "<p>For \\(w:\\mathbb R\\to\\mathbb C\\) and \\(c\\in\\mathbb C\\), say that \\(w\\) has smooth mean \\(c\\) if the following holds for every smooth compactly supported real function \\(p\\) on \\(\\mathbb R\\). For all sufficiently large real \\(T\\), the product \\(p(x)w(Tx)\\) is integrable on \\((0,\\infty)\\), and</p><div class=\"formula\">\\(\\lim_{T\\to+\\infty}\\int_0^\\infty p(x)w(Tx)\\,dx=c\\int_0^\\infty p(x)\\,dx.\\)</div><p>The threshold for integrability may depend on the test function.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020138N00002",
+    "start": 16,
+    "end": 19,
+    "name": "HasSmoothMean.const",
+    "kind": "Theorem",
+    "title": "The smooth mean of a constant",
+    "body": "<p>For every \\(c\\in\\mathbb C\\), the constant function \\(w(u)=c\\) has <a href=\"#X020138N00001\">smooth mean</a> \\(c\\).</p>",
+    "proof": "<p>A smooth compactly supported \\(p\\) is continuous and integrable, so \\(p(x)c\\) is integrable on the positive half-line for every \\(T\\). Its integral is the constant \\(c\\int_0^\\infty p(x)\\,dx\\), and thus has the required limit.</p>"
+  },
+  {
+    "id": "X020138N00003",
+    "start": 21,
+    "end": 29,
+    "name": "HasSmoothMean.mul_add",
+    "kind": "Theorem",
+    "title": "Linear combinations of smooth means",
+    "body": "<p>Suppose \\(w,w':\\mathbb R\\to\\mathbb C\\) have <a href=\"#X020138N00001\">smooth means</a> \\(c,c'\\) respectively. For every \\(b\\in\\mathbb C\\) the function \\(bw+w'\\) has smooth mean \\(bc+c'\\).</p>",
+    "proof": "<p>Fix a smooth compactly supported real test function \\(p\\). For sufficiently large \\(T\\) both products \\(p(x)w(Tx)\\) and \\(p(x)w'(Tx)\\) are integrable on the positive half-line. Their linear combination is integrable and its integral is the corresponding linear combination of their integrals. Multiplying the first limit by \\(b\\) and adding the second yields \\((bc+c')\\int_0^\\infty p(x)\\,dx\\).</p>"
+  },
+  {
+    "id": "X020138N00004",
+    "start": 31,
+    "end": 61,
+    "name": "HasSmoothMean.eventually_sum_mul_le",
+    "kind": "Theorem",
+    "title": "A uniform bound for weighted dilates",
+    "body": "<p>Suppose \\(w:\\mathbb R\\to\\mathbb C\\) has <a href=\"#X020138N00001\">smooth mean</a> \\(c\\), and let \\(b&lt;\\Re c\\) be real. For all sufficiently large \\(T\\) the following holds simultaneously for every finite index set \\(S\\), real weights \\(a_i\\ge0\\), real scales \\(t_i\\ge T\\) and \\(B\\in\\mathbb R\\). If</p><div class=\"formula\">\\(\\sum_{i\\in S}a_i\\Re w(t_i y)\\le B\\qquad(1&lt;y&lt;3),\\)</div><p>then \\(\\sum_{i\\in S}a_i b\\le B\\).</p>",
+    "proof": "<p>Choose a nonnegative smooth bump centered at \\(2\\) with inner radius \\(1/2\\) and outer radius \\(1\\), normalized to integral one. Write \\(p\\) for this bump. It vanishes outside \\((1,3)\\) and has integral one on the positive half-line. Put \\(f_t(y)=\\Re(p(y)w(ty))\\). By the smooth mean property and passage to real parts, \\(f_t\\) is integrable for sufficiently large \\(t\\) and its integral tends to \\(\\Re c&gt;b\\). Choose \\(T\\) so that the integral is at least \\(b\\) and integrability holds for every \\(t\\ge T\\).</p><p>For the given weights and scales we have \\(\\sum_i a_i f_{t_i}(y)\\le p(y)B\\), by the assumed inequality wherever \\(p(y)\\ne0\\) and by vanishing elsewhere. Nonnegativity of the weights and finite additivity of the integral now give</p><div class=\"formula\">\\(\\sum_i a_i b\\le \\int_0^\\infty\\sum_i a_i f_{t_i}(y)\\,dy\\le B\\int_0^\\infty p(y)\\,dy=B.\\)</div>"
+  },
+  {
+    "id": "X020138N00005",
+    "start": 65,
+    "end": 111,
+    "name": "hasSmoothMean_zero_of_norm_laplace_le",
+    "kind": "Theorem",
+    "title": "Vanishing smooth mean from a strip estimate",
+    "body": "<p>Let \\(w:\\mathbb R\\to\\mathbb C\\) and \\(M\\in\\mathbb R\\). Suppose the <a href=\"#X017891N00001\">Laplace integral</a> converges whenever \\(0&lt;\\Re z\\le1\\) and</p><div class=\"formula\">\\(\\lvert\\mathcal Lw(z)\\rvert\\le M\\left(\\frac{\\lvert z\\rvert}{\\Re z}\\right)^2\\)</div><p>on this strip. Then \\(w\\) has <a href=\"#X020138N00001\">smooth mean</a> zero.</p>",
+    "proof": "<p>Fix a smooth compactly supported real test function \\(p\\). Put \\(s(t)=1+2\\pi\\mathrm i t\\) and \\(F_T(t,x)=w(Tx)e^{-s(t)x}\\). For \\(T\\ge1\\) we have \\(\\Re(s(t)/T)=1/T\\in(0,1]\\). Substitution \\(u=Tx\\) gives integrability of \\(F_T(t,\\cdot)\\) on \\((0,\\infty)\\) and</p><div class=\"formula\">\\(\\left\\lvert\\int_0^\\infty F_T(t,x)\\,dx\\right\\rvert=T^{-1}\\lvert\\mathcal Lw(s(t)/T)\\rvert\\le\\frac M T\\lvert s(t)\\rvert^2.\\)</div><p>The smooth compactly supported function \\(p(x)e^x\\) is Schwartz. Choose its inverse Fourier transform \\(P\\), so \\(\\widehat P(x)=p(x)e^x\\) with kernel \\(e^{-2\\pi\\mathrm i tx}\\). Then \\(p(x)w(Tx)=F_T(0,x)\\widehat P(x)\\), integrable on the half-line because \\(\\widehat P\\) is bounded. Since \\(P\\) and \\(F_T(0,\\cdot)\\) on their respective domains are integrable, we may interchange their integrals. Using \\(e^{-2\\pi\\mathrm i tx}F_T(0,x)=F_T(t,x)\\) yields</p><div class=\"formula\">\\(\\int_0^\\infty p(x)w(Tx)\\,dx=\\int_{\\mathbb R}\\left(\\int_0^\\infty F_T(t,x)\\,dx\\right)P(t)\\,dt.\\)</div><p>Multiplying the Schwartz function \\(P\\) by \\(s(t)^2\\) preserves integrability. The first estimate therefore bounds the modulus of the last integral by</p><div class=\"formula\">\\(\\frac M T\\int_{\\mathbb R}\\lvert s(t)^2P(t)\\rvert\\,dt.\\)</div><p>This tends to zero. We have obtained both eventual integrability and the desired limit.</p>"
+  },
+  {
+    "id": "X020138N00006",
+    "start": 113,
+    "end": 145,
+    "name": "HasTemperedLaplace.hasSmoothMean",
+    "kind": "Theorem",
+    "title": "A simple pole determines the smooth mean",
+    "body": "<p>Let \\(\\rho,c\\in\\mathbb C\\) and suppose \\(f:\\mathbb R\\to\\mathbb C\\) has a <a href=\"#X017891N00007\">tempered Laplace transform</a> at \\(\\Re\\rho\\). If</p><div class=\"formula\">\\(\\mathcal Lf(s)-\\frac c{s-\\rho}=O(1)\\qquad(s\\to\\rho,\\ \\Re s&gt;\\Re\\rho),\\)</div><p>then \\(u\\mapsto f(u)e^{-\\rho u}\\) has <a href=\"#X020138N00001\">smooth mean</a> \\(c\\).</p>",
+    "proof": "<p>Put \\(w(u)=f(u)e^{-\\rho u}-c\\). Choose \\(A\\) from tempered growth and \\(B,r&gt;0\\) bounding the modulus of the given difference by \\(B\\) for \\(0&lt;\\lvert s-\\rho\\rvert&lt;r\\) in the specified half-plane. For \\(0&lt;\\sigma=\\Re z\\le1\\), tempered convergence at \\(\\rho+z\\) and the <a href=\"#X017891N00003\">constant transform</a> at \\(z\\) show that \\(\\mathcal Lw(z)\\) converges and</p><div class=\"formula\">\\(\\mathcal Lw(z)=\\mathcal Lf(\\rho+z)-c/z.\\)</div><p>When \\(\\lvert z\\rvert&lt;r\\) its modulus is at most \\(B\\le B(\\lvert z\\rvert/\\sigma)^2\\). When \\(\\lvert z\\rvert\\ge r\\), use \\(\\sigma^2\\le\\sigma\\le\\lvert z\\rvert\\) and the tempered estimate to get</p><div class=\"formula\">\\(\\lvert\\mathcal Lw(z)\\rvert\\le\\frac A{\\sigma^2}+\\frac{\\lvert c\\rvert}{\\lvert z\\rvert}\\le\\frac{\\lvert A\\rvert+\\lvert c\\rvert}{r^2}\\left(\\frac{\\lvert z\\rvert}{\\sigma}\\right)^2.\\)</div><p>Taking the larger of \\(B\\) and \\((\\lvert A\\rvert+\\lvert c\\rvert)/r^2\\) supplies the <a href=\"#X020138N00005\">strip estimate</a>, so \\(w\\) has smooth mean zero. Adding the <a href=\"#X020138N00002\">constant</a> \\(c\\) by <a href=\"#X020138N00003\">linearity</a> gives the asserted mean.</p>"
+  }
+]

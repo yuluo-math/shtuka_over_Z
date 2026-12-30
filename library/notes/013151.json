@@ -1,13 +1,173 @@
 [
   {
+    "id": "X013151N00001",
+    "start": 8,
+    "end": 8,
+    "name": "Circuit.propIndicator",
+    "kind": "Definition",
+    "title": "The indicator of a proposition",
+    "body": "<p>In any set \\(R\\) with distinguished elements \\(0\\) and \\(1\\), put \\(\\mathbf1_R(P)=1\\) when \\(P\\) holds and \\(\\mathbf1_R(P)=0\\) otherwise. Classical case distinction defines this indicator even if no decision procedure for \\(P\\) has been specified.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013151N00002",
+    "start": 13,
+    "end": 13,
+    "name": "Circuit.propIndicator_true",
+    "kind": "Theorem",
+    "title": "Indicator of truth",
+    "body": "<p>For a commutative monoid with zero \\(R\\), \\(\\mathbf1_R(\\mathrm{true})=1\\).</p>",
+    "proof": "<p>Truth holds, so <a href=\"#X013151N00001\">the defining choice</a> selects the value one.</p>"
+  },
+  {
+    "id": "X013151N00003",
+    "start": 15,
+    "end": 15,
+    "name": "Circuit.propIndicator_false",
+    "kind": "Theorem",
+    "title": "Indicator of falsehood",
+    "body": "<p>For a commutative monoid with zero \\(R\\), \\(\\mathbf1_R(\\mathrm{false})=0\\).</p>",
+    "proof": "<p>Falsehood cannot hold, so <a href=\"#X013151N00001\">the indicator</a> takes its second value, zero.</p>"
+  },
+  {
+    "id": "X013151N00004",
+    "start": 17,
+    "end": 17,
+    "name": "Circuit.propIndicator_of_neg",
+    "kind": "Theorem",
+    "title": "Vanishing under a negation",
+    "body": "<p>Let \\(R\\) be a commutative monoid with zero. If \\(\\neg P\\) then \\(\\mathbf1_R(P)=0\\).</p>",
+    "proof": "<p>The given negation rules out the first case of <a href=\"#X013151N00001\">the definition</a>, leaving zero.</p>"
+  },
+  {
+    "id": "X013151N00005",
+    "start": 19,
+    "end": 20,
+    "name": "Circuit.propIndicator_eq_ite",
+    "kind": "Theorem",
+    "title": "Computing an indicator by a decision",
+    "body": "<p>Let \\(R\\) be a commutative monoid with zero and \\(P\\) a decidable proposition. A decision for \\(P\\) returning \\(1\\) on success and \\(0\\) on failure gives \\(\\mathbf1_R(P)\\).</p>",
+    "proof": "<p>If \\(P\\) holds, both the given decision and <a href=\"#X013151N00001\">the classical choice</a> give one. If \\(\\neg P\\), both give zero. This proves agreement independently of the decision used.</p>"
+  },
+  {
+    "id": "X013151N00006",
+    "start": 22,
+    "end": 24,
+    "name": "Circuit.intCast_propIndicator",
+    "kind": "Theorem",
+    "title": "Changing coefficients of an indicator",
+    "body": "<p>For any commutative ring \\(R\\) and proposition \\(P\\), the image of \\(\\mathbf1_{\\mathbb Z}(P)\\) under \\(\\mathbb Z\\to R\\) equals \\(\\mathbf1_R(P)\\).</p>",
+    "proof": "<p>For true \\(P\\) the <a href=\"#X013151N00001\">integer indicator</a> is one, whose image is \\(1_R\\). For false \\(P\\) it is zero, whose image is \\(0_R\\). These are exactly the two values in \\(R\\).</p>"
+  },
+  {
+    "id": "X013151N00007",
+    "start": 26,
+    "end": 27,
+    "name": "Circuit.propIndicator_and",
+    "kind": "Theorem",
+    "title": "Conjunction as a product",
+    "body": "<p>For a commutative monoid with zero \\(R\\) and propositions \\(P,Q\\),</p><div class=\"formula\">\\(\\mathbf1_R(P\\land Q)=\\mathbf1_R(P)\\mathbf1_R(Q).\\)</div>",
+    "proof": "<p>If \\(P\\) holds, both sides are \\(\\mathbf1_R(Q)\\) by the identity law. If \\(\\neg P\\), both \\(P\\) and \\(P\\land Q\\) have <a href=\"#X013151N00004\">zero indicator</a>, and zero annihilates the other factor.</p>"
+  },
+  {
+    "id": "X013151N00008",
+    "start": 29,
+    "end": 32,
+    "name": "Circuit.propIndicator_forall",
+    "kind": "Theorem",
+    "title": "Universal quantification as a product",
+    "body": "<p>For a finite index set \\(J\\), a family of propositions \\(P_j\\) and a commutative monoid with zero \\(R\\),</p><div class=\"formula\">\\(\\mathbf1_R(\\forall j,\\ P_j)=\\prod_{j\\in J}\\mathbf1_R(P_j).\\)</div>",
+    "proof": "<p>If every \\(P_j\\) holds, every factor is one and so is the product, including the empty product. Otherwise some \\(P_j\\) fails and <a href=\"#X013151N00004\">its zero factor</a> makes the product vanish, as does the indicator of the universal assertion.</p>"
+  },
+  {
+    "id": "X013151N00009",
+    "start": 34,
+    "end": 37,
+    "name": "Circuit.sum_propIndicator_eq_mul",
+    "kind": "Theorem",
+    "title": "Extracting a summand by equality",
+    "body": "<p>For a commutative ring \\(R\\), finite \\(J\\), \\(j\\in J\\) and \\(f:J\\to R\\),</p><div class=\"formula\">\\(\\sum_{i\\in J}\\mathbf1_R(i=j)f(i)=f(j).\\)</div>",
+    "proof": "<p>Use <a href=\"#X013151N00005\">the conditional expression</a> for the equality test. Every term with \\(i\\ne j\\) is zero, while the term at \\(j\\) is \\(1\\cdot f(j)=f(j)\\).</p>"
+  },
+  {
+    "id": "X013151N00010",
+    "start": 41,
+    "end": 43,
+    "name": "Circuit.solutionCount",
+    "kind": "Definition",
+    "title": "The number of satisfying assignments",
+    "body": "<p>Let \\(I\\) be an input set, \\(A\\) a finite auxiliary set with decidable equality and \\(D\\) a finite value set. For each ordered pair \\(u,v\\in I\\sqcup A\\), give a relation \\(r_{uv}\\) on \\(D\\times D\\). For \\(x:I\\to D\\) and \\(s:A\\to D\\) write \\([x,s]\\) for the combined assignment. Define the integer</p><div class=\"formula\">\\(Z_r(x)=\\sum_{s:A\\to D}\\mathbf1_{\\mathbb Z}\\!\\left(\\forall u,v,\\ r_{uv}([x,s](u),[x,s](v))\\right).\\)</div><p>The <a href=\"#X013151N00001\">indicator</a> counts each extension exactly once if it satisfies all pair constraints.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013151N00011",
+    "start": 50,
+    "end": 50,
+    "name": "Circuit.places",
+    "kind": "Notation",
+    "title": "Recording a list in a fixed number of positions",
+    "body": "<p>For a list \\(L\\) over \\(A\\) and a natural number \\(Q\\), let \\(p_Q(L)\\) be the \\(Q\\)-tuple in \\(A\\sqcup\\{\\bot\\}\\) whose entry at \\(i&lt;Q\\) is \\(L_i\\) if \\(i\\) is below the length, and the new symbol \\(\\bot\\) otherwise. This permits a uniform record even for shorter lists.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013151N00012",
+    "start": 52,
+    "end": 55,
+    "name": "Circuit.eq_of_places_eq",
+    "kind": "Theorem",
+    "title": "Recovering a list of bounded length",
+    "body": "<p>If lists \\(L,L'\\) over \\(A\\) have lengths at most \\(Q\\) and <a href=\"#X013151N00011\">their records</a> satisfy \\(p_Q(L)=p_Q(L')\\), then \\(L=L'\\).</p>",
+    "proof": "<p>Every index below the larger length is below \\(Q\\), so the two optional entries there agree. Thus neither list can end earlier than the other, and all entries before the common end are equal. These conditions determine the lists.</p>"
+  },
+  {
+    "id": "X013151N00013",
+    "start": 57,
+    "end": 57,
+    "name": "Circuit.ShortList",
+    "kind": "Notation",
+    "title": "Short lists",
+    "body": "<p>For any set \\(A\\), let \\(\\mathcal S(A)\\) consist of lists over \\(A\\) that are nonempty and have length at most four. These two constraints provide a bounded number of positions while guaranteeing a first entry.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013151N00014",
+    "start": 59,
+    "end": 59,
+    "name": "Circuit.ShortList.ne_nil",
+    "kind": "Theorem",
+    "title": "A short list has a first entry",
+    "body": "<p>If \\(L\\in\\mathcal S(A)\\) then \\(L\\) is different from the empty list.</p>",
+    "proof": "<p>The first defining condition of <a href=\"#X013151N00013\">a short list</a> is precisely \\(L\\ne[\\,]\\).</p>"
+  },
+  {
+    "id": "X013151N00015",
+    "start": 61,
+    "end": 61,
+    "name": "Circuit.ShortList.length_le",
+    "kind": "Theorem",
+    "title": "The length bound",
+    "body": "<p>Every \\(L\\in\\mathcal S(A)\\) has length at most four.</p>",
+    "proof": "<p>Read the second condition in <a href=\"#X013151N00013\">the definition</a> of \\(\\mathcal S(A)\\).</p>"
+  },
+  {
+    "id": "X013151N00016",
+    "start": 63,
+    "end": 63,
+    "name": "Circuit.ShortList.map",
+    "kind": "Definition",
+    "title": "Mapping a short list",
+    "body": "<p>For \\(f:A\\to B\\) define \\(\\mathcal S(f):\\mathcal S(A)\\to\\mathcal S(B)\\) by applying \\(f\\) to each entry in order. Mapping preserves length, so the resulting list is still nonempty with at most four entries, as required by <a href=\"#X013151N00013\">the two restrictions</a>.</p>",
+    "proof": ""
+  },
+  {
     "id": "X013151N00017",
     "start": 65,
     "end": 66,
     "name": "Circuit.ShortList.injective",
     "kind": "Theorem",
     "title": "Four positions determine a short list",
-    "body": "<p>For nonempty lists of length at most four over a type α, recording the entries in the four positions, with a missing entry marked by the empty option, gives an injective map.</p>",
-    "proof": "<p>If two records agree, the lists agree at all four positions. Both lengths are at most four, so the bounded-length equality criterion recovers equality of the underlying lists. Equality of the subtypes follows.</p>"
+    "body": "<p>The function \\(L\\mapsto p_4(L)\\) from <a href=\"#X013151N00013\">short lists</a> over \\(A\\) to \\((A\\sqcup\\{\\bot\\})^4\\) is injective.</p>",
+    "proof": "<p>If two records agree, both lists satisfy <a href=\"#X013151N00015\">the length bound</a>, so <a href=\"#X013151N00012\">the bounded record criterion</a> yields equality of the underlying lists. Membership in \\(\\mathcal S(A)\\) imposes conditions only, so this gives equality as short lists.</p>"
   },
   {
     "id": "X013151N00018",
@@ -15,9 +175,9 @@
     "end": 68,
     "name": "Instance at 68",
     "kind": "Instance",
-    "title": "A finite type of short lists",
-    "body": "<p>If α is finite with a specified enumeration, then the nonempty lists in α of length at most four admit a finite enumeration.</p>",
-    "proof": "<p>The <a href=\"#X013151N00017\">four-position encoding</a> injects the lists into a fourfold product of the finite option type on α. Pull back finiteness along that injection.</p>"
+    "title": "Finite enumeration of short lists",
+    "body": "<p>For finite \\(A\\) with a specified enumeration, <a href=\"#X013151N00013\">the set of short lists</a> \\(\\mathcal S(A)\\) admits a finite enumeration.</p>",
+    "proof": "<p>The <a href=\"#X013151N00017\">four-position encoding</a> embeds the set in \\((A\\sqcup\\{\\bot\\})^4\\), a finite set. Enumerating its image and taking the unique preimage of each record gives a finite enumeration of the short lists.</p>"
   },
   {
     "id": "X013151N00019",
@@ -25,8 +185,8 @@
     "end": 71,
     "name": "Circuit.ShortList.card_le",
     "kind": "Theorem",
-    "title": "Counting nonempty lists of length at most four",
-    "body": "<p>For a finite type α, the number of nonempty lists in α of length at most four is at most (|α| + 1)⁴.</p>",
-    "proof": "<p>Use the <a href=\"#X013151N00017\">injective encoding</a> into functions on four positions. Each position holds either an element of α or the symbol for an absent entry. The codomain has (|α| + 1)⁴ elements, giving the bound.</p>"
+    "title": "Counting short lists",
+    "body": "<p>For finite \\(A\\) the number of nonempty lists over \\(A\\) of length at most four satisfies \\(\\#\\mathcal S(A)\\le(\\#A+1)^4\\).</p>",
+    "proof": "<p>By <a href=\"#X013151N00017\">the injective encoding</a>, it suffices to count records. There are four positions and \\(\\#A+1\\) choices in each, including the absent symbol. The product rule gives the bound.</p>"
   }
 ]

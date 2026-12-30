@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X020137N00001",
+    "start": 19,
+    "end": 20,
+    "name": "TorusFourier.IsPeriodic",
+    "kind": "Definition",
+    "title": "Periodicity under the integer lattice",
+    "body": "<p>For a set \\(I\\) and a function \\(F:\\mathbb R^I\\to B\\), we call \\(F\\) periodic under the integer lattice if \\(F(t+n)=F(t)\\) for all \\(t\\in\\mathbb R^I\\) and \\(n\\in\\mathbb Z^I\\), viewing each integer coordinate as a real number.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020137N00002",
+    "start": 22,
+    "end": 23,
+    "name": "TorusFourier.coeff",
+    "kind": "Definition",
+    "title": "Fourier coefficients on the unit cube",
+    "body": "<p>Let \\(I\\) be finite and \\(F:\\mathbb R^I\\to\\mathbb C\\). Put \\(e(u)=\\exp(2\\pi\\mathrm i u)\\) and \\(n\\cdot t=\\sum_{i\\in I}n_i t_i\\). For \\(n\\in\\mathbb Z^I\\) define the coefficient</p><div class=\"formula\">\\(\\widehat F(n)=\\int_{[0,1]^I}e(-n\\cdot t)F(t)\\,dt,\\)</div><p>using Lebesgue measure. The definition uses the integral convention of zero when the integrand is nonintegrable.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020137N00003",
+    "start": 25,
+    "end": 28,
+    "name": "TorusFourier.coeff_add",
+    "kind": "Theorem",
+    "title": "Additivity of cube coefficients",
+    "body": "<p>For finite \\(I\\), continuous functions \\(F,G:\\mathbb R^I\\to\\mathbb C\\) and \\(n\\in\\mathbb Z^I\\), the <a href=\"#X020137N00002\">cube coefficients</a> satisfy \\(\\widehat{F+G}(n)=\\widehat F(n)+\\widehat G(n)\\).</p>",
+    "proof": "<p>Distribute the character \\(e(-n\\cdot t)\\) over the sum. Each resulting integrand is continuous on the compact cube, hence integrable there. Additivity of the integral gives the identity.</p>"
+  },
+  {
+    "id": "X020137N00004",
+    "start": 30,
+    "end": 31,
+    "name": "TorusFourier.coeff_smul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication of cube coefficients",
+    "body": "<p>For finite \\(I\\), any \\(a\\in\\mathbb C\\), \\(F:\\mathbb R^I\\to\\mathbb C\\) and \\(n\\in\\mathbb Z^I\\), one has \\(\\widehat{aF}(n)=a\\widehat F(n)\\).</p>",
+    "proof": "<p>In the <a href=\"#X020137N00002\">cube integral</a> write the integrand as \\(a(e(-n\\cdot t)F(t))\\) and factor out the constant. This identity extends to a nonintegrable integrand since a nonzero scalar preserves nonintegrability and the zero scalar gives zero on both sides.</p>"
+  },
+  {
+    "id": "X020137N00005",
+    "start": 33,
+    "end": 35,
+    "name": "TorusFourier.mFourier_coe",
+    "kind": "Theorem",
+    "title": "The torus character in real coordinates",
+    "body": "<p>For finite \\(I\\) write \\(\\mathbb T^I=(\\mathbb R/\\mathbb Z)^I\\) and \\(\\pi:\\mathbb R^I\\to\\mathbb T^I\\) for reduction of each coordinate. For \\(n\\in\\mathbb Z^I\\), the torus character \\(\\chi_n\\) satisfies \\(\\chi_n(\\pi(t))=e(n\\cdot t)\\) with the <a href=\"#X020137N00002\">exponential convention</a>.</p>",
+    "proof": "<p>The character is the product of the coordinate characters. On \\(\\pi(t)\\) its \\(i\\)th factor is \\(\\exp(2\\pi\\mathrm i n_i t_i)\\). Multiplying the finite family of exponentials adds the exponents, giving \\(e(\\sum_i n_i t_i)\\).</p>"
+  },
+  {
+    "id": "X020137N00006",
+    "start": 37,
+    "end": 40,
+    "name": "TorusFourier.isPeriodic_fourierChar",
+    "kind": "Theorem",
+    "title": "Periodicity of the Fourier kernel",
+    "body": "<p>Let \\(I\\) be finite and \\(n\\in\\mathbb Z^I\\). Then \\(t\\mapsto e(-n\\cdot t)\\) is <a href=\"#X020137N00001\">periodic under the integer lattice</a>.</p>",
+    "proof": "<p>By the <a href=\"#X020137N00005\">character formula</a> this function is the inverse of \\(\\chi_n(\\pi(t))\\). Since \\(\\pi(t+m)=\\pi(t)\\) for every integer vector \\(m\\), the inverse is unchanged by every such translation.</p>"
+  },
+  {
+    "id": "X020137N00007",
+    "start": 43,
+    "end": 50,
+    "name": "TorusFourier.IsPeriodic.exists_eq_comp",
+    "kind": "Theorem",
+    "title": "Descent to the product of circles",
+    "body": "<p>Let \\(I\\) be any set and \\(E\\) a set with a chosen zero. If \\(F:\\mathbb R^I\\to E\\) is <a href=\"#X020137N00001\">periodic</a>, there exists \\(G:\\mathbb T^I\\to E\\) with \\(F=G\\circ\\pi\\), where \\(\\pi\\) reduces each coordinate modulo \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Suppose \\(\\pi(x)=\\pi(y)\\). For every \\(i\\) there exists \\(n_i\\in\\mathbb Z\\) with \\(y_i-x_i=n_i\\). Collect these integers into \\(n\\in\\mathbb Z^I\\). Then \\(y=x+n\\) and periodicity gives \\(F(y)=F(x)\\). Define \\(G\\) on the image of \\(\\pi\\) by this common value on each fiber, using the chosen zero for any remaining points. The fiber calculation proves the required factorization.</p>"
+  },
+  {
+    "id": "X020137N00008",
+    "start": 57,
+    "end": 64,
+    "name": "TorusFourier.IsPeriodic.exists_forall_le",
+    "kind": "Theorem",
+    "title": "A minimum for a continuous periodic function",
+    "body": "<p>Let \\(I\\) be any set and \\(B\\) a linearly ordered topological space with closed principal lower sets. If \\(F:\\mathbb R^I\\to B\\) is continuous in the product topology and <a href=\"#X020137N00001\">periodic</a>, then some \\(x\\in\\mathbb R^I\\) satisfies \\(F(x)\\le F(y)\\) for every \\(y\\in\\mathbb R^I\\).</p>",
+    "proof": "<p>The product cube \\([0,1]^I\\) is compact and nonempty, so the continuous map attains its minimum there by the compact minimum theorem for a linear order with closed lower intervals. Choose a minimizer \\(x\\). For arbitrary \\(y\\) let \\(n_i=\\lfloor y_i\\rfloor\\). The vector \\(y-n\\) has all coordinates in \\([0,1)\\), and periodicity yields \\(F(y)=F(y-n)\\ge F(x)\\).</p>"
+  },
+  {
+    "id": "X020137N00009",
+    "start": 67,
+    "end": 69,
+    "name": "TorusFourier.IsPeriodic.exists_norm_le",
+    "kind": "Theorem",
+    "title": "A uniform norm bound for a periodic map",
+    "body": "<p>Let \\(I\\) be any set and \\(E\\) a seminormed additive group. For every continuous <a href=\"#X020137N00001\">periodic</a> \\(F:\\mathbb R^I\\to E\\) there is \\(C\\in\\mathbb R\\) with \\(\\lVert F(x)\\rVert\\le C\\) for all \\(x\\).</p>",
+    "proof": "<p>The real-valued function \\(x\\mapsto\\lVert F(x)\\rVert\\) is continuous and periodic. Apply the <a href=\"#X020137N00008\">minimum theorem</a> in the reversed order on \\(\\mathbb R\\), whose principal lower sets are ordinary closed upper rays. The resulting minimum in that order is the required maximum in the usual order.</p>"
+  },
+  {
+    "id": "X020137N00010",
+    "start": 71,
+    "end": 75,
+    "name": "TorusFourier.integral_cube_eq_integral_torus",
+    "kind": "Theorem",
+    "title": "Integration on the cube and the torus",
+    "body": "<p>Let \\(I\\) be finite and \\(E\\) a real normed vector space. Write \\(m\\) for product normalized Haar measure on \\(\\mathbb T^I\\) and \\(\\pi\\) for reduction modulo one. For \\(G:\\mathbb T^I\\to E\\),</p><div class=\"formula\">\\(\\int_{[0,1]^I}G(\\pi(t))\\,dt=\\int_{\\mathbb T^I}G(x)\\,dm(x).\\)</div>",
+    "proof": "<p>The closed cube and \\((0,1]^I\\) differ only on a finite union of null coordinate faces. The latter is a fundamental domain for the product of circle projections. The integral formula for the coordinate quotient on a unit interval, in its finite product form, identifies the integral of the pullback over \\((0,1]^I\\) with the integral for the product circle Haar measure. Replacing the domain by the closed cube proves the equality.</p>"
+  },
+  {
+    "id": "X020137N00011",
+    "start": 78,
+    "end": 96,
+    "name": "TorusFourier.IsPeriodic.integral_comp_mulVec_add",
+    "kind": "Theorem",
+    "title": "Invariance of the cube integral under integral affine maps",
+    "body": "<p>Let \\(I\\) be finite, \\(E\\) a real normed vector space and \\(F:\\mathbb R^I\\to E\\) <a href=\"#X020137N00001\">periodic</a>. For any \\(A\\in\\operatorname{GL}_I(\\mathbb Z)\\) and \\(v\\in\\mathbb R^I\\),</p><div class=\"formula\">\\(\\int_{[0,1]^I} F(At+v)\\,dt=\\int_{[0,1]^I} F(t)\\,dt.\\)</div>",
+    "proof": "<p>By <a href=\"#X020137N00007\">descent</a>, write \\(F=G\\circ\\pi\\). On the torus define \\(L(x)_i=\\sum_j A_{ij}x_j\\) by integer multiples in the circle. This is a continuous additive automorphism, with inverse supplied by \\(A^{-1}\\) over \\(\\mathbb Z\\). It preserves normalized Haar measure by surjectivity and is a measurable embedding by continuity and compactness. Also \\(\\pi(At+v)=L(\\pi(t))+\\pi(v)\\).</p><p>By <a href=\"#X020137N00010\">cube integration</a> the left side is the torus integral of \\(G(L(x)+\\pi(v))\\). Change variables by \\(L\\) and use translation invariance to obtain the integral of \\(G(x)\\). Applying the same cube formula to \\(G\\) gives the stated equality.</p>"
+  },
+  {
+    "id": "X020137N00012",
+    "start": 98,
+    "end": 112,
+    "name": "Real.integral_cube_tsum_translate",
+    "kind": "Theorem",
+    "title": "Unfolding a lattice sum over the unit cube",
+    "body": "<p>Let \\(I\\) be finite and \\(E\\) a real Banach space. If \\(f:\\mathbb R^I\\to E\\) is integrable for Lebesgue measure, then</p><div class=\"formula\">\\(\\int_{[0,1]^I}\\sum_{n\\in\\mathbb Z^I} f(x+n)\\,dx=\\int_{\\mathbb R^I} f(x)\\,dx.\\)</div>",
+    "proof": "<p>Take \\(C=[0,1)^I\\). The condition \\(x-n\\in C\\) is equivalent to \\(n_i=\\lfloor x_i\\rfloor\\) for every \\(i\\). Thus exactly one term of \\(\\sum_n\\mathbf1_C(x-n)\\) equals one and all others vanish. By the <a href=\"#X013141N00008\">translated density identity</a>, the translates by \\(n\\) of volume restricted to \\(C\\) sum to Lebesgue measure. Each translation is a measurable embedding. Apply <a href=\"#X013141N00003\">integration over the sum of image measures</a> to \\(f\\) to obtain the equality with domain \\(C\\). Changing to \\([0,1]^I\\) leaves the integral unchanged because the extra faces have measure zero.</p>"
+  },
+  {
+    "id": "X020137N00013",
+    "start": 116,
+    "end": 122,
+    "name": "TorusFourier.IsPeriodic.coeff_comp_add",
+    "kind": "Theorem",
+    "title": "The phase of a translated Fourier coefficient",
+    "body": "<p>Let \\(I\\) be finite and \\(F:\\mathbb R^I\\to\\mathbb C\\) <a href=\"#X020137N00001\">periodic</a>. For \\(s\\in\\mathbb R^I\\) and \\(n\\in\\mathbb Z^I\\),</p><div class=\"formula\">\\(\\widehat{F(\\,\\cdot+s)}(n)=e(n\\cdot s)\\widehat F(n).\\)</div>",
+    "proof": "<p>The product \\(t\\mapsto e(-n\\cdot t)F(t)\\) is periodic by <a href=\"#X020137N00006\">periodicity of the kernel</a>. Apply <a href=\"#X020137N00011\">integral invariance</a> to this product with \\(A=I\\) and translation \\(s\\). Thus \\(\\widehat F(n)\\) equals the integral of \\(e(-n\\cdot(t+s))F(t+s)\\). Multiplying by \\(e(n\\cdot s)\\) cancels the extra phase and leaves the <a href=\"#X020137N00002\">coefficient</a> on the left.</p>"
+  },
+  {
+    "id": "X020137N00014",
+    "start": 124,
+    "end": 126,
+    "name": "TorusFourier.coeff_comp_coe",
+    "kind": "Theorem",
+    "title": "Cube coefficients of a torus pullback",
+    "body": "<p>For finite \\(I\\) and \\(G:\\mathbb T^I\\to\\mathbb C\\), let \\(F=G\\circ\\pi\\) with \\(\\pi\\) the coordinate quotient. Then \\(\\widehat F(n)\\) equals the torus Fourier coefficient of \\(G\\) for every \\(n\\in\\mathbb Z^I\\).</p>",
+    "proof": "<p>Apply <a href=\"#X020137N00010\">the cube integral formula</a> to \\(x\\mapsto\\chi_{-n}(x)G(x)\\). By the <a href=\"#X020137N00005\">real-coordinate expression</a> the pullback is \\(e(-n\\cdot t)F(t)\\). Its cube integral is exactly the <a href=\"#X020137N00002\">coefficient</a>, and the torus integral is the corresponding coefficient of \\(G\\).</p>"
+  },
+  {
+    "id": "X020137N00015",
+    "start": 128,
+    "end": 136,
+    "name": "TorusFourier.IsPeriodic.hasSum_coeff",
+    "kind": "Theorem",
+    "title": "Fourier inversion for a continuous periodic function",
+    "body": "<p>Let \\(I\\) be finite and \\(F:\\mathbb R^I\\to\\mathbb C\\) continuous and <a href=\"#X020137N00001\">periodic</a>. Suppose the <a href=\"#X020137N00002\">coefficients</a> \\(\\widehat F(n)\\) are summable over \\(\\mathbb Z^I\\). At each \\(t\\in\\mathbb R^I\\) the Fourier series converges with sum</p><div class=\"formula\">\\(\\sum_{n\\in\\mathbb Z^I}\\widehat F(n)e(n\\cdot t)=F(t).\\)</div>",
+    "proof": "<p>Use <a href=\"#X020137N00007\">descent</a> to write \\(F=G\\circ\\pi\\). Each coordinate quotient is open and surjective, and their product is an open quotient map, so continuity of \\(F\\) implies continuity of \\(G\\). Its torus coefficients are the <a href=\"#X020137N00014\">cube coefficients</a>, hence summable. Apply Fourier inversion on the compact torus for a continuous function with summable coefficients at \\(\\pi(t)\\). The <a href=\"#X020137N00005\">character formula</a> turns the resulting series into the one displayed.</p>"
+  },
+  {
+    "id": "X020137N00016",
+    "start": 138,
+    "end": 154,
+    "name": "TorusFourier.exists_mFourierCoeff_eq",
+    "kind": "Theorem",
+    "title": "Constructing a torus function from summable coefficients",
+    "body": "<p>Let \\(I\\) be finite and \\((c_n)_{n\\in\\mathbb Z^I}\\) a summable complex family. There exists a continuous \\(G:\\mathbb T^I\\to\\mathbb C\\) with torus Fourier coefficients \\(c_n\\) and</p><div class=\"formula\">\\(G(\\pi(t))=\\sum_{n\\in\\mathbb Z^I}c_n e(n\\cdot t)\\qquad(t\\in\\mathbb R^I).\\)</div>",
+    "proof": "<p>Each torus character \\(\\chi_n\\) has supremum norm one. Thus \\(\\sum_n c_n\\chi_n\\) converges in the Banach space of continuous functions on the torus by absolute summability of \\(c\\). Denote its sum by \\(G\\). Point evaluation is continuous linear, so evaluation at \\(\\pi(t)\\) and the <a href=\"#X020137N00005\">character formula</a> give the displayed identity.</p><p>The inclusion of continuous functions into \\(L^2\\) for normalized Haar measure is continuous linear. Hence the same sum converges to the image of \\(G\\) in \\(L^2\\). Its \\(m\\)th Fourier coefficient is the inner product with \\(\\chi_m\\) in the first slot. By continuity of that functional and orthonormality,</p><div class=\"formula\">\\(\\langle\\chi_m,G\\rangle=\\sum_n c_n\\langle\\chi_m,\\chi_n\\rangle=\\sum_n c_n\\delta_{mn}=c_m.\\)</div>"
+  },
+  {
+    "id": "X020137N00017",
+    "start": 156,
+    "end": 159,
+    "name": "TorusFourier.coeff_tsum",
+    "kind": "Theorem",
+    "title": "Extracting a coefficient from a summable Fourier series",
+    "body": "<p>Let \\(I\\) be finite and \\(c:\\mathbb Z^I\\to\\mathbb C\\) summable. If \\(F(t)=\\sum_n c_n e(n\\cdot t)\\) on \\(\\mathbb R^I\\), then the <a href=\"#X020137N00002\">cube coefficient</a> at every \\(m\\in\\mathbb Z^I\\) is \\(\\widehat F(m)=c_m\\).</p>",
+    "proof": "<p>Take the <a href=\"#X020137N00016\">continuous torus function</a> with coefficients \\(c\\). Its pullback is exactly \\(F\\). By <a href=\"#X020137N00014\">comparison of coefficients</a> the cube coefficient of that pullback at \\(m\\) is the torus coefficient \\(c_m\\).</p>"
+  },
+  {
+    "id": "X020137N00018",
+    "start": 161,
+    "end": 168,
+    "name": "TorusFourier.integral_norm_tsum_sq",
+    "kind": "Theorem",
+    "title": "Parseval's formula for a summable family",
+    "body": "<p>Let \\(I\\) be finite and \\(c:\\mathbb Z^I\\to\\mathbb C\\) a summable family. Then</p><div class=\"formula\">\\(\\int_{[0,1]^I}\\left\\lvert\\sum_n c_n e(n\\cdot t)\\right\\rvert^2dt=\\sum_{n\\in\\mathbb Z^I}\\lvert c_n\\rvert^2.\\)</div>",
+    "proof": "<p>Choose the <a href=\"#X020137N00016\">continuous torus function</a> \\(G\\) with Fourier coefficients \\(c_n\\) and the given series as its pullback. By <a href=\"#X020137N00010\">cube integration</a> the left side is the integral of \\(\\lvert G\\rvert^2\\) for product Haar measure. The image of \\(G\\) in \\(L^2\\) agrees almost everywhere with \\(G\\), and its Fourier coefficients agree with the continuous-function coefficients. Parseval's identity for the orthonormal torus character basis gives precisely the sum on the right.</p>"
+  }
+]

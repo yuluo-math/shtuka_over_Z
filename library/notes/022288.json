@@ -1,0 +1,32 @@
+[
+  {
+    "id": "X022288N00001",
+    "start": 7,
+    "end": 7,
+    "name": "Circuit.Node",
+    "kind": "Notation",
+    "title": "Cyclic node addresses",
+    "body": "<p>For \\(k\\in\\mathbb N\\), take the node set \\(V_k=\\{0,\\ldots,2^k-1\\}\\) with addition modulo \\(2^k\\). Its <a href=\"#X015571N00025\">binary code</a> uses \\(k\\) bits, and addition of a fixed offset selects a neighboring address.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022288N00002",
+    "start": 12,
+    "end": 16,
+    "name": "Circuit.IsLocal",
+    "kind": "Definition",
+    "title": "A local test with bounded messages",
+    "body": "<p>Fix coded \\(A\\), node set \\(V_k\\), circuit parameters \\(\\ell,\\sigma,s\\) and bounds \\(w,P\\in\\mathbb N\\). A predicate \\(T(x,j)\\) on \\(x\\in A^{V_k}\\) at \\(j\\in V_k\\) is local with these bounds if there are a coded set \\(W\\) of width at most \\(w\\), a finite set \\(C\\) with \\(\\#C\\le P\\), offsets \\(\\delta:C\\to V_k\\) and maps</p><div class=\"formula\">\\(S:V_k\\times A\\to W,\\qquad U:V_k\\times A\\times W^C\\to\\mathrm{Prop}\\)</div><p>both satisfying <a href=\"#X017899N00005\">the level \\(s\\) circuit bound</a>, such that</p><div class=\"formula\">\\(T(x,j)=U\\!\\left(j,x_j,(S(j+\\delta_c,x_{j+\\delta_c}))_{c\\in C}\\right).\\)</div><p>The sender computes the same message function at each address, and the test uses its own address and value together with the received family.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022288N00003",
+    "start": 18,
+    "end": 39,
+    "name": "Circuit.IsLocal.extend",
+    "kind": "Theorem",
+    "title": "Adding one shifted message to a local test",
+    "body": "<p>Let \\(T\\) be <a href=\"#X022288N00002\">local</a> on \\(A\\) at level \\(s\\) with width \\(w\\) and count \\(P\\). For coded \\(B,M\\), let \\(r:V_k\\times B\\to A\\), \\(m:B\\to M\\) and \\(R:V_k\\times B\\times M\\times\\mathrm{Prop}\\to\\mathrm{Prop}\\) have level \\(t\\) for the same \\(\\ell,\\sigma\\). Assume \\(s\\le t\\), \\(w+s(M)\\le w'\\) and \\(P+1\\le P'\\le\\sigma(t)\\). For any \\(d\\in V_k\\) the following predicate is local at level \\(t+10\\) with bounds \\(w',P'\\).</p><div class=\"formula\">\\(R\\!\\left(j,y_j,m(y_{j+d}),T((r(i,y_i))_i,j)\\right).\\)</div>",
+    "proof": "<p>Choose witnesses \\(W,C,\\delta,S,U\\) for \\(T\\). Enlarge the channel set to \\(C\\sqcup\\{*\\}\\) with offset \\(d\\) at \\(*\\) and the old offsets elsewhere. Take messages in \\(W\\times M\\), sent by</p><div class=\"formula\">\\(S'(i,b)=(S(i,r(i,b)),m(b)).\\)</div><p>Given the received family \\(z\\), use</p><div class=\"formula\">\\(U'(j,b,z)=R\\!\\left(j,b,\\pi_2z_*,U(j,r(j,b),(\\pi_1 z_c)_{c\\in C})\\right).\\)</div><p>The width is \\(s(W)+s(M)\\le w'\\) and the number of channels is \\(\\#C+1\\le P'\\). Raise the old circuit bounds to \\(t\\). For the sender, <a href=\"#X017899N00012\">pairing</a> and <a href=\"#X017899N00011\">composition</a> give the first component by \\(t+2\\), the second by \\(t+1\\), and the pair by \\(t+3\\). For the test the projections, including the old family of first components, are <a href=\"#X017899N00013\">copies of input bits</a>. Compute \\(r(j,b)\\) by \\(t+1\\), form the arguments of \\(U\\) by two pairings and apply \\(U\\) by \\(t+4\\). Three more pairings and composition with \\(R\\) give \\(t+8\\), hence <a href=\"#X017899N00007\">level \\(t+10\\)</a> for both maps. Substitution of the sent values recovers the displayed predicate exactly.</p>"
+  }
+]

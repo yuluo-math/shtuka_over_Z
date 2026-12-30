@@ -1,0 +1,682 @@
+[
+  {
+    "id": "X006180N00001",
+    "start": 9,
+    "end": 9,
+    "name": "ComputabilityAndHeights.ComputableClosure.id'",
+    "kind": "Theorem",
+    "title": "Computability of the identity",
+    "body": "<p>For any set \\(A\\) with a primitive recursive coding, the function \\(a\\mapsto a\\) on \\(A\\) is computable.</p>",
+    "proof": "<p>The identity on a primitively coded set is primitive recursive, since it returns the input unchanged. Every primitive recursive map is computable.</p>"
+  },
+  {
+    "id": "X006180N00002",
+    "start": 11,
+    "end": 11,
+    "name": "ComputabilityAndHeights.ComputableClosure.const",
+    "kind": "Theorem",
+    "title": "Constant functions",
+    "body": "<p>For primitively coded \\(A,S\\) and any fixed \\(s\\in S\\), the map \\(A\\to S\\) with constant value \\(s\\) is computable.</p>",
+    "proof": "<p>A fixed output has a fixed code. The primitive recursive constant function with this value is computable, as required.</p>"
+  },
+  {
+    "id": "X006180N00003",
+    "start": 13,
+    "end": 14,
+    "name": "ComputabilityAndHeights.ComputableClosure.comp",
+    "kind": "Theorem",
+    "title": "Composition of computable maps",
+    "body": "<p>If \\(g:A\\to B\\) and \\(f:B\\to S\\) are computable on primitively coded sets, then \\(a\\mapsto f(g(a))\\) is computable.</p>",
+    "proof": "<p>The composition theorem for computable functions applies since the output coding of \\(g\\) is the input coding of \\(f\\). Computing \\(g(a)\\) terminates, and the second computation then terminates at that value.</p>"
+  },
+  {
+    "id": "X006180N00004",
+    "start": 16,
+    "end": 17,
+    "name": "ComputabilityAndHeights.ComputableClosure.pair",
+    "kind": "Theorem",
+    "title": "Pairing two computations",
+    "body": "<p>For computable \\(f:A\\to B\\), \\(g:A\\to C\\) on primitively coded sets, \\(a\\mapsto(f(a),g(a))\\) is computable.</p>",
+    "proof": "<p>The pairing theorem for partial recursive functions combines the two output codes using the product coding. Both computations terminate at each \\(a\\), so the resulting pair is a total computable function.</p>"
+  },
+  {
+    "id": "X006180N00005",
+    "start": 19,
+    "end": 20,
+    "name": "ComputabilityAndHeights.ComputableClosure.fst",
+    "kind": "Theorem",
+    "title": "First components",
+    "body": "<p>For primitively coded \\(A,B,C\\) and computable \\(f:A\\to B\\times C\\), the first component \\(a\\mapsto\\pi_1 f(a)\\) is computable.</p>",
+    "proof": "<p>The first projection of the coded product is primitive recursive and hence computable. <a href=\"#X006180N00003\">Compose</a> it with \\(f\\).</p>"
+  },
+  {
+    "id": "X006180N00006",
+    "start": 22,
+    "end": 23,
+    "name": "ComputabilityAndHeights.ComputableClosure.snd",
+    "kind": "Theorem",
+    "title": "Second components",
+    "body": "<p>For primitively coded \\(A,B,C\\) and computable \\(f:A\\to B\\times C\\), the second component \\(a\\mapsto\\pi_2 f(a)\\) is computable.</p>",
+    "proof": "<p>The second projection of the product coding is primitive recursive. Its <a href=\"#X006180N00003\">composition</a> with \\(f\\) therefore computes the required component.</p>"
+  },
+  {
+    "id": "X006180N00007",
+    "start": 25,
+    "end": 26,
+    "name": "ComputabilityAndHeights.ComputableClosure.finApply",
+    "kind": "Theorem",
+    "title": "Reading one component of a finite tuple",
+    "body": "<p>For a primitively coded set \\(S\\), \\(n\\in\\mathbb N\\) and \\(i&lt;n\\), the map \\(S^n\\to S\\), \\(v\\mapsto v_i\\), is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X002947N00020\">primitive recursive coordinate evaluation</a> to the identity on \\(S^n\\) and the chosen \\(i\\). The resulting primitive recursive function is computable.</p>"
+  },
+  {
+    "id": "X006180N00008",
+    "start": 28,
+    "end": 29,
+    "name": "ComputabilityAndHeights.ComputableClosure.two",
+    "kind": "Theorem",
+    "title": "Applying a primitive recursive binary operation",
+    "body": "<p>Let \\(F:B\\times C\\to S\\) be jointly primitive recursive on primitively coded sets. If \\(g:A\\to B\\) and \\(k:A\\to C\\) are computable, then \\(a\\mapsto F(g(a),k(a))\\) is computable.</p>",
+    "proof": "<p>Joint primitive recursion gives computability of \\(F\\) on the coded product. <a href=\"#X006180N00004\">Pair</a> \\(g\\) and \\(k\\) and <a href=\"#X006180N00003\">compose</a> the resulting computation with \\(F\\).</p>"
+  },
+  {
+    "id": "X006180N00009",
+    "start": 31,
+    "end": 38,
+    "name": "ComputabilityAndHeights.ComputableClosure.finPi",
+    "kind": "Theorem",
+    "title": "Computability from finitely many coordinates",
+    "body": "<p>For primitively coded \\(A,S\\) and \\(n\\in\\mathbb N\\), let \\(f:A\\to S^n\\). If every function \\(a\\mapsto f(a)_i\\) for \\(i&lt;n\\) is computable, then \\(f\\) is computable.</p>",
+    "proof": "<p>Induct on \\(n\\). For \\(n=0\\) the only tuple is empty, so \\(f\\) is <a href=\"#X006180N00002\">constant</a>. At \\(n+1\\) the first coordinate is computable by hypothesis and the tail is computable by induction applied to the coordinates \\(i+1\\). Pair them and apply the <a href=\"#X002947N00021\">primitive recursive operation of prepending</a> obtained from the two projections. This reconstructs \\(f(a)\\) at every input.</p>"
+  },
+  {
+    "id": "X006180N00010",
+    "start": 44,
+    "end": 44,
+    "name": "ComputabilityAndHeights.ComputableClosure.succ",
+    "kind": "Theorem",
+    "title": "Successor of a computable value",
+    "body": "<p>If \\(A\\) is primitively coded and \\(f:A\\to\\mathbb N\\) computable, then \\(a\\mapsto f(a)+1\\) is computable.</p>",
+    "proof": "<p>Natural successor is a basic primitive recursive function. Its <a href=\"#X006180N00003\">composition</a> with \\(f\\) gives the asserted computation.</p>"
+  },
+  {
+    "id": "X006180N00011",
+    "start": 45,
+    "end": 46,
+    "name": "ComputabilityAndHeights.ComputableClosure.range",
+    "kind": "Theorem",
+    "title": "Computable initial segments",
+    "body": "<p>For computable \\(f:A\\to\\mathbb N\\) on a primitively coded set, the list \\((0,\\ldots,f(a)-1)\\) is computable as a function of \\(a\\), empty when \\(f(a)=0\\).</p>",
+    "proof": "<p>Formation of the list of naturals strictly below a given number is primitive recursive. <a href=\"#X006180N00003\">Compose</a> this list operation with \\(f\\) to obtain the given range.</p>"
+  },
+  {
+    "id": "X006180N00012",
+    "start": 47,
+    "end": 47,
+    "name": "ComputabilityAndHeights.ComputableClosure.natCast",
+    "kind": "Theorem",
+    "title": "Viewing a computed natural as an integer",
+    "body": "<p>If \\(A\\) is primitively coded and \\(f:A\\to\\mathbb N\\) computable, the same values regarded in \\(\\mathbb Z\\) form a computable function.</p>",
+    "proof": "<p>The <a href=\"#X002947N00003\">natural inclusion</a> is primitive recursive by the even output code. It is computable, so <a href=\"#X006180N00003\">composition</a> with \\(f\\) works.</p>"
+  },
+  {
+    "id": "X006180N00013",
+    "start": 48,
+    "end": 48,
+    "name": "ComputabilityAndHeights.ComputableClosure.computable_integerList",
+    "kind": "Theorem",
+    "title": "Symmetric lists with computable radius",
+    "body": "<p>For computable \\(f:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto L_{f(a)}\\), the list from \\(-f(a)\\) through \\(f(a)\\), is computable.</p>",
+    "proof": "<p>The <a href=\"#X002947N00019\">interval list</a> is primitive recursive in its radius. By <a href=\"#X006180N00003\">composition</a> it can be evaluated at the computable radius \\(f(a)\\).</p>"
+  },
+  {
+    "id": "X006180N00014",
+    "start": 49,
+    "end": 49,
+    "name": "ComputabilityAndHeights.ComputableClosure.unpair",
+    "kind": "Theorem",
+    "title": "Decoding a natural pair",
+    "body": "<p>For computable \\(f:A\\to\\mathbb N\\) on a primitively coded domain, the pair decoded from \\(f(a)\\) by the standard natural pairing is computable in \\(a\\).</p>",
+    "proof": "<p>The primitive recursive decoding operation takes \\(n\\) to \\((r,s)\\) if \\(r&lt;s\\) and to \\((s,r-s)\\) otherwise, where \\(s=\\lfloor\\sqrt n\\rfloor\\) and \\(r=n-s^2\\). It is computable, so <a href=\"#X006180N00003\">compose</a> with \\(f\\).</p>"
+  },
+  {
+    "id": "X006180N00015",
+    "start": 51,
+    "end": 56,
+    "name": "ComputabilityAndHeights.ComputableClosure.factorial",
+    "kind": "Theorem",
+    "title": "Factorials with a computable index",
+    "body": "<p>For computable \\(f:A\\to\\mathbb N\\) on a primitively coded domain, the map \\(a\\mapsto f(a)!\\) is computable.</p>",
+    "proof": "<p>Use computable natural recursion with count \\(f(a)\\), initial value one and step \\((k,u)\\mapsto(k+1)u\\). The step is computable by <a href=\"#X006180N00010\">successor</a>, the two projections and <a href=\"#X006180N00008\">the binary operation rule</a> for multiplication. Induction gives \\(u_k=k!\\) since \\(u_0=1\\) and \\(u_{k+1}=(k+1)u_k\\).</p>"
+  },
+  {
+    "id": "X006180N00016",
+    "start": 59,
+    "end": 59,
+    "name": "ComputabilityAndHeights.ComputableClosure.add",
+    "kind": "Theorem",
+    "title": "Addition of natural-valued functions",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto f(a)+g(a)\\) is computable.</p>",
+    "proof": "<p>Addition is a jointly primitive recursive operation on \\(\\mathbb N^2\\), obtained by iterating successor on the first argument. Apply <a href=\"#X006180N00008\">binary composition</a> with \\(f,g\\).</p>"
+  },
+  {
+    "id": "X006180N00017",
+    "start": 60,
+    "end": 60,
+    "name": "ComputabilityAndHeights.ComputableClosure.sub",
+    "kind": "Theorem",
+    "title": "Truncated subtraction",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto\\max(f(a)-g(a),0)\\) is computable.</p>",
+    "proof": "<p>Truncated natural subtraction is jointly primitive recursive by iteration of the predecessor fixing zero. The <a href=\"#X006180N00008\">binary operation rule</a> applies to the minuend \\(f\\) and subtrahend \\(g\\).</p>"
+  },
+  {
+    "id": "X006180N00018",
+    "start": 61,
+    "end": 61,
+    "name": "ComputabilityAndHeights.ComputableClosure.mul",
+    "kind": "Theorem",
+    "title": "Multiplication of natural-valued functions",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto f(a)g(a)\\) is computable.</p>",
+    "proof": "<p>Natural multiplication is jointly primitive recursive by repeated addition beginning with zero. Use <a href=\"#X006180N00008\">binary composition</a> with the two computed factors.</p>"
+  },
+  {
+    "id": "X006180N00019",
+    "start": 62,
+    "end": 62,
+    "name": "ComputabilityAndHeights.ComputableClosure.div",
+    "kind": "Theorem",
+    "title": "Natural division",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, the natural quotient \\(a\\mapsto f(a)\\mathbin{\\mathrm{div}}g(a)\\) is computable, with quotient zero at divisor zero.</p>",
+    "proof": "<p>The quotient of \\(m\\) by \\(n\\) is jointly primitive recursive. Its graph within \\(q\\le m\\) is specified by \\(n=q=0\\) or by \\(n&gt;0\\) and \\(qn\\le m&lt;(q+1)n\\), a bounded primitive recursive test. Apply <a href=\"#X006180N00008\">the binary rule</a> to \\(f\\) and \\(g\\).</p>"
+  },
+  {
+    "id": "X006180N00020",
+    "start": 63,
+    "end": 63,
+    "name": "ComputabilityAndHeights.ComputableClosure.mod",
+    "kind": "Theorem",
+    "title": "Natural remainder",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(a\\mapsto f(a)\\bmod g(a)\\) is computable.</p>",
+    "proof": "<p>Remainder is jointly primitive recursive since \\(m\\bmod n=m-n(m\\mathbin{\\mathrm{div}}n)\\) in natural arithmetic, also at \\(n=0\\). Use <a href=\"#X006180N00008\">binary composition</a> with dividend \\(f\\) and divisor \\(g\\).</p>"
+  },
+  {
+    "id": "X006180N00021",
+    "start": 64,
+    "end": 64,
+    "name": "ComputabilityAndHeights.ComputableClosure.max",
+    "kind": "Theorem",
+    "title": "The larger of two computed naturals",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(a\\mapsto\\max(f(a),g(a))\\) is computable.</p>",
+    "proof": "<p>The primitive recursive test \\(m\\le n\\) selects \\(n\\) when true and \\(m\\) otherwise, giving a jointly primitive recursive maximum. Apply <a href=\"#X006180N00008\">the binary rule</a>.</p>"
+  },
+  {
+    "id": "X006180N00022",
+    "start": 65,
+    "end": 65,
+    "name": "ComputabilityAndHeights.ComputableClosure.min",
+    "kind": "Theorem",
+    "title": "The smaller of two computed naturals",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(a\\mapsto\\min(f(a),g(a))\\) is computable.</p>",
+    "proof": "<p>The jointly primitive recursive minimum selects \\(m\\) when \\(m\\le n\\) and \\(n\\) otherwise. <a href=\"#X006180N00008\">Binary composition</a> with \\(f,g\\) gives the required function.</p>"
+  },
+  {
+    "id": "X006180N00023",
+    "start": 66,
+    "end": 67,
+    "name": "ComputabilityAndHeights.ComputableClosure.natPair",
+    "kind": "Theorem",
+    "title": "Encoding two computed naturals",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, their natural pairing \\(a\\mapsto p(f(a),g(a))\\) is computable, where</p><div class=\"formula\">\\(p(m,n)=\\begin{cases}n^2+m&amp;m&lt;n,\\\\m^2+m+n&amp;m\\ge n.\\end{cases}\\)</div>",
+    "proof": "<p>This square-based pairing is the jointly primitive recursive coding of \\(\\mathbb N^2\\), inverse to <a href=\"#X006180N00014\">the decoding operation</a>. Apply <a href=\"#X006180N00008\">binary composition</a> to the two computable inputs.</p>"
+  },
+  {
+    "id": "X006180N00024",
+    "start": 68,
+    "end": 69,
+    "name": "ComputabilityAndHeights.ComputableClosure.pow",
+    "kind": "Theorem",
+    "title": "Natural exponentiation",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto f(a)^{g(a)}\\) is computable.</p>",
+    "proof": "<p>The primitive recursion theorem for powers on a single paired natural input computes \\(m^n\\) by \\(n\\) multiplications starting at one. The equivalence between primitive recursion on paired codes and joint primitive recursion gives the binary power operation. Apply <a href=\"#X006180N00008\">the binary rule</a> to \\(f\\) and \\(g\\).</p>"
+  },
+  {
+    "id": "X006180N00025",
+    "start": 70,
+    "end": 71,
+    "name": "ComputabilityAndHeights.ComputableClosure.gcd",
+    "kind": "Theorem",
+    "title": "Computing a natural greatest common divisor",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(a\\mapsto\\gcd(f(a),g(a))\\) is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X002947N00015\">the bounded search construction</a> to the two primitive recursive projections of \\(\\mathbb N^2\\). This makes the gcd on pairs primitive recursive, hence computable. <a href=\"#X006180N00004\">Pair</a> the given functions and compose with this gcd map.</p>"
+  },
+  {
+    "id": "X006180N00026",
+    "start": 79,
+    "end": 79,
+    "name": "ComputabilityAndHeights.ComputableClosure.intNeg",
+    "kind": "Theorem",
+    "title": "Negating a computed integer",
+    "body": "<p>For computable \\(f:A\\to\\mathbb Z\\) on a primitively coded set, \\(a\\mapsto-f(a)\\) is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X002947N00009\">primitive recursive negation</a> to the identity on \\(\\mathbb Z\\). This gives a computable unary operation, whose <a href=\"#X006180N00003\">composition</a> with \\(f\\) is the desired function.</p>"
+  },
+  {
+    "id": "X006180N00027",
+    "start": 80,
+    "end": 81,
+    "name": "ComputabilityAndHeights.ComputableClosure.natAbs",
+    "kind": "Theorem",
+    "title": "Computing an integer magnitude",
+    "body": "<p>If \\(f:A\\to\\mathbb Z\\) is computable on a primitively coded domain, so is \\(a\\mapsto\\lvert f(a)\\rvert\\) with values in \\(\\mathbb N\\).</p>",
+    "proof": "<p>The <a href=\"#X002947N00011\">absolute value theorem</a> on the primitive recursive identity makes the natural magnitude computable. Compose it with \\(f\\).</p>"
+  },
+  {
+    "id": "X006180N00028",
+    "start": 82,
+    "end": 82,
+    "name": "ComputabilityAndHeights.ComputableClosure.toNat",
+    "kind": "Theorem",
+    "title": "Discarding the negative part",
+    "body": "<p>For computable \\(f:A\\to\\mathbb Z\\) on a primitively coded domain, \\(a\\mapsto\\max(f(a),0)\\) as a natural number is computable.</p>",
+    "proof": "<p>The <a href=\"#X002947N00005\">positive part</a> is primitive recursive from integers to naturals. It is computable and can be <a href=\"#X006180N00003\">composed</a> with \\(f\\).</p>"
+  },
+  {
+    "id": "X006180N00029",
+    "start": 83,
+    "end": 84,
+    "name": "ComputabilityAndHeights.ComputableClosure.intPow",
+    "kind": "Theorem",
+    "title": "Powers of a computed integer",
+    "body": "<p>Let \\(f:A\\to\\mathbb Z\\) and \\(n:A\\to\\mathbb N\\) be computable on a primitively coded set. Then \\(a\\mapsto f(a)^{n(a)}\\) is computable.</p>",
+    "proof": "<p>Use <a href=\"#X002947N00013\">primitive recursive integer powers</a> on the projections from \\(\\mathbb Z\\times\\mathbb N\\). The resulting power map is computable. Evaluate it on the <a href=\"#X006180N00004\">computable pair</a> \\((f(a),n(a))\\).</p>"
+  },
+  {
+    "id": "X006180N00030",
+    "start": 87,
+    "end": 88,
+    "name": "ComputabilityAndHeights.ComputableClosure.intAdd",
+    "kind": "Theorem",
+    "title": "Addition of computed integers",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb Z\\) on a primitively coded set, \\(a\\mapsto f(a)+g(a)\\) is computable.</p>",
+    "proof": "<p>The two projections on \\(\\mathbb Z^2\\) are primitive recursive, so <a href=\"#X002947N00008\">their sum</a> is primitive recursive. Compose this computable addition map with <a href=\"#X006180N00004\">the pair</a> \\((f,g)\\).</p>"
+  },
+  {
+    "id": "X006180N00031",
+    "start": 89,
+    "end": 90,
+    "name": "ComputabilityAndHeights.ComputableClosure.intSub",
+    "kind": "Theorem",
+    "title": "Subtraction of computed integers",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, \\(a\\mapsto f(a)-g(a)\\) is computable.</p>",
+    "proof": "<p>Applying <a href=\"#X002947N00010\">integer subtraction</a> to the first and second projections gives the primitive recursive difference map on \\(\\mathbb Z^2\\). Composing with <a href=\"#X006180N00004\">the computable pair</a> \\((f,g)\\) gives the result.</p>"
+  },
+  {
+    "id": "X006180N00032",
+    "start": 91,
+    "end": 92,
+    "name": "ComputabilityAndHeights.ComputableClosure.intMul",
+    "kind": "Theorem",
+    "title": "Multiplication of computed integers",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, \\(a\\mapsto f(a)g(a)\\) is computable.</p>",
+    "proof": "<p>The <a href=\"#X002947N00012\">integer product construction</a> with the two primitive recursive projections shows that multiplication on \\(\\mathbb Z^2\\) is computable. Apply this map to <a href=\"#X006180N00004\">the pair</a> of computed factors.</p>"
+  },
+  {
+    "id": "X006180N00033",
+    "start": 96,
+    "end": 97,
+    "name": "ComputabilityAndHeights.ComputableClosure.encode",
+    "kind": "Theorem",
+    "title": "Computing an output code",
+    "body": "<p>Given computable \\(f:A\\to B\\) between primitively coded sets, the function \\(a\\mapsto\\operatorname{code}_B(f(a))\\) to \\(\\mathbb N\\) is computable.</p>",
+    "proof": "<p>The encoding function of a primitively coded set is computable. <a href=\"#X006180N00003\">Compose</a> the encoding of \\(B\\) with \\(f\\) to get the natural-valued output.</p>"
+  },
+  {
+    "id": "X006180N00034",
+    "start": 99,
+    "end": 100,
+    "name": "ComputabilityAndHeights.ComputableClosure.cond",
+    "kind": "Theorem",
+    "title": "Choice by a Boolean computation",
+    "body": "<p>Let \\(c:A\\to\\{0,1\\}\\) and \\(f,g:A\\to S\\) be computable on primitively coded sets. The function returning \\(f(a)\\) when \\(c(a)=1\\) and \\(g(a)\\) otherwise is computable.</p>",
+    "proof": "<p>The Boolean conditional theorem for computable functions takes a computable bit and two computable alternatives of the same type. Here the bit is \\(c\\), the true alternative is \\(f\\), and the false alternative is \\(g\\), all on \\(A\\).</p>"
+  },
+  {
+    "id": "X006180N00035",
+    "start": 102,
+    "end": 104,
+    "name": "ComputabilityAndHeights.ComputableClosure.ite",
+    "kind": "Theorem",
+    "title": "Choice by a computable predicate",
+    "body": "<p>For primitively coded \\(A,S\\), a decidable computable predicate \\(P\\) on \\(A\\) and computable \\(f,g:A\\to S\\), the function equal to \\(f(a)\\) if \\(P(a)\\) and \\(g(a)\\) otherwise is computable.</p>",
+    "proof": "<p>Computability of \\(P\\) gives a computable decision bit equal to one exactly when \\(P(a)\\) holds. Apply <a href=\"#X006180N00034\">Boolean choice</a> to that bit and \\(f,g\\). The selected value agrees in each case with the stated conditional.</p>"
+  },
+  {
+    "id": "X006180N00036",
+    "start": 106,
+    "end": 113,
+    "name": "ComputabilityAndHeights.ComputableClosure.iterate",
+    "kind": "Theorem",
+    "title": "Iteration with a variable count",
+    "body": "<p>For primitively coded \\(A,S\\), suppose \\(h:A\\times S\\to S\\), \\(n:A\\to\\mathbb N\\) and \\(g:A\\to S\\) are computable. Then \\(a\\mapsto h(a,-)^{\\circ n(a)}(g(a))\\) is computable.</p>",
+    "proof": "<p>Use natural recursion with \\(u_0=g(a)\\) and \\(u_{k+1}=h(a,u_k)\\). The step takes \\((a,k,u)\\) to \\(h(a,u)\\) by projections, <a href=\"#X006180N00004\">pairing</a> and composition. Hence recursion up to \\(n(a)\\) is computable. Induction identifies \\(u_k\\) with the \\(k\\)-fold iterate at \\(g(a)\\), including the identity at zero.</p>"
+  },
+  {
+    "id": "X006180N00037",
+    "start": 119,
+    "end": 120,
+    "name": "ComputabilityAndHeights.ComputableClosure.cons",
+    "kind": "Theorem",
+    "title": "Prepending to a computed list",
+    "body": "<p>Write \\(\\mathcal L(B)\\) for finite lists over \\(B\\). For computable \\(x:A\\to B\\), \\(f:A\\to\\mathcal L(B)\\) on primitively coded sets, the list \\(x(a)::f(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>The list constructor \\((b,L)\\mapsto b::L\\) is jointly primitive recursive on the product of the element and list codings. Compose it with \\(x\\) and \\(f\\) in that order by <a href=\"#X006180N00008\">binary composition</a>.</p>"
+  },
+  {
+    "id": "X006180N00038",
+    "start": 121,
+    "end": 122,
+    "name": "ComputabilityAndHeights.ComputableClosure.append",
+    "kind": "Theorem",
+    "title": "Concatenating computed lists",
+    "body": "<p>For computable \\(f,g:A\\to\\mathcal L(B)\\) on primitively coded sets, \\(a\\mapsto f(a)\\mathbin{+\\!\\!+}g(a)\\), their concatenation, is computable.</p>",
+    "proof": "<p>List concatenation is jointly computable by the primitive recursive list theorem, which prepends the entries of the first list in reverse traversal to the second. <a href=\"#X006180N00008\">Compose</a> this operation with \\(f,g\\).</p>"
+  },
+  {
+    "id": "X006180N00039",
+    "start": 123,
+    "end": 123,
+    "name": "ComputabilityAndHeights.ComputableClosure.length",
+    "kind": "Theorem",
+    "title": "Length of a computed list",
+    "body": "<p>For computable \\(f:A\\to\\mathcal L(B)\\) on primitively coded sets, the natural number \\(\\operatorname{length}(f(a))\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Length is primitive recursive on coded lists by counting from zero with one successor per entry. <a href=\"#X006180N00003\">Composition</a> with \\(f\\) therefore computes the length.</p>"
+  },
+  {
+    "id": "X006180N00040",
+    "start": 124,
+    "end": 124,
+    "name": "ComputabilityAndHeights.ComputableClosure.reverse",
+    "kind": "Theorem",
+    "title": "Reversing a computed list",
+    "body": "<p>Given computable \\(f:A\\to\\mathcal L(B)\\) on primitively coded sets, the list obtained by reversing \\(f(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>The primitive recursive reversal operation on the list coding is computable. <a href=\"#X006180N00003\">Compose</a> it with \\(f\\) to reverse each output list.</p>"
+  },
+  {
+    "id": "X006180N00041",
+    "start": 125,
+    "end": 125,
+    "name": "ComputabilityAndHeights.ComputableClosure.tail",
+    "kind": "Theorem",
+    "title": "Dropping the first entry",
+    "body": "<p>For computable \\(f:A\\to\\mathcal L(B)\\) on primitively coded sets, the tail of \\(f(a)\\) is computable in \\(a\\), with the empty list as its own tail.</p>",
+    "proof": "<p>The primitive recursive list case distinction returns the empty list on empty input and \\(L\\) on \\(b::L\\). This is the tail operation, and <a href=\"#X006180N00003\">composition</a> with \\(f\\) is computable.</p>"
+  },
+  {
+    "id": "X006180N00042",
+    "start": 127,
+    "end": 129,
+    "name": "ComputabilityAndHeights.ComputableClosure.getD",
+    "kind": "Theorem",
+    "title": "Indexed access with a default value",
+    "body": "<p>For primitively coded \\(A,B\\), suppose \\(f:A\\to\\mathcal L(B)\\), \\(n:A\\to\\mathbb N\\) and \\(d:A\\to B\\) are computable. Reading the entry at index \\(n(a)\\) of \\(f(a)\\), with indices starting at zero and default \\(d(a)\\) outside the list, is computable.</p>",
+    "proof": "<p>The jointly computable partial lookup returns an optional value for the computed list and index. The computable operation extracting a present value or using the given default, applied with \\(d(a)\\), gives exactly the stated total function in both cases.</p>"
+  },
+  {
+    "id": "X006180N00043",
+    "start": 131,
+    "end": 132,
+    "name": "ComputabilityAndHeights.ComputableClosure.idxOf",
+    "kind": "Theorem",
+    "title": "Locating a computed element",
+    "body": "<p>Let \\(A,B\\) be primitively coded and \\(B\\) have decidable equality. For computable \\(x:A\\to B\\) and \\(f:A\\to\\mathcal L(B)\\) the first index of \\(x(a)\\) in \\(f(a)\\) is computable, returning the list length if there is no occurrence.</p>",
+    "proof": "<p>The jointly primitive recursive first-index operation tests equality with the sought element, returning zero on a matching head and the successor of the tail result otherwise, with zero for the empty list. Apply <a href=\"#X006180N00008\">the binary rule</a> to \\(x\\) and \\(f\\).</p>"
+  },
+  {
+    "id": "X006180N00044",
+    "start": 134,
+    "end": 152,
+    "name": "ComputabilityAndHeights.ComputableClosure.foldl",
+    "kind": "Theorem",
+    "title": "A computable left fold",
+    "body": "<p>Let \\(A,B,S\\) be primitively coded and \\(f:A\\to\\mathcal L(B)\\), \\(s:A\\to S\\), \\(h:A\\times S\\times B\\to S\\) computable. Starting at \\(s(a)\\) and replacing \\(u\\) by \\(h(a,u,b)\\) for each successive entry \\(b\\) of \\(f(a)\\) from the left gives a computable function of \\(a\\).</p>",
+    "proof": "<p>Put \\(L=f(a)\\). Use natural recursion with initial value \\(s(a)\\) and step at \\(k\\) given by optional lookup of \\(L_k\\). Leave the accumulator unchanged on absence, and apply \\(u\\mapsto h(a,u,L_k)\\) on presence. Optional lookup, case distinction and the projections feeding \\(h\\) are computable, so this recursion is computable up to the <a href=\"#X006180N00039\">list length</a>.</p><p>After \\(k\\) steps the result is the left fold over the first \\(k\\) entries, or over all of \\(L\\) if it is shorter. This holds at zero and persists at \\(k+1\\) since the longer prefix appends precisely the optional entry at \\(k\\). Taking \\(k\\) equal to the length proves the assertion.</p>"
+  },
+  {
+    "id": "X006180N00045",
+    "start": 154,
+    "end": 159,
+    "name": "ComputabilityAndHeights.ComputableClosure.foldr",
+    "kind": "Theorem",
+    "title": "A computable right fold",
+    "body": "<p>Let \\(A,B,S\\) be primitively coded and \\(f:A\\to\\mathcal L(B)\\), \\(s:A\\to S\\), \\(h:A\\times B\\times S\\to S\\) computable. The right fold of \\(f(a)\\), starting at \\(s(a)\\) and applying \\(u\\mapsto h(a,b,u)\\) from the last entry to the first, is computable.</p>",
+    "proof": "<p>Use <a href=\"#X006180N00040\">the reversed list</a> and the <a href=\"#X006180N00044\">left fold</a> with step \\((a,u,b)\\mapsto h(a,b,u)\\). The permutation of the arguments is computable by pairing and projection. Reversing the traversal and interchanging the two step arguments gives precisely the right fold.</p>"
+  },
+  {
+    "id": "X006180N00046",
+    "start": 161,
+    "end": 165,
+    "name": "ComputabilityAndHeights.ComputableClosure.map",
+    "kind": "Theorem",
+    "title": "Mapping a list with a parameter",
+    "body": "<p>For primitively coded \\(A,B,S\\), let \\(f:A\\to\\mathcal L(B)\\) and \\(h:A\\times B\\to S\\) be computable. The list obtained by replacing every entry \\(b\\) of \\(f(a)\\) by \\(h(a,b)\\) in order is computable in \\(a\\).</p>",
+    "proof": "<p>Use <a href=\"#X006180N00045\">a right fold</a> with empty initial list and step \\((a,b,L)\\mapsto h(a,b)::L\\), computable by <a href=\"#X006180N00037\">prepending</a>. On the empty list the result is empty, and at a head \\(b\\) the fold prepends its image to the mapped tail, proving the formula by induction.</p>"
+  },
+  {
+    "id": "X006180N00047",
+    "start": 167,
+    "end": 171,
+    "name": "ComputabilityAndHeights.ComputableClosure.flatMap",
+    "kind": "Theorem",
+    "title": "Concatenating a family of computed lists",
+    "body": "<p>Let \\(A,B,S\\) be primitively coded and \\(f:A\\to\\mathcal L(B)\\), \\(h:A\\times B\\to\\mathcal L(S)\\) computable. Concatenating \\(h(a,b)\\) over the entries \\(b\\) of \\(f(a)\\) in order gives a computable list in \\(a\\).</p>",
+    "proof": "<p>Use <a href=\"#X006180N00045\">a right fold</a> with initial empty list and step \\((a,b,L)\\mapsto h(a,b)\\mathbin{+\\!\\!+}L\\), computable by <a href=\"#X006180N00038\">concatenation</a>. The empty input contributes no entries, and the step places the list for the head before the result for the tail. This proves the claimed description by induction.</p>"
+  },
+  {
+    "id": "X006180N00048",
+    "start": 173,
+    "end": 181,
+    "name": "ComputabilityAndHeights.ComputableClosure.filter",
+    "kind": "Theorem",
+    "title": "Filtering by a computed test",
+    "body": "<p>Given computable \\(f:A\\to\\mathcal L(B)\\) and \\(h:A\\times B\\to\\{0,1\\}\\) on primitively coded sets, retaining exactly the entries \\(b\\) of \\(f(a)\\) with \\(h(a,b)=1\\) in order is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X006180N00045\">a right fold</a> with empty starting list. Its step <a href=\"#X006180N00034\">selects</a> \\(b::L\\) if the bit is true and \\(L\\) otherwise, using <a href=\"#X006180N00037\">list construction</a>. By induction the tail has already been filtered. The two choices retain or discard the head as required.</p>"
+  },
+  {
+    "id": "X006180N00049",
+    "start": 183,
+    "end": 188,
+    "name": "ComputabilityAndHeights.ComputableClosure.sublists",
+    "kind": "Theorem",
+    "title": "Enumerating all sublists",
+    "body": "<p>If \\(f:A\\to\\mathcal L(B)\\) is computable on primitively coded sets, so is its list of all order-preserving sublists, counted by choices of positions. For a head \\(b\\) list the sublists omitting that head first, then those including it.</p>",
+    "proof": "<p>Apply <a href=\"#X006180N00045\">the right fold</a> starting with the singleton list containing the empty list. Given \\(b\\) and a list \\(L\\) of sublists, <a href=\"#X006180N00038\">append</a> to \\(L\\) its <a href=\"#X006180N00046\">image</a> under <a href=\"#X006180N00037\">prepending</a> \\(b\\). The step is computable. The empty input has exactly the one empty choice. At each head the two parts describe all choices in the prescribed order by induction on the tail.</p>"
+  },
+  {
+    "id": "X006180N00050",
+    "start": 192,
+    "end": 194,
+    "name": "ComputabilityAndHeights.ComputableClosure.natSum",
+    "kind": "Theorem",
+    "title": "Summing a computed list of naturals",
+    "body": "<p>For computable \\(f:A\\to\\mathcal L(\\mathbb N)\\) on a primitively coded domain, \\(a\\mapsto\\sum_{b\\in f(a)}b\\), counted with multiplicity, is computable.</p>",
+    "proof": "<p>Use <a href=\"#X006180N00045\">the right fold</a> with initial zero and step \\((a,b,u)\\mapsto b+u\\), computable by <a href=\"#X006180N00016\">natural addition</a>. The empty list sums to zero, and adjoining \\(b\\) on the left adds it to the tail sum. Induction gives the result.</p>"
+  },
+  {
+    "id": "X006180N00051",
+    "start": 196,
+    "end": 198,
+    "name": "ComputabilityAndHeights.ComputableClosure.intSum",
+    "kind": "Theorem",
+    "title": "Summing a computed list of integers",
+    "body": "<p>For a primitively coded \\(A\\) and computable \\(f:A\\to\\mathcal L(\\mathbb Z)\\), its sum with multiplicities is computable in \\(a\\).</p>",
+    "proof": "<p>Apply <a href=\"#X006180N00045\">a right fold</a> with initial integer zero and step \\((a,b,u)\\mapsto b+u\\), computable by <a href=\"#X006180N00030\">integer addition</a>. It gives zero on the empty list and adds each head to the sum of the tail, so induction identifies the result with the integer sum.</p>"
+  },
+  {
+    "id": "X006180N00052",
+    "start": 200,
+    "end": 202,
+    "name": "ComputabilityAndHeights.ComputableClosure.replicate",
+    "kind": "Theorem",
+    "title": "Repeating a computed element",
+    "body": "<p>For computable \\(n:A\\to\\mathbb N\\), \\(x:A\\to B\\) on primitively coded sets, the list consisting of \\(n(a)\\) copies of \\(x(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Take <a href=\"#X006180N00011\">the initial segment</a> of length \\(n(a)\\) and <a href=\"#X006180N00046\">map</a> \\((a,i)\\mapsto x(a)\\) over it. This function is computable by projection and composition. The image has the same length and every entry equals \\(x(a)\\).</p>"
+  },
+  {
+    "id": "X006180N00053",
+    "start": 207,
+    "end": 210,
+    "name": "ComputabilityAndHeights.ComputableClosure.pcomp",
+    "kind": "Theorem",
+    "title": "Pullback of a computable predicate",
+    "body": "<p>If \\(P\\) is a computable predicate on \\(B\\) and \\(g:A\\to B\\) a computable map of primitively coded sets, then \\(P(g(a))\\) is a computable predicate on \\(A\\).</p>",
+    "proof": "<p>Choose the computable decision bit of \\(P\\). Its <a href=\"#X006180N00003\">composition</a> with \\(g\\) is computable and returns true exactly on those \\(a\\) satisfying \\(P(g(a))\\).</p>"
+  },
+  {
+    "id": "X006180N00054",
+    "start": 212,
+    "end": 214,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_and",
+    "kind": "Theorem",
+    "title": "Conjunction",
+    "body": "<p>Let \\(P,Q\\) be computable predicates on a primitively coded \\(A\\). Then \\(a\\mapsto P(a)\\land Q(a)\\) is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X006180N00008\">binary composition</a> to the primitive recursive Boolean conjunction and the two computable decision bits. The resulting bit is true exactly when both predicates hold.</p>"
+  },
+  {
+    "id": "X006180N00055",
+    "start": 216,
+    "end": 217,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_or₂",
+    "kind": "Theorem",
+    "title": "Disjunction",
+    "body": "<p>If \\(P,Q\\) are computable predicates on a primitively coded \\(A\\), so is \\(P\\lor Q\\).</p>",
+    "proof": "<p>Negating a computable predicate complements its decision bit and preserves computability. Form <a href=\"#X006180N00054\">the conjunction</a> \\(\\neg P\\land\\neg Q\\) and negate it. De Morgan's law identifies the result with \\(P\\lor Q\\).</p>"
+  },
+  {
+    "id": "X006180N00056",
+    "start": 219,
+    "end": 220,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_imp",
+    "kind": "Theorem",
+    "title": "Implication",
+    "body": "<p>For computable predicates \\(P,Q\\) on a primitively coded \\(A\\), the predicate \\(a\\mapsto(P(a)\\Rightarrow Q(a))\\) is computable.</p>",
+    "proof": "<p>The predicate \\(P\\land\\neg Q\\) is computable by negation and <a href=\"#X006180N00054\">conjunction</a>. Complement its decision bit. This decides exactly the implication, since it rules out its unique false case.</p>"
+  },
+  {
+    "id": "X006180N00057",
+    "start": 222,
+    "end": 223,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_iff",
+    "kind": "Theorem",
+    "title": "Equivalence of predicates",
+    "body": "<p>For computable predicates \\(P,Q\\) on a primitively coded \\(A\\), the predicate \\(a\\mapsto(P(a)\\Leftrightarrow Q(a))\\) is computable.</p>",
+    "proof": "<p>Decide the two <a href=\"#X006180N00056\">implications</a> \\(P\\Rightarrow Q\\) and \\(Q\\Rightarrow P\\). Their <a href=\"#X006180N00054\">conjunction</a> is computable and is logically equivalent to the stated biconditional.</p>"
+  },
+  {
+    "id": "X006180N00058",
+    "start": 225,
+    "end": 227,
+    "name": "ComputabilityAndHeights.ComputableClosure.peq",
+    "kind": "Theorem",
+    "title": "Equality of computed outputs",
+    "body": "<p>For computable maps \\(f,g:A\\to B\\) on primitively coded sets, \\(f(a)=g(a)\\) is a computable predicate of \\(a\\).</p>",
+    "proof": "<p>Equality on \\(B\\) is a primitive recursive relation by comparison of codes and hence computable. <a href=\"#X006180N00053\">Pull it back</a> along <a href=\"#X006180N00004\">the pair</a> \\((f,g)\\).</p>"
+  },
+  {
+    "id": "X006180N00059",
+    "start": 229,
+    "end": 231,
+    "name": "ComputabilityAndHeights.ComputableClosure.ple",
+    "kind": "Theorem",
+    "title": "Weak comparison of computed naturals",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(f(a)\\le g(a)\\) is a computable predicate.</p>",
+    "proof": "<p>The order relation on \\(\\mathbb N^2\\) is primitive recursive, since truncated subtraction gives zero exactly when the first argument is at most the second. <a href=\"#X006180N00053\">Pull back</a> this relation along <a href=\"#X006180N00004\">the pair</a> of values.</p>"
+  },
+  {
+    "id": "X006180N00060",
+    "start": 233,
+    "end": 234,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_lt₂",
+    "kind": "Theorem",
+    "title": "Strict comparison of computed naturals",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(f(a)&lt;g(a)\\) is a computable predicate.</p>",
+    "proof": "<p>The <a href=\"#X006180N00010\">successor</a> of \\(f\\) is computable. The <a href=\"#X006180N00059\">weak comparison</a> \\(f(a)+1\\le g(a)\\) is equivalent to the proposed strict comparison of naturals.</p>"
+  },
+  {
+    "id": "X006180N00061",
+    "start": 236,
+    "end": 238,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_dvd₂",
+    "kind": "Theorem",
+    "title": "Divisibility of natural numbers",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb N\\) on a primitively coded set, \\(f(a)\\mid g(a)\\) is a computable predicate.</p>",
+    "proof": "<p>By <a href=\"#X006180N00020\">the remainder computation</a> and <a href=\"#X006180N00058\">equality</a> with the constant zero we can test \\(g(a)\\bmod f(a)=0\\). This is equivalent to divisibility, including \\(f(a)=0\\) since then the remainder is \\(g(a)\\).</p>"
+  },
+  {
+    "id": "X006180N00062",
+    "start": 240,
+    "end": 242,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_int_dvd",
+    "kind": "Theorem",
+    "title": "Divisibility of integers",
+    "body": "<p>For computable \\(f,g:A\\to\\mathbb Z\\) on a primitively coded set, \\(f(a)\\mid g(a)\\) is a computable predicate.</p>",
+    "proof": "<p>Compute the <a href=\"#X006180N00027\">natural magnitudes</a> of both values. An integer divides another exactly when its magnitude divides the other's magnitude, since changing either sign preserves divisibility. Apply <a href=\"#X006180N00061\">natural divisibility</a>.</p>"
+  },
+  {
+    "id": "X006180N00063",
+    "start": 244,
+    "end": 247,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_forall_mem_list",
+    "kind": "Theorem",
+    "title": "Universal tests over a computed list",
+    "body": "<p>Let \\(A,B\\) be primitively coded, \\(L:A\\to\\mathcal L(B)\\) computable and \\(R\\) a computable predicate on \\(A\\times B\\). The predicate \\(\\forall b\\in L(a),\\ R(a,b)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Use the decision bit of \\(R\\) to <a href=\"#X006180N00048\">filter</a> \\(L(a)\\). Test <a href=\"#X006180N00058\">equality</a> of the result with the original list. If all entries pass the list is unchanged, and if any fails the length decreases. The test therefore decides the universal statement.</p>"
+  },
+  {
+    "id": "X006180N00064",
+    "start": 249,
+    "end": 251,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_exists_mem₂",
+    "kind": "Theorem",
+    "title": "Existential tests over a computed list",
+    "body": "<p>Let \\(A,B\\) be primitively coded, \\(L:A\\to\\mathcal L(B)\\) computable and \\(R\\) a computable predicate on \\(A\\times B\\). The predicate \\(\\exists b\\in L(a),\\ R(a,b)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Negate the decision for \\(R\\) and use <a href=\"#X006180N00063\">the universal test</a> on \\(L(a)\\). Negating that result decides whether at least one entry satisfies \\(R\\). This returns false on the empty list as required.</p>"
+  },
+  {
+    "id": "X006180N00065",
+    "start": 253,
+    "end": 255,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_mem_list",
+    "kind": "Theorem",
+    "title": "Membership in a computed list",
+    "body": "<p>For computable \\(x:A\\to B\\), \\(L:A\\to\\mathcal L(B)\\) on primitively coded sets, the predicate \\(x(a)\\in L(a)\\) is computable.</p>",
+    "proof": "<p>The relation \\(b=x(a)\\) on pairs \\((a,b)\\) is computable by projections, composition and <a href=\"#X006180N00058\">equality</a>. The <a href=\"#X006180N00064\">existential list test</a> for this relation is exactly membership of \\(x(a)\\).</p>"
+  },
+  {
+    "id": "X006180N00066",
+    "start": 257,
+    "end": 266,
+    "name": "ComputabilityAndHeights.ComputableClosure.computablePred_forall_finite₂",
+    "kind": "Theorem",
+    "title": "Conjunction over a fixed finite set",
+    "body": "<p>For a finite set \\(I\\) and a primitively coded \\(A\\), suppose each predicate \\(R_i\\) on \\(A\\) is computable. Then \\(a\\mapsto\\forall i\\in I,\\ R_i(a)\\) is computable.</p>",
+    "proof": "<p>Prove the same assertion for each finite subset by induction. For the empty subset use the always true <a href=\"#X006180N00058\">equality test</a> \\(0=0\\). Inserting \\(i\\) amounts to taking <a href=\"#X006180N00054\">the conjunction</a> of \\(R_i\\) with the test for the smaller subset. Apply this construction to all of \\(I\\).</p>"
+  },
+  {
+    "id": "X006180N00067",
+    "start": 268,
+    "end": 271,
+    "name": "ComputabilityAndHeights.ComputableClosure.pprime",
+    "kind": "Theorem",
+    "title": "Primality of a computed natural",
+    "body": "<p>For computable \\(f:A\\to\\mathbb N\\) on a primitively coded domain, primality of \\(f(a)\\) is a computable predicate of \\(a\\).</p>",
+    "proof": "<p>For \\(n=f(a)\\) use the criterion</p><div class=\"formula\">\\(2\\le n\\quad\\text{and}\\quad\\forall m&lt;n,\\ m\\mid n\\ \\Longrightarrow\\ m=1.\\)</div><p>The lower bound is <a href=\"#X006180N00059\">computable</a>. On the <a href=\"#X006180N00011\">range list</a> of length \\(n\\), the implication is jointly computable by <a href=\"#X006180N00061\">divisibility</a>, <a href=\"#X006180N00058\">equality</a> and <a href=\"#X006180N00056\">implication</a>. Combine <a href=\"#X006180N00063\">the universal test</a> with the lower bound by <a href=\"#X006180N00054\">conjunction</a>. This excludes zero and one and rules out every proper divisor other than one.</p>"
+  },
+  {
+    "id": "U006180L000275",
+    "start": 275,
+    "end": 279,
+    "name": "example",
+    "kind": "Example",
+    "title": "Computing with lists and a transposed array",
+    "body": "<p>Let \\(\\beta\\) admit a primitive recursive encoding, \\(R\\colon\\mathbb N\\to\\operatorname{List}(\\beta)\\) be computable and \\(d\\in\\beta\\). Given \\(m,n\\in\\mathbb N\\), a list \\(b\\) in \\(\\beta\\), and a two-by-two array \\(A\\) of integer pairs with indices \\(0,1\\), write \\(u=b_n\\) with default \\(d\\) if \\(n\\) is out of range, and let \\(c\\) be the first entry of \\(A_{01}\\). It is computable to return simultaneously the list of triples \\((z,u,2c)\\) in the order of \\(z\\) in \\(R(m+2)\\), the transposed array \\(A^{\\mathsf T}\\) and the list \\((m,n!)\\).</p>",
+    "proof": "<p>The <a href=\"#X006180N00005\">projections</a> and <a href=\"#X006180N00006\">second projections</a> recover the inputs. Compute \\(m+2\\) by <a href=\"#X006180N00016\">addition</a> and compose with \\(R\\). Use <a href=\"#X006180N00042\">lookup with a default</a> for \\(u\\), <a href=\"#X006180N00007\">finite evaluation</a> twice followed by projection for \\(c\\), and <a href=\"#X006180N00032\">integer multiplication</a> for \\(2c\\). The <a href=\"#X006180N00004\">pairing rule</a> builds the triple, hence the <a href=\"#X006180N00046\">list map rule</a> computes the first output. For each pair \\((i,j)\\) the entry \\(A_{ji}\\) is computable by evaluation. Apply <a href=\"#X006180N00009\">finite assembly</a> twice for the second output. The <a href=\"#X006180N00015\">factorial rule</a> and <a href=\"#X006180N00037\">list construction</a> give the last list, and pairing combines the outputs.</p>"
+  }
+]

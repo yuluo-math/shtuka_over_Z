@@ -13,6 +13,9 @@ const Book=(()=>{
   const heading=sid=>(vOf(sid)?'§'+short(sid):'Appendix')+' · '+heads[sid].title;
   const readVolume=v=>dataFile('book/'+v+'.pack');
   const where=i=>dataFile('book/where.pack').then(rows=>rows[i]);
+  // Section numbering and permanent links use the same permutation. The
+  // technical source index continues to follow the original file.
+  const bookOrder=(section,m)=>section.order?.[m.i]??readingOrder(m);
   const loc=(sid,k=1)=>'s-'+sid+(k>1?'-'+k:'');
   const xExamples=new Map(Object.entries(edition.exampleNotes||{}).map(([x,u])=>[u,x]));
   const canon=id=>xExamples.get(id)||canonical(id);
@@ -161,7 +164,7 @@ const Book=(()=>{
     const [parsed,pack]=await Promise.all([readFile(m),readVolume(vOf(sid))]);
     const j=key[0]==='E'?parsed.model.headers.findIndex(row=>row[3]===key):Number(key.slice(8))-1;
     if(j<0||!parsed.model.headers[j])return null;
-    const at=readingOrder(parsed.model).indexOf(j);
+    const at=bookOrder(pack.sections[sid],parsed.model).indexOf(j);
     const steps=pack.sections[sid].steps;
     let step=first;
     while(steps[step]&&steps[step][2]<=offset+at)step++;
@@ -334,7 +337,7 @@ const Book=(()=>{
       pos+=b-a;
       return (async()=>{
         const [parsed,entries]=await Promise.all([moduleData(i).then(readFile),noteData(i)]);
-        const order=readingOrder(parsed.model);
+        const order=bookOrder(pack.sections[sid],parsed.model);
         if(b>order.length)throw Error('The source and section ranges differ. Reload this page.');
         return order.slice(a,b).map((j,t)=>entry(parsed,entries,j,sid,k,offset+t+1,pack)).join('');
       })();

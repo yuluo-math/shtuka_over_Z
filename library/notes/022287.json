@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X022287N00001",
+    "start": 10,
+    "end": 14,
+    "name": "Circuit.HasCircuitOfLevel.testBit",
+    "kind": "Theorem",
+    "title": "Reading a fixed digit at any position",
+    "body": "<p>Let \\(X\\) be coded and \\(a:X\\to\\{0,\\ldots,2^t-1\\}\\) satisfy <a href=\"#X017899N00005\">the circuit bound</a> \\(C_s\\) for fixed \\(\\ell,\\sigma\\). For every \\(i\\in\\mathbb N\\) its binary digit \\(a_i(x)\\) at position \\(i\\), starting with the least significant, satisfies \\(C_s\\).</p>",
+    "proof": "<p>For \\(i&lt;t\\) use <a href=\"#X020144N00012\">bit reading</a> with <a href=\"#X015571N00025\">the binary code</a>. For \\(i\\ge t\\), \\(a(x)&lt;2^t\\le2^i\\), so the digit is always zero. A <a href=\"#X017899N00010\">constant circuit</a> suffices in this case.</p>"
+  },
+  {
+    "id": "X022287N00002",
+    "start": 16,
+    "end": 18,
+    "name": "Circuit.HasCircuitOfLevel.of_testBit",
+    "kind": "Theorem",
+    "title": "Reconstructing a binary integer",
+    "body": "<p>For coded \\(X\\), let \\(a:X\\to\\{0,\\ldots,2^t-1\\}\\) and \\(t\\le\\sigma(s)\\). If \\(C_s(a_i)\\) holds for each digit \\(i&lt;t\\), then \\(C_{s+1}(a)\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00032\">code width</a> is exactly \\(t\\), and the designated output bits are precisely the stated digits. Apply <a href=\"#X017899N00018\">reassembly from bits</a> to their individual circuits.</p>"
+  },
+  {
+    "id": "X022287N00003",
+    "start": 24,
+    "end": 32,
+    "name": "Circuit.HasCircuitOfLevel.carry",
+    "kind": "Theorem",
+    "title": "Carry into a binary digit",
+    "body": "<p>For level \\(s\\) functions \\(a,b\\) from a coded set \\(X\\) to the \\(t\\)-bit integers and \\(i\\le\\sigma(s)\\), the carry into position \\(i\\) in their addition with initial carry zero has level \\(s+5\\).</p>",
+    "proof": "<p>The carry begins at \\(c_0=0\\) and \\(c_{j+1}\\) is one exactly when at least two of \\(a_j,b_j,c_j\\) are one. By <a href=\"#X022287N00001\">digit extraction</a> and <a href=\"#X017899N00012\">pairing</a>, the two digits form a level \\(s+1\\) pair. Precomposing with the projection from \\((x,c)\\) gives level \\(s+2\\). The <a href=\"#X020144N00007\">table</a> for majority on the pair and \\(c\\) therefore has level \\(s+4\\).</p><p>Fold these steps from the right over the reversed list of \\(0,\\dots,i-1\\), starting at zero. At \\(i=0\\) this returns zero, and extending the range puts the next step at the head of the reversed list, giving exactly the successor recursion. Since its length \\(i\\) is at most \\(\\sigma(s+4)\\), <a href=\"#X017899N00019\">the fold bound</a> gives level \\(s+5\\).</p>"
+  },
+  {
+    "id": "X022287N00004",
+    "start": 37,
+    "end": 43,
+    "name": "Circuit.HasCircuitOfLevel.add",
+    "kind": "Theorem",
+    "title": "Addition modulo a power of two",
+    "body": "<p>For coded \\(X\\), let \\(a,b\\) be level \\(s\\) functions into the \\(t\\)-bit integers with \\(t\\le\\sigma(s)\\). The function \\(a+b\\) modulo \\(2^t\\) has level \\(s+8\\).</p>",
+    "proof": "<p>For \\(i&lt;t\\) the <a href=\"#X022287N00003\">carry</a> \\(c_i\\) has level \\(s+5\\). The pair \\((a_i,b_i)\\) has level \\(s+1\\) by <a href=\"#X022287N00001\">digit extraction</a> and pairing, so it too has level \\(s+5\\). The digit of the sum is \\(a_i\\mathbin{\\mathrm{xor}}(b_i\\mathbin{\\mathrm{xor}}c_i)\\), the parity of the three input bits. A <a href=\"#X020144N00007\">binary table</a> on the pair and carry computes it at \\(s+7\\). <a href=\"#X022287N00002\">Reassembling</a> the first \\(t\\) digits, discarding any overflow, yields the claim.</p>"
+  },
+  {
+    "id": "X022287N00005",
+    "start": 45,
+    "end": 52,
+    "name": "Circuit.HasCircuitOfLevel.val_lt",
+    "kind": "Theorem",
+    "title": "Comparison with a fixed natural threshold",
+    "body": "<p>Let \\(a\\) be a level \\(s\\) function on a coded set with \\(0\\le a(x)&lt;2^t\\), \\(t\\le\\sigma(s)\\). For any natural \\(m\\) the predicate \\(a(x)&lt;m\\) has level \\(s+7\\).</p>",
+    "proof": "<p>For \\(m=0\\) the predicate is constantly false. Otherwise take the \\(t\\)-bit constant \\(r=\\max(2^t-m,0)\\), which is strictly below \\(2^t\\). The carry after \\(t\\) bits of \\(a(x)+r\\) is zero precisely when \\(a(x)+r&lt;2^t\\). This is equivalent to \\(a(x)&lt;m\\) if \\(m\\le2^t\\), and both statements always hold if \\(m&gt;2^t\\). The <a href=\"#X022287N00003\">carry circuit</a> has level \\(s+5\\) and a <a href=\"#X020144N00007\">table</a> comparing it with zero gives level \\(s+7\\).</p>"
+  },
+  {
+    "id": "X022287N00006",
+    "start": 55,
+    "end": 59,
+    "name": "Circuit.HasCircuitOfLevel.add_pi",
+    "kind": "Theorem",
+    "title": "Pointwise addition of arrays",
+    "body": "<p>Let \\(J\\) be finite, \\(X\\) coded, and \\(u,v:X\\to\\{0,\\ldots,2^t-1\\}^J\\) satisfy \\(C_s\\). If \\(t\\le\\sigma(s)\\) and \\(\\#J\\le\\sigma(s)\\), their coordinatewise sum modulo \\(2^t\\) satisfies \\(C_{s+12}\\).</p>",
+    "proof": "<p>For fixed \\(j\\) <a href=\"#X017899N00013\">copy</a> the corresponding block of output bits from \\(u\\) and \\(v\\). By <a href=\"#X022287N00004\">modular addition</a> the \\(j\\)-th sum has level \\(s+8\\). Since \\(\\#J\\le\\sigma(s+8)\\), <a href=\"#X017899N00017\">parallel assembly</a> computes the array at \\(s+9\\). <a href=\"#X017899N00007\">Increasing the level</a> to \\(s+12\\) gives the stated estimate.</p>"
+  }
+]

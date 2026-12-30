@@ -1,0 +1,322 @@
+[
+  {
+    "id": "X015571N00001",
+    "start": 6,
+    "end": 8,
+    "name": "Multiset.map_finsetSum",
+    "kind": "Theorem",
+    "title": "Mapping a sum of multisets",
+    "body": "<p>For a map \\(f:A\\to B\\), multisets \\(M_j\\) on \\(A\\) and a finite set \\(S\\) of indices,</p><div class=\"formula\">\\(f_*\\left(\\sum_{j\\in S}M_j\\right)=\\sum_{j\\in S}f_*M_j.\\)</div>",
+    "proof": "<p>Mapping entries sends the empty multiset to the empty multiset and preserves addition of multiplicities under multiset sum. It therefore defines an additive monoid homomorphism, which commutes with the finite sum over \\(S\\).</p>"
+  },
+  {
+    "id": "X015571N00002",
+    "start": 17,
+    "end": 17,
+    "name": "Circuit.items",
+    "kind": "Definition",
+    "title": "The multiset of occupied positions",
+    "body": "<p>For finite \\(J\\) and \\(x:J\\to A\\sqcup\\{\\bot\\}\\), write \\(M(x)\\) for the multiset formed by traversing each \\(j\\in J\\) once, retaining \\(x_j\\) if present and dropping it when \\(x_j=\\bot\\). Repeated values at distinct positions are retained with their multiplicities.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015571N00003",
+    "start": 19,
+    "end": 20,
+    "name": "Circuit.mem_items_iff",
+    "kind": "Theorem",
+    "title": "Membership in a multiset of entries",
+    "body": "<p>Given finite \\(J\\), \\(x:J\\to A\\sqcup\\{\\bot\\}\\) and \\(a\\in A\\), one has \\(a\\in M(x)\\) exactly when \\(x_j=a\\) for some \\(j\\in J\\).</p>",
+    "proof": "<p>By <a href=\"#X015571N00002\">the construction</a> every retained value comes from a position with that value, and every such position occurs in the index multiset and contributes its value.</p>"
+  },
+  {
+    "id": "X015571N00004",
+    "start": 22,
+    "end": 26,
+    "name": "Circuit.sum_map_items",
+    "kind": "Theorem",
+    "title": "Adding contributions from occupied positions",
+    "body": "<p>Let \\(J\\) be finite, \\(x:J\\to A\\sqcup\\{\\bot\\}\\), and \\(f:A\\to B\\) with \\(B\\) an additive commutative monoid. Extend \\(f\\) by \\(\\bar f(\\bot)=0\\). Then</p><div class=\"formula\">\\(\\sum_{a\\in M(x)} f(a)=\\sum_{j\\in J}\\bar f(x_j),\\)</div><p>where the left sum counts multiplicities.</p>",
+    "proof": "<p>Replace each index by the empty multiset for an absent entry and the singleton of its value otherwise. Their multiset sum is <a href=\"#X015571N00002\">exactly \\(M(x)\\)</a>. Mapping \\(f\\) distributes over this sum, and the sum of each mapped part is zero or \\(f(x_j)\\) according as the entry is absent or present.</p>"
+  },
+  {
+    "id": "X015571N00005",
+    "start": 28,
+    "end": 29,
+    "name": "Circuit.items_eq_sum_singleton",
+    "kind": "Theorem",
+    "title": "Expansion into singleton multisets",
+    "body": "<p>For finite \\(J\\) and \\(x:J\\to A\\sqcup\\{\\bot\\}\\) one has \\(M(x)=\\sum_{j\\in J}S(x_j)\\), with \\(S(\\bot)=0\\) and \\(S(a)=\\{a\\}\\) for \\(a\\in A\\).</p>",
+    "proof": "<p>Use <a href=\"#X015571N00004\">the sum formula</a> with values in the additive monoid of multisets and \\(a\\mapsto\\{a\\}\\). The sum of singleton multisets over all occurrences reconstructs the original multiset.</p>"
+  },
+  {
+    "id": "X015571N00006",
+    "start": 31,
+    "end": 33,
+    "name": "Circuit.card_items_le",
+    "kind": "Theorem",
+    "title": "Number of occupied positions",
+    "body": "<p>For finite \\(J\\) and \\(x:J\\to A\\sqcup\\{\\bot\\}\\) the multiset cardinality satisfies \\(\\#M(x)\\le\\#J\\).</p>",
+    "proof": "<p>List each index once. The <a href=\"#X015571N00002\">filtering construction</a> keeps at most one value per index, so the resulting list has length at most \\(\\#J\\). Passing to its multiset preserves that length as the cardinality.</p>"
+  },
+  {
+    "id": "X015571N00007",
+    "start": 35,
+    "end": 39,
+    "name": "Circuit.items_bind",
+    "kind": "Theorem",
+    "title": "Expanding each occupied position into a family",
+    "body": "<p>Take finite \\(J,K\\), \\(x:J\\to A\\sqcup\\{\\bot\\}\\) and \\(f:A\\to(B\\sqcup\\{\\bot\\})^K\\). Set \\(y_{jk}=f(x_j)_k\\) when \\(x_j\\) is present and \\(\\bot\\) otherwise. Then</p><div class=\"formula\">\\(M(y)=\\sum_{a\\in M(x)} M(f(a))\\)</div><p>with repetitions on the right.</p>",
+    "proof": "<p>Use <a href=\"#X015571N00005\">the singleton expansion</a> on \\(J\\times K\\) and sum first over \\(k\\). An absent \\(x_j\\) contributes the empty multiset, and a present entry \\(a\\) contributes \\(\\sum_k S(f(a)_k)=M(f(a))\\). The <a href=\"#X015571N00004\">sum formula</a> with multiset values converts the outer sum to the stated one.</p>"
+  },
+  {
+    "id": "X015571N00008",
+    "start": 43,
+    "end": 49,
+    "name": "Circuit.items_places",
+    "kind": "Theorem",
+    "title": "Recovering multiplicities from a list record",
+    "body": "<p>If a list \\(L\\) has length at most \\(Q\\), then \\(M(p_Q(L))\\) equals the multiset underlying \\(L\\), where \\(p_Q\\) is <a href=\"#X013151N00011\">the record of positions</a>.</p>",
+    "proof": "<p>Induct on \\(L\\), varying \\(Q\\). For the empty list all positions are absent and <a href=\"#X015571N00005\">the singleton sum</a> is zero. For \\(L=a::L'\\) the bound gives \\(Q=Q'+1\\) with \\(\\operatorname{length}(L')\\le Q'\\). The first position contributes \\(\\{a\\}\\), and the remaining positions are the record \\(p_{Q'}(L')\\). The inductive conclusion on the tail now gives the multiset of \\(L\\).</p>"
+  },
+  {
+    "id": "X015571N00009",
+    "start": 51,
+    "end": 62,
+    "name": "Circuit.exists_places_eq",
+    "kind": "Theorem",
+    "title": "Which records arise from lists",
+    "body": "<p>Let \\(y\\) be a \\(Q\\)-tuple of optional entries in \\(A\\). Suppose that whenever \\(p&lt;q&lt;Q\\) and \\(y_q\\) is present, \\(y_p\\) is present. Then \\(y=p_Q(L)\\) for a list \\(L\\) of length at most \\(Q\\).</p>",
+    "proof": "<p>Induct on \\(Q\\). At zero take the empty list. For \\(Q+1\\) positions the tail satisfies the same condition, so it records a list \\(L'\\) of length at most \\(Q\\). If \\(y_0\\) is absent, every later position is absent by the hypothesis with \\(p=0\\), and the empty list works. If \\(y_0=a\\) is present, \\(a::L'\\) has the required length bound and record by comparing the first and subsequent entries.</p>"
+  },
+  {
+    "id": "X015571N00010",
+    "start": 64,
+    "end": 70,
+    "name": "Circuit.HasCode",
+    "kind": "Definition",
+    "title": "Binary codes determined by pairs of bits",
+    "body": "<p>A code on a nonempty set \\(A\\) consists of a finite bit index set \\(B_A\\) and an injection \\(c_A:A\\to\\{0,1\\}^{B_A}\\) satisfying the following condition. If \\(u\\) is a bit vector such that for every \\(p,q\\in B_A\\) there is some \\(a\\in A\\) with</p><div class=\"formula\">\\(u_p=c_A(a)_p,\\qquad u_q=c_A(a)_q,\\)</div><p>then \\(u=c_A(a)\\) for some \\(a\\). Thus admissibility of a whole vector can be tested on pairs of positions, with witnesses allowed to vary from pair to pair.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015571N00011",
+    "start": 76,
+    "end": 76,
+    "name": "Circuit.size",
+    "kind": "Definition",
+    "title": "Size of a code",
+    "body": "<p>For a set \\(A\\) equipped with <a href=\"#X015571N00010\">a binary code</a>, put \\(s(A)=\\#B_A\\). This measures the number of bit positions in the chosen code.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015571N00012",
+    "start": 78,
+    "end": 87,
+    "name": "Circuit.HasCode.comap",
+    "kind": "Notation",
+    "title": "Restricting a code along an injection",
+    "body": "<p>Let \\(B\\) carry <a href=\"#X015571N00010\">a code</a> and let \\(f:A\\to B\\) be injective with \\(A\\) nonempty. Suppose that whenever every pair of bits of \\(c_B(b)\\) agrees with the corresponding pair of \\(c_B(f(a))\\) for some \\(a\\) depending on the pair, one has \\(b\\in f(A)\\). Use \\(B_A=B_B\\) and \\(c_A=c_B\\circ f\\).</p><p>Both maps in the composite are injective. If every pair of a vector \\(u\\) occurs in \\(c_A(A)\\), it occurs in \\(c_B(B)\\), giving \\(u=c_B(b)\\). The extra hypothesis supplies \\(b=f(a)\\), so \\(u=c_A(a)\\) as required.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015571N00013",
+    "start": 89,
+    "end": 93,
+    "name": "Instance at 89",
+    "kind": "Instance",
+    "title": "A code for a Boolean value",
+    "body": "<p>The two Boolean values form a <a href=\"#X015571N00010\">coded set</a> with one bit position \\(*\\) and \\(c(b)_*=b\\).</p>",
+    "proof": "<p>The unique coordinate recovers \\(b\\), giving injectivity. For any candidate \\(u\\), the Boolean value \\(u_*\\) already realizes all positions. Thus the pair condition holds automatically.</p>"
+  },
+  {
+    "id": "X015571N00014",
+    "start": 95,
+    "end": 96,
+    "name": "Instance at 95",
+    "kind": "Instance",
+    "title": "A code for propositions",
+    "body": "<p>Propositions admit a <a href=\"#X015571N00010\">binary code</a> by their classical truth values.</p>",
+    "proof": "<p>Classical truth evaluation identifies propositions with the two Boolean values, using propositional extensionality for injectivity. Pull back <a href=\"#X015571N00013\">the Boolean code</a> by <a href=\"#X015571N00012\">restriction</a>. The required image condition holds by surjectivity, as falsehood and truth realize both bits.</p>"
+  },
+  {
+    "id": "X015571N00015",
+    "start": 100,
+    "end": 109,
+    "name": "Instance at 100",
+    "kind": "Instance",
+    "title": "Coding a product",
+    "body": "<p>For <a href=\"#X015571N00010\">coded sets</a> \\(A,B\\), a code for \\(A\\times B\\) uses the disjoint union \\(B_A\\sqcup B_B\\) of the bit positions and restricts to \\(c_A(a)\\) and \\(c_B(b)\\) on the two parts.</p>",
+    "proof": "<p>Restriction to the parts recovers both factors by injectivity. For a vector whose pairs occur, take pairs in \\(B_A\\) and project the witnessing products to \\(A\\). This realizes the first part as \\(c_A(a)\\) by its pair condition. Pairs in \\(B_B\\) similarly realize \\(c_B(b)\\), so \\((a,b)\\) realizes the entire vector. Nonemptiness follows by choosing an element of each factor.</p>"
+  },
+  {
+    "id": "X015571N00016",
+    "start": 111,
+    "end": 119,
+    "name": "Instance at 111",
+    "kind": "Instance",
+    "title": "Coding a finite family",
+    "body": "<p>For finite \\(J\\) and <a href=\"#X015571N00010\">coded</a> \\(A\\), give \\(A^J\\) the bit positions \\(J\\times B_A\\) and the code \\(c(x)_{(j,p)}=c_A(x_j)_p\\).</p>",
+    "proof": "<p>A constant family witnesses nonemptiness. Equality of codes gives equality at each \\(j\\) by injectivity on \\(A\\). If every pair of bits occurs, then the pairs \\((j,p),(j,q)\\) at fixed \\(j\\) occur in the code of some element of \\(A\\), by evaluating the witnessing family at \\(j\\). Choose \\(x_j\\) realizing that block by the pair condition on \\(A\\). Together the \\(x_j\\) realize the entire vector.</p>"
+  },
+  {
+    "id": "X015571N00017",
+    "start": 121,
+    "end": 121,
+    "name": "Circuit.card_bitIndex",
+    "kind": "Theorem",
+    "title": "Counting the bit indices",
+    "body": "<p>For every coded set \\(A\\), \\(\\#B_A=s(A)\\).</p>",
+    "proof": "<p>This is the <a href=\"#X015571N00011\">definition of size</a> applied to the bit index set of \\(A\\).</p>"
+  },
+  {
+    "id": "X015571N00018",
+    "start": 122,
+    "end": 122,
+    "name": "Circuit.size_bool",
+    "kind": "Theorem",
+    "title": "Size of the Boolean code",
+    "body": "<p>For the Boolean set \\(\\mathbb B=\\{0,1\\}\\) one has \\(s(\\mathbb B)=1\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00013\">Boolean code</a> has exactly the one position \\(*\\), so its size is one.</p>"
+  },
+  {
+    "id": "X015571N00019",
+    "start": 123,
+    "end": 123,
+    "name": "Circuit.size_prop",
+    "kind": "Theorem",
+    "title": "Size of the truth-value code",
+    "body": "<p>The <a href=\"#X015571N00014\">code of propositions</a> has size one.</p>",
+    "proof": "<p>Restriction along the truth-value equivalence leaves the bit index set unchanged. Hence the size equals <a href=\"#X015571N00018\">the Boolean size</a>.</p>"
+  },
+  {
+    "id": "X015571N00020",
+    "start": 124,
+    "end": 124,
+    "name": "Circuit.size_prod",
+    "kind": "Theorem",
+    "title": "Size of a product code",
+    "body": "<p>For coded \\(A,B\\), \\(s(A\\times B)=s(A)+s(B)\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00015\">product code</a> indexes its bits by a disjoint union. Its cardinality is the sum of the two cardinalities, which are the given sizes by <a href=\"#X015571N00011\">definition</a>.</p>"
+  },
+  {
+    "id": "X015571N00021",
+    "start": 125,
+    "end": 125,
+    "name": "Circuit.size_pi",
+    "kind": "Theorem",
+    "title": "Size of a family code",
+    "body": "<p>For a finite set \\(J\\) and coded \\(A\\), \\(s(A^J)=\\#J\\cdot s(A)\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00016\">family code</a> has index set \\(J\\times B_A\\). Counting its elements gives \\(\\#J\\cdot\\#B_A=\\#J\\cdot s(A)\\).</p>"
+  },
+  {
+    "id": "X015571N00022",
+    "start": 127,
+    "end": 127,
+    "name": "Circuit.instFinite_forMathlib",
+    "kind": "Instance",
+    "title": "Finiteness of every coded set",
+    "body": "<p>A set \\(A\\) equipped with <a href=\"#X015571N00010\">a code</a> is finite.</p>",
+    "proof": "<p>The code injects \\(A\\) into the set of Boolean vectors indexed by the finite set \\(B_A\\). There are \\(2^{\\#B_A}\\) such vectors, giving finiteness by the injection.</p>"
+  },
+  {
+    "id": "X015571N00023",
+    "start": 129,
+    "end": 137,
+    "name": "Instance at 129",
+    "kind": "Instance",
+    "title": "A code for optional values",
+    "body": "<p>For a coded \\(A\\) choose \\(a_0\\in A\\). Encode an optional value by \\((0,a_0)\\) for absence and \\((1,a)\\) for presence of \\(a\\), using <a href=\"#X015571N00015\">the product code</a> on \\(\\mathbb B\\times A\\).</p>",
+    "proof": "<p>The flag distinguishes the two cases and the second coordinate recovers any present value, giving injectivity. For <a href=\"#X015571N00012\">restriction of the code</a>, a target \\((1,a)\\) is already realized. If every pair of \\((0,a)\\) occurs, compare the flag with each data bit \\(p\\). Its witness must be absent, so \\(c_A(a)_p=c_A(a_0)_p\\) for every \\(p\\). Injectivity gives \\(a=a_0\\), and the target represents absence.</p>"
+  },
+  {
+    "id": "X015571N00024",
+    "start": 139,
+    "end": 144,
+    "name": "Instance at 139",
+    "kind": "Instance",
+    "title": "A code for a disjoint union",
+    "body": "<p>For coded \\(A,B\\), an element of \\(A\\sqcup B\\) can be encoded by its two optional components in \\((A\\sqcup\\{\\bot\\})\\times(B\\sqcup\\{\\bot\\})\\), using <a href=\"#X015571N00023\">the optional codes</a>. Exactly one of the components is present.</p>",
+    "proof": "<p>The nonempty component determines both the summand and the original value, so the map is injective. Suppose every bit pair of a target occurs. The pair of presence flags must itself occur, so it equals \\((1,0)\\) or \\((0,1)\\). Consequently the target comes from its sole present component. This verifies <a href=\"#X015571N00012\">the restriction condition</a>.</p>"
+  },
+  {
+    "id": "X015571N00025",
+    "start": 146,
+    "end": 151,
+    "name": "Instance at 146",
+    "kind": "Instance",
+    "title": "The full code of a binary interval",
+    "body": "<p>For \\(n\\in\\mathbb N\\), encode \\(0\\le a&lt;2^n\\) using its bits at \\(i=0,\\dots,n-1\\), numbered from the least significant position.</p>",
+    "proof": "<p>The interval contains zero. Reassembling the bits returns \\(a\\bmod 2^n=a\\), proving injectivity. Conversely any vector \\(u\\) yields the integer \\(\\sum_{i&lt;n}u_i2^i&lt;2^n\\) with precisely those bits. Thus the realization condition of <a href=\"#X015571N00010\">a code</a> holds even without testing pairs.</p>"
+  },
+  {
+    "id": "X015571N00026",
+    "start": 153,
+    "end": 154,
+    "name": "Instance at 153",
+    "kind": "Instance",
+    "title": "Existence of a short list",
+    "body": "<p>If \\(A\\) is nonempty, so is <a href=\"#X013151N00013\">the set \\(\\mathcal S(A)\\) of short lists</a>.</p>",
+    "proof": "<p>Take any \\(a\\in A\\). The singleton list \\([a]\\) is nonempty and has length one, which is at most four.</p>"
+  },
+  {
+    "id": "X015571N00027",
+    "start": 156,
+    "end": 165,
+    "name": "Instance at 156",
+    "kind": "Instance",
+    "title": "Coding short lists by four optional entries",
+    "body": "<p>For a coded \\(A\\) the map \\(L\\mapsto p_4(L)\\) gives <a href=\"#X013151N00013\">short lists</a> a code by restriction from the <a href=\"#X015571N00016\">family code</a> on four <a href=\"#X015571N00023\">optional entries</a>.</p>",
+    "proof": "<p>The domain is <a href=\"#X015571N00026\">nonempty</a> and the record map is <a href=\"#X013151N00017\">injective</a>. To verify <a href=\"#X015571N00012\">the image condition</a>, let \\(y\\) be a tuple whose bit pairs agree with those of short lists. For any \\(i,j\\) the pair of presence flags at these positions agrees with that of a single short list. Hence for \\(i&lt;j\\), presence at \\(j\\) implies presence at \\(i\\). The <a href=\"#X015571N00009\">record criterion</a> gives \\(y=p_4(L)\\) for a list of length at most four. Testing the flag at zero against itself forces it to be present, since every witnessing short list is nonempty. Therefore \\(L\\) is a short list.</p>"
+  },
+  {
+    "id": "X015571N00028",
+    "start": 168,
+    "end": 170,
+    "name": "Circuit.codeOrder",
+    "kind": "Notation",
+    "title": "The lexicographic order of a code",
+    "body": "<p>For coded \\(A\\), enumerate \\(B_A\\) by the integers below \\(s(A)\\) using <a href=\"#X015571N00017\">the size equality</a>. Read each code in this order as a Boolean word and order \\(A\\) by lexicographic comparison of those words. This is a linear order because the enumeration sees every bit and the <a href=\"#X015571N00010\">code</a> is injective, so equal words have equal preimages.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015571N00029",
+    "start": 172,
+    "end": 172,
+    "name": "Circuit.size_option",
+    "kind": "Theorem",
+    "title": "Size of an optional code",
+    "body": "<p>For coded \\(A\\), \\(s(A\\sqcup\\{\\bot\\})=1+s(A)\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00023\">optional code</a> uses the positions of \\(\\mathbb B\\times A\\). Apply <a href=\"#X015571N00020\">the product formula</a> and <a href=\"#X015571N00018\">the one-bit count</a>.</p>"
+  },
+  {
+    "id": "X015571N00030",
+    "start": 173,
+    "end": 173,
+    "name": "Circuit.size_sum",
+    "kind": "Theorem",
+    "title": "Size of a disjoint union code",
+    "body": "<p>For coded \\(A,B\\) one has \\(s(A\\sqcup B)=s(A\\sqcup\\{\\bot\\})+s(B\\sqcup\\{\\bot\\})\\), where each occurrence of \\(\\bot\\) denotes the corresponding optional marker.</p>",
+    "proof": "<p>The <a href=\"#X015571N00024\">disjoint union construction</a> retains the bit positions of the product of two optional sets. The <a href=\"#X015571N00020\">product count</a> adds the sizes of those two codes.</p>"
+  },
+  {
+    "id": "X015571N00031",
+    "start": 174,
+    "end": 174,
+    "name": "Circuit.size_shortList",
+    "kind": "Theorem",
+    "title": "Size of the short-list code",
+    "body": "<p>For coded \\(A\\), \\(s(\\mathcal S(A))=4s(A\\sqcup\\{\\bot\\})\\).</p>",
+    "proof": "<p>The <a href=\"#X015571N00027\">short-list code</a> keeps all four blocks of optional positions. Use <a href=\"#X015571N00021\">the family formula</a> for a set of four indices.</p>"
+  },
+  {
+    "id": "X015571N00032",
+    "start": 175,
+    "end": 175,
+    "name": "Circuit.size_fin_two_pow",
+    "kind": "Theorem",
+    "title": "Size of the binary interval code",
+    "body": "<p>The chosen code for \\(\\{0,\\ldots,2^n-1\\}\\) has size \\(n\\) for every natural \\(n\\).</p>",
+    "proof": "<p>By <a href=\"#X015571N00025\">the binary construction</a>, the bit indices are precisely the \\(n\\) naturals less than \\(n\\). Their count is \\(n\\), also at \\(n=0\\).</p>"
+  }
+]

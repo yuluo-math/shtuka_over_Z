@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X024096N00001",
+    "start": 6,
+    "end": 6,
+    "name": "instIsProbabilityMeasureUnitAddCircleVolume_forMathlib",
+    "kind": "Instance",
+    "title": "Probability measure on the additive circle",
+    "body": "<p>On \\(\\mathbf T=\\mathbf R/\\mathbf Z\\) the usual volume measure \\(dx\\) is a probability measure.</p>",
+    "proof": "<p>The volume of the entire unit additive circle is \\(1\\) by the formula for its total volume. This is precisely the probability normalization.</p>"
+  },
+  {
+    "id": "X024096N00002",
+    "start": 9,
+    "end": 10,
+    "name": "Continuous.integrable_circle",
+    "kind": "Theorem",
+    "title": "Integrability on the compact circle",
+    "body": "<p>Every continuous function \\(g:\\mathbf T\\to\\mathbf R\\) is integrable for the volume measure on \\(\\mathbf T\\).</p>",
+    "proof": "<p>The circle is compact, so the closed support of \\(g\\) is compact. A continuous real function of compact support is integrable for this locally finite volume measure.</p>"
+  },
+  {
+    "id": "X024096N00003",
+    "start": 12,
+    "end": 15,
+    "name": "Complex.exists_toCircle_eq",
+    "kind": "Theorem",
+    "title": "Parametrizing the unit circle",
+    "body": "<p>Write \\(\\zeta(x)=e^{2\\pi i x}\\) for the map from \\(\\mathbf T=\\mathbf R/\\mathbf Z\\) to the complex unit circle. For every \\(t\\in\\mathbf C\\) with \\(\\lvert t\\rvert=1\\) some \\(x\\in\\mathbf T\\) satisfies \\(\\zeta(x)=t\\).</p>",
+    "proof": "<p>The exponential parametrization is the underlying map of the standard homeomorphism from the additive circle of nonzero period \\(1\\) to the unit circle. Apply its surjectivity to the unit-circle point represented by \\(t\\) and then forget the norm constraint.</p>"
+  },
+  {
+    "id": "X024096N00004",
+    "start": 17,
+    "end": 20,
+    "name": "Metric.mul_mem_ball",
+    "kind": "Theorem",
+    "title": "Multiplication by a point of the closed unit disk",
+    "body": "<p>If \\(t,z\\in\\mathbf C\\), \\(\\lvert t\\rvert&lt;\\rho\\) and \\(\\lvert z\\rvert\\le1\\), then \\(\\lvert tz\\rvert&lt;\\rho\\).</p>",
+    "proof": "<p>Multiplicativity and nonnegativity of the modulus give \\(\\lvert tz\\rvert=\\lvert t\\rvert\\lvert z\\rvert\\le\\lvert t\\rvert&lt;\\rho\\).</p>"
+  },
+  {
+    "id": "X024096N00005",
+    "start": 22,
+    "end": 26,
+    "name": "Real.circleAverage_eq_integral_toCircle",
+    "kind": "Theorem",
+    "title": "The circle average in additive coordinates",
+    "body": "<p>Let \\(F\\) be a real normed space and \\(g:\\mathbf C\\to F\\). With \\(\\zeta(x)=e^{2\\pi i x}\\) and the <a href=\"#X024096N00001\">probability measure</a> on \\(\\mathbf T\\), the circle average at center zero and radius one satisfies</p><div class=\"formula\">\\(\\operatorname{Av}_{0,1}g=\\int_{\\mathbf T}g(\\zeta(x))\\,dx.\\)</div>",
+    "proof": "<p>Integration on \\(\\mathbf T\\) is integration of its periodic lift over \\([0,1]\\). The lift here is \\(x\\mapsto g(e^{2\\pi i x})\\). In the defining circle average \\((2\\pi)^{-1}\\int_0^{2\\pi}g(e^{i\\theta})\\,d\\theta\\), substitute \\(\\theta=2\\pi x\\). The factor \\(2\\pi\\) from the interval rescaling cancels the prefactor, yielding the circle integral. The rescaling identity for the integral applies with the same zero convention on both sides for undefined Bochner integrals.</p>"
+  },
+  {
+    "id": "X024096N00006",
+    "start": 28,
+    "end": 31,
+    "name": "Differentiable.integral_re_toCircle",
+    "kind": "Theorem",
+    "title": "Mean of the real part of an entire function",
+    "body": "<p>If \\(h:\\mathbf C\\to\\mathbf C\\) is entire, then \\(\\int_{\\mathbf T}\\operatorname{Re}h(\\zeta(x))\\,dx=\\operatorname{Re}h(0)\\).</p>",
+    "proof": "<p>Use the <a href=\"#X024096N00005\">additive circle average formula</a> for \\(\\operatorname{Re}h\\). This real part is harmonic at every point since \\(h\\) is analytic there. The harmonic mean value theorem on the unit disk identifies its average with its value at the center.</p>"
+  },
+  {
+    "id": "X024096N00007",
+    "start": 35,
+    "end": 52,
+    "name": "SeveralVariables.exists_differentiable_abs_sub_re_toCircle_lt",
+    "kind": "Theorem",
+    "title": "Approximating a continuous function by real parts",
+    "body": "<p>Given a continuous \\(g:\\mathbf T\\to\\mathbf R\\) and \\(\\varepsilon&gt;0\\), there is an entire \\(h:\\mathbf C\\to\\mathbf C\\) such that \\(\\lvert g(x)-\\operatorname{Re}h(\\zeta(x))\\rvert&lt;\\varepsilon\\) for all \\(x\\in\\mathbf T\\).</p>",
+    "proof": "<p>For each complex \\(c\\) and integer \\(n\\), the real part of \\(c\\zeta(x)^n\\) is the real part of an entire monomial on the unit circle. For \\(n=m\\ge0\\) use \\(cz^m\\). For \\(n=-m\\) with \\(m\\ge0\\), use \\(\\overline c\\,z^m\\), since on the circle it is the conjugate of \\(cz^{-m}\\).</p><p>Regard \\(g\\) as complex valued. By uniform density of the span of the Fourier characters in the continuous functions on \\(\\mathbf T\\), choose a finite sum \\(\\sum_n c_n\\zeta(x)^n\\) at uniform distance less than \\(\\varepsilon\\) from \\(g\\). Replace each summand by its indicated entire monomial and sum these to obtain \\(h\\). The real parts on the circle agree with those of the Fourier sum, and the absolute value of a real part is bounded by the complex modulus. The desired estimate follows at every \\(x\\).</p>"
+  },
+  {
+    "id": "X024096N00008",
+    "start": 54,
+    "end": 63,
+    "name": "SeveralVariables.exists_differentiable_abs_sub_re_lt",
+    "kind": "Theorem",
+    "title": "Real part approximation on an arbitrary circle",
+    "body": "<p>Suppose \\(g:\\mathbf C\\to\\mathbf R\\) is continuous on \\(\\lvert z-c\\rvert=R\\), with \\(R&gt;0\\). For every \\(\\varepsilon&gt;0\\) there is an entire \\(h\\) with \\(\\lvert g(z)-\\operatorname{Re}h(z)\\rvert&lt;\\varepsilon\\) at every point of this circle.</p>",
+    "proof": "<p>The map \\(x\\mapsto c+R\\zeta(x)\\) is continuous into the given circle. Apply <a href=\"#X024096N00007\">approximation on \\(\\mathbf T\\)</a> to \\(x\\mapsto g(c+R\\zeta(x))\\), giving an entire function \\(H\\). Set \\(h(z)=H((z-c)/R)\\), entire by composition. If \\(\\lvert z-c\\rvert=R\\), then \\((z-c)/R\\) is on the unit circle and equals \\(\\zeta(x)\\) for some \\(x\\) by <a href=\"#X024096N00003\">surjectivity</a>. Substitution gives the assertion.</p>"
+  },
+  {
+    "id": "X024096N00009",
+    "start": 65,
+    "end": 73,
+    "name": "SeveralVariables.exists_differentiable_norm_exp_mem_Ioo",
+    "kind": "Theorem",
+    "title": "Approximating positive boundary data from below",
+    "body": "<p>Let \\(u:\\mathbf C\\to\\mathbf R\\) be continuous and strictly positive on \\(\\lvert z-c\\rvert=R\\), where \\(R&gt;0\\). For \\(0&lt;t&lt;1\\) there is an entire function \\(h\\) such that on this circle</p><div class=\"formula\">\\(t\\,u(z)&lt;\\lvert e^{h(z)}\\rvert&lt;u(z).\\)</div>",
+    "proof": "<p>Since \\(\\log t&lt;0\\), apply the <a href=\"#X024096N00008\">circle approximation theorem</a> to \\(\\log u+(\\log t)/2\\) with positive tolerance \\(-(\\log t)/2\\). This gives \\(\\log u(z)+\\log t&lt;\\operatorname{Re}h(z)&lt;\\log u(z)\\). Exponentiate, using positivity of \\(u,t\\) and \\(\\lvert e^{h(z)}\\rvert=e^{\\operatorname{Re}h(z)}\\).</p>"
+  },
+  {
+    "id": "X024096N00010",
+    "start": 75,
+    "end": 96,
+    "name": "SeveralVariables.exists_harmonic_mem_convex_on_sphere",
+    "kind": "Theorem",
+    "title": "A harmonic selection with convex boundary constraints",
+    "body": "<p>Let \\(V\\) be a finite dimensional real normed space, \\(R&gt;0\\), and \\(S_a\\subseteq V\\) nonempty and convex for each \\(a\\) on the circle \\(C=\\{\\lvert z\\rvert=R\\}\\). Assume \\(\\{(a,v)\\in C\\times V:v\\in S_a\\}\\) is open. Then there exists \\(P:\\mathbf C\\to V\\) harmonic everywhere such that \\(P(a)\\in S_a\\) for every \\(a\\in C\\).</p>",
+    "proof": "<p>For each \\(a\\) choose \\(q\\in S_a\\). Openness gives a neighborhood on the circle where the same \\(q\\) is admissible. The continuous selection theorem for locally constant choices in convex sets yields a continuous \\(\\sigma:C\\to V\\) with \\(\\sigma(a)\\in S_a\\). Equivalently, a partition of unity subordinate to the neighborhoods combines the local constants into such a convex combination.</p><p>Fix a real basis \\((b_k)\\) of \\(V\\) and write \\(x(a)\\) for the coordinates of \\(\\sigma(a)\\). The set of \\((a,x)\\) satisfying \\(\\sum_k x_k b_k\\in S_a\\) is open by continuity of reconstruction from coordinates. It contains the compact graph of \\(x(a)\\), hence contains an \\(\\varepsilon\\)-neighborhood of that graph for some \\(\\varepsilon&gt;0\\). Use the maximum norm on the finite coordinate space.</p><p>Extend \\(\\sigma\\) continuously from the closed circle to the plane by the continuous extension theorem for finite dimensional real spaces. Apply the <a href=\"#X024096N00008\">circle approximation</a> to each coordinate to obtain entire \\(H_k\\) with \\(\\lvert\\operatorname{Re}H_k(a)-x_k(a)\\rvert&lt;\\varepsilon\\). Then \\(P(z)=\\sum_k(\\operatorname{Re}H_k(z))b_k\\) is harmonic as a continuous real linear image of the analytic tuple \\((H_k)_k\\). At \\(a\\), its coordinate tuple is within \\(\\varepsilon\\) of \\(x(a)\\), giving \\(P(a)\\in S_a\\).</p>"
+  },
+  {
+    "id": "X024096N00011",
+    "start": 98,
+    "end": 109,
+    "name": "SeveralVariables.exists_entire_re_majorant_le_integral_add",
+    "kind": "Theorem",
+    "title": "An entire majorant with controlled mean",
+    "body": "<p>If \\(g:\\mathbf T\\to\\mathbf R\\) is continuous and \\(\\varepsilon&gt;0\\), some entire \\(h\\) satisfies</p><div class=\"formula\">\\(g(x)&lt;\\operatorname{Re}h(\\zeta(x))\\quad(x\\in\\mathbf T),\\qquad\\operatorname{Re}h(0)\\le\\int_{\\mathbf T}g(x)\\,dx+2\\varepsilon.\\)</div>",
+    "proof": "<p>Use <a href=\"#X024096N00007\">real part approximation</a> on \\(g+\\varepsilon\\) with tolerance \\(\\varepsilon\\). The resulting real part lies strictly between \\(g\\) and \\(g+2\\varepsilon\\) at every circle point. By the <a href=\"#X024096N00006\">mean formula</a> its value at zero is its integral. Both boundary functions are <a href=\"#X024096N00002\">integrable by continuity</a>. Integrating the upper bound and using <a href=\"#X024096N00001\">total mass one</a> gives the claimed estimate.</p>"
+  },
+  {
+    "id": "X024096N00012",
+    "start": 111,
+    "end": 120,
+    "name": "SeveralVariables.PlurisubharmonicOn.le_integral_circle",
+    "kind": "Theorem",
+    "title": "A submean inequality for a continuous boundary majorant",
+    "body": "<p>Suppose \\(v\\in\\mathbf C\\) is nonzero, \\(w\\) is plurisubharmonic on \\(\\overline B(0,\\lvert v\\rvert)\\) and \\(g:\\mathbf T\\to\\mathbf R\\) is continuous with \\(w(v\\zeta(x))\\le g(x)\\) for all \\(x\\). Then</p><div class=\"formula\">\\(w(0)\\le\\int_{\\mathbf T}g(x)\\,dx.\\)</div>",
+    "proof": "<p>For \\(\\varepsilon&gt;0\\) choose the <a href=\"#X024096N00011\">entire majorant</a> \\(h\\). Every \\(t\\) with \\(\\lvert t\\rvert=\\lvert v\\rvert\\) can be written \\(v\\zeta(x)\\) by applying <a href=\"#X024096N00003\">surjectivity</a> to \\(t/v\\). Hence \\(w(t)\\le g(x)&lt;\\operatorname{Re}h(t/v)\\) there. The map \\(t\\mapsto h(t/v)\\) is entire. By <a href=\"#X022290N00005\">disk comparison</a>,</p><div class=\"formula\">\\(w(0)\\le\\operatorname{Re}h(0)\\le\\int_{\\mathbf T}g(x)\\,dx+2\\varepsilon.\\)</div><p>Use the <a href=\"#X015562N00001\">extended real limit inequality</a> for every \\(\\varepsilon&gt;0\\) to conclude.</p>"
+  },
+  {
+    "id": "X024096N00013",
+    "start": 122,
+    "end": 132,
+    "name": "SeveralVariables.integral_circle_le_add_of_leviForm_le",
+    "kind": "Theorem",
+    "title": "A circle mean bound from an upper Levi estimate",
+    "body": "<p>Let \\(0&lt;\\lvert v\\rvert&lt;\\rho\\) and suppose \\(u:\\mathbf C\\to\\mathbf R\\) is real \\(C^2\\) at every \\(t\\in B(0,\\rho)\\) with \\(L_u(t,1)\\le b\\). If \\(g:\\mathbf T\\to\\mathbf R\\) is continuous and \\(g(x)\\le u(v\\zeta(x))\\) for every \\(x\\), then</p><div class=\"formula\">\\(\\int_{\\mathbf T}g(x)\\,dx\\le u(0)+b\\lvert v\\rvert^2.\\)</div>",
+    "proof": "<p>The <a href=\"#X020149N00015\">quadratic correction lemma</a> makes \\(w(t)=b\\lvert t\\rvert^2-u(t)\\) plurisubharmonic on the open disk. By <a href=\"#X020149N00021\">restriction</a> this holds on the closed disk of radius \\(\\lvert v\\rvert\\). On the boundary, \\(w(v\\zeta(x))\\le b\\lvert v\\rvert^2-g(x)\\). Apply the <a href=\"#X024096N00012\">submean inequality</a> to this continuous majorant. Since \\(w(0)=-u(0)\\), <a href=\"#X024096N00002\">integrability</a> and total mass one give</p><div class=\"formula\">\\(-u(0)\\le b\\lvert v\\rvert^2-\\int_{\\mathbf T}g(x)\\,dx.\\)</div><p>Rearranging proves the assertion.</p>"
+  }
+]

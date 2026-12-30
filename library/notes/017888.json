@@ -1,0 +1,42 @@
+[
+  {
+    "id": "X017888N00001",
+    "start": 7,
+    "end": 14,
+    "name": "Science.Digamma.image_exp_neg",
+    "kind": "Lemma",
+    "title": "The change of variables from the ray to the unit interval",
+    "body": "<p>The map \\(u\\mapsto e^{-u}\\) sends \\((0,\\infty)\\) onto \\((0,1)\\).</p>",
+    "proof": "<p>For \\(u&gt;0\\) the exponential is positive and \\(-u&lt;0\\) gives \\(e^{-u}&lt;1\\). Conversely, for \\(0&lt;x&lt;1\\) we have \\(\\log x&lt;0\\), so \\(u=-\\log x\\) is positive and \\(e^{-u}=x\\).</p>"
+  },
+  {
+    "id": "X017888N00002",
+    "start": 16,
+    "end": 43,
+    "name": "Science.Digamma.beta_sub_eq",
+    "kind": "Lemma",
+    "title": "A beta integral difference in exponential coordinates",
+    "body": "<p>For \\(s\\in\\mathbb C\\) with \\(\\Re s&gt;0\\) and real \\(h&gt;0\\), the beta integrals satisfy</p><div class=\"formula\">\\(B(1,h)-B(s,h)=\\int_0^\\infty\\frac{e^{-u}-e^{-su}}{1-e^{-u}}\\,(1-e^{-u})^h\\,du,\\)</div><p>with the last power taken in the reals.</p>",
+    "proof": "<p>Both beta integrals converge by positivity of the real parts of their parameters. Subtract them under the integral on \\((0,1)\\), dropping endpoints of measure zero, to obtain the integrand \\((1-x^{s-1})(1-x)^{h-1}\\). Use <a href=\"#X017888N00001\">the parametrization</a> \\(x=e^{-u}\\). It is injective with derivative \\(-e^{-u}\\), so the absolute Jacobian is \\(e^{-u}\\).</p><p>Since \\(e^{-u}&gt;0\\), its complex logarithm equals its real logarithm \\(-u\\), giving \\((e^{-u})^{s-1}=e^{-su}/e^{-u}\\). Also \\(1-e^{-u}&gt;0\\), so its complex power with real exponent \\(h-1\\) agrees with the real power, equal to \\((1-e^{-u})^h/(1-e^{-u})\\). Inserting these expressions and the Jacobian gives the stated integral.</p>"
+  },
+  {
+    "id": "X017888N00003",
+    "start": 45,
+    "end": 83,
+    "name": "Science.Digamma.tendsto_beta_sub",
+    "kind": "Lemma",
+    "title": "The limiting beta difference",
+    "body": "<p>Let \\(\\Re s&gt;0\\), write \\(\\psi(s)=\\Gamma'(s)/\\Gamma(s)\\) for the digamma function and \\(\\gamma_{\\rm E}\\) for Euler's constant. Then</p><div class=\"formula\">\\(\\lim_{h\\downarrow0}\\big(B(1,h)-B(s,h)\\big)=\\psi(s)+\\gamma_{\\rm E}.\\)</div>",
+    "proof": "<p>Since \\(s\\) is not a nonpositive integer, \\(\\Gamma\\) is differentiable and nonzero there. Consider</p><div class=\"formula\">\\(D(z)=-\\frac{\\Gamma(s)\\Gamma(1+z)}{\\Gamma(s+z)}.\\)</div><p>We have \\(D(0)=-1\\). The quotient rule with \\(\\Gamma(1)=1\\) and \\(\\Gamma'(1)=-\\gamma_{\\rm E}\\) gives \\(D'(0)=\\gamma_{\\rm E}+\\Gamma'(s)/\\Gamma(s)\\). The complex difference quotient therefore tends to this value along positive real \\(h\\to0\\).</p><p>For such \\(h\\) the beta-gamma identity gives \\(B(s,h)=\\Gamma(s)\\Gamma(h)/\\Gamma(s+h)\\), with nonzero denominator because \\(\\Re(s+h)&gt;0\\). Also \\(B(1,h)=1/h\\) by symmetry and the beta integral at parameter one. Using \\(\\Gamma(1+h)=h\\Gamma(h)\\) yields</p><div class=\"formula\">\\(\\frac{D(h)-D(0)}h=\\frac1h-\\frac{\\Gamma(s)\\Gamma(h)}{\\Gamma(s+h)}=B(1,h)-B(s,h).\\)</div><p>Thus the derivative gives the asserted one-sided limit.</p>"
+  },
+  {
+    "id": "X017888N00004",
+    "start": 85,
+    "end": 116,
+    "name": "Science.Digamma.digamma_eq_integral",
+    "kind": "Theorem",
+    "title": "Gauss's integral for the digamma function",
+    "body": "<p>For every \\(s\\in\\mathbb C\\) with \\(\\Re s&gt;0\\), the digamma function satisfies</p><div class=\"formula\">\\(\\psi(s)=-\\gamma_{\\rm E}+\\int_0^\\infty\\frac{e^{-u}-e^{-su}}{1-e^{-u}}\\,du,\\)</div><p>where \\(\\gamma_{\\rm E}\\) is Euler's constant.</p>",
+    "proof": "<p>Let \\(\\delta=\\min(\\Re s,1)&gt;0\\) and denote the kernel by \\(K_s(u)\\). The <a href=\"#X015560N00007\">kernel estimate</a> gives \\(\\lvert K_s(u)\\rvert\\le\\sqrt{2\\lvert s-1\\rvert}M_\\delta(u)\\), with <a href=\"#X015560N00005\">integrable majorant</a>. For each \\(u&gt;0\\) the base \\(1-e^{-u}\\) lies strictly between zero and one. Its real \\(h\\)th power is at most one for \\(h&gt;0\\) and tends to one as \\(h\\downarrow0\\). Thus the measurable functions \\(K_s(u)(1-e^{-u})^h\\) have the same integrable bound and converge pointwise to \\(K_s\\).</p><p>By dominated convergence their integrals tend to \\(\\int_0^\\infty K_s(u)\\,du\\). The <a href=\"#X017888N00002\">beta difference identity</a> identifies those integrals with \\(B(1,h)-B(s,h)\\), whose <a href=\"#X017888N00003\">limit</a> is \\(\\psi(s)+\\gamma_{\\rm E}\\). Equating the limits gives the formula.</p>"
+  }
+]

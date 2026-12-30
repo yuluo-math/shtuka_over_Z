@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X020188N00001",
+    "start": 9,
+    "end": 27,
+    "name": "Finset.sum_filter_dvd_eq_sum_divisorsAntidiagonal",
+    "kind": "Theorem",
+    "title": "Reindexing a sum by complementary divisors",
+    "body": "<p>Let \\(S\\subseteq\\mathbf N^2\\) be finite and \\(M,\\ell\\in\\mathbf N\\) with \\(\\ell\\ne0\\). Suppose \\(F\\colon\\mathbf N^3\\to R\\) takes values in a commutative additive monoid and \\(F(a,d,k)=0\\) whenever \\(ad\\ne0\\) and \\((a,d)\\notin S\\). Then</p><div class=\"formula\">\\(\\sum_{\\substack{(a,d)\\in S,\\ a\\mid M\\\\ \\ell=(M/a)d}}F(a,d,M/a)=\\sum_{\\substack{ka=M,\\ k,a&gt;0\\\\ k\\mid\\ell}}F(a,\\ell/k,k).\\)</div><p>The sum over complementary divisors of zero is empty, and natural number division by zero is taken to give zero.</p>",
+    "proof": "<p>A contributing pair on the left has \\(k=M/a&gt;0\\) and \\(d&gt;0\\) since \\(\\ell&gt;0\\). Hence \\(a&gt;0\\) and \\(M=ka&gt;0\\). Send the pair to \\((k,a)\\). This preserves its summand and is injective because \\(d=\\ell/k\\). Conversely a pair on the right gives \\((a,\\ell/k)\\) with both entries positive. If it is absent from \\(S\\), its term vanishes by hypothesis. All remaining terms match under the indicated substitution.</p>"
+  },
+  {
+    "id": "X020188N00002",
+    "start": 33,
+    "end": 34,
+    "name": "PowerSeries.binomialProduct",
+    "kind": "Definition",
+    "title": "A product of binomials in two variables",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(\\beta\\) finite, \\(u\\colon\\beta\\to R\\), \\(e\\colon\\mathbf N^2\\times\\beta\\to\\mathbf N\\) and \\(S\\subseteq\\mathbf N^2\\) finite. In \\(R[[Y]][[X]]\\) define</p><div class=\"formula\">\\(B(u,e,S)=\\prod_{(a,d)\\in S}\\prod_{b\\in\\beta}(Y^d-u(b)X^a)^{e(a,d,b)}.\\)</div><p>Using \\(Y\\) as the coefficient variable distinguishes the factors that will account for negative Laurent powers of \\(Y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020188N00003",
+    "start": 41,
+    "end": 62,
+    "name": "PowerSeries.pow_dvd_binomialProduct",
+    "kind": "Theorem",
+    "title": "Multiplicity from positive multiples of a binomial",
+    "body": "<p>In the <a href=\"#X020188N00002\">binomial product</a> suppose \\(\\beta\\) is a finite additive monoid and \\(u\\) is an additive character into \\(R\\) under multiplication. Assume \\(e(a,d,b)=0\\) whenever \\(ad\\ne0\\) and \\((a,d)\\notin S\\). For \\(a,d&gt;0\\), \\(b\\in\\beta\\) and \\(m\\in\\mathbf N\\),</p><div class=\"formula\">\\(\\bigl(Y^d-u(b)X^a\\bigr)^{\\sum_{n=1}^m e(an,dn,nb)}\\ \\mid\\ B(u,e,S).\\)</div>",
+    "proof": "<p>Retain only \\(1\\le n\\le m\\) with \\(e(an,dn,nb)\\ne0\\). Then \\((an,dn)\\in S\\) by the support assumption, and the triples \\((an,dn,nb)\\) are distinct since \\(a&gt;0\\). As \\(u(nb)=u(b)^n\\), the corresponding binomial is \\((Y^d)^n-(u(b)X^a)^n\\). It is divisible by \\(Y^d-u(b)X^a\\) by the difference of powers formula. Raise each divisibility to its prescribed exponent and multiply. The selected product divides the full finite product because its indices are distinct.</p>"
+  },
+  {
+    "id": "X020188N00004",
+    "start": 64,
+    "end": 102,
+    "name": "PowerSeries.exists_binomialProduct_dvd_eq_ofPowerSums",
+    "kind": "Theorem",
+    "title": "Clearing prescribed polar coefficients of power sums",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbf Q\\)-algebra, \\(\\beta\\) finite and \\(u,e,S\\) as in the <a href=\"#X020188N00002\">binomial product</a>. Assume \\(a\\ne0\\) on \\(S\\) and \\(e(a,d,b)=0\\) if \\(ad\\ne0\\) and \\((a,d)\\notin S\\). Let \\(\\eta\\colon\\mathbf N\\to R((Y))\\) satisfy for all \\(M,\\ell\\in\\mathbf N\\)</p><div class=\"formula\">\\([Y^{-\\ell}]\\eta(M)=\\sum_{\\substack{ka=M,\\ k,a&gt;0\\\\ k\\mid\\ell}}a\\sum_{b\\in\\beta}e(a,\\ell/k,b)u(b)^k.\\)</div><p>Write \\(D=\\sum_{(a,d)\\in S}\\sum_b d\\,e(a,d,b)\\) and let \\(\\iota\\colon R[[Y]]\\to R((Y))\\) be the inclusion. There exists \\(T\\in R[[Y]][[X]]\\) divisible by \\(B(u,e,S)\\) with \\(\\iota_*T=Y^D P_\\eta(X)\\), where \\(P\\) is the <a href=\"#X017964N00003\">power sum character</a>.</p>",
+    "proof": "<p>For each \\(d,b\\) put \\(w_{db}=u(b)Y^{-d}\\). Let \\(\\xi\\) be the sum over \\((a,d)\\in S\\) and \\(b\\in\\beta\\) of \\(e(a,d,b)\\) times the sequence taking value \\(aw_{db}^{M/a}\\) if \\(a\\mid M\\) and zero otherwise. Each such sequence gives the <a href=\"#X017964N00006\">factor</a> \\(1-w_{db}X^a\\). Since \\(\\iota_*(Y^d-u(b)X^a)=Y^d(1-w_{db}X^a)\\), the <a href=\"#X017964N00001\">character product law</a> gives \\(\\iota_* B=Y^D P_\\xi\\).</p><p>For \\(\\ell&gt;0\\) the coefficient \\([Y^{-\\ell}]\\xi(M)\\) is</p><div class=\"formula\">\\(\\sum_{\\substack{(a,d)\\in S,\\ a\\mid M\\\\ \\ell=(M/a)d}} a\\sum_b e(a,d,b)u(b)^{M/a}.\\)</div><p>By <a href=\"#X020188N00001\">reindexing</a> and the support condition, this is the prescribed coefficient of \\(\\eta(M)\\). Thus \\(\\eta-\\xi\\) has only nonnegative powers of \\(Y\\) and is the image of a sequence \\(\\kappa\\) over \\(R[[Y]]\\). Set \\(T=B P_\\kappa\\). The <a href=\"#X017964N00005\">coefficient change formula</a> gives \\(\\iota_*T=Y^D P_\\xi P_{\\eta-\\xi}=Y^D P_\\eta\\).</p>"
+  },
+  {
+    "id": "X020188N00005",
+    "start": 108,
+    "end": 116,
+    "name": "PowerSeries.pow_dvd_sum_derivation",
+    "kind": "Theorem",
+    "title": "Divisibility after differentiating the inner series",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(\\beta\\) finite, \\(c_i,g_i\\in R[[T]]\\) for \\(i\\in\\beta\\), and \\(\\theta\\) an \\(R\\)-derivation of \\(R[[T]]\\) into itself. Suppose \\(B\\in R[[Y]][[X]]\\) and \\(\\mu\\in\\mathbf N\\) satisfy \\(B^{\\mu+1}\\mid\\sum_i c_i(X)g_i(Y)\\). Then \\(B^\\mu\\mid\\sum_i c_i(X)(\\theta g_i)(Y)\\).</p>",
+    "proof": "<p>Extend \\(\\theta\\) to a <a href=\"#X013172N00023\">coefficientwise derivation</a> \\(\\delta\\) in the outer variable \\(X\\). Each coefficient of \\(c_i(X)\\) belongs to \\(R\\), so \\(\\delta\\) kills \\(c_i(X)\\) and takes the given sum to the desired sum. Write the original sum as \\(B^{\\mu+1}G\\). The product rule gives</p><div class=\"formula\">\\(\\delta(B^{\\mu+1}G)=B^\\mu\\bigl(B\\delta G+(\\mu+1)G\\delta B\\bigr),\\)</div><p>which exhibits the divisor.</p>"
+  },
+  {
+    "id": "X020188N00006",
+    "start": 118,
+    "end": 118,
+    "name": "PowerSeries.rescale_C",
+    "kind": "Theorem",
+    "title": "Rescaling fixes constants",
+    "body": "<p>For a commutative ring \\(R\\) and \\(\\zeta,s\\in R\\), rescaling a series by \\(T\\mapsto\\zeta T\\) leaves the constant series \\(C(s)\\) unchanged.</p>",
+    "proof": "<p>The coefficient in degree \\(n\\) is multiplied by \\(\\zeta^n\\). At zero the factor is one and in every other degree the coefficient is already zero.</p>"
+  },
+  {
+    "id": "X020188N00007",
+    "start": 121,
+    "end": 131,
+    "name": "PowerSeries.exists_ringHom_restrict_curve",
+    "kind": "Theorem",
+    "title": "Restriction to a monomial curve",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(m,n\\in\\mathbf N\\) both nonzero, and \\(\\zeta\\in R\\). There is a ring homomorphism \\(\\Phi\\colon R[[Y]][[X]]\\to R[[T]]\\) satisfying for every \\(f\\in R[[T]]\\)</p><div class=\"formula\">\\(\\Phi(f(X))=f(T^m),\\qquad\\Phi(f(Y))=f(\\zeta T^n).\\)</div>",
+    "proof": "<p>First apply coefficientwise the homomorphism \\(R[[Y]]\\to R[[T]]\\) obtained by rescaling by \\(\\zeta\\) and expanding exponents by \\(n\\). This sends \\(f(Y)\\) to \\(f(\\zeta T^n)\\) and <a href=\"#X020188N00006\">fixes constants</a>. Then evaluate the outer variable at \\(T^m\\). Both expansions are legitimate since \\(m,n&gt;0\\), so only finitely many terms contribute to each degree. Formal substitution is a ring homomorphism. The second operation fixes the new coefficients and takes \\(\\sum_j f_j X^j\\) with \\(f_j\\in R\\) to \\(\\sum_j f_jT^{mj}\\), giving both identities.</p>"
+  },
+  {
+    "id": "X020188N00008",
+    "start": 133,
+    "end": 141,
+    "name": "PowerSeries.sum_expand_mul_eq_zero_of_binomial_dvd",
+    "kind": "Theorem",
+    "title": "A binomial factor forces vanishing on a curve",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(\\beta\\) finite, \\(c_i,g_i\\in R[[T]]\\) for \\(i\\in\\beta\\), and \\(\\zeta\\in R\\). Suppose \\(a,d,r\\in\\mathbf N\\) satisfy \\(ra\\ne0\\), \\(rd\\ne0\\), and \\(Y^d-\\zeta^dX^a\\) divides \\(\\sum_i c_i(X)g_i(Y)\\) in \\(R[[Y]][[X]]\\). Then</p><div class=\"formula\">\\(\\sum_i c_i(T^{rd})g_i(\\zeta T^{ra})=0.\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X020188N00007\">restriction homomorphism</a> with \\(m=rd\\) and \\(n=ra\\). The divisor maps to \\((\\zeta T^{ra})^d-\\zeta^d(T^{rd})^a=0\\). Its image divides the restricted sum, which therefore vanishes.</p>"
+  }
+]

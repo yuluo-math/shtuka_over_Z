@@ -173,7 +173,7 @@ def run(options):
                 source = row[field]
                 assert '~P~' not in source, (k,field,'unparsed paragraph break')
                 prose = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', '', source, flags=re.S)
-                assert not re.search(r'\]\((?:\d+\.\d+|#?[XE]\d{6}[NL]\d+)\)',prose), (k,field,'unresolved reference')
+                assert not re.search(r'\]\((?:\d+(?:\.\d+)?|#?[XE]\d{6}[NL]\d+)\)',prose), (k,field,'unresolved reference')
             if row['kind'] in ('Lemma','Proposition','Theorem','Corollary'):assert row['proof'],k
             if key in holes:
                 covered_holes+=1

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "X017916N00001",
+    "start": 11,
+    "end": 20,
+    "name": "Size.IsSignedMonomialSum",
+    "kind": "Definition",
+    "title": "Bounds for sums of signed monomials",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S\\subseteq R\\). For \\(N,d\\in\\mathbb N\\) write \\(a\\in M_S(N,d)\\) when \\(a\\) is obtainable as a sum of at most \\(N\\) signed products of at most \\(d\\) elements of \\(S\\), allowing repetitions and the empty product \\(1\\). More precisely, take the least family satisfying the following rules.</p><p>Begin with \\(0\\in M_S(0,0)\\) and \\(1\\in M_S(1,0)\\). Negation preserves either bound. If \\(a\\in M_S(N,d)\\) and \\(b\\in M_S(N',d)\\), then \\(a+b\\in M_S(N+N',d)\\). For \\(x\\in S\\) one has \\(xa\\in M_S(N,d+1)\\). Either bound may be enlarged. These operations track the number of summands separately from the length of their products.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017916N00002",
+    "start": 26,
+    "end": 26,
+    "name": "Size.IsSignedMonomialSum.zero_of_le",
+    "kind": "Theorem",
+    "title": "Zero satisfies every pair of bounds",
+    "body": "<p>For a subset \\(S\\) of a commutative ring and \\(N,d\\ge0\\), one has \\(0\\in M_S(N,d)\\) in <a href=\"#X017916N00001\">signed sum notation</a>.</p>",
+    "proof": "<p>The defining rule gives \\(0\\in M_S(0,0)\\). Enlarge the two bounds using \\(0\\le N\\) and \\(0\\le d\\).</p>"
+  },
+  {
+    "id": "X017916N00003",
+    "start": 28,
+    "end": 28,
+    "name": "Size.IsSignedMonomialSum.of_mem",
+    "kind": "Theorem",
+    "title": "A generator is a single monomial",
+    "body": "<p>If \\(S\\) is a subset of a commutative ring and \\(a\\in S\\), then \\(a\\in M_S(1,1)\\) in <a href=\"#X017916N00001\">signed sum notation</a>.</p>",
+    "proof": "<p>Start with \\(1\\in M_S(1,0)\\) and multiply by the allowed generator \\(a\\). This raises the length to one and gives \\(a\\cdot1=a\\).</p>"
+  },
+  {
+    "id": "X017916N00004",
+    "start": 30,
+    "end": 32,
+    "name": "Size.IsSignedMonomialSum.sub",
+    "kind": "Theorem",
+    "title": "Subtracting two signed monomial sums",
+    "body": "<p>Let \\(S\\) be a subset of a commutative ring. For \\(a\\in M_S(N,d)\\) and \\(b\\in M_S(N',d)\\) one has \\(a-b\\in M_S(N+N',d)\\).</p>",
+    "proof": "<p>By <a href=\"#X017916N00001\">the defining rules</a>, \\(-b\\) obeys the same bounds as \\(b\\). Addition to \\(a\\) then gives the claimed count and common length for \\(a+(-b)\\).</p>"
+  },
+  {
+    "id": "X017916N00005",
+    "start": 34,
+    "end": 42,
+    "name": "Size.IsSignedMonomialSum.mul",
+    "kind": "Theorem",
+    "title": "Multiplying two signed monomial sums",
+    "body": "<p>For a subset \\(S\\) of a commutative ring, \\(a\\in M_S(N,d)\\) and \\(b\\in M_S(N',d')\\) imply</p><div class=\"formula\">\\(ab\\in M_S(NN',d+d').\\)</div>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the construction</a> of \\(a\\). For zero use <a href=\"#X017916N00002\">the zero bound</a>, and for one use the given bounds on \\(b\\). A negation negates the product without changing its bounds. If \\(a\\) is a sum with counts \\(N_1,N_2\\) and length bound \\(d\\), distribute the product and add the two inductive bounds. Their counts sum to \\((N_1+N_2)N'\\) and both have length bound \\(d+d'\\).</p><p>If \\(a=xa_0\\) for \\(x\\in S\\), write \\(ab=x(a_0b)\\). Multiplication by \\(x\\) raises the product length by one, as required. Finally enlarging the bounds on \\(a\\) only increases the proposed product bounds, so the assertion persists under enlargement.</p>"
+  },
+  {
+    "id": "X017916N00006",
+    "start": 44,
+    "end": 51,
+    "name": "Size.IsSignedMonomialSum.sum",
+    "kind": "Theorem",
+    "title": "Summing signed monomial expressions of a common degree",
+    "body": "<p>For \\(S\\) in a commutative ring, a finite index set \\(I\\) and \\(u_i\\in M_S(n_i,d)\\) for all \\(i\\in I\\), one has \\(\\sum_{i\\in I}u_i\\in M_S(\\sum_{i\\in I}n_i,d)\\).</p>",
+    "proof": "<p>The empty sum has count zero at any degree by <a href=\"#X017916N00002\">the zero bound</a>. On inserting a new index \\(i\\), add its expression to the previous sum using <a href=\"#X017916N00001\">the addition rule</a>. This keeps \\(d\\) and increases the count by \\(n_i\\), proving the result by induction.</p>"
+  },
+  {
+    "id": "X017916N00007",
+    "start": 53,
+    "end": 58,
+    "name": "Size.IsSignedMonomialSum.intCast",
+    "kind": "Theorem",
+    "title": "The signed count of an integer",
+    "body": "<p>For \\(n\\in\\mathbb Z\\) and any subset \\(S\\) of a commutative ring \\(R\\), the image of \\(n\\) in \\(R\\) belongs to \\(M_S(\\lvert n\\rvert,0)\\).</p>",
+    "proof": "<p>For \\(k\\ge0\\) the image of \\(k\\) is a sum of \\(k\\) copies of \\(1\\in M_S(1,0)\\). Apply <a href=\"#X017916N00006\">the finite sum rule</a>. If \\(n\\) is negative use <a href=\"#X017916N00001\">negation</a> on the expression for \\(\\lvert n\\rvert\\).</p>"
+  },
+  {
+    "id": "X017916N00008",
+    "start": 60,
+    "end": 66,
+    "name": "Size.IsSignedMonomialSum.multiset_prod",
+    "kind": "Theorem",
+    "title": "A product with repeated generators",
+    "body": "<p>If \\(m\\) is a finite multiset whose entries belong to \\(S\\) in a commutative ring, then \\(\\prod_{x\\in m}x\\in M_S(1,\\#m)\\) with multiplicities counted in both product and cardinality.</p>",
+    "proof": "<p>The empty product is \\(1\\in M_S(1,0)\\). On adjoining one occurrence of \\(x\\in S\\), <a href=\"#X017916N00001\">multiplication by a generator</a> raises the allowed length by one and leaves the count one. Induct on the multiset.</p>"
+  },
+  {
+    "id": "X017916N00009",
+    "start": 68,
+    "end": 69,
+    "name": "Size.IsSignedMonomialSum.pow_of_mem",
+    "kind": "Theorem",
+    "title": "Powers of a generator",
+    "body": "<p>For a subset \\(S\\) of a commutative ring, \\(a\\in S\\) and \\(n\\in\\mathbb N\\), one has \\(a^n\\in M_S(1,n)\\).</p>",
+    "proof": "<p>Use <a href=\"#X017916N00008\">the multiset product formula</a> with \\(n\\) copies of \\(a\\). The product is \\(a^n\\) and the multiset cardinality is \\(n\\).</p>"
+  },
+  {
+    "id": "X017916N00010",
+    "start": 71,
+    "end": 86,
+    "name": "Size.IsSignedMonomialSum.pow_mul_map",
+    "kind": "Theorem",
+    "title": "Substitution after clearing a common denominator",
+    "body": "<p>Let \\(\\varphi:R\\to R'\\) be a homomorphism of commutative rings, \\(S\\subseteq R\\), \\(S'\\subseteq R'\\). Suppose \\(a\\in M_S(N,d)\\), \\(q\\in M_{S'}(N',d')\\) and \\(q\\varphi(x)\\in M_{S'}(N',d')\\) for every \\(x\\in S\\). Then</p><div class=\"formula\">\\(q^d\\varphi(a)\\in M_{S'}(N(N')^d,dd').\\)</div>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the construction</a> of \\(a\\). The initial zero and one have degree bound zero and map to zero and one with the stated counts. Negation commutes with \\(\\varphi\\) and the factor \\(q^d\\). For a sum with the same degree bound \\(d\\), both images acquire the factor \\(q^d\\), and the new counts add by distributivity.</p><p>For multiplication by \\(x\\in S\\), write</p><div class=\"formula\">\\(q^{d+1}\\varphi(xa)=(q\\varphi(x))(q^d\\varphi(a)).\\)</div><p>Use <a href=\"#X017916N00005\">the product rule</a> and the given bound for \\(q\\varphi(x)\\) to multiply the count by \\(N'\\) and add \\(d'\\) to the length. Finally an enlarged count at fixed degree is handled by monotonicity. To enlarge the degree one step, multiply the cleared expression by \\(q\\) itself, which gives exactly the additional factor \\(N'\\) in the count and \\(d'\\) in degree. Repeat for the desired increase.</p>"
+  },
+  {
+    "id": "X017916N00011",
+    "start": 88,
+    "end": 92,
+    "name": "Size.IsSignedMonomialSum.map",
+    "kind": "Theorem",
+    "title": "Bounds under substitution of bounded generators",
+    "body": "<p>Let \\(\\varphi:R\\to R'\\) be a homomorphism of commutative rings, \\(S\\subseteq R\\) and \\(S'\\subseteq R'\\). Suppose \\(N'&gt;0\\) and \\(\\varphi(x)\\in M_{S'}(N',d')\\) for all \\(x\\in S\\). If \\(a\\in M_S(N,d)\\), then \\(\\varphi(a)\\in M_{S'}(N(N')^d,dd')\\).</p>",
+    "proof": "<p>Use <a href=\"#X017916N00010\">the cleared substitution bound</a> with \\(q=1\\). The hypotheses on \\(N',d'\\) imply \\(1\\in M_{S'}(N',d')\\) by enlarging the initial bounds \\((1,0)\\). The generator hypothesis now has the required form, and \\(1^d\\varphi(a)=\\varphi(a)\\).</p>"
+  },
+  {
+    "id": "X017916N00012",
+    "start": 94,
+    "end": 97,
+    "name": "Size.IsSignedMonomialSum.map_of_degree_one",
+    "kind": "Theorem",
+    "title": "A substitution preserving both bounds",
+    "body": "<p>Let \\(\\varphi:R\\to R'\\) be a homomorphism of commutative rings and let \\(S\\subseteq R\\), \\(S'\\subseteq R'\\). If \\(\\varphi(x)\\in M_{S'}(1,1)\\) for all \\(x\\in S\\), then \\(a\\in M_S(N,d)\\) implies \\(\\varphi(a)\\in M_{S'}(N,d)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X017916N00011\">the substitution estimate</a> with \\(N'=d'=1\\). The count becomes \\(N\\cdot1^d=N\\) and the degree becomes \\(d\\cdot1=d\\).</p>"
+  },
+  {
+    "id": "X017916N00013",
+    "start": 99,
+    "end": 115,
+    "name": "Size.IsSignedMonomialSum.exists_map_eq",
+    "kind": "Theorem",
+    "title": "Lifting a bounded expression from an image of generators",
+    "body": "<p>Let \\(\\varphi:R\\to R'\\) be a homomorphism of commutative rings and \\(S\\subseteq R\\). For every \\(a'\\in M_{\\varphi(S)}(N,d)\\) there exists \\(a\\in M_S(N,d)\\) with \\(\\varphi(a)=a'\\).</p>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the expression for \\(a'\\)</a>. Lift zero and one to zero and one. For a negation take the negative of the inductively chosen lift, and for an addition add the lifts with their common degree bound and sum of counts. At a multiplication by \\(x'\\in\\varphi(S)\\) choose \\(x\\in S\\) with \\(\\varphi(x)=x'\\) and multiply the previous lift by \\(x\\), increasing the degree by one. The image is correct by the ring laws in every case. If either bound was enlarged, keep the previous lift and enlarge its bounds in \\(R\\).</p>"
+  },
+  {
+    "id": "X017916N00014",
+    "start": 117,
+    "end": 119,
+    "name": "Size.IsSignedMonomialSum.mem_of_subset",
+    "kind": "Theorem",
+    "title": "A subring containing the generators contains every signed sum",
+    "body": "<p>Let \\(B\\) be a subring of a commutative ring \\(R\\) and \\(S\\subseteq B\\). For \\(a\\in M_S(N,d)\\) one has \\(a\\in B\\).</p>",
+    "proof": "<p>Follow <a href=\"#X017916N00001\">the generating rules</a>. The ring \\(B\\) contains zero and one and is closed under negation, addition and multiplication by every \\(x\\in S\\). Enlarging a bound leaves the element unchanged. These facts give membership by induction.</p>"
+  },
+  {
+    "id": "X017916N00015",
+    "start": 121,
+    "end": 129,
+    "name": "Size.IsSignedMonomialSum.totalDegree_le",
+    "kind": "Theorem",
+    "title": "The total degree of a signed sum of linear polynomials",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(U\\subseteq R[X_i:i\\in I]\\) a set of polynomials of total degree at most one. If \\(P\\in M_U(N,d)\\), then \\(\\deg_{\\mathrm{tot}} P\\le d\\).</p>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the construction</a>. Zero and one have total degree zero in the natural degree convention. Negation preserves degree and addition gives degree at most the maximum of the two common bounds. Multiplication by a member of \\(U\\) raises the degree by at most one, by subadditivity of degree under products. An enlargement of the allowed length preserves the inequality by transitivity, and the count does not affect degree.</p>"
+  },
+  {
+    "id": "X017916N00016",
+    "start": 131,
+    "end": 149,
+    "name": "Size.IsSignedMonomialSum.coeff",
+    "kind": "Theorem",
+    "title": "Extracting polynomial coefficients without increasing the bounds",
+    "body": "<p>Let \\(S\\) be a subset of a commutative ring \\(R\\) and put \\(U=\\{C(s):s\\in S\\}\\cup\\{X_i:i\\in I\\}\\) in \\(R[X_i:i\\in I]\\), where \\(C\\) is the constant inclusion. If \\(P\\in M_U(N,d)\\), then \\([X^\\alpha]P\\in M_S(N,d)\\) for every exponent \\(\\alpha\\).</p>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the construction</a> simultaneously for all exponents. The coefficients of zero are zero, and those of one are <a href=\"#X002943N00335\">one at exponent zero and zero elsewhere</a>, so <a href=\"#X017916N00002\">the zero bound</a> and the initial rules cover these cases. Coefficient extraction distributes over sums and negatives, and the bounds can be enlarged as before.</p><p>For multiplication by \\(C(s)\\), each coefficient acquires the factor \\(s\\in S\\), increasing the length bound by one. For multiplication by \\(X_i\\), <a href=\"#X002943N00452\">the coordinate shift formula</a> gives either zero if \\(\\alpha_i=0\\) or the old coefficient at \\(\\alpha-e_i\\). Use the induction hypothesis at that exponent and increase the degree allowance by one. This proves the required bounds in both cases.</p>"
+  },
+  {
+    "id": "X017916N00017",
+    "start": 151,
+    "end": 157,
+    "name": "Size.IsSignedMonomialSum.monomial",
+    "kind": "Theorem",
+    "title": "Adjoining a monomial to a bounded coefficient",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(S\\subseteq R\\) and \\(U=\\{C(s):s\\in S\\}\\cup\\{X_i:i\\in I\\}\\) in the polynomial ring over \\(R\\). For \\(c\\in M_S(N,d)\\) and any exponent \\(\\alpha\\) one has</p><div class=\"formula\">\\(c X^\\alpha\\in M_U(N,d+\\lvert\\alpha\\rvert),\\qquad \\lvert\\alpha\\rvert=\\sum_i\\alpha_i.\\)</div>",
+    "proof": "<p>By <a href=\"#X017916N00012\">a bound-preserving substitution</a> along \\(C\\), the constant \\(C(c)\\) has bounds \\((N,d)\\) since each \\(C(s)\\) is <a href=\"#X017916N00003\">a single generator</a>. For each \\(i\\) in the finite support of \\(\\alpha\\), \\(X_i^{\\alpha_i}\\) has bounds \\((1,\\alpha_i)\\) by <a href=\"#X017916N00009\">the power rule</a>. Multiply these factors into the constant successively by <a href=\"#X017916N00005\">the product rule</a>. The count stays \\(N\\) and the lengths add to \\(d+\\lvert\\alpha\\rvert\\).</p>"
+  },
+  {
+    "id": "X017916N00018",
+    "start": 159,
+    "end": 168,
+    "name": "Size.IsSignedMonomialSum.seminorm_le_mul_pow",
+    "kind": "Theorem",
+    "title": "A seminorm estimate for a signed monomial sum",
+    "body": "<p>Let \\(\\nu\\) be a real-valued ring seminorm on a commutative ring \\(R\\) with \\(\\nu(1)\\le1\\). Suppose \\(M\\ge1\\) and \\(\\nu(x)\\le M\\) for all \\(x\\) in a set \\(S\\subseteq R\\). If \\(a\\in M_S(N,d)\\), then</p><div class=\"formula\">\\(\\nu(a)\\le N M^d.\\)</div>",
+    "proof": "<p>Induct on <a href=\"#X017916N00001\">the signed expression</a>. The zero and one bounds follow from \\(\\nu(0)=0\\) and \\(\\nu(1)\\le1\\). Negation leaves the seminorm unchanged. For a sum the triangle inequality adds \\(N_1M^d\\) and \\(N_2M^d\\) to give \\((N_1+N_2)M^d\\). For \\(x\\in S\\) submultiplicativity gives \\(\\nu(xa)\\le M N M^d=NM^{d+1}\\). Finally, since \\(M\\ge1\\) the right side increases weakly when either bound is enlarged.</p>"
+  },
+  {
+    "id": "X017916N00019",
+    "start": 172,
+    "end": 190,
+    "name": "Size.isSignedMonomialSum_range_X",
+    "kind": "Theorem",
+    "title": "The signed count of an integer polynomial",
+    "body": "<p>For \\(P\\in\\mathbb Z[X_i:i\\in I]\\) and \\(U=\\{X_i:i\\in I\\}\\) one has</p><div class=\"formula\">\\(P\\in M_U(N,d)\\quad\\Longleftrightarrow\\quad\\deg_{\\mathrm{tot}} P\\le d\\ \\text{ and }\\ \\sum_{\\alpha\\in\\operatorname{supp}P}\\lvert[X^\\alpha]P\\rvert\\le N.\\)</div>",
+    "proof": "<p>If \\(P\\in M_U(N,d)\\), <a href=\"#X017916N00015\">the degree bound</a> applies since each variable has degree one. On the polynomial ring take <a href=\"#X013163N00001\">the weighted seminorm</a> with the absolute value on \\(\\mathbb Z\\) and all monomial weights one. This is exactly the sum of absolute values of coefficients, and <a href=\"#X013163N00002\">the single-term formula</a> gives value one on the unit and all variables. Applying <a href=\"#X017916N00018\">the seminorm estimate</a> with \\(M=1\\) proves the count bound.</p><p>Conversely let \\(a_\\alpha=[X^\\alpha]P\\). Over \\(\\mathbb Z\\) with empty generator set, \\(a_\\alpha\\) has bounds \\((\\lvert a_\\alpha\\rvert,0)\\) by <a href=\"#X017916N00007\">the integer formula</a>. By <a href=\"#X017916N00017\">adjoining the monomial</a>, \\(a_\\alpha X^\\alpha\\) has bounds \\((\\lvert a_\\alpha\\rvert,\\lvert\\alpha\\rvert)\\) with generators \\(U\\). Each occurring exponent has degree at most \\(d\\), so enlarge to that common bound, apply <a href=\"#X017916N00006\">the finite sum rule</a>, and use the assumed count inequality.</p>"
+  },
+  {
+    "id": "X017916N00020",
+    "start": 192,
+    "end": 204,
+    "name": "Size.isSignedMonomialSum_range",
+    "kind": "Theorem",
+    "title": "Signed sums as values of bounded integer polynomials",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(x=(x_i)_{i\\in I}\\) a family in \\(R\\) and \\(S=\\{x_i:i\\in I\\}\\). Then \\(a\\in M_S(N,d)\\) if and only if there exists \\(P\\in\\mathbb Z[X_i:i\\in I]\\) with</p><div class=\"formula\">\\(P(x)=a,\\qquad\\deg_{\\mathrm{tot}}P\\le d,\\qquad\\sum_{\\alpha\\in\\operatorname{supp}P}\\lvert[X^\\alpha]P\\rvert\\le N.\\)</div>",
+    "proof": "<p>Let \\(\\varphi\\) be evaluation at \\(x\\). It sends the set of variables \\(U\\) onto \\(S\\). Given the signed sum, <a href=\"#X017916N00013\">lift it through the image of the generators</a> to a polynomial \\(P\\in M_U(N,d)\\) with \\(\\varphi(P)=a\\). By <a href=\"#X017916N00019\">the integer polynomial criterion</a>, it satisfies both numerical bounds. Conversely those bounds put \\(P\\) in \\(M_U(N,d)\\) by the same criterion. Each \\(\\varphi(X_i)=x_i\\) is <a href=\"#X017916N00003\">a single generator</a> in \\(S\\), so <a href=\"#X017916N00012\">bound-preserving substitution</a> gives \\(a\\in M_S(N,d)\\).</p>"
+  }
+]

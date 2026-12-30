@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X029179N00001",
+    "start": 9,
+    "end": 12,
+    "name": "MvPolynomial.map_eq_sum",
+    "kind": "Theorem",
+    "title": "Computing a linear map from its values on monomials",
+    "body": "<p>Let \\(S\\) be a commutative semiring, \\(V\\) an \\(S\\)-module and \\(f:S[X_i:i\\in I]\\to V\\) an \\(S\\)-linear map. For any polynomial \\(P\\) one has</p><div class=\"formula\">\\(f(P)=\\sum_{\\alpha\\in\\operatorname{supp}P}([X^\\alpha]P)\\,f(X^\\alpha).\\)</div>",
+    "proof": "<p>Decompose \\(P\\) into its finite sum of monomials with their coefficients. Each term is the scalar multiple of the corresponding unit monomial. Move \\(f\\) through the sum and use scalar linearity on each term.</p>"
+  },
+  {
+    "id": "X029179N00002",
+    "start": 22,
+    "end": 23,
+    "name": "WittJet.polynomialMap",
+    "kind": "Definition",
+    "title": "Vector-valued polynomial maps on Witt families",
+    "body": "<p>Let \\(K\\) be a field, \\(V\\) a \\(K\\)-vector space, \\(p\\ge0\\) and \\(d:L\\to\\mathbb N\\). Given a finitely supported family \\((u_I)\\) in \\(V\\) indexed by monomial exponents on \\(J_d\\), define a function on \\(W_p(K)^L\\) by</p><div class=\"formula\">\\(P_u(\\xi)=\\sum_I E_\\xi(X^I)\\,u_I,\\)</div><p>using <a href=\"#X020196N00021\">jet evaluation</a>. The assignment \\(u\\mapsto P_u\\) is \\(K\\)-linear, since each summand acts linearly in its coefficient and only finitely many are nonzero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X029179N00003",
+    "start": 25,
+    "end": 27,
+    "name": "WittJet.polynomialMap_apply",
+    "kind": "Theorem",
+    "title": "Evaluating a vector-valued jet polynomial",
+    "body": "<p>With \\(p,K,V,d\\) as in <a href=\"#X029179N00002\">the polynomial map construction</a>, the value at \\(\\xi\\in W_p(K)^L\\) is \\(P_u(\\xi)=\\sum_{I\\in\\operatorname{supp}(u)}E_\\xi(X^I)u_I\\).</p>",
+    "proof": "<p>Evaluate the defining finite sum of functions at \\(\\xi\\). Each summand first evaluates the scalar monomial there and then multiplies \\(u_I\\) by this scalar. Outside the support the vector is zero.</p>"
+  },
+  {
+    "id": "X029179N00004",
+    "start": 30,
+    "end": 31,
+    "name": "WittJet.polynomialMaps",
+    "kind": "Definition",
+    "title": "Polynomial maps with prescribed coefficient spaces",
+    "body": "<p>Let \\(K\\) be a field, \\(V\\) a \\(K\\)-vector space, \\(d\\) a length function and \\(p\\ge0\\). Assign to each jet exponent \\(I\\) a subspace \\(A_I\\subseteq V\\). Define \\(\\mathcal P_p(A)\\) to be the image under <a href=\"#X029179N00002\">the polynomial map construction</a> of the subspace of finitely supported families \\(u\\) with \\(u_I\\in A_I\\) for every \\(I\\). Thus a map belongs to this subspace of functions if it admits such a representation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X029179N00005",
+    "start": 33,
+    "end": 35,
+    "name": "WittJet.monomial_mem_polynomialMaps",
+    "kind": "Theorem",
+    "title": "A single allowed vector monomial",
+    "body": "<p>For <a href=\"#X029179N00004\">the coefficient spaces</a>, if \\(a\\in A_I\\) then \\(\\xi\\mapsto E_\\xi(X^I)a\\) belongs to \\(\\mathcal P_p(A)\\).</p>",
+    "proof": "<p>Use the finitely supported family with value \\(a\\) at \\(I\\) and zero elsewhere. It belongs to the required subspace since every \\(A_J\\) contains zero. Its <a href=\"#X029179N00003\">evaluation</a> is the displayed monomial, also if \\(a=0\\).</p>"
+  },
+  {
+    "id": "X029179N00006",
+    "start": 37,
+    "end": 41,
+    "name": "WittJet.apply_zero_mem",
+    "kind": "Theorem",
+    "title": "The constant coefficient of a polynomial map",
+    "body": "<p>For \\(p\\) prime and <a href=\"#X029179N00004\">the polynomial map space</a> over a field \\(K\\), any \\(f\\in\\mathcal P_p(A)\\) satisfies \\(f(0)\\in A_0\\).</p>",
+    "proof": "<p>Write \\(f=P_u\\) with each \\(u_I\\in A_I\\). By <a href=\"#X020196N00029\">evaluation at the zero Witt family</a>, \\(E_0(X^I)\\) equals one at \\(I=0\\) and zero otherwise. Hence <a href=\"#X029179N00003\">the evaluation sum</a> gives \\(f(0)=u_0\\in A_0\\), including the case when \\(u_0=0\\).</p>"
+  },
+  {
+    "id": "X029179N00007",
+    "start": 43,
+    "end": 45,
+    "name": "WittJet.const_mem_polynomialMaps",
+    "kind": "Theorem",
+    "title": "Taking the constant part preserves coefficient restrictions",
+    "body": "<p>For a prime \\(p\\) and any \\(f\\in\\mathcal P_p(A)\\) in <a href=\"#X029179N00004\">the prescribed polynomial map space</a>, the constant map with value \\(f(0)\\) belongs to \\(\\mathcal P_p(A)\\).</p>",
+    "proof": "<p>By <a href=\"#X029179N00006\">the constant coefficient test</a>, \\(f(0)\\in A_0\\). Apply <a href=\"#X029179N00005\">the monomial construction</a> at exponent zero, where every evaluation of the unit monomial equals one.</p>"
+  },
+  {
+    "id": "X029179N00008",
+    "start": 47,
+    "end": 55,
+    "name": "WittJet.mul_mem_polynomialMaps",
+    "kind": "Theorem",
+    "title": "Pointwise products of polynomial maps",
+    "body": "<p>Let \\(\\mathcal A\\) be an associative algebra over a field \\(K\\), possibly noncommutative. Take \\(p\\ge0\\), lengths \\(d\\) and three families \\(A_I,A'_I,A''_I\\) of subspaces of \\(\\mathcal A\\). Suppose \\(ab\\in A''_{I+J}\\) whenever \\(a\\in A_I\\) and \\(b\\in A'_J\\). For \\(f\\in\\mathcal P_p(A)\\) and \\(g\\in\\mathcal P_p(A')\\), the pointwise product \\(fg\\) lies in <a href=\"#X029179N00004\">the space</a> \\(\\mathcal P_p(A'')\\).</p>",
+    "proof": "<p>Choose representations \\(f=P_u\\), \\(g=P_v\\). Expand both values by <a href=\"#X029179N00003\">the evaluation formula</a>. Scalars from \\(K\\) are central, so the product is</p><div class=\"formula\">\\(f(\\xi)g(\\xi)=\\sum_{I,J}E_\\xi(X^{I+J})u_I v_J,\\)</div><p>over the finite supports. The coefficient \\(u_Iv_J\\) lies in \\(A''_{I+J}\\) by hypothesis, in the given order of multiplication. Thus each term is an <a href=\"#X029179N00005\">allowed monomial map</a> and their finite sum belongs to the subspace.</p>"
+  },
+  {
+    "id": "X029179N00009",
+    "start": 57,
+    "end": 62,
+    "name": "WittJet.map_polynomialMap",
+    "kind": "Theorem",
+    "title": "Expanding a multilinear operation on polynomial maps",
+    "body": "<p>Let \\(K\\) be a field, \\(V,V'\\) vector spaces and \\(\\mu:V^B\\to V'\\) multilinear for a finite set \\(B\\). For each \\(b\\) take a finitely supported coefficient family \\(u_b\\) as in <a href=\"#X029179N00002\">the construction of \\(P_u\\)</a>, with common lengths \\(d\\) and \\(p\\ge0\\), and take \\(\\xi_b\\in W_p(K)^L\\). Then</p><div class=\"formula\">\\(\\mu\\bigl((P_{u_b}(\\xi_b))_b\\bigr)=\\sum_{I\\in\\prod_b\\operatorname{supp}u_b}\\left(\\prod_b E_{\\xi_b}(X^{I_b})\\right)\\mu\\bigl((u_b(I_b))_b\\bigr).\\)</div>",
+    "proof": "<p>Write each argument using <a href=\"#X029179N00003\">the evaluation sum</a>. Distributing the multilinear map over the finite sums gives one term for each choice \\(I_b\\) in the corresponding support. Linearity in every slot pulls out its scalar \\(E_{\\xi_b}(X^{I_b})\\), leaving the product of these scalars times the value on the vector coefficients.</p>"
+  },
+  {
+    "id": "X029179N00010",
+    "start": 64,
+    "end": 72,
+    "name": "WittJet.add_mem_polynomialMaps",
+    "kind": "Theorem",
+    "title": "Translation of a map with prescribed coefficient spaces",
+    "body": "<p>Let \\(p\\) be prime, \\(K\\) a field and \\(A_I,A'_J\\) subspaces of the same \\(K\\)-vector space as in <a href=\"#X029179N00004\">the coefficient-space construction</a>. Fix \\(w\\in W_p(K)^L\\). Assume \\(A_I\\subseteq A'_J\\) whenever \\(J\\in\\operatorname{supp}(T_wX^I)\\). If \\(f\\in\\mathcal P_p(A)\\), then \\(\\xi\\mapsto f(w+\\xi)\\) belongs to \\(\\mathcal P_p(A')\\).</p>",
+    "proof": "<p>Write \\(f=P_u\\). By <a href=\"#X024126N00007\">the translation formula</a>, \\(E_{w+\\xi}(X^I)=E_\\xi(T_w X^I)\\). Apply <a href=\"#X029179N00001\">the monomial expansion of a linear map</a> to \\(E_\\xi\\) on that translate to obtain</p><div class=\"formula\">\\(f(w+\\xi)=\\sum_{I\\in\\operatorname{supp}u}\\ \\sum_{J\\in\\operatorname{supp}(T_w X^I)}E_\\xi(X^J)\\bigl([X^J](T_w X^I)\\,u_I\\bigr).\\)</div><p>Each \\(u_I\\) in this sum lies in \\(A'_J\\) by assumption, so its displayed scalar multiple also belongs there. Sum <a href=\"#X029179N00005\">the allowed monomials</a> in \\(\\mathcal P_p(A')\\).</p>"
+  },
+  {
+    "id": "X029179N00011",
+    "start": 76,
+    "end": 93,
+    "name": "WittJet.apply_mem_of_forall_mem",
+    "kind": "Theorem",
+    "title": "Recovering a coefficient restriction from values off finitely many zero sets",
+    "body": "<p>Let \\(K\\) be an infinite field, \\(p\\) prime, \\(L\\) finite, \\(d:L\\to\\mathbb N\\), \\(V\\) a \\(K\\)-vector space and \\(C\\subseteq V\\) a subspace. Let \\(P_u\\) be <a href=\"#X029179N00002\">a vector-valued jet polynomial</a>, and fix a finite family \\(w_s\\in W_p(K)^L\\). Assume \\(P_u(\\varepsilon)\\in C\\) for every \\(\\varepsilon\\) such that</p><div class=\"formula\">\\(((w_s+\\varepsilon)_l)_j\\ne0\\qquad\\text{for every }s\\text{ and }(l,j)\\in J_d.\\)</div><p>Then \\(u_I\\in C\\) for every exponent \\(I\\).</p>",
+    "proof": "<p>Suppose \\(u_I\\notin C\\). Choose a linear functional \\(\\varphi:V\\to K\\) vanishing on \\(C\\) with \\(\\varphi(u_I)\\ne0\\), by separating the nonzero class in \\(V/C\\) using a basis. Put \\(F=\\sum_{J\\in\\operatorname{supp}u}\\varphi(u_J)X^J\\). By <a href=\"#X029179N00003\">the evaluation formula</a> one has \\(E_\\varepsilon(F)=\\varphi(P_u(\\varepsilon))\\).</p><p>For each \\(s,v\\) put \\(Q_{s,v}=T_{w_s}X_v\\). This polynomial is nonzero, since translating back by \\(-w_s\\) gives \\(X_v\\) by <a href=\"#X024126N00009\">composition</a> and <a href=\"#X024126N00008\">translation by zero</a>. The <a href=\"#X024126N00007\">translation identity</a> gives \\(E_\\varepsilon(Q_{s,(l,j)})=((w_s+\\varepsilon)_l)_j\\). Thus</p><div class=\"formula\">\\(\\left(\\prod_s\\prod_{v\\in J_d} Q_{s,v}\\right)F\\)</div><p>evaluates to zero at every Witt family. Either some factor vanishes there or the hypothesis puts \\(P_u(\\varepsilon)\\) in the kernel of \\(\\varphi\\). The product is finite and <a href=\"#X020196N00025\">injectivity of evaluation</a> forces the polynomial itself to vanish. The polynomial ring over \\(K\\) is a domain and all \\(Q_{s,v}\\) are nonzero, hence \\(F=0\\). But \\(u_I\\ne0\\), so its coefficient in \\(F\\) is \\(\\varphi(u_I)\\ne0\\), a contradiction.</p>"
+  }
+]

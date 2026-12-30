@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X015594N00001",
+    "start": 10,
+    "end": 15,
+    "name": "Module.exists_basis_coe_eq_comp",
+    "kind": "Theorem",
+    "title": "A basis drawn from a spanning family",
+    "body": "<p>Let \\(V\\) be a finite-dimensional vector space over a field \\(K\\), \\(a:I\\to V\\) a spanning family and \\(J\\) finite with \\(\\#J=\\dim_KV\\). There exist a basis \\(e\\) indexed by \\(J\\) and \\(p:J\\to I\\) with \\(e_j=a_{p(j)}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013192N00002\">independent subfamily extraction</a> to the full space. The resulting family indexed by \\(J\\) is independent and spans \\(V\\), so it is the desired basis.</p>"
+  },
+  {
+    "id": "X015594N00002",
+    "start": 17,
+    "end": 22,
+    "name": "Matrix.det_smul_eq_sum_adjugate_smul",
+    "kind": "Theorem",
+    "title": "An adjugate identity for vectors in a module",
+    "body": "<p>Let \\(V\\) be a module over a commutative ring \\(R\\), \\(I\\) finite and \\(A\\in R^{I\\times I}\\). For \\(v_i\\in V\\) and \\(j\\in I\\),</p><div class=\"formula\">\\(\\det(A)v_j=\\sum_{\\ell\\in I}\\operatorname{adj}(A)_{\\ell j}\\left(\\sum_{i\\in I}A_{i\\ell}v_i\\right).\\)</div>",
+    "proof": "<p>Distribute each outer scalar and interchange the finite sums. The coefficient at \\(v_i\\) becomes \\(\\sum_\\ell A_{i\\ell}\\operatorname{adj}(A)_{\\ell j}\\), the \\((i,j)\\) entry of \\(A\\operatorname{adj}(A)=\\det(A)1\\). Only the \\(j\\)th term remains.</p>"
+  },
+  {
+    "id": "X015594N00003",
+    "start": 26,
+    "end": 33,
+    "name": "Module.Basis.exists_forall_mem_of_span_eq_top",
+    "kind": "Theorem",
+    "title": "Choosing basis vectors in a spanning set",
+    "body": "<p>Let \\(e\\) be a basis of a vector space \\(V\\) over \\(K\\) with finite index set \\(I\\). If \\(S\\subseteq V\\) spans \\(V\\), there is a basis \\(b\\) on the same index set with \\(b_i\\in S\\) for every \\(i\\).</p>",
+    "proof": "<p>The finite basis \\(e\\) gives \\(\\dim_KV=\\#I\\). The inclusion \\(S\\to V\\) is a spanning family by hypothesis. Choose <a href=\"#X015594N00001\">a basis from that family</a> indexed by \\(I\\). Its vectors lie in \\(S\\).</p>"
+  },
+  {
+    "id": "X015594N00004",
+    "start": 41,
+    "end": 45,
+    "name": "Module.Basis.det_update",
+    "kind": "Theorem",
+    "title": "Replacing one vector in a basis determinant",
+    "body": "<p>Let \\(e,b\\) be bases of the same module \\(V\\) over a commutative ring \\(R\\), indexed by the same finite set \\(I\\). For a family \\(u\\), let \\(\\det_e u\\) denote the determinant of its coordinate columns in \\(e\\) and \\(u[i\\gets x]\\) replacement of column \\(i\\) by \\(x\\). Then</p><div class=\"formula\">\\(\\det_e(b[i\\gets x])=(\\det_e b)[x]_{b,i}.\\)</div>",
+    "proof": "<p>Factor the coordinate matrix into the matrix of \\(b\\) in \\(e\\) and the matrix of the modified family in \\(b\\). The second is the identity with column \\(i\\) replaced by the coordinate vector of \\(x\\). Its determinant is the \\(i\\)th entry of that vector by expansion in the replaced column. Multiplicativity gives the formula.</p>"
+  },
+  {
+    "id": "X015594N00005",
+    "start": 47,
+    "end": 51,
+    "name": "Module.Basis.det_smul_eq_sum",
+    "kind": "Theorem",
+    "title": "Cramer's identity for a family of vectors",
+    "body": "<p>Let \\(e\\) be a basis of a module \\(V\\) over a commutative ring with finite index set \\(I\\). For any family \\(\\theta:I\\to V\\) and \\(x\\in V\\),</p><div class=\"formula\">\\((\\det_e\\theta)x=\\sum_{\\ell\\in I}\\det_e(\\theta[\\ell\\gets x])\\,\\theta_\\ell.\\)</div>",
+    "proof": "<p>Let \\(A\\) be the matrix of coordinate columns of \\(\\theta\\) and let \\(u\\) be the coordinate column of \\(x\\). The entries of \\(\\operatorname{adj}(A)u\\) are the determinants obtained by replacing each column of \\(A\\) with \\(u\\), by cofactor expansion. Multiplying by \\(A\\) gives \\(\\det(A)u\\). Reading these equalities in the basis \\(e\\) proves the identity without dividing by \\(\\det A\\).</p>"
+  },
+  {
+    "id": "X015594N00006",
+    "start": 57,
+    "end": 69,
+    "name": "Module.Basis.det_mem_and_det_smul_eq_sum",
+    "kind": "Theorem",
+    "title": "An integral determinant expansion tested by linear functionals",
+    "body": "<p>Let \\(e\\) be a basis of a vector space \\(V\\) over a field \\(K\\) indexed by a finite set \\(I\\), and \\(O\\subseteq K\\) a subring. Suppose \\(\\phi_b\\in V^*\\) satisfy \\(\\det(\\phi_b(e_a))_{b,a}=1\\). If \\(\\phi_b(\\theta_\\ell),\\phi_b(x)\\in O\\) for all \\(b,\\ell\\), then \\(\\det_e\\theta\\in O\\) and there are \\(c_\\ell\\in O\\) with</p><div class=\"formula\">\\((\\det_e\\theta)x=\\sum_\\ell c_\\ell\\theta_\\ell.\\)</div>",
+    "proof": "<p>For any family \\(u\\), the matrix \\((\\phi_b(u_\\ell))\\) is the product of \\((\\phi_b(e_a))\\) and its coordinate matrix in \\(e\\). Its determinant is therefore \\(\\det_e u\\). If all values lie in \\(O\\), so does the determinant by <a href=\"#X013187N00006\">closure under determinants</a>. Apply this first to \\(\\theta\\) and then to every family \\(\\theta[\\ell\\gets x]\\). The latter determinants serve as the coefficients \\(c_\\ell\\) by <a href=\"#X015594N00005\">Cramer's identity</a>.</p>"
+  },
+  {
+    "id": "X015594N00007",
+    "start": 71,
+    "end": 73,
+    "name": "Module.Basis.exists_coe_eq",
+    "kind": "Theorem",
+    "title": "A nonzero coordinate determinant defines a basis",
+    "body": "<p>Let \\(e\\) be a basis of a vector space \\(V\\) over a field with finite index set \\(I\\). If \\(x:I\\to V\\) satisfies \\(\\det_e x\\ne0\\), then \\(x\\) is the underlying family of a basis indexed by \\(I\\).</p>",
+    "proof": "<p>The nonzero determinant is a unit over the field, so the coordinate matrix of \\(x\\) in \\(e\\) is invertible. Its columns are independent and span the whole coordinate space. Transporting these properties through \\(e\\) gives the claimed basis.</p>"
+  },
+  {
+    "id": "X015594N00008",
+    "start": 84,
+    "end": 106,
+    "name": "Module.exists_basis_subfamily_weighted_repr_le",
+    "kind": "Theorem",
+    "title": "A basis maximizing a weighted determinant",
+    "body": "<p>Let \\(a:I\\to V\\) be a finite spanning family in a vector space over \\(K\\), and \\(J\\) finite with \\(\\#J=\\dim_KV\\). Let \\(\\Gamma\\) be a linearly ordered commutative group with zero, \\(0&lt;1\\), with multiplication by positives strictly order preserving. Let \\(v:K\\to\\Gamma\\) preserve products, zero and one. Given \\(w_i&gt;0\\) in \\(\\Gamma\\), there is a basis \\(b_j=a_{p(j)}\\) indexed by \\(J\\) such that</p><div class=\"formula\">\\(v([a_i]_{b,j})w_i\\le w_{p(j)}\\qquad(i\\in I,\\ j\\in J).\\)</div>",
+    "proof": "<p>The finite spanning family makes \\(V\\) finite dimensional. Choose a <a href=\"#X015594N00001\">reference basis from it</a>, say \\(e=a\\circ p_0\\). Among the finitely many \\(p:J\\to I\\) maximize</p><div class=\"formula\">\\(D(p)=v(\\det_e(a\\circ p))\\prod_j w_{p(j)}.\\)</div><p>The value at \\(p_0\\) is positive. Thus a maximizer \\(p\\) has nonzero determinant and <a href=\"#X015594N00007\">defines a basis</a> \\(b=a\\circ p\\). Change \\(p(j)\\) to \\(i\\) to obtain \\(q\\). By <a href=\"#X015594N00004\">the replacement formula</a>, \\(\\det_e(a\\circ q)=\\det_e b\\,[a_i]_{b,j}\\). The two weight products differ only at \\(j\\). Hence</p><div class=\"formula\">\\(D(p)v([a_i]_{b,j})w_i=w_{p(j)}D(q)\\le w_{p(j)}D(p).\\)</div><p>Cancel the positive \\(D(p)\\) to obtain the bound.</p>"
+  },
+  {
+    "id": "X015594N00009",
+    "start": 108,
+    "end": 122,
+    "name": "Module.exists_linearIndependent_weighted_coeff_le",
+    "kind": "Theorem",
+    "title": "Controlled coordinates on the span of a finite family",
+    "body": "<p>Let \\(a:I\\to V\\) be any finite family over a field \\(K\\), \\(r=\\dim_K\\operatorname{span}(a)\\), and take \\(v\\) and positive weights as in <a href=\"#X015594N00008\">the weighted basis theorem</a>. There exist \\(r\\) independent vectors \\(a_{p(j)}\\) and functionals \\(\\rho_j\\in V^*\\) such that for every \\(i\\),</p><div class=\"formula\">\\(a_i=\\sum_{j=1}^r\\rho_j(a_i)a_{p(j)},\\qquad v(\\rho_j(a_i))w_i\\le w_{p(j)}\\quad(1\\le j\\le r).\\)</div>",
+    "proof": "<p>Regard the family as a spanning family in \\(W=\\operatorname{span}(a)\\). Apply <a href=\"#X015594N00008\">weighted basis selection</a> in \\(W\\) and extend the coordinate functionals of that basis to \\(V\\) by choosing a complement. Their values on each \\(a_i\\) are unchanged. The inclusion \\(W\\hookrightarrow V\\) preserves independence and carries the coordinate expansion in \\(W\\) to the formula in \\(V\\).</p>"
+  },
+  {
+    "id": "X015594N00010",
+    "start": 124,
+    "end": 140,
+    "name": "Module.exists_basis_dual_entries_weighted_le",
+    "kind": "Theorem",
+    "title": "A basis dual to a weighted selection of coordinates",
+    "body": "<p>Let \\(\\phi:V\\to K^I\\) be injective linear with \\(I\\) finite and \\(J\\) finite of size \\(\\dim_K V\\). Take the multiplicative map \\(v\\) and weights \\(w_i&gt;0\\) of <a href=\"#X015594N00008\">the weighted basis theorem</a>. There exist a basis \\(b_j\\) of \\(V\\) and \\(p:J\\to I\\) such that</p><div class=\"formula\">\\(v(\\phi(b_j)_i)w_i\\le w_{p(j)},\\qquad \\phi(b_j)_{p(\\ell)}=\\delta_{j\\ell}.\\)</div>",
+    "proof": "<p>Injectivity makes \\(V\\) finite dimensional. The functionals \\(\\lambda_i(x)=\\phi(x)_i\\) separate points, hence span \\(V^*\\) by finite-dimensional duality. Since \\(\\dim V^*=\\dim V\\), <a href=\"#X015594N00008\">weighted selection</a> gives a basis \\(B_j=\\lambda_{p(j)}\\) of \\(V^*\\). Take the basis of \\(V\\) corresponding to its dual basis under \\(V\\simeq V^{**}\\). Then \\(\\phi(b_j)_i=\\lambda_i(b_j)=[\\lambda_i]_{B,j}\\). The weighted inequality follows, and for \\(i=p(\\ell)\\) this coordinate is \\(\\delta_{j\\ell}\\).</p>"
+  },
+  {
+    "id": "X015594N00011",
+    "start": 142,
+    "end": 148,
+    "name": "Matrix.exists_abs_inv_mul_le_one",
+    "kind": "Theorem",
+    "title": "Normalizing independent rows by a maximal minor",
+    "body": "<p>Let \\(A\\in K^{J\\times I}\\) have independent rows with \\(I,J\\) finite. For \\(v\\) as in <a href=\"#X015594N00008\">weighted basis selection</a>, there is a column selection \\(p:J\\to I\\) giving \\(A_p=(A_{j,p(\\ell)})_{j,\\ell}\\) with \\(\\det A_p\\ne0\\) and</p><div class=\"formula\">\\(v\\big((A_p^{-1}A)_{ji}\\big)\\le1\\qquad(j\\in J,\\ i\\in I).\\)</div>",
+    "proof": "<p>Independence makes \\(x\\mapsto xA\\) injective on row vectors in \\(K^J\\). Apply <a href=\"#X015594N00010\">the dual coordinate theorem</a> with all weights one. Let \\(B\\) have the resulting basis vectors as rows. The chosen coordinate identities say \\(BA_p=1\\), so \\(\\det A_p\\ne0\\) and \\(B=A_p^{-1}\\). The remaining inequalities say every entry of \\(BA\\) has value at most one.</p>"
+  },
+  {
+    "id": "X015594N00012",
+    "start": 157,
+    "end": 175,
+    "name": "Module.exists_basis_coord_mem_range",
+    "kind": "Theorem",
+    "title": "Adapting a dual basis to two families of functionals",
+    "body": "<p>Let \\(\\omega_i,\\eta_u\\) be two finite families in \\(V^*\\) over \\(K\\), with the \\(\\eta_u\\) separating points of \\(V\\). Let \\(J\\) be finite of size \\(\\dim_KV\\). There is a basis \\(e\\) indexed by \\(J\\) such that every coordinate functional \\(e^a\\) is either an \\(\\omega_i\\) or an \\(\\eta_u\\) for which the corresponding vector \\(e_a\\) is killed by every \\(\\omega_i\\).</p>",
+    "proof": "<p>Send a vector to all its values under the two families indexed by their disjoint union. This is injective since the \\(\\eta_u\\) separate points. Apply <a href=\"#X015594N00010\">weighted dual selection</a> using the trivial valuation, equal to one away from zero, and weights two for the \\(\\omega_i\\) and one for the \\(\\eta_u\\). The selected functional at \\(a\\) has value \\(\\delta_{ba}\\) on each \\(e_b\\), so it is \\(e^a\\). If it comes from the second family, then \\(2v(\\omega_i(e_a))\\le1\\) for every \\(i\\). The trivial valuation forces all these values to be zero.</p>"
+  },
+  {
+    "id": "X015594N00013",
+    "start": 177,
+    "end": 201,
+    "name": "Module.exists_basis_det_smul_eq_sum",
+    "kind": "Theorem",
+    "title": "Integral determinant relations for an adapted basis",
+    "body": "<p>Let \\((\\omega_i)\\) and \\((\\eta_u)\\) be finite families in the dual of a \\(K\\)-vector space \\(V\\), with the \\(\\eta_u\\) separating points. Let \\(J\\) be finite and nonempty with \\(\\#J=\\dim_KV\\). There are a basis \\(e\\) indexed by \\(J\\) and \\(j\\in J\\), with each \\(e^a\\) among the two families, having the following property. Put \\(Z=\\{a:\\omega_i(e_a)=0\\text{ for all }i\\}\\). For any subring \\(O\\subseteq K\\) and \\(\\theta:J\\to V\\), suppose every \\(\\omega_i(\\theta_\\ell)\\) belongs to \\(O\\) and for every \\(u\\) some \\(\\psi_u\\in V^*\\) takes values in \\(O\\) on every \\(\\theta_\\ell\\) and agrees with \\(\\eta_u\\) on the \\(e_a\\) for \\(a\\in Z\\). Then \\(\\det_e\\theta\\in O\\) and there are \\(c_\\ell\\in O\\) such that</p><div class=\"formula\">\\((\\det_e\\theta)e_j=\\sum_{\\ell\\in J}c_\\ell\\theta_\\ell.\\)</div>",
+    "proof": "<p>Choose \\(e\\) by <a href=\"#X015594N00012\">the adapted dual basis theorem</a>, then choose \\(j\\in Z\\) if possible and any \\(j\\in J\\) otherwise. Keep \\(\\phi_b=e^b\\) for a coordinate selected from the \\(\\omega_i\\). In the other case \\(e^b=\\eta_u\\) with \\(b\\in Z\\), and put \\(\\phi_b=\\psi_u\\). Each \\(\\phi_b\\) has integral values on \\(\\theta_\\ell\\) in the sense of membership in \\(O\\). Moreover</p><div class=\"formula\">\\(\\phi_b(e_a)=\\delta_{ab}\\quad\\text{if } b\\notin Z\\ \\text{or }a\\in Z.\\) Thus the transposed matrix \\((\\phi_b(e_a))_{a,b}\\) agrees with the identity on and below the block diagonal ordered by membership in \\(Z\\), with indices outside \\(Z\\) first. By <a href=\"#X013188N00002\">block determinant comparison</a> its determinant is one, as is that of its transpose. The choice of \\(j\\) ensures \\(\\phi_b(e_j)=\\delta_{jb}\\in O\\) for every \\(b\\). Apply <a href=\"#X015594N00006\">the integral determinant expansion</a> with \\(x=e_j\\).</div>"
+  }
+]

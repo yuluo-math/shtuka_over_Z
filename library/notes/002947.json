@@ -1,12 +1,172 @@
 [
   {
+    "id": "X002947N00001",
+    "start": 9,
+    "end": 12,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.encode_ofNat",
+    "kind": "Theorem",
+    "title": "Even codes for nonnegative integers",
+    "body": "<p>For \\(n\\in\\mathbb N\\), the standard integer encoding satisfies \\(\\operatorname{code}(n)=2n\\) where \\(n\\) is viewed as an integer.</p>",
+    "proof": "<p>The encoding first identifies \\(\\mathbb Z\\) with two copies of \\(\\mathbb N\\), the first for nonnegative integers and the second for strictly negative ones. The nonnegative integer \\(n\\) is sent to \\(n\\) in the first copy, which is interleaved into \\(\\mathbb N\\) at position \\(2n\\).</p>"
+  },
+  {
+    "id": "X002947N00002",
+    "start": 14,
+    "end": 16,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.encode_negSucc",
+    "kind": "Theorem",
+    "title": "Odd codes for negative integers",
+    "body": "<p>For \\(n\\in\\mathbb N\\), one has \\(\\operatorname{code}(-(n+1))=2n+1\\).</p>",
+    "proof": "<p>The integer \\(-(n+1)\\) corresponds to \\(n\\) in the second copy of \\(\\mathbb N\\) under the sign decomposition. Interleaving the two copies sends this entry to \\(2n+1\\).</p>"
+  },
+  {
+    "id": "X002947N00003",
+    "start": 18,
+    "end": 19,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.natCast",
+    "kind": "Theorem",
+    "title": "Embedding natural numbers into the integers",
+    "body": "<p>With the standard encodings the map \\(\\mathbb N\\to\\mathbb Z\\), \\(n\\mapsto n\\), is primitive recursive.</p>",
+    "proof": "<p>By <a href=\"#X002947N00001\">the even code formula</a> its encoded output is \\(2n\\). Doubling is primitive recursive, so the criterion for primitive recursion by encoding the output gives the claim.</p>"
+  },
+  {
+    "id": "X002947N00004",
+    "start": 21,
+    "end": 22,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.negSucc",
+    "kind": "Theorem",
+    "title": "Enumerating the negative integers",
+    "body": "<p>The map \\(\\mathbb N\\to\\mathbb Z\\), \\(n\\mapsto-(n+1)\\), is primitive recursive.</p>",
+    "proof": "<p>Its <a href=\"#X002947N00002\">output code</a> is \\(2n+1\\), obtained from doubling by successor. This composition is primitive recursive and hence so is the integer-valued map.</p>"
+  },
+  {
+    "id": "X002947N00005",
+    "start": 24,
+    "end": 31,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.pos",
+    "kind": "Theorem",
+    "title": "The positive part as a natural number",
+    "body": "<p>The function \\(\\mathbb Z\\to\\mathbb N\\), \\(z\\mapsto z^+=\\max(z,0)\\), is primitive recursive.</p>",
+    "proof": "<p>Compute \\(e=\\operatorname{code}(z)\\). If \\(e\\bmod2=0\\) return \\(\\lfloor e/2\\rfloor\\), and otherwise return zero. Remainder, equality, quotient and conditional choice are primitive recursive. The <a href=\"#X002947N00001\">even</a> and <a href=\"#X002947N00002\">odd</a> formulas show these branches give \\(n\\) for \\(z=n\\ge0\\) and zero for \\(z=-(n+1)\\).</p>"
+  },
+  {
+    "id": "X002947N00006",
+    "start": 33,
+    "end": 41,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.neg'",
+    "kind": "Theorem",
+    "title": "The negative part as a natural number",
+    "body": "<p>The function \\(\\mathbb Z\\to\\mathbb N\\), \\(z\\mapsto z^-=\\max(-z,0)\\), is primitive recursive.</p>",
+    "proof": "<p>For \\(e=\\operatorname{code}(z)\\) return zero when \\(e\\bmod2=0\\), and \\(\\lfloor e/2\\rfloor+1\\) otherwise. The operations and test are primitive recursive. By <a href=\"#X002947N00001\">the even formula</a> the first branch covers \\(z\\ge0\\), and by <a href=\"#X002947N00002\">the odd formula</a> the second returns \\(n+1\\) at \\(z=-(n+1)\\).</p>"
+  },
+  {
+    "id": "X002947N00007",
+    "start": 43,
+    "end": 50,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.subNat",
+    "kind": "Theorem",
+    "title": "Integer differences of natural-valued functions",
+    "body": "<p>Let \\(A\\) have a primitive recursive coding and let \\(f,g:A\\to\\mathbb N\\) be primitive recursive. Then \\(a\\mapsto f(a)-g(a)\\) with values in \\(\\mathbb Z\\) is primitive recursive.</p>",
+    "proof": "<p>Test whether \\(g(a)\\le f(a)\\). If so, use truncated natural subtraction and <a href=\"#X002947N00003\">embed the result</a> into \\(\\mathbb Z\\). Otherwise \\(g(a)-f(a)\\ge1\\), so applying <a href=\"#X002947N00004\">the negative enumeration</a> to the natural number \\(g(a)-f(a)-1\\) gives the desired negative difference. Both expressions and the test are primitive recursive.</p>"
+  },
+  {
+    "id": "X002947N00008",
+    "start": 52,
+    "end": 55,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.add",
+    "kind": "Theorem",
+    "title": "Primitive recursive integer addition",
+    "body": "<p>For primitive recursive maps \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, \\(f+g\\) is primitive recursive.</p>",
+    "proof": "<p>The <a href=\"#X002947N00005\">positive</a> and <a href=\"#X002947N00006\">negative</a> parts are primitive recursive. Add the positive parts and the negative parts separately in \\(\\mathbb N\\), then take their <a href=\"#X002947N00007\">integer difference</a>. At each input the result is \\((f^++g^+)-(f^-+g^-)=f+g\\).</p>"
+  },
+  {
+    "id": "X002947N00009",
+    "start": 57,
+    "end": 58,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.neg",
+    "kind": "Theorem",
+    "title": "Primitive recursive negation",
+    "body": "<p>For a primitive recursive \\(f:A\\to\\mathbb Z\\) on a primitively coded domain, \\(a\\mapsto-f(a)\\) is primitive recursive.</p>",
+    "proof": "<p>Compose \\(f\\) with <a href=\"#X002947N00006\">the negative part</a> and <a href=\"#X002947N00005\">the positive part</a>, in that order. Their <a href=\"#X002947N00007\">integer difference</a> is \\(f^--f^+=-f\\).</p>"
+  },
+  {
+    "id": "X002947N00010",
+    "start": 60,
+    "end": 61,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.sub",
+    "kind": "Theorem",
+    "title": "Primitive recursive integer subtraction",
+    "body": "<p>For primitive recursive \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, the pointwise difference \\(f-g\\) is primitive recursive.</p>",
+    "proof": "<p>By <a href=\"#X002947N00009\">negation</a>, \\(-g\\) is primitive recursive. Apply <a href=\"#X002947N00008\">addition</a> to \\(f\\) and \\(-g\\) and use \\(f+(-g)=f-g\\).</p>"
+  },
+  {
+    "id": "X002947N00011",
+    "start": 63,
+    "end": 64,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.natAbs",
+    "kind": "Theorem",
+    "title": "Natural absolute value",
+    "body": "<p>For a primitive recursive \\(f:A\\to\\mathbb Z\\) on a primitively coded domain, the function \\(a\\mapsto\\lvert f(a)\\rvert\\) with values in \\(\\mathbb N\\) is primitive recursive.</p>",
+    "proof": "<p>The natural sum \\(f^++f^-\\) equals \\(\\lvert f\\rvert\\), as is seen separately for nonnegative and negative inputs to the absolute value. Both <a href=\"#X002947N00005\">parts</a> are <a href=\"#X002947N00006\">primitive recursive</a>, and natural addition preserves this property.</p>"
+  },
+  {
+    "id": "X002947N00012",
+    "start": 66,
+    "end": 79,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.mul",
+    "kind": "Theorem",
+    "title": "Primitive recursive integer multiplication",
+    "body": "<p>For primitive recursive \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, their pointwise product is primitive recursive.</p>",
+    "proof": "<p>Write \\(p=f^+\\), \\(r=f^-\\), \\(q=g^+\\) and \\(s=g^-\\) using <a href=\"#X002947N00005\">the positive part</a> and <a href=\"#X002947N00006\">negative part</a>. The expressions \\(pq+rs\\) and \\(ps+rq\\) are primitive recursive by natural arithmetic. Their <a href=\"#X002947N00007\">integer difference</a> equals</p><div class=\"formula\">\\((pq+rs)-(ps+rq)=(p-r)(q-s)=fg.\\)</div>"
+  },
+  {
+    "id": "X002947N00013",
+    "start": 81,
+    "end": 88,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.pow",
+    "kind": "Theorem",
+    "title": "Natural powers of an integer-valued function",
+    "body": "<p>Let \\(A\\) be primitively coded and let \\(f:A\\to\\mathbb Z\\), \\(g:A\\to\\mathbb N\\) be primitive recursive. Then \\(a\\mapsto f(a)^{g(a)}\\) is primitive recursive.</p>",
+    "proof": "<p>Use primitive recursion with parameter \\(a\\), initial value \\(u_0=1\\) and step \\(u_{k+1}=u_k f(a)\\). The step is primitive recursive by <a href=\"#X002947N00012\">multiplication</a> applied to projections and \\(f\\). Induction gives \\(u_k=f(a)^k\\) by the successor law for powers. Evaluate at the primitive recursive bound \\(k=g(a)\\).</p>"
+  },
+  {
+    "id": "X002947N00014",
+    "start": 90,
+    "end": 98,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.sumRange",
+    "kind": "Theorem",
+    "title": "Summation with a primitive recursive bound",
+    "body": "<p>Let \\(A\\) be primitively coded, \\(f:A\\to\\mathbb N\\) primitive recursive and \\(g:A\\times\\mathbb N\\to\\mathbb Z\\) jointly primitive recursive. Then \\(a\\mapsto\\sum_{i&lt;f(a)}g(a,i)\\) is primitive recursive.</p>",
+    "proof": "<p>Starting at \\(u_0=0\\), put \\(u_{k+1}=u_k+g(a,k)\\). The step is primitive recursive by <a href=\"#X002947N00008\">addition</a> and joint primitive recursion of \\(g\\). By induction the accumulator at \\(k\\) is the sum over \\(i&lt;k\\), since the successor step appends the term at \\(k\\). Evaluate at \\(f(a)\\).</p>"
+  },
+  {
+    "id": "X002947N00015",
+    "start": 100,
+    "end": 120,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.natGcd",
+    "kind": "Theorem",
+    "title": "Computing the natural greatest common divisor by bounded search",
+    "body": "<p>For primitive recursive \\(f,g:A\\to\\mathbb N\\) on a primitively coded domain, \\(a\\mapsto\\gcd(f(a),g(a))\\) is primitive recursive.</p>",
+    "proof": "<p>Set \\(m=f(a)\\) and \\(n=g(a)\\). Search for the largest \\(d\\le m+n\\) satisfying \\(m\\bmod d=n\\bmod d=0\\), with default zero. The bound, the two remainder tests, their conjunction and bounded maximization are primitive recursive. If \\(m+n=0\\), the answer and the gcd are zero. Otherwise \\(h=\\gcd(m,n)&gt;0\\) divides \\(m+n\\), so \\(h\\le m+n\\), and it passes both tests. Every passing \\(d\\) divides both numbers, hence divides \\(h\\) and is at most \\(h\\). Thus the maximum is exactly \\(h\\).</p>"
+  },
+  {
+    "id": "X002947N00016",
+    "start": 122,
+    "end": 125,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.gcd",
+    "kind": "Theorem",
+    "title": "Primitive recursive integer greatest common divisor",
+    "body": "<p>For primitive recursive \\(f,g:A\\to\\mathbb Z\\) on a primitively coded domain, the normalized integer function \\(a\\mapsto\\gcd(f(a),g(a))\\) is primitive recursive.</p>",
+    "proof": "<p>Take the <a href=\"#X002947N00011\">natural absolute values</a>, apply <a href=\"#X002947N00015\">the natural gcd construction</a>, and <a href=\"#X002947N00003\">embed the answer</a> into \\(\\mathbb Z\\). This is exactly the nonnegative integer gcd, including the pair of zero inputs.</p>"
+  },
+  {
     "id": "X002947N00017",
     "start": 127,
     "end": 127,
     "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.integerList",
     "kind": "Definition",
-    "title": "An explicit list of bounded integers",
-    "body": "<p>For a natural number b, form the list of integers n − b as n ranges from 0 through 2b, in that order. It starts at −b and ends at b.</p>",
+    "title": "Enumerating a symmetric integer interval",
+    "body": "<p>For \\(b\\in\\mathbb N\\), let \\(L_b\\) be the list obtained by sending \\(n=0,\\dots,2b\\) in order to the integer \\(n-b\\). It lists the interval from \\(-b\\) through \\(b\\) and has \\(2b+1\\) entries.</p>",
     "proof": ""
   },
   {
@@ -15,8 +175,48 @@
     "end": 133,
     "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.mem_ints_iff_natAbs_le",
     "kind": "Theorem",
-    "title": "Membership in the bounded integer list",
-    "body": "<p>An integer z belongs to the <a href=\"#X002947N00017\">list with bound b</a> if and only if its natural absolute value is at most b.</p>",
-    "proof": "<p>An entry is n − b with 0 ≤ n &lt; 2b + 1, so it lies between −b and b. Conversely, if |z| ≤ b then 0 ≤ z + b ≤ 2b. Take the natural number n represented by z + b. Its image n − b is z.</p>"
+    "title": "Membership in the symmetric list",
+    "body": "<p>For \\(b\\in\\mathbb N\\) and \\(z\\in\\mathbb Z\\), one has \\(z\\in\\) <a href=\"#X002947N00017\">the list</a> \\(L_b\\) if and only if \\(\\lvert z\\rvert\\le b\\).</p>",
+    "proof": "<p>Every entry \\(n-b\\) with \\(0\\le n&lt;2b+1\\) lies between \\(-b\\) and \\(b\\). Conversely \\(\\lvert z\\rvert\\le b\\) gives \\(0\\le z+b\\le2b\\). Taking the natural number \\(n=z+b\\) produces \\(z\\) at that index.</p>"
+  },
+  {
+    "id": "X002947N00019",
+    "start": 135,
+    "end": 137,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.intList_primrec",
+    "kind": "Theorem",
+    "title": "Primitive recursive interval enumeration",
+    "body": "<p>The function \\(b\\mapsto L_b\\) from \\(\\mathbb N\\) to lists of integers is primitive recursive.</p>",
+    "proof": "<p>The natural range of length \\(2b+1\\) is primitive recursive in \\(b\\). Map the jointly primitive recursive <a href=\"#X002947N00007\">integer difference</a> \\((b,n)\\mapsto n-b\\) over this range. Closure under mapping a list with a parameter gives exactly <a href=\"#X002947N00017\">the required list</a>.</p>"
+  },
+  {
+    "id": "X002947N00020",
+    "start": 139,
+    "end": 141,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.app",
+    "kind": "Theorem",
+    "title": "Evaluation of a finite tuple",
+    "body": "<p>Let \\(A,B\\) have primitive recursive codings, \\(n\\in\\mathbb N\\), and \\(f:A\\to B^n\\) be primitive recursive. For any fixed \\(0\\le j&lt;n\\) the map \\(a\\mapsto f(a)_j\\) is primitive recursive.</p>",
+    "proof": "<p>Evaluation of a coded finite tuple at a finite index is jointly primitive recursive. Compose it with \\(f\\) in the tuple argument and the constant \\(j\\) in the index argument.</p>"
+  },
+  {
+    "id": "X002947N00021",
+    "start": 143,
+    "end": 150,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.cons",
+    "kind": "Theorem",
+    "title": "Prepending a coordinate",
+    "body": "<p>Let \\(A,B\\) have primitive recursive codings, and let \\(f:A\\to B\\), \\(g:A\\to B^n\\) be primitive recursive. Then \\(a\\mapsto(f(a),g(a)_0,\\ldots,g(a)_{n-1})\\) in \\(B^{n+1}\\) is primitive recursive.</p>",
+    "proof": "<p>By the finite tuple criterion it suffices to prove primitive recursiveness at each fixed index. At zero the coordinate is \\(f\\). At \\(i+1\\) it is \\(g(a)_i\\), primitive recursive by <a href=\"#X002947N00020\">evaluation</a>. The finite alternatives therefore give the joint evaluation map, and currying produces the tuple-valued map.</p>"
+  },
+  {
+    "id": "X002947N00022",
+    "start": 152,
+    "end": 168,
+    "name": "ComputabilityAndHeights.PrimitiveRecursiveCubes.exists_cube",
+    "kind": "Theorem",
+    "title": "Primitive recursive enumeration of an integer cube",
+    "body": "<p>For every \\(n\\in\\mathbb N\\) there is a primitive recursive function \\(C_n\\) from \\(\\mathbb N\\) to lists of vectors in \\(\\mathbb Z^n\\) such that for every \\(b\\) and \\(x\\),</p><div class=\"formula\">\\(x\\in C_n(b)\\quad\\Longleftrightarrow\\quad\\forall j&lt;n,\\ \\lvert x_j\\rvert\\le b.\\)</div>",
+    "proof": "<p>For \\(n=0\\) use the constant list containing the unique empty tuple. Its membership condition is vacuous. Given \\(C_n\\), form \\(C_{n+1}(b)\\) by concatenating for \\(z\\) in <a href=\"#X002947N00017\">the interval list</a> \\(L_b\\) the lists obtained by <a href=\"#X002947N00021\">prepending</a> \\(z\\) to every \\(y\\in C_n(b)\\). The <a href=\"#X002947N00019\">interval enumeration</a>, the inductive map \\(C_n\\), list mapping and concatenation over a list are primitive recursive with the indicated parameters.</p><p>Every output vector has first coordinate bounded by \\(b\\) by <a href=\"#X002947N00018\">the interval criterion</a>, and its tail satisfies the remaining bounds by induction. Conversely, for a vector satisfying the bounds choose its first entry as \\(z\\) and its tail as \\(y\\). Both belong to the specified lists and prepending reconstructs the vector.</p>"
   }
 ]
