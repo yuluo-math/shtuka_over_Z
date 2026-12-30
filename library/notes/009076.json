@@ -6,7 +6,7 @@
     "name": "Weil.Lifting",
     "kind": "Definition",
     "title": "The data of a Dwork lifting",
-    "body": "<p>A lifting for a normed field K and a field F requires that K be complete, ultrametric, algebraically closed and of characteristic zero, and F be finite. Choose a ring map ι from F to the residue field of K and a multiplicative character τ of F with values in the valuation ring of K, reducing to ι at every element. Finally, for p = char F choose a nonzero π ∈ K with</p><div class=\"formula\">π<sup>p−1</sup> = −p.</div>",
+    "body": "<p>Let \\(K\\) be a normed field and \\(F\\) a field. A lifting requires \\(K\\) complete, ultrametric, algebraically closed and of characteristic zero, and \\(F\\) finite. Write \\(\\mathcal O_K\\) for the closed unit ball, \\(\\kappa_K\\) for its residue field and \\(p=\\operatorname{char}F\\). The remaining data are a unital ring map \\(\\iota\\colon F\\to\\kappa_K\\), a multiplicative character \\(\\tau\\colon F\\to\\mathcal O_K\\) extended by zero at zero, and \\(\\pi\\in K^\\times\\) such that</p><div class=\"formula\">\\(\\overline{\\tau(x)}=\\iota(x)\\quad(x\\in F),\\qquad \\pi^{p-1}=-p.\\)</div><p>The character chooses representatives compatible with multiplication. The last equation fixes the normalization for the factorial estimates in the twisted complex.</p>",
     "proof": ""
   },
   {
@@ -14,9 +14,129 @@
     "start": 23,
     "end": 25,
     "name": "Weil.residue_eq_zero_iff_norm_lt_one",
+    "kind": "Lemma",
+    "title": "The kernel of reduction",
+    "body": "<p>Let \\(K\\) be an ultrametric normed field and \\(a\\in\\mathcal O_K\\) an element of its valuation ring. Then \\(\\bar a=0\\) in the residue field if and only if \\(\\lVert a\\rVert&lt;1\\).</p>",
+    "proof": "<p>Reduction has kernel the maximal ideal, which consists of the nonunits of the valuation ring. Among elements of norm at most one, a unit has norm one because both it and its inverse have norm at most one. Conversely an element of norm one has an inverse of norm one in the same ring. Hence the nonunits are precisely those of norm less than one.</p>"
+  },
+  {
+    "id": "X009076N00003",
+    "start": 31,
+    "end": 32,
+    "name": "Weil.Lifting.Lifts",
+    "kind": "Definition",
+    "title": "When a polynomial lifts another",
+    "body": "<p>Fix a <a href=\"#X009076N00001\">lifting</a> of \\(F\\) to \\(K\\). For polynomials \\(P\\) over \\(K\\) and \\(G\\) over \\(F\\) on the same coordinate set, say \\(P\\) lifts \\(G\\) if there is a polynomial \\(P'\\) over \\(\\mathcal O_K\\) whose inclusion into \\(K\\) gives \\(P\\) and whose reduction is \\(\\iota_*G\\). This asks both for integral coefficients and for agreement after passage to the common residue field.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009076N00004",
+    "start": 38,
+    "end": 38,
+    "name": "Weil.Lifting.Lifts.neg",
+    "kind": "Lemma",
+    "title": "Negation preserves a polynomial lift",
+    "body": "<p>For a fixed <a href=\"#X009076N00001\">lifting</a>, if \\(P\\) <a href=\"#X009076N00003\">lifts</a> \\(G\\), then \\(-P\\) lifts \\(-G\\).</p>",
+    "proof": "<p>Choose an integral witness \\(P'\\) for \\(P\\). Its negative is integral, and both coefficient inclusion and reduction carry \\(-P'\\) to the negatives of the respective images of \\(P'\\). These are \\(-P\\) and \\(\\iota_*(-G)\\).</p>"
+  },
+  {
+    "id": "X009076N00005",
+    "start": 40,
+    "end": 41,
+    "name": "Weil.Lifting.Lifts.add",
+    "kind": "Lemma",
+    "title": "Adding two polynomial lifts",
+    "body": "<p>Fix a <a href=\"#X009076N00001\">lifting</a>. Suppose \\(P,Q\\) over \\(K\\) <a href=\"#X009076N00003\">lift</a> \\(G,G'\\) over \\(F\\) respectively, all on the same variables. Then \\(P+Q\\) lifts \\(G+G'\\).</p>",
+    "proof": "<p>Take the sum of the two integral witness polynomials. Coefficient inclusion gives \\(P+Q\\), and reduction gives \\(\\iota_*G+\\iota_*G'=\\iota_*(G+G')\\) because the residue embedding is additive.</p>"
+  },
+  {
+    "id": "X009076N00006",
+    "start": 47,
+    "end": 48,
+    "name": "Weil.Lifting.lift",
+    "kind": "Definition",
+    "title": "The distinguished coefficientwise lift",
+    "body": "<p>Let \\(G=\\sum_m G_m X^m\\) be a polynomial over \\(F\\). For a <a href=\"#X009076N00001\">lifting</a> with multiplicative representative \\(\\tau\\) define</p><div class=\"formula\">\\(\\widetilde G=\\sum_{m\\in\\operatorname{supp}G}\\tau(G_m)X^m\\in K[X_v:v\\in\\sigma],\\)</div><p>using the inclusion \\(\\mathcal O_K\\subset K\\). Since \\(\\tau(0)=0\\), applying \\(\\tau\\) to the entire coefficient function still gives finite support. This selects a particular representative without requiring additivity of \\(\\tau\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009076N00007",
+    "start": 50,
+    "end": 50,
+    "name": "Weil.Lifting.coeff_lift",
+    "kind": "Lemma",
+    "title": "Reading a lifted coefficient",
+    "body": "<p>For any polynomial \\(G\\) over \\(F\\) and any monomial exponent \\(m\\), the coefficient of \\(X^m\\) in the <a href=\"#X009076N00006\">distinguished lift</a> is the image of \\(\\tau(G_m)\\) in \\(K\\).</p>",
+    "proof": "<p>The coefficient function was obtained by applying \\(\\tau\\) followed by the inclusion to each original coefficient. This gives the stated value on the support and also off it because \\(\\tau(0)=0\\).</p>"
+  },
+  {
+    "id": "X009076N00008",
+    "start": 52,
+    "end": 53,
+    "name": "Weil.Lifting.lifts",
+    "kind": "Lemma",
+    "title": "The chosen representative is a lift",
+    "body": "<p>For every polynomial \\(G\\) over \\(F\\), its <a href=\"#X009076N00006\">distinguished representative</a> \\(\\widetilde G\\) <a href=\"#X009076N00003\">lifts</a> \\(G\\).</p>",
+    "proof": "<p>Use the polynomial with coefficients \\(\\tau(G_m)\\) in \\(\\mathcal O_K\\) before inclusion. Its image is \\(\\widetilde G\\) by construction. Reducing its coefficient at \\(m\\) gives \\(\\overline{\\tau(G_m)}=\\iota(G_m)\\) by the <a href=\"#X009076N00001\">lifting data</a>. Equality at every coefficient gives the required polynomial identity.</p>"
+  },
+  {
+    "id": "X009076N00009",
+    "start": 55,
+    "end": 58,
+    "name": "Weil.Lifting.lift_killCompl",
+    "kind": "Lemma",
+    "title": "Lifting after omitting variables",
+    "body": "<p>Let \\(G\\) be a polynomial over \\(F\\) in variables \\(\\sigma\\) and \\(e\\colon\\tau'\\hookrightarrow\\sigma\\) an injection. Write \\(\\pi_e\\) for setting variables outside the image to zero and relabelling along \\(e\\). Then \\(\\widetilde{\\pi_e G}=\\pi_e\\widetilde G\\).</p>",
+    "proof": "<p>The coefficient at an exponent on \\(\\tau'\\) after applying \\(\\pi_e\\) is the original coefficient at its zero extension to \\(\\sigma\\). The <a href=\"#X009076N00007\">coefficient formula</a> on either side therefore applies the same representative map to exactly this coefficient. Equality at all exponents proves the identity.</p>"
+  },
+  {
+    "id": "X009076N00010",
+    "start": 60,
+    "end": 63,
+    "name": "Weil.Lifting.norm_natCast_lt_one",
+    "kind": "Lemma",
+    "title": "Small natural numbers in the lifting field",
+    "body": "<p>For a <a href=\"#X009076N00001\">lifting</a> of \\(F\\) to \\(K\\), let \\(p=\\operatorname{char}F\\). For every \\(n\\in\\mathbf N\\), \\(\\lVert n\\rVert_K&lt;1\\) if and only if \\(p\\mid n\\).</p>",
+    "proof": "<p>Every natural number has norm at most one by the ultrametric inequality. By the <a href=\"#X009076N00002\">reduction criterion</a> strict inequality is equivalent to its residue being zero. The residue equals \\(\\iota(n\\cdot1_F)\\), which vanishes exactly when \\(n\\cdot1_F=0\\) since \\(\\iota\\) is an injective field map. The characteristic criterion is \\(p\\mid n\\).</p>"
+  },
+  {
+    "id": "X009076N00011",
+    "start": 65,
+    "end": 66,
+    "name": "Weil.Lifting.norm_π_lt_one",
+    "kind": "Lemma",
+    "title": "The norm of the Dwork parameter is small",
+    "body": "<p>For a <a href=\"#X009076N00001\">lifting</a> of \\(F\\) to \\(K\\) the parameter \\(\\pi\\) satisfies \\(\\lVert\\pi\\rVert&lt;1\\).</p>",
+    "proof": "<p>Write \\(p=\\operatorname{char}F\\). By the defining equation, \\(\\lVert\\pi\\rVert^{p-1}=\\lVert-p\\rVert=\\lVert p\\rVert&lt;1\\) by the <a href=\"#X009076N00010\">natural number criterion</a>. Since \\(p\\) is prime, \\(p-1&gt;0\\), and the strict inequality forces \\(\\lVert\\pi\\rVert&lt;1\\).</p>"
+  },
+  {
+    "id": "X009076N00012",
+    "start": 68,
+    "end": 68,
+    "name": "Instance at 68",
+    "kind": "Corollary",
+    "title": "Nontriviality of the lifted norm",
+    "body": "<p>The norm on any field \\(K\\) carrying a <a href=\"#X009076N00001\">lifting</a> of \\(F\\) is nontrivial.</p>",
+    "proof": "<p>The unit \\(\\pi\\) is nonzero but has <a href=\"#X009076N00011\">norm strictly less than one</a>. Thus its norm differs from one, as required.</p>"
+  },
+  {
+    "id": "X009076N00013",
+    "start": 70,
+    "end": 78,
+    "name": "Weil.Lifting.norm_pow_div_factorial",
     "kind": "Theorem",
-    "title": "The kernel of reduction in a normed field",
-    "body": "<p>Let K be a nonarchimedean normed field and let a belong to its valuation ring. The residue of a is zero if and only if ‖a‖ &lt; 1.</p>",
-    "proof": "<p>The residue map kills precisely the nonunits in the valuation ring. The nonunit criterion for the norm valuation identifies this condition with strict inequality below 1.</p>"
+    "title": "The norm of a factorial coefficient",
+    "body": "<p>For a <a href=\"#X009076N00001\">lifting</a> with residue characteristic \\(p\\) and every \\(j\\in\\mathbf N\\), let \\(s_p(j)\\) be the sum of its base-\\(p\\) digits. Then</p><div class=\"formula\">\\(\\left\\lVert\\frac{\\pi^j}{j!}\\right\\rVert=\\lVert\\pi\\rVert^{s_p(j)}.\\)</div>",
+    "proof": "<p>Write \\(j!=p^v u\\) where \\(v=v_p(j!)\\) and \\(p\\nmid u\\). Every natural number has norm at most one, and the <a href=\"#X009076N00010\">smallness criterion</a> implies \\(\\lVert u\\rVert=1\\). Since \\(\\pi^{p-1}=-p\\),</p><div class=\"formula\">\\(\\lVert j!\\rVert=\\lVert p\\rVert^v=\\lVert\\pi\\rVert^{(p-1)v}.\\)</div><p>Legendre's digit-sum identity gives \\((p-1)v=j-s_p(j)\\) with \\(s_p(j)\\le j\\). Divide \\(\\lVert\\pi\\rVert^j\\) by the displayed norm. The parameter is nonzero, so cancellation gives the claimed power.</p>"
+  },
+  {
+    "id": "X009076N00014",
+    "start": 80,
+    "end": 108,
+    "name": "Weil.Lifting.growth",
+    "kind": "Construction",
+    "title": "Robba growth for the Dwork parameter",
+    "body": "<p>For a <a href=\"#X009076N00001\">lifting</a>, the <a href=\"#X006667N00012\">Robba spaces</a> form a <a href=\"#X003719N00019\">growth condition</a> for the automorphism of \\(K\\) given by multiplication by \\(\\pi\\). Thus integer powers of \\(\\pi\\) combined with the divided powers can be absorbed by the prescribed increase of the second size.</p>",
+    "proof": "<p>The <a href=\"#X006667N00010\">ordered radii</a> and their <a href=\"#X006667N00009\">rescaling property</a> give the <a href=\"#X006667N00005\">changes of indices</a>. By <a href=\"#X006667N00006\">exponential absorption</a> it remains to bound \\(\\lVert D(n)\\pi^n\\rVert\\) by a constant times \\(e^{\\delta\\lvert n\\rvert}\\) uniformly in integers \\(n\\), for each sufficiently small positive \\(\\delta\\). For \\(n\\ge0\\) the <a href=\"#X009076N00013\">digit-sum identity</a> bounds this norm by one since <a href=\"#X009076N00011\">the parameter is small</a>.</p><p>Write \\(p=\\operatorname{char}F\\). For \\(n=-l-1\\) with \\(l\\ge0\\), the <a href=\"#X003719N00016\">negative divided power</a> gives</p><div class=\"formula\">\\(\\lVert D(n)\\pi^n\\rVert=\\lVert\\pi^l/l!\\rVert^{-1}\\lVert\\pi\\rVert^{-1}=\\lVert\\pi\\rVert^{-(s_p(l)+1)}.\\)</div><p>Choose \\(A\\in\\mathbf N\\) with \\(\\lVert\\pi\\rVert^{-1}&lt;e^{\\delta A}\\). The first \\(A\\) base-\\(p\\) digits of \\(l\\) have sum bounded by \\(l\\bmod p^A&lt;p^A\\). The remaining digits have sum at most \\(\\lfloor l/p^A\\rfloor\\). Since \\(A\\le p^A\\), this gives \\(A s_p(l)\\le A p^A+l\\). Consequently the norm is at most \\(e^{\\delta(Ap^A+A)}e^{\\delta\\lvert n\\rvert}\\). This constant works in both ranges, and absorption proves the required growth property.</p>"
   }
 ]

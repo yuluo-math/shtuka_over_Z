@@ -1,0 +1,503 @@
+[
+  {
+    "id": "X018317N00001",
+    "start": 15,
+    "end": 32,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.exists_std",
+    "kind": "Theorem",
+    "title": "Making a principal period map standard",
+    "body": "<p>Assume the <a href=\"#X011329N00024\">symplectic basis statement</a>. For every <a href=\"#X011329N00009\">principal</a> period map Ω there is an invertible integral matrix T such that the <a href=\"#X013629N00013\">changed map</a> a ↦ Ω(Ta) is <a href=\"#X013629N00011\">standard</a>, meaning its imaginary pairing is represented by the standard alternating matrix J.</p>",
+    "proof": "<p>Let ψ be the integral matrix of determinant one representing Im⟨Ωa,Ωb⟩. Evaluate at a pair of standard basis vectors and again in the reverse order. Conjugate symmetry gives ψ<sub>ji</sub> = −ψ<sub>ij</sub>, first over ℝ and thus over ℤ. The assumed symplectic reduction gives an integral Q with unit determinant and QᵀψQ = J. Unit determinant makes Q invertible over ℤ. Extension to ℝ commutes with transpose and matrix products and preserves the entries of J. Consequently</p><div class=\"formula\">Im⟨Ω(Qa),Ω(Qb)⟩ = (Qa)ᵀψ(Qb) = aᵀJb</div><p>for all real a,b. Take T = Q.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.StSymplectic",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        84,
+        85,
+        "X011329N00024"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.Principal",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        30,
+        31,
+        "X011329N00009"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.chg",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        45,
+        45,
+        "X013629N00013"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.Std",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        41,
+        41,
+        "X013629N00011"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00002",
+    "start": 34,
+    "end": 51,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.cocycle_even",
+    "kind": "Theorem",
+    "title": "Even level removes the lattice sign",
+    "body": "<p>For <a href=\"#X011329N00009\">principal</a> Ω, k ∈ ℕ, integral indices a,b and v ∈ E<sub>g</sub>, write F = <a href=\"#X011329N00004\">F<sub>2kI</sub></a> and λ<sub>a</sub> = Ωa. Then</p><div class=\"formula\">F(λ<sub>a+b</sub>,v) = F(λ<sub>a</sub>,v+λ<sub>b</sub>) F(λ<sub>b</sub>,v).</div>",
+    "proof": "<p>By principality m = Im⟨λ<sub>a</sub>,λ<sub>b</sub>⟩ is the integer aᵀψb for the given principal matrix. Since periods add, expand the <a href=\"#X013623N00015\">exponential formula</a> with λ<sub>a+b</sub> = λ<sub>a</sub>+λ<sub>b</sub>. The exponent on the left minus the sum on the right is</p><div class=\"formula\">πk(⟨λ<sub>b</sub>,λ<sub>a</sub>⟩−⟨λ<sub>a</sub>,λ<sub>b</sub>⟩) = −2πi km.</div><p>Here the two pairings are complex conjugates. The difference is an integral multiple of 2πi, so exponentiation gives equality.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.Principal",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        30,
+        31,
+        "X011329N00009"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.fac",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        16,
+        16,
+        "X011329N00004"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.CountAux.fac_eq",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/ThetaDimensionBound.lean",
+        95,
+        99,
+        "X013623N00015"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00003",
+    "start": 53,
+    "end": 84,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.shift_of_cocycle",
+    "kind": "Theorem",
+    "title": "Extending the shift law from a lattice basis",
+    "body": "<p>Fix a period map Ω and functions e<sub>a</sub>(v) satisfying e₀(v) = 1 and e<sub>a+b</sub>(v) = e<sub>a</sub>(v+Ωb)e<sub>b</sub>(v) for every integral a,b and v. Suppose T is an invertible integral 2g × 2g matrix, and θ satisfies θ(v+Ωa) = e<sub>a</sub>(v) θ(v) for every v whenever a is a column of T. Then it holds for all integral a.</p>",
+    "proof": "<p>Let S be the set of indices for which this identity holds everywhere. It contains zero by the normalisation. If a,b ∈ S, applying the shift by b and then by a gives the law for a+b using <a href=\"#X027978N00001\">additivity of the periods</a> and the cocycle equation. If a ∈ S, its identity at v−Ωa reads θ(v) = e<sub>a</sub>(v−Ωa)θ(v−Ωa). Multiply by e<sub>−a</sub>(v). The cocycle for a and −a makes the combined factor one, giving the law for −a. Thus S is an additive subgroup. An integral inverse U of T expresses any a as T(Ua), an integral combination of the columns of T. Since each column belongs to S, so does a.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.FunctorAux.lat_add",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/Functoriality.lean",
+        15,
+        19,
+        "X027978N00001"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00004",
+    "start": 86,
+    "end": 86,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad",
+    "kind": "Definition",
+    "title": "The quadratic change of theta coordinates",
+    "body": "<p>For a continuous complex-linear isomorphism L ∶ ℂ<sup>g</sup> ≅ E<sub>g</sub> with <a href=\"#X016009N00010\">columns</a> u<sub>i</sub> = Le<sub>i</sub>, define</p><div class=\"formula\">q<sub>L</sub>(z) = −(π/2) ∑<sub>i,j</sub> z<sub>i</sub> z<sub>j</sub> ⟨u<sub>i</sub>,u<sub>j</sub>⟩.</div><p>The expression uses the <a href=\"#X013623N00006\">complex bilinear extension</a> evaluated twice on z. Both coordinate factors are unconjugated, giving a holomorphic correction to the shift law.</p>",
+    "proof": "",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.col",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        114,
+        114,
+        "X016009N00010"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.CountAux.bil",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/ThetaDimensionBound.lean",
+        29,
+        29,
+        "X013623N00006"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00005",
+    "start": 88,
+    "end": 93,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_diff",
+    "kind": "Theorem",
+    "title": "Holomorphicity of the quadratic correction",
+    "body": "<p>For every continuous complex-linear isomorphism L ∶ ℂ<sup>g</sup> ≅ E<sub>g</sub>, <a href=\"#X018317N00004\">q<sub>L</sub></a> is entire.</p>",
+    "proof": "<p>Expand the bilinear expression by <a href=\"#X013623N00007\">its coordinate formula</a>. Every term is a constant times two complex coordinate functions, hence differentiable everywhere. A finite sum of such functions and its scalar multiple are entire.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        86,
+        86,
+        "X018317N00004"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.CountAux.bil_eq",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/ThetaDimensionBound.lean",
+        31,
+        33,
+        "X013623N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00006",
+    "start": 95,
+    "end": 96,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_neg",
+    "kind": "Theorem",
+    "title": "Evenness of the quadratic correction",
+    "body": "<p>For any continuous complex-linear isomorphism L and z ∈ ℂ<sup>g</sup>, <a href=\"#X018317N00004\">q<sub>L</sub></a>(−z) = q<sub>L</sub>(z).</p>",
+    "proof": "<p>In the coordinate sum each term acquires two minus signs, one on z<sub>i</sub> and one on z<sub>j</sub>. Their product is unchanged.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        86,
+        86,
+        "X018317N00004"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00007",
+    "start": 98,
+    "end": 102,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.factor_zero",
+    "kind": "Theorem",
+    "title": "The Siegel factor at translation zero",
+    "body": "<p>For every continuous complex-linear isomorphism L, d ∈ ℕ and z ∈ ℂ<sup>g</sup>, the <a href=\"#X016009N00012\">Siegel correction factor</a> at translation parameter zero is exp(d <a href=\"#X018317N00004\">q<sub>L</sub></a>(z)).</p>",
+    "proof": "<p>In the <a href=\"#X013623N00013\">defining exponential</a> the linear coefficient vector has entries 2πid times the first block of the translation parameter. All vanish here. The remaining exponent is −(πd/2) times the diagonal bilinear expression, namely d q<sub>L</sub>(z).</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.factor",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        123,
+        124,
+        "X016009N00012"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        86,
+        86,
+        "X018317N00004"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.CountAux.mult",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/ThetaDimensionBound.lean",
+        87,
+        87,
+        "X013623N00013"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00008",
+    "start": 108,
+    "end": 110,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inr",
+    "kind": "Theorem",
+    "title": "Cancellation of the multiplier under unit shifts",
+    "body": "<p>Suppose τ is complex symmetric and L ∶ ℂ<sup>g</sup> ≅ E<sub>g</sub> is complex-linear and continuous with a ↦ L(<a href=\"#X013629N00006\">τa₁+a₂</a>) <a href=\"#X013629N00011\">standard</a>. For every d ∈ ℕ, coordinate index j and z ∈ ℂ<sup>g</sup>,</p><div class=\"formula\">F<sub>dI</sub>(Le<sub>j</sub>,Lz) exp(d q<sub>L</sub>(z+e<sub>j</sub>)) = exp(d q<sub>L</sub>(z)).</div>",
+    "proof": "<p>Apply the <a href=\"#X016009N00019\">unit-shift identity for the Siegel factor</a> under the standardness assumption with translation parameter zero. The extra character then equals exp(0) = 1, and both remaining correction factors have the form in <a href=\"#X018317N00007\">the zero-translation formula</a>.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.pos",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        31,
+        31,
+        "X013629N00006"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.Std",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        41,
+        41,
+        "X013629N00011"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.fac_factor_inr",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        163,
+        169,
+        "X016009N00019"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.factor_zero",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        98,
+        102,
+        "X018317N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00009",
+    "start": 112,
+    "end": 115,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inl",
+    "kind": "Theorem",
+    "title": "The multiplier under a row shift",
+    "body": "<p>Suppose τ is complex symmetric and L ∶ ℂ<sup>g</sup> ≅ E<sub>g</sub> continuous complex-linear with a ↦ L(τa₁+a₂) <a href=\"#X013629N00011\">standard</a>. Write τ<sub>j</sub> for its jth row. For every d ∈ ℕ, j and z ∈ ℂ<sup>g</sup>,</p><div class=\"formula\">F<sub>dI</sub>(Lτ<sub>j</sub>,Lz) exp(d q<sub>L</sub>(z+τ<sub>j</sub>)) = exp(−πidτ<sub>jj</sub>−2πidz<sub>j</sub>) exp(d q<sub>L</sub>(z)).</div>",
+    "proof": "<p>Use the <a href=\"#X016009N00020\">row-shift identity for the Siegel factor</a> with zero translation. Its additional character is one and the translated origin has all coordinates zero. The <a href=\"#X018317N00007\">zero-translation factor</a> on each side is exp(d q<sub>L</sub>) at its indicated argument, giving the stated multiplier.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.Std",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        41,
+        41,
+        "X013629N00011"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.fac_factor_inl",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        171,
+        186,
+        "X016009N00020"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.factor_zero",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        98,
+        102,
+        "X018317N00007"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00010",
+    "start": 122,
+    "end": 164,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.even_iff",
+    "kind": "Theorem",
+    "title": "Equivalence of the two theta laws at even level",
+    "body": "<p>Let Ω be principal, T an invertible integral matrix, τ complex symmetric and L ∶ ℂ<sup>g</sup> ≅ E<sub>g</sub> a continuous complex-linear isomorphism. Suppose a ↦ Ω(Ta) is <a href=\"#X013629N00011\">standard</a> and Ω(Ta) = L(τa₁+a₂) for every real a = (a₁,a₂). For every even d ∈ ℕ and θ ∶ E<sub>g</sub> → ℂ, θ is a <a href=\"#X011329N00026\">theta function</a> for (Ω,dI,1) exactly when</p><div class=\"formula\">f(z) = exp(d q<sub>L</sub>(z)) θ(Lz)</div><p>is a <a href=\"#X013629N00005\">classical theta function</a> of level d with matrix τ and translate zero.</p>",
+    "proof": "<p>By <a href=\"#X016009N00003\">the period column formula</a> and <a href=\"#X016009N00007\">the second block</a> and <a href=\"#X016009N00008\">first block</a> of the coordinate parametrisation, the periods from the columns of T are Le<sub>j</sub> and Lτ<sub>j</sub>, respectively. Here τ<sub>j</sub> denotes a row and symmetry of τ identifies it with the corresponding column.</p><p>If θ satisfies the first law, f is entire by <a href=\"#X018317N00005\">holomorphicity of the correction</a> and linearity of L. Under z ↦ z+e<sub>j</sub>, the shift of θ contributes F<sub>dI</sub>(Le<sub>j</sub>,Lz), cancelled by <a href=\"#X018317N00008\">the unit-shift identity</a>. Under z ↦ z+τ<sub>j</sub>, <a href=\"#X018317N00009\">the row-shift identity</a> leaves precisely exp(−πidτ<sub>jj</sub>−2πidz<sub>j</sub>). These are the two classical conditions.</p><p>Conversely θ(v) = exp(−d q<sub>L</sub>(L⁻¹v)) f(L⁻¹v) is entire. For v = Lz use the two classical equations and the same factor identities. Cancelling the nonzero correction at z+e<sub>j</sub> or z+τ<sub>j</sub> gives the desired shift for each column of T. The factor at index zero is one. Since d = 2k, <a href=\"#X018317N00002\">the even-level cocycle</a> holds on the whole lattice. Hence <a href=\"#X018317N00003\">extension from a lattice basis</a> proves the shift for every integral index.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.Std",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        41,
+        41,
+        "X013629N00011"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.Theta",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        91,
+        93,
+        "X011329N00026"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.IsClassicalThetaFunction",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        26,
+        29,
+        "X013629N00005"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.lat_col",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        24,
+        29,
+        "X016009N00003"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.pos_inr",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        99,
+        101,
+        "X016009N00007"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.pos_inl",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        103,
+        109,
+        "X016009N00008"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_diff",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        88,
+        93,
+        "X018317N00005"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inr",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        108,
+        110,
+        "X018317N00008"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inl",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        112,
+        115,
+        "X018317N00009"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.cocycle_even",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        34,
+        51,
+        "X018317N00002"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.shift_of_cocycle",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        53,
+        84,
+        "X018317N00003"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00011",
+    "start": 166,
+    "end": 200,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.exists_cl",
+    "kind": "Theorem",
+    "title": "Absorbing a nonzero lattice multiplier into a translate",
+    "body": "<p>Suppose a ↦ Ω(Ta) is <a href=\"#X013629N00011\">standard</a> and equals L(τa₁+a₂) for all real a, for a period map Ω, an integral matrix T, symmetric τ and continuous complex-linear isomorphism L. For d &gt; 0 and any nowhere zero χ on the integral indices, there are a continuous complex-linear form l on ℂ<sup>g</sup> and u ∈ ℂ<sup>g</sup> such that for every theta function θ for (Ω,dI,χ),</p><div class=\"formula\">z ↦ exp(d q<sub>L</sub>(z)+l(z)) θ(Lz)</div><p>is a <a href=\"#X013629N00005\">classical theta function</a> of level d and translate u for τ.</p>",
+    "proof": "<p>Denote the second and first block columns of T by R<sub>j</sub> and A<sub>j</sub> respectively. By <a href=\"#X016009N00003\">the period column formula</a> they give Le<sub>j</sub> and Lτ<sub>j</sub>. Choose l by l(e<sub>j</sub>) = −log χ(R<sub>j</sub>) and extend complex-linearly. This is continuous in finite dimension and χ(R<sub>j</sub>) exp(l(e<sub>j</sub>)) = 1. Define</p><div class=\"formula\">u<sub>j</sub> = −(log χ(A<sub>j</sub>)+l(τ<sub>j</sub>))/(2πid).</div><p>The denominator is nonzero and χ(A<sub>j</sub>) exp(l(τ<sub>j</sub>)) = exp(−2πidu<sub>j</sub>). The logarithms here are values at nonzero numbers, so these equalities hold without a varying branch.</p><p>The corrected function is entire by <a href=\"#X018317N00005\">holomorphicity of q<sub>L</sub></a>. In the unit shift, <a href=\"#X018317N00008\">the first factor identity</a> removes the Hermitian exponential and the remaining scalar χ(R<sub>j</sub>) exp(l(e<sub>j</sub>)) is one. In a row shift, <a href=\"#X018317N00009\">the second factor identity</a> contributes exp(−πidτ<sub>jj</sub>−2πidz<sub>j</sub>), and the scalar χ(A<sub>j</sub>) exp(l(τ<sub>j</sub>)) inserts the missing term −2πidu<sub>j</sub> in the exponent. This proves both classical laws for the same l,u for every θ.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.Std",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        41,
+        41,
+        "X013629N00011"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.IsClassicalThetaFunction",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        26,
+        29,
+        "X013629N00005"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.TorusParameterExistence.lat_col",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/ParameterExistence.lean",
+        24,
+        29,
+        "X016009N00003"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_diff",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        88,
+        93,
+        "X018317N00005"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inr",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        108,
+        110,
+        "X018317N00008"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.fac_inl",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        112,
+        115,
+        "X018317N00009"
+      ]
+    ]
+  },
+  {
+    "id": "X018317N00012",
+    "start": 206,
+    "end": 223,
+    "name": "AbelianMotives.ClassicalResults₂.Cv.canonicalToClassicalTheta_of_citedThetaStatements",
+    "kind": "Theorem",
+    "title": "Passing from canonical theta functions to classical ones",
+    "body": "<p>Assume the <a href=\"#X015975N00003\">cited analytic theta results</a>. Then the <a href=\"#X015975N00007\">common coordinate comparison</a> holds for every principal period map Ω. One Siegel matrix τ, complex-linear isomorphism L and even entire q serve all canonical weights and all positive levels with nowhere zero multipliers.</p>",
+    "proof": "<p>From the symplectic basis assertion in the Appell–Humbert inputs choose T by <a href=\"#X018317N00001\">standardisation</a>. The map A ∶ a ↦ Ω(Ta) is real-linear and continuous in finite dimension, and standard. The <a href=\"#X013629N00039\">period assertion</a> therefore gives a Siegel matrix τ with <a href=\"#X013629N00012\">a representation</a> A(a) = L(τa₁+a₂) by a continuous complex-linear isomorphism L. Take <a href=\"#X018317N00004\">q = q<sub>L</sub></a>, which is <a href=\"#X018317N00005\">entire</a> and <a href=\"#X018317N00006\">even</a>.</p><p>For any k and φ, the <a href=\"#X011329N00028\">canonical comparison</a> at N = 1 says precisely that φ is a theta function for (Ω,6kI,1). Since 6k = 2(3k), <a href=\"#X018317N00010\">the even-level equivalence</a> makes this equivalent to the classical law at level 6k, translate zero, for exp(6kq(z)) φ(Lz). Finally <a href=\"#X018317N00011\">absorption of a nonzero multiplier</a> gives the required l and u for each positive d and χ. The initial τ,L,q did not depend on these choices.</p>",
+    "sources": [
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CitedThetaStatements",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/Defs.lean",
+        19,
+        19,
+        "X015975N00003"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalToClassicalTheta",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/Defs.lean",
+        32,
+        36,
+        "X015975N00007"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.exists_std",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        15,
+        32,
+        "X018317N00001"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.StPeriod",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        186,
+        189,
+        "X013629N00039"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.SiegelFamily.HasPeriod",
+        "Motives/AbelianVarieties/ClassicalResults/ModuliSpaces/SiegelFamily/Defs.lean",
+        43,
+        43,
+        "X013629N00012"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        86,
+        86,
+        "X018317N00004"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_diff",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        88,
+        93,
+        "X018317N00005"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.quad_neg",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        95,
+        96,
+        "X018317N00006"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.AppellHumbert₂.StIsTheta",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/AnalyticStatements.lean",
+        98,
+        99,
+        "X011329N00028"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.even_iff",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        122,
+        164,
+        "X018317N00010"
+      ],
+      [
+        "AbelianMotives.ClassicalResults₂.Cv.CanonicalThetaToClassical.exists_cl",
+        "Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NormalGeneration/CanonicalToClassical.lean",
+        166,
+        200,
+        "X018317N00011"
+      ]
+    ]
+  }
+]
