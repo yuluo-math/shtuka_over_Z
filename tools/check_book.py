@@ -39,6 +39,25 @@ def main():
         '13','15.1.3','15.2.1','15.2.2','15.2.3'
     )}
     quality=read(REVIEW)
+    # Every entry opened directly from the survey must have a source comparison.
+    # Check the main theorem itself, the references in the prose and the reading list.
+    survey = js('survey')
+    targets = {metadata['aliases'][k] for k in survey if k.startswith('G')}
+    for item in survey.values():
+        for sid, key, _ in item['links']:
+            assert where[int(key[1:7])][0] == sid, (key, sid)
+            targets.add(key)
+        for part in ('conclusion', 'idea'):
+            for para in item.get(part, []):
+                targets.update(re.findall(r'\]\(#(X\d{6}N\d{5})\)', para))
+    for key in targets:
+        assert key in quality and quality[key][1]&1 and quality[key][2], ('Unchecked survey reference',key)
+        identifier=next((short for short, addr in metadata['aliases'].items() if addr==key),key)
+        if identifier not in edition['notes']:
+            identifier=key
+        if edition['notes'][identifier][2] in ('Theorem','Lemma','Proposition','Corollary'):
+            assert quality[key][1]&2, ('Unchecked argument linked from survey',key)
+    print(f'{len(targets)} source comparisons for the main statements and direct survey references.')
     independent=read(ROOT/'content'/'independent-reviews.json')
     for key,record in independent.items():
         assert record['digest']==quality[key][0] and record['reference'].strip()

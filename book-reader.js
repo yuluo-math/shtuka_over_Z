@@ -97,6 +97,9 @@ const Book=(()=>{
       async function draw(page){
         const current=++stamp;
         const body=await Promise.all(rows.slice((page-1)*size,page*size).map(async r=>{
+          if(r.role==='Survey'){
+            return `<li><div class="reference-label survey-reference">${entryRef(r.k,r.label)} <small>${esc(r.k)} · Main Results</small></div></li>`;
+          }
           const k=named(r.k),stamp=edition.notes[k];
           let label=stamp?.[1]||r.label;
           if(!label&&r.n)label=(await Concordant.label(r.n))[1];
@@ -540,6 +543,10 @@ const Book=(()=>{
         sectionLinks.get(key).set(link.k,link);
       }
     };
+    for(const [k,row] of Object.entries(survey)){
+      const prose=[...row.conclusion||[],...row.idea||[]].join(' ');
+      addReferences(prose,{k,role:'Survey',label:row.title},row.links.map(([,tag])=>tag));
+    }
     for(const c of byChapter.values())directory.push({id:'ch-'+c.id,title:c.title,info:vTitle(vOf(c.id))+' · Chapter '+short(c.id),keywords:c.objective});
     for(const [id,h] of Object.entries(heads)){
       const text=[h.opening,h.objective,h.background,...h.exposition||[],h.remark].join(' ');

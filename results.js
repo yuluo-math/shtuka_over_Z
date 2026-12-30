@@ -143,7 +143,7 @@ async function citationBody(id){
     <div class="result-foot">${directLink(key,'Full entry and references →')}</div></article>`;
 }
 async function fillCitation(box,id){
-  if(box.classList.contains('result-content')&&survey[id]?.conclusion){
+  if((box.classList.contains('result-content')||box.dataset.survey)&&survey[id]?.conclusion){
     // The overview is self-contained. Defer the long statement until requested.
     if(!box.querySelector('.full-reading')){
       box.innerHTML=surveyBody(id);
@@ -219,6 +219,8 @@ function toggleCitation(a){
     a.setAttribute('aria-expanded','false');
     a.focus();
   };
-  fillCitation(card.querySelector('.citation-body'),id);
+  const body=card.querySelector('.citation-body');
+  if(a.closest('.survey-reference'))body.dataset.survey='yes';
+  fillCitation(body,id);
   return true;
 }
