@@ -115,7 +115,7 @@ async function run(){
       passage(c.id,c.title);passage(c.id,c.objective);
     }
     for(const [id,h] of Object.entries(plan.heads)){
-      for(const k of ['title','objective','background','remark'])passage(id,h[k]);
+      for(const k of ['title','objective','background','remark'])if(h[k])passage(id,api.paragraphs([h[k]]));
       if(h.opening)passage(id,api.paragraphs([h.opening]));
       if(h.exposition)passage(id,api.paragraphs(h.exposition));
       for(const [,label] of h.landmarks||[])passage(id,label);

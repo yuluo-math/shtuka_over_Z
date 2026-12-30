@@ -5,8 +5,8 @@
     "end": 17,
     "name": "ShtukaTheory.Chart.IsGrading",
     "kind": "Definition",
-    "title": "A grading of length n",
-    "body": "<p>A grading in a complete rank lattice with complete metric is a nondecreasing sequence A indexed by the natural numbers with A₀ = ⊥ and Aₙ = ⊤.</p>",
+    "title": "A finite grading of a rank lattice",
+    "body": "<p>In a complete rank lattice \\(L\\) with complete metric, a grading of length \\(n\\) is a nondecreasing sequence \\(A\\colon\\mathbb N\\to L\\) with \\(A_0=\\bot\\) and \\(A_n=\\top\\). The \\(k\\)th piece of \\(X\\in L\\) for \\(k&lt;n\\) is represented in the interval \\([A_k,A_{k+1}]\\) by \\((X\\wedge A_{k+1})\\vee A_k\\). Repeated terms are allowed.</p>",
     "proof": ""
   },
   {
@@ -14,60 +14,60 @@
     "start": 19,
     "end": 22,
     "name": "ShtukaTheory.Chart.len_piece",
-    "kind": "Lemma",
-    "title": "Rank of an individual piece",
-    "body": "<p>For B,C in a complete rank lattice L with complete metric, put P(X) = (X ∧ C) ∨ B. If B ≤ C then rk P(X) = rk(X ∧ C) − rk(X ∧ B) + rk B.</p>",
-    "proof": "<p>In the rank formula for the join of X ∧ C with B, their meet is X ∧ B.</p>"
+    "kind": "Theorem",
+    "title": "Rank of a piece between two levels",
+    "body": "<p>For \\(B\\le C\\) in a complete rank lattice \\(L\\) with complete metric and any \\(X\\in L\\), put \\(p_{B,C}(X)=(X\\wedge C)\\vee B\\). Then</p><div class=\"formula\">\\(\\operatorname{rk}p_{B,C}(X)=\\operatorname{rk}(X\\wedge C)-\\operatorname{rk}(X\\wedge B)+\\operatorname{rk}B.\\)</div>",
+    "proof": "<p>Apply the rank identity for a join and a meet to \\(X\\wedge C\\) and \\(B\\). Since \\(C\\wedge B=B\\), the meet term is \\(\\operatorname{rk}(X\\wedge B)\\). Subtract this term to obtain the formula.</p>"
   },
   {
     "id": "X046662N00003",
     "start": 24,
     "end": 25,
     "name": "ShtukaTheory.Chart.gap_piece_le",
-    "kind": "Lemma",
-    "title": "Excess contracts on a piece",
-    "body": "<p>For B,C in a complete rank lattice L with complete metric, put P(X) = (X ∧ C) ∨ B. Then exc(P(X),P(Y)) ≤ exc(X,Y).</p>",
-    "proof": "<p>First <a href=\"#X003306N00020\">meet both arguments with C</a>, then <a href=\"#X003306N00019\">join both with B</a>. Each operation contracts excess.</p>"
+    "kind": "Theorem",
+    "title": "Passing to a piece cannot increase excess",
+    "body": "<p>For \\(B,C,X,Y\\) in a complete rank lattice with complete metric and \\(p_{B,C}(X)=(X\\wedge C)\\vee B\\), one has \\(\\operatorname{exc}(p_{B,C}(X),p_{B,C}(Y))\\le\\operatorname{exc}(X,Y)\\).</p>",
+    "proof": "<p>A common <a href=\"#X003306N00020\">meet with \\(C\\)</a> cannot increase the excess. Apply the same fact for a common <a href=\"#X003306N00019\">join with \\(B\\)</a> to the resulting pair.</p>"
   },
   {
     "id": "X046662N00004",
     "start": 27,
     "end": 34,
     "name": "ShtukaTheory.Chart.IsGrading.sum_gap_le",
-    "kind": "Lemma",
-    "title": "Total excess of the pieces",
-    "body": "<p>Given a <a href=\"#X046662N00001\">grading</a> A, put Pₖ(X) = (X ∧ Aₖ₊₁) ∨ Aₖ. The sum over k &lt; n of exc(Pₖ(X),Pₖ(Y)) is at most exc(X,Y).</p>",
-    "proof": "<p>Replace Pₖ(Y) by Pₖ(X ∧ Y), which <a href=\"#X037883N00007\">increases excess weakly</a>. This piece lies below Pₖ(X), so use <a href=\"#X003306N00011\">the rank difference</a> and <a href=\"#X046662N00002\">the piece formula</a>. The bound is the k-th increment of rk(X ∧ Aₖ) − rk(X ∧ Y ∧ Aₖ). The endpoints give <a href=\"#X003306N00008\">exc(X,Y)</a> by telescoping.</p>"
+    "kind": "Theorem",
+    "title": "The total excess on the graded pieces",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X046662N00001\">grading</a> of length \\(n\\) on \\(L\\). Put \\(p_k(X)=(X\\wedge A_{k+1})\\vee A_k\\). For \\(X,Y\\in L\\),</p><div class=\"formula\">\\(\\sum_{k=0}^{n-1}\\operatorname{exc}(p_k(X),p_k(Y))\\le\\operatorname{exc}(X,Y).\\)</div>",
+    "proof": "<p>Write \\(b_k=\\operatorname{rk}(X\\wedge A_k)-\\operatorname{rk}(X\\wedge Y\\wedge A_k)\\). Since \\(p_k(X\\wedge Y)\\le p_k(Y)\\), <a href=\"#X037883N00007\">antitonicity in the second variable</a> bounds the \\(k\\)th summand above by \\(\\operatorname{exc}(p_k(X),p_k(X\\wedge Y))\\). As \\(p_k(X\\wedge Y)\\le p_k(X)\\), the latter is a <a href=\"#X003306N00011\">rank difference</a>. Applying the <a href=\"#X046662N00002\">piece rank formula</a> twice gives \\(b_{k+1}-b_k\\). Sum over \\(k\\). The endpoints of the grading give \\(b_0=0\\) and \\(b_n=\\operatorname{rk}X-\\operatorname{rk}(X\\wedge Y)=\\operatorname{exc}(X,Y)\\) by the <a href=\"#X003306N00008\">excess formula</a>.</p>"
   },
   {
     "id": "X046662N00005",
     "start": 36,
     "end": 36,
     "name": "ShtukaTheory.Chart.grDist_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegativity on the graded pieces",
-    "body": "<p>For any A and n the <a href=\"#X046172N00038\">sum of piece distances</a> is nonnegative.</p>",
-    "proof": "<p>Each summand is a distance.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of the sum of piece distances",
+    "body": "<p>For any sequence \\(A\\) in a complete rank lattice with complete metric, any length \\(n\\) and any \\(X,Y\\), the <a href=\"#X046172N00038\">sum of piece distances</a> \\(d_{n,A}(X,Y)\\) is nonnegative.</p>",
+    "proof": "<p>Each term is the metric distance between \\((X\\wedge A_{k+1})\\vee A_k\\) and \\((Y\\wedge A_{k+1})\\vee A_k\\). Every such distance is nonnegative, hence their finite sum is nonnegative.</p>"
   },
   {
     "id": "X046662N00006",
     "start": 38,
     "end": 40,
     "name": "ShtukaTheory.Chart.IsGrading.grDist_le",
-    "kind": "Lemma",
-    "title": "Contraction under grading",
-    "body": "<p>For a <a href=\"#X046662N00001\">grading</a> A, the <a href=\"#X046172N00038\">sum of piece distances</a> between X and Y is at most d(X,Y).</p>",
-    "proof": "<p>Write each distance as <a href=\"#X003306N00026\">the sum of two excesses</a>. Apply <a href=\"#X046662N00004\">the total bound</a> in both directions.</p>"
+    "kind": "Theorem",
+    "title": "Grading contracts the lattice distance",
+    "body": "<p>For a <a href=\"#X046662N00001\">grading</a> \\(A\\) of length \\(n\\) on \\(L\\) and any \\(X,Y\\in L\\), the <a href=\"#X046172N00038\">sum of piece distances</a> satisfies \\(d_{n,A}(X,Y)\\le d(X,Y)\\).</p>",
+    "proof": "<p>Write each distance as the <a href=\"#X003306N00026\">sum of the two directed excesses</a>. The sum in the direction \\(X,Y\\) is at most \\(\\operatorname{exc}(X,Y)\\) by the <a href=\"#X046662N00004\">total excess estimate</a>, and the other sum is at most \\(\\operatorname{exc}(Y,X)\\) by exchanging the inputs. Add to recover \\(d(X,Y)\\).</p>"
   },
   {
     "id": "X046662N00007",
     "start": 42,
     "end": 43,
     "name": "ShtukaTheory.Chart.continuous_gap_piece",
-    "kind": "Lemma",
-    "title": "Continuity of excess on a piece",
-    "body": "<p>For B,C in a complete rank lattice L with complete metric, put P(X) = (X ∧ C) ∨ B. The map (X,Y) ↦ exc(P(X),P(Y)) is continuous.</p>",
-    "proof": "<p>Use <a href=\"#X003306N00008\">the rank formula for excess</a>. Rank, meet and join are continuous.</p>"
+    "kind": "Theorem",
+    "title": "Continuity of excess on a fixed piece",
+    "body": "<p>For fixed \\(B,C\\) in a complete rank lattice \\(L\\) with complete metric, the function on \\(L\\times L\\) given by \\((X,Y)\\mapsto\\operatorname{exc}((X\\wedge C)\\vee B,(Y\\wedge C)\\vee B)\\) is continuous.</p>",
+    "proof": "<p>By the <a href=\"#X003306N00008\">rank expression for excess</a>, the function is the rank of the first piece minus the rank of the meet of the two pieces. Both pieces are continuous in their inputs by continuity of meet and join. Taking their meet, applying the continuous rank and subtracting therefore preserves continuity.</p>"
   },
   {
     "id": "X046662N00008",
@@ -75,8 +75,8 @@
     "end": 50,
     "name": "ShtukaTheory.Chart.pieceGap",
     "kind": "Definition",
-    "title": "Integrated excess on a piece",
-    "body": "<p>For B,C in a complete rank lattice L with complete metric, put P(X) = (X ∧ C) ∨ B. For flags y,z let E(B,C, y,z) be the integral over real t of exc(P(y(t)),P(z(t))).</p>",
+    "title": "Integrated excess on one piece",
+    "body": "<p>For flags \\(y,z\\) of a complete rank lattice \\(L\\) with complete metric and \\(B,C\\in L\\), write \\(p(X)=(X\\wedge C)\\vee B\\). Define the directed excess on this piece by</p><div class=\"formula\">\\(E_{B,C}(y,z)=\\int_{\\mathbb R}\\operatorname{exc}(p(y(t)),p(z(t)))\\,dt.\\)</div><p>It measures the discrepancy in the direction from \\(y\\) to \\(z\\) after taking the same piece of both cuts.</p>",
     "proof": ""
   },
   {
@@ -84,170 +84,170 @@
     "start": 52,
     "end": 55,
     "name": "ShtukaTheory.Chart.integrable_piece",
-    "kind": "Lemma",
-    "title": "Integrability on a piece",
-    "body": "<p>The integrand defining <a href=\"#X046662N00008\">E(B,C, y,z)</a> is integrable.</p>",
-    "proof": "<p>Compose the <a href=\"#X042596N00007\">measurable cuts</a> of y,z with the <a href=\"#X046662N00007\">continuous piece excess</a>. Its absolute value equals itself and is bounded by <a href=\"#X046662N00003\">the original cut excess</a>, which is <a href=\"#X039647N00006\">integrable</a>.</p>"
+    "kind": "Theorem",
+    "title": "Integrability of excess on a piece",
+    "body": "<p>For any \\(B,C\\in L\\) and flags \\(y,z\\), the integrand defining <a href=\"#X046662N00008\">the excess on a piece</a> is integrable.</p>",
+    "proof": "<p>The <a href=\"#X042596N00007\">cut maps are strongly measurable</a>. Their product composed with the <a href=\"#X046662N00007\">continuous excess on the piece</a> is strongly measurable. The integrand is nonnegative and <a href=\"#X046662N00003\">bounded above</a> by \\(\\operatorname{exc}(y(t),z(t))\\), which is <a href=\"#X039647N00006\">integrable</a>. Domination proves the assertion.</p>"
   },
   {
     "id": "X046662N00010",
     "start": 57,
     "end": 57,
     "name": "ShtukaTheory.Chart.pieceGap_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegative integrated excess",
-    "body": "<p>The <a href=\"#X046662N00008\">integrated piece excess</a> is nonnegative.</p>",
-    "proof": "<p>Integrate the pointwise nonnegative excess.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegative excess on each piece",
+    "body": "<p>For all \\(B,C\\in L\\) and flags \\(y,z\\), the <a href=\"#X046662N00008\">integrated excess</a> satisfies \\(E_{B,C}(y,z)\\ge0\\).</p>",
+    "proof": "<p>For every \\(t\\) the excess of the two projected cuts is nonnegative. Its integral is therefore nonnegative.</p>"
   },
   {
     "id": "X046662N00011",
     "start": 59,
     "end": 62,
     "name": "ShtukaTheory.Chart.pieceGap_triangle",
-    "kind": "Lemma",
-    "title": "Triangle inequality on a piece",
-    "body": "<p>For fixed B,C the <a href=\"#X046662N00008\">integrated excess</a> satisfies E(y,w) ≤ E(y,z) + E(z,w).</p>",
-    "proof": "<p>Apply <a href=\"#X003306N00018\">the excess triangle inequality</a> to the three pieces at every cut. Integrate and separate the sum using <a href=\"#X046662N00009\">integrability</a>.</p>"
+    "kind": "Theorem",
+    "title": "Triangle inequality for the excess on a piece",
+    "body": "<p>For \\(B,C\\in L\\) and any flags \\(y,z,w\\), the <a href=\"#X046662N00008\">integrated excess</a> satisfies</p><div class=\"formula\">\\(E_{B,C}(y,w)\\le E_{B,C}(y,z)+E_{B,C}(z,w).\\)</div>",
+    "proof": "<p>At each \\(t\\) apply the <a href=\"#X003306N00018\">lattice excess triangle inequality</a> through the piece of \\(z(t)\\). All three integrands are <a href=\"#X046662N00009\">integrable</a>, so comparison of integrals and linearity give the claim.</p>"
   },
   {
     "id": "X046662N00012",
     "start": 64,
     "end": 68,
     "name": "ShtukaTheory.Chart.IsGrading.sum_pieceGap_le",
-    "kind": "Lemma",
-    "title": "Summing the integrated excesses",
-    "body": "<p>For a <a href=\"#X046662N00001\">grading</a>, the sum over k &lt; n of <a href=\"#X046662N00008\">E(Aₖ,Aₖ₊₁, y,z)</a> is at most the flag excess exc(y,z,0).</p>",
-    "proof": "<p>Move the finite sum under the integral by <a href=\"#X046662N00009\">integrability</a>. At each cut use <a href=\"#X046662N00004\">the total excess bound</a>. The resulting integral is <a href=\"#X039647N00007\">the flag excess at zero</a>.</p>"
+    "kind": "Theorem",
+    "title": "The sum of integrated excesses is bounded by flag excess",
+    "body": "<p>For a <a href=\"#X046662N00001\">grading</a> \\(A\\) of length \\(n\\) and flags \\(y,z\\) in \\(L\\), the <a href=\"#X046662N00008\">integrated excesses</a> satisfy</p><div class=\"formula\">\\(\\sum_{k=0}^{n-1}E_{A_k,A_{k+1}}(y,z)\\le\\operatorname{excess}(y,z;0).\\)</div>",
+    "proof": "<p>By <a href=\"#X046662N00009\">integrability</a> bring the finite sum inside the integral. At each level the <a href=\"#X046662N00004\">total excess inequality</a> bounds the sum by \\(\\operatorname{exc}(y(t),z(t))\\). Its <a href=\"#X039647N00007\">integral</a> is the flag excess at shift zero.</p>"
   },
   {
     "id": "X046662N00013",
     "start": 70,
     "end": 73,
     "name": "ShtukaTheory.Chart.pieceGap_clip_clip_le",
-    "kind": "Lemma",
-    "title": "Clipping both flags",
-    "body": "<p>For arbitrary real a,b, clipping y,z to a,b weakly decreases <a href=\"#X046662N00008\">E(B,C, y,z)</a>.</p>",
-    "proof": "<p>Use <a href=\"#X039647N00001\">the cut formula for clipping</a>. At any level both cuts are unchanged or they coincide. In the latter case the new excess is zero. Integrate using <a href=\"#X046662N00009\">integrability</a>.</p>"
+    "kind": "Theorem",
+    "title": "Clipping contracts the excess on a piece",
+    "body": "<p>For any \\(B,C\\in L\\), flags \\(y,z\\) and real \\(a,b\\), write \\(y^{[a,b]}=\\operatorname{clip}_{a,b}y\\). Then the <a href=\"#X046662N00008\">excess on the piece</a> satisfies</p><div class=\"formula\">\\(E_{B,C}(y^{[a,b]},z^{[a,b]})\\le E_{B,C}(y,z).\\)</div>",
+    "proof": "<p>By the <a href=\"#X039647N00001\">formula for clipped cuts</a>, the two cuts both equal \\(\\top\\) for \\(t\\le a\\). For \\(t&gt;a\\) they retain the original values if \\(t\\le b\\) and are both \\(\\bot\\) otherwise. Thus the left integrand is either the original integrand or zero. Both are <a href=\"#X046662N00009\">integrable</a>, so pointwise comparison suffices.</p>"
   },
   {
     "id": "X046662N00014",
     "start": 76,
     "end": 86,
     "name": "ShtukaTheory.Chart.pieceGap_clip_le_mul_rank_sub",
-    "kind": "Lemma",
-    "title": "Clipping bounds a piece by its rank width",
-    "body": "<p>For B ≤ C and a ≤ b, the <a href=\"#X046662N00008\">piece excess</a> of y,z after clipping to a,b is at most (b−a)(rk C−rk B).</p>",
-    "proof": "<p>The <a href=\"#X039647N00001\">clipped cuts</a> coincide outside (a,b]. Inside, the pieces lie between B and C, so <a href=\"#X003306N00017\">monotonicity</a> bounds their excess by <a href=\"#X003306N00011\">exc(C,B) = rk C−rk B</a>. Integrate this constant times the interval indicator using <a href=\"#X046662N00009\">integrability</a>.</p>"
+    "kind": "Theorem",
+    "title": "Bounding a clipped excess by the rank of its piece",
+    "body": "<p>For \\(B\\le C\\), \\(a\\le b\\) and flags \\(y,z\\), denote their clips by \\(y^{[a,b]},z^{[a,b]}\\). The <a href=\"#X046662N00008\">integrated excess</a> satisfies</p><div class=\"formula\">\\(E_{B,C}(y^{[a,b]},z^{[a,b]})\\le (b-a)(\\operatorname{rk}C-\\operatorname{rk}B).\\)</div>",
+    "proof": "<p>By the <a href=\"#X039647N00001\">cut formula</a> the integrand vanishes outside \\((a,b]\\). On this interval each piece lies between \\(B\\) and \\(C\\). By <a href=\"#X003306N00017\">monotonicity of excess</a> the integrand is at most \\(\\operatorname{exc}(C,B)\\), equal to the <a href=\"#X003306N00011\">rank difference</a> since \\(B\\le C\\). Integrate the bound against the indicator of \\((a,b]\\), using <a href=\"#X046662N00009\">integrability</a>.</p>"
   },
   {
     "id": "X046662N00015",
     "start": 88,
     "end": 92,
     "name": "ShtukaTheory.Chart.pieceGap_dil",
-    "kind": "Lemma",
-    "title": "Dilation of the piece excess",
-    "body": "<p>For c ≥ 0 the <a href=\"#X046662N00008\">piece excess</a> of cy,cz equals c times that of y,z.</p>",
-    "proof": "<p>At zero the dilated flags coincide. For positive c their cuts at t are the original cuts at t/c. Substitute t = cu in the integral.</p>"
+    "kind": "Theorem",
+    "title": "Homogeneity of integrated excess",
+    "body": "<p>For \\(B,C\\in L\\), flags \\(y,z\\) and \\(c\\ge0\\), the <a href=\"#X046662N00008\">excess on a piece</a> satisfies \\(E_{B,C}(cy,cz)=cE_{B,C}(y,z)\\).</p>",
+    "proof": "<p>At \\(c=0\\) the two dilated flags coincide and the excess is zero. For \\(c&gt;0\\), their cuts at \\(t\\) are the original cuts at \\(t/c\\). Substituting \\(u=t/c\\) in the integral introduces the factor \\(c\\) and leaves the fixed piece unchanged.</p>"
   },
   {
     "id": "X046662N00016",
     "start": 94,
     "end": 95,
     "name": "ShtukaTheory.Chart.add_apply_inf_le",
-    "kind": "Lemma",
-    "title": "A bound for a cut of a sum",
-    "body": "<p>For flags r,z and real a,b,t one has (r+z)(b+t) ∧ r(a) ≤ (z(t) ∧ r(a)) ∨ r(b).</p>",
-    "proof": "<p>Apply <a href=\"#X044426N00023\">the cut inequality for flag addition</a> to z and r.</p>"
+    "kind": "Theorem",
+    "title": "Intersecting a cut of a sum with the first summand",
+    "body": "<p>For flags \\(r,z\\) of a complete rank lattice with complete metric and real \\(a,b,t\\),</p><div class=\"formula\">\\((r+z)(b+t)\\wedge r(a)\\le(z(t)\\wedge r(a))\\vee r(b).\\)</div>",
+    "proof": "<p>Use the <a href=\"#X044426N00023\">cut estimate for the sum of two flags</a> with \\(z\\) as the second summand and \\(r\\) as the flag whose cuts are taken at \\(a,b\\). Its threshold for the sum is \\(b+t\\), giving exactly the stated inequality.</p>"
   },
   {
     "id": "X046662N00017",
     "start": 97,
     "end": 106,
     "name": "ShtukaTheory.Chart.pieceGap_cancel",
-    "kind": "Lemma",
-    "title": "Cancellation on two adjacent cuts",
-    "body": "<p>Fix a flag r and real a,h. With B = r(a+h), C = r(a), write E for <a href=\"#X046662N00008\">the piece excess</a>. Then E(y,z) ≤ E(r+y,r+z) + E(z shifted by h,z).</p>",
-    "proof": "<p>Insert the shift of z by h in <a href=\"#X046662N00011\">the triangle inequality</a>. In the first term compare level t with level a+t of the two sums. The y-piece is bounded above by the (r+y)-piece by <a href=\"#X039647N00003\">the lower bound for addition</a>. By <a href=\"#X046662N00016\">the upper bound</a> with a+t = a+h+(t−h), the (r+z)-piece lies below the shifted z-piece. Use <a href=\"#X003306N00017\">monotonicity of excess</a> and translation invariance of the <a href=\"#X046662N00009\">integrals</a>.</p>"
+    "kind": "Theorem",
+    "title": "Cancelling a common summand between two of its cuts",
+    "body": "<p>For flags \\(r,y,z\\) and real \\(a,h\\), let \\(B=r(a+h)\\), \\(C=r(a)\\) and write \\(z_h\\) for the shift with \\(z_h(t)=z(t-h)\\). For the <a href=\"#X046662N00008\">piece excess</a> one has</p><div class=\"formula\">\\(E_{B,C}(y,z)\\le E_{B,C}(r+y,r+z)+E_{B,C}(z_h,z).\\)</div>",
+    "proof": "<p>By the <a href=\"#X046662N00011\">triangle inequality</a> through \\(z_h\\), it suffices to bound \\(E_{B,C}(y,z_h)\\) by the first term on the right. Put \\(p(X)=(X\\wedge C)\\vee B\\). Since \\(y(t)\\wedge r(a)\\le(r+y)(a+t)\\) by the <a href=\"#X039647N00003\">lower bound on a cut of a sum</a>, we have \\(p(y(t))\\le p((r+y)(a+t))\\). In the other direction write \\(a+t=(a+h)+(t-h)\\). The <a href=\"#X046662N00016\">intersection bound</a> gives</p><div class=\"formula\">\\((r+z)(a+t)\\wedge r(a)\\le(z(t-h)\\wedge r(a))\\vee r(a+h),\\)</div><p>so \\(p((r+z)(a+t))\\le p(z_h(t))\\). Apply <a href=\"#X003306N00017\">monotonicity in opposite directions</a> to the two inequalities, integrate using <a href=\"#X046662N00009\">integrability</a> and translate the integration variable by \\(a\\).</p>"
   },
   {
     "id": "X046662N00018",
     "start": 112,
     "end": 116,
     "name": "ShtukaTheory.Chart.grD1_eq_sum_pieceGap",
-    "kind": "Lemma",
-    "title": "Two directed sums give the graded distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. Then D(y,z) is the sum over k &lt; n of <a href=\"#X046662N00008\">E(Aₖ,Aₖ₊₁, y,z)</a> plus the corresponding sum for z,y.</p>",
-    "proof": "<p>Write the piece distances as <a href=\"#X003306N00026\">opposite excesses</a> and interchange integration with both finite sums by <a href=\"#X046662N00009\">integrability</a>.</p>"
+    "kind": "Theorem",
+    "title": "The two directed excess sums give the graded flag distance",
+    "body": "<p>For a sequence \\(A\\) in \\(L\\), a length \\(n\\) and flags \\(y,z\\), write \\(E_k(y,z)=E_{A_k,A_{k+1}}(y,z)\\) for <a href=\"#X046662N00008\">piece excess</a>. The <a href=\"#X046172N00039\">graded flag distance</a> is</p><div class=\"formula\">\\(D_{n,A}(y,z)=\\sum_{k&lt;n}E_k(y,z)+\\sum_{k&lt;n}E_k(z,y).\\)</div>",
+    "proof": "<p>In the cut integral defining \\(D_{n,A}\\), express the distance on each piece as the <a href=\"#X003306N00026\">sum of the two excesses</a>. Both directed integrands on every piece are <a href=\"#X046662N00009\">integrable</a>. Interchange the finite sum with the integral and separate the two directions by linearity.</p>"
   },
   {
     "id": "X046662N00019",
     "start": 118,
     "end": 118,
     "name": "ShtukaTheory.Chart.grD1_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegative graded flag distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. Then D(y,z) ≥ 0.</p>",
-    "proof": "<p>Integrate <a href=\"#X046662N00005\">the nonnegative sum of distances</a>.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of graded flag distance",
+    "body": "<p>For any finite length \\(n\\), sequence \\(A\\) and flags \\(y,z\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies \\(D_{n,A}(y,z)\\ge0\\).</p>",
+    "proof": "<p>The <a href=\"#X046662N00005\">sum of piece distances</a> is nonnegative at each cut. Its integral over the cut parameter is therefore nonnegative.</p>"
   },
   {
     "id": "X046662N00020",
     "start": 120,
     "end": 120,
     "name": "ShtukaTheory.Chart.grD1_comm",
-    "kind": "Lemma",
-    "title": "Symmetry of the graded flag distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. Then D(y,z) = D(z,y).</p>",
-    "proof": "<p>Swapping the flags interchanges <a href=\"#X046662N00018\">the two directed sums</a>.</p>"
+    "kind": "Theorem",
+    "title": "Symmetry of graded flag distance",
+    "body": "<p>For any length \\(n\\), sequence \\(A\\) and flags \\(y,z\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies \\(D_{n,A}(y,z)=D_{n,A}(z,y)\\).</p>",
+    "proof": "<p>The <a href=\"#X046662N00018\">two directed sums</a> are interchanged when \\(y\\) and \\(z\\) are exchanged. Their sum is unchanged.</p>"
   },
   {
     "id": "X046662N00021",
     "start": 122,
     "end": 122,
     "name": "ShtukaTheory.Chart.grD1_self",
-    "kind": "Lemma",
-    "title": "Vanishing on the diagonal",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. Then D(y,y) = 0.</p>",
-    "proof": "<p>Each piece at every cut is at distance zero from itself.</p>"
+    "kind": "Theorem",
+    "title": "The graded flag distance vanishes on the diagonal",
+    "body": "<p>For every sequence \\(A\\), length \\(n\\) and flag \\(y\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies \\(D_{n,A}(y,y)=0\\).</p>",
+    "proof": "<p>Each cut of \\(y\\) has the same image as itself on every piece. All cut distances vanish, as do their finite sum and its integral.</p>"
   },
   {
     "id": "X046662N00022",
     "start": 124,
     "end": 127,
     "name": "ShtukaTheory.Chart.grD1_triangle",
-    "kind": "Lemma",
-    "title": "Triangle inequality for the graded flag distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. Then D(y,w) ≤ D(y,z) + D(z,w).</p>",
-    "proof": "<p>Expand using <a href=\"#X046662N00018\">the two directed sums</a>. Apply <a href=\"#X046662N00011\">the piece triangle inequality</a> through z in each direction, then sum over k.</p>"
+    "kind": "Theorem",
+    "title": "The triangle inequality for graded flag distance",
+    "body": "<p>For any sequence \\(A\\), length \\(n\\) and flags \\(y,z,w\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies</p><div class=\"formula\">\\(D_{n,A}(y,w)\\le D_{n,A}(y,z)+D_{n,A}(z,w).\\)</div>",
+    "proof": "<p>Expand each distance as <a href=\"#X046662N00018\">two directed sums</a>. For every piece use the <a href=\"#X046662N00011\">directed triangle inequality</a> first from \\(y\\) to \\(w\\) through \\(z\\), then from \\(w\\) to \\(y\\) through \\(z\\). Adding the two inequalities and summing over the pieces gives the two distances on the right.</p>"
   },
   {
     "id": "X046662N00023",
     "start": 129,
     "end": 130,
     "name": "ShtukaTheory.Chart.IsGrading.grD1_le_dist1",
-    "kind": "Lemma",
-    "title": "The graded flag distance is bounded by the first distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. If A is a <a href=\"#X046662N00001\">grading</a> then D(y,z) ≤ d₁(y,z).</p>",
-    "proof": "<p>Bound each of <a href=\"#X046662N00018\">the two sums</a> by <a href=\"#X046662N00012\">its flag excess</a>. Their sum is <a href=\"#X037883N00044\">the first distance</a>.</p>"
+    "kind": "Theorem",
+    "title": "Graded flag distance is bounded by first distance",
+    "body": "<p>For any <a href=\"#X046662N00001\">grading</a> \\(A\\) of length \\(n\\) and flags \\(y,z\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies \\(D_{n,A}(y,z)\\le d_1(y,z)\\).</p>",
+    "proof": "<p>By the <a href=\"#X046662N00018\">directed sum formula</a> and the <a href=\"#X046662N00012\">graded excess bound</a>, the distance is at most \\(\\operatorname{excess}(y,z;0)+\\operatorname{excess}(z,y;0)\\). This is <a href=\"#X037883N00044\">first distance</a>.</p>"
   },
   {
     "id": "X046662N00024",
     "start": 132,
     "end": 133,
     "name": "ShtukaTheory.Chart.gradedDistOne_clip_le",
-    "kind": "Lemma",
-    "title": "Clipping contracts the graded flag distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. For any real a,b, clipping y and z to a,b weakly decreases D(y,z).</p>",
-    "proof": "<p>Use <a href=\"#X046662N00013\">clipping contraction</a> in every term of <a href=\"#X046662N00018\">the two directed sums</a>.</p>"
+    "kind": "Theorem",
+    "title": "Clipping contracts graded flag distance",
+    "body": "<p>For any sequence \\(A\\), length \\(n\\), flags \\(y,z\\) and real \\(a,b\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies</p><div class=\"formula\">\\(D_{n,A}(\\operatorname{clip}_{a,b}y,\\operatorname{clip}_{a,b}z)\\le D_{n,A}(y,z).\\)</div>",
+    "proof": "<p>Apply <a href=\"#X046662N00013\">contraction under clipping</a> to each pair of directed terms in the <a href=\"#X046662N00018\">sum formula</a>. The sum of the upper bounds is precisely \\(D_{n,A}(y,z)\\).</p>"
   },
   {
     "id": "X046662N00025",
     "start": 135,
     "end": 136,
     "name": "ShtukaTheory.Chart.grD1_smul",
-    "kind": "Lemma",
-    "title": "Homogeneity of the graded flag distance",
-    "body": "<p>Write D for the <a href=\"#X046172N00039\">graded flag distance</a> from a sequence A and length n. For c ≥ 0, D(cy,cz) = c D(y,z).</p>",
-    "proof": "<p>Apply <a href=\"#X046662N00015\">dilation of the piece excess</a> inside <a href=\"#X046662N00018\">both sums</a> and factor out c.</p>"
+    "kind": "Theorem",
+    "title": "Dilation of graded flag distance",
+    "body": "<p>For any sequence \\(A\\), length \\(n\\), flags \\(y,z\\) and real \\(c\\ge0\\), the <a href=\"#X046172N00039\">graded flag distance</a> satisfies \\(D_{n,A}(cy,cz)=cD_{n,A}(y,z)\\).</p>",
+    "proof": "<p>Use <a href=\"#X046662N00015\">homogeneity on each piece</a> in both <a href=\"#X046662N00018\">directed sums</a>. Factoring \\(c\\) out of the two finite sums yields \\(cD_{n,A}(y,z)\\).</p>"
   },
   {
     "id": "X046662N00026",
@@ -255,8 +255,8 @@
     "end": 138,
     "name": "ShtukaTheory.Chart.steps",
     "kind": "Definition",
-    "title": "A sequence sampled from a flag",
-    "body": "<p>For a flag r, real a,h and natural n put A₀ = ⊥, Aₖ = r(a−kh) for 0 &lt; k &lt; n, and Aₖ = ⊤ for positive k ≥ n.</p>",
+    "title": "Sampling a flag at equally spaced levels",
+    "body": "<p>For a flag \\(r\\) on \\(L\\), \\(a,h\\in\\mathbb R\\) and \\(n\\in\\mathbb N\\), define the sampled sequence \\(A(r;a,h,n)\\) by</p><div class=\"formula\">\\(A_k=\\begin{cases}\\bot&amp;k=0,\\\\r(a-kh)&amp;0&lt;k&lt;n,\\\\\\top&amp;k&gt;0,\\ k\\ge n.\\end{cases}\\)</div><p>The two outer values allow the first and last pieces to account for the tails of the flag.</p>",
     "proof": ""
   },
   {
@@ -264,10 +264,10 @@
     "start": 140,
     "end": 144,
     "name": "ShtukaTheory.Chart.isGrading_steps",
-    "kind": "Lemma",
-    "title": "A sampled grading",
-    "body": "<p>For n &gt; 0 and h ≥ 0 the <a href=\"#X046662N00026\">sampled sequence</a> is a <a href=\"#X046662N00001\">grading</a>.</p>",
-    "proof": "<p>The endpoints have the prescribed values. Interior steps are nondecreasing since a−kh decreases weakly and r reverses order. The bottom and top terms preserve the inequalities.</p>"
+    "kind": "Theorem",
+    "title": "The sampled sequence is a grading",
+    "body": "<p>For any flag \\(r\\), real \\(a\\), step \\(h\\ge0\\) and positive integer \\(n\\), the <a href=\"#X046662N00026\">sampled sequence</a> \\(A(r;a,h,n)\\) is a <a href=\"#X046662N00001\">grading</a> of length \\(n\\).</p>",
+    "proof": "<p>The first and last terms are \\(\\bot\\) and \\(\\top\\) since \\(n&gt;0\\). Consecutive interior arguments satisfy \\(a-(k+1)h\\le a-kh\\). Antitonicity of the flag gives \\(A_k\\le A_{k+1}\\). The endpoint inequalities are automatic, and the sequence remains at \\(\\top\\) after \\(n\\).</p>"
   },
   {
     "id": "X046662N00028",
@@ -275,9 +275,9 @@
     "end": 181,
     "name": "ShtukaTheory.Chart.grD1_steps_le",
     "kind": "Theorem",
-    "title": "A quantitative bound after cancellation",
-    "body": "<p>Assume rk ⊤ = 1, l ≤ u and h ≥ 0. Take the <a href=\"#X046662N00026\">sequence</a> from r,a,h with n = m+2. For y′,z′ obtained by clipping y,z to l,u, the <a href=\"#X046172N00039\">graded distance</a> satisfies</p><div class=\"formula\">D(y′,z′) ≤ d₁(r+y,r+z) + 2h + 2(u−l)(rk r(a−h) + 1 − rk r(a−(m+1)h)).</div>",
-    "proof": "<p>Consider one of <a href=\"#X046662N00018\">the directed sums</a>. Bound the first and last terms by <a href=\"#X046662N00014\">the rank widths</a> times u−l, using ranks 0 and 1 at the endpoints. For each interior term first <a href=\"#X046662N00013\">remove clipping</a>, then apply <a href=\"#X046662N00017\">cancellation</a> at a−(k+1)h for the piece from Aₖ to Aₖ₊₁. The interior sums are bounded by <a href=\"#X046662N00012\">the full flag excesses</a> since the sequence is <a href=\"#X046662N00027\">a grading</a> and omitted pieces are <a href=\"#X046662N00010\">nonnegative</a>. The shift of z by h <a href=\"#X039647N00016\">dominates z</a>, so its excess over z is <a href=\"#X037883N00025\">the difference of means</a>, equal to h by normalization. Add the reversed estimate and combine the excesses of r+y and r+z by <a href=\"#X037883N00044\">the first distance identity</a>.</p>"
+    "title": "Quantitative cancellation for a sampled grading",
+    "body": "<p>Assume \\(\\operatorname{rk}\\top=1\\). Let \\(r,y,z\\) be flags, \\(a\\in\\mathbb R\\), \\(h\\ge0\\), \\(l\\le u\\) and \\(m\\in\\mathbb N\\). For the <a href=\"#X046662N00026\">sampled sequence</a> \\(A=A(r;a,h,m+2)\\), write \\(y^*,z^*\\) for the clips to \\([l,u]\\). The <a href=\"#X046172N00039\">graded flag distance</a> satisfies</p><div class=\"formula\">\\(\\begin{aligned}D_{m+2,A}(y^*,z^*)&amp;\\le d_1(r+y,r+z)+2h\\\\&amp;\\quad+2(u-l)\\big(\\operatorname{rk}r(a-h)+1-\\operatorname{rk}r(a-(m+1)h)\\big).\\end{aligned}\\)</div>",
+    "proof": "<p>Use the <a href=\"#X046662N00018\">directed sum decomposition</a>, first considering the direction \\(y,z\\). For the two end pieces, the <a href=\"#X046662N00014\">rank width bound</a> gives a combined contribution at most</p><div class=\"formula\">\\((u-l)\\big(\\operatorname{rk}A_1+1-\\operatorname{rk}A_{m+1}\\big),\\)</div><p>since \\(A_0=\\bot\\) and \\(A_{m+2}=\\top\\). For \\(1\\le k\\le m\\) the two endpoints are \\(r(b+h)\\) and \\(r(b)\\) with \\(b=a-(k+1)h\\). Remove clipping by the <a href=\"#X046662N00013\">clipping bound</a>, then use <a href=\"#X046662N00017\">cancellation between cuts</a> to bound the term by the sum of the excesses of \\((r+y,r+z)\\) and \\((\\operatorname{shift}_h z,z)\\) on this piece.</p><p>The sampled sequence is a <a href=\"#X046662N00027\">grading</a>. For each pair the sum over the interior pieces is at most the full flag excess at zero by <a href=\"#X046662N00010\">nonnegativity</a> of the omitted terms and the <a href=\"#X046662N00012\">sum estimate</a>. By <a href=\"#X039647N00016\">monotonicity of shifts</a> we have \\(\\operatorname{shift}_h z\\ge z\\). Its <a href=\"#X037883N00025\">excess over \\(z\\)</a> is the difference of means, equal to \\(h\\operatorname{rk}\\top=h\\). Thus the interior contributes at most \\(\\operatorname{excess}(r+y,r+z;0)+h\\).</p><p>Repeat with \\(y,z\\) exchanged. The two excesses of sums combine to <a href=\"#X037883N00044\">first distance</a>, and the shift and endpoint terms each occur twice. Substitute \\(A_1=r(a-h)\\) and \\(A_{m+1}=r(a-(m+1)h)\\) to obtain the bound.</p>"
   },
   {
     "id": "X046662N00029",
@@ -285,8 +285,8 @@
     "end": 200,
     "name": "ShtukaTheory.Chart.exists_steps",
     "kind": "Theorem",
-    "title": "A uniform choice from the rank profile",
-    "body": "<p>Suppose rk ⊤ = 1. For a flag r, real l ≤ u and ε &gt; 0 there are a real a, a positive h and an integer n ≥ 2, with the following property. In every complete rank lattice with complete metric and top rank one, take a flag r′ with rk r′(t) = rk r(t) at every t. The <a href=\"#X046172N00039\">distance</a> for the <a href=\"#X046662N00026\">sequence</a> from r′,a,h,n between any y,z clipped to l,u is at most d₁(r′+y,r′+z) + ε.</p>",
-    "proof": "<p>Set h = ε/4. By continuity of rank and the limit of r at positive infinity choose b with 2(u−l) rk r(b) &lt; ε/4. Since b−mh tends to negative infinity, choose m with 2(u−l)(1−rk r(b−mh)) &lt; ε/4. Take a = b+h and n = m+2. The two tail terms in <a href=\"#X046662N00028\">the quantitative bound</a> are unchanged for r′ and together cost less than ε/2. The interior cost is 2h.</p>"
+    "title": "Choosing a grading uniformly from the cut ranks",
+    "body": "<p>Let \\(L\\) have top rank one, let \\(r\\) be a flag on \\(L\\), and fix \\(l\\le u\\) and \\(\\varepsilon&gt;0\\). There are \\(a\\in\\mathbb R\\), \\(h&gt;0\\) and \\(n\\ge2\\) with the following property for every complete rank lattice \\(L'\\) with complete metric and top rank one. If \\(r'\\) is a flag on \\(L'\\) with \\(\\operatorname{rk}r'(t)=\\operatorname{rk}r(t)\\) for every \\(t\\), then for all flags \\(y,z\\) on \\(L'\\) the <a href=\"#X046172N00039\">graded distance</a> for the <a href=\"#X046662N00026\">sampled sequence</a> \\(A=A(r';a,h,n)\\) satisfies</p><div class=\"formula\">\\(D_{n,A}(\\operatorname{clip}_{l,u}y,\\operatorname{clip}_{l,u}z)\\le d_1(r'+y,r'+z)+\\varepsilon.\\)</div>",
+    "proof": "<p>Put \\(h=\\varepsilon/4\\). By continuity of rank and the endpoint limits of \\(r\\), \\(\\operatorname{rk}r(t)\\to0\\) as \\(t\\to+\\infty\\) and \\(\\operatorname{rk}r(t)\\to1\\) as \\(t\\to-\\infty\\). Choose \\(a_0\\) with \\(2(u-l)\\operatorname{rk}r(a_0)&lt;\\varepsilon/4\\). Since \\(a_0-mh\\to-\\infty\\), choose \\(m\\in\\mathbb N\\) with \\(2(u-l)(1-\\operatorname{rk}r(a_0-mh))&lt;\\varepsilon/4\\). Set \\(a=a_0+h\\) and \\(n=m+2\\).</p><p>The <a href=\"#X046662N00028\">quantitative cancellation bound</a> for \\(r'\\) uses its cut ranks at \\(a-h=a_0\\) and \\(a-(m+1)h=a_0-mh\\). These agree with the two chosen ranks of \\(r\\). The tail terms therefore sum to less than \\(\\varepsilon/2\\), while \\(2h=\\varepsilon/2\\). This gives the assertion with parameters independent of \\(L',r',y,z\\).</p>"
   }
 ]

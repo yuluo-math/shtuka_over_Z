@@ -5,8 +5,8 @@
     "end": 9,
     "name": "ShtukaTheory.conditionalEntropy",
     "kind": "Definition",
-    "title": "The entropy of one partition given another",
-    "body": "<p>Let Ω be finite and nonempty. For equivalence relations q,r on Ω put H(q | r) = H(q ∧ r) − H(r). Here H is <a href=\"#X046172N00001\">entropy</a> and the meet requires both relations to hold.</p>",
+    "title": "Conditional entropy of two partitions",
+    "body": "<p>For equivalence relations \\(q,q'\\) on a set \\(\\Omega\\), define conditional entropy in terms of <a href=\"#X046172N00001\">entropy</a> by</p><div class=\"formula\">\\(H(q\\mid q')=H(q\\wedge q')-H(q').\\)</div><p>On a finite nonempty set with its uniform probability, \\(q\\wedge q'\\) records both classes. The difference measures how much more information is needed to specify the \\(q\\)-class once the \\(q'\\)-class is known. For a map \\(f\\) we write \\(H(f)\\) for the entropy of its fibre partition \\(\\ker f\\), and similarly for conditional entropy.</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 13,
     "name": "ShtukaTheory.System.dist_read_le",
     "kind": "Lemma",
-    "title": "Reading distance and the two conditional entropies",
-    "body": "<p>Let Ω be finite and nonempty. Given a <a href=\"#X046172N00015\">system</a> S and two <a href=\"#X046172N00003\">equipartitions</a> q,r on Ω, their <a href=\"#X046172N00012\">readings</a> satisfy</p><div class=\"formula\">d(R(q),R(r)) ≤ 10000 √(H(q | r) + H(r | q)).</div>",
-    "proof": "<p>Expand the <a href=\"#X046660N00001\">conditional entropies</a>. The two meets agree by commutativity, so the radicand is 2H(q ∧ r) − H(q) − H(r), exactly the quantity in the distance axiom of the system.</p>"
+    "title": "Distance between readings in terms of conditional entropy",
+    "body": "<p>Let \\(\\mathcal S\\) be a <a href=\"#X046172N00015\">system of readings</a>, \\(\\Omega\\) a finite nonempty set and \\(q,q'\\) two <a href=\"#X046172N00003\">equipartitions</a> of \\(\\Omega\\). For their <a href=\"#X046172N00012\">reading flags</a> \\(R(q),R(q')\\) one has</p><div class=\"formula\">\\(d(R(q),R(q'))\\le10000\\sqrt{H(q\\mid q')+H(q'\\mid q)}\\)</div><p>in terms of <a href=\"#X046660N00001\">conditional entropy</a>.</p>",
+    "proof": "<p>The distance axiom for the system has radicand \\(2H(q\\wedge q')-H(q)-H(q')\\). Expand both conditional entropies. Since \\(q'\\wedge q=q\\wedge q'\\), their sum equals this radicand exactly.</p>"
   },
   {
     "id": "X046660N00003",
@@ -25,9 +25,9 @@
     "end": 51,
     "name": "ShtukaTheory.conditionalEntropy_le_gibbs",
     "kind": "Lemma",
-    "title": "A Gibbs bound with a uniform allowance for total weight",
-    "body": "<p>Let Ω be finite and nonempty. For maps f ∶ Ω → A and g ∶ Ω → B write H(f | g) for <a href=\"#X046660N00001\">the conditional entropy</a> of their kernel relations in that order. Let w ∶ A × B → ℝ be strictly positive everywhere and K real. Assume that for every x ∈ Ω, the sum of w(a,g(x)) over the distinct a attained by f on the fibre of g(x) is at most K. Then</p><div class=\"formula\">H(f | g) ≤ K − 1 + |Ω|<sup>−1</sup> ∑<sub>x</sub> −log w(f(x),g(x)).</div>",
-    "proof": "<p>Put N = |Ω|, write b(x) for the size of the g-fibre through x, n(x) for that of the joint (f,g)-fibre, and wₓ = w(f(x),g(x)). Both sizes are positive since each fibre contains x.</p><p>Expand b(x) as a count of z with g(z) = g(x), then sum first over x at fixed z. Within this fibre, all points with a common value a of f contribute w(a,g(z)) in total to the sum of wₓ/n(x). Indeed they have the same denominator, equal to their number. The fibre bound gives ∑<sub>x</sub> b(x)wₓ/n(x) ≤ NK.</p><p>Apply log u ≤ u − 1 to u = b(x)wₓ/n(x). After rearranging, log(N/n(x)) − log(N/b(x)) ≤ b(x)wₓ/n(x) − 1 − log wₓ. Sum and divide by N. The left side averages to the conditional entropy, and the preceding bound controls the first term on the right.</p>"
+    "title": "A Gibbs bound for conditional entropy",
+    "body": "<p>Let \\(\\Omega\\) be finite nonempty of size \\(N\\), \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\), and let \\(w\\colon A\\times B\\to\\mathbb R\\) be strictly positive. Suppose \\(K\\in\\mathbb R\\) satisfies \\(\\sum_{a\\in f(g^{-1}(g(x)))}w(a,g(x))\\le K\\) for every \\(x\\in\\Omega\\), counting each distinct \\(a\\) once. Then <a href=\"#X046660N00001\">conditional entropy</a> satisfies</p><div class=\"formula\">\\(H(f\\mid g)\\le K-1+\\frac1N\\sum_{x\\in\\Omega}-\\log w(f(x),g(x)).\\)</div>",
+    "proof": "<p>Write \\(n_g(x)\\) for the size of the \\(g\\)-fibre at \\(x\\) and \\(n(x)\\) for the joint \\((f,g)\\)-fibre size. Both contain \\(x\\), so these numbers are positive. Put \\(w_x=w(f(x),g(x))\\). Repeating the term \\(w_x/n(x)\\) once for every \\(z\\) with \\(g(z)=g(x)\\) and reversing the order of summation gives</p><div class=\"formula\">\\(\\begin{aligned}\\sum_x n_g(x)\\frac{w_x}{n(x)}&amp;=\\sum_z\\sum_{x:g(x)=g(z)}\\frac{w_x}{n(x)}\\\\ &amp;=\\sum_z\\sum_{a\\in f(g^{-1}(g(z)))}w(a,g(z))\\le NK.\\end{aligned}\\)</div><p>Indeed for a fixed \\(z\\) and an attained value \\(a\\), the corresponding terms form one joint fibre. Their common denominator is the size of that fibre, so the sum of those terms is \\(w(a,g(z))\\).</p><p>For each \\(x\\) apply \\(\\log t\\le t-1\\) at \\(t=n_g(x)w_x/n(x)&gt;0\\) and expand the logarithms. This yields</p><div class=\"formula\">\\(\\log\\frac{N}{n(x)}-\\log\\frac{N}{n_g(x)}\\le n_g(x)\\frac{w_x}{n(x)}-1-\\log w_x.\\)</div><p>Sum over \\(x\\) and divide by \\(N&gt;0\\). The left side averages to \\(H(f\\mid g)\\) by definition. The preceding double sum bounds the first term on the right by \\(K\\) after division, as required.</p>"
   },
   {
     "id": "X046660N00004",
@@ -35,9 +35,9 @@
     "end": 60,
     "name": "ShtukaTheory.card_image_le_of_ncard_le₂",
     "kind": "Lemma",
-    "title": "Counting the values on a fibre",
-    "body": "<p>Let Ω be finite and nonempty. Take maps f ∶ Ω → A and g ∶ Ω → B. Assume m is a natural number and every fibre of g contains at most m distinct values of f. Then 1 ≤ m as real numbers, and for every x the finite image under f of the fibre through x has real cardinality at most m.</p>",
-    "proof": "<p>The finite image and the image as a set have the same cardinality. Cast its bound to ℝ. Choosing one x ∈ Ω shows that at least one image is nonempty, since it contains f(x), and gives 1 ≤ m.</p>"
+    "title": "A fibre image bound is at least one",
+    "body": "<p>Let \\(\\Omega\\) be finite nonempty and let \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\). If \\(m\\in\\mathbb N\\) bounds the cardinality of \\(f(g^{-1}(g(x)))\\) for every \\(x\\), then \\(1\\le m\\) as real numbers, and the finite set of distinct values \\(f(y)\\) with \\(g(y)=g(x)\\) has real cardinality at most \\(m\\) for every \\(x\\).</p>",
+    "proof": "<p>The finite image obtained by listing the \\(y\\) with \\(g(y)=g(x)\\) has underlying set exactly \\(f(g^{-1}(g(x)))\\). Its cardinality therefore has the assumed bound, also after passage to real numbers. Choose any \\(x\\) using nonemptiness. The image contains \\(f(x)\\) and hence has cardinality at least one. This gives \\(1\\le m\\).</p>"
   },
   {
     "id": "X046660N00005",
@@ -45,9 +45,9 @@
     "end": 68,
     "name": "ShtukaTheory.conditionalEntropy_le_log",
     "kind": "Lemma",
-    "title": "An entropy bound from the number of choices",
-    "body": "<p>Let Ω be finite and nonempty. For maps f ∶ Ω → A and g ∶ Ω → B write H(f | g) for <a href=\"#X046660N00001\">the conditional entropy</a> of their kernel relations in that order. Assume m is a natural number and every fibre of g contains at most m distinct values of f. Then H(f | g) ≤ log m.</p>",
-    "proof": "<p>By <a href=\"#X046660N00004\">the counting lemma</a>, m ≥ 1. Give every pair weight 1/m. The sum on a fibre is its number of distinct values divided by m, hence at most one. Apply <a href=\"#X046660N00003\">the Gibbs bound</a> with K = 1. The average negative logarithm is log m.</p>"
+    "title": "A logarithmic bound from the number of possible values",
+    "body": "<p>Let \\(\\Omega\\) be finite nonempty, \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\) and \\(m\\in\\mathbb N\\). If \\(f\\) takes at most \\(m\\) distinct values on each \\(g\\)-fibre, then <a href=\"#X046660N00001\">conditional entropy</a> satisfies \\(H(f\\mid g)\\le\\log m\\).</p>",
+    "proof": "<p>By <a href=\"#X046660N00004\">the fibre bound</a>, \\(m\\ge1\\). Use the constant positive weight \\(w(a,b)=1/m\\) in <a href=\"#X046660N00003\">the Gibbs estimate</a>. The sum of these weights over values attained on one fibre is at most \\(m/m=1\\), so take \\(K=1\\). The constant term cancels, and each negative logarithm equals \\(\\log m\\). Their average is \\(\\log m\\).</p>"
   },
   {
     "id": "X046660N00006",
@@ -55,9 +55,9 @@
     "end": 102,
     "name": "ShtukaTheory.conditionalEntropy_le_fano",
     "kind": "Lemma",
-    "title": "A Fano bound for reconstruction with rare errors",
-    "body": "<p>Let Ω be finite and nonempty. For maps f ∶ Ω → A and g ∶ Ω → B write H(f | g) for <a href=\"#X046660N00001\">the conditional entropy</a> of their kernel relations in that order. Assume m is a natural number and every fibre of g contains at most m distinct values of f. Let h ∶ B → A be any predictor and δ real with |{x ∣ f(x) ≠ h(g(x))}| ≤ δ |Ω|. Then</p><div class=\"formula\">H(f | g) ≤ δ log m + 3√δ.</div>",
-    "proof": "<p>Since |Ω| is positive, the error count implies δ ≥ 0. Also <a href=\"#X046660N00004\">m ≥ 1</a>, so log m ≥ 0. Fix ε &gt; 0. Assign weight 1 to a = h(b) and ε/m to all other pairs (a,b). On each fibre the predicted value contributes at most one and all other values together contribute at most ε.</p><p>In <a href=\"#X046660N00003\">the Gibbs bound</a> take K = 1 + ε. Correct predictions have zero logarithmic cost. Each error costs log m − log ε ≤ log m + 1/ε by log(1/ε) ≤ 1/ε − 1. This upper bound is nonnegative, so the error count gives H(f | g) ≤ ε + δ(log m + 1/ε).</p><p>If δ = 0 this holds with arbitrarily small positive ε. Otherwise take ε = √δ and use δ/√δ = √δ. The resulting error term 2√δ is bounded by 3√δ.</p>"
+    "title": "A Fano bound from a predictor with few errors",
+    "body": "<p>Let \\(\\Omega\\) be finite nonempty of size \\(N\\), take \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\) and \\(h\\colon B\\to A\\), and let \\(m\\in\\mathbb N\\), \\(\\delta\\in\\mathbb R\\). Suppose \\(f\\) takes at most \\(m\\) values on each \\(g\\)-fibre and \\(\\#\\{x:f(x)\\ne h(g(x))\\}\\le\\delta N\\). Then the <a href=\"#X046660N00001\">conditional entropy</a> satisfies</p><div class=\"formula\">\\(H(f\\mid g)\\le\\delta\\log m+3\\sqrt\\delta.\\)</div>",
+    "proof": "<p>By <a href=\"#X046660N00004\">the fibre bound</a>, \\(m\\ge1\\), so \\(\\log m\\ge0\\). The error count and \\(N&gt;0\\) imply \\(\\delta\\ge0\\). For arbitrary \\(\\varepsilon&gt;0\\) assign weight \\(1\\) to \\(a=h(b)\\) and \\(\\varepsilon/m\\) to all other pairs \\((a,b)\\). Each weight is bounded by \\(\\mathbf1_{\\{h(b)\\}}(a)+\\varepsilon/m\\). On any fibre the indicator contributes at most one and the remaining contributions total at most \\(\\varepsilon\\). Thus <a href=\"#X046660N00003\">the Gibbs bound</a> applies with \\(K=1+\\varepsilon\\).</p><p>A correct prediction contributes zero to the negative logarithm. On an error the contribution is \\(\\log m+\\log(\\varepsilon^{-1})\\le\\log m+\\varepsilon^{-1}\\) by \\(\\log t\\le t-1\\). This upper bound is nonnegative, so the error count gives</p><div class=\"formula\">\\(H(f\\mid g)\\le\\varepsilon+\\delta(\\log m+\\varepsilon^{-1}).\\)</div><p>If \\(\\delta=0\\) let \\(\\varepsilon\\) tend to zero. Otherwise set \\(\\varepsilon=\\sqrt\\delta\\) and use \\(\\delta/\\sqrt\\delta=\\sqrt\\delta\\). This yields \\(\\delta\\log m+2\\sqrt\\delta\\), which is bounded by the asserted expression.</p>"
   },
   {
     "id": "X046660N00007",
@@ -65,9 +65,9 @@
     "end": 110,
     "name": "ShtukaTheory.System.dist_read_le_sqrt_log₂",
     "kind": "Lemma",
-    "title": "Reading distance with bounds in both directions",
-    "body": "<p>Let Ω be finite and nonempty. Fix a <a href=\"#X046172N00015\">system</a> S and maps f ∶ Ω → A and g ∶ Ω → B whose kernel relations F and G are <a href=\"#X046172N00003\">equipartitions</a>. Write R for <a href=\"#X046172N00012\">reading</a> in S. Assume m is a natural number and every fibre of g contains at most m distinct values of f. Suppose also that every fibre of f contains at most m distinct values of g. Then d(R(F),R(G)) ≤ 10000 √(2 log m).</p>",
-    "proof": "<p>Bound each of the two conditional entropies in <a href=\"#X046660N00002\">the distance estimate</a> by <a href=\"#X046660N00005\">log m</a> and use monotonicity of the square root.</p>"
+    "title": "Distance when each reading has few possibilities given the other",
+    "body": "<p>Let \\(\\mathcal S\\) be a <a href=\"#X046172N00015\">system</a>, \\(\\Omega\\) finite nonempty, and \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\) maps with <a href=\"#X046172N00003\">equipartition</a> fibres. Suppose each map has at most \\(m\\in\\mathbb N\\) distinct values on every fibre of the other. For the <a href=\"#X046172N00012\">reading flags</a> of their fibre partitions,</p><div class=\"formula\">\\(d(R(f),R(g))\\le10000\\sqrt{2\\log m}.\\)</div>",
+    "proof": "<p>By <a href=\"#X046660N00002\">the conditional entropy distance bound</a>, it suffices to bound the sum \\(H(f\\mid g)+H(g\\mid f)\\). Apply <a href=\"#X046660N00005\">the logarithmic estimate</a> first to \\((f,g)\\) and then to \\((g,f)\\). Both summands are at most \\(\\log m\\), so the result follows by monotonicity of the square root.</p>"
   },
   {
     "id": "X046660N00008",
@@ -75,9 +75,9 @@
     "end": 117,
     "name": "ShtukaTheory.System.dist_read_le_sqrt_log_of_entropy_eq₂",
     "kind": "Lemma",
-    "title": "A single fibre bound at equal entropy",
-    "body": "<p>Let Ω be finite and nonempty. Fix a <a href=\"#X046172N00015\">system</a> S and maps f ∶ Ω → A and g ∶ Ω → B whose kernel relations F and G are <a href=\"#X046172N00003\">equipartitions</a>. Write R for <a href=\"#X046172N00012\">reading</a> in S. Assume m is a natural number and every fibre of g contains at most m distinct values of f. If H(F) = H(G), then d(R(F),R(G)) ≤ 10000 √(2 log m).</p>",
-    "proof": "<p>The system axiom uses the radicand 2H(F ∧ G) − H(F) − H(G). Equal entropy makes this twice H(F | G), which is at most 2 log m by <a href=\"#X046660N00005\">the fibre bound</a>.</p>"
+    "title": "Equal entropies reduce the distance estimate to one fibre bound",
+    "body": "<p>Let \\(\\mathcal S\\) be a <a href=\"#X046172N00015\">system</a>, \\(\\Omega\\) finite nonempty, and \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\) maps whose fibres form <a href=\"#X046172N00003\">equipartitions</a>. If \\(H(f)=H(g)\\) and \\(f\\) takes at most \\(m\\in\\mathbb N\\) values on each \\(g\\)-fibre, then the <a href=\"#X046172N00012\">reading flags</a> satisfy</p><div class=\"formula\">\\(d(R(f),R(g))\\le10000\\sqrt{2\\log m}.\\)</div>",
+    "proof": "<p>By <a href=\"#X046660N00005\">the logarithmic bound</a>, \\(H(f,g)-H(g)\\le\\log m\\), where \\(H(f,g)\\) is the joint entropy. The distance axiom has radicand \\(2H(f,g)-H(f)-H(g)\\). Since \\(H(f)=H(g)\\) this is \\(2(H(f,g)-H(g))\\le2\\log m\\). Take square roots and multiply by \\(10000\\).</p>"
   },
   {
     "id": "X046660N00009",
@@ -85,8 +85,8 @@
     "end": 125,
     "name": "ShtukaTheory.System.dist_read_fano",
     "kind": "Lemma",
-    "title": "Reading distance from a predictor",
-    "body": "<p>Let Ω be finite and nonempty. Fix a <a href=\"#X046172N00015\">system</a> S and maps f ∶ Ω → A and g ∶ Ω → B whose kernel relations F and G are <a href=\"#X046172N00003\">equipartitions</a>. Write R for <a href=\"#X046172N00012\">reading</a> in S. Assume m is a natural number and every fibre of g contains at most m distinct values of f. Let h ∶ B → A and δ ∈ ℝ satisfy |{x ∣ f(x) ≠ h(g(x))}| ≤ δ |Ω|. Then</p><div class=\"formula\">d(R(F),R(G)) ≤ 10000 √(2(δ log m + 3√δ) + H(G) − H(F)).</div>",
-    "proof": "<p>In the system distance axiom rewrite 2H(F ∧ G) − H(F) − H(G) as 2H(F | G) + H(G) − H(F). Apply <a href=\"#X046660N00006\">the Fano bound</a> to the conditional entropy and take square roots.</p>"
+    "title": "Distance between readings from a prediction error bound",
+    "body": "<p>Let \\(\\mathcal S\\) be a <a href=\"#X046172N00015\">system</a>, \\(\\Omega\\) finite nonempty, and \\(f\\colon\\Omega\\to A\\), \\(g\\colon\\Omega\\to B\\) maps with <a href=\"#X046172N00003\">equipartition</a> fibres. Let \\(h\\colon B\\to A\\) be a predictor. If \\(f\\) assumes at most \\(m\\in\\mathbb N\\) values on each \\(g\\)-fibre and \\(\\#\\{x:f(x)\\ne h(g(x))\\}\\le\\delta\\#\\Omega\\) for \\(\\delta\\in\\mathbb R\\), then the <a href=\"#X046172N00012\">readings</a> satisfy</p><div class=\"formula\">\\(d(R(f),R(g))\\le10000\\sqrt{2(\\delta\\log m+3\\sqrt\\delta)+H(g)-H(f)}.\\)</div>",
+    "proof": "<p>Apply <a href=\"#X046660N00006\">the Fano bound</a> to \\(H(f,g)-H(g)\\). Rewrite the radicand of the distance axiom as</p><div class=\"formula\">\\(2H(f,g)-H(f)-H(g)=2(H(f,g)-H(g))+H(g)-H(f).\\)</div><p>Substitution of the bound and monotonicity of the square root give the result.</p>"
   }
 ]

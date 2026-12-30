@@ -5,8 +5,8 @@
     "end": 11,
     "name": "ShtukaTheory.Layer.leaves",
     "kind": "Definition",
-    "title": "The number of variable occurrences in a formula",
-    "body": "<p>For a <a href=\"#X046172N00036\">lattice formula</a> p let n(p) be the real-valued count of leaves. Set n(X) = 1 for a variable and add the two counts at either a meet or a join. Repeated occurrences count separately.</p>",
+    "title": "Counting the variable occurrences in a formula",
+    "body": "<p>For any label set \\(A\\), define the real number \\(\\ell(p)\\) of leaves of a <a href=\"#X046172N00036\">lattice formula</a> \\(p\\) over \\(A\\) recursively by</p><div class=\"formula\">\\(\\ell(x)=1,\\qquad \\ell(p\\wedge q)=\\ell(p\\vee q)=\\ell(p)+\\ell(q).\\)</div><p>Each occurrence counts separately, even when the same variable appears several times. This count will bound the number of source coordinates in a matrix representation.</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 13,
     "name": "ShtukaTheory.Layer.leaves_pos",
     "kind": "Lemma",
-    "title": "A formula has at least one leaf",
-    "body": "<p>Every <a href=\"#X046172N00036\">formula</a> p has <a href=\"#X047176N00001\">n(p)</a> &gt; 0.</p>",
-    "proof": "<p>The variable count is one. Both binary operations add two strictly positive counts by induction.</p>"
+    "title": "Every formula has a leaf",
+    "body": "<p>For every <a href=\"#X046172N00036\">lattice formula</a> \\(p\\) on any label set, its <a href=\"#X047176N00001\">leaf count</a> satisfies \\(\\ell(p)&gt;0\\).</p>",
+    "proof": "<p>A variable has count one. In either binary operation the count is the sum of the two strictly positive counts of the constituent formulas by induction. This covers every formula.</p>"
   },
   {
     "id": "X047176N00003",
@@ -25,9 +25,9 @@
     "end": 15,
     "name": "ShtukaTheory.Layer.leaves_rename",
     "kind": "Lemma",
-    "title": "Renaming leaves the count unchanged",
-    "body": "<p>Renaming variables of a <a href=\"#X046172N00036\">formula</a> p by any function preserves <a href=\"#X047176N00001\">n(p)</a>.</p>",
-    "proof": "<p>Each variable remains a single variable. The meet and join cases follow by adding the unchanged counts of the two subformulas.</p>"
+    "title": "Renaming preserves the number of leaves",
+    "body": "<p>For any function \\(f\\colon A\\to B\\) and <a href=\"#X046172N00036\">formula</a> \\(p\\) over \\(A\\), the <a href=\"#X046665N00001\">renamed formula</a> satisfies \\(\\ell(f_*p)=\\ell(p)\\) for the <a href=\"#X047176N00001\">leaf count</a>.</p>",
+    "proof": "<p>A variable is sent to a variable, so its count stays one. At a meet or a join, renaming acts on each constituent and leaves the operation unchanged. By induction both counts are unchanged and therefore their sum is unchanged.</p>"
   },
   {
     "id": "X047176N00004",
@@ -35,9 +35,9 @@
     "end": 17,
     "name": "ShtukaTheory.Layer.elim_eq_zero",
     "kind": "Lemma",
-    "title": "Testing a tuple on a disjoint union for zero",
-    "body": "<p>For sets I,J and a type M with a zero, the tuple on I ⊔ J defined by x ∈ M<sup>I</sup> and y ∈ M<sup>J</sup> vanishes precisely when x and y both vanish.</p>",
-    "proof": "<p>Test equality to zero at each coordinate and split the coordinates into the two summands.</p>"
+    "title": "Vanishing on a disjoint union of coordinates",
+    "body": "<p>Let \\(A,B\\) be sets and \\(M\\) a set with zero. For functions \\(x\\colon A\\to M\\) and \\(y\\colon B\\to M\\), the function \\((x,y)\\) on \\(A\\sqcup B\\) vanishes identically if and only if both \\(x\\) and \\(y\\) vanish identically.</p>",
+    "proof": "<p>Restrict the zero function on the disjoint union to each summand for the forward implication. Conversely each argument belongs to one of the summands and the corresponding function has value zero, so the combined function vanishes everywhere.</p>"
   },
   {
     "id": "X047176N00005",
@@ -45,9 +45,9 @@
     "end": 21,
     "name": "ShtukaTheory.Layer.redAt_ker",
     "kind": "Lemma",
-    "title": "Integer kernels survive reduction",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. For any real a and <a href=\"#X003305N00001\">integer matrix</a> f, ρₐ(ker f) = ker f in the local model.</p>",
-    "proof": "<p>Write the <a href=\"#X003305N00052\">kernel</a> as the inverse image of zero. Zero is neutral, so reduction commutes with its inverse image and sends it to zero.</p>"
+    "title": "Reduction of an integer matrix kernel",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models, \\(v\\) a place, \\(I,J\\) finite and \\(f\\) an <a href=\"#X003305N00001\">integer matrix</a> from \\(I\\) to \\(J\\). Writing \\(\\rho_a\\) for reduction at \\(v\\) and real depth \\(a\\), we have</p><div class=\"formula\">\\(\\rho_a(\\ker f)=\\ker f,\\)</div><p>where the <a href=\"#X003305N00052\">kernel</a> on the right is taken in the local model.</p>",
+    "proof": "<p>The kernel is the inverse image of \\(\\bot\\) under \\(f\\). Since \\(\\bot\\) is neutral, <a href=\"#X035978N00029\">reduction commutes with this inverse image</a>. Reduction preserves \\(\\bot\\), so the resulting local inverse image is exactly the local kernel.</p>"
   },
   {
     "id": "X047176N00006",
@@ -55,9 +55,9 @@
     "end": 28,
     "name": "ShtukaTheory.Layer.antitoneOn_inf",
     "kind": "Lemma",
-    "title": "The meet rank decreases with positive depth",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. If v is regular then for all X,Y on the same coordinates the function a ↦ rk(ρₐ(X) ∧ ρₐ(Y)) is nonincreasing for a &gt; 0.</p>",
-    "proof": "<p>Local distance is nondecreasing with depth. Regularity identifies it at positive depth with the rank distance of the two reductions. The rank identity for meet and join expresses this distance as rk X + rk Y − 2 rk(ρₐ(X) ∧ ρₐ(Y)), since reduction preserves rank. The result follows.</p>"
+    "title": "The rank of an intersection decreases with depth",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models, \\(v\\) a regular place and \\(X,Y\\) subobjects on the same finite set of coordinates. Then \\(a\\mapsto\\operatorname{rk}(\\rho_aX\\wedge\\rho_aY)\\) is nonincreasing for \\(a&gt;0\\).</p>",
+    "proof": "<p>At each positive depth <a href=\"#X035978N00040\">local distance equals the distance of reductions</a>. By the <a href=\"#X003306N00027\">rank expression for distance</a>, the rank valuation identity and preservation of rank under reduction,</p><div class=\"formula\">\\(d_v(a;X,Y)=\\operatorname{rk}X+\\operatorname{rk}Y-2\\operatorname{rk}(\\rho_aX\\wedge\\rho_aY).\\)</div><p>The <a href=\"#X032247N00027\">local distance is nondecreasing</a> in \\(a\\). Comparing the displayed expression at two positive depths gives the opposite inequality for the intersection ranks.</p>"
   },
   {
     "id": "X047176N00007",
@@ -65,9 +65,9 @@
     "end": 31,
     "name": "ShtukaTheory.Layer.antitoneOn_ker",
     "kind": "Lemma",
-    "title": "A fixed kernel in the meet-rank estimate",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. At a regular v and for any X and matrix f on its source coordinates, a ↦ rk(ρₐ(X) ∧ ker f) is nonincreasing on the positive reals.</p>",
-    "proof": "<p>Apply <a href=\"#X047176N00006\">the meet-rank estimate</a> to X and ker f, then use <a href=\"#X047176N00005\">reduction of the kernel</a>.</p>"
+    "title": "The rank cut out by a fixed kernel decreases with depth",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models let \\(v\\) be regular, \\(X\\) a subobject on a finite set \\(I\\) and \\(f\\) an integer matrix from \\(I\\) to a finite set \\(J\\). Then \\(a\\mapsto\\operatorname{rk}(\\rho_aX\\wedge\\ker f)\\) is nonincreasing on \\((0,\\infty)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X047176N00006\">monotonicity for intersections</a> with \\(Y=\\ker f\\). By <a href=\"#X047176N00005\">reduction of kernels</a>, \\(\\rho_aY\\) is the local kernel of the same matrix at every depth, yielding the asserted function.</p>"
   },
   {
     "id": "X047176N00008",
@@ -75,8 +75,8 @@
     "end": 35,
     "name": "ShtukaTheory.Layer.Stair",
     "kind": "Definition",
-    "title": "A family compatible with the lower and upper layers",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. Write L<sub>a,s,b</sub> for passage to the layer of length b &gt; 0 starting at s ≥ 0 with s + b ≤ a. A family Eₐ of local subobjects satisfies the following two conditions.</p><ol><li>When s = 0, L<sub>a,0,b</sub>(Eₐ) ≤ E<sub>b</sub>.</li><li>When s + b = a, E<sub>b</sub> ≤ L<sub>a,s,b</sub>(Eₐ).</li></ol>",
+    "title": "Families compatible with lower and upper layers",
+    "body": "<p>Let \\(v\\) be a place in a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models. On a finite coordinate set \\(I\\) take a family \\(E_a\\) of local subobjects at all real depths \\(a\\). Write \\(L_{a;s,b}\\) for the <a href=\"#X033577N00005\">layer</a> with \\(s\\ge0\\), \\(b&gt;0\\) and \\(s+b\\le a\\). Call \\(E\\) a stair if it satisfies both comparisons</p><div class=\"formula\">\\(\\begin{aligned}L_{a;0,b}(E_a)&amp;\\le E_b &amp;&amp;(0&lt;b\\le a),\\\\ E_b&amp;\\le L_{a;s,b}(E_a) &amp;&amp;(s+b=a).\\end{aligned}\\)</div><p>Thus a layer at the bottom provides a lower bound, while a layer reaching the top provides an upper bound.</p>",
     "proof": ""
   },
   {
@@ -85,9 +85,9 @@
     "end": 38,
     "name": "ShtukaTheory.Layer.lower_map",
     "kind": "Lemma",
-    "title": "A lower layer commutes with direct image",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. For a <a href=\"#X047176N00008\">lower layer</a> L<sub>a,0,b</sub>, integer matrix g and local subobject Z at depth a, L<sub>a,0,b</sub>(g<sub>∗</sub>Z) = g<sub>∗</sub>L<sub>a,0,b</sub>(Z).</p>",
-    "proof": "<p>The direct-image rule for a layer requires Z to lie in the appropriate initial twist. At starting point zero that twist is top, so the condition holds.</p>"
+    "title": "Lower layers commute with matrix images",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with local models at the place \\(v\\), let \\(0&lt;b\\le a\\), let \\(g\\) be an integer matrix between finite coordinate sets, and let \\(Z\\) be a local subobject at depth \\(a\\) in its source. For the <a href=\"#X047176N00008\">lower layer</a> one has</p><div class=\"formula\">\\(L_{a;0,b}(gZ)=gL_{a;0,b}(Z).\\)</div>",
+    "proof": "<p>The <a href=\"#X033577N00023\">matrix image law for layers</a> applies to a subobject below the twist at the starting depth. Here that twist is <a href=\"#X035978N00002\">the top element</a> because the starting depth is zero and \\(a&gt;0\\). Every \\(Z\\) satisfies the required inclusion.</p>"
   },
   {
     "id": "X047176N00010",
@@ -95,9 +95,9 @@
     "end": 43,
     "name": "ShtukaTheory.Layer.Stair.map",
     "kind": "Lemma",
-    "title": "Direct image preserves the two layer inequalities",
-    "body": "<p>If a family E satisfies <a href=\"#X047176N00008\">the two layer conditions</a>, then a ↦ g<sub>∗</sub>Eₐ satisfies them for every integer matrix g between finite coordinate sets.</p>",
-    "proof": "<p>For a lower layer commute it with direct image by <a href=\"#X047176N00009\">the lower-layer identity</a>, then use monotonicity of image. For an upper layer L first use g<sub>∗</sub>E<sub>b</sub> ≤ g<sub>∗</sub>L(Eₐ). Intersect Eₐ with the starting twist, which leaves its layer unchanged. The direct-image rule now applies. The image of the intersection lies in the image of Eₐ, proving the upper inclusion.</p>"
+    "title": "Matrix images of stairs",
+    "body": "<p>If \\(E\\) is a <a href=\"#X047176N00008\">stair</a> at \\(v\\) on finite coordinates and \\(g\\) is an integer matrix to another finite coordinate set, then the family \\(a\\mapsto gE_a\\) is a stair.</p>",
+    "proof": "<p>For a lower layer, <a href=\"#X047176N00009\">commutation with the image</a> and monotonicity give \\(L_{a;0,b}(gE_a)=gL_{a;0,b}(E_a)\\le gE_b\\). Now take \\(s+b=a\\) and denote the starting twist on the source coordinates by \\(T_s\\). By the upper comparison for \\(E\\),</p><div class=\"formula\">\\(gE_b\\le gL_{a;s,b}(E_a)=gL_{a;s,b}(E_a\\wedge T_s)=L_{a;s,b}(g(E_a\\wedge T_s))\\le L_{a;s,b}(gE_a).\\)</div><p>The first equality uses <a href=\"#X037007N00003\">invariance under intersection with the starting twist</a>. This intersection allows <a href=\"#X033577N00023\">the matrix image law</a> in the second equality. The last step uses monotonicity of the image and the layer.</p>"
   },
   {
     "id": "X047176N00011",
@@ -105,9 +105,9 @@
     "end": 47,
     "name": "ShtukaTheory.Layer.layerAt_ker",
     "kind": "Lemma",
-    "title": "The upper layer of a reduced kernel intersection",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. For an <a href=\"#X047176N00008\">upper layer</a> with s + b = a,</p><div class=\"formula\">L<sub>a,s,b</sub>(ρₐ(X) ∧ ker f) = ρ<sub>b</sub>(X) ∧ ker f.</div>",
-    "proof": "<p>The end twist is zero because the layer reaches a. This gives the meet identity for the layer. Write ker f as <a href=\"#X047176N00005\">the reduction of the same kernel</a>. Passage to the layer changes reduction depth from a to b on both factors.</p>"
+    "title": "Top layers preserve intersections with kernels",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models, let \\(X\\) be a subobject on finite coordinates and \\(f\\) an integer matrix from them to another finite set. At any place \\(v\\), if a <a href=\"#X047176N00008\">layer</a> satisfies \\(s+b=a\\), then</p><div class=\"formula\">\\(L_{a;s,b}(\\rho_aX\\wedge\\ker f)=\\rho_bX\\wedge\\ker f.\\)</div>",
+    "proof": "<p>At the terminal depth \\(s+b=a\\) the twist is <a href=\"#X035978N00003\">the bottom element</a>, so it lies in the kernel. Hence <a href=\"#X037007N00016\">the layer respects this meet</a>. By <a href=\"#X047176N00005\">reduction of kernels</a> write the kernel as \\(\\rho_a(\\ker f)\\). Apply <a href=\"#X033577N00025\">the layer identity for reductions</a> to both factors, then identify the reduced kernel at depth \\(b\\) with the local kernel there.</p>"
   },
   {
     "id": "X047176N00012",
@@ -115,9 +115,9 @@
     "end": 51,
     "name": "ShtukaTheory.Layer.stair_ker",
     "kind": "Lemma",
-    "title": "Compatibility for the kernel family",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. The family Eₐ = ρₐ(X) ∧ ker f satisfies <a href=\"#X047176N00008\">the two layer inequalities</a>.</p>",
-    "proof": "<p>For a lower layer the image of a meet is at most the meet of the images. Each reduction passes to depth b and <a href=\"#X047176N00005\">the kernel remains fixed</a>. For an upper layer use <a href=\"#X047176N00011\">the exact identity</a>.</p>"
+    "title": "Kernel intersections form a stair",
+    "body": "<p>Let \\(v\\) be a place in a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models, \\(X\\) a subobject on finite coordinates and \\(f\\) an integer matrix from them to another finite set. Then \\(E_a=\\rho_aX\\wedge\\ker f\\) is a <a href=\"#X047176N00008\">stair</a>.</p>",
+    "proof": "<p>By monotonicity a lower layer of a meet lies below the meet of the two layers. Each layer of a reduction is the reduction at the new depth, and <a href=\"#X047176N00005\">kernels are reductions of their global counterparts</a>. Thus \\(L_{a;0,b}(E_a)\\le E_b\\). For a layer ending at \\(a\\) the <a href=\"#X047176N00011\">top-layer identity</a> gives equality, in particular the required upper inequality.</p>"
   },
   {
     "id": "X047176N00013",
@@ -125,9 +125,9 @@
     "end": 61,
     "name": "ShtukaTheory.Layer.rk_halves",
     "kind": "Lemma",
-    "title": "Ranks of the two half layers",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. For a &gt; 0 and Z at depth 2a,</p><div class=\"formula\">rk L<sub>2a,0,a</sub>(Z) + rk L<sub>2a,a,a</sub>(Z) = 2 rk Z.</div>",
-    "proof": "<p>The layer-rank formula multiplies each rank by its length a and gives 2a times the loss of rank between intersection with the initial and final twists. In the sum the two middle twists cancel, the initial twist is top and the final twist is bottom. Divide by a.</p>"
+    "title": "The mean of the two half-layer ranks",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models take a place \\(v\\), \\(a&gt;0\\) and a local subobject \\(Z\\) on finite coordinates at depth \\(2a\\). Its two half layers satisfy</p><div class=\"formula\">\\(\\operatorname{rk}L_{2a;0,a}(Z)+\\operatorname{rk}L_{2a;a,a}(Z)=2\\operatorname{rk}Z.\\)</div>",
+    "proof": "<p>Write \\(T_a\\) for the middle twist on the given coordinates. The twists at zero and \\(2a\\) are respectively top and bottom. Thus the <a href=\"#X033577N00022\">layer rank formula</a> gives</p><div class=\"formula\">\\(\\begin{aligned}a\\operatorname{rk}L_{2a;0,a}(Z)&amp;=2a(\\operatorname{rk}Z-\\operatorname{rk}(Z\\wedge T_a)),\\\\ a\\operatorname{rk}L_{2a;a,a}(Z)&amp;=2a\\operatorname{rk}(Z\\wedge T_a).\\end{aligned}\\)</div><p>Add the two identities and cancel the positive factor \\(a\\).</p>"
   },
   {
     "id": "X047176N00014",
@@ -135,8 +135,8 @@
     "end": 64,
     "name": "ShtukaTheory.Layer.Rep",
     "kind": "Definition",
-    "title": "Representing a family by a kernel and an image",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. A family Eₐ on coordinates I has a representation of size at most n ∈ ℝ if there are finite sets J,K with |J| ≤ n, a global subobject X on J and integer matrices f from J to K and g from J to I such that for every real a,</p><div class=\"formula\">Eₐ = g<sub>∗</sub>(ρₐ(X) ∧ ker f).</div><p>All the representing data are chosen independently of depth.</p>",
+    "title": "A uniform matrix representation across all depths",
+    "body": "<p>Fix a place \\(v\\) in a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models. On a finite coordinate set \\(I\\) let \\(E_a\\) be a family of local subobjects at real depths \\(a\\). For \\(n\\in\\mathbb R\\) say that \\(E\\) has a representation of size at most \\(n\\) if there are finite sets \\(J,K\\), a global subobject \\(X\\) on \\(J\\), and integer matrices \\(f\\colon J\\to K\\), \\(g\\colon J\\to I\\) such that</p><div class=\"formula\">\\(\\#J\\le n,\\qquad E_a=g(\\rho_a X\\wedge\\ker f)\\quad\\text{for every }a\\in\\mathbb R.\\)</div><p>Here matrix arrows specify the source and target coordinates. The same \\(X,f,g\\) must work at every depth.</p>",
     "proof": ""
   },
   {
@@ -145,9 +145,9 @@
     "end": 70,
     "name": "ShtukaTheory.Layer.Rep.red",
     "kind": "Lemma",
-    "title": "Representing a single reduction",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. For X on a finite set I, the family a ↦ ρₐ(X) has a <a href=\"#X047176N00014\">representation</a> of size at most |I|.</p>",
-    "proof": "<p>Take J = I, a singleton K, the zero constraint matrix and the identity output matrix. The kernel condition imposes no restriction.</p>"
+    "title": "Representing a family of reductions",
+    "body": "<p>Let \\(v\\) be a place in a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models and \\(X\\) a subobject on a finite coordinate set \\(I\\). The family \\(E_a=\\rho_aX\\) has a <a href=\"#X047176N00014\">representation</a> of size at most \\(\\#I\\).</p>",
+    "proof": "<p>Use source \\(J=I\\), constraint target a singleton, \\(f\\) the zero matrix and \\(g\\) the identity. The kernel is the full source, so intersecting with it and then applying the identity returns \\(\\rho_aX\\) at every depth. The source bound holds with equality.</p>"
   },
   {
     "id": "X047176N00016",
@@ -155,9 +155,9 @@
     "end": 83,
     "name": "ShtukaTheory.Layer.Rep.sup",
     "kind": "Lemma",
-    "title": "Combining representations for a join",
-    "body": "<p>If E and E′ on the same finite coordinates have <a href=\"#X047176N00014\">representations</a> of sizes at most m and n at the same place, then their pointwise join has one of size at most m + n.</p>",
-    "proof": "<p>Use the product of the two global subobjects on the disjoint union of the input coordinates. The <a href=\"#X003305N00012\">paired matrix</a> applies f to the first block and f′ to the second. Its kernel imposes both old constraints by <a href=\"#X047176N00004\">the zero test</a>. Use g on the first block plus g′ on the second as output. Reduction preserves this product. Combining the witnesses for a sum gives an input tuple, and splitting the tuple gives a sum in the join. The input cardinalities add.</p>"
+    "title": "Adding representation sizes under joins",
+    "body": "<p>Suppose two families \\(E,E'\\) at the same place on the same finite coordinates have <a href=\"#X047176N00014\">representations</a> of sizes at most \\(m,n\\) respectively. Their pointwise join has a representation of size at most \\(m+n\\).</p>",
+    "proof": "<p>Let the two representations have data \\((J,K,X,f,g)\\) and \\((J',K',X',f',g')\\). Use source \\(J\\sqcup J'\\), subobject \\(X\\times X'\\), and constraint target \\(K\\sqcup K'\\). The <a href=\"#X003305N00012\">paired constraint</a> and output are</p><div class=\"formula\">\\(F(y,z)=(fy,f'z),\\qquad G(y,z)=gy+g'z.\\)</div><p>The source has size \\(\\#J+\\#J'\\le m+n\\). Reduction preserves products, and <a href=\"#X047176N00004\">vanishing on a disjoint union</a> gives \\(F(y,z)=0\\) exactly when \\(fy=0\\) and \\(f'z=0\\). Consequently every permitted pair produces a sum of one element of \\(E_a\\) and one of \\(E'_a\\). Conversely any element of their join is such a sum. Choose witnesses \\(y,z\\) for the two summands and combine them into a permitted pair with the required output. This establishes equality at every depth.</p>"
   },
   {
     "id": "X047176N00017",
@@ -165,9 +165,9 @@
     "end": 97,
     "name": "ShtukaTheory.Layer.Rep.inf",
     "kind": "Lemma",
-    "title": "Combining representations for a meet",
-    "body": "<p>If E and E′ on the same finite coordinates have <a href=\"#X047176N00014\">representations</a> of sizes at most m and n at the same place, then their pointwise meet has one of size at most m + n.</p>",
-    "proof": "<p>On the product of the two inputs impose f(x) = 0, f′(y) = 0 and g′(y) − g(x) = 0 by a single paired matrix. Output g(x). Two witnesses of membership in the meet give a combined tuple satisfying this constraint. Conversely a tuple gives membership in each image because their outputs agree. Only the two input blocks count toward the size bound.</p>"
+    "title": "Adding representation sizes under meets",
+    "body": "<p>If \\(E,E'\\) at the same place on the same finite coordinate set \\(I\\) have <a href=\"#X047176N00014\">representations</a> of sizes at most \\(m,n\\), their pointwise meet has a representation of size at most \\(m+n\\).</p>",
+    "proof": "<p>Write \\((J,K,X,f,g)\\) and \\((J',K',X',f',g')\\) for the given data. Take \\(J\\sqcup J'\\) as source and \\(X\\times X'\\) as global subobject. Use constraint target \\((K\\sqcup K')\\sqcup I\\), with</p><div class=\"formula\">\\(F(y,z)=((fy,f'z),g'z-gy),\\qquad G(y,z)=gy.\\)</div><p>The source size is bounded by \\(m+n\\). Reduction preserves the product. Thus a permitted pair has its two components in the respective reductions, satisfies both kernel constraints, and has \\(gy=g'z\\). Its output lies in both images. Conversely a member of the intersection has separate witnesses \\(y,z\\) with both outputs equal to that member, so the pair satisfies all three constraints and produces it.</p>"
   },
   {
     "id": "X047176N00018",
@@ -175,9 +175,9 @@
     "end": 103,
     "name": "ShtukaTheory.Layer.Rep.eval",
     "kind": "Lemma",
-    "title": "A representation for every reduced lattice formula",
-    "body": "<p>Fix a <a href=\"#X011158N00019\">world</a> L with sheaves, places and local models. At a place v write ρₐ for reduction at depth a, and use finite coordinate sets. Given any assignment x ↦ Xₓ of one-coordinate subobjects and any <a href=\"#X046172N00036\">formula</a> p, its <a href=\"#X046172N00037\">evaluation</a> at x ↦ ρₐ(Xₓ) has a <a href=\"#X047176N00014\">representation</a> of size at most <a href=\"#X047176N00001\">n(p)</a>.</p>",
-    "proof": "<p>A variable has a <a href=\"#X047176N00015\">one-coordinate representation</a>. At a meet use <a href=\"#X047176N00017\">the meet construction</a>, and at a join use <a href=\"#X047176N00016\">the join construction</a>. Both add the two size bounds just as in the count of leaves.</p>"
+    "title": "The size of a representation for a lattice formula",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with sheaves, places and local models, fix a place \\(v\\), a label set \\(A\\) and \\(f\\colon A\\to L_1\\). For every <a href=\"#X046172N00036\">formula</a> \\(p\\) over \\(A\\) the family obtained by <a href=\"#X046172N00037\">evaluating</a> \\(p\\) at \\(x\\mapsto\\rho_af(x)\\) has a <a href=\"#X047176N00014\">representation</a> of size at most its <a href=\"#X047176N00001\">leaf count</a> \\(\\ell(p)\\).</p>",
+    "proof": "<p>Induct on \\(p\\). A variable gives a <a href=\"#X047176N00015\">family of reductions</a> on one coordinate, of size at most \\(1\\). The <a href=\"#X047176N00017\">meet construction</a> and <a href=\"#X047176N00016\">join construction</a> each add the two source bounds. This is precisely the recursion for the leaf count, so the bound follows at every step.</p>"
   },
   {
     "id": "X047176N00019",
@@ -185,9 +185,9 @@
     "end": 108,
     "name": "ShtukaTheory.Layer.Rep.stair",
     "kind": "Lemma",
-    "title": "Layer inequalities for a represented family",
-    "body": "<p>Every family with a <a href=\"#X047176N00014\">representation</a> satisfies <a href=\"#X047176N00008\">the two layer inequalities</a>.</p>",
-    "proof": "<p>Write the family as the direct image under g of ρₐ(X) ∧ ker f. The latter has <a href=\"#X047176N00012\">the required compatibility</a>, which is <a href=\"#X047176N00010\">preserved by direct image</a>.</p>"
+    "title": "A represented family is a stair",
+    "body": "<p>At any place, every family with a <a href=\"#X047176N00014\">representation</a> of size at most some real \\(n\\) satisfies the <a href=\"#X047176N00008\">stair conditions</a>.</p>",
+    "proof": "<p>Write \\(E_a=g(\\rho_aX\\wedge\\ker f)\\) using a common representation. The <a href=\"#X047176N00012\">kernel intersections form a stair</a> and <a href=\"#X047176N00010\">taking the matrix image</a> under \\(g\\) preserves that property. This gives both comparisons for \\(E\\).</p>"
   },
   {
     "id": "X047176N00020",
@@ -195,9 +195,9 @@
     "end": 124,
     "name": "ShtukaTheory.Layer.Rep.layers",
     "kind": "Lemma",
-    "title": "Two monotone functions controlling the layer loss",
-    "body": "<p>At a regular v let E have a <a href=\"#X047176N00014\">representation</a> of size at most n. There are real functions k,l on ℝ, both nonincreasing on the positive half-line and valued in [0,n] everywhere, such that rk Eₐ = k(a) − l(a) for all a. For each a &gt; 0 one also has</p><div class=\"formula\">rk E<sub>2a</sub> − rk L<sub>2a,0,a</sub>(E<sub>2a</sub>) ≤ k(a) + l(a) − k(2a) − l(2a).</div>",
-    "proof": "<p>Write Yₐ = ρₐ(X) ∧ ker f. Set k(a) = rk Yₐ and l(a) = rk(Yₐ ∧ ker g). The second intersection uses the kernel of the pair (f,g), so both functions are <a href=\"#X047176N00007\">nonincreasing</a> on positive depths. Their values lie between zero and the <a href=\"#X006430N00018\">input cardinality bound</a>. By <a href=\"#X006430N00006\">rank exactness</a> their difference is rk Eₐ.</p><p>Let D be the lower half of Y<sub>2a</sub>. The <a href=\"#X047176N00012\">lower-layer inclusion</a> gives D ≤ Yₐ. By <a href=\"#X047176N00011\">upper-layer equality</a> and <a href=\"#X047176N00013\">the half-rank formula</a>, rk D = 2k(2a) − k(a). The image of D under g is the <a href=\"#X047176N00009\">lower half</a> of E<sub>2a</sub>. By <a href=\"#X006430N00023\">contraction under direct image</a>, rk Eₐ − rk(g<sub>∗</sub>D) ≤ k(a) − rk D. Substitute the formulas for rk D, rk Eₐ and rk E<sub>2a</sub> to obtain the displayed estimate.</p>"
+    "title": "Two monotone ranks control the lower-layer error",
+    "body": "<p>Let \\(v\\) be regular and \\(E\\) a family with a <a href=\"#X047176N00014\">representation</a> of size at most \\(n\\). There exist functions \\(k,k'\\colon\\mathbb R\\to\\mathbb R\\), both nonincreasing on \\((0,\\infty)\\), such that for every real \\(a\\) their values lie in \\([0,n]\\) and \\(\\operatorname{rk}E_a=k(a)-k'(a)\\). Moreover, for \\(a&gt;0\\),</p><div class=\"formula\">\\(\\operatorname{rk}E_{2a}-\\operatorname{rk}L_{2a;0,a}(E_{2a})\\le k(a)+k'(a)-k(2a)-k'(2a).\\)</div>",
+    "proof": "<p>Choose representation data \\((J,K,X,f,g)\\) and put \\(A_a=\\rho_aX\\wedge\\ker f\\). Take</p><div class=\"formula\">\\(k(a)=\\operatorname{rk}A_a,\\qquad k'(a)=\\operatorname{rk}(\\rho_aX\\wedge\\ker(f,g)).\\)</div><p>Both functions are <a href=\"#X047176N00007\">nonincreasing at positive depths</a>. They are nonnegative and <a href=\"#X006430N00018\">bounded by the number of source coordinates</a>, hence by \\(n\\). The joint kernel imposes \\(f=0\\) and \\(g=0\\), so its intersection with \\(\\rho_aX\\) is \\(A_a\\wedge\\ker g\\). Now <a href=\"#X006430N00006\">rank exactness</a> for \\(g\\) gives \\(\\operatorname{rk}E_a=k(a)-k'(a)\\).</p><p>Write \\(L_-=L_{2a;0,a}\\) and \\(L_+=L_{2a;a,a}\\). We have \\(L_-A_{2a}\\le A_a\\) by <a href=\"#X047176N00012\">the stair property</a>, and \\(L_+A_{2a}=A_a\\) by <a href=\"#X047176N00011\">the top-layer identity</a>. Hence <a href=\"#X047176N00013\">the half-layer rank formula</a> gives \\(\\operatorname{rk}L_-A_{2a}=2k(2a)-k(a)\\). By <a href=\"#X047176N00009\">commutation with lower layers</a> the images of the nested pair under \\(g\\) are \\(L_-E_{2a}\\le E_a\\). Distance between nested subobjects is their rank difference. The <a href=\"#X006430N00023\">contraction of distance by \\(g\\)</a> therefore gives</p><div class=\"formula\">\\(\\operatorname{rk}E_a-\\operatorname{rk}L_-E_{2a}\\le k(a)-\\operatorname{rk}L_-A_{2a}=2(k(a)-k(2a)).\\)</div><p>Add \\(\\operatorname{rk}E_{2a}-\\operatorname{rk}E_a\\) and substitute the two rank differences \\(k-k'\\) to obtain the bound.</p>"
   },
   {
     "id": "X047176N00021",
@@ -205,8 +205,8 @@
     "end": 130,
     "name": "ShtukaTheory.Layer.Rep.exists_tendsto",
     "kind": "Lemma",
-    "title": "Convergence of represented ranks at depth zero",
-    "body": "<p>At a regular v the ranks of any <a href=\"#X047176N00014\">represented family</a> have a finite real limit as a tends to zero through positive values.</p>",
-    "proof": "<p>Use the decomposition <a href=\"#X047176N00020\">rk Eₐ = k(a) − l(a)</a>. Each nonincreasing function is bounded above by n on the positive half-line, so each has a finite right limit at zero. Subtract those limits.</p>"
+    "title": "A limiting rank as the depth tends to zero",
+    "body": "<p>Let \\(v\\) be regular. For every family \\(E\\) admitting a <a href=\"#X047176N00014\">representation</a> of size at most some real \\(n\\), there exists a real \\(x\\) such that \\(\\operatorname{rk}E_a\\to x\\) as \\(a\\downarrow0\\).</p>",
+    "proof": "<p>Use <a href=\"#X047176N00020\">the two monotone rank functions</a> \\(k,k'\\). On the positive half-line both are nonincreasing and bounded above by \\(n\\). Thus each has a finite right limit at zero, equal to its supremum over positive arguments. Since \\(\\operatorname{rk}E_a=k(a)-k'(a)\\), subtracting the limits proves convergence to the difference of these suprema.</p>"
   }
 ]

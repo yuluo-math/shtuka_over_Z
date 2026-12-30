@@ -5,9 +5,9 @@
     "end": 10,
     "name": "ShtukaTheory.Gluing.Points.l1_eq",
     "kind": "Lemma",
-    "title": "Extending a sum of coefficient sizes",
-    "body": "<p>For an integral polynomial f and any finite set s containing its support, <a href=\"#X009052N00020\">L(f)</a> = ∑<sub>μ∈s</sub> ∣c<sub>μ</sub>(f)∣.</p>",
-    "proof": "<p>The extra coefficients are zero.</p>"
+    "title": "Computing coefficient length on a larger set",
+    "body": "<p>Let \\(f\\in\\mathbb Z[X_1,\\ldots,X_e]\\) and let \\(S\\) be any finite set of exponents containing its support. Its <a href=\"#X009052N00020\">coefficient length</a> satisfies \\(L(f)=\\sum_{\\mu\\in S}\\lvert c_\\mu(f)\\rvert\\).</p>",
+    "proof": "<p>For every \\(\\mu\\in S\\setminus\\operatorname{supp}f\\) the coefficient is zero. Extending the defining sum by these terms leaves it unchanged.</p>"
   },
   {
     "id": "X011355N00002",
@@ -15,9 +15,9 @@
     "end": 15,
     "name": "ShtukaTheory.Gluing.Points.l1_add",
     "kind": "Lemma",
-    "title": "Length of a sum",
-    "body": "<p>For integral polynomials f,g we have <a href=\"#X009052N00020\">L(f+g)</a> ≤ L(f)+L(g).</p>",
-    "proof": "<p>Use <a href=\"#X011355N00001\">the union of the two supports</a> for all three sums and apply the triangle inequality to each coefficient.</p>"
+    "title": "Subadditivity of coefficient length",
+    "body": "<p>For integral polynomials \\(f,g\\) in \\(e\\) variables, <a href=\"#X009052N00020\">coefficient length</a> satisfies \\(L(f+g)\\le L(f)+L(g)\\).</p>",
+    "proof": "<p>The union of the two supports also contains the support of \\(f+g\\). <a href=\"#X011355N00001\">Compute all three lengths there</a> and sum \\(\\lvert c_\\mu(f)+c_\\mu(g)\\rvert\\le\\lvert c_\\mu(f)\\rvert+\\lvert c_\\mu(g)\\rvert\\) over that union.</p>"
   },
   {
     "id": "X011355N00003",
@@ -26,8 +26,8 @@
     "name": "ShtukaTheory.Gluing.Points.l1_sum",
     "kind": "Lemma",
     "title": "Length of a finite sum",
-    "body": "<p>For any finite family of integral polynomials, <a href=\"#X009052N00020\">L(∑ⱼ fⱼ)</a> ≤ ∑ⱼ L(fⱼ).</p>",
-    "proof": "<p>Start with L(0) = 0 and iterate <a href=\"#X011355N00002\">subadditivity</a>.</p>"
+    "body": "<p>For any family of integral polynomials \\(f_j\\) in \\(e\\) variables indexed by a finite set \\(S\\), one has \\(L(\\sum_{j\\in S} f_j)\\le\\sum_{j\\in S}L(f_j)\\) for the <a href=\"#X009052N00020\">coefficient length</a>.</p>",
+    "proof": "<p>The zero polynomial has empty support, so \\(L(0)=0\\). Each time a term \\(f_j\\) is added to a partial sum, <a href=\"#X011355N00002\">subadditivity</a> increases the bound by at most \\(L(f_j)\\). This proves the claim by finite induction.</p>"
   },
   {
     "id": "X011355N00004",
@@ -36,8 +36,8 @@
     "name": "ShtukaTheory.Gluing.Points.l1_monomial",
     "kind": "Lemma",
     "title": "Length of a monomial",
-    "body": "<p>For integer c, <a href=\"#X009052N00020\">L(cX<sup>μ</sup>)</a> = ∣c∣.</p>",
-    "proof": "<p>By <a href=\"#X011355N00001\">extending the support</a> to {μ}, only c contributes, including when it is zero.</p>"
+    "body": "<p>For \\(\\mu\\in\\mathbb N^e\\) and \\(c\\in\\mathbb Z\\) the <a href=\"#X009052N00020\">coefficient length</a> satisfies \\(L(cX^\\mu)=\\lvert c\\rvert\\).</p>",
+    "proof": "<p>The support is contained in \\(\\{\\mu\\}\\), even when \\(c=0\\). <a href=\"#X011355N00001\">Summing over that singleton</a> gives the absolute value of the coefficient at \\(\\mu\\).</p>"
   },
   {
     "id": "X011355N00005",
@@ -45,9 +45,9 @@
     "end": 26,
     "name": "ShtukaTheory.Gluing.Points.l1_mul",
     "kind": "Lemma",
-    "title": "Length of a product",
-    "body": "<p>For integral polynomials f,g we have <a href=\"#X009052N00020\">L(fg)</a> ≤ L(f)L(g).</p>",
-    "proof": "<p>Expand into products of monomials. Apply <a href=\"#X011355N00003\">the sum estimate</a> twice and <a href=\"#X011355N00004\">the monomial formula</a>. The sum of the products of absolute coefficients factors as L(f)L(g).</p>"
+    "title": "Submultiplicativity of coefficient length",
+    "body": "<p>If \\(f,g\\in\\mathbb Z[X_1,\\ldots,X_e]\\), their <a href=\"#X009052N00020\">coefficient lengths</a> satisfy \\(L(fg)\\le L(f)L(g)\\).</p>",
+    "proof": "<p>Expand both polynomials and distribute the product over their finite sums. Apply the <a href=\"#X011355N00003\">sum inequality</a> to both indices and the <a href=\"#X011355N00004\">monomial formula</a> to each term. This gives</p><div class=\"formula\">\\(L(fg)\\le\\sum_{\\mu,\\nu}\\lvert c_\\mu(f)c_\\nu(g)\\rvert=\\left(\\sum_\\mu\\lvert c_\\mu(f)\\rvert\\right)\\left(\\sum_\\nu\\lvert c_\\nu(g)\\rvert\\right),\\)</div><p>where the indices run over the respective supports. The last product is \\(L(f)L(g)\\).</p>"
   },
   {
     "id": "X011355N00006",
@@ -55,8 +55,8 @@
     "end": 28,
     "name": "ShtukaTheory.Gluing.Points.mx",
     "kind": "Definition",
-    "title": "Vanishing at an integral point modulo p",
-    "body": "<p>For p ≥ 0 and y ∈ ℤ<sup>e</sup> let 𝔪(p,y) be the inverse image of (p) ⊆ ℤ under evaluation at y on ℤ[X₁,…,Xₑ].</p>",
+    "title": "Vanishing at an integer tuple modulo a modulus",
+    "body": "<p>For \\(p\\in\\mathbb N\\) and \\(y\\in\\mathbb Z^e\\), let \\(\\mathfrak m(p,y)\\) be the inverse image of \\((p)\\subseteq\\mathbb Z\\) under evaluation at \\(y\\) on \\(\\mathbb Z[X_1,\\ldots,X_e]\\). For prime \\(p\\) this is the ideal of the point obtained by reducing \\(y\\) modulo \\(p\\).</p>",
     "proof": ""
   },
   {
@@ -65,9 +65,9 @@
     "end": 30,
     "name": "ShtukaTheory.Gluing.Points.mem_maximalIdeal_iff_dvd_eval",
     "kind": "Lemma",
-    "title": "The divisibility test for vanishing",
-    "body": "<p>We have f ∈ <a href=\"#X011355N00006\">𝔪(p,y)</a> exactly when p divides f(y).</p>",
-    "proof": "<p>Membership in a principal ideal is divisibility by its generator.</p>"
+    "title": "A divisibility test for vanishing",
+    "body": "<p>Let \\(f\\in\\mathbb Z[X_1,\\ldots,X_e]\\), \\(p\\in\\mathbb N\\) and \\(y\\in\\mathbb Z^e\\). Then \\(f\\) belongs to <a href=\"#X011355N00006\">the vanishing ideal</a> \\(\\mathfrak m(p,y)\\) if and only if \\(p\\mid f(y)\\) in \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Membership in the inverse image means \\(f(y)\\in(p)\\). This is equivalent to \\(f(y)=pa\\) for some integer \\(a\\), precisely the stated divisibility.</p>"
   },
   {
     "id": "X011355N00008",
@@ -76,7 +76,7 @@
     "name": "ShtukaTheory.Gluing.Points.jet",
     "kind": "Definition",
     "title": "The ideal defining first jets",
-    "body": "<p>Put J(p,y) = <a href=\"#X011355N00006\">𝔪(p,y)</a>² + (p) in the integral polynomial ring.</p>",
+    "body": "<p>For a modulus \\(p\\in\\mathbb N\\) and \\(y\\in\\mathbb Z^e\\), put</p><div class=\"formula\">\\(J(p,y)=\\mathfrak m(p,y)^2+(p)\\subseteq\\mathbb Z[X_1,\\ldots,X_e],\\)</div><p>where \\(\\mathfrak m(p,y)\\) is the <a href=\"#X011355N00006\">vanishing ideal</a>. The class of a polynomial modulo \\(J(p,y)\\) retains its first jet at the residue of \\(y\\).</p>",
     "proof": ""
   },
   {
@@ -85,9 +85,9 @@
     "end": 34,
     "name": "ShtukaTheory.Gluing.Points.mul_mem_jet",
     "kind": "Lemma",
-    "title": "Two vanishing factors kill a first jet",
-    "body": "<p>If f,g belong to <a href=\"#X011355N00006\">𝔪(p,y)</a>, then fg belongs to <a href=\"#X011355N00008\">J(p,y)</a>.</p>",
-    "proof": "<p>The product lies in the square of the ideal, the first summand of J(p,y).</p>"
+    "title": "Products with zero first jet",
+    "body": "<p>If integral polynomials \\(f,g\\) lie in <a href=\"#X011355N00006\">the vanishing ideal</a> \\(\\mathfrak m(p,y)\\), their product lies in <a href=\"#X011355N00008\">the jet ideal</a> \\(J(p,y)\\).</p>",
+    "proof": "<p>The product belongs to \\(\\mathfrak m(p,y)\\mathfrak m(p,y)\\) by the definition of ideal multiplication. This square is contained in its sum with \\((p)\\).</p>"
   },
   {
     "id": "X011355N00010",
@@ -96,8 +96,8 @@
     "name": "ShtukaTheory.Gluing.Points.exists_affine",
     "kind": "Lemma",
     "title": "A short affine representative of a first jet",
-    "body": "<p>Given p &gt; 0, y ∈ ℤ<sup>e</sup> and an integral polynomial f, there is an affine w with <a href=\"#X009052N00020\">L(w)</a> ≤ (e+1)p and f−w ∈ <a href=\"#X011355N00008\">J(p,y)</a>.</p>",
-    "proof": "<p>Build an affine representative by polynomial induction. Constants and sums are immediate. If f is represented by A and t = A(y), represent Xₖf by yₖ(A−t)+tXₖ. Indeed (A−t)(Xₖ−yₖ) belongs to J by <a href=\"#X011355N00009\">the product criterion</a>. Reduce the e+1 coefficients modulo p. This changes the polynomial by a multiple of p, and <a href=\"#X011355N00003\">subadditivity</a> with <a href=\"#X011355N00004\">the monomial formula</a> gives the bound.</p>"
+    "body": "<p>For \\(p&gt;0\\) integral, \\(y\\in\\mathbb Z^e\\) and \\(f\\in\\mathbb Z[X_1,\\ldots,X_e]\\), there is a polynomial \\(w\\) of total degree at most one and <a href=\"#X009052N00020\">length</a> at most \\((e+1)p\\) with \\(f-w\\in J(p,y)\\) for the <a href=\"#X011355N00008\">jet ideal</a>.</p>",
+    "proof": "<p>First construct an affine representative \\(A=c+\\sum_l a_l X_l\\) without bounds. A constant represents itself, and representatives add. Suppose \\(f-A\\in J(p,y)\\) and put \\(t=A(y)\\). Then</p><div class=\"formula\">\\(X_k f-\\bigl(y_k(A-t)+tX_k\\bigr)=X_k(f-A)+(A-t)(X_k-y_k).\\)</div><p>The first term belongs to the ideal. Both factors of the last product vanish at \\(y\\), so <a href=\"#X011355N00009\">their product has zero first jet</a>. The expression in parentheses is affine. This proves existence by induction using multiplication by variables and addition.</p><p>Replace \\(c,a_l\\) by their least nonnegative residues modulo \\(p\\). Each coefficient changes by a multiple of \\(p\\), so the resulting affine polynomial \\(w\\) represents the same jet. Each of its \\(e+1\\) coefficients has absolute value at most \\(p\\). By <a href=\"#X011355N00003\">subadditivity</a> and <a href=\"#X011355N00004\">the monomial formula</a>, \\(L(w)\\le(e+1)p\\).</p>"
   },
   {
     "id": "X011355N00011",
@@ -105,9 +105,9 @@
     "end": 84,
     "name": "ShtukaTheory.Gluing.Points.exists_vanishing",
     "kind": "Lemma",
-    "title": "A short polynomial vanishing at selected residues",
-    "body": "<p>Let Q be a finite set of positive integers, yₚ ∈ ℤ<sup>e</sup>, and H,k ≥ 0 integers with ∏<sub>p∈Q</sub> p &lt; H<sup>kᵉ</sup>. Some nonzero integral u has total degree ≤ ek, <a href=\"#X009052N00020\">L(u)</a> ≤ k<sup>e</sup>H and u ∈ <a href=\"#X011355N00006\">𝔪(p,yₚ)</a> for every p ∈ Q.</p>",
-    "proof": "<p>Use all polynomials with exponents in [0,k)<sup>e</sup> and coefficients in [0,H). The coefficient arrays outnumber the possible tuples of evaluation residues, so two distinct arrays agree modulo every prescribed modulus. Their difference is nonzero since the monomials are distinct, and satisfies <a href=\"#X011355N00007\">the divisibility tests</a>. Each exponent sum is at most ek. Sum the <a href=\"#X011355N00004\">monomial lengths</a> using <a href=\"#X011355N00003\">subadditivity</a>.</p>"
+    "title": "A small polynomial vanishing at prescribed residues",
+    "body": "<p>Let \\(Q\\) be a finite set of positive integers with tuples \\(y_p\\in\\mathbb Z^e\\). Suppose \\(H,k\\in\\mathbb N\\) satisfy \\(\\prod_{p\\in Q}p&lt;H^{k^e}\\). There is a nonzero integral polynomial \\(u\\) of total degree at most \\(ek\\) and <a href=\"#X009052N00020\">length</a> at most \\(k^e H\\) belonging to <a href=\"#X011355N00006\">the ideal</a> \\(\\mathfrak m(p,y_p)\\) for every \\(p\\in Q\\).</p>",
+    "proof": "<p>Use the \\(k^e\\) monomials with \\(0\\le\\mu_j&lt;k\\) in every coordinate. The coefficient arrays with entries in \\(\\{0,\\ldots,H-1\\}\\) number \\(H^{k^e}\\). Send each array to the tuple of evaluations of its polynomial at \\(y_p\\) in \\(\\prod_{p\\in Q}\\mathbb Z/p\\mathbb Z\\). This product has only \\(\\prod_{p\\in Q}p\\) elements, so two distinct arrays have the same image.</p><p>Their polynomial difference \\(u\\) is nonzero since distinct exponents give distinct monomials. Each value \\(u(y_p)\\) is divisible by \\(p\\), giving the <a href=\"#X011355N00007\">required membership</a>. Each exponent sum is at most \\(ek\\) and each coefficient difference has absolute value at most \\(H\\). Now <a href=\"#X011355N00004\">monomial lengths</a> and <a href=\"#X011355N00003\">subadditivity</a> give \\(L(u)\\le k^eH\\).</p>"
   },
   {
     "id": "X011355N00012",
@@ -116,8 +116,8 @@
     "name": "ShtukaTheory.Gluing.Points.exists_interpolation",
     "kind": "Theorem",
     "title": "Simultaneous interpolation of first jets",
-    "body": "<p>Let P be a finite set of primes p ≤ Λ avoiding m, with yₚ ∈ ℤ<sup>e</sup>. Suppose for every Q ⊆ P of size below J there is an integral u of degree ≤ n and <a href=\"#X009052N00020\">length</a> ≤ B vanishing modulo q at y<sub>q</sub> for each q ∈ Q but nonzero modulo some p ∈ P at yₚ. Then one can select J primes in P so that for any target polynomials Tₚ an integral polynomial g satisfies</p><div class=\"formula\">deg g ≤ 2n+1, L(g) ≤ JmB²(e+1)Λ, Tₚ−mg ∈ <a href=\"#X011355N00008\">J(p,yₚ)</a></div><p>at each selected prime.</p>",
-    "proof": "<p>Start with no primes and g = 0. At each step choose u,p as in the hypothesis, independently of the targets. For a given interpolant g on the earlier primes put A = mu² and choose s with sA(yₚ) ≡ 1 modulo p. Then 1−A(2s−s²A) = (1−sA)² lies in the new jet ideal by <a href=\"#X011355N00009\">the product criterion</a>.</p><p>Take <a href=\"#X011355N00010\">a short affine representative</a> w of (Tₚ−mg)(2s−s²A) at p and replace g by g + u²w. The new error vanishes in the jet quotient and the earlier congruences persist because u² belongs to their jet ideals. Each step adds a polynomial of degree at most 2n+1 and length at most B²(e+1)Λ by <a href=\"#X011355N00005\">submultiplicativity</a>. Since an added prime forces m ≥ 1, <a href=\"#X011355N00002\">summing lengths</a> gives the claimed bound.</p>"
+    "body": "<p>Fix \\(m,n,B,\\Lambda,J\\in\\mathbb N\\) and tuples \\(y_p\\in\\mathbb Z^e\\). Let \\(P\\) be a finite set of primes \\(p\\le\\Lambda\\) with \\(p\\nmid m\\). Suppose that for every \\(Q\\subseteq P\\) with \\(\\#Q&lt;J\\) there exists an integral polynomial \\(u\\) of total degree at most \\(n\\) and <a href=\"#X009052N00020\">length</a> at most \\(B\\) which lies in \\(\\mathfrak m(q,y_q)\\) for all \\(q\\in Q\\) but fails to lie in \\(\\mathfrak m(p,y_p)\\) for some \\(p\\in P\\).</p><p>One can choose \\(Q\\subseteq P\\) of cardinality \\(J\\) such that for every family of integral target polynomials \\(T_p\\) in \\(e\\) variables there is an integral polynomial \\(g\\) with</p><div class=\"formula\">\\(\\deg g\\le2n+1,\\qquad L(g)\\le JmB^2(e+1)\\Lambda,\\)</div><p>and \\(T_p-mg\\in J(p,y_p)\\) for all \\(p\\in Q\\), where \\(J(p,y_p)\\) denotes the <a href=\"#X011355N00008\">jet ideal</a>.</p>",
+    "proof": "<p>Induct on the number of primes selected. For zero use the empty set and \\(g=0\\). Given the previous set \\(Q\\), choose \\(u,p\\) as in the hypothesis. Since \\(u\\) vanishes modulo all primes of \\(Q\\), we have \\(p\\notin Q\\). This enlarges the set independently of the targets.</p><p>Now fix targets and an interpolant \\(g\\) for the previous set. Put \\(A=mu^2\\) and \\(E=T_p-mg\\). Since \\(p\\) divides neither \\(m\\) nor \\(u(y_p)\\), choose \\(s\\in\\mathbb Z\\) with \\(sA(y_p)\\equiv1\\pmod p\\). Then \\(1-sA\\in\\mathfrak m(p,y_p)\\), and</p><div class=\"formula\">\\(1-A(2s-s^2A)=(1-sA)^2\\in J(p,y_p)\\)</div><p>by the <a href=\"#X011355N00009\">product criterion</a>. Choose a <a href=\"#X011355N00010\">short affine representative</a> \\(w\\) for \\(E(2s-s^2A)\\) and set \\(g'=g+u^2w\\). At \\(p\\) the new error is</p><div class=\"formula\">\\(T_p-mg'=E(1-sA)^2+A\\bigl(E(2s-s^2A)-w\\bigr)\\in J(p,y_p).\\)</div><p>For an earlier prime \\(q\\), \\(u^2\\in J(q,y_q)\\), so the correction preserves all previous congruences. The added term has degree at most \\(2n+1\\) and by <a href=\"#X011355N00005\">submultiplicativity</a> its length is at most \\(B^2(e+1)p\\le mB^2(e+1)\\Lambda\\), since \\(p\\nmid m\\) implies \\(m\\ge1\\). Applying <a href=\"#X011355N00002\">subadditivity</a> at each step gives the stated length bound.</p>"
   },
   {
     "id": "X011355N00013",
@@ -125,8 +125,8 @@
     "end": 165,
     "name": "ShtukaTheory.Gluing.Points.hensel",
     "kind": "Theorem",
-    "title": "Lifting first-jet equations by contraction",
-    "body": "<p>Let p be prime, y ∈ ℤ<sup>e</sup> and hₖ ∈ <a href=\"#X011355N00008\">J(p,y)</a> for every k. There exists z ∈ ℂ<sub>p</sub><sup>e</sup> with ‖zₖ−yₖ‖ ≤ 1/p and zₖ = yₖ−hₖ(z) for each k.</p>",
-    "proof": "<p>Put r = 1/p and take the closed sup-norm ball of radius r around y. Integral polynomials are bounded by one and 1-Lipschitz there by induction using the ultrametric inequality and the product difference formula. Elements of <a href=\"#X011355N00006\">𝔪(p,y)</a> have norm at most r at y by <a href=\"#X011355N00007\">divisibility</a>, hence throughout the ball.</p><p>A product of two such elements has norm and Lipschitz constant at most r, since each term of its difference includes a small factor. Multiples of p have the same two bounds. The bounds persist under addition and therefore hold for every hₖ. Thus z ↦ y−h(z) takes the complete ball to itself with contraction factor r &lt; 1. Its fixed point has the required properties.</p>"
+    "title": "Lifting first jets by a contraction",
+    "body": "<p>Let \\(p\\) be prime, \\(y\\in\\mathbb Z^e\\) and \\(h_1,\\ldots,h_e\\) integral polynomials in <a href=\"#X011355N00008\">the jet ideal</a> \\(J(p,y)\\). There exists \\(z\\in\\mathbb C_p^e\\) such that for all \\(k\\)</p><div class=\"formula\">\\(\\lVert z_k-y_k\\rVert\\le p^{-1},\\qquad z_k=y_k-h_k(z).\\)</div>",
+    "proof": "<p>Put \\(r=p^{-1}&lt;1\\) and let \\(S\\) be the closed ball of radius \\(r\\) around \\(y\\) in the maximum metric \\(d\\) on \\(\\mathbb C_p^e\\). Each coordinate in \\(S\\) has norm at most one, by the ultrametric inequality and integrality of \\(y_k\\). On \\(S\\) every integral polynomial \\(f\\) satisfies</p><div class=\"formula\">\\(\\lVert f(z)\\rVert\\le1,\\qquad\\lVert f(z)-f(z')\\rVert\\le d(z,z').\\)</div><p>Indeed constants have norm at most one and difference zero, and sums preserve the estimates. Multiplication by \\(X_k\\) preserves the first bound and the second follows by splitting the difference as \\(z_k(f(z)-f(z'))+f(z')(z_k-z'_k)\\). This proves both estimates by induction.</p><p>For \\(f\\) in <a href=\"#X011355N00006\">the vanishing ideal</a>, <a href=\"#X011355N00007\">divisibility</a> gives \\(f(y)=pa\\) for an integer \\(a\\). By <a href=\"#X009052N00027\">evaluation on integer tuples</a> and \\(\\lVert p\\rVert=r\\), we get \\(\\lVert f(y)\\rVert\\le r\\). The Lipschitz bound extends this estimate to every \\(z\\in S\\). If \\(a,b\\) are two such polynomials, \\(ab\\) has norm at most \\(r\\) on \\(S\\) and its difference</p><div class=\"formula\">\\(a(z)(b(z)-b(z'))+b(z')(a(z)-a(z'))\\)</div><p>has norm at most \\(r\\,d(z,z')\\). The same two bounds hold for \\(pf\\) with any integral polynomial \\(f\\), by \\(\\lVert p\\rVert=r\\). They persist under finite sums, hence hold throughout \\(\\mathfrak m(p,y)^2+(p)\\).</p><p>It follows that \\(\\Phi(z)=y-h(z)\\) carries \\(S\\) into itself and \\(d(\\Phi(z),\\Phi(z'))\\le r\\,d(z,z')\\). The ball is complete and contains \\(y\\). The contraction theorem gives a fixed point in \\(S\\), as required.</p>"
   }
 ]

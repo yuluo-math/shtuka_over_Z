@@ -26,6 +26,12 @@ def main():
     # actual texts, including anonymous examples, independently of the ledger.
     examples={v:k for k,v in edition['exampleNotes'].items()}
     written=Counter()
+    quality=read(REVIEW)
+    independent=read(ROOT/'content'/'independent-reviews.json')
+    for key,record in independent.items():
+        assert record['digest']==quality[key][0] and record['reference'].strip()
+    proof_targets, proof_texts=Counter(),Counter()
+    holes={tag(CHALLENGE,j) for j in read(LIB/'specification.json')['placeholders']}
     proof, placeholders = Counter(), Counter()
     for b in range(metadata['last']//metadata['batch']+1):
         for path,lines,division,uses,_,_,sha,h in unpack(LIB/'modules'/f'{b}.pack'):
@@ -43,6 +49,13 @@ def main():
             event=[(ln,tag(i,j)) for j,(ln,_,_) in enumerate(h,1)]
             event.extend((ln,f'E{i:06d}L{ln:06d}') for ln,name,kind in extras[1:])
             event.sort(key=lambda r:r[0])
+            for _,key in event:
+                if key in holes:continue
+                kind=metadata['kinds'][h[int(key[8:])-1][1]] if key.startswith('X') else next(k for ln,_,k in extras[1:] if ln==int(key[8:]))
+                if kind in ('theorem','lemma','example'):
+                    proof_targets[sid]+=1
+                    if key in quality and quality[key][1]==3 and quality[key][2]:
+                        proof_texts[sid]+=1
             if sid.startswith('11.') and event:
                 entries=read(LIB/'notes'/f'{i:06d}.json')
                 by_id={metadata['aliases'].get(e['id'],examples.get(e['id'],e['id'])):e for e in entries}
@@ -72,16 +85,20 @@ def main():
     cursor=[0]*n
     file_count=[0]*n
     checked=set()
-    quality=read(REVIEW)
+    digests=set()
     bysection=report['bySection']
     for file in sorted((LIB/'notes').glob('*.json')):
         for e in read(file):
-            k=metadata['aliases'].get(e['id'],e['id'])
+            k=metadata['aliases'].get(e['id'],examples.get(e['id'],e['id']))
             if k not in quality:
                 continue
             val=sha256(encode([metadata['revision']]+[e.get(a) for a in
                 ('id','title','kind','name','start','end','body','proof')])).hexdigest()
             assert val==quality[k][0],k
+            assert k not in digests, k
+            digests.add(k)
+            if quality[k][1]&2:
+                assert e['proof'].strip() and not e.get('placeholder'),k
     for vol, chapters in directory['volumes'].items():
         data=unpack(BOOK/f'{vol}.pack')
         for key,val in data['reviews'].items():
@@ -92,6 +109,9 @@ def main():
         assert ids==list(data['sections'])
         for sid,section in data['sections'].items():
             head=directory['heads'][sid]
+            if sid.startswith('11.'):
+                assert sid in captions and all(head.get(f) for f in (
+                    'opening', 'objective', 'exposition', 'remark', 'landmarks')), sid
             count=bysection[sid]
             positions={i:at for at,i in enumerate(section['files'])}
             assert len(positions)==len(section['files'])==count['files']==head['files']
@@ -104,7 +124,7 @@ def main():
                 assert captions[sid] == [[*segments[0][:2], title] for title, _, _, segments in section['steps']],sid
             for key, label in head.get('landmarks', []):
                 assert label and where[int(key[1:7])][0] == sid, (sid,key)
-            text = ' '.join([head.get('opening',''), *head.get('exposition', [])])
+            text = ' '.join([head.get('opening',''), head.get('objective',''), head.get('remark',''), head.get('background',''), *head.get('exposition', [])])
             targets = [k for k, _ in head.get('landmarks', [])]
             targets.extend(re.findall(r'\]\(#([^)]+)\)',text))
             assert not re.search(r'\]\((?!#)',text), (sid,'unresolved citation')
@@ -132,17 +152,22 @@ def main():
                 assert hit,(sid,step,anchor)
             assert pos==head['count']==count['entries']==count['integrated']
             assert count['theorems']==proof[sid]
+            assert count['proofTargets']==proof_targets[sid]
+            assert count['proofTexts']==proof_texts[sid]<=count['proofs']
+            assert count['independent']==sum(where[int(k[1:7])][0]==sid for k in independent)
             assert count['untouched']+count['notes']==pos
             assert count['outstanding']+count['reviewed']==pos
             assert count['reviewed']<=count['statements']<=count['notes']
         for field,v in report['byVolume'][vol].items():
             assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
-    assert checked==quality.keys()
+    assert checked==quality.keys()==digests
     assert all(x==1 for x in file_count)
     assert expected==cursor
     xi=report['byVolume']['11']
     assert written['text']==xi['notes']==xi['entries']
     assert written['theorem']+written['lemma']==xi['theorems']
+    assert xi['reviewed']==xi['entries']==xi['statements']
+    assert xi['proofTexts']==xi['proofTargets']==xi['theorems']+written['example']
     print('Individual texts in Volume XI and nonempty argument fields',dict(written))
     for field,v in report['total'].items():
         assert v==sum(row[field] for row in report['byVolume'].values())

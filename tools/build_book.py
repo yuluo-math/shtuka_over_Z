@@ -19,7 +19,8 @@ BOOK = LIB / 'book'
 REVIEW = ROOT / 'content' / 'reviews.json'
 CHALLENGE = 2911
 FIELDS = ('files', 'entries', 'integrated', 'theorems', 'notes', 'statements',
-          'proofs', 'reviewed', 'untouched', 'outstanding', 'placeholders', 'axioms', 'subsections')
+          'proofs', 'proofTargets', 'proofTexts', 'reviewed', 'independent',
+          'untouched', 'outstanding', 'placeholders', 'axioms', 'subsections')
 
 
 def js(name):
@@ -211,6 +212,9 @@ def build(options):
     examples = {v:k for k,v in edition['exampleNotes'].items()}
     titles = {key_for(id,aliases,examples):v[1] for id,v in edition['notes'].items()}
     quality = safe_review(options.authors,meta,edition)
+    independent = read(ROOT/'content'/'independent-reviews.json')
+    for key, record in independent.items():
+        assert record['digest']==quality[key][0] and record['reference'].strip(), ('Review needs updating',key)
     specs = read(LIB/'specification.json')
     placeholders = {tag(CHALLENGE, j) for j in specs['placeholders']}
     shared = {tag(CHALLENGE, int(j)):row['title'] for j,row in unpack(LIB/'parallel-notes.pack').items()
@@ -269,6 +273,8 @@ def build(options):
                 ledger['theorems'] += int(kind in ('theorem','lemma'))
                 ledger['axioms'] += int(kind=='axiom')
                 ledger['placeholders'] += int(key in placeholders)
+                needs_proof = kind in ('theorem','lemma','example') and key not in placeholders
+                ledger['proofTargets'] += needs_proof
                 if key in titles:
                     ledger['notes'] += 1
                 if key in quality:
@@ -279,8 +285,10 @@ def build(options):
                     proof = bool(marks & 2)
                     ledger['statements'] += complete
                     ledger['proofs'] += proof
+                    ledger['proofTexts'] += int(needs_proof and complete and proof and bool(review))
                     if complete and review and (proof or kind not in ('theorem','lemma','example') or key in placeholders):
                         ledger['reviewed'] += 1
+                        ledger['independent'] += int(key in independent)
             lengths.append(len(rows))
             chunks.append([(a,z,label_for((i,entries),titles,edition['titles'],a,z)) for a,z in pieces(len(rows),entries)])
     assert len(paths)==len(owner)==n
@@ -351,6 +359,7 @@ def build(options):
     assert total['files']==n
     assert total['placeholders']==len(placeholders)
     assert len(quality)>=total['reviewed']
+    assert total['independent']==len(independent)
     BOOK.mkdir(parents=True,exist_ok=True)
     review_vol = defaultdict(dict)
     for key, (_, flags, note) in quality.items():

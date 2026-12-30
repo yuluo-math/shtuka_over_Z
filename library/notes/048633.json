@@ -5,8 +5,8 @@
     "end": 18,
     "name": "ShtukaTheory.Chart.Forms",
     "kind": "Definition",
-    "title": "Filtered families of forms",
-    "body": "<p>Fix a commutative ring R, an abelian group X, an R-module Y and an index set κ. The data consist of a subgroup D ≤ X, additive maps φⱼ ∶ X → Y, a scalar π and a descending sequence of submodules Eᵢ with πEᵢ ⊆ Eᵢ₊₁ and Eₘ = 0 for a specified m. Every tuple in E₀<sup>κ</sup> must occur as (φⱼ(x)) for some x ∈ D.</p>",
+    "title": "Coordinates with a finite descending filtration",
+    "body": "<p>Fix a commutative ring \\(R\\), an abelian group \\(X\\), an \\(R\\)-module \\(Y\\) and an index set \\(J\\). Take a subgroup \\(D\\le X\\), additive maps \\(\\varphi_j\\colon X\\to Y\\), a scalar \\(\\pi\\in R\\) and a descending sequence of submodules \\(E_i\\le Y\\) with \\(\\pi E_i\\subseteq E_{i+1}\\) for every \\(i\\) and \\(E_m=0\\) for a specified \\(m\\in\\mathbb N\\). Require that for each tuple \\((y_j)\\in E_0^J\\) there be an \\(x\\in D\\) with \\(\\varphi_j(x)=y_j\\) for every \\(j\\). This last condition supplies simultaneous lifts in \\(D\\) of all initial coordinates.</p>",
     "proof": ""
   },
   {
@@ -15,8 +15,8 @@
     "end": 23,
     "name": "ShtukaTheory.Chart.Forms.sub",
     "kind": "Definition",
-    "title": "Subgroup at several levels",
-    "body": "<p>For <a href=\"#X048633N00001\">a family of forms</a> and f ∶ κ → ℕ put D(f) = D ∩ ⋂ⱼ φⱼ⁻¹(E<sub>f(j)</sub>).</p>",
+    "title": "Imposing a separate level on each coordinate",
+    "body": "<p>Given <a href=\"#X048633N00001\">filtered coordinates</a> and a function \\(f\\colon J\\to\\mathbb N\\), put</p><div class=\"formula\">\\(D(f)=D\\cap\\bigcap_{j\\in J}\\varphi_j^{-1}(E_{f(j)}).\\)</div><p>Each inverse image is an additive subgroup, so their intersection with \\(D\\) is a subgroup of \\(X\\). It imposes the depth \\(f(j)\\) on the \\(j\\)th coordinate.</p>",
     "proof": ""
   },
   {
@@ -24,19 +24,19 @@
     "start": 25,
     "end": 26,
     "name": "ShtukaTheory.Chart.Forms.mem_sub",
-    "kind": "Lemma",
-    "title": "Membership at several levels",
-    "body": "<p>An element x lies in <a href=\"#X048633N00002\">D(f)</a> precisely when x ∈ D and φⱼ(x) ∈ E<sub>f(j)</sub> for every j.</p>",
-    "proof": "<p>Expand the intersection and each inverse image.</p>"
+    "kind": "Theorem",
+    "title": "Membership in the subgroup with prescribed levels",
+    "body": "<p>For the <a href=\"#X048633N00002\">subgroup</a> \\(D(f)\\) and \\(x\\in X\\), one has \\(x\\in D(f)\\) precisely if \\(x\\in D\\) and \\(\\varphi_j(x)\\in E_{f(j)}\\) for every \\(j\\).</p>",
+    "proof": "<p>Membership in the intersection first requires \\(x\\in D\\), then membership in every inverse image. The latter requirements are exactly the stated coordinate conditions.</p>"
   },
   {
     "id": "X048633N00004",
     "start": 28,
     "end": 28,
     "name": "ShtukaTheory.Chart.Forms.chain",
-    "kind": "Definition",
-    "title": "The uniform level chain",
-    "body": "<p>Set Cᵢ = <a href=\"#X048633N00002\">D(f)</a> for the constant function f with value i.</p>",
+    "kind": "Notation",
+    "title": "The subgroups at a common level",
+    "body": "<p>For the <a href=\"#X048633N00002\">subgroups with prescribed levels</a>, write \\(C_i=D(f_i)\\) with \\(f_i(j)=i\\) for all \\(j\\). Thus \\(C_i\\) imposes the same depth \\(i\\) on all coordinates, and \\(C_m\\) is the joint kernel inside \\(D\\) because \\(E_m=0\\).</p>",
     "proof": ""
   },
   {
@@ -44,10 +44,10 @@
     "start": 30,
     "end": 31,
     "name": "ShtukaTheory.Chart.Forms.chain_anti",
-    "kind": "Lemma",
-    "title": "The level chain descends",
-    "body": "<p>The <a href=\"#X048633N00004\">subgroups Cᵢ</a> decrease weakly as i increases.</p>",
-    "proof": "<p>Each condition on φⱼ(x) in <a href=\"#X048633N00003\">the membership criterion</a> gets stronger by descent of E.</p>"
+    "kind": "Theorem",
+    "title": "The common level subgroups form a descending chain",
+    "body": "<p>The <a href=\"#X048633N00004\">common level subgroups</a> satisfy \\(C_k\\subseteq C_i\\) whenever \\(i\\le k\\).</p>",
+    "proof": "<p>Take \\(x\\in C_k\\). By <a href=\"#X048633N00003\">membership</a>, \\(x\\in D\\) and each \\(\\varphi_j(x)\\in E_k\\). The filtration gives \\(E_k\\subseteq E_i\\), hence the same coordinates lie in \\(E_i\\) and \\(x\\in C_i\\).</p>"
   },
   {
     "id": "X048633N00006",
@@ -55,8 +55,8 @@
     "end": 35,
     "name": "ShtukaTheory.Chart.Forms.form",
     "kind": "Definition",
-    "title": "A perturbed coordinate",
-    "body": "<p>Assume <a href=\"#X048633N00001\">the forms</a> have finite index set κ. For j ∈ κ and c ∈ R<sup>κ</sup> define Fⱼ(c) = φⱼ + π ∑ₗ cₗφₗ.</p>",
+    "title": "Perturbing a coordinate by a multiple of the others",
+    "body": "<p>Let the <a href=\"#X048633N00001\">filtered coordinates</a> be indexed by a finite set \\(J\\). For \\(j\\in J\\) and \\(c\\in R^J\\) put</p><div class=\"formula\">\\(F_{j,c}=\\varphi_j+\\pi\\sum_{l\\in J}c_l\\varphi_l\\colon X\\to Y.\\)</div><p>This is an additive map. The perturbation is allowed to involve the \\(j\\)th coordinate itself.</p>",
     "proof": ""
   },
   {
@@ -64,100 +64,100 @@
     "start": 37,
     "end": 37,
     "name": "ShtukaTheory.Chart.Forms.form_apply",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Evaluating a perturbed coordinate",
-    "body": "<p>For the <a href=\"#X048633N00006\">perturbed coordinate</a>, Fⱼ(c)(x) = φⱼ(x) + π ∑ₗ cₗφₗ(x).</p>",
-    "proof": "<p>Evaluation commutes with addition, scalar multiplication and finite sums.</p>"
+    "body": "<p>For finite \\(J\\), \\(j\\in J\\), \\(c\\in R^J\\) and \\(x\\in X\\) the <a href=\"#X048633N00006\">perturbed map</a> satisfies</p><div class=\"formula\">\\(F_{j,c}(x)=\\varphi_j(x)+\\pi\\sum_{l\\in J}c_l\\varphi_l(x).\\)</div>",
+    "proof": "<p>Addition and the scalar action on additive maps to \\(Y\\) are pointwise. Evaluating the finite sum at \\(x\\) therefore sums the values at \\(x\\) and leaves the coefficients unchanged.</p>"
   },
   {
     "id": "X048633N00008",
     "start": 39,
     "end": 41,
     "name": "ShtukaTheory.Chart.Forms.form_sub",
-    "kind": "Lemma",
-    "title": "The perturbation gains one level",
-    "body": "<p>If x ∈ <a href=\"#X048633N00004\">Cᵢ</a> then <a href=\"#X048633N00006\">Fⱼ(c)</a>(x)−φⱼ(x) lies in Eᵢ₊₁.</p>",
-    "proof": "<p>In <a href=\"#X048633N00007\">the evaluation formula</a> each φₗ(x) belongs to Eᵢ, as does their linear combination. Multiplication by π raises the level.</p>"
+    "kind": "Theorem",
+    "title": "The perturbation vanishes in the next quotient",
+    "body": "<p>For \\(x\\) in the <a href=\"#X048633N00004\">common level subgroup</a> \\(C_i\\), finite \\(J\\), \\(j\\in J\\) and any coefficients \\(c\\in R^J\\), the <a href=\"#X048633N00006\">perturbation</a> satisfies \\(F_{j,c}(x)-\\varphi_j(x)\\in E_{i+1}\\).</p>",
+    "proof": "<p>By the <a href=\"#X048633N00007\">evaluation formula</a> the difference is \\(\\pi\\sum_l c_l\\varphi_l(x)\\). Each \\(\\varphi_l(x)\\) lies in \\(E_i\\) and this submodule contains their linear combination. Multiplication by \\(\\pi\\) takes it into \\(E_{i+1}\\).</p>"
   },
   {
     "id": "X048633N00009",
     "start": 43,
     "end": 58,
     "name": "ShtukaTheory.Chart.Forms.form_onto",
-    "kind": "Lemma",
-    "title": "Surjectivity onto each layer of the filtration",
-    "body": "<p>Assume <a href=\"#X048633N00001\">the forms</a> have finite index set κ. Every z ∈ Eₖ is <a href=\"#X048633N00006\">Fⱼ(c)</a>(y) for some y ∈ <a href=\"#X048633N00004\">Cₖ</a>.</p>",
-    "proof": "<p>Start with y = 0. If the error Fⱼ(c)(y)−z lies in Eₖ₊ₛ, lift the constant tuple of this error by simultaneous surjectivity to x ∈ Cₖ₊ₛ. Subtract x from y. This stays in Cₖ by <a href=\"#X048633N00005\">descent</a> and the new error lies in Eₖ₊ₛ₊₁ by <a href=\"#X048633N00008\">the perturbation estimate</a>. After m steps the error is zero.</p>"
+    "kind": "Theorem",
+    "title": "Lifting prescribed values of a perturbed coordinate",
+    "body": "<p>For any <a href=\"#X048633N00001\">filtered coordinates</a> with finite \\(J\\), \\(j\\in J\\), \\(c\\in R^J\\) and \\(k\\in\\mathbb N\\), every \\(z\\in E_k\\) is the value of the <a href=\"#X048633N00006\">perturbed coordinate</a> \\(F_{j,c}\\) at some \\(y\\) in the <a href=\"#X048633N00004\">subgroup</a> \\(C_k\\).</p>",
+    "proof": "<p>Write \\(F=F_{j,c}\\). For every \\(s\\ge0\\) we construct \\(y\\in C_k\\) with \\(F(y)-z\\in E_{k+s}\\). At \\(s=0\\) take \\(y=0\\). Given a lift at \\(s\\), write \\(a=F(y)-z\\). As \\(a\\in E_{k+s}\\subseteq E_0\\), simultaneous lifting of the constant tuple gives \\(x\\in D\\) with \\(\\varphi_l(x)=a\\) for every \\(l\\). Thus \\(x\\in C_{k+s}\\subseteq C_k\\) by <a href=\"#X048633N00005\">descent</a>. The new lift \\(y-x\\) lies in \\(C_k\\) and</p><div class=\"formula\">\\(F(y-x)-z=a-F(x)=\\varphi_j(x)-F(x)\\in E_{k+s+1}\\)</div><p>by the <a href=\"#X048633N00008\">one-level gain</a>. At \\(s=m\\) the error belongs to \\(E_{k+m}\\subseteq E_m=0\\), giving equality.</p>"
   },
   {
     "id": "X048633N00010",
     "start": 60,
     "end": 68,
     "name": "ShtukaTheory.Chart.Forms.graded",
-    "kind": "Lemma",
-    "title": "The graded kernel ignores the perturbation",
-    "body": "<p>Assume <a href=\"#X048633N00001\">the forms</a> have finite index set κ. For F = <a href=\"#X048633N00006\">Fⱼ(c)</a> one has</p><div class=\"formula\">Cᵢ₊₁ + (Cᵢ ∩ (C₀ ∩ ker F)) = Cᵢ ∩ φⱼ⁻¹(Eᵢ₊₁).</div>",
-    "proof": "<p>Each summand lies in the right side by <a href=\"#X048633N00005\">descent</a> and <a href=\"#X048633N00008\">the error bound</a>. For x on the right the same bound gives F(x) ∈ Eᵢ₊₁. Choose y ∈ Cᵢ₊₁ with F(y) = F(x) by <a href=\"#X048633N00009\">surjectivity</a>. Then x−y lies in Cᵢ ∩ ker F.</p>"
+    "kind": "Theorem",
+    "title": "The kernel on each graded piece is unchanged by perturbation",
+    "body": "<p>Given <a href=\"#X048633N00001\">filtered coordinates</a> with finite \\(J\\), fix a <a href=\"#X048633N00006\">perturbation</a> \\(F=F_{j,c}\\). At every \\(i\\) one has</p><div class=\"formula\">\\(C_{i+1}\\vee\\big(C_i\\cap(C_0\\cap\\ker F)\\big)=C_i\\cap\\varphi_j^{-1}(E_{i+1}).\\)</div><p>In particular the image of the kernel in the graded piece \\(C_i/C_{i+1}\\) is independent of \\(c\\).</p>",
+    "proof": "<p>The <a href=\"#X048633N00005\">descending chain</a> places \\(C_{i+1}\\) in the right side. If \\(x\\in C_i\\) with \\(F(x)=0\\), then \\(\\varphi_j(x)\\in E_{i+1}\\) by the <a href=\"#X048633N00008\">one-level gain</a>. This proves inclusion of the join in the right side.</p><p>Conversely, for \\(x\\) on the right we have \\(F(x)\\in E_{i+1}\\) since both \\(\\varphi_j(x)\\) and \\(F(x)-\\varphi_j(x)\\) belong to that submodule. By <a href=\"#X048633N00009\">lifting</a>, choose \\(y\\in C_{i+1}\\) with \\(F(y)=F(x)\\). Then \\(x-y\\in C_i\\subseteq C_0\\) and \\(F(x-y)=0\\), so \\(x=y+(x-y)\\) belongs to the join.</p>"
   },
   {
     "id": "X048633N00011",
     "start": 70,
     "end": 78,
     "name": "ShtukaTheory.Chart.Forms.ker_zero",
-    "kind": "Lemma",
-    "title": "The unperturbed kernel",
-    "body": "<p>Assume <a href=\"#X048633N00001\">the forms</a> have finite index set κ. Write eⱼ for the j-th coordinate vector. Then C₀ ∩ ker <a href=\"#X048633N00006\">Fⱼ(0)</a> = <a href=\"#X048633N00002\">D(meⱼ)</a>.</p>",
-    "proof": "<p>At zero perturbation the j-th coordinate must vanish, equivalent to lying in Eₘ. The other coordinates are required to lie in E₀.</p>"
+    "kind": "Theorem",
+    "title": "The kernel of an unperturbed coordinate",
+    "body": "<p>For <a href=\"#X048633N00001\">filtered coordinates</a> with finite \\(J\\), let \\(f_j\\) have value \\(m\\) at \\(j\\) and zero elsewhere. For the <a href=\"#X048633N00006\">unperturbed map</a> \\(F_{j,0}\\) one has \\(C_0\\cap\\ker F_{j,0}=D(f_j)\\), with <a href=\"#X048633N00002\">levels</a> given by \\(f_j\\).</p>",
+    "proof": "<p>Since \\(F_{j,0}=\\varphi_j\\), the left side consists of elements of \\(D\\) with every coordinate in \\(E_0\\) and \\(\\varphi_j(x)=0\\). At \\(j\\) the prescribed subgroup is \\(E_m=0\\), which imposes exactly this vanishing and implies membership in \\(E_0\\). At each other coordinate the prescribed condition remains membership in \\(E_0\\).</p>"
   },
   {
     "id": "X048633N00012",
     "start": 82,
     "end": 92,
     "name": "ShtukaTheory.Chart.Forms.add_ramp_add_quot_ker_form",
-    "kind": "Lemma",
-    "title": "Identifying the two kernel flags after adding the chain",
-    "body": "<p>Assume X and κ are finite. Put R = <a href=\"#X048119N00001\">the sum of quotient flags</a> from C₀ through Cₘ. For y <a href=\"#X048119N00002\">supported on the chain</a>, adding the quotient flag of C₀ ∩ ker <a href=\"#X048633N00006\">Fⱼ(c)</a> to y+R gives the same result as adding the quotient flag of D(meⱼ).</p>",
-    "proof": "<p>Use <a href=\"#X048633N00011\">the unperturbed kernel</a> and <a href=\"#X048119N00013\">agreement after a supported flag</a>. Both subgroups lie below C₀ and contain Cₘ since every coordinate vanishes there. All the intermediate layers agree by <a href=\"#X048633N00010\">the graded kernel identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "A common sum identifies the perturbed kernel flags",
+    "body": "<p>Let \\(X\\) and \\(J\\) be finite, \\(S\\) a system and \\(R_C\\) the <a href=\"#X048119N00001\">successive sum</a> of the quotient flags of \\(C_0,\\ldots,C_m\\). Suppose \\(y\\) is <a href=\"#X048119N00002\">supported on this chain</a>. For any <a href=\"#X048633N00006\">perturbed coordinate</a> \\(F_{j,c}\\), writing \\(q\\) for the quotient flag and \\(f_j\\) for the function of <a href=\"#X048633N00011\">the unperturbed kernel</a>, one has</p><div class=\"formula\">\\(\\big(y+R_C\\big)+q(C_0\\cap\\ker F_{j,c})=\\big(y+R_C\\big)+q(D(f_j)).\\)</div>",
+    "proof": "<p>Replace \\(D(f_j)\\) by \\(C_0\\cap\\ker F_{j,0}\\). Both kernel subgroups are contained in \\(C_0\\), so joining either with \\(C_0\\) gives \\(C_0\\). Every coordinate vanishes on \\(C_m\\), hence both subgroups contain \\(C_m\\) and have the same intersection with it. All intermediate joins agree by the <a href=\"#X048633N00010\">graded kernel formula</a>. The <a href=\"#X048119N00013\">chain comparison with a supported flag</a> now gives the equality.</p>"
   },
   {
     "id": "X048633N00013",
     "start": 94,
     "end": 157,
     "name": "ShtukaTheory.Chart.Forms.exists_chart",
-    "kind": "Lemma",
-    "title": "Simultaneous coordinates for the level subgroups",
-    "body": "<p>Assume X,Y and the index set κ in <a href=\"#X048633N00001\">the family</a> are finite. In a <a href=\"#X046172N00015\">system</a> on X write Q(B) for the <a href=\"#X047183N00002\">quotient flag</a>. One finite chart represents every Q(<a href=\"#X048633N00002\">D(f)</a>) by a vector v(f) such that</p><div class=\"formula\">∑ⱼ (v(meⱼ)−v(0)) = v(m·1)−v(0).</div>",
-    "proof": "<p>On E₀ take a <a href=\"#X046664N00040\">chart adapted to the chain</a> Eᵢ. Choose a representative o(x) modulo C₀ and a section t of the simultaneous map C₀ → E₀<sup>κ</sup> supplied by <a href=\"#X048633N00001\">surjectivity</a>. Set ψⱼ(x) = φⱼ(x−o(x)). Use three types of coordinates on X, namely the quotient modulo C₀, the residual element x−o(x)−t(ψ(x)), and the chart coordinates of each ψⱼ(x).</p><p>These separate points and every prescription is realized by adding a quotient representative, a prescribed residual element in the common kernel and the section of the prescribed tuple. This is <a href=\"#X046664N00003\">a chart</a>. Keep the quotient coordinate and in block j the reading of E<sub>f(j)</sub>. Equal representatives reduce agreement to <a href=\"#X048633N00003\">the defining conditions for D(f)</a>. By <a href=\"#X047627N00018\">the joint reading formula</a> take v(f) to be the indicator of these coordinates. Only one summand changes in each block, proving the identity.</p>"
+    "kind": "Theorem",
+    "title": "One chart for all choices of coordinate levels",
+    "body": "<p>Take <a href=\"#X048633N00001\">filtered coordinates</a> with \\(X,Y,J\\) finite and a <a href=\"#X046172N00015\">system</a> \\(S\\). There is a finite chart \\(q\\) and for each \\(f\\colon J\\to\\mathbb N\\) a coordinate vector \\(v_f\\) such that the <a href=\"#X047183N00002\">quotient flag</a> of the <a href=\"#X048633N00002\">subgroup</a> \\(D(f)\\) equals \\(S_q(v_f)\\). With \\(\\mathbf 0,\\mathbf m\\) the constant levels and \\(f_j\\) equal to \\(m\\) at \\(j\\) and zero elsewhere, the vectors satisfy</p><div class=\"formula\">\\(\\sum_{j\\in J}(v_{f_j}-v_{\\mathbf0})=v_{\\mathbf m}-v_{\\mathbf0}.\\)</div>",
+    "proof": "<p>View \\(E_i\\) as subgroups of \\(E_0\\). Choose a <a href=\"#X046664N00040\">chart adapted to this descending chain</a>, with coordinate relations \\(r_b\\). For each \\(i\\) choose a set \\(s_i\\) of coordinates whose joint relation is congruence modulo \\(E_i\\). By <a href=\"#X048633N00001\">simultaneous lifting</a> choose a section \\(t\\colon E_0^J\\to C_0\\) of the coordinate map. For each coset in \\(X/C_0\\) choose a representative, denoted \\(o(x)\\) on the coset of \\(x\\). Put</p><div class=\"formula\">\\(\\psi_j(x)=\\varphi_j(x-o(x)),\\qquad u(x)=x-o(x)-t(\\psi(x)).\\)</div><p>Then \\(\\psi(x)\\in E_0^J\\) and \\(u(x)\\in C_0\\) has all coordinates zero. Our chart records the coset of \\(x\\), the value \\(u(x)\\), and the \\(r_b\\)-coordinates of each \\(\\psi_j(x)\\).</p><p>To check the <a href=\"#X046664N00003\">chart criterion</a>, these records determine \\(\\psi(x)\\) by injectivity of the chart of \\(E_0\\), then \\(x=o(x)+u(x)+t(\\psi(x))\\). Conversely, prescribe a coset, a value \\(u\\) of the second record and any coordinate classes for each \\(j\\). Surjectivity of the chart of \\(E_0\\) gives a tuple \\(y\\) realizing those classes. If \\(o\\) represents the prescribed coset, \\(o+u+t(y)\\) lies in that coset since \\(u,t(y)\\in C_0\\). Its tuple is \\(y\\) since all \\(\\varphi_j(u)\\) vanish, and the second record is \\(u\\). Thus every combination occurs.</p><p>For \\(v_f\\) take the indicator of the coset coordinate and the coordinates \\((j,b)\\) with \\(b\\in s_{f(j)}\\), omitting the record \\(u\\). If \\(x,x'\\) agree on the coset then \\(o(x)=o(x')\\), so agreement in the selected \\(j\\)th coordinates means exactly \\(\\varphi_j(x'-x)\\in E_{f(j)}\\). By <a href=\"#X048633N00003\">membership</a>, the joint relation is congruence modulo \\(D(f)\\), and its <a href=\"#X047627N00018\">reading</a> gives \\(S_q(v_f)\\). The coset and residual entries are constant in \\(f\\). In the block indexed by \\(j\\), only \\(v_{f_j}-v_{\\mathbf0}\\) contributes to the sum, with difference exactly \\(v_{\\mathbf m}-v_{\\mathbf0}\\) on that block.</p>"
   },
   {
     "id": "X048633N00014",
     "start": 159,
     "end": 188,
     "name": "ShtukaTheory.Chart.Forms.le_sum",
-    "kind": "Lemma",
-    "title": "Bounding a pairing by the coordinate losses",
-    "body": "<p>Assume X,Y and the index set κ in <a href=\"#X048633N00001\">the family</a> are finite. In a <a href=\"#X046172N00015\">system</a> on X write Q(B) for the <a href=\"#X047183N00002\">quotient flag</a>. Let ρ be <a href=\"#X048119N00002\">supported on the chain</a>, M any flag, Λ = Q(C₀), H the whole flag of parameter −1 and Qⱼ = Q(D(meⱼ)). Then</p><div class=\"formula\">⟨M,Λ⟩ + ⟨M,H⟩ ≤ ‖M‖d(Q(0),Q(Cₘ)) + ∑ⱼ (⟨M,ρ+Λ⟩−⟨M,ρ+Qⱼ⟩).</div>",
-    "proof": "<p>Write r for the coordinates of ρ in <a href=\"#X048633N00013\">the common chart</a> and p(v) for the pairing of M with the flag of v. By <a href=\"#X047627N00011\">chart addition</a> and superadditivity of the flag pairing, p is superadditive. The coordinate identity gives ∑ⱼ (r+v(meⱼ)) + v(0)−v(m·1) = #κ (r+v(0)). Using <a href=\"#X047627N00012\">nonnegative homogeneity</a> bounds p(v(0)−v(m·1)) by the displayed sum of losses.</p><p>Also ⟨M,Λ⟩ + ⟨M,H⟩ ≤ p(v(0)−1). The <a href=\"#X047627N00010\">chart metric</a> makes the distance between the two comparison flags equal to the distance between the flags of 1 and v(m·1). These are <a href=\"#X047627N00038\">Q(0)</a> and Q(Cₘ). Apply <a href=\"#X043873N00023\">the pairing difference bound</a>.</p>"
+    "kind": "Theorem",
+    "title": "Estimating the full pairing by losses in individual coordinates",
+    "body": "<p>Take <a href=\"#X048633N00001\">filtered coordinates</a> with finite \\(X,Y,J\\) and a <a href=\"#X046172N00015\">system</a> \\(S\\). Write \\(q(B)\\) for the <a href=\"#X047183N00002\">quotient flag</a>, \\(W_{-1}\\) for the whole flag at \\(-1\\), and \\(f_j\\) for level \\(m\\) at \\(j\\) and zero elsewhere. If \\(\\rho\\) is <a href=\"#X048119N00002\">supported on the chain</a> of the \\(C_i\\), then every flag \\(M\\) on \\(X\\) satisfies, with \\(P(y)=\\langle M,y\\rangle\\),</p><div class=\"formula\">\\(\\begin{aligned}P(q(C_0))+P(W_{-1})&amp;\\le\\lVert M\\rVert d(q(0),q(C_m))\\\\&amp;\\quad+\\sum_j\\big(P(\\rho+q(C_0))-P(\\rho+q(D(f_j)))\\big).\\end{aligned}\\)</div>",
+    "proof": "<p>Take the <a href=\"#X048633N00013\">simultaneous chart</a>, denoting its flag map by \\(A\\). It contains each \\(q(C_i)\\), so by support \\(\\rho=A(r)\\) for some vector \\(r\\). Put \\(v_0=v_{\\mathbf0}\\) and \\(v_m=v_{\\mathbf m}\\). Superadditivity of pairing and <a href=\"#X047627N00011\">addition in the chart</a> give \\(P(A(a))+P(A(b))\\le P(A(a+b))\\). Induction, starting with \\(A(0)=0\\), gives the same bound for any finite sum. The coordinate identity of the chart gives</p><div class=\"formula\">\\(\\sum_j(r+v_{f_j})+(v_0-v_m)=\\#J\\,(r+v_0).\\)</div><p>Apply the sum inequality to these terms and use <a href=\"#X047627N00012\">dilation in the chart</a> and homogeneity of pairing. It follows that \\(P(A(v_0-v_m))\\) is at most the sum of losses in the statement.</p><p>A further application of superadditivity gives \\(P(q(C_0))+P(W_{-1})\\le P(A(v_0-\\mathbf1))\\). The <a href=\"#X047627N00010\">chart distance formula</a> shows</p><div class=\"formula\">\\(d(A(v_0-\\mathbf1),A(v_0-v_m))=d(A(\\mathbf1),A(v_m))=d(q(0),q(C_m)),\\)</div><p>since the coordinate differences agree up to sign and the <a href=\"#X047627N00038\">trivial subgroup gives the whole flag at one</a>. The <a href=\"#X043873N00023\">pairing perturbation estimate</a> bounds the cost of replacing \\(A(v_0-\\mathbf1)\\) by \\(A(v_0-v_m)\\) by the first term on the right. This proves the estimate.</p>"
   },
   {
     "id": "X048633N00015",
     "start": 191,
     "end": 200,
     "name": "ShtukaTheory.Chart.Forms.card_chain",
-    "kind": "Lemma",
-    "title": "Cardinality of the initial subgroup",
-    "body": "<p>Assume <a href=\"#X048633N00001\">the forms</a> have finite index set κ. In natural cardinalities, #C₀ = #Cₘ · (#E₀)<sup>#κ</sup>.</p>",
-    "proof": "<p>The simultaneous map C₀ → E₀<sup>κ</sup> is onto by <a href=\"#X048633N00001\">the lifting condition</a> and has kernel Cₘ by <a href=\"#X048633N00003\">membership</a> and Eₘ = 0. Multiply the kernel cardinality by its index and count tuples.</p>"
+    "kind": "Theorem",
+    "title": "Counting the initial level by the final kernel",
+    "body": "<p>For <a href=\"#X048633N00001\">filtered coordinates</a> with finite \\(J\\), the natural cardinalities of the common level subgroups satisfy</p><div class=\"formula\">\\(\\#C_0=\\#C_m\\,(\\#E_0)^{\\#J}.\\)</div><p>Natural cardinality is understood to be zero for an infinite set.</p>",
+    "proof": "<p>The homomorphism \\(C_0\\to E_0^J\\) sending \\(x\\) to \\((\\varphi_j(x))_j\\) is defined by <a href=\"#X048633N00003\">membership</a> and surjective by <a href=\"#X048633N00001\">simultaneous lifting</a>. Its kernel consists of elements with all coordinates in \\(E_m=0\\), hence is \\(C_m\\) viewed inside \\(C_0\\). The product formula for the order of a group in terms of its kernel and image gives the result, since the product \\(E_0^J\\) has natural cardinality \\((\\#E_0)^{\\#J}\\). Equivalently each fibre is a coset of \\(C_m\\), which also proves the formula with the stated convention for infinite sets.</p>"
   },
   {
     "id": "X048633N00016",
     "start": 202,
     "end": 208,
     "name": "ShtukaTheory.Chart.Forms.dist_le",
-    "kind": "Lemma",
-    "title": "Controlling a quotient distance by index",
-    "body": "<p>For subgroups A,B of a finite abelian group, if η ≥ 0 and [B ∶ A ∩ B] ≤ exp(η²), then the <a href=\"#X047183N00002\">quotient flags</a> for A ∩ B and B are at distance at most η.</p>",
-    "proof": "<p>By <a href=\"#X047627N00043\">the squared distance formula</a> and multiplicativity of indices the square of the distance is log [B ∶ A ∩ B]. Take logarithms and then square roots.</p>"
+    "kind": "Theorem",
+    "title": "Bounding quotient distance by a relative index",
+    "body": "<p>Let \\(A,B\\) be subgroups of a finite abelian group \\(X\\), and \\(q\\) the <a href=\"#X047183N00002\">quotient flag</a> in any system. If \\(\\eta\\ge0\\) and \\([B:A\\cap B]\\le e^{\\eta^2}\\), then \\(d(q(A\\cap B),q(B))\\le\\eta\\).</p>",
+    "proof": "<p>The <a href=\"#X047627N00043\">quotient distance formula</a> and \\(A\\cap B\\subseteq B\\) give</p><div class=\"formula\">\\(d(q(A\\cap B),q(B))^2=\\log[X:A\\cap B]-\\log[X:B]=\\log[B:A\\cap B].\\)</div><p>All indices are positive. The bound on the last index gives an upper bound \\(\\eta^2\\) on the square, so nonnegativity of \\(\\eta\\) gives the result.</p>"
   },
   {
     "id": "X048633N00017",
@@ -165,8 +165,8 @@
     "end": 288,
     "name": "ShtukaTheory.Chart.Forms.main",
     "kind": "Theorem",
-    "title": "Finite test flags for Nakayama descent",
-    "body": "<p>Assume X,Y and the index set κ in <a href=\"#X048633N00001\">the family</a> are finite. In a <a href=\"#X046172N00015\">system</a> on X write Q(B) for the <a href=\"#X047183N00002\">quotient flag</a>. Fix M, natural N &gt; 0 and η ≥ 0 with #D ≤ exp(η²)(#E₀)<sup>#κ</sup>. Write σ = √(log #X), H for the whole flag of parameter −1. There are flags zⱼ, each in a finite chart with ‖zⱼ‖ ≤ (N+m+2)σ, with this property. For any real δ suppose each j admits a <a href=\"#X046172N00016\">system map</a> f and coefficients c, possibly depending on j, with F = <a href=\"#X048633N00006\">Fⱼ(c)</a> satisfying</p><div class=\"formula\">⟨fM,fzⱼ⟩−⟨M,zⱼ⟩ + ⟨M,Q(D)⟩−⟨fM,fQ(D ∩ ker F)⟩ ≤ δ.</div><p>Then</p><div class=\"formula\">⟨M,Q(D)⟩ + ⟨M,H⟩ ≤ 2‖M‖η + #κ (δ + 2‖M‖η + 2‖M‖(m+1)σ/N).</div>",
-    "proof": "<p>By <a href=\"#X048633N00015\">the cardinality identity</a>, #Cₘ [D ∶ C₀] ≤ exp(η²). Thus <a href=\"#X048633N00016\">the distance estimate</a> bounds both d(Q(0),Q(Cₘ)) and d(Q(B),Q(C₀ ∩ B)) for every B ≤ D by η, in any target system.</p><p>Put Λ = Q(C₀) and R equal to the <a href=\"#X048119N00001\">chain sum</a> through Cₘ. The function g(k) = ⟨M,kΛ+R⟩−k⟨M,Λ⟩ has absolute value at most ‖M‖(m+1)σ by <a href=\"#X043873N00023\">the pairing estimate</a> and <a href=\"#X048119N00010\">the norm bound</a>. Telescoping yields k &lt; N with g(k+1)−g(k) ≤ 2‖M‖(m+1)σ/N. Set ρ = kΛ+R and zⱼ = ρ+Q(D(meⱼ)). The chain and any one more subgroup have a <a href=\"#X047627N00047\">common flat chart</a>. Thus zⱼ lies in a chart and <a href=\"#X048119N00009\">the quotient norm estimate</a> gives the claimed bound.</p><p>The increment controls ⟨M,ρ+Λ⟩−⟨M,ρ⟩−⟨M,Λ⟩. By <a href=\"#X048633N00012\">kernel agreement</a>, <a href=\"#X048119N00014\">chart additivity</a> and superadditivity, ⟨fM,fzⱼ⟩ dominates ⟨M,ρ⟩ + ⟨fM,fQ(C₀ ∩ ker F)⟩, using <a href=\"#X046663N00066\">monotonicity under f</a>. The distance estimates and <a href=\"#X046663N00063\">norm preservation</a> allow replacing C₀ by D in each quotient pairing at cost ‖M‖η. Hence every loss in <a href=\"#X048633N00014\">the coordinate bound</a> costs at most the parenthesized quantity. Its initial distance term and replacing Λ by Q(D) cost another 2‖M‖η.</p>"
+    "title": "Finite test flags for the Nakayama rank estimate",
+    "body": "<p>Let <a href=\"#X048633N00001\">filtered coordinates</a> be given with \\(X,Y,J\\) finite. In a <a href=\"#X046172N00015\">system</a> \\(S\\) fix a flag \\(M\\) on \\(X\\). Write \\(q\\) for the <a href=\"#X047183N00002\">quotient flag</a>, \\(P(y)=\\langle M,y\\rangle\\), \\(W_{-1}\\) for the whole flag at \\(-1\\), and \\(\\sigma=\\sqrt{\\log\\#X}\\). Suppose \\(N\\) is a positive integer, \\(\\eta\\ge0\\) and \\(\\#D\\le e^{\\eta^2}(\\#E_0)^{\\#J}\\). There are flags \\(z_j\\), each in a finite chart, with \\(\\lVert z_j\\rVert\\le(N+m+2)\\sigma\\), having the following property.</p><p>Let \\(\\delta\\in\\mathbb R\\). For every \\(j\\) suppose one can choose a <a href=\"#X046172N00016\">homomorphism of systems</a> \\(f\\colon S\\to T\\) and coefficients \\(c\\in R^J\\), possibly depending on \\(j\\), such that, with \\(P_f(y)=\\langle f_*M,f_*y\\rangle\\) and the <a href=\"#X048633N00006\">perturbed form</a> \\(F_{j,c}\\),</p><div class=\"formula\">\\(P_f(z_j)-P(z_j)+P(q(D))-P_f(q(D\\cap\\ker F_{j,c}))\\le\\delta.\\)</div><p>Then, writing \\(A=\\lVert M\\rVert\\eta\\) and \\(B=\\lVert M\\rVert(m+1)\\sigma\\),</p><div class=\"formula\">\\(P(q(D))+P(W_{-1})\\le 2A+\\#J\\left(\\delta+2A+\\frac{2B}{N}\\right).\\)</div>",
+    "proof": "<p>Since \\(C_0\\subseteq D\\), the <a href=\"#X048633N00015\">cardinality identity</a> gives \\(\\#D=[D:C_0]\\#C_m(\\#E_0)^{\\#J}\\). Cancel the positive last factor to obtain \\([D:C_0]\\#C_m\\le e^{\\eta^2}\\). Each of the two factors is at least one. For every \\(B'\\le D\\) the index \\([B':C_0\\cap B']\\) is at most \\([D:C_0]\\), so the <a href=\"#X048633N00016\">relative index bound</a> yields in any system</p><div class=\"formula\">\\(d(q(C_0\\cap B'),q(B'))\\le\\eta,\\qquad d(q(0),q(C_m))\\le\\eta.\\)</div><p>In particular, writing \\(\\Lambda=q(C_0)\\), we have \\(\\lvert P(\\Lambda)-P(q(D))\\rvert\\le A\\).</p><p>Let \\(R_C\\) be the <a href=\"#X048119N00001\">successive sum</a> for \\(C_0,\\ldots,C_m\\). For integers \\(a\\ge0\\) put \\(g(a)=P(a\\Lambda+R_C)-aP(\\Lambda)\\). The <a href=\"#X043873N00023\">pairing bound</a> gives \\(\\lvert g(a)\\rvert\\le\\lVert M\\rVert\\lVert R_C\\rVert\\le B\\) by the <a href=\"#X048119N00010\">norm estimate for sums</a>, since adding \\(R_C\\) moves \\(a\\Lambda\\) by \\(\\lVert R_C\\rVert\\). Summing the \\(N\\) increments gives \\(g(N)-g(0)\\le2B\\), so some \\(0\\le k&lt;N\\) has \\(g(k+1)-g(k)\\le2B/N\\). Put \\(\\rho=k\\Lambda+R_C\\). The chain supports \\(\\rho\\), and addition in its chart gives \\((k+1)\\Lambda+R_C=\\rho+\\Lambda\\). Thus</p><div class=\"formula\">\\(P(\\rho+\\Lambda)\\le P(\\rho)+P(\\Lambda)+2B/N.\\)</div><p>Let \\(f_j\\) have level \\(m\\) at \\(j\\) and zero elsewhere. Set \\(z_j=\\rho+q(D(f_j))\\). For every subgroup \\(B'\\) there is a <a href=\"#X047627N00047\">chart for the chain and \\(B'\\)</a> containing \\(\\rho\\) and \\(q(B')\\). It also contains their sum. This gives the chart assertion for each \\(z_j\\), and the <a href=\"#X048119N00009\">single quotient bound</a> gives \\(\\lVert z_j\\rVert\\le k\\sigma+(m+1)\\sigma+\\sigma\\le(N+m+2)\\sigma\\).</p><p>Fix \\(j\\) and choose \\(f,c\\) as in the hypothesis. Write \\(K=\\ker F_{j,c}\\). By the <a href=\"#X048633N00012\">kernel flag identity</a>, \\(z_j=\\rho+q(C_0\\cap K)\\). The latter terms lie in a common chart, so \\(f\\) <a href=\"#X048119N00014\">preserves their sum</a>. Superadditivity of pairing and <a href=\"#X046663N00066\">monotonicity under \\(f\\)</a> give</p><div class=\"formula\">\\(P_f(z_j)\\ge P_f(\\rho)+P_f(q(C_0\\cap K))\\ge P(\\rho)+P_f(q(D\\cap K))-A.\\)</div><p>Indeed \\(f\\) preserves quotient flags and <a href=\"#X046663N00063\">norms</a>, and the distance estimate above applies in \\(T\\) to \\(B'=D\\cap K\\). Insert this lower bound in the hypothesis. It gives \\(P(\\rho)+P(q(D))-P(z_j)\\le\\delta+A\\). The estimate on \\(P(\\rho+\\Lambda)\\) and \\(\\lvert P(\\Lambda)-P(q(D))\\rvert\\le A\\) now give</p><div class=\"formula\">\\(P(\\rho+\\Lambda)-P(z_j)\\le\\delta+2A+2B/N.\\)</div><p>Sum over \\(j\\) and use the <a href=\"#X048633N00014\">coordinate loss inequality</a>. Its distance term is at most \\(A\\), and replacing \\(P(\\Lambda)\\) on its left by \\(P(q(D))\\) costs at most another \\(A\\). This proves the asserted bound.</p>"
   }
 ]

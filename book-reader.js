@@ -196,7 +196,7 @@ const Book=(()=>{
   function sectionList(ids){
     return `<ol class="book-sections">${ids.map(sid=>{
       const head=heads[sid];
-      return `<li><a href="#${loc(sid)}">${esc(heading(sid))}</a> <small>${units(head.count,'entry','entries')}</small>${head.objective?'<p>'+esc(head.objective)+'</p>':''}</li>`;
+      return `<li><a href="#${loc(sid)}">${esc(heading(sid))}</a> <small>${units(head.count,'entry','entries')}</small>${head.objective?'<p>'+prose(head.objective)+'</p>':''}</li>`;
     }).join('')}</ol>`;
   }
   function chapter(cid){
@@ -311,16 +311,16 @@ const Book=(()=>{
     const chapter=byChapter.get(cOf(sid));
     const requires=head.requires.filter(([s])=>heads[s].count>0);
     const principal=guide?.links?.at(-1);
-    const goal=head.objective?esc(head.objective):principal?'Establish the result on '+entryRef(...principal)+'.':esc(chapter.objective);
+    const goal=head.objective?prose(head.objective):principal?'Establish the result on '+entryRef(...principal)+'.':esc(chapter.objective);
     const dependency=requires.length?`<details class="section-prereqs"><summary>${units(requires.length,'related section')}</summary><ul>${requires.map(([id,n])=>`<li>${entryRef(loc(id),heading(id))} <small>${units(n,'source import')}</small></li>`).join('')}</ul></details>`:'';
     const links=head.landmarks||guide?.links||[];
     const landmarks=links.length?links:steps.length?[steps[0],steps[Math.floor(steps.length/2)],steps.at(-1)].filter((x,j,a)=>a.indexOf(x)===j).map(([title,key])=>[key,title]):[];
     const path=landmarks.length?`<div class="section-links"><h3>Results in this section</h3><ol>${landmarks.filter(([key,title])=>key&&title).map(([key,title])=>`<li>${entryRef(key,title)}</li>`).join('')}</ol></div>`:'';
-    const context=head.exposition?paragraphs(head.exposition):guide?.body||'<p>'+esc(head.background||'')+'</p>';
+    const context=head.exposition?paragraphs(head.exposition):guide?.body||'<p>'+prose(head.background||'')+'</p>';
     const first=steps.length?`<p class="start-reading">${entryRef(loc(sid),'Read from the beginning →')}</p>`:'';
     const text=`<div class="section-intro">${head.opening?paragraphs([head.opening]):''}<p><strong>Main objective.</strong> ${goal}</p>
       <h3>Background and notation</h3>${context}${path}${dependency}
-      ${head.remark?'<p class="book-remark"><em>Remark.</em> '+esc(head.remark)+'</p>':''}
+      ${head.remark?'<p class="book-remark"><em>Remark.</em> '+prose(head.remark)+'</p>':''}
       </div>`;
     return (k>1?`<details class="section-summary"><summary>Introduction and notation</summary>${text}${first}</details>`:text)+
       (steps.length>1?`<details class="section-summary"><summary>Subsections <small>${number(steps.length)}</small></summary>${sublist(sid,steps,k)}</details>`:'');
@@ -484,14 +484,14 @@ const Book=(()=>{
 
   function progress(){
     const t=monograph.total;
-    const fields=[['entries','Total'],['integrated','In text'],['notes','English notes'],['statements','Statements checked'],['proofs','Arguments checked'],['reviewed','Source checks'],['untouched','Automatic only'],['outstanding','To check']];
-    const row=(title,stats)=>`<tr><th scope="row">${title}</th>${fields.map(([k])=>`<td>${number(stats[k])}</td>`).join('')}</tr>`;
+    const fields=[['entries','Total'],['integrated','In text'],['notes','English notes'],['statements','Statements checked'],['proofTexts','Proofs checked'],['reviewed','Source checks'],['independent','Independent reviews'],['untouched','Automatic only'],['outstanding','To check']];
+    const row=(title,stats)=>`<tr><th scope="row">${title}</th>${fields.map(([k])=>`<td>${number(stats[k])}${k==='proofTexts'?`<small> / ${number(stats.proofTargets)}</small>`:''}</td>`).join('')}</tr>`;
     const table=rows=>`<div class="coverage-table" role="region" tabindex="0" aria-label="Coverage figures"><table><thead><tr><th>Part</th>${fields.map(([,name])=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     const all=volumes.map(v=>row(entryRef('vol-'+v.number,roman[v.number]),counts[v.number])).join('')+row(entryRef('s-0.1.1','Appendix'),counts[0])+row('Total',t);
     const desc=`<div class="edition-notes"><p><strong>In text</strong> counts declarations assigned to exactly one subsection, including anonymous instances and examples. The appendix keeps specifications separate from their solutions.</p>
       <p><strong>English notes</strong> include first drafts and shared explanations of identical statements. <strong>Automatic only</strong> counts entries still awaiting an individual note. Unreviewed drafts may misstate hypotheses, notation or proof steps.</p>
-      <p><strong>Statements checked</strong> and <strong>Arguments checked</strong> count explicit completion records for the current wording. Proofs include verifications of constructions. A definition may need no proof. Summaries and automatic readings earn no completion credit.</p>
-      <p><strong>Source checks</strong> counts entries with an internal comparison with the source, including the argument for proved assertions. These are AI-assisted editorial checks. No independent mathematical certification or recompilation of the development is implied. <strong>To check</strong> includes all other entries.</p>
+      <p><strong>Statements checked</strong> counts comparisons of the current English statement with the pinned source. <strong>Proofs checked</strong> gives the number of theorem, lemma and example entries with a checked statement and proof, out of all such entries excluding placeholders. The edition also records ${number(t.proofs-t.proofTexts)} argument checks for other entries, including constructions.</p>
+      <p><strong>Source checks</strong> counts internal, AI-assisted comparisons of statements and, where required, proofs. <strong>To check</strong> counts entries still awaiting this comparison. These checks do not compile the Lean development. <strong>Independent reviews</strong> counts separately documented mathematical reviews of the current wording.</p>
       <p>The specification contains ${number(t.placeholders)} placeholders. Each remains marked and paired with its submitted solution. The inventory counts ${units(t.axioms,'explicit axiom')} in these files. This count says nothing about axioms inherited from imported libraries.</p></div>`;
     const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'written entry','written entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+
       table(all)+desc+`<div class="coverage-by-volume">${[11,...volumes.filter(v=>v.number!==11).map(v=>v.number),0].map(v=>`<details class="connections" data-coverage="${v}"><summary>${v?vTitle(v)+' · '+esc(volumes[v-1].title):'Appendix'} <small>${number(counts[v].reviewed)} / ${number(counts[v].entries)} checked against source</small></summary><div></div></details>`).join('')}</div>`;

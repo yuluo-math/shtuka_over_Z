@@ -5,8 +5,8 @@
     "end": 18,
     "name": "WittGaussValuation.teichmullerCoeff",
     "kind": "Definition",
-    "title": "Teichmüller digits of a Witt vector",
-    "body": "<p>For a perfect commutative ring O of prime characteristic p, let xₙ be the n-th Witt coordinate of x ∈ W(O). Its n-th Teichmüller digit dₙ(x) is obtained by applying the inverse of the n-fold Frobenius to xₙ. In particular d₀([a] + px) = a and d<sub>n+1</sub>([a] + px) = dₙ(x).</p>",
+    "title": "Teichmüller digits of Witt vectors",
+    "body": "<p>Let \\(O\\) be a perfect commutative ring of characteristic \\(p\\), where \\(p\\) is prime. Write \\(W(O)\\) for the \\(p\\)-typical Witt ring, \\([a]\\) for the Teichmüller representative of \\(a\\in O\\) and \\(F(a)=a^p\\). For a vector \\(x\\) with Witt coordinates \\(x_n\\) define its \\(n\\)th Teichmüller digit by</p><div class=\"formula\">\\(d_n(x)=F^{-n}(x_n).\\)</div><p>The inverse powers exist by perfection. This adjustment of the Witt coordinates makes multiplication by \\(p\\) shift the digits by one place.</p>",
     "proof": "",
     "sources": [
       [
@@ -26,13 +26,53 @@
     ]
   },
   {
+    "id": "X003797N00002",
+    "start": 20,
+    "end": 22,
+    "name": "WittGaussValuation.teichmullerCoeff_zero",
+    "kind": "Lemma",
+    "title": "Reading the initial Teichmüller digit",
+    "body": "<p>For \\(O\\) as in the <a href=\"#X003797N00001\">digit construction</a>, \\(a\\in O\\) and \\(x\\in W(O)\\), one has \\(d_0([a]+px)=a\\).</p>",
+    "proof": "<p>The zeroth digit is the zeroth Witt coordinate. This coordinate is additive, takes the value \\(a\\) on \\([a]\\) and vanishes on \\(px\\) because \\(O\\) has characteristic \\(p\\).</p>"
+  },
+  {
+    "id": "X003797N00003",
+    "start": 24,
+    "end": 32,
+    "name": "WittGaussValuation.teichmullerCoeff_succ",
+    "kind": "Lemma",
+    "title": "Shifting the remaining digits by one place",
+    "body": "<p>For \\(O\\) as in the <a href=\"#X003797N00001\">digit construction</a>, \\(a\\in O\\), \\(x\\in W(O)\\) and \\(n\\ge0\\),</p><div class=\"formula\">\\(d_{n+1}([a]+px)=d_n(x).\\)</div>",
+    "proof": "<p>The vector \\([a]\\) has no positive Witt coordinates and \\(px\\) has zeroth coordinate zero. Witt addition for disjoint coordinate supports is coordinatewise, as follows by adding their separate Verschiebung expansions. Since \\((px)_{n+1}=x_n^p\\) in characteristic \\(p\\), the coordinate at \\(n+1\\) is \\(x_n^p\\). Applying \\(F^{-(n+1)}\\) to this value gives \\(F^{-n}(x_n)\\).</p>"
+  },
+  {
+    "id": "X003797N00004",
+    "start": 34,
+    "end": 39,
+    "name": "WittGaussValuation.exists_eq_teichmuller_add_mul",
+    "kind": "Lemma",
+    "title": "Removing the first Teichmüller representative",
+    "body": "<p>Every \\(x\\in W(O)\\) over a perfect ring \\(O\\) of characteristic \\(p\\) admits an expression \\(x=[a]+px'\\) with \\(a\\in O\\) and \\(x'\\in W(O)\\). One may take \\(a=x_0\\).</p>",
+    "proof": "<p>The vector \\(x-[x_0]\\) has zeroth Witt coordinate zero. In a perfect ring of characteristic \\(p\\) the kernel of the zeroth coordinate is \\(pW(O)\\), since multiplication by \\(p\\) shifts coordinates and raises each to the \\(p\\)th power, and Frobenius is surjective. Hence \\(x-[x_0]=px'\\) for some \\(x'\\).</p>"
+  },
+  {
+    "id": "X003797N00005",
+    "start": 41,
+    "end": 47,
+    "name": "WittGaussValuation.teichmullerCoeff_mul",
+    "kind": "Lemma",
+    "title": "Multiplication of digits by a Teichmüller representative",
+    "body": "<p>For \\(c\\in O\\), \\(x\\in W(O)\\) and \\(n\\in\\mathbb N\\), the <a href=\"#X003797N00001\">digits</a> satisfy \\(d_n([c]x)=c\\,d_n(x)\\).</p>",
+    "proof": "<p>Induct on \\(n\\) with \\(x\\) arbitrary. Write \\(x=[a]+px'\\) by the <a href=\"#X003797N00004\">first digit decomposition</a>. Multiplicativity of Teichmüller representatives gives \\([c]x=[ca]+p[c]x'\\). The <a href=\"#X003797N00002\">initial digit formula</a> gives the result at \\(0\\). For the step use the <a href=\"#X003797N00003\">shift formula</a> and the induction hypothesis to obtain</p><div class=\"formula\">\\(d_{n+1}([c]x)=d_n([c]x')=c\\,d_n(x')=c\\,d_{n+1}(x).\\)</div>"
+  },
+  {
     "id": "X003797N00006",
     "start": 50,
     "end": 50,
     "name": "WittGaussValuation.gaussTerm",
     "kind": "Notation",
-    "title": "The nth term in the Witt vector Gauss valuation",
-    "body": "<p>Let O be perfect of characteristic p, where p is prime. Let K be a field with an O-algebra structure and valuation v in the nonnegative reals. For ρ ≥ 0 and a Witt vector x, map its <a href=\"#X003797N00001\">nth Teichmüller coefficient</a> aₙ into K, evaluate v there, and multiply by ρⁿ. The resulting term is v(aₙ)ρⁿ.</p>",
+    "title": "The weighted size of one digit",
+    "body": "<p>Let \\(v:K\\to\\mathbb R_{\\ge0}\\) be a multiplicative valuation on a field \\(K\\) with an algebra map \\(O\\to K\\), where \\(O\\) is perfect of prime characteristic \\(p\\). Write \\(\\lvert a\\rvert_v\\) for the value of the image of \\(a\\in O\\). At radius \\(\\rho\\ge0\\), the contribution of the \\(n\\)th <a href=\"#X003797N00001\">Teichmüller digit</a> of \\(x\\in W(O)\\) is</p><div class=\"formula\">\\(T_{\\rho,n}(x)=\\lvert d_n(x)\\rvert_v\\,\\rho^n.\\)</div><p>The exponent records the number of shifts by \\(p\\) preceding that digit.</p>",
     "proof": ""
   },
   {
@@ -41,8 +81,8 @@
     "end": 53,
     "name": "WittGaussValuation.gaussSup",
     "kind": "Definition",
-    "title": "The weighted Gauss supremum",
-    "body": "<p>Let O be perfect of prime characteristic p and map to a field K with a nonnegative real valuation v. For ρ ≥ 0 and x ∈ W(O) write</p><div class=\"formula\">G(x) = sup<sub>n≥0</sub> |dₙ(x)|ᵥ ρⁿ,</div><p>using the <a href=\"#X003797N00001\">Teichmüller digits</a> and the valuation on the images of elements of O. When O is the valuation ring and ρ &lt; 1 the terms are bounded by ρⁿ and the supremum is at most one.</p>",
+    "title": "The Gauss supremum of a Witt vector",
+    "body": "<p>For the valuation and ring map in the <a href=\"#X003797N00006\">weighted digit construction</a> put</p><div class=\"formula\">\\(G_\\rho(x)=\\sup_{n\\ge0}\\lvert d_n(x)\\rvert_v\\,\\rho^n.\\)</div><p>This takes the supremum of the weighted <a href=\"#X003797N00001\">Teichmüller digits</a> in the nonnegative reals. The convention for an unbounded family in this ordered set assigns zero. For the radii and rings of integers used below the terms are <a href=\"#X003797N00010\">bounded by one</a>, so this is the ordinary real supremum.</p>",
     "proof": "",
     "sources": [
       [
@@ -69,14 +109,64 @@
     ]
   },
   {
+    "id": "X003797N00008",
+    "start": 59,
+    "end": 61,
+    "name": "WittGaussValuation.gaussSup_teichmuller_mul",
+    "kind": "Lemma",
+    "title": "Scaling the Gauss supremum by a Teichmüller lift",
+    "body": "<p>With the <a href=\"#X003797N00007\">Gauss supremum</a> for any \\(\\rho\\ge0\\), one has \\(G_\\rho([c]x)=\\lvert c\\rvert_vG_\\rho(x)\\) for \\(c\\in O\\) and \\(x\\in W(O)\\).</p>",
+    "proof": "<p>By the <a href=\"#X003797N00005\">digit formula</a> and multiplicativity of \\(v\\), each term for \\([c]x\\) equals \\(\\lvert c\\rvert_v T_{\\rho,n}(x)\\). Taking the supremum pulls out this common factor. For a positive factor this is an order isomorphism of the nonnegative reals, and for a zero factor both sides vanish.</p>"
+  },
+  {
+    "id": "X003797N00009",
+    "start": 63,
+    "end": 65,
+    "name": "WittGaussValuation.le_of_le_max_pow",
+    "kind": "Lemma",
+    "title": "Removing an error bounded by powers of the radius",
+    "body": "<p>Suppose \\(0\\le\\rho&lt;1\\) and \\(a,b\\ge0\\). If \\(a\\le\\max(b,\\rho^N)\\) for every natural number \\(N\\), then \\(a\\le b\\).</p>",
+    "proof": "<p>The powers \\(\\rho^N\\) tend to zero. By continuity of the maximum the right side tends to \\(\\max(b,0)=b\\), and passage to the limit preserves the weak inequality.</p>"
+  },
+  {
+    "id": "X003797N00010",
+    "start": 71,
+    "end": 72,
+    "name": "WittGaussValuation.gaussTerm_le_pow",
+    "kind": "Lemma",
+    "title": "A geometric bound on each digit",
+    "body": "<p>Suppose \\(O\\) is the ring of integers of \\((K,v)\\), perfect of prime characteristic \\(p\\), and \\(0\\le\\rho&lt;1\\). For every \\(x\\in W(O)\\) and \\(n\\ge0\\), the <a href=\"#X003797N00006\">weighted term</a> satisfies \\(T_{\\rho,n}(x)\\le\\rho^n\\).</p>",
+    "proof": "<p>Since \\(d_n(x)\\in O\\), its value is at most one by the defining property of the valuation ring. Multiply this bound by the nonnegative number \\(\\rho^n\\).</p>"
+  },
+  {
+    "id": "X003797N00011",
+    "start": 74,
+    "end": 77,
+    "name": "WittGaussValuation.gaussSup_le_iff",
+    "kind": "Lemma",
+    "title": "Testing an upper bound on the Gauss supremum",
+    "body": "<p>Let \\(O\\) be the perfect ring of integers of \\((K,v)\\) of characteristic \\(p\\), and \\(0\\le\\rho&lt;1\\). For \\(x\\in W(O)\\) and \\(r\\ge0\\),</p><div class=\"formula\">\\(G_\\rho(x)\\le r\\quad\\Longleftrightarrow\\quad T_{\\rho,n}(x)\\le r\\ \\text{for every }n\\ge0.\\)</div>",
+    "proof": "<p>The <a href=\"#X003797N00010\">geometric bound</a> gives \\(T_{\\rho,n}(x)\\le\\rho^n\\le1\\), so this nonempty family is bounded above. Its <a href=\"#X003797N00007\">supremum</a> is at most \\(r\\) exactly when \\(r\\) bounds every term.</p>"
+  },
+  {
+    "id": "X003797N00012",
+    "start": 79,
+    "end": 80,
+    "name": "WittGaussValuation.gaussSup_le_one",
+    "kind": "Lemma",
+    "title": "The Gauss supremum is at most one on integral Witt vectors",
+    "body": "<p>For a perfect ring of integers \\(O\\) of characteristic \\(p\\) in \\((K,v)\\), every \\(x\\in W(O)\\) satisfies \\(G_\\rho(x)\\le1\\) when \\(0\\le\\rho&lt;1\\).</p>",
+    "proof": "<p>The <a href=\"#X003797N00011\">termwise criterion</a> reduces the claim to \\(T_{\\rho,n}(x)\\le1\\) for every \\(n\\). This follows from the <a href=\"#X003797N00010\">digit bound</a> and \\(\\rho^n\\le1\\).</p>"
+  },
+  {
     "id": "X003797N00013",
     "start": 82,
     "end": 90,
     "name": "WittGaussValuation.gaussSup_add_mul",
-    "kind": "Theorem",
-    "title": "Removing the first Teichmüller digit",
-    "body": "<p>Let O be the perfect valuation ring of a field with nonnegative real valuation v, of prime characteristic p. For 0 ≤ ρ &lt; 1, a ∈ O and x ∈ W(O), the <a href=\"#X003797N00007\">Gauss supremum</a> satisfies</p><div class=\"formula\">G([a] + px) = max(|a|ᵥ, ρG(x)).</div>",
-    "proof": "<p>Compare upper bounds r for the two sides. The bound on the zeroth term is |a|ᵥ ≤ r. Each later term is ρ times the preceding weighted digit of x by <a href=\"#X003797N00001\">the shift of digits</a>. Their common bound is equivalent to ρG(x) ≤ r by taking the bounded supremum. The two resulting conditions say exactly that the maximum is at most r.</p>",
+    "kind": "Lemma",
+    "title": "Separating the first digit in the Gauss supremum",
+    "body": "<p>Let \\(O\\) be a perfect valuation ring of characteristic \\(p\\) with valuation \\(v\\) on its fraction field and let \\(0\\le\\rho&lt;1\\). For \\(a\\in O\\), \\(x\\in W(O)\\) the <a href=\"#X003797N00007\">Gauss supremum</a> satisfies</p><div class=\"formula\">\\(G_\\rho([a]+px)=\\max\\big(\\lvert a\\rvert_v,\\rho G_\\rho(x)\\big).\\)</div>",
+    "proof": "<p>By the formulas for the <a href=\"#X003797N00001\">Teichmüller digits</a>, the <a href=\"#X003797N00002\">initial term</a> has size \\(\\lvert a\\rvert_v\\) and each <a href=\"#X003797N00003\">successive term</a> is \\(\\rho T_{\\rho,n}(x)\\). The latter family is bounded by \\(\\rho G_\\rho(x)\\) and has precisely this supremum by pulling out the nonnegative factor. Thus a number bounds every term exactly when it bounds both \\(\\lvert a\\rvert_v\\) and \\(\\rho G_\\rho(x)\\). The <a href=\"#X003797N00011\">termwise criterion</a> proves the formula.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -116,14 +206,24 @@
     ]
   },
   {
+    "id": "X003797N00014",
+    "start": 92,
+    "end": 93,
+    "name": "WittGaussValuation.gaussSup_mul_p",
+    "kind": "Lemma",
+    "title": "The effect of multiplication by the prime",
+    "body": "<p>For \\(O\\) and \\(\\rho\\) as in the <a href=\"#X003797N00013\">first digit formula</a> and all \\(x\\in W(O)\\), one has \\(G_\\rho(px)=\\rho G_\\rho(x)\\).</p>",
+    "proof": "<p>Take \\(a=0\\) in that formula. The Teichmüller representative and the valuation of zero vanish, so the maximum is the nonnegative term \\(\\rho G_\\rho(x)\\).</p>"
+  },
+  {
     "id": "X003797N00015",
     "start": 95,
     "end": 105,
     "name": "WittGaussValuation.exists_carry",
-    "kind": "Theorem",
-    "title": "The carry in adding Teichmüller representatives",
-    "body": "<p>For a,b in the perfect valuation ring O of characteristic p and 0 ≤ ρ &lt; 1, there is c ∈ W(O) with [a] + [b] = [a + b] + pc and <a href=\"#X003797N00007\">G</a>(c) ≤ max(|a|ᵥ,|b|ᵥ).</p>",
-    "proof": "<p>By symmetry assume |b|ᵥ ≤ |a|ᵥ. Divisibility gives b = au for u ∈ O. Write 1 + [u] = [s] + pd. Taking the zeroth Witt coordinate gives s = 1 + u. Multiply the identity by [a] and take c = [a]d. The Teichmüller multiplication rule gives G(c) = |a|ᵥ G(d) ≤ |a|ᵥ.</p>",
+    "kind": "Lemma",
+    "title": "Bounding the carry in a sum of Teichmüller representatives",
+    "body": "<p>Let \\(O\\) be the perfect ring of integers of \\((K,v)\\) of characteristic \\(p\\) and let \\(0\\le\\rho&lt;1\\). For any \\(a,b\\in O\\) there exists \\(c\\in W(O)\\) satisfying</p><div class=\"formula\">\\([a]+[b]=[a+b]+pc,\\qquad G_\\rho(c)\\le\\max(\\lvert a\\rvert_v,\\lvert b\\rvert_v),\\)</div><p>where \\(G_\\rho\\) is the <a href=\"#X003797N00007\">Gauss supremum</a>.</p>",
+    "proof": "<p>By symmetry assume \\(\\lvert b\\rvert_v\\le\\lvert a\\rvert_v\\). Divisibility in the valuation ring gives \\(b=au\\) with \\(u\\in O\\). Write \\(1+[u]=[s]+pc'\\) by the <a href=\"#X003797N00004\">first digit decomposition</a>. The zeroth Witt coordinate gives \\(s=1+u\\). Multiplying by \\([a]\\) and using multiplicativity of Teichmüller representatives yields</p><div class=\"formula\">\\([a]+[b]=[a(1+u)]+p[a]c'.\\)</div><p>Take \\(c=[a]c'\\). By <a href=\"#X003797N00008\">Teichmüller scaling</a> and the <a href=\"#X003797N00012\">unit bound</a>, \\(G_\\rho(c)=\\lvert a\\rvert_vG_\\rho(c')\\le\\lvert a\\rvert_v\\).</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -160,10 +260,10 @@
     "start": 107,
     "end": 122,
     "name": "WittGaussValuation.gaussSup_add_le",
-    "kind": "Theorem",
-    "title": "The Gauss supremum is nonarchimedean",
-    "body": "<p>For W(O) over a perfect valuation ring of prime characteristic p and 0 ≤ ρ &lt; 1, one has <a href=\"#X003797N00007\">G</a>(x + y) ≤ max(G(x),G(y)).</p>",
-    "proof": "<p>Prove first the same bound with an extra term ρᴺ in the maximum, uniformly in x,y, by induction on N. For N = 0 use G ≤ 1. Write x = [a] + px′ and y = [b] + py′. The <a href=\"#X003797N00015\">carry formula</a> gives</p><div class=\"formula\">x + y = [a + b] + p(x′ + y′ + c),     G(c) ≤ max(|a|ᵥ,|b|ᵥ).</div><p>Use <a href=\"#X003797N00013\">the digit formula</a> on the sum. Bound |a + b|ᵥ by the larger of the two initial valuations. Apply the induction inequality twice to x′ + y′ + c. The factor ρ changes the error to ρ<sup>N+1</sup>, and the carry contributes at most the larger initial valuation. This proves the next bound. Let N tend to infinity.</p>",
+    "kind": "Lemma",
+    "title": "The ultrametric inequality for the Gauss supremum",
+    "body": "<p>For a perfect ring of integers \\(O\\) of characteristic \\(p\\) in \\((K,v)\\) and \\(0\\le\\rho&lt;1\\), the <a href=\"#X003797N00007\">Gauss supremum</a> satisfies</p><div class=\"formula\">\\(G_\\rho(x+y)\\le\\max(G_\\rho(x),G_\\rho(y))\\qquad(x,y\\in W(O)).\\)</div>",
+    "proof": "<p>Write \\(G=G_\\rho\\). We prove for every \\(N\\ge0\\) and all \\(x,y\\) that \\(G(x+y)\\le\\max(G(x),G(y),\\rho^N)\\). The case \\(N=0\\) follows from the <a href=\"#X003797N00012\">unit bound</a>. For the step write \\(x=[a]+px'\\), \\(y=[b]+py'\\) by <a href=\"#X003797N00004\">decomposition</a>. The <a href=\"#X003797N00015\">carry formula</a> gives</p><div class=\"formula\">\\(x+y=[a+b]+p(x'+y'+c),\\qquad G(c)\\le\\max(\\lvert a\\rvert_v,\\lvert b\\rvert_v).\\)</div><p>Apply the induction hypothesis first to \\((x'+y',c)\\) and then to \\((x',y')\\). This bounds \\(G(x'+y'+c)\\) by \\(\\max(G(x'),G(y'),G(c),\\rho^N)\\). By the <a href=\"#X003797N00013\">first digit formula</a>,</p><div class=\"formula\">\\(G(x+y)=\\max(\\lvert a+b\\rvert_v,\\rho G(x'+y'+c)).\\)</div><p>The first entry is at most \\(\\max(\\lvert a\\rvert_v,\\lvert b\\rvert_v)\\), as is \\(\\rho G(c)\\). The other entries of the bound on the second term are \\(\\rho G(x')\\), \\(\\rho G(y')\\) and \\(\\rho^{N+1}\\). The first digit formula for \\(x\\) and \\(y\\) thus gives the induction step. Finally <a href=\"#X003797N00009\">let the power error tend to zero</a>.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -214,10 +314,10 @@
     "start": 124,
     "end": 133,
     "name": "WittGaussValuation.gaussSup_mul_le",
-    "kind": "Theorem",
-    "title": "The upper product bound for the Gauss supremum",
-    "body": "<p>For W(O) over a perfect valuation ring of prime characteristic p and 0 ≤ ρ &lt; 1, <a href=\"#X003797N00007\">G</a>(xy) ≤ G(x)G(y).</p>",
-    "proof": "<p>Induct on N to prove G(xy) ≤ max(G(x)G(y), ρᴺ). The case N = 0 uses G ≤ 1. Write x = [a] + px′. Apply <a href=\"#X003797N00016\">the sum bound</a> to [a]y + px′y, whose terms have values |a|ᵥG(y) and ρG(x′y).</p><p>By induction the second is at most max(ρG(x′)G(y), ρ<sup>N+1</sup>). Combining the terms with <a href=\"#X003797N00013\">the digit formula</a> gives the next estimate. Since ρᴺ tends to zero, the error disappears.</p>",
+    "kind": "Lemma",
+    "title": "The upper product estimate for the Gauss supremum",
+    "body": "<p>For a perfect ring of integers \\(O\\) of characteristic \\(p\\) in \\((K,v)\\) and \\(0\\le\\rho&lt;1\\), the <a href=\"#X003797N00007\">Gauss supremum</a> satisfies \\(G_\\rho(xy)\\le G_\\rho(x)G_\\rho(y)\\) for \\(x,y\\in W(O)\\).</p>",
+    "proof": "<p>Write \\(G=G_\\rho\\). For fixed \\(y\\) prove \\(G(xy)\\le\\max(G(x)G(y),\\rho^N)\\) by induction on \\(N\\), uniformly in \\(x\\). At \\(N=0\\) use the <a href=\"#X003797N00012\">unit bound</a>. For the step write \\(x=[a]+px'\\) and use the <a href=\"#X003797N00016\">ultrametric inequality</a>, <a href=\"#X003797N00008\">Teichmüller scaling</a>, the <a href=\"#X003797N00014\">shift by the prime</a> and the induction hypothesis. They give</p><div class=\"formula\">\\(\\begin{aligned}G(xy)&amp;\\le\\max(\\lvert a\\rvert_vG(y),\\rho G(x'y))\\\\&amp;\\le\\max(\\lvert a\\rvert_vG(y),\\rho G(x')G(y),\\rho^{N+1})\\\\&amp;=\\max(G(x)G(y),\\rho^{N+1}),\\end{aligned}\\)</div><p>where the last equality uses the <a href=\"#X003797N00013\">first digit formula</a>. The <a href=\"#X003797N00009\">vanishing error lemma</a> concludes the proof.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -282,10 +382,10 @@
     "start": 135,
     "end": 167,
     "name": "WittGaussValuation.le_gaussSup_mul",
-    "kind": "Theorem",
-    "title": "The lower product bound for the Gauss supremum",
-    "body": "<p>For W(O) over a perfect valuation ring of prime characteristic p and 0 ≤ ρ &lt; 1, G(x)G(y) ≤ <a href=\"#X003797N00007\">G</a>(xy).</p>",
-    "proof": "<p>Prove G(x)G(y) ≤ max(G(xy), ρᴺ) by induction on N for all pairs, starting with G ≤ 1. For the step first suppose the initial digit of x has valuation strictly less than G(x). If G(y) = 0 the claim is immediate. Otherwise write x = [a] + px′. By <a href=\"#X003797N00013\">the digit formula</a> G(x) = ρG(x′).</p><p>Multiplying the induction bound for x′,y by ρ gives an upper bound for G(x)G(y) by the maximum of G(px′y) and ρ<sup>N+1</sup>. Since px′y = xy + [a](−y), the <a href=\"#X003797N00016\">sum bound</a>, Teichmüller scaling and <a href=\"#X003797N00017\">the upper product bound</a> applied to −1 and y give</p><div class=\"formula\">G(px′y) ≤ max(G(xy), |a|ᵥG(y)).</div><p>Here |a|ᵥG(y) &lt; G(x)G(y), so this extra term cannot account for the bound. This completes the step in that case. Exchange the factors if the initial digit of y has smaller value.</p><p>In the remaining case both initial digits realize their suprema. Their product is the zeroth Witt coordinate of xy, proving the bound from that term alone. Let N tend to infinity.</p>",
+    "kind": "Lemma",
+    "title": "The reverse product estimate for the Gauss supremum",
+    "body": "<p>For a perfect ring of integers \\(O\\) of characteristic \\(p\\) in \\((K,v)\\) and \\(0\\le\\rho&lt;1\\), the <a href=\"#X003797N00007\">Gauss supremum</a> satisfies \\(G_\\rho(x)G_\\rho(y)\\le G_\\rho(xy)\\) for all \\(x,y\\in W(O)\\).</p>",
+    "proof": "<p>Put \\(G=G_\\rho\\). Again we allow a power error, proving for every \\(N\\) and all \\(x,y\\)</p><div class=\"formula\">\\(G(x)G(y)\\le\\max(G(xy),\\rho^N).\\)</div><p>At \\(N=0\\) each factor is <a href=\"#X003797N00012\">at most one</a>. For the induction step first suppose \\(T_{\\rho,0}(x)&lt;G(x)\\). The case \\(G(y)=0\\) is immediate, so suppose \\(G(y)&gt;0\\). Write \\(x=[a]+px'\\). The <a href=\"#X003797N00013\">first digit formula</a> gives \\(\\lvert a\\rvert_v&lt;G(x)=\\rho G(x')\\). By the induction hypothesis and <a href=\"#X003797N00014\">multiplication by the prime</a>,</p><div class=\"formula\">\\(G(x)G(y)\\le\\max(G(px'y),\\rho^{N+1}).\\)</div><p>Since \\(px'y=xy+[a](-y)\\), the <a href=\"#X003797N00016\">ultrametric inequality</a> and <a href=\"#X003797N00008\">Teichmüller scaling</a> give</p><div class=\"formula\">\\(G(px'y)\\le\\max(G(xy),\\lvert a\\rvert_vG(-y))\\le\\max(G(xy),\\lvert a\\rvert_vG(y)).\\)</div><p>The second inequality uses the <a href=\"#X003797N00017\">upper product estimate</a> on \\((-1)y\\) and \\(G(-1)\\le1\\). The last term \\(\\lvert a\\rvert_vG(y)\\) is strictly smaller than \\(G(x)G(y)\\) and can therefore be discarded from the combined upper bound. This proves the step when the initial term of \\(x\\) is too small. By symmetry it also covers \\(T_{\\rho,0}(y)&lt;G(y)\\).</p><p>In the remaining case both initial terms attain their suprema by the <a href=\"#X003797N00011\">termwise bound</a>. The constant Witt coordinate is multiplicative, hence</p><div class=\"formula\">\\(G(x)G(y)=T_{\\rho,0}(xy)\\le G(xy).\\)</div><p>This completes the induction. The <a href=\"#X003797N00009\">limit of the power errors</a> gives the desired inequality.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -371,10 +471,10 @@
     "start": 173,
     "end": 179,
     "name": "WittGaussValuation.gaussValuation",
-    "kind": "Construction",
-    "title": "A multiplicative Gauss valuation on Witt vectors",
-    "body": "<p>For a perfect valuation ring O of characteristic p and a real parameter 0 &lt; ρ &lt; 1, the <a href=\"#X003797N00007\">weighted supremum</a> defines a valuation v<sub>ρ</sub> on W(O) with values in the nonnegative reals.</p>",
-    "proof": "<p>The zero vector has all digits zero and <a href=\"#X003797N00013\">the digit formula</a> gives G(1) = 1. The <a href=\"#X003797N00017\">upper</a> and <a href=\"#X003797N00018\">lower</a> product bounds give multiplicativity. Use <a href=\"#X003797N00016\">the sum estimate</a> for the remaining valuation axiom.</p>",
+    "kind": "Definition",
+    "title": "The multiplicative Gauss valuation on Witt vectors",
+    "body": "<p>Let \\(O\\) be the perfect ring of integers of a valued field \\((K,v)\\) of characteristic \\(p\\), and fix \\(0&lt;\\rho&lt;1\\). The <a href=\"#X003797N00007\">Gauss supremum</a> defines the multiplicative valuation</p><div class=\"formula\">\\(v_\\rho:W(O)\\longrightarrow\\mathbb R_{\\ge0},\\qquad v_\\rho(x)=\\sup_{n\\ge0}\\lvert d_n(x)\\rvert_v\\rho^n.\\)</div>",
+    "proof": "<p>All digits of zero vanish, so \\(v_\\rho(0)=0\\). The <a href=\"#X003797N00013\">first digit formula</a> applied to \\([1]+p\\cdot0\\) gives \\(v_\\rho(1)=1\\). The <a href=\"#X003797N00017\">upper</a> and <a href=\"#X003797N00018\">lower</a> product estimates give equality \\(v_\\rho(xy)=v_\\rho(x)v_\\rho(y)\\). The <a href=\"#X003797N00016\">sum estimate</a> is precisely the required nonarchimedean inequality.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussSup",
@@ -414,14 +514,54 @@
     ]
   },
   {
+    "id": "X003797N00020",
+    "start": 181,
+    "end": 183,
+    "name": "WittGaussValuation.gaussValuation_le_iff",
+    "kind": "Lemma",
+    "title": "Testing the valuation on weighted digits",
+    "body": "<p>For the <a href=\"#X003797N00019\">Gauss valuation</a> at \\(0&lt;\\rho&lt;1\\), any \\(x\\in W(O)\\) and \\(r\\ge0\\),</p><div class=\"formula\">\\(v_\\rho(x)\\le r\\quad\\Longleftrightarrow\\quad\\lvert d_n(x)\\rvert_v\\rho^n\\le r\\ \\text{for all }n\\ge0.\\)</div>",
+    "proof": "<p>By definition \\(v_\\rho\\) is the Gauss supremum. Its <a href=\"#X003797N00011\">termwise criterion</a> applies because the radius is less than one and \\(O\\) is the ring of integers.</p>"
+  },
+  {
+    "id": "X003797N00021",
+    "start": 185,
+    "end": 186,
+    "name": "WittGaussValuation.gaussTerm_le",
+    "kind": "Lemma",
+    "title": "Each weighted digit is bounded by the valuation",
+    "body": "<p>In the setting of the <a href=\"#X003797N00019\">Gauss valuation</a>, for all \\(x\\in W(O)\\) and \\(n\\ge0\\) one has \\(\\lvert d_n(x)\\rvert_v\\rho^n\\le v_\\rho(x)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X003797N00020\">termwise criterion</a> to the inequality \\(v_\\rho(x)\\le v_\\rho(x)\\) and take its \\(n\\)th instance.</p>"
+  },
+  {
+    "id": "X003797N00022",
+    "start": 188,
+    "end": 190,
+    "name": "WittGaussValuation.gaussValuation_add_mul",
+    "kind": "Lemma",
+    "title": "The valuation of a vector with specified first digit",
+    "body": "<p>For the <a href=\"#X003797N00019\">Gauss valuation</a> and all \\(a\\in O\\), \\(x\\in W(O)\\),</p><div class=\"formula\">\\(v_\\rho([a]+px)=\\max(\\lvert a\\rvert_v,\\rho v_\\rho(x)).\\)</div>",
+    "proof": "<p>The valuation is defined by \\(G_\\rho\\). Since \\(\\rho&lt;1\\), its <a href=\"#X003797N00013\">first digit formula</a> gives the equality.</p>"
+  },
+  {
+    "id": "X003797N00023",
+    "start": 192,
+    "end": 193,
+    "name": "WittGaussValuation.gaussValuation_teichmuller",
+    "kind": "Lemma",
+    "title": "The valuation of a Teichmüller representative",
+    "body": "<p>For the <a href=\"#X003797N00019\">Gauss valuation</a>, \\(v_\\rho([a])=\\lvert a\\rvert_v\\) for every \\(a\\in O\\).</p>",
+    "proof": "<p>Put \\(x=0\\) in the <a href=\"#X003797N00022\">first digit formula</a>. The tail has valuation zero, so the maximum is \\(\\lvert a\\rvert_v\\).</p>"
+  },
+  {
     "id": "X003797N00024",
     "start": 195,
     "end": 196,
     "name": "WittGaussValuation.gaussValuation_p",
-    "kind": "Theorem",
-    "title": "The Gauss value of p",
-    "body": "<p>For the <a href=\"#X003797N00019\">Gauss valuation</a> at radius 0 &lt; ρ &lt; 1 on W(O), v<sub>ρ</sub>(p) = ρ.</p>",
-    "proof": "<p>Evaluate the digit formula on [0] + p · 1. The maximum is max(0, ρ v<sub>ρ</sub>(1)) = ρ.</p>",
+    "kind": "Lemma",
+    "title": "The prime has value equal to the radius",
+    "body": "<p>For the <a href=\"#X003797N00019\">Gauss valuation</a> on \\(W(O)\\) one has \\(v_\\rho(p)=\\rho\\).</p>",
+    "proof": "<p>Use the <a href=\"#X003797N00022\">first digit formula</a> with \\(a=0\\) and \\(x=1\\). The two entries of the maximum are \\(0\\) and \\(\\rho v_\\rho(1)=\\rho\\).</p>",
     "sources": [
       [
         "WittGaussValuation.gaussValuation",
@@ -444,10 +584,10 @@
     "start": 198,
     "end": 201,
     "name": "WittGaussValuation.gaussValuation_ne_zero",
-    "kind": "Theorem",
-    "title": "The Gauss valuation detects zero",
-    "body": "<p>For 0 &lt; ρ &lt; 1 and x ≠ 0 in W(O), the <a href=\"#X003797N00019\">Gauss valuation</a> v<sub>ρ</sub>(x) is nonzero.</p>",
-    "proof": "<p>If the value were zero, every weighted digit would be zero since it is bounded by the supremum. The weights are positive, and O embeds in the valued field, so all <a href=\"#X003797N00001\">Teichmüller digits</a> vanish. Invertibility of Frobenius gives zero Witt coordinates in every degree. This contradicts x ≠ 0.</p>",
+    "kind": "Lemma",
+    "title": "The Gauss valuation detects nonzero Witt vectors",
+    "body": "<p>If \\(x\\in W(O)\\) is nonzero, then its <a href=\"#X003797N00019\">Gauss valuation</a> at any \\(0&lt;\\rho&lt;1\\) is nonzero.</p>",
+    "proof": "<p>If \\(v_\\rho(x)=0\\), the <a href=\"#X003797N00021\">bound for each digit</a> gives \\(\\lvert d_n(x)\\rvert_v\\rho^n=0\\) for every \\(n\\). Since \\(\\rho&gt;0\\) and \\(O\\) embeds in the valued field, all <a href=\"#X003797N00001\">Teichmüller digits</a> vanish. Applying \\(F^n\\) gives \\(x_n=0\\) for every \\(n\\). A Witt vector is determined by its coordinates, so \\(x=0\\), a contradiction.</p>",
     "sources": [
       [
         "WittGaussValuation.gaussValuation",
@@ -478,5 +618,15 @@
         "X003797N00006"
       ]
     ]
+  },
+  {
+    "id": "X003797N00026",
+    "start": 203,
+    "end": 207,
+    "name": "WittGaussValuation.gaussValuation_mono",
+    "kind": "Lemma",
+    "title": "Monotonicity in the Gauss radius",
+    "body": "<p>For \\(0&lt;\\rho_1\\le\\rho_2&lt;1\\) and \\(x\\in W(O)\\), the <a href=\"#X003797N00019\">Gauss valuations</a> satisfy \\(v_{\\rho_1}(x)\\le v_{\\rho_2}(x)\\).</p>",
+    "proof": "<p>For every \\(n\\) the <a href=\"#X003797N00021\">digit bound</a> gives</p><div class=\"formula\">\\(\\lvert d_n(x)\\rvert_v\\rho_1^n\\le\\lvert d_n(x)\\rvert_v\\rho_2^n\\le v_{\\rho_2}(x).\\)</div><p>Apply the <a href=\"#X003797N00020\">valuation criterion</a> for the smaller radius with \\(r=v_{\\rho_2}(x)\\).</p>"
   }
 ]
