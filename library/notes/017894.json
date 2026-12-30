@@ -1,13 +1,73 @@
 [
   {
+    "id": "X017894N00001",
+    "start": 5,
+    "end": 9,
+    "name": "Tensor.ValuedDomainWithHeight",
+    "kind": "Definition",
+    "title": "Domains with a valuation and a height",
+    "body": "<p>A valued domain with height is a commutative integral domain \\(K\\) with a real absolute value \\(\\lvert\\cdot\\rvert\\) satisfying \\(\\lvert a+b\\rvert\\le\\max(\\lvert a\\rvert,\\lvert b\\rvert)\\), together with a ring seminorm \\(h\\) satisfying \\(h(1)\\le1\\). Thus \\(h\\) is nonnegative, vanishes at zero, is invariant under negation, is subadditive and obeys \\(h(ab)\\le h(a)h(b)\\). The zero seminorm is allowed and is the default choice. The two functions control separate estimates on scalars.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017894N00002",
+    "start": 17,
+    "end": 17,
+    "name": "Tensor.abv",
+    "kind": "Notation",
+    "title": "The distinguished absolute value",
+    "body": "<p>For a <a href=\"#X017894N00001\">valued domain with height</a> \\(K\\), write \\(\\lvert a\\rvert_K\\) for its specified real absolute value evaluated at \\(a\\). This is the function used to define the subring of integers.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017894N00003",
+    "start": 19,
+    "end": 20,
+    "name": "Tensor.integers",
+    "kind": "Notation",
+    "title": "The integer subring",
+    "body": "<p>For a <a href=\"#X017894N00001\">valued domain with height</a> \\(K\\), take \\(\\mathcal O_K\\) to be the integer subring of the <a href=\"#X015631N00003\">valuation induced by the absolute value</a>. It consists of elements of absolute value at most \\(1\\). The strong triangle inequality and multiplicativity preserve this condition under addition and multiplication, and negation leaves the absolute value unchanged.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017894N00004",
+    "start": 23,
+    "end": 23,
+    "name": "Tensor.mem_integers",
+    "kind": "Theorem",
+    "title": "Testing integrality by the absolute value",
+    "body": "<p>For \\(a\\) in a valued domain with height \\(K\\), one has \\(a\\in\\mathcal O_K\\) if and only if \\(\\lvert a\\rvert_K\\le1\\).</p>",
+    "proof": "<p>The <a href=\"#X017894N00003\">integer subring</a> uses the inequality \\(v(a)\\le1\\) for the induced valuation \\(v\\). Its <a href=\"#X015631N00004\">underlying real value</a> is precisely \\(\\lvert a\\rvert_K\\), so the inequalities coincide.</p>"
+  },
+  {
+    "id": "X017894N00005",
+    "start": 27,
+    "end": 27,
+    "name": "Tensor.NormedDomain",
+    "kind": "Definition",
+    "title": "Normed domains in characteristic zero",
+    "body": "<p>A normed domain \\(O\\) here is a commutative normed ring that is an integral domain of characteristic zero and satisfies \\(\\lVert1\\rVert=1\\). The normalized norm will be used as a height.</p>",
+    "proof": ""
+  },
+  {
     "id": "X017894N00006",
     "start": 34,
     "end": 38,
     "name": "Instance at 34",
     "kind": "Instance",
-    "title": "The valuation and the height on a normed domain",
-    "body": "<p>Let O be a normed domain in the sense of this chapter. Give it the trivial absolute value and use its given norm for the height.</p>",
-    "proof": "<p>To check the strong triangle inequality, first take a = 0, when it is immediate. If a ≠ 0, the maximum of the two absolute values is 1 and the absolute value of a + b is either 0 or 1. The height bound at 1 follows from the normalization of the norm.</p>"
+    "title": "The trivial valuation and the norm height",
+    "body": "<p>Equip any <a href=\"#X017894N00005\">normed domain</a> \\(O\\) with the <a href=\"#X017894N00001\">valued structure</a> whose absolute value is trivial, taking \\(0\\) to \\(0\\) and every nonzero element to \\(1\\), and whose height is \\(h(a)=\\lVert a\\rVert\\).</p>",
+    "proof": "<p>For the strong triangle inequality, if \\(a=0\\) it reduces to \\(\\lvert b\\rvert\\le\\max(0,\\lvert b\\rvert)\\). Otherwise \\(\\lvert a\\rvert=1\\), so the maximum is \\(1\\), and \\(\\lvert a+b\\rvert\\) is \\(0\\) or \\(1\\) according as the sum vanishes or not. The norm is a ring seminorm, and \\(\\lVert1\\rVert=1\\) gives the required height bound.</p>"
+  },
+  {
+    "id": "X017894N00007",
+    "start": 40,
+    "end": 40,
+    "name": "Tensor.height_eq_norm",
+    "kind": "Theorem",
+    "title": "Computing the height",
+    "body": "<p>For \\(a\\) in a normed domain \\(O\\), the height supplied by the <a href=\"#X017894N00006\">trivial valuation construction</a> is \\(h(a)=\\lVert a\\rVert\\).</p>",
+    "proof": "<p>The chosen ring seminorm is the one associated to the given norm, whose value at \\(a\\) is \\(\\lVert a\\rVert\\) by definition.</p>"
   },
   {
     "id": "X017894N00008",
@@ -15,9 +75,19 @@
     "end": 44,
     "name": "Tensor.abv_eq_one",
     "kind": "Theorem",
-    "title": "Absolute value of a nonzero element",
-    "body": "<p>For a nonzero a in O the absolute value attached to the <a href=\"#X017894N00006\">trivial valuation</a> is 1.</p>",
-    "proof": "<p>The trivial absolute value takes 0 to 0 and all other elements to 1. The hypothesis selects its second value.</p>"
+    "title": "Absolute value of a nonzero scalar",
+    "body": "<p>If \\(a\\ne0\\) in a normed domain \\(O\\), then \\(\\lvert a\\rvert_O=1\\) for the <a href=\"#X017894N00006\">trivial valuation</a>.</p>",
+    "proof": "<p>The trivial absolute value is zero on \\(0\\) and one on its complement. The hypothesis places \\(a\\) in the second case.</p>"
+  },
+  {
+    "id": "X017894N00009",
+    "start": 46,
+    "end": 47,
+    "name": "Tensor.abv_lt_exp",
+    "kind": "Theorem",
+    "title": "Comparison with an exponential threshold",
+    "body": "<p>For any \\(a\\) in a normed domain \\(O\\) and \\(t\\in\\mathbf R\\),</p><div class=\"formula\">\\(\\lvert a\\rvert_O&lt;e^t\\quad\\Longleftrightarrow\\quad a=0\\ \\text{or}\\ t&gt;0.\\)</div>",
+    "proof": "<p>If \\(a=0\\), the inequality holds since \\(e^t&gt;0\\). Otherwise <a href=\"#X017894N00008\">the absolute value equals one</a>, so the inequality becomes \\(e^0&lt;e^t\\). Strict monotonicity gives exactly \\(0&lt;t\\).</p>"
   },
   {
     "id": "X017894N00010",
@@ -25,8 +95,8 @@
     "end": 50,
     "name": "Tensor.integers_eq_top",
     "kind": "Theorem",
-    "title": "Every element is integral",
-    "body": "<p>For the valued structure just assigned to a normed domain O, the subring of integers is O itself.</p>",
-    "proof": "<p>Membership means that the absolute value is at most 1. This holds for 0 by definition and for each nonzero element by the <a href=\"#X017894N00008\">value computation</a>. Thus the subring contains all of O.</p>"
+    "title": "Every scalar lies in the integer subring",
+    "body": "<p>For a normed domain \\(O\\) with the <a href=\"#X017894N00006\">assigned valuation</a>, \\(\\mathcal O_O=O\\).</p>",
+    "proof": "<p>By the <a href=\"#X017894N00004\">membership criterion</a> it suffices to check \\(\\lvert a\\rvert_O\\le1\\) for all \\(a\\). At zero the value is zero, and otherwise it is <a href=\"#X017894N00008\">one</a>. Thus every element belongs to the integer subring.</p>"
   }
 ]

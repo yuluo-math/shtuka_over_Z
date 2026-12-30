@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X011395N00001",
+    "start": 11,
+    "end": 12,
+    "name": "GrothendieckKatz.Independence.SaturatedIn",
+    "kind": "Definition",
+    "title": "Saturation at large primes",
+    "body": "<p>For subsets \\(M,N\\) of an abelian group \\(Q\\), say that \\(M\\) is saturated in \\(N\\) at large primes if there is a bound such that for every prime \\(p\\) above it and every \\(y\\in N\\),</p><div class=\"formula\">\\(py\\in M\\quad\\Longrightarrow\\quad y\\in M.\\)</div><p>The bound is uniform in \\(y\\). This condition will allow us to remove a factor of \\(p\\) without keeping extra coefficients introduced to establish divisibility.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011395N00002",
+    "start": 18,
+    "end": 24,
+    "name": "GrothendieckKatz.Independence.exists_stationary",
+    "kind": "Lemma",
+    "title": "Stabilization inside a finite submodule",
+    "body": "<p>Let \\(R\\) be a commutative Noetherian ring, \\(Q\\) an \\(R\\)-module, \\(M\\subseteq Q\\) a finitely generated submodule and \\(K_0\\subseteq K_1\\subseteq\\cdots\\) submodules of \\(Q\\). There exists \\(m\\) such that whenever \\(j\\geq m\\) and \\(y\\in M\\cap K_j\\), then \\(y\\in K_m\\).</p>",
+    "proof": "<p>Pull each \\(K_j\\) back along \\(M\\hookrightarrow Q\\). These preimages form an increasing chain of submodules of \\(M\\). The module \\(M\\) is Noetherian since it is finitely generated over a Noetherian ring, so the chain stabilizes at some \\(m\\). Membership in the pullback at \\(j\\geq m\\) thus implies membership at \\(m\\), giving the assertion.</p>"
+  },
+  {
+    "id": "X011395N00003",
+    "start": 26,
+    "end": 39,
+    "name": "GrothendieckKatz.Independence.saturatedIn_of_fg",
+    "kind": "Lemma",
+    "title": "Saturation inside a finitely generated submodule",
+    "body": "<p>Let \\(Q\\) be a module over a commutative Noetherian ring \\(R\\), \\(M\\subseteq Q\\) a finitely generated submodule and \\(K\\subseteq Q\\) any submodule. Then \\(K\\) is <a href=\"#X011395N00001\">saturated in \\(M\\) at large primes</a>.</p>",
+    "proof": "<p>For \\(j\\geq0\\) set \\(K_j=\\{y:j!y\\in K\\}\\). These submodules increase since \\(j!\\) divides \\((j+1)!\\). By <a href=\"#X011395N00002\">stabilization</a> their intersections with \\(M\\) are constant from some \\(m\\) onwards. Take a prime \\(p&gt;m\\) and \\(y\\in M\\) with \\(py\\in K\\). Then \\(p!y\\in K\\) and stabilization gives \\(m!y\\in K\\). Since \\(p\\) is coprime to \\(m!\\), choose integers \\(a,b\\) with \\(ap+bm!=1\\). Thus \\(y=a(py)+b(m!y)\\in K\\).</p>"
+  },
+  {
+    "id": "X011395N00004",
+    "start": 41,
+    "end": 48,
+    "name": "GrothendieckKatz.Independence.eventually_saturated_chain",
+    "kind": "Lemma",
+    "title": "A uniform prime bound for an increasing chain",
+    "body": "<p>Let \\(Q\\) be a module over a commutative Noetherian ring, \\(M\\) a finitely generated submodule and \\((K_j)_{j\\geq0}\\) an increasing chain of submodules of \\(Q\\). For all sufficiently large primes \\(p\\), simultaneously for every \\(j\\) and \\(y\\in M\\), the condition \\(py\\in K_j\\) implies \\(y\\in K_j\\).</p>",
+    "proof": "<p>Choose \\(m\\) by <a href=\"#X011395N00002\">stabilization inside \\(M\\)</a>. By the <a href=\"#X011395N00003\">single submodule result</a>, take one bound large enough for each of \\(K_0,\\ldots,K_m\\). For \\(j\\leq m\\) this suffices. If \\(j\\geq m\\) and \\(py\\in K_j\\), then \\(py\\in M\\cap K_j\\) and hence \\(py\\in K_m\\). Saturation at \\(m\\) gives \\(y\\in K_m\\subseteq K_j\\).</p>"
+  },
+  {
+    "id": "X011395N00005",
+    "start": 50,
+    "end": 77,
+    "name": "GrothendieckKatz.Independence.exists_stable_saturatedIn",
+    "kind": "Proposition",
+    "title": "Adjoining all iterates of an endomorphism",
+    "body": "<p>Let \\(Q\\) be a module over a commutative Noetherian ring \\(R\\), let \\(M\\) be a finitely generated submodule and let \\(T\\in\\operatorname{End}_R(Q)\\). There exists a submodule \\(N\\) containing \\(M\\) with \\(T(N)\\subseteq N\\) such that \\(M\\) is <a href=\"#X011395N00001\">saturated in \\(N\\) at large primes</a>.</p>",
+    "proof": "<p>Put \\(F_j=\\sum_{i=0}^j T^i M\\) and \\(N=\\bigcup_j F_j\\). The chain is increasing and \\(T(F_j)\\subseteq F_{j+1}\\), so \\(N\\) is a stable submodule containing \\(M\\). Define \\(K_j=(T^{j+1})^{-1}F_j\\). If \\(T^{j+1}z\\in F_j\\), applying \\(T\\) gives \\(T^{j+2}z\\in F_{j+1}\\), so \\((K_j)\\) is increasing. Choose \\(p\\) large enough for <a href=\"#X011395N00004\">uniform saturation of this chain</a> inside \\(M\\).</p><p>Suppose \\(y\\in F_j\\) and \\(py\\in M\\). We prove \\(y\\in M\\) by induction on \\(j\\). For \\(j=0\\) this follows from \\(F_0=M\\). At the next stage write \\(y=a+T^{j+1}z\\) with \\(a\\in F_j\\), \\(z\\in M\\). Then \\(T^{j+1}(pz)=py-pa\\in F_j\\), so \\(pz\\in K_j\\). Uniform saturation gives \\(z\\in K_j\\), hence \\(y\\in F_j\\). The induction hypothesis applies and proves the claim for every element of the union.</p>"
+  },
+  {
+    "id": "X011395N00006",
+    "start": 83,
+    "end": 84,
+    "name": "GrothendieckKatz.Independence.integralImage",
+    "kind": "Definition",
+    "title": "The image of matrices with controlled coefficients",
+    "body": "<p>Let \\(L\\) be a field, \\(Q\\) an \\(L\\)-space, \\(I\\) finite and \\(\\pi\\colon M_I(L)\\to Q\\) linear. For \\(s\\subseteq L\\) write</p><div class=\"formula\">\\(M_\\pi(s)=\\{\\pi(X)\\mid X_{ij}\\in\\mathbb Z[s]\\text{ for every }i,j\\}.\\)</div><p>This keeps track of which quotient classes admit representatives over the chosen coefficient ring.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011395N00007",
+    "start": 86,
+    "end": 116,
+    "name": "GrothendieckKatz.Independence.saturatedIn_insert",
+    "kind": "Lemma",
+    "title": "Adjoining one coefficient preserves saturation",
+    "body": "<p>Let \\(\\pi\\colon M_I(L)\\to Q\\) be linear over a field \\(L\\) with \\(I\\) finite. For a finite set \\(s\\subseteq L\\) and any \\(x\\in L\\), the <a href=\"#X011395N00006\">image</a> \\(M_\\pi(s)\\) is <a href=\"#X011395N00001\">saturated at large primes</a> in \\(M_\\pi(s\\cup\\{x\\})\\).</p>",
+    "proof": "<p>Put \\(B=\\mathbb Z[s]\\), a Noetherian ring since \\(s\\) is finite. Restriction of \\(\\pi\\) to \\(M_I(B)\\) is \\(B\\)-linear with image \\(M_\\pi(s)\\). This image is finitely generated since the matrix module has a finite basis. Apply the <a href=\"#X011395N00005\">stable enlargement lemma</a> to this image and multiplication by \\(x\\) on \\(Q\\), viewed as a \\(B\\)-module. It gives \\(N\\) stable under \\(x\\), containing the image and in which the image is saturated at large primes.</p><p>The scalars preserving \\(N\\) include \\(B\\) and \\(x\\) and are closed under addition and multiplication, so they include \\(B[x]\\). For a matrix \\(X\\) with entries in \\(B[x]\\), write \\(\\pi(X)=\\sum_{i,j}X_{ij}\\pi(E_{ij})\\). The matrix units have entries in \\(B\\), so each \\(\\pi(E_{ij})\\) lies in \\(N\\). Thus \\(M_\\pi(s\\cup\\{x\\})\\subseteq N\\), and saturation there follows by restricting the test to this subset.</p>"
+  },
+  {
+    "id": "X011395N00008",
+    "start": 118,
+    "end": 129,
+    "name": "GrothendieckKatz.Independence.saturatedIn_union",
+    "kind": "Lemma",
+    "title": "Adjoining finitely many coefficients",
+    "body": "<p>For a linear map \\(\\pi\\colon M_I(L)\\to Q\\) over a field \\(L\\), \\(I\\) finite, and finite subsets \\(s,t\\subseteq L\\), the <a href=\"#X011395N00006\">image</a> \\(M_\\pi(s)\\) is <a href=\"#X011395N00001\">saturated at large primes</a> in \\(M_\\pi(t\\cup s)\\).</p>",
+    "proof": "<p>Induct on the finite set \\(t\\). For the empty set both images coincide. On adjoining \\(x\\) choose a bound valid both for the induction hypothesis and the <a href=\"#X011395N00007\">one-coefficient result</a> over \\(t\\cup s\\). Take a prime above this bound and \\(y\\in M_\\pi(\\{x\\}\\cup t\\cup s)\\) with \\(py\\in M_\\pi(s)\\). Since \\(M_\\pi(s)\\subseteq M_\\pi(t\\cup s)\\), the one-coefficient result gives \\(y\\in M_\\pi(t\\cup s)\\). The induction hypothesis then gives \\(y\\in M_\\pi(s)\\).</p>"
+  },
+  {
+    "id": "X011395N00009",
+    "start": 131,
+    "end": 155,
+    "name": "GrothendieckKatz.Independence.eventually_congr_mem",
+    "kind": "Proposition",
+    "title": "Descending a congruence from linear forms to matrices",
+    "body": "<p>Let \\(B\\) be a finitely generated \\(\\mathbb Z\\)-subalgebra of a field \\(L\\), \\(I\\) finite and \\(\\mathfrak h\\subseteq M_I(L)\\) an \\(L\\)-subspace. Let \\(X_p\\) be matrices with entries in \\(B\\) for all \\(p\\geq0\\). Suppose that for every linear form \\(\\ell\\) killing \\(\\mathfrak h\\), the sequence \\((\\ell(X_p))_p\\) <a href=\"#X003742N00001\">vanishes modulo large primes</a>. Then for every sufficiently large prime \\(p\\) there exists \\(N_p\\in\\mathfrak h\\) such that</p><div class=\"formula\">\\(X_p-N_p\\in pM_I(B).\\)</div>",
+    "proof": "<p>Choose finite \\(s\\) with \\(B=\\mathbb Z[s]\\). Write \\(\\pi\\) for the quotient by \\(\\mathfrak h\\) and choose a linear section \\(\\sigma\\) of \\(\\pi\\). Each entry of \\(\\sigma\\pi\\) is a linear form vanishing on \\(\\mathfrak h\\). Its sequence of values on \\(X_p\\) is therefore divisible by \\(p\\) in a finitely generated ring for all sufficiently large primes. Take the union \\(t\\) of the finitely many sets of generators and one bound for all the entries. For each prime above the bound we have \\(\\sigma\\pi(X_p)=pY\\) with entries of \\(Y\\) in \\(\\mathbb Z[t]\\). Applying \\(\\pi\\) gives \\(\\pi(X_p)=p\\pi(Y)\\).</p><p>By <a href=\"#X011395N00008\">finite enlargement saturation</a>, after increasing the bound, \\(\\pi(Y)\\in M_\\pi(t\\cup s)\\) and \\(p\\pi(Y)\\in M_\\pi(s)\\) imply \\(\\pi(Y)\\in M_\\pi(s)\\). Choose a representative \\(Z\\in M_I(B)\\) of this class. Then \\(\\pi(X_p-pZ)=0\\), so \\(N_p=X_p-pZ\\) belongs to \\(\\mathfrak h\\) and gives the required congruence in the original ring \\(B\\).</p>"
+  }
+]

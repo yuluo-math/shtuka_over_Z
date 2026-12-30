@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X013686N00001",
+    "start": 20,
+    "end": 21,
+    "name": "GrothendieckKatz.Poles.IsNumerator",
+    "kind": "Definition",
+    "title": "The equation for a numerator",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(I\\) a finite set, \\(Q\\in R[X]\\) and \\(B\\) an \\(I\\)-square polynomial matrix. For \\(m\\ge0\\) a polynomial vector \\(U\\) is a numerator at exponent \\(m\\) if</p><div class=\"formula\">\\(QU_i'=(BU)_i+m Q'U_i\\quad(i\\in I).\\)</div><p>This is the polynomial identity suggested by writing a solution with denominator \\(Q^m\\). It makes sense without any division in \\(R[X]\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013686N00002",
+    "start": 23,
+    "end": 29,
+    "name": "GrothendieckKatz.Poles.mul_derivative_pow",
+    "kind": "Lemma",
+    "title": "Differentiation of the denominator power",
+    "body": "<p>For any \\(Q\\in R[X]\\) and \\(m\\ge0\\), \\(Q(Q^m)'=mQ'Q^m\\).</p>",
+    "proof": "<p>If \\(m=0\\) both sides vanish. For \\(m=n+1\\) the power rule gives \\((Q^{n+1})'=(n+1)Q^nQ'\\). Multiply by \\(Q\\) and rearrange the factors.</p>"
+  },
+  {
+    "id": "X013686N00003",
+    "start": 31,
+    "end": 35,
+    "name": "GrothendieckKatz.Poles.iterate_derivative_natDegree",
+    "kind": "Lemma",
+    "title": "The last derivative of a monic polynomial",
+    "body": "<p>Let \\(h\\in R[X]\\) be monic of natural degree \\(n\\). Then \\(h^{(n)}=n!\\) as a constant polynomial, where a superscript in parentheses denotes iterated differentiation.</p>",
+    "proof": "<p>The natural degree of the \\(n\\)th derivative is bounded by \\(n-n=0\\), so it suffices to compute its constant term. The iterated coefficient formula gives the descending factorial \\(n(n-1)\\cdots1\\) times \\([X^n]h\\). Monicity makes the latter \\(1\\), giving \\(n!\\).</p>"
+  },
+  {
+    "id": "X013686N00004",
+    "start": 37,
+    "end": 46,
+    "name": "GrothendieckKatz.Poles.mul_derivative_mul_eq",
+    "kind": "Lemma",
+    "title": "Changing a rational presentation",
+    "body": "<p>Let \\(h\\) be monic and \\((h,u)\\) a <a href=\"#X011396N00008\">rational solution</a> for \\(Q,B\\). If \\(g\\in R[X]\\) and \\(U\\in R[X]^I\\) satisfy \\(gu_i=hU_i\\) for all \\(i\\), then</p><div class=\"formula\">\\(Qg'u_i=h\\bigl(QU_i'-(BU)_i\\bigr)\\quad(i\\in I).\\)</div>",
+    "proof": "<p>Differentiate \\(gu_i=hU_i\\) to obtain \\(g'u_i+gu_i'=h'U_i+hU_i'\\). Summing \\(B_{ij}gu_j=B_{ij}hU_j\\) over \\(j\\) gives \\(g(Bu)_i=h(BU)_i\\). Multiply the differentiated equation by \\(hQ\\) and substitute \\(Qhu_i'=Qh'u_i+h(Bu)_i\\). We find</p><div class=\"formula\">\\(hQg'u_i=Qh'(hU_i-gu_i)+h^2QU_i'-hg(Bu)_i=h^2(QU_i'-(BU)_i).\\)</div><p>A monic polynomial is a nonzero divisor for multiplication, so cancel \\(h\\).</p>"
+  },
+  {
+    "id": "X013686N00005",
+    "start": 48,
+    "end": 52,
+    "name": "GrothendieckKatz.Poles.isNumerator_of_pow_mul_eq",
+    "kind": "Lemma",
+    "title": "Clearing by a power produces a numerator",
+    "body": "<p>Suppose \\(h\\) is monic, \\((h,u)\\) is a <a href=\"#X011396N00008\">rational solution</a> of \\(Q,B\\) and \\(Q^m u_i=hU_i\\) for every \\(i\\). Then \\(U\\) is a <a href=\"#X013686N00001\">numerator</a> at exponent \\(m\\).</p>",
+    "proof": "<p>Use <a href=\"#X013686N00004\">the change of presentation</a> with \\(g=Q^m\\). The <a href=\"#X013686N00002\">power rule</a> gives</p><div class=\"formula\">\\(h(QU_i'-(BU)_i)=Q(Q^m)'u_i=mQ'Q^m u_i=h mQ'U_i.\\)</div><p>Cancel the monic polynomial \\(h\\) and rearrange.</p>"
+  },
+  {
+    "id": "X013686N00006",
+    "start": 54,
+    "end": 65,
+    "name": "GrothendieckKatz.Poles.dvd_pow_mul_iterate_derivative_mul",
+    "kind": "Lemma",
+    "title": "Successive derivatives of the denominator",
+    "body": "<p>If \\(h\\) is monic and \\((h,u)\\) is a <a href=\"#X011396N00008\">rational solution</a> for \\(Q,B\\), then for every \\(m\\ge0\\) and every \\(i\\in I\\),</p><div class=\"formula\">\\(h\\mid Q^m h^{(m)}u_i.\\)</div>",
+    "proof": "<p>At \\(m=0\\) this says \\(h\\mid hu_i\\). Suppose \\(Q^m h^{(m)}u_i=hU_i\\) for all \\(i\\). Apply <a href=\"#X013686N00004\">the change of presentation</a> with \\(g=Q^m h^{(m)}\\). Differentiate this product and use <a href=\"#X013686N00002\">the power identity</a>. The result is</p><div class=\"formula\">\\(mQ'Q^m h^{(m)}u_i+Q^{m+1}h^{(m+1)}u_i=h(QU_i'-(BU)_i).\\)</div><p>Substitution of the inductive equality makes the first term \\(hmQ'U_i\\). Hence \\(QU_i'-(BU)_i-mQ'U_i\\) is the desired quotient at \\(m+1\\).</p>"
+  },
+  {
+    "id": "X013686N00007",
+    "start": 67,
+    "end": 72,
+    "name": "GrothendieckKatz.Poles.dvd_pow_mul",
+    "kind": "Lemma",
+    "title": "An initial bound for clearing denominators",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(h\\) monic, and \\((h,u)\\) a <a href=\"#X011396N00008\">rational solution</a> of \\(Q,B\\). If \\(m\\ge n=\\deg h\\), then \\(h\\mid Q^m u_i\\) for every \\(i\\).</p>",
+    "proof": "<p>At order \\(n\\) the <a href=\"#X013686N00006\">successive divisibility</a> and <a href=\"#X013686N00003\">last derivative</a> give \\(h\\mid n!Q^n u_i\\). The scalar \\(n!\\) is a unit over \\(\\mathbb Q\\), hence also in \\(R[X]\\). Remove it and multiply by \\(Q^{m-n}\\) to obtain the assertion.</p>"
+  },
+  {
+    "id": "X013686N00008",
+    "start": 74,
+    "end": 82,
+    "name": "GrothendieckKatz.Poles.dvd_pow_mul_of_forall_dvd",
+    "kind": "Lemma",
+    "title": "Lowering the exponent uniformly",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra and \\(Q,h\\) monic. Suppose \\((h,u)\\) is a <a href=\"#X011396N00008\">rational solution</a> for \\(Q,B\\). Fix \\(c\\ge0\\) and assume that for every \\(m\\ge c\\), all coordinates of every <a href=\"#X013686N00001\">numerator</a> at \\(m\\) are divisible by \\(Q\\). Then \\(h\\mid Q^c u_i\\) for every \\(i\\).</p>",
+    "proof": "<p>Begin at \\(M=\\max(c,\\deg h)\\), where <a href=\"#X013686N00007\">the initial bound</a> gives the divisibility. Descend from \\(m+1\\) to \\(m\\) with \\(m\\ge c\\). Choose \\(U\\) with \\(Q^{m+1}u=hU\\). This is a <a href=\"#X013686N00005\">numerator at exponent</a> \\(m+1\\), so \\(U_i=QV_i\\). Then \\(Q(Q^m u_i)=Q(hV_i)\\), and monicity of \\(Q\\) permits cancellation. This proves the induction step down to \\(c\\).</p>"
+  },
+  {
+    "id": "X013686N00009",
+    "start": 90,
+    "end": 94,
+    "name": "GrothendieckKatz.Poles.coeff_X_mul_derivative",
+    "kind": "Lemma",
+    "title": "Coefficients of the Euler derivative",
+    "body": "<p>For \\(P\\in R[X]\\) and \\(n\\ge0\\), \\([X^n](XP')=n[X^n]P\\).</p>",
+    "proof": "<p>At \\(n=0\\) the factor \\(X\\) makes the constant coefficient zero. At \\(n=a+1\\), removing \\(X\\) gives \\([X^a]P'=(a+1)[X^{a+1}]P\\).</p>"
+  },
+  {
+    "id": "X013686N00010",
+    "start": 96,
+    "end": 100,
+    "name": "GrothendieckKatz.Poles.natDegree_X_mul_derivative_le",
+    "kind": "Lemma",
+    "title": "The Euler derivative preserves a degree bound",
+    "body": "<p>If \\(P\\) has natural degree at most \\(n\\), then \\(XP'\\) has natural degree at most \\(n\\).</p>",
+    "proof": "<p>For every \\(m&gt;n\\) we have \\([X^m]P=0\\). By <a href=\"#X013686N00009\">the Euler coefficient formula</a>, \\([X^m](XP')=m[X^m]P=0\\) as well. This is the desired degree bound.</p>"
+  },
+  {
+    "id": "X013686N00011",
+    "start": 102,
+    "end": 109,
+    "name": "GrothendieckKatz.Poles.coeff_X_mul_mul",
+    "kind": "Lemma",
+    "title": "The extreme coefficient of a shifted product",
+    "body": "<p>Let \\(b,P\\in R[X]\\) and \\(d,e,t\\ge0\\). Suppose \\([X^m]b\\ne0\\) implies \\(m+e+1\\le d\\), and \\(P\\) has natural degree at most \\(t+e\\). Then</p><div class=\"formula\">\\([X^{t+d}](XbP)=([X^{d-e-1}]b)([X^{t+e}]P),\\)</div><p>where subtraction of natural indices is truncated at zero.</p>",
+    "proof": "<p>If \\(b=0\\) both sides vanish. Otherwise apply the hypothesis at its leading coefficient to see \\(\\deg b+e+1\\le d\\). Thus \\(t+d=(d-e-1)+(t+e)+1\\). Remove the factor \\(X\\). In the convolution at the sum of the two degree bounds, only the pair of indices \\(d-e-1,t+e\\) can contribute.</p>"
+  },
+  {
+    "id": "X013686N00012",
+    "start": 111,
+    "end": 125,
+    "name": "GrothendieckKatz.Poles.IsNumerator.indicial_eq",
+    "kind": "Theorem",
+    "title": "The indicial equation at infinity",
+    "body": "<p>Let \\(U\\) be a <a href=\"#X013686N00001\">numerator</a> for \\(Q,B\\) at exponent \\(c\\). Take \\(d,t\\ge0\\) and weights \\(w_i\\ge0\\) with \\(\\deg Q\\le d\\) and \\(\\deg U_j\\le t+w_j\\) in natural degree. Suppose \\([X^m]B_{ij}\\ne0\\) implies \\(m+w_j+1\\le d+w_i\\). Put \\(q_d=[X^d]Q\\), \\(x_i=[X^{t+w_i}]U_i\\) and \\(b_{ij}=[X^{d+w_i-w_j-1}]B_{ij}\\) with truncated indices. Then</p><div class=\"formula\">\\(q_d(t+w_i-cd)x_i=\\sum_j b_{ij}x_j.\\)</div>",
+    "proof": "<p>Multiply the numerator equation by \\(X\\) and rearrange to get</p><div class=\"formula\">\\(\\sum_j X B_{ij} U_j=Q(XU_i')-c(XQ')U_i.\\)</div><p>Extract degree \\(t+d+w_i\\). By <a href=\"#X013686N00011\">the shifted product formula</a> with parameters \\(d+w_i,w_j,t\\), the left side gives \\(\\sum_j b_{ij}x_j\\). On the right, <a href=\"#X013686N00010\">the Euler degree bound</a> puts each product at the sum of its two degree bounds. Thus only the extreme coefficients contribute. By <a href=\"#X013686N00009\">the Euler formula</a> these give \\(q_d(t+w_i)x_i-cdq_dx_i\\), as claimed.</p>"
+  },
+  {
+    "id": "X013686N00013",
+    "start": 127,
+    "end": 133,
+    "name": "GrothendieckKatz.Poles.natDegree_le_of_forall_coeff_eq_zero",
+    "kind": "Lemma",
+    "title": "Descending a weighted degree bound",
+    "body": "<p>Let \\(U\\) be a polynomial vector and \\(w_i\\ge0\\) natural weights on the finite index set \\(I\\). Suppose that for every \\(t\\ge\\delta\\), whenever \\(\\deg U_j\\le t+w_j\\) for all \\(j\\), one has \\([X^{t+w_i}]U_i=0\\) for all \\(i\\). Then \\(\\deg U_i\\le\\delta+w_i\\) for all \\(i\\), using natural degrees.</p>",
+    "proof": "<p>Choose a natural upper bound \\(n\\) for the degrees by finiteness. At \\(t=\\max(n,\\delta)\\) the weighted bound holds. If it holds at \\(t+1\\) with \\(t\\ge\\delta\\), apply the hypothesis there. Each coefficient at degree \\(t+1+w_i\\) vanishes and higher coefficients already vanish, so \\(\\deg U_i\\le t+w_i\\). Descend to \\(\\delta\\).</p>"
+  },
+  {
+    "id": "X013686N00014",
+    "start": 141,
+    "end": 147,
+    "name": "GrothendieckKatz.Poles.eventually_eval_notMem",
+    "kind": "Lemma",
+    "title": "Large integers avoid the roots in the residue field",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(\\mathfrak m\\) a maximal ideal and \\(p\\in R[X]\\) monic. For all sufficiently large natural numbers \\(m\\), \\(p(m)\\notin\\mathfrak m\\).</p>",
+    "proof": "<p>The residue field \\(R/\\mathfrak m\\) has characteristic zero as a field over \\(\\mathbb Q\\), so the natural numbers have distinct images there. The reduction of \\(p\\) remains monic and hence nonzero. It has only finitely many roots. Reduction commutes with evaluation at \\(m\\), so only finitely many \\(m\\) satisfy \\(p(m)\\in\\mathfrak m\\).</p>"
+  },
+  {
+    "id": "X013686N00015",
+    "start": 149,
+    "end": 168,
+    "name": "GrothendieckKatz.Poles.eventually_eigenvector_eq_zero",
+    "kind": "Theorem",
+    "title": "Uniform exclusion of large integral eigenvalues",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra with maximal ideal \\(\\mathfrak m\\), \\(S\\) a commutative \\(R\\)-algebra finite as a module, and \\(M\\) an \\(I\\)-square matrix over \\(S\\). For all sufficiently large \\(m\\in\\mathbb N\\), the following holds for every commutative ring \\(T\\) and homomorphism \\(f:S\\to T\\) carrying images of \\(R\\setminus\\mathfrak m\\) to units. If \\(x\\in T^I\\) satisfies \\(f(M)x=mx\\), then \\(x=0\\).</p>",
+    "proof": "<p>The matrix algebra is finite over \\(R\\) since \\(S\\) and \\(I\\) are finite as module and index set respectively. Integrality gives a monic \\(p\\in R[X]\\) with \\(p(M)=0\\). Choose \\(m\\) large enough that \\(p(m)\\notin\\mathfrak m\\) by <a href=\"#X013686N00014\">residue field avoidance</a>. Polynomial division by \\(X-m\\) gives \\(q\\) with \\(p(m)=p(X)+q(X)(m-X)\\), hence</p><div class=\"formula\">\\(p(m)\\operatorname{Id}=q(M)(m\\operatorname{Id}-M).\\)</div><p>Apply \\(f\\) entrywise and act on \\(x\\). The right side kills \\(x\\) by the assumed equation. Every coordinate is therefore killed by the image of \\(p(m)\\), a unit. This proves vanishing simultaneously for all \\(T,f\\).</p>"
+  },
+  {
+    "id": "X013686N00016",
+    "start": 170,
+    "end": 191,
+    "name": "GrothendieckKatz.Poles.eventually_dvd_numerator",
+    "kind": "Theorem",
+    "title": "Large exponents force a common polynomial factor",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra with maximal ideal \\(\\mathfrak m\\), \\(Q\\in R[X]\\) monic and separable, and \\(B\\) an \\(I\\)-square polynomial matrix. For all sufficiently large \\(m\\in\\mathbb N\\), for every map \\(\\varphi:R\\to T\\) to a commutative ring taking \\(R\\setminus\\mathfrak m\\) to units, each <a href=\"#X013686N00001\">numerator</a> \\(U\\) at \\(m\\) for the coefficient images \\(Q_\\varphi,B_\\varphi\\) has \\(Q_\\varphi\\mid U_i\\) for all \\(i\\).</p>",
+    "proof": "<p>Choose \\(a,b\\in R[X]\\) with \\(aQ+bQ'=1\\) by separability. Monicity makes \\(S=R[X]/(Q)\\) finite over \\(R\\). Apply <a href=\"#X013686N00015\">uniform eigenvalue exclusion</a> to the matrix of classes of \\(-b B_{ij}\\) over \\(S\\). For a given \\(\\varphi\\), the induced map \\(S\\to T[X]/(Q_\\varphi)\\) preserves the required units. Write bars for coefficient images in \\(T[X]\\). The numerator equation and the mapped Bézout identity give</p><div class=\"formula\">\\(-\\bar b(\\bar B U)_j-mU_j=\\bar Q\\bigl(-\\bar b U_j'-m\\bar a U_j\\bigr).\\)</div><p>Hence modulo \\(\\bar Q\\) the class of \\(U\\) is an eigenvector with eigenvalue \\(m\\) in the sense of the matrix equation. For all sufficiently large \\(m\\) the exclusion theorem forces this class to be zero, giving the divisibility.</p>"
+  },
+  {
+    "id": "X013686N00017",
+    "start": 193,
+    "end": 209,
+    "name": "GrothendieckKatz.Poles.exists_natDegree_numerator_le",
+    "kind": "Theorem",
+    "title": "A uniform weighted bound for numerator degrees",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra with maximal ideal \\(\\mathfrak m\\). Let \\(Q\\) be monic of natural degree \\(d\\) and \\(B\\) <a href=\"#X011396N00007\">Fuchsian at infinity</a> with weights \\(w_i\\). For each \\(c\\ge0\\) there exists \\(\\delta\\ge0\\) such that for any map \\(\\varphi:R\\to T\\) to a commutative ring taking \\(R\\setminus\\mathfrak m\\) to units and any <a href=\"#X013686N00001\">numerator</a> \\(U\\) for \\(Q_\\varphi,B_\\varphi\\) at \\(c\\), one has \\(\\deg U_i\\le\\delta+w_i\\) for every \\(i\\).</p>",
+    "proof": "<p>Form the matrix over \\(R\\)</p><div class=\"formula\">\\(M_{ij}=[X^{d+w_i-w_j-1}]B_{ij}+\\mathbf 1_{i=j}(cd-w_i),\\)</div><p>using truncated natural indices for the coefficient. Apply <a href=\"#X013686N00015\">uniform eigenvalue exclusion</a> with \\(S=R\\), choosing a threshold \\(\\delta\\) for \\(M\\). Suppose \\(t\\ge\\delta\\) and \\(\\deg U_j\\le t+w_j\\) for all \\(j\\). The mapped \\(Q\\) has degree at most \\(d\\) and coefficient \\(1\\) at \\(d\\). The Fuchsian inequalities persist since a nonzero mapped coefficient comes from a nonzero coefficient. Thus <a href=\"#X013686N00012\">the indicial equation</a> for \\(x_i=[X^{t+w_i}]U_i\\) reads \\(\\varphi(M)x=tx\\) after adding the diagonal correction. The choice of \\(\\delta\\) gives \\(x=0\\). Now apply <a href=\"#X013686N00013\">weighted degree descent</a>.</p>"
+  },
+  {
+    "id": "X013686N00018",
+    "start": 215,
+    "end": 232,
+    "name": "GrothendieckKatz.exists_pole_bound",
+    "kind": "Theorem",
+    "title": "Uniform pole bounds modulo powers of a maximal ideal",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(\\mathfrak m\\) maximal, \\(Q\\in R[X]\\) monic and separable, and \\(B\\) a finite square polynomial matrix <a href=\"#X011396N00007\">Fuchsian at infinity</a> with weights \\(w\\). There exist \\(c,\\delta\\ge0\\) such that for every \\(N\\ge0\\), writing bars for reduction modulo \\(\\mathfrak m^N\\), every <a href=\"#X011396N00008\">rational solution</a> \\((h,u)\\) of \\(\\bar Q,\\bar B\\) with \\(h\\) monic satisfies</p><div class=\"formula\">\\(\\bar Q^{\\,c}u_i=hP_i,\\qquad P_i\\in(R/\\mathfrak m^N)[X],\\qquad \\deg P_i\\le\\delta\\)</div><p>for every coordinate \\(i\\), with natural degree throughout.</p>",
+    "proof": "<p>Choose \\(c\\) beyond the threshold for <a href=\"#X013686N00016\">divisibility of numerators</a>, then choose \\(\\delta_0\\) for the <a href=\"#X013686N00017\">weighted degree bound</a> at this \\(c\\). Take a common upper bound \\(n\\) for all \\(w_i\\) and set \\(\\delta=\\delta_0+n\\). For each \\(N\\), every element outside \\(\\mathfrak m\\) becomes a unit modulo \\(\\mathfrak m^N\\). Indeed its class has an inverse modulo \\(\\mathfrak m\\), and the error in their product is nilpotent modulo \\(\\mathfrak m^N\\), so a finite geometric sum corrects the inverse. At \\(N=0\\) the quotient is the zero ring.</p><p>The polynomial \\(\\bar Q\\) remains monic. Apply <a href=\"#X013686N00008\">exponent descent</a> using the chosen divisibility threshold to write \\(\\bar Q^{\\,c}u=hP\\). The vector \\(P\\) is a <a href=\"#X013686N00005\">numerator at exponent</a> \\(c\\), so \\(\\deg P_i\\le\\delta_0+w_i\\le\\delta\\) as required.</p>"
+  }
+]

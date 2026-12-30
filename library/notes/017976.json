@@ -1,0 +1,162 @@
+[
+  {
+    "id": "X017976N00001",
+    "start": 14,
+    "end": 14,
+    "name": "WittVector.carry",
+    "kind": "Definition",
+    "title": "The carry polynomial",
+    "body": "<p>For a nonnegative integer \\(p\\) and elements \\(a,b\\) of a commutative ring \\(R\\), put</p><div class=\"formula\">\\(C_p(a,b)=-\\sum_{0&lt;i&lt;p}\\left\\lfloor\\frac{\\binom pi}{p}\\right\\rfloor a^i b^{p-i}.\\)</div><p>The sum is empty for \\(p\\le 1\\). The quotient is taken in the natural numbers before mapping the coefficient to \\(R\\). For prime \\(p\\) these divisions are exact, giving an integral polynomial for the <a href=\"#X017976N00006\">carry into the second Witt coordinate</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017976N00002",
+    "start": 16,
+    "end": 18,
+    "name": "WittVector.map_carry",
+    "kind": "Theorem",
+    "title": "The carry commutes with ring maps",
+    "body": "<p>For any homomorphism \\(\\varphi:R\\to R'\\) of commutative rings, \\(a,b\\in R\\) and integer \\(p\\ge 0\\), the <a href=\"#X017976N00001\">carry polynomial</a> satisfies \\(\\varphi(C_p(a,b))=C_p(\\varphi(a),\\varphi(b))\\).</p>",
+    "proof": "<p>Apply \\(\\varphi\\) to the defining finite sum. It preserves negation, sums, products and powers, and takes every integer coefficient to the same integer in \\(R'\\). These are precisely the terms of the carry in \\(R'\\).</p>"
+  },
+  {
+    "id": "X017976N00003",
+    "start": 22,
+    "end": 23,
+    "name": "WittVector.natCast_mul_carry",
+    "kind": "Theorem",
+    "title": "The mixed terms in a prime power",
+    "body": "<p>For a prime \\(p\\) and elements \\(a,b\\) of a commutative ring, the <a href=\"#X017976N00001\">carry</a> satisfies</p><div class=\"formula\">\\(pC_p(a,b)=a^p+b^p-(a+b)^p.\\)</div>",
+    "proof": "<p>For \\(0&lt;i&lt;p\\), the numerator of \\(\\binom pi=p!/(i!(p-i)!)\\) has a factor \\(p\\) and the denominator is prime to \\(p\\). Thus \\(p\\) times the natural quotient in the carry equals \\(\\binom pi\\). On multiplying the sum by \\(p\\) we obtain the negative of all mixed terms of the binomial expansion, which gives the identity.</p>"
+  },
+  {
+    "id": "X017976N00004",
+    "start": 25,
+    "end": 38,
+    "name": "WittVector.derivation_carry",
+    "kind": "Theorem",
+    "title": "Differentiating the carry in arbitrary characteristic",
+    "body": "<p>Let \\(p\\) be prime, \\(R\\) a commutative algebra over a commutative ring \\(K\\), \\(D:R\\to R\\) a \\(K\\)-derivation and \\(a,b\\in R\\). Then</p><div class=\"formula\">\\(D(C_p(a,b))=a^{p-1}D(a)+b^{p-1}D(b)-(a+b)^{p-1}D(a+b).\\)</div>",
+    "proof": "<p>First work over \\(\\mathbb Z[U,V]\\). Apply \\(\\partial_U\\) to <a href=\"#X017976N00003\">the binomial identity</a> for \\(U,V\\), and cancel \\(p\\) in this polynomial domain. Differentiation in \\(V\\) gives the second formula in the same way.</p><div class=\"formula\">\\(\\partial_U C_p=U^{p-1}-(U+V)^{p-1},\\qquad \\partial_V C_p=V^{p-1}-(U+V)^{p-1}.\\)</div><p>Restrict \\(D\\) to a \\(\\mathbb Z\\)-derivation and use <a href=\"#X013172N00012\">the polynomial chain rule</a> at \\((a,b)\\). By <a href=\"#X017976N00002\">compatibility with evaluation</a> the left side is \\(D(C_p(a,b))\\). On the right multiply the displayed derivatives evaluated at \\((a,b)\\) by \\(D(a)\\) and \\(D(b)\\) respectively, and add. Since \\(D(a)+D(b)=D(a+b)\\), this gives the formula even when \\(p\\) vanishes in \\(R\\).</p>"
+  },
+  {
+    "id": "X017976N00005",
+    "start": 40,
+    "end": 42,
+    "name": "WittVector.ghostComponent_one",
+    "kind": "Theorem",
+    "title": "The second ghost component",
+    "body": "<p>For a prime \\(p\\), a commutative ring \\(R\\) and \\(x=(x_0,x_1,\\ldots)\\in W_p(R)\\) the ghost component of index \\(1\\) is \\(w_1(x)=x_0^p+px_1\\).</p>",
+    "proof": "<p>At index \\(n\\) the Witt polynomial is \\(\\sum_{i=0}^n p^i x_i^{p^{n-i}}\\). For \\(n=1\\) the two summands are \\(x_0^p\\) and \\(p x_1\\), as claimed.</p>"
+  },
+  {
+    "id": "X017976N00006",
+    "start": 44,
+    "end": 55,
+    "name": "WittVector.add_coeff_one_eq_add_carry",
+    "kind": "Theorem",
+    "title": "Addition in the second Witt coordinate",
+    "body": "<p>Let \\(p\\) be prime and \\(R\\) a commutative ring. For \\(x,y\\in W_p(R)\\) one has</p><div class=\"formula\">\\((x+y)_1=x_1+y_1+C_p(x_0,y_0),\\)</div><p>where \\(C_p\\) is the <a href=\"#X017976N00001\">carry polynomial</a>.</p>",
+    "proof": "<p>First suppose the coefficient ring is the polynomial ring \\(T=\\mathbb Z[X_r:r\\in R]\\). The <a href=\"#X017976N00005\">second ghost component</a> is additive and the zeroth Witt coordinate adds ordinarily. Consequently</p><div class=\"formula\">\\((x_0+y_0)^p+p(x+y)_1=x_0^p+px_1+y_0^p+py_1.\\)</div><p>Subtract \\((x_0+y_0)^p\\), use <a href=\"#X017976N00003\">the binomial identity</a> and cancel \\(p\\) in \\(T\\) to obtain the result.</p><p>Now the evaluation \\(T\\to R\\), \\(X_r\\mapsto r\\), is surjective. Lift both Witt vectors coordinatewise to \\(W_p(T)\\). The induced Witt map is a ring homomorphism acting on coordinates by evaluation. Apply it to the identity over \\(T\\) and use <a href=\"#X017976N00002\">naturality of the carry</a> to get the asserted formula over \\(R\\).</p>"
+  },
+  {
+    "id": "X017976N00007",
+    "start": 57,
+    "end": 61,
+    "name": "WittVector.carry_add_carry",
+    "kind": "Theorem",
+    "title": "The associativity identity for carries",
+    "body": "<p>For a prime \\(p\\) and \\(a,b,c\\) in a commutative ring one has</p><div class=\"formula\">\\(C_p(a,b+c)+C_p(b,c)=C_p(a,b)+C_p(a+b,c).\\)</div>",
+    "proof": "<p>Compare the second coordinates of \\([a]+([b]+[c])\\) and \\(([a]+[b])+[c]\\) in the Witt ring, where brackets denote Teichmüller lifts. Their initial coordinates are \\(a,b,c\\) and their second coordinates vanish. Applying <a href=\"#X017976N00006\">the addition formula</a> twice on either side gives the two expressions displayed. Associativity makes them equal.</p>"
+  },
+  {
+    "id": "X017976N00008",
+    "start": 64,
+    "end": 69,
+    "name": "WittVector.valuation_carry_le",
+    "kind": "Theorem",
+    "title": "A valuation bound for the carry",
+    "body": "<p>Let \\(v:R\\to\\Gamma\\) be a multiplicative valuation on a commutative ring, with values in a totally ordered commutative group with zero. If \\(a,b\\in R\\) and \\(\\gamma\\in\\Gamma\\) satisfy \\(v(a),v(b)\\le\\gamma\\), then for every integer \\(p\\ge 0\\) the <a href=\"#X017976N00001\">carry</a> satisfies \\(v(C_p(a,b))\\le\\gamma^p\\).</p>",
+    "proof": "<p>Natural numbers have valuation at most \\(1\\), being sums of copies of \\(1\\). Each summand with \\(0&lt;i&lt;p\\) therefore has valuation at most \\(\\gamma^i\\gamma^{p-i}=\\gamma^p\\). The ultrametric inequality for a finite sum preserves this bound, and negation does not change the valuation. An empty sum has value zero.</p>"
+  },
+  {
+    "id": "X017976N00009",
+    "start": 71,
+    "end": 80,
+    "name": "WittVector.mul_coeff_one",
+    "kind": "Theorem",
+    "title": "Multiplication in the second Witt coordinate",
+    "body": "<p>For a prime \\(p\\) and a commutative ring \\(R\\) of characteristic \\(p\\), all \\(x,y\\in W_p(R)\\) satisfy</p><div class=\"formula\">\\((xy)_1=x_0^p y_1+y_0^p x_1.\\)</div>",
+    "proof": "<p>The triangular formula for Witt multiplication in characteristic \\(p\\), specialized to index \\(1\\), writes the coordinate as the two displayed terms plus a function of the truncations of \\(x,y\\) to length one. Replace \\(x,y\\) by the Teichmüller lifts \\([x_0],[y_0]\\). Their length-one truncations agree with those of \\(x,y\\). Both second coordinates vanish, and \\([x_0][y_0]=[x_0y_0]\\) also has vanishing second coordinate. Thus the remaining function vanishes on these truncations and hence on those of \\(x,y\\).</p>"
+  },
+  {
+    "id": "X017976N00010",
+    "start": 84,
+    "end": 88,
+    "name": "WittVector.coeff_zero_eval₂",
+    "kind": "Theorem",
+    "title": "The initial coordinate of a polynomial value",
+    "body": "<p>Let \\(p\\) be prime, \\(K\\) a commutative ring and \\(S\\) a commutative \\(K\\)-algebra. For \\(f\\in W_p(K)[X_l:l\\in I]\\) let \\(\\bar f\\) be obtained by taking the initial coordinate of each coefficient. Given \\(z_l\\in W_p(S)\\), evaluate \\(f(z)\\) via \\(W_p(K)\\to W_p(S)\\). Then \\((f(z))_0=\\bar f((z_{l,0})_{l\\in I})\\).</p>",
+    "proof": "<p>The initial-coordinate map \\(W_p(S)\\to S\\) is a ring homomorphism. On coefficients from \\(W_p(K)\\) its composite with the Witt map is the initial coordinate followed by \\(K\\to S\\). It therefore carries each term of the evaluation to the corresponding term with coefficient in \\(\\bar f\\) and variables \\(z_{l,0}\\), proving the identity.</p>"
+  },
+  {
+    "id": "X017976N00011",
+    "start": 90,
+    "end": 91,
+    "name": "WittVector.coeffOneAtTeichmuller",
+    "kind": "Definition",
+    "title": "The second coordinate at Teichmüller variables",
+    "body": "<p>Let \\(p\\) be prime, \\(K\\) a commutative ring and \\(I\\) a set. For \\(f\\in W_p(K)[X_l:l\\in I]\\), define a polynomial \\(T(f)\\in K[X_l:l\\in I]\\) by</p><div class=\"formula\">\\(T(f)=\\bigl(f(([X_l])_{l\\in I})\\bigr)_1.\\)</div><p>Here the coefficients map to Witt vectors over the polynomial ring by functoriality, and \\([X_l]\\) denotes the Teichmüller lift of the variable. This records the second coordinate when the inputs have no higher Witt coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017976N00012",
+    "start": 93,
+    "end": 96,
+    "name": "WittVector.coeffOneAtTeichmuller_add",
+    "kind": "Theorem",
+    "title": "Addition at Teichmüller variables",
+    "body": "<p>Let \\(p\\) be prime and \\(K\\) a commutative ring. For any two polynomials \\(f,g\\) over \\(W_p(K)\\) in the same variables, write \\(\\bar f,\\bar g\\) for reduction to initial coordinates and \\(T\\) for the <a href=\"#X017976N00011\">second coordinate at Teichmüller variables</a>. Then</p><div class=\"formula\">\\(T(f+g)=T(f)+T(g)+C_p(\\bar f,\\bar g).\\)</div>",
+    "proof": "<p>Evaluate at the Teichmüller lifts of the variables. Their initial coordinates are the variables themselves, so <a href=\"#X017976N00010\">the initial-coordinate formula</a> gives \\(\\bar f,\\bar g\\) as the initial coordinates of the two values. Evaluation preserves sums. Apply <a href=\"#X017976N00006\">the Witt addition formula</a> to the evaluated vectors to get the result.</p>"
+  },
+  {
+    "id": "X017976N00013",
+    "start": 98,
+    "end": 100,
+    "name": "WittVector.coeffOneAtTeichmuller_mul_X",
+    "kind": "Theorem",
+    "title": "Multiplication by one variable at Teichmüller inputs",
+    "body": "<p>Let \\(p\\) be prime and \\(K\\) a commutative ring of characteristic \\(p\\). For \\(f\\in W_p(K)[X_l:l\\in I]\\) and \\(k\\in I\\), the <a href=\"#X017976N00011\">second coordinate at Teichmüller variables</a> satisfies \\(T(f X_k)=X_k^p T(f)\\).</p>",
+    "proof": "<p>At the chosen inputs multiplication by \\(X_k\\) becomes multiplication by \\([X_k]\\). Its initial coordinate is \\(X_k\\) and its second coordinate is zero. The <a href=\"#X017976N00009\">second-coordinate product formula</a> in the polynomial algebra leaves exactly \\(X_k^p T(f)\\).</p>"
+  },
+  {
+    "id": "X017976N00014",
+    "start": 104,
+    "end": 113,
+    "name": "WittVector.sum_pderiv_mul_X_pow_mul",
+    "kind": "Theorem",
+    "title": "A product rule for the Frobenius powers of partial derivatives",
+    "body": "<p>Let \\(K\\) be a commutative ring, \\(S\\) a commutative \\(K\\)-algebra of prime characteristic \\(p\\) and \\(I\\) finite. Fix a \\(K\\)-algebra map \\(e:K[X_l:l\\in I]\\to S\\) and elements \\(a_l\\in S\\). Write \\(L(P)=\\sum_l e(\\partial_l P)^p a_l\\). For every \\(P\\) and \\(k\\in I\\) one has</p><div class=\"formula\">\\(L(P X_k)=e(X_k)^p L(P)+e(P)^p a_k.\\)</div>",
+    "proof": "<p>The product rule gives \\(\\partial_l(P X_k)=X_k\\partial_lP+\\delta_{kl}P\\). Evaluate and take the \\(p\\)-th power. Frobenius is additive in \\(S\\), so this gives \\(e(X_k)^p e(\\partial_lP)^p+\\delta_{kl}e(P)^p\\). Multiply by \\(a_l\\) and sum over \\(l\\). The second summand contributes only for \\(l=k\\), yielding the formula.</p>"
+  },
+  {
+    "id": "X017976N00015",
+    "start": 117,
+    "end": 132,
+    "name": "WittVector.coeff_one_eval₂",
+    "kind": "Theorem",
+    "title": "The second coordinate of a polynomial value",
+    "body": "<p>Let \\(p\\) be prime, \\(K\\) a commutative ring and \\(S\\) a commutative \\(K\\)-algebra, both of characteristic \\(p\\). Take a finite set \\(I\\), \\(f\\in W_p(K)[X_l:l\\in I]\\) and \\(z_l\\in W_p(S)\\). Put \\(x_l=z_{l,0}\\) and let \\(\\bar f\\) denote the polynomial of initial coordinates. With \\(T\\) as in <a href=\"#X017976N00011\">Teichmüller evaluation</a> and coefficients mapped by \\(W_p(K)\\to W_p(S)\\), one has</p><div class=\"formula\">\\((f(z))_1=T(f)(x)+\\sum_l(\\partial_l\\bar f)(x)^p z_{l,1}.\\)</div>",
+    "proof": "<p>Write \\(L\\) for <a href=\"#X017976N00014\">the sum of powered partial derivatives</a> with evaluation at \\(x\\) and \\(a_l=z_{l,1}\\). For a constant coefficient the partials are zero and \\(T\\) is its second coordinate, giving the claim. It suffices to prove stability under sums and multiplication by a variable, since these operations build every polynomial from constants.</p><p>For a sum the <a href=\"#X017976N00006\">Witt addition rule</a> adds to the two second coordinates the carry on \\(\\bar f(x),\\bar g(x)\\) by <a href=\"#X017976N00010\">the initial-coordinate formula</a>. By <a href=\"#X017976N00012\">the rule for \\(T\\)</a> and <a href=\"#X017976N00002\">naturality of the carry</a> this carry combines with \\(T(f)(x)+T(g)(x)\\) to give \\(T(f+g)(x)\\). The remaining terms add to \\(L(\\bar f+\\bar g)\\) by additivity of partial derivatives and Frobenius.</p><p>For multiplication by \\(X_k\\), the <a href=\"#X017976N00009\">product formula</a> and induction hypothesis give</p><div class=\"formula\">\\(\\begin{aligned}((fX_k)(z))_1&amp;=x_k^p\\bigl(T(f)(x)+L(\\bar f)\\bigr)+\\bar f(x)^p z_{k,1}\\\\&amp;=T(fX_k)(x)+L(\\bar f X_k).\\end{aligned}\\)</div><p>Here the last step uses <a href=\"#X017976N00013\">multiplication at Teichmüller inputs</a> and <a href=\"#X017976N00014\">the product rule for \\(L\\)</a>.</p>"
+  },
+  {
+    "id": "X017976N00016",
+    "start": 134,
+    "end": 152,
+    "name": "WittVector.derivation_coeffOneAtTeichmuller",
+    "kind": "Theorem",
+    "title": "The differential identity for Teichmüller evaluation",
+    "body": "<p>Let \\(p\\) be prime and \\(K,S\\) commutative rings of characteristic \\(p\\) with \\(S\\) a \\(K\\)-algebra. Fix a \\(K\\)-derivation \\(D:S\\to S\\), a finite set \\(I\\) and \\(x\\in S^I\\). For \\(f\\in W_p(K)[X_l:l\\in I]\\), let \\(\\bar f\\) consist of its initial coordinates and \\(T(f)\\) be its <a href=\"#X017976N00011\">second coordinate at Teichmüller variables</a>. Then</p><div class=\"formula\">\\(D(T(f)(x))+\\bar f(x)^{p-1}D(\\bar f(x))=\\sum_l(\\partial_l\\bar f)(x)^p x_l^{p-1}D(x_l).\\)</div>",
+    "proof": "<p>Denote the left side by \\(B(f)\\), and write the right side as \\(L(\\bar f)\\) with \\(a_l=x_l^{p-1}D(x_l)\\) in <a href=\"#X017976N00014\">the product rule</a>. For a constant both sides vanish as \\(D\\) kills the image of \\(K\\). For a sum put \\(u=\\bar f(x)\\) and \\(v=\\bar g(x)\\). By <a href=\"#X017976N00012\">addition at Teichmüller inputs</a> and <a href=\"#X017976N00002\">naturality</a>, the extra term inside the first derivative is \\(C_p(u,v)\\). Its <a href=\"#X017976N00004\">derivative</a> is</p><div class=\"formula\">\\(u^{p-1}D(u)+v^{p-1}D(v)-(u+v)^{p-1}D(u+v).\\)</div><p>Hence \\(B(f+g)=B(f)+B(g)\\), and \\(L\\) is additive by Frobenius additivity.</p><p>For \\(fX_k\\) put \\(y=x_k\\), \\(a=\\bar f(x)\\), \\(c=T(f)(x)\\). By <a href=\"#X017976N00013\">the multiplication rule</a>, \\(T(fX_k)(x)=y^p c\\). The Leibniz rule and \\(D(y^p)=0\\) give</p><div class=\"formula\">\\(\\begin{aligned}B(fX_k)&amp;=D(y^p c)+(ay)^{p-1}D(ay)\\\\&amp;=y^p\\bigl(D(c)+a^{p-1}D(a)\\bigr)+a^p y^{p-1}D(y).\\end{aligned}\\)</div><p>If \\(B(f)=L(\\bar f)\\) this is \\(L(\\bar f X_k)\\) by <a href=\"#X017976N00014\">the product rule</a>. These operations generate all polynomials, completing the induction.</p>"
+  }
+]

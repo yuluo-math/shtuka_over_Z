@@ -1,12 +1,132 @@
 [
   {
+    "id": "X013226N00001",
+    "start": 9,
+    "end": 15,
+    "name": "MvPolynomial.IsWeightedHomogeneous.isHomogeneous_aeval",
+    "kind": "Theorem",
+    "title": "Weighted forms become ordinary forms by homogeneous substitution",
+    "body": "<p>Let \\(R\\) be a commutative semiring and \\(A\\) a commutative \\(R\\)-algebra. Suppose \\(P\\in R[X_i:i\\in I]\\) is weighted homogeneous of degree \\(d\\) for weights \\(w_i\\in\\mathbb N\\). If \\(g_i\\in A[Y_j:j\\in J]\\) is homogeneous of ordinary degree \\(w_i\\) for each \\(i\\), then \\(P(g)\\) is homogeneous of degree \\(d\\).</p>",
+    "proof": "<p>Expand \\(P(g)\\) over the finite support of \\(P\\). For \\(X^\\alpha\\) in the support, \\(\\prod_i g_i^{\\alpha_i}\\) is homogeneous of degree \\(\\sum_i\\alpha_iw_i=d\\), by the degree rules for powers and products. Each product uses only the finite support of \\(\\alpha\\). Multiplication by the image of the coefficient preserves this homogeneous subspace, as does the final sum.</p>"
+  },
+  {
+    "id": "X013226N00002",
+    "start": 17,
+    "end": 35,
+    "name": "MvPolynomial.IsHomogeneous.induction_on_mul_X",
+    "kind": "Theorem",
+    "title": "Induction on forms by adjoining variables",
+    "body": "<p>Over a commutative semiring \\(R\\), let \\(\\mathcal P(n,f)\\) be a property of a natural number and a multivariate polynomial. Suppose it holds for \\((n,0)\\) for every \\(n\\) and for \\((0,r)\\) for every constant \\(r\\). Assume it is preserved by addition at fixed \\(n\\), and that for homogeneous \\(f\\) of degree \\(n\\), \\(\\mathcal P(n,f)\\) implies \\(\\mathcal P(n+1,fX_i)\\) for every \\(i\\). Then \\(\\mathcal P(n,f)\\) holds for every homogeneous \\(f\\) of degree \\(n\\).</p>",
+    "proof": "<p>For a monomial \\(rX^\\alpha\\), list the variables with multiplicities \\(\\alpha_i\\). Induct on this finite multiset, starting with the constant \\(r\\). Each added variable increases the degree by one and the partial monomial is homogeneous of the preceding degree. This gives the property for \\((\\lvert\\alpha\\rvert,rX^\\alpha)\\). A homogeneous \\(f\\) is a finite sum of such monomials with \\(\\lvert\\alpha\\rvert=n\\), so use addition at degree \\(n\\) and the zero case for an empty sum.</p>"
+  },
+  {
+    "id": "X013226N00003",
+    "start": 37,
+    "end": 48,
+    "name": "MvPolynomial.finrank_homogeneousSubmodule",
+    "kind": "Theorem",
+    "title": "Dimension of the space of forms",
+    "body": "<p>For any field \\(K\\) and \\(n,e\\in\\mathbb N\\), the space of forms of degree \\(e\\) in \\(n+1\\) variables has dimension \\(\\binom{e+n}{n}\\) over \\(K\\).</p>",
+    "proof": "<p>The homogeneous subspace consists precisely of polynomials supported on the exponent vectors \\(\\alpha\\in\\mathbb N^{n+1}\\) with \\(\\sum_i\\alpha_i=e\\). The corresponding monomials form a basis by uniqueness of coefficients. Arranging \\(e\\) identical marks into \\(n+1\\) groups separated by \\(n\\) bars counts these vectors as \\(\\binom{e+n}{e}=\\binom{e+n}{n}\\).</p>"
+  },
+  {
+    "id": "X013226N00004",
+    "start": 50,
+    "end": 56,
+    "name": "MvPolynomial.IsWeightedHomogeneous.aeval_pow_mul",
+    "kind": "Theorem",
+    "title": "Scaling the variables of a weighted form",
+    "body": "<p>Let \\(R\\) be a commutative semiring, \\(A\\) a commutative \\(R\\)-algebra and \\(P\\) a weighted homogeneous polynomial over \\(R\\) of degree \\(d\\) with weights \\(w_i\\). For \\(t\\in A\\) and \\(y\\in A^I\\),</p><div class=\"formula\">\\(P((t^{w_i}y_i)_i)=t^dP(y).\\)</div>",
+    "proof": "<p>A monomial indexed by \\(\\alpha\\) in the support acquires the factor \\(\\prod_i t^{w_i\\alpha_i}=t^{\\sum_i w_i\\alpha_i}=t^d\\). Distribute this common factor over the sum, mapping coefficients into \\(A\\) as usual.</p>"
+  },
+  {
+    "id": "X013226N00005",
+    "start": 58,
+    "end": 60,
+    "name": "MvPolynomial.IsHomogeneous.aeval_smul_eq_pow_mul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication in an ordinary form",
+    "body": "<p>For a homogeneous polynomial \\(P\\) of degree \\(d\\) over a commutative semiring \\(R\\), a commutative \\(R\\)-algebra \\(A\\), \\(t\\in A\\) and \\(x\\in A^I\\), one has \\(P(tx)=t^dP(x)\\).</p>",
+    "proof": "<p>Use <a href=\"#X013226N00004\">weighted scaling</a> with every weight equal to one. The rescaled coordinates are \\(t^1x_i=tx_i\\), exactly the coordinates of the scalar multiple.</p>"
+  },
+  {
+    "id": "X013226N00006",
+    "start": 62,
+    "end": 66,
+    "name": "MvPolynomial.IsHomogeneous.aeval_div",
+    "kind": "Theorem",
+    "title": "Dividing every coordinate by a scalar",
+    "body": "<p>Let \\(P\\) be homogeneous of degree \\(d\\) over a commutative semiring \\(R\\), and let \\(K\\) be a field with an \\(R\\)-algebra structure. For \\(x\\in K^I\\) and \\(t\\in K\\), one has \\(P((x_i/t)_i)=P(x)/t^d\\), with the convention \\(0^{-1}=0\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013226N00005\">scalar multiplication</a> with \\(t^{-1}\\). Since \\((t^{-1})^d=(t^d)^{-1}\\), commutativity gives the claimed equality. The inverse convention includes \\(t=0\\), with \\(0^0=1\\) in the degree zero case.</p>"
+  },
+  {
+    "id": "X013226N00007",
+    "start": 68,
+    "end": 71,
+    "name": "MvPolynomial.IsWeightedHomogeneous.aeval_monomial_eq",
+    "kind": "Theorem",
+    "title": "Detecting weight by an auxiliary variable",
+    "body": "<p>Let \\(P\\) over a commutative semiring \\(R\\) be weighted homogeneous of degree \\(d\\) with weights \\(w_i\\). For a commutative \\(R\\)-algebra \\(A\\) and \\(x\\in A^I\\), the following holds in \\(A[T]\\)</p><div class=\"formula\">\\(P((x_iT^{w_i})_i)=P(x)T^d.\\)</div>",
+    "proof": "<p>View \\(x_i\\) as constant polynomials in \\(A[T]\\) and use <a href=\"#X013226N00004\">weighted scaling</a> with scalar \\(T\\). Evaluation at the constant polynomials gives the constant image of \\(P(x)\\) because substitution commutes with the coefficient inclusion.</p>"
+  },
+  {
+    "id": "X013226N00008",
+    "start": 73,
+    "end": 81,
+    "name": "MvPolynomial.coeff_aeval_monomial",
+    "kind": "Theorem",
+    "title": "Extracting a weighted homogeneous component",
+    "body": "<p>For \\(P\\in R[X_i:i\\in I]\\) over a commutative semiring, weights \\(w_i\\in\\mathbb N\\), \\(x\\in A^I\\) in a commutative \\(R\\)-algebra and \\(e\\in\\mathbb N\\), let \\(P_{w,e}\\) denote the sum of its weight \\(e\\) terms. Then</p><div class=\"formula\">\\([T^e]P((x_iT^{w_i})_i)=P_{w,e}(x).\\)</div>",
+    "proof": "<p>For a monomial \\(rX^\\alpha\\) use <a href=\"#X013226N00007\">the auxiliary variable formula</a> at weight \\(\\sum_iw_i\\alpha_i\\). Its contribution is \\(rx^\\alpha\\) if that weight equals \\(e\\) and zero otherwise. Coefficient extraction, the homogeneous projection and evaluation all preserve addition, so sum over the monomials of \\(P\\).</p>"
+  },
+  {
+    "id": "X013226N00009",
+    "start": 83,
+    "end": 86,
+    "name": "MvPolynomial.coeff_aeval_C_mul_X_eq_homogeneousComponent",
+    "kind": "Theorem",
+    "title": "Recovering ordinary graded components along a line",
+    "body": "<p>For a polynomial \\(P\\) over a commutative semiring \\(R\\), a commutative \\(R\\)-algebra \\(A\\), \\(x\\in A^I\\) and \\(e\\ge0\\), write \\(P_e\\) for the degree \\(e\\) homogeneous component. Then \\([T^e]P((x_iT)_i)=P_e(x)\\).</p>",
+    "proof": "<p>Specialize <a href=\"#X013226N00008\">weighted component extraction</a> to the constant weight one. Each substituted monomial becomes \\(x_iT\\), and the weighted degree becomes ordinary total degree.</p>"
+  },
+  {
+    "id": "X013226N00010",
+    "start": 92,
+    "end": 99,
+    "name": "MvPolynomial.aeval_weightedHomogeneousComponent_eq_coeff",
+    "kind": "Theorem",
+    "title": "Recovering weighted components from infinitely many values",
+    "body": "<p>Let \\(K\\) be an integral domain with an algebra structure over a commutative semiring \\(R\\), \\(x\\in K^I\\), \\(P\\in R[X_i:i\\in I]\\) and \\(q\\in K[T]\\). Suppose for weights \\(w_i\\) and every \\(t\\) in an infinite subset of \\(K\\) that \\(P((t^{w_i}x_i)_i)=q(t)\\). Then \\(P_{w,e}(x)=[T^e]q\\) for every \\(e\\ge0\\).</p>",
+    "proof": "<p>The polynomial \\(P((x_iT^{w_i})_i)\\) evaluates to the stated left side at \\(T=t\\) by composition of substitutions. It agrees with \\(q\\) at infinitely many points of a domain, so their difference is zero by the finite root bound. Equate coefficients and apply <a href=\"#X013226N00008\">weighted extraction</a>.</p>"
+  },
+  {
+    "id": "X013226N00011",
+    "start": 101,
+    "end": 105,
+    "name": "MvPolynomial.eval_homogeneousComponent_eq_zero_of_smul",
+    "kind": "Theorem",
+    "title": "Vanishing on a punctured line forces homogeneous vanishing",
+    "body": "<p>Let \\(K\\) be an infinite integral domain and \\(f\\) a polynomial over \\(K\\). If \\(y\\in K^I\\) satisfies \\(f(ty)=0\\) for every \\(t\\ne0\\), then \\(f_e(y)=0\\) for every homogeneous component \\(f_e\\).</p>",
+    "proof": "<p>The complement of the singleton zero in \\(K\\) is infinite. Use <a href=\"#X013226N00010\">recovery from infinitely many values</a> with all weights one and \\(q=0\\) on this subset. Every coefficient of \\(q\\) vanishes, as required.</p>"
+  },
+  {
+    "id": "X013226N00012",
+    "start": 109,
+    "end": 115,
+    "name": "MvPolynomial.IsHomogeneous.homogeneousComponent_mul",
+    "kind": "Theorem",
+    "title": "Graded components of a product by a form",
+    "body": "<p>Let \\(c,g\\) be multivariate polynomials over a commutative semiring, with \\(g\\) homogeneous of degree \\(e\\). For every \\(n\\ge0\\), the component \\((cg)_n\\) equals \\(c_{n-e}g\\) if \\(e\\le n\\) and zero if \\(n&lt;e\\).</p>",
+    "proof": "<p>Decompose \\(c\\) as the sum of its homogeneous components. The degree grading places \\(c_jg\\) in degree \\(j+e\\). Projection to degree \\(n\\) therefore leaves only the term \\(j=n-e\\) when \\(e\\le n\\), and no term when \\(e&gt;n\\).</p>"
+  },
+  {
     "id": "X013226N00013",
     "start": 121,
     "end": 127,
     "name": "MvPolynomial.isHomogeneous_det_of_rows",
     "kind": "Theorem",
-    "title": "Row degrees determine the degree of a determinant",
-    "body": "<p>Let N be a square matrix over a multivariate polynomial ring over a commutative ring. Its index type is finite with decidable equality. If every entry in row i is homogeneous of degree mᵢ, then det N is homogeneous of degree ∑ᵢ mᵢ.</p>",
-    "proof": "<p>Expand the determinant over permutations. In the product corresponding to π, column j contributes an entry of degree m<sub>π(j)</sub>. These degrees sum to ∑ᵢ mᵢ because π permutes the indices. Multiplying by the permutation sign preserves the homogeneous submodule of this degree, and so does addition of all the terms.</p>"
+    "title": "The degree of a determinant from its rows",
+    "body": "<p>Let \\(N\\) be a square matrix on a finite set \\(I\\) over a multivariate polynomial ring over a commutative ring. If every entry in row \\(i\\) is homogeneous of degree \\(m_i\\), then \\(\\det N\\) is homogeneous of degree \\(\\sum_i m_i\\).</p>",
+    "proof": "<p>Expand the determinant over permutations. In the product for \\(\\pi\\), column \\(j\\) contributes the entry \\(N_{\\pi(j),j}\\) of degree \\(m_{\\pi(j)}\\). The total is \\(\\sum_jm_{\\pi(j)}=\\sum_i m_i\\) because \\(\\pi\\) permutes \\(I\\). Multiplication by the permutation sign preserves the homogeneous subspace of this degree, as does summation over all permutations.</p>"
   }
 ]

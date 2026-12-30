@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X016095N00001",
+    "start": 15,
+    "end": 15,
+    "name": "PCurvatureTheory.Riemann.pick",
+    "kind": "Definition",
+    "title": "Extracting a residue class of coefficients",
+    "body": "<p>For \\(e\\in\\mathbb N\\) and \\(0\\le j&lt;e\\) define the additive map \\(\\pi_j:\\mathbb C[[X]]\\to\\mathbb C[[X]]\\) by</p><div class=\"formula\">\\(\\pi_j\\left(\\sum_{k\\ge0}a_kX^k\\right)=\\sum_{n\\ge0}a_{en+j}X^n.\\)</div><p>Coefficient extraction is additive, so these formulas commute with sums. The maps separate powers by their residue classes under the substitution \\(X\\mapsto X^e\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016095N00002",
+    "start": 17,
+    "end": 17,
+    "name": "PCurvatureTheory.Riemann.coeff_pick",
+    "kind": "Theorem",
+    "title": "Coefficients of a residue component",
+    "body": "<p>For \\(0\\le j&lt;e\\), \\(y\\in\\mathbb C[[X]]\\) and \\(n\\ge0\\), \\([X^n]\\pi_j y=[X^{en+j}]y\\).</p>",
+    "proof": "<p>By <a href=\"#X016095N00001\">the extraction formula</a>, the term attached to \\(X^n\\) in the output uses exactly the original coefficient indexed by \\(en+j\\).</p>"
+  },
+  {
+    "id": "X016095N00003",
+    "start": 19,
+    "end": 26,
+    "name": "PCurvatureTheory.Riemann.pick_term",
+    "kind": "Theorem",
+    "title": "Selection of a shifted series in one residue class",
+    "body": "<p>For \\(e&gt;0\\), \\(0\\le j,k&lt;e\\) and \\(y\\in\\mathbb C[[X]]\\), \\(\\pi_j(X^k y(X^e))\\) equals \\(y\\) if \\(j=k\\) and zero otherwise.</p>",
+    "proof": "<p>By <a href=\"#X016095N00002\">coefficient extraction</a>, the output at degree \\(n\\) is the coefficient of degree \\(en+j\\) after the shift by \\(k\\). If \\(j=k\\) it is \\([X^n]y\\). Otherwise either \\(en+j&lt;k\\), or the index \\(en+j-k\\) is not divisible by \\(e\\) since \\(j,k\\) are distinct representatives. In both cases the coefficient is zero.</p>"
+  },
+  {
+    "id": "X016095N00004",
+    "start": 28,
+    "end": 32,
+    "name": "PCurvatureTheory.Riemann.sum_pick",
+    "kind": "Theorem",
+    "title": "Decomposition by residue classes",
+    "body": "<p>For \\(e&gt;0\\) and \\(y\\in\\mathbb C[[X]]\\),</p><div class=\"formula\">\\(y(X)=\\sum_{j=0}^{e-1}X^j(\\pi_jy)(X^e).\\)</div>",
+    "proof": "<p>Applying \\(\\pi_j\\) to the sum recovers \\(\\pi_j y\\) by <a href=\"#X016095N00003\">selection</a> and additivity. For every degree \\(n\\), write \\(n=e\\lfloor n/e\\rfloor+(n\\bmod e)\\). By <a href=\"#X016095N00002\">the coefficient formula</a> the corresponding residue component at degree \\(\\lfloor n/e\\rfloor\\) therefore agrees with that of \\(y\\).</p>"
+  },
+  {
+    "id": "X016095N00005",
+    "start": 34,
+    "end": 36,
+    "name": "PCurvatureTheory.Riemann.pick_mul",
+    "kind": "Theorem",
+    "title": "Moving an expanded factor through extraction",
+    "body": "<p>For \\(e&gt;0\\), \\(0\\le j&lt;e\\) and \\(a,y\\in\\mathbb C[[X]]\\), one has \\(\\pi_j(a(X^e)y(X))=a(X)\\pi_jy(X)\\).</p>",
+    "proof": "<p>Insert <a href=\"#X016095N00004\">the decomposition</a> of \\(y\\). In the summand of index \\(k\\), combine the expanded factors to get \\(X^k(a\\,\\pi_ky)(X^e)\\). By <a href=\"#X016095N00003\">selection</a>, only the term \\(k=j\\) remains under \\(\\pi_j\\), giving the stated product.</p>"
+  },
+  {
+    "id": "X016095N00006",
+    "start": 38,
+    "end": 55,
+    "name": "PCurvatureTheory.Riemann.puiseux_of_expand",
+    "kind": "Theorem",
+    "title": "Descending a solution after ramification",
+    "body": "<p>Let \\(e&gt;0\\), \\(m\\ge0\\) be integers, \\(u\\in\\mathbb C[X]\\), \\(B\\) a square polynomial matrix on a finite set and \\(F\\) a square formal series matrix with \\(\\det F\\ne0\\). If</p><div class=\"formula\">\\(u(X^e)(XF'-mF)=eB(X^e)F,\\)</div><p>then \\((u,B)\\) admits <a href=\"#X006672N00010\">a formal Puiseux solution</a>.</p>",
+    "proof": "<p>Choose a residue \\(r_b\\) for each column \\(b\\) and set \\((H_r)_{ab}=\\pi_{r_b}(F_{ab})\\). By <a href=\"#X016095N00004\">residue decomposition</a> in each column and multilinearity of the determinant,</p><div class=\"formula\">\\(\\det F=\\sum_{r}\\left(\\prod_b X^{r_b}\\right)(\\det H_r)(X^e).\\)</div><p>Since this is nonzero, some summand is nonzero and hence \\(\\det H_r\\ne0\\). Fix that choice and put \\(\\lambda_b=(r_b-m)/e\\in\\mathbb Q\\). Apply \\(\\pi_{r_b}\\) to the equation in column \\(b\\), using <a href=\"#X016095N00005\">the expanded product rule</a> on the polynomial factors. In degree \\(n\\), \\(XF'-mF\\) contributes \\((en+r_b-m)[X^{en+r_b}]F_{ab}\\). This is \\(e(n+\\lambda_b)[X^n](H_r)_{ab}\\). Dividing by \\(e\\ne0\\) gives</p><div class=\"formula\">\\(u(X)(XH_r'+H_r\\operatorname{diag}(\\lambda_b))=B(X)H_r.\\)</div><p>This is the required Puiseux equation.</p>"
+  },
+  {
+    "id": "X016095N00007",
+    "start": 59,
+    "end": 65,
+    "name": "PCurvatureTheory.Riemann.holo",
+    "kind": "Definition",
+    "title": "Functions analytic at the origin",
+    "body": "<p>The complex functions on \\(\\mathbb C\\) analytic at zero form a subring \\(\\mathcal H\\) under pointwise operations. Both constant functions zero and one are analytic there. Sums, products and negatives remain analytic at zero by the local analytic calculus. Values far from zero are unrestricted.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016095N00008",
+    "start": 67,
+    "end": 68,
+    "name": "PCurvatureTheory.Riemann.toSeries",
+    "kind": "Definition",
+    "title": "The Taylor homomorphism",
+    "body": "<p>Define \\(\\mathcal T:\\mathcal H\\to\\mathbb C[[X]]\\) by taking <a href=\"#X009081N00018\">the Taylor series at zero</a> of the underlying function. This is a ring homomorphism by the <a href=\"#X013669N00008\">addition</a> and <a href=\"#X013669N00011\">multiplication</a> rules for analytic functions. It sends one to one by <a href=\"#X013669N00021\">polynomial evaluation</a> applied to the constant polynomial one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016095N00009",
+    "start": 70,
+    "end": 70,
+    "name": "PCurvatureTheory.Riemann.toSeries_apply",
+    "kind": "Theorem",
+    "title": "Evaluation of the Taylor homomorphism",
+    "body": "<p>For \\(f\\in\\mathcal H\\), \\(\\mathcal T(f)\\) is the Taylor series \\(\\sum_{n\\ge0} f^{(n)}(0)X^n/n!\\) of its underlying complex function.</p>",
+    "proof": "<p>This follows directly by taking the function underlying \\(f\\) in <a href=\"#X016095N00008\">the Taylor homomorphism</a> and applying <a href=\"#X013669N00001\">the Taylor coefficient formula</a>.</p>"
+  },
+  {
+    "id": "X016095N00010",
+    "start": 72,
+    "end": 73,
+    "name": "PCurvatureTheory.Riemann.toSeries_eq_zero",
+    "kind": "Theorem",
+    "title": "The kernel of Taylor expansion",
+    "body": "<p>For \\(f\\in\\mathcal H\\), one has \\(\\mathcal T(f)=0\\) if and only if \\(f\\) vanishes on a neighborhood of zero.</p>",
+    "proof": "<p>Compare \\(f\\) with the identically zero analytic function. Its Taylor series is zero, and <a href=\"#X013669N00014\">injectivity on analytic germs</a> identifies equality of their series with equality near zero.</p>"
+  },
+  {
+    "id": "X016095N00011",
+    "start": 75,
+    "end": 90,
+    "name": "PCurvatureTheory.Riemann.puiseux_of_analytic",
+    "kind": "Theorem",
+    "title": "From an analytic ramified equation to formal Puiseux data",
+    "body": "<p>Let \\(e&gt;0\\), \\(m\\ge0\\) be integers and \\(F(v)\\) a square matrix with entries analytic at zero. Let \\(u,B\\) be a scalar polynomial and polynomial matrix over \\(\\mathbb C\\). Suppose arbitrarily close to zero there are nonzero \\(v\\) with \\(\\det F(v)\\ne0\\) and</p><div class=\"formula\">\\(u(v^e)(vF'(v)-mF(v))=eB(v^e)F(v).\\)</div><p>Then \\((u,B)\\) admits <a href=\"#X006672N00010\">a Puiseux solution</a>.</p>",
+    "proof": "<p>Regard \\(F\\) as a matrix over <a href=\"#X016095N00007\">the analytic subring</a>. By <a href=\"#X016095N00008\">the Taylor homomorphism</a>, \\(\\det\\mathcal T(F)=\\mathcal T(\\det F)\\). If it were zero, <a href=\"#X016095N00010\">the kernel criterion</a> would give vanishing of the determinant near zero, contrary to the hypothesis. The difference of the two sides of the given equation is entrywise analytic at zero and vanishes at nonzero points accumulating there. By the identity theorem each difference vanishes on a neighborhood, so its Taylor series is zero.</p><p>Use <a href=\"#X013669N00018\">compatibility with derivatives</a> and <a href=\"#X013669N00021\">polynomial evaluation</a>. Polynomial expansion by \\(v\\mapsto v^e\\) becomes <a href=\"#X011376N00008\">formal expansion</a>, giving \\(u(X^e)(X\\mathcal T(F)'-m\\mathcal T(F))=eB(X^e)\\mathcal T(F)\\). Apply <a href=\"#X016095N00006\">formal descent</a>.</p>"
+  },
+  {
+    "id": "X016095N00012",
+    "start": 92,
+    "end": 94,
+    "name": "PCurvatureTheory.Riemann.Unrolls",
+    "kind": "Definition",
+    "title": "Removing ramification and poles in a local solution",
+    "body": "<p>For a complex system \\(S\\) and a coordinate map \\(\\phi:\\mathbb C\\to\\mathbb C\\), consider the following local condition. There exist integers \\(e&gt;0,m\\ge0\\) and a matrix \\(F\\) analytic entrywise at zero such that for nonzero \\(v\\) arbitrarily close to zero one can choose a matrix function \\(Y\\) with \\(x=\\phi(v^e)\\) ordinary for \\(S\\), \\(Y(x)\\) invertible, and \\(Y\\) <a href=\"#X013661N00002\">solving the equation at \\(x\\)</a>. Require also</p><div class=\"formula\">\\(F(w)=w^mY(\\phi(w^e))\\qquad(w\\text{ near }v).\\)</div><p>The local representative \\(Y\\) may depend on \\(v\\), but the same \\(F,e,m\\) must work throughout.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016095N00013",
+    "start": 96,
+    "end": 110,
+    "name": "PCurvatureTheory.Riemann.Unrolls.puiseux",
+    "kind": "Theorem",
+    "title": "The transformed Euler equation",
+    "body": "<p>Suppose \\(S=(q,A)\\) satisfies <a href=\"#X016095N00012\">the local ramification condition</a> for \\(\\phi\\), differentiable at each \\(t\\ne0\\) with derivative \\(\\phi'(t)\\). Let complex polynomial data \\(u,B\\) satisfy</p><div class=\"formula\">\\(B(t)q(\\phi(t))=u(t)t\\phi'(t)A(\\phi(t))\\qquad(t\\ne0).\\)</div><p>Then \\((u,B)\\) admits <a href=\"#X006672N00010\">a formal Puiseux solution</a>.</p>",
+    "proof": "<p>Take \\(e,m,F\\) from the condition and choose one of the nonzero points \\(v\\) with representative \\(Y\\). Write \\(t=v^e\\), \\(x=\\phi(t)\\). Since \\(F(v)=v^mY(x)\\) and \\(Y(x)\\) is invertible, \\(\\det F(v)\\ne0\\). Differentiating the neighborhood identity by the product and chain rules gives</p><div class=\"formula\">\\(vF'(v)-mF(v)=e\\,t\\phi'(t)v^mY'(x)=e\\,t\\phi'(t)q(x)^{-1}A(x)F(v).\\)</div><p>Here \\(q(x)\\ne0\\) because \\(x\\) is ordinary. Multiply by \\(u(t)\\) and substitute the assumed identity to obtain \\(eB(t)F(v)\\) on the right. This holds for the chosen points arbitrarily near zero, so <a href=\"#X016095N00011\">analytic descent</a> applies.</p>"
+  },
+  {
+    "id": "X016095N00014",
+    "start": 113,
+    "end": 123,
+    "name": "PCurvatureTheory.Riemann.tame_of_unrolls",
+    "kind": "Theorem",
+    "title": "Local ramified solutions imply tameness",
+    "body": "<p>Let \\(S=(q,A)\\) be a complex system satisfying <a href=\"#X016095N00012\">the local ramification condition</a> for every translation \\(\\phi(t)=t+s\\) and for inversion \\(\\phi(t)=t^{-1}\\). Then \\(S\\) is <a href=\"#X006672N00012\">tame</a>.</p>",
+    "proof": "<p>The polynomial \\(q\\) splits over \\(\\mathbb C\\). For translation, put \\(u(t)=q(t+s)\\) and \\(B(t)=tA(t+s)\\). The identity in <a href=\"#X016095N00013\">the Euler equation criterion</a> follows from \\(\\phi'=1\\), giving the finite Puiseux data.</p><p>For infinity let \\(d\\) be <a href=\"#X006672N00011\">the system degree</a> and take \\(u=\\operatorname{rev}_d q\\), \\(B=-\\operatorname{rev}_d(XA)\\). Since \\(\\deg q,\\deg A_{ij}&lt;d\\), the <a href=\"#X011378N00012\">reversal identity</a> applies to \\(q\\) and \\(XA_{ij}\\). Thus \\(u(t)=t^dq(t^{-1})\\) and \\(B(t)=-t^{d-1}A(t^{-1})\\) for \\(t\\ne0\\). Since \\(t\\phi'(t)=-t^{-1}\\), these data satisfy the same criterion. Its Puiseux conclusion at infinity completes tameness.</p>"
+  }
+]

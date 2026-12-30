@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X020140N00001",
+    "start": 12,
+    "end": 12,
+    "name": "Tensor.LogMassLE",
+    "kind": "Definition",
+    "title": "A logarithmic upper bound for the mass",
+    "body": "<p>Let \\(K\\) be a <a href=\"#X017894N00001\">valued domain with height</a> \\(h_K\\) and let \\(\\mu:\\Omega\\to K\\) be weights on a finite sample space. A real number \\(h\\) is a logarithmic mass bound for \\(\\mu\\) if</p><div class=\"formula\">\\(\\sum_{s\\in\\Omega} h_K(\\mu(s))\\le e^h.\\)</div><p>Using this inequality directly covers zero mass without taking its logarithm.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020140N00002",
+    "start": 14,
+    "end": 20,
+    "name": "Tensor.LogMassLE.kron",
+    "kind": "Theorem",
+    "title": "Adding mass bounds under products",
+    "body": "<p>If \\(\\mu\\) and \\(\\nu\\) on finite spaces \\(\\Omega,\\Theta\\) have <a href=\"#X020140N00001\">logarithmic mass bounds</a> \\(h,h'\\) respectively, then \\(\\mu\\boxtimes\\nu\\) has bound \\(h+h'\\).</p>",
+    "proof": "<p>By submultiplicativity of the height and the <a href=\"#X015568N00025\">product weight formula</a>,</p><div class=\"formula\">\\(\\begin{aligned}\\sum_{s,t} h_K(\\mu(s)\\nu(t))&amp;\\le \\sum_{s,t} h_K(\\mu(s))h_K(\\nu(t))\\\\&amp;=\\left(\\sum_s h_K(\\mu(s))\\right)\\left(\\sum_t h_K(\\nu(t))\\right)\\\\&amp;\\le e^h e^{h'}=e^{h+h'}.\\end{aligned}\\)</div><p>The last inequality uses nonnegativity of the height sums and of the exponential.</p>"
+  },
+  {
+    "id": "X020140N00003",
+    "start": 23,
+    "end": 27,
+    "name": "Tensor.Classes.logMassBounds",
+    "kind": "Definition",
+    "title": "The monoid of classes with mass bounds",
+    "body": "<p>For a valued domain with height \\(K\\) and vertex set \\(V\\), let \\(\\mathcal B_K(V)\\subseteq\\mathcal C_K(V)\\times\\mathbf R\\) consist of pairs \\((a,h)\\) such that some <a href=\"#X017893N00001\">weighted sample</a> representing \\(a\\) has <a href=\"#X020140N00001\">logarithmic mass bound</a> \\(h\\). This is an additive submonoid.</p><p>Indeed, the singleton of weight \\(1\\) represents the <a href=\"#X017893N00012\">neutral class</a> and has mass \\(h_K(1)\\le1=e^0\\). Given representatives for two pairs, their product represents the <a href=\"#X017893N00016\">sum of the classes</a> and has the sum of their mass bounds by the <a href=\"#X020140N00002\">product estimate</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020140N00004",
+    "start": 31,
+    "end": 34,
+    "name": "Tensor.push_mem_logMassBounds",
+    "kind": "Theorem",
+    "title": "Changing vertices preserves a mass bound",
+    "body": "<p>If \\((a,h)\\in\\mathcal B_K(V)\\) and \\(f:V\\to W\\), then \\((f_*a,h)\\in\\mathcal B_K(W)\\).</p>",
+    "proof": "<p>Take a representative witnessing <a href=\"#X020140N00003\">membership</a>. Push its partition family along \\(f\\) and retain the same weights. This represents \\(f_*a\\) by the <a href=\"#X017893N00022\">push formula</a>, and its height sum is unchanged, so \\(h\\) still works.</p>"
+  },
+  {
+    "id": "X020140N00005",
+    "start": 36,
+    "end": 39,
+    "name": "Tensor.Classes.eventually_mem_logMassBounds",
+    "kind": "Theorem",
+    "title": "All sufficiently large bounds are admissible",
+    "body": "<p>For every \\(a\\in\\mathcal C_K(V)\\), the pair \\((a,h)\\) belongs to \\(\\mathcal B_K(V)\\) for all sufficiently large real \\(h\\).</p>",
+    "proof": "<p>Fix a <a href=\"#X017893N00007\">representative</a> of \\(a\\). Its sum of heights is a fixed real number \\(m\\). Since \\(e^h\\to+\\infty\\) as \\(h\\to+\\infty\\), eventually \\(e^h\\ge m\\). For all such \\(h\\) this same representative witnesses <a href=\"#X020140N00003\">membership</a>.</p>"
+  },
+  {
+    "id": "X020140N00006",
+    "start": 41,
+    "end": 42,
+    "name": "Tensor.Classes.exists_mem_logMassBounds",
+    "kind": "Theorem",
+    "title": "Existence of a logarithmic mass bound",
+    "body": "<p>Every \\(a\\in\\mathcal C_K(V)\\) admits some \\(h\\in\\mathbf R\\) with \\((a,h)\\in\\mathcal B_K(V)\\).</p>",
+    "proof": "<p>By the <a href=\"#X020140N00005\">eventual bound</a>, every real \\(h\\) above some threshold gives membership. Choose any such \\(h\\).</p>"
+  },
+  {
+    "id": "X020140N00007",
+    "start": 44,
+    "end": 55,
+    "name": "Tensor.LogMassLE.height_dotProduct_le",
+    "kind": "Theorem",
+    "title": "Height of a pairing with an image",
+    "body": "<p>Let \\(K\\) be a valued domain with height, \\(\\Omega\\) finite and \\(\\mu:\\Omega\\to K\\) have <a href=\"#X020140N00001\">logarithmic mass bound</a> \\(h\\). Suppose \\((a,h')\\in\\mathcal B_K(V)\\). For \\(g:V\\to W\\), a partition family \\(\\kappa\\) on \\(\\Omega\\) indexed by \\(W\\), and \\(R\\in\\mathcal I_a(g,\\kappa)\\),</p><div class=\"formula\">\\(h_K\\left(\\sum_{s\\in\\Omega}\\mu(s)R(s)\\right)\\le e^{h+h'}.\\)</div>",
+    "proof": "<p>Choose a representative \\((\\Theta,\\lambda,\\nu)\\) of \\(a\\) witnessing <a href=\"#X020140N00003\">the bound</a> \\(h'\\). By <a href=\"#X017893N00027\">image evaluation</a> and the <a href=\"#X015568N00027\">image definition</a> there is a box \\(E\\subseteq\\Omega\\times\\Theta\\) with \\(R(s)=\\sum_{t:\\,(s,t)\\in E}\\nu(t)\\). Distributing gives \\(\\sum_s\\mu(s)R(s)=\\sum_{(s,t)\\in E}\\mu(s)\\nu(t)\\). By subadditivity of the height and its nonnegativity,</p><div class=\"formula\">\\(h_K\\left(\\sum_{(s,t)\\in E}\\mu(s)\\nu(t)\\right)\\le\\sum_{(s,t)\\in E}h_K(\\mu(s)\\nu(t))\\le\\sum_{s,t}h_K(\\mu(s)\\nu(t)).\\)</div><p>The <a href=\"#X020140N00002\">product estimate</a> bounds the last sum by \\(e^{h+h'}\\).</p>"
+  }
+]

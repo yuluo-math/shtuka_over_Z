@@ -5,9 +5,9 @@
     "end": 13,
     "name": "ite_eq_left",
     "kind": "Notation",
-    "title": "The true branch of a conditional",
-    "body": "<p>When the first condition is proved, the expression <i>if P then a else b</i> equals a. The file gives the positive-branch rule a compatibility name if it is missing.</p>",
-    "proof": ""
+    "title": "Selecting the true branch",
+    "body": "<p>Let \\(P\\) be a decidable proposition and let \\(a,b\\) belong to the same set. Write \\([P\\,?\\,a:b]\\) for the value that is \\(a\\) when \\(P\\) holds and \\(b\\) otherwise. If \\(P\\) holds, then \\([P\\,?\\,a:b]=a\\).</p>",
+    "proof": "<p>This is the positive branch rule for a conditional. The decision in favor of \\(P\\) selects the first value. A decision against \\(P\\) contradicts the hypothesis.</p>"
   },
   {
     "id": "X006175N00002",
@@ -15,8 +15,118 @@
     "end": 14,
     "name": "ite_eq_right",
     "kind": "Notation",
-    "title": "The false branch of a conditional",
-    "body": "<p>Given a proof of ¬P, the expression <i>if P then a else b</i> equals b. The file gives the negative-branch rule a compatibility name if it is missing.</p>",
-    "proof": ""
+    "title": "Selecting the false branch",
+    "body": "<p>For a decidable proposition \\(P\\) and values \\(a,b\\) in one set, if \\(\\neg P\\) then <a href=\"#X006175N00001\">the conditional</a> \\([P\\,?\\,a:b]\\) equals \\(b\\).</p>",
+    "proof": "<p>The negative branch rule selects the second value when \\(P\\) is false. A decision in favor of \\(P\\) is excluded by \\(\\neg P\\).</p>"
+  },
+  {
+    "id": "X006175N00003",
+    "start": 15,
+    "end": 15,
+    "name": "dite_eq_left",
+    "kind": "Notation",
+    "title": "A true branch using its hypothesis",
+    "body": "<p>Let \\(P\\) be decidable. Let \\(u\\) assign a value in \\(S\\) to a proof of \\(P\\) and \\(v\\) assign one in \\(S\\) to a proof of \\(\\neg P\\). Given \\(h:P\\), the conditional using the evidence for its selected branch equals \\(u(h)\\).</p>",
+    "proof": "<p>The positive rule for a dependent conditional selects \\(u\\) with the evidence that \\(P\\) holds. All proofs of \\(P\\) agree by proof irrelevance, so this is \\(u(h)\\).</p>"
+  },
+  {
+    "id": "X006175N00004",
+    "start": 16,
+    "end": 16,
+    "name": "dite_eq_right",
+    "kind": "Notation",
+    "title": "A false branch using its hypothesis",
+    "body": "<p>Let \\(P\\) be decidable, with \\(u\\) assigning a value in \\(S\\) to evidence for \\(P\\) and \\(v\\) assigning one to evidence for \\(\\neg P\\). Given \\(h:\\neg P\\), the dependent conditional equals \\(v(h)\\).</p>",
+    "proof": "<p>By the negative rule for a dependent conditional the decision supplies evidence of \\(\\neg P\\) to \\(v\\). By proof irrelevance this gives the same value as \\(v(h)\\).</p>"
+  },
+  {
+    "id": "X006175N00005",
+    "start": 17,
+    "end": 17,
+    "name": "ite_eq_left_of_eq_true",
+    "kind": "Notation",
+    "title": "Rewriting a condition to truth",
+    "body": "<p>For decidable \\(P\\) and \\(a,b\\) in one set, if \\(P=\\mathrm{True}\\) then \\([P\\,?\\,a:b]=a\\).</p>",
+    "proof": "<p>The equality with the true proposition supplies a proof of \\(P\\). Apply <a href=\"#X006175N00001\">the positive branch rule</a>.</p>"
+  },
+  {
+    "id": "X006175N00006",
+    "start": 18,
+    "end": 18,
+    "name": "ite_eq_right_of_eq_false",
+    "kind": "Notation",
+    "title": "Rewriting a condition to falsehood",
+    "body": "<p>For decidable \\(P\\) and \\(a,b\\) in one set, if \\(P=\\mathrm{False}\\) then \\([P\\,?\\,a:b]=b\\).</p>",
+    "proof": "<p>Transporting any proof of \\(P\\) across this equality gives a contradiction, so \\(\\neg P\\). Apply <a href=\"#X006175N00002\">the negative branch rule</a>.</p>"
+  },
+  {
+    "id": "X006175N00007",
+    "start": 19,
+    "end": 19,
+    "name": "Finset.one_le_prod₀",
+    "kind": "Notation",
+    "title": "Products with every factor at least one",
+    "body": "<p>Let \\(R\\) be a preordered commutative monoid with zero, \\(0\\le1\\), in which multiplication by any nonnegative element preserves order. For a finite set \\(s\\), if \\(1\\le f_i\\) for all \\(i\\in s\\), then \\(1\\le\\prod_{i\\in s} f_i\\).</p>",
+    "proof": "<p>Use <a href=\"#X006175N00009\">product comparison</a> with the constant lower family \\(1\\). It is nonnegative and its product equals one, including over the empty set.</p>"
+  },
+  {
+    "id": "X006175N00008",
+    "start": 20,
+    "end": 20,
+    "name": "Finset.prod_le_one₀",
+    "kind": "Notation",
+    "title": "Products with every factor between zero and one",
+    "body": "<p>In a preordered commutative monoid with zero where \\(0\\le1\\) and multiplication by nonnegative elements preserves order, let \\(s\\) be finite. If \\(0\\le f_i\\le1\\) for all \\(i\\in s\\), then \\(\\prod_{i\\in s}f_i\\le1\\).</p>",
+    "proof": "<p>Compare \\(f\\) with the constant family \\(1\\) by <a href=\"#X006175N00009\">the product inequality</a>, using the given nonnegativity of \\(f_i\\). The product on the right is one.</p>"
+  },
+  {
+    "id": "X006175N00009",
+    "start": 21,
+    "end": 21,
+    "name": "Finset.prod_le_prod₀",
+    "kind": "Notation",
+    "title": "Comparing finite products factor by factor",
+    "body": "<p>Let \\(R\\) be a preordered commutative monoid with zero such that \\(0\\le1\\) and multiplication by nonnegative elements preserves order. If \\(s\\) is finite and \\(0\\le f_i\\le g_i\\) for \\(i\\in s\\), then</p><div class=\"formula\">\\(\\prod_{i\\in s}f_i\\le\\prod_{i\\in s}g_i.\\)</div>",
+    "proof": "<p>Induct on \\(s\\). Both empty products are one. On adjoining a fresh \\(a\\), write \\(F,G\\) for the two old products. The product of nonnegative elements is nonnegative by induction from \\(0\\le1\\), so \\(F\\ge0\\). Also \\(g_a\\ge f_a\\ge0\\). Thus \\(f_aF\\le g_aF\\le g_aG\\), using first the new factor comparison and then the induction hypothesis.</p>"
+  },
+  {
+    "id": "X006175N00010",
+    "start": 23,
+    "end": 23,
+    "name": "Finset.prod_le_prod_of_subset_of_le_one₀",
+    "kind": "Notation",
+    "title": "Removing factors at most one",
+    "body": "<p>In a preordered commutative monoid with zero where \\(0\\le1\\) and multiplication by nonnegative elements preserves order, let \\(s\\subseteq t\\) be finite. If \\(f_i\\ge0\\) for \\(i\\in t\\) and \\(f_i\\le1\\) for \\(i\\in t\\setminus s\\), then \\(\\prod_{i\\in t}f_i\\le\\prod_{i\\in s}f_i\\).</p>",
+    "proof": "<p>Split the product on \\(t\\) over \\(t\\setminus s\\) and \\(s\\). The first part is <a href=\"#X006175N00008\">at most one</a>. Multiply this inequality by the product on \\(s\\), which is nonnegative since all its factors are nonnegative.</p>"
+  },
+  {
+    "id": "X006175N00011",
+    "start": 25,
+    "end": 25,
+    "name": "Finset.prod_le_prod_of_subset_of_one_le₀",
+    "kind": "Notation",
+    "title": "Adjoining factors at least one",
+    "body": "<p>In a preordered commutative monoid with zero where \\(0\\le1\\) and multiplication by nonnegative elements preserves order, let \\(s\\subseteq t\\) be finite. Suppose \\(0\\le f_i\\) for \\(i\\in s\\) and \\(1\\le f_i\\) for \\(i\\in t\\setminus s\\). Then \\(\\prod_{i\\in s}f_i\\le\\prod_{i\\in t}f_i\\).</p>",
+    "proof": "<p>The extra factors have <a href=\"#X006175N00007\">product at least one</a>. Multiply the inequality by the nonnegative product over \\(s\\) and use the disjoint union \\(t=(t\\setminus s)\\cup s\\).</p>"
+  },
+  {
+    "id": "X006175N00012",
+    "start": 26,
+    "end": 26,
+    "name": "Finset.prod_lt_prod₀",
+    "kind": "Notation",
+    "title": "Strict comparison at one factor",
+    "body": "<p>Let \\(R\\) be a nontrivial partially ordered commutative monoid with zero, \\(0\\le1\\), in which multiplication by any positive element strictly preserves order. For a finite set \\(s\\), suppose \\(0&lt;f_i\\le g_i\\) throughout \\(s\\) and \\(f_a&lt;g_a\\) for some \\(a\\in s\\). Then</p><div class=\"formula\">\\(\\prod_{i\\in s} f_i&lt;\\prod_{i\\in s}g_i.\\)</div>",
+    "proof": "<p>Remove \\(a\\) and call the remaining products \\(F,G\\). One has \\(0&lt;1\\) by nontriviality, so induction on the factors gives \\(F&gt;0\\). The <a href=\"#X006175N00009\">weak comparison</a> gives \\(F\\le G\\), since a nonnegative multiplier is either zero or positive and hence preserves weak order. Thus \\(f_a F&lt;g_a F\\le g_aG\\), using \\(g_a\\ge f_a&gt;0\\). Reinsert \\(a\\).</p>"
+  },
+  {
+    "id": "X006175N00013",
+    "start": 28,
+    "end": 28,
+    "name": "Finset.prod_lt_prod_of_nonempty₀",
+    "kind": "Notation",
+    "title": "Strict comparison throughout a nonempty set",
+    "body": "<p>In a nontrivial partially ordered commutative monoid with zero, \\(0\\le1\\), suppose positive multipliers preserve strict order. If \\(s\\) is finite and nonempty and \\(0&lt;f_i&lt;g_i\\) for every \\(i\\in s\\), then \\(\\prod_{i\\in s} f_i&lt;\\prod_{i\\in s}g_i\\).</p>",
+    "proof": "<p>Use \\(f_i&lt;g_i\\) to give weak inequalities throughout, and choose \\(a\\in s\\) for the required strict inequality. Apply <a href=\"#X006175N00012\">strict comparison at one factor</a>.</p>"
   }
 ]

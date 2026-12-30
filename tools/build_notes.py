@@ -167,6 +167,13 @@ def run(options):
             elif key.startswith('U'):assert int(key[1:7])==i
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
+            # A reference label containing a TeX interval can survive the
+            # editorial conversion as literal Markdown, invisible to HTMLParser.
+            for field in ('body','proof'):
+                source = row[field]
+                assert '~P~' not in source, (k,field,'unparsed paragraph break')
+                prose = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', '', source, flags=re.S)
+                assert not re.search(r'\]\((?:\d+\.\d+|#?[XE]\d{6}[NL]\d+)\)',prose), (k,field,'unresolved reference')
             if row['kind'] in ('Lemma','Proposition','Theorem','Corollary'):assert row['proof'],k
             if key in holes:
                 covered_holes+=1

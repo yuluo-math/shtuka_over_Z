@@ -1,0 +1,192 @@
+[
+  {
+    "id": "X013679N00001",
+    "start": 15,
+    "end": 24,
+    "name": "GrothendieckKatz.Pluecker.derivation_prod",
+    "kind": "Theorem",
+    "title": "Differentiating a finite product",
+    "body": "<p>Let \\(K/k\\) be a field extension, \\(D\\) a \\(k\\)-derivation of \\(K\\), \\(t\\) a finite subset of an index set \\(I\\), and \\(f:I\\to K\\). Then</p><div class=\"formula\">\\(D\\left(\\prod_{a\\in t}f(a)\\right)=\\sum_{a\\in t}D(f(a))\\prod_{b\\in t\\setminus\\{a\\}}f(b).\\)</div>",
+    "proof": "<p>For the empty set both sides vanish since \\(D(1)=0\\). Adjoin \\(a\\notin t\\) and apply the Leibniz rule to \\(f(a)\\prod_{b\\in t}f(b)\\). Differentiating \\(f(a)\\) gives the new summand indexed by \\(a\\). In every other summand the induction hypothesis for \\(t\\) gives the old product with one index \\(b\\) omitted. Multiplication by \\(f(a)\\) gives the product over \\((t\\cup\\{a\\})\\setminus\\{b\\}\\), since \\(b\\ne a\\).</p>"
+  },
+  {
+    "id": "X013679N00002",
+    "start": 26,
+    "end": 26,
+    "name": "GrothendieckKatz.Pluecker.pureTensor",
+    "kind": "Definition",
+    "title": "Coordinates of a pure tensor",
+    "body": "<p>Fix a field \\(K\\), an index set \\(I\\) and a family \\(u=(u_a)_{1\\le a\\le m}\\) in \\(K^I\\). Its pure tensor \\(T(u)\\) is the function on words \\(s\\in I^m\\) given by \\(T(u)_s=\\prod_a u_a(s_a)\\). The empty family gives the value \\(1\\) on the unique empty word.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013679N00003",
+    "start": 28,
+    "end": 29,
+    "name": "GrothendieckKatz.Pluecker.wedge",
+    "kind": "Definition",
+    "title": "The alternating tensor in coordinates",
+    "body": "<p>For \\(m\\) vectors \\(u_a\\in K^I\\) define their alternating tensor \\(\\omega(u)\\in K^{I^m}\\) by</p><div class=\"formula\">\\(\\omega(u)_s=\\det\\big(u_a(s_b)\\big)_{a,b=1}^m.\\)</div><p>For each fixed word \\(s\\), evaluation on its letters is linear in each row vector and the determinant is alternating multilinear in the rows. Thus these coordinates define an alternating multilinear map from the \\(m\\) copies of \\(K^I\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013679N00004",
+    "start": 31,
+    "end": 35,
+    "name": "GrothendieckKatz.Pluecker.wedge_eq_sum",
+    "kind": "Theorem",
+    "title": "Antisymmetrizing a pure tensor",
+    "body": "<p>For any family \\(u\\) of \\(m\\) vectors in \\(K^I\\),</p><div class=\"formula\">\\(\\omega(u)=\\sum_{\\sigma\\in\\mathfrak S_m}\\operatorname{sgn}(\\sigma)T(u\\circ\\sigma).\\)</div>",
+    "proof": "<p>At a word \\(s\\), expand the <a href=\"#X013679N00003\">defining determinant</a> by assigning row \\(\\sigma(a)\\) to column \\(a\\). The summand is \\(\\operatorname{sgn}(\\sigma)\\prod_a u_{\\sigma(a)}(s_a)\\), precisely the signed value of the <a href=\"#X013679N00002\">pure tensor</a> at \\(s\\). Equality of all coordinates proves the claim.</p>"
+  },
+  {
+    "id": "X013679N00005",
+    "start": 37,
+    "end": 40,
+    "name": "GrothendieckKatz.Pluecker.pureTensor_update",
+    "kind": "Theorem",
+    "title": "Changing a vector in a pure tensor",
+    "body": "<p>Write \\(u[a\\gets x]\\) for replacement of the \\(a\\)th vector by \\(x\\in K^I\\). For every word \\(s\\in I^m\\),</p><div class=\"formula\">\\(T(u[a\\gets x])_s=x(s_a)\\prod_{b\\ne a}u_b(s_b).\\)</div>",
+    "proof": "<p>Separate factor \\(a\\) in the <a href=\"#X013679N00002\">pure tensor product</a>. That factor now uses \\(x\\), and every remaining slot \\(b\\ne a\\) retains \\(u_b\\).</p>"
+  },
+  {
+    "id": "X013679N00006",
+    "start": 42,
+    "end": 45,
+    "name": "GrothendieckKatz.Pluecker.pureTensor_apply_update",
+    "kind": "Theorem",
+    "title": "Changing a letter in a tensor coordinate",
+    "body": "<p>For \\(u\\) a family of \\(m\\) vectors, \\(s\\in I^m\\), a slot \\(a\\) and a letter \\(j\\in I\\),</p><div class=\"formula\">\\(T(u)_{s[a\\gets j]}=u_a(j)\\prod_{b\\ne a}u_b(s_b).\\)</div>",
+    "proof": "<p>In the product defining \\(T(u)\\) isolate the slot \\(a\\), which now contributes \\(u_a(j)\\). All other slots still use their original letters \\(s_b\\).</p>"
+  },
+  {
+    "id": "X013679N00007",
+    "start": 47,
+    "end": 52,
+    "name": "GrothendieckKatz.Pluecker.map_wedge",
+    "kind": "Theorem",
+    "title": "An additive operator on alternating tensors",
+    "body": "<p>Let \\(\\Phi:K^{I^m}\\to K^{I^m}\\) be additive and \\(f:K^I\\to K^I\\) any map. Suppose for all families \\(u\\) one has \\(\\Phi(T(u))=\\sum_a T(u[a\\gets f(u_a)])\\). Then</p><div class=\"formula\">\\(\\Phi(\\omega(u))=\\sum_a\\omega(u[a\\gets f(u_a)]).\\)</div>",
+    "proof": "<p>Apply \\(\\Phi\\) to the <a href=\"#X013679N00004\">signed expansion</a>. Additivity allows passage through finite sums and the integer signs. For each permutation \\(\\sigma\\) apply the given identity to \\(u\\circ\\sigma\\). Updating its slot \\(a\\) by \\(f(u_{\\sigma(a)})\\) gives \\((u[\\sigma(a)\\gets f(u_{\\sigma(a)})])\\circ\\sigma\\), since \\(\\sigma\\) is injective. Reindex the sum by \\(b=\\sigma(a)\\) using bijectivity and interchange the two sums. For each \\(b\\) the sum over \\(\\sigma\\) is the alternating tensor of \\(u[b\\gets f(u_b)]\\) by the same signed expansion.</p>"
+  },
+  {
+    "id": "X013679N00008",
+    "start": 54,
+    "end": 59,
+    "name": "GrothendieckKatz.Pluecker.derivation_wedge",
+    "kind": "Theorem",
+    "title": "Differentiation of an alternating tensor",
+    "body": "<p>For a field extension \\(K/k\\), a \\(k\\)-derivation \\(D\\) of \\(K\\) and a family \\(u\\) in \\(K^I\\),</p><div class=\"formula\">\\(D\\circ\\omega(u)=\\sum_a\\omega(u[a\\gets D\\circ u_a]).\\)</div>",
+    "proof": "<p>Use the <a href=\"#X013679N00007\">additive operator formula</a> for coordinatewise differentiation on both spaces. At a word \\(s\\), the <a href=\"#X013679N00001\">product rule</a> gives \\(D(T(u)_s)=\\sum_a D(u_a(s_a))\\prod_{b\\ne a}u_b(s_b)\\). By the <a href=\"#X013679N00005\">vector replacement formula</a> these summands are the required pure tensor coordinates. This proves the hypothesis of the operator formula.</p>"
+  },
+  {
+    "id": "X013679N00009",
+    "start": 61,
+    "end": 71,
+    "name": "GrothendieckKatz.Pluecker.wedge_update_mem_span",
+    "kind": "Theorem",
+    "title": "Replacement by a vector in the span",
+    "body": "<p>If \\(x\\in\\operatorname{span}_K\\{u_b\\}\\) then \\(\\omega(u[a\\gets x])\\in K\\omega(u)\\) for every slot \\(a\\).</p>",
+    "proof": "<p>Write \\(x=\\sum_b c_b u_b\\) and use linearity in the \\(a\\)th argument. The term \\(b=a\\) gives \\(c_a\\omega(u)\\). For \\(b\\ne a\\) there are two equal arguments, so the corresponding term is zero by alternation. The resulting sum lies in \\(K\\omega(u)\\).</p>"
+  },
+  {
+    "id": "X013679N00010",
+    "start": 75,
+    "end": 81,
+    "name": "GrothendieckKatz.Pluecker.exists_dual_families",
+    "kind": "Theorem",
+    "title": "A basis with ambient dual forms",
+    "body": "<p>Let \\(I\\) be finite and \\(W\\subseteq K^I\\) a subspace. There are an integer \\(m\\ge0\\), vectors \\(u_a\\in K^I\\) and linear forms \\(\\phi_b\\in(K^I)^\\vee\\) for \\(1\\le a,b\\le m\\) such that \\(W=\\operatorname{span}_K\\{u_a\\}\\) and \\(\\phi_b(u_a)=\\delta_{ab}\\).</p>",
+    "proof": "<p>Choose a finite basis of \\(W\\) and take its images \\(u_a\\) under the inclusion into \\(K^I\\). Their span is the image of \\(W\\), hence \\(W\\) itself. Extend each basis coordinate functional on \\(W\\) to a linear form on \\(K^I\\), for instance by extending the basis and setting the new coordinates to zero. The extensions have the required values on \\(u_a\\).</p>"
+  },
+  {
+    "id": "X013679N00011",
+    "start": 85,
+    "end": 91,
+    "name": "GrothendieckKatz.Pluecker.tensorPowerLie_wedge",
+    "kind": "Theorem",
+    "title": "The infinitesimal tensor power on a wedge",
+    "body": "<p>For \\(I\\) finite, \\(N\\) a matrix on \\(I\\) over \\(K\\) and \\(u\\) a family of \\(m\\) vectors, the <a href=\"#X009084N00002\">tensor power action</a> satisfies</p><div class=\"formula\">\\(L_m(N)\\omega(u)=\\sum_a\\omega(u[a\\gets Nu_a]).\\)</div>",
+    "proof": "<p>By the <a href=\"#X013679N00007\">additive operator formula</a>, it suffices to verify the rule on pure tensors. At a word \\(s\\) the <a href=\"#X009084N00003\">tensor power product formula</a> and <a href=\"#X013679N00006\">letter replacement</a> give</p><div class=\"formula\">\\(\\begin{aligned}(L_m(N)T(u))_s&amp;=\\sum_a\\sum_j N_{s_a j}\\,u_a(j)\\prod_{b\\ne a}u_b(s_b)\\\\&amp;=\\sum_a (Nu_a)(s_a)\\prod_{b\\ne a}u_b(s_b).\\end{aligned}\\)</div><p>By <a href=\"#X013679N00005\">vector replacement</a> this is the desired sum of pure tensors, proving the identity.</p>"
+  },
+  {
+    "id": "X013679N00012",
+    "start": 93,
+    "end": 94,
+    "name": "GrothendieckKatz.Pluecker.contract",
+    "kind": "Definition",
+    "title": "Contraction against a family of linear forms",
+    "body": "<p>For \\(I\\) finite, let \\(\\phi_a\\in(K^I)^\\vee\\) for \\(1\\le a\\le m\\), and write \\(e_i\\) for the standard vectors of \\(K^I\\). Define a linear form on \\(K^{I^m}\\) by</p><div class=\"formula\">\\(C_\\phi(v)=\\sum_{s\\in I^m} v_s\\prod_a\\phi_a(e_{s_a}).\\)</div><p>This is a fixed linear combination of coordinates, chosen to pair each tensor slot with its own functional.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013679N00013",
+    "start": 96,
+    "end": 100,
+    "name": "GrothendieckKatz.Pluecker.contract_pureTensor",
+    "kind": "Theorem",
+    "title": "Contraction of a pure tensor",
+    "body": "<p>For every family \\(u\\) and forms \\(\\phi\\) as in <a href=\"#X013679N00012\">contraction</a>, \\(C_\\phi(T(u))=\\prod_a\\phi_a(u_a)\\).</p>",
+    "proof": "<p>Expand \\(\\phi_a(u_a)=\\sum_i u_a(i)\\phi_a(e_i)\\). Distributing the product of these finite sums gives one term for each word \\(s\\), namely \\(\\prod_a u_a(s_a)\\prod_a\\phi_a(e_{s_a})\\). The first product is \\(T(u)_s\\), so the sum is exactly \\(C_\\phi(T(u))\\).</p>"
+  },
+  {
+    "id": "X013679N00014",
+    "start": 102,
+    "end": 105,
+    "name": "GrothendieckKatz.Pluecker.contract_wedge",
+    "kind": "Theorem",
+    "title": "Contraction of an alternating tensor",
+    "body": "<p>For vectors \\(u_a\\) and linear forms \\(\\phi_b\\) on \\(K^I\\) with \\(I\\) finite,</p><div class=\"formula\">\\(C_\\phi(\\omega(u))=\\det\\big(\\phi_b(u_a)\\big)_{a,b}.\\)</div>",
+    "proof": "<p>Apply the linear form \\(C_\\phi\\) to the <a href=\"#X013679N00004\">signed tensor expansion</a>. Each term becomes \\(\\operatorname{sgn}(\\sigma)\\prod_b\\phi_b(u_{\\sigma(b)})\\) by <a href=\"#X013679N00013\">pure contraction</a>. Their sum is the determinant with row index \\(a\\) and column index \\(b\\).</p>"
+  },
+  {
+    "id": "X013679N00015",
+    "start": 109,
+    "end": 115,
+    "name": "GrothendieckKatz.Pluecker.contract_wedge_update",
+    "kind": "Theorem",
+    "title": "Contraction when one vector varies",
+    "body": "<p>Suppose \\(\\phi_b(u_a)=\\delta_{ab}\\) for all \\(a\\ne i\\) and every \\(b\\). Then for any \\(x\\in K^I\\) one has \\(C_\\phi(\\omega(u[i\\gets x]))=\\phi_i(x)\\).</p>",
+    "proof": "<p>The <a href=\"#X013679N00014\">contraction determinant</a> has all rows of the identity except row \\(i\\), whose entries are \\(\\phi_b(x)\\). In its determinant expansion every nonzero contribution must choose column \\(a\\) in each row \\(a\\ne i\\). Only column \\(i\\) remains in row \\(i\\), and the identity permutation has sign \\(1\\). Thus the determinant equals \\(\\phi_i(x)\\).</p>"
+  },
+  {
+    "id": "X013679N00016",
+    "start": 117,
+    "end": 120,
+    "name": "GrothendieckKatz.Pluecker.wedge_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing of the alternating tensor",
+    "body": "<p>If a family \\(u\\) admits forms \\(\\phi_b\\) with \\(\\phi_b(u_a)=\\delta_{ab}\\) for all \\(a,b\\), then \\(\\omega(u)\\ne0\\).</p>",
+    "proof": "<p>The <a href=\"#X013679N00014\">contraction formula</a> gives \\(C_\\phi(\\omega(u))=\\det I=1\\). A linear form sends zero to zero, so the alternating tensor cannot vanish.</p>"
+  },
+  {
+    "id": "X013679N00017",
+    "start": 122,
+    "end": 139,
+    "name": "GrothendieckKatz.Pluecker.mem_span_of_sum_wedge_update",
+    "kind": "Theorem",
+    "title": "Reading individual span conditions from the wedge",
+    "body": "<p>Suppose \\(\\phi_b(u_a)=\\delta_{ab}\\) for all \\(a,b\\). Put \\(W=\\operatorname{span}_K\\{u_a\\}\\). If vectors \\(x_a\\) and \\(c\\in K\\) satisfy</p><div class=\"formula\">\\(\\sum_a\\omega(u[a\\gets x_a])=c\\,\\omega(u),\\)</div><p>then \\(x_i\\in W\\) for every \\(i\\).</p>",
+    "proof": "<p>Fix \\(i\\) and any \\(\\ell\\in W^\\perp\\), so \\(\\ell(u_a)=0\\) for all \\(a\\). Replace \\(\\phi_i\\) by \\(\\ell\\), leaving all other forms unchanged, and call the new family \\(\\psi\\). Whenever \\(v_i=u_i\\), the \\(i\\)th row of \\((\\psi_b(v_a))_{a,b}\\) is zero. Its entry at \\(i\\) is \\(\\ell(u_i)=0\\) and all other entries are \\(\\delta_{ib}=0\\). Hence \\(C_\\psi(\\omega(v))=0\\) by the <a href=\"#X013679N00014\">determinant formula</a>.</p><p>For \\(a\\ne i\\) the identities \\(\\psi_b(u_a)=\\delta_{ab}\\) still hold, including \\(b=i\\) since \\(\\ell(u_a)=0\\). Applying \\(C_\\psi\\) to the given equation kills the right side and every summand with \\(a\\ne i\\). The remaining term equals \\(\\psi_i(x_i)=\\ell(x_i)\\) by <a href=\"#X013679N00015\">one-vector contraction</a>. Thus all forms annihilating \\(W\\) kill \\(x_i\\), which proves \\(x_i\\in W\\) by double annihilation.</p>"
+  },
+  {
+    "id": "X013679N00018",
+    "start": 144,
+    "end": 160,
+    "name": "GrothendieckKatz.exists_pluecker",
+    "kind": "Theorem",
+    "title": "The Plücker line of a subspace",
+    "body": "<p>Let \\(K/k\\) be a field extension, \\(I\\) finite and \\(W\\subseteq K^I\\) a subspace. There exist \\(m\\ge0\\) and \\(0\\ne v\\in K^{I^m}\\) with the following properties. For every \\(k\\)-derivation \\(D\\) of \\(K\\) and matrix \\(N\\) on \\(I\\),</p><div class=\"formula\">\\(\\big(\\forall w\\in W,\\ D\\circ w+Nw\\in W\\big)\\quad\\Longrightarrow\\quad D\\circ v+L_m(N)v\\in Kv.\\)</div><p>Conversely, for any \\(N\\) and \\(a\\in K\\), if \\(L_m(N)v=av\\) then \\(NW\\subseteq W\\).</p>",
+    "proof": "<p>Take <a href=\"#X013679N00010\">dual families</a> \\(u,\\phi\\) for \\(W\\) and set \\(v=\\omega(u)\\), which is <a href=\"#X013679N00016\">nonzero</a>. By the <a href=\"#X013679N00008\">derivative formula</a>, <a href=\"#X013679N00011\">tensor action</a> and linearity in each slot,</p><div class=\"formula\">\\(D\\circ v+L_m(N)v=\\sum_i\\omega(u[i\\gets D\\circ u_i+Nu_i]).\\)</div><p>If \\(W\\) is stable under \\(D+N\\), each replacement vector belongs to \\(W\\), so every summand lies in \\(Kv\\) by the <a href=\"#X013679N00009\">span lemma</a>. For the converse, the equation \\(L_m(N)v=av\\) is the sum of replacements by \\(Nu_i\\) equaling \\(a\\omega(u)\\). The <a href=\"#X013679N00017\">individual span criterion</a> gives \\(Nu_i\\in W\\) for every generator, and linearity gives \\(NW\\subseteq W\\).</p>"
+  },
+  {
+    "id": "X013679N00019",
+    "start": 162,
+    "end": 181,
+    "name": "GrothendieckKatz.Construction.exists_line",
+    "kind": "Theorem",
+    "title": "Encoding a horizontal subspace by a line in a construction",
+    "body": "<p>Let \\(K/k\\) be a field extension, \\(c\\) a construction on \\(K^n\\), and \\(W\\subseteq K^{I_c(n)}\\) a subspace. There exist a construction \\(c'\\) and \\(0\\ne v\\in K^{I_{c'}(n)}\\) such that for every \\(k\\)-derivation \\(D\\) of \\(K\\) and \\(N\\in M_n(K)\\), stability of \\(W\\) under \\(D+d\\rho_c(N)\\) implies</p><div class=\"formula\">\\(D\\circ v+d\\rho_{c'}(N)v=av\\quad\\text{for some }a\\in K.\\)</div><p>Moreover, for each \\(N\\),</p><div class=\"formula\">\\(d\\rho_c(N)W\\subseteq W\\quad\\Longleftrightarrow\\quad d\\rho_{c'}(N)v\\in Kv.\\)</div>",
+    "proof": "<p>Choose \\(m\\) and \\(v_0\\) from the <a href=\"#X013679N00018\">Plücker line theorem</a> for \\(W\\). Use the <a href=\"#X011387N00011\">tensor power construction</a> to choose \\(c'\\) and a bijection \\(e:I_{c'}(n)\\to I_c(n)^m\\). Put \\(v=v_0\\circ e\\), nonzero by surjectivity. Reindexing the matrix product by this bijection gives</p><div class=\"formula\">\\(d\\rho_{c'}(N)v=(L_m(d\\rho_c(N))v_0)\\circ e.\\)</div><p>Coordinatewise differentiation also commutes with reindexing. Apply the first Plücker implication to \\(D,d\\rho_c(N)\\) and compose with \\(e\\) to get the first assertion. With \\(D=0\\) this proves the forward direction of the equivalence. Conversely, a scalar multiple identity for \\(v\\) gives the same identity for \\(v_0\\) by surjectivity of \\(e\\), so the second Plücker implication gives stability of \\(W\\).</p>"
+  }
+]

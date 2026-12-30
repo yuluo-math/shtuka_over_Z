@@ -1,0 +1,122 @@
+[
+  {
+    "id": "X017903N00001",
+    "start": 11,
+    "end": 13,
+    "name": "PlaneNet.IsQuasimorphism",
+    "kind": "Definition",
+    "title": "An integer quasimorphism and its defect",
+    "body": "<p>For a group \\(G\\), a function \\(\\phi:G\\to\\mathbf Z\\) and an integer \\(D\\), say \\(\\phi\\) is a quasimorphism with defect bound \\(D\\) when for all \\(g,h\\in G\\),</p><div class=\"formula\">\\(\\phi(g)+\\phi(h)\\le\\phi(gh)+D,\\qquad \\phi(g^{-1})=-\\phi(g).\\)</div><p>The inverse rule gives the reverse defect inequality by applying the first inequality to \\(h^{-1},g^{-1}\\). These bounds let us estimate products of conjugates and commutators.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017903N00002",
+    "start": 20,
+    "end": 34,
+    "name": "PlaneNet.IsQuasimorphism.le_mul_of_mem_commutators_pow",
+    "kind": "Theorem",
+    "title": "The cost of a product of commutators",
+    "body": "<p>Let \\(\\phi\\) be a <a href=\"#X017903N00001\">quasimorphism</a> on \\(G\\) with defect bound \\(D\\). For \\(g\\in G\\), \\(\\gamma\\ge0\\) an integer and \\(c\\in\\mathcal C_G^\\gamma\\), where \\(\\mathcal C_G\\) is the <a href=\"#X013156N00014\">set of commutators</a>, one has \\(\\phi(g)\\le\\phi(gc)+4\\gamma D\\).</p>",
+    "proof": "<p>Induct on \\(\\gamma\\). At zero \\(c=1\\) and there is equality. For the step write the new product as \\(c[a,b]\\) with \\(c\\in\\mathcal C_G^\\gamma\\). Applying the defect inequality successively to \\(a,b,a^{-1},b^{-1}\\) and using oddness to cancel their values gives \\(0\\le\\phi([a,b])+3D\\). Thus</p><div class=\"formula\">\\(\\begin{aligned}\\phi(g)&amp;\\le\\phi(gc)+4\\gamma D\\\\&amp;\\le\\phi(gc)+\\phi([a,b])+(4\\gamma+3)D\\\\&amp;\\le\\phi(gc[a,b])+4(\\gamma+1)D.\\end{aligned}\\)</div><p>The final line uses one more defect inequality.</p>"
+  },
+  {
+    "id": "X017903N00003",
+    "start": 36,
+    "end": 50,
+    "name": "PlaneNet.IsQuasimorphism.sum_le_of_mem_prod",
+    "kind": "Theorem",
+    "title": "Bounding a sum by a product of conjugacy classes",
+    "body": "<p>Let \\(\\phi:G\\to\\mathbf Z\\) be a <a href=\"#X017903N00001\">quasimorphism</a> with defect bound \\(D\\), \\(s\\) finite and \\(r_i\\in G\\). If \\(g\\in\\prod_{i\\in s} C(r_i)\\) then</p><div class=\"formula\">\\(\\sum_{i\\in s}\\phi(r_i)\\le\\phi(g)+3\\#s\\,D.\\)</div>",
+    "proof": "<p>Induct on \\(s\\). For \\(s=\\varnothing\\) one has \\(g=1\\) and \\(\\phi(1)=-\\phi(1)\\) gives \\(\\phi(1)=0\\). After adjoining \\(i\\), factor the new element as \\((ar_i a^{-1})y\\) with \\(y\\) in the old product. Applying the defect inequality twice and cancelling \\(\\phi(a)+\\phi(a^{-1})\\) gives \\(\\phi(r_i)\\le\\phi(ar_i a^{-1})+2D\\). Add the induction bound for \\(y\\) and combine the two group elements at a further cost \\(D\\). This gives the new bound with \\(\\#s+1\\).</p>"
+  },
+  {
+    "id": "X017903N00004",
+    "start": 58,
+    "end": 60,
+    "name": "PlaneNet.changes",
+    "kind": "Definition",
+    "title": "Counting changes along a list",
+    "body": "<p>For a list \\(l\\) of colors in a set \\(C\\) with decidable equality, let \\(b(l)\\) count changes of color between successive positions. Put \\(b(l)=0\\) if the list has at most one entry and</p><div class=\"formula\">\\(b(a,b_0,l')=\\mathbf 1_{a\\ne b_0}+b(b_0,l')\\)</div><p>otherwise. This records adjacent changes even when the same color recurs much later.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017903N00005",
+    "start": 62,
+    "end": 66,
+    "name": "PlaneNet.changes_append",
+    "kind": "Theorem",
+    "title": "Changes across a concatenation",
+    "body": "<p>For any two lists of colors \\(l,m\\), the <a href=\"#X017903N00004\">change count</a> satisfies</p><div class=\"formula\">\\(b(l)+b(m)\\le b(lm)\\le b(l)+b(m)+1.\\)</div>",
+    "proof": "<p>Induct on \\(l\\). For the empty list there is equality on the left. For a singleton the only possible extra change is to the first entry of \\(m\\) if present. When \\(l\\) has at least two entries, deleting its first entry subtracts the same initial change from \\(b(l)\\) and \\(b(lm)\\). The bounds then follow from the induction hypothesis on the tail.</p>"
+  },
+  {
+    "id": "X017903N00006",
+    "start": 68,
+    "end": 71,
+    "name": "PlaneNet.card_toFinset_le_changes",
+    "kind": "Theorem",
+    "title": "Distinct colors are bounded by changes",
+    "body": "<p>For any list \\(l\\) of colors, the number of distinct entries is at most \\(b(l)+1\\), using the <a href=\"#X017903N00004\">change count</a>.</p>",
+    "proof": "<p>The claim holds for lengths zero and one. With two or more entries remove the first one and apply induction. If the first two agree, neither the distinct count nor the change count decreases. If they differ, the original list has at most one more color and exactly one more change than its tail. This proves the bound.</p>"
+  },
+  {
+    "id": "X017903N00007",
+    "start": 73,
+    "end": 74,
+    "name": "PlaneNet.changes_eq_zero",
+    "kind": "Theorem",
+    "title": "A constant list has no changes",
+    "body": "<p>If every entry of a list \\(l\\) equals a fixed \\(a\\), then its <a href=\"#X017903N00004\">change count</a> is zero.</p>",
+    "proof": "<p>A list with at most one entry has count zero. In a longer list the first two entries both equal \\(a\\) and contribute zero. The same hypothesis holds for the tail, so induction gives the result.</p>"
+  },
+  {
+    "id": "X017903N00008",
+    "start": 76,
+    "end": 91,
+    "name": "PlaneNet.exists_cancel",
+    "kind": "Theorem",
+    "title": "Cancellation between reduced words",
+    "body": "<p>Let \\(l,m\\) be reduced lists of darts in the free group on \\(E\\), so neither contains adjacent inverse letters. Write \\(y^*\\) for the reversed list of flipped darts. Then there exist words \\(x,y,z\\) with \\(l=xy\\), \\(m=y^*z\\) and \\(xz\\) reduced.</p>",
+    "proof": "<p>Induct on \\(m\\), allowing \\(l\\) to vary. For \\(m\\) empty take \\(x=l\\) and \\(y=z\\) empty. If \\(lm\\) is reduced take \\(x=l\\), \\(y\\) empty and \\(z=m\\). Otherwise write \\(m=bm'\\) and \\(l=l'a\\), since an empty \\(l\\) would leave a reduced product. The only violation of reduction must be the junction of the two lists, forcing \\(b=\\bar a\\). The shorter lists \\(l',m'\\) remain reduced. By induction write \\(l'=xy\\), \\(m'=y^*z\\) with \\(xz\\) reduced. Now \\(l=x(ya)\\) and \\(m=\\bar a y^*z=(ya)^*z\\), as required.</p>"
+  },
+  {
+    "id": "X017903N00009",
+    "start": 95,
+    "end": 96,
+    "name": "PlaneNet.surplus",
+    "kind": "Definition",
+    "title": "The surplus of changes in an inverse word",
+    "body": "<p>Let \\(\\chi\\) assign colors to darts on an edge set \\(E\\), with decidable equality for edges and colors. Write \\(w(g)\\) for the reduced word of \\(g\\) in the free group on \\(E\\) and \\(\\beta(l)=b(\\chi(l))\\) for the <a href=\"#X017903N00004\">number of changes</a> after coloring each dart. Define</p><div class=\"formula\">\\(\\phi_\\chi(g)=\\beta(w(g^{-1}))-\\beta(w(g))\\in\\mathbf Z.\\)</div><p>The subtraction compares colors on opposite orientations and changes sign under inversion.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017903N00010",
+    "start": 98,
+    "end": 112,
+    "name": "PlaneNet.isQuasimorphism_surplus",
+    "kind": "Theorem",
+    "title": "The surplus has defect at most three",
+    "body": "<p>For every dart coloring \\(\\chi\\), the <a href=\"#X017903N00009\">surplus</a> \\(\\phi_\\chi\\) is a <a href=\"#X017903N00001\">quasimorphism</a> with defect bound \\(3\\).</p>",
+    "proof": "<p>Inverting \\(g\\) interchanges the two counts, giving oddness. By <a href=\"#X017903N00008\">cancellation</a> write \\(w(g)=xy\\) and \\(w(h)=y^*z\\) with \\(xz\\) reduced. Thus \\(w(gh)=xz\\) because \\(yy^*\\) cancels. Taking inverse words gives \\(w(g^{-1})=y^*x^*\\), \\(w(h^{-1})=z^*y\\) and \\(w((gh)^{-1})=z^*x^*\\). The defect inequality becomes</p><div class=\"formula\">\\(\\begin{aligned}\\beta(y^*x^*)+\\beta(z^*y)+\\beta(xz)&amp;\\le\\beta(xy)+\\beta(y^*z)\\\\&amp;\\quad+\\beta(z^*x^*)+3.\\end{aligned}\\)</div><p>By <a href=\"#X017903N00005\">the concatenation bounds</a>, each left term is at most the sum for its two pieces plus one. Each right term is at least the sum for its two pieces. The same six pieces occur on both sides, so the three possible extra changes prove the inequality.</p>"
+  },
+  {
+    "id": "X017903N00011",
+    "start": 114,
+    "end": 123,
+    "name": "PlaneNet.card_colours_le_surplus",
+    "kind": "Theorem",
+    "title": "The surplus bounds the number of opposite colors",
+    "body": "<p>Let \\(\\chi\\) be a dart coloring and \\(l\\) a list all of whose darts have the same color. Suppose \\(\\bar d\\notin l\\) whenever \\(d\\in l\\). For the free group element \\(g\\) represented by \\(l\\),</p><div class=\"formula\">\\(\\#\\{\\chi(\\bar d):d\\in l\\}\\le\\phi_\\chi(g)+1.\\)</div>",
+    "proof": "<p>The absence of opposite darts rules out adjacent inverses, so \\(l\\) is reduced. Its colors have <a href=\"#X017903N00007\">zero changes</a>. Thus the <a href=\"#X017903N00009\">surplus</a> equals the change count of the colors of \\(l^*\\). These are the desired opposite colors in reverse order. Reversal preserves the set of distinct colors, whose size is bounded by <a href=\"#X017903N00006\">the change count plus one</a>.</p>"
+  },
+  {
+    "id": "X017903N00012",
+    "start": 131,
+    "end": 174,
+    "name": "PlaneNet.GenusLE.card_le",
+    "kind": "Theorem",
+    "title": "A linear bound for adjacent ordered pairs",
+    "body": "<p>Let \\(V\\) be finite and nonempty. Suppose \\(M\\) has <a href=\"#X013156N00017\">genus at most \\(\\gamma\\)</a>, \\(\\mathcal D(M)\\) has no repetitions, and for every \\(d\\in M_v\\) one has \\(\\bar d\\notin M_v\\). If \\(U\\subseteq V\\) and \\(T\\subseteq U\\times U\\) are finite and each \\((u,v)\\in T\\) admits \\(d\\in M_u\\) with \\(\\bar d\\in M_v\\), then</p><div class=\"formula\">\\(\\#T\\le10\\#U+12\\gamma.\\)</div>",
+    "proof": "<p>Keep an edge when both its darts occur at vertices in \\(U\\). Write \\(W_v\\) for the sublist of \\(M_v\\) of kept darts and \\(r_v\\) for its free group element. Label each kept edge by its free generator and all others by \\(1\\). A missing dart implies the edge is not kept. By <a href=\"#X015573N00026\">filtering</a> the vertex values are \\(r_v\\). For \\(v\\notin U\\) the list \\(W_v\\) is empty by <a href=\"#X015573N00038\">uniqueness of incidence</a>. The genus assumption thus gives</p><div class=\"formula\">\\(1=gc,\\qquad g\\in\\prod_{v\\in U} C(r_v),\\qquad c\\in\\mathcal C_G^\\gamma,\\)</div><p>where \\(G\\) is the free group on the edges.</p><p>Color each dart by <a href=\"#X015573N00039\">its chosen vertex</a> and write \\(S_v\\) for the set of colors of the reverses of darts in \\(W_v\\). If \\((u,v)\\in T\\), its witnessing edge is kept and the reverse dart has <a href=\"#X015573N00040\">color \\(v\\)</a>. Thus \\(T\\subseteq\\bigcup_{u\\in U}\\{u\\}\\times S_u\\). Each \\(W_u\\) is monochromatic by the same uniqueness and has no opposite pair by hypothesis. By <a href=\"#X017903N00011\">the opposite color bound</a>, \\(\\#S_u\\le\\phi(r_u)+1\\) for the surplus of this coloring.</p><p>The <a href=\"#X017903N00010\">defect bound</a> is \\(3\\). Apply <a href=\"#X017903N00003\">the conjugacy estimate</a> to \\(g\\) and <a href=\"#X017903N00002\">the commutator estimate</a> to \\(c\\). Since \\(gc=1\\) and \\(\\phi(1)=0\\),</p><div class=\"formula\">\\(\\begin{aligned}\\#T&amp;\\le\\sum_{u\\in U}\\#S_u\\le\\sum_{u\\in U}\\phi(r_u)+\\#U\\\\&amp;\\le\\phi(g)+10\\#U\\le12\\gamma+10\\#U.\\end{aligned}\\)</div>"
+  }
+]

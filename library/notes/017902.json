@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X017902N00001",
+    "start": 10,
+    "end": 14,
+    "name": "PlaneNet.MergesTo",
+    "kind": "Definition",
+    "title": "Merging a set of vertices into one word",
+    "body": "<p>Let \\(M_v\\) be lists of darts, \\(K\\) a finite set of vertices and \\(w\\) a list. Say that \\(K\\) merges to \\(w\\) if \\([w]=\\sum_{v\\in K}[M_v]\\) as multisets and the following labeling condition holds. For every group \\(G\\) and \\(\\psi:E\\to G\\) trivial on edges with both darts in \\(w\\), there is \\(\\theta:E\\to G\\) satisfying</p><div class=\"formula\">\\(\\theta(e(d))=\\psi(e(d))\\quad(d\\notin w),\\qquad \\prod_{v\\in K}C(W_\\theta(M_v))=C(W_\\psi(w)).\\)</div><p>The first condition retains every dart. The second permits a new labeling only on edges represented in both orientations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017902N00002",
+    "start": 16,
+    "end": 27,
+    "name": "PlaneNet.exists_wordValue_eq_splice",
+    "kind": "Theorem",
+    "title": "Splicing at opposite darts",
+    "body": "<p>Let \\(x,y,a,b\\) be dart lists containing neither \\(d\\) nor \\(\\bar d\\), and let \\(\\psi:E\\to G\\) be a group labeling. There is \\(\\psi'\\) agreeing with \\(\\psi\\) on the edge of each dart \\(c\\ne d,\\bar d\\) such that</p><div class=\"formula\">\\(W_{\\psi'}(adb)=1,\\qquad W_{\\psi'}(x\\bar d y)=W_\\psi(xbay).\\)</div>",
+    "proof": "<p>Set \\(g=W_\\psi(ba)\\). Replace the label of \\(e(d)\\) by \\(g^{-1}\\) if \\(d\\) is positive and by \\(g\\) otherwise. Then \\(d\\) contributes \\(g^{-1}\\) and \\(\\bar d\\) contributes \\(g\\) by <a href=\"#X015573N00022\">the signed evaluation rule</a>. Every other dart has a <a href=\"#X015573N00002\">different edge</a>, so each of the four lists has <a href=\"#X015573N00025\">unchanged value</a>. By <a href=\"#X015573N00021\">concatenation</a>, \\(W_{\\psi'}(adb)=W_\\psi(a)(W_\\psi(b)W_\\psi(a))^{-1}W_\\psi(b)=1\\). The other word has value \\(W_\\psi(x)gW_\\psi(y)=W_\\psi(xbay)\\).</p>"
+  },
+  {
+    "id": "X017902N00003",
+    "start": 31,
+    "end": 62,
+    "name": "PlaneNet.MergesTo.cons",
+    "kind": "Theorem",
+    "title": "Enlarging a merge across an edge",
+    "body": "<p>Suppose \\(V\\) is finite, \\(\\mathcal D(M)\\) has no repetitions and \\(K\\) <a href=\"#X017902N00001\">merges</a> to \\(w\\). If \\(v\\notin K\\) and some \\(d\\in M_v\\) has \\(\\bar d\\in w\\), then \\(K\\cup\\{v\\}\\) merges to some \\(w'\\).</p>",
+    "proof": "<p>The list \\(M_v w\\) has no repetitions. Indeed its multiset is the sum over \\(K\\cup\\{v\\}\\) by the merge identity, so is contained in \\(\\mathcal D(M)\\). Write \\(w=x\\bar d y\\) and \\(M_v=adb\\). Let</p><div class=\"formula\">\\(w'=x\\bar d\\,ba\\,d y.\\)</div><p>This is a permutation of \\(M_vw\\), so its multiset is correct and none of \\(x,y,a,b\\) contains either distinguished dart. Take \\(\\psi\\) trivial on every edge paired in \\(w'\\). By <a href=\"#X017902N00002\">splicing</a>, obtain \\(\\psi'\\) with \\(W_{\\psi'}(M_v)=1\\) and \\(W_{\\psi'}(w)=W_\\psi(xbay)=W_\\psi(w')\\), the last equality using \\(\\psi(e(d))=1\\).</p><p>The lists \\(M_v,w\\) are disjoint. Hence \\(d\\notin w\\) and no pair already present in \\(w\\) uses the changed edge. Thus \\(\\psi'\\) is trivial on every such pair. The old merge gives \\(\\theta\\) agreeing with \\(\\psi'\\) on each dart absent from \\(w\\) and realizing the product for \\(K\\). It agrees with \\(\\psi'\\) throughout \\(M_v\\), so <a href=\"#X015573N00024\">that word has value one</a>. Its <a href=\"#X015573N00018\">class is the unit</a>, giving the required class product for the enlarged set. If a dart is absent from \\(w'\\), it is absent from both lists and differs from the two distinguished darts. Both label changes therefore preserve its label.</p>"
+  },
+  {
+    "id": "X017902N00004",
+    "start": 64,
+    "end": 76,
+    "name": "PlaneNet.IsConnected.exists_mergesTo",
+    "kind": "Theorem",
+    "title": "Merging all vertices of a connected map",
+    "body": "<p>For a finite vertex set, suppose \\(\\mathcal D(M)\\) has no repetitions and \\(M\\) is <a href=\"#X013156N00007\">connected</a>. Then the full vertex set <a href=\"#X017902N00001\">merges</a> to a word \\(w\\).</p>",
+    "proof": "<p>If the vertex set is empty, use the empty word and the given labeling. The empty product and the class of the empty word are both the unit. Otherwise choose \\(r\\in V\\). The singleton \\(\\{r\\}\\) merges to \\(M_r\\) with no label change. Among the sets containing \\(r\\) that admit a merge choose a maximal one \\(K\\), possible by finiteness. Let \\(w\\) witness it.</p><p>If \\(d\\in M_v\\), \\(\\bar d\\in M_u\\) and \\(u\\in K\\), the multiset identity gives \\(\\bar d\\in w\\). If \\(v\\notin K\\), <a href=\"#X017902N00003\">enlarging the merge</a> would contradict maximality. Thus membership in \\(K\\) propagates across every paired edge. Connectivity and \\(r\\in K\\) imply \\(K=V\\).</p>"
+  },
+  {
+    "id": "X017902N00005",
+    "start": 79,
+    "end": 82,
+    "name": "PlaneNet.ContractsTo",
+    "kind": "Definition",
+    "title": "Contraction to a boundary word",
+    "body": "<p>For finite \\(V\\), say \\(M\\) contracts to \\(o\\) if \\((M,o)\\) is a <a href=\"#X013156N00006\">combinatorial map</a> and for every group \\(G\\) and labeling \\(\\psi:E\\to G\\) one can choose \\(\\theta:E\\to G\\) such that for every dart \\(d\\) absent from all \\(M_v\\) the label on its edge is unchanged, and</p><div class=\"formula\">\\(\\prod_v C(W_\\theta(M_v))\\subseteq C(W_\\psi(o)).\\)</div><p>This compares the vertex product to a single class after internal edge labels are adjusted.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017902N00006",
+    "start": 84,
+    "end": 102,
+    "name": "PlaneNet.exists_contractsTo",
+    "kind": "Theorem",
+    "title": "Contracting a connected family of lists",
+    "body": "<p>Let \\(V\\) be finite, \\(M\\) <a href=\"#X013156N00007\">connected</a> and \\(\\mathcal D(M)\\) free of repetitions. Then there exists a list \\(o\\) to which \\(M\\) <a href=\"#X017902N00005\">contracts</a>.</p>",
+    "proof": "<p>Take <a href=\"#X017902N00004\">a merged word</a> \\(w\\) for all vertices. Its multiset is \\(\\mathcal D(M)\\), so it has no repetitions and contains exactly the darts used at the vertices. Call an edge open when at least one of its two darts is absent from \\(w\\). Form \\(o\\) by retaining just darts of open edges in \\(w\\). It has no repetitions. For \\(d\\in w\\) its edge is open precisely when \\(\\bar d\\notin w\\), which gives <a href=\"#X013156N00006\">the boundary condition</a>.</p><p>For a labeling \\(\\psi\\), form \\(\\psi_0\\) by using \\(\\psi\\) on open edges and \\(1\\) elsewhere. It is trivial on all pairs in \\(w\\). The <a href=\"#X017902N00001\">merge</a> therefore gives \\(\\theta\\) agreeing with \\(\\psi_0\\) on absent darts and realizing the vertex product as \\(C(W_{\\psi_0}(w))\\). By <a href=\"#X015573N00026\">the filtering formula</a>, this is \\(C(W_\\psi(o))\\). Every absent dart lies on an open edge, so the agreement is with \\(\\psi\\) there, as needed.</p>"
+  },
+  {
+    "id": "X017902N00007",
+    "start": 109,
+    "end": 113,
+    "name": "PlaneNet.nodup_dartsOf_of_contractsTo",
+    "kind": "Theorem",
+    "title": "No repeated darts after contracting blocks",
+    "body": "<p>Let \\(V\\) be finite and identified by a bijection \\(e:\\coprod_{c\\in C}V_c\\to V\\) with finitely many finite blocks. Assume \\(\\mathcal D(M)\\) has no repetitions and the lists \\(M_{e(c,v)}\\) for \\(v\\in V_c\\) <a href=\"#X017902N00005\">contract</a> to \\(o_c\\) for each \\(c\\). Then \\(\\mathcal D(o)\\) has no repetitions.</p>",
+    "proof": "<p>Each \\(o_c\\) has no repetitions by the combinatorial map condition. If a dart lies in both \\(o_c\\) and \\(o_{c'}\\), the <a href=\"#X013156N00006\">boundary rule</a> gives vertices \\(v\\in V_c\\), \\(v'\\in V_{c'}\\) where it occurs originally. By <a href=\"#X015573N00038\">global distinctness</a>, \\(e(c,v)=e(c',v')\\). Injectivity of \\(e\\) gives \\(c=c'\\). Apply <a href=\"#X015573N00038\">the no-repetition criterion</a> to \\(o\\).</p>"
+  },
+  {
+    "id": "X017902N00008",
+    "start": 115,
+    "end": 133,
+    "name": "PlaneNet.exists_prod_le_of_contractsTo",
+    "kind": "Theorem",
+    "title": "Combining the labelings of several contractions",
+    "body": "<p>Let the finite vertices be partitioned into finite blocks \\(V_c\\) as in <a href=\"#X017902N00007\">the distinctness result</a>. Assume \\(\\mathcal D(M)\\) has no repetitions and each block <a href=\"#X017902N00005\">contracts</a> to \\(o_c\\). For any group labeling \\(\\psi:E\\to G\\), there is a labeling \\(\\theta\\) agreeing with \\(\\psi\\) on the edge of each globally absent dart and satisfying</p><div class=\"formula\">\\(\\prod_v C(W_\\theta(M_v))\\subseteq\\prod_c C(W_\\psi(o_c)).\\)</div>",
+    "proof": "<p>Choose a local labeling \\(\\theta_c\\) from each contraction for the same \\(\\psi\\). If \\(\\theta_c(a)\\ne\\psi(a)\\), both darts of \\(a\\) must occur in the block, by the agreement clause. Since each dart occurs in at most one block by <a href=\"#X015573N00038\">global distinctness</a>, such a block is unique and no other block uses that edge. Set \\(\\theta(a)\\) equal to the changed value if one exists and to \\(\\psi(a)\\) otherwise.</p><p>Thus \\(\\theta\\) agrees with \\(\\psi\\) at every globally absent dart, and agrees with \\(\\theta_c\\) on every dart in block \\(c\\). By <a href=\"#X015573N00024\">word agreement</a> all local word values are unchanged. Reindexing the product by the disjoint union of blocks now gives the product of the local vertex products. Apply their inclusions and <a href=\"#X013156N00011\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X017902N00009",
+    "start": 135,
+    "end": 140,
+    "name": "PlaneNet.GenusLE.contract",
+    "kind": "Theorem",
+    "title": "Genus bounds pass to contractions",
+    "body": "<p>Suppose the <a href=\"#X017902N00007\">finite block contractions</a> with no repeated original darts are given, and the original vertex lists \\(M\\) have <a href=\"#X013156N00017\">genus at most \\(\\gamma\\)</a>. Then the family of contracted lists \\(o_c\\) has genus at most \\(\\gamma\\).</p>",
+    "proof": "<p>Take a labeling \\(\\psi\\) trivial on the edges of darts absent from all \\(o_c\\). Apply <a href=\"#X017902N00008\">the combined labeling result</a> to obtain \\(\\theta\\). A dart absent from all original lists is absent from each \\(o_c\\) by <a href=\"#X013156N00006\">the boundary rule</a>. Thus \\(\\theta\\) and \\(\\psi\\) agree there and both labels are one. Apply the genus bound for \\(M\\) to \\(\\theta\\). Its vertex product is contained in the product for \\(o\\) under \\(\\psi\\). <a href=\"#X013156N00011\">Multiplying the inclusion</a> by \\(\\mathcal C_G^\\gamma\\) preserves containment of the identity, yielding the asserted genus bound.</p>"
+  }
+]

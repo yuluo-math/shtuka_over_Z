@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X013681N00001",
+    "start": 16,
+    "end": 28,
+    "name": "GrothendieckKatz.Artinian.seriesRep",
+    "kind": "Definition",
+    "title": "Extending a matrix representation to power series",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(k\\) a field, \\(J\\) finite and \\(\\rho:R\\to M_J(k)\\) a unital ring homomorphism. Extend it to \\(\\widehat\\rho:R[[X]]\\to M_J(k[[X]])\\) by</p><div class=\"formula\">\\(\\widehat\\rho\\left(\\sum_{m\\ge0}a_m X^m\\right)_{st}=\\sum_{m\\ge0}\\rho(a_m)_{st}X^m.\\)</div><p>The zero and addition laws hold coefficientwise. The unit series maps to the identity matrix since its only nonzero coefficient is \\(1\\) in degree zero. In a product, the coefficient of \\(X^m\\) in entry \\((s,t)\\) is \\(\\sum_{a+b=m}\\sum_{u\\in J}\\rho(f_a)_{su}\\rho(g_b)_{ut}\\). Interchanging the finite sums gives the coefficient of \\(\\widehat\\rho(f)\\widehat\\rho(g)\\), proving multiplicativity.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013681N00002",
+    "start": 31,
+    "end": 33,
+    "name": "GrothendieckKatz.Artinian.coeff_seriesRep",
+    "kind": "Lemma",
+    "title": "Extracting a represented coefficient",
+    "body": "<p>For every \\(f\\in R[[X]]\\), \\(s,t\\in J\\) and \\(m\\ge0\\), \\([X^m]\\widehat\\rho(f)_{st}=\\rho([X^m]f)_{st}\\).</p>",
+    "proof": "<p>The <a href=\"#X013681N00001\">extension</a> constructs the entry with precisely this sequence of coefficients. Extract its term of degree \\(m\\).</p>"
+  },
+  {
+    "id": "X013681N00003",
+    "start": 35,
+    "end": 36,
+    "name": "GrothendieckKatz.Artinian.map_natCast_mul_apply",
+    "kind": "Lemma",
+    "title": "Integer multiples under a representation",
+    "body": "<p>For \\(n\\in\\mathbb N\\), \\(r\\in R\\) and \\(s,t\\in J\\), \\(\\rho(nr)_{st}=n\\,\\rho(r)_{st}\\) in \\(k\\).</p>",
+    "proof": "<p>Write \\(nr\\) as the additive multiple of \\(r\\) by \\(n\\). The ring homomorphism preserves this multiple, and matrix addition is entrywise. Interpreting the resulting multiple as multiplication by the image of \\(n\\) in \\(k\\) gives the identity.</p>"
+  },
+  {
+    "id": "X013681N00004",
+    "start": 38,
+    "end": 43,
+    "name": "GrothendieckKatz.Artinian.seriesRep_derivative",
+    "kind": "Lemma",
+    "title": "Differentiation of a represented series",
+    "body": "<p>For every \\(f\\in R[[X]]\\) and \\(s,t\\in J\\), formal differentiation satisfies \\(\\widehat\\rho(f')_{st}=(\\widehat\\rho(f)_{st})'\\).</p>",
+    "proof": "<p>Write \\(f_m=[X^m]f\\). By <a href=\"#X013681N00002\">coefficient extraction</a> and <a href=\"#X013681N00003\">integer multiples</a> the coefficient of \\(X^m\\) on the left is \\(\\rho((m+1)f_{m+1})_{st}=(m+1)\\rho(f_{m+1})_{st}\\). This is the coefficient on the right for every \\(m\\).</p>"
+  },
+  {
+    "id": "X013681N00005",
+    "start": 45,
+    "end": 47,
+    "name": "GrothendieckKatz.Artinian.exists_seriesRep_coe_eq",
+    "kind": "Lemma",
+    "title": "Polynomial entries remain polynomial",
+    "body": "<p>For every polynomial \\(q\\in R[X]\\) there is \\(Q\\in M_J(k[X])\\) whose entrywise image in \\(M_J(k[[X]])\\) equals \\(\\widehat\\rho(q)\\).</p>",
+    "proof": "<p>Map the coefficients of \\(q\\) by \\(\\rho\\) to form a polynomial over \\(M_J(k)\\). Identify this with a matrix of polynomials by taking entries of each coefficient. Thus \\([X^m]Q_{st}=\\rho([X^m]q)_{st}\\) for every \\(s,t,m\\), giving the equality by <a href=\"#X013681N00002\">the coefficient formula</a>.</p>"
+  },
+  {
+    "id": "X013681N00006",
+    "start": 49,
+    "end": 64,
+    "name": "GrothendieckKatz.Artinian.isRationalSeries_seriesRep",
+    "kind": "Lemma",
+    "title": "Rationality of the represented entries",
+    "body": "<p>If \\(f\\in R[[X]]\\) is a <a href=\"#X011396N00001\">rational series</a>, every entry of \\(\\widehat\\rho(f)\\) is rational over \\(k\\).</p>",
+    "proof": "<p>Choose \\(q,P\\in R[X]\\) with \\(q(0)\\) a unit and \\(qf=P\\). Let \\(Q,N\\) be their <a href=\"#X013681N00005\">polynomial matrices</a>. Then \\(Q\\widehat\\rho(f)=N\\) after inclusion into the power series ring. The unit \\(q\\) of \\(R[[X]]\\) maps to an invertible matrix, hence its determinant is a unit of \\(k[[X]]\\). Determinants commute with the coefficient inclusion, so \\(\\det Q\\) is a polynomial with invertible constant term. Multiplying the matrix equation on the left by the adjugate gives</p><div class=\"formula\">\\((\\det Q)\\widehat\\rho(f)=\\operatorname{adj}(Q)N.\\)</div><p>The adjugate also commutes with inclusion. Thus \\((\\operatorname{adj}(Q)N)_{st}\\) is a polynomial numerator for each entry with the common denominator \\(\\det Q\\).</p>"
+  },
+  {
+    "id": "X013681N00007",
+    "start": 66,
+    "end": 73,
+    "name": "GrothendieckKatz.Artinian.exists_fg_entries_mem",
+    "kind": "Lemma",
+    "title": "Finite generation for all matrix entries",
+    "body": "<p>Let \\(B\\subseteq R\\) be a finitely generated \\(\\mathbb Z\\)-subalgebra. There exists a finitely generated \\(\\mathbb Z\\)-subalgebra \\(B'\\subseteq k\\) containing \\(\\rho(b)_{st}\\) for every \\(b\\in B\\) and every \\(s,t\\in J\\).</p>",
+    "proof": "<p>Choose a finite generating set \\(S\\) of \\(B\\) and let \\(B'\\) be generated by the entries \\(\\rho(r)_{st}\\) for \\(r\\in S\\) and \\(s,t\\in J\\). This list is finite. The inverse image of \\(M_J(B')\\) under \\(\\rho\\) is a subring containing \\(S\\), hence contains the \\(\\mathbb Z\\)-algebra generated by \\(S\\). This gives the asserted entry condition.</p>"
+  },
+  {
+    "id": "X013681N00008",
+    "start": 75,
+    "end": 76,
+    "name": "GrothendieckKatz.Artinian.blockRep",
+    "kind": "Definition",
+    "title": "The block representation of a system",
+    "body": "<p>For another finite index set \\(I\\) define \\(\\rho_{\\mathrm{bl}}:M_I(R[[X]])\\to M_{I\\times J}(k[[X]])\\) by applying \\(\\widehat\\rho\\) entrywise and identifying the result with a single matrix of blocks. It is a ring homomorphism, as the <a href=\"#X013681N00001\">series representation</a> is multiplicative and the block identification carries matrix multiplication to multiplication with paired indices.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013681N00009",
+    "start": 78,
+    "end": 80,
+    "name": "GrothendieckKatz.Artinian.blockRep_apply",
+    "kind": "Lemma",
+    "title": "Entries of a block representation",
+    "body": "<p>For \\(A\\in M_I(R[[X]])\\), \\(i,j\\in I\\) and \\(s,t\\in J\\), one has \\(\\rho_{\\mathrm{bl}}(A)_{(i,s),(j,t)}=\\widehat\\rho(A_{ij})_{st}\\).</p>",
+    "proof": "<p>In the <a href=\"#X013681N00008\">block construction</a> the indices \\(i,j\\) choose a block and \\(s,t\\) select its entry. This gives the stated formula.</p>"
+  },
+  {
+    "id": "X013681N00010",
+    "start": 82,
+    "end": 85,
+    "name": "GrothendieckKatz.Artinian.blockRep_derivative",
+    "kind": "Lemma",
+    "title": "The block representation respects derivatives",
+    "body": "<p>For an \\(I\\)-indexed matrix \\(A\\) of series over \\(R\\), \\(\\rho_{\\mathrm{bl}}(A')=\\rho_{\\mathrm{bl}}(A)'\\), with derivatives taken entrywise.</p>",
+    "proof": "<p>Use the <a href=\"#X013681N00009\">entry formula</a> and <a href=\"#X013681N00004\">differentiation of represented series</a> on \\(A_{ij}\\) for each inner pair \\(s,t\\). This proves equality of every entry.</p>"
+  },
+  {
+    "id": "X013681N00011",
+    "start": 87,
+    "end": 92,
+    "name": "GrothendieckKatz.Artinian.iterMatrix_blockRep",
+    "kind": "Lemma",
+    "title": "The representation respects the iterated matrices",
+    "body": "<p>Let \\(A^{[0]}=1\\) and \\(A^{[n+1]}=(A^{[n]})'+AA^{[n]}\\) be the <a href=\"#X009084N00001\">iterated matrices</a>. For every \\(n\\ge0\\),</p><div class=\"formula\">\\(\\rho_{\\mathrm{bl}}(A)^{[n]}=\\rho_{\\mathrm{bl}}(A^{[n]}).\\)</div>",
+    "proof": "<p>For \\(n=0\\) use preservation of the identity. Given the formula at \\(n\\), the recursion on the left gives \\(\\rho_{\\mathrm{bl}}(A^{[n]})'+\\rho_{\\mathrm{bl}}(A)\\rho_{\\mathrm{bl}}(A^{[n]})\\). By <a href=\"#X013681N00010\">differentiation</a>, multiplicativity and additivity this equals \\(\\rho_{\\mathrm{bl}}((A^{[n]})'+AA^{[n]})\\), the formula at \\(n+1\\).</p>"
+  },
+  {
+    "id": "X013681N00012",
+    "start": 94,
+    "end": 103,
+    "name": "GrothendieckKatz.Artinian.isZeroCurvatureSystem_blockRep",
+    "kind": "Theorem",
+    "title": "Preservation of the zero curvature condition",
+    "body": "<p>If \\(A\\) is a <a href=\"#X011396N00002\">zero curvature system</a> over \\(R[[X]]\\), then \\(\\rho_{\\mathrm{bl}}(A)\\) is a zero curvature system over \\(k[[X]]\\).</p>",
+    "proof": "<p>By <a href=\"#X013681N00006\">rationality of represented entries</a> and <a href=\"#X013681N00009\">the block formula</a> all entries are rational. Let \\(B\\) and \\(p_0\\) witness the original divisibility condition and choose \\(B'\\) by <a href=\"#X013681N00007\">finite generation of entries</a>. For \\(p\\ge p_0\\) prime, any \\(m,i,j\\) admit \\(b\\in B\\) with \\([X^m]A^{[p]}_{ij}=pb\\). By <a href=\"#X013681N00011\">compatibility with iteration</a>, <a href=\"#X013681N00002\">coefficient extraction</a> and <a href=\"#X013681N00003\">integer multiples</a>,</p><div class=\"formula\">\\([X^m]\\bigl(\\rho_{\\mathrm{bl}}(A)^{[p]}\\bigr)_{(i,s),(j,t)}=\\rho(pb)_{st}=p\\rho(b)_{st}.\\)</div><p>The last factor lies in \\(B'\\), giving the required uniform condition with the same \\(p_0\\).</p>"
+  },
+  {
+    "id": "X013681N00013",
+    "start": 105,
+    "end": 114,
+    "name": "GrothendieckKatz.Artinian.isAlgebraic_seriesRep",
+    "kind": "Theorem",
+    "title": "Algebraicity of represented solutions",
+    "body": "<p>Assume the <a href=\"#X011396N00004\">series form</a> of the zero curvature assertion over \\(k\\). Let \\(A\\) be a zero curvature system over \\(R[[X]]\\) and \\(z\\) a row of series with \\(z'=zA\\). Then \\(\\widehat\\rho(z_i)_{st}\\) is algebraic over \\(k[X]\\) for every \\(i\\in I\\) and \\(s,t\\in J\\).</p>",
+    "proof": "<p>Fix \\(s\\) and form the row \\(w_{(i,t)}=\\widehat\\rho(z_i)_{st}\\). By <a href=\"#X013681N00004\">compatibility with derivatives</a>, \\(z'_i=\\sum_jz_jA_{ji}\\) and multiplication of the represented matrices,</p><div class=\"formula\">\\(w'_{(i,t)}=\\sum_{j\\in I}\\sum_{u\\in J}\\widehat\\rho(z_j)_{su}\\widehat\\rho(A_{ji})_{ut}=(w\\rho_{\\mathrm{bl}}(A))_{(i,t)}.\\)</div><p>The <a href=\"#X013681N00012\">block system has zero curvature</a>. Apply the assumed series form to this system and the solution row \\(w\\), then take its component \\((i,t)\\).</p>"
+  },
+  {
+    "id": "X013681N00014",
+    "start": 116,
+    "end": 129,
+    "name": "GrothendieckKatz.Artinian.exists_eq_matrixCoefficient",
+    "kind": "Lemma",
+    "title": "A functional on a finite quotient as a matrix coefficient",
+    "body": "<p>Let \\(R\\) be a commutative \\(k\\)-algebra and \\(\\mathfrak a\\) an ideal with \\(R/\\mathfrak a\\) finite dimensional over \\(k\\). If \\(\\ell:R\\to k\\) is linear and vanishes on \\(\\mathfrak a\\), there exist \\(n\\ge0\\), a ring map \\(\\sigma:R\\to M_n(k)\\) and scalars \\(c_{st}\\) such that</p><div class=\"formula\">\\(\\ell(r)=\\sum_{s,t}\\sigma(r)_{st}c_{st}\\qquad(r\\in R).\\)</div>",
+    "proof": "<p>Factor \\(\\ell\\) through a linear form \\(\\varphi\\) on \\(R/\\mathfrak a\\). Choose a basis \\((b_s)\\) of this quotient and let \\(\\sigma(r)\\) be the matrix of left multiplication by \\(\\bar r\\) in this basis. The regular representation composed with reduction is a ring map. If \\(v\\) is the coordinate column of \\(1\\) then \\(\\sigma(r)v\\) is that of \\(\\bar r\\cdot1=\\bar r\\). Expand \\(\\varphi(\\bar r)\\) in the basis to get</p><div class=\"formula\">\\(\\ell(r)=\\sum_s(\\sigma(r)v)_s\\varphi(b_s)=\\sum_{s,t}\\sigma(r)_{st}v_t\\varphi(b_s).\\)</div><p>Take \\(c_{st}=v_t\\varphi(b_s)\\).</p>"
+  },
+  {
+    "id": "X013681N00015",
+    "start": 134,
+    "end": 148,
+    "name": "GrothendieckKatz.SeriesForm.isAlgebraic_component",
+    "kind": "Theorem",
+    "title": "Algebraicity of a component through a finite quotient",
+    "body": "<p>Assume the <a href=\"#X011396N00004\">series form</a> over \\(k\\). Let \\(R\\) be a commutative \\(k\\)-algebra, \\(A\\) a finite <a href=\"#X011396N00002\">zero curvature system</a> over \\(R[[X]]\\) and \\(z\\) a row solution of \\(z'=zA\\). Suppose \\(\\mathfrak a\\subseteq R\\) is an ideal of finite codimension and \\(\\ell:R\\to k\\) is linear with \\(\\ell(\\mathfrak a)=0\\). Then each <a href=\"#X011396N00003\">component</a> \\(\\ell_*(z_i)\\) obtained by applying \\(\\ell\\) coefficientwise is algebraic over \\(k[X]\\).</p>",
+    "proof": "<p>Choose \\(\\sigma,c_{st}\\) from the <a href=\"#X013681N00014\">matrix coefficient description</a>. Taking each coefficient of \\(z_i\\) and using <a href=\"#X013681N00002\">the coefficient formula</a> gives the series identity</p><div class=\"formula\">\\(\\ell_*(z_i)=\\sum_{s,t}\\widehat\\sigma(z_i)_{st}c_{st}.\\)</div><p>Every represented entry is <a href=\"#X013681N00013\">algebraic over the polynomial ring</a>, and each scalar comes from a constant polynomial. The elements of \\(k[[X]]\\) algebraic over \\(k[X]\\) form a subalgebra, which contains the finite sum of these products.</p>"
+  }
+]

@@ -1,12 +1,122 @@
 [
   {
+    "id": "X020153N00001",
+    "start": 12,
+    "end": 19,
+    "name": "Discrete.IsBalanced.expect_comp",
+    "kind": "Theorem",
+    "title": "Balanced maps preserve averages",
+    "body": "<p>Let \\(\\Gamma,\\Delta\\) be finite sets with \\(\\Gamma\\) nonempty, and let \\(f:\\Gamma\\to\\Delta\\) be <a href=\"#X013232N00001\">balanced</a>. For every \\(\\varphi:\\Delta\\to\\mathbf R\\),</p><div class=\"formula\">\\(\\mathbf E_{x\\in\\Gamma}\\varphi(f(x))=\\mathbf E_{y\\in\\Delta}\\varphi(y).\\)</div>",
+    "proof": "<p>By balance there is a set \\(C\\) and a map \\(r:\\Gamma\\to C\\) for which \\((f,r):\\Gamma\\to\\Delta\\times C\\) is bijective. Both factors are nonempty since \\(\\Gamma\\) is nonempty. Projection onto \\(C\\) shows that \\(r\\) is surjective, so \\(C\\) is finite. Transport the average by the bijection and take the product average. For fixed \\(y\\) the inner average over \\(C\\) of the constant \\(\\varphi(y)\\) is \\(\\varphi(y)\\), leaving the desired mean.</p>"
+  },
+  {
+    "id": "X020153N00002",
+    "start": 21,
+    "end": 23,
+    "name": "Discrete.IsBalanced.prob_comp",
+    "kind": "Theorem",
+    "title": "Balanced maps preserve event probabilities",
+    "body": "<p>Let \\(f:\\Gamma\\to\\Delta\\) be balanced between finite sets with \\(\\Gamma\\) nonempty. For each event \\(P\\) on \\(\\Delta\\), the uniform probabilities satisfy \\(P_\\Gamma(P\\circ f)=P_\\Delta(P)\\).</p>",
+    "proof": "<p>Use the <a href=\"#X015627N00017\">indicator formula</a> to express both probabilities as averages. The indicator of the inverse image is the composite of the indicator of \\(P\\) with \\(f\\). Apply <a href=\"#X020153N00001\">preservation of averages</a> to this indicator.</p>"
+  },
+  {
+    "id": "X020153N00003",
+    "start": 25,
+    "end": 26,
+    "name": "Discrete.entropy",
+    "kind": "Definition",
+    "title": "Entropy on the product sample space",
+    "body": "<p>Let \\(\\Omega\\) be the <a href=\"#X013234N00003\">sample space</a> of assignments of a symbol to each site. For finite sets \\(I\\) of sites write \\(\\Omega_I\\) for the <a href=\"#X013234N00004\">patterns</a> on \\(I\\) and \\(j_I:\\Omega_I\\to\\Omega\\) for <a href=\"#X013234N00014\">extension by zero</a>. For \\(X:\\Omega\\to\\alpha\\) define its entropy by the limit operation</p><div class=\"formula\">\\(H(X)=\\lim_{I} H_{\\Omega_I}(X\\circ j_I),\\)</div><p>with finite \\(I\\) directed by inclusion and <a href=\"#X017918N00002\">finite entropy</a> computed uniformly on \\(\\Omega_I\\). The limit operation is understood as a selected limit when it exists. The definition alone asserts no convergence for an arbitrary variable. For a function of a uniform variable the averages will be eventually constant.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020153N00004",
+    "start": 30,
+    "end": 35,
+    "name": "Discrete.Uniform.entropy_comp",
+    "kind": "Theorem",
+    "title": "Entropy of a function of a uniform variable",
+    "body": "<p>Let \\(T:\\Omega\\to\\Gamma\\) be <a href=\"#X015626N00005\">uniform</a> with \\(\\Gamma\\) finite. For any \\(\\kappa:\\Gamma\\to\\alpha\\),</p><div class=\"formula\">\\(H(\\kappa\\circ T)=\\mathbf E_{x\\in\\Gamma} I_\\Gamma(\\kappa,\\kappa(x))=H_\\Gamma(\\kappa).\\)</div>",
+    "proof": "<p>For <a href=\"#X015626N00012\">every sufficiently large \\(I\\)</a>, write \\(T=f\\circ\\pi_I\\) with \\(f:\\Omega_I\\to\\Gamma\\) balanced and \\(\\pi_I\\) the pattern restriction. Since <a href=\"#X013234N00008\">restriction undoes extension by zero</a>, the variable on \\(\\Omega_I\\) used in <a href=\"#X020153N00003\">the limit</a> is \\(\\kappa\\circ f\\). For each possible value \\(a\\), <a href=\"#X020153N00002\">probability preservation</a> applied to \\(\\kappa=a\\) makes its probability on \\(\\Omega_I\\) equal to that for \\(\\kappa\\) on \\(\\Gamma\\). Thus its surprisal agrees as well. Apply <a href=\"#X020153N00001\">average preservation</a> to \\(x\\mapsto I_\\Gamma(\\kappa,\\kappa(x))\\) to obtain the asserted constant value for all such \\(I\\). The net converges to that value.</p>"
+  },
+  {
+    "id": "X020153N00005",
+    "start": 37,
+    "end": 39,
+    "name": "Discrete.Uniform.entropy_eq",
+    "kind": "Theorem",
+    "title": "Entropy of a uniform variable",
+    "body": "<p>If \\(T:\\Omega\\to\\Gamma\\) is uniform and \\(\\Gamma\\) finite, then \\(H(T)=\\log\\lvert\\Gamma\\rvert\\).</p>",
+    "proof": "<p>Uniformity ensures <a href=\"#X015626N00007\">nonemptiness</a> of \\(\\Gamma\\). Apply <a href=\"#X020153N00004\">uniform transfer</a> with \\(\\kappa\\) the identity. Each fiber is a singleton, so its surprisal is \\(\\log\\lvert\\Gamma\\rvert-\\log 1=\\log\\lvert\\Gamma\\rvert\\) by the <a href=\"#X017918N00007\">fiber formula</a>. The average of this constant is the same number.</p>"
+  },
+  {
+    "id": "X020153N00006",
+    "start": 41,
+    "end": 42,
+    "name": "Discrete.entropy_comp_injective",
+    "kind": "Theorem",
+    "title": "Invariance under injective relabeling",
+    "body": "<p>For any variable \\(X:\\Omega\\to\\alpha\\) and injection \\(f:\\alpha\\to\\beta\\), one has \\(H(f\\circ X)=H(X)\\).</p>",
+    "proof": "<p>For each finite pattern set, two patterns have equal values after applying \\(f\\) if and only if their \\(X\\)-values agree. All attained-value probabilities and hence their surprisals on this sample coincide. The finite averages defining the two <a href=\"#X020153N00003\">entropy limits</a> agree at every index. Applying the same limit operation gives equality without a separate convergence assumption.</p>"
+  },
+  {
+    "id": "X020153N00007",
+    "start": 44,
+    "end": 45,
+    "name": "Discrete.entropy_const",
+    "kind": "Theorem",
+    "title": "Entropy of a constant variable",
+    "body": "<p>For every \\(a\\in\\alpha\\), the constant variable \\(X(\\omega)=a\\) on the sample space has entropy zero.</p>",
+    "proof": "<p>The <a href=\"#X015626N00006\">empty pattern is uniform</a>. Express \\(X\\) as the constant function of that pattern and apply <a href=\"#X020153N00004\">uniform transfer</a>. The <a href=\"#X017918N00006\">surprisal of the constant</a> is zero at every point, giving a zero mean.</p>"
+  },
+  {
+    "id": "X020153N00008",
+    "start": 47,
+    "end": 61,
+    "name": "Discrete.entropy_pair_add_entropy_le",
+    "kind": "Theorem",
+    "title": "A common factor of two local variables",
+    "body": "<p>Let \\(X:\\Omega\\to\\alpha\\) and \\(Y:\\Omega\\to\\beta\\) be <a href=\"#X013234N00006\">local</a>. Suppose \\(Z:\\Omega\\to\\gamma\\) factors through both, so equal values of \\(X\\) imply equal values of \\(Z\\), as do equal values of \\(Y\\). Then</p><div class=\"formula\">\\(H(X,Y)+H(Z)\\le H(X)+H(Y).\\)</div>",
+    "proof": "<p>Choose a <a href=\"#X013234N00022\">common finite set of sites</a> \\(I\\) determining \\(X\\) and \\(Y\\). It determines \\(Z\\) by the first factorization. By <a href=\"#X013234N00012\">pattern factorization</a>, write these variables as \\(f\\pi_I,g\\pi_I,h\\pi_I\\) respectively. Since \\(\\pi_I\\) is <a href=\"#X013234N00010\">surjective</a>, equal values of \\(f\\) imply equal values of \\(h\\) by lifting two patterns to outcomes. The same applies to \\(g\\). Thus the <a href=\"#X017918N00014\">finite common factor inequality</a> gives</p><div class=\"formula\">\\(H_{\\Omega_I}(f,g)+H_{\\Omega_I}(h)\\le H_{\\Omega_I}(f)+H_{\\Omega_I}(g).\\)</div><p>The pattern \\(\\pi_I\\) is <a href=\"#X015626N00006\">uniform</a>. Applying <a href=\"#X020153N00004\">uniform transfer</a> to all four terms gives the assertion.</p>"
+  },
+  {
+    "id": "X020153N00009",
+    "start": 63,
+    "end": 67,
+    "name": "Discrete.entropy_le_of_factorsThrough",
+    "kind": "Theorem",
+    "title": "Entropy decreases under passage to a factor",
+    "body": "<p>Let \\(X\\) be local and suppose \\(Y\\) factors through \\(X\\). Then \\(H(Y)\\le H(X)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X020153N00008\">common factor inequality</a> to \\(X,X\\) with common factor \\(Y\\). This gives \\(H(X,X)+H(Y)\\le2H(X)\\). The diagonal map \\(a\\mapsto(a,a)\\) is injective by projection onto the first coordinate, so <a href=\"#X020153N00006\">relabeling invariance</a> gives \\(H(X,X)=H(X)\\). Subtract \\(H(X)\\) from both sides.</p>"
+  },
+  {
+    "id": "X020153N00010",
+    "start": 69,
+    "end": 70,
+    "name": "Discrete.entropy_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity for local variables",
+    "body": "<p>Every local variable \\(X\\) satisfies \\(0\\le H(X)\\).</p>",
+    "proof": "<p>The constant variable on a one-point target factors through \\(X\\) because its values always agree. Its entropy is <a href=\"#X020153N00007\">zero</a>, and the <a href=\"#X020153N00009\">factor inequality</a> bounds it from above by \\(H(X)\\).</p>"
+  },
+  {
+    "id": "X020153N00011",
+    "start": 72,
+    "end": 91,
+    "name": "Discrete.Uniform.entropy_le_of_expect_abs_le",
+    "kind": "Theorem",
+    "title": "An entropy bound from first absolute moments",
+    "body": "<p>Let \\(T:\\Omega\\to\\Gamma\\) be uniform with \\(\\Gamma\\) finite, let \\(\\Delta\\) be finite and \\(\\kappa:\\Gamma\\to\\mathbf Z^\\Delta\\). Suppose \\(s&gt;0\\), \\(b\\in\\mathbf R\\) and \\(\\mathbf E_{x\\in\\Gamma}\\lvert\\kappa(x)_i\\rvert\\le b\\) for each \\(i\\in\\Delta\\). Then</p><div class=\"formula\">\\(H(\\kappa\\circ T)\\le\\lvert\\Delta\\rvert\\big(\\log(1+2/s)+s b\\big).\\)</div>",
+    "proof": "<p>Set \\(\\ell(z)=\\log(1+2/s)+s\\lvert z\\rvert\\). For every finite \\(t\\subseteq\\mathbf Z\\), the <a href=\"#X013145N00002\">two-sided exponential sum bound</a> gives</p><div class=\"formula\">\\(\\sum_{z\\in t}e^{-\\ell(z)}=\\frac{\\sum_{z\\in t}(e^{-s})^{\\lvert z\\rvert}}{1+2/s}\\le1.\\)</div><p>Let \\(t_i\\) be the finite image of \\(\\kappa_i\\). On \\(\\prod_i t_i\\) take the cost \\(L(a)=\\sum_i\\ell(a_i)\\). By finite distributivity the total exponential weight is \\(\\prod_i\\sum_{z\\in t_i}e^{-\\ell(z)}\\le1\\), since the factors are nonnegative and at most one. The product contains the image of \\(\\kappa\\).</p><p>The set \\(\\Gamma\\) is <a href=\"#X015626N00007\">nonempty</a>, so by <a href=\"#X020153N00004\">uniform transfer</a> and the <a href=\"#X017918N00009\">exponential weight inequality</a>,</p><div class=\"formula\">\\(\\begin{aligned}H(\\kappa\\circ T)&amp;\\le \\mathbf E_{x\\in\\Gamma}\\sum_i\\ell(\\kappa(x)_i)\\\\&amp;=\\sum_i\\big(\\log(1+2/s)+s\\,\\mathbf E_{x\\in\\Gamma}\\lvert\\kappa(x)_i\\rvert\\big).\\end{aligned}\\)</div><p>Apply the moment bound in each summand and use \\(s&gt;0\\) to conclude.</p>"
+  },
+  {
     "id": "X020153N00012",
     "start": 93,
     "end": 96,
     "name": "Discrete.entropy_pair_le",
     "kind": "Theorem",
     "title": "Subadditivity of joint entropy",
-    "body": "<p>Let X and Y be local random variables on the same sample space. The entropy of the pair (X, Y) is at most H(X) + H(Y).</p>",
-    "proof": "<p>Apply the joint entropy inequality with common factor Z the constant map to a one-point space. It factors through both variables because all its values agree. Its entropy is zero, so the extra term on the left disappears.</p>"
+    "body": "<p>If \\(X,Y\\) are local variables on the <a href=\"#X013234N00003\">same sample space</a>, then \\(H(X,Y)\\le H(X)+H(Y)\\).</p>",
+    "proof": "<p>The constant map to a one-point space factors through each variable, since all of its values coincide. Apply the <a href=\"#X020153N00008\">common factor inequality</a> with this map as \\(Z\\). Its <a href=\"#X020153N00007\">entropy is zero</a>, so the left side reduces to \\(H(X,Y)\\).</p>"
   }
 ]

@@ -1,12 +1,412 @@
 [
   {
+    "id": "X015573N00001",
+    "start": 10,
+    "end": 10,
+    "name": "PlaneNet.Dart.flip_flip",
+    "kind": "Theorem",
+    "title": "Double reversal of a dart",
+    "body": "<p>For every <a href=\"#X013156N00001\">dart</a> \\(d\\), its reverse satisfies \\(\\overline{\\bar d}=d\\).</p>",
+    "proof": "<p>The <a href=\"#X013156N00002\">reversal</a> keeps the edge and negates the Boolean sign. Negating twice restores the original sign.</p>"
+  },
+  {
+    "id": "X015573N00002",
+    "start": 12,
+    "end": 13,
+    "name": "PlaneNet.Dart.eq_or_eq_flip",
+    "kind": "Theorem",
+    "title": "The two darts of one edge",
+    "body": "<p>If <a href=\"#X013156N00001\">darts</a> \\(d,d'\\) have the same underlying edge, then \\(d'=d\\) or \\(d'=\\bar d\\).</p>",
+    "proof": "<p>The signs are Boolean. They are either equal or each is the negation of the other. Combining this with equality of edges gives exactly the two stated alternatives.</p>"
+  },
+  {
+    "id": "X015573N00003",
+    "start": 15,
+    "end": 17,
+    "name": "PlaneNet.map_sum_coe",
+    "kind": "Theorem",
+    "title": "Mapping the multiset of all lists",
+    "body": "<p>For a finite set \\(V\\), lists \\(M_v\\) in a set \\(S\\) and \\(f:S\\to T\\), let \\([l]\\) be the multiset of a list and \\(f_*\\) the operation of mapping each occurrence. Then \\(f_*(\\sum_v[M_v])=\\sum_v[f(M_v)]\\), with \\(f\\) applied termwise in each list.</p>",
+    "proof": "<p>Mapping multisets preserves zero and addition, so it distributes over the finite sum. On the multiset of one list it is the multiset of the mapped list.</p>"
+  },
+  {
+    "id": "X015573N00004",
+    "start": 23,
+    "end": 26,
+    "name": "PlaneNet.excess",
+    "kind": "Definition",
+    "title": "Signed excess of a multiset",
+    "body": "<p>For any self-map \\(\\sigma\\) of \\(S\\) and multiset \\(m\\) on \\(S\\), write \\(n_m(a)\\) for the count of \\(a\\) and \\(\\sigma_*m\\) for the multiset of its images. Define the integer-valued function</p><div class=\"formula\">\\(e_\\sigma(m)(a)=n_m(a)-n_{\\sigma_*m}(a).\\)</div><p>The empty multiset gives the zero function. Counts and mapping both preserve addition, so subtracting the two count sums shows \\(e_\\sigma(m+o)=e_\\sigma(m)+e_\\sigma(o)\\). Thus excess can be summed independently over vertices.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015573N00005",
+    "start": 28,
+    "end": 32,
+    "name": "PlaneNet.excess_apply",
+    "kind": "Theorem",
+    "title": "Counting excess under an involution",
+    "body": "<p>If \\(\\sigma:S\\to S\\) is involutive, then for every multiset \\(m\\) on \\(S\\) and \\(a\\in S\\), \\(e_\\sigma(m)(a)=n_m(a)-n_m(\\sigma a)\\).</p>",
+    "proof": "<p>The involution is injective, and the unique preimage of \\(a=\\sigma(\\sigma a)\\) is \\(\\sigma a\\). Thus \\(n_{\\sigma_*m}(a)=n_m(\\sigma a)\\). Substitute in <a href=\"#X015573N00004\">the definition</a>.</p>"
+  },
+  {
+    "id": "X015573N00006",
+    "start": 34,
+    "end": 36,
+    "name": "PlaneNet.excess_flip",
+    "kind": "Theorem",
+    "title": "Excess of an oriented edge",
+    "body": "<p>Let \\(m\\) be a multiset of darts, with \\(e(m)\\) denoting <a href=\"#X015573N00004\">excess</a> for the reversal map. For each dart \\(d\\), \\(e(m)(d)=n_m(d)-n_m(\\bar d)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015573N00005\">the count formula</a> using <a href=\"#X015573N00001\">double reversal</a> as the involution identity.</p>"
+  },
+  {
+    "id": "X015573N00007",
+    "start": 38,
+    "end": 41,
+    "name": "PlaneNet.excess_flip_eq_zero",
+    "kind": "Theorem",
+    "title": "Balanced orientations",
+    "body": "<p>For a multiset \\(m\\) of darts and a dart \\(d\\), \\(e(m)(d)=0\\) if and only if \\(n_m(\\bar d)=n_m(d)\\).</p>",
+    "proof": "<p>By <a href=\"#X015573N00006\">the oriented count formula</a>, vanishing means the integer difference of the counts is zero. The inclusion of natural numbers into the integers reflects equality, giving the equivalent count identity.</p>"
+  },
+  {
+    "id": "X015573N00008",
+    "start": 43,
+    "end": 46,
+    "name": "PlaneNet.excess_eq_iff",
+    "kind": "Theorem",
+    "title": "An equality of excesses as a multiset identity",
+    "body": "<p>For a self-map \\(\\sigma\\) of \\(S\\) and multisets \\(m,o\\) on \\(S\\),</p><div class=\"formula\">\\(e_\\sigma(m)=e_\\sigma(o)\\quad\\Longleftrightarrow\\quad m+\\sigma_*o=o+\\sigma_*m.\\)</div>",
+    "proof": "<p>By <a href=\"#X015573N00004\">the definition</a>, the left side says at each \\(a\\) that \\(n_m(a)-n_{\\sigma_*m}(a)=n_o(a)-n_{\\sigma_*o}(a)\\). Move each subtracted count to the other side. These are equalities of sums of natural numbers viewed in \\(\\mathbf Z\\), hence equalities in \\(\\mathbf N\\). They say the two multisets on the right have identical counts everywhere. Each step is reversible.</p>"
+  },
+  {
+    "id": "X015573N00009",
+    "start": 48,
+    "end": 49,
+    "name": "PlaneNet.excess_eq_zero",
+    "kind": "Theorem",
+    "title": "Zero excess means invariance",
+    "body": "<p>For any self-map \\(\\sigma\\) of \\(S\\) and multiset \\(m\\), \\(e_\\sigma(m)=0\\) if and only if \\(\\sigma_*m=m\\).</p>",
+    "proof": "<p>Take \\(o\\) to be the empty multiset in <a href=\"#X015573N00008\">the comparison formula</a>. Its image and excess are both zero, leaving \\(m=\\sigma_*m\\), equivalently the assertion.</p>"
+  },
+  {
+    "id": "X015573N00010",
+    "start": 51,
+    "end": 52,
+    "name": "PlaneNet.apply_mem_of_excess_eq_zero",
+    "kind": "Theorem",
+    "title": "The image of an occurrence under zero excess",
+    "body": "<p>For a self-map \\(\\sigma\\) and multiset \\(m\\) with \\(e_\\sigma(m)=0\\), if \\(a\\in m\\) then \\(\\sigma a\\in m\\).</p>",
+    "proof": "<p>The occurrence of \\(a\\) contributes an occurrence of \\(\\sigma a\\) to \\(\\sigma_*m\\). By <a href=\"#X015573N00009\">zero excess</a> this multiset equals \\(m\\).</p>"
+  },
+  {
+    "id": "X015573N00011",
+    "start": 54,
+    "end": 55,
+    "name": "PlaneNet.excess_map_self",
+    "kind": "Theorem",
+    "title": "An involution negates excess",
+    "body": "<p>If \\(\\sigma\\) is an involution on \\(S\\), then \\(e_\\sigma(\\sigma_*m)=-e_\\sigma(m)\\) for each multiset \\(m\\) on \\(S\\).</p>",
+    "proof": "<p>The twice-mapped multiset is \\(m\\). By <a href=\"#X015573N00004\">the definition</a>, the new excess at \\(a\\) is \\(n_{\\sigma_*m}(a)-n_m(a)\\), the negative of the original difference.</p>"
+  },
+  {
+    "id": "X015573N00012",
+    "start": 57,
+    "end": 59,
+    "name": "PlaneNet.excess_map_eq",
+    "kind": "Theorem",
+    "title": "Transporting equality of excesses",
+    "body": "<p>Let \\(\\sigma:S\\to S\\), \\(\\tau:T\\to T\\) and \\(f:S\\to T\\) satisfy \\(f\\sigma=\\tau f\\). If \\(e_\\sigma(m)=e_\\sigma(o)\\) then \\(e_\\tau(f_*m)=e_\\tau(f_*o)\\).</p>",
+    "proof": "<p>Map the <a href=\"#X015573N00008\">multiset identity</a> through \\(f_*\\). This preserves sums and replaces each \\(f_*\\sigma_*\\) by \\(\\tau_*f_*\\) by the intertwining condition. The resulting equality is <a href=\"#X015573N00008\">the same criterion</a> for the two images.</p>"
+  },
+  {
+    "id": "X015573N00013",
+    "start": 61,
+    "end": 64,
+    "name": "PlaneNet.excess_map_eq_iff",
+    "kind": "Theorem",
+    "title": "Reflecting equality of excesses",
+    "body": "<p>Let \\(\\sigma:S\\to S\\), \\(\\tau:T\\to T\\) and an injective \\(f:S\\to T\\) satisfy \\(f\\sigma=\\tau f\\). Then</p><div class=\"formula\">\\(e_\\tau(f_*m)=e_\\tau(f_*o)\\quad\\Longleftrightarrow\\quad e_\\sigma(m)=e_\\sigma(o).\\)</div>",
+    "proof": "<p>The reverse implication is <a href=\"#X015573N00012\">transport</a>. For the forward implication use <a href=\"#X015573N00008\">the multiset criterion</a> and intertwining to obtain \\(f_*(m+\\sigma_*o)=f_*(o+\\sigma_*m)\\). An injective map preserves the count of each \\(a\\) at \\(f(a)\\), so equality of images gives equality of the original multisets. Apply the criterion again.</p>"
+  },
+  {
+    "id": "X015573N00014",
+    "start": 69,
+    "end": 73,
+    "name": "PlaneNet.mem_or_mem_of_excess_eq",
+    "kind": "Theorem",
+    "title": "Unpaired occurrences survive equality of excesses",
+    "body": "<p>Let \\(\\sigma\\) be an involution on \\(S\\) and \\(m,o\\) multisets with \\(e_\\sigma(m)=e_\\sigma(o)\\). If \\(a\\in m\\), then \\(\\sigma a\\in m\\) or \\(a\\in o\\).</p>",
+    "proof": "<p>Suppose \\(\\sigma a\\notin m\\). Then \\(n_m(a)-n_m(\\sigma a)=n_m(a)&gt;0\\). By <a href=\"#X015573N00005\">the involution formula</a>, \\(n_o(a)-n_o(\\sigma a)\\) is also positive. In particular \\(n_o(a)&gt;0\\), giving \\(a\\in o\\).</p>"
+  },
+  {
+    "id": "X015573N00015",
+    "start": 78,
+    "end": 81,
+    "name": "PlaneNet.excess_filter",
+    "kind": "Theorem",
+    "title": "Deleting complete pairs preserves excess",
+    "body": "<p>For an involution \\(\\sigma\\) of \\(S\\) and a multiset \\(m\\) with no repetitions, let \\(m^\\circ\\) retain exactly the occurrences \\(a\\) with \\(\\sigma a\\notin m\\). Then \\(e_\\sigma(m^\\circ)=e_\\sigma(m)\\).</p>",
+    "proof": "<p>Fix \\(a\\) and compare counts at \\(a,\\sigma a\\) by <a href=\"#X015573N00005\">the involution formula</a>. If both occur in \\(m\\), their counts are both one and both are removed, leaving difference zero. If neither occurs, both differences are again zero. If just one occurs, it survives the filter because \\(\\sigma^2a=a\\). Its contribution remains unchanged in either orientation.</p>"
+  },
+  {
+    "id": "X015573N00016",
+    "start": 83,
+    "end": 89,
+    "name": "PlaneNet.eq_filter_of_excess_eq",
+    "kind": "Theorem",
+    "title": "Uniqueness of the reduced multiset",
+    "body": "<p>Let \\(\\sigma\\) be an involution, let \\(m\\) have no repetitions and suppose \\(e_\\sigma(m)=e_\\sigma(o)\\). If \\(a\\in o\\) always implies \\(\\sigma a\\notin o\\), then \\(o\\) is the <a href=\"#X015573N00015\">filtered multiset</a> \\(m^\\circ\\) of unpaired occurrences of \\(m\\).</p>",
+    "proof": "<p>For any \\(a\\), if \\(n_o(a)&gt;0\\), the reduction condition gives \\(n_o(\\sigma a)=0\\). By <a href=\"#X015573N00005\">the excess formula</a>, \\(n_o(a)=n_m(a)-n_m(\\sigma a)\\). Since both counts of \\(m\\) are zero or one, this forces \\(n_m(a)=1\\), \\(n_m(\\sigma a)=0\\) and \\(n_o(a)=1\\). Conversely if these two counts of \\(m\\) are one and zero, the excess at \\(a\\) is positive, so \\(a\\) occurs in \\(o\\). Thus \\(o\\) and \\(m^\\circ\\) have the same count at every \\(a\\).</p>"
+  },
+  {
+    "id": "X015573N00017",
+    "start": 97,
+    "end": 98,
+    "name": "PlaneNet.conjClass_congr",
+    "kind": "Theorem",
+    "title": "Conjugate elements have equal classes",
+    "body": "<p>In a group \\(G\\), if \\(g\\) and \\(h\\) are conjugate, then their <a href=\"#X013156N00013\">central conjugacy classes</a> satisfy \\(C(g)=C(h)\\).</p>",
+    "proof": "<p>Conjugacy is an equivalence relation. If \\(h\\) is conjugate to \\(g\\), every conjugate of \\(h\\) is a conjugate of \\(g\\) by transitivity. Symmetry gives the reverse inclusion, proving equality as central subsets.</p>"
+  },
+  {
+    "id": "X015573N00018",
+    "start": 100,
+    "end": 101,
+    "name": "PlaneNet.conjClass_one",
+    "kind": "Theorem",
+    "title": "The conjugacy class of the identity",
+    "body": "<p>In any group, \\(C(1)=\\{1\\}\\), the unit of the <a href=\"#X013156N00010\">central subset monoid</a>.</p>",
+    "proof": "<p>Each conjugate \\(a1a^{-1}\\) is \\(1\\), and \\(1\\) occurs by taking \\(a=1\\). This proves equality of the underlying sets.</p>"
+  },
+  {
     "id": "X015573N00019",
     "start": 103,
     "end": 107,
     "name": "PlaneNet.conjClass_insert_le",
     "kind": "Theorem",
-    "title": "Inserting a factor into a conjugacy class",
-    "body": "<p>Let a,r,b belong to a group G, and write C(x) for the conjugacy class of x. Then C(arb) ⊆ C(ab) C(r), where the right side is the set of products of elements from the two classes.</p>",
-    "proof": "<p>For x ∈ C(arb) choose c with x = c(arb)c<sup>−1</sup>. Use the factorization</p><div class=\"formula\">x = (c(ab)c<sup>−1</sup>) ((cb<sup>−1</sup>) r (cb<sup>−1</sup>)<sup>−1</sup>).</div><p>The two factors lie in C(ab) and C(r) respectively. Cancellation of the adjacent inverse factors gives x.</p>"
+    "title": "Inserting a factor into a group word",
+    "body": "<p>For \\(a,r,b\\) in a group \\(G\\), the <a href=\"#X013156N00013\">conjugacy classes</a> satisfy \\(C(arb)\\subseteq C(ab)C(r)\\).</p>",
+    "proof": "<p>Take \\(x=c(arb)c^{-1}\\) in \\(C(arb)\\). Factor it as</p><div class=\"formula\">\\(x=\\big(c(ab)c^{-1}\\big)\\big((cb^{-1})r(cb^{-1})^{-1}\\big).\\)</div><p>Indeed the adjacent \\(c^{-1}c\\) and \\(bb^{-1}\\) cancel, leaving \\(carbc^{-1}\\). The two factors lie respectively in \\(C(ab)\\) and \\(C(r)\\), proving the inclusion.</p>"
+  },
+  {
+    "id": "X015573N00020",
+    "start": 109,
+    "end": 109,
+    "name": "PlaneNet.wordValue_nil",
+    "kind": "Theorem",
+    "title": "The empty dart word",
+    "body": "<p>For every edge labeling \\(\\theta:E\\to G\\) in a group, \\(W_\\theta(\\varnothing)=1\\) for the empty list.</p>",
+    "proof": "<p>The empty list represents the identity in the free group. Its image under the <a href=\"#X013156N00015\">evaluation homomorphism</a> is therefore the identity.</p>"
+  },
+  {
+    "id": "X015573N00021",
+    "start": 111,
+    "end": 112,
+    "name": "PlaneNet.wordValue_append",
+    "kind": "Theorem",
+    "title": "Concatenation of dart words",
+    "body": "<p>For a labeling \\(\\theta:E\\to G\\) in a group and lists \\(l,m\\) of darts, denote concatenation by \\(lm\\). Then \\(W_\\theta(lm)=W_\\theta(l)W_\\theta(m)\\).</p>",
+    "proof": "<p>In the free group, the product of the words represented by \\(l\\) and \\(m\\) is represented by their concatenation in this order. Apply the <a href=\"#X013156N00015\">evaluation homomorphism</a>.</p>"
+  },
+  {
+    "id": "X015573N00022",
+    "start": 114,
+    "end": 116,
+    "name": "PlaneNet.wordValue_cons",
+    "kind": "Theorem",
+    "title": "The contribution of the leading dart",
+    "body": "<p>For a group labeling \\(\\theta:E\\to G\\), dart \\(d=(a,\\varepsilon)\\) and list \\(m\\),</p><div class=\"formula\">\\(W_\\theta(dm)=\\begin{cases}\\theta(a)W_\\theta(m)&amp;\\varepsilon=+,\\\\\\theta(a)^{-1}W_\\theta(m)&amp;\\varepsilon=-.\\end{cases}\\)</div>",
+    "proof": "<p>Apply <a href=\"#X013156N00015\">the word evaluation</a> to the first letter. Its positive sign denotes the generator and its negative sign denotes the inverse. By <a href=\"#X015573N00021\">concatenation</a> this factor multiplies the value of the remaining list on the left.</p>"
+  },
+  {
+    "id": "X015573N00023",
+    "start": 118,
+    "end": 120,
+    "name": "PlaneNet.wordValue_flatMap",
+    "kind": "Theorem",
+    "title": "Concatenating a list of words",
+    "body": "<p>For a group labeling \\(\\theta:E\\to G\\) and a list \\(l=(x_1,\\ldots,x_n)\\) whose entries are assigned dart lists \\(f(x_i)\\),</p><div class=\"formula\">\\(W_\\theta(f(x_1)\\cdots f(x_n))=\\prod_{i=1}^n W_\\theta(f(x_i))\\)</div><p>with the product taken in list order.</p>",
+    "proof": "<p>Induct on \\(l\\). For the empty list both values are the identity by <a href=\"#X015573N00020\">empty evaluation</a>. For a leading entry \\(x\\), split off \\(f(x)\\) by <a href=\"#X015573N00021\">concatenation</a> and apply the induction hypothesis to the tail.</p>"
+  },
+  {
+    "id": "X015573N00024",
+    "start": 122,
+    "end": 123,
+    "name": "PlaneNet.wordValue_congr",
+    "kind": "Theorem",
+    "title": "Dependence on the edges occurring in a word",
+    "body": "<p>Suppose two labelings \\(\\theta,\\theta':E\\to G\\) agree on \\(e(d)\\) for every dart \\(d\\) in a list \\(l\\). Then \\(W_\\theta(l)=W_{\\theta'}(l)\\).</p>",
+    "proof": "<p>Induct on \\(l\\). The <a href=\"#X015573N00020\">empty word</a> has the same value for both. For a leading dart the two labels agree, so the leading factors in <a href=\"#X015573N00022\">the evaluation formula</a> agree for either sign. Agreement on the tail follows from the induction hypothesis.</p>"
+  },
+  {
+    "id": "X015573N00025",
+    "start": 125,
+    "end": 127,
+    "name": "PlaneNet.wordValue_update",
+    "kind": "Theorem",
+    "title": "Changing the label of an unused edge",
+    "body": "<p>Let \\(\\theta:E\\to G\\) be a group labeling, \\(l\\) a list of darts and \\(d\\) a dart with \\(d,\\bar d\\notin l\\). Replacing \\(\\theta(e(d))\\) by any \\(g\\in G\\) leaves \\(W_\\theta(l)\\) unchanged.</p>",
+    "proof": "<p>Every dart on the same edge as \\(d\\) is <a href=\"#X015573N00002\">one of the two orientations</a>. Neither occurs in \\(l\\), so every label used by \\(l\\) is unchanged. Apply <a href=\"#X015573N00024\">agreement on the word</a>.</p>"
+  },
+  {
+    "id": "X015573N00026",
+    "start": 129,
+    "end": 131,
+    "name": "PlaneNet.wordValue_ite",
+    "kind": "Theorem",
+    "title": "Trivial labels remove letters from a word",
+    "body": "<p>For a group labeling \\(\\theta:E\\to G\\) and a predicate \\(P\\) on edges, define \\(\\theta_P(a)=\\theta(a)\\) when \\(P(a)\\) holds and \\(1\\) otherwise. For a list \\(l\\) of darts let \\(l_P\\) retain just those darts whose edges satisfy \\(P\\). Then \\(W_{\\theta_P}(l)=W_\\theta(l_P)\\).</p>",
+    "proof": "<p>Induct on the list. The empty case is <a href=\"#X015573N00020\">immediate</a>. For a leading dart, if its edge satisfies \\(P\\) the <a href=\"#X015573N00022\">leading factors</a> agree on both sides. Otherwise its factor on the left is \\(1\\) or \\(1^{-1}=1\\) and it is omitted on the right. Apply the induction hypothesis in either case.</p>"
+  },
+  {
+    "id": "X015573N00027",
+    "start": 133,
+    "end": 137,
+    "name": "PlaneNet.isConj_wordValue",
+    "kind": "Theorem",
+    "title": "Cyclic rotation preserves conjugacy",
+    "body": "<p>If a dart list \\(m\\) is a cyclic rotation of \\(l\\), then \\(W_\\theta(l)\\) and \\(W_\\theta(m)\\) are conjugate for every labeling in a group \\(G\\).</p>",
+    "proof": "<p>Write \\(l=uv\\) and \\(m=vu\\) by cutting at the rotation index. By <a href=\"#X015573N00021\">concatenation</a>, if \\(a=W_\\theta(u)\\) and \\(b=W_\\theta(v)\\), the two values are \\(ab\\) and \\(ba\\). Since \\(b(ab)b^{-1}=ba\\), they are conjugate.</p>"
+  },
+  {
+    "id": "X015573N00028",
+    "start": 139,
+    "end": 143,
+    "name": "PlaneNet.wordValue_reverse_map_flip",
+    "kind": "Theorem",
+    "title": "Reading a word backwards with reversed orientations",
+    "body": "<p>For a dart list \\(l\\) let \\(l^*\\) be the list obtained by flipping each dart and reversing the order. Then \\(W_\\theta(l^*)=W_\\theta(l)^{-1}\\) for any group labeling \\(\\theta\\).</p>",
+    "proof": "<p>Induct on the list. At the empty list the identity is its own inverse. For \\(l=dm\\), one has \\(l^*=m^*\\bar d\\). By <a href=\"#X015573N00022\">the leading letter formula</a> the value of \\(\\bar d\\) is the inverse of the value of \\(d\\) for either sign. By <a href=\"#X015573N00021\">concatenation</a> and induction the result is \\(W_\\theta(m)^{-1}W_\\theta(d)^{-1}=W_\\theta(dm)^{-1}\\).</p>"
+  },
+  {
+    "id": "X015573N00029",
+    "start": 145,
+    "end": 154,
+    "name": "PlaneNet.wordValue_map",
+    "kind": "Theorem",
+    "title": "Mapping a word by a reversal-preserving dart map",
+    "body": "<p>Let \\(f\\) map darts on \\(E\\) to darts on \\(E'\\) with \\(f(\\bar d)=\\overline{f(d)}\\). For a group labeling \\(\\theta:E'\\to G\\) define \\(\\psi(a)=W_\\theta(f(a,+))\\), the value of that single dart. For every list \\(l\\) of darts on \\(E\\), \\(W_\\theta(f(l))=W_\\psi(l)\\).</p>",
+    "proof": "<p>Induct on \\(l\\), with <a href=\"#X015573N00020\">empty word</a> as base. A positive leading dart on \\(a\\) contributes \\(\\psi(a)\\) by definition. A negative leading dart maps to the reverse of \\(f(a,+)\\), whose value is \\(\\psi(a)^{-1}\\) by <a href=\"#X015573N00022\">the signed formula</a>, regardless of the sign of \\(f(a,+)\\). These are the factors required on the right. The induction hypothesis handles the remaining letters.</p>"
+  },
+  {
+    "id": "X015573N00030",
+    "start": 156,
+    "end": 158,
+    "name": "PlaneNet.wordValue_eq_one",
+    "kind": "Theorem",
+    "title": "A word on trivially labeled edges",
+    "body": "<p>If \\(\\theta(e(d))=1\\) for every dart \\(d\\) in a list \\(l\\), then \\(W_\\theta(l)=1\\).</p>",
+    "proof": "<p>Induct on \\(l\\). The <a href=\"#X015573N00020\">empty value</a> is one. The <a href=\"#X015573N00022\">first dart</a> contributes either \\(1\\) or \\(1^{-1}=1\\), and by induction the rest also has value one.</p>"
+  },
+  {
+    "id": "X015573N00031",
+    "start": 160,
+    "end": 161,
+    "name": "PlaneNet.conjClass_mul_le",
+    "kind": "Theorem",
+    "title": "The class of a product",
+    "body": "<p>For \\(g,h\\) in any group one has \\(C(gh)\\subseteq C(g)C(h)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015573N00019\">the insertion formula</a> with \\(a=g\\), \\(r=h\\) and \\(b=1\\). The two products \\(gh1\\) and \\(g1\\) reduce to \\(gh\\) and \\(g\\).</p>"
+  },
+  {
+    "id": "X015573N00032",
+    "start": 163,
+    "end": 166,
+    "name": "PlaneNet.conjClass_prod_le",
+    "kind": "Theorem",
+    "title": "The class of an ordered product",
+    "body": "<p>For any finite list \\(g_1,\\ldots,g_n\\) in a group, \\(C(g_1\\cdots g_n)\\subseteq C(g_1)\\cdots C(g_n)\\).</p>",
+    "proof": "<p>For an empty list this is <a href=\"#X015573N00018\">the class of the identity</a>. For a nonempty list separate its first factor by <a href=\"#X015573N00031\">the product inclusion</a>. The induction hypothesis on the tail and <a href=\"#X013156N00011\">monotonicity of subset multiplication</a> give the desired inclusion.</p>"
+  },
+  {
+    "id": "X015573N00033",
+    "start": 168,
+    "end": 169,
+    "name": "PlaneNet.one_le_commutators",
+    "kind": "Theorem",
+    "title": "The identity is a commutator",
+    "body": "<p>For every group \\(G\\), \\(\\{1\\}\\subseteq\\mathcal C_G\\).</p>",
+    "proof": "<p>By the <a href=\"#X013156N00014\">definition of individual commutators</a>, \\([1,1]=1\\) is a member. Thus the singleton is contained in the commutator set.</p>"
+  },
+  {
+    "id": "X015573N00034",
+    "start": 171,
+    "end": 175,
+    "name": "PlaneNet.conjClass_mul_conjClass_inv_le",
+    "kind": "Theorem",
+    "title": "A conjugacy class and the class of its inverse",
+    "body": "<p>For any \\(g\\in G\\), \\(C(g)C(g^{-1})\\subseteq\\mathcal C_G\\).</p>",
+    "proof": "<p>Each element of the product is \\((aga^{-1})(bg^{-1}b^{-1})\\) for some \\(a,b\\). Set \\(x=aga^{-1}\\) and \\(y=ba^{-1}\\). Then \\(yx^{-1}y^{-1}=bg^{-1}b^{-1}\\). The product is therefore \\(xyx^{-1}y^{-1}\\), a <a href=\"#X013156N00014\">single commutator</a>.</p>"
+  },
+  {
+    "id": "X015573N00035",
+    "start": 177,
+    "end": 180,
+    "name": "PlaneNet.IsDisc.genusLE",
+    "kind": "Theorem",
+    "title": "A disc has genus at most zero",
+    "body": "<p>For finite \\(V\\) and <a href=\"#X013156N00018\">disc data</a> \\((M,o)\\), the vertex lists \\(M\\) have <a href=\"#X013156N00017\">genus at most zero</a>.</p>",
+    "proof": "<p>Let \\(\\theta\\) be a labeling in any group subject to the missing-dart condition. For each \\(d\\in o\\), the <a href=\"#X013156N00006\">boundary rule</a> says \\(\\bar d\\) occurs at no vertex. Thus its edge has label one, and <a href=\"#X015573N00030\">trivial evaluation</a> gives \\(W_\\theta(o)=1\\). By <a href=\"#X013156N00016\">planarity</a> and <a href=\"#X015573N00018\">the class of one</a>, \\(\\{1\\}\\) is contained in the product of the vertex classes. This is the genus condition since \\(\\mathcal C_G^0=\\{1\\}\\).</p>"
+  },
+  {
+    "id": "X015573N00036",
+    "start": 182,
+    "end": 190,
+    "name": "PlaneNet.IsPlanar.wordValue_eq",
+    "kind": "Theorem",
+    "title": "The abelian identity for a planar map",
+    "body": "<p>For a finite vertex set and <a href=\"#X013156N00016\">planar</a> lists \\((M,o)\\), every labeling \\(\\theta:E\\to G\\) in an abelian group satisfies</p><div class=\"formula\">\\(W_\\theta(o)=\\prod_v W_\\theta(M_v).\\)</div>",
+    "proof": "<p>In an abelian group \\(C(g)=\\{g\\}\\). The class map therefore preserves the identity and multiplication, so the product of the vertex classes is the singleton containing the product of their values. The planarity inclusion places \\(W_\\theta(o)\\) in that singleton, giving the equality.</p>"
+  },
+  {
+    "id": "X015573N00037",
+    "start": 192,
+    "end": 203,
+    "name": "PlaneNet.IsPlanar.excess_eq",
+    "kind": "Theorem",
+    "title": "Planarity determines the excess at the boundary",
+    "body": "<p>For a finite vertex set, if \\((M,o)\\) is <a href=\"#X013156N00016\">planar</a>, then \\(e(\\mathcal D(M))=e([o])\\), where \\(e\\) is the <a href=\"#X015573N00006\">oriented excess</a> and \\(\\mathcal D(M)\\) the <a href=\"#X013156N00005\">total multiset</a>.</p>",
+    "proof": "<p>Fix a dart \\(d\\). Use the additive group \\(\\mathbf Z\\) as the abelian labeling group and put \\(\\theta(a)=e(\\{(a,+)\\})(d)\\). The value of a word \\(l\\) in additive notation is \\(e([l])(d)\\). To see this, use induction from the empty word. A positive letter adds its assigned integer, while a negative one adds its negative, which is the excess of the reversed singleton by <a href=\"#X015573N00011\">negation under reversal</a>. Now use <a href=\"#X015573N00004\">additivity of excess</a> to combine the head and tail. Applying <a href=\"#X015573N00036\">the abelian identity</a> gives</p><div class=\"formula\">\\(e([o])(d)=\\sum_v e([M_v])(d)=e(\\mathcal D(M))(d).\\)</div><p>This holds for every \\(d\\).</p>"
+  },
+  {
+    "id": "X015573N00038",
+    "start": 207,
+    "end": 212,
+    "name": "PlaneNet.nodup_dartsOf",
+    "kind": "Theorem",
+    "title": "No repetition among all vertex lists",
+    "body": "<p>For finitely many vertex lists \\(M_v\\), the <a href=\"#X013156N00005\">total multiset</a> has no repetitions if and only if each list has no repetitions and whenever \\(d\\in M_u\\) and \\(d\\in M_v\\) one has \\(u=v\\).</p>",
+    "proof": "<p>The multiset sum is formed from each list exactly once. A repeated dart therefore either occurs twice within one list or belongs to both lists for two different vertices. Conversely either possibility makes its total count at least two. Excluding both is exactly the stated condition.</p>"
+  },
+  {
+    "id": "X015573N00039",
+    "start": 215,
+    "end": 215,
+    "name": "PlaneNet.vertexOf",
+    "kind": "Definition",
+    "title": "Choosing the incident vertex",
+    "body": "<p>For a nonempty vertex set \\(V\\) and lists \\(M_v\\) of darts, let \\(v_M(d)\\) be a chosen vertex with \\(d\\in M_{v_M(d)}\\) whenever one exists. For an absent dart use an arbitrary vertex. This defines a function on all darts before any incidence assumptions are imposed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015573N00040",
+    "start": 217,
+    "end": 219,
+    "name": "PlaneNet.vertexOf_eq",
+    "kind": "Theorem",
+    "title": "Uniqueness of the chosen vertex",
+    "body": "<p>Suppose \\(V\\) is finite and nonempty and \\(\\mathcal D(M)\\) has no repetitions. If \\(d\\in M_v\\), then the <a href=\"#X015573N00039\">chosen vertex</a> satisfies \\(v_M(d)=v\\).</p>",
+    "proof": "<p>The given occurrence guarantees that the choice has \\(d\\in M_{v_M(d)}\\). By <a href=\"#X015573N00038\">the no-repetition criterion</a> the two vertices bearing \\(d\\) coincide.</p>"
+  },
+  {
+    "id": "X015573N00041",
+    "start": 221,
+    "end": 225,
+    "name": "PlaneNet.fst_apply_eq_of_semiconj_flip",
+    "kind": "Theorem",
+    "title": "The image edge is independent of orientation",
+    "body": "<p>Let \\(f\\) be a map of dart sets with \\(f(\\bar d)=\\overline{f(d)}\\). Then \\(e(f(d))=e(f(e(d),-))\\), where \\(e\\) denotes the underlying edge of a dart.</p>",
+    "proof": "<p>For a negative dart the inputs coincide. For a positive dart on \\(a\\), use \\(f(a,+)=\\overline{f(a,-)}\\). The <a href=\"#X013156N00002\">reversal</a> changes only the sign, so their underlying edges agree.</p>"
   }
 ]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X017918N00001",
+    "start": 10,
+    "end": 10,
+    "name": "Finset.surprisal",
+    "kind": "Definition",
+    "title": "Surprisal under uniform sampling",
+    "body": "<p>Let \\(s\\subseteq\\Omega\\) be finite and \\(X:\\Omega\\to\\alpha\\). Write \\(P_s\\) for <a href=\"#X015627N00002\">uniform probability</a> on \\(s\\). The surprisal of \\(a\\in\\alpha\\) is \\(I_s(X,a)=-\\log P_s(X=a)\\), with natural logarithm. At zero probability the convention \\(\\log 0=0\\) gives value zero. At any observed value the probability is positive, so the usual logarithmic interpretation applies.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017918N00002",
+    "start": 12,
+    "end": 12,
+    "name": "Finset.entropy",
+    "kind": "Definition",
+    "title": "Entropy on a finite sample",
+    "body": "<p>For a finite sample \\(s\\subseteq\\Omega\\) and \\(X:\\Omega\\to\\alpha\\), its entropy is the average of the <a href=\"#X017918N00001\">surprisal</a> of the value observed,</p><div class=\"formula\">\\(H_s(X)=\\mathbf E_{\\omega\\in s} I_s(X,X(\\omega)).\\)</div><p>The average is uniform and is taken to be zero for an empty sample.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017918N00003",
+    "start": 14,
+    "end": 15,
+    "name": "Finset.condSurprisal",
+    "kind": "Notation",
+    "title": "Surprisal conditional on another variable",
+    "body": "<p>For \\(X:\\Omega\\to\\alpha\\), \\(Y:\\Omega\\to\\beta\\) and a finite sample \\(s\\), put \\(s_Y(\\omega)=\\{\\chi\\in s:Y(\\chi)=Y(\\omega)\\}\\), the <a href=\"#X015627N00001\">fiber of \\(Y\\)</a>. The conditional surprisal at \\(\\omega\\) is \\(I_s(X\\mid Y;\\omega)=I_{s_Y(\\omega)}(X,X(\\omega))\\). Thus the reference sample consists of the outcomes having the specified value of \\(Y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017918N00004",
+    "start": 17,
+    "end": 17,
+    "name": "Finset.condEntropy",
+    "kind": "Definition",
+    "title": "Conditional entropy",
+    "body": "<p>For a finite sample \\(s\\) and variables \\(X,Y\\), set \\(H_s(X\\mid Y)=\\mathbf E_{\\omega\\in s} I_s(X\\mid Y;\\omega)\\). The <a href=\"#X017918N00003\">conditional surprisal</a> is computed on the fiber, then averaged using the original sample weights.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017918N00005",
+    "start": 21,
+    "end": 22,
+    "name": "Finset.surprisal_nonneg",
+    "kind": "Theorem",
+    "title": "Surprisal is nonnegative",
+    "body": "<p>For every finite \\(s\\subseteq\\Omega\\), \\(X:\\Omega\\to\\alpha\\) and \\(a\\in\\alpha\\), \\(I_s(X,a)\\ge0\\).</p>",
+    "proof": "<p>The probability belongs to \\([0,1]\\) by <a href=\"#X015627N00015\">nonnegativity</a> and the <a href=\"#X015627N00016\">upper bound</a>. Its real logarithm is nonpositive, including the value zero by convention. Taking the negative gives the result.</p>"
+  },
+  {
+    "id": "X017918N00006",
+    "start": 24,
+    "end": 24,
+    "name": "Finset.surprisal_const",
+    "kind": "Theorem",
+    "title": "Surprisal of a constant",
+    "body": "<p>For any finite sample \\(s\\) and any \\(a\\), the variable with constant value \\(a\\) has \\(I_s(X,a)=0\\).</p>",
+    "proof": "<p>The probability is \\(\\lvert s\\rvert/\\lvert s\\rvert\\). For nonempty \\(s\\) this is \\(1\\), whose logarithm is zero. For the empty sample the probability is zero by the division convention and the logarithm is again zero.</p>"
+  },
+  {
+    "id": "X017918N00007",
+    "start": 26,
+    "end": 29,
+    "name": "Finset.surprisal_eq_log_sub",
+    "kind": "Theorem",
+    "title": "Counting the outcomes in a fiber",
+    "body": "<p>For \\(\\omega\\in s\\), one has</p><div class=\"formula\">\\(I_s(X,X(\\omega))=\\log\\lvert s\\rvert-\\log\\lvert s_X(\\omega)\\rvert.\\)</div>",
+    "proof": "<p>The probability of \\(X=X(\\omega)\\) is \\(\\lvert s_X(\\omega)\\rvert/\\lvert s\\rvert\\). Both sets contain \\(\\omega\\), so both cardinalities are positive by <a href=\"#X015627N00007\">fiber nonemptiness</a>. Apply the logarithm of a quotient and change sign.</p>"
+  },
+  {
+    "id": "X017918N00008",
+    "start": 31,
+    "end": 35,
+    "name": "Finset.sum_exp_neg_surprisal",
+    "kind": "Theorem",
+    "title": "Normalization of the exponential weights",
+    "body": "<p>For a nonempty finite sample \\(s\\) and \\(X:\\Omega\\to\\alpha\\),</p><div class=\"formula\">\\(\\sum_{a\\in X(s)}\\exp(-I_s(X,a))=1.\\)</div>",
+    "proof": "<p>Each \\(a\\in X(s)\\) has a witness in \\(s\\), hence <a href=\"#X015627N00024\">positive probability</a>. The summand is therefore \\(\\exp(\\log P_s(X=a))=P_s(X=a)\\). The <a href=\"#X015627N00019\">expectation formula on the image</a> identifies the sum of these probabilities with the average of the constant \\(1\\), which is \\(1\\) since \\(s\\) is nonempty.</p>"
+  },
+  {
+    "id": "X017918N00009",
+    "start": 37,
+    "end": 48,
+    "name": "Finset.entropy_le_expect",
+    "kind": "Theorem",
+    "title": "The entropy bound from exponential weights",
+    "body": "<p>Let \\(s\\) be nonempty and finite and let the finite set \\(t\\subseteq\\alpha\\) contain \\(X(s)\\). If \\(\\ell:\\alpha\\to\\mathbf R\\) satisfies \\(\\sum_{a\\in t} e^{-\\ell(a)}\\le1\\), then</p><div class=\"formula\">\\(H_s(X)\\le\\mathbf E_{\\omega\\in s}\\ell(X(\\omega)).\\)</div>",
+    "proof": "<p>Put \\(p_a=P_s(X=a)\\) and \\(q_a=e^{-\\ell(a)}\\). At any observed \\(a\\), \\(p_a&gt;0\\) by <a href=\"#X015627N00024\">positivity</a>. Apply \\(\\log u\\le u-1\\) to \\(u=q_a/p_a\\) to obtain</p><div class=\"formula\">\\(-\\log p_a=\\ell(a)+\\log(q_a/p_a)\\le\\ell(a)+q_a/p_a-1.\\)</div><p>Average this over \\(s\\). By the <a href=\"#X015627N00019\">expectation formula</a>, the correction to the mean of \\(\\ell\\) is bounded by</p><div class=\"formula\">\\(\\sum_{a\\in t}p_a(q_a/p_a)-1\\le\\sum_{a\\in t}q_a-1\\le0.\\)</div><p>Here an unattained value contributes zero to the first sum, while for \\(p_a&gt;0\\) the contribution is \\(q_a\\). This proves the bound.</p>"
+  },
+  {
+    "id": "X017918N00010",
+    "start": 50,
+    "end": 54,
+    "name": "Finset.entropy_le_log_card",
+    "kind": "Theorem",
+    "title": "Entropy and the number of possible values",
+    "body": "<p>Let \\(s\\) be finite and nonempty, and let \\(t\\) be a finite set containing all \\(X(\\omega)\\) for \\(\\omega\\in s\\). Then \\(H_s(X)\\le\\log\\lvert t\\rvert\\).</p>",
+    "proof": "<p>The set \\(t\\) contains an observed value, so \\(m=\\lvert t\\rvert&gt;0\\). Take \\(\\ell\\) constant equal to \\(\\log m\\). Its exponential weights sum to \\(m e^{-\\log m}=1\\). Apply the <a href=\"#X017918N00009\">entropy bound</a> and use that the average of the constant on \\(s\\) is \\(\\log m\\).</p>"
+  },
+  {
+    "id": "X017918N00011",
+    "start": 56,
+    "end": 62,
+    "name": "Finset.entropy_prod_le",
+    "kind": "Theorem",
+    "title": "Subadditivity on a finite sample",
+    "body": "<p>For variables \\(X,Y\\) on a nonempty finite sample \\(s\\), \\(H_s(X,Y)\\le H_s(X)+H_s(Y)\\), where \\(H_s(X,Y)\\) denotes the entropy of the ordered pair.</p>",
+    "proof": "<p>On \\(X(s)\\times Y(s)\\) put \\(\\ell(a,b)=I_s(X,a)+I_s(Y,b)\\). The total exponential weight factors as</p><div class=\"formula\">\\(\\sum_{a,b} e^{-\\ell(a,b)}=\\left(\\sum_a e^{-I_s(X,a)}\\right)\\left(\\sum_b e^{-I_s(Y,b)}\\right)=1\\)</div><p>by <a href=\"#X017918N00008\">normalization</a>. The product contains every observed pair. Apply the <a href=\"#X017918N00009\">exponential weight bound</a> and distribute the expectation over the two summands of \\(\\ell\\). Their means are the respective entropies.</p>"
+  },
+  {
+    "id": "X017918N00012",
+    "start": 64,
+    "end": 65,
+    "name": "Finset.condEntropy_eq_expect",
+    "kind": "Theorem",
+    "title": "Conditional entropy as a mean of fiber entropies",
+    "body": "<p>For every finite sample \\(s\\) and variables \\(X,Y\\),</p><div class=\"formula\">\\(H_s(X\\mid Y)=\\mathbf E_{\\omega\\in s} H_{s_Y(\\omega)}(X).\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X015627N00014\">fiber averaging identity</a> to the function \\((t,\\chi)\\mapsto I_t(X,X(\\chi))\\). The inner average on \\(t=s_Y(\\omega)\\) is \\(H_t(X)\\). The identity replaces that inner average by its value at \\(\\chi=\\omega\\) inside the outer expectation, yielding the <a href=\"#X017918N00004\">definition</a> of conditional entropy.</p>"
+  },
+  {
+    "id": "X017918N00013",
+    "start": 67,
+    "end": 71,
+    "name": "Finset.entropy_eq_add_condEntropy",
+    "kind": "Theorem",
+    "title": "The chain rule for a factor",
+    "body": "<p>If \\(Y\\) factors through \\(X\\), meaning \\(X(\\chi)=X(\\omega)\\) implies \\(Y(\\chi)=Y(\\omega)\\) for all outcomes, then for every finite sample \\(s\\)</p><div class=\"formula\">\\(H_s(X)=H_s(Y)+H_s(X\\mid Y).\\)</div>",
+    "proof": "<p>For \\(\\omega\\in s\\) the \\(X\\)-fiber inside \\(s_Y(\\omega)\\) is precisely \\(s_X(\\omega)\\) by the factor hypothesis. Use the <a href=\"#X017918N00007\">fiber count formula</a> on \\(s\\) and on that \\(Y\\)-fiber. The sum of the two surprisals on the right is</p><div class=\"formula\">\\(\\log\\lvert s\\rvert-\\log\\lvert s_Y(\\omega)\\rvert+\\log\\lvert s_Y(\\omega)\\rvert-\\log\\lvert s_X(\\omega)\\rvert=I_s(X,X(\\omega)).\\)</div><p>Averaging gives the claimed identity, also valid for the empty sample since every average then vanishes.</p>"
+  },
+  {
+    "id": "X017918N00014",
+    "start": 73,
+    "end": 82,
+    "name": "Finset.entropy_prod_add_le",
+    "kind": "Theorem",
+    "title": "Joint entropy with a common factor",
+    "body": "<p>Let \\(Z\\) factor through each of \\(X\\) and \\(Y\\). For every finite sample \\(s\\),</p><div class=\"formula\">\\(H_s(X,Y)+H_s(Z)\\le H_s(X)+H_s(Y).\\)</div>",
+    "proof": "<p>On each fiber \\(s_Z(\\omega)\\) for \\(\\omega\\in s\\), use <a href=\"#X017918N00011\">subadditivity</a>, applicable since the fiber contains \\(\\omega\\). Average using the <a href=\"#X017918N00012\">fiber entropy identity</a> to get</p><div class=\"formula\">\\(H_s((X,Y)\\mid Z)\\le H_s(X\\mid Z)+H_s(Y\\mid Z).\\)</div><p>The variable \\(Z\\) factors through the pair by projection onto \\(X\\). Apply the <a href=\"#X017918N00013\">chain rule</a> to the pair and to each variable separately. Adding \\(2H_s(Z)\\) to the preceding inequality gives the claim.</p>"
+  },
+  {
+    "id": "X017918N00015",
+    "start": 84,
+    "end": 117,
+    "name": "Finset.condEntropy_le_prob_add_of_determines",
+    "kind": "Theorem",
+    "title": "Conditional entropy when a binary event is nearly determined",
+    "body": "<p>Let \\(s\\) be finite and nonempty, \\(E,T,D\\) events and \\(Y\\) a variable. Suppose \\(Y\\) <a href=\"#X013155N00001\">determines</a> \\(T\\) on \\(s\\) and determines \\(E\\) on \\(s\\setminus(T\\cup D)\\). For \\(r\\ge1\\),</p><div class=\"formula\">\\(H_s(E\\mid Y)\\le P_s(T)+r^{-1}+(\\log r)P_s(D),\\)</div><p>where \\(E\\) is viewed as a binary variable.</p>",
+    "proof": "<p>Fix a nonempty \\(Y\\)-fiber \\(t\\). For either truth value \\(b\\) set \\(\\ell(a)=r^{-1}+(\\log r)\\mathbf1_{a=b}\\). Its total weight on the two possible values is \\((1+r^{-1})e^{-1/r}\\le1\\) since \\(1+u\\le e^u\\). Applying the <a href=\"#X017918N00009\">exponential weight bound</a> and the <a href=\"#X015627N00018\">indicator identity</a> gives</p><div class=\"formula\">\\(H_t(E)\\le r^{-1}+(\\log r)P_t(E=b).\\)</div><p>In particular taking the parameter \\(1\\) gives \\(H_t(E)\\le1\\).</p><p>Since \\(Y\\) determines \\(T\\), either \\(T\\) holds on all of \\(t\\) or it holds nowhere there. In the first case \\(P_t(T)=1\\) and the required fiber bound follows from \\(H_t(E)\\le1\\). In the second case \\(E\\) is constant on \\(t\\setminus D\\). Choose the opposite truth value \\(b\\), or either value if \\(t\\setminus D\\) is empty. Then \\(E=b\\) implies \\(D\\) on \\(t\\), so <a href=\"#X015627N00021\">probability monotonicity</a> and \\(\\log r\\ge0\\) give \\(H_t(E)\\le r^{-1}+(\\log r)P_t(D)\\).</p><p>In both cases the stated inequality holds with \\(t\\) in place of \\(s\\) and \\(H_t(E)\\) on the left. Average over \\(\\omega\\in s\\) with \\(t=s_Y(\\omega)\\). Use <a href=\"#X017918N00012\">fiber averaging for entropy</a> and <a href=\"#X015627N00020\">for probabilities</a>, and the nonemptiness of \\(s\\) for the constant term.</p>"
+  }
+]

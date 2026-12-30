@@ -1,0 +1,252 @@
+[
+  {
+    "id": "X013239N00001",
+    "start": 6,
+    "end": 28,
+    "name": "IsCompact.convexHull",
+    "kind": "Theorem",
+    "title": "Compactness of a finite-dimensional convex hull",
+    "body": "<p>Let \\(E\\) be a finite-dimensional real normed vector space and \\(K\\subset E\\) compact. Then \\(\\operatorname{conv}K\\) is compact.</p>",
+    "proof": "<p>For \\(n\\ge0\\) put \\(\\Delta_n=\\{w\\in[0,1]^n:\\sum_i w_i=1\\}\\) and let \\(C_n\\) be the image of \\(\\Delta_n\\times K^n\\) under \\((w,z)\\mapsto\\sum_i w_i z_i\\). The simplex is a closed subset of a compact box, and \\(K^n\\) is compact. Thus \\(C_n\\) is compact by continuity of the finite sum of scalar products.</p><p>Let \\(d=\\dim_{\\mathbb R}E\\). Every point of the convex hull has a representation as a positive convex combination of an affinely independent finite family in \\(K\\). Such a family has at most \\(d+1\\) members. Each weight is at most one because the weights are nonnegative and sum to one. After numbering the family the point therefore belongs to some \\(C_n\\) with \\(n\\le d+1\\). Conversely, the defining combinations for each \\(C_n\\) lie in the convex hull. Hence</p><div class=\"formula\">\\(\\operatorname{conv}K=\\bigcup_{0\\le n\\le d+1}C_n,\\)</div><p>a finite union of compact sets.</p>"
+  },
+  {
+    "id": "X013239N00002",
+    "start": 36,
+    "end": 36,
+    "name": "TopologicalSpace.NonemptyCompacts.instInsert_forMathlib",
+    "kind": "Definition",
+    "title": "Adjoining a point to a compact set",
+    "body": "<p>For a topological space \\(E\\), let \\(\\mathcal K(E)\\) denote the space of nonempty compact subsets, ordered by inclusion and with join given by union. Define insertion of \\(x\\in E\\) into \\(S\\in\\mathcal K(E)\\) by \\(\\operatorname{ins}_x(S)=\\{x\\}\\vee S\\). The singleton is compact, and the union is compact and nonempty.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013239N00003",
+    "start": 38,
+    "end": 39,
+    "name": "TopologicalSpace.NonemptyCompacts.coe_insert",
+    "kind": "Theorem",
+    "title": "The set underlying insertion",
+    "body": "<p>For a topological space \\(E\\), \\(x\\in E\\) and \\(S\\in\\mathcal K(E)\\), the underlying set of \\(\\operatorname{ins}_x(S)\\) is \\(\\{x\\}\\cup S\\).</p>",
+    "proof": "<p>By <a href=\"#X013239N00002\">insertion</a> the compact set is the join of \\(\\{x\\}\\) and \\(S\\), whose underlying set is their union.</p>"
+  },
+  {
+    "id": "X013239N00004",
+    "start": 41,
+    "end": 41,
+    "name": "TopologicalSpace.NonemptyCompacts.mem_sup",
+    "kind": "Theorem",
+    "title": "Membership in a compact union",
+    "body": "<p>Let \\(S,T\\in\\mathcal K(E)\\) for a topological space \\(E\\). Then \\(x\\in S\\vee T\\) if and only if \\(x\\in S\\) or \\(x\\in T\\).</p>",
+    "proof": "<p>The join in <a href=\"#X013239N00002\">the inclusion order</a> is represented by set union. Its membership condition is the indicated disjunction.</p>"
+  },
+  {
+    "id": "X013239N00005",
+    "start": 43,
+    "end": 44,
+    "name": "TopologicalSpace.NonemptyCompacts.mem_insert",
+    "kind": "Theorem",
+    "title": "Membership after adjoining a point",
+    "body": "<p>Let \\(E\\) be a topological space, \\(S\\in\\mathcal K(E)\\) and \\(x,y\\in E\\). Then \\(x\\in\\operatorname{ins}_y(S)\\) if and only if \\(x=y\\) or \\(x\\in S\\).</p>",
+    "proof": "<p>By the <a href=\"#X013239N00003\">underlying set formula</a>, membership means \\(x\\in\\{y\\}\\) or \\(x\\in S\\). The first condition is \\(x=y\\).</p>"
+  },
+  {
+    "id": "X013239N00006",
+    "start": 46,
+    "end": 51,
+    "name": "TopologicalSpace.NonemptyCompacts.induction_of_isClosed",
+    "kind": "Theorem",
+    "title": "Induction on compact sets for a closed condition",
+    "body": "<p>Let \\(E\\) be a topological space and \\(P\\) a property of nonempty compact sets such that \\(\\{S\\in\\mathcal K(E):P(S)\\}\\) is closed in the Vietoris topology. Suppose \\(P\\) holds for every singleton and \\(P(S),P(T)\\) imply \\(P(S\\vee T)\\). Then \\(P\\) holds throughout \\(\\mathcal K(E)\\).</p>",
+    "proof": "<p>The nonempty finite subsets are dense in \\(\\mathcal K(E)\\). It suffices by closedness to verify the assertion on these. A nonempty finite set is the finite join of the singletons of its elements, by <a href=\"#X013239N00004\">the membership formula</a>. Starting with one singleton and adjoining the others successively proves \\(P\\) by the binary join hypothesis.</p>"
+  },
+  {
+    "id": "X013239N00007",
+    "start": 53,
+    "end": 54,
+    "name": "TopologicalSpace.NonemptyCompacts.instCompactIccSpaceOfT1Space",
+    "kind": "Proposition",
+    "title": "Compact intervals in the hyperspace",
+    "body": "<p>If \\(E\\) is a \\(T_1\\) space, every order interval \\([S,T]=\\{K\\in\\mathcal K(E):S\\subseteq K\\subseteq T\\}\\) is compact in the Vietoris topology.</p>",
+    "proof": "<p>The family of nonempty compact subsets contained in the compact set \\(T\\) is compact in the Vietoris hyperspace. The <a href=\"#X006179N00007\">principal upper set</a> of \\(S\\) is closed. Indeed, requiring \\(x\\in K\\) for each \\(x\\in S\\) imposes closed conditions, since the complement of each singleton in \\(E\\) is open and the compact sets contained in that complement form an open set. Intersecting these families gives exactly \\([S,T]\\), a closed subset of a compact space.</p>"
+  },
+  {
+    "id": "X013239N00008",
+    "start": 62,
+    "end": 62,
+    "name": "TopologicalSpace.NonemptyCompacts.instZero_forMathlib",
+    "kind": "Definition",
+    "title": "The zero compact set",
+    "body": "<p>Let \\(E\\) be an additive commutative group equipped with a topology. Define \\(0_{\\mathcal K(E)}=\\{0_E\\}\\). The singleton is nonempty and compact, and it will be the identity for Minkowski addition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013239N00009",
+    "start": 64,
+    "end": 64,
+    "name": "TopologicalSpace.NonemptyCompacts.mem_zero",
+    "kind": "Theorem",
+    "title": "Membership in the zero compact set",
+    "body": "<p>For a topologized additive commutative group \\(E\\) and \\(x\\in E\\), one has \\(x\\in0_{\\mathcal K(E)}\\) if and only if \\(x=0_E\\).</p>",
+    "proof": "<p>This is the membership condition for the <a href=\"#X013239N00008\">singleton defining zero</a>.</p>"
+  },
+  {
+    "id": "X013239N00010",
+    "start": 68,
+    "end": 69,
+    "name": "TopologicalSpace.NonemptyCompacts.instAdd_forMathlib",
+    "kind": "Definition",
+    "title": "Minkowski addition of compact sets",
+    "body": "<p>Let \\(E\\) be an additive commutative group with a topology making addition continuous. For \\(S,T\\in\\mathcal K(E)\\) define</p><div class=\"formula\">\\(S+T=\\{x+y:x\\in S,\\ y\\in T\\}.\\)</div><p>The product \\(S\\times T\\) is nonempty and compact, so its image under continuous addition is nonempty and compact.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013239N00011",
+    "start": 71,
+    "end": 71,
+    "name": "TopologicalSpace.NonemptyCompacts.coe_add",
+    "kind": "Theorem",
+    "title": "The set underlying a Minkowski sum",
+    "body": "<p>Let \\(E\\) be a topologized additive commutative group with continuous addition. For \\(S,T\\in\\mathcal K(E)\\), forgetting the compact-set structure on \\(S+T\\) gives the pointwise sum of the underlying subsets of \\(E\\).</p>",
+    "proof": "<p>The <a href=\"#X013239N00010\">sum</a> is constructed with this pointwise sum as its underlying set. Its compactness and nonemptiness do not change membership.</p>"
+  },
+  {
+    "id": "X013239N00012",
+    "start": 73,
+    "end": 74,
+    "name": "TopologicalSpace.NonemptyCompacts.add_sup",
+    "kind": "Theorem",
+    "title": "Distribution over unions",
+    "body": "<p>In a topologized additive commutative group \\(E\\) with continuous addition, let \\(S,T,U\\in\\mathcal K(E)\\). Then \\(S+(T\\vee U)=(S+T)\\vee(S+U)\\).</p>",
+    "proof": "<p>By the <a href=\"#X013239N00011\">underlying set formula</a> an element on the left is \\(x+y\\) with \\(x\\in S\\) and \\(y\\in T\\cup U\\). Splitting the latter condition gives precisely membership in either \\(S+T\\) or \\(S+U\\), and <a href=\"#X013239N00004\">the join</a> represents their union.</p>"
+  },
+  {
+    "id": "X013239N00013",
+    "start": 76,
+    "end": 81,
+    "name": "TopologicalSpace.NonemptyCompacts.instAddCommMonoid_forMathlib",
+    "kind": "Proposition",
+    "title": "The commutative monoid of compact sets",
+    "body": "<p>Let \\(E\\) be an additive commutative group with a topology making addition continuous. The space \\(\\mathcal K(E)\\) is a commutative monoid under <a href=\"#X013239N00010\">Minkowski addition</a> with <a href=\"#X013239N00008\">zero</a> the singleton at the origin.</p>",
+    "proof": "<p>By <a href=\"#X013239N00011\">passage to underlying sets</a>, either association of three summands consists of the same sums \\(x+y+z\\), by associativity in \\(E\\). Exchanging the two summands preserves each sum by commutativity in \\(E\\). Adding the singleton \\(\\{0\\}\\) on either side fixes the set. Natural multiples are defined by iterating this addition, starting at \\(\\{0\\}\\).</p>"
+  },
+  {
+    "id": "X013239N00014",
+    "start": 85,
+    "end": 90,
+    "name": "TopologicalSpace.NonemptyCompacts.instDistribMulActionReal_forMathlib",
+    "kind": "Proposition",
+    "title": "Dilation as a distributive action",
+    "body": "<p>Let \\(E\\) be a real vector space with a topology making addition and real scalar multiplication continuous. For \\(t\\in\\mathbb R\\) and \\(S\\in\\mathcal K(E)\\) put \\(tS=\\{tx:x\\in S\\}\\). This defines an action of the multiplicative monoid of \\(\\mathbb R\\) on the <a href=\"#X013239N00013\">additive monoid</a> \\(\\mathcal K(E)\\) by endomorphisms.</p>",
+    "proof": "<p>Dilation by fixed \\(t\\) is continuous, so its image of \\(S\\) is compact and nonempty. The identities \\(1S=S\\) and \\((st)S=s(tS)\\) follow from the corresponding vector identities. Since \\(t0=0\\) and \\(t(x+y)=tx+ty\\), dilation preserves the zero compact set and satisfies \\(t(S+T)=tS+tT\\).</p>"
+  },
+  {
+    "id": "X013239N00015",
+    "start": 92,
+    "end": 94,
+    "name": "TopologicalSpace.NonemptyCompacts.instContinuousAdd_forMathlib",
+    "kind": "Proposition",
+    "title": "Continuity of Minkowski addition",
+    "body": "<p>For a topologized additive commutative group \\(E\\) with continuous addition, the map \\(\\mathcal K(E)\\times\\mathcal K(E)\\to\\mathcal K(E)\\) sending \\((S,T)\\) to \\(S+T\\) is continuous.</p>",
+    "proof": "<p>The product operation \\((S,T)\\mapsto S\\times T\\) is continuous for the Vietoris topology. The continuous addition map \\(E\\times E\\to E\\) induces a continuous direct-image map on nonempty compact sets. Their composite is <a href=\"#X013239N00010\">Minkowski addition</a>, since the image of \\(S\\times T\\) is precisely \\(S+T\\).</p>"
+  },
+  {
+    "id": "X013239N00016",
+    "start": 96,
+    "end": 97,
+    "name": "TopologicalSpace.NonemptyCompacts.instContinuousSMulReal_forMathlib",
+    "kind": "Proposition",
+    "title": "Joint continuity of dilation",
+    "body": "<p>Let \\(E\\) be a real vector space with continuous addition and scalar multiplication. Then \\((t,S)\\mapsto tS\\) is continuous from \\(\\mathbb R\\times\\mathcal K(E)\\) to \\(\\mathcal K(E)\\).</p>",
+    "proof": "<p>Use continuity of direct images in a continuous family for the Vietoris topology. Here the compact set varies by the second projection \\((t,S)\\mapsto S\\), and the map on its elements is \\(((t,S),x)\\mapsto tx\\), jointly continuous by hypothesis. Its image is precisely the <a href=\"#X013239N00014\">dilation</a> \\(tS\\).</p>"
+  },
+  {
+    "id": "X013239N00017",
+    "start": 99,
+    "end": 100,
+    "name": "TopologicalSpace.NonemptyCompacts.coe_smul",
+    "kind": "Theorem",
+    "title": "The set underlying a dilation",
+    "body": "<p>For a real vector space \\(E\\) with continuous addition and scalar multiplication, \\(S\\in\\mathcal K(E)\\) and \\(t\\in\\mathbb R\\), the underlying set of \\(tS\\) is the image of \\(S\\) by \\(x\\mapsto tx\\).</p>",
+    "proof": "<p>The <a href=\"#X013239N00014\">action</a> uses pointwise scalar multiplication on the underlying set, hence its elements are exactly the indicated images.</p>"
+  },
+  {
+    "id": "X013239N00018",
+    "start": 102,
+    "end": 103,
+    "name": "TopologicalSpace.NonemptyCompacts.instIsOrderedAddMonoid_forMathlib",
+    "kind": "Proposition",
+    "title": "Monotonicity of addition for inclusion",
+    "body": "<p>For a topologized additive commutative group \\(E\\) with continuous addition, inclusion makes \\(\\mathcal K(E)\\) an ordered additive monoid. In particular \\(S\\subseteq T\\) implies \\(U+S\\subseteq U+T\\).</p>",
+    "proof": "<p>If \\(z=u+x\\) with \\(u\\in U\\) and \\(x\\in S\\), then \\(x\\in T\\), and the same representation gives \\(z\\in U+T\\) by <a href=\"#X013239N00010\">Minkowski addition</a>. The other translation follows by <a href=\"#X013239N00013\">commutativity</a>.</p>"
+  },
+  {
+    "id": "X013239N00019",
+    "start": 105,
+    "end": 106,
+    "name": "TopologicalSpace.NonemptyCompacts.add_smul_le",
+    "kind": "Theorem",
+    "title": "Addition of the dilation factors",
+    "body": "<p>Let \\(E\\) be a real vector space with continuous addition and scalar multiplication, \\(S\\in\\mathcal K(E)\\) and \\(a,b\\in\\mathbb R\\). Then \\((a+b)S\\subseteq aS+bS\\).</p>",
+    "proof": "<p>Every element of \\((a+b)S\\) has the form \\((a+b)x\\) for some \\(x\\in S\\) by <a href=\"#X013239N00017\">pointwise dilation</a>. Writing it as \\(ax+bx\\) gives membership in the sum by using \\(x\\) in both factors.</p>"
+  },
+  {
+    "id": "X013239N00020",
+    "start": 108,
+    "end": 109,
+    "name": "TopologicalSpace.NonemptyCompacts.zero_smul",
+    "kind": "Theorem",
+    "title": "Dilation by zero",
+    "body": "<p>Let \\(E\\) be a real vector space with continuous addition and scalar multiplication. Every \\(S\\in\\mathcal K(E)\\) satisfies \\(0_{\\mathbb R}S=0_{\\mathcal K(E)}\\).</p>",
+    "proof": "<p>All elements of \\(S\\) map to zero under this dilation. Since \\(S\\) is nonempty the image contains zero as well, so the image is the <a href=\"#X013239N00008\">zero singleton</a>.</p>"
+  },
+  {
+    "id": "X013239N00021",
+    "start": 111,
+    "end": 113,
+    "name": "TopologicalSpace.NonemptyCompacts.mem_smul_add_smul",
+    "kind": "Theorem",
+    "title": "Points in a sum of two dilates",
+    "body": "<p>Let \\(E\\) be a real vector space with continuous addition and scalar multiplication. For \\(S,T\\in\\mathcal K(E)\\), \\(a,b\\in\\mathbb R\\) and \\(p\\in E\\),</p><div class=\"formula\">\\(p\\in aS+bT\\ \\Longleftrightarrow\\ \\exists x\\in S,\\ \\exists y\\in T,\\ ax+by=p.\\)</div>",
+    "proof": "<p>By <a href=\"#X013239N00010\">Minkowski addition</a>, membership is a decomposition \\(p=u+v\\) with \\(u\\in aS\\) and \\(v\\in bT\\). Use <a href=\"#X013239N00017\">pointwise dilation</a> to write \\(u=ax\\) and \\(v=by\\) with \\(x\\in S,y\\in T\\). Conversely these choices give such a decomposition.</p>"
+  },
+  {
+    "id": "X013239N00022",
+    "start": 117,
+    "end": 122,
+    "name": "TopologicalSpace.NonemptyCompacts.isClosed_setOf_convex",
+    "kind": "Theorem",
+    "title": "Closedness of the family of convex compact sets",
+    "body": "<p>Let \\(E\\) be a Hausdorff real topological vector space. The convex members of \\(\\mathcal K(E)\\) form a closed set in the Vietoris topology.</p>",
+    "proof": "<p>For fixed \\(a,b\\ge0\\) with \\(a+b=1\\), consider the condition \\(aS+bS\\subseteq S\\). The map \\(S\\mapsto aS+bS\\) is continuous by <a href=\"#X013239N00016\">dilation</a> and <a href=\"#X013239N00015\">addition</a>. Since <a href=\"#X006179N00006\">inclusion is closed</a> on the hyperspace of a Hausdorff space, this condition defines a closed set. By <a href=\"#X013239N00021\">the pointwise description</a>, intersecting these sets over all such \\(a,b\\) imposes exactly convexity.</p>"
+  },
+  {
+    "id": "X013239N00023",
+    "start": 124,
+    "end": 136,
+    "name": "TopologicalSpace.NonemptyCompacts.exists_add_le_sup_add",
+    "kind": "Theorem",
+    "title": "A sum estimate for a convex union",
+    "body": "<p>Let \\(E\\) be a Hausdorff real topological vector space and \\(R,B\\in\\mathcal K(E)\\). Suppose \\(R\\cup B\\) is convex. There exists \\(I\\in\\mathcal K(E)\\) with \\(I\\subseteq R\\), \\(I\\subseteq B\\) and</p><div class=\"formula\">\\(R+B\\subseteq (R\\cup B)+I.\\)</div>",
+    "proof": "<p>For any \\(r\\in R,b\\in B\\), the segment joining them is connected and contained in \\(R\\cup B\\). The compact sets \\(R,B\\) are closed and each meets this segment, so some point of the segment lies in both. Since the two sets are nonempty, \\(I=R\\cap B\\) is therefore nonempty, and it is compact.</p><p>For the given \\(r,b\\) write such a common point as \\(x=sr+tb\\) with \\(s,t\\ge0\\) and \\(s+t=1\\). The reflected point \\(y=sb+tr\\) lies in \\(R\\cup B\\) by convexity. Now \\(r+b=y+x\\), giving the desired <a href=\"#X013239N00010\">Minkowski decomposition</a>.</p>"
+  },
+  {
+    "id": "X013239N00024",
+    "start": 142,
+    "end": 142,
+    "name": "TopologicalSpace.NonemptyCompacts.unitBall",
+    "kind": "Definition",
+    "title": "The closed unit ball as a compact set",
+    "body": "<p>For a normed additive commutative group \\(E\\) with proper metric, write \\(\\mathbb B_E\\) for the member of \\(\\mathcal K(E)\\) represented by \\(\\overline B(0,1)\\). Properness gives compactness, and \\(0\\) belongs to the ball.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013239N00025",
+    "start": 146,
+    "end": 169,
+    "name": "TopologicalSpace.NonemptyCompacts.exists_small_cap",
+    "kind": "Theorem",
+    "title": "Arbitrarily small caps near an extreme point",
+    "body": "<p>Let \\(E\\) be a finite-dimensional real normed vector space and \\(D\\subseteq S\\) nonempty compact subsets of \\(E\\). Suppose \\(S\\) is convex and \\(S\\not\\subseteq\\overline{\\operatorname{conv}}D\\). There exists \\(v\\notin D\\) such that for every \\(r&gt;0\\) one can find nonempty compact sets \\(R,B\\) with \\(R\\) convex and</p><div class=\"formula\">\\(D\\subseteq R\\subsetneq S,\\qquad R\\cup B=S,\\qquad v\\in B\\subseteq\\overline B(v,r).\\)</div>",
+    "proof": "<p>Choose an extreme point \\(v\\) of \\(S\\) outside \\(D\\). Such a point exists because otherwise \\(S\\), the closed convex hull of its extreme points, would be contained in the closed convex hull of \\(D\\). Since \\(v\\) is extreme, \\(S\\setminus\\{v\\}\\) is convex.</p><p>Fix \\(r&gt;0\\) and put</p><div class=\"formula\">\\(K=D\\cup\\big(S\\setminus B(v,r)\\big),\\qquad R=\\operatorname{conv}K,\\qquad B=S\\cap\\overline B(v,r),\\)</div><p>where \\(B(v,r)\\) denotes the open ball. The set \\(K\\) is compact as a union of two compact sets, and \\(R\\) is compact by <a href=\"#X013239N00001\">compactness of convex hulls</a>. It contains \\(D\\), and \\(K\\subseteq S\\setminus\\{v\\}\\) implies \\(R\\subseteq S\\setminus\\{v\\}\\) by convexity, so \\(R\\) is proper. The compact set \\(B\\) contains \\(v\\). Every point of \\(S\\) at distance at least \\(r\\) from \\(v\\) lies in \\(K\\subseteq R\\), while every point at distance at most \\(r\\) lies in \\(B\\). This proves the covering and the radius bound.</p>"
+  }
+]

@@ -25,7 +25,7 @@ def main():
     # Check fully written volumes, including anonymous examples, against the
     # source inventory independently of the progress ledger.
     examples={v:k for k,v in edition['exampleNotes'].items()}
-    individual={vol:Counter() for vol in ('11','3')}
+    individual={vol:Counter() for vol in ('11','3','12')}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
     for key,record in independent.items():
@@ -124,6 +124,8 @@ def main():
                 assert where[i][0]==sid
                 assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
             assert len(section['steps'])==count['subsections']==head['steps']
+            if vol=='12' or sid.startswith('11.4.') or sid in {f'3.2.{i}' for i in range(21,27)}:
+                assert len(head.get('transitions',{}))==len(section['steps']), (sid,'missing introduction')
             if sid in captions:
                 assert len(captions[sid])==len(section['steps']),sid
                 for row,(title,_,_,segments) in zip(captions[sid],section['steps']):
@@ -136,6 +138,7 @@ def main():
             for key, label in head.get('landmarks', []):
                 assert label and where[int(key[1:7])][0] == sid, (sid,key)
             text = ' '.join([head.get('opening',''), head.get('objective',''), head.get('remark',''), head.get('background',''), *head.get('exposition', [])])
+            assert '~P~' not in text, (sid,'unparsed paragraph or formula')
             for j,(_, *paragraphs) in head.get('transitions',{}).items():
                 passage=' '.join(paragraphs)
                 step=section['steps'][int(j)-1]

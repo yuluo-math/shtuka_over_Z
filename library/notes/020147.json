@@ -1,0 +1,222 @@
+[
+  {
+    "id": "X020147N00001",
+    "start": 9,
+    "end": 9,
+    "name": "PlaneNet.TourMark",
+    "kind": "Notation",
+    "title": "Marks on a walk",
+    "body": "<p>A state is a pair \\((s,g)\\in\\mathbf N^2\\) recording a position and a face index. A mark is an ordered pair \\((p,p')\\) whose two entries can each be either a state or the absence symbol \\(\\bot\\). The two slots accommodate information for a dart and for its reverse.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00002",
+    "start": 11,
+    "end": 11,
+    "name": "PlaneNet.TourMark.IsEntry",
+    "kind": "Definition",
+    "title": "Recognizing an entry mark",
+    "body": "<p>A <a href=\"#X020147N00001\">mark</a> is an entry mark if it has the form \\(((t,f),(s,g))\\) with \\(s\\le t\\). Thus both states must be present, and the position in the second slot is at most the position in the first.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00003",
+    "start": 13,
+    "end": 13,
+    "name": "PlaneNet.markOf",
+    "kind": "Definition",
+    "title": "Marking a dart from its two orientations",
+    "body": "<p>Let \\(\\nu\\) assign an optional <a href=\"#X020147N00001\">state</a> to each dart on \\(E\\). Define \\(m_\\nu(d)=(\\nu(d),\\nu(\\bar d))\\). By <a href=\"#X015573N00001\">double reversal</a>, the mark of the reverse is obtained by swapping the two slots.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00004",
+    "start": 17,
+    "end": 21,
+    "name": "PlaneNet.IsStep",
+    "kind": "Definition",
+    "title": "Allowed steps with and without skipping",
+    "body": "<p>Fix a mode in which skipping is either enabled or disabled. The following steps, with natural number coordinates, specify how to read a <a href=\"#X020147N00001\">mark</a>.</p><p>An opening reads \\(((s,g),\\bot)\\) at \\((s,g)\\) and goes to \\((s+1,s+1)\\). A closing reads \\((\\bot,(t,g))\\) at \\((s,t+1)\\) with \\(t&lt;s\\) and goes to \\((s+1,g)\\).</p><p>For a mark \\(((s,g),(t,f))\\) read at \\((s,g)\\), an ordinary step goes to \\((s+1,g)\\) provided skipping is disabled or \\(t\\le s\\). A skip goes to \\((t+1,f)\\) provided skipping is enabled and \\(s&lt;t\\). These four rules exhaust the possible steps.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00005",
+    "start": 23,
+    "end": 25,
+    "name": "PlaneNet.IsRun",
+    "kind": "Definition",
+    "title": "Runs of marked words",
+    "body": "<p>For a fixed skipping mode, a run \\(q\\xrightarrow{l}r\\) through a list \\(l\\) of <a href=\"#X020147N00001\">marks</a> is defined recursively. An empty list requires \\(q=r\\). For a leading mark \\(m\\) and remaining list \\(l'\\), require a state \\(p\\) reached from \\(q\\) by <a href=\"#X020147N00004\">an allowed step</a> at \\(m\\), followed by a run \\(p\\xrightarrow{l'}r\\) in the same mode.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00006",
+    "start": 27,
+    "end": 28,
+    "name": "PlaneNet.TourMark.Encloses",
+    "kind": "Definition",
+    "title": "An entry enclosing a list",
+    "body": "<p>Say a <a href=\"#X020147N00001\">mark</a> \\(m\\) encloses a list \\(l\\) of marks when \\(m=(p,(s,g))\\) with both states present and there is a <a href=\"#X020147N00005\">run</a> through \\(l\\) with skipping enabled from \\((s+1,g)\\) to \\(p\\). This tests the part of the walk lying between the two orientations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00007",
+    "start": 33,
+    "end": 34,
+    "name": "PlaneNet.isRun_append",
+    "kind": "Theorem",
+    "title": "Splitting a run at a concatenation",
+    "body": "<p>For either skipping mode, a <a href=\"#X020147N00005\">run</a> \\(q\\xrightarrow{ll'}r\\) exists if and only if there is a state \\(p\\) with \\(q\\xrightarrow{l}p\\) and \\(p\\xrightarrow{l'}r\\) in that mode.</p>",
+    "proof": "<p>Induct on \\(l\\). For the empty list the intermediate state must be \\(q\\). For a leading mark, a run on either side begins with one allowed step from \\(q\\). For each possible state after that step, apply induction to the remaining prefix followed by \\(l'\\). This gives precisely the intermediate state after the whole prefix. The same reasoning in reverse concatenates the runs.</p>"
+  },
+  {
+    "id": "X020147N00008",
+    "start": 36,
+    "end": 45,
+    "name": "PlaneNet.isRun_opens",
+    "kind": "Theorem",
+    "title": "A reversed list of opening marks",
+    "body": "<p>For \\(n\\ge0\\) let \\(p_i\\) be optional states for \\(0\\le i&lt;n\\). In either mode the reversed list of marks \\((p_i,\\bot)\\) gives a <a href=\"#X020147N00005\">run</a> from \\((0,0)\\) to \\(r\\) if and only if</p><div class=\"formula\">\\(r=(n,n),\\qquad p_i=(n-i-1,n-i-1)\\quad(0\\le i&lt;n).\\)</div>",
+    "proof": "<p>Induct on \\(n\\). At zero the empty run ends at \\((0,0)\\). For length \\(n+1\\) split off the last mark \\((p_0,\\bot)\\) by <a href=\"#X020147N00007\">concatenation</a>. The preceding reversed list uses indices \\(i+1\\) for \\(i&lt;n\\) and by induction ends at \\((n,n)\\) precisely with the prescribed values for those indices. At the final mark only <a href=\"#X020147N00004\">an opening</a> is possible, forcing \\(p_0=(n,n)\\) and endpoint \\((n+1,n+1)\\). Conversely these values give both parts of the run.</p>"
+  },
+  {
+    "id": "X020147N00009",
+    "start": 47,
+    "end": 48,
+    "name": "PlaneNet.IsRun.le",
+    "kind": "Theorem",
+    "title": "Positions in a run never decrease",
+    "body": "<p>For a <a href=\"#X020147N00005\">run</a> \\(q\\xrightarrow{l}r\\) in either mode, the position of \\(q\\) is at most that of \\(r\\). It is also at most the position of every present first slot \\(p\\) in any mark \\((p,o)\\) of \\(l\\).</p>",
+    "proof": "<p>Induct on \\(l\\). For the empty list the endpoints agree and there are no marks. In each <a href=\"#X020147N00004\">step</a> the position increases by one or jumps beyond a strictly larger position. Any present first slot of the current mark equals the starting state of that step. Apply induction to the tail and use transitivity for its endpoint and marks.</p>"
+  },
+  {
+    "id": "X020147N00010",
+    "start": 50,
+    "end": 51,
+    "name": "PlaneNet.TourMark.Encloses.isEntry",
+    "kind": "Theorem",
+    "title": "Enclosure forces an entry",
+    "body": "<p>Every <a href=\"#X020147N00006\">mark enclosing a list</a> is an <a href=\"#X020147N00002\">entry mark</a>.</p>",
+    "proof": "<p>Write the mark as \\(((t,f),(s,g))\\). Its run goes from \\((s+1,g)\\) to \\((t,f)\\), so <a href=\"#X020147N00009\">monotonicity of positions</a> gives \\(s+1\\le t\\). In particular \\(s\\le t\\), which is the entry condition.</p>"
+  },
+  {
+    "id": "X020147N00011",
+    "start": 53,
+    "end": 83,
+    "name": "PlaneNet.IsTour.isRun_iff",
+    "kind": "Theorem",
+    "title": "A walk as a run with optional skips",
+    "body": "<p>Let \\(\\mathcal T(K,l,w)\\) be a <a href=\"#X017904N00001\">walk</a> with entries \\(e_v\\) and remainders \\(r_v\\). Suppose for every \\(d\\in w\\) the <a href=\"#X020147N00003\">mark</a> \\(m_\\nu(\\bar d)\\) is an entry mark exactly when \\(\\bar d\\) belongs to the range of \\(e\\). For any states \\(q,r\\), a run without skipping on the marks of \\(w\\) from \\(q\\) to \\(r\\) exists if and only if there is a run with skipping on the marks of \\(l\\) from \\(q\\) to \\(r\\) and for every \\(v\\in K\\) the mark \\(m_\\nu(e_v)\\) <a href=\"#X020147N00006\">encloses</a> the marks of \\(r_v\\).</p>",
+    "proof": "<p>Induct on the walk, varying the starting state. In the empty case both run conditions require \\(q=r\\). At a pass through \\(d\\), \\(\\bar d\\) is no entry, so its mark is not an entry mark. Thus if \\(m_\\nu(d)=((s,g),(t,f))\\), then \\(t\\le s\\) because the swapped mark fails the entry test. Skipping is impossible and the ordinary step is allowed in either mode. Opening and closing rules already agree. The induction hypothesis on the tail now proves the equivalence.</p><p>At an entry to \\(v\\) the input begins with \\(\\bar e_v\\), followed by a tail \\(l_0\\). Write \\(m_\\nu(e_v)=((t,f),(s,g))\\) with \\(s\\le t\\), as forced by the marking hypothesis. The reverse mark has the two slots exchanged. Without skipping, the first step forces \\(q=(s,g)\\) and moves to \\((s+1,g)\\). By induction on the shorter walk, it remains to run with skipping on \\(r_v e_v l_0\\) and check the other enclosures.</p><p>By <a href=\"#X020147N00007\">splitting this run</a>, the part on \\(r_v\\) must end at \\((t,f)\\) so the entry itself can be read. This is exactly its enclosure condition. Since \\(s\\le t\\), reading \\(e_v\\) then gives \\((t+1,f)\\), leaving the tail run on \\(l_0\\) to \\(r\\). Conversely the enclosure and this tail run reconstruct that run. Moreover enclosure gives \\(s&lt;t\\) by <a href=\"#X020147N00009\">position monotonicity</a>. Thus with skipping enabled, reading \\(\\bar e_v\\) at \\((s,g)\\) jumps directly to \\((t+1,f)\\). This gives precisely the claimed run on the original input together with all enclosures.</p>"
+  },
+  {
+    "id": "X020147N00012",
+    "start": 86,
+    "end": 88,
+    "name": "PlaneNet.HasFaces",
+    "kind": "Definition",
+    "title": "A face index along a word",
+    "body": "<p>Given a dart word \\(w\\) and an assignment \\(\\nu\\) of optional states, a face function is \\(F:\\mathbf N\\to\\mathbf N\\) with \\(F(0)=0\\) for which each position \\(0\\le i&lt;\\operatorname{length}(w)\\) admits the <a href=\"#X020147N00004\">step</a> without skipping</p><div class=\"formula\">\\((i,F(i))\\ \\xrightarrow{m_\\nu(w_i)}\\ (i+1,F(i+1)).\\)</div><p>Only positions through the end of the word enter these conditions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020147N00013",
+    "start": 90,
+    "end": 102,
+    "name": "PlaneNet.isRun_iff_hasFaces",
+    "kind": "Theorem",
+    "title": "Face functions characterize complete runs",
+    "body": "<p>For a word \\(w\\) of length \\(n\\) with <a href=\"#X020147N00003\">marks</a> from \\(\\nu\\), there is a run without skipping from \\((0,0)\\) to \\(r\\) through its marks if and only if a <a href=\"#X020147N00012\">face function</a> \\(F\\) exists with \\(r=(n,F(n))\\).</p>",
+    "proof": "<p>Induct by appending a last dart. For the empty word the endpoint is \\((0,0)\\) and the constant zero function suffices. For \\(wd\\), split the run at the last mark by <a href=\"#X020147N00007\">concatenation</a>. By induction the prefix ends at \\((n,F(n))\\) with \\(F\\) valid there. The last <a href=\"#X020147N00004\">step</a> without skipping must end at \\((n+1,g)\\) for some \\(g\\). Change just \\(F(n+1)\\) to \\(g\\) to obtain a face function for \\(wd\\). Conversely restrict the conditions for \\(wd\\) to the prefix. The induction hypothesis gives its run, and the step at index \\(n\\) supplies the last move and endpoint.</p>"
+  },
+  {
+    "id": "X020147N00014",
+    "start": 108,
+    "end": 109,
+    "name": "PlaneNet.HasFaces.eq_of_some",
+    "kind": "Theorem",
+    "title": "The state recorded by an occurring dart",
+    "body": "<p>Suppose \\(F\\) is a <a href=\"#X020147N00012\">face function</a> for \\(w,\\nu\\), \\(w_i=d\\) and \\(\\nu(d)=p\\) is present. Then \\(p=(i,F(i))\\).</p>",
+    "proof": "<p>The mark has a present first slot. In any permitted <a href=\"#X020147N00004\">step without skipping</a> with such a slot it must be the starting state. The face condition specifies that state as \\((i,F(i))\\).</p>"
+  },
+  {
+    "id": "X020147N00015",
+    "start": 111,
+    "end": 113,
+    "name": "PlaneNet.HasFaces.eq_none_iff",
+    "kind": "Theorem",
+    "title": "Which darts have absent states",
+    "body": "<p>Suppose \\(F\\) is a <a href=\"#X020147N00012\">face function</a> for \\(w,\\nu\\) with \\(w_i=d\\) and \\(w_j=\\bar d\\). Then \\(\\nu(d)=\\bot\\) exactly when \\(j&lt;i\\) and neither \\(m_\\nu(d)\\) nor \\(m_\\nu(\\bar d)\\) is an <a href=\"#X020147N00002\">entry mark</a>.</p>",
+    "proof": "<p>If \\(\\nu(d)\\) is absent, position \\(i\\) must be a closing. The partner has a present state, equal to \\((j,F(j))\\) by <a href=\"#X020147N00014\">the state formula</a>, with \\(j&lt;i\\). Both marks lack a slot, excluding entries. Conversely if both states were present, one of the swapped marks would be an entry by comparison of their positions. They cannot both be absent by <a href=\"#X020147N00004\">the step rules</a>. If only \\(\\nu(\\bar d)\\) were absent, applying the closing argument at \\(j\\) would give \\(i&lt;j\\). Thus \\(j&lt;i\\) forces \\(\\nu(d)\\) absent.</p>"
+  },
+  {
+    "id": "X020147N00016",
+    "start": 115,
+    "end": 117,
+    "name": "PlaneNet.HasFaces.succ_eq",
+    "kind": "Theorem",
+    "title": "Updating the face across a pair of darts",
+    "body": "<p>For a <a href=\"#X020147N00012\">face function</a> \\(F\\) with \\(w_i=d\\), \\(w_j=\\bar d\\), one has</p><div class=\"formula\">\\(F(i+1)=\\begin{cases}F(j)&amp;\\nu(d)=\\bot,\\\\ i+1&amp;\\nu(d)\\ne\\bot,\\ \\nu(\\bar d)=\\bot,\\\\ F(i)&amp;\\text{both states present}.\\end{cases}\\)</div>",
+    "proof": "<p>By <a href=\"#X020147N00004\">the step rules</a>, absence of the first state forces a closing, restoring the face in the second slot, namely \\(F(j)\\) by <a href=\"#X020147N00014\">the state formula</a>. Absence of only the second forces an opening to face \\(i+1\\). With both present the ordinary step leaves the face unchanged because skipping is disabled.</p>"
+  },
+  {
+    "id": "X020147N00017",
+    "start": 119,
+    "end": 132,
+    "name": "PlaneNet.HasFaces.nodup_of_excess_eq_zero",
+    "kind": "Theorem",
+    "title": "Paired multiplicities rule out repeated darts",
+    "body": "<p>If \\(F\\) is a <a href=\"#X020147N00012\">face function</a> for \\(w,\\nu\\) and the <a href=\"#X015573N00006\">oriented excess</a> of the multiset of \\(w\\) is zero, then \\(w\\) has no repeated dart.</p>",
+    "proof": "<p>A dart \\(a\\) whose state is present occurs at most once. Indeed at every occurrence \\(i\\) the state is <a href=\"#X020147N00014\">forced to be</a> \\((i,F(i))\\), which fixes \\(i\\). For any occurring \\(d\\) at least one of \\(\\nu(d),\\nu(\\bar d)\\) is present by <a href=\"#X020147N00004\">the step rules</a>. Since <a href=\"#X015573N00007\">zero excess gives equal counts</a> of \\(d\\) and \\(\\bar d\\), the bound of one occurrence applies to both. Thus every dart in \\(w\\) occurs exactly once.</p>"
+  },
+  {
+    "id": "X020147N00018",
+    "start": 134,
+    "end": 155,
+    "name": "PlaneNet.HasFaces.wordValue_take",
+    "kind": "Theorem",
+    "title": "The value of a prefix is determined by its face",
+    "body": "<p>For a face function \\(F\\) of \\(w,\\nu\\), suppose every occurring \\(d\\) with \\(\\nu(d)=\\bot\\) has \\(\\bar d\\in w\\). Let \\(\\theta:E\\to G\\) be a labeling in a group with \\(\\theta(e(d))=1\\) whenever \\(d\\) or \\(\\bar d\\) occurs and \\(m_\\nu(d)\\) is an entry mark. Write \\(P(i)\\) for the value under \\(\\theta\\) of the first \\(i\\) darts. Then \\(P(i)=P(F(i))\\) for \\(0\\le i\\le\\operatorname{length}(w)\\).</p>",
+    "proof": "<p>Use strong induction on \\(i\\). At zero use \\(F(0)=0\\). For the transition from \\(i\\) to \\(i+1\\) put \\(d=w_i\\). If the step opens a face, \\(F(i+1)=i+1\\) and there is nothing to prove. If both states are present, one of the two marks is an entry, so the edge label is one and \\(F(i+1)=F(i)\\). Thus \\(P(i+1)=P(i)=P(F(i))\\).</p><p>In the closing case the <a href=\"#X020147N00004\">step</a> gives \\(t&lt;i\\), \\(\\nu(d)=\\bot\\), \\(\\nu(\\bar d)=(t,F(i+1))\\) and \\(F(i)=t+1\\). The partner occurs by assumption, so <a href=\"#X020147N00014\">its state</a> forces \\(w_t=\\bar d\\) and \\(F(t)=F(i+1)\\). By induction \\(P(i)=P(t+1)\\). Now</p><div class=\"formula\">\\(P(i+1)=P(t+1)W_\\theta(d)=P(t)=P(F(t))=P(F(i+1)),\\)</div><p>using cancellation of the opposite letters and induction at \\(t\\).</p>"
+  },
+  {
+    "id": "X020147N00019",
+    "start": 157,
+    "end": 176,
+    "name": "PlaneNet.HasFaces.unique",
+    "kind": "Theorem",
+    "title": "Uniqueness of marks from the entry data",
+    "body": "<p>Suppose \\(F,F'\\) are <a href=\"#X020147N00012\">face functions</a> on the same word \\(w\\) for assignments \\(\\nu,\\nu'\\) respectively. Assume every dart in \\(w\\) has its reverse in \\(w\\), and the two assignments agree on whether each occurring dart has an <a href=\"#X020147N00002\">entry mark</a>. Then \\(\\nu(d)=\\nu'(d)\\) for every \\(d\\in w\\).</p>",
+    "proof": "<p>For \\(d\\) and its reverse choose positions \\(i,j\\). By <a href=\"#X020147N00015\">the absent-state criterion</a>, \\(\\nu(d)=\\bot\\) exactly when \\(\\nu'(d)=\\bot\\), since the entry information agrees at both darts. Now show \\(F(i)=F'(i)\\) through the length of the word by strong induction. At zero both vanish. To pass from \\(i\\) to \\(i+1\\), use <a href=\"#X020147N00016\">the update formula</a> at \\(d=w_i\\) and a partner occurrence \\(j\\). The cases agree by the absent-state criterion. An opening gives \\(i+1\\) for both, an ordinary step uses equality at \\(i\\), and a closing uses equality at \\(j&lt;i\\). Finally at each occurrence the two states are either both absent or <a href=\"#X020147N00014\">prescribed</a> by equal positions and faces, proving the result.</p>"
+  },
+  {
+    "id": "X020147N00020",
+    "start": 180,
+    "end": 187,
+    "name": "PlaneNet.wordValue_take_ne_of_opens",
+    "kind": "Theorem",
+    "title": "Distinguishing an opening by a single nontrivial label",
+    "body": "<p>For a dart word \\(w\\), let \\(t(d)\\) be the first index of \\(d\\) or the length of \\(w\\) if it is absent. Let \\(d\\in w\\) with \\(t(d)&lt;t(\\bar d)\\). Label the edge of \\(d\\) by \\(g\\ne1\\) in a group and all other edges by \\(1\\). For every \\(j\\le t(d)\\) the first \\(j\\) letters have a different value from the first \\(t(d)+1\\) letters.</p>",
+    "proof": "<p>No such prefix of length \\(j\\) contains \\(d\\) or \\(\\bar d\\). These are <a href=\"#X015573N00002\">the only darts</a> on that edge, so <a href=\"#X015573N00030\">its value is one</a>. The same holds at length \\(t(d)\\). Appending \\(d\\) multiplies by \\(g\\) or \\(g^{-1}\\) according to its sign, both nontrivial. Hence the longer prefix has different value.</p>"
+  },
+  {
+    "id": "X020147N00021",
+    "start": 189,
+    "end": 206,
+    "name": "PlaneNet.wordValue_take_eq_of_closes",
+    "kind": "Theorem",
+    "title": "Identifying prefixes at a closing by triviality of the center",
+    "body": "<p>Let \\(G\\) have trivial center and \\(w\\) have no repeated darts. For \\(d\\in w\\) put \\(i=t(d)\\), \\(j=t(\\bar d)\\) using <a href=\"#X020147N00020\">first indices</a>, and suppose \\(j&lt;i\\). Let \\(\\psi:E\\to G\\) have the property that replacing its value on the edge of \\(d\\) by any element of \\(G\\) always gives total word value one. Write \\(P(k)\\) for the value of the first \\(k\\) darts under \\(\\psi\\). Then</p><div class=\"formula\">\\(P(i)=P(j+1),\\qquad P(i+1)=P(j).\\)</div>",
+    "proof": "<p>Write \\(w=A\\bar d B d C\\). Since there are no repetitions, <a href=\"#X015573N00025\">changing the distinguished edge</a> does not affect any of \\(A,B,C\\). Write \\(a,b,c\\) for their values. Choose the changed label or its inverse according to the sign so that \\(\\bar d\\) contributes \\(g\\). For all \\(g\\in G\\) the assumption gives \\(a(gbg^{-1})c=1\\). Comparing with the case \\(g=1\\) and cancelling yields \\(gbg^{-1}=b\\). Thus \\(b\\) is central, so \\(b=1\\). The prefix just before \\(d\\) has the same value as the one just after \\(\\bar d\\). Including \\(d\\) cancels its reverse, giving the second equality.</p>"
+  },
+  {
+    "id": "X020147N00022",
+    "start": 208,
+    "end": 257,
+    "name": "PlaneNet.exists_hasFaces",
+    "kind": "Theorem",
+    "title": "Constructing bounded face data from word identities",
+    "body": "<p>Let \\(w\\) be a dart word with no repetitions and with \\(\\bar d\\in w\\) for every \\(d\\in w\\). Let \\(A\\) be a set of entry darts such that \\((\\bar d,d)\\) is a subsequence of \\(w\\) for each \\(d\\in A\\). Suppose \\(W_\\psi(w)=1\\) for every labeling in the free group on two generators that gives label \\(1\\) to every edge of an entry. If \\(\\operatorname{length}(w)&lt;n\\), there are an optional-state assignment \\(\\nu\\) and a <a href=\"#X020147N00012\">face function</a> \\(F\\) with \\(F(\\operatorname{length}(w))=0\\), such that \\(m_\\nu(d)\\) is an <a href=\"#X020147N00002\">entry mark</a> exactly for \\(d\\in A\\) and every present \\(\\nu(d)\\) has both coordinates less than \\(n\\).</p>",
+    "proof": "<p>Write \\(t(d)\\) for the <a href=\"#X020147N00020\">first index</a> and \\(P_i\\) for the function sending each allowed labeling to the word value of the first \\(i\\) darts. Let \\(F(i)\\) be the least \\(j\\) with \\(P_j=P_i\\). Then \\(F(i)\\le i\\), equal prefix functions have equal \\(F\\)-values, and \\(F(0)=0\\). The hypothesis says the final prefix function is \\(P_0\\), so the final face is zero.</p><p>Call an edge a chord if no entry uses it. An occurrence \\(d\\) of an edge that is not a chord contributes one to every allowed labeling. Hence \\(F(t(d)+1)=F(t(d))\\). For a chord with \\(i=t(d)&lt;t(\\bar d)\\), the labeling supported on its edge with one free generator is allowed. By <a href=\"#X020147N00020\">the opening test</a>, \\(P_{i+1}\\) differs from all previous prefix functions. Hence \\(F(i+1)=i+1\\).</p><p>For a chord with \\(j=t(\\bar d)&lt;i=t(d)\\), changing its label arbitrarily preserves the entry condition. The free group on two generators has trivial center. Apply <a href=\"#X020147N00021\">the closing test</a> to every allowed labeling, obtaining \\(P_i=P_{j+1}\\) and \\(P_{i+1}=P_j\\). Thus \\(F(i)=F(j+1)=j+1\\) by the opening case for \\(\\bar d\\), and \\(F(i+1)=F(j)\\).</p><p>Define \\(\\nu(d)=\\bot\\) when the edge is a chord and \\(t(\\bar d)\\le t(d)\\). Otherwise put \\(\\nu(d)=(t(d),F(t(d)))\\). Present states are bounded by \\(F(t(d))\\le t(d)\\le\\operatorname{length}(w)&lt;n\\). A chord has at least one absent slot in its mark. On every other edge, <a href=\"#X015573N00002\">the two orientations</a> and the prescribed order of entry pairs show exactly the later dart is an entry. Both slots are present and only that later dart satisfies the mark inequality. Thus the entry test holds even for absent darts, which lie on chords.</p><p>For an occurring dart its index is its first index by distinctness. On an entry edge the face remains unchanged, giving an ordinary step without skipping. The earlier occurrence of a chord has an absent second slot and opens the new face. At the later occurrence the first slot is absent and the identities \\(F(i)=j+1\\), \\(F(i+1)=F(j)\\) give exactly the closing step. These cases verify all required transitions.</p>"
+  }
+]

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "X020146N00001",
+    "start": 12,
+    "end": 16,
+    "name": "PlaneNet.sum_eq_sum_card_lt",
+    "kind": "Theorem",
+    "title": "Summing by integer levels",
+    "body": "<p>Let \\(S\\) be finite and suppose \\(f(x)\\in\\mathbf N\\) satisfies \\(f(x)\\le B\\) on \\(S\\). Then</p><div class=\"formula\">\\(\\sum_{x\\in S} f(x)=\\sum_{t=0}^{B-1}\\#\\{x\\in S:t&lt;f(x)\\}.\\)</div>",
+    "proof": "<p>Expand each count on the right as the sum over \\(x\\in S\\) of the indicator of \\(t&lt;f(x)\\). Interchange the finite sums. For fixed \\(x\\), the integers \\(0\\le t&lt;B\\) satisfying \\(t&lt;f(x)\\) are exactly \\(0,\\ldots,f(x)-1\\), since \\(f(x)\\le B\\). This gives \\(f(x)\\) terms, including none when \\(f(x)=0\\).</p>"
+  },
+  {
+    "id": "X020146N00002",
+    "start": 19,
+    "end": 19,
+    "name": "PlaneNet.Precedes",
+    "kind": "Definition",
+    "title": "Alternating the order of names",
+    "body": "<p>On a linearly ordered set \\(N\\) of names define \\(x\\prec_s y\\) at stage \\(s\\in\\mathbf N\\) by \\(x&lt;y\\) when \\(s\\) is even and \\(y&lt;x\\) when \\(s\\) is odd. We say \\(y\\) is later than \\(x\\) at that stage. Alternating the order lets both endpoints of a pair be considered first over two consecutive stages.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00003",
+    "start": 21,
+    "end": 25,
+    "name": "PlaneNet.wellFounded_precedes",
+    "kind": "Theorem",
+    "title": "Recursion from later names",
+    "body": "<p>For finite linearly ordered \\(N\\) and any \\(s\\ge0\\), the relation \\(R(y,x)\\) defined by \\(x\\prec_s y\\) is well-founded.</p>",
+    "proof": "<p>By <a href=\"#X020146N00002\">the parity rule</a>, \\(R\\) is the strict greater-than relation at an even stage and the strict less-than relation at an odd stage. Both are well-founded on a finite linear order.</p>"
+  },
+  {
+    "id": "X020146N00004",
+    "start": 31,
+    "end": 34,
+    "name": "PlaneNet.IsNextName",
+    "kind": "Definition",
+    "title": "The rule for choosing a new name",
+    "body": "<p>Let \\(N\\) be linearly ordered, \\(s\\in\\mathbf N\\), \\(x\\in N\\) and \\(P\\) a predicate on \\(N\\). A name \\(n\\) is a permissible next name of \\(x\\) if \\(n=x\\) or \\(P(n)\\), if \\(n\\not\\prec_s x\\), and if \\(n\\not\\prec_s m\\) for every \\(m\\) satisfying \\(P\\). Thus one takes the last element in the <a href=\"#X020146N00002\">stage order</a> among \\(x\\) and all candidates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00005",
+    "start": 36,
+    "end": 38,
+    "name": "PlaneNet.IsNextName.congr",
+    "kind": "Theorem",
+    "title": "Only later candidates matter",
+    "body": "<p>Suppose \\(n\\) is a <a href=\"#X020146N00004\">permissible next name</a> of \\(x\\) at stage \\(s\\) for \\(P\\), and \\(P(m)\\leftrightarrow Q(m)\\) whenever \\(x\\prec_s m\\). Then \\(n\\) is a permissible next name for \\(Q\\).</p>",
+    "proof": "<p>If \\(n=x\\) it is a candidate automatically. Otherwise \\(n\\not\\prec_s x\\) gives \\(x\\prec_s n\\), so \\(P(n)\\) implies \\(Q(n)\\). If a later \\(m\\) than \\(n\\) satisfied \\(Q\\), it would also be later than \\(x\\) and hence satisfy \\(P\\), contradicting maximality. The comparison of \\(n\\) with \\(x\\) is unchanged.</p>"
+  },
+  {
+    "id": "X020146N00006",
+    "start": 40,
+    "end": 41,
+    "name": "PlaneNet.IsNextName.unique",
+    "kind": "Theorem",
+    "title": "Uniqueness of the next name",
+    "body": "<p>For a fixed linearly ordered name set, stage, predicate and current name, two <a href=\"#X020146N00004\">permissible next names</a> \\(n,n'\\) are equal.</p>",
+    "proof": "<p>Since \\(n'\\) is either the current name or satisfies the predicate, the maximality conditions on \\(n\\) exclude \\(n\\prec_s n'\\). The reverse comparison is excluded by maximality of \\(n'\\). The <a href=\"#X020146N00002\">stage order</a> is linear in either parity, so \\(n=n'\\).</p>"
+  },
+  {
+    "id": "X020146N00007",
+    "start": 44,
+    "end": 53,
+    "name": "PlaneNet.exists_forall_isNextName",
+    "kind": "Theorem",
+    "title": "Choosing names with a fixed target",
+    "body": "<p>For a finite linearly ordered \\(N\\), a stage \\(s\\) and any relation \\(H\\) on \\(N\\), there exists \\(T:N\\to N\\) such that for each \\(n\\) the value \\(T(n)\\) is the <a href=\"#X020146N00004\">permissible next name</a> of \\(n\\) for the predicate \\(T(m)=m\\) and \\(H(n,m)\\).</p>",
+    "proof": "<p>Using <a href=\"#X020146N00003\">well-founded recursion</a>, define \\(S(n)\\) by</p><div class=\"formula\">\\(S(n)\\quad\\Longleftrightarrow\\quad\\forall m,\\ n\\prec_s m\\ \\land\\ H(n,m)\\ \\Longrightarrow\\ \\neg S(m).\\)</div><p>All recursive calls are at later names. Choose \\(T(n)\\) last among \\(n\\) and those \\(m\\) with \\(S(m)\\) and \\(H(n,m)\\), a nonempty finite set. Then \\(T(n)=n\\) exactly when \\(S(n)\\) holds. Indeed if \\(S(n)\\) holds there is no later candidate, and if it fails there is a later candidate preventing \\(n\\) from being last. Replacing \\(S(m)\\) in the selection rule by \\(T(m)=m\\) gives the assertion.</p>"
+  },
+  {
+    "id": "X020146N00008",
+    "start": 60,
+    "end": 60,
+    "name": "PlaneNet.innerDarts",
+    "kind": "Definition",
+    "title": "Internal darts",
+    "body": "<p>For vertex lists \\(M_v\\) indexed by finite \\(V\\), let \\(I(M)\\) be the finite set of distinct darts \\(d\\) in the <a href=\"#X013156N00005\">total multiset</a> for which \\(\\bar d\\) is also present. Both orientations of a paired edge belong to \\(I(M)\\), and unpaired boundary darts are excluded.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00009",
+    "start": 64,
+    "end": 67,
+    "name": "PlaneNet.mem_innerDarts",
+    "kind": "Theorem",
+    "title": "Testing for an internal dart at its two vertices",
+    "body": "<p>Suppose \\(V\\) is finite and nonempty. Write \\(\\tau(d)\\) for <a href=\"#X015573N00039\">the chosen incident vertex</a> of \\(d\\). Then \\(d\\in I(M)\\) if and only if \\(d\\in M_{\\tau(d)}\\) and \\(\\bar d\\in M_{\\tau(\\bar d)}\\).</p>",
+    "proof": "<p>For each dart its occurrence anywhere implies its occurrence at the chosen vertex, by the choice property. Conversely that vertex itself witnesses occurrence. Apply this equivalence to both tests in the <a href=\"#X020146N00008\">internal set</a>, since membership in the total multiset means occurrence in some list.</p>"
+  },
+  {
+    "id": "X020146N00010",
+    "start": 77,
+    "end": 78,
+    "name": "PlaneNet.dartCount",
+    "kind": "Definition",
+    "title": "Counting internal darts by endpoint names",
+    "body": "<p>Let \\(V\\) be finite and nonempty, \\(M_v\\) vertex lists and \\(a:V\\to N\\) a naming. Write \\(u(d)=a(\\tau(d))\\) using the <a href=\"#X015573N00039\">chosen vertex</a>. For a decidable relation \\(R\\) on names define</p><div class=\"formula\">\\(C_a(R)=\\#\\{d\\in I(M):R(u(d),u(\\bar d))\\}.\\)</div><p>We write \\(C_a(m,n)\\) for the count with those two specified endpoint names. This counts oriented darts, so both orientations may contribute to a symmetric relation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00011",
+    "start": 82,
+    "end": 82,
+    "name": "PlaneNet.clusterMass",
+    "kind": "Definition",
+    "title": "Mass of a cluster",
+    "body": "<p>For finite nonempty \\(V\\), vertex lists \\(M\\), a naming \\(a:V\\to N\\) and parameter \\(G\\in\\mathbf N\\), define the mass of the cluster with name \\(n\\) by</p><div class=\"formula\">\\(\\mu_a(n)=4\\#\\{v:a(v)=n\\}+G C_a((m,m')\\mapsto m=n,\\ m'\\ne n).\\)</div><p>The <a href=\"#X020146N00010\">dart count</a> here requires both displayed conditions. Thus the mass measures the number of vertices and the weighted number of outward darts.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00012",
+    "start": 86,
+    "end": 86,
+    "name": "PlaneNet.IsHeavyNeighbour",
+    "kind": "Definition",
+    "title": "A heavy neighbor",
+    "body": "<p>With \\(G\\), \\(M\\), \\(a\\) as in the <a href=\"#X020146N00011\">mass definition</a>, say \\(n\\) is a heavy neighbor of \\(m\\) if</p><div class=\"formula\">\\(\\mu_a(m)&lt;48G C_a(m,n).\\)</div><p>This criterion compares the connecting darts with the mass at the source, so interchanging the two names can change the answer.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00013",
+    "start": 91,
+    "end": 93,
+    "name": "PlaneNet.exists_dart",
+    "kind": "Theorem",
+    "title": "An internal dart realizing a positive count",
+    "body": "<p>In the <a href=\"#X020146N00010\">endpoint notation</a>, if \\(r C_a(m,n)\\ne0\\) for \\(r\\in\\mathbf N\\), some \\(d\\in I(M)\\) has \\(u(d)=m\\) and \\(u(\\bar d)=n\\).</p>",
+    "proof": "<p>The nonzero product forces \\(C_a(m,n)\\ne0\\). Thus the finite set counted by it is nonempty. Any member satisfies both endpoint equalities by definition.</p>"
+  },
+  {
+    "id": "X020146N00014",
+    "start": 95,
+    "end": 98,
+    "name": "PlaneNet.sum_clusterMass",
+    "kind": "Theorem",
+    "title": "Total mass on a collection of names",
+    "body": "<p>For finite nonempty \\(V\\) with vertex lists \\(M\\), parameter \\(G\\), naming \\(a\\) and a finite set \\(K\\) of names,</p><div class=\"formula\">\\(\\sum_{n\\in K}\\mu_a(n)=4\\#\\{v:a(v)\\in K\\}+G C_a((m,m')\\mapsto m\\in K\\land m'\\ne m).\\)</div>",
+    "proof": "<p>Expand <a href=\"#X020146N00011\">the mass</a> and write counts as sums of indicators. Interchange the sums over names and vertices in the first term. Each vertex contributes once if its name lies in \\(K\\) and zero otherwise. In the <a href=\"#X020146N00010\">dart term</a> each internal dart contributes at the unique index \\(n=u(d)\\) precisely when that index is in \\(K\\) and \\(u(\\bar d)\\ne u(d)\\). Collecting the constant coefficients gives the formula.</p>"
+  },
+  {
+    "id": "X020146N00015",
+    "start": 101,
+    "end": 103,
+    "name": "PlaneNet.dartCount_swap",
+    "kind": "Theorem",
+    "title": "Reversing the two arguments of a dart count",
+    "body": "<p>For <a href=\"#X020146N00010\">endpoint counts</a> associated to \\(M,a\\) and any decidable relation \\(R\\) on the names, put \\(R^{\\mathrm{op}}(m,n)=R(n,m)\\). Then \\(C_a(R^{\\mathrm{op}})=C_a(R)\\).</p>",
+    "proof": "<p>The map \\(d\\mapsto\\bar d\\) is a bijection by <a href=\"#X015573N00001\">double reversal</a>. By <a href=\"#X020146N00009\">the internal dart test</a> it preserves the internal set and switches the two endpoint names. Hence it restricts to a bijection between the two sets being counted.</p>"
+  },
+  {
+    "id": "X020146N00016",
+    "start": 106,
+    "end": 110,
+    "name": "PlaneNet.dartCount_le",
+    "kind": "Theorem",
+    "title": "A degree bound for darts with prescribed sources",
+    "body": "<p>Suppose \\(V\\) is finite and nonempty and each \\(M_v\\) has length at most four. For \\(a:V\\to N\\) and a predicate \\(P\\) on names,</p><div class=\"formula\">\\(C_a((m,n)\\mapsto P(m))\\le4\\#\\{v:P(a(v))\\}.\\)</div>",
+    "proof": "<p>Each counted dart belongs to the <a href=\"#X020146N00009\">list at its chosen vertex</a>, and that vertex satisfies \\(P(a(v))\\). Thus the counted set is contained in the union of the sets of darts in those lists. Each set has size at most its list length, hence at most four. The union bound gives the inequality.</p>"
+  },
+  {
+    "id": "X020146N00017",
+    "start": 112,
+    "end": 147,
+    "name": "PlaneNet.GenusLE.mul_dartCount_le",
+    "kind": "Theorem",
+    "title": "A weighted estimate for darts between connected clusters",
+    "body": "<p>Let \\(V\\) be finite and nonempty, \\(M\\) have <a href=\"#X013156N00017\">genus at most \\(\\gamma\\)</a> and \\(\\mathcal D(M)\\) have no repetitions. Let \\(a:V\\to N\\) have <a href=\"#X013156N00007\">connected</a> fibers with their restricted vertex lists, where \\(N\\) is finite and linearly ordered. Let \\(r,B\\in\\mathbf N\\), \\(w:N\\to\\mathbf N\\) with \\(w(n)\\le B\\) and \\(P\\) a predicate on \\(N\\). Suppose \\(r C_a(m,n)\\le w(m)\\) whenever \\(m\\ne n\\) and \\(P(m),P(n)\\) hold. Then</p><div class=\"formula\">\\(r C_a((m,n)\\mapsto m\\ne n\\land P(m)\\land P(n))\\le10\\sum_{n\\in N}w(n)+12\\gamma B.\\)</div>",
+    "proof": "<p>The set \\(N\\) is nonempty since \\(V\\) is. By <a href=\"#X015573N00038\">the distinctness criterion</a>, the lists on each fiber still have no repetitions. <a href=\"#X017902N00006\">Contract each fiber</a> to a word \\(o_n\\). Using the natural bijection of the disjoint union of fibers with \\(V\\), the new family has <a href=\"#X017902N00007\">no repeated darts</a> and <a href=\"#X017902N00009\">genus at most \\(\\gamma\\)</a>. Its boundary rule says \\(d\\in o_n\\) exactly when \\(d\\) occurs in the fiber and \\(\\bar d\\) does not. Thus \\(o_n\\) has no opposite pair.</p><p>Let \\(T\\) consist of the ordered pairs in the displayed count and put \\(b(m,n)=r C_a(m,n)\\). By hypothesis and <a href=\"#X020146N00015\">reversal</a>, \\(b(m,n)\\) is bounded by both \\(w(m)\\) and \\(w(n)\\) on \\(T\\). If it is positive, choose <a href=\"#X020146N00013\">a witnessing dart</a>. Since the two fibers differ and the original incidence is unique, its reverse cannot occur in the first fiber nor the dart in the second. Thus \\(d\\in o_m\\) and \\(\\bar d\\in o_n\\).</p><p>For each \\(0\\le t&lt;B\\) the pairs in \\(T\\) with \\(t&lt;b(m,n)\\) therefore form adjacent ordered pairs among the names satisfying \\(t&lt;w(n)\\). The <a href=\"#X017903N00012\">adjacency bound</a> gives</p><div class=\"formula\">\\(\\#\\{(m,n)\\in T:t&lt;b(m,n)\\}\\le10\\#\\{n:t&lt;w(n)\\}+12\\gamma.\\)</div><p>Each dart counted in the statement has exactly one endpoint pair in \\(T\\), so the left side of the desired estimate is \\(\\sum_{(m,n)\\in T}b(m,n)\\). Sum the last inequalities over \\(t\\) and use <a href=\"#X020146N00001\">integer levels</a> on both sides, valid because all \\(b(m,n),w(n)\\) lie between zero and \\(B\\).</p>"
+  },
+  {
+    "id": "X020146N00018",
+    "start": 153,
+    "end": 153,
+    "name": "PlaneNet.nextName",
+    "kind": "Definition",
+    "title": "The update of a cluster name",
+    "body": "<p>For finite nonempty \\(V\\) with vertex lists \\(M\\), finite linearly ordered \\(N\\), a naming \\(a:V\\to N\\) and parameters \\(G,s\\in\\mathbf N\\), choose \\(T:N\\to N\\) by <a href=\"#X020146N00007\">the fixed-target rule</a> with \\(H(m,n)\\) meaning that \\(n\\) is a <a href=\"#X020146N00012\">heavy neighbor</a> of \\(m\\). Denote this update by \\(T_{G,s,a}\\) when the stage matters. A vertex carrying \\(m\\) is assigned \\(T(m)\\) in the next stage.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00019",
+    "start": 159,
+    "end": 161,
+    "name": "PlaneNet.isNextName_nextName",
+    "kind": "Theorem",
+    "title": "Characterization of the chosen update",
+    "body": "<p>For the <a href=\"#X020146N00018\">update</a> \\(T\\) and each name \\(n\\), \\(T(n)\\) is the <a href=\"#X020146N00004\">permissible next name</a> for candidates \\(m\\) satisfying \\(T(m)=m\\) and \\(\\mu_a(n)&lt;48G C_a(n,m)\\).</p>",
+    "proof": "<p>This is <a href=\"#X020146N00007\">the selection property</a> of the chosen map, with the relation expanded by <a href=\"#X020146N00012\">the heavy neighbor condition</a>.</p>"
+  },
+  {
+    "id": "X020146N00020",
+    "start": 163,
+    "end": 165,
+    "name": "PlaneNet.next_next_eq_and_isHeavy_next",
+    "kind": "Theorem",
+    "title": "Moving names have fixed heavy targets",
+    "body": "<p>If the <a href=\"#X020146N00018\">update</a> satisfies \\(T(n)\\ne n\\), then \\(T(T(n))=T(n)\\) and \\(\\mu_a(n)&lt;48G C_a(n,T(n))\\).</p>",
+    "proof": "<p>By <a href=\"#X020146N00019\">the update characterization</a>, either the chosen value is \\(n\\) or it satisfies both candidate conditions. The premise excludes the first case, yielding the two assertions.</p>"
+  },
+  {
+    "id": "X020146N00021",
+    "start": 167,
+    "end": 169,
+    "name": "PlaneNet.mul_dartCount_le_clusterMass",
+    "kind": "Theorem",
+    "title": "An upper bound between stationary names",
+    "body": "<p>For the <a href=\"#X020146N00018\">update</a> \\(T\\) at stage \\(s\\), suppose \\(m\\prec_s n\\), \\(T(m)=m\\) and \\(T(n)=n\\). Then \\(48G C_a(m,n)\\le\\mu_a(m)\\).</p>",
+    "proof": "<p>If this bound failed, \\(n\\) would be a <a href=\"#X020146N00012\">heavy neighbor</a> of \\(m\\) and also a fixed point. By <a href=\"#X020146N00019\">the last-candidate rule</a>, \\(T(m)\\) could not precede \\(n\\). This contradicts \\(T(m)=m\\prec_s n\\).</p>"
+  },
+  {
+    "id": "X020146N00022",
+    "start": 171,
+    "end": 176,
+    "name": "PlaneNet.sum_clusterMass_le",
+    "kind": "Theorem",
+    "title": "The mass of moving names",
+    "body": "<p>Let \\(K\\) be a finite set of names such that \\(T(m)\\ne m\\) for every \\(m\\in K\\) under the <a href=\"#X020146N00018\">update</a>. Then</p><div class=\"formula\">\\(\\sum_{m\\in K}\\mu_a(m)\\le48G C_a((m,n)\\mapsto m\\in K\\land n=T(m)).\\)</div>",
+    "proof": "<p>Each name moves to a <a href=\"#X020146N00020\">heavy target</a>, so \\(\\mu_a(m)\\le48G C_a(m,T(m))\\). Sum these inequalities and interchange the sums over names and darts. A given dart contributes exactly when its source belongs to \\(K\\) and its target is the image of that source, yielding the displayed count.</p>"
+  },
+  {
+    "id": "X020146N00023",
+    "start": 178,
+    "end": 192,
+    "name": "PlaneNet.clusterMass_next_le",
+    "kind": "Theorem",
+    "title": "A single update increases mass by at most a factor of forty-nine",
+    "body": "<p>For the <a href=\"#X020146N00018\">update</a> \\(T\\) and any \\(n\\in N\\), the <a href=\"#X020146N00011\">mass</a> for the new naming satisfies \\(\\mu_{T\\circ a}(n)\\le49\\mu_a(n)\\).</p>",
+    "proof": "<p>Put \\(K=\\{m:m\\ne n,\\ T(m)=n\\}\\). Each member moves, so by <a href=\"#X020146N00022\">the moving mass bound</a>,</p><div class=\"formula\">\\(\\sum_{m\\in K}\\mu_a(m)\\le48G C_a((m,m')\\mapsto m\\in K\\land m'=n).\\)</div><p>By <a href=\"#X020146N00015\">reversal</a> the count is at most the number of darts going from \\(n\\) to a different name. Thus the sum is at most \\(48\\mu_a(n)\\).</p><p>Each vertex gaining the new name \\(n\\) had its old name in \\(K\\cup\\{n\\}\\). Each dart counted in the new mass has its old source in that set and its old target distinct from that source, since distinct new names cannot come from equal old names. By <a href=\"#X020146N00014\">the total mass formula</a>, the new mass is therefore at most \\(\\mu_a(n)+\\sum_{m\\in K}\\mu_a(m)\\), giving the bound.</p>"
+  },
+  {
+    "id": "X020146N00024",
+    "start": 194,
+    "end": 211,
+    "name": "PlaneNet.card_cut_next_le",
+    "kind": "Theorem",
+    "title": "The decrease of the cut in one update",
+    "body": "<p>Fix the <a href=\"#X020146N00018\">update</a> \\(T\\) and use the <a href=\"#X020146N00010\">count</a> \\(C=C_a\\) for the old naming. Put \\(L(m,n)\\) for \\(m\\ne n\\) and at least one of \\(T(m)\\ne m\\), \\(T(n)\\ne n\\). Then</p><div class=\"formula\">\\(48G C((m,n)\\mapsto T(m)\\ne T(n))+G C(L)\\le48G C((m,n)\\mapsto m\\ne n).\\)</div>",
+    "proof": "<p>Write \\(K=\\{m:T(m)\\ne m\\}\\), \\(P(m,n)\\) for \\(m\\in K\\) and \\(n\\ne m\\), and \\(J(m,n)\\) for \\(m\\in K\\) and \\(n=T(m)\\). By <a href=\"#X020146N00015\">reversal</a>, \\(C(L)\\le C(P)+C(P^{\\mathrm{op}})=2C(P)\\). A pair satisfying \\(J\\) joins a moving source to a <a href=\"#X020146N00020\">fixed target</a>. Thus \\(J\\) and \\(J^{\\mathrm{op}}\\) are disjoint, and neither can remain cut after the update. All new cut pairs were old cut pairs. Hence</p><div class=\"formula\">\\(C((m,n)\\mapsto T(m)\\ne T(n))+2C(J)\\le C((m,n)\\mapsto m\\ne n).\\)</div><p>By <a href=\"#X020146N00014\">total mass</a> and <a href=\"#X020146N00022\">the moving mass bound</a>, \\(G C(P)\\le\\sum_{m\\in K}\\mu_a(m)\\le48G C(J)\\). Multiply the cut inequality by \\(48G\\) and use \\(G C(L)\\le2G C(P)\\le96G C(J)\\) to finish.</p>"
+  },
+  {
+    "id": "X020146N00025",
+    "start": 220,
+    "end": 222,
+    "name": "PlaneNet.cluster",
+    "kind": "Definition",
+    "title": "The successive cluster names",
+    "body": "<p>Let \\(V\\) be finite and nonempty, \\(N\\) finite and linearly ordered, \\(M\\) vertex lists and \\(a:V\\to N\\) initial names. For \\(G\\in\\mathbf N\\) define functions \\(c_s:V\\to N\\) by</p><div class=\"formula\">\\(c_0=a,\\qquad c_{s+1}=T_s\\circ c_s,\\qquad T_s=T_{G,s,c_s}.\\)</div><p>The <a href=\"#X020146N00018\">update</a> uses the current naming, so all vertices carrying one name move together. We write \\(\\mu_s=\\mu_{c_s}\\) and \\(C_s=C_{c_s}\\) for the current masses and dart counts.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00026",
+    "start": 227,
+    "end": 230,
+    "name": "PlaneNet.cluster_eq_of_le",
+    "kind": "Theorem",
+    "title": "Clusters never split",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, if \\(s\\le t\\) and \\(c_s(u)=c_s(v)\\), then \\(c_t(u)=c_t(v)\\).</p>",
+    "proof": "<p>Induct from \\(t=s\\), using the given equality there. If equality holds at \\(t\\), applying the function \\(T_t\\) to the two names proves equality at \\(t+1\\).</p>"
+  },
+  {
+    "id": "X020146N00027",
+    "start": 233,
+    "end": 234,
+    "name": "PlaneNet.StaysTwice",
+    "kind": "Notation",
+    "title": "Names fixed in two successive stages",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, say \\(n\\) stays twice at stage \\(s\\) when \\(T_s(n)=n\\) and \\(T_{s+1}(n)=n\\). Both tests use the very same name, while the second update is computed with the new vertex names.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00028",
+    "start": 236,
+    "end": 245,
+    "name": "PlaneNet.mul_dartCount_le_add",
+    "kind": "Theorem",
+    "title": "Two stationary stages control both directions",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, suppose \\(m\\ne n\\) and both names <a href=\"#X020146N00027\">stay twice</a> at stage \\(s\\). Then</p><div class=\"formula\">\\(48G C_s(m,n)\\le\\mu_s(m)+\\mu_{s+1}(m).\\)</div>",
+    "proof": "<p>By <a href=\"#X020146N00002\">alternation of the order</a> either \\(m\\prec_s n\\) or \\(m\\prec_{s+1}n\\). In the first case <a href=\"#X020146N00021\">the stationary estimate</a> bounds the left side by \\(\\mu_s(m)\\). In the second, every dart counted at \\(s\\) still has endpoints \\(m,n\\) at \\(s+1\\) since both are fixed at \\(s\\). Thus \\(C_s(m,n)\\le C_{s+1}(m,n)\\). Apply <a href=\"#X020146N00021\">the same estimate</a> at \\(s+1\\) to bound the left side by \\(\\mu_{s+1}(m)\\). Both masses are nonnegative.</p>"
+  },
+  {
+    "id": "X020146N00029",
+    "start": 249,
+    "end": 271,
+    "name": "PlaneNet.factorsThrough_cluster",
+    "kind": "Theorem",
+    "title": "Propagation inside a cluster",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> assume the initial naming is injective. Write \\(\\tau(d)\\) for the <a href=\"#X015573N00039\">chosen vertex</a> of a dart. Let \\(Q\\) be a predicate on vertices such that for every internal \\(d\\) with \\(c_s(\\tau(d))=c_s(\\tau(\\bar d))\\), \\(Q(\\tau(d))\\) implies \\(Q(\\tau(\\bar d))\\). Then \\(Q\\) is constant on the fibers of \\(c_s\\).</p>",
+    "proof": "<p>Induct on \\(s\\). At zero equal initial names imply equal vertices. For the passage from \\(s\\) to \\(s+1\\), assume the propagation condition at \\(s+1\\). It holds at \\(s\\) by <a href=\"#X020146N00026\">persistence of equality</a>, so \\(Q\\) is constant on each old cluster.</p><p>For every vertex \\(u\\) find \\(u'\\) with \\(c_s(u')=T_s(c_s(u))\\) and \\(Q(u')\\leftrightarrow Q(u)\\). If its name is fixed use \\(u\\) itself. Otherwise the target is <a href=\"#X020146N00020\">fixed and heavy</a>, so <a href=\"#X020146N00013\">an internal dart</a> runs from the old name of \\(u\\) to its target. Both ends belong to the same new cluster. Use the propagation condition on this dart and its reverse, also internal by <a href=\"#X020146N00009\">the endpoint test</a>, to get equivalence at the two ends. The source has the same old name as \\(u\\), so the induction hypothesis lets us take the target vertex for \\(u'\\).</p><p>For \\(u,v\\) in the same new cluster the corresponding \\(u',v'\\) have equal old names. By induction their truth values agree, and transferring back gives \\(Q(u)\\leftrightarrow Q(v)\\).</p>"
+  },
+  {
+    "id": "X020146N00030",
+    "start": 273,
+    "end": 283,
+    "name": "PlaneNet.isConnected_cluster",
+    "kind": "Theorem",
+    "title": "Every cluster is connected",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> assume the initial naming injective. Let \\(\\iota:U\\to V\\) be injective with image exactly \\(\\{v:c_s(v)=n\\}\\). Then the lists \\(M_{\\iota(u)}\\) for \\(u\\in U\\) are <a href=\"#X013156N00007\">connected</a>.</p>",
+    "proof": "<p>Let \\(Q\\) be a predicate on \\(U\\) propagating across paired darts in these lists. Put \\(S=\\iota(\\{u:Q(u)\\})\\). Consider an internal dart whose chosen vertices have the same stage name, with source in \\(S\\). Its source is \\(\\iota(w)\\) with \\(Q(w)\\), and the target belongs to the same cluster, so equals \\(\\iota(w')\\) for some \\(w'\\). By <a href=\"#X020146N00009\">the internal dart criterion</a> the dart and its reverse occur at these vertices. Apply the propagation rule to the reversed dart to obtain \\(Q(w')\\), so the target is in \\(S\\).</p><p>Thus <a href=\"#X020146N00029\">propagation inside clusters</a> makes membership in \\(S\\) constant on the image of \\(\\iota\\). Injectivity identifies \\(\\iota(u)\\in S\\) with \\(Q(u)\\). Consequently \\(Q\\) holds everywhere on \\(U\\) if it holds anywhere, proving connectivity.</p>"
+  },
+  {
+    "id": "X020146N00031",
+    "start": 286,
+    "end": 326,
+    "name": "PlaneNet.card_cut_add_two_le",
+    "kind": "Theorem",
+    "title": "Contraction of the cut over two stages",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, assume the initial naming is injective, \\(\\mathcal D(M)\\) has no repetitions and \\(M\\) has <a href=\"#X013156N00017\">genus at most \\(\\gamma\\)</a>. Write \\(L_t=C_t((m,n)\\mapsto m\\ne n)\\). If \\(\\mu_t(n)\\le B\\) for every \\(t\\le s+1\\) and every \\(n\\), then</p><div class=\"formula\">\\(96G L_{s+2}\\le95G L_s+4\\#V+\\gamma B.\\)</div>",
+    "proof": "<p>Write \\(R_t\\) for the count of cut darts at stage \\(t\\) incident to a moving name, and \\(H\\) for the count at \\(s\\) whose two names <a href=\"#X020146N00027\">stay twice</a>. By <a href=\"#X020146N00024\">the single update estimate</a>,</p><div class=\"formula\">\\(48G L_{t+1}+G R_t\\le48G L_t.\\)</div><p>Also \\(L_s\\le R_s+R_{s+1}+H\\). Indeed if neither name moves at \\(s\\), they are still distinct at \\(s+1\\) and either one moves then or both stay twice.</p><p>Since the clusters <a href=\"#X020146N00030\">are connected</a>, use <a href=\"#X020146N00017\">the weighted estimate</a> with \\(r=48G\\), predicate of staying twice and weights \\(w(n)=\\mu_s(n)+\\mu_{s+1}(n)\\le2B\\). The pairwise hypothesis is <a href=\"#X020146N00028\">the two-stage bound</a>, giving</p><div class=\"formula\">\\(48G H\\le10\\sum_n w(n)+24\\gamma B.\\)</div><p>By <a href=\"#X020146N00014\">the mass sum</a>, \\(\\sum_n\\mu_t(n)=4\\#V+G L_t\\). Since \\(G L_{s+1}\\le G L_s\\), we get \\(\\sum_n w(n)\\le8\\#V+2G L_s\\). Substitution gives \\(48G H\\le80\\#V+20G L_s+24\\gamma B\\le24(4\\#V+G L_s+\\gamma B)\\), hence \\(2G H\\le4\\#V+G L_s+\\gamma B\\).</p><p>Adding the two single-stage inequalities and using the cover of \\(L_s\\) yields \\(96G L_{s+2}\\le94G L_s+2G H\\). Insert the last bound to conclude.</p>"
+  },
+  {
+    "id": "X020146N00032",
+    "start": 330,
+    "end": 340,
+    "name": "PlaneNet.clusterMass_le",
+    "kind": "Theorem",
+    "title": "Mass growth from distinct initial names",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, suppose the initial naming is injective and every vertex list has length at most four. For every \\(s\\ge0\\) and name \\(n\\) one has \\(\\mu_s(n)\\le4(G+1)49^s\\).</p>",
+    "proof": "<p>At stage zero, at most one vertex carries \\(n\\). By <a href=\"#X020146N00016\">the degree bound</a> the number of cut darts leaving that name is at most four times its number of vertices. The <a href=\"#X020146N00011\">mass formula</a> thus gives \\(\\mu_0(n)\\le4+4G\\). In the induction step use <a href=\"#X020146N00023\">the update estimate</a> \\(\\mu_{s+1}(n)\\le49\\mu_s(n)\\) and multiply the previous bound by \\(49\\).</p>"
+  },
+  {
+    "id": "X020146N00033",
+    "start": 343,
+    "end": 366,
+    "name": "PlaneNet.card_cut_le",
+    "kind": "Theorem",
+    "title": "A cut bound after logarithmically many stages",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> let \\(G=2^g\\) for \\(g\\in\\mathbf N\\). Assume injective initial names, vertex lists of length at most four, no repeated dart in \\(\\mathcal D(M)\\) and <a href=\"#X013156N00017\">genus at most \\(\\gamma\\)</a>. Put \\(L_t=C_t((m,n)\\mapsto m\\ne n)\\). Then</p><div class=\"formula\">\\(G L_{192g}\\le8\\#V+\\gamma\\,4(G+1)49^{192g}.\\)</div>",
+    "proof": "<p>Put \\(k=96g\\), \\(B=4(G+1)49^{2k}\\) and \\(D=4\\#V\\). Since \\(2\\cdot95^{96}\\le96^{96}\\), raising to the power \\(g\\) gives \\(G95^k\\le96^k\\). The <a href=\"#X020146N00032\">mass estimate</a> bounds all masses up to stage \\(2k\\) by \\(B\\). By <a href=\"#X020146N00016\">the degree estimate</a> with the predicate always true, \\(L_0\\le D\\).</p><p>We show by induction for \\(i\\le k\\) that</p><div class=\"formula\">\\(96^i G L_{2i}\\le G95^iD+96^i(D+\\gamma B).\\)</div><p>At \\(i=0\\) this follows from the initial estimate. For \\(i&lt;k\\), <a href=\"#X020146N00031\">the two-stage estimate</a> gives \\(96G L_{2i+2}\\le95G L_{2i}+D+\\gamma B\\). Multiply by \\(96^i\\) and apply the induction hypothesis to the first term. The two error coefficients sum to \\((95+1)96^i=96^{i+1}\\). This proves the induction. At \\(i=k\\) use \\(G95^k\\le96^k\\) and cancel \\(96^k&gt;0\\). Thus \\(G L_{2k}\\le2D+\\gamma B\\), as claimed.</p>"
+  },
+  {
+    "id": "X020146N00034",
+    "start": 370,
+    "end": 370,
+    "name": "PlaneNet.ClusterLabel",
+    "kind": "Notation",
+    "title": "Recording a sequence of cluster names",
+    "body": "<p>For a name set \\(N\\) and \\(k\\ge0\\), a cluster label is a function \\(y:\\{0,\\ldots,k\\}\\to N\\). Its \\(k+1\\) entries record an initial name and the results of \\(k\\) successive updates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00035",
+    "start": 373,
+    "end": 375,
+    "name": "PlaneNet.MergeCondition",
+    "kind": "Definition",
+    "title": "A merge test using only neighboring labels",
+    "body": "<p>Let \\(s&lt;k\\), \\(G,z\\in\\mathbf N\\), \\(F\\) a multiset of <a href=\"#X020146N00034\">cluster labels</a> and \\(x,m\\) names. Define the merge test \\(P_s(z,F,x,m)\\) to hold when some \\(y\\in F\\) satisfies \\(y_s=y_{s+1}=m\\) and</p><div class=\"formula\">\\(4z+G\\#\\{y\\in F:y_s\\ne x\\}&lt;48G\\#\\{y\\in F:y_s=m\\}.\\)</div><p>Both counts include multiplicity. The first condition witnesses a stationary neighbor, while the inequality expresses the <a href=\"#X020146N00012\">heavy neighbor test</a> in terms of the cluster size and incident darts.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00036",
+    "start": 381,
+    "end": 386,
+    "name": "PlaneNet.ObeysClusterRules",
+    "kind": "Definition",
+    "title": "Local consistency of cluster labels",
+    "body": "<p>Let \\(N\\) be linearly ordered, \\(G,k\\in\\mathbf N\\), and let each \\(v\\in U\\) have a <a href=\"#X020146N00034\">label</a> \\(l(v)\\) and a multiset \\(F(v)\\) of neighboring labels. A multiset \\(\\mu\\) of elements of \\(U\\) obeys the cluster rules if it satisfies the following two conditions.</p><p>First, whenever \\(v\\in\\mu\\), \\(y\\in F(v)\\) and \\(y_s=l(v)_s\\) at some \\(0\\le s\\le k\\), there is \\(u\\in\\mu\\) with \\(l(u)=y\\). Second, for \\(v\\in\\mu\\) and \\(s&lt;k\\), put \\(x=l(v)_s\\), let \\(C\\) retain all members of \\(\\mu\\) with stage name \\(x\\), and set \\(F_C=\\sum_{u\\in C} F(u)\\) with multiplicities. The entry \\(l(v)_{s+1}\\) must be the <a href=\"#X020146N00004\">permissible next name</a> from \\(x\\) at stage \\(s\\) for the predicate \\(m\\mapsto P_s(\\#C,F_C,x,m)\\) of <a href=\"#X020146N00035\">the merge test</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00037",
+    "start": 388,
+    "end": 390,
+    "name": "PlaneNet.obeysClusterRules_map",
+    "kind": "Theorem",
+    "title": "Reindexing the cluster rules",
+    "body": "<p>With \\(l,F,G,k\\) as in the <a href=\"#X020146N00036\">local rules</a>, let \\(f:U'\\to U\\) and let \\(\\mu\\) be a multiset on \\(U'\\). The image multiset \\(f_*\\mu\\) obeys the rules with \\(l,F\\) if and only if \\(\\mu\\) obeys them with \\(l\\circ f,F\\circ f\\).</p>",
+    "proof": "<p>An occurrence in the mapped multiset comes from an occurrence of \\(\\mu\\), so both the hypothesis and witness of the closure test translate by composition with \\(f\\). Filtering by the stage name commutes with mapping if the test on \\(\\mu\\) uses \\(l\\circ f\\). This preserves the filtered cardinality, and summing \\(F\\) over the image is summing \\(F\\circ f\\) over the original occurrences. Thus both directions give the identical next-name test.</p>"
+  },
+  {
+    "id": "X020146N00038",
+    "start": 399,
+    "end": 400,
+    "name": "PlaneNet.neighbourLabels",
+    "kind": "Definition",
+    "title": "Neighboring labels at one vertex",
+    "body": "<p>For finite nonempty \\(V\\), vertex lists \\(M\\) and <a href=\"#X020146N00034\">labels</a> \\(l(v)\\), define \\(F(v)\\) to be the multiset of \\(l(\\tau(\\bar d))\\) as \\(d\\) ranges over <a href=\"#X020146N00008\">internal darts</a> with \\(\\tau(d)=v\\). Here \\(\\tau\\) is the <a href=\"#X015573N00039\">chosen incident vertex</a>. Repeated neighboring labels are kept, since each contributing dart enters the merge test separately.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00039",
+    "start": 402,
+    "end": 429,
+    "name": "PlaneNet.mergeCondition_iff",
+    "kind": "Theorem",
+    "title": "Reading the merge test from a full cluster",
+    "body": "<p>Let \\(l\\) be labels on the finite nonempty vertex set of \\(M\\), \\(F(v)\\) the <a href=\"#X020146N00038\">neighboring labels</a>, \\(a(v)=l(v)_s\\) at \\(s&lt;k\\), and \\(S\\) a finite set of vertices containing every \\(u\\) with \\(a(u)=n\\). Suppose \\(l(u)_{s+1}=m'\\) whenever \\(a(u)=m\\). Write \\(C=\\{u\\in S:a(u)=n\\}\\) and \\(F_C=\\sum_{u\\in C}F(u)\\). Then</p><div class=\"formula\">\\(P_s(\\#C,F_C,n,m)\\quad\\Longleftrightarrow\\quad m'=m\\ \\land\\ \\mu_a(n)&lt;48G C_a(n,m).\\)</div>",
+    "proof": "<p>By fullness, \\(C\\) is the entire fiber over \\(n\\). Let \\(D\\) be the set of internal darts with source name \\(n\\). Partition \\(D\\) by \\(\\tau(d)\\) to see that \\(F_C\\) is exactly the multiset of labels \\(l(\\tau(\\bar d))\\) over \\(d\\in D\\). In the <a href=\"#X020146N00035\">merge test</a>, the two counts now give the number of darts in \\(D\\) ending at names different from \\(n\\) and the number ending at \\(m\\). Thus the numerical inequality is precisely <a href=\"#X020146N00012\">heaviness</a>.</p><p>It remains to compare the stationary witness under this inequality. A witness ending at \\(m\\) has next name \\(m'\\) by assumption, so its stationarity implies \\(m'=m\\). Conversely heaviness forces \\(48G C_a(n,m)\\ne0\\), yielding <a href=\"#X020146N00013\">a dart</a> from \\(n\\) to \\(m\\). If \\(m'=m\\), its target gives the stationary witness.</p>"
+  },
+  {
+    "id": "X020146N00040",
+    "start": 436,
+    "end": 436,
+    "name": "PlaneNet.clusterLabel",
+    "kind": "Definition",
+    "title": "The actual cluster label",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> and a prescribed number \\(k\\) of updates, label \\(v\\) by the function \\(l(v)_s=c_s(v)\\) for \\(0\\le s\\le k\\). This records the entire history of names and permits the <a href=\"#X020146N00036\">local tests</a> to be applied at each stage.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020146N00041",
+    "start": 438,
+    "end": 461,
+    "name": "PlaneNet.obeysClusterRules_clusterLabel",
+    "kind": "Theorem",
+    "title": "The actual labels obey the rules on unions of clusters",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a>, suppose \\(S\\subseteq V\\) contains every vertex in the final cluster of any of its members, so \\(v\\in S\\) and \\(c_k(u)=c_k(v)\\) imply \\(u\\in S\\). The <a href=\"#X020146N00040\">actual labels</a> and <a href=\"#X020146N00038\">neighboring labels</a> obey the <a href=\"#X020146N00036\">local rules</a> on the multiset of \\(S\\).</p>",
+    "proof": "<p>If \\(v\\in S\\) and \\(c_s(u)=c_s(v)\\) for \\(s\\le k\\), then <a href=\"#X020146N00026\">clusters never split</a>, so \\(u\\in S\\). A neighboring label is the label of its actual target vertex, hence if it agrees at any stage this vertex witnesses closure.</p><p>For the update at \\(v,s\\) put \\(n=c_s(v)\\). The preceding argument gives the full source fiber. Every vertex currently named \\(m\\) has next name \\(T_s(m)\\). By <a href=\"#X020146N00039\">the full-cluster test</a>, the local predicate at \\(m\\) therefore means \\(T_s(m)=m\\) and \\(m\\) is heavy for \\(n\\). This is the predicate of <a href=\"#X020146N00019\">the actual update rule</a>. By <a href=\"#X020146N00005\">agreement of candidate tests</a>, \\(c_{s+1}(v)\\) is the required next name.</p>"
+  },
+  {
+    "id": "X020146N00042",
+    "start": 466,
+    "end": 473,
+    "name": "PlaneNet.ObeysClusterRules.mem_of_eq",
+    "kind": "Theorem",
+    "title": "Locally consistent sets contain whole correct fibers",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> with injective initial names \\(a\\), suppose proposed <a href=\"#X020146N00034\">labels</a> satisfy \\(l(v)_0=a(v)\\) everywhere. Let \\(S\\) obey the <a href=\"#X020146N00036\">local rules</a> with these labels and their <a href=\"#X020146N00038\">neighboring multisets</a>. If \\(l(w)_s=c_s(w)\\) for every \\(w\\), then \\(v\\in S\\) and \\(l(u)_s=l(v)_s\\) imply \\(u\\in S\\).</p>",
+    "proof": "<p>By <a href=\"#X020146N00029\">propagation inside a cluster</a>, it suffices to propagate membership in \\(S\\) across internal darts with equal stage names. Take such a dart with \\(\\tau(d)\\in S\\). The label \\(l(\\tau(\\bar d))\\) occurs in the neighboring multiset and agrees at \\(s\\) with \\(l(\\tau(d))\\) by correctness at this stage. Closure gives \\(w\\in S\\) with \\(l(w)=l(\\tau(\\bar d))\\). Looking at zero yields \\(a(w)=a(\\tau(\\bar d))\\), and injectivity gives \\(w=\\tau(\\bar d)\\). Thus membership propagates. Correctness converts the given equality of stage names to equality of actual clusters, proving the claim.</p>"
+  },
+  {
+    "id": "X020146N00043",
+    "start": 475,
+    "end": 490,
+    "name": "PlaneNet.eq_clusterLabel",
+    "kind": "Theorem",
+    "title": "Local consistency determines the entire labeling",
+    "body": "<p>For the <a href=\"#X020146N00025\">cluster sequence</a> with injective initial names \\(a\\), let proposed <a href=\"#X020146N00034\">labels</a> satisfy \\(l(v)_0=a(v)\\) for all \\(v\\). Suppose each vertex \\(v\\) lies in some finite set \\(S\\) on which \\(l\\) and the <a href=\"#X020146N00038\">neighboring labels</a> satisfy <a href=\"#X020146N00036\">the local rules</a>. Then \\(l\\) is the <a href=\"#X020146N00040\">actual cluster labeling</a>.</p>",
+    "proof": "<p>Prove \\(l(v)_s=c_s(v)\\) for all \\(v\\) by induction on \\(s\\le k\\). The initial step is given. Suppose correctness holds at \\(s&lt;k\\). For correctness at \\(s+1\\), use <a href=\"#X020146N00003\">well-founded induction</a> on vertices by their current names, treating those with later names first.</p><p>Fix \\(v\\), take its witness set \\(S\\) and put \\(n=c_s(v)\\). By <a href=\"#X020146N00042\">fiber closure</a>, \\(S\\) contains the entire current fiber over \\(n\\). For each \\(m\\) later than \\(n\\), the inner induction gives \\(l(u)_{s+1}=T_s(m)\\) for every \\(u\\) with \\(c_s(u)=m\\). Thus <a href=\"#X020146N00039\">the full-cluster test</a> identifies the local predicate at \\(m\\) with stationarity and heaviness for the actual update. By <a href=\"#X020146N00005\">dependence only on later candidates</a>, the locally chosen \\(l(v)_{s+1}\\) satisfies the actual next-name rule. <a href=\"#X020146N00006\">Uniqueness</a> and <a href=\"#X020146N00019\">the update property</a> give \\(l(v)_{s+1}=T_s(n)=c_{s+1}(v)\\). This completes both inductions.</p>"
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X015586N00001",
+    "start": 10,
+    "end": 10,
+    "name": "Discrete.letterCount",
+    "kind": "Definition",
+    "title": "Letter counts of a word",
+    "body": "<p>Let \\(w:[n]\\to\\alpha\\) be a word of length \\(n\\), where \\([n]\\) is the set of \\(n\\) positions. Its count function \\(c_w:\\alpha\\to\\mathbf N\\) is given by \\(c_w(a)=\\#\\{l\\in[n]:w(l)=a\\}\\). This records the multiplicity of each letter and is called the type of the word.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015586N00002",
+    "start": 12,
+    "end": 14,
+    "name": "Discrete.letterCount_comp_perm",
+    "kind": "Theorem",
+    "title": "Counts are invariant under permutation",
+    "body": "<p>For a word \\(w:[n]\\to\\alpha\\) and any permutation \\(\\sigma\\) of its positions, \\(c_{w\\circ\\sigma}=c_w\\).</p>",
+    "proof": "<p>For each letter \\(a\\), the map \\(l\\mapsto\\sigma(l)\\) carries the positions with \\(w(\\sigma(l))=a\\) bijectively to the positions with \\(w(l)=a\\). Hence the two counts agree for each \\(a\\).</p>"
+  },
+  {
+    "id": "X015586N00003",
+    "start": 16,
+    "end": 21,
+    "name": "Discrete.exists_perm_of_letterCount_eq",
+    "kind": "Theorem",
+    "title": "Equal counts give a permutation of positions",
+    "body": "<p>If \\(w,w_0:[n]\\to\\alpha\\) satisfy \\(c_w=c_{w_0}\\), there is a permutation \\(\\sigma\\) of \\([n]\\) with \\(w=w_0\\circ\\sigma\\).</p>",
+    "proof": "<p>For every \\(a\\) the two finite fibers \\(w^{-1}(a)\\) and \\(w_0^{-1}(a)\\) have the same cardinality by hypothesis. Choose a bijection between them in this order. These bijections combine to a permutation of the positions since the domain fibers and the codomain fibers separately partition \\([n]\\). A position \\(l\\) goes to a position of \\(w_0\\) carrying the letter \\(w(l)\\), proving the formula.</p>"
+  },
+  {
+    "id": "X015586N00004",
+    "start": 23,
+    "end": 32,
+    "name": "Discrete.card_image_le_of_comp_perm",
+    "kind": "Theorem",
+    "title": "Counting values of a permutation invariant statistic",
+    "body": "<p>Suppose \\(\\alpha\\) is finite and \\(\\tau\\) is a function on words \\([n]\\to\\alpha\\) satisfying \\(\\tau(w\\circ\\sigma)=\\tau(w)\\) for every permutation \\(\\sigma\\). Then</p><div class=\"formula\">\\(\\lvert\\operatorname{im}\\tau\\rvert\\le(n+1)^{\\lvert\\alpha\\rvert}.\\)</div>",
+    "proof": "<p>Choose a word \\(w_b\\) for each attained value \\(b\\) with \\(\\tau(w_b)=b\\). Map \\(b\\) to \\(c_{w_b}\\), viewed as a function from \\(\\alpha\\) into \\(\\{0,\\ldots,n\\}\\) because each count is at most \\(n\\). Equal count functions give words differing by a <a href=\"#X015586N00003\">permutation</a>, and invariance then gives equal values \\(b\\). This injection into the set of \\((n+1)^{\\lvert\\alpha\\rvert}\\) count vectors proves the claim.</p>"
+  },
+  {
+    "id": "X015586N00005",
+    "start": 34,
+    "end": 34,
+    "name": "Discrete.Rearrangement",
+    "kind": "Definition",
+    "title": "The type class of a word",
+    "body": "<p>The rearrangements of a word \\(w_0:[n]\\to\\alpha\\) form its type class \\(\\mathcal R(w_0)=\\{w:[n]\\to\\alpha:c_w=c_{w_0}\\}\\). By <a href=\"#X015586N00002\">invariance</a> and <a href=\"#X015586N00003\">reconstruction</a> these are exactly the words obtained by permuting the positions of \\(w_0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015586N00006",
+    "start": 40,
+    "end": 40,
+    "name": "Discrete.Rearrangement.instFintype",
+    "kind": "Instance",
+    "title": "Finiteness of a type class",
+    "body": "<p>When \\(\\alpha\\) is finite, the <a href=\"#X015586N00005\">type class</a> \\(\\mathcal R(w_0)\\) of a word of length \\(n\\) is finite.</p>",
+    "proof": "<p>The set of all functions \\([n]\\to\\alpha\\) is finite since both sets are finite. The type class is the subset defined by equality of counts with \\(w_0\\), so it too is finite.</p>"
+  },
+  {
+    "id": "X015586N00007",
+    "start": 42,
+    "end": 42,
+    "name": "Discrete.Rearrangement.instInhabited",
+    "kind": "Instance",
+    "title": "A distinguished element of a type class",
+    "body": "<p>Every type class \\(\\mathcal R(w_0)\\) has the canonical element \\(w_0\\).</p>",
+    "proof": "<p>Its count function agrees with itself at every letter. This is exactly the defining membership condition for the <a href=\"#X015586N00005\">type class</a>.</p>"
+  },
+  {
+    "id": "X015586N00008",
+    "start": 44,
+    "end": 47,
+    "name": "Instance at 44",
+    "kind": "Instance",
+    "title": "Permuting the positions of a rearrangement",
+    "body": "<p>The symmetric group of \\([n]\\) acts on \\(\\mathcal R(w_0)\\) by \\(\\sigma\\cdot w=w\\circ\\sigma^{-1}\\).</p>",
+    "proof": "<p>The new word has the same counts as \\(w\\) by <a href=\"#X015586N00002\">permutation invariance</a>, so it belongs to \\(\\mathcal R(w_0)\\). The identity permutation acts trivially, and \\((\\sigma\\tau)^{-1}=\\tau^{-1}\\sigma^{-1}\\) gives \\((\\sigma\\tau)\\cdot w=\\sigma\\cdot(\\tau\\cdot w)\\) by composition.</p>"
+  },
+  {
+    "id": "X015586N00009",
+    "start": 49,
+    "end": 52,
+    "name": "Instance at 49",
+    "kind": "Instance",
+    "title": "Transitivity on each type class",
+    "body": "<p>For any \\(w,w'\\in\\mathcal R(w_0)\\) some permutation \\(\\sigma\\) has \\(\\sigma\\cdot w=w'\\) under the <a href=\"#X015586N00008\">position action</a>.</p>",
+    "proof": "<p>The count functions of both words equal that of \\(w_0\\). By <a href=\"#X015586N00003\">reconstruction</a> choose \\(\\tau\\) with \\(w'=w\\circ\\tau\\). Taking \\(\\sigma=\\tau^{-1}\\) gives \\(\\sigma\\cdot w=w'\\) by the action formula.</p>"
+  },
+  {
+    "id": "X015586N00010",
+    "start": 56,
+    "end": 59,
+    "name": "Discrete.Rearrangement.prod_comp",
+    "kind": "Theorem",
+    "title": "A product depending only on the type",
+    "body": "<p>Let \\(M\\) be a commutative monoid, \\(f:\\alpha\\to M\\) and \\(w\\in\\mathcal R(w_0)\\). Then \\(\\prod_l f(w(l))=\\prod_l f(w_0(l))\\). In additive notation the corresponding sums agree in a commutative additive monoid.</p>",
+    "proof": "<p>By <a href=\"#X015586N00003\">reconstruction</a> write \\(w=w_0\\circ\\sigma\\). Reindex the finite product by the permutation \\(\\sigma\\), which leaves a product in a commutative monoid unchanged. The same reindexing applies to a finite sum.</p>"
+  },
+  {
+    "id": "X015586N00011",
+    "start": 62,
+    "end": 66,
+    "name": "Discrete.Rearrangement.sum_prod_eq_card_mul",
+    "kind": "Theorem",
+    "title": "Total weight of a type class",
+    "body": "<p>Let \\(\\alpha\\) be finite and \\(a:\\alpha\\to\\mathbf R\\). For a word \\(w_0\\) of length \\(n\\),</p><div class=\"formula\">\\(\\sum_{w:\\,c_w=c_{w_0}}\\prod_l a(w(l))=\\lvert\\mathcal R(w_0)\\rvert\\prod_l a(w_0(l)).\\)</div>",
+    "proof": "<p>The words satisfying the filter in the sum are precisely the elements of the <a href=\"#X015586N00005\">type class</a>. Each contributes the same product by <a href=\"#X015586N00010\">type invariance</a>. Summing this constant gives the cardinality of the class times its value.</p>"
+  },
+  {
+    "id": "X015586N00012",
+    "start": 68,
+    "end": 71,
+    "name": "Discrete.Rearrangement.card_mul_prod_le",
+    "kind": "Theorem",
+    "title": "Bounding one class by the full power",
+    "body": "<p>Let \\(\\alpha\\) be finite and \\(a:\\alpha\\to\\mathbf R\\) satisfy \\(a(i)\\ge0\\) for all \\(i\\). For every word \\(w_0\\) of length \\(n\\),</p><div class=\"formula\">\\(\\lvert\\mathcal R(w_0)\\rvert\\prod_l a(w_0(l))\\le\\left(\\sum_i a(i)\\right)^n.\\)</div>",
+    "proof": "<p>The <a href=\"#X015586N00011\">class weight identity</a> writes the left side as a sum of products over one type. Distributing the \\(n\\) factors on the right gives the sum of the same products over all words of length \\(n\\). Every omitted term is nonnegative by the pointwise hypothesis. Hence the sum over one type is bounded by the whole sum.</p>"
+  },
+  {
+    "id": "X015586N00013",
+    "start": 75,
+    "end": 87,
+    "name": "Discrete.sum_le_of_card_mul_prod_le",
+    "kind": "Theorem",
+    "title": "The method of types",
+    "body": "<p>Let \\(\\alpha\\) be finite, \\(a:\\alpha\\to\\mathbf R\\) and \\(b\\ge0\\). Suppose for every \\(n\\ge0\\) and every word \\(w:[n]\\to\\alpha\\) one has</p><div class=\"formula\">\\(\\lvert\\mathcal R(w)\\rvert\\prod_l a(w(l))\\le b^n.\\)</div><p>Then \\(\\sum_i a(i)\\le b\\). The individual weights may have either sign.</p>",
+    "proof": "<p>Fix \\(n\\) and let \\(T_n\\) be the set of attained count functions. Expand the \\(n\\)th power over all words and group the terms by their counts. Choosing a representative \\(w_c\\) of type \\(c\\) and using the <a href=\"#X015586N00011\">class weight identity</a> gives</p><div class=\"formula\">\\(\\left(\\sum_i a(i)\\right)^n=\\sum_{c\\in T_n}\\lvert\\mathcal R(w_c)\\rvert\\prod_l a(w_c(l))\\le\\lvert T_n\\rvert b^n.\\)</div><p>By <a href=\"#X015586N00002\">permutation invariance</a> and the <a href=\"#X015586N00004\">image bound</a>, there are at most \\((n+1)^{\\lvert\\alpha\\rvert}\\) types. Since \\(b^n\\ge0\\), the right side is at most \\(b^n\\exp(\\lvert\\alpha\\rvert\\log(n+1))\\). The <a href=\"#X013146N00007\">power comparison theorem</a> with constant term zero and logarithmic coefficient \\(\\lvert\\alpha\\rvert\\) now gives \\(\\sum_i a(i)\\le b\\).</p>"
+  }
+]

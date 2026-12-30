@@ -1,0 +1,382 @@
+[
+  {
+    "id": "X024120N00001",
+    "start": 5,
+    "end": 16,
+    "name": "Polynomial.pow_sub_dvd_coeff",
+    "kind": "Theorem",
+    "title": "Divisibility retained by a low coefficient",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(\\pi\\in A\\) and \\(c,g\\in A[T]\\). If \\(\\pi\\mid[T^0]c\\), then for all \\(m,\\ell\\in\\mathbb N\\)</p><div class=\"formula\">\\(\\pi^{\\max(m-\\ell,0)}\\mid [T^\\ell](c^mg).\\)</div>",
+    "proof": "<p>Induct on \\(m\\) for all \\(\\ell\\). At \\(m=0\\) the divisor is one. At \\(m+1\\) write the coefficient as a sum of products \\([T^i]c\\,[T^j](c^mg)\\) for \\(i+j=\\ell\\). The first factor is divisible by \\(\\pi^{\\max(1-i,0)}\\) by the hypothesis at \\(i=0\\) and trivially otherwise. The second is divisible by \\(\\pi^{\\max(m-j,0)}\\) by induction. The sum of the two exponents is at least \\(\\max(m+1-\\ell,0)\\), so every term and hence their sum has the required divisor.</p>"
+  },
+  {
+    "id": "X024120N00002",
+    "start": 24,
+    "end": 25,
+    "name": "MvPolynomial.polar",
+    "kind": "Definition",
+    "title": "The polar in a fixed direction",
+    "body": "<p>For a commutative ring \\(R\\), \\(v\\in R^I\\) and \\(k\\ge0\\), define the order \\(k\\) polar on \\(R[X_i:i\\in I]\\) by</p><div class=\"formula\">\\(D_v^{[k]}P(X)=[T^k]P(X+Tv).\\)</div><p>Here the variables \\(X_i\\) themselves serve as the base point for <a href=\"#X022320N00006\">restriction to a line</a>. Substitution followed by coefficient extraction is \\(R\\)-linear, with no factorial division needed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00003",
+    "start": 27,
+    "end": 30,
+    "name": "MvPolynomial.aeval_polar",
+    "kind": "Theorem",
+    "title": "Evaluating a polar at the base point",
+    "body": "<p>For a commutative \\(R\\)-algebra \\(A\\), \\(y\\in A^I\\) and a polynomial \\(P\\) over the commutative ring \\(R\\), one has \\((D_v^{[k]}P)(y)=[T^k]P(y+Tv)\\).</p>",
+    "proof": "<p>On every variable \\(X_i\\), coefficientwise evaluation at \\(y\\) after the substitution \\(X_i\\mapsto X_i+Tv_i\\) gives \\(y_i+Tv_i\\). Thus this composition of algebra maps equals <a href=\"#X022320N00006\">line restriction</a> at \\(y\\). Coefficient extraction commutes with the coefficient map, proving the formula by <a href=\"#X024120N00002\">definition</a>.</p>"
+  },
+  {
+    "id": "X024120N00004",
+    "start": 32,
+    "end": 39,
+    "name": "MvPolynomial.IsHomogeneous.polar",
+    "kind": "Theorem",
+    "title": "The degree of a polar",
+    "body": "<p>Let the variable set \\(I\\) be finite and \\(P\\) over a commutative ring \\(R\\) homogeneous of degree \\(k+d\\). For every \\(v\\in R^I\\) the polar \\(D_v^{[k]}P\\) is homogeneous of degree \\(d\\).</p>",
+    "proof": "<p>View the polynomial in \\(T\\) with coefficients in \\(R[X_i]\\) as a multivariate polynomial in the enlarged set of variables. The substitution \\(X_i\\mapsto X_i+v_iT\\) uses forms of degree one, so <a href=\"#X013226N00001\">homogeneous substitution</a> gives degree \\(k+d\\). Each term with \\(T\\)-exponent \\(k\\) has remaining degree \\(d\\), and these terms give <a href=\"#X024120N00002\">the polar</a>.</p>"
+  },
+  {
+    "id": "X024120N00005",
+    "start": 41,
+    "end": 44,
+    "name": "MvPolynomial.pow_sub_dvd_polar",
+    "kind": "Theorem",
+    "title": "A power factor surviving polarization",
+    "body": "<p>Let \\(P,Q\\) be multivariate polynomials over a commutative ring, \\(v\\) a direction and \\(j,k\\in\\mathbb N\\). Then \\(Q^{\\max(j-k,0)}\\mid D_v^{[k]}(Q^jP)\\).</p>",
+    "proof": "<p>The constant coefficient in \\(T\\) of \\(Q(X+Tv)\\) is \\(Q(X)\\), as follows on variables and constants and then by sums and products. Use <a href=\"#X024120N00001\">the divisibility estimate</a> in the ring of multivariate polynomials with \\(\\pi=Q\\), \\(c=Q(X+Tv)\\) and \\(g=P(X+Tv)\\). The resulting coefficient is <a href=\"#X024120N00002\">the polar</a> by multiplicativity of substitution.</p>"
+  },
+  {
+    "id": "X024120N00006",
+    "start": 56,
+    "end": 56,
+    "name": "ParabolicBundle.IsSection",
+    "kind": "Definition",
+    "title": "Indexing binary forms by the number of coefficients",
+    "body": "<p>For a commutative ring \\(A\\) call \\(F\\in A[X,Y]\\) a section of index \\(e\\in\\mathbb N\\) if there exists \\(n\\in\\mathbb N\\) with \\(n+1=e\\) and \\(F\\) homogeneous of degree \\(n\\). Thus positive index \\(e\\) corresponds to degree \\(e-1\\), and no polynomial has index zero in this convention.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00007",
+    "start": 58,
+    "end": 58,
+    "name": "ParabolicBundle.monomials",
+    "kind": "Definition",
+    "title": "The standard monomials of a binary form",
+    "body": "<p>For \\(0\\le j&lt;e\\) define \\(m_{e,j}=X^jY^{e-1-j}\\) over \\(A\\). Their exponents of \\(X\\) increase from zero to \\(e-1\\) while the total degree remains fixed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00008",
+    "start": 60,
+    "end": 61,
+    "name": "ParabolicBundle.expansion",
+    "kind": "Definition",
+    "title": "Expansion along the two columns of a matrix",
+    "body": "<p>Let \\(\\gamma\\) be a matrix over a commutative ring \\(A\\) with rows in \\(I\\) and columns \\(0,1\\). Define an algebra map to \\(A[T]\\) by</p><div class=\"formula\">\\(E_\\gamma F(T)=F((\\gamma_{i1}+T\\gamma_{i0})_{i\\in I}).\\)</div><p>This is <a href=\"#X022320N00006\">line restriction</a> with the second column as base point and the first as direction.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00009",
+    "start": 63,
+    "end": 70,
+    "name": "ParabolicBundle.expansion_bind₁",
+    "kind": "Theorem",
+    "title": "Expansion after a linear substitution",
+    "body": "<p>Let \\(\\gamma\\) have two columns and \\(\\delta\\) be a two by two matrix over \\(A\\). For a polynomial \\(F\\) in variables indexed by the rows of \\(\\gamma\\), write \\(F\\circ\\gamma\\) for substitution of the linear forms \\(\\gamma_{i0}X+\\gamma_{i1}Y\\). Then \\(E_\\delta(F\\circ\\gamma)=E_{\\gamma\\delta}F\\).</p>",
+    "proof": "<p>By <a href=\"#X024120N00008\">the expansion formula</a>, \\(E_\\gamma\\) is substitution of the row forms followed by \\((X,Y)=(T,1)\\). Composing the substitutions for \\(\\gamma\\) and \\(\\delta\\) gives the row forms of \\(\\gamma\\delta\\) by the definition of matrix multiplication. Evaluation at \\((T,1)\\) gives the result.</p>"
+  },
+  {
+    "id": "X024120N00010",
+    "start": 72,
+    "end": 73,
+    "name": "ParabolicBundle.evalLocalParameter",
+    "kind": "Definition",
+    "title": "The local parameter on a pair of module elements",
+    "body": "<p>Let \\(A\\) be a commutative ring and \\(S\\) an \\(A\\)-module. For \\(s\\in A\\cup\\{\\infty\\}\\) and \\(x,y\\in S\\) define \\(\\lambda_s(x,y)=x-sy\\) at finite \\(s\\), and \\(\\lambda_\\infty(x,y)=y\\). This evaluates a linear expression using only module operations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00011",
+    "start": 77,
+    "end": 81,
+    "name": "ParabolicBundle.frame",
+    "kind": "Definition",
+    "title": "A matrix frame at each point",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) over a commutative ring \\(A\\), put</p><div class=\"formula\">\\(\\gamma_s=\\begin{pmatrix}1&amp;s\\\\0&amp;1\\end{pmatrix}\\quad(s\\in A),\\qquad\\gamma_\\infty=\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}.\\)</div><p>These are invertible. The first has inverse obtained by replacing \\(s\\) by \\(-s\\), and the second squares to the identity. Multiplying in either order verifies both inverse identities.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00012",
+    "start": 83,
+    "end": 83,
+    "name": "ParabolicBundle.localParameter",
+    "kind": "Definition",
+    "title": "A homogeneous local parameter",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) set \\(L_s=\\lambda_s(X,Y)\\) in \\(A[X,Y]\\) using <a href=\"#X024120N00010\">the module formula</a>. Explicitly \\(L_s=X-sY\\) at a finite point and \\(L_\\infty=Y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00013",
+    "start": 85,
+    "end": 85,
+    "name": "ParabolicBundle.localUnit",
+    "kind": "Definition",
+    "title": "The complementary coordinate",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) let \\(U_s=Y\\) at a finite point and \\(U_\\infty=X\\). This supplies the second local coordinate alongside <a href=\"#X024120N00012\">the parameter</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00014",
+    "start": 87,
+    "end": 87,
+    "name": "ParabolicBundle.localExpansion",
+    "kind": "Definition",
+    "title": "Expansion in the local frame",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) and \\(F\\in A[X,Y]\\) put \\(E_s F=E_{\\gamma_s}F\\). This algebra map to \\(A[T]\\) uses <a href=\"#X024120N00011\">the frame</a> as the matrix in <a href=\"#X024120N00008\">the two-column expansion</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00015",
+    "start": 89,
+    "end": 90,
+    "name": "ParabolicBundle.valueAt",
+    "kind": "Definition",
+    "title": "The value of a binary polynomial at a marked point",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) define \\(\\operatorname{val}_s:A[X,Y]\\to A\\) by composing <a href=\"#X024120N00014\">local expansion</a> with the constant coefficient map \\(A[T]\\to A\\). Both preserve the algebra operations, so the value map is an \\(A\\)-algebra homomorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024120N00016",
+    "start": 94,
+    "end": 94,
+    "name": "ParabolicBundle.valueAt_apply",
+    "kind": "Theorem",
+    "title": "Value as the zeroth coefficient",
+    "body": "<p>For all \\(F\\in A[X,Y]\\) one has \\(\\operatorname{val}_s(F)=[T^0]E_sF\\).</p>",
+    "proof": "<p>Apply <a href=\"#X024120N00015\">the value map</a> to \\(F\\). Its final operation takes the constant coefficient of the expanded polynomial, exactly the indicated coefficient.</p>"
+  },
+  {
+    "id": "X024120N00017",
+    "start": 97,
+    "end": 98,
+    "name": "ParabolicBundle.map_frame",
+    "kind": "Theorem",
+    "title": "Frames under a coefficient homomorphism",
+    "body": "<p>For a ring homomorphism \\(\\phi:A\\to S\\) between commutative rings, applying \\(\\phi\\) entrywise to \\(\\gamma_s\\) gives \\(\\gamma_{\\phi(s)}\\), where \\(\\phi(\\infty)=\\infty\\).</p>",
+    "proof": "<p>At finite \\(s\\) the <a href=\"#X024120N00011\">frame</a> uses only zero, one and \\(s\\) as entries. Their images are zero, one and \\(\\phi(s)\\). At infinity the matrix uses only zero and one and remains unchanged.</p>"
+  },
+  {
+    "id": "X024120N00018",
+    "start": 100,
+    "end": 102,
+    "name": "ParabolicBundle.frame_smul_zero",
+    "kind": "Theorem",
+    "title": "The frame carries the origin to its center",
+    "body": "<p>Over a field \\(K\\), for each \\(s\\in K\\cup\\{\\infty\\}\\), the projective action of \\(\\gamma_s\\) sends \\(0\\) to \\(s\\).</p>",
+    "proof": "<p>Represent \\(0\\) by the column \\((0,1)^{\\mathsf T}\\). The <a href=\"#X024120N00011\">finite frame</a> sends it to \\((s,1)^{\\mathsf T}\\), representing \\(s\\). The exchange matrix sends it to \\((1,0)^{\\mathsf T}\\), representing infinity.</p>"
+  },
+  {
+    "id": "X024120N00019",
+    "start": 104,
+    "end": 105,
+    "name": "ParabolicBundle.expansion_one",
+    "kind": "Theorem",
+    "title": "Expansion in the identity frame",
+    "body": "<p>For the two by two identity matrix over \\(A\\), \\(E_1F=F(T,1)\\) for every \\(F\\in A[X,Y]\\).</p>",
+    "proof": "<p>The first and second row substitutions in <a href=\"#X024120N00008\">matrix expansion</a> are \\(0+T\\) and \\(1+0T\\), respectively. These identify the algebra map on both generators.</p>"
+  },
+  {
+    "id": "X024120N00020",
+    "start": 107,
+    "end": 109,
+    "name": "ParabolicBundle.localExpansion_coe",
+    "kind": "Theorem",
+    "title": "Expansion at a finite point",
+    "body": "<p>For \\(c\\in A\\) and every \\(F\\in A[X,Y]\\), one has \\(E_cF(T)=F(T+c,1)\\).</p>",
+    "proof": "<p>Insert <a href=\"#X024120N00011\">the frame at \\(c\\)</a> into <a href=\"#X024120N00014\">local expansion</a>. The two variables map to \\(c+T\\) and \\(1\\) respectively, proving the formula by commutativity of addition.</p>"
+  },
+  {
+    "id": "X024120N00021",
+    "start": 111,
+    "end": 113,
+    "name": "ParabolicBundle.localExpansion_infty",
+    "kind": "Theorem",
+    "title": "Expansion at infinity",
+    "body": "<p>For \\(F\\in A[X,Y]\\), the expansion at infinity is \\(E_\\infty F(T)=F(1,T)\\).</p>",
+    "proof": "<p>In <a href=\"#X024120N00014\">the expansion</a>, the exchange matrix sends the column \\((T,1)^{\\mathsf T}\\) to \\((1,T)^{\\mathsf T}\\). Substitution gives the stated algebra map.</p>"
+  },
+  {
+    "id": "X024120N00022",
+    "start": 115,
+    "end": 119,
+    "name": "ParabolicBundle.toMvPolynomial_inv_frame",
+    "kind": "Theorem",
+    "title": "The two linear forms of the inverse frame",
+    "body": "<p>For \\(s\\in A\\cup\\{\\infty\\}\\) the linear forms associated with the rows of \\(\\gamma_s^{-1}\\) are \\(L_s\\) and \\(U_s\\) in that order.</p>",
+    "proof": "<p>At finite \\(s\\) the inverse in <a href=\"#X024120N00011\">the frame formula</a> sends \\((X,Y)^{\\mathsf T}\\) to \\((X-sY,Y)^{\\mathsf T}\\). At infinity it gives \\((Y,X)^{\\mathsf T}\\). These pairs are <a href=\"#X024120N00012\">the parameter</a> and <a href=\"#X024120N00013\">the complementary coordinate</a>.</p>"
+  },
+  {
+    "id": "X024120N00023",
+    "start": 121,
+    "end": 123,
+    "name": "ParabolicBundle.aeval_localParameter",
+    "kind": "Theorem",
+    "title": "Evaluating the parameter in an algebra",
+    "body": "<p>For a commutative \\(A\\)-algebra \\(S\\) and \\(v=(v_0,v_1)\\in S^2\\), evaluating \\(L_s\\) at \\(v\\) gives \\(\\lambda_s(v_0,v_1)\\).</p>",
+    "proof": "<p>At a finite point the <a href=\"#X024120N00012\">polynomial parameter</a> evaluates to \\(v_0-sv_1\\) under the scalar action of \\(A\\). At infinity it evaluates to \\(v_1\\). These are precisely <a href=\"#X024120N00010\">the module formulas</a>.</p>"
+  },
+  {
+    "id": "X024120N00024",
+    "start": 125,
+    "end": 126,
+    "name": "ParabolicBundle.localExpansion_localParameter",
+    "kind": "Theorem",
+    "title": "The parameter expands to the local variable",
+    "body": "<p>For every marked point \\(s\\), \\(E_s L_s=T\\).</p>",
+    "proof": "<p>At \\(s=c\\) finite, use <a href=\"#X024120N00020\">finite expansion</a> to get \\((T+c)-c=T\\). At infinity \\(L_\\infty=Y\\), which maps to \\(T\\) by <a href=\"#X024120N00021\">the infinite expansion</a>.</p>"
+  },
+  {
+    "id": "X024120N00025",
+    "start": 128,
+    "end": 129,
+    "name": "ParabolicBundle.localExpansion_localUnit",
+    "kind": "Theorem",
+    "title": "The complementary coordinate expands to one",
+    "body": "<p>For every marked point \\(s\\), \\(E_s U_s=1\\).</p>",
+    "proof": "<p>At a <a href=\"#X024120N00020\">finite point</a> the complementary coordinate \\(Y\\) maps to one. At <a href=\"#X024120N00021\">infinity</a> the complementary coordinate \\(X\\) maps to one.</p>"
+  },
+  {
+    "id": "X024120N00026",
+    "start": 131,
+    "end": 131,
+    "name": "ParabolicBundle.valueAt_localUnit",
+    "kind": "Theorem",
+    "title": "Value of the complementary coordinate",
+    "body": "<p>For every marked point \\(s\\), \\(\\operatorname{val}_s(U_s)=1\\).</p>",
+    "proof": "<p>By <a href=\"#X024120N00016\">the zeroth coefficient formula</a> this is the constant coefficient of \\(E_sU_s\\), which <a href=\"#X024120N00025\">equals one</a>.</p>"
+  },
+  {
+    "id": "X024120N00027",
+    "start": 133,
+    "end": 134,
+    "name": "ParabolicBundle.valueAt_X",
+    "kind": "Theorem",
+    "title": "Values of the two coordinate variables",
+    "body": "<p>At finite \\(s=c\\) the pair \\((\\operatorname{val}_s(X),\\operatorname{val}_s(Y))\\) is \\((c,1)\\). At infinity it is \\((1,0)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X024120N00016\">the value formula</a> to the two coordinates. In <a href=\"#X024120N00020\">the finite expansion</a> their images are \\(T+c,1\\) and in <a href=\"#X024120N00021\">the infinite expansion</a> they are \\(1,T\\). Taking constant terms gives the stated pairs.</p>"
+  },
+  {
+    "id": "X024120N00028",
+    "start": 136,
+    "end": 138,
+    "name": "ParabolicBundle.valueAt_localParameter_eq_zero",
+    "kind": "Theorem",
+    "title": "The parameter singles out its point",
+    "body": "<p>Assume the commutative ring \\(A\\) is nontrivial. For \\(s,t\\in A\\cup\\{\\infty\\}\\), \\(\\operatorname{val}_s(L_t)=0\\) if and only if \\(s=t\\).</p>",
+    "proof": "<p>If both points are finite, <a href=\"#X024120N00027\">the coordinate values</a> give \\(s-t\\), zero exactly for \\(s=t\\). If exactly one point is infinite the value is one, nonzero by hypothesis. If both are infinite the value of \\(Y\\) at infinity is zero.</p>"
+  },
+  {
+    "id": "X024120N00029",
+    "start": 140,
+    "end": 142,
+    "name": "ParabolicBundle.isHomogeneous_localParameter",
+    "kind": "Theorem",
+    "title": "The parameter is a linear form",
+    "body": "<p>For every marked point \\(s\\) over a commutative ring, \\(L_s\\) is homogeneous of degree one.</p>",
+    "proof": "<p>At infinity the parameter is \\(Y\\). At finite \\(s\\) it is \\(X-sY\\). Both \\(X\\) and \\(Y\\) are homogeneous of degree one, and constant multiples and differences lie in the same homogeneous subspace.</p>"
+  },
+  {
+    "id": "X024120N00030",
+    "start": 144,
+    "end": 145,
+    "name": "ParabolicBundle.isHomogeneous_localUnit",
+    "kind": "Theorem",
+    "title": "The complementary coordinate is a linear form",
+    "body": "<p>For every marked point \\(s\\), the polynomial \\(U_s\\) is homogeneous of degree one.</p>",
+    "proof": "<p>By <a href=\"#X024120N00013\">definition</a>, \\(U_s\\) is the variable \\(Y\\) for finite \\(s\\) and the variable \\(X\\) at infinity. Each is homogeneous of degree one.</p>"
+  },
+  {
+    "id": "X024120N00031",
+    "start": 147,
+    "end": 150,
+    "name": "ParabolicBundle.isHomogeneous_prod_localParameter",
+    "kind": "Theorem",
+    "title": "Degree of a product of local parameters",
+    "body": "<p>Let \\(S\\) be a finite subset of a set \\(J\\), with points \\(\\nu_j\\in A\\cup\\{\\infty\\}\\) and multiplicities \\(m_j\\in\\mathbb N\\). Then \\(\\prod_{j\\in S} L_{\\nu_j}^{m_j}\\) is homogeneous of degree \\(\\sum_{j\\in S}m_j\\).</p>",
+    "proof": "<p>By <a href=\"#X024120N00029\">linearity of the parameters</a>, the factor at \\(j\\) has degree \\(m_j\\) after taking its power. Homogeneous degrees add in a product. The empty product is homogeneous of degree zero.</p>"
+  },
+  {
+    "id": "X024120N00032",
+    "start": 154,
+    "end": 155,
+    "name": "ParabolicBundle.isSection_monomials",
+    "kind": "Theorem",
+    "title": "Standard monomials are sections",
+    "body": "<p>For each \\(0\\le j&lt;e\\), the <a href=\"#X024120N00007\">monomial</a> \\(m_{e,j}\\) is a <a href=\"#X024120N00006\">section</a> of index \\(e\\).</p>",
+    "proof": "<p>The two powers are homogeneous of degrees \\(j\\) and \\(e-1-j\\). Since \\(j&lt;e\\), their sum equals \\(e-1\\), and \\((e-1)+1=e\\). Thus the product has the required degree and predecessor.</p>"
+  },
+  {
+    "id": "X024120N00033",
+    "start": 157,
+    "end": 160,
+    "name": "ParabolicBundle.IsSection.mul",
+    "kind": "Theorem",
+    "title": "Multiplication by a form shifts the section index",
+    "body": "<p>If \\(F\\) is a <a href=\"#X024120N00006\">section</a> of index \\(e\\) and \\(Q\\) is homogeneous of degree \\(k\\), then \\(QF\\) is a section of index \\(e'=e+k\\).</p>",
+    "proof": "<p>Choose \\(n\\) with \\(n+1=e\\) and \\(F\\) homogeneous of degree \\(n\\). The product has homogeneous degree \\(k+n\\). Its successor is \\(k+n+1=e+k=e'\\), giving the assertion.</p>"
+  },
+  {
+    "id": "X024120N00034",
+    "start": 162,
+    "end": 164,
+    "name": "ParabolicBundle.IsSection.bind₁",
+    "kind": "Theorem",
+    "title": "Linear substitutions preserve sections",
+    "body": "<p>If \\(F\\) is a section of index \\(e\\) and \\(\\gamma\\) any two by two matrix over \\(A\\), then \\(F\\circ\\gamma\\) is also a section of index \\(e\\).</p>",
+    "proof": "<p>Choose a homogeneous degree \\(n\\) with \\(n+1=e\\) by <a href=\"#X024120N00006\">the section condition</a>. The row forms of \\(\\gamma\\) are homogeneous of degree one. By <a href=\"#X013226N00001\">homogeneous substitution</a>, the result is homogeneous of degree \\(n\\), hence has the same index.</p>"
+  },
+  {
+    "id": "X024120N00035",
+    "start": 166,
+    "end": 172,
+    "name": "ParabolicBundle.IsSection.eq_sum_monomials",
+    "kind": "Theorem",
+    "title": "Recovering a binary form from its affine expansion",
+    "body": "<p>For a section \\(F\\) of index \\(e\\) one has</p><div class=\"formula\">\\(F=\\sum_{j=0}^{e-1}[T^j]F(T,1)\\,m_{e,j}.\\)</div>",
+    "proof": "<p>Write \\(e=n+1\\) with \\(F\\) homogeneous of degree \\(n\\). Since <a href=\"#X024120N00019\">identity expansion</a> sets \\(Y=1\\) and \\(X=T\\), homogenizing the resulting polynomial to degree \\(n\\) recovers \\(F\\). Indeed every term of \\(F\\) has exponents \\((j,n-j)\\), uniquely determined by its first exponent. Expanding the homogenization gives the displayed sum in <a href=\"#X024120N00007\">the standard monomials</a>.</p>"
+  },
+  {
+    "id": "X024120N00036",
+    "start": 174,
+    "end": 177,
+    "name": "ParabolicBundle.valueAt_polar",
+    "kind": "Theorem",
+    "title": "A local coefficient as the value of a polar",
+    "body": "<p>Let \\(v_s\\) be column zero of <a href=\"#X024120N00011\">the frame</a> \\(\\gamma_s\\). For \\(F\\in A[X,Y]\\) and \\(k\\in\\mathbb N\\),</p><div class=\"formula\">\\(\\operatorname{val}_s(D_{v_s}^{[k]}F)=[T^k]E_sF.\\)</div>",
+    "proof": "<p>The <a href=\"#X024120N00027\">coordinate values</a> identify \\(\\operatorname{val}_s\\) with evaluation at column one of \\(\\gamma_s\\). Apply <a href=\"#X024120N00003\">polar evaluation</a> there with direction column zero. This recovers <a href=\"#X024120N00008\">the expansion</a> in the desired coefficient.</p>"
+  },
+  {
+    "id": "X024120N00037",
+    "start": 179,
+    "end": 182,
+    "name": "ParabolicBundle.IsSection.polar",
+    "kind": "Theorem",
+    "title": "Polarization lowers the section index",
+    "body": "<p>For a section \\(F\\) of index \\(e+k+1\\) and a direction \\(v\\in A^2\\), the polar \\(D_v^{[k]}F\\) is a section of index \\(e+1\\).</p>",
+    "proof": "<p>The <a href=\"#X024120N00006\">section condition</a> gives homogeneous degree \\(k+e\\) for \\(F\\). By <a href=\"#X024120N00004\">homogeneity of the polar</a>, the output has degree \\(e\\), whose successor is \\(e+1\\).</p>"
+  },
+  {
+    "id": "X024120N00038",
+    "start": 184,
+    "end": 187,
+    "name": "ParabolicBundle.polar_localParameter_infty_pow_mul",
+    "kind": "Theorem",
+    "title": "Finite directions preserve a factor at infinity",
+    "body": "<p>For \\(s\\ne\\infty\\) and \\(v_s\\) the first column of \\(\\gamma_s\\), every \\(j,k\\in\\mathbb N\\) and \\(F\\in A[X,Y]\\) satisfy</p><div class=\"formula\">\\(D_{v_s}^{[k]}(L_\\infty^jF)=L_\\infty^jD_{v_s}^{[k]}F.\\)</div>",
+    "proof": "<p>By <a href=\"#X024120N00011\">the finite frame</a>, \\(v_s=(1,0)^{\\mathsf T}\\). The substitution in <a href=\"#X024120N00002\">the polar</a> sends \\(X\\) to \\(X+T\\) and leaves \\(Y=L_\\infty\\) fixed. The factor \\(Y^j\\) is constant in \\(T\\), so it passes unchanged through extraction of the coefficient of \\(T^k\\).</p>"
+  }
+]

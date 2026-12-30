@@ -1,0 +1,442 @@
+[
+  {
+    "id": "X016081N00001",
+    "start": 19,
+    "end": 24,
+    "name": "GrothendieckKatz.Conjugates.solutions",
+    "kind": "Definition",
+    "title": "The module of solutions",
+    "body": "<p>Let \\(\\Lambda\\) be a commutative ring, \\(A\\) a commutative \\(\\Lambda\\)-algebra with a \\(\\Lambda\\)-derivation \\(D\\), and \\(x\\in A\\). For \\(Q\\in\\Lambda[X]\\) and a square matrix \\(B\\) over \\(\\Lambda[X]\\) indexed by a finite set \\(I\\), put</p><div class=\"formula\">\\(\\operatorname{Sol}(D,x;Q,B)=\\{v\\in A^I:Q(x)D(v_i)=\\sum_jB_{ij}(x)v_j\\text{ for all }i\\}.\\)</div><p>This is a \\(\\Lambda\\)-submodule. We can therefore combine solutions without dividing by \\(Q(x)\\).</p>",
+    "proof": "<p>The zero vector satisfies the equations. On a sum, additivity of \\(D\\) and distributivity in the finite sums give the sum of the two equations. On multiplying by \\(c\\in\\Lambda\\), linearity of \\(D\\) and commutativity give \\(c\\) times the same equation.</p>"
+  },
+  {
+    "id": "X016081N00002",
+    "start": 26,
+    "end": 29,
+    "name": "GrothendieckKatz.Conjugates.map_mem_solutions",
+    "kind": "Lemma",
+    "title": "Transporting solutions",
+    "body": "<p>Let \\(f:A\\to A'\\) be a \\(\\Lambda\\)-algebra homomorphism with \\(f(x)=x'\\) and \\(D'f=fD\\). If \\(v\\in\\operatorname{Sol}(D,x;Q,B)\\), then \\(f\\circ v\\in\\operatorname{Sol}(D',x';Q,B)\\).</p>",
+    "proof": "<p>Apply \\(f\\) to each <a href=\"#X016081N00001\">solution equation</a>. It takes evaluation of any polynomial at \\(x\\) to evaluation at \\(x'\\), respects products and finite sums, and takes \\(D(v_i)\\) to \\(D'(f(v_i))\\). These are precisely the equations for \\(f\\circ v\\).</p>"
+  },
+  {
+    "id": "X016081N00003",
+    "start": 31,
+    "end": 34,
+    "name": "GrothendieckKatz.Conjugates.mem_solutions_of_map",
+    "kind": "Lemma",
+    "title": "Reflecting solutions along an embedding",
+    "body": "<p>Let \\(f:A\\to A'\\) be an injective \\(\\Lambda\\)-algebra homomorphism with \\(f(x)=x'\\) and \\(D'f=fD\\). If \\(f\\circ v\\in\\operatorname{Sol}(D',x';Q,B)\\), then \\(v\\in\\operatorname{Sol}(D,x;Q,B)\\).</p>",
+    "proof": "<p>For each \\(i\\), the images under \\(f\\) of the two sides of the <a href=\"#X016081N00001\">solution equation</a> are \\(Q(x')D'(f(v_i))\\) and \\(\\sum_j B_{ij}(x')f(v_j)\\) by compatibility with evaluation and differentiation. They agree by hypothesis. Injectivity gives the equation in \\(A\\).</p>"
+  },
+  {
+    "id": "X016081N00004",
+    "start": 36,
+    "end": 45,
+    "name": "GrothendieckKatz.Conjugates.leibniz_prod",
+    "kind": "Lemma",
+    "title": "Differentiation of a finite product",
+    "body": "<p>For any finite subset \\(t\\) and any family \\(f_a\\in A\\), a derivation \\(D\\) satisfies</p><div class=\"formula\">\\(D\\left(\\prod_{a\\in t}f_a\\right)=\\sum_{a\\in t}D(f_a)\\prod_{b\\in t\\setminus\\{a\\}}f_b.\\)</div>",
+    "proof": "<p>The empty product is \\(1\\), whose derivative is zero. Adjoin an index \\(c\\) outside \\(t\\). The product rule gives \\(D(f_c)\\prod_{a\\in t}f_a\\) plus \\(f_c\\) times the derivative of the old product. Expand the latter by induction. In each old summand the new factor joins the product over \\(t\\setminus\\{a\\}\\) since \\(c\\ne a\\). The first term is the missing summand for \\(c\\).</p>"
+  },
+  {
+    "id": "X016081N00005",
+    "start": 47,
+    "end": 62,
+    "name": "GrothendieckKatz.Conjugates.prod_mem_solutions",
+    "kind": "Lemma",
+    "title": "Products solve the tensor power system",
+    "body": "<p>For \\(m\\ge0\\) let \\(w_1,\\ldots,w_m\\in\\operatorname{Sol}(D,x;Q,B)\\). Write \\(B^{[m]}\\) for the <a href=\"#X009084N00002\">infinitesimal action on the tensor power</a>. The vector indexed by \\(s:\\{1,\\ldots,m\\}\\to I\\) with coordinates</p><div class=\"formula\">\\(W_s=\\prod_{a=1}^m w_{a,s(a)}\\)</div><p>is in \\(\\operatorname{Sol}(D,x;Q,B^{[m]})\\).</p>",
+    "proof": "<p>Evaluation at \\(x\\) commutes with the finite sums and zero entries defining \\(B^{[m]}\\). By the <a href=\"#X016081N00004\">product rule</a>, followed by the equation for the \\(a\\)th solution,</p><div class=\"formula\">\\(\\begin{aligned}Q(x)D(W_s)&amp;=\\sum_a Q(x)D(w_{a,s(a)})\\prod_{b\\ne a}w_{b,s(b)}\\\\&amp;=\\sum_{a,j} B_{s(a),j}(x)\\,W_{s[a\\mapsto j]}.\\end{aligned}\\)</div><p>Indeed the new factor \\(w_{a,j}\\) leaves all the other positions unchanged. The last sum is <a href=\"#X009084N00003\">the matrix action</a> of \\(B^{[m]}(x)\\) at \\(s\\).</p>"
+  },
+  {
+    "id": "X016081N00006",
+    "start": 64,
+    "end": 64,
+    "name": "GrothendieckKatz.Conjugates.esymm",
+    "kind": "Definition",
+    "title": "Elementary symmetric functions of a family",
+    "body": "<p>For a finite set \\(\\Gamma\\), a family \\(f:\\Gamma\\to A\\) and \\(m\\ge0\\), denote by \\(e_m(f)\\) the elementary symmetric function of degree \\(m\\) of the multiset of values \\(f(\\gamma)\\), counting each index once. Repetitions of a value remain distinct occurrences.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016081N00007",
+    "start": 66,
+    "end": 68,
+    "name": "GrothendieckKatz.Conjugates.esymm_eq_sum",
+    "kind": "Lemma",
+    "title": "Expansion over subsets",
+    "body": "<p>The <a href=\"#X016081N00006\">elementary symmetric function</a> satisfies</p><div class=\"formula\">\\(e_m(f)=\\sum_{\\substack{t\\subseteq\\Gamma\\\\ \\#t=m}}\\prod_{\\gamma\\in t} f(\\gamma).\\)</div>",
+    "proof": "<p>In the elementary symmetric sum on a multiset, a term chooses \\(m\\) distinct occurrences. Here the occurrences are indexed by \\(\\Gamma\\), so those choices are precisely its \\(m\\)-element subsets, each contributing the indicated product. This includes the empty subset at \\(m=0\\).</p>"
+  },
+  {
+    "id": "X016081N00008",
+    "start": 70,
+    "end": 71,
+    "name": "GrothendieckKatz.Conjugates.esymm_comp_equiv",
+    "kind": "Lemma",
+    "title": "Symmetry under a change of indices",
+    "body": "<p>For any permutation \\(\\pi\\) of \\(\\Gamma\\) and \\(m\\ge0\\), \\(e_m(f\\circ\\pi)=e_m(f)\\).</p>",
+    "proof": "<p>The permutation maps the multiset containing each index once to itself. Mapping it next by \\(f\\) therefore yields the same multiset as mapping directly by \\(f\\). Apply <a href=\"#X016081N00006\">the definition</a>.</p>"
+  },
+  {
+    "id": "X016081N00009",
+    "start": 73,
+    "end": 78,
+    "name": "GrothendieckKatz.Conjugates.sum_esymm_mul_pow",
+    "kind": "Lemma",
+    "title": "The polynomial of a finite family",
+    "body": "<p>Put \\(d=\\#\\Gamma\\). For every \\(f:\\Gamma\\to A\\) and \\(\\gamma\\in\\Gamma\\),</p><div class=\"formula\">\\(\\sum_{m=0}^{d}(-1)^m e_m(f) f(\\gamma)^{d-m}=0.\\)</div>",
+    "proof": "<p>Expand \\(\\prod_{\\tau\\in\\Gamma}(Y-f(\\tau))\\). Choosing the constant terms at exactly \\(m\\) indices gives the coefficient \\((-1)^m e_m(f)\\) of \\(Y^{d-m}\\) by <a href=\"#X016081N00007\">the subset expansion</a>. Evaluate at \\(Y=f(\\gamma)\\). The factor indexed by \\(\\gamma\\) is zero, so the expanded sum is zero.</p>"
+  },
+  {
+    "id": "X016081N00010",
+    "start": 80,
+    "end": 90,
+    "name": "GrothendieckKatz.Conjugates.exists_esymm_solution",
+    "kind": "Theorem",
+    "title": "A tensor solution with symmetric diagonal values",
+    "body": "<p>Let \\((w_\\gamma)_{\\gamma\\in\\Gamma}\\) be a finite family of <a href=\"#X016081N00001\">solutions</a> for \\(D,x,Q,B\\). For each \\(m\\ge0\\) there exists \\(T\\in\\operatorname{Sol}(D,x;Q,B^{[m]})\\) with the following property. For any tuple \\(s\\) of length \\(m\\) and \\(f:\\Gamma\\to A\\) satisfying \\(w_{\\gamma,s(a)}=f(\\gamma)\\) for every \\(\\gamma,a\\), we have \\(T_s=e_m(f)\\).</p>",
+    "proof": "<p>Choose for each \\(m\\)-element subset \\(t\\subseteq\\Gamma\\) a bijection \\(\\pi_t:\\{1,\\ldots,m\\}\\to t\\). Put</p><div class=\"formula\">\\(T_s=\\sum_{\\#t=m}\\prod_{a=1}^m w_{\\pi_t(a),s(a)}.\\)</div><p>Each product vector solves the <a href=\"#X016081N00005\">tensor power system</a>, and the solution module is closed under finite sums. Under the assumed equalities, reindexing the product by \\(\\pi_t\\) yields \\(\\prod_{\\gamma\\in t}f(\\gamma)\\). Apply <a href=\"#X016081N00007\">the subset expansion</a>.</p>"
+  },
+  {
+    "id": "X016081N00011",
+    "start": 93,
+    "end": 103,
+    "name": "GrothendieckKatz.Conjugates.rationalFunctions",
+    "kind": "Definition",
+    "title": "Rational elements with monic denominator",
+    "body": "<p>For \\(x\\in A\\) let \\(\\mathcal R_\\Lambda(x)\\) consist of \\(a\\in A\\) admitting \\(h,u\\in\\Lambda[X]\\) with \\(h\\) monic and \\(u(x)=h(x)a\\). This \\(\\Lambda\\)-submodule encodes rational expressions by a polynomial equation, even if \\(h(x)\\) fails to be invertible.</p>",
+    "proof": "<p>For zero take \\((h,u)=(1,0)\\). Given representations \\((h,u)\\) and \\((h',u')\\) for \\(a,b\\), the product \\(hh'\\) is monic and \\((uh'+u'h)(x)=(hh')(x)(a+b)\\). For \\(ca\\) with \\(c\\in\\Lambda\\), retain \\(h\\) and multiply \\(u\\) by \\(c\\).</p>"
+  },
+  {
+    "id": "X016081N00012",
+    "start": 105,
+    "end": 112,
+    "name": "GrothendieckKatz.Conjugates.exists_common_denominator",
+    "kind": "Lemma",
+    "title": "Clearing a finite family of denominators",
+    "body": "<p>Let \\(f:\\alpha\\to A\\) have every value in \\(\\mathcal R_\\Lambda(x)\\), and let \\(t\\subseteq\\alpha\\) be finite. There are a monic \\(h\\in\\Lambda[X]\\) and polynomials \\(u_a\\) indexed by \\(\\alpha\\) with \\(u_a(x)=h(x)f(a)\\) for all \\(a\\in t\\).</p>",
+    "proof": "<p>Choose <a href=\"#X016081N00011\">representatives</a> \\(h_a,p_a\\) for each value, with \\(h_a\\) monic. Set</p><div class=\"formula\">\\(h=\\prod_{a\\in t} h_a,\\qquad u_a=p_a\\prod_{b\\in t\\setminus\\{a\\}}h_b.\\)</div><p>The product \\(h\\) is monic. For \\(a\\in t\\), evaluate and substitute \\(p_a(x)=h_a(x)f(a)\\). The missing factor restores \\(h(x)\\), proving the equality.</p>"
+  },
+  {
+    "id": "X016081N00013",
+    "start": 114,
+    "end": 124,
+    "name": "GrothendieckKatz.Conjugates.isRationalSolution_of_mem",
+    "kind": "Lemma",
+    "title": "The polynomial equation for a rational solution",
+    "body": "<p>Suppose \\(Dx=1\\) and evaluation \\(\\Lambda[X]\\to A\\) at \\(x\\) is injective. Let \\(v\\in\\operatorname{Sol}(D,x;Q,B)\\) and take \\(h,u_i\\in\\Lambda[X]\\) with \\(u_i(x)=h(x)v_i\\). Then \\((h,u)\\) is a <a href=\"#X011396N00008\">rational solution</a>, meaning</p><div class=\"formula\">\\(Q(hu_i'-h'u_i)=h(Bu)_i\\qquad(i\\in I).\\)</div>",
+    "proof": "<p>Since \\(Dx=1\\), the chain rule gives \\(p'(x)=D(p(x))\\). Also \\((Bu)_i(x)=h(x)\\sum_jB_{ij}(x)v_j=h(x)Q(x)D(v_i)\\). Applying the product rule to \\(u_i(x)=h(x)v_i\\) gives</p><div class=\"formula\">\\((hu_i'-h'u_i)(x)=h(x)^2D(v_i).\\)</div><p>Thus evaluation gives \\(Q(x)h(x)^2D(v_i)\\) on both sides. Injectivity proves the polynomial identity.</p>"
+  },
+  {
+    "id": "X016081N00014",
+    "start": 128,
+    "end": 131,
+    "name": "GrothendieckKatz.Conjugates.HasRelation",
+    "kind": "Definition",
+    "title": "A relation with tensor solution coefficients",
+    "body": "<p>For a vector \\(v\\in A^I\\) say that it admits a relation of degree \\(d\\ge0\\) at \\(x\\) for \\(Q,B\\) if there are a monic \\(h\\in\\Lambda[X]\\) and polynomial vectors \\(u_j\\) indexed by length-\\(j\\) tuples in \\(I\\) for every \\(j\\ge0\\), with \\(u_{0,s}=h\\) for the empty tuple. Require \\((h,u_j)\\) to be a <a href=\"#X011396N00008\">rational solution</a> for \\(Q,B^{[j]}\\) whenever \\(j\\le d\\), and impose</p><div class=\"formula\">\\(\\sum_{j=0}^d u_{j,(i,\\ldots,i)}(x)\\,v_i^{\\,d-j}=0\\qquad(i\\in I).\\)</div><p>Thus a single denominator and the diagonal coordinates of the tensor solutions control all entries of \\(v\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016081N00015",
+    "start": 133,
+    "end": 136,
+    "name": "GrothendieckKatz.Conjugates.hasRelation_map_iff",
+    "kind": "Lemma",
+    "title": "Relations are detected by embeddings",
+    "body": "<p>Let \\(f:A\\to A'\\) be an injective \\(\\Lambda\\)-algebra map with \\(f(x)=x'\\). For any \\(d\\ge0\\), \\(f\\circ v\\) admits a <a href=\"#X016081N00014\">relation of degree</a> \\(d\\) at \\(x'\\) for \\(Q,B\\) if and only if \\(v\\) admits one at \\(x\\) for the same system.</p>",
+    "proof": "<p>Use the same polynomials \\(h,u_j\\) in either direction. Monicity, normalization and the rational solution equations live in \\(\\Lambda[X]\\). The diagonal sum at \\(x'\\) is the image under \\(f\\) of the sum at \\(x\\) by compatibility with evaluation, powers and sums. Injectivity makes vanishing equivalent.</p>"
+  },
+  {
+    "id": "X016081N00016",
+    "start": 140,
+    "end": 146,
+    "name": "GrothendieckKatz.Conjugates.IsGaloisAction",
+    "kind": "Definition",
+    "title": "A finite action with rational traces",
+    "body": "<p>Let \\(\\Gamma\\) be a finite group and \\(\\rho_\\sigma\\) a family of \\(\\Lambda\\)-algebra endomorphisms of \\(A\\). We call this a Galois action for \\(D,x\\) here if \\(\\rho_1\\) is the identity, \\(\\rho_{\\sigma\\tau}=\\rho_\\sigma\\circ\\rho_\\tau\\), each \\(\\rho_\\sigma\\) commutes with \\(D\\) and fixes \\(x\\), and</p><div class=\"formula\">\\(\\sum_{\\sigma\\in\\Gamma}\\rho_\\sigma(a)\\in\\mathcal R_\\Lambda(x)\\quad(a\\in A),\\qquad \\#\\Gamma\\in\\Lambda^\\times.\\)</div><p>The <a href=\"#X016081N00011\">rational trace condition</a> and invertibility of the order allow us to average solutions over the group.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016081N00017",
+    "start": 148,
+    "end": 151,
+    "name": "GrothendieckKatz.Conjugates.IsGaloisAction.map_esymm",
+    "kind": "Lemma",
+    "title": "The elementary symmetric functions of conjugates are fixed",
+    "body": "<p>For a <a href=\"#X016081N00016\">Galois action</a>, every \\(\\sigma\\in\\Gamma\\), \\(a\\in A\\) and \\(m\\ge0\\),</p><div class=\"formula\">\\(\\rho_\\sigma\\!\\left(e_m((\\rho_\\tau(a))_\\tau)\\right)=e_m((\\rho_\\tau(a))_\\tau).\\)</div>",
+    "proof": "<p>Apply \\(\\rho_\\sigma\\) to <a href=\"#X016081N00007\">the sum over subsets</a>. Products and sums are preserved and each entry becomes \\(\\rho_{\\sigma\\tau}(a)\\) by the action law. Left multiplication by \\(\\sigma\\) permutes \\(\\Gamma\\), so <a href=\"#X016081N00008\">permutation invariance</a> gives the equality.</p>"
+  },
+  {
+    "id": "X016081N00018",
+    "start": 153,
+    "end": 169,
+    "name": "GrothendieckKatz.Conjugates.IsGaloisAction.exists_rational_solution",
+    "kind": "Theorem",
+    "title": "Averaging tensor solutions",
+    "body": "<p>Suppose \\(\\rho\\) is a <a href=\"#X016081N00016\">Galois action</a> for \\(D,x\\) and \\(v\\in\\operatorname{Sol}(D,x;Q,B)\\). For each \\(m\\ge0\\) there exists \\(U\\in\\operatorname{Sol}(D,x;Q,B^{[m]})\\) with every \\(U_s\\in\\mathcal R_\\Lambda(x)\\). Whenever \\(v_{s(a)}=y\\) for all slots \\(a\\),</p><div class=\"formula\">\\(U_s=(-1)^m e_m((\\rho_\\sigma(y))_\\sigma).\\)</div>",
+    "proof": "<p>The conjugates \\(\\rho_\\sigma\\circ v\\) are <a href=\"#X016081N00002\">solutions</a> because the action fixes \\(x\\) and commutes with \\(D\\). Form their <a href=\"#X016081N00010\">symmetric tensor solution</a> \\(T\\). Choose \\(c\\in\\Lambda\\) with \\(c\\#\\Gamma=1\\) and set</p><div class=\"formula\">\\(U=(-1)^m c\\sum_{\\sigma\\in\\Gamma}\\rho_\\sigma\\circ T.\\)</div><p>Each summand is a solution by the same transport argument, so \\(U\\) is a solution. Its coordinates lie in \\(\\mathcal R_\\Lambda(x)\\) by the trace hypothesis and <a href=\"#X016081N00011\">scalar closure</a>. When \\(v_{s(a)}=y\\) for all \\(a\\), we have \\(T_s=e_m((\\rho_\\sigma(y))_\\sigma)\\), which is <a href=\"#X016081N00017\">fixed by the action</a>. Thus the sum at \\(s\\) is \\(\\#\\Gamma\\) times \\(T_s\\), giving the claimed sign and value.</p>"
+  },
+  {
+    "id": "X016081N00019",
+    "start": 171,
+    "end": 188,
+    "name": "GrothendieckKatz.Conjugates.IsGaloisAction.hasRelation",
+    "kind": "Theorem",
+    "title": "A polynomial relation from the orbit",
+    "body": "<p>Let \\(\\rho\\) be a <a href=\"#X016081N00016\">Galois action</a> for \\(D,x\\), assume \\(Dx=1\\) and evaluation at \\(x\\) is injective on \\(\\Lambda[X]\\). Every <a href=\"#X016081N00001\">solution</a> \\(v\\) for \\(D,x,Q,B\\) admits a <a href=\"#X016081N00014\">relation</a> of degree \\(d=\\#\\Gamma\\).</p>",
+    "proof": "<p>Choose the <a href=\"#X016081N00018\">averaged solutions</a> \\(U_j\\) for all \\(j\\). Apply <a href=\"#X016081N00012\">common denominator clearing</a> to the finite collection of coordinates indexed by pairs \\((j,s)\\) with \\(j\\le d\\) and \\(s\\) a length-\\(j\\) tuple. This gives a monic \\(h\\) and polynomials \\(u_{j,s}\\) with \\(u_{j,s}(x)=h(x)U_{j,s}\\) on that collection. The <a href=\"#X016081N00013\">rational solution criterion</a> gives all the required polynomial differential equations. For \\(j=0\\) the diagonal condition is vacuous and \\(e_0=1\\) by <a href=\"#X016081N00007\">the subset formula</a>, so \\(u_{0,s}(x)=h(x)\\). Injectivity gives the normalization.</p><p>For fixed \\(i\\), apply <a href=\"#X016081N00009\">the orbit polynomial identity</a> to the family \\(\\rho_\\sigma(v_i)\\) and the identity element. Since \\(\\rho_1(v_i)=v_i\\), multiplication by \\(h(x)\\) gives</p><div class=\"formula\">\\(0=\\sum_{j=0}^d h(x)(-1)^j e_j((\\rho_\\sigma(v_i))_\\sigma)v_i^{d-j}=\\sum_{j=0}^d u_{j,(i,\\ldots,i)}(x)v_i^{d-j}.\\)</div><p>The last equality uses the diagonal formula for \\(U_j\\).</p>"
+  },
+  {
+    "id": "X016081N00020",
+    "start": 197,
+    "end": 205,
+    "name": "GrothendieckKatz.Conjugates.baseChange",
+    "kind": "Definition",
+    "title": "Extension of a derivation by scalars",
+    "body": "<p>Let \\(k\\) be a field and \\(\\Lambda,S\\) commutative \\(k\\)-algebras. For a \\(k\\)-derivation \\(D\\) of \\(S\\), write \\(D_\\Lambda\\) for the \\(\\Lambda\\)-derivation on \\(\\Lambda\\otimes_k S\\) whose underlying linear map is the scalar extension \\(1\\otimes D\\).</p>",
+    "proof": "<p>The Leibniz identity is additive in both arguments, so it suffices to test \\(c\\otimes s,c'\\otimes s'\\). Applying \\(D_\\Lambda\\) to their product gives</p><div class=\"formula\">\\(cc'\\otimes D(ss')=cc'\\otimes sD(s')+cc'\\otimes s'D(s).\\)</div><p>These are the two terms of the Leibniz identity, by commutativity of \\(\\Lambda\\) and the tensor product multiplication rule.</p>"
+  },
+  {
+    "id": "X016081N00021",
+    "start": 208,
+    "end": 209,
+    "name": "GrothendieckKatz.Conjugates.baseChange_tmul",
+    "kind": "Lemma",
+    "title": "Derivative of a pure tensor",
+    "body": "<p>For \\(c\\in\\Lambda\\) and \\(s\\in S\\) we have \\(D_\\Lambda(c\\otimes s)=c\\otimes D(s)\\).</p>",
+    "proof": "<p>By <a href=\"#X016081N00020\">scalar extension</a> the linear map of \\(D_\\Lambda\\) acts as the identity in the first tensor factor and as \\(D\\) in the second.</p>"
+  },
+  {
+    "id": "X016081N00022",
+    "start": 211,
+    "end": 212,
+    "name": "GrothendieckKatz.Conjugates.baseChangeHom",
+    "kind": "Definition",
+    "title": "Extension of an algebra map by scalars",
+    "body": "<p>For a \\(k\\)-algebra map \\(f:S\\to T\\) of commutative \\(k\\)-algebras put \\(f_\\Lambda=\\operatorname{id}_\\Lambda\\otimes f\\). This is the \\(\\Lambda\\)-algebra map \\(\\Lambda\\otimes_k S\\to\\Lambda\\otimes_k T\\) sending \\(c\\otimes s\\) to \\(c\\otimes f(s)\\). It compares the same change of coefficients on both algebras.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016081N00023",
+    "start": 214,
+    "end": 216,
+    "name": "GrothendieckKatz.Conjugates.baseChangeHom_injective",
+    "kind": "Lemma",
+    "title": "An embedding stays injective after scalar extension",
+    "body": "<p>If \\(f:S\\to T\\) is an injective \\(k\\)-algebra map, the <a href=\"#X016081N00022\">extended map</a> \\(f_\\Lambda\\) is injective.</p>",
+    "proof": "<p>The underlying linear map of \\(f\\) is injective. As a vector space over the field \\(k\\), \\(\\Lambda\\) is flat. Hence the functor \\(\\Lambda\\otimes_k-\\) preserves this injection, and the resulting linear map underlies \\(f_\\Lambda\\).</p>"
+  },
+  {
+    "id": "X016081N00024",
+    "start": 218,
+    "end": 221,
+    "name": "GrothendieckKatz.Conjugates.baseChange_comm",
+    "kind": "Lemma",
+    "title": "Differential maps after scalar extension",
+    "body": "<p>Let \\(D,D'\\) be \\(k\\)-derivations on \\(S,T\\) respectively. If \\(f:S\\to T\\) is a \\(k\\)-algebra map with \\(D'f=fD\\), then \\(D'_\\Lambda(f_\\Lambda(a))=f_\\Lambda(D_\\Lambda(a))\\) for every \\(a\\in\\Lambda\\otimes_k S\\).</p>",
+    "proof": "<p>Both sides are additive in \\(a\\). On \\(c\\otimes s\\) they are \\(c\\otimes D'(f(s))\\) and \\(c\\otimes f(D(s))\\) by <a href=\"#X016081N00021\">the derivative formula</a> and <a href=\"#X016081N00022\">the extended map</a>. They agree by hypothesis, hence also on sums of pure tensors.</p>"
+  },
+  {
+    "id": "X016081N00025",
+    "start": 223,
+    "end": 228,
+    "name": "GrothendieckKatz.Conjugates.map_ratFunc_mem",
+    "kind": "Lemma",
+    "title": "Images of rational functions have monic denominators",
+    "body": "<p>For a tower of commutative algebras \\(k\\to\\Lambda\\to S\\), a \\(k\\)-algebra map \\(f:k(X)\\to S\\) and \\(r\\in k(X)\\), one has \\(f(r)\\in\\mathcal R_\\Lambda(f(X))\\).</p>",
+    "proof": "<p>Write \\(r=p/q\\) with \\(p,q\\in k[X]\\) and \\(q\\) monic. Map the coefficients of both polynomials to \\(\\Lambda\\), preserving monicity. Since \\(q\\ne0\\), the identity \\(p(X)=r q(X)\\) in \\(k(X)\\) yields \\(p(f(X))=q(f(X))f(r)\\) in \\(S\\) by compatibility of the tower. This is <a href=\"#X016081N00011\">the required representation</a>.</p>"
+  },
+  {
+    "id": "X016081N00026",
+    "start": 230,
+    "end": 251,
+    "name": "GrothendieckKatz.Conjugates.isGaloisAction_baseChange",
+    "kind": "Theorem",
+    "title": "Galois action on the extended algebra",
+    "body": "<p>Let \\(\\operatorname{char}k=0\\) and \\(G/k(X)\\) be a finite Galois extension, with the induced \\(k\\)-algebra structure. Let the \\(k\\)-derivation \\(D\\) of \\(G\\) commute with every \\(\\sigma\\in\\Gamma=\\operatorname{Gal}(G/k(X))\\). For any commutative \\(k\\)-algebra \\(\\Lambda\\), the maps \\(\\rho_\\sigma=\\operatorname{id}_\\Lambda\\otimes\\sigma\\) on \\(\\Lambda\\otimes_k G\\) define a <a href=\"#X016081N00016\">Galois action</a> for \\(D_\\Lambda\\) and \\(1\\otimes X\\).</p>",
+    "proof": "<p>The identity and multiplication laws hold on each pure tensor by the group laws for automorphisms and extend by additivity. The maps fix \\(1\\otimes X\\) because \\(\\sigma\\) fixes \\(k(X)\\), and they <a href=\"#X016081N00024\">commute after scalar extension</a> with \\(D_\\Lambda\\). For \\(c\\in\\Lambda,z\\in G\\) the Galois trace formula gives</p><div class=\"formula\">\\(\\sum_\\sigma \\rho_\\sigma(c\\otimes z)=c\\cdot(1\\otimes\\operatorname{Tr}_{G/k(X)}z).\\)</div><p>Apply <a href=\"#X016081N00025\">the rational function lemma</a> to \\(k(X)\\to\\Lambda\\otimes_k G\\), \\(r\\mapsto1\\otimes r\\). Its image of the trace belongs to \\(\\mathcal R_\\Lambda(1\\otimes X)\\), so <a href=\"#X016081N00011\">closure under scalars and sums</a> treats the displayed expression and arbitrary tensors. Finally \\(\\#\\Gamma\\) is a positive integer and hence a unit in \\(k\\) by characteristic zero. Its image is a unit in \\(\\Lambda\\).</p>"
+  },
+  {
+    "id": "X016081N00027",
+    "start": 255,
+    "end": 257,
+    "name": "GrothendieckKatz.Conjugates.expansion",
+    "kind": "Definition",
+    "title": "Expansion in the power series ring",
+    "body": "<p>For a \\(k\\)-algebra map \\(g:S\\to k[[X]]\\), extend coefficients of \\(g(s)\\) from \\(k\\) to the commutative \\(k\\)-algebra \\(\\Lambda\\), writing the result as \\(\\overline{g(s)}\\). Define the \\(\\Lambda\\)-algebra map</p><div class=\"formula\">\\(E_g:\\Lambda\\otimes_k S\\longrightarrow\\Lambda[[X]],\\qquad c\\otimes s\\longmapsto c\\,\\overline{g(s)}.\\)</div>",
+    "proof": "<p>The map \\(\\Lambda\\to\\Lambda[[X]]\\) sending scalars to constant series and the composite \\(S\\to k[[X]]\\to\\Lambda[[X]]\\) agree on \\(k\\) and have commuting images. They induce the claimed map by the universal property of the tensor product.</p>"
+  },
+  {
+    "id": "X016081N00028",
+    "start": 259,
+    "end": 262,
+    "name": "GrothendieckKatz.Conjugates.coeff_expansion_tmul",
+    "kind": "Lemma",
+    "title": "Coefficients after expansion",
+    "body": "<p>For \\(m\\ge0\\), \\(c\\in\\Lambda\\) and \\(s\\in S\\), the <a href=\"#X016081N00027\">expansion</a> satisfies</p><div class=\"formula\">\\([X^m]E_g(c\\otimes s)=([X^m]g(s))\\cdot c.\\)</div>",
+    "proof": "<p>The extension of coefficients sends the \\(m\\)th coefficient to its image under \\(k\\to\\Lambda\\). Multiplication by the constant series \\(c\\) multiplies this coefficient by \\(c\\). Commutativity identifies the result with the indicated scalar action.</p>"
+  },
+  {
+    "id": "X016081N00029",
+    "start": 264,
+    "end": 271,
+    "name": "GrothendieckKatz.Conjugates.derivative_expansion",
+    "kind": "Lemma",
+    "title": "Differentiation of an expansion",
+    "body": "<p>Suppose \\(D\\) is a \\(k\\)-derivation of \\(S\\) and \\(g(Ds)=g(s)'\\) for all \\(s\\). Then \\(E_g(a)'=E_g(D_\\Lambda a)\\) for all \\(a\\in\\Lambda\\otimes_k S\\).</p>",
+    "proof": "<p>By additivity reduce to \\(a=c\\otimes s\\). The coefficient of degree \\(m\\) on the left is \\((m+1)([X^{m+1}]g(s))\\cdot c\\) by <a href=\"#X016081N00028\">the coefficient formula</a>. The right side has coefficient \\(([X^m]g(Ds))\\cdot c\\) by <a href=\"#X016081N00021\">the pure tensor derivative</a>. The assumption and the power series derivative formula identify these coefficients for all \\(m\\).</p>"
+  },
+  {
+    "id": "X016081N00030",
+    "start": 273,
+    "end": 274,
+    "name": "GrothendieckKatz.Conjugates.aeval_powerSeries_X",
+    "kind": "Lemma",
+    "title": "Evaluation at the series variable",
+    "body": "<p>For \\(p\\in\\Lambda[X]\\), evaluation at the series \\(X\\in\\Lambda[[X]]\\) gives precisely the image of \\(p\\) under the polynomial inclusion into \\(\\Lambda[[X]]\\).</p>",
+    "proof": "<p>Evaluation sends coefficients to constant series and the polynomial variable to \\(X\\). Thus each monomial \\(cX^n\\) maps to the series with coefficient \\(c\\) at \\(n\\) and zero elsewhere. Summing gives the polynomial inclusion.</p>"
+  },
+  {
+    "id": "X016081N00031",
+    "start": 278,
+    "end": 286,
+    "name": "GrothendieckKatz.Conjugates.expansion_injective",
+    "kind": "Lemma",
+    "title": "Injectivity of expansion",
+    "body": "<p>If \\(\\Lambda\\) is finite dimensional over \\(k\\) and \\(g:S\\to k[[X]]\\) is injective, then \\(E_g\\) is injective.</p>",
+    "proof": "<p>Choose a \\(k\\)-basis \\((b_i)\\) of \\(\\Lambda\\) and express \\(a=\\sum_i b_i\\otimes z_i\\). If \\(E_g(a)=0\\), then for every \\(m\\) the <a href=\"#X016081N00028\">coefficient formula</a> gives</p><div class=\"formula\">\\(\\sum_i([X^m]g(z_i))b_i=0.\\)</div><p>Independence of the basis forces each coefficient to vanish. Hence \\(g(z_i)=0\\) and injectivity implies \\(z_i=0\\) for every \\(i\\). This gives \\(a=0\\), so the kernel is trivial.</p>"
+  },
+  {
+    "id": "X016081N00032",
+    "start": 288,
+    "end": 293,
+    "name": "GrothendieckKatz.Conjugates.exists_expansion_eq",
+    "kind": "Theorem",
+    "title": "Reconstruction from linear components",
+    "body": "<p>Let \\(\\Lambda\\) be finite dimensional over \\(k\\), and \\(f\\in\\Lambda[[X]]\\). Suppose that for every \\(k\\)-linear form \\(\\ell:\\Lambda\\to k\\) the <a href=\"#X011396N00003\">component</a> \\(\\ell_*f\\) equals \\(g(s)\\) for some \\(s\\in S\\). Then \\(f=E_g(a)\\) for some \\(a\\in\\Lambda\\otimes_k S\\).</p>",
+    "proof": "<p>Choose a basis \\(b_i\\) and dual forms \\(\\ell_i\\), and take \\(z_i\\in S\\) with \\(g(z_i)=(\\ell_i)_*f\\). Put \\(a=\\sum_i b_i\\otimes z_i\\). By <a href=\"#X016081N00028\">the expansion formula</a>,</p><div class=\"formula\">\\([X^m]E_g(a)=\\sum_i\\ell_i([X^m]f)b_i=[X^m]f.\\)</div><p>The second equality is the basis expansion of each coefficient, proving the series identity.</p>"
+  },
+  {
+    "id": "X016081N00033",
+    "start": 295,
+    "end": 319,
+    "name": "GrothendieckKatz.Conjugates.hasRelation_of_embedding",
+    "kind": "Theorem",
+    "title": "Carrying a relation back to series",
+    "body": "<p>Let \\(\\Lambda\\) be finite dimensional over \\(k\\). Let \\((S,D)\\) and \\((T,D')\\) be commutative differential \\(k\\)-algebras with injective \\(k\\)-algebra maps \\(g:S\\to k[[X]]\\), \\(e:S\\to T\\) satisfying \\(g(Ds)=g(s)'\\), \\(D'e(s)=e(Ds)\\) and \\(g(x)=X\\) for some \\(x\\in S\\). Suppose a finite group \\(\\Gamma\\) has a <a href=\"#X016081N00016\">Galois action</a> on \\(\\Lambda\\otimes_k T\\) for \\(D'_\\Lambda,1\\otimes e(x)\\). Let \\(v\\in\\Lambda[[X]]^I\\) solve \\(Qv'=Bv\\) for polynomial \\(Q,B\\) on a finite index set \\(I\\). If every component \\(\\ell_*v_i\\) for every \\(k\\)-linear form \\(\\ell:\\Lambda\\to k\\) lies in \\(g(S)\\), then \\(v\\) has a <a href=\"#X016081N00014\">relation</a> of degree \\(\\#\\Gamma\\) at \\(X\\) for \\(Q,B\\).</p>",
+    "proof": "<p>By <a href=\"#X016081N00032\">reconstruction</a>, write \\(v=E_g\\circ w\\). Put \\(z=1\\otimes x\\). Then \\(E_g(z)=X\\) by <a href=\"#X016081N00028\">the coefficient formula</a>, and \\(e_\\Lambda(z)=1\\otimes e(x)\\). Both maps are injective by <a href=\"#X016081N00031\">injectivity of expansion</a> and <a href=\"#X016081N00023\">flatness</a>. Since \\(g(Dx)=X'=1\\) and \\(g\\) is injective, \\(Dx=1\\). Thus \\(D'_\\Lambda e_\\Lambda(z)=1\\) by <a href=\"#X016081N00021\">the tensor derivative</a> and the compatibility of \\(e\\).</p><p>Evaluation at \\(e_\\Lambda(z)\\) is injective on \\(\\Lambda[X]\\). Indeed equality of two values descends by injectivity of \\(e_\\Lambda\\) to equality at \\(z\\), then maps under \\(E_g\\) to equality at \\(X\\). By <a href=\"#X016081N00030\">the polynomial inclusion</a> this is equality of the polynomials.</p><p>Now <a href=\"#X016081N00003\">reflect the solution</a> through \\(E_g\\) using <a href=\"#X016081N00029\">differentiation of expansions</a>, then <a href=\"#X016081N00002\">transport it</a> by \\(e_\\Lambda\\) using <a href=\"#X016081N00024\">differential compatibility</a>. The resulting solution admits a <a href=\"#X016081N00019\">relation from the orbit</a>. The <a href=\"#X016081N00015\">equivalence for embeddings</a> first brings this relation back to \\(w\\) and then carries it to \\(v\\).</p>"
+  },
+  {
+    "id": "X016081N00034",
+    "start": 327,
+    "end": 332,
+    "name": "GrothendieckKatz.Conjugates.exists_galois_extension",
+    "kind": "Lemma",
+    "title": "Embedding into a finite Galois extension",
+    "body": "<p>If \\(K\\) is a field of characteristic zero and \\(F/K\\) is finite, there exists a finite Galois extension \\(G/K\\) admitting a \\(K\\)-embedding \\(F\\to G\\).</p>",
+    "proof": "<p>Choose an embedding of \\(F\\) in an algebraic closure of \\(K\\), and let \\(G\\) be the normal closure there. The embedding factors through \\(G\\). There are finitely many conjugate images of the finite extension, so their compositum is finite. It is normal by construction and separable in characteristic zero, hence Galois.</p>"
+  },
+  {
+    "id": "X016081N00035",
+    "start": 334,
+    "end": 357,
+    "name": "GrothendieckKatz.Conjugates.exists_differential_galois_extension",
+    "kind": "Theorem",
+    "title": "A Galois extension compatible with differentiation",
+    "body": "<p>Let \\(k\\subseteq K\\subseteq L\\) be fields with \\(\\operatorname{char}k=0\\) and \\(F\\) a finite intermediate extension of \\(K\\). Let \\(D_0\\) be a \\(k\\)-derivation of \\(K\\) and \\(\\delta:L\\to L\\) additive, satisfying Leibniz and restricting to \\(D_0\\) on \\(K\\). There are a finite Galois field extension \\(G/K\\) with the induced \\(k\\)-structure, a \\(k\\)-derivation \\(D\\) on \\(G\\) and a ring map \\(e:F\\to G\\) agreeing with the map from \\(K\\) on elements of \\(K\\), such that</p><div class=\"formula\">\\(D(\\sigma z)=\\sigma(Dz)\\quad(\\sigma\\in\\operatorname{Gal}(G/K),\\,z\\in G),\\)</div><p>and \\(D(e y)=e z\\) whenever \\(y,z\\in F\\) satisfy \\(\\delta y=z\\) in \\(L\\).</p>",
+    "proof": "<p>The injection \\(k\\to K\\) gives characteristic zero for \\(K\\). Choose a <a href=\"#X016081N00034\">finite Galois extension and embedding</a> \\(e:F\\to G\\) over \\(K\\), and give \\(G\\) the composite scalar structure. By <a href=\"#X003739N00008\">extension of derivations</a>, \\(D_0\\) extends to a \\(k\\)-derivation \\(D\\) of \\(G\\). Regard \\(K,G,L\\) as differential fields using \\(D_0,D,\\delta\\). The last two derivations agree with the first on \\(K\\).</p><p>On separable algebraic elements the derivative is forced by the derivative on the base. Indeed for minimal polynomial \\(p\\) and root \\(y\\), differentiating \\(p(y)=0\\) gives \\(p'(y)\\delta y=-p^{D_0}(y)\\), where \\(p^{D_0}\\) differentiates the coefficients. Separability makes \\(p'(y)\\) nonzero. This formula is respected by every embedding over \\(K\\), so \\(D\\) commutes with the automorphisms of \\(G\\) and agrees along \\(e\\) with the derivative inherited by \\(F\\) from \\(L\\). In particular \\(\\delta y=z\\) implies \\(D(e y)=e z\\). Agreement on elements from \\(K\\) follows from \\(K\\)-linearity of the embedding.</p>"
+  },
+  {
+    "id": "X016081N00036",
+    "start": 359,
+    "end": 363,
+    "name": "GrothendieckKatz.Conjugates.coe_algebraMap_powerSeries",
+    "kind": "Lemma",
+    "title": "Constants in the Laurent series field",
+    "body": "<p>For \\(c\\in k\\), the image in \\(k((X))\\) of the constant series \\(c\\in k[[X]]\\) equals its image along \\(k\\to k(X)\\to k((X))\\).</p>",
+    "proof": "<p>The polynomial \\(c\\in k[X]\\) maps to the constant series and to the constant rational function. Apply <a href=\"#X013684N00009\">compatibility of the polynomial inclusions</a> to this polynomial.</p>"
+  },
+  {
+    "id": "X016081N00037",
+    "start": 367,
+    "end": 372,
+    "name": "GrothendieckKatz.Conjugates.seriesIn",
+    "kind": "Definition",
+    "title": "The algebra of regular series in a field",
+    "body": "<p>Given \\(k(X)\\subseteq F\\subseteq k((X))\\), define \\(S_F\\) as the inverse image of \\(F\\) under \\(k[[X]]\\hookrightarrow k((X))\\). This is a \\(k\\)-subalgebra of \\(k[[X]]\\), retaining the elements of \\(F\\) with power series expansions at zero.</p>",
+    "proof": "<p>The inverse image is closed under the ring operations. It contains the image of \\(k\\) by <a href=\"#X016081N00036\">compatibility of constants</a> since \\(k(X)\\subseteq F\\).</p>"
+  },
+  {
+    "id": "X016081N00038",
+    "start": 374,
+    "end": 374,
+    "name": "GrothendieckKatz.Conjugates.mem_seriesIn",
+    "kind": "Lemma",
+    "title": "Criterion for belonging to the series algebra",
+    "body": "<p>For \\(f\\in k[[X]]\\), one has \\(f\\in S_F\\) if and only if its Laurent series image lies in \\(F\\).</p>",
+    "proof": "<p>This is the inverse image condition in <a href=\"#X016081N00037\">the definition of the algebra</a>.</p>"
+  },
+  {
+    "id": "X016081N00039",
+    "start": 376,
+    "end": 378,
+    "name": "GrothendieckKatz.Conjugates.X_mem_seriesIn",
+    "kind": "Lemma",
+    "title": "The variable belongs to the series algebra",
+    "body": "<p>For every intermediate field \\(F\\) as above, \\(X\\in S_F\\).</p>",
+    "proof": "<p>The Laurent series image of \\(X\\in k[[X]]\\) equals the image of \\(X\\in k(X)\\). Since \\(F\\) contains the rational functions, apply <a href=\"#X016081N00038\">the membership criterion</a>.</p>"
+  },
+  {
+    "id": "X016081N00040",
+    "start": 380,
+    "end": 388,
+    "name": "GrothendieckKatz.Conjugates.seriesDerivation",
+    "kind": "Definition",
+    "title": "The derivative on the series algebra",
+    "body": "<p>If \\(\\operatorname{char}k=0\\) and \\([F:k(X)]&lt;\\infty\\), define the \\(k\\)-derivation \\(D_F:S_F\\to S_F\\) by \\(D_F f=f'\\) in \\(k[[X]]\\).</p>",
+    "proof": "<p>For \\(f\\in S_F\\), its Laurent image lies in \\(F\\). The Laurent derivative <a href=\"#X013684N00012\">stays in this field</a> and <a href=\"#X013684N00008\">agrees with the series derivative</a>. Thus \\(f'\\in S_F\\) by <a href=\"#X016081N00038\">the criterion</a>. Additivity, \\(k\\)-linearity and Leibniz descend from the corresponding identities in the ambient power series ring by injectivity of inclusion.</p>"
+  },
+  {
+    "id": "X016081N00041",
+    "start": 394,
+    "end": 397,
+    "name": "GrothendieckKatz.Conjugates.seriesEmbedding",
+    "kind": "Definition",
+    "title": "Embedding the series algebra in an extension field",
+    "body": "<p>Let \\(G\\) be a field over \\(k(X)\\) with the induced \\(k\\)-structure. Let \\(e:F\\to G\\) be a ring map carrying each element of \\(F\\) represented by \\(r\\in k(X)\\) to the image of \\(r\\) in \\(G\\). Define \\(\\iota_e:S_F\\to G\\) by taking the Laurent series image in \\(F\\) and applying \\(e\\).</p>",
+    "proof": "<p>Both maps are ring homomorphisms. For \\(c\\in k\\), <a href=\"#X016081N00036\">compatibility of constants</a> identifies its Laurent image with the rational constant. The condition on \\(e\\) and the tower \\(k\\to k(X)\\to G\\) then give \\(\\iota_e(c)=c\\) in \\(G\\), proving this is a \\(k\\)-algebra map.</p>"
+  },
+  {
+    "id": "X016081N00042",
+    "start": 399,
+    "end": 400,
+    "name": "GrothendieckKatz.Conjugates.seriesEmbedding_injective",
+    "kind": "Lemma",
+    "title": "Faithfulness of the series embedding",
+    "body": "<p>Under the hypotheses defining <a href=\"#X016081N00041\">the map</a> \\(\\iota_e\\), it is injective.</p>",
+    "proof": "<p>If \\(\\iota_e(f)=\\iota_e(g)\\) then injectivity of the field homomorphism \\(e\\) gives equality of the images in \\(F\\). The inclusion in \\(k((X))\\) and injectivity of the power series inclusion there give \\(f=g\\).</p>"
+  },
+  {
+    "id": "X016081N00043",
+    "start": 402,
+    "end": 404,
+    "name": "GrothendieckKatz.Conjugates.seriesEmbedding_X",
+    "kind": "Lemma",
+    "title": "The image of the variable",
+    "body": "<p>The <a href=\"#X016081N00041\">embedding</a> \\(\\iota_e\\) sends \\(X\\in S_F\\) to the image of the rational variable \\(X\\) in \\(G\\).</p>",
+    "proof": "<p>By <a href=\"#X016081N00039\">membership of the variable</a>, \\(X\\) defines an element of \\(S_F\\). Its Laurent image is that of the rational variable, so apply the defining compatibility of \\(e\\) with \\(k(X)\\).</p>"
+  },
+  {
+    "id": "X016081N00044",
+    "start": 411,
+    "end": 433,
+    "name": "GrothendieckKatz.exists_conjugate_relation",
+    "kind": "Theorem",
+    "title": "A uniform degree for relations from conjugates",
+    "body": "<p>Let \\(k\\) have characteristic zero and \\(k(X)\\subseteq F\\subseteq k((X))\\) be finite over \\(k(X)\\). There exists \\(d\\ge0\\) with the following property for every finite-dimensional commutative \\(k\\)-algebra \\(\\Lambda\\), every finite set \\(I\\), every \\(Q\\in\\Lambda[X]\\), every \\(I\\)-square polynomial matrix \\(B\\) and every \\(v\\in\\Lambda[[X]]^I\\). Suppose \\(Qv'=Bv\\) and every \\(\\ell_* v_i\\) lies in \\(F\\) as a Laurent series for all \\(k\\)-linear forms \\(\\ell:\\Lambda\\to k\\). Then there are a monic \\(h\\in\\Lambda[X]\\) and polynomial vectors \\(u_j\\) on length-\\(j\\) tuples in \\(I\\) for all \\(j\\ge0\\), with \\(u_{0,s}=h\\), such that \\((h,u_j)\\) is a <a href=\"#X011396N00008\">rational solution</a> for \\(Q,B^{[j]}\\) for each \\(j\\le d\\), and</p><div class=\"formula\">\\(\\sum_{j=0}^d u_{j,(i,\\ldots,i)}\\,v_i^{d-j}=0\\quad\\text{in }\\Lambda[[X]]\\quad(i\\in I).\\)</div>",
+    "proof": "<p>Take the <a href=\"#X013684N00001\">rational function derivation</a> on \\(k(X)\\). The Laurent derivative satisfies <a href=\"#X013684N00007\">Leibniz</a> and <a href=\"#X013684N00010\">extends this derivation</a>. Apply <a href=\"#X016081N00035\">the differential Galois extension construction</a> to get \\(G,D,e\\), and put \\(d=\\#\\operatorname{Gal}(G/k(X))\\). This choice precedes all choices of \\(\\Lambda,I,Q,B,v\\).</p><p>Use \\(S_F\\) with <a href=\"#X016081N00040\">its derivation</a> and the inclusion \\(g:S_F\\to k[[X]]\\). The map \\(\\iota_e:S_F\\to G\\) is <a href=\"#X016081N00042\">injective</a> and <a href=\"#X016081N00043\">sends the variable to the rational variable</a>. It commutes with differentiation by the compatibility of \\(e\\) and <a href=\"#X013684N00008\">the Laurent derivative formula</a>. The automorphisms of \\(G\\) commute with \\(D\\), so they give <a href=\"#X016081N00026\">the required action after scalar extension</a> fixing \\(1\\otimes\\iota_e(X)\\).</p><p>By <a href=\"#X016081N00038\">the membership criterion</a> every component \\(\\ell_*v_i\\) lies in \\(g(S_F)\\). Evaluation at \\(X\\) is <a href=\"#X016081N00030\">the polynomial inclusion</a>, so \\(v\\) is a solution in the sense of the <a href=\"#X016081N00001\">solution module</a>. Apply <a href=\"#X016081N00033\">transport of the relation through embeddings</a> and again identify evaluation at \\(X\\) with polynomial inclusion. Unpacking <a href=\"#X016081N00014\">the relation</a> gives precisely the stated polynomials and equations.</p>"
+  }
+]

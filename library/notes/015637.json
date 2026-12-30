@@ -5,8 +5,78 @@
     "end": 14,
     "name": "WittVector.sub_teichmuller_mem_ker_truncate",
     "kind": "Theorem",
-    "title": "A Witt vector modulo the first truncation",
-    "body": "<p>Let p be prime, A a commutative ring and x a p-typical Witt vector over A. The difference x − [x₀] belongs to the kernel of truncation to length one, where [x₀] is the Teichmüller lift of the initial coefficient.</p>",
-    "proof": "<p>For a ring homomorphism, a difference lies in the kernel exactly when the two images coincide. The length-one truncations have only the zeroth coefficient to compare. This coefficient is x₀ for both Witt vectors.</p>"
+    "title": "Reduction to a Teichmüller representative at length one",
+    "body": "<p>Let \\(p\\) be prime, \\(A\\) a commutative ring and \\(x\\in W_p(A)\\). Write \\(\\tau_n\\) for truncation to length \\(n\\) and \\([a]\\) for the Teichmüller representative of \\(a\\). Then \\(x-[x_0]\\in\\ker\\tau_1\\).</p>",
+    "proof": "<p>Both length-one truncations consist of the single coordinate \\(x_0\\). Since \\(\\tau_1\\) is a ring homomorphism, equality of these truncations means the difference maps to zero.</p>"
+  },
+  {
+    "id": "X015637N00002",
+    "start": 16,
+    "end": 28,
+    "name": "WittVector.coeff_add_of_forall_lt_coeff_eq_zero",
+    "kind": "Theorem",
+    "title": "Addition at the first possible nonzero coordinate",
+    "body": "<p>Let \\(p\\) be prime, \\(A\\) a commutative ring, \\(x,z\\in W_p(A)\\) and \\(j\\ge0\\). If \\(z_i=0\\) for \\(i&lt;j\\), then \\((x+z)_j=x_j+z_j\\).</p>",
+    "proof": "<p>Separate \\(x=u+v\\) where \\(u\\) keeps only coordinates below \\(j\\) and \\(v\\) those from \\(j\\) on. The sum equals \\(x\\) by the rule for Witt vectors of disjoint support. Write \\(S_j\\) for dropping the first \\(j\\) coordinates and \\(V\\) for Verschiebung. Since both \\(v\\) and \\(z\\) vanish below \\(j\\), additivity of \\(V\\) gives</p><div class=\"formula\">\\(v+z=V^j(S_j v+S_j z).\\)</div><p>This vanishes below \\(j\\), so it too has support disjoint from \\(u\\). Hence \\((x+z)_j=(v+z)_j=(S_j v+S_j z)_0\\). Initial coordinates add ordinarily, giving \\(v_j+z_j=x_j+z_j\\).</p>"
+  },
+  {
+    "id": "X015637N00003",
+    "start": 30,
+    "end": 45,
+    "name": "WittVector.coeff_teichmuller_mul",
+    "kind": "Theorem",
+    "title": "The action of Teichmüller representatives on Witt coordinates",
+    "body": "<p>For a prime \\(p\\), a commutative ring \\(A\\), \\(s\\in A\\), \\(x\\in W_p(A)\\) and \\(j\\ge0\\),</p><div class=\"formula\">\\(([s]x)_j=s^{p^j}x_j.\\)</div>",
+    "proof": "<p>Consider the operations on two Witt vectors \\(a,x\\) given by \\([a_0]x\\) and by the coordinates \\(a_0^{p^j}x_j\\). Both are given by universal integral polynomials. For the first, the coordinates of \\([a_0]\\) are \\(a_0,0,\\ldots\\) and Witt multiplication is polynomial. For the second the formulas are monomials. The ghost comparison principle for polynomial operations therefore applies. Indeed equality can first be tested on universal vectors over a torsion-free integral polynomial ring, where the triangular ghost equations are injective, and then specialized.</p><p>The \\(n\\)-th ghost component of the second vector is</p><div class=\"formula\">\\(\\sum_{j=0}^n p^j(a_0^{p^j}x_j)^{p^{n-j}}=a_0^{p^n}\\sum_{j=0}^n p^j x_j^{p^{n-j}}.\\)</div><p>This is the product of the ghost components of \\([a_0]\\) and \\(x\\), as \\(p^j p^{n-j}=p^n\\). The two operations agree, and taking \\(a=[s]\\) gives the result.</p>"
+  },
+  {
+    "id": "X015637N00004",
+    "start": 49,
+    "end": 54,
+    "name": "WittVector.instGradedMonoidNatIdealKerTruncatedWittVectorRingHomTruncate",
+    "kind": "Lemma",
+    "title": "Truncation kernels multiply by adding their lengths",
+    "body": "<p>Let \\(A\\) be a commutative ring of prime characteristic \\(p\\) and put \\(I_i=\\ker(W_p(A)\\to W_{p,i}(A))\\) for truncation to length \\(i\\). Then \\(1\\in I_0\\) and \\(I_i I_j\\subseteq I_{i+j}\\) for all \\(i,j\\ge0\\).</p>",
+    "proof": "<p>No coordinate is required to vanish for membership in \\(I_0\\). For \\(x\\in I_i\\) and \\(y\\in I_j\\) write \\(x=V^i x'\\) and \\(y=V^j y'\\) by dropping the initial zeros. In characteristic \\(p\\) the iterated Verschiebung product formula writes the product as \\(V^{i+j}(F^j(x')F^i(y'))\\), with \\(F\\) the Witt Frobenius. Its coordinates below \\(i+j\\) vanish, so the product lies in \\(I_{i+j}\\). The inclusion follows by additive closure.</p>"
+  },
+  {
+    "id": "X015637N00005",
+    "start": 56,
+    "end": 62,
+    "name": "WittVector.truncate_pow_prime_pow_eq_teichmuller",
+    "kind": "Theorem",
+    "title": "Prime powers become Teichmüller representatives after truncation",
+    "body": "<p>Let \\(A\\) be a commutative ring of prime characteristic \\(p\\). For \\(x\\in W_p(A)\\) and any integer \\(m\\ge0\\), truncation \\(\\tau_{m+1}\\) to length \\(m+1\\) satisfies</p><div class=\"formula\">\\(\\tau_{m+1}(x^{p^m})=\\tau_{m+1}([x_0^{p^m}]).\\)</div>",
+    "proof": "<p>Put \\(I_i=\\ker\\tau_i\\). Since \\(A\\) has characteristic \\(p\\), the initial Witt coordinate of \\(p\\) vanishes and \\(p\\in I_1\\). Also \\(x\\equiv[x_0]\\pmod{I_1}\\) by <a href=\"#X015637N00001\">length-one reduction</a>. In any commutative ring with \\(p\\in I\\), congruence modulo \\(I^r\\) for \\(r\\ge1\\) improves to congruence modulo \\(I^{r+1}\\) after taking \\(p\\)-th powers. In the binomial expansion the term linear in the difference has a factor \\(p\\) and higher terms contain at least two factors of the difference. Iterating gives</p><div class=\"formula\">\\(x^{p^m}-[x_0]^{p^m}\\in I_1^{m+1}\\subseteq I_{m+1},\\)</div><p>where the inclusion uses <a href=\"#X015637N00004\">multiplicativity of the kernels</a> and <a href=\"#X013249N00002\">the graded power bound</a>. Teichmüller representatives are multiplicative, so truncating gives the stated equality.</p>"
+  },
+  {
+    "id": "X015637N00006",
+    "start": 65,
+    "end": 66,
+    "name": "WittVector.ofPadicInt",
+    "kind": "Definition",
+    "title": "The canonical map from the p-adic integers",
+    "body": "<p>For a commutative ring \\(A\\) of prime characteristic \\(p\\) define the ring homomorphism</p><div class=\"formula\">\\(\\mathbb Z_p\\xrightarrow{\\ \\sim\\ } W_p(\\mathbb F_p)\\longrightarrow W_p(A)\\)</div><p>by using the inverse of the canonical Witt vector identification \\(W_p(\\mathbb F_p)\\simeq\\mathbb Z_p\\) followed by the Witt map induced by \\(\\mathbb F_p\\to A\\). It supplies constant Witt coefficients over \\(A\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015637N00007",
+    "start": 76,
+    "end": 77,
+    "name": "WittJet.firstCoordPow",
+    "kind": "Definition",
+    "title": "The initial coordinate followed by Frobenius",
+    "body": "<p>Let \\(S\\) be a commutative ring of prime characteristic \\(p\\). For \\(n\\ge0\\) define \\(\\lambda_n:W_p(S)\\to S\\) as the composite of the initial-coordinate ring map with the \\((n-1)\\)-fold Frobenius of \\(S\\), taking \\(n-1=0\\) when \\(n=0\\). This ring homomorphism records a power of the initial coordinate at the chosen length.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015637N00008",
+    "start": 79,
+    "end": 80,
+    "name": "WittJet.firstCoordPow_apply",
+    "kind": "Theorem",
+    "title": "The value of the initial-coordinate power map",
+    "body": "<p>For a commutative ring \\(S\\) of prime characteristic \\(p\\), \\(a\\in W_p(S)\\) and \\(n\\ge0\\), the <a href=\"#X015637N00007\">initial-coordinate power map</a> is \\(\\lambda_n(a)=a_0^{p^{\\max(n-1,0)}}\\).</p>",
+    "proof": "<p>The first map sends \\(a\\) to \\(a_0\\). Each application of Frobenius raises the preceding value to the \\(p\\)-th power, so the exponent after \\(r\\) iterations is \\(p^r\\). Take \\(r=\\max(n-1,0)\\).</p>"
   }
 ]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X020186N00001",
+    "start": 8,
+    "end": 11,
+    "name": "MvPolynomial.IsHomogeneous.of_support_subset",
+    "kind": "Theorem",
+    "title": "Homogeneity passes to smaller support",
+    "body": "<p>Let \\(f\\) and \\(g\\) be polynomials in the same variables over possibly different commutative semirings. If \\(f\\) is homogeneous of degree \\(d\\) and \\(\\operatorname{supp}g\\subseteq\\operatorname{supp}f\\), then \\(g\\) is homogeneous of degree \\(d\\).</p>",
+    "proof": "<p>Any exponent with nonzero coefficient in \\(g\\) belongs to the support of \\(f\\). Its total weight is therefore \\(d\\), as required for homogeneity of \\(g\\).</p>"
+  },
+  {
+    "id": "X020186N00002",
+    "start": 15,
+    "end": 17,
+    "name": "MvPolynomial.homogenize",
+    "kind": "Definition",
+    "title": "Homogenizing to a specified degree",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(T:J\\to I\\) a map of variable sets and \\(b\\in I\\). Given \\(f\\in R[X_j:j\\in J]\\) with homogeneous components \\(f_i\\) and an integer \\(e\\ge0\\), define</p><div class=\"formula\">\\(H_{b,T,e}(f)=\\sum_{i=0}^e X_b^{e-i} f_i((X_{T(j)})_j).\\)</div><p>This construction uses only components of degree at most \\(e\\). The variable \\(X_b\\) supplies the degree missing in each term.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020186N00003",
+    "start": 19,
+    "end": 24,
+    "name": "MvPolynomial.isHomogeneous_homogenize",
+    "kind": "Theorem",
+    "title": "Homogeneity of the constructed polynomial",
+    "body": "<p>For any commutative ring \\(R\\), \\(b,T,e,f\\) as in <a href=\"#X020186N00002\">the construction</a>, the polynomial \\(H_{b,T,e}(f)\\) is homogeneous of degree \\(e\\).</p>",
+    "proof": "<p>Renaming variables sends each homogeneous component of degree \\(i\\) to a homogeneous polynomial of the same degree, since each new variable has degree one. For \\(i\\le e\\), multiplying by \\(X_b^{e-i}\\) makes its degree \\((e-i)+i=e\\). All summands are therefore homogeneous of the same degree.</p>"
+  },
+  {
+    "id": "X020186N00004",
+    "start": 30,
+    "end": 42,
+    "name": "MvPolynomial.aeval_homogenize",
+    "kind": "Theorem",
+    "title": "Evaluating a homogenization at proportional coordinates",
+    "body": "<p>Let \\(A\\) be a commutative algebra over the commutative ring \\(R\\), and let \\(f\\) in <a href=\"#X020186N00002\">the construction</a> have total degree at most \\(e\\). For \\(x\\in A^J\\) and \\(y\\in A^I\\) with \\(y_{T(j)}=x_jy_b\\) for all \\(j\\),</p><div class=\"formula\">\\(H_{b,T,e}(f)(y)=y_b^e f(x).\\)</div>",
+    "proof": "<p>The coordinates \\(y\\circ T\\) equal \\(y_b x\\). By <a href=\"#X013226N00005\">homogeneous scaling</a>, each degree \\(i\\) term evaluates to \\(y_b^{e-i}y_b^i f_i(x)=y_b^ef_i(x)\\). Factor out \\(y_b^e\\) and sum. Since the higher homogeneous components vanish by the total degree bound, \\(\\sum_{i=0}^e f_i=f\\).</p>"
+  },
+  {
+    "id": "X020186N00005",
+    "start": 44,
+    "end": 47,
+    "name": "MvPolynomial.eval₂_homogenize",
+    "kind": "Theorem",
+    "title": "Evaluation with a specified coefficient homomorphism",
+    "body": "<p>Let \\(\\phi:R\\to A\\) be a homomorphism of commutative rings and denote evaluation using \\(\\phi\\) on coefficients by \\(\\operatorname{ev}_\\phi\\). For \\(\\deg_{\\rm tot}f\\le e\\) and \\(y_{T(j)}=x_jy_b\\) in \\(A\\) for all \\(j\\),</p><div class=\"formula\">\\(\\operatorname{ev}_\\phi(H_{b,T,e}(f),y)=y_b^e\\operatorname{ev}_\\phi(f,x).\\)</div>",
+    "proof": "<p>Use \\(\\phi\\) to give \\(A\\) its \\(R\\)-algebra structure. Both evaluations are then the algebra evaluations in <a href=\"#X020186N00004\">the proportional coordinate formula</a>, which gives the equality.</p>"
+  },
+  {
+    "id": "X020186N00006",
+    "start": 51,
+    "end": 53,
+    "name": "MvPolynomial.aeval_homogenize_of_ne_zero",
+    "kind": "Theorem",
+    "title": "Evaluating on an affine chart",
+    "body": "<p>Let \\(K\\) be a field with an algebra structure over a commutative ring \\(R\\). If \\(\\deg_{\\rm tot}f\\le e\\) and \\(y_b\\ne0\\) for \\(y\\in K^I\\), then</p><div class=\"formula\">\\(H_{b,T,e}(f)(y)=y_b^e f((y_{T(j)}/y_b)_j).\\)</div>",
+    "proof": "<p>Take \\(x_j=y_{T(j)}/y_b\\). Since \\(y_b\\ne0\\), multiplication by \\(y_b\\) gives \\(x_jy_b=y_{T(j)}\\). Apply <a href=\"#X020186N00004\">the proportional coordinate formula</a>.</p>"
+  },
+  {
+    "id": "X020186N00007",
+    "start": 55,
+    "end": 63,
+    "name": "MvPolynomial.aeval_div_eq_zero_of_forall_isHomogeneous",
+    "kind": "Theorem",
+    "title": "Transferring affine equations from homogeneous relations",
+    "body": "<p>Let \\(K,L\\) be fields over a commutative ring \\(R\\), \\(x\\in K^I\\), \\(y\\in L^I\\) and \\(x_b,y_b\\) nonzero. Suppose every homogeneous polynomial over \\(R\\) that vanishes at \\(x\\) also vanishes at \\(y\\). If a polynomial \\(p\\) over \\(R\\) satisfies \\(p((x_i/x_b)_i)=0\\), then \\(p((y_i/y_b)_i)=0\\).</p>",
+    "proof": "<p>Set \\(e=\\deg_{\\rm tot}p\\) and \\(H=H_{b,\\mathrm{id},e}(p)\\). It is <a href=\"#X020186N00003\">homogeneous</a>, and <a href=\"#X020186N00006\">the affine chart formula</a> gives \\(H(x)=x_b^e p(x/x_b)=0\\). By hypothesis \\(H(y)=0\\). Apply the same formula at \\(y\\) and cancel the nonzero \\(y_b^e\\).</p>"
+  },
+  {
+    "id": "X020186N00008",
+    "start": 67,
+    "end": 68,
+    "name": "MvPolynomial.dehomogenize",
+    "kind": "Definition",
+    "title": "Dehomogenization at the distinguished variable",
+    "body": "<p>Over a commutative ring \\(R\\) let \\(\\{*\\}\\sqcup J\\) be the variable set with one extra index. Define the \\(R\\)-algebra map \\(\\operatorname{deh}:R[X_*,X_j:j\\in J]\\to R[X_j:j\\in J]\\) by substituting \\(X_*=1\\) and leaving every \\(X_j\\) fixed. The universal property of polynomial evaluation gives the algebra homomorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020186N00009",
+    "start": 70,
+    "end": 73,
+    "name": "MvPolynomial.aeval_dehomogenize",
+    "kind": "Theorem",
+    "title": "Evaluation after setting one coordinate to one",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra for a commutative ring \\(R\\), and let \\(x\\) on \\(\\{*\\}\\sqcup J\\) have \\(x_*=1\\). For any polynomial \\(H\\) over \\(R\\), \\(\\operatorname{deh}(H)((x_j)_j)=H(x)\\).</p>",
+    "proof": "<p>Compose <a href=\"#X020186N00008\">dehomogenization</a> with evaluation at \\((x_j)_j\\). The composite sends \\(X_*\\) to \\(1=x_*\\) and \\(X_j\\) to \\(x_j\\), so agrees with evaluation at \\(x\\) on all variables and coefficients.</p>"
+  },
+  {
+    "id": "X020186N00010",
+    "start": 75,
+    "end": 80,
+    "name": "MvPolynomial.IsHomogeneous.aeval_div_dehomogenize",
+    "kind": "Theorem",
+    "title": "The affine formula for a homogeneous polynomial",
+    "body": "<p>Let \\(H\\) be homogeneous of degree \\(d\\) over a commutative ring \\(R\\), and let \\(y\\) take values in a field \\(L\\) over \\(R\\) with \\(y_*\\ne0\\). Then</p><div class=\"formula\">\\(\\operatorname{deh}(H)((y_j/y_*)_j)=H(y)/y_*^d.\\)</div>",
+    "proof": "<p>The normalized tuple \\(y/y_*\\) has distinguished coordinate one. Apply <a href=\"#X020186N00009\">evaluation after dehomogenization</a>, then <a href=\"#X013226N00006\">the division identity for a form</a>.</p>"
+  },
+  {
+    "id": "X020186N00011",
+    "start": 82,
+    "end": 86,
+    "name": "MvPolynomial.dehomogenize_monomial",
+    "kind": "Theorem",
+    "title": "Dehomogenizing a monomial",
+    "body": "<p>For \\(r\\) in a commutative ring \\(R\\) and a finitely supported exponent \\(\\nu\\) on \\(\\{*\\}\\sqcup J\\), one has \\(\\operatorname{deh}(rX^\\nu)=rX^{\\nu\\vert_J}\\).</p>",
+    "proof": "<p>Factor the monomial as \\(rX_*^{\\nu_*}\\prod_{j\\in J}X_j^{\\nu_j}\\) over its finite support. Under <a href=\"#X020186N00008\">dehomogenization</a>, \\(X_*^{\\nu_*}\\) becomes one and every remaining factor is unchanged.</p>"
+  },
+  {
+    "id": "X020186N00012",
+    "start": 88,
+    "end": 90,
+    "name": "MvPolynomial.map_dehomogenize",
+    "kind": "Theorem",
+    "title": "Dehomogenization commutes with coefficient maps",
+    "body": "<p>For a homomorphism \\(\\phi:R\\to A\\) of commutative rings and every \\(H\\) in the variables \\(\\{*\\}\\sqcup J\\), applying \\(\\phi\\) coefficientwise gives \\(\\phi(\\operatorname{deh}H)=\\operatorname{deh}(\\phi(H))\\).</p>",
+    "proof": "<p>For each monomial both sides replace its coefficient \\(r\\) by \\(\\phi(r)\\) and <a href=\"#X020186N00011\">drop the distinguished exponent</a>. Both operations preserve sums, giving the result by the monomial expansion of \\(H\\).</p>"
+  },
+  {
+    "id": "X020186N00013",
+    "start": 92,
+    "end": 95,
+    "name": "MvPolynomial.exists_dehomogenize_eq",
+    "kind": "Theorem",
+    "title": "Lifting a polynomial to a form",
+    "body": "<p>Let \\(p\\in R[X_j:j\\in J]\\) over a commutative ring have total degree at most \\(d\\). There exists a homogeneous \\(H\\) of degree \\(d\\) in the enlarged variable set with \\(\\operatorname{deh}(H)=p\\).</p>",
+    "proof": "<p>Choose \\(H=H_{*,T,d}(p)\\) with \\(T\\) the inclusion of \\(J\\) into \\(\\{*\\}\\sqcup J\\). It is <a href=\"#X020186N00003\">homogeneous</a>. In the polynomial algebra on \\(J\\) take \\(x_j=X_j\\), \\(y_*=1\\), \\(y_{T(j)}=X_j\\). The <a href=\"#X020186N00004\">evaluation formula</a> gives \\(\\operatorname{deh}(H)=1^dp(x)=p\\).</p>"
+  },
+  {
+    "id": "X020186N00014",
+    "start": 97,
+    "end": 101,
+    "name": "MvPolynomial.IsHomogeneous.totalDegree_dehomogenize_le",
+    "kind": "Theorem",
+    "title": "Degree after dehomogenization",
+    "body": "<p>For a homogeneous form \\(H\\) of degree \\(d\\) over a commutative ring, \\(\\deg_{\\rm tot}\\operatorname{deh}(H)\\le d\\).</p>",
+    "proof": "<p>In <a href=\"#X020186N00008\">dehomogenization</a> every coordinate is replaced by a polynomial of degree at most one, either the constant one or a variable. By <a href=\"#X015622N00004\">the substitution bound</a>, the total degree is at most \\(\\deg_{\\rm tot}H\\cdot1\\le d\\).</p>"
+  },
+  {
+    "id": "X020186N00015",
+    "start": 103,
+    "end": 108,
+    "name": "Finsupp.optionElim_sub_degree_some",
+    "kind": "Theorem",
+    "title": "Recovering the omitted exponent",
+    "body": "<p>Let \\(\\alpha\\) be a finitely supported natural exponent on \\(\\{*\\}\\sqcup J\\) with total weight \\(d\\). Write \\(\\beta\\) for its restriction to \\(J\\). Then \\(\\alpha\\) is obtained by adjoining \\(d-\\lvert\\beta\\rvert\\) at the distinguished index to \\(\\beta\\).</p>",
+    "proof": "<p>Separate the term at \\(*\\) in the total sum. This gives \\(\\alpha_*+\\lvert\\beta\\rvert=d\\), so \\(\\alpha_*=d-\\lvert\\beta\\rvert\\). All other values are already those of \\(\\beta\\).</p>"
+  },
+  {
+    "id": "X020186N00016",
+    "start": 110,
+    "end": 120,
+    "name": "MvPolynomial.IsHomogeneous.coeff_dehomogenize",
+    "kind": "Theorem",
+    "title": "Coefficients of a dehomogenized form",
+    "body": "<p>For a homogeneous form \\(H\\) of degree \\(d\\) over a commutative ring and any exponent \\(\\mu\\) on \\(J\\), let \\(\\widehat\\mu\\) have entries \\(\\mu\\) on \\(J\\) and \\(\\max(d-\\lvert\\mu\\rvert,0)\\) at \\(*\\). Then</p><div class=\"formula\">\\([X^\\mu]\\operatorname{deh}(H)=[X^{\\widehat\\mu}]H.\\)</div>",
+    "proof": "<p>The assertion holds for zero and is preserved by addition of forms of degree \\(d\\). For a monomial \\(rX^\\alpha\\) of total weight \\(d\\), <a href=\"#X020186N00011\">dehomogenization</a> drops the extra exponent. The remaining exponent equals \\(\\mu\\) exactly when \\(\\alpha=\\widehat\\mu\\) by <a href=\"#X020186N00015\">reconstruction</a> and restriction. Thus both coefficients are \\(r\\) in that case and zero otherwise. Sum over the terms of \\(H\\).</p>"
+  },
+  {
+    "id": "X020186N00017",
+    "start": 122,
+    "end": 126,
+    "name": "MvPolynomial.IsHomogeneous.dehomogenize_ne_zero",
+    "kind": "Theorem",
+    "title": "A nonzero form remains nonzero on the affine chart",
+    "body": "<p>Let \\(H\\) be a nonzero homogeneous polynomial of degree \\(d\\) over a commutative ring. Then \\(\\operatorname{deh}(H)\\ne0\\) as a polynomial.</p>",
+    "proof": "<p>Choose an exponent \\(\\alpha\\) with \\([X^\\alpha]H\\ne0\\). Homogeneity gives weight \\(d\\). By <a href=\"#X020186N00015\">exponent reconstruction</a>, extending its restriction \\(\\mu\\) to \\(J\\) by \\(d-\\lvert\\mu\\rvert\\) recovers \\(\\alpha\\). The <a href=\"#X020186N00016\">coefficient formula</a> now gives \\([X^\\mu]\\operatorname{deh}(H)=[X^\\alpha]H\\ne0\\).</p>"
+  }
+]
