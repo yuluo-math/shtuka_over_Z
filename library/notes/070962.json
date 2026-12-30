@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X070962N00001",
+    "start": 9,
+    "end": 32,
+    "name": "HeightLimitLattices.PreLat",
+    "kind": "Definition",
+    "title": "A preorder with joins, meets and length",
+    "body": "<p>On \\(X\\) take a reflexive transitive relation \\(R\\), operations \\(x+y,x\\cap y\\) giving least upper and greatest lower bounds for \\(R\\), and endpoints \\(0_X,1_X\\) with \\(0_X\\,R\\,x\\,R\\,1_X\\). Require a monotone \\(L\\colon X\\to\\mathbb R\\) with \\(L(0_X)=0\\) and \\(L(x+y)+L(x\\cap y)=L(x)+L(y)\\).</p><p>Write \\(x\\preceq y\\) for \\(L(x+y)\\le L(y)\\). For every sequence \\(a_n\\) with \\(L(a_n)\\to c\\), require that if \\(a_m\\preceq a_n\\) whenever \\(m\\le n\\), then some \\(b\\) has \\(L(b)=c\\) and \\(a_n\\preceq b\\) for all \\(n\\). Similarly, if \\(a_n\\preceq a_m\\) whenever \\(m\\le n\\), require \\(b\\) of length \\(c\\) with \\(b\\preceq a_n\\) for all \\(n\\). These conditions allow the length to become strictly monotone after passage to a quotient.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X070962N00002",
+    "start": 37,
+    "end": 37,
+    "name": "HeightLimitLattices.PreLat.le",
+    "kind": "Definition",
+    "title": "Comparison by length",
+    "body": "<p>For <a href=\"#X070962N00001\">preordered length data</a>, set \\(x\\preceq y\\) if \\(L(x+y)\\le L(y)\\). Since \\(y\\,R\\,(x+y)\\), the inequality expresses that adjoining \\(x\\) does not increase the length of \\(y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X070962N00003",
+    "start": 38,
+    "end": 38,
+    "name": "HeightLimitLattices.PreLat.le_of_R",
+    "kind": "Theorem",
+    "title": "The length comparison extends the preorder",
+    "body": "<p>For <a href=\"#X070962N00001\">preordered length data</a>, \\(x\\,R\\,y\\) implies \\(x\\preceq y\\).</p>",
+    "proof": "<p>Since \\(x\\,R\\,y\\) and \\(y\\,R\\,y\\), the join property gives \\((x+y)\\,R\\,y\\). Monotonicity gives <a href=\"#X070962N00002\">the required inequality</a>.</p>"
+  },
+  {
+    "id": "X070962N00004",
+    "start": 39,
+    "end": 41,
+    "name": "HeightLimitLattices.PreLat.anti",
+    "kind": "Theorem",
+    "title": "The increment decreases with the base",
+    "body": "<p>In <a href=\"#X070962N00001\">preordered length data</a>, for \\(z\\,R\\,z'\\) and every \\(x\\),</p><div class=\"formula\">\\(L(x+z')-L(z')\\le L(x+z)-L(z).\\)</div>",
+    "proof": "<p>The element \\(x\\cap z\\) lies below \\(x\\) and below \\(z\\,R\\,z'\\), hence below \\(x\\cap z'\\) for \\(R\\). Thus \\(L(x\\cap z)\\le L(x\\cap z')\\). By modularity each increment at \\(w\\) equals \\(L(x)-L(x\\cap w)\\), giving the result.</p>"
+  },
+  {
+    "id": "X070962N00005",
+    "start": 42,
+    "end": 46,
+    "name": "HeightLimitLattices.PreLat.le_trans'",
+    "kind": "Theorem",
+    "title": "Transitivity of length comparison",
+    "body": "<p>For <a href=\"#X070962N00002\">length comparison</a>, \\(x\\preceq y\\) and \\(y\\preceq z\\) imply \\(x\\preceq z\\).</p>",
+    "proof": "<p>Apply <a href=\"#X070962N00004\">decrease of the increment</a> to \\(y\\,R\\,(y+z)\\). This gives \\(L(x+(y+z))\\le L(y+z)\\) because \\(L(x+y)-L(y)\\le0\\). Since \\(x,z\\) both lie below \\(x+(y+z)\\) for \\(R\\),</p><div class=\"formula\">\\(L(x+z)\\le L(x+(y+z))\\le L(y+z)\\le L(z).\\)</div>"
+  },
+  {
+    "id": "X070962N00006",
+    "start": 47,
+    "end": 52,
+    "name": "HeightLimitLattices.PreLat.add_le",
+    "kind": "Theorem",
+    "title": "Common upper bounds for the join",
+    "body": "<p>If \\(x\\preceq z\\) and \\(y\\preceq z\\) in <a href=\"#X070962N00002\">length comparison</a>, then \\(x+y\\preceq z\\).</p>",
+    "proof": "<p>Apply <a href=\"#X070962N00004\">increment decrease</a> to \\(z\\,R\\,(y+z)\\) to get \\(L(x+(y+z))\\le L(y+z)\\). Each of \\(x,y,z\\) lies below \\(x+(y+z)\\) for \\(R\\), hence so does \\((x+y)+z\\) by two join bounds. Thus \\(L((x+y)+z)\\le L(y+z)\\le L(z)\\).</p>"
+  },
+  {
+    "id": "X070962N00007",
+    "start": 53,
+    "end": 58,
+    "name": "HeightLimitLattices.PreLat.le_meet",
+    "kind": "Theorem",
+    "title": "Common lower bounds for the meet",
+    "body": "<p>If \\(z\\preceq x\\) and \\(z\\preceq y\\) in <a href=\"#X070962N00002\">length comparison</a>, then \\(z\\preceq x\\cap y\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00003\">extension</a> and <a href=\"#X070962N00005\">transitivity</a>, \\(z\\cap x\\preceq z\\preceq y\\). Modularity and \\(z\\preceq x\\) give \\(L(z\\cap x)\\ge L(z)\\), and likewise \\(L((z\\cap x)\\cap y)\\ge L(z\\cap x)\\). The nested meet lies below \\(z\\) and below both \\(x,y\\), so \\((z\\cap x)\\cap y\\,R\\,z\\cap(x\\cap y)\\). Hence \\(L(z\\cap(x\\cap y))\\ge L(z)\\). A final application of modularity gives \\(L(z+(x\\cap y))\\le L(x\\cap y)\\).</p>"
+  },
+  {
+    "id": "X070962N00008",
+    "start": 59,
+    "end": 59,
+    "name": "HeightLimitLattices.PreLat.L_le",
+    "kind": "Theorem",
+    "title": "Length is monotone for the new comparison",
+    "body": "<p>If \\(x\\preceq y\\), then \\(L(x)\\le L(y)\\).</p>",
+    "proof": "<p>Because \\(x\\,R\\,(x+y)\\), monotonicity and <a href=\"#X070962N00002\">the definition</a> give \\(L(x)\\le L(x+y)\\le L(y)\\).</p>"
+  },
+  {
+    "id": "X070962N00009",
+    "start": 61,
+    "end": 63,
+    "name": "HeightLimitLattices.PreLat.isPre",
+    "kind": "Instance",
+    "title": "The length preorder",
+    "body": "<p>The <a href=\"#X070962N00002\">length comparison</a> on \\(X\\) is a preorder.</p>",
+    "proof": "<p>Reflexivity follows from \\(x\\,R\\,x\\) and <a href=\"#X070962N00003\">extension</a>. The <a href=\"#X070962N00005\">transitivity lemma</a> supplies the other axiom.</p>"
+  },
+  {
+    "id": "X070962N00010",
+    "start": 65,
+    "end": 68,
+    "name": "HeightLimitLattices.PreLat.setoid",
+    "kind": "Definition",
+    "title": "Equivalence at zero length difference",
+    "body": "<p>In the <a href=\"#X070962N00009\">length preorder</a> define \\(x\\sim y\\) by \\(x\\preceq y\\) and \\(y\\preceq x\\). This is an equivalence relation.</p>",
+    "proof": "<p>Reflexivity uses the preorder twice. Symmetry exchanges the two comparisons. For \\(x\\sim y\\sim z\\), transitivity gives \\(x\\preceq z\\) and, in reverse order, \\(z\\preceq x\\).</p>"
+  },
+  {
+    "id": "X070962N00011",
+    "start": 69,
+    "end": 69,
+    "name": "HeightLimitLattices.PreLat.W",
+    "kind": "Definition",
+    "title": "The quotient by mutual comparison",
+    "body": "<p>For <a href=\"#X070962N00001\">preordered length data</a> let \\(W=X/{\\sim}\\) for the <a href=\"#X070962N00010\">equivalence relation</a> of mutual length comparison. Its elements identify all representatives that contribute no extra length to one another.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X070962N00012",
+    "start": 70,
+    "end": 70,
+    "name": "HeightLimitLattices.PreLat.cl",
+    "kind": "Definition",
+    "title": "The class map",
+    "body": "<p>Let \\(q\\colon X\\to W\\) send \\(x\\) to its class in the <a href=\"#X070962N00011\">quotient</a>. We will compute lattice operations on \\(W\\) by taking classes of operations in \\(X\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X070962N00013",
+    "start": 71,
+    "end": 71,
+    "name": "HeightLimitLattices.PreLat.out",
+    "kind": "Definition",
+    "title": "Representatives of quotient classes",
+    "body": "<p>For each \\(a\\) in the <a href=\"#X070962N00011\">quotient</a> choose a representative \\(\\rho(a)\\in X\\). The choice permits order and lattice operations to be specified first on representatives.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X070962N00014",
+    "start": 72,
+    "end": 72,
+    "name": "HeightLimitLattices.PreLat.mk_out",
+    "kind": "Theorem",
+    "title": "The class of a representative",
+    "body": "<p>For every \\(a\\in W\\), \\(q(\\rho(a))=a\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00013\">choice of representative</a>, \\(\\rho(a)\\) lies in \\(a\\), so its <a href=\"#X070962N00012\">class</a> is \\(a\\).</p>"
+  },
+  {
+    "id": "X070962N00015",
+    "start": 73,
+    "end": 73,
+    "name": "HeightLimitLattices.PreLat.out_mk",
+    "kind": "Theorem",
+    "title": "Comparison with the chosen representative",
+    "body": "<p>For every \\(x\\in X\\), \\(\\rho(q(x))\\preceq x\\) and \\(x\\preceq\\rho(q(x))\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00014\">the class identity</a>, the representative and \\(x\\) have the same class. Their <a href=\"#X070962N00010\">equivalence</a> gives both inequalities.</p>"
+  },
+  {
+    "id": "X070962N00016",
+    "start": 75,
+    "end": 88,
+    "name": "HeightLimitLattices.PreLat.lattice",
+    "kind": "Instance",
+    "title": "The lattice of classes",
+    "body": "<p>Give the <a href=\"#X070962N00011\">quotient</a> the order \\(a\\le b\\) if \\(\\rho(a)\\preceq\\rho(b)\\) and operations</p><div class=\"formula\">\\(a\\vee b=q(\\rho(a)+\\rho(b)),\\qquad a\\wedge b=q(\\rho(a)\\cap\\rho(b)).\\)</div>",
+    "proof": "<p>Reflexivity and transitivity follow from the <a href=\"#X070962N00009\">preorder</a>. Mutual comparison makes the representatives equivalent, hence \\(a=b\\) by <a href=\"#X070962N00014\">their class identities</a>. Each representative lies below the sum by <a href=\"#X070962N00003\">extension</a>, hence below the representative of its class by <a href=\"#X070962N00015\">mutual comparison</a>. Conversely, for any upper bound, <a href=\"#X070962N00006\">the join bound</a> puts the sum below its representative, and therefore the chosen representative of the sum class is below it too.</p><p>The meet representative is below the original meet by <a href=\"#X070962N00015\">mutual comparison</a>, and thus below both inputs by extension. Every common lower bound lies below the original meet by <a href=\"#X070962N00007\">the meet bound</a>, hence below the representative of its class. This proves both universal properties.</p>"
+  },
+  {
+    "id": "X070962N00017",
+    "start": 89,
+    "end": 89,
+    "name": "HeightLimitLattices.PreLat.le_def",
+    "kind": "Theorem",
+    "title": "Order in terms of representatives",
+    "body": "<p>For \\(a,b\\in W\\), one has \\(a\\le b\\) exactly when \\(\\rho(a)\\preceq\\rho(b)\\).</p>",
+    "proof": "<p>This is the order used in <a href=\"#X070962N00016\">the quotient lattice</a>.</p>"
+  },
+  {
+    "id": "X070962N00018",
+    "start": 90,
+    "end": 91,
+    "name": "HeightLimitLattices.PreLat.mk_le",
+    "kind": "Theorem",
+    "title": "The class map is monotone",
+    "body": "<p>For \\(x,y\\in X\\) with \\(x\\preceq y\\), one has \\(q(x)\\le q(y)\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00015\">comparison with representatives</a>, \\(\\rho(q(x))\\preceq x\\preceq y\\preceq\\rho(q(y))\\). Apply transitivity and the <a href=\"#X070962N00017\">order formula</a>.</p>"
+  },
+  {
+    "id": "X070962N00019",
+    "start": 92,
+    "end": 96,
+    "name": "HeightLimitLattices.PreLat.bounded",
+    "kind": "Instance",
+    "title": "Bounds on the quotient lattice",
+    "body": "<p>The <a href=\"#X070962N00016\">quotient lattice</a> has top \\(q(1_X)\\) and bottom \\(q(0_X)\\).</p>",
+    "proof": "<p>For each \\(a\\), \\(\\rho(a)\\,R\\,1_X\\) and \\(0_X\\,R\\,\\rho(a)\\). <a href=\"#X070962N00003\">Extension</a> and <a href=\"#X070962N00015\">comparison with representatives</a> give \\(\\rho(a)\\preceq\\rho(q(1_X))\\) and \\(\\rho(q(0_X))\\preceq\\rho(a)\\), as required.</p>"
+  },
+  {
+    "id": "X070962N00020",
+    "start": 97,
+    "end": 97,
+    "name": "HeightLimitLattices.PreLat.L_out",
+    "kind": "Theorem",
+    "title": "Length descends to classes",
+    "body": "<p>For every \\(x\\in X\\), \\(L(\\rho(q(x)))=L(x)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X070962N00008\">monotonicity for length comparison</a> to both <a href=\"#X070962N00015\">representative inequalities</a>. Antisymmetry of real numbers gives equality.</p>"
+  },
+  {
+    "id": "X070962N00021",
+    "start": 99,
+    "end": 113,
+    "name": "HeightLimitLattices.PreLat.valLat",
+    "kind": "Instance",
+    "title": "The quotient valuation",
+    "body": "<p>The <a href=\"#X070962N00016\">quotient lattice</a> is a <a href=\"#X000008N00001\">valued lattice</a> with \\(v(a)=L(\\rho(a))\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00020\">descent of length</a>, the values of \\(a\\vee b\\) and \\(a\\wedge b\\) are the lengths of the sum and meet of their representatives, so modularity follows. For \\(a&lt;b\\) put \\(x=\\rho(a),y=\\rho(b)\\). If \\(L(y)\\le L(x)\\), then \\(L(y+x)\\le L(x+y)\\le L(y)\\le L(x)\\) since \\(y+x\\,R\\,x+y\\) and \\(x\\preceq y\\). Thus \\(b\\le a\\), a contradiction.</p><p>For an increasing sequence \\(a_n\\) with values bounded above, <a href=\"#X070962N00008\">monotonicity</a> makes \\(L(\\rho(a_n))\\) increasing, hence convergent to its supremum \\(c\\). The ascending axiom of <a href=\"#X070962N00001\">the original data</a> gives \\(b\\) of length \\(c\\) with \\(\\rho(a_n)\\preceq b\\) for all \\(n\\). Thus \\(a_n\\le q(b)\\) by <a href=\"#X070962N00015\">representative comparison</a>, and \\(v(q(b))=c\\). For a decreasing sequence bounded below in value, the lengths converge to their infimum. The descending axiom gives \\(b\\) of that length with \\(b\\preceq\\rho(a_n)\\), hence \\(q(b)\\le a_n\\) for all \\(n\\) and again the value is the limit.</p>"
+  },
+  {
+    "id": "X070962N00022",
+    "start": 115,
+    "end": 118,
+    "name": "HeightLimitLattices.PreLat.mk_add",
+    "kind": "Theorem",
+    "title": "Taking classes preserves joins",
+    "body": "<p>For all \\(x,y\\in X\\), \\(q(x+y)=q(x)\\vee q(y)\\).</p>",
+    "proof": "<p>By <a href=\"#X070962N00003\">extension</a> and <a href=\"#X070962N00015\">representative comparison</a>, \\(x\\preceq\\rho(q(x))\\preceq\\rho(q(x))+\\rho(q(y))\\) and the corresponding chain holds for \\(y\\). The <a href=\"#X070962N00006\">join bound</a> gives \\(x+y\\preceq\\rho(q(x))+\\rho(q(y))\\), so taking classes gives \\(q(x+y)\\le q(x)\\vee q(y)\\). Conversely, \\(x,y\\) lie below \\(x+y\\) for \\(R\\). Thus <a href=\"#X070962N00018\">monotonicity of classes</a> puts \\(q(x),q(y)\\) below \\(q(x+y)\\), giving \\(q(x)\\vee q(y)\\le q(x+y)\\).</p>"
+  },
+  {
+    "id": "X070962N00023",
+    "start": 119,
+    "end": 122,
+    "name": "HeightLimitLattices.PreLat.mk_meet",
+    "kind": "Theorem",
+    "title": "Taking classes preserves meets",
+    "body": "<p>For all \\(x,y\\in X\\), \\(q(x\\cap y)=q(x)\\wedge q(y)\\).</p>",
+    "proof": "<p>The original meet lies below both inputs for \\(R\\), so <a href=\"#X070962N00003\">extension</a> and <a href=\"#X070962N00018\">monotonicity of classes</a> give \\(q(x\\cap y)\\le q(x)\\wedge q(y)\\). Conversely, \\(\\rho(q(x))\\cap\\rho(q(y))\\) is below both chosen representatives, hence below \\(x,y\\) in the length preorder by <a href=\"#X070962N00015\">mutual comparison</a>. Apply <a href=\"#X070962N00007\">the meet bound</a> and take classes to obtain the reverse inequality.</p>"
+  },
+  {
+    "id": "X070962N00024",
+    "start": 124,
+    "end": 128,
+    "name": "HeightLimitLattices.PreLat.exists_rkLat",
+    "kind": "Theorem",
+    "title": "Realization by a rank lattice",
+    "body": "<p>For all <a href=\"#X070962N00001\">preordered length data</a> on \\(X\\) there are a <a href=\"#X000008N00004\">rank lattice</a> \\(W\\) and a surjection \\(q\\colon X\\to W\\) with \\(v(q(x))=L(x)\\), \\(q(x)\\le q(y)\\) for \\(x\\,R\\,y\\), \\(q(x+y)=q(x)\\vee q(y)\\), \\(q(x\\cap y)=q(x)\\wedge q(y)\\), \\(q(1_X)=\\top\\) and \\(q(0_X)=\\bot\\).</p>",
+    "proof": "<p>Take the <a href=\"#X070962N00011\">quotient</a> with its <a href=\"#X070962N00019\">bounds</a> and <a href=\"#X070962N00021\">valuation</a>. By <a href=\"#X070962N00020\">length descent</a>, bottom has value \\(L(0_X)=0\\), so the <a href=\"#X004082N00048\">rank lattice construction</a> applies. The class map is surjective by <a href=\"#X070962N00014\">the representative identity</a>, has the prescribed values by length descent, and respects \\(R\\) by <a href=\"#X070962N00003\">extension</a> and <a href=\"#X070962N00018\">monotonicity</a>. The <a href=\"#X070962N00022\">join</a> and <a href=\"#X070962N00023\">meet</a> identities and the choice of bounds give all remaining claims.</p>"
+  }
+]

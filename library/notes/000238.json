@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X000238N00001",
+    "start": 8,
+    "end": 11,
+    "name": "Five.PrimitiveRecursiveLemmas.encode_ofNat",
+    "kind": "Theorem",
+    "title": "Codes of nonnegative integers",
+    "body": "<p>For \\(n\\in\\mathbf N\\) the standard code of \\(n\\in\\mathbf Z\\) is \\(2n\\).</p>",
+    "proof": "<p>The coding factors through \\(\\mathbf N\\sqcup\\mathbf N\\). Nonnegative \\(n\\) goes to \\(n\\) in the first summand, which is sent to \\(2n\\).</p>"
+  },
+  {
+    "id": "X000238N00002",
+    "start": 13,
+    "end": 15,
+    "name": "Five.PrimitiveRecursiveLemmas.encode_negSucc",
+    "kind": "Theorem",
+    "title": "Codes of negative integers",
+    "body": "<p>For \\(n\\in\\mathbf N\\) the code of \\(-n-1\\) is \\(2n+1\\).</p>",
+    "proof": "<p>The integer \\(-n-1\\) corresponds to \\(n\\) in the second copy of \\(\\mathbf N\\) in \\(\\mathbf N\\sqcup\\mathbf N\\). Interleaving the copies gives its odd code \\(2n+1\\).</p>"
+  },
+  {
+    "id": "X000238N00003",
+    "start": 17,
+    "end": 18,
+    "name": "Five.PrimitiveRecursiveLemmas.natCast",
+    "kind": "Theorem",
+    "title": "Casting natural numbers",
+    "body": "<p>The inclusion \\(\\mathbf N\\to\\mathbf Z\\) is primitive recursive.</p>",
+    "proof": "<p>It suffices to compute its encoded output by primitive recursion. By <a href=\"#X000238N00001\">the even code</a> this is doubling.</p>"
+  },
+  {
+    "id": "X000238N00004",
+    "start": 20,
+    "end": 21,
+    "name": "Five.PrimitiveRecursiveLemmas.negSucc",
+    "kind": "Theorem",
+    "title": "Producing negative integers",
+    "body": "<p>The function \\(\\mathbf N\\to\\mathbf Z\\), \\(n\\mapsto -n-1\\), is primitive recursive.</p>",
+    "proof": "<p>By <a href=\"#X000238N00002\">the odd code</a> the encoded output is the successor of twice the input. Both operations are primitive recursive, which suffices by the coding criterion.</p>"
+  },
+  {
+    "id": "X000238N00005",
+    "start": 23,
+    "end": 30,
+    "name": "Five.PrimitiveRecursiveLemmas.pos",
+    "kind": "Theorem",
+    "title": "Positive part",
+    "body": "<p>The function \\(z\\mapsto z^+=\\max(z,0)\\) from \\(\\mathbf Z\\) to \\(\\mathbf N\\) is primitive recursive.</p>",
+    "proof": "<p>For input code \\(e\\), return \\(\\lfloor e/2\\rfloor\\) if \\(e\\bmod2=0\\) and zero otherwise. These operations and the test are primitive recursive. <a href=\"#X000238N00001\">Even codes</a> give the original nonnegative integer, and <a href=\"#X000238N00002\">odd codes</a> give zero.</p>"
+  },
+  {
+    "id": "X000238N00006",
+    "start": 32,
+    "end": 40,
+    "name": "Five.PrimitiveRecursiveLemmas.neg'",
+    "kind": "Theorem",
+    "title": "Negative part",
+    "body": "<p>The function \\(z\\mapsto z^-=\\max(-z,0)\\) from \\(\\mathbf Z\\) to \\(\\mathbf N\\) is primitive recursive.</p>",
+    "proof": "<p>Test the parity of the code \\(e\\). For \\(e=2n\\) return zero, and for \\(e=2n+1\\) return \\(\\lfloor e/2\\rfloor+1=n+1\\), the magnitude of <a href=\"#X000238N00002\">the negative input</a>. Remainder, division, successor and the conditional are primitive recursive.</p>"
+  },
+  {
+    "id": "X000238N00007",
+    "start": 42,
+    "end": 49,
+    "name": "Five.PrimitiveRecursiveLemmas.subNat",
+    "kind": "Theorem",
+    "title": "Signed differences",
+    "body": "<p>Let \\(D\\) have a primitive recursive coding and \\(f,g:D\\to\\mathbf N\\) be primitive recursive. Their difference with values in \\(\\mathbf Z\\) is primitive recursive.</p>",
+    "proof": "<p>When \\(g\\le f\\), <a href=\"#X000238N00003\">cast</a> the natural difference \\(f-g\\). Otherwise apply <a href=\"#X000238N00004\">the negative constructor</a> to \\(g-f-1\\), giving \\(-(g-f-1)-1=f-g\\). Comparison, truncated subtraction and branching are primitive recursive.</p>"
+  },
+  {
+    "id": "X000238N00008",
+    "start": 51,
+    "end": 54,
+    "name": "Five.PrimitiveRecursiveLemmas.add",
+    "kind": "Theorem",
+    "title": "Integer sums",
+    "body": "<p>On a primitively coded set \\(D\\), the sum of primitive recursive functions \\(f,g:D\\to\\mathbf Z\\) is primitive recursive.</p>",
+    "proof": "<p>Use \\(f+g=(f^++g^+)-(f^-+g^-)\\). Each parenthesis is a primitive recursive natural sum by <a href=\"#X000238N00005\">positive</a> and <a href=\"#X000238N00006\">negative</a> parts. Take their <a href=\"#X000238N00007\">signed difference</a>.</p>"
+  },
+  {
+    "id": "X000238N00009",
+    "start": 56,
+    "end": 57,
+    "name": "Five.PrimitiveRecursiveLemmas.neg",
+    "kind": "Theorem",
+    "title": "Integer negation",
+    "body": "<p>For a primitively coded \\(D\\) and primitive recursive \\(f:D\\to\\mathbf Z\\), the function \\(-f\\) is primitive recursive.</p>",
+    "proof": "<p>Apply <a href=\"#X000238N00007\">signed subtraction</a> to <a href=\"#X000238N00006\">the negative part</a> and <a href=\"#X000238N00005\">the positive part</a> in that order, since \\(-f=f^--f^+\\).</p>"
+  },
+  {
+    "id": "X000238N00010",
+    "start": 59,
+    "end": 60,
+    "name": "Five.PrimitiveRecursiveLemmas.sub",
+    "kind": "Theorem",
+    "title": "Integer subtraction",
+    "body": "<p>For primitive recursive \\(f,g:D\\to\\mathbf Z\\) on a primitively coded \\(D\\), the function \\(f-g\\) is primitive recursive.</p>",
+    "proof": "<p>Use <a href=\"#X000238N00009\">negation</a> on \\(g\\), then <a href=\"#X000238N00008\">addition</a> to form \\(f+(-g)=f-g\\).</p>"
+  },
+  {
+    "id": "X000238N00011",
+    "start": 62,
+    "end": 63,
+    "name": "Five.PrimitiveRecursiveLemmas.natAbs",
+    "kind": "Theorem",
+    "title": "Absolute value as a natural number",
+    "body": "<p>If \\(f:D\\to\\mathbf Z\\) is primitive recursive on a primitively coded \\(D\\), so is \\(a\\mapsto\\lvert f(a)\\rvert\\) with values in \\(\\mathbf N\\).</p>",
+    "proof": "<p>The sum \\(f^++f^-\\) equals \\(f\\) where \\(f\\ge0\\) and \\(-f\\) elsewhere. Both <a href=\"#X000238N00005\">positive</a> and <a href=\"#X000238N00006\">negative</a> parts and natural addition are primitive recursive.</p>"
+  },
+  {
+    "id": "X000238N00012",
+    "start": 65,
+    "end": 78,
+    "name": "Five.PrimitiveRecursiveLemmas.mul",
+    "kind": "Theorem",
+    "title": "Integer multiplication",
+    "body": "<p>For primitive recursive \\(f,g:D\\to\\mathbf Z\\) on a primitively coded \\(D\\), the function \\(fg\\) is primitive recursive.</p>",
+    "proof": "<p>Write \\(p=f^+\\), \\(r=f^-\\), \\(q=g^+\\), \\(s=g^-\\). Natural addition and multiplication give primitive recursive \\(pq+rs\\) and \\(ps+rq\\). Their <a href=\"#X000238N00007\">signed difference</a> is \\((p-r)(q-s)=fg\\) by the decomposition of each integer into its two parts.</p>"
+  },
+  {
+    "id": "X000238N00013",
+    "start": 80,
+    "end": 87,
+    "name": "Five.PrimitiveRecursiveLemmas.pow",
+    "kind": "Theorem",
+    "title": "Powers with variable exponent",
+    "body": "<p>On a primitively coded \\(D\\), let \\(f:D\\to\\mathbf Z\\), \\(g:D\\to\\mathbf N\\) be primitive recursive. Then \\(a\\mapsto f(a)^{g(a)}\\) is primitive recursive.</p>",
+    "proof": "<p>Starting with \\(H(a,0)=1\\), set \\(H(a,n+1)=H(a,n)f(a)\\). This is primitive recursion by <a href=\"#X000238N00012\">multiplication</a>. Induction gives \\(H(a,n)=f(a)^n\\) by the successor law. Substitute \\(n=g(a)\\).</p>"
+  },
+  {
+    "id": "X000238N00014",
+    "start": 89,
+    "end": 109,
+    "name": "Five.PrimitiveRecursiveLemmas.natGcd",
+    "kind": "Theorem",
+    "title": "A bounded search for the gcd",
+    "body": "<p>For primitive recursive \\(f,g:D\\to\\mathbf N\\) on a primitively coded \\(D\\), the function \\(a\\mapsto\\gcd(f(a),g(a))\\) is primitive recursive.</p>",
+    "proof": "<p>For \\(m=f(a)\\) and \\(n=g(a)\\) search for the greatest \\(d\\le m+n\\) satisfying \\(m\\bmod d=n\\bmod d=0\\), returning zero if necessary. Bounded greatest search and the remainder tests are primitive recursive. If \\(m+n=0\\) the result is \\(0=\\gcd(0,0)\\). Otherwise \\(c=\\gcd(m,n)&gt;0\\) divides \\(m+n\\), so \\(c\\le m+n\\) and passes both tests. Every successful \\(d\\) divides \\(c\\) and hence is at most \\(c\\).</p>"
+  },
+  {
+    "id": "X000238N00015",
+    "start": 111,
+    "end": 111,
+    "name": "Five.PrimitiveRecursiveLemmas.intList₂",
+    "kind": "Definition",
+    "title": "A symmetric integer list",
+    "body": "<p>For \\(b\\in\\mathbf N\\) define \\(L(b)\\) by taking \\(0,\\ldots,2b\\) in order and subtracting \\(b\\) in \\(\\mathbf Z\\) from each term. This enumerates \\(-b,\\ldots,b\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000238N00016",
+    "start": 113,
+    "end": 115,
+    "name": "Five.PrimitiveRecursiveLemmas.intList_primrec",
+    "kind": "Theorem",
+    "title": "Computing symmetric lists",
+    "body": "<p>The map \\(b\\mapsto L(b)\\) from \\(\\mathbf N\\) to finite lists of integers is primitive recursive.</p>",
+    "proof": "<p>Form the range of length \\(2b+1\\) by primitive recursive range construction. Map the <a href=\"#X000238N00007\">signed difference</a> \\((b,n)\\mapsto n-b\\) over that range, keeping \\(b\\) as parameter. Primitive recursion is closed under this list operation.</p>"
+  },
+  {
+    "id": "X000238N00017",
+    "start": 117,
+    "end": 119,
+    "name": "Five.PrimitiveRecursiveLemmas.app",
+    "kind": "Theorem",
+    "title": "Fixed coordinate evaluation",
+    "body": "<p>For primitively coded \\(D,B\\), \\(n\\in\\mathbf N\\) and primitive recursive \\(f:D\\to B^n\\), each \\(a\\mapsto f(a)_j\\) with \\(0\\le j&lt;n\\) is primitive recursive.</p>",
+    "proof": "<p>Compose primitive recursive evaluation of finite tuples with \\(f\\) and the constant index \\(j\\).</p>"
+  },
+  {
+    "id": "X000238N00018",
+    "start": 121,
+    "end": 128,
+    "name": "Five.PrimitiveRecursiveLemmas.cons",
+    "kind": "Theorem",
+    "title": "Prepending a coordinate",
+    "body": "<p>For primitively coded \\(D,B\\) and \\(n\\in\\mathbf N\\), let \\(f:D\\to B\\), \\(g:D\\to B^n\\) be primitive recursive. Then \\(a\\mapsto(f(a),g(a)_0,\\ldots,g(a)_{n-1})\\) in \\(B^{n+1}\\) is primitive recursive.</p>",
+    "proof": "<p>The finite currying criterion reduces this to primitive recursiveness at each index, since the index ranges over a fixed finite set. Index zero gives \\(f\\) and index \\(i+1\\) gives <a href=\"#X000238N00017\">coordinate \\(i\\) of \\(g\\)</a>. Reassembling the evaluations gives the tuple map.</p>"
+  }
+]

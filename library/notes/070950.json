@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X070950N00001",
+    "start": 8,
+    "end": 9,
+    "name": "HeightLimitLattices.sq_le_euclideanForm",
+    "kind": "Theorem",
+    "title": "A single coordinate is bounded by the norm",
+    "body": "<p>For finite \\(I\\), \\(x\\in\\mathbb R^I\\) and \\(i\\in I\\), \\(x_i^2\\le E_I(x)\\).</p>",
+    "proof": "<p>In <a href=\"#X070276N00001\">the sum of squares</a> every summand is nonnegative, so the whole sum dominates the one at \\(i\\).</p>"
+  },
+  {
+    "id": "X070950N00002",
+    "start": 11,
+    "end": 30,
+    "name": "HeightLimitLattices.exists_form_le_mul_euclideanForm",
+    "kind": "Theorem",
+    "title": "Euclidean domination of a quadratic form",
+    "body": "<p>For any real quadratic form \\(F\\) on finite coordinates \\(I\\) there is \\(C&gt;0\\) with \\(F(x)\\le C E_I(x)\\) for all \\(x\\).</p>",
+    "proof": "<p>Let \\(B\\) be the associated bilinear form, so \\(F(x)=B(x,x)\\). With coordinate vectors \\(e_i\\) take \\(C=1+\\sum_{i,j}\\lvert B(e_i,e_j)\\rvert&gt;0\\). Substituting \\(x=\\sum_i x_i e_i\\) in both slots gives \\(F(x)=\\sum_{i,j}x_i x_j B(e_i,e_j)\\). The inequalities \\((x_i\\pm x_j)^2\\ge0\\) give \\(\\lvert x_i x_j\\rvert\\le(x_i^2+x_j^2)/2\\le E_I(x)\\) by <a href=\"#X070950N00001\">the coordinate bound</a>. Bound each term by its absolute value and sum. The resulting \\((C-1)E_I(x)\\) is at most \\(CE_I(x)\\).</p>"
+  },
+  {
+    "id": "X070950N00003",
+    "start": 32,
+    "end": 48,
+    "name": "HeightLimitLattices.exists_root",
+    "kind": "Theorem",
+    "title": "A matrix square root of a positive form",
+    "body": "<p>For every positive definite real form \\(Q\\) on finite \\(I\\) there exists \\(g\\in\\mathbb R^{I\\times I}\\) such that \\(Q(x)=E_I(gx)\\) for every \\(x\\).</p>",
+    "proof": "<p>Diagonalize the real quadratic form into weighted squares. Thus a linear isomorphism \\(e\\) to coordinates indexed by \\(1,\\ldots,n\\) with \\(n=\\dim_{\\mathbb R}\\mathbb R^I\\) satisfies \\(Q(x)=\\sum_j w_j(e x)_j^2\\). Applying nonnegativity to the inverse image of the \\(j\\)th unit vector gives \\(w_j\\ge0\\). Choose a bijection \\(\\sigma\\) from \\(I\\) to those indices, since \\(n=\\#I\\). Let \\(g\\) represent the linear map with coordinates \\(\\sqrt{w_{\\sigma(i)}}(ex)_{\\sigma(i)}\\). Squaring and summing over \\(i\\) gives the original diagonal expansion.</p>"
+  },
+  {
+    "id": "X070950N00004",
+    "start": 50,
+    "end": 62,
+    "name": "HeightLimitLattices.form_dom",
+    "kind": "Theorem",
+    "title": "Domination by a positive definite form",
+    "body": "<p>For finite \\(I\\), positive definite \\(Q\\) and arbitrary real quadratic form \\(F\\) on \\(\\mathbb R^I\\), some \\(C&gt;0\\) satisfies \\(F(x)\\le C Q(x)\\) for every \\(x\\).</p>",
+    "proof": "<p>Choose \\(g\\) with \\(Q(x)=E_I(gx)\\) by <a href=\"#X070950N00003\">the square root construction</a>. If \\(gx=gy\\) then \\(Q(x-y)=0\\), whence \\(x=y\\) by positivity. This square matrix is therefore invertible. Apply <a href=\"#X070950N00002\">Euclidean domination</a> to \\((g^{-1})^*F\\) and evaluate the resulting bound at \\(gx\\). Its left side is \\(F(g^{-1}gx)=F(x)\\) and its right side \\(CE_I(gx)=CQ(x)\\).</p>"
+  },
+  {
+    "id": "X070950N00005",
+    "start": 64,
+    "end": 71,
+    "name": "HeightLimitLattices.euclideanForm_mulVec_le",
+    "kind": "Theorem",
+    "title": "A bound in terms of matrix entries",
+    "body": "<p>Let \\(d\\in\\mathbb R^{K\\times I}\\) on finite sets have \\(\\lvert d_{ki}\\rvert\\le\\delta\\) for every \\(k,i\\). Then for all \\(x\\), \\(E_K(dx)\\le\\#K\\,\\#I\\,\\delta^2 E_I(x)\\).</p>",
+    "proof": "<p>Cauchy–Schwarz bounds \\((\\sum_i d_{ki}x_i)^2\\) by \\((\\sum_i d_{ki}^2)E_I(x)\\). Each square \\(d_{ki}^2\\le\\delta^2\\) by the two bounds \\(-\\delta\\le d_{ki}\\le\\delta\\). Sum over \\(i\\) and then over \\(k\\) using <a href=\"#X070276N00002\">nonnegativity of \\(E_I\\)</a>.</p>"
+  },
+  {
+    "id": "X070950N00006",
+    "start": 73,
+    "end": 88,
+    "name": "HeightLimitLattices.form_small",
+    "kind": "Theorem",
+    "title": "Uniformly small pullbacks",
+    "body": "<p>For finite \\(I,K\\), positive definite \\(Q\\) on \\(\\mathbb R^I\\), any quadratic form \\(F\\) on \\(\\mathbb R^K\\) and \\(\\varepsilon&gt;0\\), there exists \\(\\delta&gt;0\\) such that if \\(d\\in\\mathbb R^{K\\times I}\\) has \\(\\lvert d_{ki}\\rvert\\le\\delta\\) everywhere, then \\(F(dx)\\le\\varepsilon Q(x)\\) for all \\(x\\).</p>",
+    "proof": "<p>Take \\(C,D&gt;0\\) with \\(F\\le CE_K\\) by <a href=\"#X070950N00002\">Euclidean domination</a> and \\(E_I\\le DQ\\) by <a href=\"#X070950N00004\">positive form domination</a>. Put \\(M=C(\\#K\\,\\#I)D\\ge0\\) and \\(\\delta=\\sqrt{\\varepsilon/(M+1)}\\). The <a href=\"#X070950N00005\">entry bound</a> yields</p><div class=\"formula\">\\(F(dx)\\le C E_K(dx)\\le C\\#K\\,\\#I\\,\\delta^2 DQ(x)=\\frac{M\\varepsilon}{M+1}Q(x)\\le\\varepsilon Q(x),\\)</div><p>since \\(Q(x)\\ge0\\).</p>"
+  },
+  {
+    "id": "X070950N00007",
+    "start": 90,
+    "end": 96,
+    "name": "HeightLimitLattices.form_near",
+    "kind": "Theorem",
+    "title": "Approximation of a real matrix by a rational one",
+    "body": "<p>For finite \\(I,K\\), real \\(a\\in\\mathbb R^{K\\times I}\\), positive definite \\(Q\\) on the source, any real quadratic form \\(F\\) on the target and \\(\\varepsilon&gt;0\\), there exists \\(\\phi\\in\\mathbb Q^{K\\times I}\\) with \\(F(ax-\\phi_{\\mathbb R}x)\\le\\varepsilon Q(x)\\) for every \\(x\\).</p>",
+    "proof": "<p>Choose \\(\\delta\\) by <a href=\"#X070950N00006\">the small pullback bound</a>. By rational density choose each \\(\\phi_{ki}\\) within \\(\\delta\\) of \\(a_{ki}\\). The matrix \\(d=a-\\phi_{\\mathbb R}\\) satisfies the required weak entry bounds and \\(dx=ax-\\phi_{\\mathbb R}x\\). Apply that result.</p>"
+  },
+  {
+    "id": "X070950N00008",
+    "start": 98,
+    "end": 102,
+    "name": "HeightLimitLattices.gram_unit",
+    "kind": "Theorem",
+    "title": "Invertibility of the Gram matrix",
+    "body": "<p>For a rational matrix \\(u\\) between finite coordinate spaces, if \\(x\\mapsto ux\\) is injective then \\(\\det(u^{\\mathsf T}u)\\) is a unit of \\(\\mathbb Q\\).</p>",
+    "proof": "<p>The kernels of \\(u^{\\mathsf T}u\\) and \\(u\\) agree. Indeed \\(u^{\\mathsf T}ux=0\\) implies \\(0=x^{\\mathsf T}u^{\\mathsf T}ux=\\sum_k(ux)_k^2\\), so \\(ux=0\\), and the converse is immediate. By injectivity this kernel vanishes. The square Gram matrix is therefore invertible and its determinant a unit.</p>"
+  },
+  {
+    "id": "X070950N00009",
+    "start": 104,
+    "end": 114,
+    "name": "HeightLimitLattices.form_inj",
+    "kind": "Theorem",
+    "title": "Injectivity and extension from rationals to reals",
+    "body": "<p>For a rational matrix \\(u\\) between finite coordinate spaces, \\(u\\) is injective over \\(\\mathbb Q\\) if and only if \\(u_{\\mathbb R}\\) is injective over \\(\\mathbb R\\).</p>",
+    "proof": "<p>If \\(u\\) is injective then by <a href=\"#X070950N00008\">Gram invertibility</a> the rational matrix \\(p=(u^{\\mathsf T}u)^{-1}u^{\\mathsf T}\\) satisfies \\(pu=1\\). <a href=\"#X070276N00012\">Real extension preserves products</a> and <a href=\"#X070276N00013\">identity</a>, hence \\(p_{\\mathbb R}u_{\\mathbb R}=1\\). This gives real injectivity. Conversely, for rational vectors \\(x\\), extension commutes with multiplication by \\(u\\) since each coordinate is a finite sum of products. Thus \\(ux=uy\\) gives equality of the real images of \\(x,y\\) under \\(u_{\\mathbb R}\\). Real injectivity gives equality of their real coordinates, hence of their rational ones.</p>"
+  },
+  {
+    "id": "X070950N00010",
+    "start": 116,
+    "end": 118,
+    "name": "HeightLimitLattices.euclideanForm_add_le",
+    "kind": "Theorem",
+    "title": "An asymmetric estimate for a Euclidean sum",
+    "body": "<p>For finite \\(I\\) and real vectors \\(x,y\\) on \\(I\\), \\(E_I(x+y)\\le\\frac32 E_I(x)+3E_I(y)\\).</p>",
+    "proof": "<p>At each coordinate, the difference between \\(\\frac32x_i^2+3y_i^2\\) and \\((x_i+y_i)^2\\) is \\(\\frac12(x_i-2y_i)^2\\ge0\\). Sum using <a href=\"#X070276N00001\">the Euclidean expression</a>.</p>"
+  },
+  {
+    "id": "X070950N00011",
+    "start": 120,
+    "end": 138,
+    "name": "HeightLimitLattices.form_approx",
+    "kind": "Theorem",
+    "title": "Rational comparison of a positive form",
+    "body": "<p>For finite \\(I\\) and positive definite \\(Q\\) on \\(\\mathbb R^I\\), there exists an injective \\(g\\in\\mathbb Q^{I\\times I}\\) such that for every \\(x\\), \\(E_I(g_{\\mathbb R}x)\\le Q(x)\\le4E_I(g_{\\mathbb R}x)\\).</p>",
+    "proof": "<p>Choose \\(a\\) with \\(Q(x)=E_I(ax)\\) by <a href=\"#X070950N00003\">the square root lemma</a>. Use <a href=\"#X070950N00007\">rational approximation</a> on \\(\\tfrac34a\\) with target \\(E_I\\) and tolerance \\(1/32\\) to obtain \\(g\\). Write \\(u=\\tfrac34ax\\), \\(v=g_{\\mathbb R}x\\) and \\(d=u-v\\). Then \\(E_I(u)=9Q(x)/16\\) and \\(E_I(d)\\le Q(x)/32\\). By <a href=\"#X070950N00010\">the asymmetric inequality</a> applied to \\(u,-d\\),</p><div class=\"formula\">\\(E_I(v)\\le\\tfrac32E_I(u)+3E_I(d)\\le\\tfrac{30}{32}Q(x)\\le Q(x).\\)</div><p>Applied to \\(v,d\\) it gives \\(9Q(x)/16\\le\\tfrac32E_I(v)+3Q(x)/32\\). Hence \\(E_I(v)\\ge5Q(x)/16\\ge Q(x)/4\\). If \\(g_{\\mathbb R}x=g_{\\mathbb R}y\\), this lower bound at \\(x-y\\) gives \\(Q(x-y)=0\\) and thus \\(x=y\\). By <a href=\"#X070950N00009\">descent of injectivity</a> the rational matrix is injective.</p>"
+  },
+  {
+    "id": "X070950N00012",
+    "start": 140,
+    "end": 140,
+    "name": "HeightLimitLattices.euclideanForm_eq_dotProduct",
+    "kind": "Theorem",
+    "title": "The Euclidean form as a dot product",
+    "body": "<p>For any real vector \\(x\\) on a finite set \\(I\\), \\(E_I(x)=x\\cdot x\\).</p>",
+    "proof": "<p>By <a href=\"#X070276N00001\">the sum of squares formula</a>, \\(E_I(x)=\\sum_i x_i^2=\\sum_i x_ix_i\\), the dot product with itself.</p>"
+  },
+  {
+    "id": "X070950N00013",
+    "start": 142,
+    "end": 166,
+    "name": "HeightLimitLattices.form_left",
+    "kind": "Theorem",
+    "title": "A rational left inverse with controlled projection",
+    "body": "<p>For finite \\(I,K\\), injective \\(u\\in\\mathbb Q^{K\\times I}\\) and a positive definite form \\(Q\\) on \\(\\mathbb R^K\\), there is \\(p\\in\\mathbb Q^{I\\times K}\\) with \\(pu=1\\) and \\(Q(u_{\\mathbb R}p_{\\mathbb R}y)\\le4Q(y)\\) for every real \\(y\\).</p>",
+    "proof": "<p>By <a href=\"#X070950N00011\">rational comparison</a> choose injective \\(g\\) on \\(K\\) with \\(N_{g_{\\mathbb R}}\\le Q\\le4N_{g_{\\mathbb R}}\\). Put \\(v=gu\\), injective as a composite, and \\(A=(v^{\\mathsf T}v)^{-1}v^{\\mathsf T}\\) by <a href=\"#X070950N00008\">Gram invertibility</a>. Then \\(p=Ag\\) satisfies \\(pu=Av=1\\).</p><p>For \\(w=g_{\\mathbb R}y\\), put \\(s=A_{\\mathbb R}w\\) and \\(z=v_{\\mathbb R}s=g_{\\mathbb R}u_{\\mathbb R}p_{\\mathbb R}y\\). Since extension preserves products and transposes, \\(v_{\\mathbb R}^{\\mathsf T}(w-z)=0\\) by cancellation of the Gram matrix with its inverse. Thus \\((w-z)\\cdot z=(v_{\\mathbb R}^{\\mathsf T}(w-z))\\cdot s=0\\). Using <a href=\"#X070950N00012\">the dot product identity</a>, \\(0\\le E_K(w-z)=E_K(w)-E_K(z)\\). Hence \\(Q(u_{\\mathbb R}p_{\\mathbb R}y)\\le4E_K(z)\\le4E_K(w)\\le4Q(y)\\).</p>"
+  },
+  {
+    "id": "X070950N00014",
+    "start": 168,
+    "end": 215,
+    "name": "HeightLimitLattices.exists_form_le_add_of_le_on_ker",
+    "kind": "Theorem",
+    "title": "Extending a quadratic bound off a kernel",
+    "body": "<p>For finite \\(I,J\\), positive definite \\(Q\\) and any form \\(F\\) on \\(\\mathbb R^I\\), let \\(b\\in\\mathbb R^{J\\times I}\\). If \\(F(x)\\le Q(x)\\) whenever \\(bx=0\\), there is \\(R&gt;0\\) such that \\(F(x)\\le2Q(x)+R E_J(bx)\\) for every \\(x\\).</p>",
+    "proof": "<p>Choose a linear section of \\(b\\) onto its image and extend it to \\(s\\colon\\mathbb R^J\\to\\mathbb R^I\\). Then \\(bsbx=bx\\). Set \\(G=2Q-F\\). By <a href=\"#X070950N00004\">form domination</a> choose \\(D,D'&gt;0\\) with \\(G\\le DQ\\) and \\(-G\\le D'Q\\). By <a href=\"#X070950N00002\">Euclidean domination</a> take \\(E&gt;0\\) with \\(Q(sv)\\le E E_J(v)\\). Put \\(T=D+2D'+1\\ge1\\), \\(y=s(bx)\\) and \\(k=x-y\\). Then \\(bk=0\\), whence \\(G(k)\\ge Q(k)\\) and \\(Q(y)\\le E E_J(bx)\\).</p><p>Let \\(B(k,y)=G(k+y)-G(k)-G(y)\\) be the polar form. Expanding at \\(k+Ty\\) gives</p><div class=\"formula\">\\(TB(k,y)=G(k+Ty)-G(k)-T^2G(y)\\ge-D'Q(k+Ty)-DQ(k)-DT^2Q(y).\\)</div><p>By <a href=\"#X070276N00008\">the sum bound</a>, \\(Q(k+Ty)\\le2Q(k)+2T^2Q(y)\\). Hence \\(TB(k,y)\\ge-T(Q(k)+T^2Q(y))\\). Divide by \\(T&gt;0\\) and expand \\(G(k+y)\\) to obtain</p><div class=\"formula\">\\(G(x)\\ge Q(k)-D'Q(y)-Q(k)-T^2Q(y)\\ge-(T^3+D')Q(y).\\)</div><p>Consequently \\(2Q(x)-F(x)\\ge-(T^3+D')E E_J(bx)\\). Take \\(R=(T^3+D')E&gt;0\\).</p>"
+  },
+  {
+    "id": "X070950N00015",
+    "start": 217,
+    "end": 218,
+    "name": "HeightLimitLattices.formLaws",
+    "kind": "Theorem",
+    "title": "The form laws",
+    "body": "<p>All <a href=\"#X069605N00001\">approximation and domination laws for real forms</a> hold on finite coordinate spaces.</p>",
+    "proof": "<p>Use <a href=\"#X070950N00011\">rational comparison</a> for the two-sided approximation and <a href=\"#X070950N00013\">the controlled left inverse</a> for the projection estimate. The <a href=\"#X070950N00014\">kernel extension bound</a> supplies the penalty for an uncontrolled complement. The <a href=\"#X070950N00006\">small matrix estimate</a> and <a href=\"#X070950N00007\">rational approximation</a> give the two perturbation assertions, and <a href=\"#X070950N00009\">extension of injectivity</a> gives the final equivalence.</p>"
+  }
+]

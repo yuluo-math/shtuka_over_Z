@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X090881N00001",
+    "start": 13,
+    "end": 13,
+    "name": "JetModuleSystems.S.pointValuesModule",
+    "kind": "Definition",
+    "title": "The module of values at a finite list of points",
+    "body": "<p>For a field \\(k\\), a finite index set \\(Y\\) and points \\(t_y\\in k^V\\), let \\(\\psi_t\\) be the <a href=\"#X084301N00004\">polynomial module</a> on \\(k^Y\\) given by the composite \\(k[X_v:v\\in V]\\to k^Y\\to M_Y(k)\\) of simultaneous evaluation and the diagonal embedding. Both arrows are \\(k\\)-algebra homomorphisms, so this prescribes an action even when the list repeats a point.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X090881N00002",
+    "start": 14,
+    "end": 14,
+    "name": "JetModuleSystems.S.pointValuesModule_apply",
+    "kind": "Theorem",
+    "title": "Entries of the evaluation action",
+    "body": "<p>For any field \\(k\\), finite \\(Y\\), points \\(t_y\\in k^V\\), polynomial \\(P\\) and \\(y,x\\in Y\\), the <a href=\"#X090881N00001\">action on values</a> satisfies \\(\\psi_t(P)_{yx}=P(t_y)\\) if \\(y=x\\) and \\(\\psi_t(P)_{yx}=0\\) otherwise.</p>",
+    "proof": "<p>The evaluated tuple has \\(y\\)th coordinate \\(P(t_y)\\). The diagonal embedding places just this coordinate at \\((y,y)\\) and vanishes off the diagonal.</p>"
+  },
+  {
+    "id": "X090881N00003",
+    "start": 15,
+    "end": 16,
+    "name": "JetModuleSystems.S.evalMatrix_pointValuesModule",
+    "kind": "Theorem",
+    "title": "Monomial columns in a module of values",
+    "body": "<p>Let \\(V,Y\\) be finite, \\(k\\) a field, \\(t_y\\in k^V\\) and \\(s\\in\\mathbb N^V\\). At every \\(y\\in Y\\) and \\(e\\) in the <a href=\"#X084301N00001\">box</a> \\(E_s=\\prod_v[0,s_v)\\), the <a href=\"#X090198N00001\">monomial evaluation matrix</a> satisfies \\(E_{s,\\psi_t,\\mathbf1}(y,e)=\\prod_v t_{yv}^{e_v}\\), where \\(\\mathbf1\\) is the constant vector.</p>",
+    "proof": "<p>The entry is \\((\\psi_t(X^e)\\mathbf1)_y\\). By the <a href=\"#X090881N00002\">diagonal formula</a> its sum over columns reduces to \\(X^e(t_y)\\). Expanding the monomial over the finite set \\(V\\) gives the product, since missing variables contribute powers of exponent zero.</p>"
+  },
+  {
+    "id": "X090881N00004",
+    "start": 17,
+    "end": 27,
+    "name": "JetModuleSystems.S.grid_unit",
+    "kind": "Theorem",
+    "title": "Interpolation on a rectangular grid",
+    "body": "<p>Let \\(k\\) be a field, \\(V\\) finite, \\(s\\in\\mathbb N^V\\) and \\(g_v:[0,s_v)\\to k\\) injective for each \\(v\\). The square matrix on \\(E_s=\\prod_v[0,s_v)\\) with entries \\(A_{ye}=\\prod_v g_v(y_v)^{e_v}\\) is invertible.</p>",
+    "proof": "<p>It suffices to prove that \\(Au=0\\) forces each \\(u_e=0\\). Fix \\(e\\in E_s\\), so \\(s_v&gt;0\\) for every \\(v\\). Put \\(P=\\sum_{c\\in E_s}u_c X^c\\). Its degree in \\(X_v\\) is less than \\(s_v\\) since each nonzero summand has degree \\(c_v&lt;s_v\\). The image \\(G_v\\) of \\(g_v\\) has cardinality \\(s_v\\). Each point of \\(\\prod_vG_v\\) has coordinates \\(g_v(y_v)\\) for a row \\(y\\), and there \\(P\\) equals \\((Au)_y=0\\). The polynomial vanishing theorem for products of finite sets now gives \\(P=0\\). Indeed, one can apply the univariate root bound in one variable with all others fixed, then repeat for its coefficient polynomials. By <a href=\"#X086072N00002\">injectivity of the exponent indexing</a>, the coefficient of \\(X^e\\) is exactly \\(u_e\\). This argument is vacuous if there is no \\(e\\), which also gives a trivial kernel.</p>"
+  },
+  {
+    "id": "X090881N00005",
+    "start": 30,
+    "end": 42,
+    "name": "JetModuleSystems.S.jet_sum",
+    "kind": "Theorem",
+    "title": "Coefficient convolution within one node",
+    "body": "<p>Let \\(k\\) be a field and \\(V,Y\\) finite. Label \\(y\\in Y\\) by a node \\(n_y\\in N\\) and an order \\(o_y\\in\\mathbb N^V\\). Assume the pairs are distinct and for every \\(m\\le o_y\\) some \\(x\\) has \\(n_x=n_y\\) and \\(o_x=m\\). For \\(P,R\\in k[X_v:v\\in V]\\) and every \\(y\\), writing \\([a]\\) for coefficient extraction,</p><div class=\"formula\">\\(\\sum_{z:n_z=n_y}[o_y](PX^{o_z})\\,[o_z]R=[o_y](PR).\\)</div>",
+    "proof": "<p>Both sides are additive in \\(R\\), so take \\(R=rX^m\\). Then \\([o_y](PR)=r[o_y](PX^m)\\). If \\((n_y,m)\\) is represented, the corresponding index is unique, and it gives precisely this term while all other terms vanish. Otherwise no summand contributes. A nonzero coefficient \\([o_y](PX^m)\\) would imply \\(m\\le o_y\\) by the <a href=\"#X086072N00005\">support of a monomial multiple</a>, forcing that pair to be represented. Thus the right side also vanishes.</p>"
+  },
+  {
+    "id": "X090881N00006",
+    "start": 43,
+    "end": 64,
+    "name": "JetModuleSystems.S.exists_jetModule",
+    "kind": "Theorem",
+    "title": "A polynomial action realizing prescribed jets",
+    "body": "<p>For a field \\(k\\) and finite \\(V,Y\\), assume the labels \\((n_y,o_y)\\in N\\times\\mathbb N^V\\) are injective and each lower order at the same node occurs as in <a href=\"#X090881N00005\">coefficient convolution</a>. Given \\(t:N\\to k^V\\), there exist a <a href=\"#X084301N00004\">polynomial module</a> \\(\\psi\\) on \\(k^Y\\) and \\(w\\in k^Y\\) such that \\(\\psi(P)_{yx}\\ne0\\) implies \\(n_y=n_x\\) for every \\(P\\), and for all \\(s\\in\\mathbb N^V\\), \\(y\\in Y\\) and \\(e\\in E_s\\),</p><div class=\"formula\">\\(E_{s,\\psi,w}(y,e)=\\prod_v\\binom{e_v}{o_{yv}}t_{n_y,v}^{e_v\\mathbin{\\dot{-}} o_{yv}}.\\)</div><p>Here \\(\\mathbin{\\dot{-}}\\) denotes subtraction truncated at zero.</p>",
+    "proof": "<p>Use the <a href=\"#X086072N00016\">shift</a> followed by evaluation in its coefficient variables to form the homomorphism \\(\\sigma_n P=P(X+t_n)\\). Set \\(w_x=[o_x]1\\) and put \\(\\psi(P)_{yx}=[o_y](\\sigma_{n_y}P\\,X^{o_x})\\) on equal nodes, zero otherwise. Coefficient extraction makes the assignment linear. At \\(P=1\\) its nonzero entries require equal nodes and equal orders, hence \\(y=x\\), and all diagonal entries are one. In a product \\(\\psi(P)\\psi(Q)\\) distinct endpoint nodes give zero because no intermediate index can match both. For equal endpoints use <a href=\"#X090881N00005\">convolution</a> at \\(y\\) with polynomials \\(\\sigma_{n_y}P\\) and \\(\\sigma_{n_y}Q\\,X^{o_x}\\). The result is \\([o_y](\\sigma_{n_y}(PQ)X^{o_x})\\), proving multiplicativity. Applying the same convolution to \\(\\sigma_{n_y}X^e\\) and \\(1\\) identifies the desired entry with \\([o_y]\\sigma_{n_y}X^e\\). Evaluate the <a href=\"#X086072N00018\">shifted monomial formula</a> at \\(t_{n_y}\\) to obtain the product, whose binomial factor vanishes whenever an order exceeds the exponent.</p>"
+  }
+]

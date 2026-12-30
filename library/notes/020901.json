@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X020901N00001",
+    "start": 9,
+    "end": 11,
+    "name": "Map.lpoly",
+    "kind": "Definition",
+    "title": "Point-count polynomial of a Weierstrass equation",
+    "body": "<p>For a Weierstrass equation \\(W/k\\) over a field put \\(q=\\#k\\) and \\(N=\\#W(k)\\) using natural cardinalities, taken as zero for infinite sets, and view them in \\(\\mathbb Z\\). Define \\(L_W(X)=1-(q-N)X\\) if \\(\\Delta(W)=0\\) and \\(L_W(X)=1-(q+1-N)X+qX^2\\) otherwise. The count includes infinity and omits singular affine solutions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020901N00002",
+    "start": 16,
+    "end": 18,
+    "name": "Map.card_smul",
+    "kind": "Lemma",
+    "title": "Point count under coordinate change",
+    "body": "<p>For a Weierstrass equation \\(W/k\\) over any field and an invertible change \\(\\gamma\\) over \\(k\\), \\(\\#(\\gamma W)(k)=\\#W(k)\\) as natural cardinalities.</p>",
+    "proof": "<p>The <a href=\"#X011750N00006\">point group isomorphism</a> is a bijection of the underlying sets. Cardinality is invariant under this bijection.</p>"
+  },
+  {
+    "id": "X020901N00003",
+    "start": 20,
+    "end": 43,
+    "name": "Map.card_node",
+    "kind": "Lemma",
+    "title": "Counting by slopes through a singular origin",
+    "body": "<p>For a finite field \\(k\\) and \\(a,b\\in k\\), let \\(W=(a,b,0,0,0)\\). Then</p><div class=\"formula\">\\(\\#W(k)+\\#\\{l\\in k:l^2+al-b=0\\}=\\#k+1.\\)</div>",
+    "proof": "<p>Set \\(D(l)=l^2+al-b\\). For \\(D(l)\\ne0\\) the pair \\((D(l),lD(l))\\) satisfies the equation. It is nonsingular since at any solution \\(xg_x+yg_y=x^3\\) by the equation, so the derivatives cannot both vanish at nonzero \\(x\\). Conversely a finite nonsingular solution has \\(x\\ne0\\) since \\(x=0\\) gives the singular origin. Dividing by \\(x^2\\) gives \\(D(y/x)=x\\). Thus the slope \\(y/x\\) and this construction are inverse bijections between allowed slopes and finite points. Adding infinity gives the formula.</p>"
+  },
+  {
+    "id": "X020901N00004",
+    "start": 45,
+    "end": 52,
+    "name": "Map.exists_node",
+    "kind": "Lemma",
+    "title": "Moving a singular point to the origin",
+    "body": "<p>For a Weierstrass equation \\(W\\) over a perfect field \\(k\\) with \\(\\Delta=0\\), there exist \\(a,b,r,t\\in k\\) such that \\(W=(1,r,0,t)(a,b,0,0,0)\\) under the action of variable changes.</p>",
+    "proof": "<p>Choose <a href=\"#X006944N00018\">a rational singular point</a> \\((x,y)\\). Translating by \\((1,x,0,y)\\) makes the sixth coefficient zero by the point equation and the third and fourth zero by the two derivative equations. The first two become \\(a=a_1(W)\\) and \\(b=a_2(W)+3x\\). Undo the translation by \\(r=-x\\), \\(t=-y\\).</p>"
+  },
+  {
+    "id": "X020901N00005",
+    "start": 54,
+    "end": 104,
+    "name": "Map.lpoly_of_Δ_eq_zero",
+    "kind": "Lemma",
+    "title": "Local polynomial at a singular cubic",
+    "body": "<p>Let \\(W/k\\) over a finite field have \\(\\Delta=0\\). If \\(c_4=0\\) then <a href=\"#X020901N00001\"> \\(L_W\\)</a> is one. Otherwise it is \\(1-X\\) when</p><div class=\"formula\">\\(c_4X^2+a_1c_4X-(54b_6-3b_2b_4+a_2c_4)\\)</div><p>splits over \\(k\\), and \\(1+X\\) when it does not.</p>",
+    "proof": "<p>Use <a href=\"#X020901N00004\">the translation to the origin</a> to write \\(W=(1,r,0,t)(a,b,0,0,0)\\). Expanding the changed coefficients gives \\(a_1=a\\), \\(c_4=(a^2+4b)^2\\) and \\(54b_6-3b_2b_4+a_2c_4=c_4b\\). Thus the test polynomial is \\(c_4(X^2+aX-b)\\). By <a href=\"#X020901N00002\">invariance of the count</a> and <a href=\"#X020901N00003\">the slope formula</a>, \\(q-\\#W(k)\\) equals the number of distinct roots of \\(X^2+aX-b\\) minus one.</p><p>If there is a root \\(l\\), then \\(b=l^2+al\\) and the two roots are \\(l,-a-l\\). They coincide exactly when \\(2l+a=0\\), equivalent to \\(c_4=0\\), giving trace zero. Otherwise they are distinct and the test polynomial splits, giving trace one. If no root exists then \\(c_4\\ne0\\). Indeed \\(a^2+4b=0\\) would give the root \\(-a/2\\) in odd characteristic and, in characteristic two, \\(a=0\\) and a square root of \\(b\\) by <a href=\"#X006944N00014\">perfection</a>. Hence the test polynomial is quadratic without a root, so does not split, and the trace is \\(-1\\). Substitute into the singular formula.</p>"
+  },
+  {
+    "id": "X020901N00006",
+    "start": 107,
+    "end": 128,
+    "name": "Map.localPolynomial_eq",
+    "kind": "Theorem",
+    "title": "Recovering the local polynomial from the minimal reduction",
+    "body": "<p>Let \\(R\\) be a discrete valuation ring with fraction field \\(K\\) and finite residue field. For every Weierstrass equation \\(W/K\\), its local polynomial at \\(R\\) equals <a href=\"#X020901N00001\"> \\(L_{\\bar V}\\)</a>, where \\(\\bar V\\) is the reduction of the chosen minimal equation of \\(W\\).</p>",
+    "proof": "<p>For \\(r\\in R\\) the value \\(v_R(r)\\) equals one exactly when \\(\\bar r\\ne0\\). Apply this to \\(\\Delta\\) and \\(c_4\\) of the integral minimal model, whose images give the corresponding invariants over both fields. If \\(\\Delta(\\bar V)\\ne0\\), the good reduction clause of the local polynomial gives precisely the quadratic point-count expression. Otherwise the discriminant has value less than one by integrality. The multiplicative reduction test on a minimal equation is then \\(v_R(c_4)=1\\), equivalent to \\(c_4(\\bar V)\\ne0\\). The split test is splitting of the polynomial obtained by reducing \\(c_4X^2+a_1c_4X-(54b_6-3b_2b_4+a_2c_4)\\) coefficientwise. Reduction commutes with each invariant, so <a href=\"#X020901N00005\">the singular polynomial formula</a> gives exactly the three remaining clauses of the local polynomial.</p>"
+  }
+]

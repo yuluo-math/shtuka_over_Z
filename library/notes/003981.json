@@ -1,0 +1,42 @@
+[
+  {
+    "id": "X003981N00001",
+    "start": 11,
+    "end": 11,
+    "name": "SectionsAndComplements.Close.Gs.Ranks.rk",
+    "kind": "Definition",
+    "title": "Counting intervals over an ordered pair",
+    "body": "<p>Let \\(A\\) be a predicate on a set \\(X\\), and let \\(l,h\\colon X\\to\\mathbf Z\\). For a multiset \\(M\\) on \\(X\\) put</p><div class=\"formula\">\\(r_M(p,q)=\\#\\{s\\in M:A(s),\\ l(s)\\le p,\\ q\\le h(s)\\}.\\)</div><p>Use multiplicity throughout. For \\(p\\le q\\) this counts the selected intervals covering \\([p,q]\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003981N00002",
+    "start": 12,
+    "end": 12,
+    "name": "SectionsAndComplements.Close.Gs.Ranks.box",
+    "kind": "Definition",
+    "title": "Counting endpoints in a rectangle",
+    "body": "<p>For the same data as in the <a href=\"#X003981N00001\">rank count</a> put</p><div class=\"formula\">\\(B_M(a,i,j,k)=\\#\\{s\\in M:A(s),\\ a&lt;l(s)\\le i,\\ j\\le h(s)&lt;k\\}.\\)</div><p>This records the two endpoints in half-open intervals facing opposite directions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003981N00003",
+    "start": 14,
+    "end": 22,
+    "name": "SectionsAndComplements.Close.Gs.Ranks.rk_box",
+    "kind": "Lemma",
+    "title": "A difference formula for rectangle counts",
+    "body": "<p>For \\(a\\le i\\) and \\(j\\le k\\), the <a href=\"#X003981N00001\">rank</a> and <a href=\"#X003981N00002\">rectangle</a> counts satisfy</p><div class=\"formula\">\\(r_M(i,j)+r_M(a,k)=r_M(a,j)+r_M(i,k)+B_M(a,i,j,k).\\)</div>",
+    "proof": "<p>Induct on the number of occurrences in \\(M\\), starting with zero counts for the empty multiset. Adding a term \\(s\\) failing \\(A\\) changes nothing. For a selected term the increment of the left side minus the two ranks on the right is</p><div class=\"formula\">\\((\\mathbf1_{l(s)\\le i}-\\mathbf1_{l(s)\\le a})(\\mathbf1_{j\\le h(s)}-\\mathbf1_{k\\le h(s)}).\\)</div><p>By the two ordering assumptions this product is precisely the increment of the rectangle count.</p>"
+  },
+  {
+    "id": "X003981N00004",
+    "start": 24,
+    "end": 61,
+    "name": "SectionsAndComplements.Close.Gs.Ranks.pair",
+    "kind": "Theorem",
+    "title": "A linked pair inside the region of strict inequality",
+    "body": "<p>Use the <a href=\"#X003981N00001\">rank counts</a> of two multisets \\(M,M'\\) with the same \\(A,l,h\\). Suppose \\(r_M(p,q)\\le r_{M'}(p,q)\\) whenever \\(p\\le q\\), with equality on the diagonal and strict inequality somewhere on this domain. There are \\(s,t\\in M\\) satisfying \\(A\\) with</p><div class=\"formula\">\\(l(s)&lt;l(t)\\le h(s)+1,\\qquad h(s)&lt;h(t),\\)</div><p>such that \\(r_M(i,j)&lt;r_{M'}(i,j)\\) whenever \\(l(s)\\le i&lt;l(t)\\) and \\(h(s)&lt;j\\le h(t)\\).</p>",
+    "proof": "<p>Write \\(D=r_{M'}-r_M\\) over the integers. Choose the least first coordinate \\(a\\) with \\(D(a,q)&gt;0\\) for some \\(q\\ge a\\), then the largest \\(k\\ge a\\) with \\(D(a,k)&gt;0\\). These choices exist since strictness gives a selected term of \\(M'\\) with \\(l\\le p\\le q\\le h\\), and the finitely many endpoints bound \\(p\\) below and \\(q\\) above. We have \\(D(a-1,q)=0\\) for \\(q\\ge a\\) and \\(D(a,k+1)=0\\).</p><p>For \\(a\\le j\\le k\\) the <a href=\"#X003981N00003\">rectangle formula</a> gives</p><div class=\"formula\">\\(D(a,j)=D(a,k)+B_{M'}(a-1,a,j,k)-B_M(a-1,a,j,k).\\)</div><p>As \\(D(a,a)=0\\), there is a selected term in \\(M\\) with lower endpoint \\(a\\) and upper endpoint in \\([a,k)\\). Choose \\(s\\) of this kind with largest possible upper endpoint \\(b\\). Then \\(B_M(a-1,a,j,k)=0\\) for \\(b&lt;j\\le k\\), hence \\(D(a,j)&gt;0\\) throughout that range.</p><p>Now let \\(a\\le i\\le j\\) and \\(b&lt;j\\le k\\). If no selected term of \\(M\\) has lower endpoint in \\((a,i]\\) and upper endpoint in \\((b,k]\\), then \\(B_M(a,i,j,k+1)=0\\). A second application of the formula yields</p><div class=\"formula\">\\(D(i,j)=D(a,j)+D(i,k+1)+B_{M'}(a,i,j,k+1)&gt;0.\\)</div><p>Taking \\(i=j=b+1\\) would contradict diagonal equality. Thus there is a selected \\(t\\) with \\(a&lt;l(t)\\le b+1\\) and \\(b&lt;h(t)\\le k\\). Choose one minimizing \\(l(t)\\). Whenever \\(a\\le i&lt;l(t)\\) and \\(b&lt;j\\le h(t)\\) we have \\(i\\le j\\), and minimality excludes all terms in the indicated rectangle. The strict inequality follows.</p>"
+  }
+]

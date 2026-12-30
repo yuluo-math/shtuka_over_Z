@@ -1,0 +1,282 @@
+[
+  {
+    "id": "X117252N00001",
+    "start": 11,
+    "end": 12,
+    "name": "JetModuleSystems.U.jt",
+    "kind": "Definition",
+    "title": "An integral matrix for jets at consecutive nodes",
+    "body": "<p>For natural \\(\\nu,m,s\\) put \\(I=\\{0,\\ldots,\\nu\\}\\times\\{0,\\ldots,m-1\\}\\) and \\(d(c,i)=i+mc\\). Define the square integer matrix \\(J_s\\) on \\(I\\) by</p><div class=\"formula\">\\((J_s)_{(c,i),(b,h)}=[X^i] (X+s+c)^{d(b,h)}.\\)</div><p>Each block of rows gives the first \\(m\\) Taylor coefficients at the node \\(s+c\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00002",
+    "start": 15,
+    "end": 16,
+    "name": "JetModuleSystems.U.TaylorJetMap",
+    "kind": "Definition",
+    "title": "The simultaneous Taylor jet map",
+    "body": "<p>Over a field \\(K\\) and with <a href=\"#X117252N00001\">these indices</a>, define the linear map \\(\\mathcal J_s:K[X]\\to K^I\\) by taking for each \\((c,i)\\) the composite of translation by \\(s+c\\) with extraction of coefficient \\(i\\). The component maps are linear, as is their product.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00003",
+    "start": 17,
+    "end": 17,
+    "name": "JetModuleSystems.U.taylorJet_apply",
+    "kind": "Theorem",
+    "title": "Coordinates of the jet map",
+    "body": "<p>For \\(F\\in K[X]\\) and \\((c,i)\\) in <a href=\"#X117252N00001\">the index set</a>, \\((\\mathcal J_sF)_{c,i}=[X^i]F(X+s+c)\\).</p>",
+    "proof": "<p>Evaluate <a href=\"#X117252N00002\">the product of coefficient maps</a> at \\((c,i)\\). Its component is precisely extraction after the indicated translation.</p>"
+  },
+  {
+    "id": "X117252N00004",
+    "start": 18,
+    "end": 20,
+    "name": "JetModuleSystems.U.cast_jetMatrix_apply",
+    "kind": "Theorem",
+    "title": "Casting the integral jet matrix",
+    "body": "<p>For a field \\(K\\) and row \\(x\\), column \\(y\\) of <a href=\"#X117252N00001\">the integral jet matrix</a>, its entry in \\(K\\) equals \\((\\mathcal J_sX^{d(y)})_x\\).</p>",
+    "proof": "<p>Write \\(x=(c,i)\\) and \\(D=d(y)\\). The <a href=\"#X117252N00003\">jet coordinate</a> and the integral coefficient both have binomial expression \\(\\binom Di(s+c)^{(D-i)_+}\\) in their respective rings. The canonical map preserves these factors, including the zero factor for \\(i&gt;D\\).</p>"
+  },
+  {
+    "id": "X117252N00005",
+    "start": 21,
+    "end": 21,
+    "name": "JetModuleSystems.U.pl",
+    "kind": "Definition",
+    "title": "Polynomial associated to a block column",
+    "body": "<p>For a field \\(K\\) and column \\(u\\in K^I\\) with <a href=\"#X117252N00001\">block indices</a>, put \\(P_u=\\sum_{y\\in I}u_y X^{d(y)}\\). The indexing groups coefficients into consecutive blocks of size \\(m\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00006",
+    "start": 22,
+    "end": 23,
+    "name": "JetModuleSystems.U.jetMatrix_mulVec",
+    "kind": "Theorem",
+    "title": "Matrix multiplication computes the jets",
+    "body": "<p>For any field \\(K\\) and column \\(u\\) on <a href=\"#X117252N00001\">the block indices</a>, \\(J_su=\\mathcal J_sP_u\\) over \\(K\\).</p>",
+    "proof": "<p>In each row use <a href=\"#X117252N00004\">the entry formula</a> to write the matrix product as a sum of \\(u_y\\) times the jet of \\(X^{d(y)}\\). Linearity of <a href=\"#X117252N00002\">the jet map</a> identifies this with the jet of <a href=\"#X117252N00005\">the associated polynomial</a>.</p>"
+  },
+  {
+    "id": "X117252N00007",
+    "start": 24,
+    "end": 27,
+    "name": "JetModuleSystems.U.polynomialOfCoeffs_eq",
+    "kind": "Theorem",
+    "title": "Block coefficients and the degree filtration",
+    "body": "<p>Let \\(D=(\\nu+1)m\\). Under the bijection \\(d:I\\to\\{0,\\ldots,D-1\\}\\) of <a href=\"#X117252N00001\">block indices</a>, the <a href=\"#X117252N00005\">polynomial</a> \\(P_u\\) is the inverse image of \\(u\\circ d^{-1}\\) under the coefficient isomorphism \\(K[X]_{&lt;D}\\simeq K^D\\), viewed in \\(K[X]\\).</p>",
+    "proof": "<p>The inverse coefficient map sums monomials of exponents \\(0,\\ldots,D-1\\) with the prescribed coefficients. Reindex by \\(d\\). The coefficient at \\(d(y)\\) becomes \\(u_y\\) and its monomial is \\(u_yX^{d(y)}\\), yielding the defining sum.</p>"
+  },
+  {
+    "id": "X117252N00008",
+    "start": 28,
+    "end": 30,
+    "name": "JetModuleSystems.U.exists_polynomialOfCoeffs_eq",
+    "kind": "Theorem",
+    "title": "Representing a polynomial by a block column",
+    "body": "<p>If \\(F\\in K[X]\\) has degree below \\(D=(\\nu+1)m\\), there exists a column \\(u\\) on <a href=\"#X117252N00001\">the block indices</a> such that \\(P_u=F\\).</p>",
+    "proof": "<p>Take the coefficient vector of \\(F\\) in the degree filtration and compose with the block enumeration \\(d\\). By <a href=\"#X117252N00007\">the coefficient isomorphism</a> reconstructing \\(P_u\\) composes with \\(d^{-1}\\) and then applies the inverse coefficient map, giving \\(F\\).</p>"
+  },
+  {
+    "id": "X117252N00009",
+    "start": 33,
+    "end": 36,
+    "name": "JetModuleSystems.U.node_inj",
+    "kind": "Theorem",
+    "title": "Distinct translated nodes",
+    "body": "<p>Let \\(K\\) be a field in which every integer \\(a\\) with \\(1\\le a\\le\\nu\\) is nonzero. For every natural \\(s\\) the map \\(c\\mapsto s+c\\) into \\(K\\) on \\(0\\le c\\le\\nu\\) is injective.</p>",
+    "proof": "<p>If \\(c&lt;c'\\) give the same field element, subtraction shows that the positive integer \\(c'-c\\le\\nu\\) vanishes in \\(K\\), a contradiction. The reverse order is handled by exchanging the points.</p>"
+  },
+  {
+    "id": "X117252N00010",
+    "start": 37,
+    "end": 43,
+    "name": "JetModuleSystems.U.eq_zero_of_taylorJet_eq_zero",
+    "kind": "Theorem",
+    "title": "Vanishing of a polynomial with zero jet data",
+    "body": "<p>Assume <a href=\"#X117252N00009\">the node hypothesis</a>. For natural \\(m,s\\), if \\(F\\in K[X]\\) has degree below \\((\\nu+1)m\\) and \\(\\mathcal J_sF=0\\), then \\(F=0\\).</p>",
+    "proof": "<p>At each node \\(a=s+c\\), <a href=\"#X117252N00003\">the coefficient identity</a> gives \\(X^m\\mid F(X+a)\\), equivalently \\((X-a)^m\\mid F\\). Distinct nodes give pairwise coprime linear factors and hence pairwise coprime powers. Their product divides \\(F\\) and has degree \\((\\nu+1)m\\). A nonzero multiple cannot have smaller degree.</p>"
+  },
+  {
+    "id": "X117252N00011",
+    "start": 44,
+    "end": 49,
+    "name": "JetModuleSystems.U.bijective_jetMatrix",
+    "kind": "Theorem",
+    "title": "Bijectivity of the simultaneous jet matrix",
+    "body": "<p>Under <a href=\"#X117252N00009\">the node hypothesis</a>, \\(J_s\\) over \\(K\\) is <a href=\"#X116551N00004\">bijective</a> for every natural \\(m,s\\).</p>",
+    "proof": "<p>If \\(J_su=0\\), then \\(\\mathcal J_sP_u=0\\) by <a href=\"#X117252N00006\">matrix evaluation</a>. The polynomial belongs to the degree range by <a href=\"#X117252N00007\">the coefficient identification</a>, so <a href=\"#X117252N00010\">vanishing</a> gives \\(P_u=0\\). The coefficient isomorphism and reindexing imply \\(u=0\\). This proves injectivity and hence surjectivity in the same finite dimension.</p>"
+  },
+  {
+    "id": "X117252N00012",
+    "start": 50,
+    "end": 52,
+    "name": "JetModuleSystems.U.isUnit_det_blockVandermonde",
+    "kind": "Theorem",
+    "title": "Unit determinant for the node Vandermonde matrix",
+    "body": "<p>Under <a href=\"#X117252N00009\">the node hypothesis</a>, the <a href=\"#X117138N00001\">integral Vandermonde matrix</a> at \\(s,\\ldots,s+\\nu\\) has unit determinant after casting to \\(K\\).</p>",
+    "proof": "<p>Entrywise casting gives the Vandermonde matrix of the field images of the nodes. They are distinct by <a href=\"#X117252N00009\">node injectivity</a>, so its determinant is nonzero and hence a unit in the field.</p>"
+  },
+  {
+    "id": "X117252N00013",
+    "start": 56,
+    "end": 56,
+    "name": "JetModuleSystems.U.Bij.unit",
+    "kind": "Theorem",
+    "title": "Determinant of a bijective endomorphism",
+    "body": "<p>For a finite square matrix \\(t\\) over a field, <a href=\"#X116551N00004\">bijectivity on columns</a> implies that \\(\\det t\\) is a unit.</p>",
+    "proof": "<p>Injectivity of the square column map gives a matrix inverse by finite dimension. Taking determinants of the inverse identities supplies the inverse of \\(\\det t\\).</p>"
+  },
+  {
+    "id": "X117252N00014",
+    "start": 57,
+    "end": 58,
+    "name": "JetModuleSystems.U.bij_unit",
+    "kind": "Theorem",
+    "title": "A unit determinant gives bijectivity",
+    "body": "<p>If \\(t\\) is a finite square matrix over a field and \\(\\det t\\) is a unit, then \\(t\\) is <a href=\"#X116551N00004\">bijective</a>.</p>",
+    "proof": "<p>The determinant criterion makes \\(t\\) a unit in the matrix ring. Multiplying columns by its inverse gives both a left and a right inverse to multiplication by \\(t\\).</p>"
+  },
+  {
+    "id": "X117252N00015",
+    "start": 59,
+    "end": 59,
+    "name": "JetModuleSystems.U.Bij.nv",
+    "kind": "Theorem",
+    "title": "Inverse matrices act bijectively",
+    "body": "<p>If a finite square matrix \\(t\\) over a field acts bijectively on columns, then so does \\(t^{-1}\\).</p>",
+    "proof": "<p>Its determinant is a unit by <a href=\"#X117252N00013\">the determinant lemma</a>. Therefore the inverse matrix has determinant \\((\\det t)^{-1}\\), also a unit. Apply <a href=\"#X117252N00014\">the converse</a>.</p>"
+  },
+  {
+    "id": "X117252N00016",
+    "start": 60,
+    "end": 60,
+    "name": "JetModuleSystems.U.Bij.ml",
+    "kind": "Theorem",
+    "title": "Products of bijective matrices",
+    "body": "<p>For finite square matrices \\(t,t'\\) over a field on the same indices, if both act bijectively then so does \\(tt'\\).</p>",
+    "proof": "<p>Both determinants are <a href=\"#X117252N00013\">units</a>, so \\(\\det(tt')=\\det t\\det t'\\) is a unit. The <a href=\"#X117252N00014\">unit determinant criterion</a> applies.</p>"
+  },
+  {
+    "id": "X117252N00017",
+    "start": 62,
+    "end": 64,
+    "name": "JetModuleSystems.U.op_inv_cancel",
+    "kind": "Theorem",
+    "title": "Cancelling inverse filtration operators",
+    "body": "<p>In a leveled model over a field satisfying <a href=\"#X116857N00005\">the one-level filtration laws</a>, let \\(t\\) be a bijective square matrix on nonempty finite indices. For any indexed filtration \\(x\\),</p><div class=\"formula\">\\(\\operatorname{op}(t)\\operatorname{op}(t^{-1})x=x=\\operatorname{op}(t^{-1})\\operatorname{op}(t)x.\\)</div>",
+    "proof": "<p>Both \\(t\\) and <a href=\"#X117252N00015\">its inverse</a> are bijective. Use the operator product law to combine each composition. Since the determinant is <a href=\"#X117252N00013\">a unit</a>, both matrix products equal the identity, whose operator fixes \\(x\\).</p>"
+  },
+  {
+    "id": "X117252N00018",
+    "start": 68,
+    "end": 69,
+    "name": "JetModuleSystems.U.sf",
+    "kind": "Definition",
+    "title": "The shift within each jet block",
+    "body": "<p>For a field \\(K\\) and <a href=\"#X117252N00001\">indices</a> of size \\((\\nu+1)m\\) define \\(S_{(c,i),(b,h)}=1\\) if \\(c=b\\) and \\(i=h+1\\), and zero otherwise. This shifts coefficients one position upward in degree inside each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00019",
+    "start": 70,
+    "end": 78,
+    "name": "JetModuleSystems.U.blockShift_pow_ne_zero",
+    "kind": "Theorem",
+    "title": "Support of a power of the block shift",
+    "body": "<p>For \\(k\\in\\mathbb N\\), if the entry of <a href=\"#X117252N00018\">the shift</a> power \\(S^k\\) at row \\((c,i)\\) and column \\((b,h)\\) is nonzero, then \\(h+k\\le i\\).</p>",
+    "proof": "<p>At \\(k=0\\) a nonzero identity entry requires equal indices. For \\(k+1\\) expand \\(S S^k\\). Some intermediate \\((a,l)\\) has both factors nonzero. The induction hypothesis gives \\(h+k\\le l\\) and the shift requires \\(i=l+1\\).</p>"
+  },
+  {
+    "id": "X117252N00020",
+    "start": 79,
+    "end": 79,
+    "name": "JetModuleSystems.U.cv",
+    "kind": "Definition",
+    "title": "Converting a singleton-variable integral polynomial",
+    "body": "<p>For a field \\(K\\) let \\(\\chi:\\mathbb Z[X_*]\\to K[X]\\) be the ring homomorphism using the canonical scalar map on integers and sending the sole variable to \\(X\\). This realizes singleton-indexed polynomial actions by ordinary polynomials.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00021",
+    "start": 80,
+    "end": 80,
+    "name": "JetModuleSystems.U.am",
+    "kind": "Definition",
+    "title": "The matrix of multiplication by the variable",
+    "body": "<p>For a field \\(K\\) and natural \\(\\nu,m,s\\) put \\(A_s=\\operatorname{diag}_{(c,i)}(s+c)+S\\) on <a href=\"#X117252N00001\">the block indices</a>, where \\(S\\) is <a href=\"#X117252N00018\">the subdiagonal shift</a>. The diagonal is constant within each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X117252N00022",
+    "start": 81,
+    "end": 93,
+    "name": "JetModuleSystems.U.jm",
+    "kind": "Definition",
+    "title": "The point-nilpotent jet module",
+    "body": "<p>Over a field \\(K\\), for natural \\(\\nu,s\\) and positive \\(m\\), use <a href=\"#X117252N00001\">the indices</a>, weight \\(s+c\\) at \\((c,i)\\) and polynomial action \\(P\\mapsto\\chi(P)(A_s)\\) from <a href=\"#X117252N00020\">conversion</a> and <a href=\"#X117252N00021\">the multiplication matrix</a>. This is a one-variable <a href=\"#X116551N00005\">point-nilpotent module</a> of exponent \\(m\\).</p>",
+    "proof": "<p>The action is the composite of two ring homomorphisms. The variable acts by \\(A_s\\), whose nonzero entries stay within one node block, hence join equal weights. Subtract the diagonal of the weights to get \\(S\\). A nonzero entry of \\(S^m\\) would require \\(h+m\\le i&lt;m\\) by <a href=\"#X117252N00019\">the support lemma</a>, which is impossible.</p>"
+  },
+  {
+    "id": "X117252N00023",
+    "start": 94,
+    "end": 102,
+    "name": "JetModuleSystems.U.mulXMatrix_mulVec_taylorJet",
+    "kind": "Theorem",
+    "title": "Multiplication by the variable on Taylor jets",
+    "body": "<p>For every field \\(K\\), natural \\(\\nu,m,s\\) and \\(F\\in K[X]\\), the <a href=\"#X117252N00021\">matrix</a> acts by \\(A_s\\mathcal J_sF=\\mathcal J_s(XF)\\).</p>",
+    "proof": "<p>At node \\(a=s+c\\), translation sends \\(XF\\) to \\((X+a)F(X+a)\\). Its coefficient at \\(i\\) is \\(a[X^i]F(X+a)\\) plus zero for \\(i=0\\) or \\([X^{i-1}]F(X+a)\\) for \\(i&gt;0\\). The first term comes from the diagonal. The second is exactly the shift contribution, since row \\((c,i)\\) has the single contributing column \\((c,i-1)\\) when \\(i&gt;0\\).</p>"
+  },
+  {
+    "id": "X117252N00024",
+    "start": 103,
+    "end": 107,
+    "name": "JetModuleSystems.U.aeval_mulXMatrix_mulVec_taylorJet",
+    "kind": "Theorem",
+    "title": "Polynomial multiplication on Taylor jets",
+    "body": "<p>For \\(F,G\\in K[X]\\) over a field and any \\(\\nu,m,s\\), \\(G(A_s)\\mathcal J_sF=\\mathcal J_s(GF)\\).</p>",
+    "proof": "<p>Induct on the polynomial \\(G\\), allowing arbitrary \\(F\\). Constants act by scalar matrices and the jet map is linear. Addition follows by distributivity and linearity. For a monomial extended by another factor \\(X\\), first apply <a href=\"#X117252N00023\">the variable identity</a> and then the preceding monomial case with input \\(XF\\). Associativity gives the required product.</p>"
+  },
+  {
+    "id": "X117252N00025",
+    "start": 108,
+    "end": 112,
+    "name": "JetModuleSystems.U.taylorFrobenius_aux_degree",
+    "kind": "Theorem",
+    "title": "Degree after conversion",
+    "body": "<p>For an integral polynomial \\(P\\) on a singleton variable with degree in that variable at most \\(e\\in\\mathbb N\\), <a href=\"#X117252N00020\">the converted polynomial</a> \\(\\chi(P)\\) over any field has natural degree at most \\(e\\).</p>",
+    "proof": "<p>Expand \\(P\\) on its finite monomial support. A supported exponent has sole coordinate \\(a\\le e\\) and its term maps to a constant times \\(X^a\\), of natural degree at most \\(a\\). Taking the finite sum cannot increase the common bound.</p>"
+  },
+  {
+    "id": "X117252N00026",
+    "start": 113,
+    "end": 134,
+    "name": "JetModuleSystems.U.jetMatrix_intertwine",
+    "kind": "Theorem",
+    "title": "Intertwining Taylor data on shifted grids",
+    "body": "<p>Assume <a href=\"#X117252N00009\">the node hypothesis</a> over \\(K\\), \\(m&gt;0\\), \\(s,e\\in\\mathbb N\\). Write \\(D=(\\nu+1)m\\). Then \\(\\theta=J_sJ_0^{-1}\\) over \\(K\\) <a href=\"#X116551N00006\">intertwines off a share</a> \\(e/D\\) between the <a href=\"#X117252N00022\">jet modules</a> at zero and \\(s\\), for all test degrees through \\(e\\).</p>",
+    "proof": "<p>For \\(F\\) of degree below \\(D\\), use <a href=\"#X117252N00008\">a coefficient column</a> and <a href=\"#X117252N00006\">matrix evaluation</a> to obtain \\(\\theta\\mathcal J_0F=\\mathcal J_sF\\), since \\(J_0\\) is <a href=\"#X117252N00011\">bijective</a>. Take \\(U=\\mathcal J_0(K[X]_{&lt;(D-e)_+})\\). By <a href=\"#X117252N00010\">jet vanishing</a> the restriction is injective, hence \\(\\dim U=(D-e)_+\\ge(1-e/D)D\\). For a test polynomial \\(P\\) in the allowed range, <a href=\"#X117252N00025\">the degree bound</a> implies \\(\\chi(P)F\\) still has degree below \\(D\\) for every \\(F\\) in this smaller space. Indeed if \\(F\\ne0\\) then \\(\\deg F+e&lt;D\\), and zero is immediate. Apply <a href=\"#X117252N00024\">polynomial multiplication</a> at both nodes and the transport identity first to \\(\\chi(P)F\\) and then to \\(F\\). This gives \\(\\theta\\chi(P)(A_0)\\mathcal J_0F=\\chi(P)(A_s)\\theta\\mathcal J_0F\\) on \\(U\\).</p>"
+  },
+  {
+    "id": "X117252N00027",
+    "start": 135,
+    "end": 146,
+    "name": "JetModuleSystems.U.entries_jetMatrix_le",
+    "kind": "Theorem",
+    "title": "Integral size of a jet matrix",
+    "body": "<p>For \\(s,\\nu,m,p\\in\\mathbb N\\) with \\(s+\\nu&lt;2p\\), the integer matrix \\(J_s\\) satisfies <a href=\"#X116857N00010\">the entry bound</a> at height \\((\\nu+1)m\\log(2p)\\).</p>",
+    "proof": "<p>For column exponent \\(D=d(y)\\) and row \\((c,i)\\) the absolute entry is zero if \\(D&lt;i\\) and otherwise is \\(\\binom Di(s+c)^{D-i}\\). It is one nonnegative term of \\((1+s+c)^D\\). Since \\(1+s+c\\le2p\\) and \\(D\\le(\\nu+1)m\\), it is at most \\((2p)^{(\\nu+1)m}\\), the exponential of the given bound.</p>"
+  },
+  {
+    "id": "X117252N00028",
+    "start": 147,
+    "end": 152,
+    "name": "JetModuleSystems.U.cast_jetMatrix_frobenius",
+    "kind": "Theorem",
+    "title": "Frobenius decomposition of a jet entry",
+    "body": "<p>Suppose \\(K\\) has prime characteristic \\(q\\) and \\(m=q^l\\) with \\(l\\in\\mathbb N\\). For <a href=\"#X117252N00001\">the matrix</a> cast into \\(K\\) and \\(a=s+c\\) in \\(K\\),</p><div class=\"formula\">\\((J_s)_{(c,i),(b,h)}=\\bigl([X^i] (X+a)^h\\bigr)a^b.\\)</div>",
+    "proof": "<p>The <a href=\"#X117252N00004\">cast entry</a> is the coefficient of degree \\(i\\) in \\((X+a)^h((X+a)^{q^l})^b\\). Iterated Frobenius fixes the natural scalar \\(a\\), so \\((X+a)^{q^l}=X^{q^l}+a\\). The difference \\((X^{q^l}+a)^b-a^b\\) is divisible by \\(X^{q^l}\\) by the difference of powers identity. Multiplication by \\((X+a)^h\\) preserves this divisibility, and \\(i&lt;q^l\\) makes the coefficient of the difference zero.</p>"
+  }
+]
