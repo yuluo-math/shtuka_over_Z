@@ -75,20 +75,13 @@ const Typeset=(()=>{
     if(!parts.some(p=>p.tex))return;
     const fragment=document.createDocumentFragment();
     const proseBlock=!display&&parent.matches('p')&&!parent.closest('.hint,.pair,.locator,.book-review,.backlinks');
-    for(const [j,item] of parts.entries()){
+    if(proseBlock)MathText.inProse(parts);
+    for(const item of parts){
       if(item.tex){
-        // A long identity is a separate line of the argument. Keep sentence
-        // punctuation on that line and keep short expressions in the prose.
-        const line=proseBlock&&!item.display&&item.tex.length>=55&&
-          /[=<>]|\\(?:leq?|geq?|iff|implies|simeq|equiv|cong|subseteq|longrightarrow|xrightarrow)\b/.test(item.tex)&&
-          item.tex.replace(/\\[a-zA-Z]+/g,'x').replace(/[{} _^]/g,'').length>=30;
-        if(!line){fragment.append(equation(item));continue}
-        const next=parts[j+1];
-        const mark=next&&!next.tex?/^[,.;:!?](?=\s|$)/.exec(next.raw)?.[0]||'':'';
-        if(mark)next.raw=next.raw.slice(1);
+        if(!proseBlock||!item.display){fragment.append(equation(item));continue}
         const block=document.createElement('span');
         block.className='formula separate-line';
-        block.append(equation({...item,display:true,tex:item.tex+mark,raw:item.raw+mark}));
+        block.append(equation(item));
         copyControl(block);
         fragment.append(block);
       }

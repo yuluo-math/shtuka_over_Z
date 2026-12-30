@@ -13,6 +13,7 @@ const all=flags.includes('--dump');
 function verify(id,html,display=false){
   if(!html.trim()||!display&&quick)return;
   const plan=math.plan(html,display);
+  if(!display)math.inProse(plan);
   assert.equal(plan.map(item=>item.raw).join(''),html,'content changed in '+id);
   if(display)assert(plan.length&&plan.every(p=>p.tex||!p.raw.trim()),id+' unparsed display');
   for(const p of plan){
@@ -20,9 +21,10 @@ function verify(id,html,display=false){
     stats[p.display?'display':'inline']++;
     if(p.display&&p.refs.length)stats.linkedDisplays++;
     if(all)console.log(JSON.stringify([id,p.raw,p.tex]));
-    if(seen.has(p.tex))continue;
+    const key=(p.display?'D':'I')+p.tex;
+    if(seen.has(key))continue;
     if(seen.size>=150000)seen.clear();
-    seen.add(p.tex);
+    seen.add(key);
     try{
       const result=katex.renderToString(math.visual(p),math.options(p));
       assert(result.includes('application/x-tex'));
@@ -51,6 +53,15 @@ function passage(id,s){
   }
 }
 function testBasics(){
+  const flow=s=>math.inProse(math.plan(s)).filter(p=>p.tex);
+  const short=String.raw`For \(x\in\operatorname{End}_{\mathbb Q_\ell}(V)\) let \(y=2x\).`;
+  assert(!flow(short).some(p=>p.display));
+  const prose=String.raw`Thus \(\sum_{i=1}^n (a_i+b_i)^2=\sum_{i=1}^n(a_i^2+2a_i b_i+b_i^2)\), as claimed.`;
+  const items=math.inProse(math.plan(prose));
+  assert.equal(items.map(p=>p.raw).join(''),prose);
+  assert.equal(items.filter(p=>p.display).length,1);
+  assert(items.find(p=>p.display).tex.endsWith(','));
+  assert(flow(String.raw`We get \[x=y\].`)[0].display);
   const expr=s=>math.plan(s,true).map(math.plainTex).join('').replaceAll(' ','');
   assert.equal(expr('ℚ<sub>ℓ</sub>'),'\\mathbb{Q}_{\\ell}');
   assert.equal(expr('End<sub>ℚ<sub>ℓ</sub></sub>(V)'),'\\operatorname{End}_{\\mathbb{Q}_{\\ell}}(V)');

@@ -327,6 +327,27 @@ const MathText=(()=>{
     }
     return result;
   }
+  // Use a separate line for a substantial relation in running prose.
+  // Count visible symbols, not the length of the TeX command names.
+  function inProse(parts){
+    for(const [j,p] of parts.entries()){
+      if(!p.tex)continue;
+      if(!p.display){
+        const text=plainTex(p).replace(/\\(?:operatorname|text|mathrm|mathbb|left|right|big[lr]?|Big[lr]?)\b/g,'');
+        if(!/[=<>]|\\(?:leq?|geq?|iff|implies|simeq|equiv|cong|subseteq|longrightarrow|xrightarrow)\b/.test(text))continue;
+        const symbols=text.replace(/\\[a-zA-Z]+/g,'x').replace(/[{}\s_^]/g,'');
+        if(symbols.length<34&&!(symbols.length>=24&&/\\(?:sum|prod|int|lim|frac|begin)\b/.test(text)))continue;
+      }
+      p.display=true;
+      const rest=parts[j+1];
+      const punctuation=rest&&!rest.tex?/^[,.;:!?](?=\s|$)/.exec(rest.raw)?.[0]:'';
+      if(punctuation){
+        p.tex+=punctuation;p.raw+=punctuation;
+        rest.raw=rest.raw.slice(1);
+      }
+    }
+    return parts;
+  }
   // Mathematical links use transient local tokens. No URL or command supplied
   // by prose can grant arbitrary HTML access to the TeX parser.
   function options(part){
@@ -347,6 +368,6 @@ const MathText=(()=>{
     if(!part.display&&part.tex.length<=45||/^(\\\(|\\\[|\$)/.test(part.raw))return part.tex;
     return part.tex.replace(/(,|\\quad\b|\\enspace\b) +/g,'$1 \\allowbreak ');
   }
-  return {plan,options,plainTex,tokenize,opNames,texControls,visual};
+  return {plan,inProse,options,plainTex,tokenize,opNames,texControls,visual};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=MathText;

@@ -6,7 +6,7 @@
     "name": "ShtukaTheory.Abelian.Fixed.Nonneg",
     "kind": "Definition",
     "title": "Nonnegativity over the rationals",
-    "body": "<p>For a finite integer square matrix G, say G is nonnegative if xᵀGx ≥ 0 for every rational column x, after extension to ℚ.</p>",
+    "body": "<p>For a finite index set \\(\\kappa\\) and \\(G\\in M_\\kappa(\\mathbf Z)\\), write \\(B_G(x,y)=x^{\\mathsf T}Gy\\) and \\(Q_G(x)=B_G(x,x)\\) after extending coefficients when necessary. We call \\(G\\) nonnegative if</p><div class=\"formula\">\\(Q_G(x)\\ge0\\qquad(x\\in\\mathbf Q^\\kappa).\\)</div><p>The test uses rational columns. Symmetry is a separate condition on \\(G\\).</p>",
     "proof": ""
   },
   {
@@ -16,8 +16,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.cast_form",
     "kind": "Lemma",
     "title": "Changing the ring of a bilinear form",
-    "body": "<p>For a commutative ring K, an integer square matrix G and integral columns u,w, the image of uᵀGw in K equals the pairing of their entrywise images.</p>",
-    "proof": "<p>Both sides are the same finite sum of triple products since the integer map preserves addition and multiplication.</p>"
+    "body": "<p>Let \\(\\kappa\\) be finite, \\(K\\) a commutative ring, \\(G\\in M_\\kappa(\\mathbf Z)\\) and \\(u,w\\in\\mathbf Z^\\kappa\\). Write bars for entrywise images in \\(K\\). Then</p><div class=\"formula\">\\(\\overline{u^{\\mathsf T}Gw}=\\bar u^{\\mathsf T}\\bar G\\bar w.\\)</div>",
+    "proof": "<p>Expand the left-hand expression before applying the coefficient map as \\(\\sum_j u_j\\sum_k G_{jk}w_k\\). The map \\(\\mathbf Z\\to K\\) preserves both finite sums and both products, giving exactly the expansion on the right.</p>"
   },
   {
     "id": "X009041N00003",
@@ -26,8 +26,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.form_comm",
     "kind": "Lemma",
     "title": "Symmetry of the pairing",
-    "body": "<p>For a symmetric matrix G over a commutative ring and compatible columns u,w one has uᵀGw = wᵀGu.</p>",
-    "proof": "<p>Move G across the dot product by transposition, use Gᵀ = G and commute the factors in the scalar product.</p>"
+    "body": "<p>Let \\(\\kappa\\) be finite, \\(K\\) a commutative ring and \\(G\\in M_\\kappa(K)\\) symmetric. Then \\(u^{\\mathsf T}Gw=w^{\\mathsf T}Gu\\) for all \\(u,w\\in K^\\kappa\\).</p>",
+    "proof": "<p>Move multiplication by \\(G\\) to the other argument of the dot product to get \\((G^{\\mathsf T}u)\\cdot w\\). Since \\(G^{\\mathsf T}=G\\), commutativity of the dot product gives \\(w\\cdot Gu\\).</p>"
   },
   {
     "id": "X009041N00004",
@@ -36,8 +36,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.Nonneg.int",
     "kind": "Lemma",
     "title": "Nonnegativity on integral columns",
-    "body": "<p>If G is <a href=\"#X009041N00001\">nonnegative</a>, then uᵀGu ≥ 0 for every integral column u.</p>",
-    "proof": "<p>Apply the rational condition to the extension of u and descend by <a href=\"#X009041N00002\">compatibility of the pairing</a> and order preservation.</p>"
+    "body": "<p>Suppose \\(G\\in M_\\kappa(\\mathbf Z)\\) for finite \\(\\kappa\\) is <a href=\"#X009041N00001\">nonnegative over \\(\\mathbf Q\\)</a>. Then \\(u^{\\mathsf T}Gu\\ge0\\) for every integral column \\(u\\).</p>",
+    "proof": "<p>Apply nonnegativity to the image of \\(u\\) in \\(\\mathbf Q^\\kappa\\). By <a href=\"#X009041N00002\">change of coefficients</a>, the resulting value is the rational image of \\(u^{\\mathsf T}Gu\\). The embedding of the integers into the rationals reflects order.</p>"
   },
   {
     "id": "X009041N00005",
@@ -46,8 +46,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.Nonneg.sq_le",
     "kind": "Lemma",
     "title": "Cauchy–Schwarz for the integral form",
-    "body": "<p>For a symmetric <a href=\"#X009041N00001\">nonnegative</a> matrix G and integral u,w one has (uᵀGw)² ≤ (uᵀGu)(wᵀGw).</p>",
-    "proof": "<p>Apply nonnegativity to tu + w for every rational t. By <a href=\"#X009041N00002\">extension</a> and <a href=\"#X009041N00003\">symmetry</a> the coefficients of this quadratic are uᵀGu, 2uᵀGw and wᵀGw. Its discriminant is nonpositive. Divide by four and descend the resulting inequality to ℤ.</p>"
+    "body": "<p>Let \\(G\\in M_\\kappa(\\mathbf Z)\\) for finite \\(\\kappa\\) be symmetric and <a href=\"#X009041N00001\">nonnegative</a>. For integral columns \\(u,w\\) one has</p><div class=\"formula\">\\((u^{\\mathsf T}Gw)^2\\le(u^{\\mathsf T}Gu)(w^{\\mathsf T}Gw).\\)</div>",
+    "proof": "<p>Apply nonnegativity to \\(tu+w\\) for every \\(t\\in\\mathbf Q\\). By <a href=\"#X009041N00002\">coefficient change</a> and <a href=\"#X009041N00003\">symmetry</a> this gives the nonnegative quadratic polynomial</p><div class=\"formula\">\\((u^{\\mathsf T}Gu)t^2+2(u^{\\mathsf T}Gw)t+w^{\\mathsf T}Gw.\\)</div><p>Its discriminant is nonpositive, so \\(4(u^{\\mathsf T}Gw)^2\\le4(u^{\\mathsf T}Gu)(w^{\\mathsf T}Gw)\\) in \\(\\mathbf Q\\). Cancel four and return to \\(\\mathbf Z\\).</p>"
   },
   {
     "id": "X009041N00006",
@@ -56,8 +56,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.Nonneg.pos",
     "kind": "Lemma",
     "title": "Strict positivity away from zero",
-    "body": "<p>If G is symmetric, <a href=\"#X009041N00001\">nonnegative</a> and nonsingular, then uᵀGu &gt; 0 for every nonzero integral u.</p>",
-    "proof": "<p>It is <a href=\"#X009041N00004\">nonnegative</a>. If it vanished, <a href=\"#X009041N00005\">Cauchy–Schwarz</a> with each coordinate vector would force every entry of Gu to vanish. Nonsingularity gives u = 0.</p>"
+    "body": "<p>Let \\(G\\in M_\\kappa(\\mathbf Z)\\) for finite \\(\\kappa\\) be symmetric and <a href=\"#X009041N00001\">nonnegative</a> with \\(\\det G\\ne0\\). For each nonzero \\(u\\in\\mathbf Z^\\kappa\\), \\(u^{\\mathsf T}Gu&gt;0\\).</p>",
+    "proof": "<p>By <a href=\"#X009041N00004\">integral nonnegativity</a> it suffices to rule out zero. If the value were zero, <a href=\"#X009041N00005\">Cauchy–Schwarz</a> with the coordinate vector \\(e_j\\) and \\(u\\) would force \\((e_j^{\\mathsf T}Gu)^2\\le0\\) for every \\(j\\). Hence \\(Gu=0\\). The determinant is nonzero, so \\(u=0\\), a contradiction.</p>"
   },
   {
     "id": "X009041N00007",
@@ -66,8 +66,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.nonneg_congr",
     "kind": "Lemma",
     "title": "Rational congruence preserves nonnegativity",
-    "body": "<p>For integer square matrices G,G′, suppose G = PG′Pᵀ over ℚ with det P ≠ 0. Then G is <a href=\"#X009041N00001\">nonnegative</a> exactly when G′ is.</p>",
-    "proof": "<p>The form of G at x equals the form of G′ at Pᵀx. This transformation is bijective on rational columns, with inverse (P⁻¹)ᵀ.</p>"
+    "body": "<p>Let \\(\\kappa\\) be finite and \\(G,G'\\in M_\\kappa(\\mathbf Z)\\). Suppose \\(G=P G'P^{\\mathsf T}\\) over \\(\\mathbf Q\\) for some rational matrix \\(P\\) of nonzero determinant. Then \\(G\\) is <a href=\"#X009041N00001\">nonnegative</a> if and only if \\(G'\\) is.</p>",
+    "proof": "<p>For every rational column \\(x\\), matrix multiplication gives \\(Q_G(x)=Q_{G'}(P^{\\mathsf T}x)\\). Thus nonnegativity of \\(G'\\) implies that of \\(G\\). Conversely, test \\(G\\) on \\((P^{-1})^{\\mathsf T}x\\). Since \\(P^{-1}P=1\\), its value there is \\(Q_{G'}(x)\\).</p>"
   },
   {
     "id": "X009041N00008",
@@ -76,7 +76,7 @@
     "name": "ShtukaTheory.Abelian.Fixed.l1",
     "kind": "Definition",
     "title": "A sum of absolute entries",
-    "body": "<p>For an integer square matrix G write L(G) = ∑ⱼₖ ∣Gⱼₖ∣ as a real number.</p>",
+    "body": "<p>For \\(G\\in M_\\kappa(\\mathbf Z)\\) with \\(\\kappa\\) finite define the entrywise sum</p><div class=\"formula\">\\(L(G)=\\sum_{j\\in\\kappa}\\sum_{k\\in\\kappa}\\lvert G_{jk}\\rvert\\in\\mathbf R.\\)</div><p>This is the bound obtained by estimating all terms of the quadratic form separately.</p>",
     "proof": ""
   },
   {
@@ -86,8 +86,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.abs_form_le",
     "kind": "Lemma",
     "title": "A quadratic bound on the unit cube",
-    "body": "<p>If all entries of a real column y have absolute value at most one, then ∣yᵀGy∣ ≤ <a href=\"#X009041N00008\">L</a>(G) for any integer square G.</p>",
-    "proof": "<p>Apply the triangle inequality to both finite sums. Each triple product has absolute value at most ∣Gⱼₖ∣.</p>"
+    "body": "<p>For finite \\(\\kappa\\), \\(G\\in M_\\kappa(\\mathbf Z)\\) and \\(y\\in\\mathbf R^\\kappa\\) with \\(\\lvert y_j\\rvert\\le1\\) for all \\(j\\), one has \\(\\lvert y^{\\mathsf T}Gy\\rvert\\le L(G)\\) for the <a href=\"#X009041N00008\">entrywise sum</a>.</p>",
+    "proof": "<p>Take absolute values in the outer sum and use \\(\\lvert y_j\\rvert\\le1\\). This bounds the result by \\(\\sum_j\\lvert\\sum_k G_{jk}y_k\\rvert\\). Apply the triangle inequality again and use \\(\\lvert y_k\\rvert\\le1\\) to obtain \\(\\sum_{j,k}\\lvert G_{jk}\\rvert\\).</p>"
   },
   {
     "id": "X009041N00010",
@@ -96,7 +96,7 @@
     "name": "ShtukaTheory.Abelian.Fixed.reach",
     "kind": "Definition",
     "title": "A search radius for negative values",
-    "body": "<p>For G of size r set R(G) = <a href=\"#X009041N00008\">L</a>(adjugate G)L(G) + 2r + 2.</p>",
+    "body": "<p>For \\(G\\in M_\\kappa(\\mathbf Z)\\) with \\(\\kappa\\) finite, define the radius</p><div class=\"formula\">\\(R(G)=L(\\operatorname{adj}G)L(G)+2\\#\\kappa+2,\\)</div><p>where \\(L\\) is the <a href=\"#X009041N00008\">entrywise sum</a>. The adjugate term controls the effect of small nonzero eigenvalues in the search for a negative integral value.</p>",
     "proof": ""
   },
   {
@@ -106,8 +106,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.exists_neg",
     "kind": "Theorem",
     "title": "A small integral witness to negativity",
-    "body": "<p>If an integer r × r matrix G is symmetric, nonsingular and fails <a href=\"#X009041N00001\">rational nonnegativity</a>, there is an integer column c with cᵀGc &lt; 0 and ∣cⱼ∣ ≤ <a href=\"#X009041N00010\">R</a>(G) for all j.</p>",
-    "proof": "<p>The real symmetric matrix has a negative eigenvalue t, since otherwise the spectral criterion would imply positive semidefiniteness on real and therefore rational columns. Choose a unit eigenvector y, so each coordinate has absolute value at most one. Write A = L(adjugate G), B = L(G). The adjugate equation gives det G = t yᵀ(adjugate G)y. Since ∣det G∣ ≥ 1, <a href=\"#X009041N00009\">the unit cube bound</a> gives 1 ≤ −tA.</p><p>Set K = AB + 2r + 1. Round Ky coordinatewise to c = Ky + e, where ∣eⱼ∣ ≤ 1. Thus ∣cⱼ∣ ≤ K + 1, eᵀy ≥ −r and eᵀGe ≤ B. By <a href=\"#X009041N00003\">symmetry</a>, cᵀGc = tK(K + 2eᵀy) + eᵀGe. Since K(K + 2eᵀy) ≥ AB + 1, this is at most t(AB + 1) + B ≤ t &lt; 0. Use <a href=\"#X009041N00002\">compatibility over ℝ</a> to read the integral inequality.</p>"
+    "body": "<p>Let \\(G\\in M_\\kappa(\\mathbf Z)\\) for finite \\(\\kappa\\) be symmetric, of nonzero determinant, and fail <a href=\"#X009041N00001\">nonnegativity over \\(\\mathbf Q\\)</a>. There exists an integral column \\(c\\) with \\(c^{\\mathsf T}Gc&lt;0\\) and \\(\\lvert c_j\\rvert\\le R(G)\\) for every \\(j\\), where \\(R\\) is the <a href=\"#X009041N00010\">search radius</a>.</p>",
+    "proof": "<p>View \\(G\\) over \\(\\mathbf R\\). If all its eigenvalues were nonnegative, the real symmetric matrix would be positive semidefinite, hence nonnegative on the rational columns, a contradiction. Choose a unit eigenvector \\(y\\) of eigenvalue \\(t&lt;0\\). Then \\(\\lvert y_j\\rvert\\le1\\). Write \\(A=L(\\operatorname{adj}G)\\), \\(B=L(G)\\) and \\(n=\\#\\kappa\\). From \\((\\operatorname{adj}G)G=(\\det G)I\\) and the <a href=\"#X009041N00009\">unit cube estimate</a>,</p><div class=\"formula\">\\(1\\le\\lvert\\det G\\rvert=\\lvert t\\,y^{\\mathsf T}(\\operatorname{adj}G)y\\rvert\\le -tA,\\)</div><p>where the first inequality uses integrality and nonsingularity.</p><p>Set \\(K=AB+2n+1\\) and round each \\(Ky_j\\) to the nearest integer \\(c_j\\). Write \\(c=Ky+r\\) with \\(\\lvert r_j\\rvert\\le1\\). Thus \\(\\lvert c_j\\rvert\\le K+1=R(G)\\), \\(r^{\\mathsf T}y\\ge-n\\) and \\(Q_G(r)\\le B\\). Since \\(K\\ge1\\),</p><div class=\"formula\">\\(K(K+2r^{\\mathsf T}y)\\ge K-2n=AB+1.\\)</div><p>Using <a href=\"#X009041N00003\">symmetry</a>, \\(Gy=ty\\) and the negative sign of \\(t\\), we obtain</p><div class=\"formula\">\\(Q_G(c)=tK(K+2r^{\\mathsf T}y)+Q_G(r)\\le t(AB+1)+B\\le t&lt;0.\\)</div><p>By <a href=\"#X009041N00002\">coefficient change</a> this is the image of the integral value, so it too is negative.</p>"
   },
   {
     "id": "X009041N00012",
@@ -116,8 +116,8 @@
     "name": "ShtukaTheory.Abelian.Fixed.negligible_reach",
     "kind": "Lemma",
     "title": "Negligible growth of the witness radius",
-    "body": "<p>If every entry sequence of fixed-size integer matrices Gᵢ is <a href=\"#X003696N00005\">negligible</a>, so is <a href=\"#X009041N00010\">R</a>(Gᵢ).</p>",
-    "proof": "<p>Every adjugate entry is a finite sum of signed products of negligible entries and constants by cofactor expansion. Thus both sums of absolute entries are negligible by <a href=\"#X006653N00060\">finite sums</a> and <a href=\"#X006653N00061\">products</a>. Use <a href=\"#X006653N00067\">multiplicative closure</a> and add the fixed constant.</p>"
+    "body": "<p>Let \\(I\\) be an index and \\(G_i\\) integral matrices on a fixed finite set \\(\\kappa\\). If every entry family is <a href=\"#X003696N00005\">negligible</a>, so is the <a href=\"#X009041N00010\">radius</a> \\(R(G_i)\\).</p>",
+    "proof": "<p>Taking absolute values and two <a href=\"#X006653N00060\">finite sums</a> preserves negligibility, so \\(L(G_i)\\) is negligible. Each adjugate entry is a determinant with one row replaced by a coordinate row. Expand by permutations. The factors are constants or entries of \\(G_i\\), so each <a href=\"#X006653N00061\">finite product</a> has size bound zero, and summation with the constant permutation signs preserves that bound. Thus \\(L(\\operatorname{adj}G_i)\\) is negligible as well. Apply <a href=\"#X006653N00067\">closure under products</a> and add the fixed constant \\(2\\#\\kappa+2\\).</p>"
   },
   {
     "id": "X009041N00013",
@@ -126,7 +126,7 @@
     "name": "ShtukaTheory.Abelian.Fixed.int_null",
     "kind": "Lemma",
     "title": "A null difference of moderate integers vanishes eventually",
-    "body": "<p>Let u,w be <a href=\"#X003696N00006\">moderate</a> integer sequences. Suppose for a prime ℓ their difference in ℤ<sub>ℓ</sub> is divisible by ℓ raised to nᵢ eventually for every <a href=\"#X003696N00009\">modulus</a> n. Then uᵢ = wᵢ eventually.</p>",
-    "proof": "<p>Take a size upper bound a for the difference. Use <a href=\"#X006653N00149\">the digit modulus</a> at exponent ∣a∣ + 1. By <a href=\"#X006653N00148\">its exact size</a> and <a href=\"#X006653N00099\">strict size comparison</a>, the corresponding ℓ-power eventually exceeds ∣uᵢ − wᵢ∣. Divisibility of an integer by that power in ℤ<sub>ℓ</sub> implies divisibility in ℤ. The only possibility is zero.</p>"
+    "body": "<p>Let \\(I\\) be an index, \\(\\ell\\) a prime and \\(u_i,w_i\\) integer families <a href=\"#X003696N00006\">moderate</a> as real families. Assume that for each <a href=\"#X003696N00009\">modulus</a> \\(n\\) one has \\(u_i-w_i\\in\\ell^{n_i}\\mathbf Z_\\ell\\) for \\(\\mathcal U\\)-almost all \\(i\\). Then eventually \\(u_i=w_i\\).</p>",
+    "proof": "<p>The moderate difference has some size bound \\(a\\). Since \\(\\ell&gt;1\\), the depths</p><div class=\"formula\">\\(n_i=\\left\\lfloor\\frac{(\\lvert a\\rvert+1)U_i}{\\log\\ell}\\right\\rfloor\\)</div><p>form a <a href=\"#X006653N00149\">modulus</a>, and \\(\\ell^{n_i}\\) has <a href=\"#X006653N00148\">size \\(\\lvert a\\rvert+1\\)</a>. This is strictly larger than \\(a\\), so by <a href=\"#X006653N00099\">strict comparison</a> eventually \\(\\lvert u_i-w_i\\rvert&lt;\\ell^{n_i}\\). At this same modulus the \\(\\ell\\)-adic divisibility condition holds eventually. For an integer this is equivalent to ordinary divisibility by \\(\\ell^{n_i}\\). The only such multiple in the strict bound is zero.</p>"
   }
 ]

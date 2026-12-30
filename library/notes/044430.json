@@ -5,8 +5,8 @@
     "end": 13,
     "name": "ShtukaTheory.ModelOverPrimes.allPlaces",
     "kind": "Definition",
-    "title": "A measure on pairs of primes and places",
-    "body": "<p>Let L be a model with sheaves and places and let D be a prime-divisor system indexed by the rational primes. Denote its measure of places over r by μ<sub>r</sub>. On pairs (r,v) of a prime and a place of L use the measure</p><div class=\"formula\">μ = ∑<sub>r</sub> (v ↦ (r,v))<sub>∗</sub> μ<sub>r</sub>.</div>",
+    "title": "One measure for all rational primes",
+    "body": "<p>Let \\(L\\) be a world with sheaves and places, \\(V\\) its space of places and \\(D\\) a family of <a href=\"#X013430N00003\">prime divisors</a> indexed by rational primes \\(\\mathbb P\\). On the <a href=\"#X030850N00013\">prime-place space</a> \\(\\mathscr P=\\mathbb P\\times V\\), put</p><div class=\"formula\">\\(\\mu=\\sum_{p\\in\\mathbb P}(\\iota_p)_*\\mu_p,\\qquad \\iota_p(v)=(p,v).\\)</div><p>Here \\(\\mu_p\\) is the <a href=\"#X030850N00014\">measure over \\(p\\)</a> with density \\(\\operatorname{ord}(D_p,v)_+\\) against volume on \\(V\\). Retaining \\(p\\) as a coordinate lets us recover each measure by restriction.</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 16,
     "name": "ShtukaTheory.ModelOverPrimes.ae_allPlaces",
     "kind": "Lemma",
-    "title": "Testing an almost-everywhere property one prime at a time",
-    "body": "<p>A predicate P holds <a href=\"#X044430N00001\">μ</a>-almost everywhere if and only if, for every prime r, P(r,v) holds for μ<sub>r</sub>-almost every v.</p>",
-    "proof": "<p>An almost-everywhere assertion for a countable sum of measures holds exactly when it holds for each summand. Pull the assertion for the r-th summand back along the measurable embedding v ↦ (r,v).</p>"
+    "title": "Almost everywhere on each prime slice",
+    "body": "<p>For any predicate \\(P\\) on \\(\\mathscr P\\), the assertion \\(P(\\omega)\\) holds <a href=\"#X044430N00001\">almost everywhere for \\(\\mu\\)</a> if and only if, for every prime \\(p\\), it holds at \\((p,v)\\) for \\(\\mu_p\\)-almost every \\(v\\).</p>",
+    "proof": "<p>The exceptional set is null for a sum of measures precisely when it is null for each summand. For each \\(p\\), the inclusion \\(\\iota_p\\) is a measurable embedding, so nullity for \\((\\iota_p)_*\\mu_p\\) is equivalent to nullity of the inverse image under \\(\\iota_p\\).</p>"
   },
   {
     "id": "X044430N00003",
@@ -25,9 +25,9 @@
     "end": 19,
     "name": "ShtukaTheory.ModelOverPrimes.lintegral_allPlaces",
     "kind": "Lemma",
-    "title": "Integration as a sum over primes",
-    "body": "<p>For any extended nonnegative function f on pairs of primes and places,</p><div class=\"formula\">∫ f d<a href=\"#X044430N00001\">μ</a> = ∑<sub>r</sub> ∫ f(r,v) dμ<sub>r</sub>(v).</div>",
-    "proof": "<p>Use the formula for a nonnegative integral against a countable sum of measures. In each summand use the integral formula for the pushforward along the measurable embedding v ↦ (r,v).</p>"
+    "title": "Integrating by prime slices",
+    "body": "<p>For every \\(f\\colon\\mathscr P\\to[0,\\infty]\\), the <a href=\"#X044430N00001\">sum measure</a> satisfies</p><div class=\"formula\">\\(\\int_{\\mathscr P} f\\,d\\mu=\\sum_{p\\in\\mathbb P}\\int_V f(p,v)\\,d\\mu_p(v).\\)</div>",
+    "proof": "<p>Integration of a nonnegative function against a countable sum of measures gives the sum of the integrals. In the \\(p\\)th summand change variables along the measurable embedding \\(\\iota_p\\) to obtain the integral of \\(f\\circ\\iota_p\\).</p>"
   },
   {
     "id": "X044430N00004",
@@ -36,8 +36,8 @@
     "name": "ShtukaTheory.ModelOverPrimes.restrict_allPlaces_finset",
     "kind": "Lemma",
     "title": "Restriction to finitely many primes",
-    "body": "<p>For a finite set T of primes, the restriction of <a href=\"#X044430N00001\">μ</a> to r ∈ T is ∑<sub>r∈T</sub> (v ↦ (r,v))<sub>∗</sub> μ<sub>r</sub>.</p>",
-    "proof": "<p>Evaluate on a measurable set U. In the defining sum applied to U ∩ {r ∈ T}, a summand outside T vanishes. For each r in T the inverse image under v ↦ (r,v) agrees with the inverse image of U. Thus one obtains the indicated finite sum.</p>"
+    "body": "<p>For every finite \\(T\\subset\\mathbb P\\), write \\(\\mathscr P_T=T\\times V\\). The <a href=\"#X044430N00001\">measure on all places</a> restricts to</p><div class=\"formula\">\\(\\mu\\!\\restriction_{\\mathscr P_T}=\\sum_{p\\in T}(\\iota_p)_*\\mu_p.\\)</div>",
+    "proof": "<p>Evaluate the restriction on any measurable \\(U\\). By the countable sum formula its value is the sum of \\(\\mu_p(\\iota_p^{-1}(U\\cap\\mathscr P_T))\\). For \\(p\\notin T\\) the inverse image is empty. For \\(p\\in T\\) it is precisely \\(\\iota_p^{-1}(U)\\). The surviving finite sum therefore agrees with the right hand side on \\(U\\).</p>"
   },
   {
     "id": "X044430N00005",
@@ -45,19 +45,19 @@
     "end": 29,
     "name": "ShtukaTheory.ModelOverPrimes.restrict_allPlaces",
     "kind": "Corollary",
-    "title": "Restriction to a single prime",
-    "body": "<p>The restriction of <a href=\"#X044430N00001\">μ</a> to pairs with first component r equals the image of μ<sub>r</sub> under v ↦ (r,v).</p>",
-    "proof": "<p>Take the singleton {r} in the <a href=\"#X044430N00004\">finite restriction formula</a>.</p>"
+    "title": "Recovering the measure over one prime",
+    "body": "<p>For each prime \\(p\\), the restriction of the <a href=\"#X044430N00001\">total measure</a> to \\(\\{p\\}\\times V\\) equals \\((\\iota_p)_*\\mu_p\\).</p>",
+    "proof": "<p>Apply <a href=\"#X044430N00004\">finite restriction</a> with \\(T=\\{p\\}\\). Membership of the first coordinate in \\(T\\) is equality with \\(p\\), and only the summand over \\(p\\) remains.</p>"
   },
   {
     "id": "X044430N00006",
     "start": 31,
     "end": 36,
-    "name": "ShtukaTheory.ModelOverPrimes.instance (sigma-finiteness of all places)",
+    "name": "Instance at 31",
     "kind": "Construction",
-    "title": "Sigma-finiteness over all primes",
-    "body": "<p>The <a href=\"#X044430N00001\">measure μ</a> on pairs of primes and places is σ-finite.</p>",
-    "proof": "<p>The slices with fixed first component give a countable cover. By the <a href=\"#X044430N00005\">restriction formula</a> each slice has the finite mass of its corresponding pushed-forward measure.</p>"
+    "title": "A countable cover by sets of finite measure",
+    "body": "<p>The <a href=\"#X044430N00001\">measure \\(\\mu\\)</a> is \\(\\sigma\\)-finite.</p>",
+    "proof": "<p>The slices \\(\\{p\\}\\times V\\) form a countable cover, since \\((q,v)\\) belongs to the slice indexed by \\(q\\). By <a href=\"#X044430N00005\">restriction to one prime</a>, the measure of a slice is the total mass of \\((\\iota_p)_*\\mu_p\\), which is finite because \\(\\mu_p\\) is finite.</p>"
   },
   {
     "id": "X044430N00007",
@@ -66,7 +66,7 @@
     "name": "ShtukaTheory.ModelOverPrimes.unitLoads",
     "kind": "Definition",
     "title": "Unit weights on a finite set of primes",
-    "body": "<p>For a finite set T of primes let w<sub>T</sub> be its finitely supported real indicator function.</p>",
+    "body": "<p>For a finite \\(T\\subset\\mathbb P\\) let \\(u_T\\) be the finitely supported real weight \\(\\mathbf 1_T\\) on the primes. This weight counts each slice over \\(T\\) once.</p>",
     "proof": ""
   },
   {
@@ -75,9 +75,9 @@
     "end": 40,
     "name": "ShtukaTheory.ModelOverPrimes.unitLoads_of_mem",
     "kind": "Lemma",
-    "title": "The weight on a selected prime",
-    "body": "<p>If r ∈ T, then <a href=\"#X044430N00007\">w<sub>T</sub></a>(r) = 1.</p>",
-    "proof": "<p>Evaluate the indicator at a member of its defining set.</p>"
+    "title": "Weight at a selected prime",
+    "body": "<p>For a finite \\(T\\subset\\mathbb P\\) and \\(p\\in T\\), the <a href=\"#X044430N00007\">unit weight</a> satisfies \\(u_T(p)=1\\).</p>",
+    "proof": "<p>On \\(T\\) the indicator takes its prescribed value, which is \\(1\\) at every selected prime.</p>"
   },
   {
     "id": "X044430N00009",
@@ -85,9 +85,9 @@
     "end": 41,
     "name": "ShtukaTheory.ModelOverPrimes.unitLoads_of_notMem",
     "kind": "Lemma",
-    "title": "The weight away from the selected primes",
-    "body": "<p>If r ∉ T, then <a href=\"#X044430N00007\">w<sub>T</sub></a>(r) = 0.</p>",
-    "proof": "<p>An indicator vanishes off its defining set.</p>"
+    "title": "Weight away from the selected primes",
+    "body": "<p>For a finite \\(T\\subset\\mathbb P\\) and \\(p\\notin T\\), the <a href=\"#X044430N00007\">unit weight</a> satisfies \\(u_T(p)=0\\).</p>",
+    "proof": "<p>The finitely supported indicator extends the values prescribed on \\(T\\) by zero on its complement.</p>"
   },
   {
     "id": "X044430N00010",
@@ -96,8 +96,8 @@
     "name": "ShtukaTheory.ModelOverPrimes.unitLoads_nonneg",
     "kind": "Lemma",
     "title": "Nonnegativity of the unit weights",
-    "body": "<p>For any T and r, <a href=\"#X044430N00007\">w<sub>T</sub></a>(r) ≥ 0.</p>",
-    "proof": "<p>For r ∈ T use <a href=\"#X044430N00008\">the value one</a>. For r ∉ T use <a href=\"#X044430N00009\">the value zero</a>.</p>"
+    "body": "<p>For every finite \\(T\\subset\\mathbb P\\) and every prime \\(p\\), the <a href=\"#X044430N00007\">unit weight</a> satisfies \\(0\\le u_T(p)\\).</p>",
+    "proof": "<p>If \\(p\\in T\\), use <a href=\"#X044430N00008\">the value one</a> and \\(0\\le1\\). Otherwise <a href=\"#X044430N00009\">the value is zero</a>, giving equality.</p>"
   },
   {
     "id": "X044430N00011",
@@ -105,9 +105,9 @@
     "end": 50,
     "name": "ShtukaTheory.ModelOverPrimes.loads_unitLoads",
     "kind": "Lemma",
-    "title": "Unit weights give the restricted measure",
-    "body": "<p>The measure obtained by weighting the prime slices of D with <a href=\"#X044430N00007\">w<sub>T</sub></a> equals <a href=\"#X044430N00001\">μ</a> restricted to r ∈ T.</p>",
-    "proof": "<p>Expand the loaded measure as a finite sum over T, which contains the support of w<sub>T</sub>. Each scalar equals <a href=\"#X044430N00008\">one</a>, so the sum is exactly the <a href=\"#X044430N00004\">restriction formula</a>.</p>"
+    "title": "Unit weights realize finite restrictions",
+    "body": "<p>For every finite \\(T\\subset\\mathbb P\\), the <a href=\"#X033568N00001\">weighted measure</a> for <a href=\"#X044430N00007\">unit weights</a> is the restriction of the <a href=\"#X044430N00001\">total measure</a> to \\(\\mathscr P_T\\). Thus</p><div class=\"formula\">\\(\\operatorname{loads}_D(u_T)=\\mu\\!\\restriction_{\\mathscr P_T}.\\)</div>",
+    "proof": "<p>The support of the indicator is contained in \\(T\\), so we can <a href=\"#X041345N00007\">expand the weighted measure</a> over all of \\(T\\). Each coefficient is the positive part of <a href=\"#X044430N00008\">the value one</a>, hence is \\(1\\). The remaining sum of pushforwards equals the <a href=\"#X044430N00004\">finite restriction</a>.</p>"
   },
   {
     "id": "X044430N00012",
@@ -115,8 +115,8 @@
     "end": 54,
     "name": "ShtukaTheory.ModelOverPrimes.Marks",
     "kind": "Definition",
-    "title": "Marks supported on finitely many primes",
-    "body": "<p>For a function m on pairs (r,v) with values in a type having zero, impose the following conditions.</p><ol><li>For each fixed r the function v ↦ m(r,v) has finite range. For every subset of values its inverse image U is measurable, and some nonnegative divisor has order equal almost everywhere to the order of D<sub>r</sub> on U and zero off U.</li><li>There is a finite set T of primes such that m(r,v) = 0 whenever r ∉ T.</li></ol>",
+    "title": "Markings supported over finitely many primes",
+    "body": "<p>Let \\(A\\) be a set with a distinguished zero. A marking of finite prime support is a function \\(m\\colon\\mathscr P\\to A\\) with two properties. First, it is a <a href=\"#X040547N00002\">primewise marking</a>. Thus \\(m(p,-)\\) has finite range for each \\(p\\), and the inverse image of any set of labels is a <a href=\"#X040547N00001\">part of \\(D_p\\)</a>, measurable and cut out by an effective divisor. Second, some finite \\(T\\subset\\mathbb P\\) satisfies</p><div class=\"formula\">\\(p\\notin T\\ \\Longrightarrow\\ m(p,v)=0\\quad\\text{for every }v\\in V.\\)</div><p>This common bound on the primes will give a global finite range and integrability.</p>",
     "proof": ""
   },
   {
@@ -126,8 +126,8 @@
     "name": "ShtukaTheory.ModelOverPrimes.Marks.zero",
     "kind": "Lemma",
     "title": "The zero marking",
-    "body": "<p>The identically zero function gives <a href=\"#X044430N00012\">marks</a>.</p>",
-    "proof": "<p>Constant functions satisfy the conditions at each prime, and the empty set suffices for the support.</p>"
+    "body": "<p>For every set \\(A\\) with zero, the constant function \\(m=0\\) on \\(\\mathscr P\\) is a <a href=\"#X044430N00012\">marking of finite prime support</a>.</p>",
+    "proof": "<p>Every <a href=\"#X041345N00019\">constant function is a primewise marking</a>. Take the empty set of primes for the support bound, since the prescribed value vanishes everywhere.</p>"
   },
   {
     "id": "X044430N00014",
@@ -135,9 +135,9 @@
     "end": 62,
     "name": "ShtukaTheory.ModelOverPrimes.Marks.map",
     "kind": "Lemma",
-    "title": "Changing mark values",
-    "body": "<p>If m gives <a href=\"#X044430N00012\">marks</a> and f(0) = 0, then f ∘ m gives marks.</p>",
-    "proof": "<p>At each prime apply the image rule for marks. The old finite set of primes still suffices because the new function vanishes wherever m vanishes.</p>"
+    "title": "Relabelling while preserving zero",
+    "body": "<p>Let \\(A,B\\) be sets with zero, \\(m\\colon\\mathscr P\\to A\\) a <a href=\"#X044430N00012\">marking of finite prime support</a> and \\(\\phi\\colon A\\to B\\) a function with \\(\\phi(0)=0\\). Then \\(\\phi\\circ m\\) is a marking of finite prime support.</p>",
+    "proof": "<p>The <a href=\"#X041345N00021\">relabelling property</a> gives a primewise marking. If \\(T\\) bounds the primes of \\(m\\), then for \\(p\\notin T\\) we have \\(\\phi(m(p,v))=\\phi(0)=0\\). Thus the same \\(T\\) works.</p>"
   },
   {
     "id": "X044430N00015",
@@ -146,8 +146,8 @@
     "name": "ShtukaTheory.ModelOverPrimes.Marks.map₂",
     "kind": "Lemma",
     "title": "Combining two markings",
-    "body": "<p>If m,m′ give <a href=\"#X044430N00012\">marks</a> for D and f(0,0) = 0, then (r,v) ↦ f(m(r,v),m′(r,v)) gives marks.</p>",
-    "proof": "<p>Use the binary operation rule for the conditions at each prime. Outside the union of the two finite supports both inputs vanish, so the output vanishes.</p>"
+    "body": "<p>Let \\(A,B,C\\) be sets with zero. Suppose \\(m\\colon\\mathscr P\\to A\\) and \\(m'\\colon\\mathscr P\\to B\\) are <a href=\"#X044430N00012\">markings of finite prime support</a>. If \\(\\phi\\colon A\\times B\\to C\\) satisfies \\(\\phi(0,0)=0\\), then \\(\\omega\\mapsto\\phi(m(\\omega),m'(\\omega))\\) is also such a marking.</p>",
+    "proof": "<p>The <a href=\"#X041345N00023\">two-variable relabelling property</a> supplies the primewise condition. Choose finite bounds \\(T,T'\\) for \\(m,m'\\). At primes outside \\(T\\cup T'\\) both labels vanish, so the output is \\(\\phi(0,0)=0\\), and the union is finite.</p>"
   },
   {
     "id": "X044430N00016",
@@ -155,9 +155,9 @@
     "end": 77,
     "name": "ShtukaTheory.ModelOverPrimes.Marks.finite",
     "kind": "Lemma",
-    "title": "A marking has finite range",
-    "body": "<p>The range of any <a href=\"#X044430N00012\">marking</a> m is finite.</p>",
-    "proof": "<p>Choose the finite set T of supporting primes. The union of the finite ranges at r ∈ T is finite. Adjoin zero to include all values taken outside T.</p>"
+    "title": "A finite global set of labels",
+    "body": "<p>Every <a href=\"#X044430N00012\">marking of finite prime support</a> \\(m\\colon\\mathscr P\\to A\\) has finite range.</p>",
+    "proof": "<p>Choose a finite set \\(T\\) bounding its primes. Each \\(m(p,-)\\) has finite range. Consequently</p><div class=\"formula\">\\(\\operatorname{im}(m)\\subseteq\\{0\\}\\cup\\bigcup_{p\\in T}\\operatorname{im}(m(p,-))\\)</div><p>has a finite right hand side. Indeed, a value over \\(T\\) occurs in the indicated union, while every value outside \\(T\\) is zero.</p>"
   },
   {
     "id": "X044430N00017",
@@ -165,9 +165,9 @@
     "end": 79,
     "name": "ShtukaTheory.ModelOverPrimes.Marks.measurable",
     "kind": "Lemma",
-    "title": "Measurability of a marking",
-    "body": "<p>For any measurable space of values with a distinguished zero, each <a href=\"#X044430N00012\">marking</a> into it is measurable.</p>",
-    "proof": "<p>The conditions on the level sets at each prime imply measurability on the countable prime slices. Apply the measurability rule for such marks with the identity on values.</p>"
+    "title": "Measurability for any choice of measurable labels",
+    "body": "<p>If \\(A\\) is a measurable space with a distinguished zero, every <a href=\"#X044430N00012\">marking of finite prime support</a> \\(m\\colon\\mathscr P\\to A\\) is measurable.</p>",
+    "proof": "<p>Apply the <a href=\"#X041345N00024\">measurable substitution property</a> for a primewise marking to \\(f(a,\\omega)=a\\). For every fixed \\(a\\), this function of \\(\\omega\\) is constant, hence measurable. Substitution gives exactly \\(m\\).</p>"
   },
   {
     "id": "X044430N00018",
@@ -175,9 +175,9 @@
     "end": 85,
     "name": "ShtukaTheory.ModelOverPrimes.Marks.integrable",
     "kind": "Lemma",
-    "title": "Integrability of a real marking",
-    "body": "<p>Every real <a href=\"#X044430N00012\">marking</a> is integrable with respect to <a href=\"#X044430N00001\">μ</a>.</p>",
-    "proof": "<p>Take a finite supporting set T. The primewise marks are integrable against the measure loaded by the unit weights of T. By <a href=\"#X044430N00011\">the loaded-measure formula</a> this is the restriction of μ to the slices over T. The marking vanishes everywhere else.</p>"
+    "title": "Integrability of real markings",
+    "body": "<p>Every real <a href=\"#X044430N00012\">marking of finite prime support</a> \\(c\\colon\\mathscr P\\to\\mathbb R\\) is integrable for <a href=\"#X044430N00001\">the total measure</a>.</p>",
+    "proof": "<p>Choose a finite set \\(T\\) bounding the primes of \\(c\\). Apply <a href=\"#X041345N00027\">integrability under finite loads</a> with the identity function on the labels and the weight \\(u_T\\). By <a href=\"#X044430N00011\">the unit-weight identity</a> this proves integrability on \\(\\mathscr P_T\\) for \\(\\mu\\). The function vanishes everywhere off \\(\\mathscr P_T\\), so its integral of the absolute value over the complement is zero and integrability holds on all of \\(\\mathscr P\\).</p>"
   },
   {
     "id": "X044430N00019",
@@ -185,9 +185,9 @@
     "end": 88,
     "name": "ShtukaTheory.ModelOverPrimes.Marks.single",
     "kind": "Lemma",
-    "title": "One mark at one prime",
-    "body": "<p>Fix a prime r and a value a. Assign a to all pairs over r and zero to all other pairs. The result gives <a href=\"#X044430N00012\">marks</a>.</p>",
-    "proof": "<p>The function depends only on the prime, so the conditions at each prime hold. Its prime support lies in {r}.</p>"
+    "title": "A marking concentrated over one prime",
+    "body": "<p>For each prime \\(p\\) and each label \\(a\\) in a set \\(A\\) with zero, the function equal to \\(a\\) on \\(\\{p\\}\\times V\\) and zero elsewhere is a <a href=\"#X044430N00012\">marking of finite prime support</a>.</p>",
+    "proof": "<p>The function depends only on the prime coordinate, so it is a <a href=\"#X041345N00018\">primewise marking</a>. Away from the singleton \\(\\{p\\}\\) its defining test fails and its value is zero. This singleton is the required finite bound.</p>"
   },
   {
     "id": "X044430N00020",
@@ -195,8 +195,8 @@
     "end": 96,
     "name": "ShtukaTheory.ModelOverPrimes.Sites",
     "kind": "Definition",
-    "title": "A measurable choice of sites",
-    "body": "<p>A system of sites for D is a measurable subset G of pairs (r,v), conull for <a href=\"#X044430N00001\">μ</a>, such that each selected v lies over r. In particular the prescribed order ord<sub>D</sub>(r,v) is positive and is an order of D<sub>r</sub> at v.</p>",
+    "title": "Choosing a full-measure set of sites",
+    "body": "<p>A choice \\(S\\) of sites for \\(D\\) consists of a measurable subset \\(G_S\\subseteq\\mathscr P\\) of full <a href=\"#X044430N00001\">measure \\(\\mu\\)</a> such that every \\((p,v)\\in G_S\\) satisfies the <a href=\"#X034803N00034\">lying-over condition</a>. Thus \\(\\operatorname{ord}(D_p,v)&gt;0\\) and \\(D_p\\) has that order at \\(v\\) in the sense of the local order law. Passing to \\(G_S\\) makes these conditions available at every point.</p>",
     "proof": ""
   },
   {
@@ -205,9 +205,9 @@
     "end": 101,
     "name": "ShtukaTheory.ModelOverPrimes.exists_sites",
     "kind": "Theorem",
-    "title": "Choosing sites on which a predicate holds everywhere",
-    "body": "<p>Suppose that for every prime r the predicate P(r,v) holds for μ<sub>r</sub>-almost every v. There is a <a href=\"#X044430N00020\">system of sites</a> S such that P holds for every pair in its selected set.</p>",
-    "proof": "<p>At each prime intersect the given almost-everywhere condition with the almost-everywhere assertion that v lies over r. By <a href=\"#X044430N00002\">the primewise criterion</a> both conditions hold together μ-almost everywhere. Choose a measurable conull subset of the set where they hold. The second condition makes it a system of sites and the first gives P at every selected pair.</p>"
+    "title": "Making primewise almost sure properties hold at every site",
+    "body": "<p>Let \\(P\\) be a predicate on \\(\\mathscr P\\). Assume that for every prime \\(p\\), \\(P(p,v)\\) holds for \\(\\mu_p\\)-almost every \\(v\\). Then there is a <a href=\"#X044430N00020\">choice of sites</a> \\(S\\) such that \\(P\\) holds throughout \\(G_S\\).</p>",
+    "proof": "<p>On each slice the hypothesis and <a href=\"#X034803N00035\">almost sure lying over</a> give both properties on a set of full \\(\\mu_p\\)-measure. By <a href=\"#X044430N00002\">the slice criterion</a> their conjunction holds \\(\\mu\\)-almost everywhere. Its exceptional set lies inside a measurable null set. Take the complement of that measurable null set for \\(G_S\\). It is measurable and conull, and both required assertions hold at every point of it.</p>"
   },
   {
     "id": "X044430N00022",
@@ -215,8 +215,8 @@
     "end": 105,
     "name": "ShtukaTheory.ModelOverPrimes.Site",
     "kind": "Definition",
-    "title": "A site as a selected pair",
-    "body": "<p>For a <a href=\"#X044430N00020\">system of sites</a> S with selected set G, a site is a pair (r,v) belonging to G.</p>",
+    "title": "The space of sites",
+    "body": "<p>Fix a <a href=\"#X044430N00020\">choice of sites</a> \\(S\\) for \\(D\\). Its space \\(\\Omega_S\\) consists of pairs \\((p,v)\\in\\mathscr P\\) lying in \\(G_S\\), viewed as a space in its own right. We call its elements sites.</p>",
     "proof": ""
   },
   {
@@ -225,18 +225,18 @@
     "end": 110,
     "name": "ShtukaTheory.ModelOverPrimes.Site.instMeasurableSpace",
     "kind": "Construction",
-    "title": "The measurable space of sites",
-    "body": "<p>Use the induced measurable space on the <a href=\"#X044430N00022\">set of sites</a> as a subset of all prime-place pairs.</p>",
+    "title": "The measurable structure on the space of sites",
+    "body": "<p>Give the <a href=\"#X044430N00022\">site space</a> \\(\\Omega_S\\) the induced measurable structure. Its measurable subsets are the intersections of \\(G_S\\) with measurable subsets of \\(\\mathscr P\\).</p>",
     "proof": ""
   },
   {
     "id": "X044430N00024",
     "start": 111,
     "end": 111,
-    "name": "ShtukaTheory.ModelOverPrimes.Site.instance (measure on sites)",
+    "name": "Instance at 111",
     "kind": "Construction",
-    "title": "The measure on sites",
-    "body": "<p>The measure on <a href=\"#X044430N00022\">sites</a> is the pullback of <a href=\"#X044430N00001\">μ</a> along the inclusion into the space of all prime-place pairs.</p>",
+    "title": "Volume on the space of sites",
+    "body": "<p>On the <a href=\"#X044430N00022\">site space</a> \\(\\Omega_S\\) take as volume \\(\\lambda_S\\) the pullback of <a href=\"#X044430N00001\">the total measure</a> \\(\\mu\\) along the inclusion \\(\\Omega_S\\hookrightarrow\\mathscr P\\). A measurable set of sites therefore has the \\(\\mu\\)-measure of its image in \\(\\mathscr P\\).</p>",
     "proof": ""
   },
   {
@@ -245,8 +245,8 @@
     "end": 113,
     "name": "ShtukaTheory.ModelOverPrimes.Site.x",
     "kind": "Definition",
-    "title": "The underlying prime-place pair",
-    "body": "<p>Write x(ω) for the underlying pair of a <a href=\"#X044430N00022\">site</a> ω, forgetting its membership in the selected set.</p>",
+    "title": "Forgetting the site condition",
+    "body": "<p>Write \\(x\\colon\\Omega_S\\to\\mathscr P\\) for the inclusion of the <a href=\"#X044430N00022\">site space</a>. It takes a site \\(\\omega\\) to its underlying pair of a prime and a place.</p>",
     "proof": ""
   },
   {
@@ -256,7 +256,7 @@
     "name": "ShtukaTheory.ModelOverPrimes.Site.r",
     "kind": "Notation",
     "title": "The prime of a site",
-    "body": "<p>The first coordinate of <a href=\"#X044430N00025\">x(ω)</a> is denoted by r(ω).</p>",
+    "body": "<p>For \\(\\omega\\in\\Omega_S\\), let \\(p_\\omega\\) be the first coordinate of <a href=\"#X044430N00025\">the pair \\(x(\\omega)\\)</a>. It is a rational prime.</p>",
     "proof": ""
   },
   {
@@ -266,7 +266,7 @@
     "name": "ShtukaTheory.ModelOverPrimes.Site.v",
     "kind": "Notation",
     "title": "The place of a site",
-    "body": "<p>The second coordinate of <a href=\"#X044430N00025\">x(ω)</a> is denoted by v(ω).</p>",
+    "body": "<p>For \\(\\omega\\in\\Omega_S\\), let \\(v_\\omega\\in V\\) be the second coordinate of <a href=\"#X044430N00025\">the pair \\(x(\\omega)\\)</a>.</p>",
     "proof": ""
   },
   {
@@ -276,7 +276,7 @@
     "name": "ShtukaTheory.ModelOverPrimes.Site.ord",
     "kind": "Notation",
     "title": "The order at a site",
-    "body": "<p>Write ord(ω) for the order prescribed by D at the <a href=\"#X044430N00026\">prime</a> r(ω) and <a href=\"#X044430N00027\">place</a> v(ω).</p>",
+    "body": "<p>Write \\(o_\\omega\\) for the <a href=\"#X032275N00001\">order</a> of the divisor attached to the <a href=\"#X044430N00026\">prime</a> of \\(\\omega\\) at its <a href=\"#X044430N00027\">place</a>, so that</p><div class=\"formula\">\\(o_\\omega=\\operatorname{ord}(D_{p_\\omega},v_\\omega)\\in\\mathbb R.\\)</div>",
     "proof": ""
   },
   {
@@ -285,9 +285,9 @@
     "end": 118,
     "name": "ShtukaTheory.ModelOverPrimes.Site.mem",
     "kind": "Lemma",
-    "title": "Membership in the selected set",
-    "body": "<p>For every site ω the pair <a href=\"#X044430N00025\">x(ω)</a> is in the selected set G.</p>",
-    "proof": "<p>This membership is part of the <a href=\"#X044430N00022\">definition of a site</a>.</p>"
+    "title": "The underlying pair belongs to the chosen set",
+    "body": "<p>For every <a href=\"#X044430N00022\">site</a> \\(\\omega\\in\\Omega_S\\) its <a href=\"#X044430N00025\">underlying pair</a> satisfies \\(x(\\omega)\\in G_S\\).</p>",
+    "proof": "<p>A site consists of its underlying pair together with its membership in \\(G_S\\). Retaining this membership gives the assertion.</p>"
   },
   {
     "id": "X044430N00030",
@@ -295,9 +295,9 @@
     "end": 119,
     "name": "ShtukaTheory.ModelOverPrimes.Site.liesOver",
     "kind": "Lemma",
-    "title": "The place lies above the specified prime",
-    "body": "<p>For every site ω, <a href=\"#X044430N00027\">v(ω)</a> lies over <a href=\"#X044430N00026\">r(ω)</a> with respect to D.</p>",
-    "proof": "<p>Apply the defining condition of a <a href=\"#X044430N00020\">system of sites</a> to <a href=\"#X044430N00029\">membership of x(ω)</a>.</p>"
+    "title": "Each site lies over its prime",
+    "body": "<p>For every \\(\\omega\\in\\Omega_S\\) the <a href=\"#X044430N00027\">place \\(v_\\omega\\)</a> <a href=\"#X034803N00034\">lies over</a> the <a href=\"#X044430N00026\">prime \\(p_\\omega\\)</a> with respect to \\(D\\).</p>",
+    "proof": "<p>By <a href=\"#X044430N00029\">membership of the underlying pair</a>, \\(x(\\omega)\\in G_S\\). Apply the pointwise lying-over condition in the <a href=\"#X044430N00020\">choice of sites</a> to this pair.</p>"
   },
   {
     "id": "X044430N00031",
@@ -305,9 +305,9 @@
     "end": 120,
     "name": "ShtukaTheory.ModelOverPrimes.Site.ord_pos",
     "kind": "Lemma",
-    "title": "The order of a site is positive",
-    "body": "<p>Every site ω satisfies <a href=\"#X044430N00028\">ord(ω)</a> &gt; 0.</p>",
-    "proof": "<p>Take the positivity clause in the <a href=\"#X044430N00030\">lying-over property</a>.</p>"
+    "title": "Strict positivity of site orders",
+    "body": "<p>For every \\(\\omega\\in\\Omega_S\\) the <a href=\"#X044430N00028\">order at the site</a> satisfies \\(o_\\omega&gt;0\\).</p>",
+    "proof": "<p>The <a href=\"#X044430N00030\">lying-over condition</a> at the site includes strict positivity of the order of \\(D_{p_\\omega}\\) at \\(v_\\omega\\), precisely the asserted inequality.</p>"
   },
   {
     "id": "X044430N00032",
@@ -315,9 +315,9 @@
     "end": 121,
     "name": "ShtukaTheory.ModelOverPrimes.Site.regular",
     "kind": "Lemma",
-    "title": "Regularity of the place",
-    "body": "<p>The place <a href=\"#X044430N00027\">v(ω)</a> of a site is regular.</p>",
-    "proof": "<p>The <a href=\"#X044430N00030\">lying-over property</a> gives an order for the specified divisor at v(ω). Its <a href=\"#X044430N00031\">strict positivity</a> implies regularity.</p>"
+    "title": "Regularity of the underlying place",
+    "body": "<p>For every site \\(\\omega\\), the <a href=\"#X044430N00027\">underlying place</a> \\(v_\\omega\\) is <a href=\"#X033577N00002\">regular</a>.</p>",
+    "proof": "<p>The site <a href=\"#X044430N00030\">lies over its prime</a>, and <a href=\"#X044430N00031\">its order is positive</a>. Thus the <a href=\"#X034803N00036\">regularity criterion</a> applies. In fact scaling the effective prime divisor by \\(o_\\omega^{-1}\\) changes its order to \\(1\\), giving a witness to regularity.</p>"
   },
   {
     "id": "X044430N00033",
@@ -325,9 +325,9 @@
     "end": 123,
     "name": "ShtukaTheory.ModelOverPrimes.Site.measurableEmbedding_x",
     "kind": "Lemma",
-    "title": "The inclusion is a measurable embedding",
-    "body": "<p>The map <a href=\"#X044430N00025\">x</a> from sites to prime-place pairs is a measurable embedding.</p>",
-    "proof": "<p>It is the inclusion of the <a href=\"#X044430N00020\">measurable selected subset</a> with its induced measurable space.</p>"
+    "title": "The inclusion of sites is a measurable embedding",
+    "body": "<p>The <a href=\"#X044430N00025\">inclusion</a> \\(x\\colon\\Omega_S\\to\\mathscr P\\) is a measurable embedding.</p>",
+    "proof": "<p>The induced measurable structure makes \\(x\\) measurable and the inclusion is injective. The image of any measurable subset of sites has the form \\(G_S\\cap U\\) with \\(U\\) measurable in \\(\\mathscr P\\). Since \\(G_S\\) is measurable by the <a href=\"#X044430N00020\">choice of sites</a>, this intersection is measurable as well.</p>"
   },
   {
     "id": "X044430N00034",
@@ -336,8 +336,8 @@
     "name": "ShtukaTheory.ModelOverPrimes.Site.measurePreserving_x",
     "kind": "Lemma",
     "title": "The inclusion preserves measure",
-    "body": "<p>The map <a href=\"#X044430N00025\">x</a> pushes the <a href=\"#X044430N00024\">site measure</a> forward to <a href=\"#X044430N00001\">μ</a>.</p>",
-    "proof": "<p>By <a href=\"#X044430N00033\">measurable embedding</a>, pushing the pullback forward gives μ restricted to the selected set. This set is conull, so restriction leaves μ unchanged.</p>"
+    "body": "<p>The <a href=\"#X044430N00025\">site inclusion</a> carries <a href=\"#X044430N00024\">site volume</a> to <a href=\"#X044430N00001\">the total measure</a>, so \\(x_*\\lambda_S=\\mu\\).</p>",
+    "proof": "<p>The inclusion is <a href=\"#X044430N00033\">a measurable embedding</a>. Pushing forward its pullback of \\(\\mu\\) yields the restriction of \\(\\mu\\) to \\(G_S\\). Since the complement of \\(G_S\\) is null, the restriction agrees with \\(\\mu\\) on every measurable set.</p>"
   },
   {
     "id": "X044430N00035",
@@ -345,9 +345,9 @@
     "end": 128,
     "name": "ShtukaTheory.ModelOverPrimes.Site.measurable_ord",
     "kind": "Lemma",
-    "title": "Measurability of the order",
-    "body": "<p>The function <a href=\"#X044430N00028\">ord</a> on sites is measurable.</p>",
-    "proof": "<p>On the countable family of prime slices the order is measurable for each fixed divisor D<sub>r</sub>. This yields a measurable function on pairs. Compose with the <a href=\"#X044430N00033\">measurable inclusion</a>.</p>"
+    "title": "Measurability of site orders",
+    "body": "<p>The <a href=\"#X044430N00028\">site order</a> \\(\\omega\\mapsto o_\\omega\\) is a measurable real function on \\(\\Omega_S\\).</p>",
+    "proof": "<p>Fix \\(p\\). The order of the fixed divisor \\(D_p\\) is measurable in \\(v\\) by the axioms for places. Since the primes form a countable discrete measurable space, the function \\((p,v)\\mapsto\\operatorname{ord}(D_p,v)\\) is measurable on \\(\\mathscr P\\). Compose with the <a href=\"#X044430N00033\">measurable site inclusion</a>.</p>"
   },
   {
     "id": "X044430N00036",
@@ -355,19 +355,19 @@
     "end": 129,
     "name": "ShtukaTheory.ModelOverPrimes.Site.range_x",
     "kind": "Lemma",
-    "title": "Image of the inclusion",
-    "body": "<p>The range of <a href=\"#X044430N00025\">x</a> is exactly the selected set G.</p>",
-    "proof": "<p>Each site maps into G and each member of G defines a <a href=\"#X044430N00022\">site</a>.</p>"
+    "title": "The image of the site space",
+    "body": "<p>The image of <a href=\"#X044430N00025\">the inclusion</a> \\(x\\) of the <a href=\"#X044430N00022\">site space</a> is exactly \\(G_S\\).</p>",
+    "proof": "<p>Every site gives a pair in \\(G_S\\). Conversely any pair in \\(G_S\\), equipped with its membership, determines a site mapping to that pair. These two inclusions give equality.</p>"
   },
   {
     "id": "X044430N00037",
     "start": 131,
     "end": 131,
-    "name": "ShtukaTheory.ModelOverPrimes.Site.instance (sigma-finiteness on sites)",
+    "name": "Instance at 131",
     "kind": "Construction",
-    "title": "Sigma-finiteness on sites",
-    "body": "<p>The <a href=\"#X044430N00024\">site measure</a> is σ-finite.</p>",
-    "proof": "<p>Pull a countable cover by sets of finite <a href=\"#X044430N00006\">μ-measure</a> back along the <a href=\"#X044430N00034\">measure-preserving inclusion</a>.</p>"
+    "title": "Site volume is sigma-finite",
+    "body": "<p>The <a href=\"#X044430N00024\">volume</a> \\(\\lambda_S\\) on \\(\\Omega_S\\) is \\(\\sigma\\)-finite.</p>",
+    "proof": "<p>Take a countable cover of \\(\\mathscr P\\) by measurable sets of finite measure using <a href=\"#X044430N00006\">sigma-finiteness of \\(\\mu\\)</a>. Its inverse images under the <a href=\"#X044430N00034\">measure-preserving inclusion</a> cover \\(\\Omega_S\\) and have the same finite measures.</p>"
   },
   {
     "id": "X044430N00038",
@@ -375,9 +375,9 @@
     "end": 134,
     "name": "ShtukaTheory.ModelOverPrimes.Site.integral_x",
     "kind": "Lemma",
-    "title": "Real integrals on the site space",
-    "body": "<p>For a real function f on prime-place pairs, the integral of f ∘ <a href=\"#X044430N00025\">x</a> on sites equals ∫ f d<a href=\"#X044430N00001\">μ</a>.</p>",
-    "proof": "<p>Apply the integration formula for the <a href=\"#X044430N00033\">measurable embedding</a> x using <a href=\"#X044430N00034\">preservation of measure</a>.</p>"
+    "title": "Integration over the chosen sites",
+    "body": "<p>For every real function \\(f\\) on \\(\\mathscr P\\), integration along <a href=\"#X044430N00025\">the inclusion</a> recovers the integral for <a href=\"#X044430N00001\">the total measure</a>,</p><div class=\"formula\">\\(\\int_{\\Omega_S} f(x(\\omega))\\,d\\lambda_S(\\omega)=\\int_{\\mathscr P} f\\,d\\mu.\\)</div>",
+    "proof": "<p>Change variables by the <a href=\"#X044430N00033\">measurable embedding</a> \\(x\\). The integral of \\(f\\circ x\\) is the integral of \\(f\\) against \\(x_*\\lambda_S\\), and <a href=\"#X044430N00034\">measure preservation</a> identifies this measure with \\(\\mu\\). The change of variables for embeddings also preserves integrability, with both integral values taken as zero in the nonintegrable case.</p>"
   },
   {
     "id": "X044430N00039",
@@ -385,8 +385,8 @@
     "end": 137,
     "name": "ShtukaTheory.ModelOverPrimes.Site.lintegral_x",
     "kind": "Lemma",
-    "title": "Nonnegative integrals on the site space",
-    "body": "<p>For an extended nonnegative function f on prime-place pairs, the nonnegative integral of f ∘ <a href=\"#X044430N00025\">x</a> on sites equals ∫ f d<a href=\"#X044430N00001\">μ</a>.</p>",
-    "proof": "<p>Apply the nonnegative integral formula for the <a href=\"#X044430N00033\">measurable embedding</a> x and its <a href=\"#X044430N00034\">measure-preserving property</a>.</p>"
+    "title": "Nonnegative integrals over the chosen sites",
+    "body": "<p>For every \\(f\\colon\\mathscr P\\to[0,\\infty]\\), the <a href=\"#X044430N00025\">inclusion</a> gives the following formula for <a href=\"#X044430N00001\">the total measure</a>.</p><div class=\"formula\">\\(\\int_{\\Omega_S} f(x(\\omega))\\,d\\lambda_S(\\omega)=\\int_{\\mathscr P} f\\,d\\mu.\\)</div>",
+    "proof": "<p>The change of variables formula for a <a href=\"#X044430N00033\">measurable embedding</a> identifies the left hand side with the nonnegative integral against the pushforward \\(x_*\\lambda_S\\). Replace this pushforward by \\(\\mu\\) using <a href=\"#X044430N00034\">measure preservation</a>. This argument includes infinite integral values.</p>"
   }
 ]
