@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X004072N00001",
+    "start": 9,
+    "end": 12,
+    "name": "SiegelEffective.PfaffianBoxChart.ld",
+    "kind": "Definition",
+    "title": "Recursive Jacobi elimination",
+    "body": "<p>For a real \\(g\\times g\\) array \\(Y\\), use indices \\(0,\\ldots,g-1\\) and define</p><div class=\"formula\">\\(L_{ij}(Y)=Y_{ij}-\\sum_{k&lt;i}\\frac{L_{ki}(Y)L_{kj}(Y)}{L_{kk}(Y)}.\\)</div><p>Every term on the right involves a strictly earlier row. This defines the array recursively even without positivity, with the convention that division by zero gives zero. The later estimates ensure positive pivots where needed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004072N00002",
+    "start": 14,
+    "end": 16,
+    "name": "SiegelEffective.PfaffianBoxChart.ld_eq_sub_sum",
+    "kind": "Theorem",
+    "title": "The elimination identity",
+    "body": "<p>For every real \\(g\\times g\\) array \\(Y\\) and indices \\(i,j\\), the <a href=\"#X004072N00001\">elimination entries</a> satisfy</p><div class=\"formula\">\\(L_{ij}(Y)=Y_{ij}-\\sum_{k\\in\\{0,\\ldots,g-1\\},\\,k&lt;i}L_{ki}(Y)L_{kj}(Y)/L_{kk}(Y).\\)</div>",
+    "proof": "<p>Unfold row \\(i\\) of the recursion. Each index with its condition \\(k&lt;i\\) occurs exactly once, so replacing the sum over such indexed pairs by the sum over the initial segment leaves all summands unchanged.</p>"
+  },
+  {
+    "id": "X004072N00003",
+    "start": 18,
+    "end": 21,
+    "name": "SiegelEffective.PfaffianBoxChart.Uni",
+    "kind": "Definition",
+    "title": "A bounded unitriangular matrix",
+    "body": "<p>For a real square matrix \\(\\nu\\) indexed by \\(0,\\ldots,g-1\\), the bounded unitriangular condition consists of</p><div class=\"formula\">\\(\\nu_{ii}=1,\\qquad \\nu_{ij}=0\\ (j&lt;i),\\qquad\\lvert\\nu_{ij}\\rvert\\le1\\quad\\text{for all }i,j.\\)</div><p>It gives a triangular system with unit pivots and uniform bounds on the other coefficients.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004072N00004",
+    "start": 23,
+    "end": 23,
+    "name": "SiegelEffective.PfaffianBoxChart.jy",
+    "kind": "Definition",
+    "title": "The Jacobi matrix",
+    "body": "<p>For a real \\(g\\times g\\) array \\(\\nu\\) and a real vector \\(d\\) of length \\(g\\), define</p><div class=\"formula\">\\(J(\\nu,d)_{ij}=\\sum_{k=0}^{g-1}d_k\\nu_{ki}\\nu_{kj}.\\)</div><p>In matrix notation \\(J(\\nu,d)=\\nu^{\\mathsf T}\\operatorname{diag}(d)\\nu\\). This construction requires no triangularity or positivity assumptions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004072N00005",
+    "start": 27,
+    "end": 27,
+    "name": "SiegelEffective.PfaffianBoxChart.jacobiMatrix_symm",
+    "kind": "Theorem",
+    "title": "Symmetry of the Jacobi matrix",
+    "body": "<p>For any real \\(\\nu,d\\) of the sizes in the <a href=\"#X004072N00004\">definition</a> and every \\(i,j\\), one has \\(J(\\nu,d)_{ij}=J(\\nu,d)_{ji}\\).</p>",
+    "proof": "<p>In each summand \\(d_k\\nu_{ki}\\nu_{kj}\\) interchange the last two real factors. Summing gives exactly the entry with indices \\(j,i\\).</p>"
+  },
+  {
+    "id": "X004072N00006",
+    "start": 29,
+    "end": 31,
+    "name": "SiegelEffective.PfaffianBoxChart.jacobiMatrix_eq_add_sum_Iio",
+    "kind": "Theorem",
+    "title": "Separating the pivot contribution",
+    "body": "<p>Suppose \\(\\nu\\) is <a href=\"#X004072N00003\">bounded unitriangular</a> and \\(d\\) any real vector of length \\(g\\). For all \\(i,j\\),</p><div class=\"formula\">\\(J(\\nu,d)_{ij}=d_i\\nu_{ij}+\\sum_{k&lt;i}d_k\\nu_{ki}\\nu_{kj}.\\)</div>",
+    "proof": "<p>In the <a href=\"#X004072N00004\">defining sum</a> all terms with \\(k&gt;i\\) vanish since \\(\\nu_{ki}=0\\). The term at \\(k=i\\) equals \\(d_i\\nu_{ij}\\) since \\(\\nu_{ii}=1\\), leaving the displayed initial segment.</p>"
+  },
+  {
+    "id": "X004072N00007",
+    "start": 33,
+    "end": 47,
+    "name": "SiegelEffective.PfaffianBoxChart.quot_near",
+    "kind": "Theorem",
+    "title": "Perturbing one elimination quotient",
+    "body": "<p>Let \\(a,b,c,d,x,y,\\eta\\) be real numbers with \\(d&gt;0\\), \\(\\eta\\le d/2\\), \\(\\lvert x\\rvert,\\lvert y\\rvert\\le1\\), and</p><div class=\"formula\">\\(\\lvert a-dx\\rvert,\\ \\lvert b-dy\\rvert,\\ \\lvert c-d\\rvert\\le\\eta.\\)</div><p>Then \\(\\lvert ab/c-dxy\\rvert\\le7\\eta\\).</p>",
+    "proof": "<p>The inequalities imply \\(\\eta\\ge0\\) and \\(c\\ge d-\\eta\\ge d/2&gt;0\\). Put \\(\\alpha=a-dx\\), \\(\\beta=b-dy\\), \\(\\gamma=c-d\\). Expanding gives</p><div class=\"formula\">\\(ab-cdxy=dx\\beta+dy\\alpha-dxy\\gamma+\\alpha\\beta.\\)</div><p>Each of the first three terms has absolute value at most \\(d\\eta\\), since \\(\\lvert xy\\rvert\\le1\\). The last is bounded by \\(\\eta^2\\le d\\eta/2\\). Thus the numerator has absolute value at most \\(7d\\eta/2\\). Division by \\(c\\ge d/2\\) proves the estimate.</p>"
+  },
+  {
+    "id": "X004072N00008",
+    "start": 49,
+    "end": 53,
+    "name": "SiegelEffective.PfaffianBoxChart.sum_le_g",
+    "kind": "Theorem",
+    "title": "Uniform bound on a partial sum",
+    "body": "<p>Let \\(s\\subseteq\\{0,\\ldots,g-1\\}\\) and \\(f\\) a real function on the full index set. If \\(\\eta\\ge0\\) and \\(\\lvert f(k)\\rvert\\le\\eta\\) for every \\(k\\in s\\), then \\(\\lvert\\sum_{k\\in s}f(k)\\rvert\\le g\\eta\\).</p>",
+    "proof": "<p>By the triangle inequality the left side is at most \\(\\sum_{k\\in s}\\lvert f(k)\\rvert\\le\\#s\\cdot\\eta\\). Since \\(\\#s\\le g\\) and \\(\\eta\\ge0\\), this is at most \\(g\\eta\\).</p>"
+  },
+  {
+    "id": "X004072N00009",
+    "start": 55,
+    "end": 77,
+    "name": "SiegelEffective.PfaffianBoxChart.pert",
+    "kind": "Theorem",
+    "title": "Stability of Jacobi elimination",
+    "body": "<p>Let \\(\\nu\\) be <a href=\"#X004072N00003\">bounded unitriangular</a>, \\(d_i\\ge\\delta&gt;0\\) for every \\(i\\), and \\(\\varepsilon\\ge0\\). Suppose a real array \\(Y\\) satisfies \\(\\lvert Y_{ij}-J(\\nu,d)_{ij}\\rvert\\le\\varepsilon\\) for \\(i\\le j\\) and \\((7g+1)^g\\varepsilon\\le\\delta/2\\). Then for all \\(i\\le j\\),</p><div class=\"formula\">\\(\\lvert L_{ij}(Y)-d_i\\nu_{ij}\\rvert\\le(7g+1)^g\\varepsilon.\\)</div>",
+    "proof": "<p>Put \\(\\eta_i=(7g+1)^i\\varepsilon\\), a nondecreasing sequence. Induct on the row \\(i\\) to show the stronger estimate \\(\\eta_{i+1}\\) simultaneously for every \\(j\\ge i\\). For \\(k&lt;i\\), the three entries \\(L_{ki},L_{kj},L_{kk}\\) differ from \\(d_k\\nu_{ki},d_k\\nu_{kj},d_k\\) by at most \\(\\eta_{k+1}\\le\\eta_i\\), using \\(\\nu_{kk}=1\\). As \\(\\eta_i\\le\\eta_g\\le\\delta/2\\le d_k/2\\), the <a href=\"#X004072N00007\">quotient estimate</a> gives</p><div class=\"formula\">\\(\\left\\lvert\\frac{L_{ki}L_{kj}}{L_{kk}}-d_k\\nu_{ki}\\nu_{kj}\\right\\rvert\\le7\\eta_i.\\)</div><p>Subtract <a href=\"#X004072N00006\">the pivot decomposition</a> from the <a href=\"#X004072N00002\">elimination identity</a> after isolating the pivot. The error is at most \\(\\varepsilon+7g\\eta_i\\) by the <a href=\"#X004072N00008\">partial sum bound</a>, including the empty sum in row zero. Since \\(\\varepsilon\\le\\eta_i\\), this is at most \\(\\eta_{i+1}\\). Finally \\(i+1\\le g\\) gives the uniform estimate.</p>"
+  },
+  {
+    "id": "X004072N00010",
+    "start": 79,
+    "end": 84,
+    "name": "SiegelEffective.PfaffianBoxChart.ld_eq_of_eq_jacobiMatrix",
+    "kind": "Theorem",
+    "title": "Exact recovery of the weighted triangular factors",
+    "body": "<p>Let \\(\\nu\\) be <a href=\"#X004072N00003\">bounded unitriangular</a>, \\(d_i&gt;0\\) for all \\(i\\), and \\(Y\\) a real array with \\(Y_{ij}=J(\\nu,d)_{ij}\\) for \\(i\\le j\\). Then \\(L_{ij}(Y)=d_i\\nu_{ij}\\) for \\(i\\le j\\).</p>",
+    "proof": "<p>Fix such indices, so the finite index set is nonempty. Choose its minimum diagonal weight \\(\\delta=\\min_k d_k&gt;0\\). The <a href=\"#X004072N00009\">stability estimate</a> with \\(\\varepsilon=0\\) applies and gives \\(\\lvert L_{ij}(Y)-d_i\\nu_{ij}\\rvert\\le0\\), forcing equality.</p>"
+  },
+  {
+    "id": "X004072N00011",
+    "start": 86,
+    "end": 90,
+    "name": "SiegelEffective.PfaffianBoxChart.form",
+    "kind": "Theorem",
+    "title": "The quadratic form of a Jacobi matrix",
+    "body": "<p>For any real \\(g\\times g\\) array \\(\\nu\\) and real vectors \\(d,m\\) of length \\(g\\),</p><div class=\"formula\">\\(m^{\\mathsf T}J(\\nu,d)m=\\sum_k d_k\\left(\\sum_j\\nu_{kj}m_j\\right)^2.\\)</div>",
+    "proof": "<p>Use the <a href=\"#X004072N00004\">entry formula</a> to expand the left side as \\(\\sum_{i,j,k}m_i d_k\\nu_{ki}\\nu_{kj}m_j\\). Interchange the finite sums to put \\(k\\) first. For each \\(k\\), factoring the sums over \\(i\\) and \\(j\\) gives two copies of the same linear expression in \\(m\\), proving the identity.</p>"
+  },
+  {
+    "id": "X004072N00012",
+    "start": 92,
+    "end": 113,
+    "name": "SiegelEffective.PfaffianBoxChart.back",
+    "kind": "Theorem",
+    "title": "Back substitution with bounded coefficients",
+    "body": "<p>Let \\(\\nu\\) be a <a href=\"#X004072N00003\">bounded unitriangular</a> \\(g\\times g\\) matrix, \\(m\\in\\mathbf R^g\\), \\(U\\ge0\\) and \\(a\\in\\{0,\\ldots,g-1\\}\\). Suppose \\(\\lvert(\\nu m)_k\\rvert\\le U\\) whenever \\(k\\ge a\\). Then \\(\\lvert m_a\\rvert\\le(g+1)^g U\\).</p>",
+    "proof": "<p>Prove the sharper bound \\((g+1)^{g-a}U\\) by downward induction on \\(a\\). In row \\(a\\), terms with \\(j&lt;a\\) vanish and \\(\\nu_{aa}=1\\). For \\(j&gt;a\\), the remaining row bounds apply from \\(j\\) onwards, so induction gives \\(\\lvert\\nu_{aj}m_j\\rvert\\le(g+1)^{g-a-1}U\\). By <a href=\"#X004072N00008\">the partial sum bound</a>,</p><div class=\"formula\">\\(\\lvert m_a\\rvert\\le\\lvert(\\nu m)_a\\rvert+\\left\\lvert\\sum_{j\\ne a}\\nu_{aj}m_j\\right\\rvert\\le U+g(g+1)^{g-a-1}U\\le(g+1)^{g-a}U.\\)</div><p>The last row starts this argument with no later terms. The exponent \\(g-a\\) is at most \\(g\\).</p>"
+  },
+  {
+    "id": "X004072N00013",
+    "start": 115,
+    "end": 118,
+    "name": "SiegelEffective.PfaffianBoxChart.DiagonalGrowth",
+    "kind": "Definition",
+    "title": "Growth conditions for diagonal weights",
+    "body": "<p>For a real vector \\(d\\) of length \\(g\\) and real \\(c\\), impose the diagonal growth conditions</p><div class=\"formula\">\\(d_i&gt;0,\\qquad 1\\le c d_i,\\qquad d_k\\le c d_i\\quad(k\\le i).\\)</div><p>The last comparison bounds earlier weights in terms of later ones, as needed when estimating triangular sums.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004072N00014",
+    "start": 120,
+    "end": 122,
+    "name": "SiegelEffective.PfaffianBoxChart.le_jy_diag",
+    "kind": "Theorem",
+    "title": "Diagonal entries dominate the weights",
+    "body": "<p>If \\(\\nu\\) is <a href=\"#X004072N00003\">bounded unitriangular</a> and every \\(d_i&gt;0\\), then \\(d_i\\le J(\\nu,d)_{ii}\\) for every \\(i\\).</p>",
+    "proof": "<p>Use the <a href=\"#X004072N00006\">pivot decomposition</a> at \\(j=i\\). The pivot is \\(d_i\\) since \\(\\nu_{ii}=1\\), and each earlier contribution \\(d_k\\nu_{ki}^2\\) is nonnegative.</p>"
+  },
+  {
+    "id": "X004072N00015",
+    "start": 124,
+    "end": 129,
+    "name": "SiegelEffective.PfaffianBoxChart.abs_jacobiMatrix_le",
+    "kind": "Theorem",
+    "title": "An entry bound by the row weight",
+    "body": "<p>Suppose \\(\\nu\\) is <a href=\"#X004072N00003\">bounded unitriangular</a> and \\(d\\) satisfies <a href=\"#X004072N00013\">diagonal growth</a> with constant \\(c\\). For all \\(i,j\\),</p><div class=\"formula\">\\(\\lvert J(\\nu,d)_{ij}\\rvert\\le gc d_i.\\)</div>",
+    "proof": "<p>For \\(k\\le i\\) the summand \\(d_k\\nu_{ki}\\nu_{kj}\\) has absolute value at most \\(d_k\\le c d_i\\). For \\(k&gt;i\\) it vanishes since \\(\\nu_{ki}=0\\). As \\(c d_i\\ge1\\), the <a href=\"#X004072N00008\">sum bound</a> with majorant \\(c d_i\\) applies to the entire index set.</p>"
+  },
+  {
+    "id": "X004072N00016",
+    "start": 131,
+    "end": 144,
+    "name": "SiegelEffective.PfaffianBoxChart.diag_le",
+    "kind": "Theorem",
+    "title": "The quadratic form controls each weighted coordinate",
+    "body": "<p>Let \\(\\nu\\) be <a href=\"#X004072N00003\">bounded unitriangular</a>, \\(c\\ge0\\) and \\(d\\) satisfy <a href=\"#X004072N00013\">diagonal growth</a> with \\(c\\). For \\(m\\in\\mathbf R^g\\) and any \\(i\\),</p><div class=\"formula\">\\(d_i m_i^2\\le (g+1)^{2g}c\\,m^{\\mathsf T}J(\\nu,d)m.\\)</div>",
+    "proof": "<p>Write \\(Q=m^{\\mathsf T}J(\\nu,d)m\\). In the <a href=\"#X004072N00011\">sum of squares</a>, each \\(d_k(\\nu m)_k^2\\) is nonnegative and at most \\(Q\\). For \\(k\\ge i\\), diagonal growth yields</p><div class=\"formula\">\\(d_i(\\nu m)_k^2\\le c d_k(\\nu m)_k^2\\le cQ.\\)</div><p>Thus \\(\\lvert(\\nu m)_k\\rvert\\le\\sqrt{cQ/d_i}\\) since \\(d_i&gt;0\\). Apply <a href=\"#X004072N00012\">back substitution</a> with this uniform bound to get \\(\\lvert m_i\\rvert\\le(g+1)^g\\sqrt{cQ/d_i}\\). Squaring and multiplying by \\(d_i\\) proves the result.</p>"
+  },
+  {
+    "id": "X004072N00017",
+    "start": 146,
+    "end": 197,
+    "name": "SiegelEffective.PfaffianBoxChart.near",
+    "kind": "Theorem",
+    "title": "Quadratic inequalities near a Jacobi matrix",
+    "body": "<p>Suppose \\(\\nu\\) is a <a href=\"#X004072N00003\">bounded unitriangular</a> real \\(g\\times g\\) matrix, \\(c\\ge1\\) and \\(d\\) satisfies <a href=\"#X004072N00013\">diagonal growth</a> with \\(c\\). Let \\(N\\) be real and \\(Y\\) any real array such that</p><div class=\"formula\">\\(4\\big((g+1)^{g+1}c\\big)^2\\le N,\\qquad \\lvert Y_{ij}-J(\\nu,d)_{ij}\\rvert\\le N^{-3}\\quad\\text{for all }i,j.\\)</div><p>Then \\(d_i\\le2Y_{ii}\\), \\(1&lt;NY_{ii}\\) and \\(\\lvert Y_{ij}\\rvert&lt;NY_{ii}\\) for all \\(i,j\\). Moreover every nonzero \\(m\\in\\mathbf R^g\\) satisfies</p><div class=\"formula\">\\(\\sum_iY_{ii}m_i^2&lt;N\\,m^{\\mathsf T}Ym.\\)</div>",
+    "proof": "<p>Set \\(A=(g+1)^g\\), \\(\\rho=N^{-3}\\) and \\(J=J(\\nu,d)\\). Since \\(A\\ge1\\) and \\((g+1)c\\ge1\\), the lower bound gives \\(N\\ge4(g+1)c&gt;0\\), so \\(N\\rho\\le1\\). Also \\(Nd_i\\ge4cd_i\\ge4\\) and hence \\(4\\rho\\le d_i\\). By <a href=\"#X004072N00014\">diagonal domination</a>, \\(Y_{ii}\\ge d_i-\\rho\\ge d_i/2\\). By <a href=\"#X004072N00015\">the entry bound</a>,</p><div class=\"formula\">\\(\\lvert Y_{ij}\\rvert\\le gc d_i+\\rho\\le(g+1)c d_i.\\)</div><p>Consequently \\(NY_{ii}\\ge Nd_i/2\\ge2\\) and \\(\\lvert Y_{ij}\\rvert\\le Nd_i/4&lt;NY_{ii}\\).</p><p>For \\(m\\ne0\\) write \\(Q=m^{\\mathsf T}Jm\\), \\(R=A^2cQ\\) and \\(T=cR\\). By <a href=\"#X004072N00016\">weighted coordinate control</a>, \\(d_i m_i^2\\le R\\). A nonzero coordinate gives \\(R&gt;0\\) and hence \\(Q,T&gt;0\\). Using \\(1\\le cd_i\\) gives \\(m_i^2\\le T\\) and therefore \\(\\lvert m_i m_j\\rvert\\le T\\) by the inequalities \\((m_i\\pm m_j)^2\\ge0\\). Summing the diagonal bound and then the entrywise errors gives</p><div class=\"formula\">\\(\\sum_iY_{ii}m_i^2\\le g(g+1)T,\\qquad \\lvert m^{\\mathsf T}Ym-Q\\rvert\\le g^2\\rho T.\\)</div><p>The size assumption on \\(N\\) yields \\(NQ\\ge4(g+1)^2T\\). Thus</p><div class=\"formula\">\\(N\\,m^{\\mathsf T}Ym\\ge NQ-g^2N\\rho T\\ge\\big(4(g+1)^2-g^2\\big)T&gt;g(g+1)T,\\)</div><p>where strictness uses \\(T&gt;0\\). This gives the last comparison.</p>"
+  },
+  {
+    "id": "X004072N00018",
+    "start": 199,
+    "end": 216,
+    "name": "SiegelEffective.PfaffianBoxChart.nums",
+    "kind": "Theorem",
+    "title": "One exponential bound for both perturbation constants",
+    "body": "<p>For every \\(g\\in\\mathbf N\\),</p><div class=\"formula\">\\(4\\big((g+1)^{g+1}4^g\\big)^2\\le2^{(g+4)^2},\\qquad (7g+1)^g\\le2^{(g+4)^2}.\\)</div>",
+    "proof": "<p>First \\(g+1\\le2^g\\) since \\(g&lt;2^g\\). We also have \\((g+1)^2\\le2^{g+2}\\) by induction. At zero this reads \\(1\\le4\\). For the next step,</p><div class=\"formula\">\\((g+2)^2=(g+1)^2+2(g+1)+1\\le2^{g+2}+2\\cdot2^g+1\\le2^{g+3}.\\)</div><p>It follows that</p><div class=\"formula\">\\(4\\big((g+1)^{g+1}4^g\\big)^2=2^2((g+1)^2)^{g+1}2^{4g}\\le2^{2+(g+2)(g+1)+4g}\\le2^{(g+4)^2}.\\)</div><p>Finally \\(7g+1\\le8(g+1)\\le2^{g+3}\\), so \\((7g+1)^g\\le2^{g(g+3)}\\le2^{(g+4)^2}\\).</p>"
+  }
+]

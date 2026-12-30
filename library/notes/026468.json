@@ -1,5 +1,505 @@
 [
   {
+    "id": "X026468N00001",
+    "start": 6,
+    "end": 9,
+    "name": "SiegelEffective.tw_eq",
+    "kind": "Theorem",
+    "title": "Agreement of the two power towers",
+    "body": "<p>Let \\(T_k(x)\\) denote the <a href=\"#X009288N00001\">tower in the effective bounds</a> and \\(\\widetilde T_k(x)\\) the <a href=\"#X004050N00001\">tower in the regular zero bounds</a>. Then \\(T_k(x)=\\widetilde T_k(x)\\) for all \\(k,x\\in\\mathbf N\\).</p>",
+    "proof": "<p>At height zero both values are \\(x\\). If they agree at height \\(k\\), then \\(2^{T_k(x)}=2^{\\widetilde T_k(x)}\\). These are the two values at height \\(k+1\\), completing the induction.</p>"
+  },
+  {
+    "id": "X026468N00002",
+    "start": 10,
+    "end": 10,
+    "name": "SiegelEffective.tw_succ",
+    "kind": "Theorem",
+    "title": "One more exponential",
+    "body": "<p>For \\(k,x\\in\\mathbf N\\), the <a href=\"#X009288N00001\">tower</a> satisfies \\(T_{k+1}(x)=2^{T_k(x)}\\).</p>",
+    "proof": "<p>The recursion for the tower takes the value at height \\(k\\) as the exponent of \\(2\\) at the next height.</p>"
+  },
+  {
+    "id": "X026468N00003",
+    "start": 11,
+    "end": 14,
+    "name": "SiegelEffective.tw_tw",
+    "kind": "Theorem",
+    "title": "Adding the heights of two towers",
+    "body": "<p>For \\(a,b,x\\in\\mathbf N\\), one has \\(T_a(T_b(x))=T_{a+b}(x)\\).</p>",
+    "proof": "<p>Induct on \\(a\\). At zero both sides are \\(T_b(x)\\). Assuming the result at \\(a\\), <a href=\"#X026468N00002\">the recursion</a> gives</p><div class=\"formula\">\\(T_{a+1}(T_b(x))=2^{T_a(T_b(x))}=2^{T_{a+b}(x)}=T_{(a+1)+b}(x),\\)</div><p>using \\(a+b+1=(a+1)+b\\).</p>"
+  },
+  {
+    "id": "X026468N00004",
+    "start": 15,
+    "end": 16,
+    "name": "SiegelEffective.tw_mono_left",
+    "kind": "Theorem",
+    "title": "Increasing the tower height",
+    "body": "<p>For natural numbers \\(a\\le b\\) and \\(x\\), one has \\(T_a(x)\\le T_b(x)\\).</p>",
+    "proof": "<p>For every natural \\(u\\) one has \\(u&lt;2^u\\). Apply this with \\(u=T_k(x)\\) and use <a href=\"#X026468N00002\">the successor formula</a> to get \\(T_k(x)\\le T_{k+1}(x)\\). Iteration from \\(a\\) to \\(b\\) gives the result.</p>"
+  },
+  {
+    "id": "X026468N00005",
+    "start": 17,
+    "end": 17,
+    "name": "SiegelEffective.le_tw",
+    "kind": "Theorem",
+    "title": "The tower dominates its initial value",
+    "body": "<p>For every \\(k,x\\in\\mathbf N\\) one has \\(x\\le T_k(x)\\).</p>",
+    "proof": "<p>Use \\(T_0(x)=x\\) and <a href=\"#X026468N00004\">increase the height</a> from \\(0\\) to \\(k\\).</p>"
+  },
+  {
+    "id": "X026468N00006",
+    "start": 18,
+    "end": 21,
+    "name": "SiegelEffective.tw_mono",
+    "kind": "Theorem",
+    "title": "Increasing the initial value of a tower",
+    "body": "<p>For \\(k,x,y\\in\\mathbf N\\) with \\(x\\le y\\), one has \\(T_k(x)\\le T_k(y)\\).</p>",
+    "proof": "<p>Induct on \\(k\\). At height zero this is the given inequality. The function \\(u\\mapsto2^u\\) is increasing on \\(\\mathbf N\\), so the induction hypothesis gives \\(2^{T_k(x)}\\le2^{T_k(y)}\\), as required by the <a href=\"#X026468N00002\">successor formula</a>.</p>"
+  },
+  {
+    "id": "X026468N00007",
+    "start": 22,
+    "end": 22,
+    "name": "SiegelEffective.E_succ",
+    "kind": "Theorem",
+    "title": "The recursion for the iterated bound",
+    "body": "<p>For \\(k,R\\in\\mathbf N\\), the <a href=\"#X024648N00002\">iterated bound</a> satisfies</p><div class=\"formula\">\\(E_{k+1}(R)=T_{E_k(R)}(E_k(R)).\\)</div>",
+    "proof": "<p>In the successor clause defining \\(E\\), the previous value is used both for the tower height and for its initial value. This gives the displayed identity.</p>"
+  },
+  {
+    "id": "X026468N00008",
+    "start": 23,
+    "end": 23,
+    "name": "SiegelEffective.E_zero",
+    "kind": "Theorem",
+    "title": "Initial value of the iterated bound",
+    "body": "<p>For \\(R\\in\\mathbf N\\) one has \\(E_0(R)=R\\).</p>",
+    "proof": "<p>This is the initial clause of the <a href=\"#X024648N00002\">iteration</a>, before any tower is formed.</p>"
+  },
+  {
+    "id": "X026468N00009",
+    "start": 24,
+    "end": 27,
+    "name": "SiegelEffective.E_E",
+    "kind": "Theorem",
+    "title": "Composition of the iterated bounds",
+    "body": "<p>For all natural \\(a,b,R\\), one has \\(E_a(E_b(R))=E_{a+b}(R)\\).</p>",
+    "proof": "<p>Induct on \\(a\\). The case \\(a=0\\) follows from <a href=\"#X026468N00008\">the initial value</a>. If the assertion holds at \\(a\\), applying <a href=\"#X026468N00007\">the successor formula</a> gives</p><div class=\"formula\">\\(E_{a+1}(E_b(R))=T_{E_{a+b}(R)}(E_{a+b}(R))=E_{a+b+1}(R).\\)</div><p>Since \\(a+b+1=(a+1)+b\\), this proves the induction step.</p>"
+  },
+  {
+    "id": "X026468N00010",
+    "start": 28,
+    "end": 29,
+    "name": "SiegelEffective.E_mono_left",
+    "kind": "Theorem",
+    "title": "Monotonicity in the number of iterations",
+    "body": "<p>For \\(a,b,R\\in\\mathbf N\\) with \\(a\\le b\\), one has \\(E_a(R)\\le E_b(R)\\).</p>",
+    "proof": "<p>For each \\(k\\), the <a href=\"#X026468N00005\">tower bound</a> applied to \\(E_k(R)\\) shows that \\(E_k(R)\\le T_{E_k(R)}(E_k(R))=E_{k+1}(R)\\). Chain these inequalities from \\(a\\) to \\(b\\).</p>"
+  },
+  {
+    "id": "X026468N00011",
+    "start": 30,
+    "end": 30,
+    "name": "SiegelEffective.le_E",
+    "kind": "Theorem",
+    "title": "Each iterate dominates the starting parameter",
+    "body": "<p>For \\(k,R\\in\\mathbf N\\), one has \\(R\\le E_k(R)\\).</p>",
+    "proof": "<p>By <a href=\"#X026468N00008\">the initial value</a> the left side equals \\(E_0(R)\\). Now use <a href=\"#X026468N00010\">monotonicity in the iteration index</a> with \\(0\\le k\\).</p>"
+  },
+  {
+    "id": "X026468N00012",
+    "start": 31,
+    "end": 34,
+    "name": "SiegelEffective.E_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity in the starting parameter",
+    "body": "<p>For \\(k,R,R'\\in\\mathbf N\\) with \\(R\\le R'\\), one has \\(E_k(R)\\le E_k(R')\\).</p>",
+    "proof": "<p>At \\(k=0\\) this is the assumption. Suppose \\(u=E_k(R)\\le v=E_k(R')\\). <a href=\"#X026468N00004\">Increase the height</a> from \\(u\\) to \\(v\\), then <a href=\"#X026468N00006\">increase the initial value</a> from \\(u\\) to \\(v\\), giving \\(T_u(u)\\le T_v(u)\\le T_v(v)\\). By <a href=\"#X026468N00007\">the recursion</a> this proves the next case.</p>"
+  },
+  {
+    "id": "X026468N00013",
+    "start": 35,
+    "end": 35,
+    "name": "SiegelEffective.Big.mono",
+    "kind": "Theorem",
+    "title": "Enlarging a large parameter",
+    "body": "<p>If natural numbers \\(R,R'\\) satisfy the <a href=\"#X024648N00001\">large parameter condition</a> \\(65536\\le R\\) and \\(R\\le R'\\), then \\(65536\\le R'\\).</p>",
+    "proof": "<p>Transitivity gives \\(65536\\le R\\le R'\\).</p>"
+  },
+  {
+    "id": "X026468N00014",
+    "start": 36,
+    "end": 36,
+    "name": "SiegelEffective.Big.E",
+    "kind": "Theorem",
+    "title": "Iteration preserves the large parameter condition",
+    "body": "<p>If \\(R\\ge65536\\) is integral, then \\(E_k(R)\\ge65536\\) for every \\(k\\in\\mathbf N\\).</p>",
+    "proof": "<p>The <a href=\"#X026468N00011\">initial parameter bound</a> gives \\(R\\le E_k(R)\\). Apply <a href=\"#X026468N00013\">preservation under enlargement</a>.</p>"
+  },
+  {
+    "id": "X026468N00015",
+    "start": 37,
+    "end": 37,
+    "name": "SiegelEffective.up",
+    "kind": "Theorem",
+    "title": "Raising the index of an integer estimate",
+    "body": "<p>Let \\(a,j,k,R\\in\\mathbf N\\) with \\(a\\le E_j(R)\\) and \\(j\\le k\\). Then \\(a\\le E_k(R)\\).</p>",
+    "proof": "<p>By <a href=\"#X026468N00010\">monotonicity</a>, \\(E_j(R)\\le E_k(R)\\). Compose this inequality with the hypothesis on \\(a\\).</p>"
+  },
+  {
+    "id": "X026468N00016",
+    "start": 38,
+    "end": 38,
+    "name": "SiegelEffective.up0",
+    "kind": "Theorem",
+    "title": "Inserting an integer into an iterated bound",
+    "body": "<p>For \\(a,R\\in\\mathbf N\\) with \\(a\\le R\\), one has \\(a\\le E_k(R)\\) for every \\(k\\in\\mathbf N\\).</p>",
+    "proof": "<p>Use \\(a\\le R\\) followed by <a href=\"#X026468N00011\">domination of the starting parameter</a>.</p>"
+  },
+  {
+    "id": "X026468N00017",
+    "start": 39,
+    "end": 40,
+    "name": "SiegelEffective.upR",
+    "kind": "Theorem",
+    "title": "Raising the index of a real estimate",
+    "body": "<p>Suppose \\(x\\in\\mathbf R\\), \\(j,k,R\\in\\mathbf N\\), \\(x\\le E_j(R)\\) and \\(j\\le k\\). Then \\(x\\le E_k(R)\\).</p>",
+    "proof": "<p>The inclusion \\(\\mathbf N\\hookrightarrow\\mathbf R\\) preserves the <a href=\"#X026468N00010\">integer comparison</a> \\(E_j(R)\\le E_k(R)\\). Transitivity gives the real bound.</p>"
+  },
+  {
+    "id": "X026468N00018",
+    "start": 41,
+    "end": 41,
+    "name": "SiegelEffective.real_le_E_of_le",
+    "kind": "Theorem",
+    "title": "Bounding a real number by an iterate",
+    "body": "<p>For a real \\(x\\) and natural \\(R,k\\), if \\(x\\le R\\) then \\(x\\le E_k(R)\\).</p>",
+    "proof": "<p>View the <a href=\"#X026468N00011\">inequality</a> \\(R\\le E_k(R)\\) in \\(\\mathbf R\\) and combine it with \\(x\\le R\\).</p>"
+  },
+  {
+    "id": "X026468N00019",
+    "start": 43,
+    "end": 43,
+    "name": "SiegelEffective.Le",
+    "kind": "Definition",
+    "title": "A conditional tower bound for integers",
+    "body": "<p>For \\(j,R,a\\in\\mathbf N\\) write \\(a\\preceq_j R\\) for the implication</p><div class=\"formula\">\\(65536\\le R\\quad\\Longrightarrow\\quad a\\le T_j(R).\\)</div><p>This convention separates the <a href=\"#X024648N00001\">size threshold</a> from the arithmetic of the individual estimates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X026468N00020",
+    "start": 44,
+    "end": 49,
+    "name": "SiegelEffective.sq_le",
+    "kind": "Theorem",
+    "title": "Absorbing a square in one exponential",
+    "body": "<p>For any natural number \\(x\\ge65536\\), one has \\(x^2\\le2^x\\).</p>",
+    "proof": "<p>It suffices to prove the stronger assertion for \\(x\\ge4\\). At \\(x=4\\) there is equality. If \\(n\\ge4\\) and \\(n^2\\le2^n\\), then \\(2n+1\\le n^2\\), so \\((n+1)^2\\le2n^2\\le2^{n+1}\\). Induction gives the claim.</p>"
+  },
+  {
+    "id": "X026468N00021",
+    "start": 50,
+    "end": 50,
+    "name": "SiegelEffective.Big.tw",
+    "kind": "Theorem",
+    "title": "Power towers preserve the threshold",
+    "body": "<p>For \\(R,j\\in\\mathbf N\\) with \\(R\\ge65536\\), one has \\(T_j(R)\\ge65536\\).</p>",
+    "proof": "<p>Combine <a href=\"#X026468N00005\">domination of the initial value</a> with <a href=\"#X026468N00013\">enlargement of the parameter</a>.</p>"
+  },
+  {
+    "id": "X026468N00022",
+    "start": 53,
+    "end": 53,
+    "name": "SiegelEffective.Le.atom",
+    "kind": "Theorem",
+    "title": "Bounding integers no larger than the input",
+    "body": "<p>For natural numbers \\(a,R\\) with \\(a\\le R\\) and any \\(j\\in\\mathbf N\\), one has <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a>.</p>",
+    "proof": "<p>The inequality \\(a\\le R\\le T_j(R)\\) follows from <a href=\"#X026468N00005\">the lower bound on a tower</a>. It holds in particular whenever \\(R\\ge65536\\).</p>"
+  },
+  {
+    "id": "X026468N00023",
+    "start": 54,
+    "end": 54,
+    "name": "SiegelEffective.Le.num",
+    "kind": "Theorem",
+    "title": "Uniform control of numerical constants",
+    "body": "<p>If \\(a\\in\\mathbf N\\) satisfies \\(a\\le65536\\), then <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a> for every \\(j,R\\in\\mathbf N\\).</p>",
+    "proof": "<p>When \\(R\\ge65536\\), one has \\(a\\le65536\\le R\\le T_j(R)\\) by <a href=\"#X026468N00005\">tower domination</a>, as required by the conditional comparison.</p>"
+  },
+  {
+    "id": "X026468N00024",
+    "start": 55,
+    "end": 55,
+    "name": "SiegelEffective.Le.lit",
+    "kind": "Theorem",
+    "title": "A fixed integer at the threshold",
+    "body": "<p>Given natural numbers \\(a,j,R\\) and a comparison \\(a\\le65536\\), one may use <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a> at the specified height and input.</p>",
+    "proof": "<p>Apply the <a href=\"#X026468N00023\">constant estimate</a> to the given comparison and specialize it to \\(j,R\\).</p>"
+  },
+  {
+    "id": "X026468N00025",
+    "start": 56,
+    "end": 56,
+    "name": "SiegelEffective.Le.of_le",
+    "kind": "Theorem",
+    "title": "Passing an integer bound to a smaller quantity",
+    "body": "<p>Let \\(a,b,j,R\\) be natural numbers. If \\(a\\le b\\) and <a href=\"#X026468N00019\">\\(b\\preceq_j R\\)</a>, then \\(a\\preceq_j R\\).</p>",
+    "proof": "<p>Assume \\(R\\ge65536\\). The hypothesis gives \\(b\\le T_j(R)\\) and so \\(a\\le b\\le T_j(R)\\). This proves the implication defining the bound for \\(a\\).</p>"
+  },
+  {
+    "id": "X026468N00026",
+    "start": 57,
+    "end": 57,
+    "name": "SiegelEffective.Le.mono",
+    "kind": "Theorem",
+    "title": "Increasing the height of a conditional bound",
+    "body": "<p>For \\(a,j,k,R\\in\\mathbf N\\) with <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a> and \\(j\\le k\\), one has \\(a\\preceq_k R\\).</p>",
+    "proof": "<p>If \\(R\\ge65536\\) the given estimate yields \\(a\\le T_j(R)\\). By <a href=\"#X026468N00004\">height monotonicity</a> this is at most \\(T_k(R)\\), proving the new conditional bound.</p>"
+  },
+  {
+    "id": "X026468N00027",
+    "start": 58,
+    "end": 59,
+    "name": "SiegelEffective.Le.mul",
+    "kind": "Theorem",
+    "title": "Products of two bounded integers",
+    "body": "<p>Let \\(a,b,j,R\\in\\mathbf N\\). If <a href=\"#X026468N00019\">\\(a\\preceq_j R\\) and \\(b\\preceq_j R\\)</a>, then \\(ab\\preceq_{j+1} R\\).</p>",
+    "proof": "<p>Suppose \\(R\\ge65536\\) and put \\(t=T_j(R)\\). Then \\(a,b\\le t\\) and <a href=\"#X026468N00021\">the threshold persists</a> at \\(t\\). Hence \\(ab\\le t^2\\le2^t=T_{j+1}(R)\\) by <a href=\"#X026468N00020\">the square bound</a>.</p>"
+  },
+  {
+    "id": "X026468N00028",
+    "start": 60,
+    "end": 62,
+    "name": "SiegelEffective.Le.add",
+    "kind": "Theorem",
+    "title": "Sums of two bounded integers",
+    "body": "<p>For natural \\(a,b,j,R\\) with <a href=\"#X026468N00019\">\\(a\\preceq_j R\\) and \\(b\\preceq_j R\\)</a>, one has \\(a+b\\preceq_{j+1}R\\).</p>",
+    "proof": "<p>For \\(R\\ge65536\\) put \\(t=T_j(R)\\). As \\(t\\ge65536\\) by <a href=\"#X026468N00021\">the threshold estimate</a>, \\(a+b\\le2t\\le t^2\\). The <a href=\"#X026468N00020\">square bound</a> gives \\(t^2\\le2^t=T_{j+1}(R)\\).</p>"
+  },
+  {
+    "id": "X026468N00029",
+    "start": 63,
+    "end": 66,
+    "name": "SiegelEffective.Le.pow",
+    "kind": "Theorem",
+    "title": "A bounded integer raised to a bounded exponent",
+    "body": "<p>If \\(a,b,j,R\\) are natural and <a href=\"#X026468N00019\">\\(a\\preceq_j R\\) and \\(b\\preceq_j R\\)</a>, then \\(a^b\\preceq_{j+2}R\\).</p>",
+    "proof": "<p>For \\(R\\ge65536\\) write \\(t=T_j(R)\\ge65536\\). Since \\(a\\le t\\le2^t\\) and \\(b\\le t\\),</p><div class=\"formula\">\\(a^b\\le(2^t)^b=2^{tb}\\le2^{t^2}\\le2^{2^t}=T_{j+2}(R),\\)</div><p>using <a href=\"#X026468N00020\">the square bound</a> in the exponent.</p>"
+  },
+  {
+    "id": "X026468N00030",
+    "start": 67,
+    "end": 67,
+    "name": "SiegelEffective.Le.fact",
+    "kind": "Theorem",
+    "title": "A factorial within two further levels",
+    "body": "<p>For \\(a,j,R\\in\\mathbf N\\) with <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a>, one has \\(a!\\preceq_{j+2}R\\).</p>",
+    "proof": "<p>The inequality \\(a!\\le a^a\\) follows by bounding every factor by \\(a\\), with both sides \\(1\\) at zero. Apply the <a href=\"#X026468N00029\">power estimate</a> to \\(a\\) twice and then <a href=\"#X026468N00025\">pass to the smaller integer</a>.</p>"
+  },
+  {
+    "id": "X026468N00031",
+    "start": 68,
+    "end": 68,
+    "name": "SiegelEffective.Le.max",
+    "kind": "Theorem",
+    "title": "The maximum of two integers",
+    "body": "<p>If \\(a,b,j,R\\in\\mathbf N\\) satisfy <a href=\"#X026468N00019\">\\(a\\preceq_j R\\) and \\(b\\preceq_j R\\)</a>, then \\(\\max(a,b)\\preceq_jR\\).</p>",
+    "proof": "<p>For \\(R\\ge65536\\) both \\(a\\) and \\(b\\) are at most \\(T_j(R)\\). Hence their maximum is at most the same number.</p>"
+  },
+  {
+    "id": "X026468N00032",
+    "start": 69,
+    "end": 69,
+    "name": "SiegelEffective.Le.sub",
+    "kind": "Theorem",
+    "title": "Truncated subtraction preserves an upper bound",
+    "body": "<p>For \\(a,b,j,R\\in\\mathbf N\\) with <a href=\"#X026468N00019\">\\(a\\preceq_j R\\)</a>, one has \\(\\max(a-b,0)\\preceq_jR\\), with the difference in the maximum viewed as an integer.</p>",
+    "proof": "<p>The natural number obtained by truncated subtraction is at most \\(a\\), even when \\(b&gt;a\\). Apply <a href=\"#X026468N00025\">downward closure</a>.</p>"
+  },
+  {
+    "id": "X026468N00033",
+    "start": 70,
+    "end": 73,
+    "name": "SiegelEffective.Le.sum",
+    "kind": "Theorem",
+    "title": "Finite sums with a bounded number of terms",
+    "body": "<p>Let \\(s\\) be a finite subset of an arbitrary set \\(I\\), \\(f:I\\to\\mathbf N\\), and \\(j,R\\in\\mathbf N\\). If <a href=\"#X026468N00019\">\\(\\#s\\preceq_j R\\)</a> and \\(f(i)\\preceq_jR\\) for every \\(i\\in s\\), then</p><div class=\"formula\">\\(\\sum_{i\\in s}f(i)\\preceq_{j+1}R.\\)</div>",
+    "proof": "<p>Assume \\(R\\ge65536\\) and let \\(t=T_j(R)\\). Each summand is at most \\(t\\), hence the sum is at most \\(\\#s\\cdot t\\le t^2\\). By <a href=\"#X026468N00021\">preservation of the threshold</a> and <a href=\"#X026468N00020\">the square bound</a>, \\(t^2\\le2^t=T_{j+1}(R)\\).</p>"
+  },
+  {
+    "id": "X026468N00034",
+    "start": 75,
+    "end": 76,
+    "name": "SiegelEffective.step",
+    "kind": "Theorem",
+    "title": "Passing from a fixed tower to the next iterate",
+    "body": "<p>Let \\(k,R,a\\in\\mathbf N\\) with \\(R\\ge65536\\). If <a href=\"#X026468N00019\">\\(a\\preceq_{99} E_k(R)\\)</a>, then \\(a\\le E_{k+1}(R)\\).</p>",
+    "proof": "<p>By <a href=\"#X026468N00014\">iteration of the threshold</a>, \\(t=E_k(R)\\ge65536\\), so the conditional comparison gives \\(a\\le T_{99}(t)\\). Since \\(99\\le t\\), <a href=\"#X026468N00004\">height monotonicity</a> gives \\(T_{99}(t)\\le T_t(t)=E_{k+1}(R)\\) by <a href=\"#X026468N00007\">the recursion</a>.</p>"
+  },
+  {
+    "id": "X026468N00035",
+    "start": 77,
+    "end": 77,
+    "name": "SiegelEffective.step0",
+    "kind": "Theorem",
+    "title": "A tower under the first iterate",
+    "body": "<p>Let \\(R,a\\in\\mathbf N\\) with \\(R\\ge65536\\) and <a href=\"#X026468N00019\">\\(a\\preceq_{99}R\\)</a>. Then \\(a\\le E_1(R)\\).</p>",
+    "proof": "<p>Take \\(k=0\\) in the <a href=\"#X026468N00034\">passage to the next iterate</a>, using \\(E_0(R)=R\\).</p>"
+  },
+  {
+    "id": "X026468N00036",
+    "start": 78,
+    "end": 79,
+    "name": "SiegelEffective.iter",
+    "kind": "Theorem",
+    "title": "A tower of height proportional to the parameter",
+    "body": "<p>If \\(R,n\\in\\mathbf N\\) satisfy \\(65536\\le R\\) and \\(n\\le R\\), then \\(T_{99n}(R)\\le E_2(R)\\).</p>",
+    "proof": "<p>The <a href=\"#X026468N00023\">constant estimate</a> gives \\(99\\preceq_0 R\\) and <a href=\"#X026468N00022\">the initial estimate</a> gives \\(n\\preceq_0R\\). By <a href=\"#X026468N00027\">multiplication</a>, \\(99n\\preceq_1R\\). Raise the height to \\(99\\) by <a href=\"#X026468N00026\">monotonicity</a> and use <a href=\"#X026468N00035\">the first iterate</a> to get \\(99n\\le E_1(R)\\). Since also \\(R\\le E_1(R)\\), <a href=\"#X026468N00004\">height</a> and <a href=\"#X026468N00006\">argument</a> monotonicity give</p><div class=\"formula\">\\(T_{99n}(R)\\le T_{E_1(R)}(R)\\le T_{E_1(R)}(E_1(R))=E_2(R).\\)</div>"
+  },
+  {
+    "id": "X026468N00037",
+    "start": 81,
+    "end": 81,
+    "name": "SiegelEffective.LeR",
+    "kind": "Definition",
+    "title": "A real bound with an integer majorant",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\), write \\(x\\preceq^{\\mathbf R}_jR\\) if some natural number \\(a\\) satisfies</p><div class=\"formula\">\\(\\lvert x\\rvert\\le a,\\qquad a\\preceq_jR.\\)</div><p>Thus the estimate retains a specific integer majorant to which the <a href=\"#X026468N00019\">conditional integer calculus</a> applies.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X026468N00038",
+    "start": 84,
+    "end": 84,
+    "name": "SiegelEffective.LeR.atom",
+    "kind": "Theorem",
+    "title": "Nonnegative real inputs",
+    "body": "<p>If \\(x\\in\\mathbf R\\), \\(j,R\\in\\mathbf N\\) and \\(0\\le x\\le R\\), then <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_j R\\)</a>.</p>",
+    "proof": "<p>Take \\(R\\) as majorant. Since \\(x\\ge0\\), \\(\\lvert x\\rvert=x\\le R\\), and <a href=\"#X026468N00022\">the input estimate</a> gives \\(R\\preceq_jR\\).</p>"
+  },
+  {
+    "id": "X026468N00039",
+    "start": 85,
+    "end": 85,
+    "name": "SiegelEffective.LeR.num",
+    "kind": "Theorem",
+    "title": "Bounded real constants",
+    "body": "<p>For \\(x\\in\\mathbf R\\) with \\(\\lvert x\\rvert\\le65536\\) and all \\(j,R\\in\\mathbf N\\), one has <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a>.</p>",
+    "proof": "<p>Take the integer \\(65536\\) as majorant. Its <a href=\"#X026468N00023\">constant bound</a> holds for every height and input, and the assumed absolute-value inequality gives the other requirement.</p>"
+  },
+  {
+    "id": "X026468N00040",
+    "start": 86,
+    "end": 86,
+    "name": "SiegelEffective.LeR.cast",
+    "kind": "Theorem",
+    "title": "An integer estimate viewed over the reals",
+    "body": "<p>If \\(b,j,R\\in\\mathbf N\\) satisfy <a href=\"#X026468N00019\">\\(b\\preceq_jR\\)</a>, then \\(b\\) viewed in \\(\\mathbf R\\) satisfies <a href=\"#X026468N00037\">\\(b\\preceq^{\\mathbf R}_jR\\)</a>.</p>",
+    "proof": "<p>As the real image of a natural number is nonnegative, its absolute value equals \\(b\\). The original integer therefore serves as its own majorant.</p>"
+  },
+  {
+    "id": "X026468N00041",
+    "start": 87,
+    "end": 87,
+    "name": "SiegelEffective.LeR.of_le",
+    "kind": "Theorem",
+    "title": "Comparison by absolute values",
+    "body": "<p>Suppose \\(x,y\\in\\mathbf R\\), \\(j,R\\in\\mathbf N\\), \\(\\lvert x\\rvert\\le\\lvert y\\rvert\\) and <a href=\"#X026468N00037\">\\(y\\preceq^{\\mathbf R}_jR\\)</a>. Then \\(x\\preceq^{\\mathbf R}_jR\\).</p>",
+    "proof": "<p>For a witnessing integer \\(a\\) one has \\(\\lvert x\\rvert\\le\\lvert y\\rvert\\le a\\) and \\(a\\preceq_jR\\). This same \\(a\\) witnesses the estimate for \\(x\\).</p>"
+  },
+  {
+    "id": "X026468N00042",
+    "start": 88,
+    "end": 89,
+    "name": "SiegelEffective.LeR.mono",
+    "kind": "Theorem",
+    "title": "Increasing the height for a real estimate",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(j,k,R\\in\\mathbf N\\) with <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a> and \\(j\\le k\\), one has \\(x\\preceq^{\\mathbf R}_kR\\).</p>",
+    "proof": "<p>Keep the integer \\(a\\) majorizing \\(\\lvert x\\rvert\\). By <a href=\"#X026468N00026\">height monotonicity for integers</a> its bound \\(a\\preceq_j R\\) implies \\(a\\preceq_kR\\).</p>"
+  },
+  {
+    "id": "X026468N00043",
+    "start": 90,
+    "end": 92,
+    "name": "SiegelEffective.LeR.add",
+    "kind": "Theorem",
+    "title": "Adding real quantities",
+    "body": "<p>Let \\(x,y\\in\\mathbf R\\), \\(j,R\\in\\mathbf N\\) with <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_j R\\) and \\(y\\preceq^{\\mathbf R}_j R\\)</a>. Then \\(x+y\\preceq^{\\mathbf R}_{j+1}R\\).</p>",
+    "proof": "<p>Choose integer majorants \\(a,b\\) for \\(x,y\\) at height \\(j\\). The triangle inequality gives \\(\\lvert x+y\\rvert\\le\\lvert x\\rvert+\\lvert y\\rvert\\le a+b\\). Use <a href=\"#X026468N00028\">the integer sum estimate</a> for \\(a+b\\).</p>"
+  },
+  {
+    "id": "X026468N00044",
+    "start": 93,
+    "end": 95,
+    "name": "SiegelEffective.LeR.mul",
+    "kind": "Theorem",
+    "title": "Multiplying real quantities",
+    "body": "<p>If \\(x,y\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\) satisfy <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_j R\\) and \\(y\\preceq^{\\mathbf R}_j R\\)</a>, then \\(xy\\preceq^{\\mathbf R}_{j+1}R\\).</p>",
+    "proof": "<p>For witnessing integers \\(a,b\\) we have \\(\\lvert xy\\rvert=\\lvert x\\rvert\\lvert y\\rvert\\le ab\\) by nonnegativity. The <a href=\"#X026468N00027\">integer product estimate</a> gives \\(ab\\preceq_{j+1}R\\).</p>"
+  },
+  {
+    "id": "X026468N00045",
+    "start": 96,
+    "end": 98,
+    "name": "SiegelEffective.LeR.pow",
+    "kind": "Theorem",
+    "title": "Powers of real quantities",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(b,j,R\\in\\mathbf N\\), assume <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a> and <a href=\"#X026468N00019\">\\(b\\preceq_jR\\)</a>. Then \\(x^b\\preceq^{\\mathbf R}_{j+2}R\\).</p>",
+    "proof": "<p>Take an integer majorant \\(a\\) for \\(x\\) at height \\(j\\). Then \\(\\lvert x^b\\rvert=\\lvert x\\rvert^b\\le a^b\\). Apply the <a href=\"#X026468N00029\">integer power estimate</a> to \\(a,b\\) to bound this majorant at height \\(j+2\\).</p>"
+  },
+  {
+    "id": "X026468N00046",
+    "start": 99,
+    "end": 100,
+    "name": "SiegelEffective.LeR.max",
+    "kind": "Theorem",
+    "title": "A maximum of two real quantities",
+    "body": "<p>Let \\(x,y\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\). If <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\) and \\(y\\preceq^{\\mathbf R}_jR\\)</a>, then \\(\\max(x,y)\\preceq^{\\mathbf R}_jR\\).</p>",
+    "proof": "<p>The maximum equals \\(x\\) or \\(y\\). In either case the corresponding hypothesis supplies the required bound.</p>"
+  },
+  {
+    "id": "X026468N00047",
+    "start": 101,
+    "end": 101,
+    "name": "SiegelEffective.LeR.abs",
+    "kind": "Theorem",
+    "title": "Absolute value preserves the real estimate",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\), if <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a>, then \\(\\lvert x\\rvert\\preceq^{\\mathbf R}_jR\\).</p>",
+    "proof": "<p>Use <a href=\"#X026468N00041\">comparison by absolute values</a> with \\(\\lvert\\lvert x\\rvert\\rvert=\\lvert x\\rvert\\).</p>"
+  },
+  {
+    "id": "X026468N00048",
+    "start": 102,
+    "end": 108,
+    "name": "SiegelEffective.LeR.exp",
+    "kind": "Theorem",
+    "title": "The real exponential within two further levels",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\), assume <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a>. Then \\(\\exp(x)\\preceq^{\\mathbf R}_{j+2}R\\).</p>",
+    "proof": "<p>Choose \\(a\\in\\mathbf N\\) with \\(\\lvert x\\rvert\\le a\\) and \\(a\\preceq_jR\\). Positivity and monotonicity give</p><div class=\"formula\">\\(\\lvert\\exp x\\rvert=\\exp x\\le\\exp(a\\cdot1)=(\\exp1)^a\\le3^a,\\)</div><p>using \\(\\exp1&lt;3\\). The <a href=\"#X026468N00023\">constant estimate</a> gives \\(3\\preceq_jR\\), so <a href=\"#X026468N00029\">integer exponentiation</a> supplies \\(3^a\\preceq_{j+2}R\\).</p>"
+  },
+  {
+    "id": "X026468N00049",
+    "start": 109,
+    "end": 110,
+    "name": "SiegelEffective.LeR.ceil",
+    "kind": "Theorem",
+    "title": "Taking a nonnegative ceiling",
+    "body": "<p>For \\(x\\in\\mathbf R\\) and \\(j,R\\in\\mathbf N\\) with <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_jR\\)</a>, the nonnegative ceiling \\(\\lceil x\\rceil_+=\\max(0,\\lceil x\\rceil)\\) satisfies \\(\\lceil x\\rceil_+\\preceq_jR\\).</p>",
+    "proof": "<p>Let \\(a\\) be a witnessing natural number. Since \\(x\\le\\lvert x\\rvert\\le a\\), the least natural number at least \\(x\\) is at most \\(a\\). Use <a href=\"#X026468N00025\">the comparison principle for integers</a>.</p>"
+  },
+  {
+    "id": "X026468N00050",
+    "start": 112,
+    "end": 113,
+    "name": "SiegelEffective.le_E_succ_of_realScaleLe",
+    "kind": "Theorem",
+    "title": "Passing from a real comparison to an iterated bound",
+    "body": "<p>Let \\(k,R\\in\\mathbf N\\) with \\(R\\ge65536\\). If \\(x\\in\\mathbf R\\) satisfies <a href=\"#X026468N00037\">\\(x\\preceq^{\\mathbf R}_{99}E_k(R)\\)</a>, then \\(x\\le E_{k+1}(R)\\).</p>",
+    "proof": "<p>Choose an integer \\(a\\) with \\(\\lvert x\\rvert\\le a\\) and \\(a\\preceq_{99}E_k(R)\\). By <a href=\"#X026468N00034\">the integer step</a> we have \\(a\\le E_{k+1}(R)\\). Viewing this in \\(\\mathbf R\\) and using \\(x\\le\\lvert x\\rvert\\) gives the result.</p>"
+  },
+  {
     "id": "U026468L000115",
     "start": 115,
     "end": 119,
@@ -8,5 +508,35 @@
     "title": "Absorbing a factorial into one more scale",
     "body": "<p>For \\(x\\in\\mathbb N\\) put \\(T_0(x)=x\\) and \\(T_{j+1}(x)=2^{T_j(x)}\\). Write \\(E_0(R)=R\\) and \\(E_{k+1}(R)=T_{E_k(R)}(E_k(R))\\). If \\(R,a,b\\in\\mathbb N\\), \\(R\\ge65536\\), \\(a\\le R\\) and \\(b\\le E_3(R)\\), then</p><div class=\"formula\">\\((a+2)^b b!+7\\le E_5(R).\\)</div>",
     "proof": "<p>Put \\(X=E_4(R)\\). The <a href=\"#X026468N00016\">bound from the base</a> gives \\(a\\le X\\) and <a href=\"#X026468N00015\">monotonicity in the level</a> gives \\(b\\le X\\). Write \\(L_j(y)\\) for the <a href=\"#X026468N00019\">conditional bound</a> \\(X\\ge65536\\Rightarrow y\\le T_j(X)\\). Both \\(a\\) and \\(b\\) satisfy \\(L_j\\) for every \\(j\\) by the <a href=\"#X026468N00022\">initial bound</a>, and \\(2,7\\) do as well by the <a href=\"#X026468N00024\">constant bound</a>.</p><p>Apply the <a href=\"#X026468N00028\">sum rule</a> at height \\(94\\) to get \\(L_{95}(a+2)\\). With \\(L_{95}(b)\\) the <a href=\"#X026468N00029\">power rule</a> gives \\(L_{97}((a+2)^b)\\) and the <a href=\"#X026468N00030\">factorial rule</a> gives \\(L_{97}(b!)\\). The <a href=\"#X026468N00027\">product rule</a> now gives height \\(98\\), and adding \\(7\\) gives height \\(99\\). The <a href=\"#X026468N00034\">one-step estimate</a> with \\(k=4\\) and \\(R\\ge65536\\) turns this last bound into the claimed inequality.</p>"
+  },
+  {
+    "id": "X026468N00051",
+    "start": 121,
+    "end": 123,
+    "name": "SiegelEffective.Good.big",
+    "kind": "Theorem",
+    "title": "The parameter of a good level is large",
+    "body": "<p>If \\((g,M,b)\\) satisfies the <a href=\"#X024648N00004\">good level conditions</a>, then \\(65536\\le b\\).</p>",
+    "proof": "<p>The lower level bound is \\(T_3(g+8)\\le M\\) and \\(M\\le b\\). Since \\(4\\le g+8\\), <a href=\"#X026468N00006\">argument monotonicity</a> and <a href=\"#X026468N00004\">height monotonicity</a> give</p><div class=\"formula\">\\(65536=T_2(4)\\le T_2(g+8)\\le T_3(g+8)\\le M\\le b.\\)</div>"
+  },
+  {
+    "id": "X026468N00052",
+    "start": 124,
+    "end": 125,
+    "name": "SiegelEffective.Good.g_le",
+    "kind": "Theorem",
+    "title": "The genus lies below the level parameter",
+    "body": "<p>Under the <a href=\"#X024648N00004\">good level conditions</a> for \\((g,M,b)\\), one has \\(g\\le b\\).</p>",
+    "proof": "<p>By <a href=\"#X026468N00005\">tower domination</a> and the lower and upper level inequalities, \\(g\\le g+8\\le T_3(g+8)\\le M\\le b\\).</p>"
+  },
+  {
+    "id": "X026468N00053",
+    "start": 126,
+    "end": 126,
+    "name": "SiegelEffective.Good.pos",
+    "kind": "Theorem",
+    "title": "Positivity of a good level",
+    "body": "<p>For any triple \\((g,M,b)\\) satisfying the <a href=\"#X024648N00004\">good level conditions</a>, one has \\(M&gt;0\\).</p>",
+    "proof": "<p>The <a href=\"#X013877N00005\">level data</a> for the prescribed family of quarter transversals are part of the hypotheses. Their first requirement gives positivity of \\(M\\).</p>"
   }
 ]

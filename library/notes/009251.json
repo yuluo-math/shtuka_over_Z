@@ -1,0 +1,342 @@
+[
+  {
+    "id": "X009251N00001",
+    "start": 12,
+    "end": 12,
+    "name": "ZilberPinkModular.F.L3End.monicOfCoeffs₃",
+    "kind": "Definition",
+    "title": "A polynomial with prescribed lower coefficients",
+    "body": "<p>For \\(d\\in\\mathbb N\\) and \\(c\\in\\mathbb C^d\\), put</p><div class=\"formula\">\\(P_{d,c}(X)=X^d+\\sum_{i&lt;d}c_i X^i\\in\\mathbb C[X].\\)</div><p>These polynomials will record the monic equations in individual ordinary coordinates. Degree zero gives the constant \\(1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009251N00002",
+    "start": 14,
+    "end": 17,
+    "name": "ZilberPinkModular.F.L3End.degree_sum_C_mul_X_pow_lt",
+    "kind": "Theorem",
+    "title": "The degree of the lower terms",
+    "body": "<p>For all \\(d,c\\) the sum \\(\\sum_{i&lt;d}c_iX^i\\) has degree strictly less than \\(\\deg X^d\\).</p>",
+    "proof": "<p>Each nonzero summand has degree \\(i&lt;d\\) and a finite sum cannot increase the largest degree. For a zero sum, including the empty case, its degree is \\(-\\infty\\). Since \\(\\deg X^d=d\\), the strict inequality holds throughout.</p>"
+  },
+  {
+    "id": "X009251N00003",
+    "start": 19,
+    "end": 20,
+    "name": "ZilberPinkModular.F.L3End.monicOfCoeffs_monic₂",
+    "kind": "Theorem",
+    "title": "The leading coefficient is one",
+    "body": "<p>For every \\(d,c\\), <a href=\"#X009251N00001\">the polynomial</a> \\(P_{d,c}\\) is monic.</p>",
+    "proof": "<p>The polynomial \\(X^d\\) is monic. By <a href=\"#X009251N00002\">the strict degree bound</a> the added terms do not change its leading coefficient.</p>"
+  },
+  {
+    "id": "X009251N00004",
+    "start": 22,
+    "end": 24,
+    "name": "ZilberPinkModular.F.L3End.natDegree_monicOfCoeffs",
+    "kind": "Theorem",
+    "title": "Degree of the monic polynomial",
+    "body": "<p>For every \\(d,c\\), \\(P_{d,c}\\) has degree \\(d\\).</p>",
+    "proof": "<p>The <a href=\"#X009251N00002\">lower terms</a> have degree strictly less than that of \\(X^d\\). Thus addition leaves the degree of the latter term, namely \\(d\\), unchanged.</p>"
+  },
+  {
+    "id": "X009251N00005",
+    "start": 26,
+    "end": 28,
+    "name": "ZilberPinkModular.F.L3End.eval_monicOfCoeffs",
+    "kind": "Theorem",
+    "title": "Evaluation in one variable",
+    "body": "<p>For every \\(d,c\\) and \\(z\\in\\mathbb C\\), \\(P_{d,c}(z)=z^d+\\sum_{i&lt;d}c_i z^i\\).</p>",
+    "proof": "<p>Apply evaluation at \\(z\\) to <a href=\"#X009251N00001\">the defining expression</a>. Evaluation preserves the finite sum and products, fixes the complex constants and sends \\(X\\) to \\(z\\).</p>"
+  },
+  {
+    "id": "X009251N00006",
+    "start": 30,
+    "end": 30,
+    "name": "ZilberPinkModular.F.L3End.rootsP",
+    "kind": "Definition",
+    "title": "The set of distinct roots",
+    "body": "<p>Let \\(R_{d,c}\\subset\\mathbb C\\) be the finite set obtained from the multiset of roots of <a href=\"#X009251N00001\">the monic polynomial</a> \\(P_{d,c}\\) by forgetting multiplicities. Only the possible locations matter when counting choices for an ordinary coordinate.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009251N00007",
+    "start": 32,
+    "end": 34,
+    "name": "ZilberPinkModular.F.L3End.mem_rootsP",
+    "kind": "Theorem",
+    "title": "Testing for a root",
+    "body": "<p>For every \\(d,c,z\\), one has \\(z\\in R_{d,c}\\) exactly when \\(z^d+\\sum_{i&lt;d}c_i z^i=0\\).</p>",
+    "proof": "<p>Forgetting multiplicities <a href=\"#X009251N00006\">preserves membership</a>. The polynomial is nonzero by <a href=\"#X009251N00003\">monicity</a>, so root membership is equivalent to vanishing on evaluation. Use <a href=\"#X009251N00005\">the evaluation formula</a>.</p>"
+  },
+  {
+    "id": "X009251N00008",
+    "start": 36,
+    "end": 37,
+    "name": "ZilberPinkModular.F.L3End.rootsP_card",
+    "kind": "Theorem",
+    "title": "How many distinct roots can occur",
+    "body": "<p>For every \\(d,c\\), \\(\\#R_{d,c}\\le d\\).</p>",
+    "proof": "<p>The number of distinct roots is bounded by the number with multiplicity. The latter is at most the polynomial degree, which is \\(d\\) by <a href=\"#X009251N00004\">the degree calculation</a>.</p>"
+  },
+  {
+    "id": "X009251N00009",
+    "start": 39,
+    "end": 50,
+    "name": "ZilberPinkModular.F.L3End.norm_prod_ge",
+    "kind": "Theorem",
+    "title": "A lower bound for a product of distances",
+    "body": "<p>For a finite multiset \\(M\\) of complex numbers, \\(z\\in\\mathbb C\\) and \\(\\delta\\ge0\\), suppose \\(\\lvert z-a\\rvert\\ge\\delta\\) for every \\(a\\in M\\). Counting multiplicities,</p><div class=\"formula\">\\(\\delta^{\\#M}\\le\\left\\lvert\\prod_{a\\in M}(z-a)\\right\\rvert.\\)</div>",
+    "proof": "<p>Induct on \\(M\\). For the empty multiset both sides equal one. On adjoining \\(a\\), the left side acquires a factor \\(\\delta\\) and the right side a factor \\(\\lvert z-a\\rvert\\) by multiplicativity. The two nonnegative bounds multiply to give the required inequality.</p>"
+  },
+  {
+    "id": "X009251N00010",
+    "start": 52,
+    "end": 76,
+    "name": "ZilberPinkModular.F.L3End.exists_root_near",
+    "kind": "Theorem",
+    "title": "Small value forces a nearby root",
+    "body": "<p>Let \\(d\\ge1\\), \\(c\\in\\mathbb C^d\\), \\(z\\in\\mathbb C\\) and \\(\\delta\\ge0\\). If \\(\\lvert P_{d,c}(z)\\rvert\\le\\delta^d\\) then some \\(\\rho\\in R_{d,c}\\) satisfies \\(\\lvert z-\\rho\\rvert\\le\\delta\\).</p>",
+    "proof": "<p>Over \\(\\mathbb C\\) the multiset of roots has size <a href=\"#X009251N00004\">equal to the degree</a> \\(d\\), so the finite set of distinct roots is nonempty. Choose \\(\\rho\\) minimizing the distance to \\(z\\). By <a href=\"#X009251N00003\">monicity</a> the polynomial factors into \\(X-a\\) over the multiset. Evaluating this factorization and applying <a href=\"#X009251N00009\">the product bound</a> gives</p><div class=\"formula\">\\(\\lvert z-\\rho\\rvert^d\\le\\lvert P_{d,c}(z)\\rvert\\le\\delta^d.\\)</div><p>Since \\(d\\) is positive and both bases are nonnegative, the claimed distance bound follows.</p>"
+  },
+  {
+    "id": "X009251N00011",
+    "start": 78,
+    "end": 78,
+    "name": "ZilberPinkModular.F.L3End.SuperpolynomiallySmall",
+    "kind": "Definition",
+    "title": "A one-sided bound faster than any power",
+    "body": "<p>Call a real sequence \\(\\rho_m\\) superpolynomially small at scale \\(T\\) if for every real \\(C\\), eventually along \\(\\mathcal U\\) one has \\(\\rho_m\\le T_m^{-C}\\). The condition is an upper bound. When using \\(\\rho_m\\) as a radius we will separately ensure \\(\\rho_m\\ge0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009251N00012",
+    "start": 80,
+    "end": 84,
+    "name": "ZilberPinkModular.F.L3End.mul_rpow_le",
+    "kind": "Theorem",
+    "title": "Absorbing a factor into one power",
+    "body": "<p>For real \\(T,k,C\\) with \\(T&gt;0\\) and \\(k\\le T\\), \\(kT^{-(C+1)}\\le T^{-C}\\).</p>",
+    "proof": "<p>The power \\(T^{-(C+1)}\\) is nonnegative, so the product is at most \\(T\\,T^{-(C+1)}\\). Adding the exponents gives \\(T^{-C}\\).</p>"
+  },
+  {
+    "id": "X009251N00013",
+    "start": 86,
+    "end": 91,
+    "name": "ZilberPinkModular.F.L3End.superpolySmall_const_mul",
+    "kind": "Theorem",
+    "title": "Multiplication by a nonnegative constant",
+    "body": "<p>Suppose \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and \\(\\rho\\) is <a href=\"#X009251N00011\">superpolynomially small</a> at \\(T\\). For any \\(k\\ge0\\), the sequence \\(k\\rho_m\\) is superpolynomially small.</p>",
+    "proof": "<p>For fixed \\(C\\), eventually \\(\\rho_m\\le T_m^{-(C+1)}\\) and \\(T_m\\ge\\max(k,1)\\). Multiply the first inequality by \\(k\\) and use <a href=\"#X009251N00012\">absorption</a> to obtain \\(k\\rho_m\\le T_m^{-C}\\).</p>"
+  },
+  {
+    "id": "X009251N00014",
+    "start": 93,
+    "end": 99,
+    "name": "ZilberPinkModular.F.L3End.superpolySmall_add",
+    "kind": "Theorem",
+    "title": "Adding two rapidly decreasing bounds",
+    "body": "<p>If \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and \\(\\rho,\\sigma\\) are superpolynomially small at \\(T\\), so is \\(\\rho+\\sigma\\).</p>",
+    "proof": "<p>For fixed \\(C\\) take the two <a href=\"#X009251N00011\">bounds</a> at exponent \\(C+1\\) and impose \\(T_m\\ge2\\) simultaneously. Then \\(\\rho_m+\\sigma_m\\le2T_m^{-(C+1)}\\le T_m^{-C}\\) by <a href=\"#X009251N00012\">absorption</a>.</p>"
+  },
+  {
+    "id": "X009251N00015",
+    "start": 101,
+    "end": 104,
+    "name": "ZilberPinkModular.F.L3End.superpolySmall_zero",
+    "kind": "Theorem",
+    "title": "The zero bound",
+    "body": "<p>When \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), the zero sequence is superpolynomially small at \\(T\\).</p>",
+    "proof": "<p>For every real \\(C\\), eventually \\(T_m\\ge0\\). The corresponding power \\(T_m^{-C}\\) is nonnegative, which gives <a href=\"#X009251N00011\">the required upper bound</a>.</p>"
+  },
+  {
+    "id": "X009251N00016",
+    "start": 106,
+    "end": 114,
+    "name": "ZilberPinkModular.F.L3End.superpolySmall_sum",
+    "kind": "Theorem",
+    "title": "Finite sums of rapidly decreasing bounds",
+    "body": "<p>Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and let \\(I\\) be finite. If every \\(\\rho^{(i)}\\) for \\(i\\in I\\) is superpolynomially small at \\(T\\), then so is \\(\\sum_{i\\in I}\\rho^{(i)}\\).</p>",
+    "proof": "<p>Induct on \\(I\\). The empty sum is <a href=\"#X009251N00015\">the zero bound</a>. Inserting an index outside a smaller set gives its sequence plus the sum for that set, and <a href=\"#X009251N00014\">the two-term result</a> applies.</p>"
+  },
+  {
+    "id": "X009251N00017",
+    "start": 116,
+    "end": 124,
+    "name": "ZilberPinkModular.F.L3End.superpolySmall_rpow",
+    "kind": "Theorem",
+    "title": "Taking a positive real power",
+    "body": "<p>Suppose \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), \\(\\rho\\) is superpolynomially small at \\(T\\), and \\(\\rho_m\\ge0\\) for every \\(m\\). For \\(a&gt;0\\) the sequence \\(\\rho_m^a\\) is superpolynomially small.</p>",
+    "proof": "<p>Given real \\(C\\), use <a href=\"#X009251N00011\">the bound</a> at \\(C/a\\) and take \\(T_m&gt;0\\) eventually. Monotonicity on nonnegative inputs gives \\(\\rho_m^a\\le(T_m^{-C/a})^a=T_m^{-C}\\), as required.</p>"
+  },
+  {
+    "id": "X009251N00018",
+    "start": 126,
+    "end": 128,
+    "name": "ZilberPinkModular.F.L3End.rpow_small",
+    "kind": "Theorem",
+    "title": "Eventual smallness of a fixed negative power",
+    "body": "<p>Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and \\(a,\\varepsilon&gt;0\\). Then \\(T_m^{-a}&lt;\\varepsilon\\) eventually.</p>",
+    "proof": "<p>The function \\(t\\mapsto t^{-a}\\) tends to zero at positive infinity. Compose this limit with that of \\(T_m\\) and use the neighborhood \\((-\\infty,\\varepsilon)\\) of zero.</p>"
+  },
+  {
+    "id": "X009251N00019",
+    "start": 130,
+    "end": 133,
+    "name": "ZilberPinkModular.F.L3End.towGerm_of",
+    "kind": "Theorem",
+    "title": "The germs underlying a tower",
+    "body": "<p>Every <a href=\"#X004051N00022\">tower</a> \\((\\pi,A,P)\\) of length \\(s\\) at \\((T,S)\\) gives a <a href=\"#X006833N00030\">tower of germs</a> \\((A,P)\\).</p>",
+    "proof": "<p>Retain \\(s\\le N\\) and, for each \\(j&lt;s\\), analyticity of \\(P_j\\) at zero, the level \\(j\\) dependence identity and nonvanishing of the distinguished restriction as a germ. These are precisely the required conditions.</p>"
+  },
+  {
+    "id": "X009251N00020",
+    "start": 135,
+    "end": 137,
+    "name": "ZilberPinkModular.F.L3End.zeroInitialCoords_top",
+    "kind": "Theorem",
+    "title": "Suppressing all ordinary variables",
+    "body": "<p>For every \\(u\\in\\mathbb C^N\\) one has \\(Z_Nu=0\\).</p>",
+    "proof": "<p>Every index of \\(u\\) satisfies \\(i&lt;N\\). Thus <a href=\"#X004051N00019\">the suppression rule</a> replaces each entry by zero.</p>"
+  },
+  {
+    "id": "X009251N00021",
+    "start": 139,
+    "end": 142,
+    "name": "ZilberPinkModular.F.L3End.analyticAt_coord",
+    "kind": "Theorem",
+    "title": "An ordinary coordinate as an analytic germ",
+    "body": "<p>For every \\(j&lt;N\\) the coordinate \\((\\lambda,\\nu,t)\\mapsto t_j\\) on \\(\\mathbb C^r\\times\\mathbb C^p\\times\\mathbb C^N\\) is analytic at the origin.</p>",
+    "proof": "<p>Project first to the last two blocks, then to the last block, and finally to its \\(j\\)th entry. Their composition is continuous linear, hence analytic at zero.</p>"
+  },
+  {
+    "id": "X009251N00022",
+    "start": 144,
+    "end": 161,
+    "name": "ZilberPinkModular.F.L3End.coord_data",
+    "kind": "Theorem",
+    "title": "Monic equations for every ordinary coordinate",
+    "body": "<p>Assume <a href=\"#X006833N00032\">tower germ integrality</a> and let \\((\\pi,A,P)\\) be a tower of full length \\(N\\). There are degrees \\(d_j\\in\\mathbb N\\) for \\(j&lt;N\\) and functions \\(c_{ji}\\) analytic at zero for \\(i&lt;d_j\\) such that near zero, whenever \\(P_l(w)=0\\) for every \\(l&lt;N\\), \\(w=(\\lambda,\\nu,t)\\) satisfies</p><div class=\"formula\">\\(t_j^{d_j}+\\sum_{i&lt;d_j}c_{ji}(\\lambda,\\nu,0)t_j^i=0\\qquad(j&lt;N).\\)</div>",
+    "proof": "<p>Apply integrality to <a href=\"#X009251N00019\">the tower of germs</a> and each <a href=\"#X009251N00021\">analytic coordinate</a>. The coefficients obtained satisfy dependence at \\(N\\). In the dependence identity <a href=\"#X009251N00020\">full suppression</a> gives \\(A^{-1}Z_N(At)=0\\), so each coefficient agrees near zero with its value at \\((\\lambda,\\nu,0)\\). Intersect the finitely many neighborhoods for these identities and the monic equations and substitute the equal coefficients.</p>"
+  },
+  {
+    "id": "X009251N00023",
+    "start": 163,
+    "end": 166,
+    "name": "ZilberPinkModular.F.L3End.tower_on",
+    "kind": "Theorem",
+    "title": "Simultaneous vanishing after substitution",
+    "body": "<p>For a tower \\((\\pi,A,P)\\) of length \\(s\\) at \\((T,S)\\), eventually on \\(S\\) one has \\(P_j(a_m^\\pi(x))=0\\) for every \\(j&lt;s\\).</p>",
+    "proof": "<p>For each \\(j\\) take the vanishing part of <a href=\"#X004051N00022\">the pointwise tower condition</a>. Intersect the finitely many resulting sets of good indices. At these indices each point of \\(S_m\\) satisfies every equation.</p>"
+  },
+  {
+    "id": "X009251N00024",
+    "start": 168,
+    "end": 176,
+    "name": "ZilberPinkModular.F.L3End.arg_small",
+    "kind": "Theorem",
+    "title": "A common ball for all substituted arguments",
+    "body": "<p>Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), \\(S\\) satisfy the base condition and \\(\\pi\\) be admissible. For every \\(\\varepsilon&gt;0\\), eventually \\(\\Vert a_m^\\pi(x)\\Vert &lt;\\varepsilon\\) for all \\(x\\in S_m\\).</p>",
+    "proof": "<p>Choose \\(\\eta&gt;0\\) for the base bound. By <a href=\"#X009251N00018\">negative power decay</a>, eventually \\(T_m^{-\\eta}\\) and \\(T_m^{-1}\\) are both less than \\(\\varepsilon\\), as is \\(\\Vert \\lambda_m\\Vert \\) by convergence. The base estimate bounds \\(\\Vert t\\Vert \\) by the first power, and admissibility at exponent one bounds \\(\\Vert \\nu_m^\\pi(E)\\Vert \\) by the second. The maximum of these three block norms is then less than \\(\\varepsilon\\).</p>"
+  },
+  {
+    "id": "X009251N00025",
+    "start": 178,
+    "end": 181,
+    "name": "ZilberPinkModular.F.L3End.norm_trunc1",
+    "kind": "Theorem",
+    "title": "Deleting the last component decreases the norm weakly",
+    "body": "<p>For \\(a,b,t\\) in three normed additive commutative groups, \\(\\Vert (a,b,0)\\Vert \\le\\Vert (a,b,t)\\Vert \\).</p>",
+    "proof": "<p>The two norms are \\(\\max(\\Vert a\\Vert ,\\max(\\Vert b\\Vert ,0))\\) and \\(\\max(\\Vert a\\Vert ,\\max(\\Vert b\\Vert ,\\Vert t\\Vert ))\\). Use \\(\\Vert t\\Vert \\ge0\\) and monotonicity of the maximum.</p>"
+  },
+  {
+    "id": "X009251N00026",
+    "start": 183,
+    "end": 187,
+    "name": "ZilberPinkModular.F.L3End.norm_trunc2",
+    "kind": "Theorem",
+    "title": "Keeping just the first component",
+    "body": "<p>For \\(a,b,t\\) in three normed additive commutative groups, \\(\\Vert (a,0,0)\\Vert \\le\\Vert (a,b,t)\\Vert \\).</p>",
+    "proof": "<p>Use the product norm formula. Replacing the nonnegative norms of \\(b\\) and \\(t\\) by zero can only decrease their maximum and hence its maximum with \\(\\Vert a\\Vert \\).</p>"
+  },
+  {
+    "id": "X009251N00027",
+    "start": 189,
+    "end": 193,
+    "name": "ZilberPinkModular.F.L3End.dist_trunc",
+    "kind": "Theorem",
+    "title": "Distance between the two truncations",
+    "body": "<p>For normed additive commutative groups \\(E,F,G\\) and \\(a\\in E\\), \\(b\\in F\\), the distance in \\(E\\times F\\times G\\) between \\((a,0,0)\\) and \\((a,b,0)\\) is \\(\\Vert b\\Vert \\).</p>",
+    "proof": "<p>Their difference is \\((0,-b,0)\\). Its product norm is the maximum of \\(0,\\Vert -b\\Vert ,0\\), equal to \\(\\Vert b\\Vert \\).</p>"
+  },
+  {
+    "id": "X009251N00028",
+    "start": 195,
+    "end": 222,
+    "name": "ZilberPinkModular.F.L3End.L3a_of",
+    "kind": "Theorem",
+    "title": "A full tower without exponential variables cannot be large",
+    "body": "<p>Assume <a href=\"#X006833N00032\">tower germ integrality</a> and <a href=\"#X006833N00007\">the analytic inputs</a>. If \\(\\ell=0\\), \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and \\(S\\) satisfies the base condition, a tower of length \\(N\\) prevents \\(S\\) from being large. This proves <a href=\"#X006833N00046\">the exclusion assertion</a>.</p>",
+    "proof": "<p>Choose the <a href=\"#X009251N00022\">coordinate equations</a> and a ball about zero where all hold on the tower locus. Eventually by <a href=\"#X009251N00024\">smallness</a> and <a href=\"#X009251N00023\">vanishing</a> every substituted point from \\(S_m\\) satisfies them. Since \\(E=0\\) is the only exponential input vector, at each fixed \\(m\\) the coefficients \\(c_{ji}(\\lambda_m,\\nu_m^\\pi(0),0)\\) are common to all points. Thus \\(t_j\\) lies in the corresponding <a href=\"#X009251N00007\">root set</a> of size <a href=\"#X009251N00008\">at most</a> \\(d_j\\).</p><p>Projection to \\(t\\) is injective because the second component is fixed. Counting in the product of the root sets gives \\(\\#S_m\\le\\prod_{j&lt;N}d_j\\) eventually. If \\(S\\) were large we would have \\(\\#S_m\\ge T_m^\\eta\\) eventually for some \\(\\eta&gt;0\\). This lower bound tends to infinity, contradicting the fixed product bound. Only the integrality hypothesis is needed from the stated inputs in this deduction.</p>"
+  },
+  {
+    "id": "X009251N00029",
+    "start": 224,
+    "end": 244,
+    "name": "ZilberPinkModular.F.L3End.norm_eval_le_of_near_root",
+    "kind": "Theorem",
+    "title": "Perturbing a monic equation on the unit disc",
+    "body": "<p>Let \\(a,b\\in\\mathbb C^d\\), \\(\\lvert z\\rvert\\le1\\) and \\(z^d+\\sum_{i&lt;d}a_i z^i=0\\). If \\(\\lvert b_i-a_i\\rvert\\le L\\) for all \\(i&lt;d\\) with \\(L\\in\\mathbb R\\), then \\(\\lvert P_{d,b}(z)\\rvert\\le dL\\).</p>",
+    "proof": "<p>Subtract the given zero expression from <a href=\"#X009251N00005\">the evaluation</a> to get \\(P_{d,b}(z)=\\sum_{i&lt;d}(b_i-a_i)z^i\\). Since \\(\\lvert z\\rvert^i\\le1\\), each summand has norm at most \\(L\\). Sum these bounds and use the triangle inequality.</p>"
+  },
+  {
+    "id": "X009251N00030",
+    "start": 247,
+    "end": 265,
+    "name": "ZilberPinkModular.F.L3End.sup_size",
+    "kind": "Theorem",
+    "title": "A single bound for all points at each index",
+    "body": "<p>Suppose \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), \\(S_m\\) are finite subsets of \\(D\\) and \\(f_m:D\\to\\mathbb R\\) are nonnegative. If for every real \\(C\\) eventually \\(f_m(x)\\le T_m^{-C}\\) for all \\(x\\in S_m\\), there is a nonnegative <a href=\"#X009251N00011\">superpolynomially small</a> sequence \\(e_m\\) with \\(f_m(x)\\le e_m\\) for every \\(m\\) and \\(x\\in S_m\\).</p>",
+    "proof": "<p>When \\(S_m\\) is nonempty take \\(e_m=\\max_{x\\in S_m}f_m(x)\\), and otherwise take \\(e_m=0\\). This is everywhere nonnegative and dominates each required value. Fix \\(C\\) and take indices for which the bound holds and \\(T_m\\ge0\\). The bound passes to the maximum in the nonempty case, and the zero choice also satisfies it in the empty case.</p>"
+  },
+  {
+    "id": "X009251N00031",
+    "start": 267,
+    "end": 282,
+    "name": "ZilberPinkModular.F.L3End.radius",
+    "kind": "Theorem",
+    "title": "One radius for finitely many root estimates",
+    "body": "<p>Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), let \\(d_j\\in\\mathbb N\\) for \\(j&lt;N\\), \\(K\\ge0\\), and let \\(e_m\\) be nonnegative and superpolynomially small at \\(T\\). There is a nonnegative superpolynomially small \\(\\rho_m\\) with \\((d_j K e_m)^{1/d_j}\\le\\rho_m\\) for all \\(m\\) and every \\(j\\) with \\(d_j\\ge1\\).</p>",
+    "proof": "<p>Set \\(a_j=\\max(d_j,1)\\) and take</p><div class=\"formula\">\\(\\rho_m=\\sum_{j&lt;N}(a_j K e_m)^{1/a_j}.\\)</div><p>Each summand is nonnegative and superpolynomially small by <a href=\"#X009251N00013\">constant multiplication</a> and <a href=\"#X009251N00017\">positive powers</a>. Apply <a href=\"#X009251N00016\">finite addition</a>. For \\(d_j\\ge1\\) the desired expression is one of the summands and hence bounded by the sum.</p>"
+  },
+  {
+    "id": "X009251N00032",
+    "start": 284,
+    "end": 321,
+    "name": "ZilberPinkModular.F.L3End.cluster_exists",
+    "kind": "Theorem",
+    "title": "A common center for a large fiber",
+    "body": "<p>Let \\(S\\subset X_{N,\\ell}\\) and \\(R_j\\subset\\mathbb C\\) for \\(j&lt;N\\) be finite with \\(\\#(\\prod_j R_j)\\le K_0\\), and let \\(\\rho\\ge0\\). Suppose every \\(x=(t,E)\\in S\\) has each \\(t_j\\) within \\(\\rho\\) of some \\(r\\in R_j\\). There exist \\(F\\subseteq S\\) and \\(w\\in\\mathbb C^N\\) with</p><div class=\"formula\">\\(\\#S\\le(K_0+1)\\#F,\\qquad\\Vert t-w\\Vert \\le\\rho\\quad((t,E)\\in F).\\)</div>",
+    "proof": "<p>For each \\(x\\in S\\) choose such an \\(r\\) in each coordinate, obtaining \\(g(x)\\in\\prod_jR_j\\). For empty \\(S\\) take \\(F=\\varnothing\\) and \\(w=0\\). Otherwise the product is nonempty. Choose \\(w\\) with largest fiber \\(F\\) under \\(g\\). Summing the fiber sizes gives \\(\\#S\\le\\#(\\prod_jR_j)\\#F\\le(K_0+1)\\#F\\). In that fiber every coordinate differs from \\(w_j\\) by at most \\(\\rho\\), giving the supremum norm bound.</p>"
+  },
+  {
+    "id": "X009251N00033",
+    "start": 323,
+    "end": 366,
+    "name": "ZilberPinkModular.F.L3End.select",
+    "kind": "Theorem",
+    "title": "Selecting one thinning for every exponent",
+    "body": "<p>Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\), \\(S\\) be large, \\(K_0\\ge0\\) and \\(\\rho_m\\) superpolynomially small at \\(T\\). Suppose eventually there are \\(F\\subseteq S_m\\) and \\(w\\in\\mathbb C^N\\) with \\(\\#S_m\\le(K_0+1)\\#F\\) and \\(\\Vert t-w\\Vert \\le\\rho_m\\) on \\(F\\). There is one large thinning \\(S'\\subseteq S\\) such that for every real \\(C\\), eventually some \\(t_0\\) satisfies \\(\\Vert t-t_0\\Vert \\le T_m^{-C}\\) throughout \\(S'_m\\).</p>",
+    "proof": "<p>At each \\(m\\) choose an eligible \\(F\\) for \\(S'_m\\) if one exists and use the empty set otherwise. Thus inclusion always holds. Take \\(\\eta&gt;0\\) witnessing largeness of \\(S\\). Eventually \\(T_m&gt;0\\), \\(T_m^{\\eta/2}\\ge K_0+1\\) and an eligible set exists. Then</p><div class=\"formula\">\\(T_m^{\\eta/2}(K_0+1)\\le T_m^\\eta\\le\\#S_m\\le(K_0+1)\\#S'_m.\\)</div><p>Cancel \\(K_0+1&gt;0\\) to prove largeness. For each \\(C\\), eventually \\(\\rho_m\\le T_m^{-C}\\) by <a href=\"#X009251N00011\">superpolynomial smallness</a>. Keep an eligible center at those indices and use zero if no eligible set exists, when the assertion is vacuous.</p>"
+  },
+  {
+    "id": "X009251N00034",
+    "start": 368,
+    "end": 443,
+    "name": "ZilberPinkModular.F.L3End.L3b_of",
+    "kind": "Theorem",
+    "title": "Concentration of the ordinary coordinates in a full tower",
+    "body": "<p>Assume <a href=\"#X006833N00032\">tower germ integrality</a> and <a href=\"#X006833N00007\">the analytic inputs</a>. Let \\(T_m\\to+\\infty\\) along \\(\\mathcal U\\) and \\(S\\) be large with the base condition and a tower of length \\(N\\). Then some large \\(S'\\subseteq S\\) has the property that for every \\(C\\in\\mathbb R\\), eventually there is \\(t_0\\in\\mathbb C^N\\) with</p><div class=\"formula\">\\(\\Vert t-t_0\\Vert \\le T_m^{-C}\\qquad((t,E)\\in S'_m).\\)</div><p>This proves <a href=\"#X006833N00047\">the concentration assertion</a>.</p>",
+    "proof": "<p>Choose the <a href=\"#X009251N00022\">coordinate equations</a>. Each analytic coefficient \\(c_{ji}\\) is continuously differentiable near zero, hence Lipschitz on some neighborhood there. Choose a common ball of radius \\(\\varepsilon&gt;0\\) contained in all these neighborhoods and in the region of the coordinate identities on the tower locus. The sum \\(K\\) of the finitely many Lipschitz constants bounds each one. By admissibility and <a href=\"#X009251N00030\">the maximum construction</a> choose nonnegative superpolynomially small \\(e_m\\) with \\(\\Vert \\nu_m^\\pi(E)\\Vert \\le e_m\\) on every \\(S_m\\). Use <a href=\"#X009251N00031\">the common radius</a> \\(\\rho_m\\) for \\(d_j,K,e_m\\).</p><p>For each index \\(m\\) let \\(R_{jm}\\) be the root set of the monic polynomial of degree \\(d_j\\) with coefficients \\(b_i=c_{ji}(\\lambda_m,0,0)\\). By <a href=\"#X009251N00024\">smallness</a> and <a href=\"#X009251N00023\">tower vanishing</a>, eventually every \\(x=(t,E)\\in S_m\\) has \\(w=a_m^\\pi(x)\\) of norm less than \\(\\min(\\varepsilon,1)\\) and satisfies all equations. Write \\(\\nu=\\nu_m^\\pi(E)\\). The points \\((\\lambda_m,\\nu,0)\\) and \\((\\lambda_m,0,0)\\) lie in the ball by <a href=\"#X009251N00025\">the first</a> and <a href=\"#X009251N00026\">second</a> truncation estimates. By <a href=\"#X009251N00027\">their distance</a> the actual coefficients \\(a_i=c_{ji}(\\lambda_m,\\nu,0)\\) satisfy \\(\\lvert b_i-a_i\\rvert\\le K\\Vert \\nu\\Vert \\le K e_m\\).</p><p>At this point \\(d_j=0\\) would make the coordinate equation \\(1=0\\), so \\(d_j\\ge1\\). Since \\(\\lvert t_j\\rvert\\le1\\), <a href=\"#X009251N00029\">perturbation</a> gives</p><div class=\"formula\">\\(\\lvert P_{d_j,b}(t_j)\\rvert\\le d_j K e_m=\\left((d_j K e_m)^{1/d_j}\\right)^{d_j}.\\)</div><p>By <a href=\"#X009251N00010\">the nearby root estimate</a>, \\(t_j\\) lies within \\((d_j K e_m)^{1/d_j}\\le\\rho_m\\) of a member of \\(R_{jm}\\). The product of these root sets has cardinality <a href=\"#X009251N00008\">bounded</a> by \\(K_0=\\prod_jd_j\\). Use <a href=\"#X009251N00032\">the large fiber</a> at each good index and then <a href=\"#X009251N00033\">select one thinning</a> for all exponents. This argument uses integrality directly and requires no further analytic input from the package.</p>"
+  }
+]
