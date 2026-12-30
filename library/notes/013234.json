@@ -1,0 +1,482 @@
+[
+  {
+    "id": "X013234N00001",
+    "start": 7,
+    "end": 7,
+    "name": "Discrete.Site",
+    "kind": "Notation",
+    "title": "Sites for independent finite choices",
+    "body": "<p>A site is a pair \\(n=(m,j)\\in\\mathbf N_{&gt;0}\\times\\mathbf N\\). The first coordinate determines the alphabet size and the second distinguishes copies with that same size. Write \\(\\mathcal S\\) for the site set.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00002",
+    "start": 9,
+    "end": 9,
+    "name": "Discrete.Symbol",
+    "kind": "Notation",
+    "title": "The alphabet of a site",
+    "body": "<p>For a <a href=\"#X013234N00001\">site</a> \\(n=(m,j)\\) use the alphabet \\(A_n=\\mathbf Z/m\\mathbf Z\\). In particular each alphabet is a nonempty finite set with a distinguished zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00003",
+    "start": 11,
+    "end": 11,
+    "name": "Discrete.SampleSpace",
+    "kind": "Notation",
+    "title": "The discrete sample space",
+    "body": "<p>An outcome is a choice of one <a href=\"#X013234N00002\">symbol</a> at each site. The space of all outcomes is \\(\\Omega=\\prod_{n\\in\\mathcal S} A_n\\). Write \\(0\\in\\Omega\\) for the outcome assigning zero to every site.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00004",
+    "start": 13,
+    "end": 13,
+    "name": "Discrete.Pattern",
+    "kind": "Notation",
+    "title": "Patterns on finitely many sites",
+    "body": "<p>For a finite \\(I\\subseteq\\mathcal S\\), a pattern on \\(I\\) is an element of \\(\\mathcal P_I=\\prod_{n\\in I} A_n\\). This finite set records all possible simultaneous <a href=\"#X013234N00002\">symbols</a> at the chosen sites.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00005",
+    "start": 15,
+    "end": 15,
+    "name": "Discrete.pattern",
+    "kind": "Definition",
+    "title": "Restriction to a pattern",
+    "body": "<p>For finite \\(I\\subseteq\\mathcal S\\) define \\(P_I:\\Omega\\to\\mathcal P_I\\) by \\(P_I(\\omega)(n)=\\omega(n)\\) for \\(n\\in I\\). This retains the <a href=\"#X013234N00004\">pattern</a> of an outcome on \\(I\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00006",
+    "start": 19,
+    "end": 19,
+    "name": "Discrete.IsLocal",
+    "kind": "Definition",
+    "title": "Local variables",
+    "body": "<p>A variable \\(X:\\Omega\\to A\\) is local if some finite set \\(I\\subseteq\\mathcal S\\) determines it. This means \\(X(\\omega)=X(\\omega')\\) whenever \\(\\omega(n)=\\omega'(n)\\) for every \\(n\\in I\\). Such a set is called a set of dependence for \\(X\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00007",
+    "start": 21,
+    "end": 21,
+    "name": "Discrete.pair",
+    "kind": "Notation",
+    "title": "Pairing two variables",
+    "body": "<p>For maps \\(X:\\Omega'\\to A\\) and \\(Y:\\Omega'\\to B\\) on any common domain, write \\((X,Y):\\Omega'\\to A\\times B\\) for the map \\(\\omega\\mapsto(X(\\omega),Y(\\omega))\\). The two entries use the same argument.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00008",
+    "start": 25,
+    "end": 27,
+    "name": "Discrete.pattern_updateFinset",
+    "kind": "Theorem",
+    "title": "Installing a pattern",
+    "body": "<p>Write \\(\\omega[I\\gets w]\\) for the outcome obtained by setting the entries on \\(I\\) equal to \\(w\\in\\mathcal P_I\\) and leaving all other entries unchanged. Then \\(P_I(\\omega[I\\gets w])=w\\).</p>",
+    "proof": "<p>For each \\(n\\in I\\) the updated value at \\(n\\) is \\(w(n)\\). The <a href=\"#X013234N00005\">restriction</a> reads exactly those coordinates.</p>"
+  },
+  {
+    "id": "X013234N00009",
+    "start": 29,
+    "end": 32,
+    "name": "Discrete.eq_updateFinset_pattern",
+    "kind": "Theorem",
+    "title": "Reconstruction from unchanged exterior data",
+    "body": "<p>If \\(\\omega'\\) agrees with \\(\\omega\\) at every site outside \\(I\\), then \\(\\omega'=\\omega[I\\gets P_I(\\omega')]\\).</p>",
+    "proof": "<p>Inside \\(I\\) the <a href=\"#X013234N00008\">update</a> uses the entries of \\(\\omega'\\) by definition of restriction. Outside \\(I\\) it keeps the entries of \\(\\omega\\), which agree with \\(\\omega'\\) by hypothesis.</p>"
+  },
+  {
+    "id": "X013234N00010",
+    "start": 34,
+    "end": 35,
+    "name": "Discrete.pattern_surjective",
+    "kind": "Theorem",
+    "title": "Every pattern occurs",
+    "body": "<p>For every finite site set \\(I\\), \\(P_I\\) is surjective.</p>",
+    "proof": "<p>Given \\(w\\in\\mathcal P_I\\), take the <a href=\"#X013234N00003\">zero outcome</a> and install \\(w\\) on \\(I\\). The <a href=\"#X013234N00008\">update formula</a> gives \\(P_I(0[I\\gets w])=w\\).</p>"
+  },
+  {
+    "id": "X013234N00011",
+    "start": 37,
+    "end": 38,
+    "name": "Discrete.dependsOn_iff_factorsThrough",
+    "kind": "Theorem",
+    "title": "Dependence and factorization",
+    "body": "<p>A variable \\(X:\\Omega\\to A\\) depends on a finite site set \\(I\\) if and only if it factors through \\(P_I\\), in the sense that \\(P_I(\\omega)=P_I(\\omega')\\) implies \\(X(\\omega)=X(\\omega')\\).</p>",
+    "proof": "<p>By <a href=\"#X013234N00005\">the restriction formula</a>, equality of patterns means precisely equality at every site in \\(I\\). Substituting this equivalence into the implication gives both directions.</p>"
+  },
+  {
+    "id": "X013234N00012",
+    "start": 40,
+    "end": 42,
+    "name": "Discrete.exists_eq_comp_pattern",
+    "kind": "Theorem",
+    "title": "Writing a variable as a function of a pattern",
+    "body": "<p>If \\(X:\\Omega\\to A\\) depends on \\(I\\), there exists \\(f:\\mathcal P_I\\to A\\) with \\(X=f\\circ P_I\\).</p>",
+    "proof": "<p>For \\(w\\in\\mathcal P_I\\) use <a href=\"#X013234N00010\">surjectivity</a> to take an outcome with pattern \\(w\\) and define \\(f(w)\\) as its value under \\(X\\). The <a href=\"#X013234N00011\">factorization criterion</a> makes this independent of the outcome. In particular \\(f(P_I(\\omega))=X(\\omega)\\) for every \\(\\omega\\).</p>"
+  },
+  {
+    "id": "X013234N00013",
+    "start": 44,
+    "end": 45,
+    "name": "Discrete.dependsOn_pattern",
+    "kind": "Theorem",
+    "title": "A pattern depends on its own sites",
+    "body": "<p>For every finite site set \\(I\\), the variable \\(P_I\\) depends on \\(I\\).</p>",
+    "proof": "<p>If two outcomes agree on \\(I\\), <a href=\"#X013234N00005\">their restrictions</a> agree at each argument of \\(\\mathcal P_I\\) and hence are equal.</p>"
+  },
+  {
+    "id": "X013234N00014",
+    "start": 47,
+    "end": 47,
+    "name": "Discrete.ofPattern",
+    "kind": "Definition",
+    "title": "Extension by zeros",
+    "body": "<p>For finite \\(I\\), define \\(\\iota_I:\\mathcal P_I\\to\\Omega\\) by \\(\\iota_I(w)=0[I\\gets w]\\). This gives a fixed extension of any pattern to a full outcome, with \\(P_I\\iota_I=\\mathrm{id}\\) by <a href=\"#X013234N00008\">the update formula</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00015",
+    "start": 49,
+    "end": 51,
+    "name": "Discrete.comp_ofPattern_comp_pattern",
+    "kind": "Theorem",
+    "title": "Evaluating by zero extension",
+    "body": "<p>If \\(X\\) depends on \\(I\\), then \\((X\\circ\\iota_I)\\circ P_I=X\\).</p>",
+    "proof": "<p>For each \\(\\omega\\), the <a href=\"#X013234N00014\">zero extension</a> of \\(P_I(\\omega)\\) agrees with \\(\\omega\\) on \\(I\\). By dependence these two outcomes give equal values of \\(X\\).</p>"
+  },
+  {
+    "id": "X013234N00016",
+    "start": 53,
+    "end": 54,
+    "name": "Discrete.IsLocal.exists_eq_comp_pattern",
+    "kind": "Theorem",
+    "title": "Finite pattern representation of a local variable",
+    "body": "<p>Every <a href=\"#X013234N00006\">local variable</a> \\(X:\\Omega\\to A\\) has a representation \\(X=f\\circ P_I\\) for some finite site set \\(I\\) and \\(f:\\mathcal P_I\\to A\\).</p>",
+    "proof": "<p>Choose a finite set of dependence from locality and apply <a href=\"#X013234N00012\">the representation lemma</a> at that set.</p>"
+  },
+  {
+    "id": "X013234N00017",
+    "start": 56,
+    "end": 59,
+    "name": "Discrete.IsLocal.eventually_comp_pattern",
+    "kind": "Theorem",
+    "title": "Stabilization on enlarging a pattern",
+    "body": "<p>For a local variable \\(X\\), the identity \\((X\\circ\\iota_I)\\circ P_I=X\\) holds for every sufficiently large finite site set \\(I\\), ordered by inclusion.</p>",
+    "proof": "<p>Choose a finite set \\(J\\) determining \\(X\\). Whenever \\(I\\supseteq J\\), agreement on \\(I\\) implies agreement on \\(J\\), so \\(X\\) also depends on \\(I\\). Apply <a href=\"#X013234N00015\">the zero extension identity</a> there.</p>"
+  },
+  {
+    "id": "X013234N00018",
+    "start": 61,
+    "end": 61,
+    "name": "Discrete.isLocal_pattern",
+    "kind": "Theorem",
+    "title": "Pattern variables are local",
+    "body": "<p>For finite \\(I\\), the restriction \\(P_I\\) is local.</p>",
+    "proof": "<p>By <a href=\"#X013234N00013\">dependence on its own sites</a>, \\(I\\) witnesses <a href=\"#X013234N00006\">locality</a> of the restriction.</p>"
+  },
+  {
+    "id": "X013234N00019",
+    "start": 63,
+    "end": 63,
+    "name": "Discrete.IsLocal.const",
+    "kind": "Theorem",
+    "title": "Constant variables are local",
+    "body": "<p>For every \\(a\\in A\\), the variable \\(\\omega\\mapsto a\\) is local.</p>",
+    "proof": "<p>Take the empty site set in <a href=\"#X013234N00006\">the locality condition</a>. The values coincide on any two outcomes regardless of their entries.</p>"
+  },
+  {
+    "id": "X013234N00020",
+    "start": 65,
+    "end": 67,
+    "name": "Discrete.IsLocal.of_factorsThrough",
+    "kind": "Theorem",
+    "title": "Locality passes to factors",
+    "body": "<p>If \\(X\\) is local and \\(Y\\) factors through \\(X\\), then \\(Y\\) is local.</p>",
+    "proof": "<p>Choose a finite set \\(I\\) determining \\(X\\). Agreement on \\(I\\) implies equality of \\(X\\) and therefore equality of \\(Y\\) by factorization. Thus \\(I\\) also witnesses <a href=\"#X013234N00006\">locality</a> for \\(Y\\).</p>"
+  },
+  {
+    "id": "X013234N00021",
+    "start": 69,
+    "end": 70,
+    "name": "Discrete.IsLocal.comp",
+    "kind": "Theorem",
+    "title": "Postcomposition preserves locality",
+    "body": "<p>If \\(X:\\Omega\\to A\\) is local and \\(f:A\\to B\\) is any map, then \\(f\\circ X\\) is local.</p>",
+    "proof": "<p>Equal values of \\(X\\) give equal images under \\(f\\), so \\(f\\circ X\\) factors through \\(X\\). Apply <a href=\"#X013234N00020\">locality of factors</a>.</p>"
+  },
+  {
+    "id": "X013234N00022",
+    "start": 72,
+    "end": 76,
+    "name": "Discrete.IsLocal.exists_dependsOn_and",
+    "kind": "Theorem",
+    "title": "One set of dependence for two local variables",
+    "body": "<p>If \\(X\\) and \\(Y\\) are local, there exists a finite set \\(I\\) on which both depend.</p>",
+    "proof": "<p>Choose finite sets \\(J\\) and \\(K\\) determining \\(X\\) and \\(Y\\) by <a href=\"#X013234N00006\">locality</a>. Their union \\(I\\) is finite, and agreement on it implies agreement on both \\(J\\) and \\(K\\).</p>"
+  },
+  {
+    "id": "X013234N00023",
+    "start": 78,
+    "end": 80,
+    "name": "Discrete.IsLocal.prodMk",
+    "kind": "Theorem",
+    "title": "Pairs of local variables",
+    "body": "<p>If \\(X\\) and \\(Y\\) are local, their <a href=\"#X013234N00007\">pair</a> is local.</p>",
+    "proof": "<p>Take <a href=\"#X013234N00022\">a common finite set</a> determining both. Agreement there gives equality in both components and thus equality of the pair.</p>"
+  },
+  {
+    "id": "X013234N00024",
+    "start": 82,
+    "end": 83,
+    "name": "Discrete.IsLocal.add",
+    "kind": "Theorem",
+    "title": "Pointwise sums of local variables",
+    "body": "<p>For local variables \\(X,X'\\) valued in a set with an addition operation, \\(X+X'\\) is local.</p>",
+    "proof": "<p>The <a href=\"#X013234N00023\">pair</a> is local. Compose it with \\((x,x')\\mapsto x+x'\\) and use <a href=\"#X013234N00021\">locality under composition</a>.</p>"
+  },
+  {
+    "id": "X013234N00025",
+    "start": 85,
+    "end": 86,
+    "name": "Discrete.IsLocal.sub",
+    "kind": "Theorem",
+    "title": "Pointwise differences of local variables",
+    "body": "<p>For local variables \\(X,X'\\) valued in a set with a subtraction operation, \\(X-X'\\) is local.</p>",
+    "proof": "<p>Apply <a href=\"#X013234N00021\">postcomposition</a> to the <a href=\"#X013234N00023\">local pair</a> \\((X,X')\\) using \\((x,x')\\mapsto x-x'\\).</p>"
+  },
+  {
+    "id": "X013234N00026",
+    "start": 88,
+    "end": 91,
+    "name": "Discrete.IsLocal.finite_range",
+    "kind": "Theorem",
+    "title": "Finite range of a local variable",
+    "body": "<p>The range of every local variable \\(X:\\Omega\\to A\\) is finite.</p>",
+    "proof": "<p>By <a href=\"#X013234N00016\">finite pattern representation</a>, write \\(X=f\\circ P_I\\). Its range is contained in \\(f(\\mathcal P_I)\\), which is finite because <a href=\"#X013234N00004\">the pattern set</a> is finite.</p>"
+  },
+  {
+    "id": "X013234N00027",
+    "start": 93,
+    "end": 97,
+    "name": "Discrete.exists_disjoint_pattern_equiv",
+    "kind": "Theorem",
+    "title": "Realizing a finite set on unused sites",
+    "body": "<p>For every finite nonempty set \\(A\\) and every finite site set \\(I\\), there exists a finite \\(J\\) disjoint from \\(I\\) with a bijection \\(\\mathcal P_J\\simeq A\\).</p>",
+    "proof": "<p>Choose \\(j\\in\\mathbf N\\) outside the finite set of second coordinates of sites in \\(I\\). Since \\(\\#A&gt;0\\), \\(n=(\\#A,j)\\) is a <a href=\"#X013234N00001\">site</a>. Take \\(J=\\{n\\}\\), which is disjoint from \\(I\\). Its pattern set is a single <a href=\"#X013234N00002\">alphabet</a> of size \\(\\#A\\), so finite cardinality gives the required bijection.</p>"
+  },
+  {
+    "id": "X013234N00028",
+    "start": 99,
+    "end": 101,
+    "name": "Discrete.IsLocalPermOn",
+    "kind": "Definition",
+    "title": "A permutation acting within a finite pattern",
+    "body": "<p>A permutation \\(g\\) of \\(\\Omega\\) is local on a finite site set \\(I\\) if \\((g\\omega)(n)=\\omega(n)\\) whenever \\(n\\notin I\\) and \\(P_I\\circ g\\) depends on \\(I\\). Thus exterior sites stay fixed and the new pattern on \\(I\\) is determined by the old pattern there.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00029",
+    "start": 108,
+    "end": 111,
+    "name": "Discrete.IsLocalPermOn.exists_perm",
+    "kind": "Theorem",
+    "title": "The permutation induced on patterns",
+    "body": "<p>If \\(g\\) is local on \\(I\\), some permutation \\(e\\) of \\(\\mathcal P_I\\) satisfies \\(P_I(g\\omega)=e(P_I(\\omega))\\) for all \\(\\omega\\).</p>",
+    "proof": "<p>The <a href=\"#X013234N00028\">dependence requirement</a> and <a href=\"#X013234N00012\">pattern representation</a> give a map \\(e\\) with this identity. Since \\(g\\) and <a href=\"#X013234N00010\">the restriction</a> are onto, so is \\(e\\circ P_I\\), hence \\(e\\). A surjective self-map of the finite set \\(\\mathcal P_I\\) is bijective.</p>"
+  },
+  {
+    "id": "X013234N00030",
+    "start": 113,
+    "end": 115,
+    "name": "Discrete.IsLocalPermOn.mul",
+    "kind": "Theorem",
+    "title": "Composition on a fixed site set",
+    "body": "<p>If \\(g\\) and \\(k\\) are local on \\(I\\), then \\(gk=g\\circ k\\) is local on \\(I\\).</p>",
+    "proof": "<p>At a site outside \\(I\\) neither permutation changes the value. If two outcomes agree on \\(I\\), their images under \\(k\\) agree there by <a href=\"#X013234N00028\">locality on \\(I\\)</a>, and applying \\(g\\) preserves this agreement. Both conditions hold for the composite.</p>"
+  },
+  {
+    "id": "X013234N00031",
+    "start": 117,
+    "end": 123,
+    "name": "Discrete.IsLocalPermOn.inv",
+    "kind": "Theorem",
+    "title": "Inversion on a fixed site set",
+    "body": "<p>If \\(g\\) is local on \\(I\\), then \\(g^{-1}\\) is local on \\(I\\).</p>",
+    "proof": "<p>For \\(n\\notin I\\), applying exterior fixation to \\(g^{-1}\\omega\\) gives \\((g^{-1}\\omega)(n)=(gg^{-1}\\omega)(n)=\\omega(n)\\). By <a href=\"#X013234N00029\">the induced permutation</a>, \\(e(P_I(g^{-1}\\omega))=P_I(\\omega)\\). Equal input patterns therefore give equal inverse-image patterns by injectivity of \\(e\\).</p>"
+  },
+  {
+    "id": "X013234N00032",
+    "start": 125,
+    "end": 131,
+    "name": "Discrete.IsLocalPermOn.mono",
+    "kind": "Theorem",
+    "title": "Enlarging the sites of a local permutation",
+    "body": "<p>For finite \\(I\\subseteq J\\), a permutation local on \\(I\\) is local on \\(J\\).</p>",
+    "proof": "<p>A site outside \\(J\\) is outside \\(I\\) and is fixed. If outcomes agree on \\(J\\), then they agree on \\(I\\), so <a href=\"#X013234N00028\">the transformed patterns</a> agree there too. On \\(J\\setminus I\\) the original entries remain unchanged and equal. This proves the new dependence condition.</p>"
+  },
+  {
+    "id": "X013234N00033",
+    "start": 135,
+    "end": 139,
+    "name": "Discrete.localPerms",
+    "kind": "Definition",
+    "title": "The group of local permutations",
+    "body": "<p>Let \\(\\mathcal G\\) be the set of permutations of \\(\\Omega\\) that are <a href=\"#X013234N00028\">local on some finite set</a>. It is a subgroup of the permutation group of \\(\\Omega\\).</p>",
+    "proof": "<p>The identity is local on the empty set. Given two permutations local on \\(I\\) and \\(J\\), <a href=\"#X013234N00032\">enlarge</a> both sets to \\(I\\cup J\\). Their <a href=\"#X013234N00030\">product</a> is local there. <a href=\"#X013234N00031\">Inverses</a> remain local on the original set, proving the subgroup conditions.</p>"
+  },
+  {
+    "id": "X013234N00034",
+    "start": 141,
+    "end": 141,
+    "name": "Discrete.LocalPerm",
+    "kind": "Notation",
+    "title": "Local permutations as group elements",
+    "body": "<p>A local permutation is an element of <a href=\"#X013234N00033\">the subgroup \\(\\mathcal G\\)</a>, with composition and inverse inherited from permutations of \\(\\Omega\\). This notation allows the same group to act on variables and on relations among outcomes.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013234N00035",
+    "start": 143,
+    "end": 147,
+    "name": "Discrete.localPermsOn",
+    "kind": "Definition",
+    "title": "The subgroup attached to a finite pattern",
+    "body": "<p>For a finite site set \\(I\\), let \\(\\mathcal G_I\\) consist of the elements of \\(\\mathcal G\\) that are local on \\(I\\). It is a subgroup of \\(\\mathcal G\\).</p>",
+    "proof": "<p>The identity leaves all sites fixed, and its output pattern <a href=\"#X013234N00013\">depends on \\(I\\)</a>. The <a href=\"#X013234N00030\">composition</a> and <a href=\"#X013234N00031\">inverse</a> results give closure at the same set \\(I\\).</p>"
+  },
+  {
+    "id": "X013234N00036",
+    "start": 151,
+    "end": 152,
+    "name": "Discrete.localPermsOn_mono",
+    "kind": "Theorem",
+    "title": "Inclusion of local permutation groups",
+    "body": "<p>If \\(I\\subseteq J\\) are finite site sets, then \\(\\mathcal G_I\\subseteq\\mathcal G_J\\).</p>",
+    "proof": "<p>Every element <a href=\"#X013234N00035\">local on \\(I\\)</a> is also <a href=\"#X013234N00032\">local on the larger set</a>, giving the group inclusion.</p>"
+  },
+  {
+    "id": "X013234N00037",
+    "start": 154,
+    "end": 154,
+    "name": "Discrete.LocalPerm.exists_mem_localPermsOn",
+    "kind": "Theorem",
+    "title": "Every local permutation belongs to a finite-stage subgroup",
+    "body": "<p>For each \\(g\\in\\mathcal G\\), some finite site set \\(I\\) satisfies \\(g\\in\\mathcal G_I\\).</p>",
+    "proof": "<p>Membership in <a href=\"#X013234N00033\">the local permutation group</a> supplies a finite witness \\(I\\). This is exactly the condition for <a href=\"#X013234N00035\">membership in \\(\\mathcal G_I\\)</a>.</p>"
+  },
+  {
+    "id": "X013234N00038",
+    "start": 156,
+    "end": 161,
+    "name": "Instance at 156",
+    "kind": "Lemma",
+    "title": "Finiteness at a fixed set of sites",
+    "body": "<p>For every finite site set \\(I\\), the group \\(\\mathcal G_I\\) is finite.</p>",
+    "proof": "<p>For \\(g\\in\\mathcal G_I\\) choose <a href=\"#X013234N00029\">the induced permutation</a> \\(e_g\\) of \\(\\mathcal P_I\\). <a href=\"#X013234N00009\">Reconstruction</a> using the fixed exterior gives</p><div class=\"formula\">\\(g\\omega=\\omega[I\\gets e_g(P_I(\\omega))].\\)</div><p>Consequently \\(e_g=e_h\\) implies \\(g=h\\). The map \\(g\\mapsto e_g\\) embeds \\(\\mathcal G_I\\) in the finite set of permutations of \\(\\mathcal P_I\\).</p>"
+  },
+  {
+    "id": "X013234N00039",
+    "start": 163,
+    "end": 169,
+    "name": "Discrete.exists_mem_localPermsOn_pattern",
+    "kind": "Theorem",
+    "title": "Lifting a pattern permutation",
+    "body": "<p>Given a permutation \\(e\\) of \\(\\mathcal P_I\\) there exists \\(g\\in\\mathcal G_I\\) with \\(P_I(g\\omega)=e(P_I(\\omega))\\) for every \\(\\omega\\).</p>",
+    "proof": "<p>Split \\(\\Omega\\) into the product of its coordinates on \\(I\\) and on \\(\\mathcal S\\setminus I\\). Conjugate \\(e\\times\\mathrm{id}\\) by this decomposition to obtain a permutation \\(g\\) of \\(\\Omega\\). It fixes each exterior site, and its new pattern is \\(e\\) applied to the original pattern. Thus \\(g\\) satisfies <a href=\"#X013234N00028\">both locality conditions</a> and belongs to <a href=\"#X013234N00035\">the required subgroup</a>.</p>"
+  },
+  {
+    "id": "X013234N00040",
+    "start": 171,
+    "end": 174,
+    "name": "Instance at 171",
+    "kind": "Definition",
+    "title": "The action on variables",
+    "body": "<p>For \\(g\\in\\mathcal G\\) and \\(X:\\Omega\\to A\\) define \\(g\\cdot X=X\\circ g^{-1}\\). This is a left action of <a href=\"#X013234N00033\">the local permutation group</a>.</p>",
+    "proof": "<p>The identity fixes \\(X\\). The formula \\((gk)^{-1}=k^{-1}g^{-1}\\) gives \\((gk)\\cdot X=X\\circ k^{-1}\\circ g^{-1}=g\\cdot(k\\cdot X)\\).</p>"
+  },
+  {
+    "id": "X013234N00041",
+    "start": 176,
+    "end": 179,
+    "name": "Instance at 176",
+    "kind": "Definition",
+    "title": "The action on equivalence relations",
+    "body": "<p>For \\(g\\in\\mathcal G\\) and an equivalence relation \\(R\\) on \\(\\Omega\\), let \\(\\omega\\,(g\\cdot R)\\,\\omega'\\) mean \\(g^{-1}\\omega\\,R\\,g^{-1}\\omega'\\). This defines a left action on equivalence relations.</p>",
+    "proof": "<p>Pullback preserves reflexivity, symmetry and transitivity. The identity pullback leaves \\(R\\) unchanged and \\((gk)^{-1}=k^{-1}g^{-1}\\) gives \\((gk)\\cdot R=g\\cdot(k\\cdot R)\\), as in <a href=\"#X013234N00040\">the action on variables</a>.</p>"
+  },
+  {
+    "id": "X013234N00042",
+    "start": 181,
+    "end": 182,
+    "name": "Discrete.LocalPerm.smul_pair",
+    "kind": "Theorem",
+    "title": "The action respects pairs",
+    "body": "<p>For \\(g\\in\\mathcal G\\) and any two variables \\(X,Y\\), one has \\(g\\cdot(X,Y)=(g\\cdot X,g\\cdot Y)\\).</p>",
+    "proof": "<p>By <a href=\"#X013234N00040\">the action formula</a>, both sides evaluate at \\(\\omega\\) to \\((X(g^{-1}\\omega),Y(g^{-1}\\omega))\\).</p>"
+  },
+  {
+    "id": "X013234N00043",
+    "start": 184,
+    "end": 186,
+    "name": "Discrete.LocalPerm.smul_pair_eq_iff",
+    "kind": "Theorem",
+    "title": "Equality of a transformed pair",
+    "body": "<p>For \\(g\\in\\mathcal G\\) and variables \\(X,X'\\) in one target and \\(Y,Y'\\) in another, \\(g\\cdot(X,Y)=(X',Y')\\) if and only if \\(g\\cdot X=X'\\) and \\(g\\cdot Y=Y'\\).</p>",
+    "proof": "<p>Rewrite by <a href=\"#X013234N00042\">the pair formula</a>. Projecting the equality gives both component equalities, which conversely determine the pair at every outcome.</p>"
+  },
+  {
+    "id": "X013234N00044",
+    "start": 188,
+    "end": 189,
+    "name": "Discrete.smul_eq_self_of_factorsThrough",
+    "kind": "Theorem",
+    "title": "Fixing a variable fixes its factors",
+    "body": "<p>If \\(Y\\) factors through \\(X\\) and \\(g\\cdot X=X\\), then \\(g\\cdot Y=Y\\).</p>",
+    "proof": "<p>For each outcome \\(\\omega\\), <a href=\"#X013234N00040\">the action</a> gives \\(X(g^{-1}\\omega)=X(\\omega)\\). Factorization implies \\(Y(g^{-1}\\omega)=Y(\\omega)\\) and hence the assertion.</p>"
+  },
+  {
+    "id": "X013234N00045",
+    "start": 191,
+    "end": 193,
+    "name": "Discrete.exists_perm_smul_pattern",
+    "kind": "Theorem",
+    "title": "The action on a pattern variable",
+    "body": "<p>For \\(g\\in\\mathcal G_I\\), there exists a permutation \\(e\\) of \\(\\mathcal P_I\\) with \\(g\\cdot P_I=e\\circ P_I\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013234N00029\">the induced permutation lemma</a> to <a href=\"#X013234N00031\">the inverse</a> \\(g^{-1}\\). Its forward pattern formula is \\(P_I\\circ g^{-1}=e\\circ P_I\\), as required by <a href=\"#X013234N00040\">the action convention</a>.</p>"
+  },
+  {
+    "id": "X013234N00046",
+    "start": 195,
+    "end": 200,
+    "name": "Discrete.dependsOn_smul",
+    "kind": "Theorem",
+    "title": "Preservation of a set of dependence",
+    "body": "<p>If \\(g\\in\\mathcal G_I\\) and \\(X\\) depends on \\(I\\), then \\(g\\cdot X\\) depends on \\(I\\).</p>",
+    "proof": "<p>When two outcomes agree on \\(I\\), so do their images under <a href=\"#X013234N00031\">the inverse permutation</a>. By <a href=\"#X013234N00011\">the factorization criterion</a>, \\(X\\) agrees on those images. Thus <a href=\"#X013234N00040\">the transformed variable</a> agrees on the original two outcomes.</p>"
+  },
+  {
+    "id": "X013234N00047",
+    "start": 202,
+    "end": 206,
+    "name": "Discrete.IsLocal.exists_dependsOn_mem_localPermsOn",
+    "kind": "Theorem",
+    "title": "A common site set for a variable and a permutation",
+    "body": "<p>For a local variable \\(X\\) and \\(g\\in\\mathcal G\\) there is a finite \\(I\\) determining \\(X\\) with \\(g\\in\\mathcal G_I\\).</p>",
+    "proof": "<p>Choose a finite set \\(J\\) determining \\(X\\) and <a href=\"#X013234N00037\">a finite set \\(K\\) for \\(g\\)</a>. The union \\(I=J\\cup K\\) still determines \\(X\\), and <a href=\"#X013234N00036\">subgroup inclusion</a> gives \\(g\\in\\mathcal G_I\\).</p>"
+  },
+  {
+    "id": "X013234N00048",
+    "start": 208,
+    "end": 210,
+    "name": "Discrete.IsLocal.smul",
+    "kind": "Theorem",
+    "title": "Local variables are stable under the group action",
+    "body": "<p>For every <a href=\"#X013234N00006\">local variable</a> \\(X\\) and \\(g\\in\\mathcal G\\), the variable \\(g\\cdot X\\) is local.</p>",
+    "proof": "<p>Take <a href=\"#X013234N00047\">a common finite site set</a> \\(I\\) for \\(X\\) and \\(g\\). The <a href=\"#X013234N00046\">preservation lemma</a> gives dependence of \\(g\\cdot X\\) on \\(I\\), proving locality.</p>"
+  }
+]

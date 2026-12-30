@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X013232N00001",
+    "start": 9,
+    "end": 9,
+    "name": "Discrete.IsBalanced",
+    "kind": "Definition",
+    "title": "Balanced maps",
+    "body": "<p>A map \\(f:A\\to B\\) is balanced if there exist a set \\(C\\) and a map \\(r:A\\to C\\) such that</p><div class=\"formula\">\\(A\\longrightarrow B\\times C,\\qquad a\\longmapsto(f(a),r(a))\\)</div><p>is bijective. In particular the same set \\(C\\) parametrizes every fibre of \\(f\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013232N00002",
+    "start": 11,
+    "end": 11,
+    "name": "Discrete.isBalanced_fst",
+    "kind": "Theorem",
+    "title": "Balance of the first projection",
+    "body": "<p>For any sets \\(A,B\\), the first projection \\(A\\times B\\to A\\) is balanced.</p>",
+    "proof": "<p>Use the second projection as the complementary map in <a href=\"#X013232N00001\">the definition</a>. The paired map is the identity of \\(A\\times B\\).</p>"
+  },
+  {
+    "id": "X013232N00003",
+    "start": 13,
+    "end": 13,
+    "name": "Discrete.isBalanced_snd",
+    "kind": "Theorem",
+    "title": "Balance of the second projection",
+    "body": "<p>For any sets \\(A,B\\), the second projection \\(A\\times B\\to B\\) is balanced.</p>",
+    "proof": "<p>Pair it with the first projection. The resulting map \\((a,b)\\mapsto(b,a)\\) is a bijection with inverse given by swapping again, as required for <a href=\"#X013232N00001\">balance</a>.</p>"
+  },
+  {
+    "id": "X013232N00004",
+    "start": 17,
+    "end": 18,
+    "name": "Discrete.IsBalanced.of_bijective",
+    "kind": "Theorem",
+    "title": "Bijections are balanced",
+    "body": "<p>Every bijection \\(f:A\\to B\\) is balanced.</p>",
+    "proof": "<p>Take \\(C\\) to be a singleton with element \\(*\\). Then \\(a\\mapsto(f(a),*)\\) has inverse \\((b,*)\\mapsto f^{-1}(b)\\) and gives <a href=\"#X013232N00001\">the required decomposition</a>.</p>"
+  },
+  {
+    "id": "X013232N00005",
+    "start": 20,
+    "end": 22,
+    "name": "Discrete.IsBalanced.comp",
+    "kind": "Theorem",
+    "title": "Composites of balanced maps",
+    "body": "<p>If \\(f:A\\to B\\) and \\(g:B\\to C\\) are balanced, then \\(g\\circ f\\) is balanced.</p>",
+    "proof": "<p>Choose <a href=\"#X013232N00001\">product descriptions</a> \\(a\\mapsto(f(a),r(a))\\) and \\(b\\mapsto(g(b),s(b))\\). Apply the second to the first component of the first and reassociate the factors. This gives the bijection</p><div class=\"formula\">\\(a\\longmapsto\\big(g(f(a)),(s(f(a)),r(a))\\big),\\)</div><p>which exhibits the claimed balance.</p>"
+  },
+  {
+    "id": "X013232N00006",
+    "start": 24,
+    "end": 25,
+    "name": "Discrete.IsBalanced.prodMap",
+    "kind": "Theorem",
+    "title": "Products of two balanced maps",
+    "body": "<p>For balanced \\(f:A\\to B\\) and \\(g:C\\to D\\), the map \\(f\\times g:A\\times C\\to B\\times D\\) is balanced.</p>",
+    "proof": "<p>Take <a href=\"#X013232N00001\">complementary maps</a> \\(r,s\\) for \\(f,g\\). The product of the two bijections, followed by an exchange of the middle coordinates, sends \\((a,c)\\) to \\(((f(a),g(c)),(r(a),s(c)))\\). This is a product description of \\(f\\times g\\).</p>"
+  },
+  {
+    "id": "X013232N00007",
+    "start": 27,
+    "end": 30,
+    "name": "Discrete.IsBalanced.piMap",
+    "kind": "Theorem",
+    "title": "Coordinatewise balance in an arbitrary product",
+    "body": "<p>For any index set \\(I\\) and balanced maps \\(f_i:A_i\\to B_i\\) for \\(i\\in I\\), the map \\(\\prod_i A_i\\to\\prod_i B_i\\) taking \\((a_i)\\) to \\((f_i(a_i))\\) is balanced.</p>",
+    "proof": "<p>For each \\(i\\) choose \\(r_i:A_i\\to C_i\\) such that \\((f_i,r_i)\\) is <a href=\"#X013232N00001\">bijective</a>. Taking products of these bijections and separating the \\(B_i\\) and \\(C_i\\) coordinates gives a bijection to \\((\\prod_i B_i)\\times(\\prod_i C_i)\\) with the indicated first component.</p>"
+  },
+  {
+    "id": "X013232N00008",
+    "start": 32,
+    "end": 34,
+    "name": "Discrete.IsBalanced.surjective",
+    "kind": "Theorem",
+    "title": "Surjectivity with a nonempty domain",
+    "body": "<p>If \\(A\\) is nonempty and \\(f:A\\to B\\) is balanced, then \\(f\\) is surjective.</p>",
+    "proof": "<p>For a <a href=\"#X013232N00001\">complement</a> \\(r:A\\to C\\) take \\(a_0\\in A\\), so \\(r(a_0)\\in C\\). Given \\(b\\in B\\), the preimage of \\((b,r(a_0))\\) under \\((f,r)\\) maps to \\(b\\).</p>"
+  },
+  {
+    "id": "X013232N00009",
+    "start": 36,
+    "end": 43,
+    "name": "Discrete.IsBalanced.card_mul",
+    "kind": "Theorem",
+    "title": "A counting identity for inverse images",
+    "body": "<p>Let \\(f:A\\to B\\) be balanced and \\(S\\subseteq B\\). Write \\(n(X)\\) for the cardinality of a finite set and zero for an infinite set. Then</p><div class=\"formula\">\\(n(f^{-1}(S))\\,n(B)=n(S)\\,n(A).\\)</div>",
+    "proof": "<p>Under a <a href=\"#X013232N00001\">product description</a> \\(A\\simeq B\\times C\\), the subset \\(f^{-1}(S)\\) corresponds to \\(S\\times C\\). Natural cardinality \\(n\\) is multiplicative on products, including when a factor is empty or infinite. Hence both sides equal \\(n(S)n(C)n(B)\\).</p>"
+  },
+  {
+    "id": "X013232N00010",
+    "start": 45,
+    "end": 48,
+    "name": "Discrete.IsBalanced.of_surjective_addMonoidHom",
+    "kind": "Theorem",
+    "title": "Balance of surjective additive homomorphisms",
+    "body": "<p>Let \\(f:A\\to B\\) be a surjective homomorphism of additive groups. Then \\(f\\) is balanced.</p>",
+    "proof": "<p>For each \\(b\\) choose \\(a_b\\) with \\(f(a_b)=b\\). Translation \\(x\\mapsto -a_b+x\\) identifies \\(f^{-1}(b)\\) with \\(\\ker f\\), with inverse \\(z\\mapsto a_b+z\\). Combining these bijections gives \\(x\\mapsto(f(x),-a_{f(x)}+x)\\) from \\(A\\) onto \\(B\\times\\ker f\\), bijective by the displayed inverse on each fibre. This proves <a href=\"#X013232N00001\">balance</a>.</p>"
+  },
+  {
+    "id": "X013232N00011",
+    "start": 52,
+    "end": 56,
+    "name": "Discrete.IsBalanced.card_fibre",
+    "kind": "Theorem",
+    "title": "The common size of the fibres",
+    "body": "<p>For a finite nonempty \\(A\\) and a balanced \\(f:A\\to B\\), every \\(b\\in B\\) has</p><div class=\"formula\">\\(\\# f^{-1}(\\{b\\})=\\frac{\\#A}{\\#B}.\\)</div>",
+    "proof": "<p>By <a href=\"#X013232N00008\">surjectivity</a>, \\(B\\) is finite and nonempty. Use <a href=\"#X013232N00009\">the counting identity</a> on \\(\\{b\\}\\) to get \\(\\#f^{-1}(\\{b\\})\\cdot\\#B=\\#A\\). As \\(\\#B&gt;0\\), division is exact.</p>"
+  },
+  {
+    "id": "X013232N00012",
+    "start": 58,
+    "end": 60,
+    "name": "Discrete.IsBalanced.exists_perm",
+    "kind": "Theorem",
+    "title": "Matching two balanced maps by a permutation",
+    "body": "<p>Let \\(A\\) be finite and nonempty. If \\(f,f':A\\to B\\) are balanced, there is a permutation \\(e\\) of \\(A\\) such that \\(f\\circ e=f'\\).</p>",
+    "proof": "<p>For each \\(b\\in B\\), the fibres of \\(f'\\) and \\(f\\) at \\(b\\) have <a href=\"#X013232N00011\">the same cardinality</a>. Choose a bijection from the former fibre to the latter. The fibres in each family partition \\(A\\), so these bijections combine into a permutation \\(e\\). Its construction gives \\(f(e(a))=f'(a)\\).</p>"
+  },
+  {
+    "id": "X013232N00013",
+    "start": 62,
+    "end": 67,
+    "name": "Discrete.IsBalanced.of_comp",
+    "kind": "Theorem",
+    "title": "Cancellation of a balanced first map",
+    "body": "<p>Suppose \\(A\\) is finite and nonempty, \\(f:A\\to B\\), \\(g:B\\to C\\), and both \\(f\\) and \\(g\\circ f\\) are balanced. Then \\(g\\) is balanced.</p>",
+    "proof": "<p>By <a href=\"#X013232N00008\">surjectivity</a> of \\(f\\) and \\(g\\circ f\\), both \\(B\\) and \\(C\\) are finite and nonempty. For each \\(c\\in C\\), apply <a href=\"#X013232N00009\">the counting identity</a> to \\(f\\) and \\(g^{-1}(\\{c\\})\\), then <a href=\"#X013232N00011\">the fibre formula</a> to \\(g\\circ f\\). This gives</p><div class=\"formula\">\\(\\#g^{-1}(\\{c\\})\\,\\#A=\\#(g\\circ f)^{-1}(\\{c\\})\\,\\#B=\\frac{\\#A}{\\#C}\\,\\#B.\\)</div><p>Since \\(\\#A&gt;0\\), the fibres of \\(g\\) all have the same size \\(d\\). Identify each with a fixed \\(d\\)-element set and combine the identifications into a bijection \\(B\\simeq C\\times\\{1,\\dots,d\\}\\) with first coordinate \\(g\\).</p>"
+  },
+  {
+    "id": "X013232N00014",
+    "start": 71,
+    "end": 71,
+    "name": "Discrete.isBalanced_id",
+    "kind": "Theorem",
+    "title": "The identity is balanced",
+    "body": "<p>The identity map of any set \\(A\\) is balanced.</p>",
+    "proof": "<p>It is a bijection, so <a href=\"#X013232N00004\">the bijection criterion</a> gives balance.</p>"
+  },
+  {
+    "id": "X013232N00015",
+    "start": 73,
+    "end": 74,
+    "name": "Discrete.isBalanced_swap",
+    "kind": "Theorem",
+    "title": "Swapping coordinates is balanced",
+    "body": "<p>For any \\(A,B\\), the map \\(A\\times B\\to B\\times A\\) exchanging the coordinates is balanced.</p>",
+    "proof": "<p>Its inverse exchanges them back, so it is <a href=\"#X013232N00004\">balanced by bijectivity</a>.</p>"
+  },
+  {
+    "id": "X013232N00016",
+    "start": 76,
+    "end": 81,
+    "name": "Discrete.isBalanced_restrict",
+    "kind": "Theorem",
+    "title": "Restriction to a subfamily",
+    "body": "<p>Let \\(i:J\\to I\\) be injective and \\((A_s)_{s\\in I}\\) a family of sets. The map \\(\\prod_{s\\in I}A_s\\to\\prod_{t\\in J}A_{i(t)}\\) given by \\(a\\mapsto(a_{i(t)})_t\\) is balanced.</p>",
+    "proof": "<p>Split the product into the coordinates on \\(i(J)\\) and those on its complement. Projection to the first part is <a href=\"#X013232N00002\">balanced</a>. Since \\(i\\) is injective, reindexing this part by \\(J\\) is a <a href=\"#X013232N00004\">bijection</a>. By <a href=\"#X013232N00005\">composition</a>, the indicated restriction is balanced.</p>"
+  },
+  {
+    "id": "X013232N00017",
+    "start": 83,
+    "end": 84,
+    "name": "Discrete.isBalanced_eval",
+    "kind": "Theorem",
+    "title": "Evaluation at one coordinate",
+    "body": "<p>For any family \\((A_i)_{i\\in I}\\) and \\(s\\in I\\), the evaluation map \\(\\prod_{i\\in I}A_i\\to A_s\\) is balanced.</p>",
+    "proof": "<p>The evaluation together with the tuple of all coordinates other than \\(s\\) gives a bijection onto \\(A_s\\times\\prod_{i\\ne s} A_i\\). Reinsert the \\(s\\)th coordinate to obtain its inverse. This is <a href=\"#X013232N00001\">the balance condition</a>.</p>"
+  }
+]

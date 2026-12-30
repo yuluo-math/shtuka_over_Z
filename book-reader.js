@@ -457,14 +457,15 @@ const Book=(()=>{
     const v=vOf(sid),pack=await readVolume(v);
     const {steps,files}=pack.sections[sid];
     const text=steps.length?await renderStep(pack,sid,k):
+      '<details class="connections formalization"><summary>Formalization details</summary>'+
       files.map(i=>edition.moduleGuides[i]?`<div class="note-body">${edition.moduleGuides[i]}</div>`:'').join('')+
-      '<p class="hint">This section collects earlier material. Its sources introduce no new declaration.</p>';
+      '</details>';
     const turner=turn(sid,k,steps.length);
     const body=trail(sid)+`<div class="reading book-reading" data-section="${sid}" data-start="${k}" ${old?'id="div-'+old+'"':''}>
       <article>
       <div class="section-turn">${turner}</div>
       <header class="section-title"><div class="eyebrow">${vTitle(v)} · ${v?'Section '+short(sid):'Specifications'}</div>
-      <h1>${esc(head.title)}</h1><div class="book-tools"><span>${units(head.count,'entry','entries')}</span>${toolbar()}</div></header>
+      <h1>${esc(head.title)}</h1><div class="book-tools">${head.count?'<span>'+units(head.count,'entry','entries')+'</span>':''}${toolbar()}</div></header>
       ${sid==='11.4.1'&&k===1?openingDefinition():''}
       ${intro(sid,steps,k)}
       <div class="chapter-text">${text}</div>

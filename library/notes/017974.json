@@ -5,8 +5,8 @@
     "end": 9,
     "name": "IsSortingLattice",
     "kind": "Definition",
-    "title": "The sorting inequality",
-    "body": "<p>A lattice X with a metric d is called a <i>sorting lattice</i> here if for all x,x′,y,y′,</p><div class=\"formula\">d(x ∧ y,x′ ∧ y′)² + d(x ∨ y,x′ ∨ y′)² ≤ d(x,x′)² + d(y,y′)².</div><p>Thus sending a pair to its meet and join does not increase the Euclidean product distance.</p>",
+    "title": "Sorting in a lattice with a metric",
+    "body": "<p>A lattice \\(X\\) equipped with a metric \\(d\\) is a sorting lattice if, for all \\(x,x',y,y'\\in X\\),</p><div class=\"formula\">\\(d(x\\wedge y,x'\\wedge y')^2+d(x\\vee y,x'\\vee y')^2\\le d(x,x')^2+d(y,y')^2.\\)</div><p>Thus replacing each ordered pair by its meet and join does not increase the sum of squared distances between corresponding entries.</p>",
     "proof": ""
   },
   {
@@ -14,120 +14,120 @@
     "start": 16,
     "end": 18,
     "name": "IsSortingLattice.dist_inf_le",
-    "kind": "Lemma",
-    "title": "Distance between two meets",
-    "body": "<p>In a <a href=\"#X017974N00001\">sorting lattice</a>, d(x ∧ y,x′ ∧ y′) ≤ d(x,x′) + d(y,y′).</p>",
-    "proof": "<p>Drop the nonnegative join term from the sorting inequality. The sum of the two remaining squares on the right is at most the square of the sum of the two nonnegative distances. Taking square roots gives the result.</p>"
+    "kind": "Theorem",
+    "title": "Bounding the distance between two meets",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). For all \\(x,x',y,y'\\in X\\) one has \\(d(x\\wedge y,x'\\wedge y')\\le d(x,x')+d(y,y')\\).</p>",
+    "proof": "<p>Drop the nonnegative squared distance between the joins from the sorting inequality. The remaining square is bounded by \\(d(x,x')^2+d(y,y')^2\\), which is at most \\((d(x,x')+d(y,y'))^2\\). Take nonnegative square roots.</p>"
   },
   {
     "id": "X017974N00003",
     "start": 20,
     "end": 22,
     "name": "IsSortingLattice.dist_sup_le",
-    "kind": "Lemma",
-    "title": "Distance between two joins",
-    "body": "<p>In a <a href=\"#X017974N00001\">sorting lattice</a>, d(x ∨ y,x′ ∨ y′) ≤ d(x,x′) + d(y,y′).</p>",
-    "proof": "<p>Drop the squared meet distance from <a href=\"#X017974N00001\">the sorting bound</a>. The right side is at most (d(x,x′)+d(y,y′))². Both proposed sides are nonnegative, so one may take square roots.</p>"
+    "kind": "Theorem",
+    "title": "Bounding the distance between two joins",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). For all \\(x,x',y,y'\\in X\\) one has \\(d(x\\vee y,x'\\vee y')\\le d(x,x')+d(y,y')\\).</p>",
+    "proof": "<p>The <a href=\"#X017974N00001\">sorting inequality</a> bounds the squared distance of the joins after dropping the squared distance of the meets. Since \\(a^2+b^2\\le(a+b)^2\\) for \\(a,b\\ge0\\), this gives the square of the asserted bound. Taking square roots proves it.</p>"
   },
   {
     "id": "X017974N00004",
     "start": 24,
     "end": 24,
-    "name": "instance : TopologicalLattice X",
-    "kind": "Construction",
-    "title": "Joint continuity of the sorting operations",
-    "body": "<p>In a sorting lattice the two lattice operations are jointly continuous.</p>",
-    "proof": "<p>The <a href=\"#X017974N00002\">meet bound</a> and <a href=\"#X017974N00003\">join bound</a> are precisely the estimates in <a href=\"#V003\">the topological lattice criterion</a>. Apply it to the given metric.</p>"
+    "name": "Instance at 24",
+    "kind": "Instance",
+    "title": "Topological lattice structure from sorting",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). Both the meet and the join on \\(X\\) are jointly continuous, making \\(X\\) a topological lattice.</p>",
+    "proof": "<p>The <a href=\"#X017974N00002\">meet estimate</a> and <a href=\"#X017974N00003\">join estimate</a> supply the two bounds in the <a href=\"#V003\">distance criterion for a topological lattice</a>. Apply it to this metric.</p>"
   },
   {
     "id": "X017974N00005",
     "start": 26,
     "end": 27,
-    "name": "instance : OrderClosedTopology X",
-    "kind": "Construction",
+    "name": "Instance at 26",
+    "kind": "Instance",
     "title": "Closed order in a sorting lattice",
-    "body": "<p>The set of pairs (x,y) satisfying x ≤ y is closed in X × X for a sorting lattice X.</p>",
-    "proof": "<p>The condition is x ∧ y = x. This is equality of two continuous functions by <a href=\"#X017974N00004\">continuity of meet</a> and continuity of projection. The target is metric and hence Hausdorff, so the equalizer is closed.</p>"
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). The order relation \\(\\{(x,y):x\\le y\\}\\) is closed in \\(X\\times X\\).</p>",
+    "proof": "<p>Since \\(x\\le y\\) exactly when \\(x\\wedge y=x\\), this set is the equalizer of the <a href=\"#X017974N00004\">continuous meet</a> and first projection. Equalizers of continuous maps to a metric space are closed.</p>"
   },
   {
     "id": "X017974N00006",
     "start": 29,
     "end": 31,
     "name": "IsSortingLattice.dist_sq_add_dist_sq_le",
-    "kind": "Lemma",
-    "title": "Squared distances along an increasing triple",
-    "body": "<p>If x ≤ y ≤ z in a sorting lattice, then</p><div class=\"formula\">d(x,y)² + d(y,z)² ≤ d(x,z)².</div>",
-    "proof": "<p>Apply <a href=\"#X017974N00001\">the sorting inequality</a> to the pairs (x,y) and (z,y). Their sorted pairs are (x,y) and (y,z), while before sorting the second coordinates coincide.</p>"
+    "kind": "Theorem",
+    "title": "Squared distances on a chain of three elements",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). If \\(x\\le y\\le z\\), then</p><div class=\"formula\">\\(d(x,y)^2+d(y,z)^2\\le d(x,z)^2.\\)</div>",
+    "proof": "<p>Apply the sorting inequality to the two pairs \\((x,y)\\) and \\((z,y)\\). Their meets are \\(x,y\\) and their joins are \\(y,z\\). The second squared distance before sorting is \\(d(y,y)^2=0\\), giving the stated bound.</p>"
   },
   {
     "id": "X017974N00007",
     "start": 33,
     "end": 40,
     "name": "IsSortingLattice.dist_le_of_mem_Icc",
-    "kind": "Proposition",
-    "title": "Diameter of an order interval",
-    "body": "<p>If m ≤ x,y ≤ M in a sorting lattice, then d(x,y) ≤ d(m,M).</p>",
-    "proof": "<p>Sort (x,m) and (m,y) to obtain d(x,y)² ≤ d(m,x)² + d(m,y)². Sorting (x,M) and (M,y) yields d(x,y)² ≤ d(x,M)² + d(y,M)². Both estimates use <a href=\"#X017974N00001\">the defining inequality</a>. Add them and group the terms by x and y. Each group is at most d(m,M)² by <a href=\"#X017974N00006\">the increasing-triple estimate</a>. Divide by two and take square roots.</p>"
+    "kind": "Theorem",
+    "title": "The diameter of an order interval",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). For \\(m\\le x,y\\le M\\) in \\(X\\), \\(d(x,y)\\le d(m,M)\\).</p>",
+    "proof": "<p>Sort the pairs \\((x,m)\\) and \\((m,y)\\). Their meets both equal \\(m\\), so</p><div class=\"formula\">\\(d(x,y)^2\\le d(m,x)^2+d(m,y)^2.\\)</div><p>With \\(M\\) in place of \\(m\\) the joins coincide, giving \\(d(x,y)^2\\le d(x,M)^2+d(y,M)^2\\). Add these estimates. By the <a href=\"#X017974N00006\">chain bound</a> for \\(m\\le x\\le M\\) and \\(m\\le y\\le M\\), the sum on the right is at most \\(2d(m,M)^2\\). Cancel two and take square roots.</p>"
   },
   {
     "id": "X017974N00008",
     "start": 42,
     "end": 47,
     "name": "IsSortingLattice.dist_inf_sup",
-    "kind": "Proposition",
-    "title": "The distance between meet and join",
-    "body": "<p>For all x,y in a sorting lattice, d(x ∧ y,x ∨ y) = d(x,y).</p>",
-    "proof": "<p>Put m = x ∧ y and M = x ∨ y. Since x,y ∈ [m,M], <a href=\"#X017974N00007\">the interval bound</a> gives d(x,y) ≤ d(m,M). For the reverse comparison apply <a href=\"#X017974N00001\">sorting</a> to (w,w) and (x,y) to get</p><div class=\"formula\">d(w,m)² + d(w,M)² ≤ d(w,x)² + d(w,y)².</div><p>Sum this inequality first for w = m,M. It bounds 2d(m,M)² by the four distances squared between {m,M} and {x,y}, counted with multiplicity. Sum it next for w = x,y to bound this same sum by 2d(x,y)². This gives the reverse inequality.</p>"
+    "kind": "Theorem",
+    "title": "Distance between meet and join",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). For every \\(x,y\\in X\\) one has \\(d(x\\wedge y,x\\vee y)=d(x,y)\\).</p>",
+    "proof": "<p>Write \\(p=x\\wedge y\\) and \\(q=x\\vee y\\). The <a href=\"#X017974N00007\">interval bound</a> gives \\(d(x,y)\\le d(p,q)\\). For any \\(w\\), <a href=\"#X017974N00001\">sorting</a> the pairs \\((w,w)\\) and \\((x,y)\\) yields</p><div class=\"formula\">\\(d(w,p)^2+d(w,q)^2\\le d(w,x)^2+d(w,y)^2.\\)</div><p>At \\(w=x,y\\) these two inequalities bound the sum of the four squares joining \\(x,y\\) to \\(p,q\\) by \\(2d(x,y)^2\\). At \\(w=p,q\\) their sum bounds \\(2d(p,q)^2\\) by that same four-term sum. Combining and taking square roots yields the reverse inequality.</p>"
   },
   {
     "id": "X017974N00009",
     "start": 49,
     "end": 58,
     "name": "IsSortingLattice.map_sup_and_inf",
-    "kind": "Proposition",
-    "title": "A monotone contraction preserves meet and join on a distance-preserving pair",
-    "body": "<p>Let φ ∶ X → X′ be monotone and nonexpansive between sorting lattices. If d(x,y) ≤ d(φ(x),φ(y)), then φ(x ∨ y) = φ(x) ∨ φ(y) and φ(x ∧ y) = φ(x) ∧ φ(y).</p>",
-    "proof": "<p>Write a = φ(x ∧ y), b = φ(x) ∧ φ(y), c = φ(x) ∨ φ(y), d₀ = φ(x ∨ y). Monotonicity gives a ≤ b ≤ c ≤ d₀. By nonexpansion and <a href=\"#X017974N00008\">the meet-join formula</a> in both lattices,</p><div class=\"formula\">d(a,d₀) ≤ d(x,y) ≤ d(φ(x),φ(y)) = d(b,c).</div><p>Twice applying <a href=\"#X017974N00006\">the increasing-triple estimate</a> gives d(a,b)² + d(b,c)² + d(c,d₀)² ≤ d(a,d₀)². Consequently the two end distances vanish, yielding a = b and c = d₀.</p>"
+    "kind": "Theorem",
+    "title": "A distance-preserving pair forces preservation of its join and meet",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X017974N00001\">sorting lattice</a> with distance \\(d\\). Let \\(\\varphi\\colon X\\to X'\\) be monotone into a sorting lattice with metric \\(d'\\), and assume \\(d'(\\varphi(a),\\varphi(b))\\le d(a,b)\\) for all \\(a,b\\). If \\(d(x,y)\\le d'(\\varphi(x),\\varphi(y))\\), then</p><div class=\"formula\">\\(\\varphi(x\\vee y)=\\varphi(x)\\vee\\varphi(y),\\qquad\\varphi(x\\wedge y)=\\varphi(x)\\wedge\\varphi(y).\\)</div>",
+    "proof": "<p>Write \\(p=\\varphi(x\\wedge y)\\), \\(P=\\varphi(x)\\wedge\\varphi(y)\\), \\(Q=\\varphi(x)\\vee\\varphi(y)\\) and \\(q=\\varphi(x\\vee y)\\). Monotonicity gives \\(p\\le P\\le Q\\le q\\). Nonexpansion and <a href=\"#X017974N00008\">the meet-to-join formula</a> in both lattices give</p><div class=\"formula\">\\(d'(p,q)\\le d(x,y)\\le d'(\\varphi(x),\\varphi(y))=d'(P,Q).\\)</div><p>Applying the <a href=\"#X017974N00006\">chain inequality</a> twice gives \\(d'(p,P)^2+d'(P,Q)^2+d'(Q,q)^2\\le d'(p,q)^2\\). Hence the two outer squares vanish, so \\(p=P\\) and \\(Q=q\\).</p>"
   },
   {
     "id": "X017974N00010",
     "start": 64,
     "end": 75,
     "name": "MeasureTheory.Integrable.comp_linear",
-    "kind": "Lemma",
-    "title": "Positive-determinant substitution in the plane",
-    "body": "<p>Let f ∶ ℝ² → ℝ be Lebesgue integrable and A(a,b) = (αa+βb,γa+δb) with D = αδ−βγ &gt; 0. Then f ∘ A is integrable and</p><div class=\"formula\">∫<sub>ℝ²</sub> f(Aq) dq = (1/D) ∫<sub>ℝ²</sub> f(q) dq.</div>",
-    "proof": "<p>The matrix of A in the coordinate basis has determinant D. As D ≠ 0 the pushforward of Lebesgue measure by A is ∣D∣<sup>−1</sup> times Lebesgue measure, by the linear Haar measure formula. Here ∣D∣ = D. The new measure differs by a finite scalar, so f remains integrable against it. Pull back along the continuous A and use the pushforward integral identity.</p>"
+    "kind": "Theorem",
+    "title": "Linear change of variables on the plane",
+    "body": "<p>Let \\(f\\colon\\mathbb R^2\\to\\mathbb R\\) be Lebesgue integrable. For \\(\\alpha,\\beta,\\gamma,\\delta\\in\\mathbb R\\) suppose \\(D=\\alpha\\delta-\\beta\\gamma&gt;0\\). Put \\(g(a,b)=f(\\alpha a+\\beta b,\\gamma a+\\delta b)\\). Then \\(g\\) is integrable and</p><div class=\"formula\">\\(\\int_{\\mathbb R^2}g=\\frac1D\\int_{\\mathbb R^2}f.\\)</div>",
+    "proof": "<p>The linear map \\(A(a,b)=(\\alpha a+\\beta b,\\gamma a+\\delta b)\\) has determinant \\(D\\), so is invertible. The linear transformation rule for Lebesgue measure gives \\(A_*\\lambda=\\lvert D\\rvert^{-1}\\lambda=D^{-1}\\lambda\\). Thus \\(f\\) is integrable for the pushforward measure, and pulling back along the measurable map \\(A\\) gives integrability of \\(g\\). Integration against the pushforward gives the stated integral identity.</p>"
   },
   {
     "id": "X017974N00011",
     "start": 78,
     "end": 94,
     "name": "Real.integral_posPart_mul_exp",
-    "kind": "Lemma",
-    "title": "An exponential tail integral",
-    "body": "<p>For C ∈ ℝ and R ≥ 0, with u₊ = max(u,0),</p><div class=\"formula\">∫<sub>ℝ</sub> (∣a∣−R)₊ exp(C−∣a∣) da = 2 exp(C−R).</div>",
-    "proof": "<p>The integrand is even and vanishes for ∣a∣ ≤ R. Double the integral on a &gt; R and put t = a−R. It becomes 2 exp(C−R) times ∫<sub>0</sub><sup>∞</sup> t exp(−t) dt. This is Γ(2) = 1, giving the formula.</p>"
+    "kind": "Theorem",
+    "title": "An exponential integral outside a symmetric interval",
+    "body": "<p>For \\(C\\in\\mathbb R\\) and \\(R\\ge0\\), writing \\(u_+=\\max(u,0)\\),</p><div class=\"formula\">\\(\\int_{\\mathbb R}(\\lvert a\\rvert-R)_+ e^{C-\\lvert a\\rvert}\\,da=2e^{C-R}.\\)</div>",
+    "proof": "<p>The integrand is even. For \\(a\\ge0\\) it is \\((a-R)_+e^{C-a}\\), which vanishes up to \\(R\\). Translating by \\(R\\) on the remaining half-line gives</p><div class=\"formula\">\\(2\\int_R^\\infty(a-R)e^{C-a}\\,da=2e^{C-R}\\int_0^\\infty t e^{-t}\\,dt=2e^{C-R},\\)</div><p>since the last integral is \\(\\Gamma(2)=1\\).</p>"
   },
   {
     "id": "X017974N00012",
     "start": 98,
     "end": 100,
     "name": "MetricLattice.mul_layerCakeIntegrand_nonneg",
-    "kind": "Lemma",
-    "title": "Sign of the filtration moment",
-    "body": "<p>Let s ∶ ℝ → L be any map into a <a href=\"#V008\">complete metric lattice</a>. Then a D<sub>v</sub>[s](a) ≥ 0 for every a.</p>",
-    "proof": "<p>For a ≤ 0 the <a href=\"#X015636N00005\">layer-cake difference</a> is v(s(a))−v(⊤) ≤ 0 by <a href=\"#V009\">monotonicity</a>. For a &gt; 0 it equals v(s(a)) ≥ 0 by <a href=\"#V058\">nonnegativity</a>. In both cases multiplying by a gives a nonnegative result.</p>"
+    "kind": "Theorem",
+    "title": "The weighted layer-cake difference is nonnegative",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V008\">complete metric lattice</a> with valuation \\(v\\) and \\(s\\colon\\mathbb R\\to L\\) any map. For the <a href=\"#X015636N00005\">layer-cake integrand</a> one has \\(a D_v[s](a)\\ge0\\) at every real \\(a\\).</p>",
+    "proof": "<p>For \\(a\\le0\\) the difference \\(v(s(a))-v(\\top)\\) is nonpositive by <a href=\"#V009\">monotonicity</a>, so multiplication by \\(a\\) makes it nonnegative. For \\(a&gt;0\\) the difference equals \\(v(s(a))\\), which is <a href=\"#V058\">nonnegative</a>. Thus the product is nonnegative in both cases.</p>"
   },
   {
     "id": "X017974N00013",
     "start": 102,
     "end": 107,
     "name": "Antitone.integrable_mul_of_tails_le_exp",
-    "kind": "Lemma",
-    "title": "Exponential decay implies the filtration moment bound",
-    "body": "<p>Suppose s ∶ ℝ → L is antitone and ∣D<sub>v</sub>[s](a)∣ ≤ exp(C−∣a∣) for every a, with C real. Then a ↦ a D<sub>v</sub>[s](a) is integrable.</p>",
-    "proof": "<p>Its absolute value is bounded by ∣a∣ exp(C−∣a∣). This majorant is integrable by <a href=\"#X017974N00011\">the tail integral</a> at R = 0. Apply <a href=\"#X015636N00012\">the moment criterion</a>.</p>"
+    "kind": "Theorem",
+    "title": "Exponential control implies the first moment condition",
+    "body": "<p>Let \\(s\\colon\\mathbb R\\to L\\) be antitone into a complete metric lattice with valuation \\(v\\). If \\(\\lvert D_v[s](a)\\rvert\\le e^{C-\\lvert a\\rvert}\\) for all real \\(a\\) and some \\(C\\in\\mathbb R\\), then \\(a\\mapsto aD_v[s](a)\\) is Lebesgue integrable.</p>",
+    "proof": "<p>Its absolute value is bounded by \\(\\lvert a\\rvert e^{C-\\lvert a\\rvert}\\). The <a href=\"#X017974N00011\">exponential integral</a> at \\(R=0\\) gives this majorant finite positive integral \\(2e^C\\). Apply the <a href=\"#X015636N00012\">first moment criterion</a> using this integrable bound on both tails.</p>"
   },
   {
     "id": "X017974N00014",
@@ -135,8 +135,8 @@
     "end": 114,
     "name": "RealFiltration.levelGap",
     "kind": "Definition",
-    "title": "Level gap between two filtrations",
-    "body": "<p>For <a href=\"#X015636N00011\">real filtrations</a> x,y on L and (a,b) ∈ ℝ² define the level gap G<sub>xy</sub>(a,b) by</p><div class=\"formula\">r(x(a),y(b)) if b &lt; a,</div><div class=\"formula\">r(y(b),x(a)) if a ≤ b,</div><p>where r is <a href=\"#V013\">relative value</a>. Thus the higher level supplies the first argument of r, with y chosen first in a tie.</p>",
+    "title": "The gap between two levels",
+    "body": "<p>For <a href=\"#X015636N00011\">real filtrations</a> \\(x,y\\) of a complete metric lattice \\(L\\) define the level gap by</p><div class=\"formula\">\\(G_{xy}(a,b)=\\begin{cases}r(x(a),y(b))&amp;b&lt;a,\\\\r(y(b),x(a))&amp;a\\le b,\\end{cases}\\)</div><p>where \\(r\\) denotes <a href=\"#V013\">relative value</a>. Thus the higher parameter supplies the first argument of \\(r\\), and the second filtration supplies it when the levels coincide.</p>",
     "proof": ""
   },
   {
@@ -144,60 +144,60 @@
     "start": 116,
     "end": 117,
     "name": "RealFiltration.levelGap_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegative level gap",
-    "body": "<p>For every pair of levels, G<sub>xy</sub>(a,b) ≥ 0.</p>",
-    "proof": "<p>Both branches of <a href=\"#X017974N00014\">the definition</a> are nonnegative by <a href=\"#V014\">nonnegativity of relative value</a>.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of the level gap",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). The <a href=\"#X017974N00014\">level gap</a> satisfies \\(G_{xy}(a,b)\\ge0\\) for every \\((a,b)\\in\\mathbb R^2\\).</p>",
+    "proof": "<p>Each branch of the definition is a <a href=\"#V014\">nonnegative relative value</a>, so the claim holds on both sides of the diagonal and on the diagonal itself.</p>"
   },
   {
     "id": "X017974N00016",
     "start": 119,
     "end": 126,
     "name": "RealFiltration.measurable_levelGap",
-    "kind": "Lemma",
-    "title": "Measurability of the level gap",
-    "body": "<p>The real function G<sub>xy</sub> on ℝ² is measurable.</p>",
-    "proof": "<p>By <a href=\"#X015636N00004\">strong measurability of decreasing maps</a>, the step functions of x and y are strongly measurable. Precomposing with the corresponding coordinate projections preserves this property. Their two orderings as pairs are strongly measurable, so composing with <a href=\"#V044\">continuous relative value</a> gives measurable real functions. The region b &lt; a is measurable. Selecting the two expressions of <a href=\"#X017974N00014\">the gap</a> on it and its complement preserves measurability.</p>"
+    "kind": "Theorem",
+    "title": "Measurability on the plane",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). The <a href=\"#X017974N00014\">level gap</a> \\(G_{xy}\\colon\\mathbb R^2\\to\\mathbb R\\) is measurable.</p>",
+    "proof": "<p>The antitone maps \\(x,y\\) are <a href=\"#X015636N00004\">strongly measurable</a>, and composition with the respective coordinate projections gives strongly measurable maps on the plane. Pair them in either order and compose with the <a href=\"#V044\">continuous relative value</a>. This makes both branch functions measurable. The set \\(\\{(a,b):b&lt;a\\}\\) is open, so using one branch there and the second on its complement gives a measurable function.</p>"
   },
   {
     "id": "X017974N00017",
     "start": 128,
     "end": 131,
     "name": "RealFiltration.levelGap_swap",
-    "kind": "Lemma",
-    "title": "Interchanging the two levels",
-    "body": "<p>For almost every (a,b) in the plane, G<sub>xy</sub>(b,a) = G<sub>yx</sub>(a,b).</p>",
-    "proof": "<p>Off the diagonal a = b the two cases of <a href=\"#X017974N00014\">the gap definition</a> exchange, giving the same relative value. Each one-dimensional fiber of the diagonal is a singleton of measure zero. By the product measure formula the diagonal is null.</p>"
+    "kind": "Theorem",
+    "title": "Interchanging coordinates away from the diagonal",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). For Lebesgue almost every \\((a,b)\\in\\mathbb R^2\\) one has \\(G_{xy}(b,a)=G_{yx}(a,b)\\).</p>",
+    "proof": "<p>When \\(a\\ne b\\), the <a href=\"#X017974N00014\">two cases in the definition</a> interchange under swapping the coordinates and filtrations, giving equality. The diagonal is measurable and each vertical section is a singleton, so it has measure zero by the product measure theorem.</p>"
   },
   {
     "id": "X017974N00018",
     "start": 133,
     "end": 150,
     "name": "RealFiltration.integrable_and_integral_levelGap_truncate",
-    "kind": "Proposition",
-    "title": "Integrating the gap against a truncation along one line",
-    "body": "<p>Let x<sub>R</sub> be <a href=\"#X015636N00095\">the truncation</a> at R ≥ 0 and fix a ∈ ℝ. Then b ↦ G<sub>x,xᴿ</sub>(a,b) is integrable and</p><div class=\"formula\">∫<sub>ℝ</sub> G<sub>x,xᴿ</sub>(a,b) db = (∣a∣−R)₊ ∣D<sub>v</sub>[x](a)∣,</div><p>where xᴿ denotes x<sub>R</sub> in the gap subscript.</p>",
-    "proof": "<p>For a ≤ 0 put I = [a,−R]. For a &gt; 0 put I = (R,a). Using <a href=\"#X015636N00096\">the truncation steps</a> and <a href=\"#X017974N00014\">the two gap branches</a>, on I the gap equals r(⊤,x(a)) in the first case and r(x(a),⊥) in the second. These are exactly <a href=\"#X015636N00008\">the absolute layer-cake values</a>.</p><p>Outside I, the higher-level step is below the other in the lattice order by antitonicity and the two extremal values of the truncation. Hence the gap vanishes by <a href=\"#V016\">the zero criterion</a>. The function is thus constant times the indicator of the bounded measurable interval I, whose length is (∣a∣−R)₊. Integrating proves both claims.</p>"
+    "kind": "Theorem",
+    "title": "Integrating the gap against a truncation on a line",
+    "body": "<p>Let \\(x\\) be a real filtration of a complete metric lattice \\(L\\) with valuation \\(v\\), and \\(x^{[R]}\\) its <a href=\"#X015636N00095\">truncation</a> for \\(R\\ge0\\). For each real \\(a\\), the function \\(b\\mapsto G_{x,x^{[R]}}(a,b)\\) is integrable and</p><div class=\"formula\">\\(\\int_{\\mathbb R}G_{x,x^{[R]}}(a,b)\\,db=(\\lvert a\\rvert-R)_+\\lvert D_v[x](a)\\rvert.\\)</div>",
+    "proof": "<p>For fixed \\(a\\) put \\(J=[a,-R]\\) if \\(a\\le0\\) and \\(J=(R,a)\\) otherwise, interpreting intervals with reversed endpoints as empty. In the first case, for \\(b\\in J\\) the <a href=\"#X015636N00096\">truncated step</a> is \\(\\top\\) and \\(b\\ge a\\), so the <a href=\"#X017974N00014\">gap</a> is \\(r(\\top,x(a))\\). In the second case \\(b\\in J\\) gives the step \\(\\bot\\) and \\(b&lt;a\\), so it is \\(r(x(a),\\bot)\\). Both expressions are <a href=\"#X015636N00008\">the absolute layer-cake difference</a>.</p><p>Outside \\(J\\), if \\(b&lt;a\\) the truncated step is either \\(\\top\\) or \\(x(b)\\ge x(a)\\), and if \\(b\\ge a\\) it is either \\(\\bot\\) or \\(x(b)\\le x(a)\\). Hence the gap <a href=\"#V016\">vanishes</a> there. We have a constant times the indicator of a bounded measurable interval of length \\((\\lvert a\\rvert-R)_+\\), giving integrability and the formula.</p>"
   },
   {
     "id": "X017974N00019",
     "start": 152,
     "end": 163,
     "name": "RealFiltration.levelGap_le_add",
-    "kind": "Proposition",
-    "title": "A levelwise triangle estimate",
-    "body": "<p>For positive l,m with l+m = 1, put c = ma + lb. Then for all a,b,</p><div class=\"formula\">G<sub>xz</sub>(a,b) ≤ G<sub>xy</sub>(a,c) + G<sub>yz</sub>(c,b).</div>",
-    "proof": "<p>The identities a−c = l(a−b) and c−b = m(a−b) place c strictly between a,b when they differ. If b &lt; a every term in <a href=\"#X017974N00014\">the gap formula</a> takes its first branch, and <a href=\"#V020\">the triangle inequality for relative value</a> applies with middle value y(c). If a ≤ b all terms take the second branch. Apply the same inequality in reversed order and exchange the two real summands.</p>"
+    "kind": "Theorem",
+    "title": "A triangle estimate at interpolated levels",
+    "body": "<p>Let \\(x,y,z\\) be real filtrations of a complete metric lattice and let \\(\\ell,m&gt;0\\) satisfy \\(\\ell+m=1\\). For \\(a,b\\in\\mathbb R\\) set \\(c=ma+\\ell b\\). The <a href=\"#X017974N00014\">level gaps</a> satisfy</p><div class=\"formula\">\\(G_{xz}(a,b)\\le G_{xy}(a,c)+G_{yz}(c,b).\\)</div>",
+    "proof": "<p>We have \\(a-c=\\ell(a-b)\\) and \\(c-b=m(a-b)\\). If \\(b&lt;a\\) then \\(b&lt;c&lt;a\\) and the estimate is the <a href=\"#V020\">relative triangle inequality</a> for \\(x(a),y(c),z(b)\\) in this order. If \\(a\\le b\\) then \\(a\\le c\\le b\\). Apply that inequality to \\(z(b),y(c),x(a)\\) and interchange the two summands. This also covers equality of all levels.</p>"
   },
   {
     "id": "X017974N00020",
     "start": 166,
     "end": 182,
     "name": "RealFiltration.integrable_and_integral_levelGap_le",
-    "kind": "Proposition",
-    "title": "An integral interpolation estimate",
-    "body": "<p>Let l,m &gt; 0 with l+m = 1. If G<sub>xy</sub> and G<sub>yz</sub> are integrable on ℝ², so is G<sub>xz</sub>, and</p><div class=\"formula\">∫ G<sub>xz</sub> ≤ (1/l)∫ G<sub>xy</sub> + (1/m)∫ G<sub>yz</sub>.</div>",
-    "proof": "<p>With c = ma+lb, the two substitutions (a,b) ↦ (a,c) and (a,b) ↦ (c,b) have positive determinants l and m respectively. By <a href=\"#X017974N00010\">the linear substitution formula</a>, the two right-hand functions of <a href=\"#X017974N00019\">the levelwise estimate</a> are integrable and their integrals have the displayed factors.</p><p>The left-hand gap is <a href=\"#X017974N00016\">measurable</a> and <a href=\"#X017974N00015\">nonnegative</a>, so domination by their sum proves integrability. Integrate the inequality and insert the two substitution formulas.</p>"
+    "kind": "Theorem",
+    "title": "Integrating the interpolation estimate",
+    "body": "<p>Let \\(x,y,z\\) be real filtrations of a complete metric lattice. Suppose \\(\\ell,m&gt;0\\), \\(\\ell+m=1\\) and \\(G_{xy},G_{yz}\\) are integrable on \\(\\mathbb R^2\\). Then \\(G_{xz}\\) is integrable and</p><div class=\"formula\">\\(\\int_{\\mathbb R^2}G_{xz}\\le\\frac1\\ell\\int_{\\mathbb R^2}G_{xy}+\\frac1m\\int_{\\mathbb R^2}G_{yz}.\\)</div>",
+    "proof": "<p>Put \\(c=ma+\\ell b\\). The maps \\((a,b)\\mapsto(a,c)\\) and \\((a,b)\\mapsto(c,b)\\) have positive determinants \\(\\ell\\) and \\(m\\) respectively. By <a href=\"#X017974N00010\">linear change of variables</a>, \\(G_{xy}(a,c)\\) and \\(G_{yz}(c,b)\\) are integrable as functions of \\((a,b)\\) and their integrals are the two terms on the right. By <a href=\"#X017974N00019\">the levelwise estimate</a> their sum bounds \\(G_{xz}\\), which is <a href=\"#X017974N00016\">measurable</a> and <a href=\"#X017974N00015\">nonnegative</a>. Domination gives its integrability, and integration gives the inequality.</p>"
   },
   {
     "id": "X017974N00021",
@@ -205,109 +205,109 @@
     "end": 195,
     "name": "RealFiltration.integrable_levelGap",
     "kind": "Theorem",
-    "title": "Integrability of every level gap",
-    "body": "<p>For all filtrations x,y the function G<sub>xy</sub> is integrable on ℝ².</p>",
-    "proof": "<p>First consider y = 0. The truncation at zero is the zero filtration by <a href=\"#X015636N00096\">its step formula</a>. By <a href=\"#X017974N00018\">the line calculation</a> each section in b is integrable and its integral is ∣a D<sub>v</sub>[x](a)∣. As the gap is <a href=\"#X017974N00015\">nonnegative</a>, this is also the integral of the absolute value. The outer function is integrable by <a href=\"#X015636N00011\">the moment axiom</a>. With <a href=\"#X017974N00016\">measurability</a>, the product-integrability criterion now gives integrability of G<sub>x0</sub>.</p><p>Interchanging variables and using <a href=\"#X017974N00017\">almost-everywhere symmetry</a> gives integrability of G<sub>0y</sub>. Apply <a href=\"#X017974N00020\">the integral interpolation estimate</a> with middle filtration zero and l = m = 1/2.</p>"
+    "title": "Integrability of the level gap",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). For all such \\(x,y\\), the function \\(G_{xy}\\) is integrable on \\(\\mathbb R^2\\).</p>",
+    "proof": "<p>First, <a href=\"#X015636N00096\">truncation at radius zero</a> is the zero filtration. By <a href=\"#X017974N00018\">integration against a truncation</a>, every line \\(b\\mapsto G_{x0}(a,b)\\) is integrable and its integral is \\(\\lvert aD_v[x](a)\\rvert\\). Since the gap is <a href=\"#X017974N00015\">nonnegative</a>, this also computes the integral of the absolute value. The expression is integrable in \\(a\\) by the <a href=\"#X015636N00011\">filtration moment condition</a>. Together with <a href=\"#X017974N00016\">measurability</a> the product integrability criterion gives integrability of \\(G_{x0}\\).</p><p>Apply this to \\(y\\) and swap the coordinates. The <a href=\"#X017974N00017\">almost everywhere symmetry</a> gives integrability of \\(G_{0y}\\). Now use the <a href=\"#X017974N00020\">integral interpolation estimate</a> with intermediate filtration zero and \\(\\ell=m=1/2\\) to get integrability of \\(G_{xy}\\).</p>"
   },
   {
     "id": "X017974N00022",
     "start": 197,
     "end": 198,
     "name": "RealFiltration.integral_levelGap_comm",
-    "kind": "Lemma",
-    "title": "Symmetry after integrating the gap",
-    "body": "<p>For every x,y, ∫<sub>ℝ²</sub> G<sub>xy</sub> = ∫<sub>ℝ²</sub> G<sub>yx</sub>.</p>",
-    "proof": "<p>Interchange the two coordinates, a measure-preserving map. By <a href=\"#X017974N00017\">the almost-everywhere swap identity</a> the new integrand agrees with G<sub>yx</sub> outside a null set. Their integrals coincide.</p>"
+    "kind": "Theorem",
+    "title": "Symmetry of the integrated gap",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). One has \\(\\int_{\\mathbb R^2}G_{xy}=\\int_{\\mathbb R^2}G_{yx}\\).</p>",
+    "proof": "<p>Product Lebesgue measure is invariant under swapping the coordinates. After this substitution the first integrand agrees almost everywhere with the second by <a href=\"#X017974N00017\">interchanging levels</a>. Almost everywhere equality gives equality of the integrals.</p>"
   },
   {
     "id": "X017974N00023",
     "start": 200,
     "end": 201,
     "name": "RealFiltration.instDist",
-    "kind": "Construction",
-    "title": "Distance proposed for the filtration space",
-    "body": "<p>For x,y ∈ Fil(L) set</p><div class=\"formula\">d(x,y) = √(2∫<sub>ℝ²</sub> G<sub>xy</sub>(a,b) da db).</div>",
-    "proof": "<p>The gap is <a href=\"#X017974N00021\">integrable</a> and <a href=\"#X017974N00015\">nonnegative</a>. Thus the integral is a finite nonnegative real and its displayed square root gives a well-defined distance function. The metric axioms will be proved in <a href=\"#X017974N00030\">the metric construction</a>.</p>"
+    "kind": "Instance",
+    "title": "Distance defined by the level gap",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). Define</p><div class=\"formula\">\\(d(x,y)=\\left(2\\int_{\\mathbb R^2}G_{xy}(a,b)\\,da\\,db\\right)^{1/2}.\\)</div><p>The gap is <a href=\"#X017974N00021\">integrable</a> and <a href=\"#X017974N00015\">nonnegative</a>, so the nonnegative square root is defined. The <a href=\"#X017974N00030\">metric theorem</a> will show that this gives a distance on the filtration space.</p>",
+    "proof": ""
   },
   {
     "id": "X017974N00024",
     "start": 205,
     "end": 205,
     "name": "RealFiltration.dist_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegativity of the proposed distance",
-    "body": "<p>For all filtrations x,y, d(x,y) ≥ 0.</p>",
-    "proof": "<p>The <a href=\"#X017974N00023\">distance</a> is a nonnegative real square root.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of the distance",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). The <a href=\"#X017974N00023\">distance defined by the gap</a> satisfies \\(d(x,y)\\ge0\\).</p>",
+    "proof": "<p>Its defining square root is the nonnegative real square root, so the resulting number is nonnegative.</p>"
   },
   {
     "id": "X017974N00025",
     "start": 207,
     "end": 208,
     "name": "RealFiltration.dist_sq_eq_integral",
-    "kind": "Lemma",
-    "title": "Squared distance as a double integral",
-    "body": "<p>For all filtrations, d(x,y)² = 2∫<sub>ℝ²</sub> G<sub>xy</sub>.</p>",
-    "proof": "<p>By <a href=\"#X017974N00015\">the gap sign</a> the integral is nonnegative. Squaring <a href=\"#X017974N00023\">its defining square root</a> therefore recovers twice the integral.</p>"
+    "kind": "Theorem",
+    "title": "The double integral for squared distance",
+    "body": "<p>Let \\(x,y\\) be real filtrations of a complete metric lattice \\(L\\). For all such \\(x,y\\),</p><div class=\"formula\">\\(d(x,y)^2=2\\int_{\\mathbb R^2}G_{xy}.\\)</div>",
+    "proof": "<p>By <a href=\"#X017974N00015\">nonnegativity of the gap</a> the integral is nonnegative. Squaring the <a href=\"#X017974N00023\">defining square root</a> therefore gives exactly the stated expression.</p>"
   },
   {
     "id": "X017974N00026",
     "start": 210,
     "end": 213,
     "name": "RealFiltration.dist_truncate_sq_eq_integral",
-    "kind": "Lemma",
-    "title": "Exact truncation error",
-    "body": "<p>For every real filtration x and R ≥ 0,</p><div class=\"formula\">d(x,x<sub>R</sub>)² = 2∫<sub>ℝ</sub> (∣a∣−R)₊ ∣D<sub>v</sub>[x](a)∣ da.</div>",
-    "proof": "<p>By <a href=\"#X017974N00025\">the squared distance formula</a> and <a href=\"#X017974N00021\">integrability</a>, Fubini’s theorem lets us integrate first in b. The value of the inner integral is <a href=\"#X017974N00018\">the line formula for truncation</a>. Substitution gives the result.</p>"
+    "kind": "Theorem",
+    "title": "The exact error of truncation",
+    "body": "<p>For a real filtration \\(x\\) of a complete metric lattice with valuation \\(v\\), and \\(R\\ge0\\),</p><div class=\"formula\">\\(d(x,x^{[R]})^2=2\\int_{\\mathbb R}(\\lvert a\\rvert-R)_+\\lvert D_v[x](a)\\rvert\\,da.\\)</div>",
+    "proof": "<p>By <a href=\"#X017974N00025\">the squared distance identity</a> the left side is twice the integral of \\(G_{x,x^{[R]}}\\). This gap is <a href=\"#X017974N00021\">integrable</a>, so Fubini's theorem permits integration in the second coordinate first. The <a href=\"#X017974N00018\">line integral formula</a> evaluates that inner integral as the displayed integrand.</p>"
   },
   {
     "id": "X017974N00027",
     "start": 215,
     "end": 217,
     "name": "RealFiltration.dist_zero_sq_eq_integral",
-    "kind": "Lemma",
-    "title": "Squared distance from zero",
-    "body": "<p>For every real filtration x,</p><div class=\"formula\">d(x,0)² = 2∫<sub>ℝ</sub> a D<sub>v</sub>[x](a) da.</div>",
-    "proof": "<p>Set R = 0 in <a href=\"#X017974N00026\">the truncation formula</a>. Truncation at zero is <a href=\"#X015636N00060\">the reference step</a> by <a href=\"#X015636N00096\">the truncation rule</a>. The integrand becomes ∣a D<sub>v</sub>[x](a)∣ and <a href=\"#X017974N00012\">its sign</a> permits removal of the absolute value.</p>"
+    "kind": "Theorem",
+    "title": "Distance to the zero filtration",
+    "body": "<p>For a real filtration \\(x\\) of a complete metric lattice with valuation \\(v\\),</p><div class=\"formula\">\\(d(x,0)^2=2\\int_{\\mathbb R}aD_v[x](a)\\,da.\\)</div>",
+    "proof": "<p>At \\(R=0\\), <a href=\"#X015636N00096\">the truncation formula</a> gives the <a href=\"#X015636N00060\">zero filtration</a>. The <a href=\"#X017974N00026\">exact truncation error</a> then involves the integrand \\(\\lvert a\\rvert\\lvert D_v[x](a)\\rvert=\\lvert aD_v[x](a)\\rvert\\). By <a href=\"#X017974N00012\">nonnegativity of the weighted integrand</a>, this is \\(aD_v[x](a)\\).</p>"
   },
   {
     "id": "X017974N00028",
     "start": 219,
     "end": 228,
     "name": "RealFiltration.dist_truncate_sq_le",
-    "kind": "Lemma",
-    "title": "Exponential bound on the truncation error",
-    "body": "<p>Suppose ∣D<sub>v</sub>[x](a)∣ ≤ exp(C−∣a∣) for every a. For R ≥ 0,</p><div class=\"formula\">d(x,x<sub>R</sub>)² ≤ 4 exp(C−R).</div>",
-    "proof": "<p>The factor (∣a∣−R)₊ is nonnegative. Bound the absolute layer-cake term in <a href=\"#X017974N00026\">the truncation identity</a> by the assumed exponential. The resulting integral is 2 exp(C−R) by <a href=\"#X017974N00011\">the exponential integral formula</a>, and the outside factor two gives the stated four.</p>"
+    "kind": "Theorem",
+    "title": "Exponential decay of truncation errors",
+    "body": "<p>Let \\(x\\) be a real filtration of a complete metric lattice with valuation \\(v\\). If \\(\\lvert D_v[x](a)\\rvert\\le e^{C-\\lvert a\\rvert}\\) for all \\(a\\in\\mathbb R\\) with a fixed \\(C\\in\\mathbb R\\), then for every \\(R\\ge0\\) one has</p><div class=\"formula\">\\(d(x,x^{[R]})^2\\le4e^{C-R}.\\)</div>",
+    "proof": "<p>The integrand in <a href=\"#X017974N00026\">the exact truncation formula</a> is nonnegative and bounded by \\((\\lvert a\\rvert-R)_+e^{C-\\lvert a\\rvert}\\). The majorant is integrable with <a href=\"#X017974N00011\">integral \\(2e^{C-R}\\)</a>. Integrating the comparison and multiplying by the outer factor two gives the claim.</p>"
   },
   {
     "id": "X017974N00029",
     "start": 230,
     "end": 249,
     "name": "RealFiltration.relVal_mul_sq_le",
-    "kind": "Proposition",
-    "title": "A shifted relative value controlled by squared distance",
-    "body": "<p>For all real a and t ≥ 0 one has</p><div class=\"formula\">t² r(x(a+t),y(a)) ≤ d(x,y)².</div>",
-    "proof": "<p>Let I = [a,a+t]. On I × I, the sum G<sub>xy</sub>(u,v) + G<sub>yx</sub>(u,v) is at least r(x(a+t),y(a)). For v &lt; u the first term is r(x(u),y(v)), which dominates by antitonicity and <a href=\"#V021\">monotonicity of relative value</a>. For u ≤ v the second term is r(x(v),y(u)), which dominates for the same reason. In either case the other term is <a href=\"#X017974N00015\">nonnegative</a>.</p><p>Apply <a href=\"#X015636N00007\">the integral lower bound</a> to this square of area t² using <a href=\"#X017974N00021\">integrability</a>. The two full integrals coincide by <a href=\"#X017974N00022\">symmetry</a>, so their sum is d(x,y)² by <a href=\"#X017974N00025\">the distance formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "A squared distance bound on relative values at separated levels",
+    "body": "<p>For real filtrations \\(x,y\\) of a complete metric lattice, \\(a\\in\\mathbb R\\) and \\(t\\ge0\\),</p><div class=\"formula\">\\(t^2 r(x(a+t),y(a))\\le d(x,y)^2.\\)</div>",
+    "proof": "<p>Put \\(J=[a,a+t]\\). At \\((b,c)\\in J^2\\) with \\(c&lt;b\\), the step inequalities \\(x(a+t)\\le x(b)\\) and \\(y(c)\\le y(a)\\) show by <a href=\"#V021\">monotonicity of relative value</a> that \\(G_{xy}(b,c)\\ge r(x(a+t),y(a))\\). For \\(b\\le c\\) the analogous comparison uses \\(G_{yx}(b,c)=r(x(c),y(b))\\). By <a href=\"#X017974N00015\">nonnegativity</a>, the sum of the two gaps bounds the same constant on the whole square. Its measure is \\(t^2\\). The <a href=\"#X015636N00007\">integral lower bound</a> applied to this <a href=\"#X017974N00021\">integrable sum</a> gives</p><div class=\"formula\">\\(t^2 r(x(a+t),y(a))\\le\\int G_{xy}+\\int G_{yx}=2\\int G_{xy}=d(x,y)^2,\\)</div><p>using <a href=\"#X017974N00022\">symmetry</a> and <a href=\"#X017974N00025\">the squared distance identity</a>.</p>"
   },
   {
     "id": "X017974N00030",
     "start": 251,
     "end": 274,
     "name": "RealFiltration.instMetricSpace",
-    "kind": "Theorem",
+    "kind": "Instance",
     "title": "The filtration distance is a metric",
-    "body": "<p>The function <a href=\"#X017974N00023\">d</a> defines a metric on the real filtrations of any <a href=\"#V008\">complete metric lattice</a> L.</p>",
-    "proof": "<p>A filtration is antitone, so G<sub>xx</sub> vanishes everywhere by <a href=\"#V016\">the order criterion</a>. Thus d(x,x) = 0. Symmetry follows from <a href=\"#X017974N00022\">the integrated swap identity</a>. If d(x,y) = 0, then for every t &gt; 0, <a href=\"#X017974N00029\">the shifted bound</a> forces r(x(a+t),y(a)) = 0 at all a. By <a href=\"#V016\">the same criterion</a> and <a href=\"#X015636N00031\">the shift test</a> this gives x ≤ y. Symmetry gives y ≤ x, hence equality.</p><p>For the triangle inequality take A &gt; d(x,y) and B &gt; d(y,z). Both are positive by <a href=\"#X017974N00024\">nonnegativity</a>. In <a href=\"#X017974N00020\">the interpolation bound</a> use l = A/(A+B), m = B/(A+B) and <a href=\"#X017974N00021\">integrability of the gaps</a>. By <a href=\"#X017974N00025\">the squared distance formula</a>,</p><div class=\"formula\">d(x,z)² ≤ d(x,y)²/l + d(y,z)²/m ≤ A²/l + B²/m = (A+B)².</div><p>Taking square roots and letting A,B decrease to the respective distances proves the triangle inequality, also when one distance is zero.</p>"
+    "body": "<p>For every <a href=\"#V008\">complete metric lattice</a> \\(L\\), the <a href=\"#X017974N00023\">integrated level gap distance</a> defines a metric on \\(\\operatorname{Fil}(L)\\).</p>",
+    "proof": "<p>For \\(x=y\\), antitonicity makes the first argument of every relative value in \\(G_{xx}\\) less than or equal to the second. By <a href=\"#V016\">vanishing of relative value</a> we have \\(G_{xx}=0\\), so \\(d(x,x)=0\\). Symmetry follows from <a href=\"#X017974N00022\">symmetry of the integral</a>. If \\(d(x,y)=0\\), then <a href=\"#X017974N00029\">the two-level estimate</a> gives \\(r(x(a+t),y(a))\\le0\\) for every \\(a\\) and \\(t&gt;0\\). Nonnegativity and the <a href=\"#V016\">order criterion</a> yield \\(x(a+t)\\le y(a)\\). Thus \\(x\\le y\\) by the <a href=\"#X015636N00031\">positive shift test</a>. Symmetry gives \\(y\\le x\\), and hence equality.</p><p>For the triangle inequality choose \\(p&gt;d(x,y)\\) and \\(q&gt;d(y,z)\\). They are positive by <a href=\"#X017974N00024\">nonnegativity</a>. Apply <a href=\"#X017974N00020\">integral interpolation</a> with \\(\\ell=p/(p+q)\\) and \\(m=q/(p+q)\\). All gaps are <a href=\"#X017974N00021\">integrable</a>, so by <a href=\"#X017974N00025\">the square formula</a></p><div class=\"formula\">\\(\\begin{aligned}d(x,z)^2&amp;\\le \\frac{d(x,y)^2}{\\ell}+\\frac{d(y,z)^2}{m}\\\\&amp;\\le\\frac{p^2}{\\ell}+\\frac{q^2}{m}=(p+q)^2.\\end{aligned}\\)</div><p>Taking square roots and letting \\(p,q\\) decrease to the two distances gives the triangle inequality even if either distance vanishes.</p>"
   },
   {
     "id": "X017974N00031",
     "start": 276,
     "end": 283,
-    "name": "instance : IsSortingLattice (RealFiltration L)",
-    "kind": "Construction",
-    "title": "The filtration metric satisfies the sorting inequality",
-    "body": "<p>With <a href=\"#X017974N00030\">its metric</a> and <a href=\"#X015636N00026\">its lattice structure</a>, Fil(L) is a <a href=\"#X017974N00001\">sorting lattice</a>.</p>",
-    "proof": "<p>For every q = (a,b) we have</p><div class=\"formula\">G<sub>x∧y,x′∧y′</sub>(q) + G<sub>x∨y,x′∨y′</sub>(q) ≤ G<sub>xx′</sub>(q) + G<sub>yy′</sub>(q).</div><p>Indeed, <a href=\"#X015636N00028\">joins</a> and <a href=\"#X015636N00029\">meets</a> are pointwise. In either branch of <a href=\"#X017974N00014\">the gap</a>, apply <a href=\"#V026\">the relative-value sorting inequality</a> with the two pairs in the corresponding order. All functions are <a href=\"#X017974N00021\">integrable</a>. Integrate and multiply by two, then use <a href=\"#X017974N00025\">the squared distance identity</a>.</p>"
+    "name": "Instance at 276",
+    "kind": "Instance",
+    "title": "Sorting inequality for filtrations",
+    "body": "<p>For every complete metric lattice \\(L\\) the <a href=\"#X017974N00030\">metric</a> and <a href=\"#X015636N00026\">lattice structure</a> on \\(\\operatorname{Fil}(L)\\) make it a <a href=\"#X017974N00001\">sorting lattice</a>.</p>",
+    "proof": "<p>By <a href=\"#X015636N00028\">the join</a> and <a href=\"#X015636N00029\">meet</a> formulas, the lattice operations act levelwise. In each branch of <a href=\"#X017974N00014\">the gap definition</a>, the <a href=\"#V026\">joint relative value inequality</a> gives</p><div class=\"formula\">\\(G_{x\\wedge y,x'\\wedge y'}+G_{x\\vee y,x'\\vee y'}\\le G_{xx'}+G_{yy'}\\)</div><p>at the same pair of parameters. All four functions are <a href=\"#X017974N00021\">integrable</a>. Integrate and multiply by two. Each resulting term is the <a href=\"#X017974N00025\">corresponding squared distance</a>, giving exactly the sorting inequality.</p>"
   },
   {
     "id": "X017974N00032",
@@ -315,19 +315,19 @@
     "end": 305,
     "name": "RealFiltration.tendsto_of_tendsto_step",
     "kind": "Theorem",
-    "title": "Metric convergence from bounded stepwise convergence",
-    "body": "<p>Let wᵢ be filtrations indexed by a countably generated filter. Suppose wᵢ(a) tends to x(a) at almost every real level a. Suppose two filtrations y,z satisfy, for almost every a and every i,</p><div class=\"formula\">y(a) ∧ z(a) ≤ wᵢ(a) ≤ y(a) ∨ z(a).</div><p>Then wᵢ tends to x for the filtration metric.</p>",
-    "proof": "<p>Pull both almost-everywhere assertions back along the first coordinate projection on the plane. By <a href=\"#V045\">continuity of relative value</a>, G<sub>wᵢx</sub> tends almost everywhere to G<sub>xx</sub>, which is zero by antitonicity. In the first branch of <a href=\"#X017974N00014\">the gap</a> the upper bound on wᵢ controls the gap by G<sub>y∨z,x</sub>. In the other branch the lower bound controls it by G<sub>y∧z,x</sub>, by <a href=\"#V021\">the two monotonicities</a>.</p><p>The nonnegative sum of these two bounds is <a href=\"#X017974N00021\">integrable</a> and dominates every gap almost everywhere. Dominated convergence for the given filter makes the integrals tend to zero. By <a href=\"#X017974N00023\">the distance definition</a> this is metric convergence.</p>"
+    "title": "Metric convergence from convergence of steps",
+    "body": "<p>Let \\(L\\) be a complete metric lattice, \\(x,y,z\\in\\operatorname{Fil}(L)\\) and \\(w_i\\in\\operatorname{Fil}(L)\\) indexed by a set with countably generated filter \\(\\mathcal F\\). Assume \\(w_i(a)\\to x(a)\\) along \\(\\mathcal F\\) for almost every real \\(a\\), and for almost every \\(a\\) all \\(i\\) satisfy</p><div class=\"formula\">\\(y(a)\\wedge z(a)\\le w_i(a)\\le y(a)\\vee z(a).\\)</div><p>Then \\(w_i\\to x\\) in the filtration metric along \\(\\mathcal F\\).</p>",
+    "proof": "<p>The almost everywhere conditions on \\(a\\) hold for almost every \\((a,b)\\) by product measure. By <a href=\"#V045\">passage to the limit in relative value</a>, in either branch of the <a href=\"#X017974N00014\">level gap</a> we have \\(G_{w_i x}(a,b)\\to G_{xx}(a,b)\\). Also, by <a href=\"#V021\">monotonicity in the two arguments</a>,</p><div class=\"formula\">\\(0\\le G_{w_i x}(a,b)\\le G_{y\\vee z,x}(a,b)+G_{y\\wedge z,x}(a,b).\\)</div><p>For \\(b&lt;a\\) use the upper bound on \\(w_i(a)\\) in the first argument, and otherwise the lower bound in the second argument. The majorant is <a href=\"#X017974N00021\">integrable</a>. Dominated convergence for a countably generated filter gives convergence of the integrals to \\(\\int G_{xx}=0\\). Applying the <a href=\"#X017974N00023\">distance formula</a> proves the assertion.</p>"
   },
   {
     "id": "X017974N00033",
     "start": 307,
     "end": 313,
     "name": "RealFiltration.tendsto_truncate",
-    "kind": "Lemma",
-    "title": "Truncations converge in the filtration metric",
-    "body": "<p>As the nonnegative real radius R tends to +∞, x<sub>R</sub> tends to x in Fil(L).</p>",
-    "proof": "<p>At fixed a, once R &gt; ∣a∣ the <a href=\"#X015636N00096\">truncated step</a> equals x(a). For all R that same formula gives either x(a) or the <a href=\"#X015636N00060\">zero-filtration step</a> at a. Thus the entire family lies pointwise between the meet and join of x and 0. Apply <a href=\"#X017974N00032\">the bounded convergence criterion</a>.</p>"
+    "kind": "Theorem",
+    "title": "Approximation by truncations",
+    "body": "<p>For any real filtration \\(x\\) of a complete metric lattice, \\(x^{[R]}\\to x\\) in the filtration metric as \\(R\\ge0\\) tends to infinity.</p>",
+    "proof": "<p>For each real \\(a\\), once \\(R&gt;\\lvert a\\rvert\\) the <a href=\"#X015636N00096\">truncated step</a> equals \\(x(a)\\). At all radii it equals either \\(x(a)\\) or the <a href=\"#X015636N00060\">zero filtration step</a> at \\(a\\), hence lies between the meet and join of those two values. Apply <a href=\"#X017974N00032\">the convergence theorem for steps</a> with bounding filtrations \\(0,x\\) and the countably generated filter at infinity.</p>"
   },
   {
     "id": "X017974N00034",
@@ -335,18 +335,18 @@
     "end": 347,
     "name": "RealFiltration.exists_tendsto_of_monotone_or_antitone",
     "kind": "Theorem",
-    "title": "Convergence of bounded monotone filtration sequences",
-    "body": "<p>Suppose (wₙ) is increasing or decreasing in Fil(L) and its range is bounded for the filtration metric. Then it converges to a real filtration.</p>",
-    "proof": "<p>For each a, <a href=\"#V052\">increasing convergence</a> or <a href=\"#V053\">decreasing convergence</a> in L gives a limit s(a), the join or meet of the sequence of steps. All wₙ(a) lie between w₀(a) and s(a). Passing the decreasing level inequalities to the limit using <a href=\"#V046\">closedness of the order</a> shows that s is antitone.</p><p>Define t(a) = ⋀<sub>b &lt; a</sub> s(b). This map is antitone and satisfies the left meet axiom. Indeed for each c &lt; a choose c &lt; b &lt; a, so t(b) ≤ s(c). Taking meets gives ⋀<sub>b &lt; a</sub> t(b) ≤ t(a). Moreover s(a) = t(a) at every continuity point of s by <a href=\"#X015636N00002\">the left-limit identity</a>, hence almost everywhere by <a href=\"#X015636N00003\">countability of discontinuities</a>.</p><p>Choose C with d(wₙ,0) ≤ C for every n. By <a href=\"#X017974N00012\">the moment sign</a> and <a href=\"#X017974N00027\">the distance from zero</a>, each integral of ∣a D<sub>v</sub>[wₙ](a)∣ is at most C²/2. These measurable moments converge almost everywhere to a D<sub>v</sub>[t](a) by <a href=\"#V042\">continuity of v</a> and the agreement of s and t. Fatou’s lemma gives integrability of the limiting moment. Consequently t defines a <a href=\"#X015636N00011\">real filtration</a>. Its steps agree almost everywhere with the limits and give the other endpoint of the common interval with w₀. Apply <a href=\"#X017974N00032\">the bounded stepwise convergence theorem</a>.</p>"
+    "title": "Convergence of bounded monotone sequences of filtrations",
+    "body": "<p>Let \\(L\\) be a complete metric lattice. If \\((w_n)_{n\\ge0}\\) in \\(\\operatorname{Fil}(L)\\) is nondecreasing or nonincreasing and its range is bounded in the filtration metric, then \\(w_n\\) converges in that metric.</p>",
+    "proof": "<p>At each level \\(a\\), the steps converge in \\(L\\) to \\(s(a)=\\bigvee_n w_n(a)\\) in the increasing case by <a href=\"#V052\">supremum convergence</a>, or \\(s(a)=\\bigwedge_n w_n(a)\\) in the decreasing case by <a href=\"#V053\">infimum convergence</a>. Every \\(w_n(a)\\) lies between \\(w_0(a)\\) and \\(s(a)\\). By <a href=\"#V046\">closedness of the order</a>, \\(s\\) is antitone. Set</p><div class=\"formula\">\\(t(a)=\\bigwedge_{b&lt;a}s(b).\\)</div><p>This is antitone and \\(\\bigwedge_{b&lt;a}t(b)\\le t(a)\\), since for each \\(c&lt;a\\) we can choose \\(c&lt;b&lt;a\\) and then \\(t(b)\\le s(c)\\). At every continuity point of \\(s\\) the <a href=\"#X015636N00002\">left limit criterion</a> gives \\(s(a)=t(a)\\). The <a href=\"#X015636N00003\">exceptional set is countable</a>, hence null.</p><p>Take \\(C\\) with \\(d(w_n,0)\\le C\\) for every \\(n\\). By <a href=\"#X017974N00012\">nonnegativity</a> and the <a href=\"#X017974N00027\">distance to zero formula</a>,</p><div class=\"formula\">\\(\\int_{\\mathbb R}\\lvert aD_v[w_n](a)\\rvert\\,da=\\tfrac12d(w_n,0)^2\\le C^2/2.\\)</div><p>The weighted integrands converge almost everywhere to \\(aD_v[t](a)\\) by <a href=\"#V042\">continuity of \\(v\\)</a>. Fatou's lemma and measurability of the almost everywhere limit give integrability of this function. Thus \\(t\\) defines a <a href=\"#X015636N00011\">real filtration</a>. Almost everywhere the steps of \\(w_n\\) converge to those of \\(t\\) and lie between the steps of \\(w_0\\) and \\(t\\). The <a href=\"#X017974N00032\">step convergence criterion</a> gives metric convergence to \\(t\\).</p>"
   },
   {
     "id": "X017974N00035",
     "start": 349,
     "end": 352,
     "name": "RealFiltration.instCompleteSpace",
-    "kind": "Theorem",
+    "kind": "Instance",
     "title": "Completeness of the filtration metric",
-    "body": "<p>For a complete metric lattice L, the metric on Fil(L) is complete.</p>",
-    "proof": "<p>The <a href=\"#X017974N00031\">sorting property</a> gives <a href=\"#X017974N00005\">closed order</a> and, by <a href=\"#X017974N00003\">the join estimate</a> with the first arguments equal, d(x ∨ y,x ∨ z) ≤ d(y,z). Every monotone or antitone Cauchy sequence has bounded range and hence converges by <a href=\"#X017974N00034\">the bounded monotone theorem</a>. The <a href=\"#V004\">completeness criterion for a join semilattice</a> now applies.</p>"
+    "body": "<p>For every complete metric lattice \\(L\\) the metric space \\(\\operatorname{Fil}(L)\\) is complete.</p>",
+    "proof": "<p>The <a href=\"#X017974N00031\">sorting property</a> gives a <a href=\"#X017974N00005\">closed order</a>, and the <a href=\"#X017974N00003\">join distance estimate</a> with the first argument fixed gives \\(d(x\\vee y,x\\vee z)\\le d(y,z)\\). Every Cauchy sequence has bounded range, so <a href=\"#X017974N00034\">convergence of bounded monotone sequences</a> applies to both nondecreasing and nonincreasing Cauchy sequences. The <a href=\"#V004\">completeness criterion for join semilattices</a> now proves completeness.</p>"
   }
 ]

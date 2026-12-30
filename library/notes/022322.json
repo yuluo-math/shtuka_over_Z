@@ -1,0 +1,482 @@
+[
+  {
+    "id": "X022322N00001",
+    "start": 11,
+    "end": 12,
+    "name": "LatticeBox.coordMod",
+    "kind": "Definition",
+    "title": "Coordinate reduction on a lattice",
+    "body": "<p>Let \\(\\Lambda\\) be an abelian group with \\(\\mathbf Z\\)-basis \\(\\omega=(\\omega_i)_{i\\in\\delta}\\) indexed by a finite set \\(\\delta\\). Write \\(x_i\\) for the coordinates of \\(x\\in\\Lambda\\). For \\(q\\in\\mathbf N\\) define the additive map</p><div class=\"formula\">\\(\\rho_q:\\Lambda\\longrightarrow R_q^\\delta,\\qquad x\\longmapsto(x_i\\bmod q)_i,\\qquad R_q=\\mathbf Z/q\\mathbf Z.\\)</div><p>At \\(q=0\\) the target of each coordinate is \\(\\mathbf Z\\).</p>",
+    "proof": "<p>The coordinate isomorphism \\(\\Lambda\\simeq\\mathbf Z^\\delta\\) and coordinatewise reduction are additive. Their composite is the stated map.</p>"
+  },
+  {
+    "id": "X022322N00002",
+    "start": 14,
+    "end": 14,
+    "name": "LatticeBox.boxRep",
+    "kind": "Definition",
+    "title": "Representatives in the coordinate box",
+    "body": "<p>For \\(y\\in R_q^\\delta\\) let \\(b_q(y)\\in\\Lambda\\) have coordinates \\([y_i]_q\\), the canonical integer representatives. For \\(q&gt;0\\) these lie in \\([0,q)\\), and for \\(q=0\\) use \\([z]_0=z\\). This choice gives a section of <a href=\"#X022322N00001\">coordinate reduction</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022322N00003",
+    "start": 16,
+    "end": 16,
+    "name": "LatticeBox.boxDiv",
+    "kind": "Definition",
+    "title": "The lattice quotient in Euclidean division",
+    "body": "<p>For \\(q\\in\\mathbf N\\) and \\(x\\in\\Lambda\\) let \\(d_q(x)\\) be the lattice element with coordinates \\(x_i\\mathbin{\\mathrm{div}}q\\), where integer Euclidean division gives \\(\\lfloor x_i/q\\rfloor\\) for \\(q&gt;0\\) and is defined to give zero for \\(q=0\\). Its role is to record the multiple of \\(q\\) removed by <a href=\"#X022322N00002\">choosing a representative</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022322N00004",
+    "start": 18,
+    "end": 19,
+    "name": "Module.Basis.power",
+    "kind": "Notation",
+    "title": "The basis of a finite power",
+    "body": "<p>For a finite set \\(I\\), the basis \\(\\omega\\) of \\(\\Lambda\\) induces a \\(\\mathbf Z\\)-basis of \\(\\Lambda^I\\) indexed by \\(I\\times\\delta\\). The vector at \\((j,i)\\) is \\(\\omega_i\\) at \\(j\\) and zero elsewhere.</p>",
+    "proof": "<p>Take the product basis using \\(\\omega\\) in each component. Its index consists of a component \\(j\\in I\\) and a basis index \\(i\\in\\delta\\). Identifying this index with \\(I\\times\\delta\\) gives the asserted basis.</p>"
+  },
+  {
+    "id": "X022322N00005",
+    "start": 21,
+    "end": 25,
+    "name": "LatticeBox.UniformMod",
+    "kind": "Definition",
+    "title": "Uniformity modulo a lattice multiple",
+    "body": "<p>Let \\(V:\\Omega\\to\\Lambda\\) and \\(Z:\\Omega\\to\\beta\\) on the <a href=\"#X013234N00003\">discrete sample space</a>. For \\(m\\in\\mathbf N\\), say \\(V\\) is uniform modulo \\(m\\) relative to \\(Z\\), written \\(\\mathcal U_m(V\\mid Z)\\), if \\(V\\) <a href=\"#X013234N00006\">depends on finitely many sites</a>, \\(\\rho_m V\\) is <a href=\"#X015626N00005\">uniform</a> on \\(R_m^\\delta\\) and \\(\\rho_m V\\) is <a href=\"#X015626N00026\">independent</a> of \\(Z\\). Here \\(\\rho_m V\\) means \\(\\rho_m\\circ V\\). Omitting \\(Z\\) uses the constant map to a singleton.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022322N00006",
+    "start": 31,
+    "end": 32,
+    "name": "LatticeBox.repr_boxRep",
+    "kind": "Theorem",
+    "title": "Coordinates of a box representative",
+    "body": "<p>For \\(q\\in\\mathbf N\\), \\(y\\in R_q^\\delta\\) and \\(i\\in\\delta\\), one has \\((b_q(y))_i=[y_i]_q\\).</p>",
+    "proof": "<p>The <a href=\"#X022322N00002\">representative</a> is obtained by applying the inverse coordinate isomorphism to \\(([y_i]_q)_i\\). Taking coordinates cancels that inverse.</p>"
+  },
+  {
+    "id": "X022322N00007",
+    "start": 34,
+    "end": 35,
+    "name": "LatticeBox.repr_boxDiv",
+    "kind": "Theorem",
+    "title": "Coordinates of the quotient",
+    "body": "<p>For \\(q\\in\\mathbf N\\), \\(x\\in\\Lambda\\) and \\(i\\in\\delta\\), one has \\((d_q(x))_i=x_i\\mathbin{\\mathrm{div}} q\\).</p>",
+    "proof": "<p>The <a href=\"#X022322N00003\">definition</a> applies the inverse coordinate isomorphism to the list of integer quotients. Taking its \\(i\\)th coordinate recovers that quotient.</p>"
+  },
+  {
+    "id": "X022322N00008",
+    "start": 37,
+    "end": 38,
+    "name": "LatticeBox.boxRep_add_smul_boxDiv",
+    "kind": "Theorem",
+    "title": "Reconstructing the lattice point",
+    "body": "<p>For \\(q\\in\\mathbf N\\) and \\(x\\in\\Lambda\\),</p><div class=\"formula\">\\(b_q(\\rho_q x)+q\\,d_q(x)=x.\\)</div>",
+    "proof": "<p>The \\(i\\)th coordinate on the left, by <a href=\"#X022322N00006\">the representative formula</a> and <a href=\"#X022322N00007\">the quotient formula</a>, is \\((x_i\\bmod q)+q(x_i\\mathbin{\\mathrm{div}}q)\\). Integer Euclidean division gives \\(x_i\\), also for \\(q=0\\) under the stated conventions. Equality of every coordinate gives equality in \\(\\Lambda\\).</p>"
+  },
+  {
+    "id": "X022322N00009",
+    "start": 40,
+    "end": 42,
+    "name": "LatticeBox.boxRep_add_smul_boxDiv_comp",
+    "kind": "Theorem",
+    "title": "Euclidean division of a lattice-valued function",
+    "body": "<p>For any set \\(A\\), \\(V:A\\to\\Lambda\\) and \\(q\\in\\mathbf N\\), one has \\(b_q\\circ\\rho_q\\circ V+q(d_q\\circ V)=V\\).</p>",
+    "proof": "<p>At each \\(a\\in A\\) this is <a href=\"#X022322N00008\">the reconstruction identity</a> applied to \\(V(a)\\). Function equality follows pointwise.</p>"
+  },
+  {
+    "id": "X022322N00010",
+    "start": 44,
+    "end": 45,
+    "name": "LatticeBox.coordMod_boxRep",
+    "kind": "Theorem",
+    "title": "A section of coordinate reduction",
+    "body": "<p>For all \\(q\\in\\mathbf N\\) and \\(y\\in R_q^\\delta\\), \\(\\rho_q(b_q(y))=y\\).</p>",
+    "proof": "<p>By <a href=\"#X022322N00006\">the coordinate formula</a>, the \\(i\\)th coordinate of the left side is \\([y_i]_q\\) reduced modulo \\(q\\), hence equals \\(y_i\\).</p>"
+  },
+  {
+    "id": "X022322N00011",
+    "start": 47,
+    "end": 48,
+    "name": "LatticeBox.coordMod_surjective",
+    "kind": "Theorem",
+    "title": "Surjectivity of coordinate reduction",
+    "body": "<p>For each \\(q\\in\\mathbf N\\), \\(\\rho_q:\\Lambda\\to R_q^\\delta\\) is onto.</p>",
+    "proof": "<p>The <a href=\"#X022322N00010\">section identity</a> exhibits \\(b_q(y)\\) as a preimage of every \\(y\\).</p>"
+  },
+  {
+    "id": "X022322N00012",
+    "start": 50,
+    "end": 51,
+    "name": "LatticeBox.boxRep_injective",
+    "kind": "Theorem",
+    "title": "Distinct residue vectors have distinct representatives",
+    "body": "<p>For each \\(q\\in\\mathbf N\\), \\(b_q:R_q^\\delta\\to\\Lambda\\) is injective.</p>",
+    "proof": "<p>If two representatives are equal, apply \\(\\rho_q\\) and use <a href=\"#X022322N00010\">the section identity</a> to recover equality of the residue vectors.</p>"
+  },
+  {
+    "id": "X022322N00013",
+    "start": 53,
+    "end": 53,
+    "name": "LatticeBox.coordMod_smul_self",
+    "kind": "Theorem",
+    "title": "Reduction annihilates multiples",
+    "body": "<p>For each \\(q\\in\\mathbf N\\) and \\(x\\in\\Lambda\\), \\(\\rho_q(qx)=0\\).</p>",
+    "proof": "<p>Each coordinate of \\(qx\\) is \\(q x_i\\). The image of \\(q\\) is zero in \\(R_q\\), so every <a href=\"#X022322N00001\">reduced coordinate</a> vanishes.</p>"
+  },
+  {
+    "id": "X022322N00014",
+    "start": 55,
+    "end": 56,
+    "name": "LatticeBox.coordMod_add_smul",
+    "kind": "Theorem",
+    "title": "Invariance under lattice translations by multiples",
+    "body": "<p>For \\(x,y\\in\\Lambda\\) and \\(q\\in\\mathbf N\\), \\(\\rho_q(x+qy)=\\rho_q(x)\\).</p>",
+    "proof": "<p>By <a href=\"#X022322N00001\">additivity</a> and <a href=\"#X022322N00013\">vanishing on multiples</a>, the left side is \\(\\rho_q(x)+\\rho_q(qy)=\\rho_q(x)\\).</p>"
+  },
+  {
+    "id": "X022322N00015",
+    "start": 60,
+    "end": 62,
+    "name": "LatticeBox.abs_repr_boxRep_le",
+    "kind": "Theorem",
+    "title": "A bound on the coordinates of representatives",
+    "body": "<p>For \\(q&gt;0\\), \\(y\\in R_q^\\delta\\) and every \\(i\\in\\delta\\), the real absolute value satisfies \\(\\lvert (b_q(y))_i\\rvert\\le q\\).</p>",
+    "proof": "<p>By <a href=\"#X022322N00006\">the coordinate formula</a> this integer is the canonical representative between zero and \\(q-1\\). Passing to real numbers and taking absolute values gives the stated weak inequality.</p>"
+  },
+  {
+    "id": "X022322N00016",
+    "start": 64,
+    "end": 79,
+    "name": "LatticeBox.exists_equiv_boxRep_eq",
+    "kind": "Theorem",
+    "title": "Splitting the box into two digits",
+    "body": "<p>Let \\(n=qq'\\) for positive integers \\(q,q'\\). There is a bijection \\(e:R_n^\\delta\\to R_q^\\delta\\times R_{q'}^\\delta\\) such that for every \\(y\\), writing \\(e(y)=(u,v)\\),</p><div class=\"formula\">\\(b_q(u)+q\\,b_{q'}(v)=b_n(y).\\)</div>",
+    "proof": "<p>For \\(x=b_n(y)\\) take \\(u=\\rho_q(x)\\) and \\(v=\\rho_{q'}(d_q(x))\\). The bounds \\(0\\le x_i&lt;qq'\\) imply \\(0\\le x_i\\mathbin{\\mathrm{div}}q&lt;q'\\), so \\(b_{q'}(v)=d_q(x)\\) coordinatewise. Now <a href=\"#X022322N00008\">reconstruction</a> gives the displayed formula. It recovers \\(b_n(y)\\) from \\((u,v)\\) and hence \\(y\\) by <a href=\"#X022322N00012\">injectivity</a>. The map is therefore injective. The two finite sets have cardinalities \\((qq')^{\\#\\delta}\\) and \\(q^{\\#\\delta}(q')^{\\#\\delta}\\), which agree, so the map is bijective.</p>"
+  },
+  {
+    "id": "X022322N00017",
+    "start": 81,
+    "end": 87,
+    "name": "LatticeBox.exists_comp_coordMod_eq",
+    "kind": "Theorem",
+    "title": "Factoring a homomorphism through reduction",
+    "body": "<p>Let \\(G\\) be an abelian group and \\(\\pi:\\Lambda\\to G\\) additive. If \\(\\pi(qx)=0\\) for every \\(x\\in\\Lambda\\), there is an additive \\(\\phi:R_q^\\delta\\to G\\) with \\(\\phi\\circ\\rho_q=\\pi\\).</p>",
+    "proof": "<p>When \\(\\rho_q x=0\\), <a href=\"#X022322N00008\">reconstruction</a> gives \\(x=b_q(0)+q\\,d_q(x)=q\\,d_q(x)\\), so \\(\\pi(x)=0\\). Thus \\(\\ker\\rho_q\\subseteq\\ker\\pi\\). Since \\(\\rho_q\\) is <a href=\"#X022322N00011\">surjective</a>, assign \\(\\phi(y)=\\pi(x)\\) for any lift \\(x\\) of \\(y\\). The kernel inclusion makes this independent of the lift, and adding lifts proves additivity.</p>"
+  },
+  {
+    "id": "X022322N00018",
+    "start": 102,
+    "end": 103,
+    "name": "LatticeBox.UniformMod.of_independent",
+    "kind": "Theorem",
+    "title": "Changing the conditioning variable by independence",
+    "body": "<p>Assume \\(\\mathcal U_m(V\\mid Z)\\) and suppose \\(V\\) is independent of a variable \\(Z'\\). Then \\(\\mathcal U_m(V\\mid Z')\\).</p>",
+    "proof": "<p>Locality and uniformity in <a href=\"#X022322N00005\">the definition</a> are unchanged. <a href=\"#X015626N00037\">Applying \\(\\rho_m\\) on the left</a> preserves independence from \\(Z'\\).</p>"
+  },
+  {
+    "id": "X022322N00019",
+    "start": 105,
+    "end": 105,
+    "name": "LatticeBox.UniformMod.unconditional",
+    "kind": "Theorem",
+    "title": "Forgetting the conditioning variable",
+    "body": "<p>If \\(\\mathcal U_m(V\\mid Z)\\), then \\(\\mathcal U_m(V)\\).</p>",
+    "proof": "<p>The local variable \\(V\\) is <a href=\"#X015626N00030\">independent of the constant singleton variable</a>. Apply <a href=\"#X022322N00018\">the preceding change of variable</a> with this choice.</p>"
+  },
+  {
+    "id": "X022322N00020",
+    "start": 107,
+    "end": 111,
+    "name": "LatticeBox.UniformMod.uniform_comp",
+    "kind": "Theorem",
+    "title": "Uniform images of a lattice variable",
+    "body": "<p>Suppose \\(\\mathcal U_m(V\\mid Z)\\). Let \\(\\pi:\\Lambda\\to G\\) be an onto homomorphism to an abelian group such that \\(\\pi(mx)=0\\) for every \\(x\\). Then \\(\\pi V\\) is uniform on \\(G\\) and independent of \\(Z\\).</p>",
+    "proof": "<p>By <a href=\"#X022322N00017\">factorization</a>, \\(\\pi=\\phi\\circ\\rho_m\\). Since \\(\\pi\\) is onto, \\(\\phi\\) is onto, hence <a href=\"#X013232N00010\">balanced</a>. Apply <a href=\"#X015626N00008\">preservation of uniformity</a> under this map to \\(\\rho_m V\\) and <a href=\"#X015626N00037\">preservation of independence</a> under postcomposition to the pair \\(\\rho_m V,Z\\).</p>"
+  },
+  {
+    "id": "X022322N00021",
+    "start": 113,
+    "end": 136,
+    "name": "LatticeBox.UniformMod.uniform_comp_pair",
+    "kind": "Theorem",
+    "title": "Uniformity by filling the kernel of a quotient",
+    "body": "<p>Let \\(\\Lambda,\\Lambda'\\) be lattices with finite bases and \\(\\pi:\\Lambda\\times\\Lambda'\\to G\\) an onto homomorphism to an abelian group. Suppose \\(\\mathcal U_m(V\\mid Z)\\) and \\(\\mathcal U_q(U\\mid V)\\) with \\(V\\) valued in \\(\\Lambda\\) and \\(U\\) in \\(\\Lambda'\\). Assume</p><div class=\"formula\">\\(\\forall x\\in\\Lambda\\ \\exists y\\in\\Lambda',\\quad\\pi(mx,y)=0,\\qquad \\forall y\\in\\Lambda',\\quad\\pi(0,qy)=0.\\)</div><p>Then \\(\\pi(V,U)\\) is uniform on \\(G\\).</p>",
+    "proof": "<p>Write \\(a(x)=\\pi(x,0)\\) and \\(b(y)=\\pi(0,y)\\). Let \\(p:G\\to G/b(\\Lambda')\\) be the quotient. View \\(b\\) as a surjection to \\(\\ker p\\). It kills \\(q\\Lambda'\\), so <a href=\"#X022322N00020\">the uniform image result</a> gives a uniform \\(b(U)\\) on \\(\\ker p\\) independent of \\(V\\).</p><p>Since \\(p\\pi(x,y)=pa(x)\\) and \\(p,\\pi\\) are onto, \\(pa\\) is onto. Given \\(x\\), choose \\(y\\) with \\(\\pi(mx,y)=0\\). This gives \\(pa(mx)=p\\pi(mx,y)=0\\). Thus <a href=\"#X022322N00020\">the same result</a> gives a uniform \\(pa(V)\\) on the quotient. Now \\(b(U)\\) is <a href=\"#X015626N00036\">independent of \\(a(V)\\)</a>. By <a href=\"#X015626N00048\">addition of a uniform kernel variable</a>, \\(a(V)+b(U)=\\pi(V,U)\\) is uniform on \\(G\\).</p>"
+  },
+  {
+    "id": "X022322N00022",
+    "start": 139,
+    "end": 144,
+    "name": "LatticeBox.UniformMod.uniform_comp_pair'",
+    "kind": "Theorem",
+    "title": "Uniformity with reversed dependence",
+    "body": "<p>Let \\(\\pi:\\Lambda\\times\\Lambda'\\to G\\) be an onto homomorphism from two lattices with finite bases to an abelian group. Suppose \\(\\mathcal U_m(V\\mid U)\\) and \\(\\mathcal U_q(U\\mid Z)\\). If \\(\\pi(mx,0)=0\\) for all \\(x\\in\\Lambda\\) and for each \\(y\\in\\Lambda'\\) there is \\(x\\in\\Lambda\\) with \\(\\pi(x,qy)=0\\), then \\(\\pi(V,U)\\) is uniform on \\(G\\).</p>",
+    "proof": "<p>The homomorphism \\(\\pi'(y,x)=\\pi(x,y)\\) is onto because the swap map is bijective. For \\(\\pi'\\) the two assumptions are precisely the corrected first-variable and uncorrected second-variable conditions in <a href=\"#X022322N00021\">the quotient argument</a>, now with \\(U\\) first. It gives uniformity of \\(\\pi'(U,V)=\\pi(V,U)\\).</p>"
+  },
+  {
+    "id": "X022322N00023",
+    "start": 146,
+    "end": 150,
+    "name": "LatticeBox.UniformMod.mono",
+    "kind": "Theorem",
+    "title": "Passing to a divisor and less information",
+    "body": "<p>Suppose \\(\\mathcal U_m(V\\mid Z)\\), \\(q\\mid m\\) and \\(Z'\\) factors through \\(Z\\). Then \\(\\mathcal U_q(V\\mid Z')\\).</p>",
+    "proof": "<p>Write \\(m=qk\\). The <a href=\"#X022322N00011\">surjection</a> \\(\\rho_q\\) kills \\(mx=q(kx)\\) by <a href=\"#X022322N00013\">vanishing on multiples</a>. Thus <a href=\"#X022322N00020\">the uniform image result</a> gives a uniform \\(\\rho_q V\\) independent of \\(Z\\). Independence <a href=\"#X015626N00035\">descends to \\(Z'\\)</a>, and \\(V\\) remains local.</p>"
+  },
+  {
+    "id": "X022322N00024",
+    "start": 152,
+    "end": 155,
+    "name": "LatticeBox.UniformMod.map",
+    "kind": "Theorem",
+    "title": "Surjections of lattices",
+    "body": "<p>For lattices with finite bases let \\(f:\\Lambda\\to\\Lambda'\\) be an onto homomorphism. If \\(\\mathcal U_m(V\\mid Z)\\), then \\(\\mathcal U_m(fV\\mid Z)\\) in the chosen basis of \\(\\Lambda'\\).</p>",
+    "proof": "<p>The composite \\(\\rho'_m f\\) is <a href=\"#X022322N00011\">onto</a> and kills every \\(mx\\) since \\(f(mx)=mf(x)\\) and \\(\\rho'_m\\) <a href=\"#X022322N00013\">annihilates multiples</a>. Apply <a href=\"#X022322N00020\">the image lemma</a> to this composite and <a href=\"#X013234N00021\">locality under composition</a> to \\(fV\\).</p>"
+  },
+  {
+    "id": "X022322N00025",
+    "start": 157,
+    "end": 161,
+    "name": "LatticeBox.UniformMod.add",
+    "kind": "Theorem",
+    "title": "Translation by a known variable",
+    "body": "<p>If \\(\\mathcal U_m(V\\mid Z)\\) and \\(T:\\Omega\\to\\Lambda\\) factors through \\(Z\\), then \\(\\mathcal U_m(V+T\\mid Z)\\).</p>",
+    "proof": "<p>Write \\(T=t(Z)\\). By <a href=\"#X015626N00044\">translation of an independent uniform variable</a>, \\(\\rho_m V+(\\rho_m\\circ t)(Z)\\) is uniform and independent of \\(Z\\). Additivity identifies this variable with \\(\\rho_m(V+T)\\). Also \\(Z\\) is <a href=\"#X015626N00034\">local by independence</a>, so \\(T\\) is local by composition, and <a href=\"#X013234N00024\">locality of sums</a> gives locality of \\(V+T\\).</p>"
+  },
+  {
+    "id": "X022322N00026",
+    "start": 163,
+    "end": 165,
+    "name": "LatticeBox.UniformMod.uniform_pair_of_factorsThrough",
+    "kind": "Theorem",
+    "title": "Pairing the residue with known uniform data",
+    "body": "<p>Suppose \\(\\mathcal U_m(V\\mid Z)\\) and \\(Z'\\) is uniform and factors through \\(Z\\). Then \\((\\rho_m V,Z')\\) is uniform on the product of its target sets.</p>",
+    "proof": "<p>The variables are each uniform by <a href=\"#X022322N00005\">the modular hypothesis</a> and assumption. The independence of \\(\\rho_m V\\) from \\(Z\\) <a href=\"#X015626N00035\">passes to \\(Z'\\)</a>, so <a href=\"#X015626N00028\">the joint uniformity criterion</a> applies.</p>"
+  },
+  {
+    "id": "X022322N00027",
+    "start": 167,
+    "end": 167,
+    "name": "LatticeBox.UniformMod.add_left",
+    "kind": "Theorem",
+    "title": "Translation on the left",
+    "body": "<p>If \\(\\mathcal U_m(V\\mid Z)\\) and \\(T\\) factors through \\(Z\\), then \\(\\mathcal U_m(T+V\\mid Z)\\).</p>",
+    "proof": "<p>By <a href=\"#X022322N00025\">translation on the right</a> we have the assertion for \\(V+T\\). The lattice is abelian, so \\(V+T=T+V\\).</p>"
+  },
+  {
+    "id": "X022322N00028",
+    "start": 169,
+    "end": 171,
+    "name": "LatticeBox.UniformMod.add_smul_self",
+    "kind": "Theorem",
+    "title": "Translation by a multiple of a local variable",
+    "body": "<p>Suppose \\(\\mathcal U_m(V\\mid Z)\\) and \\(T:\\Omega\\to\\Lambda\\) is local. Then \\(\\mathcal U_m(V+mT\\mid Z)\\).</p>",
+    "proof": "<p>The <a href=\"#X022322N00014\">reduction identity</a> gives \\(\\rho_m(V+mT)=\\rho_m V\\), preserving uniformity and independence. The variable \\(mT\\) is local by <a href=\"#X013234N00021\">composition</a>, so \\(V+mT\\) is local by <a href=\"#X013234N00024\">addition</a>.</p>"
+  },
+  {
+    "id": "X022322N00029",
+    "start": 173,
+    "end": 174,
+    "name": "LatticeBox.UniformMod.sub",
+    "kind": "Theorem",
+    "title": "Subtracting known data",
+    "body": "<p>If \\(\\mathcal U_m(V\\mid Z)\\) and \\(T\\) factors through \\(Z\\), then \\(\\mathcal U_m(V-T\\mid Z)\\).</p>",
+    "proof": "<p>Negation preserves factorization through \\(Z\\). Apply <a href=\"#X022322N00025\">translation</a> to \\(-T\\) and use \\(V+(-T)=V-T\\).</p>"
+  },
+  {
+    "id": "X022322N00030",
+    "start": 176,
+    "end": 177,
+    "name": "LatticeBox.UniformMod.sub_left",
+    "kind": "Theorem",
+    "title": "Subtracting the lattice variable from known data",
+    "body": "<p>If \\(\\mathcal U_m(V\\mid Z)\\) and \\(T\\) factors through \\(Z\\), then \\(\\mathcal U_m(T-V\\mid Z)\\).</p>",
+    "proof": "<p>Negation is a surjective additive homomorphism, so <a href=\"#X022322N00024\">the image lemma for lattices</a> gives \\(\\mathcal U_m(-V\\mid Z)\\). Apply <a href=\"#X022322N00027\">left translation</a> by \\(T\\).</p>"
+  },
+  {
+    "id": "X022322N00031",
+    "start": 179,
+    "end": 186,
+    "name": "LatticeBox.UniformMod.prodMk",
+    "kind": "Theorem",
+    "title": "A pair uniform modulo the same integer",
+    "body": "<p>Suppose \\(V\\) and \\(U\\) take values in lattices \\(\\Lambda\\) and \\(\\Lambda'\\) with finite bases \\(\\omega\\) and \\(\\omega'\\). If \\(\\mathcal U_m(V\\mid Z)\\), \\(\\mathcal U_m(U\\mid Z')\\) and \\(V\\) factors through \\(Z'\\), then \\((V,U)\\) is unconditionally uniform modulo \\(m\\) in the product basis.</p>",
+    "proof": "<p>The residues \\(\\rho_m V\\) and \\(\\rho'_m U\\) are uniform. The second is independent of \\(Z'\\), hence <a href=\"#X015626N00035\">independent of the first</a> because \\(\\rho_m V\\) factors through \\(Z'\\). By <a href=\"#X015626N00032\">symmetry</a> and <a href=\"#X015626N00028\">the pair criterion</a>, their pair is uniform. Combining the two coordinate lists into a list on the disjoint union of the index sets is a bijection, which <a href=\"#X015626N00008\">preserves uniformity</a>. The combined list is the product-basis reduction. Finally \\((V,U)\\) is <a href=\"#X013234N00023\">local</a>, and the reduced pair is <a href=\"#X015626N00030\">independent of the singleton variable</a>.</p>"
+  },
+  {
+    "id": "X022322N00032",
+    "start": 190,
+    "end": 194,
+    "name": "LatticeBox.UniformMod.uniform_pair",
+    "kind": "Theorem",
+    "title": "Extracting two uniform residues",
+    "body": "<p>Let \\(\\mathcal U_m((V,U)\\mid Z)\\) hold in the product basis of two lattices. Then \\((\\rho_m V,\\rho'_m U)\\) is uniform.</p>",
+    "proof": "<p>The map \\((x,y)\\mapsto(\\rho_m x,\\rho'_m y)\\) is onto by <a href=\"#X022322N00011\">surjectivity of each reduction</a>. It kills \\((mx,my)\\) by <a href=\"#X022322N00013\">vanishing on multiples</a>. Apply <a href=\"#X022322N00020\">the uniform image lemma</a> and retain the uniformity conclusion.</p>"
+  },
+  {
+    "id": "X022322N00033",
+    "start": 203,
+    "end": 206,
+    "name": "LatticeBox.entropy_eq_card_mul_log",
+    "kind": "Theorem",
+    "title": "Entropy of a uniform residue vector",
+    "body": "<p>If \\(E:\\Omega\\to R_q^\\delta\\) is uniform and \\(\\delta\\) finite, its <a href=\"#X020153N00003\">entropy</a> satisfies \\(H(E)=(\\#\\delta)\\log q\\).</p>",
+    "proof": "<p>Uniformity implies <a href=\"#X015626N00011\">finiteness of the target</a>. For \\(q&gt;0\\) this target has \\(q^{\\#\\delta}\\) elements, so <a href=\"#X020153N00005\">the entropy formula for uniform variables</a> gives \\(\\log(q^{\\#\\delta})=(\\#\\delta)\\log q\\). If \\(q=0\\), finiteness of \\(\\mathbf Z^\\delta\\) forces \\(\\delta\\) empty. The target then has one element and both sides vanish, using \\(\\log0=0\\).</p>"
+  },
+  {
+    "id": "X022322N00034",
+    "start": 210,
+    "end": 211,
+    "name": "LatticeBox.uniformMod_boxRep",
+    "kind": "Theorem",
+    "title": "Representatives of an independent uniform residue vector",
+    "body": "<p>If \\(E:\\Omega\\to R_q^\\delta\\) is uniform and independent of \\(Z\\), then \\(\\mathcal U_q(b_q E\\mid Z)\\).</p>",
+    "proof": "<p>The variable \\(E\\) is <a href=\"#X015626N00009\">local</a>, hence so is \\(b_q E\\). Since <a href=\"#X022322N00010\">reduction recovers \\(E\\)</a>, its uniformity and independence supply the remaining conditions in <a href=\"#X022322N00005\">the definition</a>.</p>"
+  },
+  {
+    "id": "X022322N00035",
+    "start": 215,
+    "end": 219,
+    "name": "LatticeBox.UniformMod.exists_independent",
+    "kind": "Theorem",
+    "title": "A lattice variable independent of prescribed local data",
+    "body": "<p>Assume \\(\\mathcal U_m(V\\mid Z)\\) and let \\(Z'\\) be any local variable. There exists \\(U:\\Omega\\to\\Lambda\\) with \\(\\mathcal U_m(U\\mid Z')\\) such that \\(U\\) itself is independent of \\(Z'\\).</p>",
+    "proof": "<p>Uniformity of \\(\\rho_m V\\) makes \\(R_m^\\delta\\) <a href=\"#X015626N00011\">finite</a>, and it contains zero. Construct a <a href=\"#X015626N00031\">uniform \\(E\\) independent of \\(Z'\\)</a> in that target. Take \\(U=b_m E\\). The <a href=\"#X022322N00034\">representative lemma</a> gives the modular assertion, and <a href=\"#X015626N00037\">postcomposition</a> shows that \\(U\\) itself is independent of \\(Z'\\).</p>"
+  },
+  {
+    "id": "X022322N00036",
+    "start": 224,
+    "end": 224,
+    "name": "LatticeBox.CoordLE",
+    "kind": "Definition",
+    "title": "A uniform coordinate bound",
+    "body": "<p>For \\(B\\in\\mathbf N\\), write \\(C_\\omega(V,B)\\) when the lattice-valued variable \\(V\\) satisfies \\(\\lvert V(o)_i\\rvert\\le B\\) for every outcome \\(o\\) and basis index \\(i\\). This is a simultaneous bound on all integer coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022322N00037",
+    "start": 229,
+    "end": 230,
+    "name": "LatticeBox.CoordLE.mono",
+    "kind": "Theorem",
+    "title": "Enlarging a coordinate bound",
+    "body": "<p>For a \\(\\mathbf Z\\)-basis \\(\\omega\\), if \\(C_\\omega(D,B)\\) and \\(B\\le B'\\), then \\(C_\\omega(D,B')\\).</p>",
+    "proof": "<p>For every \\(o,i\\), the <a href=\"#X022322N00036\">coordinate bound</a> gives \\(\\lvert D(o)_i\\rvert\\le B\\le B'\\) in \\(\\mathbf Z\\).</p>"
+  },
+  {
+    "id": "X022322N00038",
+    "start": 233,
+    "end": 234,
+    "name": "LatticeBox.CoordLE.nsmul",
+    "kind": "Theorem",
+    "title": "Coordinate bounds for multiples",
+    "body": "<p>For a \\(\\mathbf Z\\)-basis \\(\\omega\\), if \\(C_\\omega(D,B)\\) and \\(q\\in\\mathbf N\\), then \\(C_\\omega(qD,qB)\\).</p>",
+    "proof": "<p>Each coordinate is additive, so \\(\\lvert(qD(o))_i\\rvert=\\lvert qD(o)_i\\rvert=q\\lvert D(o)_i\\rvert\\le qB\\) by <a href=\"#X022322N00036\">the hypothesis</a> and nonnegativity of \\(q\\).</p>"
+  },
+  {
+    "id": "X022322N00039",
+    "start": 238,
+    "end": 243,
+    "name": "LatticeBox.exists_coordLE",
+    "kind": "Theorem",
+    "title": "One coordinate bound for a finite range",
+    "body": "<p>Let \\(\\omega\\) be a finite \\(\\mathbf Z\\)-basis of \\(\\Lambda\\) and \\(S\\subseteq\\Lambda\\) finite. There exists \\(B\\in\\mathbf N\\) such that every \\(D:\\Omega\\to\\Lambda\\) taking values in \\(S\\) satisfies \\(C_\\omega(D,B)\\).</p>",
+    "proof": "<p>For each \\(x\\in S\\) and each \\(i\\), all sufficiently large natural numbers bound \\(\\lvert x_i\\rvert\\). There are only finitely many pairs \\((x,i)\\), so a single \\(B\\) suffices for all of them. Substituting \\(x=D(o)\\) gives <a href=\"#X022322N00036\">the bound</a> uniformly over \\(D\\) and \\(o\\).</p>"
+  },
+  {
+    "id": "X022322N00040",
+    "start": 246,
+    "end": 246,
+    "name": "LatticeBox.NearBox",
+    "kind": "Definition",
+    "title": "A neighborhood of the coordinate box",
+    "body": "<p>For \\(q,B\\in\\mathbf N\\) write \\(N_\\omega(V,q,B)\\) if for every outcome \\(o\\) and every basis index \\(i\\),</p><div class=\"formula\">\\(-B\\le V(o)_i&lt;q+B.\\)</div><p>Thus the canonical half-open box is enlarged by \\(B\\) on both sides in each coordinate.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022322N00041",
+    "start": 248,
+    "end": 249,
+    "name": "LatticeBox.nearBox_boxRep",
+    "kind": "Theorem",
+    "title": "Representatives lie in the unexpanded box",
+    "body": "<p>For \\(q&gt;0\\) and any \\(E:\\Omega\\to R_q^\\delta\\), one has \\(N_\\omega(b_q E,q,0)\\).</p>",
+    "proof": "<p>The <a href=\"#X022322N00006\">coordinate formula</a> gives \\(0\\le(b_q(E(o)))_i&lt;q\\) for all \\(o,i\\) by the defining range of the integer representative. This is <a href=\"#X022322N00040\">the box condition</a> at width zero.</p>"
+  },
+  {
+    "id": "X022322N00042",
+    "start": 254,
+    "end": 255,
+    "name": "LatticeBox.NearBox.nsmul",
+    "kind": "Theorem",
+    "title": "Dilation of the coordinate box",
+    "body": "<p>If \\(N_\\omega(V,q,0)\\) and \\(m\\) is a positive integer, then \\(N_\\omega(mV,mq,0)\\).</p>",
+    "proof": "<p>Multiply the <a href=\"#X022322N00040\">coordinate inequalities</a> \\(0\\le V(o)_i&lt;q\\) by \\(m&gt;0\\). Since \\(mV(o)_i=(mV(o))_i\\), both resulting inequalities have the required form.</p>"
+  },
+  {
+    "id": "X022322N00043",
+    "start": 258,
+    "end": 259,
+    "name": "LatticeBox.NearBox.add",
+    "kind": "Theorem",
+    "title": "Adding a bounded displacement",
+    "body": "<p>If \\(N_\\omega(V,q,B)\\) and \\(C_\\omega(T,B')\\), then \\(N_\\omega(V+T,q,B+B')\\).</p>",
+    "proof": "<p>Add \\(-B'\\le T(o)_i\\le B'\\) from <a href=\"#X022322N00036\">the coordinate bound</a> to \\(-B\\le V(o)_i&lt;q+B\\) from <a href=\"#X022322N00040\">the box bound</a>. The resulting upper inequality is strict and the lower one weak, as required.</p>"
+  },
+  {
+    "id": "X022322N00044",
+    "start": 262,
+    "end": 262,
+    "name": "LatticeBox.NearBox.coordLE",
+    "kind": "Theorem",
+    "title": "An absolute coordinate bound near a box",
+    "body": "<p>If \\(N_\\omega(V,q,B)\\), then \\(C_\\omega(V,q+B)\\).</p>",
+    "proof": "<p>The <a href=\"#X022322N00040\">box inequalities</a> imply \\(-(q+B)\\le -B\\le V(o)_i&lt;q+B\\). This gives \\(\\lvert V(o)_i\\rvert\\le q+B\\) at each outcome and index.</p>"
+  },
+  {
+    "id": "X022322N00045",
+    "start": 266,
+    "end": 308,
+    "name": "LatticeBox.UniformMod.sqrt_entropy_boxDiv_le",
+    "kind": "Theorem",
+    "title": "Entropy of the quotient near a box",
+    "body": "<p>Let \\(\\omega\\) be a finite basis indexed by \\(\\delta\\), \\(q&gt;0\\) and \\(B\\in\\mathbf N\\). Suppose \\(\\mathcal U_q(V\\mid Z)\\) and \\(N_\\omega(V,q,B)\\). For a real \\(K\\ge1\\) with \\(K^4B\\le q\\),</p><div class=\"formula\">\\(\\sqrt{H(d_q V)}\\le\\frac{2\\sqrt{\\#\\delta}}{K}.\\)</div>",
+    "proof": "<p>By <a href=\"#X022322N00005\">locality</a> and <a href=\"#X013234N00012\">factorization through a finite pattern</a>, write \\(V=v(P_I)\\) for a uniform pattern \\(P_I\\). For a pattern \\(w\\) put \\(c_i(w)=v(w)_i\\mathbin{\\mathrm{div}}q\\) and let \\(r_i(w)\\) be the residue representative in \\([0,q)\\). Every \\(w\\) <a href=\"#X013234N00010\">occurs</a>. Thus \\(s=v(w)_i\\) satisfies \\(-B\\le s&lt;q+B\\). As \\(B\\le q\\), the relation \\(s=r_i(w)+qc_i(w)\\) gives \\(c_i(w)\\in\\{-1,0,1\\}\\). If \\(c_i=-1\\) then \\(r_i\\ge q-B\\), while \\(c_i=1\\) implies \\(r_i&lt;B\\). Hence</p><div class=\"formula\">\\(\\lvert c_i(w)\\rvert\\le \\mathbf 1_F(r_i(w)),\\qquad F=\\{0,\\ldots,B-1\\}\\cup\\{q-B,\\ldots,q-1\\},\\)</div><p>where either interval of length zero is empty. The \\(i\\)th component of \\(\\rho_q V\\) is <a href=\"#X015626N00022\">uniform</a>. Its map from the <a href=\"#X015626N00006\">uniform pattern</a> is therefore <a href=\"#X015626N00013\">balanced</a>, so <a href=\"#X020153N00002\">probabilities agree</a> with those on \\(R_q\\). The representative map is injective and \\(\\#F\\le2B\\). Taking expectations gives</p><div class=\"formula\">\\(\\mathbf E_w\\lvert c_i(w)\\rvert\\le\\frac{\\#F}{q}\\le\\frac{2B}{q}\\le\\frac{2}{K^4}.\\)</div><p>The inverse coordinate isomorphism is injective, hence <a href=\"#X020153N00006\">preserves entropy</a>. Apply <a href=\"#X020153N00011\">the entropy bound for integer vectors</a> to \\(c(P_I)\\) with parameter \\(K^2&gt;0\\) and use \\(\\log(1+u)\\le u\\) for \\(u\\ge0\\). This yields</p><div class=\"formula\">\\(H(d_q V)=H(c(P_I))\\le\\#\\delta\\left(\\log(1+2/K^2)+K^2\\frac{2}{K^4}\\right)\\le\\frac{4\\#\\delta}{K^2}.\\)</div><p>Taking square roots proves the assertion.</p>"
+  },
+  {
+    "id": "X022322N00046",
+    "start": 310,
+    "end": 319,
+    "name": "LatticeBox.CoordLE.sqrt_entropy_carry_le",
+    "kind": "Theorem",
+    "title": "The entropy cost of carrying after a short displacement",
+    "body": "<p>Suppose \\(q&gt;0\\), \\(C_\\omega(T,B)\\) and \\(E:\\Omega\\to R_q^\\delta\\) is uniform and independent of \\(T\\). For real \\(K\\ge1\\) with \\(K^4B\\le q\\),</p><div class=\"formula\">\\(\\sqrt{H\\big(b_q E+T-b_q(E+\\rho_q T)\\big)}\\le\\frac{2\\sqrt{\\#\\delta}}{K}.\\)</div>",
+    "proof": "<p>Set \\(S=b_q E+T\\). The <a href=\"#X022322N00034\">representative lemma</a> and <a href=\"#X022322N00025\">translation by the conditioning variable</a> give \\(\\mathcal U_q(S\\mid T)\\). By <a href=\"#X022322N00041\">the representative box bound</a> and <a href=\"#X022322N00043\">the displacement rule</a>, \\(N_\\omega(S,q,B)\\) holds. Since \\(\\rho_q S=E+\\rho_q T\\), <a href=\"#X022322N00009\">reconstruction</a> gives</p><div class=\"formula\">\\(S-b_q(E+\\rho_q T)=q\\,d_q S.\\)</div><p>The latter variable factors through the local \\(d_q S\\), so its entropy is <a href=\"#X020153N00009\">at most \\(H(d_q S)\\)</a>. Apply <a href=\"#X022322N00045\">the quotient entropy bound</a> and monotonicity of square roots.</p>"
+  },
+  {
+    "id": "X022322N00047",
+    "start": 327,
+    "end": 335,
+    "name": "LatticeBox.exists_coordLE_smul",
+    "kind": "Theorem",
+    "title": "Coordinate bounds for multiplication by a ring element",
+    "body": "<p>Let \\(R\\) be a commutative ring with a finite \\(\\mathbf Z\\)-basis \\(\\omega\\). Given \\(r\\in R\\), there exists \\(C\\in\\mathbf N\\) such that for every \\(D:\\Omega\\to R\\) and \\(B\\in\\mathbf N\\), \\(C_\\omega(D,B)\\) implies \\(C_\\omega(rD,CB)\\).</p>",
+    "proof": "<p>Choose \\(M\\) by <a href=\"#X022322N00039\">the finite-range bound</a> for the elements \\(r\\omega_j\\). Applying it to constant variables gives \\(\\lvert(r\\omega_j)_i\\rvert\\le M\\) for all \\(i,j\\). Expand \\(D(o)\\) in the basis, multiply by \\(r\\) and take coordinates. Then</p><div class=\"formula\">\\(\\lvert(rD(o))_i\\rvert=\\left\\lvert\\sum_j (r\\omega_j)_iD(o)_j\\right\\rvert\\le\\sum_j MB=(\\#\\delta)MB.\\)</div><p>Thus \\(C=(\\#\\delta)M\\) works simultaneously for all variables and bounds.</p>"
+  },
+  {
+    "id": "X022322N00048",
+    "start": 337,
+    "end": 340,
+    "name": "LatticeBox.coordMod_eq_zero_iff",
+    "kind": "Theorem",
+    "title": "Divisibility detected by lattice coordinates",
+    "body": "<p>Let \\(R\\) be a commutative ring with a finite \\(\\mathbf Z\\)-basis \\(\\omega\\). For \\(q\\in\\mathbf N\\) and \\(x\\in R\\), \\(\\rho_q(x)=0\\) if and only if \\(q\\mid x\\) in \\(R\\).</p>",
+    "proof": "<p>If \\(\\rho_q(x)=0\\), the <a href=\"#X022322N00008\">reconstruction identity</a> and \\(b_q(0)=0\\) give \\(x=q\\,d_q(x)\\). Natural scalar multiplication here is multiplication by the image of \\(q\\) in \\(R\\), so this exhibits divisibility. Conversely, if \\(x=qz\\), <a href=\"#X022322N00013\">reduction of a multiple</a> gives \\(\\rho_q(x)=0\\).</p>"
+  }
+]

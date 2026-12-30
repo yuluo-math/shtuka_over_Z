@@ -1,0 +1,192 @@
+[
+  {
+    "id": "X024121N00001",
+    "start": 14,
+    "end": 18,
+    "name": "HeightUpperBound.sqrt_entropy_le_add",
+    "kind": "Theorem",
+    "title": "A square-root bound for entropy",
+    "body": "<p>Let \\(V,W\\) be local variables and \\(Z\\) any variable factoring through \\((V,W)\\). Then</p><div class=\"formula\">\\(\\sqrt{H(Z)}\\le\\sqrt{H(V)}+\\sqrt{H(W)}.\\)</div>",
+    "proof": "<p>The pair is <a href=\"#X013234N00023\">local</a>. By <a href=\"#X020153N00009\">monotonicity under factorization</a> and <a href=\"#X020153N00012\">subadditivity</a>, \\(H(Z)\\le H(V,W)\\le H(V)+H(W)\\). Both summands are <a href=\"#X020153N00010\">nonnegative</a>, so the square of the stated right side exceeds or equals their sum. Take square roots.</p>"
+  },
+  {
+    "id": "X024121N00002",
+    "start": 20,
+    "end": 21,
+    "name": "HeightUpperBound.HasSmallCarry",
+    "kind": "Definition",
+    "title": "Small carry under translation",
+    "body": "<p>Let \\(\\Gamma,G\\) be abelian groups, \\(\\Delta\\) a set and \\(\\phi:\\Gamma\\to G\\), \\(\\psi:\\Delta\\to\\Gamma\\), \\(t:\\Delta\\to G\\) arbitrary maps. For \\(e\\in\\mathbf R\\), the triple has carry bounded by \\(e\\) if for every <a href=\"#X015626N00005\">jointly uniform</a> pair \\((E,D)\\) with values in \\(\\Gamma\\times\\Delta\\),</p><div class=\"formula\">\\(C=\\phi(E+\\psi(D))-\\big(\\phi(E)+t(D)\\big),\\qquad \\sqrt{H(C)}\\le e.\\)</div><p>The variable \\(C\\) measures the discrepancy between translating the input and adding the proposed output displacement.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024121N00003",
+    "start": 24,
+    "end": 25,
+    "name": "HeightUpperBound.isLocal_carry",
+    "kind": "Theorem",
+    "title": "Locality of the carry",
+    "body": "<p>For maps \\(\\phi,\\psi,t\\) as in <a href=\"#X024121N00002\">the carry definition</a> and any jointly uniform \\((E,D)\\), the carry variable \\(C\\) is local.</p>",
+    "proof": "<p>The pair is <a href=\"#X015626N00009\">local by uniformity</a>. Compose it with \\((x,d)\\mapsto\\phi(x+\\psi(d))-(\\phi(x)+t(d))\\) and apply <a href=\"#X013234N00021\">locality under composition</a>.</p>"
+  },
+  {
+    "id": "X024121N00004",
+    "start": 29,
+    "end": 30,
+    "name": "HeightUpperBound.HasSmallCarry.mono",
+    "kind": "Theorem",
+    "title": "Relaxing the carry bound",
+    "body": "<p>If \\((\\phi,\\psi,t)\\) has <a href=\"#X024121N00002\">carry bounded by \\(e\\)</a> and \\(e\\le e'\\), then it has carry bounded by \\(e'\\).</p>",
+    "proof": "<p>For each admissible pair its carry satisfies \\(\\sqrt{H(C)}\\le e\\le e'\\). The same comparison applies to every such pair.</p>"
+  },
+  {
+    "id": "X024121N00005",
+    "start": 32,
+    "end": 33,
+    "name": "HeightUpperBound.HasSmallCarry.zero",
+    "kind": "Theorem",
+    "title": "Zero displacement",
+    "body": "<p>For every map \\(\\phi:\\Gamma\\to G\\), the triple \\((\\phi,0,0)\\) with both displacements zero has carry bounded by zero.</p>",
+    "proof": "<p>For all inputs the <a href=\"#X024121N00002\">carry</a> is \\(\\phi(E)-\\phi(E)=0\\). This is a constant variable, whose <a href=\"#X020153N00007\">entropy vanishes</a>.</p>"
+  },
+  {
+    "id": "X024121N00006",
+    "start": 35,
+    "end": 36,
+    "name": "HeightUpperBound.HasSmallCarry.addMonoidHom",
+    "kind": "Theorem",
+    "title": "Additive maps have zero carry",
+    "body": "<p>Let \\(\\chi:\\Gamma\\to G\\) be an additive homomorphism and \\(\\psi:\\Delta\\to\\Gamma\\) any map. Then \\((\\chi,\\psi,\\chi\\circ\\psi)\\) has carry bounded by zero.</p>",
+    "proof": "<p>Additivity gives \\(\\chi(E+\\psi(D))=\\chi(E)+\\chi(\\psi(D))\\). Thus the <a href=\"#X024121N00002\">carry</a> is identically zero and has <a href=\"#X020153N00007\">zero entropy</a>.</p>"
+  },
+  {
+    "id": "X024121N00007",
+    "start": 38,
+    "end": 42,
+    "name": "HeightUpperBound.HasSmallCarry.comp",
+    "kind": "Theorem",
+    "title": "Postcomposition by a homomorphism",
+    "body": "<p>Suppose \\((\\phi,\\psi,t)\\) has carry bounded by \\(e\\). For any additive homomorphism \\(T:G\\to G'\\) between abelian groups, \\((T\\circ\\phi,\\psi,T\\circ t)\\) has carry bounded by \\(e\\).</p>",
+    "proof": "<p>For each jointly uniform pair, additivity identifies the new carry with \\(T(C)\\). The original carry is <a href=\"#X024121N00003\">local</a>, so <a href=\"#X020153N00009\">factorization decreases entropy</a> and \\(\\sqrt{H(T(C))}\\le\\sqrt{H(C)}\\le e\\).</p>"
+  },
+  {
+    "id": "X024121N00008",
+    "start": 44,
+    "end": 51,
+    "name": "HeightUpperBound.HasSmallCarry.prod",
+    "kind": "Theorem",
+    "title": "Combining two carry estimates",
+    "body": "<p>Suppose \\((\\phi,\\psi,t)\\) and \\((\\phi',\\psi',t')\\) have carries bounded by \\(e\\) and \\(e'\\) respectively, with the same displacement domain \\(\\Delta\\) and possibly different abelian groups \\(\\Gamma,G\\) and \\(\\Gamma',G'\\). The product map \\(\\phi\\times\\phi'\\) with shifts \\(d\\mapsto(\\psi(d),\\psi'(d))\\) and \\(d\\mapsto(t(d),t'(d))\\) has carry bounded by \\(e+e'\\).</p>",
+    "proof": "<p>For a uniform \\(((E_1,E_2),D)\\), both \\((E_1,D)\\) and \\((E_2,D)\\) are uniform. Indeed the maps giving them are <a href=\"#X013232N00006\">products of balanced maps</a>, a projection and an identity, which <a href=\"#X015626N00008\">preserve uniformity</a>. The new carry is exactly the pair of their <a href=\"#X024121N00003\">local carries</a>. Apply <a href=\"#X024121N00001\">the square-root sum inequality</a> to this pair and use the two bounds.</p>"
+  },
+  {
+    "id": "X024121N00009",
+    "start": 58,
+    "end": 58,
+    "name": "HeightUpperBound.piIntCastHom",
+    "kind": "Definition",
+    "title": "Mapping integer vectors into a ring of integers",
+    "body": "<p>For an index set \\(\\kappa\\) and a field \\(L\\), the coordinatewise integer map \\(\\mathbf Z^\\kappa\\to\\mathcal O_L^\\kappa\\) takes \\((x_k)_k\\) to \\((x_k\\,1_{\\mathcal O_L})_k\\), where \\(\\mathcal O_L\\) denotes the ring of integers of \\(L\\).</p>",
+    "proof": "<p>The canonical integer map to \\(\\mathcal O_L\\) preserves sums, hence so does its coordinatewise extension.</p>"
+  },
+  {
+    "id": "X024121N00010",
+    "start": 60,
+    "end": 60,
+    "name": "HeightUpperBound.leastResidue",
+    "kind": "Definition",
+    "title": "Least residue vectors",
+    "body": "<p>For any set \\(\\kappa\\) and \\(q\\in\\mathbf N\\), write \\(\\ell_q:R_q^\\kappa\\to\\mathbf Z^\\kappa\\) for the map \\(\\ell_q(x)_k=[x_k]_q\\) with \\(R_q=\\mathbf Z/q\\mathbf Z\\). Use representatives in \\([0,q)\\) for \\(q&gt;0\\) and the integer itself for \\(q=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024121N00011",
+    "start": 62,
+    "end": 63,
+    "name": "HeightUpperBound.abs_leastResidue_le",
+    "kind": "Theorem",
+    "title": "A real bound on least residues",
+    "body": "<p>For \\(q&gt;0\\), \\(x\\in R_q^\\kappa\\) and \\(k\\in\\kappa\\), \\(\\lvert\\ell_q(x)_k\\rvert\\le q\\) as real numbers.</p>",
+    "proof": "<p>The <a href=\"#X024121N00010\">least residue</a> is a nonnegative integer strictly below \\(q\\). Its real absolute value equals that integer and satisfies the desired bound.</p>"
+  },
+  {
+    "id": "X024121N00012",
+    "start": 67,
+    "end": 67,
+    "name": "HeightUpperBound.cubeMod",
+    "kind": "Notation",
+    "title": "Reduction of the standard integer cube",
+    "body": "<p>For finite \\(\\kappa\\) and \\(q\\in\\mathbf N\\), let \\(r_q:\\mathbf Z^\\kappa\\to R_q^\\kappa\\) be <a href=\"#X022322N00001\">coordinate reduction</a> for the standard basis of \\(\\mathbf Z^\\kappa\\). Thus \\(r_q\\) reduces each entry modulo \\(q\\) and is additive.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024121N00013",
+    "start": 69,
+    "end": 70,
+    "name": "HeightUpperBound.cubeMod_leastResidue",
+    "kind": "Theorem",
+    "title": "Reduction recovers the residue vector",
+    "body": "<p>For finite \\(\\kappa\\), \\(q\\in\\mathbf N\\) and \\(x\\in R_q^\\kappa\\), one has \\(r_q(\\ell_q(x))=x\\).</p>",
+    "proof": "<p>In each coordinate, <a href=\"#X024121N00012\">reduction</a> of the <a href=\"#X024121N00010\">chosen integer representative</a> returns the original residue.</p>"
+  },
+  {
+    "id": "X024121N00014",
+    "start": 72,
+    "end": 74,
+    "name": "HeightUpperBound.leastResidue_eq",
+    "kind": "Theorem",
+    "title": "Least residues as box representatives",
+    "body": "<p>For finite \\(\\kappa\\) and \\(q\\in\\mathbf N\\), \\(\\ell_q=b_q\\) in the standard basis of \\(\\mathbf Z^\\kappa\\).</p>",
+    "proof": "<p>In this basis coordinates are the entries themselves. The <a href=\"#X022322N00006\">representative formula</a> gives \\(b_q(x)_k=[x_k]_q=\\ell_q(x)_k\\) for each \\(x,k\\).</p>"
+  },
+  {
+    "id": "X024121N00015",
+    "start": 76,
+    "end": 77,
+    "name": "HeightUpperBound.leastResidue_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of least residues",
+    "body": "<p>For finite \\(\\kappa\\) and every \\(q\\in\\mathbf N\\), \\(\\ell_q:R_q^\\kappa\\to\\mathbf Z^\\kappa\\) is injective.</p>",
+    "proof": "<p>By <a href=\"#X024121N00013\">the reduction identity</a>, \\(r_q\\) is a left inverse to \\(\\ell_q\\). Applying it to equal images gives equal inputs.</p>"
+  },
+  {
+    "id": "X024121N00016",
+    "start": 79,
+    "end": 81,
+    "name": "HeightUpperBound.uniformMod_leastResidue",
+    "kind": "Theorem",
+    "title": "Uniformity at every divisor of the modulus",
+    "body": "<p>Suppose \\(\\kappa\\) is finite, \\(m\\mid q\\) and \\(E\\) is uniform on \\(R_q^\\kappa\\). Then \\(\\ell_q E\\) is <a href=\"#X022322N00005\">uniform modulo \\(m\\)</a> in the standard basis, without conditioning.</p>",
+    "proof": "<p>The uniform \\(E\\) is local and hence <a href=\"#X015626N00030\">independent of the singleton variable</a>. Use <a href=\"#X022322N00034\">the representative lemma</a> and <a href=\"#X024121N00014\">the standard basis identification</a> to obtain uniformity modulo \\(q\\). Pass to the divisor \\(m\\) by <a href=\"#X022322N00023\">the reduction lemma</a>.</p>"
+  },
+  {
+    "id": "X024121N00017",
+    "start": 83,
+    "end": 100,
+    "name": "HeightUpperBound.hasSmallCarry_leastResidue_of_abs_le",
+    "kind": "Theorem",
+    "title": "Small carry for bounded integer displacements",
+    "body": "<p>Let \\(\\kappa\\) be finite, \\(q&gt;0\\), \\(K\\ge1\\) real and \\(\\tau:\\Delta\\to\\mathbf Z^\\kappa\\) satisfy \\(K^4\\lvert\\tau(d)_k\\rvert\\le q\\) for all \\(d,k\\). Then \\((\\ell_q,r_q\\circ\\tau,\\tau)\\) has <a href=\"#X024121N00002\">carry bounded</a> by \\(2\\sqrt{\\#\\kappa}/K\\).</p>",
+    "proof": "<p>For jointly uniform \\((E,D)\\) put \\(B=\\lfloor q/K^4\\rfloor\\). Since \\(K^4&gt;0\\), \\(K^4B\\le q\\). Every \\(\\lvert\\tau(D)_k\\rvert\\) is integral and at most \\(q/K^4\\), so \\(\\tau(D)\\) has <a href=\"#X022322N00036\">coordinate bound</a> \\(B\\). By <a href=\"#X015626N00028\">joint uniformity</a>, \\(E\\) is uniform and independent of \\(D\\), hence <a href=\"#X015626N00036\">independent of \\(\\tau(D)\\)</a>. The <a href=\"#X024121N00014\">standard box identification</a> and <a href=\"#X022322N00046\">the lattice carry estimate</a> now bound the square root of the entropy of</p><div class=\"formula\">\\(\\ell_q E+\\tau(D)-\\ell_q(E+r_q\\tau(D)).\\)</div><p>This is the negative of the desired carry. Negation is injective, so <a href=\"#X020153N00006\">the entropy is unchanged</a>.</p>"
+  },
+  {
+    "id": "X024121N00018",
+    "start": 102,
+    "end": 106,
+    "name": "HeightUpperBound.hasSmallCarry_leastResidue_id",
+    "kind": "Theorem",
+    "title": "Carry for the sum of two residue vectors",
+    "body": "<p>For finite \\(\\kappa\\) and \\(q&gt;0\\), the triple \\((\\ell_q,\\mathrm{id},\\ell_q)\\) on \\(R_q^\\kappa\\) has carry bounded by \\(2\\sqrt{\\#\\kappa}\\).</p>",
+    "proof": "<p>In <a href=\"#X024121N00017\">the bounded displacement estimate</a> take \\(K=1\\) and \\(\\tau=\\ell_q\\). The requisite coordinate bound is <a href=\"#X024121N00011\">the least residue inequality</a>, and \\(r_q\\circ\\ell_q=\\mathrm{id}\\) by <a href=\"#X024121N00013\">reduction</a>.</p>"
+  },
+  {
+    "id": "X024121N00019",
+    "start": 108,
+    "end": 116,
+    "name": "HeightUpperBound.eventually_factorsThrough_cubeMod",
+    "kind": "Theorem",
+    "title": "Recovering a finite family from its residues",
+    "body": "<p>For finite \\(\\Delta,\\kappa\\) and \\(\\tau:\\Delta\\to\\mathbf Z^\\kappa\\), the map \\(\\tau\\) factors through \\(r_q\\circ\\tau\\) for every sufficiently large \\(q\\in\\mathbf N\\).</p>",
+    "proof": "<p>Finitely many triples \\(d,d',k\\) occur, so for all sufficiently large \\(q\\) every \\(\\lvert\\tau(d)_k-\\tau(d')_k\\rvert&lt;q\\). Equality of the <a href=\"#X024121N00012\">reduced vectors</a> implies \\(q\\) divides each of these differences. The only multiple of \\(q\\) with absolute value below \\(q\\) is zero. Thus equal reductions imply equal original vectors, the asserted factorization.</p>"
+  }
+]

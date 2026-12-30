@@ -1,13 +1,63 @@
 [
   {
+    "id": "X041910N00001",
+    "start": 16,
+    "end": 16,
+    "name": "NumberField.primesDividing",
+    "kind": "Notation",
+    "title": "Prime ideals above a modulus",
+    "body": "<p>For a number field \\(K\\), let \\(V_K\\) be the set of nonzero prime ideals of \\(\\mathcal O_K\\). For \\(m\\in\\mathbb N\\) put \\(S_K(m)=\\{v\\in V_K:p_v\\mid m\\}\\), where \\(p_v\\) denotes the residue characteristic of \\(v\\). In particular \\(S_K(0)=V_K\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X041910N00002",
+    "start": 18,
+    "end": 20,
+    "name": "NumberField.valuation_lt_one_of_mem_primesDividing",
+    "kind": "Theorem",
+    "title": "Strict contraction at a prime of the modulus",
+    "body": "<p>If \\(v\\in S_K(m)\\), then \\(v(m)&lt;1\\), where \\(v\\) also denotes the multiplicative valuation at the prime ideal.</p>",
+    "proof": "<p>The image of \\(m\\) in the residue field is zero precisely when \\(p_v\\mid m\\). Thus \\(m\\) belongs to the prime ideal. For an algebraic integer this membership is equivalent to having valuation strictly less than one.</p>"
+  },
+  {
+    "id": "X041910N00003",
+    "start": 23,
+    "end": 26,
+    "name": "NumberField.notMem_primesDividing",
+    "kind": "Theorem",
+    "title": "Large primes of prime norm",
+    "body": "<p>Let \\(m\\) be a positive integer and \\(v\\in V_K\\). If the absolute norm \\(Nv\\) is a prime number and \\(Nv&gt;m\\), then \\(v\\notin S_K(m)\\).</p>",
+    "proof": "<p>The prime power formula \\(Nv=p_v^{f_v}\\) and primality of \\(Nv\\) imply \\(p_v=Nv\\). Since \\(0&lt;m&lt;p_v\\), the integer \\(m\\) cannot be divisible by \\(p_v\\).</p>"
+  },
+  {
     "id": "X041910N00004",
     "start": 32,
     "end": 37,
     "name": "NumberField.congruentOne",
     "kind": "Definition",
-    "title": "Units congruent to one at a set of places",
-    "body": "<p>Let S be a set of finite places of a number field K and let c be a natural number. In the additive presentation of Kˣ, take the subgroup of x satisfying v(x) = 1 and v(x − 1) ≤ v(c) at every v in S. The valuations are multiplicative.</p>",
-    "proof": "<p>The identity satisfies both bounds. At each v the conditions define the higher unit subgroup at that threshold. Closure under products and inverses holds place by place, hence also for the intersection.</p>"
+    "title": "Local congruences at a set of primes",
+    "body": "<p>For any \\(S\\subseteq V_K\\) and \\(c\\in\\mathbb N\\), define a subgroup of \\(K^\\times\\) by</p><div class=\"formula\">\\(U_K(S,c)=\\{x\\in K^\\times:v(x)=1,\\ v(x-1)\\le v(c)\\text{ for all }v\\in S\\}.\\)</div><p>We omit \\(K\\) when it is fixed. The condition \\(v(x)=1\\) keeps the group inside the local units even at primes where \\(c\\) is invertible.</p>",
+    "proof": "<p>The identity satisfies both conditions. At each \\(v\\) these conditions describe the <a href=\"#X013244N00014\">higher unit subgroup</a> of radius \\(v(c)\\). Products and inverses preserve that subgroup, hence also the intersection over \\(S\\).</p>"
+  },
+  {
+    "id": "X041910N00005",
+    "start": 41,
+    "end": 43,
+    "name": "NumberField.congruentOne_mono",
+    "kind": "Theorem",
+    "title": "Enlarging the set of primes and the modulus",
+    "body": "<p>If \\(S\\subseteq T\\subseteq V_K\\) and \\(c\\mid r\\) in \\(\\mathbb N\\), then \\(U(T,r)\\subseteq U(S,c)\\).</p>",
+    "proof": "<p>Take \\(x\\in U(T,r)\\). For each \\(v\\in S\\) the condition at \\(v\\in T\\) gives \\(v(x)=1\\) and \\(v(x-1)\\le v(r)\\). The <a href=\"#X013244N00003\">valuation bound for divisibility</a> gives \\(v(r)\\le v(c)\\), as required.</p>"
+  },
+  {
+    "id": "X041910N00006",
+    "start": 45,
+    "end": 48,
+    "name": "NumberField.mem_congruentOne",
+    "kind": "Theorem",
+    "title": "A congruence that forces local invertibility",
+    "body": "<p>For \\(S\\subseteq S_K(c)\\) and \\(x\\in K^\\times\\),</p><div class=\"formula\">\\(x\\in U(S,c)\\quad\\Longleftrightarrow\\quad v(x-1)\\le v(c)\\quad(v\\in S).\\)</div>",
+    "proof": "<p>The forward implication follows by definition. Conversely <a href=\"#X041910N00002\">strict contraction</a> gives \\(v(c)&lt;1\\) for \\(v\\in S\\). Then \\(v(x-1)&lt;1\\) forces \\(v(x)=v(1+(x-1))=1\\) by the <a href=\"#X013244N00015\">higher unit criterion</a>.</p>"
   },
   {
     "id": "X041910N00007",
@@ -15,8 +65,328 @@
     "end": 54,
     "name": "NumberField.sub_mem_congruentOne",
     "kind": "Theorem",
-    "title": "A congruence criterion for the quotient of two units",
-    "body": "<p>Let x and y belong to the <a href=\"#X041910N00004\">congruence subgroup</a> for S and modulus r. If v(x − y) ≤ v(c) for every v in S, then x/y belongs to the group for modulus c. This quotient is written as a difference in the additive presentation of Kˣ.</p>",
-    "proof": "<p>Fix v in S. Both x and y have value 1, so the quotient does as well. Since x/y − 1 = (x − y)/y, its value is v(x − y), bounded by v(c) by assumption.</p>"
+    "title": "A congruence criterion for a quotient",
+    "body": "<p>Let \\(x,y\\in U(S,r)\\) and suppose \\(v(x-y)\\le v(c)\\) for all \\(v\\in S\\). Then \\(x/y\\) belongs to the <a href=\"#X041910N00004\">congruence subgroup</a> \\(U(S,c)\\).</p>",
+    "proof": "<p>For \\(v\\in S\\) we have \\(v(x)=v(y)=1\\). Consequently \\(v(x/y)=1\\) and \\(v(x/y-1)=v(x-y)/v(y)=v(x-y)\\le v(c)\\). These are the two required conditions.</p>"
+  },
+  {
+    "id": "X041910N00008",
+    "start": 56,
+    "end": 71,
+    "name": "NumberField.relIndex_congruentOne_mul_mem_Ioc_pow_finrank",
+    "kind": "Theorem",
+    "title": "The cost of multiplying the modulus",
+    "body": "<p>Let \\(K\\) have degree \\(d_K\\), let \\(S\\subseteq V_K\\) be arbitrary and let \\(c,r\\in\\mathbb N\\) with \\(r&gt;0\\). The relative index is finite and satisfies</p><div class=\"formula\">\\(0&lt;[U(S,c):U(S,cr)]\\le r^{d_K}.\\)</div>",
+    "proof": "<p>Consider the additive subgroup \\(A=\\{z\\in K:v(z)\\le v(c)\\text{ for every }v\\in S\\}\\). Its integral rank is at most the integral rank of \\(K\\), which equals \\(d_K\\) upon tensoring with \\(\\mathbb Q\\). The <a href=\"#X015588N00001\">bound on additive classes</a> gives a map on \\(A\\) with at most \\(r^{d_K}\\) values such that equal values imply a difference in \\(rA\\) up to torsion. The additive group of \\(K\\) is torsion free, so the difference belongs to \\(rA\\).</p><p>Assign to \\(x\\in U(S,c)\\) the value of this map at \\(x-1\\). If \\(x,y\\) receive the same value, then \\(x-y=rz\\) with \\(z\\in A\\), and hence</p><div class=\"formula\">\\(v(x-y)=v(r)v(z)\\le v(r)v(c)=v(rc)\\qquad(v\\in S).\\)</div><p>The <a href=\"#X041910N00007\">quotient criterion</a> puts \\(x/y\\) in \\(U(S,cr)\\). Each fiber thus lies in a single coset. The <a href=\"#X015588N00007\">index bound by a finite invariant</a> proves the assertion.</p>"
+  },
+  {
+    "id": "X041910N00009",
+    "start": 73,
+    "end": 91,
+    "name": "NumberField.norm_mem_congruentOne",
+    "kind": "Theorem",
+    "title": "Field norms preserve the congruence",
+    "body": "<p>For a number field extension \\(L/K\\), a natural number \\(c\\) and \\(x\\in U_L(S_L(c),c)\\), one has</p><div class=\"formula\">\\(N_{L/K}(x)\\in U_K(S_K(c),c).\\)</div>",
+    "proof": "<p>Take \\(v\\in S_K(c)\\). In a normal closure \\(F\\) of \\(L/K\\), choose a prime \\(w\\) <a href=\"#X017938N00038\">above \\(v\\)</a>. Each \\(K\\)-embedding \\(\\sigma:L\\to F\\) induces by restriction a prime of \\(L\\) above \\(v\\), with residue characteristic dividing \\(c\\). Transporting the hypotheses at that prime to \\(F\\) gives \\(w(\\sigma x)=1\\) and \\(w(\\sigma x-1)\\le w(c)\\). Indeed extension of the valuation preserves the comparison with \\(c\\) as well as equality to one.</p><p>The <a href=\"#X013244N00014\">higher units</a> at \\(w\\) of radius \\(w(c)\\) are closed under products. The image in \\(F\\) of the field norm is the product over all these embeddings, since \\(L/K\\) is separable and \\(F\\) contains all the conjugates. It follows that \\(w(N_{L/K}(x)-1)\\le w(c)\\). Restricting the comparison to \\(K\\) gives \\(v(N_{L/K}(x)-1)\\le v(c)\\). This suffices by the <a href=\"#X041910N00006\">congruence criterion</a>.</p>"
+  },
+  {
+    "id": "X041910N00010",
+    "start": 95,
+    "end": 95,
+    "name": "NumberField.Divisor",
+    "kind": "Notation",
+    "title": "Finite divisors of a number field",
+    "body": "<p>For any field \\(K\\) let \\(V_K\\) denote the nonzero prime ideals of its ring of elements integral over \\(\\mathbb Z\\). Write \\(\\operatorname{Div}(K)=\\bigoplus_{v\\in V_K}\\mathbb Z[v]\\) for the group of divisors at the finite primes of \\(K\\). An element \\(a\\) is a finitely supported integer function \\(v\\mapsto a_v\\). The order on divisors is coefficientwise and \\(a\\) is called effective when \\(a\\ge0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X041910N00011",
+    "start": 99,
+    "end": 103,
+    "name": "NumberField.Divisor.principal",
+    "kind": "Definition",
+    "title": "The principal divisor homomorphism",
+    "body": "<p>To \\(x\\in K^\\times\\) associate the principal divisor</p><div class=\"formula\">\\(\\operatorname{div}_K(x)=\\sum_{v\\in V_K}\\operatorname{ord}_v(x)[v].\\)</div><p>This gives a homomorphism from \\(K^\\times\\) to \\(\\operatorname{Div}(K)\\), written additively on the target.</p>",
+    "proof": "<p>The <a href=\"#X015632N00023\">support of the orders</a> is finite. Every order vanishes on \\(1\\) and is <a href=\"#X015632N00007\">additive on products</a> of nonzero elements. The formula therefore sends \\(1\\) to zero and \\(xy\\) to \\(\\operatorname{div}_K(x)+\\operatorname{div}_K(y)\\).</p>"
+  },
+  {
+    "id": "X041910N00012",
+    "start": 107,
+    "end": 108,
+    "name": "NumberField.Divisor.principal_apply",
+    "kind": "Theorem",
+    "title": "Coefficient at a prime",
+    "body": "<p>For \\(x\\in K^\\times\\) and \\(v\\in V_K\\) one has \\(\\operatorname{div}_K(x)_v=\\operatorname{ord}_v(x)\\).</p>",
+    "proof": "<p>The \\(v\\)-coordinate of the <a href=\"#X041910N00011\">defining sum</a> is the order at \\(v\\), since every summand indexed by a different prime contributes zero.</p>"
+  },
+  {
+    "id": "X041910N00013",
+    "start": 110,
+    "end": 123,
+    "name": "NumberField.Divisor.principal_eq_zero_iff",
+    "kind": "Theorem",
+    "title": "The kernel consists of global units",
+    "body": "<p>An element \\(x\\in K^\\times\\) has \\(\\operatorname{div}_K(x)=0\\) if and only if \\(x\\) is the image of a unit of \\(\\mathcal O_K\\).</p>",
+    "proof": "<p>By the <a href=\"#X041910N00012\">coefficient formula</a> and the <a href=\"#X015632N00013\">order zero criterion</a>, vanishing of the divisor says exactly that \\(v(x)=1\\) for every finite prime. Then both \\(x\\) and \\(x^{-1}\\) have valuation at most one everywhere, so the valuation criterion for integrality gives \\(a,b\\in\\mathcal O_K\\) mapping to them. Their product is \\(1\\) in \\(K\\) and hence in \\(\\mathcal O_K\\) by injectivity. Thus \\(a\\) is the required unit.</p><p>Conversely, an integral unit belongs to no proper prime ideal. Its valuation at every finite prime is therefore one, so its principal divisor vanishes.</p>"
+  },
+  {
+    "id": "X041910N00014",
+    "start": 125,
+    "end": 127,
+    "name": "NumberField.Divisor.ofIdeal",
+    "kind": "Definition",
+    "title": "The divisor of an integral ideal",
+    "body": "<p>For an ideal \\(I\\subseteq\\mathcal O_K\\) let \\(D(I)\\) be the divisor whose coefficients are the prime exponents of \\(I\\) viewed as a fractional ideal. For \\(I=0\\) all exponents are taken to be zero.</p>",
+    "proof": "<p>Factorization of fractional ideals over a Dedekind domain gives only finitely many nonzero exponents. This defines a finitely supported integer function, including the stated convention at zero.</p>"
+  },
+  {
+    "id": "X041910N00015",
+    "start": 129,
+    "end": 130,
+    "name": "NumberField.Divisor.ofIdeal_apply",
+    "kind": "Theorem",
+    "title": "Prime exponents as coefficients",
+    "body": "<p>Let \\(\\nu_v(\\mathfrak b)\\) denote the exponent of \\(v\\) in a fractional ideal \\(\\mathfrak b\\), with \\(\\nu_v(0)=0\\). For every integral ideal \\(I\\) and finite prime \\(v\\) one has \\(D(I)_v=\\nu_v(I)\\).</p>",
+    "proof": "<p>Evaluating the finitely supported function <a href=\"#X041910N00014\">attached to \\(I\\)</a> returns exactly the exponent of its image among fractional ideals.</p>"
+  },
+  {
+    "id": "X041910N00016",
+    "start": 132,
+    "end": 134,
+    "name": "NumberField.Divisor.ofIdeal_mul",
+    "kind": "Theorem",
+    "title": "Divisors of products of ideals",
+    "body": "<p>For nonzero integral ideals \\(I,J\\subseteq\\mathcal O_K\\) one has \\(D(IJ)=D(I)+D(J)\\).</p>",
+    "proof": "<p>Both ideals remain nonzero as fractional ideals and their product represents \\(IJ\\). At each prime \\(v\\), multiplicativity of factorization gives \\(\\nu_v(IJ)=\\nu_v(I)+\\nu_v(J)\\). Apply the <a href=\"#X041910N00015\">coefficient formula</a>.</p>"
+  },
+  {
+    "id": "X041910N00017",
+    "start": 136,
+    "end": 138,
+    "name": "NumberField.Divisor.ofIdeal_pow",
+    "kind": "Theorem",
+    "title": "Divisors of powers of ideals",
+    "body": "<p>For every integral ideal \\(I\\) and \\(n\\in\\mathbb N\\), one has \\(D(I^n)=nD(I)\\).</p>",
+    "proof": "<p>Passing to fractional ideals commutes with powers. At \\(v\\) the power formula gives \\(\\nu_v(I^n)=n\\nu_v(I)\\), which proves equality of the <a href=\"#X041910N00015\">coefficients</a>. This remains valid for the zero ideal, since the exponent of both the zero ideal and the unit ideal is zero at every prime.</p>"
+  },
+  {
+    "id": "X041910N00018",
+    "start": 140,
+    "end": 142,
+    "name": "NumberField.Divisor.ofIdeal_top",
+    "kind": "Theorem",
+    "title": "Divisor of the unit ideal",
+    "body": "<p>One has \\(D(\\mathcal O_K)=0\\).</p>",
+    "proof": "<p>The whole ring maps to the identity fractional ideal. All its exponents are zero, so all <a href=\"#X041910N00015\">coefficients of the divisor</a> vanish.</p>"
+  },
+  {
+    "id": "X041910N00019",
+    "start": 144,
+    "end": 148,
+    "name": "NumberField.Divisor.ofIdeal_asIdeal",
+    "kind": "Theorem",
+    "title": "Divisor of a prime ideal",
+    "body": "<p>For \\(v\\in V_K\\) one has \\(D(v)=[v]\\), the divisor with coefficient one at \\(v\\) and zero elsewhere.</p>",
+    "proof": "<p>The ideal \\(v\\) is maximal. Its exponent at a prime \\(w\\) equals one if \\(w=v\\) and zero otherwise. These are precisely the <a href=\"#X041910N00015\">coefficients</a> of \\(D(v)\\) and of the indicated basis element.</p>"
+  },
+  {
+    "id": "X041910N00020",
+    "start": 150,
+    "end": 154,
+    "name": "NumberField.Divisor.principal_eq_ofIdeal",
+    "kind": "Theorem",
+    "title": "Integral generators and their principal ideals",
+    "body": "<p>If \\(x\\in K^\\times\\) is the image of \\(a\\in\\mathcal O_K\\), then \\(\\operatorname{div}_K(x)=D((a))\\).</p>",
+    "proof": "<p>At each \\(v\\), the <a href=\"#X015632N00018\">order of \\(x\\)</a> equals the exponent of \\(v\\) in the fractional ideal generated by \\(x\\). This is the image of the integral ideal \\((a)\\). The coefficient formulas for <a href=\"#X041910N00012\">elements</a> and <a href=\"#X041910N00015\">ideals</a> now agree.</p>"
+  },
+  {
+    "id": "X041910N00021",
+    "start": 160,
+    "end": 165,
+    "name": "Instance at 160",
+    "kind": "Construction",
+    "title": "Countability of the divisor group",
+    "body": "<p>The group \\(\\operatorname{Div}(K)\\) is countable.</p>",
+    "proof": "<p>For each natural number \\(n\\) there are only finitely many integral ideals of norm \\(n\\), by finiteness of the quotients of \\(\\mathcal O_K\\) by nonzero ideals and the ideal norm finiteness theorem. The union over \\(n\\) is countable. Thus the subset of nonzero prime ideals is countable. A finitely supported integer function on this set is determined by a finite list of primes and integer coefficients, so there are at most countably many such functions.</p>"
+  },
+  {
+    "id": "X041910N00022",
+    "start": 167,
+    "end": 167,
+    "name": "NumberField.Divisor.degree",
+    "kind": "Definition",
+    "title": "Logarithmic degree",
+    "body": "<p>The degree homomorphism \\(\\deg:\\operatorname{Div}(K)\\to\\mathbb R\\) is given by</p><div class=\"formula\">\\(\\deg a=\\sum_{v\\in\\operatorname{supp}a}a_v\\log Nv.\\)</div><p>It weights each prime by its <a href=\"#X017938N00006\">logarithmic norm</a>.</p>",
+    "proof": "<p>The sum is finite. The homomorphism on the summand at \\(v\\) sends \\(k\\) to \\(k\\log Nv\\). These maps extend additively to the direct sum, giving the stated formula.</p>"
+  },
+  {
+    "id": "X041910N00023",
+    "start": 169,
+    "end": 174,
+    "name": "NumberField.Divisor.degree_eq_log",
+    "kind": "Theorem",
+    "title": "Degree and fractional ideal norm",
+    "body": "<p>If \\(\\mathfrak b\\) is a nonzero fractional ideal and \\(\\nu_v(\\mathfrak b)=a_v\\) for every finite prime, then \\(\\deg a=\\log N\\mathfrak b\\), where \\(N\\) denotes the absolute norm.</p>",
+    "proof": "<p>The <a href=\"#X017938N00051\">prime average of the exponents</a> is \\(\\log N\\mathfrak b/d_K\\). Since the given exponents vanish outside the support of \\(a\\), the <a href=\"#X017938N00050\">finite sum formula</a> expresses the same average as</p><div class=\"formula\">\\(\\frac1{d_K}\\sum_{v\\in\\operatorname{supp}a}a_v\\log Nv=\\frac{\\deg a}{d_K}.\\)</div><p>Cancel the positive degree \\(d_K=[K:\\mathbb Q]\\).</p>"
+  },
+  {
+    "id": "X041910N00024",
+    "start": 176,
+    "end": 178,
+    "name": "NumberField.Divisor.degree_ofIdeal",
+    "kind": "Theorem",
+    "title": "Degree of an integral ideal",
+    "body": "<p>For every nonzero ideal \\(I\\subseteq\\mathcal O_K\\) one has \\(\\deg D(I)=\\log NI\\).</p>",
+    "proof": "<p>The fractional ideal represented by \\(I\\) is nonzero and has exponents \\(D(I)_v\\) by the <a href=\"#X041910N00015\">coefficient identity</a>. Apply the <a href=\"#X041910N00023\">fractional norm formula</a> and use that the fractional absolute norm restricts to the ordinary absolute norm on integral ideals.</p>"
+  },
+  {
+    "id": "X041910N00025",
+    "start": 181,
+    "end": 182,
+    "name": "NumberField.Divisor.sections",
+    "kind": "Definition",
+    "title": "Sections of a finite divisor",
+    "body": "<p>For a divisor \\(a\\) of a number field \\(K\\), write \\(\\mathbf e(n)\\) for the element corresponding to \\(n\\) in the multiplicatively written ordered group \\(\\mathbb Z\\). Thus \\(v(x)=\\mathbf e(-\\operatorname{ord}_v x)\\) for \\(x\\ne0\\). Define the additive group of sections by</p><div class=\"formula\">\\(\\mathcal L(a)=\\bigcap_{v\\in V_K}\\{x\\in K:v(x)\\le\\mathbf e(a_v)\\}.\\)</div>",
+    "proof": "<p>Each local bound defines an additive subgroup by the ultrametric inequality and invariance of valuation under negation. Their intersection is therefore an additive subgroup of \\(K\\).</p>"
+  },
+  {
+    "id": "X041910N00026",
+    "start": 184,
+    "end": 186,
+    "name": "NumberField.Divisor.mem_sections",
+    "kind": "Theorem",
+    "title": "Local bounds for sections",
+    "body": "<p>For \\(x\\in K\\) and a divisor \\(a\\), membership \\(x\\in\\mathcal L(a)\\) is equivalent to \\(v(x)\\le\\mathbf e(a_v)\\) for every finite prime \\(v\\).</p>",
+    "proof": "<p>Membership in the <a href=\"#X041910N00025\">intersection defining the group</a> means membership in each of the indicated additive subgroups. The conditions include \\(x=0\\), since its valuation is zero everywhere.</p>"
+  },
+  {
+    "id": "X041910N00027",
+    "start": 188,
+    "end": 190,
+    "name": "NumberField.Divisor.coe_mem_sections",
+    "kind": "Theorem",
+    "title": "Sections and effective translates",
+    "body": "<p>For \\(x\\in K^\\times\\) one has</p><div class=\"formula\">\\(x\\in\\mathcal L(a)\\quad\\Longleftrightarrow\\quad \\operatorname{div}_K(x)+a\\ge0.\\)</div>",
+    "proof": "<p>At \\(v\\), the <a href=\"#X041910N00026\">local condition</a> is equivalent by the <a href=\"#X015632N00010\">comparison of orders and valuations</a> to \\(\\operatorname{ord}_v x\\ge-a_v\\). Adding \\(a_v\\) and using the <a href=\"#X041910N00012\">principal coefficient</a> gives exactly the desired inequality in each coordinate.</p>"
+  },
+  {
+    "id": "X041910N00028",
+    "start": 192,
+    "end": 196,
+    "name": "NumberField.Divisor.mem_iff_mem_sections",
+    "kind": "Theorem",
+    "title": "The fractional ideal of sections",
+    "body": "<p>Let \\(\\mathfrak b\\) be a nonzero fractional ideal such that \\(\\nu_v(\\mathfrak b)=-a_v\\) at every prime. For \\(x\\in K\\) one has \\(x\\in\\mathfrak b\\) if and only if \\(x\\in\\mathcal L(a)\\).</p>",
+    "proof": "<p>Both groups contain zero. For \\(x\\ne0\\), the fractional ideal membership criterion says that \\(x\\in\\mathfrak b\\) precisely when \\(\\operatorname{ord}_v x\\ge\\nu_v(\\mathfrak b)\\) at every \\(v\\). Substituting \\(-a_v\\) turns these into the inequalities for an <a href=\"#X041910N00027\">effective translate</a>.</p>"
+  },
+  {
+    "id": "X041910N00029",
+    "start": 199,
+    "end": 214,
+    "name": "NumberField.Divisor.bijOn_ofIdeal",
+    "kind": "Theorem",
+    "title": "Integral ideals and effective divisors",
+    "body": "<p>The map \\(I\\mapsto D(I)\\) is a bijection from the nonzero integral ideals of \\(\\mathcal O_K\\) onto the effective divisors of \\(K\\).</p>",
+    "proof": "<p>The exponents of an integral ideal are nonnegative. If two nonzero ideals have the same divisor, the prime product factorizations of their associated fractional ideals agree term by term. The inclusion of integral ideals in fractional ideals is injective, so the ideals agree.</p><p>Conversely a finitely supported family \\(a_v\\) is realized by a nonzero fractional ideal \\(\\mathfrak b\\) with those exponents. Its factorization is</p><div class=\"formula\">\\(\\mathfrak b=\\prod_{v\\in\\operatorname{supp}a}v^{a_v}.\\)</div><p>When \\(a\\ge0\\), each factor is contained in the unit ideal, so the product is as well. Such a fractional ideal comes from an integral ideal \\(I\\). It is nonzero and has \\(D(I)=a\\) by the <a href=\"#X041910N00015\">coefficient formula</a>.</p>"
+  },
+  {
+    "id": "X041910N00030",
+    "start": 223,
+    "end": 224,
+    "name": "NumberField.Divisor.supportedOn",
+    "kind": "Definition",
+    "title": "Divisors supported on prescribed primes",
+    "body": "<p>For a field \\(K\\) and \\(T\\subseteq V_K\\) let \\(\\operatorname{Div}_T(K)\\) be the additive subgroup of \\(\\operatorname{Div}(K)\\) obtained from the integer submodule of finitely supported functions supported in \\(T\\). We may drop \\(K\\) from the notation.</p>",
+    "proof": "<p>Support of a sum lies in the union of the supports, and integer scaling cannot introduce new support. The zero divisor has empty support, so these divisors form a submodule and hence a subgroup.</p>"
+  },
+  {
+    "id": "X041910N00031",
+    "start": 226,
+    "end": 226,
+    "name": "NumberField.Divisor.mem_supportedOn",
+    "kind": "Theorem",
+    "title": "Testing the support condition",
+    "body": "<p>For \\(a\\in\\operatorname{Div}(K)\\) and \\(T\\subseteq V_K\\), one has \\(a\\in\\operatorname{Div}_T(K)\\) if and only if \\(a_v=0\\) for every \\(v\\notin T\\).</p>",
+    "proof": "<p>The support consists of exactly the primes where \\(a_v\\ne0\\). Its inclusion in \\(T\\) is therefore equivalent to the stated vanishing outside \\(T\\).</p>"
+  },
+  {
+    "id": "X041910N00032",
+    "start": 228,
+    "end": 229,
+    "name": "NumberField.Divisor.single_mem_supportedOn",
+    "kind": "Theorem",
+    "title": "A divisor at one prime",
+    "body": "<p>If \\(v\\in T\\) and \\(k\\in\\mathbb Z\\), then \\(k[v]\\in\\operatorname{Div}_T(K)\\).</p>",
+    "proof": "<p>For \\(w\\notin T\\) we have \\(w\\ne v\\). The coefficient of \\(k[v]\\) at \\(w\\) is zero, so the <a href=\"#X041910N00031\">support test</a> applies.</p>"
+  },
+  {
+    "id": "X041910N00033",
+    "start": 231,
+    "end": 234,
+    "name": "NumberField.Divisor.supportedOn_le_iff",
+    "kind": "Theorem",
+    "title": "Generators for a support subgroup",
+    "body": "<p>Let \\(H\\subseteq\\operatorname{Div}(K)\\) be an additive subgroup. Then \\(\\operatorname{Div}_T(K)\\subseteq H\\) if and only if \\([v]\\in H\\) for every \\(v\\in T\\).</p>",
+    "proof": "<p>Necessity follows by taking \\(k=1\\) in the <a href=\"#X041910N00032\">single prime assertion</a>. Conversely every \\(a\\) supported in \\(T\\) is the finite sum \\(\\sum_{v\\in\\operatorname{supp}a}a_v[v]\\). Under the stated hypothesis each integer multiple belongs to \\(H\\) and so does the sum.</p>"
+  },
+  {
+    "id": "X041910N00034",
+    "start": 236,
+    "end": 238,
+    "name": "NumberField.Divisor.supportedOn_sup_compl",
+    "kind": "Theorem",
+    "title": "Splitting a divisor along a set of primes",
+    "body": "<p>For \\(T\\subseteq V_K\\) and its complement \\(T^c\\), one has \\(\\operatorname{Div}_T(K)+\\operatorname{Div}_{T^c}(K)=\\operatorname{Div}(K)\\).</p>",
+    "proof": "<p>Separate the finitely many terms of a divisor into those with index in \\(T\\) and those outside it. Each part is supported on its designated set, and the two parts sum to the given divisor since \\(T\\cup T^c=V_K\\).</p>"
+  },
+  {
+    "id": "X041910N00035",
+    "start": 244,
+    "end": 249,
+    "name": "NumberField.Divisor.mem_congruentOne_one",
+    "kind": "Theorem",
+    "title": "The congruence of level one",
+    "body": "<p>Let \\(K\\) be a number field, \\(S\\subseteq V_K\\) and \\(x\\in K^\\times\\). Then</p><div class=\"formula\">\\(x\\in U(S,1)\\quad\\Longleftrightarrow\\quad\\operatorname{div}_K(x)\\in\\operatorname{Div}_{S^c}(K).\\)</div>",
+    "proof": "<p>At a prime \\(v\\in S\\), the equality \\(v(x)=1\\) already implies \\(v(x-1)\\le1\\) by the ultrametric inequality. By the <a href=\"#X015632N00013\">order zero criterion</a>, the remaining equality says \\(\\operatorname{ord}_v x=0\\). For all \\(v\\in S\\) together this means that the principal divisor is <a href=\"#X041910N00031\">supported on the complement</a>.</p>"
+  },
+  {
+    "id": "X041910N00036",
+    "start": 252,
+    "end": 252,
+    "name": "NumberField.Divisor.ray",
+    "kind": "Definition",
+    "title": "Principal divisors satisfying the ray condition",
+    "body": "<p>For \\(S\\subseteq V_K\\) and \\(c\\in\\mathbb N\\) put</p><div class=\"formula\">\\(R_K(S,c)=\\operatorname{div}_K\\bigl(U_K(S,c)\\bigr)\\subseteq\\operatorname{Div}(K).\\)</div><p>Thus the ray condition requires a generator satisfying all the <a href=\"#X041910N00004\">local congruences</a> simultaneously. We write \\(R(S,c)\\) when the field is understood.</p>",
+    "proof": "<p>This is the image of a subgroup under the <a href=\"#X041910N00011\">principal divisor homomorphism</a>, hence is an additive subgroup.</p>"
+  },
+  {
+    "id": "X041910N00037",
+    "start": 254,
+    "end": 255,
+    "name": "NumberField.Divisor.ray_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of the ray condition",
+    "body": "<p>If \\(S\\subseteq T\\) and \\(c\\mid m\\), then \\(R(T,m)\\subseteq R(S,c)\\).</p>",
+    "proof": "<p>The <a href=\"#X041910N00005\">congruence inclusion</a> gives \\(U(T,m)\\subseteq U(S,c)\\). Taking images under the principal divisor homomorphism preserves this inclusion.</p>"
+  },
+  {
+    "id": "X041910N00038",
+    "start": 257,
+    "end": 259,
+    "name": "NumberField.Divisor.ray_le_supportedOn",
+    "kind": "Theorem",
+    "title": "Ray divisors are prime to the prescribed set",
+    "body": "<p>For any \\(S\\subseteq V_K\\) and \\(c\\in\\mathbb N\\) one has \\(R(S,c)\\subseteq\\operatorname{Div}_{S^c}(K)\\).</p>",
+    "proof": "<p>Since \\(1\\mid c\\), every generator in \\(U(S,c)\\) lies in \\(U(S,1)\\) by <a href=\"#X041910N00005\">monotonicity</a>. Its principal divisor is supported on \\(S^c\\) by the <a href=\"#X041910N00035\">level one criterion</a>.</p>"
+  },
+  {
+    "id": "X041910N00039",
+    "start": 261,
+    "end": 266,
+    "name": "NumberField.Divisor.mem_ray_of_mem_sup",
+    "kind": "Theorem",
+    "title": "Removing a summand supported on the modulus",
+    "body": "<p>Suppose \\(a\\in\\operatorname{Div}_S(K)+R(S,c)\\) and \\(a\\in\\operatorname{Div}_{S^c}(K)\\). Then \\(a\\in R(S,c)\\).</p>",
+    "proof": "<p>Write \\(a=b+r\\) with \\(b\\) supported on \\(S\\) and \\(r\\in R(S,c)\\). By the <a href=\"#X041910N00038\">support of ray divisors</a>, \\(r\\) is supported on \\(S^c\\). Thus \\(b=a-r\\) is supported both on \\(S\\) and on \\(S^c\\), so every coefficient is zero by the <a href=\"#X041910N00031\">support criterion</a>. Therefore \\(a=r\\).</p>"
   }
 ]

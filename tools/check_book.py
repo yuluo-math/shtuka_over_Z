@@ -122,9 +122,13 @@ def main():
         assert ids==list(data['sections'])
         for sid,section in data['sections'].items():
             head=directory['heads'][sid]
-            if vol in individual:
-                assert sid in captions and all(head.get(f) for f in (
-                    'opening', 'objective', 'exposition', 'remark', 'landmarks')), sid
+            if vol in individual or not section['steps']:
+                assert all(head.get(f) for f in ('opening', 'objective', 'exposition', 'remark')), sid
+                if section['steps']:
+                    assert sid in captions and head.get('landmarks'),sid
+                else:
+                    assert not head['count'] and not head['landmarks'],sid
+                    assert all(edition['moduleGuides'].get(str(i)) for i in section['files']),sid
             count=bysection[sid]
             positions={i:at for at,i in enumerate(section['files'])}
             assert len(positions)==len(section['files'])==count['files']==head['files']

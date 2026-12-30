@@ -1,0 +1,322 @@
+[
+  {
+    "id": "X015627N00001",
+    "start": 11,
+    "end": 11,
+    "name": "Finset.fibre",
+    "kind": "Definition",
+    "title": "The fibre of an observation on a finite set",
+    "body": "<p>Given a finite set \\(s\\subseteq\\Omega\\), a function \\(X:\\Omega\\to A\\) and any \\(\\omega\\in\\Omega\\), put</p><div class=\"formula\">\\(F_s(X,\\omega)=\\{\\omega'\\in s:X(\\omega')=X(\\omega)\\}.\\)</div><p>This selects the outcomes in \\(s\\) indistinguishable from \\(\\omega\\) by the observation \\(X\\). The reference point need not belong to \\(s\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015627N00002",
+    "start": 14,
+    "end": 14,
+    "name": "Finset.prob",
+    "kind": "Definition",
+    "title": "Uniform probability on a finite set",
+    "body": "<p>For a finite \\(s\\subseteq\\Omega\\) and an event \\(E\\), put</p><div class=\"formula\">\\(\\mathbf P_s(E)=\\frac{\\#\\{\\omega\\in s:E(\\omega)\\}}{\\#s}.\\)</div><p>We use real division with \\(0/0=0\\), so \\(\\mathbf P_\\varnothing(E)=0\\). Write \\(\\mathbf E_s f\\) for the analogous average of \\(f\\) over \\(s\\), also zero on the empty set.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015627N00003",
+    "start": 18,
+    "end": 26,
+    "name": "Finset.expect_le_expect_of_subset",
+    "kind": "Theorem",
+    "title": "Restricting an average comparison",
+    "body": "<p>Let \\(t\\subseteq s\\) be finite and let \\(f,g:\\Omega\\to\\mathbf R\\). Suppose \\(g(\\omega)\\le f(\\omega)\\) for all \\(\\omega\\in s\\setminus t\\) and \\(\\mathbf E_s f\\le\\mathbf E_s g\\). Then \\(\\mathbf E_t f\\le\\mathbf E_t g\\).</p>",
+    "proof": "<p>Multiply the comparison of <a href=\"#X015627N00002\">averages</a> by \\(\\#s\\) to obtain a comparison of the two sums, valid also for empty \\(s\\). Summing the exterior hypothesis gives \\(\\sum_{s\\setminus t}g\\le\\sum_{s\\setminus t}f\\). Subtracting the two exterior sums from their respective totals yields</p><div class=\"formula\">\\(\\sum_t f=\\sum_s f-\\sum_{s\\setminus t}f\\le\\sum_s g-\\sum_{s\\setminus t}g=\\sum_t g.\\)</div><p>Divide by \\(\\#t\\) if \\(t\\) is nonempty. Otherwise both averages vanish.</p>"
+  },
+  {
+    "id": "X015627N00004",
+    "start": 28,
+    "end": 31,
+    "name": "Finset.log_card_le_log_card",
+    "kind": "Theorem",
+    "title": "Logarithmic size under inclusion",
+    "body": "<p>For finite \\(t\\subseteq s\\) one has \\(\\log\\#t\\le\\log\\#s\\), with \\(\\log0=0\\).</p>",
+    "proof": "<p>If \\(t\\) is empty, the left side is zero and the logarithm of a natural number is nonnegative under this convention. Otherwise \\(0&lt;\\#t\\le\\#s\\) and monotonicity of the real logarithm applies.</p>"
+  },
+  {
+    "id": "X015627N00005",
+    "start": 33,
+    "end": 34,
+    "name": "Finset.mem_fibre",
+    "kind": "Theorem",
+    "title": "Membership in a fibre",
+    "body": "<p>For any \\(X:\\Omega\\to A\\) and \\(\\omega,\\omega'\\in\\Omega\\), membership \\(\\omega'\\in F_s(X,\\omega)\\) is equivalent to \\(\\omega'\\in s\\) and \\(X(\\omega')=X(\\omega)\\).</p>",
+    "proof": "<p>These are exactly the two conditions imposed by <a href=\"#X015627N00001\">the defining subset</a>.</p>"
+  },
+  {
+    "id": "X015627N00006",
+    "start": 36,
+    "end": 36,
+    "name": "Finset.fibre_subset",
+    "kind": "Theorem",
+    "title": "A fibre lies in its ambient set",
+    "body": "<p>For any \\(X\\) and \\(\\omega\\), \\(F_s(X,\\omega)\\subseteq s\\).</p>",
+    "proof": "<p>The first condition in <a href=\"#X015627N00005\">the membership criterion</a> places every member in \\(s\\).</p>"
+  },
+  {
+    "id": "X015627N00007",
+    "start": 38,
+    "end": 38,
+    "name": "Finset.fibre_nonempty",
+    "kind": "Theorem",
+    "title": "A fibre through a member is nonempty",
+    "body": "<p>If \\(\\omega\\in s\\), then \\(F_s(X,\\omega)\\) is nonempty for every \\(X\\).</p>",
+    "proof": "<p>The point \\(\\omega\\) belongs to its own fibre by <a href=\"#X015627N00005\">the membership criterion</a> and \\(X(\\omega)=X(\\omega)\\).</p>"
+  },
+  {
+    "id": "X015627N00008",
+    "start": 40,
+    "end": 41,
+    "name": "Finset.fibre_congr",
+    "kind": "Theorem",
+    "title": "Changing the reference point",
+    "body": "<p>If \\(X(\\omega)=X(\\omega')\\), then \\(F_s(X,\\omega)=F_s(X,\\omega')\\).</p>",
+    "proof": "<p>For every candidate point in \\(s\\), equality of its observation with \\(X(\\omega)\\) is equivalent to equality with \\(X(\\omega')\\). By <a href=\"#X015627N00005\">the membership formula</a> the two fibres have exactly the same elements.</p>"
+  },
+  {
+    "id": "X015627N00009",
+    "start": 43,
+    "end": 45,
+    "name": "Finset.fibre_prod",
+    "kind": "Theorem",
+    "title": "Successive conditioning on two observations",
+    "body": "<p>For all functions \\(X,Y\\) on \\(\\Omega\\) and all \\(\\omega\\),</p><div class=\"formula\">\\(F_s((X,Y),\\omega)=F_{F_s(X,\\omega)}(Y,\\omega).\\)</div>",
+    "proof": "<p>By <a href=\"#X015627N00005\">fibre membership</a>, the left side asks that a point lie in \\(s\\) and have both \\(X\\) and \\(Y\\) equal to their values at \\(\\omega\\). The first two requirements put it in \\(F_s(X,\\omega)\\), and the last cuts out the indicated \\(Y\\) fibre there.</p>"
+  },
+  {
+    "id": "X015627N00010",
+    "start": 47,
+    "end": 51,
+    "name": "Finset.fibre_product_fst",
+    "kind": "Theorem",
+    "title": "A fibre defined by the first component",
+    "body": "<p>For finite \\(s\\subseteq\\Omega\\), \\(t\\subseteq\\Omega'\\), \\(Y:\\Omega\\to B\\) and \\((\\omega,\\nu)\\in\\Omega\\times\\Omega'\\),</p><div class=\"formula\">\\(F_{s\\times t}(Y\\circ\\operatorname{pr}_1,(\\omega,\\nu))=F_s(Y,\\omega)\\times t.\\)</div>",
+    "proof": "<p>By <a href=\"#X015627N00005\">the membership criterion</a>, a candidate \\((a,b)\\) must satisfy \\(a\\in s\\), \\(b\\in t\\) and \\(Y(a)=Y(\\omega)\\). These are exactly the product conditions on the right.</p>"
+  },
+  {
+    "id": "X015627N00011",
+    "start": 54,
+    "end": 59,
+    "name": "Finset.exists_finpartition",
+    "kind": "Theorem",
+    "title": "The partition into fibres",
+    "body": "<p>For a finite set \\(s\\) and an observation \\(X:\\Omega\\to A\\), there is a finite partition of \\(s\\) such that for \\(\\omega,\\omega'\\in s\\), their parts coincide if and only if \\(X(\\omega)=X(\\omega')\\).</p>",
+    "proof": "<p>Restrict the equivalence relation of equal \\(X\\) values to \\(s\\). Its classes are <a href=\"#X015627N00001\">the fibres</a> through points of \\(s\\), which contain their <a href=\"#X015627N00007\">reference points</a>. Equal observations give <a href=\"#X015627N00008\">equal classes</a>, while distinct observations cannot occur in one class. Taking the distinct classes yields the required partition.</p>"
+  },
+  {
+    "id": "X015627N00012",
+    "start": 61,
+    "end": 63,
+    "name": "Finset.expect_expect_fibre_const",
+    "kind": "Theorem",
+    "title": "Averaging an exterior value over a fibre",
+    "body": "<p>For an observation \\(Y\\) and \\(f:\\Omega\\to\\mathbf R\\),</p><div class=\"formula\">\\(\\mathbf E_{\\omega\\in s}\\mathbf E_{\\omega'\\in F_s(Y,\\omega)} f(\\omega)=\\mathbf E_{\\omega\\in s} f(\\omega).\\)</div>",
+    "proof": "<p>For each \\(\\omega\\in s\\) its <a href=\"#X015627N00007\">fibre is nonempty</a>. The inner average of the constant \\(f(\\omega)\\) is therefore \\(f(\\omega)\\). Average this equality over \\(s\\).</p>"
+  },
+  {
+    "id": "X015627N00013",
+    "start": 65,
+    "end": 71,
+    "name": "Finset.expect_expect_fibre",
+    "kind": "Theorem",
+    "title": "Averaging the conditional averages",
+    "body": "<p>For an observation \\(Y\\) and \\(f:\\Omega\\to\\mathbf R\\),</p><div class=\"formula\">\\(\\mathbf E_{\\omega\\in s}\\mathbf E_{\\omega'\\in F_s(Y,\\omega)} f(\\omega')=\\mathbf E_{\\omega\\in s} f(\\omega).\\)</div>",
+    "proof": "<p>Write \\(F_\\omega=F_s(Y,\\omega)\\). In the double sum giving the left side, an ordered pair occurs precisely when both points are in \\(s\\) and have equal \\(Y\\) values. This condition is symmetric. By <a href=\"#X015627N00008\">equality of fibres</a>, \\(\\#F_\\omega=\\#F_{\\omega'}\\) for each such pair. Thus interchanging the summation variables gives</p><div class=\"formula\">\\(\\sum_{\\omega\\in s}\\sum_{\\omega'\\in F_\\omega}\\frac{f(\\omega')}{\\#F_\\omega}=\\sum_{\\omega\\in s}\\sum_{\\omega'\\in F_\\omega}\\frac{f(\\omega)}{\\#F_\\omega}.\\)</div><p>After the common outer normalization, <a href=\"#X015627N00012\">the constant inner average</a> gives the required result, also for empty \\(s\\).</p>"
+  },
+  {
+    "id": "X015627N00014",
+    "start": 73,
+    "end": 77,
+    "name": "Finset.expect_expect_fibre_self",
+    "kind": "Theorem",
+    "title": "Averages depending on the fibre itself",
+    "body": "<p>Let \\(f(F,\\omega)\\) be real-valued for finite \\(F\\subseteq\\Omega\\) and \\(\\omega\\in\\Omega\\). With \\(F_\\omega=F_s(Y,\\omega)\\) one has</p><div class=\"formula\">\\(\\mathbf E_{\\omega\\in s}\\mathbf E_{\\omega'\\in F_\\omega}f(F_\\omega,\\omega')=\\mathbf E_{\\omega\\in s}f(F_\\omega,\\omega).\\)</div>",
+    "proof": "<p>Apply <a href=\"#X015627N00013\">the conditional averaging identity</a> to \\(\\omega\\mapsto f(F_\\omega,\\omega)\\). Its inner integrand is \\(f(F_{\\omega'},\\omega')\\). Since \\(\\omega'\\in F_\\omega\\), the <a href=\"#X015627N00008\">reference point lemma</a> gives \\(F_{\\omega'}=F_\\omega\\), proving the displayed equality.</p>"
+  },
+  {
+    "id": "X015627N00015",
+    "start": 79,
+    "end": 81,
+    "name": "Finset.prob_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity of finite probability",
+    "body": "<p>For any event \\(E\\) and finite \\(s\\), \\(\\mathbf P_s(E)\\ge0\\).</p>",
+    "proof": "<p>Both counts in <a href=\"#X015627N00002\">the probability ratio</a> are nonnegative. Their quotient is nonnegative, with value zero if \\(s\\) is empty.</p>"
+  },
+  {
+    "id": "X015627N00016",
+    "start": 83,
+    "end": 85,
+    "name": "Finset.prob_le_one",
+    "kind": "Theorem",
+    "title": "An upper bound of one",
+    "body": "<p>For any event \\(E\\) and finite \\(s\\), \\(\\mathbf P_s(E)\\le1\\).</p>",
+    "proof": "<p>The numerator in <a href=\"#X015627N00002\">the probability formula</a> counts a subset of \\(s\\), so it is at most \\(\\#s\\). Divide by \\(\\#s&gt;0\\) when \\(s\\) is nonempty. In the remaining case the probability is zero.</p>"
+  },
+  {
+    "id": "X015627N00017",
+    "start": 88,
+    "end": 89,
+    "name": "Finset.prob_eq_expect",
+    "kind": "Theorem",
+    "title": "Probability as an indicator average",
+    "body": "<p>For every event \\(E\\), \\(\\mathbf P_s(E)=\\mathbf E_s\\mathbf1_E\\), where \\(\\mathbf1_E\\) equals one when \\(E\\) occurs and zero otherwise.</p>",
+    "proof": "<p>Summing the indicator over \\(s\\) counts exactly the points satisfying \\(E\\). Divide this equality by \\(\\#s\\) and use <a href=\"#X015627N00002\">the two normalizations</a>.</p>"
+  },
+  {
+    "id": "X015627N00018",
+    "start": 91,
+    "end": 94,
+    "name": "Finset.expect_ite_eq_prob",
+    "kind": "Theorem",
+    "title": "Averaging a binary test",
+    "body": "<p>If a test decides \\(E(\\omega)\\) at each \\(\\omega\\), the average over \\(s\\) of the function returning \\(1\\) for a positive test and \\(0\\) otherwise equals \\(\\mathbf P_s(E)\\).</p>",
+    "proof": "<p>That real-valued function agrees pointwise with \\(\\mathbf1_E\\), so <a href=\"#X015627N00017\">the indicator formula</a> applies in the reverse direction.</p>"
+  },
+  {
+    "id": "X015627N00019",
+    "start": 96,
+    "end": 100,
+    "name": "Finset.expect_comp_eq_sum",
+    "kind": "Theorem",
+    "title": "Expanding an expectation by values",
+    "body": "<p>Let \\(s\\subseteq\\Omega\\) and \\(t\\subseteq A\\) be finite. Assume \\(X(\\omega)\\in t\\) for all \\(\\omega\\in s\\). For every \\(f:A\\to\\mathbf R\\),</p><div class=\"formula\">\\(\\mathbf E_{\\omega\\in s} f(X(\\omega))=\\sum_{a\\in t}\\mathbf P_s(X=a) f(a).\\)</div>",
+    "proof": "<p>Use <a href=\"#X015627N00018\">the indicator formula</a> on each probability. Bringing \\(f(a)\\) inside the average and exchanging the finite sum and average gives the average of \\(\\sum_{a\\in t}\\mathbf1_{\\{X=a\\}}(\\omega)f(a)\\). For \\(\\omega\\in s\\) precisely the term \\(a=X(\\omega)\\) contributes, and it equals \\(f(X(\\omega))\\).</p>"
+  },
+  {
+    "id": "X015627N00020",
+    "start": 102,
+    "end": 103,
+    "name": "Finset.expect_prob_fibre",
+    "kind": "Theorem",
+    "title": "Averaging probabilities on fibres",
+    "body": "<p>For every event \\(E\\) and observation \\(Y\\),</p><div class=\"formula\">\\(\\mathbf E_{\\omega\\in s}\\mathbf P_{F_s(Y,\\omega)}(E)=\\mathbf P_s(E).\\)</div>",
+    "proof": "<p>Write the fibre probabilities as <a href=\"#X015627N00017\">indicator averages</a>. Apply <a href=\"#X015627N00013\">conditional averaging</a> to \\(\\mathbf1_E\\) and convert the resulting average over \\(s\\) back to probability.</p>"
+  },
+  {
+    "id": "X015627N00021",
+    "start": 105,
+    "end": 108,
+    "name": "Finset.prob_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity on the finite support",
+    "body": "<p>If \\(E(\\omega)\\) implies \\(F(\\omega)\\) for every \\(\\omega\\in s\\), then \\(\\mathbf P_s(E)\\le\\mathbf P_s(F)\\).</p>",
+    "proof": "<p>The subset of \\(s\\) selected by \\(E\\) lies in that selected by \\(F\\). Compare their cardinalities and divide by the common nonnegative denominator in <a href=\"#X015627N00002\">the probability formula</a>, with both values zero for empty \\(s\\).</p>"
+  },
+  {
+    "id": "X015627N00022",
+    "start": 110,
+    "end": 111,
+    "name": "Finset.prob_congr",
+    "kind": "Theorem",
+    "title": "Probability depends only on the event inside the sample",
+    "body": "<p>If \\(E(\\omega)\\leftrightarrow F(\\omega)\\) at every \\(\\omega\\in s\\), then \\(\\mathbf P_s(E)=\\mathbf P_s(F)\\).</p>",
+    "proof": "<p>Use each implication in <a href=\"#X015627N00021\">probability monotonicity</a>. The two opposite inequalities give equality.</p>"
+  },
+  {
+    "id": "X015627N00023",
+    "start": 113,
+    "end": 116,
+    "name": "Finset.prob_eq_zero_iff",
+    "kind": "Theorem",
+    "title": "When a finite event has probability zero",
+    "body": "<p>For any finite \\(s\\), \\(\\mathbf P_s(E)=0\\) if and only if \\(E(\\omega)\\) fails for every \\(\\omega\\in s\\).</p>",
+    "proof": "<p>If \\(s\\) is empty, both assertions hold. Otherwise the denominator in <a href=\"#X015627N00002\">the probability ratio</a> is positive, so zero probability means exactly that the set of points satisfying \\(E\\) has cardinality zero. This is the stated condition.</p>"
+  },
+  {
+    "id": "X015627N00024",
+    "start": 118,
+    "end": 119,
+    "name": "Finset.prob_pos",
+    "kind": "Theorem",
+    "title": "One occurrence gives positive probability",
+    "body": "<p>If \\(\\omega\\in s\\) and \\(E(\\omega)\\) holds, then \\(\\mathbf P_s(E)&gt;0\\).</p>",
+    "proof": "<p>Probability is <a href=\"#X015627N00015\">nonnegative</a>. Equality to zero would contradict the given occurrence by <a href=\"#X015627N00023\">the vanishing criterion</a>.</p>"
+  },
+  {
+    "id": "X015627N00025",
+    "start": 121,
+    "end": 123,
+    "name": "Finset.prob_eq_one",
+    "kind": "Theorem",
+    "title": "A certain event on a nonempty set",
+    "body": "<p>If \\(s\\) is nonempty and \\(E(\\omega)\\) holds for every \\(\\omega\\in s\\), then \\(\\mathbf P_s(E)=1\\).</p>",
+    "proof": "<p>The selected set in <a href=\"#X015627N00002\">the ratio</a> is all of \\(s\\). Since \\(\\#s&gt;0\\), its cardinality divided by itself is one.</p>"
+  },
+  {
+    "id": "X015627N00026",
+    "start": 125,
+    "end": 128,
+    "name": "Finset.prob_not",
+    "kind": "Theorem",
+    "title": "Probability of a complement",
+    "body": "<p>For nonempty finite \\(s\\), \\(\\mathbf P_s(E^c)=1-\\mathbf P_s(E)\\).</p>",
+    "proof": "<p>At every point \\(\\mathbf1_{E^c}+\\mathbf1_E=1\\). Take <a href=\"#X015627N00017\">indicator averages</a> and use that the average of one on a nonempty set is one. Rearranging yields the claim.</p>"
+  },
+  {
+    "id": "X015627N00027",
+    "start": 130,
+    "end": 133,
+    "name": "Finset.prob_or_le",
+    "kind": "Theorem",
+    "title": "The union bound for two events",
+    "body": "<p>For all finite \\(s\\) and events \\(E,F\\), \\(\\mathbf P_s(E\\cup F)\\le\\mathbf P_s(E)+\\mathbf P_s(F)\\).</p>",
+    "proof": "<p>Pointwise \\(\\mathbf1_{E\\cup F}\\le\\mathbf1_E+\\mathbf1_F\\), since every occurrence of the union is counted at least once. Average over \\(s\\) and use <a href=\"#X015627N00017\">the indicator identity</a>.</p>"
+  },
+  {
+    "id": "X015627N00028",
+    "start": 135,
+    "end": 138,
+    "name": "Finset.prob_product",
+    "kind": "Theorem",
+    "title": "Joint probability on a product set",
+    "body": "<p>For finite \\(s\\subseteq\\Omega\\), \\(t\\subseteq\\Omega'\\) and events \\(E,G\\) on the respective domains,</p><div class=\"formula\">\\(\\mathbf P_{s\\times t}(E\\times G)=\\mathbf P_s(E)\\mathbf P_t(G).\\)</div>",
+    "proof": "<p>The selected set is \\((s\\cap E)\\times(t\\cap G)\\), with cardinality \\(\\#(s\\cap E)\\#(t\\cap G)\\). Divide by \\(\\#s\\,\\#t\\) and use <a href=\"#X015627N00002\">the probability formula</a>. If a factor is empty, the corresponding probability and the product-space probability both vanish.</p>"
+  },
+  {
+    "id": "X015627N00029",
+    "start": 140,
+    "end": 142,
+    "name": "Finset.prob_product_fst",
+    "kind": "Theorem",
+    "title": "First marginal of a finite product",
+    "body": "<p>If \\(s\\subseteq\\Omega\\), \\(t\\subseteq\\Omega'\\) are finite and \\(t\\) is nonempty, then \\(\\mathbf P_{s\\times t}(E\\circ\\operatorname{pr}_1)=\\mathbf P_s(E)\\) for every event \\(E\\) on \\(\\Omega\\).</p>",
+    "proof": "<p>Use <a href=\"#X015627N00028\">the product formula</a> with a second event true everywhere. By <a href=\"#X015627N00025\">certainty</a>, this event has probability one on \\(t\\).</p>"
+  },
+  {
+    "id": "X015627N00030",
+    "start": 144,
+    "end": 146,
+    "name": "Finset.prob_product_snd",
+    "kind": "Theorem",
+    "title": "Second marginal of a finite product",
+    "body": "<p>If \\(s\\subseteq\\Omega\\), \\(t\\subseteq\\Omega'\\) are finite and \\(s\\) is nonempty, then \\(\\mathbf P_{s\\times t}(G\\circ\\operatorname{pr}_2)=\\mathbf P_t(G)\\) for every event \\(G\\) on \\(\\Omega'\\).</p>",
+    "proof": "<p>Take the first event to be true everywhere in <a href=\"#X015627N00028\">the product formula</a>. Its probability on \\(s\\) is one by <a href=\"#X015627N00025\">the nonempty-set identity</a>.</p>"
+  },
+  {
+    "id": "X015627N00031",
+    "start": 148,
+    "end": 152,
+    "name": "Finset.prob_product_and",
+    "kind": "Theorem",
+    "title": "Independent coordinate events in the product",
+    "body": "<p>For finite \\(s\\subseteq\\Omega\\), \\(t\\subseteq\\Omega'\\) and events \\(E,G\\) on the respective domains,</p><div class=\"formula\">\\(\\mathbf P_{s\\times t}(E\\times G)=\\mathbf P_{s\\times t}(E\\circ\\operatorname{pr}_1)\\,\\mathbf P_{s\\times t}(G\\circ\\operatorname{pr}_2).\\)</div>",
+    "proof": "<p>If \\(s\\times t\\) is empty, all three probabilities vanish. Otherwise both factors are nonempty. Use <a href=\"#X015627N00028\">the product formula</a> and replace its two factors by <a href=\"#X015627N00029\">the first</a> and <a href=\"#X015627N00030\">second</a> marginal probabilities on \\(s\\times t\\).</p>"
+  },
+  {
+    "id": "X015627N00032",
+    "start": 154,
+    "end": 160,
+    "name": "Finset.mul_prob_le_expect",
+    "kind": "Theorem",
+    "title": "Bounding a weighted probability by an expectation",
+    "body": "<p>Let \\(f:\\Omega\\to\\mathbf R\\) be nonnegative on the finite set \\(s\\), and let \\(L\\in\\mathbf R\\). If \\(L\\le f(\\omega)\\) whenever \\(\\omega\\in s\\) and \\(E(\\omega)\\) holds, then \\(L\\mathbf P_s(E)\\le\\mathbf E_s f\\).</p>",
+    "proof": "<p>On \\(E\\) the assumption gives \\(L\\mathbf1_E(\\omega)=L\\le f(\\omega)\\), and elsewhere on \\(s\\) nonnegativity gives \\(L\\mathbf1_E(\\omega)=0\\le f(\\omega)\\). Average this pointwise inequality over \\(s\\) and use <a href=\"#X015627N00017\">the indicator identity</a>.</p>"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X020189N00001",
+    "start": 7,
+    "end": 8,
+    "name": "Science.Edgeworth.continuous_fejerKernel",
+    "kind": "Lemma",
+    "title": "Continuity of the Fejér kernel",
+    "body": "<p>The <a href=\"#X015625N00005\">Fejér kernel</a> \\(K\\) is continuous on \\(\\mathbf R\\).</p>",
+    "proof": "<p>The real sinc function with value one at zero is continuous. Composition with \\(u\\mapsto u/2\\) and squaring preserve continuity.</p>"
+  },
+  {
+    "id": "X020189N00002",
+    "start": 10,
+    "end": 10,
+    "name": "Science.Edgeworth.fejerKernel_nonneg",
+    "kind": "Lemma",
+    "title": "Nonnegativity of the kernel",
+    "body": "<p>For every \\(u\\in\\mathbf R\\), \\(0\\le K(u)\\).</p>",
+    "proof": "<p>By <a href=\"#X015625N00005\">definition</a>, \\(K(u)\\) is the square of the real number \\(\\operatorname{sinc}(u/2)\\).</p>"
+  },
+  {
+    "id": "X020189N00003",
+    "start": 12,
+    "end": 20,
+    "name": "Science.Edgeworth.fejerKernel_eq",
+    "kind": "Lemma",
+    "title": "The cosine formula away from zero",
+    "body": "<p>For \\(u\\in\\mathbf R\\) with \\(u\\ne0\\), \\(K(u)=2(1-\\cos u)/u^2\\).</p>",
+    "proof": "<p>By <a href=\"#X015625N00005\">the sinc formula</a>, \\(K(u)=4\\sin^2(u/2)/u^2\\). The double-angle identity and \\(\\sin^2(u/2)+\\cos^2(u/2)=1\\) give \\(\\cos u=1-2\\sin^2(u/2)\\). Substitute this into the numerator.</p>"
+  },
+  {
+    "id": "X020189N00004",
+    "start": 22,
+    "end": 33,
+    "name": "Science.Edgeworth.integrable_fejerKernel",
+    "kind": "Lemma",
+    "title": "Integrability on the real line",
+    "body": "<p>The <a href=\"#X015625N00005\">Fejér kernel</a> is Lebesgue integrable on \\(\\mathbf R\\).</p>",
+    "proof": "<p>The inequality \\(\\lvert\\operatorname{sinc}(v)\\rvert\\le1\\) gives \\(K(u)\\le1\\). For \\(u\\ne0\\), <a href=\"#X020189N00003\">the cosine formula</a> and \\(\\cos u\\ge-1\\) yield \\(u^2K(u)\\le4\\), which holds at zero as well. Thus by <a href=\"#X020189N00002\">nonnegativity</a>,</p><div class=\"formula\">\\(\\lvert K(u)\\rvert=K(u)\\le\\frac{5}{1+u^2}.\\)</div><p>The right side is integrable and \\(K\\) is measurable by <a href=\"#X020189N00001\">continuity</a>.</p>"
+  },
+  {
+    "id": "X020189N00005",
+    "start": 35,
+    "end": 37,
+    "name": "Science.Edgeworth.integral_fejerKernel_pos",
+    "kind": "Lemma",
+    "title": "Positive mass of the kernel",
+    "body": "<p>The integral \\(c=\\int_{\\mathbf R}K(u)\\,du\\) is strictly positive.</p>",
+    "proof": "<p>The kernel is <a href=\"#X020189N00001\">continuous</a>, <a href=\"#X020189N00002\">nonnegative</a> and <a href=\"#X020189N00004\">integrable</a>. Its value at zero is one by <a href=\"#X015625N00005\">definition</a>, so it is bounded below by a positive number on an interval about zero. Integrating there suffices.</p>"
+  },
+  {
+    "id": "X020189N00006",
+    "start": 39,
+    "end": 94,
+    "name": "Science.Edgeworth.fejerKernel_eq_fourier",
+    "kind": "Lemma",
+    "title": "A triangular Fourier representation",
+    "body": "<p>For every real \\(u\\), the <a href=\"#X015625N00005\">Fejér kernel</a>, viewed as a complex number, satisfies</p><div class=\"formula\">\\(K(u)=\\int_{-1}^1(1-\\lvert t\\rvert)e^{-itu}\\,dt.\\)</div>",
+    "proof": "<p>The integrand is continuous. Split the integral at zero and put \\(c=-iu\\). The two integrands become \\((1+t)e^{ct}\\) on \\([-1,0]\\) and \\((1-t)e^{ct}\\) on \\([0,1]\\). At \\(u=0\\) both integrals are \\(1/2\\) and their sum is \\(K(0)=1\\).</p><p>Otherwise \\(c\\ne0\\). By the product rule and \\((e^{ct})'=ce^{ct}\\), primitives on the respective intervals are</p><div class=\"formula\">\\(F_-(t)=\\frac{(1+t)e^{ct}}{c}-\\frac{e^{ct}}{c^2},\\qquad F_+(t)=\\frac{(1-t)e^{ct}}{c}+\\frac{e^{ct}}{c^2}.\\)</div><p>The fundamental theorem of calculus now gives</p><div class=\"formula\">\\(\\begin{aligned}F_-(0)-F_-(-1)+F_+(1)-F_+(0)&amp;=\\frac1c+\\frac{e^{-c}-1}{c^2}-\\frac1c+\\frac{e^c-1}{c^2}\\\\&amp;=\\frac{e^{-c}+e^c-2}{c^2}=\\frac{2(1-\\cos u)}{u^2}.\\end{aligned}\\)</div><p>Here \\(c^2=-u^2\\) and \\(e^{iu}+e^{-iu}=2\\cos u\\). The <a href=\"#X020189N00003\">cosine formula</a> identifies the answer with \\(K(u)\\).</p>"
+  },
+  {
+    "id": "X020189N00007",
+    "start": 96,
+    "end": 111,
+    "name": "Science.Edgeworth.fejerKernel_tail",
+    "kind": "Lemma",
+    "title": "A tail of at most one quarter of the mass",
+    "body": "<p>There exists \\(R&gt;0\\) such that</p><div class=\"formula\">\\(\\int_{\\lvert u\\rvert&gt;R} K(u)\\,du\\le\\frac14\\int_{\\mathbf R}K(u)\\,du.\\)</div>",
+    "proof": "<p>For \\(n\\in\\mathbf N\\) the measurable sets \\(A_n=\\{u:\\lvert u\\rvert&gt;n+1\\}\\) decrease to the empty set, since each \\(\\lvert u\\rvert\\) is bounded by some natural number. By <a href=\"#X020189N00004\">integrability</a>, the integrals of \\(K\\) over \\(A_n\\) tend to zero. The <a href=\"#X020189N00005\">full integral is positive</a>, so some \\(n\\) gives the desired inequality with \\(R=n+1\\).</p>"
+  },
+  {
+    "id": "X020189N00008",
+    "start": 113,
+    "end": 179,
+    "name": "Science.Edgeworth.abs_le_of_smoothed_le",
+    "kind": "Lemma",
+    "title": "Recovering a pointwise bound from Fejér smoothing",
+    "body": "<p>There exists a constant \\(C\\ge0\\) with the following property. Let \\(D:\\mathbf R\\to\\mathbf R\\) be measurable and let \\(m,T,\\Delta,b\\in\\mathbf R\\) with \\(m\\ge0\\), \\(T&gt;0\\). Suppose \\(\\lvert D(x)\\rvert\\le b\\) for all \\(x\\) and \\(D(x)-ms\\le D(x+s)\\) whenever \\(s\\ge0\\). If for every \\(x\\)</p><div class=\"formula\">\\(\\left\\lvert\\int_{\\mathbf R}D(x-u/T)K(u)\\,du\\right\\rvert\\le\\Delta,\\)</div><p>then \\(\\lvert D(x)\\rvert\\le C(\\Delta+m/T)\\) for every \\(x\\).</p>",
+    "proof": "<p>Choose \\(R&gt;0\\) by <a href=\"#X020189N00007\">the tail bound</a>, write \\(c=\\int K&gt;0\\) by <a href=\"#X020189N00005\">positive mass</a>, and set \\(\\tau=\\int_{\\lvert u\\rvert&gt;R}K\\le c/4\\). Take \\(C=2/c+4R\\). Let \\(\\eta=\\sup_x\\lvert D(x)\\rvert\\), finite by the bound \\(b\\). Both \\(\\eta\\) and \\(\\Delta\\) are nonnegative. Each shifted integrand is measurable and dominated by \\(bK\\), hence <a href=\"#X020189N00004\">integrable</a>. Write \\(J(y)=\\int D(y-u/T)K(u)\\,du\\) and \\(A=2mR/T\\).</p><p>For \\(\\lvert u\\rvert\\le R\\), the shifts \\((R-u)/T\\) and \\((R+u)/T\\) belong to \\([0,2R/T]\\). The one-sided hypothesis, first starting at \\(x\\) and then ending at \\(x\\), gives</p><div class=\"formula\">\\(D(x+R/T-u/T)\\ge D(x)-A,\\qquad D(x-R/T-u/T)\\le D(x)+A.\\)</div><p>Outside this interval the same comparisons hold if the first right side is decreased by \\(2\\eta\\) and the second increased by \\(2\\eta\\), since all values lie in \\([-\\eta,\\eta]\\). Multiply by <a href=\"#X020189N00002\">the nonnegative kernel</a> and integrate. The correction is supported on the measurable tail, yielding</p><div class=\"formula\">\\(\\begin{aligned}(D(x)-A)c-2\\eta\\tau&amp;\\le J(x+R/T)\\le\\Delta,\\\\-\\Delta&amp;\\le J(x-R/T)\\le(D(x)+A)c+2\\eta\\tau.\\end{aligned}\\)</div><p>Consequently \\(\\lvert D(x)\\rvert\\le\\Delta/c+A+\\eta/2\\). Taking the supremum and rearranging gives</p><div class=\"formula\">\\(\\eta\\le 2\\Delta/c+4Rm/T\\le (2/c+4R)(\\Delta+m/T),\\)</div><p>where the last inequality uses the nonnegativity of the two cross terms.</p>"
+  }
+]
