@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X035054N00001",
+    "start": 10,
+    "end": 10,
+    "name": "PCurvatureTheory.Hull.Boxes.spread",
+    "kind": "Definition",
+    "title": "Spreading coefficients into one residue class",
+    "body": "<p>For a field \\(F\\), finite \\(\\sigma\\), \\(p,W,W'\\in\\mathbb N\\), \\(i\\in D_p\\) and \\(z\\in J_W(F)\\) define the jet \\(S_i^{W'}z\\) of width \\(W'\\) by</p><div class=\"formula\">\\((S_i^{W'}z)(\\mu,k)=\\sum_{\\substack{l\\in D_W\\\\ k_s=i_s+p l_s\\ \\forall s}}z(\\mu,l).\\)</div><p>This is the placement of coefficients used in <a href=\"#X003745N00014\">the Lucas operation</a> before incorporating a field automorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X035054N00002",
+    "start": 12,
+    "end": 15,
+    "name": "PCurvatureTheory.Hull.Boxes.spread_apply",
+    "kind": "Lemma",
+    "title": "A coefficient in the chosen residue class",
+    "body": "<p>If \\(i\\in D_p\\), \\(k\\in D_{W'}\\) and \\(l\\in D_W\\) satisfy \\(k_s=i_s+p l_s\\) for every \\(s\\), then \\((S_i^{W'}z)(\\mu,k)=z(\\mu,l)\\).</p>",
+    "proof": "<p>The given \\(l\\) occurs in <a href=\"#X035054N00001\">the sum</a>. If \\(l'\\) occurs as well, for each \\(s\\) cancel \\(i_s\\) and then \\(p\\) from the equality of the two expressions for \\(k_s\\). This is legitimate since \\(i_s&lt;p\\) gives \\(p&gt;0\\) whenever such a coordinate exists. Hence \\(l'=l\\) and the sum is a single term.</p>"
+  },
+  {
+    "id": "X035054N00003",
+    "start": 17,
+    "end": 27,
+    "name": "PCurvatureTheory.Hull.Boxes.resize_spread",
+    "kind": "Lemma",
+    "title": "Spreading commutes with padding",
+    "body": "<p>Suppose \\(W\\le M\\) and \\(W'=pW\\). Then for each \\(i\\in D_p\\) and \\(z\\in J_W(F)\\),</p><div class=\"formula\">\\(\\rho_{pM,W'}S_i^{W'}z=S_i^{pM}(\\rho_{M,W}z).\\)</div>",
+    "proof": "<p>Fix \\((\\mu,k)\\) in the larger target. If \\(k=i+p l\\) for some \\(l\\in D_W\\), then \\(k_s&lt;pW=W'\\) since \\(i_s&lt;p\\) and \\(l_s&lt;W\\). On the right regard \\(l\\) as an element of \\(D_M\\). By <a href=\"#X035054N00002\">the coefficient rule</a> and <a href=\"#X009086N00002\">padding</a>, both values equal \\(z(\\mu,l)\\). If no such \\(l\\) exists, the left side is zero either by padding or by the empty sum. Every contributing index on the right must lie outside \\(D_W\\), since otherwise it would give such an \\(l\\). Its padded coefficient is zero as well.</p>"
+  },
+  {
+    "id": "X035054N00004",
+    "start": 29,
+    "end": 40,
+    "name": "PCurvatureTheory.Hull.Boxes.congruent_of_pad",
+    "kind": "Lemma",
+    "title": "Descending a congruence through padding",
+    "body": "<p>Let \\(m,\\sigma\\) be finite and \\(W\\le M\\). Suppose \\(Z,Z'\\) are subspaces of jets of width \\(W\\) and \\(Y,Y'\\) of width \\(M\\), over a field \\(F\\). Put \\(\\rho=\\rho_{M,W}\\). If \\(\\rho Z\\subseteq Y\\), \\(Y'\\subseteq\\rho Z'\\) and \\(Y\\preceq_{\\mathfrak a,d}Y'\\) in the sense of <a href=\"#X003745N00013\">directed congruence</a>, then for any ideals \\(\\mathfrak a\\subseteq\\mathfrak b\\) of the integral closure of \\(\\mathbb Z\\) in \\(F\\) and \\(d\\le d'\\),</p><div class=\"formula\">\\(Z\\preceq_{\\mathfrak b,d'} Z'.\\)</div>",
+    "proof": "<p>Take \\(X\\le Y\\) witnessing the congruence and put \\(V=Z\\cap\\rho^{-1}X\\). Then \\(\\rho V=\\rho Z\\cap X\\). The dimension formula, the inclusion \\(\\rho Z+X\\subseteq Y\\) and <a href=\"#X033825N00003\">preservation of rank</a> give</p><div class=\"formula\">\\(\\dim Z-\\dim V=\\dim(\\rho Z+X)-\\dim X\\le\\dim Y-\\dim X\\le d\\le d'.\\)</div><p>For \\(v\\in\\mathcal L(V)\\), <a href=\"#X013689N00009\">padding</a> gives \\(\\rho v\\in\\mathcal L(X)\\). Match it with \\(u\\in\\mathcal L(Y')\\) modulo \\(\\mathfrak a\\). Since \\(Y'\\subseteq\\rho Z'\\), <a href=\"#X013689N00010\">restriction</a> followed by <a href=\"#X013689N00009\">lattice compatibility</a> gives \\(\\rho_{W,M}u\\in\\mathcal L(Z')\\). Restricting \\(\\rho v-u\\) preserves membership of each coordinate in \\(\\mathfrak a\\) by <a href=\"#X009086N00005\">the coordinate rule</a>. The <a href=\"#X009086N00003\">left inverse identity</a> therefore gives \\(v-\\rho_{W,M}u\\) in \\(\\mathfrak a\\), hence in \\(\\mathfrak b\\), coordinatewise.</p>"
+  },
+  {
+    "id": "X035054N00005",
+    "start": 44,
+    "end": 49,
+    "name": "PCurvatureTheory.Hull.Boxes.pad_lucas_le",
+    "kind": "Lemma",
+    "title": "Padding a conjugated Lucas image",
+    "body": "<p>Let \\(F\\) be a number field, \\(\\phi\\in\\operatorname{Aut}_{\\mathbb Q}(F)\\), \\(Z\\le J_W(F)\\), \\(Y\\le J_M(F)\\) and \\(W\\le M\\), \\(W'=pW\\). If \\(\\phi\\circ z\\in Y\\) for every \\(z\\in\\rho_{M,W}Z\\), then</p><div class=\"formula\">\\(\\rho_{pM,W'}\\operatorname{Lucas}_{p,\\phi,W'}(Z)\\subseteq\\operatorname{Lucas}_{p,1,pM}(Y).\\)</div>",
+    "proof": "<p>A <a href=\"#X003745N00014\">Lucas generator</a> is \\(S_i^{W'}(\\phi\\circ z)\\) with \\(z\\in Z\\). By <a href=\"#X035054N00003\">commutation with padding</a> and <a href=\"#X009086N00004\">compatibility with coefficient maps</a>, its extension is \\(S_i^{pM}(\\phi\\circ\\rho_{M,W}z)\\). The input is in \\(Y\\) by hypothesis, so this is a generator on the right. Pass to spans by linearity of the extension.</p>"
+  },
+  {
+    "id": "X035054N00006",
+    "start": 51,
+    "end": 58,
+    "name": "PCurvatureTheory.Hull.Boxes.lucas_le_pad",
+    "kind": "Lemma",
+    "title": "Containing a Lucas image in a padded image",
+    "body": "<p>Let \\(F,\\phi,Z,Y,W,M,W'\\) be as in <a href=\"#X035054N00005\">the padding lemma</a>, with \\(W\\le M\\) and \\(W'=pW\\). Suppose \\(\\phi^{-1}\\circ y\\in\\rho_{M,W}Z\\) for every \\(y\\in Y\\). Then</p><div class=\"formula\">\\(\\operatorname{Lucas}_{p,1,pM}(Y)\\subseteq\\rho_{pM,W'}\\operatorname{Lucas}_{p,\\phi,W'}(Z).\\)</div>",
+    "proof": "<p>For a generator \\(S_i^{pM}y\\) choose \\(z\\in Z\\) with \\(\\rho_{M,W}z=\\phi^{-1}\\circ y\\). The small-width generator \\(S_i^{W'}(\\phi\\circ z)\\) pads to \\(S_i^{pM}(\\phi\\circ\\rho_{M,W}z)\\) by <a href=\"#X035054N00003\">commutation</a> and <a href=\"#X009086N00004\">coefficient compatibility</a>. This is \\(S_i^{pM}y\\) because \\(\\phi\\) cancels \\(\\phi^{-1}\\). Taking spans gives the inclusion.</p>"
+  },
+  {
+    "id": "X035054N00007",
+    "start": 60,
+    "end": 89,
+    "name": "PCurvatureTheory.Hull.Boxes.partThree",
+    "kind": "Theorem",
+    "title": "From Frobenius comparisons for words to those for boxes",
+    "body": "<p>Let \\(F\\) be a number field with nonreal embedding \\(\\iota\\), \\(m,\\sigma\\) finite and \\(\\sigma\\) nonempty. Assume <a href=\"#X006685N00018\">the Frobenius comparison for words</a> for these \\(F,m,\\sigma\\) along every ultrafilter tending to infinity. Then <a href=\"#X003745N00017\">the third assertion of Theorem K</a> holds for \\(m,\\sigma,\\iota\\).</p>",
+    "proof": "<p>Fix the ultrafilter \\(\\mathcal U\\), box \\(B\\), \\(A,w,L\\), allowances \\(a&lt;a'\\) and \\(\\varepsilon&gt;0\\). Put \\(d=\\#\\sigma\\). Choose <a href=\"#X011403N00011\">integral names</a> for \\(A\\) working for every conjugate. Use <a href=\"#X032509N00002\">the hull comparison</a> at some \\(b&gt;\\max(1,w)\\) to get a recipe \\(\\mathcal R\\) and \\(c&lt;c'\\). For each \\(\\phi\\in\\operatorname{Aut}_{\\mathbb Q}(F)\\) apply the word assertion with constants \\(x\\mapsto\\phi x\\) on \\(\\mathcal O_F\\), proportions \\(\\lambda_b\\), allowances \\(c,c'\\) and error \\(\\delta=\\varepsilon/(2b)^d\\). Let \\(h_\\phi&gt;0\\) be the resulting exponent. Finiteness of the automorphism group gives a positive minimum \\(h\\) and a common threshold on the primes.</p><p>For such a prime \\(p\\), a prime ideal \\(\\mathfrak p\\) above it and a permitted Frobenius lift \\(\\phi\\), let \\(t&gt;0\\) and take <a href=\"#X011403N00003\">compatible widths</a> \\(M=M_N\\) at scale \\(n=\\lfloor tN\\rfloor\\). The pair \\(pn,pM\\) is <a href=\"#X011403N00005\">compatible as well</a>, and <a href=\"#X011403N00009\">both cut families fit</a> the same \\(\\lambda_b\\). Apply the word assertion for the chosen assignment \\(x\\mapsto\\phi x\\) with Frobenius lift \\(\\phi\\). Its lower environment at \\(M\\) is \\((\\phi,u_{n,M},\\phi)\\) and its upper environment at \\(pM\\) is \\((1,u_{pn,pM},\\phi)\\). Write \\(Y(c),Y(c')\\) for the lower word hulls and \\(V(c),V(c')\\) for the upper ones.</p><p>By <a href=\"#X011403N00007\">convergence of the stages</a> with <a href=\"#X011403N00008\">fixed constants</a>, eventually the comparison of hulls applies at scale \\(n\\) with the identity assignment for \\(A\\) and at \\(pn\\) with the conjugated assignment for \\(\\phi A\\). Write \\(Z(b_0)\\) for the box hull at \\(A,n\\) with allowance \\(b_0\\) and \\(Z'(b_0)\\) for the hull at \\(\\phi A,pn\\). At the smaller scale the environment \\((\\phi,u_{n,M},\\phi)\\) is the conjugate of \\((1,u_{n,M},\\mathrm{id})\\). Thus <a href=\"#X011402N00008\">conjugating hull vectors</a> by \\(\\phi\\) sends the padding of \\(Z(a)\\) into \\(Y(c)\\), and conjugating by \\(\\phi^{-1}\\) sends \\(Y(c')\\) into the padding of \\(Z(a')\\). By <a href=\"#X035054N00005\">the two</a> <a href=\"#X035054N00006\">Lucas inclusions</a>, the padded Lucas image of \\(Z(a)\\) with \\(\\phi\\) lies in the identity Lucas image of \\(Y(c)\\), and the identity Lucas image of \\(Y(c')\\) lies in the padded Lucas image of \\(Z(a')\\) with \\(\\phi\\). Here \\(w(pn)=p(wn)\\) and <a href=\"#X011403N00010\">the widths fit</a>. At the larger scale the padding of \\(Z'(a)\\) is contained in \\(V(c)\\) and \\(V(c')\\) is contained in the padding of \\(Z'(a')\\).</p><p>Finally \\(n&gt;0\\) and \\(n\\le M\\le2bn\\) eventually, since \\(b&gt;1\\) and \\(M/n\\to b\\). Hence</p><div class=\"formula\">\\(\\mathfrak p^{\\lfloor h_\\phi M\\rfloor}\\subseteq\\mathfrak p^{\\lfloor hn\\rfloor},\\qquad \\delta(pM)^d\\le\\varepsilon(pn)^d.\\)</div><p>Apply <a href=\"#X035054N00004\">descent through padding</a> to the two word congruences, using the respective inclusions just proved. These are exactly the two required box congruences with the common \\(h\\).</p>"
+  }
+]

@@ -6,7 +6,7 @@
     "name": "PCurvatureTheory.Trace.cartierTrace",
     "kind": "Definition",
     "title": "A finite Cartier trace",
-    "body": "<p>Fix a polynomial q over a normed field, a series g and natural Q,a,n. Put d = deg q + 1, using the natural degree. The trace sums the coefficients</p><div class=\"formula\">∑<sub>0 ≤ k &lt; dn</sub> [Xᵏ] ( qⁿ C<sub>Q,a</sub>(Xᵏ(q⁻¹)ⁿg) ).</div><p>The inverse of q is taken in formal series. The operator <a href=\"#X009100N00002\">C<sub>Q,a</sub></a> selects one arithmetic progression of coefficients.</p>",
+    "body": "<p>Let \\(K\\) be a normed field, \\(q\\in K[X]\\), \\(d=\\deg q+1\\) in natural degree and \\(g\\in K[[X]]\\). For \\(Q,a,n\\ge0\\) define</p><div class=\"formula\">\\(\\tau_{Q,a}(g;n)=\\sum_{k&lt;dn}[X^k]\\left(q^n C_{Q,a}\\left(X^k(q^{-1})^ng\\right)\\right).\\)</div><p>The <a href=\"#X009100N00002\">Cartier operator</a> extracts the progression \\(Qj+a\\). The inverse is taken in the series ring. Each term reads the coefficient with the same index \\(k\\) as the input monomial after restoring the denominator power.</p>",
     "proof": ""
   },
   {
@@ -15,8 +15,28 @@
     "end": 17,
     "name": "PCurvatureTheory.Trace.Series.cartierTrace_eq",
     "kind": "Theorem",
-    "title": "The Cartier trace as a sum of stretched coefficients",
-    "body": "<p>Let Q = M + 1 and 0 ≤ a &lt; Q. With <a href=\"#X022692N00001\">the same data and cutoff</a>, the trace equals</p><div class=\"formula\">∑<sub>0 ≤ k &lt; (deg q + 1)n</sub> [X<sup>Mk+a</sup>] (q(X<sup>Q</sup>)ⁿ (q⁻¹)ⁿ g).</div>",
-    "proof": "<p>Work term by term. The <a href=\"#X016100N00003\">Cartier identity for a stretched factor</a> moves qⁿ inside the operator as q(X<sup>Q</sup>)ⁿ. The <a href=\"#X009100N00003\">coefficient formula</a> changes k to Qk+a. Move Xᵏ to the front of the product, so taking that coefficient amounts to taking index Qk + a − k = Mk + a in the remaining series. Polynomial expansion and passage to power series commute with the powers.</p>"
+    "title": "A progression of coefficients for the Cartier trace",
+    "body": "<p>For \\(Q=M+1\\) and \\(0\\le a&lt;Q\\), the <a href=\"#X022692N00001\">finite trace</a> satisfies</p><div class=\"formula\">\\(\\tau_{Q,a}(g;n)=\\sum_{k&lt;dn}[X^{Mk+a}]\\bigl(q(X^Q)^n(q^{-1})^ng\\bigr).\\)</div>",
+    "proof": "<p>The <a href=\"#X016100N00003\">Cartier identity for a stretched polynomial</a> moves \\(q^n\\) inside the operator as \\(q(X^Q)^n\\). Now <a href=\"#X009100N00003\">extraction</a> at \\(k\\) reads index \\(Qk+a\\). Factoring out \\(X^k\\) reduces that index to \\(Qk+a-k=Mk+a\\) on the remaining product. This proves the identity term by term.</p>"
+  },
+  {
+    "id": "X022692N00003",
+    "start": 19,
+    "end": 29,
+    "name": "PCurvatureTheory.Trace.Series.tendsto_cartierTrace_sub",
+    "kind": "Theorem",
+    "title": "Replacing a Cartier trace by a coefficient sum",
+    "body": "<p>Over an ultrametric field assume \\(q\\) stable at \\(Q=M+1\\), \\(g\\in\\mathcal G_b\\) and \\(0\\le a&lt;Q\\). For \\(n_j=Q^j\\) and \\(d=\\deg q+1\\) one has</p><div class=\"formula\">\\(\\sum_{k&lt;dn_j}[X^{Mk+a}](q^{Mn_j}g)-\\tau_{Q,a}(g;n_j)\\longrightarrow0.\\)</div>",
+    "proof": "<p>Choose \\(\\delta_j\\to0\\) by <a href=\"#X020617N00003\">discrepancy decay</a>. The product of the discrepancy \\((q^Q)^{n_j}-q(X^Q)^{n_j}\\) and \\((q^{-1})^{n_j}g\\) has <a href=\"#X011421N00025\">bound</a> \\(\\delta_j b\\) by <a href=\"#X011421N00037\">the inverse power estimate</a>. On <a href=\"#X011421N00020\">cancelling</a>, the first term becomes \\(q^{Mn_j}g\\) and the second is the series in <a href=\"#X022692N00002\">the trace expansion</a>. Thus the displayed difference is a sum of coefficients of this product, all bounded by \\(\\delta_j b\\). The ultrametric inequality retains that bound regardless of the number of summands, and \\(\\delta_j b\\to0\\).</p>"
+  },
+  {
+    "id": "X022692N00004",
+    "start": 31,
+    "end": 57,
+    "name": "PCurvatureTheory.Trace.tendsto_cartierTrace",
+    "kind": "Theorem",
+    "title": "Dwork's scalar trace limit",
+    "body": "<p>Let \\(K\\) be complete, ultrametric and algebraically closed of characteristic zero, \\(q\\) <a href=\"#X009100N00012\">stable</a> at \\(Q\\) and \\(g\\in\\mathcal O_q^\\dagger\\). Then</p><div class=\"formula\">\\(Q\\,\\tau_{Q,0}(g;Q^j)-\\tau_{Q,Q-1}(g;Q^j)\\longrightarrow\\sum_{\\alpha\\in\\mathcal T_q(Q)}\\operatorname{ev}_{q,\\alpha}(g).\\)</div>",
+    "proof": "<p>Put \\(M=Q-1&gt;0\\), \\(n_j=Q^j\\), \\(L_j=dn_j\\) and \\(r_j=Mn_j\\). Since \\(Q&gt;1\\), \\(r_j\\to\\infty\\). Let \\(Z\\) be the <a href=\"#X020617N00001\">finite fixed-point set</a> of \\(\\alpha\\mapsto\\alpha^Q\\), including zero. Its elements have norm at most one, since a larger norm would strictly increase under the \\(Q\\)th power. By <a href=\"#X018414N00013\">the point criterion</a>, \\(\\mathcal T_q(Q)\\) consists of the \\(\\alpha\\in Z\\) with \\(\\lVert q(\\alpha)\\rVert=1\\).</p><p>For such an \\(\\alpha\\), the ratio \\(N_{r_j}(g)(\\alpha)/q(\\alpha)^{r_j}\\) <a href=\"#X016099N00004\">converges to the value</a> and \\(q(\\alpha)^{r_j}\\) <a href=\"#X020617N00004\">tends to one</a>. At all other points the <a href=\"#X020617N00005\">numerator tends to zero</a>. Hence \\(\\sum_{\\alpha\\in Z}N_{r_j}(g)(\\alpha)\\) tends to the asserted sum of values by finiteness.</p><p>For fixed \\(j\\) put \\(c_l=[X^l](q^{r_j}g)\\) and \\(S_a=\\sum_{k&lt;L_j}c_{Mk+a}\\). Since \\(dr_j=ML_j\\), the <a href=\"#X020617N00001\">root sum identity</a> gives \\(\\sum_{\\alpha\\in Z}N_{r_j}(g)(\\alpha)=c_0+MS_0\\). The difference of adjacent sums telescopes to \\(S_0-S_M=c_0-c_{ML_j}\\). Therefore</p><div class=\"formula\">\\(QS_0-S_M=\\sum_{\\alpha\\in Z}N_{r_j}(g)(\\alpha)-c_{ML_j}.\\)</div><p>For some \\(\\varepsilon&gt;0,b\\) the <a href=\"#X009100N00014\">overconvergence estimate</a> bounds \\(\\lVert c_{ML_j}\\rVert\\) by \\(b\\exp(-\\varepsilon r_j)\\), which tends to zero. The same estimate gives <a href=\"#X013705N00039\">a Gauss bound</a> on \\(g\\). Apply <a href=\"#X022692N00003\">the trace approximation</a> for \\(a=0\\) and \\(a=M\\) to replace each \\(S_a\\) by its corresponding trace without changing the limit.</p>"
   }
 ]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "X006682N00001",
+    "start": 15,
+    "end": 15,
+    "name": "PCurvatureTheory.Hull.Lengths.Factors",
+    "kind": "Definition",
+    "title": "Factoring one matrix through another",
+    "body": "<p>Let \\(A\\in R^{\\Lambda\\times K}\\) and \\(B\\in R^{\\Lambda'\\times K'}\\) be finite matrices over a commutative ring. Write \\(A\\preceq B\\) when there exist matrices \\(P\\in R^{\\Lambda\\times\\Lambda'}\\) and \\(Q\\in R^{K'\\times K}\\) such that \\(A=PBQ\\). This allows the choice of both the inputs to \\(B\\) and the combinations of its outputs to vary.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006682N00002",
+    "start": 17,
+    "end": 18,
+    "name": "PCurvatureTheory.Hull.Lengths.Factors.map",
+    "kind": "Lemma",
+    "title": "Change of coefficients in a factorization",
+    "body": "<p>For any homomorphism \\(\\phi:R\\to S\\) of commutative rings and any finite matrices \\(A\\preceq B\\) over \\(R\\), one has \\(\\phi(A)\\preceq\\phi(B)\\), with \\(\\phi\\) applied entrywise.</p>",
+    "proof": "<p>Apply \\(\\phi\\) to a <a href=\"#X006682N00001\">factorization</a> \\(A=PBQ\\). Preservation of sums and products gives \\(\\phi(A)=\\phi(P)\\phi(B)\\phi(Q)\\).</p>"
+  },
+  {
+    "id": "X006682N00003",
+    "start": 20,
+    "end": 35,
+    "name": "PCurvatureTheory.Hull.Lengths.exists_smith",
+    "kind": "Theorem",
+    "title": "Diagonal factors over a principal ideal domain",
+    "body": "<p>Let \\(R\\) be a principal ideal domain and \\(A:R^K\\to R^\\Lambda\\) a finite matrix. There are \\(k\\ge0\\) and \\(d_1,\\ldots,d_k\\in R\\setminus\\{0\\}\\) such that, for \\(D=\\operatorname{diag}(d_j)\\), one has \\(A\\preceq D\\) and \\(D\\preceq A\\).</p>",
+    "proof": "<p>Apply the Smith normal form theorem for submodules of finite free modules to \\(\\operatorname{im}A\\subset R^\\Lambda\\). It gives a basis \\((b_u)\\) of the ambient space, a basis \\((c_j)_{j=1}^k\\) of the image and an injection \\(f\\) of the second index set into the first with \\(c_j=d_j b_{f(j)}\\). As \\(c_j\\ne0\\), every \\(d_j\\) is nonzero.</p><p>Use \\(b_{f(j)}\\) as the columns of \\(P\\), and the coordinates of \\(Ae_v\\) in the basis \\((c_j)\\) as column \\(v\\) of \\(Q\\). Expanding each \\(Ae_v\\) gives \\(A=PDQ\\). Conversely, choose \\(q_j\\) with \\(Aq_j=c_j\\) and put \\(Q'=(q_j)_j\\). Let \\(P'\\) extract the coordinates at \\(f(i)\\) in the basis \\((b_u)\\). Then \\((P'AQ')_{ij}=d_j\\delta_{ij}\\), proving the second factorization.</p>"
+  },
+  {
+    "id": "X006682N00004",
+    "start": 38,
+    "end": 38,
+    "name": "PCurvatureTheory.Hull.Lengths.count",
+    "kind": "Definition",
+    "title": "Counting the image of a matrix",
+    "body": "<p>For a finite matrix \\(A\\) over a commutative ring \\(R\\), let \\(C(A)\\) be the natural cardinality of the image of \\(x\\mapsto Ax\\) on all input vectors over \\(R\\). The natural cardinality of an infinite set is taken to be zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006682N00005",
+    "start": 40,
+    "end": 40,
+    "name": "PCurvatureTheory.Hull.Lengths.count_pos",
+    "kind": "Lemma",
+    "title": "Positivity of the image count",
+    "body": "<p>Over a finite commutative ring, \\(C(A)&gt;0\\) for every finite matrix \\(A\\).</p>",
+    "proof": "<p>The <a href=\"#X006682N00004\">image</a> is finite and contains the value at the zero vector.</p>"
+  },
+  {
+    "id": "X006682N00006",
+    "start": 42,
+    "end": 46,
+    "name": "PCurvatureTheory.Hull.Lengths.Factors.count_le",
+    "kind": "Lemma",
+    "title": "Monotonicity of the image count",
+    "body": "<p>For finite matrices over a finite commutative ring, \\(A\\preceq B\\) implies \\(C(A)\\le C(B)\\).</p>",
+    "proof": "<p>Write \\(A=PBQ\\). Every \\(Ax\\) is the image under \\(P\\) of \\(B(Qx)\\), so \\(\\operatorname{im}A\\subseteq P(\\operatorname{im}B)\\). Taking cardinalities gives the inequality.</p>"
+  },
+  {
+    "id": "X006682N00007",
+    "start": 48,
+    "end": 51,
+    "name": "PCurvatureTheory.Hull.Lengths.count_add_le",
+    "kind": "Lemma",
+    "title": "Image count of a sum",
+    "body": "<p>For finite matrices \\(A,B\\) of the same shape over a finite commutative ring, \\(C(A+B)\\le C(A)C(B)\\).</p>",
+    "proof": "<p>Every \\((A+B)x\\) is the sum of the pair \\((Ax,Bx)\\) in \\(\\operatorname{im}A\\times\\operatorname{im}B\\). The cardinality of the image of addition is at most the cardinality of this product.</p>"
+  },
+  {
+    "id": "X006682N00008",
+    "start": 53,
+    "end": 55,
+    "name": "PCurvatureTheory.Hull.Lengths.count_diagonal",
+    "kind": "Lemma",
+    "title": "Counting independent diagonal outputs",
+    "body": "<p>For a finite family \\((d_j)\\) in any commutative ring \\(R\\), one has \\(C(\\operatorname{diag}(d_j))=\\prod_j\\#(d_jR)\\) with natural cardinalities.</p>",
+    "proof": "<p>Multiplication by the diagonal matrix is the product of the maps \\(x_j\\mapsto d_jx_j\\). Its image identifies with \\(\\prod_j d_jR\\) because the inputs can be chosen independently. Take the natural cardinality of this finite product.</p>"
+  },
+  {
+    "id": "X006682N00009",
+    "start": 57,
+    "end": 64,
+    "name": "PCurvatureTheory.Hull.Lengths.count_prod",
+    "kind": "Lemma",
+    "title": "Image count over a product of rings",
+    "body": "<p>Let \\(\\phi:R\\to S\\) and \\(\\psi:R\\to S'\\) be homomorphisms of commutative rings with \\((\\phi,\\psi):R\\to S\\times S'\\) bijective. For every finite matrix \\(A\\) over \\(R\\),</p><div class=\"formula\">\\(C(A)=C(\\phi(A))C(\\psi(A)).\\)</div>",
+    "proof": "<p>Coordinatewise application of the joint map identifies both input and output vector spaces over \\(R\\) with the products of the corresponding modules over \\(S\\) and \\(S'\\). Under these bijections \\(x\\mapsto Ax\\) becomes the product of the two matrix maps, since each homomorphism preserves matrix multiplication on vectors. Surjectivity on inputs realizes every pair of image vectors and injectivity on outputs preserves the count. The cardinality of the product gives the formula.</p>"
+  },
+  {
+    "id": "X006682N00010",
+    "start": 70,
+    "end": 70,
+    "name": "PCurvatureTheory.Hull.Lengths.len",
+    "kind": "Definition",
+    "title": "Logarithmic length of an integral matrix",
+    "body": "<p>Let \\(F\\) be a number field, \\(\\mathfrak a\\) an ideal of \\(\\mathcal O_F\\), and \\(A\\) a finite matrix over \\(\\mathcal O_F\\). Write \\(\\bar A\\) for its reduction modulo \\(\\mathfrak a\\). Define</p><div class=\"formula\">\\(\\lambda_{\\mathfrak a}(A)=\\log C(\\bar A).\\)</div><p>For nonzero \\(\\mathfrak a\\) this measures the size of an image in a finite module. The inputs range over the whole residue module.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006682N00011",
+    "start": 72,
+    "end": 77,
+    "name": "PCurvatureTheory.Hull.Lengths.len_mul",
+    "kind": "Lemma",
+    "title": "Length at coprime ideals",
+    "body": "<p>For nonzero coprime ideals \\(\\mathfrak a,\\mathfrak b\\) of \\(\\mathcal O_F\\) and any finite integral matrix \\(A\\),</p><div class=\"formula\">\\(\\lambda_{\\mathfrak a\\mathfrak b}(A)=\\lambda_{\\mathfrak a}(A)+\\lambda_{\\mathfrak b}(A).\\)</div>",
+    "proof": "<p>The Chinese remainder isomorphism from the quotient by \\(\\mathfrak a\\mathfrak b\\) to the product of the two quotients has components the ordinary reductions. The <a href=\"#X006682N00009\">product formula for counts</a> therefore expresses the count on the left as the product of the two counts on the right. Both residue rings are <a href=\"#X013689N00001\">finite</a> and the counts are <a href=\"#X006682N00005\">positive</a>, so taking logarithms gives the claim.</p>"
+  },
+  {
+    "id": "X006682N00012",
+    "start": 79,
+    "end": 85,
+    "name": "PCurvatureTheory.Hull.Lengths.len_prod",
+    "kind": "Lemma",
+    "title": "Length as a sum over prime powers",
+    "body": "<p>Let \\(S\\) be a finite set of nonzero prime ideals of \\(\\mathcal O_F\\) and \\(n_{\\mathfrak p}\\in\\mathbb N\\) for \\(\\mathfrak p\\in S\\). For any integral matrix \\(A\\),</p><div class=\"formula\">\\(\\lambda_{\\prod_{\\mathfrak p\\in S}\\mathfrak p^{n_{\\mathfrak p}}}(A)=\\sum_{\\mathfrak p\\in S}\\lambda_{\\mathfrak p^{n_{\\mathfrak p}}}(A).\\)</div>",
+    "proof": "<p>Induct on \\(S\\). The empty product is the unit ideal, with singleton quotient and hence length zero. On adjoining a new prime, its power is coprime to each power already present and thus to their product. Both ideals are nonzero. Apply <a href=\"#X006682N00011\">additivity at coprime ideals</a> and use the induction hypothesis for the old product.</p>"
+  },
+  {
+    "id": "X006682N00013",
+    "start": 87,
+    "end": 87,
+    "name": "PCurvatureTheory.Hull.Lengths.instFiniteQuotientRingOfIntegersIdealHPowNatAsIdeal",
+    "kind": "Lemma",
+    "title": "Finiteness at a prime power",
+    "body": "<p>If \\(\\mathfrak p\\) is a nonzero prime of \\(\\mathcal O_F\\) and \\(n\\in\\mathbb N\\), then \\(\\mathcal O_F/\\mathfrak p^n\\) is finite.</p>",
+    "proof": "<p>Since \\(\\mathfrak p\\) is nonzero and \\(\\mathcal O_F\\) is a domain, \\(\\mathfrak p^n\\) is nonzero. Apply <a href=\"#X013689N00001\">finiteness of the residue ring</a>.</p>"
+  },
+  {
+    "id": "X006682N00014",
+    "start": 89,
+    "end": 89,
+    "name": "PCurvatureTheory.Hull.Lengths.logNorm",
+    "kind": "Definition",
+    "title": "Logarithmic norm of a prime",
+    "body": "<p>For a nonzero prime \\(\\mathfrak p\\) of \\(\\mathcal O_F\\), put \\(L_{\\mathfrak p}=\\log \\mathrm N\\mathfrak p\\), where \\(\\mathrm N\\) is the absolute ideal norm. This is the logarithmic contribution of one residue field factor.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006682N00015",
+    "start": 91,
+    "end": 91,
+    "name": "PCurvatureTheory.Hull.Lengths.logNorm_pos",
+    "kind": "Lemma",
+    "title": "A positive logarithmic scale",
+    "body": "<p>For every nonzero prime \\(\\mathfrak p\\) of \\(\\mathcal O_F\\), one has \\(L_{\\mathfrak p}&gt;0\\).</p>",
+    "proof": "<p>The absolute norm of a nonzero prime exceeds one, so its <a href=\"#X006682N00014\">logarithm</a> is positive.</p>"
+  },
+  {
+    "id": "X006682N00016",
+    "start": 93,
+    "end": 93,
+    "name": "PCurvatureTheory.Hull.Lengths.exists_order",
+    "kind": "Lemma",
+    "title": "Integral order at a prime",
+    "body": "<p>Fix a nonzero prime \\(\\mathfrak p\\) of \\(\\mathcal O_F\\). For every \\(0\\ne y\\in\\mathcal O_F\\), there is \\(v\\in\\mathbb N\\) such that the multiplicative integral valuation of \\(y\\) is \\([{-v}]\\), writing \\([a]\\) for the multiplicative value corresponding to \\(a\\in\\mathbb Z\\).</p>",
+    "proof": "<p>The integral valuation at a height-one prime assigns to a nonzero element the value of the negative of the exponent of \\(\\mathfrak p\\) in its principal ideal. Take this exponent for \\(v\\).</p>"
+  },
+  {
+    "id": "X006682N00017",
+    "start": 95,
+    "end": 98,
+    "name": "PCurvatureTheory.Hull.Lengths.abs_of_order",
+    "kind": "Lemma",
+    "title": "From order to absolute value",
+    "body": "<p>If \\(y\\in\\mathcal O_F\\) has multiplicative valuation \\([{-v}]\\) at the nonzero prime \\(\\mathfrak p\\), with \\(v\\in\\mathbb N\\), then</p><div class=\"formula\">\\(\\lvert y\\rvert_{\\mathfrak p}=\\exp(-v L_{\\mathfrak p}).\\)</div>",
+    "proof": "<p>Restriction of the field valuation to \\(\\mathcal O_F\\) gives the integral valuation. In the normalized absolute value the nonzero value \\([{-v}]\\) contributes \\((\\mathrm N\\mathfrak p)^{-v}\\). Since \\(\\mathrm N\\mathfrak p&gt;0\\), exponentiating its logarithm and taking the inverse \\(v\\)th power gives the expression displayed.</p>"
+  },
+  {
+    "id": "X006682N00018",
+    "start": 101,
+    "end": 101,
+    "name": "PCurvatureTheory.Hull.Lengths.left",
+    "kind": "Definition",
+    "title": "Contribution of a single entry",
+    "body": "<p>For a nonzero prime \\(\\mathfrak p\\), precision \\(t\\in\\mathbb R\\) and \\(y\\in\\mathcal O_F\\), define</p><div class=\"formula\">\\(b_{\\mathfrak p}(t,y)=\\begin{cases}0&amp;y=0,\\\\ \\max\\{t+\\log\\lvert y\\rvert_{\\mathfrak p},0\\}&amp;y\\ne0.\\end{cases}\\)</div><p>This records the precision left after multiplication by \\(y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006682N00019",
+    "start": 103,
+    "end": 108,
+    "name": "PCurvatureTheory.Hull.Lengths.left_le",
+    "kind": "Lemma",
+    "title": "A single contribution is at most the precision",
+    "body": "<p>For \\(y\\in\\mathcal O_F\\) and \\(n\\in\\mathbb N\\), one has \\(b_{\\mathfrak p}(nL_{\\mathfrak p},y)\\le nL_{\\mathfrak p}\\).</p>",
+    "proof": "<p>The right side is nonnegative by <a href=\"#X006682N00015\">positivity</a>, settling \\(y=0\\). Otherwise take the <a href=\"#X006682N00016\">order</a> \\(v\\) of \\(y\\). Its <a href=\"#X006682N00017\">absolute value</a> gives \\(b_{\\mathfrak p}(nL_{\\mathfrak p},y)=\\max\\{(n-v)L_{\\mathfrak p},0\\}\\) with subtraction in \\(\\mathbb R\\). Both terms are at most \\(nL_{\\mathfrak p}\\).</p>"
+  },
+  {
+    "id": "X006682N00020",
+    "start": 110,
+    "end": 110,
+    "name": "PCurvatureTheory.Hull.Lengths.left_nonneg",
+    "kind": "Lemma",
+    "title": "Nonnegativity at arbitrary precision",
+    "body": "<p>For every real \\(t\\) and \\(y\\in\\mathcal O_F\\), one has \\(0\\le b_{\\mathfrak p}(t,y)\\).</p>",
+    "proof": "<p>The <a href=\"#X006682N00018\">definition</a> gives either zero or a maximum having zero as one argument.</p>"
+  },
+  {
+    "id": "X006682N00021",
+    "start": 112,
+    "end": 118,
+    "name": "PCurvatureTheory.Hull.Lengths.le_left",
+    "kind": "Lemma",
+    "title": "Contribution of a nonvanishing residue",
+    "body": "<p>If \\(y\\notin\\mathfrak p^n\\) for \\(y\\in\\mathcal O_F\\), then for every \\(t\\in\\mathbb R\\) one has \\(t-nL_{\\mathfrak p}\\le b_{\\mathfrak p}(t,y)\\).</p>",
+    "proof": "<p>The hypothesis excludes zero. Let \\(v\\) be the <a href=\"#X006682N00016\">order</a> of \\(y\\). Membership in \\(\\mathfrak p^n\\) is equivalent to the valuation being at most \\([{-n}]\\), so \\(v&lt;n\\). By the <a href=\"#X006682N00017\">absolute value formula</a> and \\(L_{\\mathfrak p}&gt;0\\) we have \\(t-nL_{\\mathfrak p}\\le t-vL_{\\mathfrak p}\\le b_{\\mathfrak p}(t,y)\\).</p>"
+  },
+  {
+    "id": "X006682N00022",
+    "start": 120,
+    "end": 140,
+    "name": "PCurvatureTheory.Hull.Lengths.len_diagonal",
+    "kind": "Theorem",
+    "title": "Length of a diagonal matrix",
+    "body": "<p>For a finite family \\((d_j)\\) in \\(\\mathcal O_F\\) and \\(n\\in\\mathbb N\\),</p><div class=\"formula\">\\(\\lambda_{\\mathfrak p^n}(\\operatorname{diag}(d_j))=\\sum_j b_{\\mathfrak p}(nL_{\\mathfrak p},d_j).\\)</div>",
+    "proof": "<p>Reduction preserves a diagonal matrix. Its <a href=\"#X006682N00008\">count</a> is the product of the counts of the scalar images, each positive by <a href=\"#X006682N00013\">finiteness</a> and nonemptiness. Take logarithms and fix an entry \\(y=d_j\\). For \\(y=0\\) the image is a singleton.</p><p>Otherwise take its <a href=\"#X006682N00016\">order</a> \\(v\\). For \\(f:\\mathcal O_F\\to\\mathcal O_F/\\mathfrak p^n\\), \\(x\\mapsto yx\\bmod\\mathfrak p^n\\), we claim \\(\\ker f=\\mathfrak p^{\\max(n-v,0)}\\). Zero lies on both sides. For \\(x\\ne0\\) of order \\(w\\), multiplicativity of the valuation gives \\(yx\\in\\mathfrak p^n\\) precisely when \\(v+w\\ge n\\), equivalently \\(w\\ge\\max(n-v,0)\\). This proves the claim.</p><p>Surjectivity of reduction identifies the scalar image with \\(\\operatorname{im}f\\). The isomorphism with the quotient by \\(\\ker f\\) makes its cardinality \\(\\mathrm N(\\ker f)=(\\mathrm N\\mathfrak p)^{\\max(n-v,0)}\\). Its logarithm is zero if \\(n\\le v\\), and \\((n-v)L_{\\mathfrak p}\\) otherwise. Both cases agree with the <a href=\"#X006682N00018\">contribution</a> by the <a href=\"#X006682N00017\">absolute value formula</a>.</p>"
+  },
+  {
+    "id": "X006682N00023",
+    "start": 142,
+    "end": 162,
+    "name": "PCurvatureTheory.Hull.Lengths.exists_diagonal",
+    "kind": "Theorem",
+    "title": "Diagonalization modulo a prime power with a rank bound",
+    "body": "<p>Let \\(A\\) be a finite integral matrix and \\(\\mathfrak p\\) a nonzero prime. For each \\(n\\in\\mathbb N\\) there are \\(k\\le\\operatorname{rank}_F A\\) and \\(c_1,\\ldots,c_k\\in\\mathcal O_F\\) such that, writing \\(D=\\operatorname{diag}(c_j)\\) and reducing modulo \\(\\mathfrak p^n\\),</p><div class=\"formula\">\\(\\bar A\\preceq\\bar D,\\qquad\\bar D\\preceq\\bar A,\\qquad\\lambda_{\\mathfrak p^n}(A)=\\sum_{j=1}^k b_{\\mathfrak p}(nL_{\\mathfrak p},c_j).\\)</div>",
+    "proof": "<p>The localization \\(R=(\\mathcal O_F)_{\\mathfrak p}\\) of this Dedekind domain is a discrete valuation ring. Apply <a href=\"#X006682N00003\">Smith reduction</a> to \\(A\\) over \\(R\\), obtaining a diagonal matrix with \\(k\\) nonzero entries \\(d_j\\) and factorizations both ways.</p><p>Every denominator outside \\(\\mathfrak p\\) maps to a unit both in \\(F\\) and in \\(\\mathcal O_F/\\mathfrak p^n\\). This gives maps \\(\\psi:R\\to F\\) and \\(\\phi:R\\to\\mathcal O_F/\\mathfrak p^n\\) extending the inclusion and reduction respectively. The first is injective since the inclusion is injective. Under \\(\\psi\\) the diagonal still has rank \\(k\\). Its <a href=\"#X006682N00002\">factorization through</a> the matrix \\(A\\) over \\(F\\) bounds this rank by \\(\\operatorname{rank}_F A\\), since multiplication on either side cannot increase rank.</p><p>Choose lifts \\(c_j\\in\\mathcal O_F\\) of \\(\\phi(d_j)\\). Applying \\(\\phi\\) to both factorizations gives the asserted relations on reductions. Their <a href=\"#X006682N00006\">counts are equal</a> by the two inequalities over the <a href=\"#X006682N00013\">finite quotient</a>. Take logarithms and use the <a href=\"#X006682N00022\">diagonal formula</a>.</p>"
+  },
+  {
+    "id": "X006682N00024",
+    "start": 164,
+    "end": 167,
+    "name": "PCurvatureTheory.Hull.Lengths.len_le",
+    "kind": "Lemma",
+    "title": "The rank bound for a matrix length",
+    "body": "<p>For any finite integral matrix \\(A\\) and \\(n\\in\\mathbb N\\),</p><div class=\"formula\">\\(\\lambda_{\\mathfrak p^n}(A)\\le(\\operatorname{rank}_F A)nL_{\\mathfrak p}.\\)</div>",
+    "proof": "<p>Use the <a href=\"#X006682N00023\">diagonal decomposition</a>. Each of its \\(k\\) terms is <a href=\"#X006682N00019\">at most</a> \\(nL_{\\mathfrak p}\\). This number is nonnegative, so replacing \\(k\\) by the larger rank gives the conclusion.</p>"
+  },
+  {
+    "id": "X006682N00025",
+    "start": 169,
+    "end": 172,
+    "name": "PCurvatureTheory.Hull.Lengths.len_add_le",
+    "kind": "Lemma",
+    "title": "Subadditivity at a prime power",
+    "body": "<p>For integral matrices \\(A,B\\) of the same finite shape,</p><div class=\"formula\">\\(\\lambda_{\\mathfrak p^n}(A+B)\\le\\lambda_{\\mathfrak p^n}(A)+\\lambda_{\\mathfrak p^n}(B).\\)</div>",
+    "proof": "<p>Reduction is additive. Use the <a href=\"#X006682N00007\">count inequality for sums</a> over the <a href=\"#X006682N00013\">finite quotient</a>. All counts are <a href=\"#X006682N00005\">positive</a>, so monotonicity of the logarithm and its product formula give the desired bound.</p>"
+  },
+  {
+    "id": "X006682N00026",
+    "start": 175,
+    "end": 179,
+    "name": "PCurvatureTheory.Hull.Lengths.Factors.lift",
+    "kind": "Lemma",
+    "title": "Lifting a factorization of reductions",
+    "body": "<p>Let \\(\\mathfrak a\\) be an ideal and \\(A,B\\) finite integral matrices. If \\(\\bar A\\preceq\\bar B\\) modulo \\(\\mathfrak a\\), there are integral matrices \\(P,Q\\) of the indicated <a href=\"#X006682N00001\">factor sizes</a> for which every entry of \\(A-PBQ\\) lies in \\(\\mathfrak a\\).</p>",
+    "proof": "<p>Choose a factorization \\(\\bar A=P_0\\bar BQ_0\\) and lift each entry of \\(P_0,Q_0\\) to an integral representative. Reduction preserves both matrix products, so the resulting \\(PBQ\\) has reduction \\(\\bar A\\). The kernel of reduction on each entry is \\(\\mathfrak a\\).</p>"
+  }
+]

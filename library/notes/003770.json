@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X003770N00001",
+    "start": 17,
+    "end": 22,
+    "name": "PCurvatureTheory.Zero.Expo.shift",
+    "kind": "Construction",
+    "title": "Taylor substitution weighted by a polynomial",
+    "body": "<p>For a commutative ring \\(R\\) write \\(D^{[i]}\\) for the Hasse derivative of order \\(i\\), characterized by \\(f(X+T)=\\sum_i D^{[i]}f(X)T^i\\). For \\(q\\in R[X]\\) define a multiplicative map \\(\\sigma_q:R[X]\\to R[X][[T]]\\) by</p><div class=\"formula\">\\(\\sigma_q(f)=\\sum_{i\\ge0}q^iD^{[i]}f\\,T^i.\\)</div>",
+    "proof": "<p>The image of \\(1\\) has constant coefficient \\(1\\) and higher coefficients zero. The Hasse product formula gives \\(q^kD^{[k]}(fg)=\\sum_{r+s=k}q^rD^{[r]}f\\,q^sD^{[s]}g\\), since \\(q^k=q^r q^s\\) in every term. This is the coefficient of \\(T^k\\) in the product of the images.</p>"
+  },
+  {
+    "id": "X003770N00002",
+    "start": 24,
+    "end": 24,
+    "name": "PCurvatureTheory.Zero.Expo.coeff_shift",
+    "kind": "Theorem",
+    "title": "Coefficients of the Taylor substitution",
+    "body": "<p>For \\(q,f\\in R[X]\\) and \\(i\\in\\mathbb N\\), the coefficient of \\(T^i\\) in \\(\\sigma_q(f)\\) is \\(q^iD^{[i]}f\\).</p>",
+    "proof": "<p>Read off the prescribed coefficient in the <a href=\"#X003770N00001\">defining series</a>.</p>"
+  },
+  {
+    "id": "X003770N00003",
+    "start": 26,
+    "end": 27,
+    "name": "PCurvatureTheory.Zero.Expo.divided",
+    "kind": "Definition",
+    "title": "Divided derivatives of a polynomial row",
+    "body": "<p>Fix a finite index set \\(I\\), \\(q\\in R[X]\\) and matrices \\(G_s\\in M_I(R[X])\\) for \\(s\\in\\mathbb N\\). For a row \\(h\\in R[X]^I\\) define</p><div class=\"formula\">\\(\\mathcal D_i h=\\sum_{r+s=i}\\bigl(q^r D^{[r]}h\\bigr)G_s.\\)</div><p>The Hasse derivative acts entrywise. The sum distributes a prescribed order between the polynomial row and the matrix sequence.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003770N00004",
+    "start": 32,
+    "end": 33,
+    "name": "PCurvatureTheory.Zero.Expo.divided_apply",
+    "kind": "Theorem",
+    "title": "An entry of a divided derivative",
+    "body": "<p>For the <a href=\"#X003770N00003\">divided derivative</a> and \\(b\\in I\\),</p><div class=\"formula\">\\((\\mathcal D_i h)_b=\\sum_{r+s=i}\\sum_{a\\in I}q^rD^{[r]}h_a\\,(G_s)_{ab}.\\)</div>",
+    "proof": "<p>Evaluate the row sum at \\(b\\). Each row times a matrix gives the dot product with column \\(b\\), yielding the inner sum.</p>"
+  },
+  {
+    "id": "X003770N00005",
+    "start": 35,
+    "end": 36,
+    "name": "PCurvatureTheory.Zero.Expo.divided_eq",
+    "kind": "Theorem",
+    "title": "A generating series for the divided derivatives",
+    "body": "<p>Write \\(G_{ab}(T)=\\sum_{s\\ge0}(G_s)_{ab}T^s\\). For each \\(b\\in I\\) one has</p><div class=\"formula\">\\((\\mathcal D_i h)_b=[T^i]\\sum_a \\sigma_q(h_a)G_{ab}(T).\\)</div>",
+    "proof": "<p>Interchange the two finite sums in the <a href=\"#X003770N00004\">entry formula</a>. For each \\(a\\) the inner sum is precisely the convolution for the coefficient of degree \\(i\\) by the <a href=\"#X003770N00002\">Taylor coefficient identity</a>.</p>"
+  },
+  {
+    "id": "X003770N00006",
+    "start": 38,
+    "end": 41,
+    "name": "PCurvatureTheory.Zero.Expo.divided_smul",
+    "kind": "Theorem",
+    "title": "The product rule for a scalar polynomial",
+    "body": "<p>For \\(f\\in R[X]\\) and any polynomial row \\(h\\),</p><div class=\"formula\">\\(\\mathcal D_i(fh)=\\sum_{r+s=i}q^rD^{[r]}f\\,\\mathcal D_s h.\\)</div>",
+    "proof": "<p>By <a href=\"#X003770N00001\">multiplicativity</a>, \\(\\sigma_q(fh_a)=\\sigma_q(f)\\sigma_q(h_a)\\). Thus the <a href=\"#X003770N00005\">generating series</a> for entry \\(b\\) is multiplied by \\(\\sigma_q(f)\\). Extract its degree \\(i\\) coefficient by convolution and use the <a href=\"#X003770N00002\">coefficient formula</a> for the scalar factor.</p>"
+  },
+  {
+    "id": "X003770N00007",
+    "start": 43,
+    "end": 44,
+    "name": "PCurvatureTheory.Zero.Expo.divided_add",
+    "kind": "Theorem",
+    "title": "Additivity in the row",
+    "body": "<p>For \\(h,h'\\in R[X]^I\\) one has \\(\\mathcal D_i(h+h')=\\mathcal D_i h+\\mathcal D_i h'\\).</p>",
+    "proof": "<p>Expand each entry by the <a href=\"#X003770N00004\">double sum</a>. The Hasse derivative is additive. Distribute the products over the resulting sums and separate the two finite sums entrywise.</p>"
+  },
+  {
+    "id": "X003770N00008",
+    "start": 46,
+    "end": 46,
+    "name": "PCurvatureTheory.Zero.Expo.divided_zero",
+    "kind": "Theorem",
+    "title": "The divided derivative of the zero row",
+    "body": "<p>For every \\(q,G,i\\) as in the <a href=\"#X003770N00003\">definition</a>, \\(\\mathcal D_i 0=0\\).</p>",
+    "proof": "<p>Every term in the <a href=\"#X003770N00004\">entry formula</a> contains a Hasse derivative of a zero polynomial and is therefore zero.</p>"
+  },
+  {
+    "id": "X003770N00009",
+    "start": 50,
+    "end": 53,
+    "name": "PCurvatureTheory.Zero.Expo.divided_map",
+    "kind": "Theorem",
+    "title": "Changing coefficients up to a fixed order",
+    "body": "<p>Let \\(\\phi:R\\to R'\\) be a homomorphism of commutative rings and write \\(\\phi_*\\) for its coefficientwise extension. Suppose \\(G'_s=\\phi_*G_s\\) for all \\(s\\le i\\). For every polynomial row \\(h\\) and every \\(b\\in I\\),</p><div class=\"formula\">\\(\\phi_*\\bigl((\\mathcal D_i^{q,G} h)_b\\bigr)=\\bigl(\\mathcal D_i^{\\phi_*q,G'}(\\phi_* h)\\bigr)_b.\\)</div>",
+    "proof": "<p>Map the <a href=\"#X003770N00004\">entry formula</a> through \\(\\phi_*\\). It commutes with finite sums, products, powers and Hasse derivatives. All terms have \\(r+s=i\\), hence \\(s\\le i\\), so the assumed agreement of the matrices suffices in every summand.</p>"
+  },
+  {
+    "id": "X003770N00010",
+    "start": 55,
+    "end": 64,
+    "name": "PCurvatureTheory.Zero.Expo.divided_pow_smul",
+    "kind": "Theorem",
+    "title": "Linearity over powers of exponent \\(p^2\\)",
+    "body": "<p>Suppose \\(R\\) has prime characteristic \\(p\\) and \\(i&lt;p^2\\). For \\(g\\in R[X]\\) and \\(h\\in R[X]^I\\) one has</p><div class=\"formula\">\\(\\mathcal D_i(g^{p^2}h)=g^{p^2}\\mathcal D_i h.\\)</div>",
+    "proof": "<p>The <a href=\"#X003770N00002\">constant coefficient</a> of \\(\\sigma_q(g)\\) is \\(g\\), so write \\(\\sigma_q(g)=g+Tu\\) with \\(u\\in R[X][[T]]\\). This series ring has characteristic \\(p\\), and <a href=\"#X003770N00001\">multiplicativity</a> and the Frobenius identity give</p><div class=\"formula\">\\(\\sigma_q(g^{p^2})=g^{p^2}+T^{p^2}u^{p^2}.\\)</div><p>Multiplying the <a href=\"#X003770N00005\">generating series</a> of each row entry by this expression, the second term contributes nothing to degree \\(i&lt;p^2\\). The first gives the required scalar multiple.</p>"
+  },
+  {
+    "id": "X003770N00011",
+    "start": 68,
+    "end": 69,
+    "name": "PCurvatureTheory.Zero.Expo.dvd_hasseDeriv",
+    "kind": "Theorem",
+    "title": "Loss of vanishing order under a Hasse derivative",
+    "body": "<p>For \\(f\\in R[X]\\) and \\(n,i\\in\\mathbb N\\), if \\(X^{n+i}\\mid f\\) then \\(X^n\\mid D^{[i]}f\\).</p>",
+    "proof": "<p>For \\(k&lt;n\\), the coefficient of \\(X^k\\) in the derivative is \\(\\binom{k+i}{i}[X^{k+i}]f\\). It vanishes since \\(k+i&lt;n+i\\). Vanishing of these initial coefficients gives divisibility by \\(X^n\\).</p>"
+  },
+  {
+    "id": "X003770N00012",
+    "start": 71,
+    "end": 77,
+    "name": "PCurvatureTheory.Zero.Expo.sq_dvd",
+    "kind": "Theorem",
+    "title": "Two binomial coefficients detect divisibility by \\(p^2\\)",
+    "body": "<p>Let \\(\\kappa\\) be a field of prime characteristic \\(p\\). If \\(n\\in\\mathbb N\\) satisfies \\(\\binom n1=\\binom np=0\\) in \\(\\kappa\\), then \\(p^2\\mid n\\).</p>",
+    "proof": "<p>The first coefficient gives \\(p\\mid n\\), so \\(n=pm\\). By the first digit step of Lucas’s congruence, \\(\\binom{pm}{p}\\equiv\\binom00\\binom m1=m\\pmod p\\). Vanishing of the second coefficient therefore gives \\(p\\mid m\\), as required.</p>"
+  },
+  {
+    "id": "X003770N00013",
+    "start": 81,
+    "end": 86,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced",
+    "kind": "Definition",
+    "title": "Reduced polynomial data for divided derivatives",
+    "body": "<p>Let \\(\\kappa\\) be a field and \\(I\\) finite. Call \\(q\\in\\kappa[X]\\), a sequence \\(G_i\\in M_I(\\kappa[X])\\) and \\(Y\\in M_I(\\kappa[X])\\) reduced at parameters \\(p,d\\in\\mathbb N\\) if \\(q(0)\\ne0\\), \\(\\deg q\\le d\\), \\(\\deg(G_i)_{ab}\\le id\\) for every \\(i,a,b\\), \\(Y(0)=1\\), and</p><div class=\"formula\">\\(G_iY\\equiv q^iD^{[i]}Y\\pmod{X^{p^2-i}}\\qquad(0\\le i\\le p).\\)</div><p>The degree bounds use zero for the degree of a zero entry. The congruences express the differential identities to the precision remaining after differentiation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003770N00014",
+    "start": 90,
+    "end": 96,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.natDegree_le",
+    "kind": "Theorem",
+    "title": "Degree growth for reduced data",
+    "body": "<p>For <a href=\"#X003770N00013\">reduced data</a> at parameters \\(p,d\\), if \\(\\deg h_a\\le n\\) for every component of a polynomial row \\(h\\), then \\(\\deg(\\mathcal D_i h)_b\\le n+id\\) for every \\(i\\in\\mathbb N\\) and \\(b\\in I\\).</p>",
+    "proof": "<p>In the <a href=\"#X003770N00004\">entry expansion</a>, each summand for \\(r+s=i\\) has degree at most \\(rd+n+sd\\), since Hasse differentiation does not increase degree and the matrix term has degree at most \\(sd\\). This equals \\(n+id\\) and the same bound holds on summing.</p>"
+  },
+  {
+    "id": "X003770N00015",
+    "start": 98,
+    "end": 100,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.coeff_zero",
+    "kind": "Theorem",
+    "title": "Constant coefficients after multiplication by the solution",
+    "body": "<p>For <a href=\"#X003770N00013\">reduced data</a>, any polynomial row \\(h\\) and \\(b\\in I\\) satisfy \\([X^0]\\bigl(hY\\bigr)_b=[X^0]h_b\\).</p>",
+    "proof": "<p>The constant coefficient of the dot product is \\(\\sum_a h_a(0)Y_{ab}(0)\\). Since \\(Y(0)=1\\), only the term \\(a=b\\) contributes and its value is \\(h_b(0)\\).</p>"
+  },
+  {
+    "id": "X003770N00016",
+    "start": 102,
+    "end": 110,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.divided",
+    "kind": "Theorem",
+    "title": "Divided differentiation of a row times the solution",
+    "body": "<p>For <a href=\"#X003770N00013\">reduced data</a>, a polynomial row \\(h\\) and \\(i\\le p\\) one has entrywise</p><div class=\"formula\">\\((\\mathcal D_i h)Y\\equiv q^i D^{[i]}(hY)\\pmod{X^{p^2-i}}.\\)</div>",
+    "proof": "<p>Expand the left side by <a href=\"#X003770N00003\">definition</a> and associate the matrix factors as \\(G_sY\\). On the right use the Hasse product formula, and split \\(q^i=q^rq^s\\) for \\(r+s=i\\). After interchanging finite sums the difference at entry \\(b\\) is the sum of</p><div class=\"formula\">\\(q^rD^{[r]}h_a\\bigl((G_sY)_{ab}-q^s D^{[s]}Y_{ab}\\bigr)\\)</div><p>over \\(a\\) and \\(r+s=i\\). The bracket is divisible by \\(X^{p^2-s}\\) since \\(s\\le i\\le p\\). This implies divisibility by \\(X^{p^2-i}\\) in every term.</p>"
+  },
+  {
+    "id": "X003770N00017",
+    "start": 112,
+    "end": 115,
+    "name": "PCurvatureTheory.Zero.Expo.Reduced.pair",
+    "kind": "Theorem",
+    "title": "Pairing the divided equation with a constant column",
+    "body": "<p>For <a href=\"#X003770N00013\">reduced data</a>, \\(i\\le p\\), \\(h\\in\\kappa[X]^I\\) a row and \\(c\\in\\kappa^I\\) a column,</p><div class=\"formula\">\\((\\mathcal D_i h)Yc\\equiv q^iD^{[i]}(hYc)\\pmod{X^{p^2-i}}.\\)</div>",
+    "proof": "<p>Multiply each <a href=\"#X003770N00016\">component congruence</a> by \\(c_b\\) and sum over \\(b\\). The Hasse derivative commutes with this finite linear combination since all \\(c_b\\) are constant. Each error remains divisible by the same power of \\(X\\).</p>"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X011423N00001",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.Diag.Borel.twist",
+    "kind": "Definition",
+    "title": "The twisted block matrix",
+    "body": "<p>For a one-coordinate <a href=\"#X003765N00001\">machine</a> \\(M\\), \\(n\\geq0\\) and \\(\\alpha\\in\\mathbb C_p\\), define a matrix on its state set by</p><div class=\"formula\">\\(A_{n,\\alpha}(i,j)=\\sum_{a=0}^{p^n-1}\\alpha^a\\Psi_{D_n(a)}(i,j),\\)</div><p>where <a href=\"#X006696N00007\">\\(D_n(a)\\)</a> is the word of \\(n\\) low digits. This packages a full block of digits together with the weight given by its encoded value.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011423N00002",
+    "start": 15,
+    "end": 18,
+    "name": "PCurvatureTheory.Diag.Borel.twist_le",
+    "kind": "Theorem",
+    "title": "Column decay of a twisted block",
+    "body": "<p>For \\(n&gt;0\\) and any \\(\\alpha\\in\\mathbb C_p\\), the <a href=\"#X011423N00001\">twisted block matrix</a> admits a real bound \\(c(j)\\) tending to zero outside finite subsets with \\(\\lVert A_{n,\\alpha}(i,j)\\rVert\\leq c(j)\\) for all states \\(i,j\\).</p>",
+    "proof": "<p>Each \\(D_n(a)\\) has <a href=\"#X006696N00008\">positive length</a>, so it has <a href=\"#X006696N00024\">a decaying column bound</a> \\(c_a(j)\\). Take \\(c(j)=\\sum_{a&lt;p^n}\\lVert\\alpha^a\\rVert c_a(j)\\). The triangle inequality gives the entry bound. Each summand tends to zero as \\(j\\) leaves finite sets, hence so does the finite sum.</p>"
+  },
+  {
+    "id": "X011423N00003",
+    "start": 20,
+    "end": 30,
+    "name": "PCurvatureTheory.Diag.Borel.iterate_twist",
+    "kind": "Theorem",
+    "title": "Powers of a twisted block operator",
+    "body": "<p>Let \\(M\\) be a one-coordinate machine, \\(q=p^n\\) with \\(n\\geq0\\), and \\(\\alpha^q=\\alpha\\) in \\(\\mathbb C_p\\). Write \\(T\\) for <a href=\"#X003766N00002\">the action</a> of \\(A_{n,\\alpha}\\). For every bounded column \\(u\\), integer \\(m\\geq0\\) and state \\(i\\),</p><div class=\"formula\">\\((T^m u)(i)=\\sum_{a=0}^{q^m-1}\\alpha^a R_u(D_{nm}(a))(i).\\)</div>",
+    "proof": "<p>At \\(m=0\\) the sole term has \\(a=0\\) and the <a href=\"#X006696N00018\">empty run</a> returns \\(u\\). Assume the identity at \\(m\\) and apply \\(T\\). Expand <a href=\"#X011423N00001\">the twisted matrix</a> and the inductive expression. For each \\(a&lt;q\\) and \\(b&lt;q^m\\), the row \\(\\Psi_{D_n(a)}(i,-)\\) is <a href=\"#X006696N00015\">null</a> and the run \\(R_u(D_{nm}(b))\\) is <a href=\"#X006696N00020\">bounded</a>. Hence <a href=\"#X003761N00015\">summability</a> permits moving the two finite sums outside the state sum. By <a href=\"#X006696N00023\">concatenation</a>, the state sum is the run at \\(D_n(a)D_{nm}(b)\\). This word is <a href=\"#X009102N00001\">\\(D_{n(m+1)}(qb+a)\\)</a>, and its weight is \\(\\alpha^{qb+a}=\\alpha^a\\alpha^b\\) by the fixed-point hypothesis. <a href=\"#X009102N00002\">Summing in blocks</a> collects the terms over \\(0\\leq qb+a&lt;q^{m+1}\\), as required.</p>"
+  },
+  {
+    "id": "X011423N00004",
+    "start": 32,
+    "end": 38,
+    "name": "PCurvatureTheory.Diag.Borel.trace_twist",
+    "kind": "Theorem",
+    "title": "The trace of a power of a twisted block",
+    "body": "<p>For \\(n&gt;0\\), \\(q=p^n\\), \\(\\alpha^q=\\alpha\\), let \\(A=A_{n,\\alpha}\\) and \\(T\\) be its action. For every \\(m\\geq0\\),</p><div class=\"formula\">\\(\\sum_k\\bigl(T^m A(-,k)\\bigr)(k)=\\sum_{a=0}^{q^{m+1}-1}\\alpha^a\\sum_k\\Psi_{D_{n(m+1)}(a)}(k,k).\\)</div>",
+    "proof": "<p>For fixed \\(k\\), let \\(u\\) be the bounded column \\(\\delta_k\\). Then \\(Tu=A(-,k)\\). Apply <a href=\"#X011423N00003\">the power formula</a> at \\(m+1\\) and state \\(k\\). Each run on \\(\\delta_k\\) extracts the diagonal entry \\(\\Psi_{D_{n(m+1)}(a)}(k,k)\\). These words have positive length, so each diagonal is <a href=\"#X006696N00025\">null</a> and <a href=\"#X003761N00014\">summable</a>. Summing over \\(k\\) and exchanging with the finite sum over \\(a\\) proves the equality.</p>"
+  },
+  {
+    "id": "X011423N00005",
+    "start": 43,
+    "end": 82,
+    "name": "PCurvatureTheory.Diag.Geo.integral",
+    "kind": "Theorem",
+    "title": "A criterion for integrality from geometric arrays",
+    "body": "<p>Let \\(f:\\mathbb N\\to\\mathbb C_p\\) be <a href=\"#X003765N00013\">geometric</a>, \\(n&gt;0\\), \\(q=p^n\\), \\(\\alpha^q=\\alpha\\) and \\(\\lVert\\beta\\rVert=1\\). Suppose for every \\(\\varepsilon&gt;0\\) there are a finite \\(S\\subset\\mathbb N\\) and scalars \\(e_N\\) such that for all \\(m\\geq0\\),</p><div class=\"formula\">\\(\\left\\lVert\\sum_{N\\in S}e_N\\sum_{a=0}^{q^m-1}\\alpha^a f(q^mN+a)-\\beta^m\\right\\rVert\\leq\\varepsilon.\\)</div><p>Then for some \\(k\\geq0\\) the number \\(p^k\\beta\\) is integral over \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Choose an integral machine for \\(f\\) with null row \\(v\\), bounded column \\(\\ell\\) and <a href=\"#X003765N00005\">trace exponents</a> \\(C,C'\\). Let \\(A=A_{n,\\alpha}\\) be <a href=\"#X011423N00001\">the twisted block</a>. By <a href=\"#X011423N00002\">column decay</a> its action \\(T\\) admits <a href=\"#X009104N00001\">a Fredholm determinant</a> \\(D\\) with \\(D(0)=1\\). The determinant bounds with rate \\(R^{-1}\\) give a bound for \\(\\lVert[X^m]D\\rVert R^m\\) at every \\(R&gt;0\\). By <a href=\"#X011423N00004\">the twisted trace formula</a>,</p><div class=\"formula\">\\(D'=-D\\sum_{m\\geq0}s_{m+1}X^m,\\qquad s_j=\\sum_{a&lt;q^j}\\alpha^a\\sum_i\\Psi_{D_{nj}(a)}(i,i).\\)</div><p>For \\(j&gt;0\\), \\(\\alpha^{q^j}=\\alpha\\) by iteration. Apply <a href=\"#X009102N00004\">the complete word sum</a> at length \\(nj\\) to the normalized machine trace. It expresses \\((q^j(q^j-1))^C s_j\\) as a sum of at most \\((q^j)^{C'}q^j=(q^{C'+1})^j\\) roots of order dividing \\(2p\\). Taking all integer coefficients equal to one verifies the size hypothesis of <a href=\"#X009103N00003\">the reciprocal zero criterion</a>. It remains to prove \\(D(\\beta^{-1})=0\\).</p><p>For \\(N\\geq0\\) let \\(U_N\\) have coefficient \\(\\sum_{a&lt;q^m}\\alpha^a f(q^mN+a)\\) at \\(m\\). Choose <a href=\"#X006696N00011\">a word</a> \\(w\\) of value \\(N\\) and put \\(u=R_\\ell(w)\\), a <a href=\"#X006696N00020\">bounded column</a>. Then</p><div class=\"formula\">\\([X^m]U_N=\\sum_i v(i)(T^m u)(i).\\)</div><p>Indeed, expand by <a href=\"#X011423N00003\">the power formula</a>, use <a href=\"#X006696N00023\">concatenation of runs</a> to obtain words \\(D_{nm}(a)w\\), and use <a href=\"#X006696N00003\">their values</a> \\(a+q^mN\\). The finite sum commutes with the pairing since each run is bounded and \\(v\\) is null, giving <a href=\"#X003761N00015\">summability</a>.</p><p>Fix a determinant and resolvent prefactor \\(b\\) for rate \\(1/2\\). Bound \\(\\lVert u(i)\\rVert\\) by \\(L\\geq0\\) and <a href=\"#X003761N00005\">\\(\\lVert v(i)\\rVert\\)</a> by \\(V\\geq0\\). Multiplying the last identity by the coefficients of \\(D\\) and summing over the finite antidiagonal expresses \\([X^m](DU_N)\\) as the pairing of \\(v\\) with the degree-\\(m\\) resolvent coefficients after multiplication by \\(D\\). The resolvent bound on each coordinate and <a href=\"#X003761N00012\">the pairing estimate</a> give</p><div class=\"formula\">\\(\\lVert[X^m](DU_N)\\rVert\\leq V b L\\,2^{-m}.\\)</div><p>Thus the coefficients of each \\(DU_N\\) tend to zero, as do those of \\(D\\). For the prescribed \\(\\varepsilon\\), take \\(u_\\varepsilon=\\sum_{N\\in S}e_N U_N\\). Its coefficients uniformly approximate \\(\\beta^m\\) by hypothesis, and the coefficients of \\(Du_\\varepsilon\\) tend to zero by finite addition. The <a href=\"#X003762N00001\">vanishing lemma</a> gives the required zero, so the reciprocal zero criterion concludes the proof.</p>"
+  }
+]
