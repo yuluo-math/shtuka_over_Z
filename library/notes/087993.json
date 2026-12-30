@@ -1,0 +1,332 @@
+[
+  {
+    "id": "X087993N00001",
+    "start": 19,
+    "end": 19,
+    "name": "JetModuleSystems.Vl.mul_functionMatrix",
+    "kind": "Theorem",
+    "title": "Selecting columns by a function",
+    "body": "<p>For \\(t:I\\to K\\) a matrix over a commutative ring \\(k\\) and \\(f:D\\to I\\), the <a href=\"#X014019N00006\">function matrix</a> \\(M_f\\) gives \\((tM_f)_{yx}=t_{y,f(x)}\\).</p>",
+    "proof": "<p>The column of \\(M_f\\) at \\(x\\) has a single one at \\(f(x)\\), so its product sum selects that entry.</p>"
+  },
+  {
+    "id": "X087993N00002",
+    "start": 20,
+    "end": 20,
+    "name": "JetModuleSystems.Vl.functionMatrix_mul₂",
+    "kind": "Theorem",
+    "title": "Composing function matrices",
+    "body": "<p>For functions \\(f:D\\to I\\), \\(g:I\\to K\\), \\(M_gM_f=M_{g\\circ f}\\).</p>",
+    "proof": "<p>By <a href=\"#X087993N00001\">column selection</a>, column \\(x\\) of the product is column \\(f(x)\\) of \\(M_g\\), the basis column at \\(g(f(x))\\).</p>"
+  },
+  {
+    "id": "X087993N00003",
+    "start": 21,
+    "end": 22,
+    "name": "JetModuleSystems.Vl.kronecker_one_functionMatrix",
+    "kind": "Theorem",
+    "title": "A product with an unchanged coordinate",
+    "body": "<p>For \\(f:D\\to E\\), \\(1_I\\otimes M_f\\) is the function matrix of \\((i,q)\\mapsto(i,f(q))\\).</p>",
+    "proof": "<p>When outer labels differ both entries are zero. For equal outer labels each entry tests whether the target inner label is \\(f\\) of the source label.</p>"
+  },
+  {
+    "id": "X087993N00004",
+    "start": 24,
+    "end": 24,
+    "name": "JetModuleSystems.Vl.wp",
+    "kind": "Definition",
+    "title": "A coefficient matrix in a box",
+    "body": "<p>For a family \\(p_m\\) of polynomials in finite variables \\(V\\) over \\(k\\), set \\(W_n(p)_{c,m}=[X^{\\bar c}]p_m\\) for \\(c\\in B_n\\). Thus each column contains the coefficients inside the <a href=\"#X084301N00001\">exponent box</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00005",
+    "start": 25,
+    "end": 25,
+    "name": "JetModuleSystems.Vl.J_wp",
+    "kind": "Theorem",
+    "title": "Truncated action on coefficient columns",
+    "body": "<p>For a polynomial \\(q\\) and family \\(p\\), \\(J_n(q)W_n(p)=W_n((qp_m)_m)\\) with <a href=\"#X086072N00008\">truncated action</a> \\(J_n\\).</p>",
+    "proof": "<p>For row \\(c\\) and column \\(m\\), the product sum is <a href=\"#X086072N00007\">the truncated convolution</a> at \\(\\bar c\\), which belongs to the box. Thus the entry is \\([X^{\\bar c}]\\,(q p_m)\\).</p>"
+  },
+  {
+    "id": "X087993N00006",
+    "start": 26,
+    "end": 26,
+    "name": "JetModuleSystems.Vl.wp_mon",
+    "kind": "Theorem",
+    "title": "Coefficient columns of monomials",
+    "body": "<p>For a function \\(f:D\\to B_n\\), \\(W_n((X^{\\overline{f(m)}})_m)=M_f\\).</p>",
+    "proof": "<p>A coefficient is one exactly when the output exponent equals \\(\\overline{f(m)}\\), with zero otherwise. <a href=\"#X086072N00002\">Exponent injectivity</a> identifies the test with equality of box points.</p>"
+  },
+  {
+    "id": "X087993N00007",
+    "start": 27,
+    "end": 31,
+    "name": "JetModuleSystems.Vl.cyclic_eq_functionMatrix",
+    "kind": "Theorem",
+    "title": "When a cyclic matrix is a function matrix",
+    "body": "<p>For a polynomial representation \\(\\psi\\) on \\(D\\), matrix \\(w:M\\to D\\) and functions \\(f_a:M\\to D\\), suppose \\(\\psi(X^{\\bar a})w=M_{f_a}\\) for every \\(a\\in B_e\\). Then <a href=\"#X084301N00007\">the cyclic matrix</a> is the function matrix of \\(((i,a),m)\\mapsto(i,f_a(m))\\).</p>",
+    "proof": "<p>For equal outer coordinates the cyclic entries are those of the given function matrix for \\(a\\). Unequal coordinates give zero. These are the two tests for the asserted function matrix.</p>"
+  },
+  {
+    "id": "X087993N00008",
+    "start": 32,
+    "end": 32,
+    "name": "JetModuleSystems.Vl.rot",
+    "kind": "Definition",
+    "title": "Rotation on an exponent box",
+    "body": "<p>For a natural exponent \\(s\\) and \\(y\\in B_n\\), put \\(\\operatorname{rot}_s(y)_v=(y_v+s(v))\\bmod n_v\\). The existence of \\(y_v&lt;n_v\\) ensures a positive modulus and a valid output digit. This implements multiplication with cyclic boundary conditions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00009",
+    "start": 33,
+    "end": 33,
+    "name": "JetModuleSystems.Vl.rot_add",
+    "kind": "Theorem",
+    "title": "Composition of rotations",
+    "body": "<p>For all exponents \\(s,t\\) and \\(y\\in B_n\\), \\(\\operatorname{rot}_{s+t}y=\\operatorname{rot}_s(\\operatorname{rot}_t y)\\).</p>",
+    "proof": "<p>Reduce the coordinate sum \\(y_v+t(v)+s(v)\\) modulo \\(n_v\\). Reducing the first two terms first gives the same remainder by modular addition.</p>"
+  },
+  {
+    "id": "X087993N00010",
+    "start": 34,
+    "end": 35,
+    "name": "JetModuleSystems.Vl.rot_id",
+    "kind": "Theorem",
+    "title": "Rotation by a multiple of the sides",
+    "body": "<p>If \\(n_v\\mid s(v)\\) for all \\(v\\), then \\(\\operatorname{rot}_s y=y\\) for every \\(y\\in B_n\\).</p>",
+    "proof": "<p>Write \\(s(v)=n_v c_v\\). Its addition does not affect the remainder and \\(y_v\\) is already less than \\(n_v\\).</p>"
+  },
+  {
+    "id": "X087993N00011",
+    "start": 36,
+    "end": 36,
+    "name": "JetModuleSystems.Vl.functionMatrix_id₃",
+    "kind": "Theorem",
+    "title": "Matrix of the identity function",
+    "body": "<p>For every finite set \\(I\\), \\(M_{\\mathrm{id}_I}=1_I\\) over \\(k\\).</p>",
+    "proof": "<p>Both entries are one on equal indices and zero otherwise by the function matrix formula.</p>"
+  },
+  {
+    "id": "X087993N00012",
+    "start": 38,
+    "end": 41,
+    "name": "JetModuleSystems.Vl.CyclicPolynomialModule",
+    "kind": "Definition",
+    "title": "The cyclic polynomial representation",
+    "body": "<p>For finite variables \\(V\\) and box \\(B_n\\), define \\(\\Psi_n:k[X_v]\\to M_{B_n}(k)\\) by extending \\(s\\mapsto M_{\\operatorname{rot}_s}\\) through the monoid algebra of natural exponents. The zero exponent gives identity by (10) and (11). Products agree with addition by <a href=\"#X087993N00002\">composition</a> and <a href=\"#X087993N00009\">rotation addition</a>, so this defines a \\(k\\)-algebra map.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00013",
+    "start": 42,
+    "end": 42,
+    "name": "JetModuleSystems.Vl.cyclicModule_monomial",
+    "kind": "Theorem",
+    "title": "Monomials in the cyclic representation",
+    "body": "<p>For every exponent \\(s\\), \\(\\Psi_n(X^s)=M_{\\operatorname{rot}_s}\\).</p>",
+    "proof": "<p>A unit monomial is the basis element of the exponent monoid algebra at \\(s\\). <a href=\"#X087993N00012\">The extension</a> sends it to its prescribed matrix with coefficient one.</p>"
+  },
+  {
+    "id": "X087993N00014",
+    "start": 43,
+    "end": 43,
+    "name": "JetModuleSystems.Vl.sm",
+    "kind": "Definition",
+    "title": "A scaled exponent",
+    "body": "<p>For natural functions \\(e,s\\) on the finite variable set let \\(e\\cdot s\\) be the finitely supported vector with digits \\(e_v s_v\\). It gives the exponent of a monomial after substituting powers for variables.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00015",
+    "start": 44,
+    "end": 44,
+    "name": "JetModuleSystems.Vl.scaledExponent_apply",
+    "kind": "Theorem",
+    "title": "Coordinates of the scaled exponent",
+    "body": "<p>For each variable \\(v\\), \\((e\\cdot s)(v)=e_vs_v\\).</p>",
+    "proof": "<p>The finite-support identification in <a href=\"#X087993N00014\">the definition</a> leaves the coordinate values unchanged.</p>"
+  },
+  {
+    "id": "X087993N00016",
+    "start": 45,
+    "end": 47,
+    "name": "JetModuleSystems.Vl.cyclicModule_monomial_inv",
+    "kind": "Theorem",
+    "title": "An inverse cyclic monomial",
+    "body": "<p>For positive sides \\(n_v\\) and every exponent \\(s\\), \\(\\Psi_n(X^{(n-1)\\cdot s})\\Psi_n(X^s)=1\\).</p>",
+    "proof": "<p>Combine the two factors by multiplicativity. At \\(v\\) the sum of the exponents is \\((n_v-1)s(v)+s(v)=n_vs(v)\\) by positivity. The resulting rotation is identity by (10). Use <a href=\"#X087993N00013\">the monomial formula</a> and (11).</p>"
+  },
+  {
+    "id": "X087993N00017",
+    "start": 48,
+    "end": 48,
+    "name": "JetModuleSystems.Vl.prod_X_pow_eq_monomial_scaledExponent",
+    "kind": "Theorem",
+    "title": "A product expression for scaled monomials",
+    "body": "<p>For \\(e,s:V\\to\\mathbb N\\), \\(\\prod_v X_v^{e_vs_v}=X^{e\\cdot s}\\) in \\(k[X_v]\\).</p>",
+    "proof": "<p>Expand the unit monomial into the product over its finite support. Adding omitted variables contributes powers zero, so the product over all variables agrees by (15).</p>"
+  },
+  {
+    "id": "X087993N00018",
+    "start": 50,
+    "end": 50,
+    "name": "JetModuleSystems.Vl.ex",
+    "kind": "Definition",
+    "title": "Power substitution",
+    "body": "<p>Let \\(E_e:k[X_v]\\to k[X_v]\\) be the algebra map determined by \\(X_v\\mapsto X_v^{e_v}\\). This converts a polynomial in block indices into one in the original coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00019",
+    "start": 51,
+    "end": 52,
+    "name": "JetModuleSystems.Vl.expand_monomial_one",
+    "kind": "Theorem",
+    "title": "Power substitution on one monomial",
+    "body": "<p>For all \\(s\\), \\(E_e(X^s)=X^{e\\cdot s}\\).</p>",
+    "proof": "<p>Evaluate the monomial under <a href=\"#X087993N00018\">power substitution</a>. Each factor \\((X_v^{e_v})^{s(v)}\\) is \\(X_v^{e_v s(v)}\\), so apply <a href=\"#X087993N00017\">the product expression</a>.</p>"
+  },
+  {
+    "id": "X087993N00020",
+    "start": 53,
+    "end": 54,
+    "name": "JetModuleSystems.Vl.tl",
+    "kind": "Definition",
+    "title": "Tiling a box by smaller boxes",
+    "body": "<p>When \\(n_v=r_ve_v\\) for all \\(v\\), put \\(L_a(c)_v=a_v+e_v c_v\\) for \\(a\\in B_e,c\\in B_r\\). This lies in \\(B_n\\) since \\(a_v&lt;e_v\\) and \\(e_v(c_v+1)\\le e_v r_v=n_v\\). It labels the position of digit \\(a\\) in tile \\(c\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00021",
+    "start": 55,
+    "end": 57,
+    "name": "JetModuleSystems.Vl.boxTiling_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of the tiling map",
+    "body": "<p>Under \\(n_v=r_ve_v\\), the map \\(((i,a),c)\\mapsto(i,L_a(c))\\) from \\((I\\times B_e)\\times B_r\\) into \\(I\\times B_n\\) is injective.</p>",
+    "proof": "<p>Equal images give equal outer indices. For every \\(v\\) the mixed digit \\(e_v c_v+a_v\\) uniquely determines \\(c_v\\) and \\(a_v\\) by quotient and remainder since \\(a_v&lt;e_v\\). Hence both entire tuples agree.</p>"
+  },
+  {
+    "id": "X087993N00022",
+    "start": 59,
+    "end": 59,
+    "name": "JetModuleSystems.Vl.bw",
+    "kind": "Notation",
+    "title": "The block origin matrix",
+    "body": "<p>For sides \\(e,n,r\\) set \\(W_{e,n,r}=W_n((X^{e\\cdot\\bar c})_{c\\in B_r})\\). Its columns record the monomial offsets of the tiles in the output box.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00023",
+    "start": 60,
+    "end": 61,
+    "name": "JetModuleSystems.Vl.jet_monomial_mul_blockMatrix",
+    "kind": "Theorem",
+    "title": "Truncated multiplication of a block origin",
+    "body": "<p>If \\(n=re\\) coordinatewise and \\(a\\in B_e\\), then \\(J_n(X^{\\bar a})W_{e,n,r}=M_{L_a}\\).</p>",
+    "proof": "<p>By <a href=\"#X087993N00005\">coefficient multiplication</a> the columns represent the products \\(X^{\\bar a}X^{e\\cdot\\bar c}\\). Each has exponent \\(\\overline{L_a(c)}\\) by (20), so <a href=\"#X087993N00006\">monomial columns</a> give the formula.</p>"
+  },
+  {
+    "id": "X087993N00024",
+    "start": 62,
+    "end": 63,
+    "name": "JetModuleSystems.Vl.blockMatrix_eq_functionMatrix",
+    "kind": "Theorem",
+    "title": "The block matrix as a coordinate map",
+    "body": "<p>When \\(n=re\\) and every \\(e_v&gt;0\\), \\(W_{e,n,r}=M_{L_0}\\).</p>",
+    "proof": "<p>Use <a href=\"#X087993N00023\">the truncated multiplication identity</a> at the zero digit, available by positivity. Its monomial is one and \\(J_n\\) preserves one.</p>"
+  },
+  {
+    "id": "X087993N00025",
+    "start": 64,
+    "end": 66,
+    "name": "JetModuleSystems.Vl.cyclic_monomial_mul_blockMatrix",
+    "kind": "Theorem",
+    "title": "Cyclic multiplication of a block origin",
+    "body": "<p>If \\(n=re\\) and \\(a\\in B_e\\) then \\(\\Psi_n(X^{\\bar a})W_{e,n,r}=M_{L_a}\\).</p>",
+    "proof": "<p>The digit \\(a\\) gives positive small sides. Replace the factors by <a href=\"#X087993N00013\">the rotation matrix</a> and <a href=\"#X087993N00024\">the origin matrix</a> and compose by (2). The resulting digit \\((e_vc_v+a_v)\\bmod n_v\\) is \\(L_a(c)_v\\) since (20) bounds it below \\(n_v\\).</p>"
+  },
+  {
+    "id": "X087993N00026",
+    "start": 67,
+    "end": 75,
+    "name": "JetModuleSystems.Vl.blockMatrix_mul_jet_eq_expand",
+    "kind": "Theorem",
+    "title": "Intertwining truncated actions across a tiling",
+    "body": "<p>When \\(n=re\\), \\(W_{e,n,r} J_r(p)=J_n(E_e p)W_{e,n,r}\\) for all polynomials \\(p\\).</p>",
+    "proof": "<p>Test row \\(a\\in B_n\\) and column \\(c\\in B_r\\). Apply <a href=\"#X086072N00004\">the box sum</a> to \\(pX^{\\bar c}\\) with the linear functional extracting the coefficient at \\(\\bar a\\) after \\(E_e\\). A monomial \\(X^s\\) contributes only if \\(e\\cdot s=\\bar a\\) by (19). Then \\(e_vs(v)&lt;n_v=e_vr_v\\) implies \\(s(v)&lt;r_v\\) everywhere. The box sum is thus the left entry by the coefficient definitions. By multiplicativity the extracted coefficient is that of \\((E_e p)X^{e\\cdot\\bar c}\\), the right entry by (5).</p>"
+  },
+  {
+    "id": "X087993N00027",
+    "start": 76,
+    "end": 82,
+    "name": "JetModuleSystems.Vl.blockMatrix_mul_cyclic_eq_expand",
+    "kind": "Theorem",
+    "title": "Intertwining cyclic actions across a tiling",
+    "body": "<p>If \\(n=re\\) and \\(e_v&gt;0\\) everywhere, then \\(W_{e,n,r}\\Psi_r(p)=\\Psi_n(E_e p)W_{e,n,r}\\) for every polynomial \\(p\\).</p>",
+    "proof": "<p>Both sides are additive and linear over \\(k\\), so take a unit monomial \\(X^s\\). Use (13), (19), (24) and composition of function matrices. In each coordinate the two maps agree since \\(e_v((c_v+s(v))\\bmod r_v)=(e_vc_v+e_vs(v))\\bmod(e_vr_v)\\). Scaling and summing monomials gives the result.</p>"
+  },
+  {
+    "id": "X087993N00028",
+    "start": 84,
+    "end": 85,
+    "name": "JetModuleSystems.Vl.auxiliaryTransform",
+    "kind": "Definition",
+    "title": "Shifting a small digit with a carry",
+    "body": "<p>For variable \\(v\\) and \\(a\\in\\mathbb N\\) define a polynomial matrix \\(H_{v,a}\\) on \\(I\\times B_e\\). Its column \\((i,b)\\) is supported at \\((i,\\operatorname{rot}_{a\\mathbf e_v}b)\\) with entry \\(X_v^{\\lfloor(b_v+a)/e_v\\rfloor}\\), where \\(\\mathbf e_v\\) is the unit exponent. This records the carry from adding \\(a\\) to the digit.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X087993N00029",
+    "start": 86,
+    "end": 88,
+    "name": "JetModuleSystems.Vl.deg_X",
+    "kind": "Theorem",
+    "title": "Degrees of a variable power",
+    "body": "<p>For variables \\(v,v'\\) and \\(a\\in\\mathbb N\\), \\(\\deg_{v'}X_v^a\\le a\\) if \\(v=v'\\) and \\(\\deg_{v'}X_v^a\\le0\\) otherwise.</p>",
+    "proof": "<p>The support is contained in the singleton exponent \\(a\\mathbf e_v\\). Every occurring \\(v'\\) digit is thus bounded by the indicated number, proving the degree estimate.</p>"
+  },
+  {
+    "id": "X087993N00030",
+    "start": 89,
+    "end": 95,
+    "name": "JetModuleSystems.Vl.degreeOf_shift_le_one",
+    "kind": "Theorem",
+    "title": "Degree bound for the carry",
+    "body": "<p>If \\(a\\le e_v\\) then each entry of <a href=\"#X087993N00028\">the shift matrix</a> has degree at most one in every variable.</p>",
+    "proof": "<p>Zero entries satisfy the bound. Otherwise \\(b_v&lt;e_v\\) gives \\(b_v+a&lt;2e_v\\), so the quotient by the positive \\(e_v\\) is at most one. Apply <a href=\"#X087993N00029\">the power bound</a>.</p>"
+  },
+  {
+    "id": "X087993N00031",
+    "start": 96,
+    "end": 109,
+    "name": "JetModuleSystems.Vl.cyclic_mul_shift_eq_kronecker_mul",
+    "kind": "Theorem",
+    "title": "Cyclic evaluation intertwines the shift",
+    "body": "<p>Let \\(\\psi,\\chi\\) be polynomial representations on \\(D,M\\) and \\(w:M\\to D\\) satisfy \\(w\\chi(p)=\\psi(E_e p)w\\) for every \\(p\\). For \\(C=\\operatorname{cyc}_{I,e}(\\psi,w)\\) one has \\(C A_\\chi(H_{v,a})=(1_I\\otimes\\psi(X_v^a))C\\) for all \\(v,a\\).</p>",
+    "proof": "<p>For the <a href=\"#X086672N00009\">generator matrix</a> \\(F=F_{I,e}\\) first prove \\(F E_e(H_{v,a})=\\operatorname{diag}_I(X_v^a)F\\) entrywise. Only the rotated index can contribute in each column. If the outer labels agree the exponent at \\(v\\) is the remainder of \\(b_v+a\\) plus \\(e_v\\) times its quotient, hence \\(b_v+a\\). At other variables it is unchanged. If the labels differ both entries vanish. Now factor \\(C\\) by <a href=\"#X086672N00010\">the cyclic identity</a>, use <a href=\"#X086072N00014\">block intertwining</a> to move \\(w\\) across the evaluated shift, and apply <a href=\"#X086072N00011\">multiplicativity</a> to evaluate the polynomial identity. The evaluated diagonal is \\(1_I\\otimes\\psi(X_v^a)\\) by <a href=\"#X086072N00012\">diagonal evaluation</a>.</p>"
+  },
+  {
+    "id": "X087993N00032",
+    "start": 110,
+    "end": 113,
+    "name": "JetModuleSystems.Vl.gen_deg",
+    "kind": "Theorem",
+    "title": "Generator degrees",
+    "body": "<p>Every entry of the generator matrix \\(F_{I,e}\\) has degree in \\(v\\) at most \\(e_v\\).</p>",
+    "proof": "<p>A nonzero entry is a monomial whose only possible exponent at \\(v\\) is the input digit, strictly less than \\(e_v\\). The zero entries have degree zero in the natural degree convention.</p>"
+  },
+  {
+    "id": "X087993N00033",
+    "start": 114,
+    "end": 123,
+    "name": "JetModuleSystems.Vl.rk_of_stable",
+    "kind": "Theorem",
+    "title": "A rank bound from cyclic stability",
+    "body": "<p>Let \\(M\\) have a group action, \\(n+e\\le N\\), \\(e\\le N\\) and \\(U\\) be a subobject on \\(I\\times B_N\\) stable under every \\(1_I\\otimes\\Psi_N(X^s)\\). Let \\(u\\) on \\(I\\times B_e\\) map into \\(U\\) by the natural coordinate inclusion. For any polynomial representation \\(\\psi\\) on \\(D\\),</p><div class=\"formula\">\\(\\left(\\prod_v n_v\\right)\\ell(V_\\psi(F_{I,e},u))\\le\\lvert D\\rvert\\ell(U).\\)</div>",
+    "proof": "<p>Apply <a href=\"#X086672N00029\">the section bound</a> with the <a href=\"#X087993N00032\">generator degree estimate</a>. It remains to put the truncated multiplication image of \\(C_{B_n}u\\) inside \\(U\\). By <a href=\"#X085468N00028\">the product source criterion</a> fix a digit \\(a\\in B_n\\). The column block of the truncated generator sends \\((i,b)\\) to \\((i,b+a)\\), since its entry tests equality of the resulting monomial exponent with the output one. This is the inclusion followed by rotation by \\(\\bar a\\), as \\(b_v+a_v&lt;e_v+n_v\\le N_v\\) prevents reduction. Apply the given inclusion and cyclic stability for this exponent. Length monotonicity yields the bound.</p>"
+  }
+]

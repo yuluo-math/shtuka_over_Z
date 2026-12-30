@@ -1,0 +1,482 @@
+[
+  {
+    "id": "X119282N00001",
+    "start": 23,
+    "end": 26,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.binomialCoeff_mem_pow",
+    "kind": "Theorem",
+    "title": "Ideal order of a translated coefficient",
+    "body": "<p>For a commutative ring \\(R\\), an ideal \\(\\mathfrak m\\), finite \\(V\\) and \\(y\\in\\mathfrak m^V\\), the <a href=\"#X119101N00003\">translated coefficient</a> satisfies \\(b_y(\\alpha,\\beta)\\in\\mathfrak m^{\\lvert\\beta\\rvert-\\lvert\\alpha\\rvert}\\) for all \\(\\alpha,\\beta\\in\\mathbb N^V\\). Write \\(\\lvert\\alpha\\rvert=\\sum_u\\alpha_u\\) and use truncated subtraction.</p>",
+    "proof": "<p>Each factor belongs to \\(\\mathfrak m^{\\beta_u-\\alpha_u}\\) by the power of \\(y_u\\). Their product lies in the power with exponent \\(\\sum_u(\\beta_u-\\alpha_u)\\). Since \\(\\beta_u\\le(\\beta_u-\\alpha_u)+\\alpha_u\\), summation bounds this exponent below by the required difference. Higher powers lie in lower ones.</p>"
+  },
+  {
+    "id": "X119282N00002",
+    "start": 27,
+    "end": 39,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tay_box",
+    "kind": "Theorem",
+    "title": "A Taylor congruence on a finite box",
+    "body": "<p>For \\(R,\\mathfrak m,V,y\\) as <a href=\"#X119282N00001\">above</a>, \\(w\\in\\mathbb N\\), \\(z\\in R^V\\), \\(g\\in\\mathbb Z[X_v:v\\in V]\\) and any multi-index \\(\\alpha\\), the Hasse derivatives satisfy</p><div class=\"formula\">\\(\\sum_{\\beta\\in\\{0,\\ldots,w-1\\}^V}b_y(\\alpha,\\beta)D^{[\\beta]}g(z)-D^{[\\alpha]}g(y+z)\\in\\mathfrak m^{w-\\lvert\\alpha\\rvert}.\\)</div>",
+    "proof": "<p>Translate \\(g(z+X)\\) by \\(y\\). On constants and variables the composite substitution is that of \\(g(y+z+X)\\). The coefficient of \\(X^\\alpha\\) after translating \\(X^\\beta\\) is \\(b_y(\\alpha,\\beta)\\) by <a href=\"#X119101N00005\">specialization</a> and <a href=\"#X119101N00004\">the shift calculation</a>. For \\(\\beta\\) outside the box, one coordinate is at least \\(w\\), hence \\(\\lvert\\beta\\rvert\\ge w\\) and <a href=\"#X119282N00001\">the ideal bound</a> makes this coefficient zero modulo the indicated ideal. Apply the linear operation of translating, extracting that coefficient and passing to the quotient to the monomial expansion of \\(g(z+X)\\). Only the box terms remain. The <a href=\"#X009493N00018\">Taylor coefficient identity</a> gives the Hasse derivatives on both sides, and equality in the quotient gives the asserted difference.</p>"
+  },
+  {
+    "id": "X119282N00003",
+    "start": 43,
+    "end": 43,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.degreeSubgroup",
+    "kind": "Definition",
+    "title": "The degree subgroups",
+    "body": "<p>For variables \\(\\tau\\) and a commutative ring \\(K\\), let \\(D_i(\\tau,K)\\) be the underlying additive subgroup of the submodule of \\(K[X_t:t\\in\\tau]\\) of total degree at most \\(i\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00004",
+    "start": 44,
+    "end": 44,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.mem_totalDegreeSubgroup_iff",
+    "kind": "Theorem",
+    "title": "Testing a degree bound",
+    "body": "<p>For any commutative ring \\(K\\), variables \\(\\tau\\), \\(i\\in\\mathbb N\\) and polynomial \\(P\\), <a href=\"#X119282N00003\">membership</a> \\(P\\in D_i\\) is equivalent to \\(\\deg_{\\mathrm{tot}}P\\le i\\).</p>",
+    "proof": "<p>Passing to the underlying additive subgroup keeps the same elements. Membership in the restricted total degree submodule means exactly this bound.</p>"
+  },
+  {
+    "id": "X119282N00005",
+    "start": 45,
+    "end": 46,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.totalDegreeSubgroup_filtration",
+    "kind": "Theorem",
+    "title": "The degree filtration is multiplicative",
+    "body": "<p>For any \\(\\tau\\) and commutative ring \\(K\\), the <a href=\"#X119282N00003\">degree subgroups</a> form an <a href=\"#X004257N00006\">increasing multiplicative filtration</a>.</p>",
+    "proof": "<p>By <a href=\"#X119282N00004\">the degree test</a>, a bound persists upon increasing the index, and \\(1\\) belongs to degree zero. If \\(P\\in D_i,Q\\in D_j\\), then \\(\\deg_{\\mathrm{tot}}(PQ)\\le\\deg_{\\mathrm{tot}}P+\\deg_{\\mathrm{tot}}Q\\le i+j\\), as required.</p>"
+  },
+  {
+    "id": "X119282N00006",
+    "start": 47,
+    "end": 51,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.fil_aeval",
+    "kind": "Theorem",
+    "title": "Filtered polynomial evaluation",
+    "body": "<p>Let \\(d\\) be an <a href=\"#X004257N00006\">increasing multiplicative filtration</a> of a commutative ring \\(R\\) by additive subgroups, \\(g\\in\\mathbb Z[X_t:t\\in\\tau]\\) and \\(u_t\\in d_1\\) for every \\(t\\). Then \\(g(u)\\in d_{\\deg_{\\mathrm{tot}}g}\\).</p>",
+    "proof": "<p>Expand over the support of \\(g\\). An integer coefficient belongs to \\(d_0\\) as an integer multiple of one. Repeated multiplication puts \\(u_t^{m_t}\\) in \\(d_{m_t}\\), hence their product times the coefficient in stage \\(\\sum_t m_t\\). This sum is at most the total degree for a supported monomial. Monotonicity and additive closure finish the proof.</p>"
+  },
+  {
+    "id": "X119282N00007",
+    "start": 52,
+    "end": 55,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.aeval_hasseDeriv_mem_filtration",
+    "kind": "Theorem",
+    "title": "Filtered Hasse derivatives",
+    "body": "<p>For a filtration \\(d\\) of \\(R\\) as <a href=\"#X119282N00006\">above</a>, \\(g\\in\\mathbb Z[X_t:t\\in\\tau]\\), \\(y_t\\in d_1\\) and any multi-index \\(\\alpha\\), \\(D^{[\\alpha]}g(y)\\in d_{\\deg_{\\mathrm{tot}}g}\\).</p>",
+    "proof": "<p>Use the <a href=\"#X011829N00022\">coefficientwise filtration</a> on \\(R[X_t:t\\in\\tau]\\). Both \\(y_t\\) and \\(X_t\\) have coefficients in \\(d_1\\), since \\(1\\in d_0\\subseteq d_1\\). Thus <a href=\"#X119282N00006\">filtered evaluation</a> places every coefficient of \\(g(y+X)\\) in the claimed stage. Its \\(\\alpha\\) coefficient is the <a href=\"#X009493N00018\">Hasse derivative</a>.</p>"
+  },
+  {
+    "id": "X119282N00008",
+    "start": 56,
+    "end": 57,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tauM_unit",
+    "kind": "Theorem",
+    "title": "Witt substitution preserves units",
+    "body": "<p>For a <a href=\"#X118150N00001\">register</a> \\(c\\), window \\(v\\), level \\(j\\) and commutative ring \\(R\\), if \\(h\\) is an invertible level affine pair over \\(W_{p_j}(R)\\), then its <a href=\"#X118150N00030\">Witt substitution matrix</a> \\(\\tau_j(h)\\) is a unit.</p>",
+    "proof": "<p>By <a href=\"#X118614N00010\">reversed multiplication</a>, \\(\\tau_j(h)\\tau_j(h^{-1})=\\tau_j(h^{-1}h)\\). By <a href=\"#X118614N00011\">the identity formula</a> this is one, which suffices for the square matrix over \\(R\\).</p>"
+  },
+  {
+    "id": "X119282N00009",
+    "start": 58,
+    "end": 61,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tauM_fil",
+    "kind": "Theorem",
+    "title": "Filtration of Witt substitution entries",
+    "body": "<p>For a <a href=\"#X118150N00001\">register</a> of parameter \\(k\\) and window \\(v\\) with primes \\(p_j\\), let \\(d\\) be a <a href=\"#X004257N00006\">filtration</a> on \\(R\\) and \\(\\delta\\in\\mathbb N\\). Let every Witt entry \\(x\\) of both parts of \\(h\\) at level \\(j\\) satisfy \\(x_i\\in d_{\\delta p_j^i}\\) for \\(i&lt;2k\\). Every entry of \\(\\tau_j(h)\\) then belongs to \\(d_{\\delta W_j}\\) where \\(W_j\\) is the <a href=\"#X118150N00011\">window weight bound</a>.</p>",
+    "proof": "<p>The enlarged linear part is \\(h.a\\otimes1\\) and each entry is zero or an entry of \\(h.a\\). It satisfies the same <a href=\"#X004257N00007\">coefficient condition</a>, as does the translation by hypothesis. The <a href=\"#X011829N00023\">filtered substitution bound</a> therefore puts the entry in stage \\(\\delta\\) times the weight of the column monomial. This weight is at most \\(W_j\\), so monotonicity applies.</p>"
+  },
+  {
+    "id": "X119282N00010",
+    "start": 63,
+    "end": 63,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tB",
+    "kind": "Definition",
+    "title": "A binomial block for each label",
+    "body": "<p>For \\(y\\in R^V\\) over a commutative ring with finite \\(V,\\sigma\\), set \\(T=\\sigma\\times\\{0,\\ldots,2k-1\\}^V\\), the <a href=\"#X118465N00005\">Taylor index set</a>. Define \\(\\mathcal B(y)_{(a,\\alpha),(b,\\beta)}=\\delta_{ab}B_{2k}(y)_{\\alpha\\beta}\\) using <a href=\"#X117435N00002\">binomial translation</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00011",
+    "start": 64,
+    "end": 64,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr",
+    "kind": "Definition",
+    "title": "A translation in one column",
+    "body": "<p>For row maps \\(\\rho_j\\) from <a href=\"#X119282N00010\">Taylor indices</a> to the rows of a <a href=\"#X118150N00001\">register</a>, a level column \\(\\xi\\) and \\(u:T\\to R\\) over a commutative ring, let \\(U_j(\\xi,u)\\) be the affine pair with linear part one and translation \\(\\sum_{x\\in T}u(x)E_{\\rho_j(x),\\xi}\\), where \\(E\\) denotes a matrix unit.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00012",
+    "start": 65,
+    "end": 68,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.binomialTransform_mul",
+    "kind": "Theorem",
+    "title": "Composition on Taylor indices",
+    "body": "<p>For \\(y,y'\\in R^V\\), the <a href=\"#X119282N00010\">labelled matrices</a> satisfy \\(\\mathcal B(y)\\mathcal B(y')=\\mathcal B(y+y')\\).</p>",
+    "proof": "<p>In a product entry with labels \\(a,b\\), the intermediate label must equal both. If they differ the entry is zero. For equal labels, summation over the intermediate multi-index gives <a href=\"#X117435N00003\">binomial convolution</a>, as claimed.</p>"
+  },
+  {
+    "id": "X119282N00013",
+    "start": 69,
+    "end": 73,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.binomialTransform_zero",
+    "kind": "Theorem",
+    "title": "The zero shift on Taylor indices",
+    "body": "<p>Over a commutative ring \\(R\\), <a href=\"#X119282N00010\">the labelled matrix</a> satisfies \\(\\mathcal B(0)=1_T\\).</p>",
+    "proof": "<p>Diagonal entries are one by <a href=\"#X117435N00004\">the diagonal calculation</a>. Off the diagonal either the labels differ, forcing zero by definition, or the multi-indices differ and <a href=\"#X117435N00005\">the zero translation formula</a> gives zero.</p>"
+  },
+  {
+    "id": "X119282N00014",
+    "start": 74,
+    "end": 80,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_eq",
+    "kind": "Theorem",
+    "title": "Taylor shift as an extension",
+    "body": "<p>For any register row map \\(\\rho_j:T\\to L_j\\) and \\(y\\in R^V\\), the <a href=\"#X118633N00003\">Taylor shift</a> is \\(T_j(y)=E_{\\rho_j}(\\mathcal B(y),0)\\) using <a href=\"#X117435N00008\">affine extension</a>.</p>",
+    "proof": "<p>Use the <a href=\"#X117435N00010\">linear entry formula</a>. For \\(x=z\\) the difference \\(\\mathcal B(y)_{xz}-\\delta_{xz}\\) vanishes by <a href=\"#X117435N00004\">the diagonal computation</a>. For \\(x\\ne z\\) the only contributions are for equal labels and then equal the binomial coefficients times powers in the defining matrix units of \\(T_j(y)\\). The translation is zero since it extends zero.</p>"
+  },
+  {
+    "id": "X119282N00015",
+    "start": 81,
+    "end": 82,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr_eq",
+    "kind": "Theorem",
+    "title": "One-column translation as an extension",
+    "body": "<p>For the data of <a href=\"#X119282N00011\">the translation</a>, \\(U_j(\\xi,u)=E_{\\rho_j}(1,H)\\) where \\(H_{xs}=\\mathbf1_{\\xi=s}u(x)\\).</p>",
+    "proof": "<p>The linear difference is zero. By <a href=\"#X117435N00011\">the translation entry formula</a>, entry \\((y,s)\\) is the sum of \\(u(x)\\) over \\(\\rho_j(x)=y\\) if \\(s=\\xi\\), and zero otherwise. These are exactly the entries of the matrix unit sum.</p>"
+  },
+  {
+    "id": "X119282N00016",
+    "start": 83,
+    "end": 85,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_map",
+    "kind": "Theorem",
+    "title": "Taylor shift under a ring map",
+    "body": "<p>For \\(f:R\\to S\\) a homomorphism of commutative rings, row maps \\(\\rho_j\\) and \\(y\\in R^V\\), applying \\(f\\) to <a href=\"#X118633N00003\">the Taylor shift</a> gives \\(f(T_j(y))=T_j(f\\circ y)\\).</p>",
+    "proof": "<p>By <a href=\"#X119282N00014\">the extension formula</a> and <a href=\"#X117435N00012\">scalar compatibility</a>, apply \\(f\\) inside the extension. It preserves zero entries, integer binomial coefficients, powers and products, sending \\(\\mathcal B(y)\\) to \\(\\mathcal B(f\\circ y)\\) and leaving the translation zero.</p>"
+  },
+  {
+    "id": "X119282N00017",
+    "start": 86,
+    "end": 88,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr_map",
+    "kind": "Theorem",
+    "title": "One-column translation under a ring map",
+    "body": "<p>For a homomorphism \\(f:R\\to S\\) of commutative rings and <a href=\"#X119282N00011\">one-column data</a>, \\(f(U_j(\\xi,u))=U_j(\\xi,f\\circ u)\\).</p>",
+    "proof": "<p>Move \\(f\\) inside <a href=\"#X119282N00015\">the extension description</a> by <a href=\"#X117435N00012\">scalar compatibility</a>. The linear identity is preserved, and every selected entry becomes \\(f(u(x))\\) while other entries stay zero.</p>"
+  },
+  {
+    "id": "X119282N00018",
+    "start": 89,
+    "end": 89,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr_unit",
+    "kind": "Theorem",
+    "title": "One-column translations are units",
+    "body": "<p>For any row maps, column \\(\\xi\\) and entries \\(u\\) as in <a href=\"#X119282N00011\">the definition</a>, \\(U_j(\\xi,u)\\) is an affine unit.</p>",
+    "proof": "<p>It is a translation, and the translation by the negative of its translation matrix is a two-sided inverse.</p>"
+  },
+  {
+    "id": "X119282N00019",
+    "start": 90,
+    "end": 95,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_mem_filtration",
+    "kind": "Theorem",
+    "title": "Filtration bound for Taylor shifts",
+    "body": "<p>Let \\(d\\) be a <a href=\"#X004257N00006\">filtration</a> on a commutative ring \\(R\\), \\(y_v\\in d_1\\) for all \\(v\\in V\\), and \\(\\rho_j\\) arbitrary register row maps. All linear and translation entries of <a href=\"#X118633N00003\">the Taylor shift</a> \\(T_j(y)\\) lie in \\(d_{\\#V\\cdot 2k}\\).</p>",
+    "proof": "<p>In each nonzero label block the factor at \\(v\\) is an integer multiple of \\(y_v^{\\beta_v-\\alpha_v}\\). This belongs to stage \\(\\beta_v-\\alpha_v\\) by multiplicativity and additive closure, hence to stage \\(2k\\) since \\(\\beta_v&lt;2k\\). The product lies in the stated stage. All remaining entries and translations before extension are zero. This stage contains one by monotonicity, so <a href=\"#X117435N00013\">extension preserves membership</a> by <a href=\"#X119282N00014\">the shift description</a>.</p>"
+  },
+  {
+    "id": "X119282N00020",
+    "start": 96,
+    "end": 97,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr_fil",
+    "kind": "Theorem",
+    "title": "Additive bounds for translations",
+    "body": "<p>If an additive subgroup \\(d\\subset R\\) contains \\(1\\) and every \\(u(x)\\), all entries in both parts of <a href=\"#X119282N00011\">the one-column translation</a> \\(U_j(\\xi,u)\\) belong to \\(d\\).</p>",
+    "proof": "<p>In <a href=\"#X119282N00015\">the extension expression</a> the linear entries belong by <a href=\"#X117435N00006\">identity membership</a>, and the translation entries are \\(u(x)\\) or zero. Apply <a href=\"#X117435N00013\">the subgroup property of extension</a>.</p>"
+  },
+  {
+    "id": "X119282N00021",
+    "start": 100,
+    "end": 102,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tT_mul",
+    "kind": "Theorem",
+    "title": "Taylor shifts form an additive action",
+    "body": "<p>If \\(\\rho_j\\) is injective, then over any commutative ring \\(R\\) and for \\(y,y'\\in R^V\\), the <a href=\"#X118633N00003\">Taylor shifts</a> satisfy \\(T_j(y)T_j(y')=T_j(y+y')\\).</p>",
+    "proof": "<p>Use <a href=\"#X119282N00014\">the extension description</a>. Injectivity gives <a href=\"#X117435N00015\">multiplicativity of extension</a>, so it suffices to multiply the two linear pairs. Their translations vanish, and <a href=\"#X119282N00012\">binomial composition</a> gives the required linear part.</p>"
+  },
+  {
+    "id": "X119282N00022",
+    "start": 103,
+    "end": 104,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_neg_mul",
+    "kind": "Theorem",
+    "title": "Opposite Taylor shifts cancel",
+    "body": "<p>If \\(\\rho_j\\) is injective, then for all \\(y\\in R^V\\), \\(T_j(-y)T_j(y)=1=T_j(y)T_j(-y)\\) for the <a href=\"#X118633N00003\">Taylor shift</a>.</p>",
+    "proof": "<p>By <a href=\"#X119282N00021\">composition</a>, both products equal \\(T_j(0)\\). By <a href=\"#X119282N00014\">the extension description</a> and <a href=\"#X119282N00013\">zero shift</a> this extends the identity, so <a href=\"#X117435N00009\">identity preservation</a> gives the result.</p>"
+  },
+  {
+    "id": "X119282N00023",
+    "start": 105,
+    "end": 105,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tT_unit",
+    "kind": "Theorem",
+    "title": "Taylor shifts are units",
+    "body": "<p>For an injective level row map \\(\\rho_j\\) and \\(y\\in R^V\\) over a commutative ring, <a href=\"#X118633N00003\">the Taylor shift</a> \\(T_j(y)\\) is an affine unit.</p>",
+    "proof": "<p>The two identities for <a href=\"#X119282N00022\">opposite shifts</a> exhibit \\(T_j(-y)\\) as a two-sided inverse.</p>"
+  },
+  {
+    "id": "X119282N00024",
+    "start": 106,
+    "end": 112,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_row",
+    "kind": "Theorem",
+    "title": "Reading a Taylor row",
+    "body": "<p>Assume \\(\\rho_j\\) injective and let \\(x=(a,\\alpha)\\in T\\) be a <a href=\"#X119282N00010\">Taylor index</a>. For \\(y\\in R^V\\), row \\(\\rho_j(x)\\) of the linear part of \\(T_j(y)\\) is</p><div class=\"formula\">\\(\\sum_\\beta B_{2k}(y)_{\\alpha\\beta}\\,\\mathbf e_{\\rho_j(a,\\beta)}^{\\mathsf T},\\)</div><p>where \\(\\beta\\) runs through the box and \\(\\mathbf e\\) denotes a coordinate vector.</p>",
+    "proof": "<p>In the <a href=\"#X119282N00014\">extension formula</a> use <a href=\"#X117435N00010\">the entry sum</a>. Injectivity forces the first summation index to be \\(x\\). Subtracting the identity in that row cancels the exterior identity exactly at column \\(\\rho_j(x)\\). The remaining terms in \\(\\mathcal B(y)\\) have label \\(a\\) and arbitrary second index \\(\\beta\\), giving the displayed row.</p>"
+  },
+  {
+    "id": "X119282N00025",
+    "start": 113,
+    "end": 113,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.tr_row",
+    "kind": "Theorem",
+    "title": "Reading a translation row",
+    "body": "<p>If \\(\\rho_j\\) is injective, for \\(x\\in T\\) and level column \\(s\\) the translation part of <a href=\"#X119282N00011\">the one-column pair</a> satisfies \\(U_j(\\xi,u).b_{\\rho_j(x),s}=\\mathbf1_{\\xi=s}u(x)\\).</p>",
+    "proof": "<p>In <a href=\"#X119282N00015\">the extension description</a>, the <a href=\"#X117435N00011\">entry sum</a> runs over the preimages of \\(\\rho_j(x)\\). By injectivity the only one is \\(x\\), with the indicated column value.</p>"
+  },
+  {
+    "id": "X119282N00026",
+    "start": 114,
+    "end": 119,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.taylorShift_mul_translation",
+    "kind": "Theorem",
+    "title": "Moving a translation through a Taylor shift",
+    "body": "<p>Assume \\(\\rho_j\\) injective, \\(y\\in R^V\\), \\(\\xi\\) a column and \\(u,u',w:T\\to R\\). Suppose for every \\((a,\\alpha)\\in T\\), \\(\\sum_\\beta B_{2k}(y)_{\\alpha\\beta}w(a,\\beta)=u(a,\\alpha)+u'(a,\\alpha)\\). Then <a href=\"#X118633N00003\">the shift</a> and <a href=\"#X119282N00011\">translations</a> satisfy</p><div class=\"formula\">\\(T_j(y)U_j(\\xi,w)=U_j(\\xi,u')U_j(\\xi,u)T_j(y).\\)</div>",
+    "proof": "<p>By <a href=\"#X119282N00014\">the shift</a> and <a href=\"#X119282N00015\">translation</a> descriptions and <a href=\"#X117435N00015\">multiplicativity</a>, compute inside the extension. Both linear parts equal \\(\\mathcal B(y)\\). In columns other than \\(\\xi\\) both translations vanish. In column \\(\\xi\\) the left translation is \\(\\mathcal B(y)w\\), whose label blocks give the assumed sums, and the right translation is \\(u'+u\\). Equality follows.</p>"
+  },
+  {
+    "id": "X119282N00027",
+    "start": 122,
+    "end": 122,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.JetRowAuxType",
+    "kind": "Notation",
+    "title": "Polynomials at a window level",
+    "body": "<p>Given a <a href=\"#X118150N00001\">register</a> \\(c\\), a window \\(v\\) and finite variables \\(V\\), the auxiliary ring at level \\(j\\) is \\(P_j=k_j[X_u:u\\in V]\\) with \\(k_j\\) the residue field of \\(v_j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00028",
+    "start": 123,
+    "end": 123,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.JetRowLevelType",
+    "kind": "Notation",
+    "title": "The truncated regular representation",
+    "body": "<p>For box sides \\(q\\) over the register base, take the ring homomorphism \\(J_j:P_j\\to\\operatorname{Mat}_{B_q(j)}(k_j)\\) underlying <a href=\"#X086072N00009\">truncated multiplication</a> on the residue box, with \\(P_j\\) as <a href=\"#X119282N00027\">above</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00029",
+    "start": 124,
+    "end": 124,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.oJ",
+    "kind": "Notation",
+    "title": "Commutative coefficients for jets",
+    "body": "<p>For window \\(v\\) and box \\(q\\), the <a href=\"#X118150N00044\">coefficient system</a> for jets has index family \\(B_q\\), rings \\(A_j=P_j/\\ker J_j\\) and representations \\(\\bar J_j:A_j\\to\\operatorname{Mat}_{B_q(j)}(k_j)\\) induced by <a href=\"#X119282N00028\">the truncated representation</a>.</p>",
+    "proof": "<p>Each \\(J_j\\) kills its kernel, so the quotient map factors it through a well-defined ring homomorphism. The quotient of \\(P_j\\) is commutative.</p>"
+  },
+  {
+    "id": "X119282N00030",
+    "start": 125,
+    "end": 125,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.WittJetRing",
+    "kind": "Notation",
+    "title": "Witt vectors of jet coefficients",
+    "body": "<p>At level \\(j\\) the Witt jet ring is \\(R_j=W_{p_j}(A_j)\\), with \\(p_j\\) the window prime and \\(A_j\\) the <a href=\"#X119282N00029\">jet coefficient ring</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00031",
+    "start": 126,
+    "end": 126,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.JetRowMapType",
+    "kind": "Notation",
+    "title": "Families of affine maps on jet rows",
+    "body": "<p>For a window \\(v\\) and box \\(q\\), a jet row map family consists of one <a href=\"#X118150N00007\">level affine pair</a> \\(h_j\\) over <a href=\"#X119282N00030\">the Witt jet ring</a> \\(R_j\\) for every level \\(j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00032",
+    "start": 127,
+    "end": 127,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.εJ",
+    "kind": "Definition",
+    "title": "Enumerating the jet variables",
+    "body": "<p>Fix the finite enumeration \\(\\lambda:V\\simeq\\{0,\\ldots,\\#V-1\\}\\). For each \\(i&lt;\\#V\\) define \\(\\epsilon_{j,i}\\) to be the image of \\(X_{\\lambda^{-1}(i)}\\) in <a href=\"#X119282N00029\">the quotient</a> \\(A_j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00033",
+    "start": 128,
+    "end": 128,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.NJ",
+    "kind": "Notation",
+    "title": "The ideal of jet variables",
+    "body": "<p>In <a href=\"#X119282N00030\">the Witt jet ring</a> \\(R_j\\) put \\(N_j=([\\epsilon_{j,i}]:i&lt;\\#V)\\), the ideal generated by the Teichmüller representatives of <a href=\"#X119282N00032\">the variable classes</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00034",
+    "start": 129,
+    "end": 129,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.JetFiltrationIdeal",
+    "kind": "Notation",
+    "title": "Combining Verschiebung and jet order",
+    "body": "<p>For each natural \\(i\\) set \\(F_{j,i}=\\mathrm{VI}_{j,i}+N_j\\) in \\(R_j\\), where <a href=\"#X004257N00005\">the Verschiebung ideal</a> is the kernel of length \\(i\\) truncation and \\(N_j\\) is <a href=\"#X119282N00033\">the variable ideal</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00035",
+    "start": 130,
+    "end": 130,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.φJ",
+    "kind": "Definition",
+    "title": "Shifted Witt specialization",
+    "body": "<p>For \\(s\\in\\mathbb N^V\\) let \\(\\phi_{j,s}:W_{p_j}(P_j)\\to R_j\\) be the Witt vector homomorphism induced by \\(P_j\\xrightarrow{T_{\\bar s}}P_j\\to A_j\\), first <a href=\"#X119101N00002\">translating</a> by the cast of \\(s\\), then <a href=\"#X119282N00029\">passing to the quotient</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00036",
+    "start": 131,
+    "end": 131,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.iJ",
+    "kind": "Notation",
+    "title": "Casting integral affine maps",
+    "body": "<p>For integral level affine pairs \\(g_j\\), let \\(\\iota(g)\\) be the <a href=\"#X119282N00031\">jet row map family</a> obtained by applying the canonical homomorphisms \\(\\mathbb Z\\to R_j\\) to both matrices.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00037",
+    "start": 132,
+    "end": 132,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.ηJ",
+    "kind": "Definition",
+    "title": "The discrepancy of Witt coordinates",
+    "body": "<p>For \\(s\\in\\mathbb N^V\\) and \\(u\\in V\\), set \\(\\eta_{j,s,u}=s_u-\\phi_{j,s}([X_u])\\) in \\(R_j\\). Here \\(s_u\\) is cast directly, \\([X_u]\\) is the <a href=\"#X118633N00005\">Witt point coordinate</a> and \\(\\phi_{j,s}\\) is <a href=\"#X119282N00035\">shifted specialization</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00038",
+    "start": 134,
+    "end": 134,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.mJ",
+    "kind": "Notation",
+    "title": "A matrix over the residue field",
+    "body": "<p>For a <a href=\"#X119282N00031\">jet row family</a> \\(h\\), write \\(M(h)\\) for the <a href=\"#X118150N00045\">block substitution</a> obtained by applying \\(\\bar J_j\\) from <a href=\"#X119282N00029\">the jet coefficients</a> to each entry of \\(\\tau_j(h_j)\\), the <a href=\"#X118150N00030\">Witt substitution matrix</a>. Its indices are the window monomials paired with \\(B_q(j)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00039",
+    "start": 135,
+    "end": 135,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act",
+    "kind": "Notation",
+    "title": "Action on copied window points",
+    "body": "<p>For a <a href=\"#X119282N00031\">jet row family</a> \\(h\\), let \\(\\mathcal A(h)=\\mathrm{op}_{S_v}(M(h))\\), using <a href=\"#X119282N00038\">the matrix</a> in the local cone system \\(S_v\\) of <a href=\"#X118150N00021\">the window</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00040",
+    "start": 136,
+    "end": 141,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.jetIdeal_one_pow_le",
+    "kind": "Theorem",
+    "title": "Powers of the first jet ideal",
+    "body": "<p>For all levels \\(j\\) and \\(i\\in\\mathbb N\\), the <a href=\"#X119282N00034\">jet filtration</a> satisfies \\(F_{j,1}^i\\subseteq F_{j,i}\\).</p>",
+    "proof": "<p>The prime \\(p_j\\) maps to zero in \\(A_j\\) since it lies in the window prime ideal and the residue map is followed by constants and the quotient. At \\(i=0\\) the truncation kernel is the whole ring. Given the assertion at \\(i\\), multiply by \\(\\mathrm{VI}_{j,1}+N_j\\). Every product involving \\(N_j\\) belongs to \\(N_j\\), and \\(\\mathrm{VI}_{j,i}\\mathrm{VI}_{j,1}\\subseteq\\mathrm{VI}_{j,i+1}\\) by <a href=\"#X007001N00017\">Verschiebung multiplication</a> in characteristic \\(p_j\\). This proves the next case.</p>"
+  },
+  {
+    "id": "X119282N00041",
+    "start": 142,
+    "end": 142,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_unit",
+    "kind": "Theorem",
+    "title": "Units give quasi-isomorphic jet matrices",
+    "body": "<p>If a <a href=\"#X119282N00031\">jet row family</a> \\(h\\) consists of units eventually along the register ultrafilter, then <a href=\"#X119282N00038\">its matrix</a> \\(M(h)\\) is a quasi-isomorphism.</p>",
+    "proof": "<p>At those levels <a href=\"#X119282N00008\">Witt substitution</a> preserves units and so does <a href=\"#X118149N00005\">block substitution</a>. Thus the square matrices are eventually invertible and their rank defects vanish eventually.</p>"
+  },
+  {
+    "id": "X119282N00042",
+    "start": 143,
+    "end": 145,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_mul",
+    "kind": "Theorem",
+    "title": "Composition reverses affine order",
+    "body": "<p>Suppose <a href=\"#X119282N00031\">jet row families</a> \\(h,h',g\\) have \\(M(h),M(h')\\) quasi-isomorphisms and eventually \\(h_jh'_j=g_j\\). Then \\(M(g)\\) is a quasi-isomorphism and \\(\\mathcal A(h')(\\mathcal A(h)y)=\\mathcal A(g)y\\) for every point of the <a href=\"#X119282N00039\">action space</a>.</p>",
+    "proof": "<p>By <a href=\"#X118149N00003\">block multiplication</a> and <a href=\"#X118614N00010\">Witt contravariance</a>, \\(M(h')M(h)=M(g)\\) eventually. Thus the two matrix families are near. The product is a quasi-isomorphism, and nearness transfers this property. The operator laws for a product and for near matrices give the equality.</p>"
+  },
+  {
+    "id": "X119282N00043",
+    "start": 146,
+    "end": 147,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_swap",
+    "kind": "Theorem",
+    "title": "Comparing two affine factorizations",
+    "body": "<p>For <a href=\"#X119282N00031\">jet row families</a> \\(h,h',g,g'\\) whose four matrices are quasi-isomorphisms, if eventually \\(h_jh'_j=g_jg'_j\\), then \\(\\mathcal A(h')(\\mathcal A(h)y)=\\mathcal A(g')(\\mathcal A(g)y)\\) for every \\(y\\).</p>",
+    "proof": "<p>Use <a href=\"#X119282N00042\">composition</a> first with the prescribed eventual equality and then with the exact factorization \\(gg'=gg'\\). Both actions equal \\(\\mathcal A(gg')y\\).</p>"
+  },
+  {
+    "id": "X119282N00044",
+    "start": 148,
+    "end": 154,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.ηJ_mem",
+    "kind": "Theorem",
+    "title": "The Witt discrepancy has first order",
+    "body": "<p>For every level \\(j\\), vector \\(s\\in\\mathbb N^V\\) and \\(u\\in V\\), <a href=\"#X119282N00037\">the discrepancy</a> \\(\\eta_{j,s,u}\\) belongs to \\(F_{j,1}\\).</p>",
+    "proof": "<p>Add \\([\\epsilon_{j,\\lambda(u)}]\\), a generator of <a href=\"#X119282N00033\">the variable ideal</a>. The zeroth Witt coefficient of this sum is \\(s_u-(s_u+\\epsilon_{j,\\lambda(u)})+\\epsilon_{j,\\lambda(u)}=0\\), since specialization takes \\(X_u\\) to \\(s_u+X_u\\) modulo the kernel. Thus the sum belongs to \\(\\mathrm{VI}_{j,1}\\). Subtract the generator to get membership in <a href=\"#X119282N00034\">the sum of ideals</a>.</p>"
+  },
+  {
+    "id": "X119282N00045",
+    "start": 156,
+    "end": 156,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.cz",
+    "kind": "Notation",
+    "title": "Copying over the residue box",
+    "body": "<p>For a point \\(y\\) in the window monomial cone of \\(S_v\\), put \\(C_q(y)=\\mathrm{cp}_1^{B_q}y\\) in the product with the exponent box. Every copy uses the identity renaming.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X119282N00046",
+    "start": 158,
+    "end": 165,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_int",
+    "kind": "Theorem",
+    "title": "Integral action on a copied node",
+    "body": "<p>Suppose <a href=\"#X118150N00048\">local regularity</a> holds for window \\(v\\), labels \\(\\sigma\\), rows \\(\\rho\\) and integer functions \\(f\\), and \\(d_\\alpha\\le2k\\). Let integral affine pairs \\(g_j=(A_j,b_j)\\) be eventually units and assume \\(t_{j,\\alpha}=\\sum_s b_j(\\rho_j\\alpha,s)\\xi_{j,s}\\) is <a href=\"#X118150N00042\">admissible</a>. For every box \\(q\\), \\(M(\\iota(g))\\) is a quasi-isomorphism and, writing \\(Z\\) for <a href=\"#X118150N00040\">the local node</a>,</p><div class=\"formula\">\\(\\mathcal A(\\iota(g))C_q Z(d,\\mathrm{sg}(\\rho),f)=C_q Z(d,(\\alpha\\mapsto A_j(\\rho_j\\alpha,-))_j,f+t).\\)</div>",
+    "proof": "<p>The cast preserves units, so <a href=\"#X119282N00041\">the unit criterion</a> applies. At a unit level \\(A_j\\) has an integral inverse from the inverse affine map, hence \\(\\det A_j\\) is a unit and cannot be divisible by \\(p_j\\). The integral clause of local regularity gives the asserted transformed node before copying. Its substitution matrix is eventually a unit by <a href=\"#X119282N00008\">Witt invertibility</a>. For any coefficient ring \\(S\\), <a href=\"#X118614N00012\">scalar compatibility</a> expresses Witt substitution on the integral cast as the scalar image of its version over \\(\\mathbb Z\\), since the two casts of integral entries agree. By <a href=\"#X118149N00008\">integral block substitution</a>, expansion through the jet representation is exactly the residue-field matrix tensored with \\(1_{B_q}\\). The copy operator law therefore transports the integral clause to the displayed equality.</p>"
+  },
+  {
+    "id": "X119282N00047",
+    "start": 168,
+    "end": 178,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_eq_self_of_allowed",
+    "kind": "Theorem",
+    "title": "Allowed affine maps fix copied nodes",
+    "body": "<p>Assume <a href=\"#X118150N00048\">local regularity</a> for \\(v,\\sigma,\\rho,f\\), depths \\(d_\\alpha\\le2k\\) and eventually \\(q_{j,u}=p_j^{2k-1}\\) for all \\(u\\). If \\(M(h)\\) is a quasi-isomorphism and \\(h_j\\) is eventually <a href=\"#X118150N00046\">allowed</a> for \\(N_j,d,\\rho_j,f_j\\), then \\(\\mathcal A(h)\\) fixes \\(C_q Z(d,\\mathrm{sg}(\\rho),f)\\) with <a href=\"#X119282N00045\">copy</a> and <a href=\"#X118150N00040\">node</a> as indicated.</p>",
+    "proof": "<p>Apply the Witt stability clause of local regularity with the <a href=\"#X119282N00029\">jet coefficients</a> and \\(\\#V\\) <a href=\"#X119282N00032\">variable classes</a>. Their Teichmüller ideal is \\(N_j\\). To check nilpotence fix such a class, so \\(\\#V&gt;0\\). In the selected variable the power \\(X_u^{\\#V\\cdot p_j^{2k-1}}\\) has exponent at least the box side. Its truncated multiplication matrix vanishes, since a nonzero coefficient would force the row exponent minus the column exponent to equal that power while the row exponent is strictly smaller. Thus this power belongs to the kernel and the corresponding class power is zero. Together with eventual allowedness this gives the required stability.</p>"
+  },
+  {
+    "id": "X119282N00048",
+    "start": 179,
+    "end": 196,
+    "name": "TranscendenceDegreeOne.E.NodeJetData.act_sum",
+    "kind": "Theorem",
+    "title": "A triangular sum of allowed changes",
+    "body": "<p>Under the regularity, depth and side assumptions of <a href=\"#X119282N00047\">allowed stability</a>, let \\(B\\) be finite, \\(o:B\\to\\mathbb N\\), and \\(h_j=(1+\\sum_i a_{j,i},\\sum_i b_{j,i})\\) a <a href=\"#X119282N00031\">jet row family</a>. Suppose eventually each \\((1+a_{j,i},b_{j,i})\\) is <a href=\"#X118150N00046\">allowed</a> for \\(N_j,d,\\rho_j,f_j\\), and for \\(o(i')\\le o(i)\\) both \\(a_{j,i}a_{j,i'}=0\\) and \\(a_{j,i}b_{j,i'}=0\\). Then \\(M(h)\\) is a quasi-isomorphism and \\(\\mathcal A(h)\\) fixes \\(C_q Z(d,\\mathrm{sg}(\\rho),f)\\).</p>",
+    "proof": "<p>Induct on the finite summation set. The empty sum gives the identity, an eventual unit and allowed by its unchanged rows, so <a href=\"#X119282N00041\">unit invertibility</a> and <a href=\"#X119282N00047\">stability</a> apply. Otherwise remove an index \\(i\\) of minimum order. Since \\(a_{j,i}^2=0\\) eventually, \\(1+a_{j,i}\\) has inverse \\(1-a_{j,i}\\) there. By <a href=\"#X117435N00007\">affine invertibility</a> and <a href=\"#X119282N00041\">the unit criterion</a> this factor gives a quasi-isomorphism and by <a href=\"#X119282N00047\">allowed stability</a> fixes the point. The remaining sum has both properties by induction. Multiplying the remaining affine pair on the right by the removed pair restores the full sum, since the two extra products are sums of \\(a_{j,\\gamma}a_{j,i}\\) and \\(a_{j,\\gamma}b_{j,i}\\) for \\(o(i)\\le o(\\gamma)\\) and vanish eventually. <a href=\"#X119282N00042\">Composition</a> gives quasi-invertibility and the successive actions both fix the point.</p>"
+  }
+]

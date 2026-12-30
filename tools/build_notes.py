@@ -329,7 +329,8 @@ def run(options):
                 for n in indices:
                     e=data.get(pairs[n-1])
                     if not e or (mode=='same' and tag(2911,n) in data):continue
-                    if mode=='solution' and not e['proof']:continue
+                    if mode=='solution':
+                        assert e['proof'],('Missing separate argument for paired specification',tag(2911,n),e['id'])
                     item={k:e[k] for k in ['id','kind','title','proof']}
                     if mode=='same':item['body']=e['body']
                     item['mode']=mode

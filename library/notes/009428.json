@@ -1,0 +1,212 @@
+[
+  {
+    "id": "X009428N00001",
+    "start": 18,
+    "end": 24,
+    "name": "IsogenyEstimate.E.GenericState.mem_support_of_pderiv",
+    "kind": "Theorem",
+    "title": "Recovering the monomial before differentiation",
+    "body": "<p>For an integral polynomial \\(g\\) in \\(n\\) variables, if \\(d\\in\\operatorname{supp}(\\partial_jg)\\), then \\(d+e_j\\in\\operatorname{supp}g\\).</p>",
+    "proof": "<p>The coefficient at \\(d\\) of the partial is \\((d_j+1)[X^{d+e_j}]g\\). A zero coefficient in \\(g\\) at that shifted exponent would make this product zero, contradicting membership.</p>"
+  },
+  {
+    "id": "X009428N00002",
+    "start": 26,
+    "end": 34,
+    "name": "IsogenyEstimate.E.GenericState.vars_pderiv_sub",
+    "kind": "Theorem",
+    "title": "Variables of a partial derivative",
+    "body": "<p>For \\(g\\in\\mathbf Z[X_0,\\ldots,X_{n-1}]\\), every variable of \\(\\partial_jg\\) occurs in \\(g\\).</p>",
+    "proof": "<p>If \\(X_i\\) occurs, choose a supported \\(d\\) in the derivative with \\(d_i&gt;0\\). Then <a href=\"#X009428N00001\">the preceding exponent</a> \\(d+e_j\\) belongs to the support of \\(g\\) and still has positive \\(i\\)th entry.</p>"
+  },
+  {
+    "id": "X009428N00003",
+    "start": 36,
+    "end": 38,
+    "name": "IsogenyEstimate.E.GenericState.sum_add_single",
+    "kind": "Theorem",
+    "title": "Increasing one exponent",
+    "body": "<p>For \\(d\\in\\mathbf N^n\\), \\(j&lt;n\\) and \\(k\\ge0\\), \\(\\lvert d+ke_j\\rvert=\\lvert d\\rvert+k\\), where the bars denote the sum of exponents.</p>",
+    "proof": "<p>The exponent sum is additive, and the vector \\(ke_j\\) has sum \\(k\\) since all its other coordinates vanish.</p>"
+  },
+  {
+    "id": "X009428N00004",
+    "start": 40,
+    "end": 45,
+    "name": "IsogenyEstimate.E.GenericState.totalDegree_pderiv_le",
+    "kind": "Theorem",
+    "title": "Degree after taking a partial",
+    "body": "<p>For integral \\(g\\) in \\(n\\) variables, \\(\\deg\\partial_jg\\le\\max\\{\\deg g-1,0\\}\\).</p>",
+    "proof": "<p>Each exponent \\(d\\) in the derivative gives <a href=\"#X009428N00001\">a supported exponent</a> of \\(g\\) of <a href=\"#X009428N00003\">degree</a> \\(\\lvert d\\rvert+1\\). This is at most \\(\\deg g\\). Take the maximum over \\(d\\), using zero for an empty support.</p>"
+  },
+  {
+    "id": "X009428N00005",
+    "start": 47,
+    "end": 62,
+    "name": "IsogenyEstimate.E.GenericState.hasPurePowerLeadingTerm_pderiv",
+    "kind": "Theorem",
+    "title": "Persistence of a pure leading power",
+    "body": "<p>For an integral polynomial \\(g\\) having <a href=\"#X006946N00010\">a pure power leading term</a> at \\(j\\) and degree \\(D\\ge1\\), \\(\\partial_jg\\) has the same leading property and degree \\(D-1\\).</p>",
+    "proof": "<p>The coefficient at \\(X_j^{D-1}\\) of \\(\\partial_jg\\) is \\(D[X_j^D]g\\), nonzero over the integers. This gives the lower degree bound matching <a href=\"#X009428N00004\">the upper bound</a>. The variable restriction follows from <a href=\"#X009428N00002\">variable containment</a>.</p>"
+  },
+  {
+    "id": "X009428N00006",
+    "start": 64,
+    "end": 72,
+    "name": "IsogenyEstimate.E.GenericState.hasPurePowerLeadingTerm_iterate_pderiv",
+    "kind": "Theorem",
+    "title": "Successive derivatives of a pure leading power",
+    "body": "<p>For an integral \\(g\\) with <a href=\"#X006946N00010\">a pure power leading term</a> at \\(j\\) and \\(0\\le k\\le D=\\deg g\\), \\(\\partial_j^kg\\) has the same property and degree \\(D-k\\).</p>",
+    "proof": "<p>At \\(k=0\\) the assertion is the hypothesis. If \\(k+1\\le D\\), the previous derivative has degree \\(D-k\\ge1\\), so <a href=\"#X009428N00005\">persistence</a> applies and decreases that degree by one. Induction gives the formula.</p>"
+  },
+  {
+    "id": "X009428N00007",
+    "start": 74,
+    "end": 85,
+    "name": "IsogenyEstimate.E.GenericState.norm_iter",
+    "kind": "Theorem",
+    "title": "Cost of repeated partial differentiation",
+    "body": "<p>For any integral polynomial \\(g\\) in \\(n\\) variables, \\(j&lt;n\\) and natural \\(k\\),</p><div class=\"formula\">\\(\\lVert\\partial_j^kg\\rVert_1\\le(\\deg g)^k\\lVert g\\rVert_1,\\qquad\\deg\\partial_j^kg\\le\\deg g.\\)</div>",
+    "proof": "<p>Both statements hold at zero iterations. By <a href=\"#X006956N00014\">the partial derivative bounds</a>, another partial does not increase the current degree and multiplies the current norm bound by at most the current degree. Using the two induction bounds gives the next power of \\(\\deg g\\).</p>"
+  },
+  {
+    "id": "X009428N00008",
+    "start": 89,
+    "end": 93,
+    "name": "IsogenyEstimate.E.GenericState.two_le",
+    "kind": "Theorem",
+    "title": "A binary exponential margin",
+    "body": "<p>If \\(T\\in\\mathbf N\\) and \\(T\\ge2\\), then \\(T+2\\le2^T\\).</p>",
+    "proof": "<p>Write \\(T=s+1\\) with \\(s\\ge1\\). Since \\(s&lt;2^s\\), \\(2^T\\ge2(s+1)\\ge s+3=T+2\\).</p>"
+  },
+  {
+    "id": "X009428N00009",
+    "start": 95,
+    "end": 96,
+    "name": "IsogenyEstimate.E.GenericState.big_le",
+    "kind": "Theorem",
+    "title": "The first enlarged parameter",
+    "body": "<p>For \\(\\delta\\ge1024\\), \\(1024\\le\\delta^{20000}\\).</p>",
+    "proof": "<p>The exponent is positive and \\(\\delta\\ge1\\), hence \\(\\delta^{20000}\\ge\\delta\\ge1024\\).</p>"
+  },
+  {
+    "id": "X009428N00010",
+    "start": 98,
+    "end": 115,
+    "name": "IsogenyEstimate.E.GenericState.pow_self_mul_two_pow_mul_le_two_pow",
+    "kind": "Theorem",
+    "title": "Size of the newly differentiated equation",
+    "body": "<p>For \\(\\delta\\ge1024\\) set \\(T=\\delta^{20000}\\). Then \\(T^T2^T(T+2)^T\\le2^{\\delta^{50000}}\\).</p>",
+    "proof": "<p>By <a href=\"#X009428N00009\">the threshold</a> and <a href=\"#X009428N00008\">the exponential margin</a>, both \\(T\\) and \\(T+2\\) are at most \\(2^T\\). Thus the product is bounded by \\(2^{T^2+T+T^2}\\). Its exponent is at most \\(3\\delta^{40000}\\le\\delta^{40001}\\le\\delta^{50000}\\).</p>"
+  },
+  {
+    "id": "X009428N00011",
+    "start": 117,
+    "end": 130,
+    "name": "IsogenyEstimate.E.GenericState.two_pow_mul_pow_le_two_pow_pow",
+    "kind": "Theorem",
+    "title": "Size of an existing equation after substitution",
+    "body": "<p>For \\(\\delta\\ge1024\\) and \\(T=\\delta^{20000}\\) one has \\(2^\\delta(T+2)^\\delta\\le2^{\\delta^{50000}}\\).</p>",
+    "proof": "<p>Bound \\(T+2\\) by \\(2^T\\) using <a href=\"#X009428N00008\">the margin</a> and <a href=\"#X009428N00009\">the threshold</a>. The binary exponent is then at most \\(\\delta+T\\delta\\le2\\delta^{20001}\\le\\delta^{20002}\\le\\delta^{50000}\\).</p>"
+  },
+  {
+    "id": "X009428N00012",
+    "start": 132,
+    "end": 143,
+    "name": "IsogenyEstimate.E.GenericState.two_pow_mul_pow_add_two_le_two_pow",
+    "kind": "Theorem",
+    "title": "Size of a linear form after substitution",
+    "body": "<p>For \\(\\delta\\ge1024\\) and \\(T=\\delta^{20000}\\) one has \\(2^\\delta(T+2)\\le2^{\\delta^{50000}}\\).</p>",
+    "proof": "<p>By <a href=\"#X009428N00008\">the margin</a> and <a href=\"#X009428N00009\">the threshold</a>, the product is at most \\(2^{\\delta+T}\\). Now \\(\\delta+T\\le2T\\le\\delta T=\\delta^{20001}\\le\\delta^{50000}\\).</p>"
+  },
+  {
+    "id": "X009428N00013",
+    "start": 145,
+    "end": 154,
+    "name": "IsogenyEstimate.E.GenericState.aeval_shear",
+    "kind": "Theorem",
+    "title": "Recovering a value after the change of variables",
+    "body": "<p>Assume <a href=\"#X006946N00034\">E1b</a>. For \\(F\\) a field, \\(\\xi\\in F^{10}\\) and \\(\\sigma=\\sigma_{j,c}\\) with \\(c_i\\le b\\), every integral ten-variable polynomial \\(P\\) satisfies \\((P\\circ\\sigma)(\\sigma^{-1}(\\xi))=P(\\xi)\\).</p>",
+    "proof": "<p>By composition the new value is evaluation of \\(P\\) at \\(\\sigma(\\sigma^{-1}(\\xi))\\). E1b applied to each variable makes the corresponding composed polynomial \\(X_i\\), so the resulting tuple is \\(\\xi\\).</p>"
+  },
+  {
+    "id": "X009428N00014",
+    "start": 156,
+    "end": 161,
+    "name": "IsogenyEstimate.E.GenericState.hom_bind",
+    "kind": "Theorem",
+    "title": "Linear homogeneous substitution from arbitrary variables",
+    "body": "<p>Let \\(\\phi\\) be a homogeneous integral polynomial of degree one with any variable index set. If \\(f_i\\) are homogeneous of degree one in ten variables, then \\(\\phi(f)\\) is homogeneous of degree one.</p>",
+    "proof": "<p>Constants become homogeneous of degree zero and each input variable becomes homogeneous of degree one. Thus each monomial of \\(\\phi\\) becomes a homogeneous term of degree one, and summation preserves that degree of homogeneity.</p>"
+  },
+  {
+    "id": "X009428N00015",
+    "start": 163,
+    "end": 169,
+    "name": "IsogenyEstimate.E.GenericState.shear_hom",
+    "kind": "Theorem",
+    "title": "Linearity of the forward change",
+    "body": "<p>For any ten-variable shear \\(\\sigma_{j,c}\\), each entry is homogeneous of degree one.</p>",
+    "proof": "<p>An entry is either \\(X_i\\) or \\(X_i+c_iX_j\\). Multiplication by a constant preserves degree-one homogeneity, as does addition of two such forms.</p>"
+  },
+  {
+    "id": "X009428N00016",
+    "start": 171,
+    "end": 178,
+    "name": "IsogenyEstimate.E.GenericState.shearInv_hom",
+    "kind": "Theorem",
+    "title": "Linearity of the inverse change",
+    "body": "<p>For any ten-variable shear \\(\\sigma_{j,c}\\), each entry of \\(\\sigma_{j,c}^{-1}\\) is homogeneous of degree one.</p>",
+    "proof": "<p>For \\(i&lt;j\\) subtract \\(c_iX_j\\) from \\(X_i\\), preserving degree-one homogeneity since both terms are linear. Other entries equal their coordinate variable.</p>"
+  },
+  {
+    "id": "X009428N00017",
+    "start": 180,
+    "end": 182,
+    "name": "IsogenyEstimate.E.GenericState.mvNorm_X'",
+    "kind": "Theorem",
+    "title": "Coordinate norm for the starting state",
+    "body": "<p>For each \\(i&lt;10\\), \\(\\lVert X_i\\rVert_1=1\\) in the integral ring on ten variables.</p>",
+    "proof": "<p>The indeterminate is a single monomial of coefficient one, whose absolute value is one.</p>"
+  },
+  {
+    "id": "X009428N00018",
+    "start": 184,
+    "end": 200,
+    "name": "IsogenyEstimate.E.GenericState.generic_zero",
+    "kind": "Theorem",
+    "title": "Genericity without independent parameters",
+    "body": "<p>For any characteristic-zero field \\(F\\), \\(\\xi\\in F^{10}\\) and \\(\\delta\\in\\mathbf N\\), <a href=\"#X006946N00018\">genericity</a> holds at \\(z=0\\).</p>",
+    "proof": "<p>An integral polynomial using only indices below zero has no variables. Each supported exponent must be zero, since a positive entry would witness an occurring variable. Thus the polynomial is a constant. If nonzero its constant coefficient is nonzero, and its value in characteristic zero is nonzero regardless of any size bounds.</p>"
+  },
+  {
+    "id": "X009428N00019",
+    "start": 202,
+    "end": 347,
+    "name": "IsogenyEstimate.E.GenericState.step",
+    "kind": "Theorem",
+    "title": "Descending by one parameter",
+    "body": "<p>Assume <a href=\"#X006946N00033\">E1a</a> and <a href=\"#X006946N00034\">E1b</a>. For a characteristic-zero field \\(F\\) and \\(x\\in F^{10}\\) let \\((z+1,\\delta,\\xi,\\lambda,\\mu,m)\\) be a <a href=\"#X006946N00017\">state</a> with \\(z+1\\le10\\), \\(\\delta\\ge1024\\), all form norms and all active equation norms at most \\(2^\\delta\\). Suppose \\(\\xi\\) fails <a href=\"#X006946N00018\">genericity</a> at \\(z+1,\\delta\\). Then there is a state \\((z,\\delta',\\xi',\\lambda',\\mu',m')\\) for \\(x\\) with \\(\\delta'=\\delta^{50000}\\), all form norms and all newly active and previously active equation norms at most \\(2^{\\delta'}\\).</p>",
+    "proof": "<p>Write \\(T=\\delta^{20000}\\). Failure of genericity gives \\(0\\ne G\\) integral in indices through \\(z\\) with \\(\\deg G\\le T\\), \\(\\lVert G\\rVert_1\\le2^T\\) and \\(G(\\xi)=0\\). Use E1a at pivot \\(z\\) with constant auxiliary expression one over \\(\\mathbf Q\\). This produces a shear \\(\\sigma\\) of coefficients at most \\(T+1\\) such that \\(H=G\\circ\\sigma\\) has a pure leading power at \\(z\\). Put \\(\\xi'=\\sigma^{-1}(\\xi)\\). By <a href=\"#X009428N00013\">evaluation</a>, \\(H(\\xi')=0\\). E1b gives \\(d=\\deg H=\\deg G\\le T\\) and \\(\\lVert H\\rVert_1\\le2^T(T+2)^T\\).</p><p>By <a href=\"#X009428N00006\">successive differentiation</a>, \\(\\partial_z^d H\\) is a nonzero integer constant, hence nonzero at \\(\\xi'\\). Choose the least derivative order with nonzero value there. It is \\(k+1\\) with \\(0\\le k&lt;d\\) since \\(H(\\xi')=0\\). Set \\(m'_z=\\partial_z^kH\\). It vanishes at \\(\\xi'\\), its \\(z\\)th partial there is nonzero, and it has a pure leading power of positive degree \\(d-k\\le\\delta'\\). Its norm is at most \\(T^T2^T(T+2)^T\\le2^{\\delta'}\\) by <a href=\"#X009428N00007\">iteration</a> and <a href=\"#X009428N00010\">the new equation estimate</a>. For every \\(j\\ne z\\) put \\(m'_j=m_j\\circ\\sigma\\). At \\(j&gt;z\\) E1b preserves the leading property and degree, and commutes with \\(\\partial_j\\). Thus <a href=\"#X009428N00013\">evaluation</a> preserves the vanishing and nonvanishing conditions there. The norms are at most \\(2^\\delta(T+2)^\\delta\\le2^{\\delta'}\\) by <a href=\"#X009428N00011\">the old equation estimate</a>.</p><p>Take \\(\\lambda'=\\lambda\\circ\\sigma\\) and \\(\\mu'=\\sigma^{-1}\\circ\\mu\\). By <a href=\"#X009428N00014\">homogeneous substitution</a> and <a href=\"#X009428N00015\">linearity</a> of the <a href=\"#X009428N00016\">inverse as well</a> the new entries are homogeneous linear forms. Associating the compositions and using the original inverse identities and both shear cancellations in E1b gives \\(\\mu'\\circ\\lambda'=\\lambda'\\circ\\mu'=X\\). Also \\(\\lambda'(\\xi')=x\\). E1b bounds the forward form norms by \\(2^\\delta(T+2)\\). Applied to <a href=\"#X009428N00017\">a coordinate of norm one</a>, its inverse estimate gives each entry of \\(\\sigma^{-1}\\) degree one and norm at most \\(T+2\\). <a href=\"#X006956N00015\">Substitution</a> of \\(\\mu\\) gives the same bound \\(2^\\delta(T+2)\\) on \\(\\mu'\\). This is at most \\(2^{\\delta'}\\) by <a href=\"#X009428N00012\">the linear estimate</a>. Finally \\(\\delta,T\\le\\delta'\\) and \\(2^{\\delta'}\\le2^{(\\delta')^2}\\), so the sharper estimates imply all size conditions of the new state.</p>"
+  },
+  {
+    "id": "X009428N00020",
+    "start": 349,
+    "end": 378,
+    "name": "IsogenyEstimate.E.GenericState.descend",
+    "kind": "Theorem",
+    "title": "Descending to a generic state",
+    "body": "<p>Assume <a href=\"#X006946N00033\">E1a</a> and <a href=\"#X006946N00034\">E1b</a>. Let \\(x\\in F^{10}\\) over a characteristic-zero field, \\(K\\ge1024\\), \\(z\\le10\\) and \\(K\\le\\delta\\le K^{50000^{10-z}}\\). Suppose \\(x\\) has a <a href=\"#X006946N00017\">state</a> at \\(z,\\delta\\) with all form and active equation norms at most \\(2^\\delta\\). Then \\(x\\) has a state at some \\(z',\\delta'\\) with \\(K\\le\\delta'\\le K^{50000^{10}}\\), <a href=\"#X006946N00018\">generic</a> parameter tuple and all form and active equation norms at most \\(2^{\\delta'}\\).</p>",
+    "proof": "<p>Induct on the starting \\(z\\). For \\(z=0\\) use <a href=\"#X009428N00018\">automatic genericity</a> with the given state. At \\(z+1\\) a generic tuple already suffices since \\(10-(z+1)\\le10\\). Otherwise <a href=\"#X009428N00019\">one descent</a> gives a state at \\(z,\\delta^{50000}\\) with the required sharper norms. Its new parameter is at least \\(K\\) and at most \\((K^{50000^{10-(z+1)}})^{50000}=K^{50000^{10-z}}\\) since \\(z+1\\le10\\). Apply the induction hypothesis.</p>"
+  },
+  {
+    "id": "X009428N00021",
+    "start": 384,
+    "end": 402,
+    "name": "IsogenyEstimate.E.E2_of_E1",
+    "kind": "Theorem",
+    "title": "Constructing a generic state from the identity",
+    "body": "<p>Assume <a href=\"#X006946N00033\">E1a</a> and <a href=\"#X006946N00034\">E1b</a>. Then <a href=\"#X006946N00035\">E2</a> holds. For every characteristic-zero field \\(F\\), \\(x\\in F^{10}\\) and \\(K\\ge1024\\) one obtains a generic state with \\(K\\le\\delta\\le K^{50000^{10}}\\) and all form and active equation norms at most \\(2^\\delta\\).</p>",
+    "proof": "<p>Begin at \\(z=10,\\delta=K\\), with \\(\\xi=x\\), \\(\\lambda_i=\\mu_i=X_i\\) and \\(m_i=0\\). The forms are homogeneous linear, are their own inverse tuple and evaluate at \\(x\\) as required. Their <a href=\"#X009428N00017\">unit norms</a> meet both bounds. No index is active, so all equation conditions are vacuous. The initial budget equals \\(K^{50000^0}=K\\). Apply <a href=\"#X009428N00020\">the descent theorem</a>.</p>"
+  }
+]
