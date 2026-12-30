@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X011426N00001",
+    "start": 10,
+    "end": 15,
+    "name": "PCurvatureTheory.Diag.Shape.coeff_prod_top",
+    "kind": "Theorem",
+    "title": "The coefficient at a sum of degree bounds",
+    "body": "<p>Let \\(S\\) be commutative and let \\(f_i\\in S[X]\\) have natural degrees at most \\(d_i\\in\\mathbb N\\) for all \\(i\\) in an index set. For each finite subset \\(J\\),</p><div class=\"formula\">\\([X^{\\sum_{i\\in J}d_i}]\\prod_{i\\in J}f_i=\\prod_{i\\in J}[X^{d_i}]f_i.\\)</div>",
+    "proof": "<p>For the empty product both sides equal one. When adjoining a new \\(i\\) to \\(J\\), the previous product has degree at most \\(\\sum_{j\\in J}d_j\\). In the convolution at total degree \\(d_i+\\sum_{j\\in J}d_j\\) only the two upper bounds can contribute, since exceeding either gives a zero coefficient. Apply the induction hypothesis to the previous product.</p>"
+  },
+  {
+    "id": "X011426N00002",
+    "start": 19,
+    "end": 22,
+    "name": "PCurvatureTheory.Diag.Shape.det_top",
+    "kind": "Theorem",
+    "title": "Column bounds on a polynomial determinant",
+    "body": "<p>Let \\(F\\) be a square matrix over \\(S[X]\\) for a commutative ring \\(S\\), indexed by a finite set. Let the natural degree in column \\(j\\) be bounded by \\(d_j\\) in every row. Put \\(D=\\sum_jd_j\\). Then \\(\\det F\\) has natural degree at most \\(D\\) and</p><div class=\"formula\">\\([X^D]\\det F=\\det\\big([X^{d_j}]F_{ij}\\big)_{i,j}.\\)</div>",
+    "proof": "<p>In the permutation expansion, every product uses one entry from each column. It therefore has degree at most \\(D\\), a bound preserved by multiplication by the sign and by summation. The <a href=\"#X011426N00001\">product formula</a> gives the coefficient at \\(D\\) in each product. Summing with signs is precisely the determinant on the right.</p>"
+  },
+  {
+    "id": "X011426N00003",
+    "start": 24,
+    "end": 49,
+    "name": "PCurvatureTheory.Diag.Shape.exists_det",
+    "kind": "Theorem",
+    "title": "A universal numerator for a Schur complement",
+    "body": "<p>Let \\(S\\) be commutative, \\(M\\in M_m(S)\\), \\(A\\in M_n(S)\\), \\(U\\in M_{n,m}(S)\\) and \\(V\\in M_{m,n}(S)\\) with finite dimensions. There exist \\(G_i\\in S\\) for \\(i\\geq0\\) such that for every homomorphism \\(\\phi\\colon S\\to T\\) to a commutative ring, \\(w\\in T\\) and matrix \\(\\rho\\) with \\((wI-\\phi M)\\rho=I\\),</p><div class=\"formula\">\\(\\chi_M^\\phi(w)\\big(\\det(\\phi A-(\\phi U)\\rho(\\phi V))-\\phi(\\det A)\\big)=\\sum_{i&lt;m}\\phi(G_i)w^i.\\)</div><p>Here \\(\\phi\\) acts entrywise or on polynomial coefficients, and \\(\\chi_M^\\phi\\) is the mapped characteristic polynomial.</p>",
+    "proof": "<p>If \\(S\\) is the zero ring then so is \\(T\\), and \\(G_i=0\\) works. Otherwise form the polynomial matrix</p><div class=\"formula\">\\(F(X)=\\begin{pmatrix}XI-M&amp;V\\\\ U&amp;A\\end{pmatrix}.\\)</div><p>The first \\(m\\) columns have degree bound one and the rest bound zero. By <a href=\"#X011426N00002\">the column estimate</a>, \\(\\det F\\) has degree at most \\(m\\) and coefficient in degree \\(m\\) equal to</p><div class=\"formula\">\\(\\det\\begin{pmatrix}I&amp;V\\\\0&amp;A\\end{pmatrix}=\\det A.\\)</div><p>Since \\(\\chi_M\\) is monic of degree \\(m\\), the difference \\(P=\\det F-\\chi_M\\det A\\) has no coefficients in degrees \\(\\geq m\\). Take \\(G_i=[X^i]P\\).</p><p>Now apply \\(\\phi\\) and evaluate at \\(w\\). The top left block has right inverse \\(\\rho\\). A square matrix over a commutative ring with a right inverse has unit determinant, so \\(\\rho\\) is its inverse. The Schur complement determinant formula gives \\(\\det F^\\phi(w)=\\chi_M^\\phi(w)\\det(\\phi A-(\\phi U)\\rho(\\phi V))\\). Subtract the evaluated second term of \\(P\\) and expand \\(P^\\phi(w)\\) using its degree bound.</p>"
+  },
+  {
+    "id": "X011426N00004",
+    "start": 51,
+    "end": 63,
+    "name": "PCurvatureTheory.Diag.Shape.exists_charpoly",
+    "kind": "Theorem",
+    "title": "A universal numerator for a characteristic coefficient",
+    "body": "<p>Let \\(S\\) be commutative, \\(M\\in M_m(S)\\), \\(A\\in M_n(S)\\), \\(U\\in M_{n,m}(S)\\), \\(V\\in M_{m,n}(S)\\) of finite sizes and \\(b\\in\\mathbb N\\). Write \\(\\chi_b(H)=[T^b]\\chi_H(T)\\). There exist \\(G_i\\in S\\) for \\(i\\geq0\\) such that for every homomorphism \\(\\phi\\colon S\\to S'\\) of commutative rings, \\(w\\in S'\\) and \\((wI-\\phi M)\\rho=I\\),</p><div class=\"formula\">\\(\\chi_M^\\phi(w)\\big(\\chi_b(\\phi A+(\\phi U)\\rho(\\phi V))-\\phi(\\chi_b(A))\\big)=\\sum_{i&lt;m}\\phi(G_i)w^i.\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X011426N00003\">Schur complement numerator</a> over \\(S[T]\\), replacing \\(A\\) by \\(TI-A\\) and embedding \\(M,U,V\\) by constants. Let the resulting numerator coefficients be \\(H_i(T)\\). Use the coefficientwise extension of \\(\\phi\\) to \\(S'[T]\\) and regard \\(w,\\rho\\) as constants. The right inverse identity persists. The Schur complement is</p><div class=\"formula\">\\(TI-\\phi A-(\\phi U)\\rho(\\phi V)=TI-\\big(\\phi A+(\\phi U)\\rho(\\phi V)\\big).\\)</div><p>Its determinant and the unperturbed determinant are the two characteristic polynomials. Since \\(\\chi_M^\\phi(w)\\) and \\(w^i\\) are constant in \\(T\\), taking \\([T^b]\\) yields the identity with \\(G_i=[T^b]H_i(T)\\).</p>"
+  },
+  {
+    "id": "X011426N00005",
+    "start": 65,
+    "end": 77,
+    "name": "PCurvatureTheory.Diag.Shape.exists_matrix",
+    "kind": "Theorem",
+    "title": "Realizing the denominator by an integral matrix",
+    "body": "<p>For a prime \\(p\\) let \\(D\\) be <a href=\"#X006703N00007\">node data</a> of size \\(s\\), with \\(c_j\\in\\mathbb Z_p\\) and monic denominator \\(L\\) of degree \\(s\\). There are \\(\\gamma\\in\\mathbb Z_p^s\\) and \\(M\\in M_s(\\mathbb Z_p)\\) satisfying</p><div class=\"formula\">\\(\\chi_M=L,\\qquad (c_jI-M)_{j,*}=\\gamma\\quad(0\\leq j&lt;s).\\)</div>",
+    "proof": "<p>Since every \\(c_j-c_i\\) for \\(i\\ne j\\) is a unit, choose \\(\\gamma_j\\) by</p><div class=\"formula\">\\(\\gamma_j\\prod_{i\\ne j}(c_j-c_i)=L(c_j).\\)</div><p>Let \\(M=\\operatorname{diag}(c_i)-\\mathbf 1\\gamma^{\\mathsf T}\\) with \\(\\mathbf 1\\) the column of ones, identifying \\(\\gamma\\) with its row when necessary. Row \\(j\\) of \\(c_jI-M\\) is the required row. In the determinant at \\(c_j\\) subtract row \\(j\\) from all other rows. The resulting matrix is diagonal with entries \\(c_j-c_i\\) away from row \\(j\\), which remains \\(\\gamma^{\\mathsf T}\\). Expansion gives \\(\\chi_M(c_j)=\\gamma_j\\prod_{i\\ne j}(c_j-c_i)=L(c_j)\\).</p><p>Both polynomials are monic of degree \\(s\\), so their difference has degree below \\(s\\). The nodes are distinct since their pairwise differences are units. Vanishing there forces the difference to be zero over the integral domain \\(\\mathbb Z_p\\), also covering \\(s=0\\) when both polynomials are one.</p>"
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "X018401N00001",
+    "start": 17,
+    "end": 18,
+    "name": "GrothendieckKatz.Algebraization.IsSeriesSolution",
+    "kind": "Definition",
+    "title": "A polynomial system for a formal vector",
+    "body": "<p>For a commutative ring \\(R\\), a polynomial \\(Q\\in R[X]\\) and a polynomial matrix \\(B\\) on a finite set \\(I\\), call \\(v\\in R[[X]]^I\\) a series solution when</p><div class=\"formula\">\\(Qv_i'=\\sum_{j\\in I}B_{ij}v_j\\qquad(i\\in I).\\)</div><p>Writing the equation in this form permits reduction of coefficients even when \\(Q\\) has no inverse as a series.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018401N00002",
+    "start": 20,
+    "end": 24,
+    "name": "GrothendieckKatz.Algebraization.map_derivative",
+    "kind": "Theorem",
+    "title": "Differentiation commutes with coefficient change",
+    "body": "<p>For any homomorphism \\(\\phi\\colon R\\to S\\) of commutative rings and \\(f\\in R[[X]]\\), \\(\\phi_*(f')=(\\phi_*f)'\\).</p>",
+    "proof": "<p>At order \\(m\\) both expressions have coefficient \\((m+1)\\phi([X^{m+1}]f)\\) since the homomorphism preserves integer multiples.</p>"
+  },
+  {
+    "id": "X018401N00003",
+    "start": 26,
+    "end": 31,
+    "name": "GrothendieckKatz.Algebraization.IsSeriesSolution.map",
+    "kind": "Theorem",
+    "title": "Transport of formal solutions",
+    "body": "<p>If \\(v\\) is <a href=\"#X018401N00001\">a series solution</a> for \\(Q,B\\) over \\(R\\) and \\(\\phi\\colon R\\to S\\) is a ring map, then \\(\\phi_*v\\) is a solution for \\(\\phi_*Q,\\phi_*B\\) over \\(S\\).</p>",
+    "proof": "<p>Apply \\(\\phi\\) coefficientwise to each equation. It preserves products and finite sums, commutes with <a href=\"#X018401N00002\">the derivative</a> and sends each polynomial series to the series of the mapped polynomial. These are the equations for the new vector.</p>"
+  },
+  {
+    "id": "X018401N00004",
+    "start": 33,
+    "end": 34,
+    "name": "GrothendieckKatz.Algebraization.scaledDerivative",
+    "kind": "Definition",
+    "title": "Derivatives with powers of the denominator",
+    "body": "<p>For \\(Q\\in R[X]\\), \\(y\\in R[[X]]\\) and \\(j\\ge0\\), set \\(D_j(Q,y)=Q^jy^{(j)}\\). These scaled derivatives put the terms of a scalar <a href=\"#X011396N00006\">Fuchsian equation</a> in a common form.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018401N00005",
+    "start": 36,
+    "end": 41,
+    "name": "GrothendieckKatz.Algebraization.map_scaledDerivative",
+    "kind": "Theorem",
+    "title": "Changing coefficients of scaled derivatives",
+    "body": "<p>For \\(\\phi\\colon R\\to S\\) a ring homomorphism, \\(Q\\in R[X]\\), \\(y\\in R[[X]]\\) and \\(j\\ge0\\), one has \\(\\phi_*D_j(Q,y)=D_j(\\phi_*Q,\\phi_*y)\\).</p>",
+    "proof": "<p>Iterate <a href=\"#X018401N00002\">commutation with the derivative</a> \\(j\\) times. Since \\(\\phi_*\\) preserves multiplication and powers and agrees with the polynomial map, applying it to <a href=\"#X018401N00004\">the defining product</a> gives the formula.</p>"
+  },
+  {
+    "id": "X018401N00006",
+    "start": 43,
+    "end": 55,
+    "name": "GrothendieckKatz.Algebraization.mul_derivative_scaledDerivative",
+    "kind": "Theorem",
+    "title": "Differentiating the scaled derivatives",
+    "body": "<p>Write \\(D_j=D_j(Q,y)\\) as in <a href=\"#X018401N00004\">the definition</a>. For every \\(j\\ge0\\),</p><div class=\"formula\">\\(QD_j'=D_{j+1}+jQ'D_j.\\)</div>",
+    "proof": "<p>For \\(j&gt;0\\) the power rule gives \\(Q(Q^j)'=jQ'Q^j\\), and for \\(j=0\\) both sides vanish. By the product rule, \\(QD_j'=Q(Q^j)'y^{(j)}+Q^{j+1}y^{(j+1)}\\). Substituting the identity yields the claim.</p>"
+  },
+  {
+    "id": "X018401N00007",
+    "start": 61,
+    "end": 62,
+    "name": "GrothendieckKatz.Algebraization.systemMatrix",
+    "kind": "Definition",
+    "title": "The system matrix attached to a scalar equation",
+    "body": "<p>For \\(Q,b_0,\\ldots,b_\\nu\\in R[X]\\) put</p><div class=\"formula\">\\(B(Q,b)=C(b)^{\\mathsf t}+\\operatorname{diag}(jQ')_{0\\le j\\le\\nu},\\)</div><p>where \\(C(b)\\) is <a href=\"#X011396N00005\">the companion matrix</a>. The diagonal term accounts for differentiation of the powers of \\(Q\\) in <a href=\"#X018401N00004\">the scaled derivatives</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018401N00008",
+    "start": 64,
+    "end": 74,
+    "name": "GrothendieckKatz.Algebraization.sum_companion_mul",
+    "kind": "Theorem",
+    "title": "The companion shifts the scaled derivatives",
+    "body": "<p>If \\(y\\) satisfies <a href=\"#X011396N00006\">the Fuchsian equation</a> with data \\(Q,b_0,\\ldots,b_\\nu\\), then for each \\(0\\le i\\le\\nu\\),</p><div class=\"formula\">\\(\\sum_{j=0}^\\nu C(b)_{ji}D_j(Q,y)=D_{i+1}(Q,y).\\)</div>",
+    "proof": "<p>For \\(i&lt;\\nu\\) the only nonzero contribution in column \\(i\\) of <a href=\"#X011396N00005\">the companion</a> is the coefficient one at row \\(i+1\\). For \\(i=\\nu\\) the column is \\(b\\), and the sum is \\(Q^{\\nu+1}y^{(\\nu+1)}\\) by the scalar equation.</p>"
+  },
+  {
+    "id": "X018401N00009",
+    "start": 76,
+    "end": 83,
+    "name": "GrothendieckKatz.Algebraization.isSeriesSolution_systemMatrix",
+    "kind": "Theorem",
+    "title": "The first-order system of a Fuchsian equation",
+    "body": "<p>If \\(y\\) satisfies <a href=\"#X011396N00006\">the Fuchsian equation</a> with data \\(Q,b_0,\\ldots,b_\\nu\\), then the column \\(v_j=D_j(Q,y)\\), \\(0\\le j\\le\\nu\\), is <a href=\"#X018401N00001\">a series solution</a> for \\(Q\\) and <a href=\"#X018401N00007\">the matrix \\(B(Q,b)\\)</a>.</p>",
+    "proof": "<p>In row \\(i\\), <a href=\"#X018401N00008\">the companion computation</a> gives \\(D_{i+1}\\) from the transposed companion. The diagonal contributes just \\(iQ'D_i\\). Their sum is \\(QD_i'\\) by <a href=\"#X018401N00006\">the derivative formula</a>.</p>"
+  },
+  {
+    "id": "X018401N00010",
+    "start": 85,
+    "end": 99,
+    "name": "GrothendieckKatz.Algebraization.isFuchsianAtInfinity_companion",
+    "kind": "Theorem",
+    "title": "The degree condition for the transposed companion",
+    "body": "<p>For a <a href=\"#X011396N00006\">Fuchsian equation</a> of order \\(\\nu+1\\) let \\(D=\\deg Q&gt;0\\) and \\(w_j=j(D-1)\\). Then \\(C(b)^{\\mathsf t}\\) is <a href=\"#X011396N00007\">Fuchsian at infinity</a> with weights \\(w\\), meaning \\(m+w_j+1\\le D+w_i\\) whenever \\([X^m]C(b)_{ji}\\ne0\\).</p>",
+    "proof": "<p>For \\(i=\\nu\\) a nonzero coefficient gives \\(m\\le\\deg b_j\\le(\\nu+1-j)(D-1)\\). Adding \\(w_j\\) yields at most \\((\\nu+1)(D-1)\\). For \\(i&lt;\\nu\\) the <a href=\"#X011396N00005\">companion formula</a> forces \\(j=i+1\\) and \\(m=0\\), so \\(m+w_j=(i+1)(D-1)\\). In both cases adding one gives the required estimate.</p>"
+  },
+  {
+    "id": "X018401N00011",
+    "start": 101,
+    "end": 112,
+    "name": "GrothendieckKatz.Algebraization.isFuchsianAtInfinity_systemMatrix",
+    "kind": "Theorem",
+    "title": "The full system is Fuchsian at infinity",
+    "body": "<p>Under the hypotheses of <a href=\"#X018401N00010\">the companion estimate</a>, the matrix \\(B(Q,b)\\) is <a href=\"#X011396N00007\">Fuchsian at infinity</a> with weights \\(w_j=j(\\deg Q-1)\\).</p>",
+    "proof": "<p>For a nonzero coefficient of \\(B_{ij}\\) at \\(m\\), if the corresponding transposed companion coefficient is nonzero, use <a href=\"#X018401N00010\">the preceding estimate</a>. Otherwise <a href=\"#X018401N00007\">the diagonal formula</a> forces \\(i=j\\) and \\([X^m](iQ')\\ne0\\). Then \\([X^{m+1}]Q\\ne0\\), hence \\(m+1\\le\\deg Q\\). Since the weights coincide this gives the same inequality.</p>"
+  },
+  {
+    "id": "X018401N00012",
+    "start": 120,
+    "end": 123,
+    "name": "GrothendieckKatz.Algebraization.tensorPowerLie_map",
+    "kind": "Theorem",
+    "title": "Base change of the infinitesimal tensor action",
+    "body": "<p>For a ring map \\(\\phi\\colon R\\to S\\), an integer \\(n\\ge0\\) and a square matrix \\(A\\) on a finite set, let \\(L_n(A)\\) be <a href=\"#X009084N00002\">the infinitesimal action on tensor powers</a>. Then \\(L_n(\\phi_*A)=\\phi_*L_n(A)\\).</p>",
+    "proof": "<p>Each entry of \\(L_n(A)\\) is a sum over positions and replacement indices of entries of \\(A\\) or zero, according to whether the modified tuple agrees with the target. The map preserves zeros and finite sums, and the tuple condition is unchanged.</p>"
+  },
+  {
+    "id": "X018401N00013",
+    "start": 125,
+    "end": 139,
+    "name": "GrothendieckKatz.Algebraization.isFuchsianAtInfinity_tensorPowerLie",
+    "kind": "Theorem",
+    "title": "Tensor weights for the degree condition at infinity",
+    "body": "<p>Let \\(B\\) be a polynomial matrix on a finite set \\(I\\) satisfying <a href=\"#X011396N00007\">the condition at infinity</a> for \\(Q\\) and weights \\(w_i\\). For every \\(n\\ge0\\), <a href=\"#X009084N00002\">the action</a> \\(L_n(B)\\) satisfies the same condition for \\(Q\\) with weights \\(W_s=\\sum_{a&lt;n}w_{s_a}\\) on \\(I^n\\).</p>",
+    "proof": "<p>A nonzero coefficient at degree \\(m\\) of the entry \\((s,t)\\) implies some nonzero summand in the defining finite sum. Thus \\(t\\) is obtained from \\(s\\) by changing position \\(a\\) to \\(j\\), and \\([X^m]B_{s_a j}\\ne0\\). We have \\(m+w_j+1\\le\\deg Q+w_{s_a}\\) in the nonnegative degree convention. Adding the common sum of the weights away from \\(a\\) gives \\(m+W_t+1\\le\\deg Q+W_s\\).</p>"
+  },
+  {
+    "id": "X018401N00014",
+    "start": 141,
+    "end": 161,
+    "name": "GrothendieckKatz.Algebraization.exists_pole_bound_tensorPowerLie",
+    "kind": "Theorem",
+    "title": "Uniform pole bounds through a fixed tensor degree",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(\\mathfrak m\\) a maximal ideal, \\(Q\\in R[X]\\) monic and separable, and \\(B\\) a polynomial matrix on a finite set \\(I\\) <a href=\"#X011396N00007\">Fuchsian at infinity</a> with some weights. Fix \\(d\\ge0\\). There are \\(c,\\delta\\ge0\\) such that for every \\(j\\le d\\), \\(N\\ge0\\) and <a href=\"#X011396N00008\">rational solution</a> with monic denominator \\(h\\) and numerator vector \\(u\\) for \\(\\bar Q,L_j(\\bar B)\\) over \\(R/\\mathfrak m^N\\), every \\(s\\in I^j\\) admits \\(P\\) of degree at most \\(\\delta\\) satisfying</p><div class=\"formula\">\\(\\bar Q^c u_s=hP.\\)</div>",
+    "proof": "<p>For each \\(j\\le d\\) apply <a href=\"#X013686N00018\">the pole bound</a> to \\(L_j(B)\\) using <a href=\"#X018401N00013\">the tensor weights</a>, and obtain \\(c_j,\\delta_j\\). By <a href=\"#X018401N00012\">base change</a> reduction produces precisely \\(L_j(\\bar B)\\). Put \\(c=\\max_{j\\le d}c_j\\) and \\(\\delta=c\\deg Q+\\max_{j\\le d}\\delta_j\\). If \\(\\bar Q^{c_j}u_s=hP_j\\), multiply by \\(\\bar Q^{c-c_j}\\). The resulting numerator \\(P=\\bar Q^{c-c_j}P_j\\) has degree at most \\((c-c_j)\\deg Q+\\delta_j\\le\\delta\\), as coefficient change cannot increase degrees.</p>"
+  },
+  {
+    "id": "X018401N00015",
+    "start": 169,
+    "end": 170,
+    "name": "GrothendieckKatz.Algebraization.ComponentsIn",
+    "kind": "Definition",
+    "title": "Series whose scalar components lie in a given field",
+    "body": "<p>Let \\(k\\) be a field, \\(R\\) a commutative \\(k\\)-algebra, and \\(k(X)\\subseteq F\\subseteq k((X))\\). Say \\(f\\in R[[X]]\\) has components in \\(F\\) if for every \\(k\\)-linear \\(\\ell\\colon R\\to k\\), the <a href=\"#X011396N00003\">component</a> \\(f_\\ell=\\sum_m\\ell([X^m]f)X^m\\) belongs to \\(F\\) as a Laurent series.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018401N00016",
+    "start": 172,
+    "end": 175,
+    "name": "GrothendieckKatz.Algebraization.component_add",
+    "kind": "Theorem",
+    "title": "Components of a sum",
+    "body": "<p>For a \\(k\\)-linear \\(\\ell\\colon R\\to k\\) and \\(f,g\\in R[[X]]\\), <a href=\"#X011396N00003\">the components</a> satisfy \\((f+g)_\\ell=f_\\ell+g_\\ell\\).</p>",
+    "proof": "<p>At every order \\(m\\), linearity gives \\(\\ell([X^m]f+[X^m]g)=\\ell([X^m]f)+\\ell([X^m]g)\\).</p>"
+  },
+  {
+    "id": "X018401N00017",
+    "start": 177,
+    "end": 184,
+    "name": "GrothendieckKatz.Algebraization.component_monomial_mul",
+    "kind": "Theorem",
+    "title": "Components after multiplication by a monomial",
+    "body": "<p>For \\(\\ell\\colon R\\to k\\) linear over \\(k\\), \\(a\\in R\\), \\(n\\ge0\\) and \\(f\\in R[[X]]\\), put \\(\\ell_a(x)=\\ell(ax)\\). Then \\((aX^nf)_\\ell=X^nf_{\\ell_a}\\) in <a href=\"#X011396N00003\">component notation</a>.</p>",
+    "proof": "<p>Below degree \\(n\\) both coefficients vanish. At degree \\(m\\ge n\\) they equal \\(\\ell(a[X^{m-n}]f)\\) by the coefficient shift for \\(X^n\\). Multiplication by \\(a\\) is \\(k\\)-linear, so \\(\\ell_a\\) is an allowed functional.</p>"
+  },
+  {
+    "id": "X018401N00018",
+    "start": 186,
+    "end": 191,
+    "name": "GrothendieckKatz.Algebraization.component_derivative",
+    "kind": "Theorem",
+    "title": "Components commute with differentiation",
+    "body": "<p>For a \\(k\\)-linear \\(\\ell\\colon R\\to k\\) and \\(f\\in R[[X]]\\), one has \\((f')_\\ell=(f_\\ell)'\\).</p>",
+    "proof": "<p>The coefficient in degree \\(m\\) on the left is \\(\\ell((m+1)[X^{m+1}]f)\\). Additivity of \\(\\ell\\) preserves this natural multiple, yielding the derivative coefficient on the right.</p>"
+  },
+  {
+    "id": "X018401N00019",
+    "start": 193,
+    "end": 202,
+    "name": "GrothendieckKatz.Algebraization.ComponentsIn.polynomial_mul",
+    "kind": "Theorem",
+    "title": "Polynomial multiples preserve the component field",
+    "body": "<p>If \\(f\\in R[[X]]\\) has <a href=\"#X018401N00015\">components in \\(F\\)</a>, so does \\(Pf\\) for every \\(P\\in R[X]\\).</p>",
+    "proof": "<p>For a monomial use <a href=\"#X018401N00017\">the coefficient shift</a>. The resulting product lies in \\(F\\) since \\(X^n\\in k(X)\\) and \\(f_{\\ell_a}\\in F\\). For a sum use <a href=\"#X018401N00016\">additivity</a> and closure of \\(F\\) under addition. This covers every polynomial.</p>"
+  },
+  {
+    "id": "X018401N00020",
+    "start": 204,
+    "end": 211,
+    "name": "GrothendieckKatz.Algebraization.ComponentsIn.iterate_derivative",
+    "kind": "Theorem",
+    "title": "Repeated derivatives preserve a finite component field",
+    "body": "<p>Suppose \\(k\\) has characteristic zero and \\(F\\) as in <a href=\"#X018401N00015\">the component condition</a> is finite over \\(k(X)\\). If \\(f\\) has components in \\(F\\), then every derivative \\(f^{(j)}\\), \\(j\\ge0\\), has components in \\(F\\).</p>",
+    "proof": "<p>At \\(j=0\\) this is the hypothesis. For the induction step, <a href=\"#X018401N00018\">differentiation commutes with components</a>, and the power series derivative agrees with <a href=\"#X013684N00008\">the Laurent derivative</a> on embedded series. By <a href=\"#X013684N00012\">stability of finite extensions under differentiation</a>, differentiating a component in \\(F\\) keeps it in \\(F\\).</p>"
+  },
+  {
+    "id": "X018401N00021",
+    "start": 213,
+    "end": 216,
+    "name": "GrothendieckKatz.Algebraization.componentsIn_scaledDerivative",
+    "kind": "Theorem",
+    "title": "The component field of a scaled derivative",
+    "body": "<p>Let \\(k\\) have characteristic zero and \\(F\\) be finite over \\(k(X)\\) as in <a href=\"#X018401N00015\">the component condition</a>. If \\(f\\) has components in \\(F\\), then so does \\(D_j(Q,f)\\) for every \\(Q\\in R[X]\\) and \\(j\\ge0\\).</p>",
+    "proof": "<p>By <a href=\"#X018401N00020\">derivative stability</a>, \\(f^{(j)}\\) has components in \\(F\\). Multiply by \\(Q^j\\) using <a href=\"#X018401N00019\">polynomial stability</a> and <a href=\"#X018401N00004\">the scaled derivative definition</a>.</p>"
+  },
+  {
+    "id": "X018401N00022",
+    "start": 218,
+    "end": 227,
+    "name": "GrothendieckKatz.Algebraization.componentsIn_map_mk",
+    "kind": "Theorem",
+    "title": "Components after passing to a quotient",
+    "body": "<p>Let \\(I\\) be an ideal of the commutative \\(k\\)-algebra \\(R\\). Suppose \\(f_\\ell\\in F\\) for every \\(k\\)-linear \\(\\ell\\colon R\\to k\\) vanishing on \\(I\\). Then the image of \\(f\\) in \\((R/I)[[X]]\\) has <a href=\"#X018401N00015\">components in \\(F\\)</a>.</p>",
+    "proof": "<p>For a linear functional \\(\\lambda\\) on \\(R/I\\), compose with the quotient map \\(\\pi\\) to obtain \\(\\ell=\\lambda\\pi\\). This vanishes on \\(I\\), and at order \\(m\\) the component of \\(\\pi_*f\\) has coefficient \\(\\lambda(\\pi([X^m]f))=\\ell([X^m]f)\\). Thus it lies in \\(F\\) by hypothesis.</p>"
+  },
+  {
+    "id": "X018401N00023",
+    "start": 231,
+    "end": 236,
+    "name": "GrothendieckKatz.Algebraization.eq_zero_of_map_mul_eq_zero",
+    "kind": "Theorem",
+    "title": "Cancellation of a nonzero scalar series after base change",
+    "body": "<p>Let \\(\\phi\\colon k\\to R\\) map a field to a commutative ring. For \\(0\\ne q\\in k[[X]]\\) and \\(f\\in R[[X]]\\), if \\((\\phi_*q)f=0\\) then \\(f=0\\).</p>",
+    "proof": "<p>Write \\(q=X^r u\\) with \\(r\\) its order and \\(u\\) a unit since its constant coefficient is nonzero in \\(k\\). Under \\(\\phi\\) this becomes \\(X^r\\phi_*u\\), with \\(\\phi_*u\\) a unit. Multiplication by \\(X^r\\) is injective on series over any ring by shifting coefficients. Cancelling \\(X^r\\) and the unit gives \\(f=0\\).</p>"
+  },
+  {
+    "id": "X018401N00024",
+    "start": 239,
+    "end": 246,
+    "name": "GrothendieckKatz.Algebraization.eq_zero_of_monic_mul_eq_zero",
+    "kind": "Theorem",
+    "title": "Cancellation of a monic polynomial on series",
+    "body": "<p>Let \\(R\\) be a finite dimensional commutative algebra over a field \\(k\\). For a monic \\(h\\in R[X]\\) and \\(f\\in R[[X]]\\), the equality \\(hf=0\\) implies \\(f=0\\).</p>",
+    "proof": "<p>The class of \\(X\\) in \\(R[X]/(h)\\) is integral over \\(R\\) by monicity. Since \\(R\\) is finite over \\(k\\), transitivity gives algebraicity over \\(k\\). Thus some nonzero \\(q\\in k[X]\\) has image in \\(R[X]\\) divisible by \\(h\\), say \\(hg\\). Then \\(qf=ghf=0\\) in \\(R[[X]]\\). The series of \\(q\\) over \\(k\\) is nonzero, so <a href=\"#X018401N00023\">scalar series cancellation</a> gives \\(f=0\\).</p>"
+  },
+  {
+    "id": "X018401N00025",
+    "start": 248,
+    "end": 270,
+    "name": "GrothendieckKatz.Algebraization.IsSeriesSolution.isAlgebraic",
+    "kind": "Theorem",
+    "title": "Algebraicity from a common field for all reduced components",
+    "body": "<p>Let \\(k\\) be a characteristic zero field and \\(R\\) a Noetherian domain that is a \\(k\\)-algebra. Let \\(\\mathfrak m\\) be a maximal ideal with \\(\\Lambda_N=R/\\mathfrak m^N\\) finite dimensional over \\(k\\) for every \\(N\\ge0\\). Let \\(Q\\in R[X]\\) be monic and separable and \\(B\\) a polynomial matrix on a finite set \\(I\\) satisfying <a href=\"#X011396N00007\">the degree condition at infinity</a> with some weights. Suppose \\(v\\) is <a href=\"#X018401N00001\">a series solution</a> for \\(Q,B\\), and some fixed intermediate field \\(k(X)\\subseteq F\\subseteq k((X))\\) finite over \\(k(X)\\) contains <a href=\"#X018401N00015\">all components</a> of every \\(v_i\\) reduced to every \\(\\Lambda_N\\). Then every \\(v_i\\) is algebraic over \\(R[X]\\).</p>",
+    "proof": "<p>Choose \\(d\\) from <a href=\"#X016081N00044\">the conjugate relation theorem</a> for \\(F\\) and then \\(c,\\delta\\) from <a href=\"#X018401N00014\">the uniform tensor pole bound</a>, viewing \\(R\\) as a \\(\\mathbb Q\\)-algebra. Fix \\(i\\) and \\(N\\), and denote reduction by bars. By <a href=\"#X018401N00003\">base change</a>, \\(\\bar v\\) is a solution. The component hypothesis gives a monic polynomial \\(h\\) and numerator vectors \\(u_j\\) of rational solutions for \\(\\bar Q,L_j(\\bar B)\\) for \\(j\\le d\\). At the tuple consisting only of \\(i\\) write the corresponding entry as \\(a_j\\). The relation gives</p><div class=\"formula\">\\(a_0=h,\\qquad\\sum_{j=0}^d a_j\\bar v_i^{d-j}=0.\\)</div><p>By the pole bound choose \\(P_j\\) of degree at most \\(\\delta\\) with \\(\\bar Q^c a_j=hP_j\\). For \\(j=0\\) this gives \\(hP_0=h\\bar Q^c\\), so \\(P_0=\\bar Q^c\\) is monic by cancellation of the monic factor. Multiplying the relation by \\(\\bar Q^c\\) gives \\(h\\sum_jP_j\\bar v_i^{d-j}=0\\). Apply <a href=\"#X018401N00024\">monic cancellation on series</a> over \\(\\Lambda_N\\) to remove \\(h\\). The bounds \\(d,\\delta\\) are independent of \\(N\\), so <a href=\"#X013683N00007\">the bounded relation criterion</a> gives the algebraicity of \\(v_i\\).</p>"
+  },
+  {
+    "id": "X018401N00026",
+    "start": 275,
+    "end": 287,
+    "name": "GrothendieckKatz.IsFuchsianEquation.isAlgebraic",
+    "kind": "Theorem",
+    "title": "Algebraicity of a Fuchsian series from its scalar components",
+    "body": "<p>Let \\(k\\) be a characteristic zero field, \\(R\\) a Noetherian domain over \\(k\\), and \\(\\mathfrak m\\) a maximal ideal with all \\(R/\\mathfrak m^N\\) finite dimensional over \\(k\\). Suppose \\(y\\in R[[X]]\\) satisfies <a href=\"#X011396N00006\">a Fuchsian equation</a> with data \\(Q,b_0,\\ldots,b_\\nu\\). Suppose there is an intermediate field \\(k(X)\\subseteq F\\subseteq k((X))\\) finite over \\(k(X)\\) such that for every \\(N\\ge0\\) and every \\(k\\)-linear \\(\\ell\\colon R\\to k\\) vanishing on \\(\\mathfrak m^N\\) the <a href=\"#X011396N00003\">component</a> \\(y_\\ell\\) belongs to \\(F\\). Then \\(y\\) is algebraic over \\(R[X]\\).</p>",
+    "proof": "<p>For each \\(N\\) the reduced series has components in \\(F\\) by <a href=\"#X018401N00022\">the quotient criterion</a>. By <a href=\"#X018401N00005\">compatibility of scaled derivatives</a> and <a href=\"#X018401N00021\">their component bound</a>, this also holds for the reductions of \\(D_j(Q,y)\\) for every \\(j\\le\\nu\\). These series form <a href=\"#X018401N00009\">a solution of the companion system</a>, which is <a href=\"#X018401N00011\">Fuchsian at infinity</a>. The scalar equation assumes \\(Q\\) monic and separable. Apply <a href=\"#X018401N00025\">the system algebraicity theorem</a> to the entry \\(j=0\\), which is \\(D_0(Q,y)=y\\).</p>"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "X006705N00001",
+    "start": 12,
+    "end": 14,
+    "name": "PCurvatureTheory.Zero.Poles.eq_sum_fin",
+    "kind": "Theorem",
+    "title": "Expansion in a fixed monomial basis",
+    "body": "<p>If \\(f\\in K[X]\\) has natural degree less than \\(N\\), then \\(f=\\sum_{j=0}^{N-1}f_jX^j\\), where \\(f_j\\) is the coefficient of index \\(j\\).</p>",
+    "proof": "<p>Expand the polynomial over its support. The support lies in \\(\\{0,\\ldots,N-1\\}\\), and extending by zero coefficients gives the sum indexed by that finite interval.</p>"
+  },
+  {
+    "id": "X006705N00002",
+    "start": 16,
+    "end": 57,
+    "name": "PCurvatureTheory.Zero.Poles.exists_volume",
+    "kind": "Theorem",
+    "title": "Volume of a family of polynomial rows",
+    "body": "<p>Let \\(K\\) have valuation ring \\(\\mathcal O\\) with infinite residue field, valuation \\(w\\) and <a href=\"#X003778N00005\">Gauss valuation</a> \\(w_G\\). Let \\(G\\) be a square polynomial matrix indexed by a finite set \\(I\\), of entry degrees at most \\(\\delta\\), with \\(g=w_G(\\det G)\\ge1\\). For each \\(N\\in\\mathbb N\\) there are polynomial rows \\(u_x\\), \\(x\\in[N]\\times I\\), with entries of natural degree less than \\(N\\). Each \\(u_x\\) is \\(f\\) times a row of \\(G\\) or of the identity, with \\(w_G(f)\\le1\\). Their coefficient matrix \\(U_{(k,a),x}=[X^k]u_x(a)\\) satisfies</p><div class=\"formula\">\\(g^N\\le g^\\delta w(\\det U).\\)</div>",
+    "proof": "<p>By <a href=\"#X003778N00012\">attainment</a> choose \\(z\\in\\mathcal O\\) with \\(w(\\det G(z))=g\\). Put \\(h=\\max(N-\\delta,0)\\), let \\(H_j=G\\) for \\(j&lt;h\\) and \\(H_j=1\\) otherwise, and take</p><div class=\"formula\">\\(u_{(j,c)}=(X-z)^j(H_j)_{c,*}.\\)</div><p>For \\(j&lt;h\\) the degrees are at most \\(j+\\delta&lt;N\\). Otherwise they are at most \\(j&lt;N\\). The scalar factors have Gauss value at most one since both \\(X\\) and \\(z\\) do.</p><p>Translate the variable by \\(z\\) in these rows and write \\(E\\) for the resulting coefficient matrix. The translated rows have factor \\(X^j\\), so \\(E_{(k,a),(j,c)}=0\\) for \\(k&lt;j\\) and the diagonal block for \\(j\\) is \\(H_j(z)^{\\mathsf T}\\). Taking the product of block determinants gives \\(w(\\det E)=g^h\\). On the other hand <a href=\"#X006705N00001\">monomial expansion</a> gives</p><div class=\"formula\">\\(E=(T\\otimes 1_I)U,\\qquad T_{kj}=[X^k]\\bigl(X+z\\bigr)^j.\\)</div><p>Each entry of \\(T\\) has value at most one by <a href=\"#X003778N00007\">the Gauss bound</a>, so \\(w(\\det T)\\le1\\) by <a href=\"#X003778N00013\">the determinant estimate</a>. The determinant formula for a Kronecker product yields \\(g^h=w(\\det T)^{\\#I}w(\\det U)\\le w(\\det U)\\). Since \\(N\\le\\delta+h\\) and \\(g\\ge1\\), this proves the required bound.</p>"
+  },
+  {
+    "id": "X006705N00003",
+    "start": 59,
+    "end": 86,
+    "name": "PCurvatureTheory.Zero.Poles.det_le_of_lattice",
+    "kind": "Theorem",
+    "title": "A determinant bound from a polynomial lattice",
+    "body": "<p>Let \\(K,\\mathcal O,w,w_G,G,\\delta,g\\) satisfy <a href=\"#X006705N00002\">the volume hypotheses</a>, with \\(r=\\#I\\). Put \\(B=([N]\\times I)\\times I\\) and take \\(K\\)-linear endomorphisms \\(L_b\\) of \\(K[X]^I\\) for \\(b\\in B\\). Suppose that whenever \\(u\\) is \\(f\\) times a row of \\(G\\) or of the identity with \\(w_G(f)\\le1\\), all coordinates of \\(L_b(u)\\operatorname{adj}(G)\\) have Gauss value at most \\(g\\) for every \\(b\\). For</p><div class=\"formula\">\\(W_{b,((j,c),a)}=L_b(X^je_c)_a\\)</div><p>one then has \\(w_G(\\det W)\\le g^{\\delta r}\\).</p>",
+    "proof": "<p>Use <a href=\"#X006705N00002\">the rows and coefficient matrix</a> \\(u_x,U\\). By <a href=\"#X006705N00001\">monomial expansion</a>, \\(u_x=\\sum_{(j,c)}U_{(j,c),x}X^je_c\\). Embed \\(U\\) as a constant polynomial matrix. By linearity, the entry of \\(W(U\\otimes\\operatorname{adj}(G))\\) at \\((b,(x,a))\\) is \\((L_b(u_x)\\operatorname{adj}(G))_a\\). Apply <a href=\"#X003778N00013\">the determinant estimate</a> to this product. Using the determinant formulas for products, Kronecker products and the adjugate, and <a href=\"#X003778N00009\">restriction to constants</a>, for \\(r&gt;0\\) we obtain</p><div class=\"formula\">\\(w_G(\\det W)\\,w(\\det U)^r(g^{r-1})^{Nr}\\le g^{Nr^2}.\\)</div><p>For \\(r=0\\) the empty determinant gives the conclusion directly. Otherwise insert the volume estimate \\(g^N\\le g^\\delta w(\\det U)\\) to get</p><div class=\"formula\">\\(\\begin{aligned}w_G(\\det W)g^{Nr^2}&amp;=w_G(\\det W)(g^N)^r(g^{r-1})^{Nr}\\\\&amp;\\le g^{\\delta r}w_G(\\det W)w(\\det U)^r(g^{r-1})^{Nr}\\\\&amp;\\le g^{\\delta r}g^{Nr^2}.\\end{aligned}\\)</div><p>The common factor is positive since \\(g\\ge1\\), so cancellation proves the bound.</p>"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X003734N00001",
+    "start": 12,
+    "end": 12,
+    "name": "PCurvatureTheory.Frob.Lengths.size",
+    "kind": "Definition",
+    "title": "The logarithmic size of an image",
+    "body": "<p>For a map \\(a\\colon M\\to A\\) define \\(\\ell(a)=\\log(\\#\\operatorname{im}a)\\) using the natural logarithm. We take the cardinal as a natural number, with value zero for an infinite set, and \\(\\log0=0\\) in this convention. For a matrix \\(L\\) we write \\(\\ell(L)\\) for the size of the map \\(x\\mapsto Lx\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003734N00002",
+    "start": 14,
+    "end": 21,
+    "name": "PCurvatureTheory.Frob.Lengths.size_le_add",
+    "kind": "Theorem",
+    "title": "Counting images with auxiliary data",
+    "body": "<p>Suppose \\(M\\) is nonempty, \\(A,C\\) finite and \\(a\\colon M\\to A\\), \\(b\\colon M\\to B\\), \\(c\\colon M\\to C\\) satisfy</p><div class=\"formula\">\\(a(x)=a(y),\\quad c(x)=c(y)\\quad\\Longrightarrow\\quad b(x)=b(y).\\)</div><p>Then <a href=\"#X003734N00001\">the logarithmic sizes</a> satisfy \\(\\ell(b)\\le\\ell(a)+\\log\\#C\\).</p>",
+    "proof": "<p>For each \\(z\\in\\operatorname{im}b\\) choose \\(x_z\\) with \\(b(x_z)=z\\). The map \\(z\\mapsto(a(x_z),c(x_z))\\) into \\(\\operatorname{im}a\\times C\\) is injective by the implication. In particular the image of \\(b\\) is finite. All these sets have positive cardinality since \\(M\\) is nonempty. Taking logarithms of the product bound proves the claim.</p>"
+  },
+  {
+    "id": "X003734N00003",
+    "start": 23,
+    "end": 24,
+    "name": "PCurvatureTheory.Frob.Lengths.size_le",
+    "kind": "Theorem",
+    "title": "Counting an image determined by another",
+    "body": "<p>For \\(M\\) nonempty, \\(A\\) finite, \\(a\\colon M\\to A\\) and \\(b\\colon M\\to B\\), suppose \\(a(x)=a(y)\\) implies \\(b(x)=b(y)\\) for all \\(x,y\\). Then \\(\\ell(b)\\le\\ell(a)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X003734N00002\">the auxiliary count</a> with \\(C\\) a singleton and \\(c\\) the constant map. The extra term is \\(\\log1=0\\).</p>"
+  },
+  {
+    "id": "X003734N00004",
+    "start": 26,
+    "end": 29,
+    "name": "PCurvatureTheory.Frob.Lengths.size_pi",
+    "kind": "Theorem",
+    "title": "Counting independently prescribed coordinates",
+    "body": "<p>Let \\(a\\colon M\\to A\\), \\(N\\ge0\\), and \\(c\\colon C\\to M^N\\) be surjective. The map \\(b(x)_k=a(c(x)_k)\\) for \\(0\\le k&lt;N\\) satisfies \\(\\ell(b)=N\\ell(a)\\) in <a href=\"#X003734N00001\">logarithmic notation</a>.</p>",
+    "proof": "<p>Surjectivity allows an arbitrary input in each coordinate, so \\(\\operatorname{im}b=(\\operatorname{im}a)^N\\). Its natural cardinality is \\((\\#\\operatorname{im}a)^N\\). The logarithm of this power gives the result, including \\(N=0\\) and the convention for zero natural cardinality.</p>"
+  },
+  {
+    "id": "X003734N00005",
+    "start": 33,
+    "end": 46,
+    "name": "PCurvatureTheory.Frob.Lengths.size_le_of_factor",
+    "kind": "Theorem",
+    "title": "An image bound for a matrix factorization with a scalar",
+    "body": "<p>Let \\(R\\) be a finite commutative ring and let matrices over \\(R\\) with finite index sets satisfy \\(dL=PL'Q\\), where \\(d\\in R\\) and \\(L\\) has \\(r\\) rows. Then</p><div class=\"formula\">\\(\\ell(L)\\le\\ell(L')+r\\log\\#(R/(d)).\\)</div>",
+    "proof": "<p>Let \\(g(x)=dx\\) on \\(R\\) and \\(K=\\ker g\\). Counting fibers gives \\(\\#R=\\#K\\cdot\\#(d)=\\#(R/(d))\\cdot\\#(d)\\), so \\(\\#K=\\#(R/(d))\\). Choose a preimage \\(s(y)\\) for every \\(y\\in(d)\\) and record \\(c(x)=x-s(g(x))\\in K\\).</p><p>Knowing \\(L'Qv\\) determines \\(dLv\\). For each coordinate of \\(Lv\\), its value under \\(g\\) together with \\(c\\) recovers that coordinate. Thus <a href=\"#X003734N00002\">the auxiliary count</a> with \\(K^r\\) gives \\(\\ell(L)\\le\\ell(L'Q)+r\\log\\#K\\). Since the image of \\(L'Q\\) is contained in that of \\(L'\\), its logarithmic size is at most \\(\\ell(L')\\).</p>"
+  },
+  {
+    "id": "X003734N00006",
+    "start": 48,
+    "end": 49,
+    "name": "PCurvatureTheory.Frob.Lengths.Through",
+    "kind": "Definition",
+    "title": "Factorization after clearing a scalar",
+    "body": "<p>For two matrices \\(L,L'\\) over a commutative ring \\(O\\) with finite index sets, write \\(L\\preceq L'\\) if there exist \\(d\\in O\\) with \\(d\\ne0\\) and matrices \\(P,Q\\) over \\(O\\) of compatible sizes such that for every map \\(\\rho\\colon O\\to R\\) of commutative rings,</p><div class=\"formula\">\\(\\rho(d)\\rho_*L=(\\rho_*P)(\\rho_*L')(\\rho_*Q).\\)</div><p>The same scalar and matrices must work for all coefficient rings, so <a href=\"#X003734N00005\">the counting inequality</a> can be applied uniformly to finite reductions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003734N00007",
+    "start": 51,
+    "end": 77,
+    "name": "PCurvatureTheory.Frob.Lengths.exists_through",
+    "kind": "Theorem",
+    "title": "Comparison with an identity matrix over a domain",
+    "body": "<p>Let \\(L\\) be a matrix with finite index sets over a domain \\(O\\). There exists \\(r\\ge0\\) such that \\(L\\preceq1_r\\) and \\(1_r\\preceq L\\) in <a href=\"#X003734N00006\">the factorization relation</a>.</p>",
+    "proof": "<p>Pass to the fraction field \\(K\\). A factorization \\(L=PL'Q\\) over \\(K\\) for two matrices over \\(O\\) implies \\(L\\preceq L'\\). In fact, clear the finitely many denominators of \\(P,Q\\) separately by nonzero \\(a,b\\in O\\) to obtain matrices \\(P'=aP\\), \\(Q'=bQ\\) over \\(O\\). Then \\(baL=P'L'Q'\\) by injectivity into \\(K\\). The identity persists under every coefficient map and \\(ba\\ne0\\).</p><p>Over \\(K\\) choose coordinates on the image of \\(L\\), of dimension \\(r\\). The map decomposes as \\(L=AB\\), where \\(B\\) is the surjection onto these coordinates and \\(A\\) their inclusion into the target. Hence \\(L=A1_rB\\). Choose a left inverse \\(A'\\) to the injection \\(A\\) and a right inverse \\(B'\\) to the surjection \\(B\\). Then \\(1_r=A'LB'\\). Clearing denominators in both factorizations proves the result.</p>"
+  },
+  {
+    "id": "X003734N00008",
+    "start": 79,
+    "end": 99,
+    "name": "PCurvatureTheory.Frob.Lengths.size_rank",
+    "kind": "Theorem",
+    "title": "The leading term in the logarithmic image size",
+    "body": "<p>Let \\(O\\) be a commutative ring admitting an injective homomorphism \\(f\\colon O\\to k\\) into a field. Let \\(L\\) be a matrix over \\(O\\) with finite index sets. For each \\(m\\ge0\\) take a finite commutative ring \\(R_m\\) and \\(\\rho_m\\colon O\\to R_m\\). Suppose for every \\(d\\ne0\\) in \\(O\\) the cardinalities \\(\\#(R_m/(\\rho_m(d)))\\) are uniformly bounded in \\(m\\). Then some real \\(C\\) satisfies</p><div class=\"formula\">\\(\\left\\lvert\\ell((\\rho_m)_*L)-\\operatorname{rank}(f_*L)\\log\\#R_m\\right\\rvert\\le C\\quad\\text{for every }m.\\)</div>",
+    "proof": "<p>The embedding makes \\(O\\) a domain. For any <a href=\"#X003734N00006\">factorization</a> \\(L\\preceq L'\\) with scalar \\(d\\), the image \\(f(d)\\) is nonzero. Hence \\(f_*L\\) factors through \\(f_*L'\\) over the field after dividing by \\(f(d)\\), and its rank cannot exceed that of \\(f_*L'\\). Over \\(R_m\\) the <a href=\"#X003734N00005\">scalar count</a> gives</p><div class=\"formula\">\\(\\ell((\\rho_m)_*L)-\\ell((\\rho_m)_*L')\\le r\\log B_d,\\)</div><p>where \\(r\\) counts the rows of \\(L\\) and \\(B_d\\) bounds the positive quotient cardinalities.</p><p>Apply these comparisons in both directions between \\(L\\) and <a href=\"#X003734N00007\">an identity matrix</a> \\(1_s\\). The rank inequalities give \\(s=\\operatorname{rank}(f_*L)\\). The identity acts surjectively on \\(R_m^s\\), so its logarithmic size is \\(s\\log\\#R_m\\). Taking the larger of the two constant bounds proves the estimate.</p>"
+  }
+]

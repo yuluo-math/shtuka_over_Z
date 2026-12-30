@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X013682N00001",
+    "start": 15,
+    "end": 18,
+    "name": "GrothendieckKatz.Cauchy.taylorCoeff",
+    "kind": "Definition",
+    "title": "Taylor coefficients of the normalized solution",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(I\\) finite and \\(a=\\sum_{n\\geq0}a_n X^n\\in M_I(R[[X]])\\). To solve \\(Z'=Za\\) with \\(Z(0)=I\\), define matrices \\(T_n\\in M_I(R)\\) recursively by</p><div class=\"formula\">\\(T_0=I,\\qquad T_{n+1}=\\frac{1}{n+1}\\sum_{m=0}^n T_m a_{n-m}.\\)</div><p>The right side only involves previously determined coefficients. The rational scalar makes division by \\(n+1\\) available in \\(R\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013682N00002",
+    "start": 20,
+    "end": 22,
+    "name": "GrothendieckKatz.Cauchy.succ_smul_taylorCoeff",
+    "kind": "Lemma",
+    "title": "The coefficient recurrence without fractions",
+    "body": "<p>Let \\(a=\\sum a_n X^n\\) be a finite square matrix of series over a commutative \\(\\mathbb Q\\)-algebra. The <a href=\"#X013682N00001\">Taylor matrices</a> satisfy \\((n+1)T_{n+1}=\\sum_{m=0}^n T_m a_{n-m}\\) for every \\(n\\geq0\\).</p>",
+    "proof": "<p>Multiply the defining expression for \\(T_{n+1}\\) by the rational scalar \\(n+1\\). It cancels its inverse since \\(n+1\\ne0\\) in \\(\\mathbb Q\\). The index set of size \\(n+1\\) runs over precisely \\(0,\\ldots,n\\), giving the stated sum.</p>"
+  },
+  {
+    "id": "X013682N00003",
+    "start": 24,
+    "end": 25,
+    "name": "GrothendieckKatz.Cauchy.solution",
+    "kind": "Definition",
+    "title": "Assembling the formal solution",
+    "body": "<p>For a finite square matrix \\(a\\) over \\(R[[X]]\\), where \\(R\\) is a commutative \\(\\mathbb Q\\)-algebra, define \\(Z_a\\) entrywise by \\((Z_a)_{ij}=\\sum_{n\\geq0}(T_n)_{ij}X^n\\) using the <a href=\"#X013682N00001\">Taylor matrices</a>. Formal series allow the initial-value problem to be treated coefficient by coefficient.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013682N00004",
+    "start": 27,
+    "end": 30,
+    "name": "GrothendieckKatz.Cauchy.constantCoeff_solution",
+    "kind": "Lemma",
+    "title": "The initial condition",
+    "body": "<p>For a finite square matrix \\(a\\) of series over a commutative \\(\\mathbb Q\\)-algebra, the <a href=\"#X013682N00003\">formal solution matrix</a> satisfies \\(Z_a(0)=I\\).</p>",
+    "proof": "<p>The constant coefficient of entry \\((i,j)\\) is \\((T_0)_{ij}\\) by construction. The <a href=\"#X013682N00001\">initial step</a> sets \\(T_0=I\\), giving the result in every position.</p>"
+  },
+  {
+    "id": "X013682N00005",
+    "start": 32,
+    "end": 40,
+    "name": "GrothendieckKatz.Cauchy.derivative_solution",
+    "kind": "Proposition",
+    "title": "The differential equation for the formal solution",
+    "body": "<p>For a finite square matrix \\(a=\\sum a_nX^n\\) of series over a commutative \\(\\mathbb Q\\)-algebra, the <a href=\"#X013682N00003\">solution matrix</a> satisfies \\(Z_a'=Z_a a\\).</p>",
+    "proof": "<p>Fix indices \\(i,j\\) and a degree \\(n\\). The coefficient of \\(X^n\\) on the left is \\((n+1)(T_{n+1})_{ij}\\). The <a href=\"#X013682N00002\">coefficient recurrence</a> rewrites this as</p><div class=\"formula\">\\(\\sum_{m=0}^n\\sum_k (T_m)_{ik}(a_{n-m})_{kj}=\\sum_k\\sum_{m=0}^n (T_m)_{ik}(a_{n-m})_{kj}.\\)</div><p>The inner sum on the right is the coefficient of \\(X^n\\) in \\((Z_a)_{ik}a_{kj}\\) by the Cauchy product. Summing over \\(k\\) gives the coefficient in \\((Z_a a)_{ij}\\), proving the identity.</p>"
+  },
+  {
+    "id": "X013682N00006",
+    "start": 43,
+    "end": 48,
+    "name": "GrothendieckKatz.Cauchy.derivative_vecMul",
+    "kind": "Lemma",
+    "title": "Differentiating a row times a matrix",
+    "body": "<p>Let \\(R\\) be any commutative ring, \\(I\\) finite, \\(w\\) a row over \\(R[[X]]\\) indexed by \\(I\\) and \\(Z\\) a square matrix on \\(I\\) over that ring. Then \\((wZ)'=wZ'+w'Z\\).</p>",
+    "proof": "<p>For fixed \\(j\\), differentiate \\(\\sum_i w_i Z_{ij}\\). The formal product rule gives the two sums \\(\\sum_i w_i Z'_{ij}\\) and \\(\\sum_i w'_i Z_{ij}\\). These are the \\(j\\)th components of the indicated rows.</p>"
+  },
+  {
+    "id": "X013682N00007",
+    "start": 52,
+    "end": 57,
+    "name": "GrothendieckKatz.exists_fundamental_series",
+    "kind": "Proposition",
+    "title": "Existence of a fundamental matrix of power series",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra and \\(a\\) a finite square matrix over \\(R[[X]]\\). There exists a matrix \\(Z\\) of the same size with \\(\\det Z\\in R[[X]]^\\times\\) and \\(Z'=Za\\).</p>",
+    "proof": "<p>Take \\(Z=Z_a\\). It satisfies the <a href=\"#X013682N00005\">differential equation</a>. The constant coefficient map is a ring homomorphism and hence commutes with determinants. By the <a href=\"#X013682N00004\">initial condition</a>, the constant coefficient of \\(\\det Z\\) is \\(\\det I=1\\). This is a unit in \\(R\\), so the power series determinant is a unit as well.</p>"
+  },
+  {
+    "id": "X013682N00008",
+    "start": 59,
+    "end": 70,
+    "name": "GrothendieckKatz.exists_constants",
+    "kind": "Proposition",
+    "title": "Every solution row is a constant combination",
+    "body": "<p>Let \\(R\\) be a commutative \\(\\mathbb Q\\)-algebra, \\(I\\) finite and \\(a,Z\\in M_I(R[[X]])\\) with \\(\\det Z\\) a unit and \\(Z'=Za\\). If a row \\(z\\) over \\(R[[X]]\\) satisfies \\(z'=za\\), there is a row \\(c\\in R^I\\) such that \\(z=cZ\\), using the constant series embedding of \\(R\\).</p>",
+    "proof": "<p>Put \\(w=zZ^{-1}\\), so \\(z=wZ\\). The <a href=\"#X013682N00006\">row product rule</a> gives</p><div class=\"formula\">\\(za=z'=wZ'+w'Z=wZa+w'Z=za+w'Z.\\)</div><p>Subtract \\(za\\) and multiply on the right by \\(Z^{-1}\\) to get \\(w'=0\\). In each component the coefficient of \\(X^{m-1}\\) in \\(w'\\) is \\(m\\) times the coefficient of \\(X^m\\) in \\(w\\). For \\(m\\geq1\\) multiplication by \\(m\\) is injective in a \\(\\mathbb Q\\)-algebra, so every positive coefficient vanishes. Taking \\(c=w(0)\\) gives \\(w=c\\) and \\(z=cZ\\).</p>"
+  }
+]

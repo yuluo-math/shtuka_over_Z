@@ -1,13 +1,43 @@
 [
   {
+    "id": "X031088N00001",
+    "start": 9,
+    "end": 17,
+    "name": "PCurvatureTheory.Gain.factorial_smul_hasse",
+    "kind": "Theorem",
+    "title": "Ordinary and divided differentiation",
+    "body": "<p>Let \\(\\partial\\) denote the formal derivative on \\(\\mathbf C[[X]]\\) and \\(D^{[j]}\\) the <a href=\"#X013669N00022\">Hasse derivative</a>. For every \\(j\\in\\mathbf N\\), \\(j!\\,D^{[j]}=\\partial^j\\) as complex linear endomorphisms.</p>",
+    "proof": "<p>At \\(j=0\\) both operators are the identity by the coefficient formula. Suppose the identity holds at \\(j\\). For a series \\(y\\), the coefficient of degree \\(n\\) in \\(\\partial^j(\\partial y)\\) is</p><div class=\"formula\">\\(j!\\binom{n+j}{j}(n+j+1)[X^{n+j+1}]y.\\)</div><p>The identity \\((n+j+1)\\binom{n+j}{j}=(j+1)\\binom{n+j+1}{j+1}\\) turns this into the corresponding coefficient of \\((j+1)!\\,D^{[j+1]}y\\). Equality of every coefficient completes the induction.</p>"
+  },
+  {
+    "id": "X031088N00002",
+    "start": 19,
+    "end": 42,
+    "name": "PCurvatureTheory.Gain.hasseDeriv_mul_eq",
+    "kind": "Theorem",
+    "title": "Expressing a differentiated multiplier by commutators",
+    "body": "<p>For \\(Q\\in\\mathbf C[X]\\), \\(y\\in\\mathbf C[[X]]\\) and \\(n\\in\\mathbf N\\), let \\(Q^{[n]}\\) be the polynomial Hasse derivative. Then</p><div class=\"formula\">\\(Q^{[n]}y=\\sum_{j+i=n}(-1)^i D^{[j]}\\big(QD^{[i]}y\\big).\\)</div>",
+    "proof": "<p>Write \\(M_Q\\) for multiplication by \\(Q\\) on series. On endomorphisms let \\(L(T)=\\partial T\\) and \\(R(T)=T(-\\partial)\\), with products denoting composition. These operations commute. By the product rule, \\((L+R)(M_Q)=M_{Q'}\\), since the formal derivative of the series of a polynomial is its polynomial derivative. Induction gives \\((L+R)^n(M_Q)=M_{\\partial^n Q}\\).</p><p>Expand by the binomial theorem for commuting operators and apply to \\(y\\). Using \\(\\partial^n Q=n!Q^{[n]}\\) for polynomials and <a href=\"#X031088N00001\">the factorial identity</a> for series yields</p><div class=\"formula\">\\(n! Q^{[n]}y=\\sum_{j+i=n}\\binom nj(-1)^i j!\\,i!\\, D^{[j]}\\big(QD^{[i]}y\\big).\\)</div><p>Since \\(\\binom nj j!\\,i!=n!\\) and this scalar is nonzero in \\(\\mathbf C\\), cancellation proves the identity.</p>"
+  },
+  {
+    "id": "X031088N00003",
+    "start": 44,
+    "end": 47,
+    "name": "PCurvatureTheory.Gain.C_eval_eq",
+    "kind": "Theorem",
+    "title": "A constant from polynomial Hasse derivatives",
+    "body": "<p>Let \\(Q\\in\\mathbf C[X]\\), \\(a\\in\\mathbf C\\) and \\(D\\in\\mathbf N\\) with \\(\\operatorname{natdeg}Q&lt;D\\), where the natural degree of zero is taken as zero. As polynomials,</p><div class=\"formula\">\\(Q(a)=\\sum_{n=0}^{D-1}(a-X)^n Q^{[n]}(X).\\)</div>",
+    "proof": "<p>Fix any \\(z\\in\\mathbf C\\). The translated polynomial \\(Q(z+T)\\) has natural degree below \\(D\\), and the coefficient of \\(T^n\\) is \\(Q^{[n]}(z)\\) by the Taylor coefficient formula. Substitution of \\(T=a-z\\) gives the displayed equality at \\(X=z\\). Since \\(\\mathbf C\\) is infinite, agreement at every \\(z\\) proves equality of polynomials.</p>"
+  },
+  {
     "id": "X031088N00004",
     "start": 49,
     "end": 51,
     "name": "PCurvatureTheory.Gain.norm_coeff_le_mahler",
     "kind": "Theorem",
-    "title": "A bound for coefficients by Mahler measure",
-    "body": "<p>If Q is a complex polynomial of degree at most k, the norm of each coefficient is at most 2<sup>k</sup>M(Q), where M(Q) denotes its Mahler measure.</p>",
-    "proof": "<p>Use the coefficient estimate with multiplier given by the corresponding binomial coefficient in degree d = natDegree Q. This coefficient is bounded by 2<sup>d</sup> ≤ 2<sup>k</sup>. Multiplication by the nonnegative Mahler measure preserves the bound.</p>"
+    "title": "A coefficient bound by Mahler measure",
+    "body": "<p>For a complex polynomial \\(Q\\) with natural degree at most \\(k\\) and every \\(j\\in\\mathbf N\\), one has</p><div class=\"formula\">\\(\\lvert[X^j]Q\\rvert\\le2^k M(Q),\\)</div><p>where \\(M(Q)\\) is the Mahler measure of \\(Q\\).</p>",
+    "proof": "<p>Write \\(d\\) for the natural degree. The coefficient estimate in terms of Mahler measure gives \\(\\lvert[X^j]Q\\rvert\\le\\binom dj M(Q)\\). The binomial coefficient is at most \\(2^d\\), the sum of all binomial coefficients in degree \\(d\\), with the convention that it vanishes for \\(j&gt;d\\). Since \\(d\\le k\\) and \\(M(Q)\\ge0\\), multiplication preserves \\(\\binom dj\\le2^d\\le2^k\\).</p>"
   },
   {
     "id": "X031088N00005",
@@ -16,7 +46,7 @@
     "name": "PCurvatureTheory.Gain.exists_mahler_le",
     "kind": "Theorem",
     "title": "Controlling Mahler measure by one value on the unit disc",
-    "body": "<p>Let Q be a complex polynomial with natural degree strictly below D. Some a ∈ ℂ with |a| ≤ 1 satisfies M(Q) ≤ D |Q(a)|.</p>",
-    "proof": "<p>Choose a point maximizing |Q| on the compact closed unit disc. Mahler measure is bounded by the sum of the norms of the coefficients. Only indices below D contribute. By the coefficient estimate for the holomorphic function Q on the unit disc, each such norm is at most |Q(a)|. Adding the D bounds proves the claim.</p>"
+    "body": "<p>Let \\(Q\\in\\mathbf C[X]\\) have natural degree strictly below \\(D\\in\\mathbf N\\). There exists \\(a\\in\\mathbf C\\) with \\(\\lvert a\\rvert\\le1\\) and \\(M(Q)\\le D\\lvert Q(a)\\rvert\\).</p>",
+    "proof": "<p>Choose \\(a\\) maximizing \\(\\lvert Q\\rvert\\) on the compact closed unit disc. The Mahler measure is at most the sum of the absolute values of the coefficients, and all coefficients of index at least \\(D\\) vanish. On the open unit disc \\(Q\\) is holomorphic and bounded by \\(\\lvert Q(a)\\rvert\\). By <a href=\"#X013669N00016\">the Taylor coefficient estimate</a> at radius one and <a href=\"#X013669N00021\">the Taylor series of a polynomial</a>, every coefficient has absolute value at most \\(\\lvert Q(a)\\rvert\\). Summing over the \\(D\\) possible indices yields the assertion.</p>"
   }
 ]
