@@ -5,8 +5,8 @@
     "end": 14,
     "name": "ShtukaTheory.Model.rename",
     "kind": "Definition",
-    "title": "Renaming variables in lattice formulas",
-    "body": "<p>For f ∶ A → B let f∗ send <a href=\"#X046172N00036\">lattice formulas</a> on A to formulas on B. Replace each variable a by f(a) and apply the rule recursively to the two operands of each meet or join.</p>",
+    "title": "Renaming the variables of a lattice formula",
+    "body": "<p>For sets \\(A,B\\) and a map \\(f:A\\to B\\), let \\(f_*p\\) denote the <a href=\"#X046172N00036\">lattice formula</a> obtained from \\(p\\) by replacing each variable \\([a]\\) by \\([f(a)]\\). Define the operation recursively, with \\(f_*(p\\wedge q)=f_*p\\wedge f_*q\\) and \\(f_*(p\\vee q)=f_*p\\vee f_*q\\). This changes the names of the variables while retaining the order and type of every lattice operation.</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 20,
     "name": "ShtukaTheory.Model.eval_rename",
     "kind": "Lemma",
-    "title": "Evaluation of a renamed formula",
-    "body": "<p>For a lattice M and g ∶ B → M, <a href=\"#X046172N00037\">evaluating</a> the <a href=\"#X046665N00001\">renamed formula</a> f∗p at g gives p evaluated at g ∘ f.</p>",
-    "proof": "<p>It holds on variables by definition. Both evaluations take the meet or join of the corresponding values, so induction completes the proof.</p>"
+    "title": "Evaluation after renaming",
+    "body": "<p>For maps \\(f:A\\to B\\) and \\(g:B\\to M\\) to a lattice \\(M\\), and any formula \\(p\\) on \\(A\\), the <a href=\"#X046172N00037\">evaluation</a> of the <a href=\"#X046665N00001\">renamed formula</a> satisfies \\((f_*p)(g)=p(g\\circ f)\\).</p>",
+    "proof": "<p>For \\(p=[a]\\) both sides give \\(g(f(a))\\). For a meet apply the induction identities to its two parts and take their meet in \\(M\\). For a join take the join of those same two induction identities. These three cases exhaust the formulas.</p>"
   },
   {
     "id": "X046665N00003",
@@ -25,9 +25,9 @@
     "end": 23,
     "name": "ShtukaTheory.Model.rename_rename",
     "kind": "Lemma",
-    "title": "Composition of renamings",
-    "body": "<p>For f ∶ A → B and g ∶ B → C we have <a href=\"#X046665N00001\">g∗(f∗p)</a> = (g ∘ f)∗p.</p>",
-    "proof": "<p>The variable a becomes g(f(a)). Both constructions preserve meets and joins, so induct on p.</p>"
+    "title": "Composition of variable changes",
+    "body": "<p>Let \\(f:A\\to B\\) and \\(g:B\\to C\\). For any formula \\(p\\) on \\(A\\), <a href=\"#X046665N00001\">renaming</a> twice gives \\(g_*(f_*p)=(g\\circ f)_*p\\).</p>",
+    "proof": "<p>On a variable \\([a]\\) both formulas are \\([g(f(a))]\\). For either binary operation, each renaming keeps the operation and acts on its two arguments. The induction hypothesis identifies both resulting arguments, so the resulting formulas agree.</p>"
   },
   {
     "id": "X046665N00004",
@@ -35,9 +35,9 @@
     "end": 27,
     "name": "ShtukaTheory.Model.map_eval",
     "kind": "Lemma",
-    "title": "Passing a lattice map through evaluation",
-    "body": "<p>If g ∶ M → N preserves binary meets and joins, then g(p(f)) = p(g ∘ f) for every <a href=\"#X046172N00037\">evaluation</a> f ∶ A → M.</p>",
-    "proof": "<p>The identity is immediate for variables. In the meet and join cases apply the respective preservation property and the induction hypotheses.</p>"
+    "title": "Preserving a formula under a lattice map",
+    "body": "<p>For lattices \\(M,N\\), suppose \\(g:M\\to N\\) preserves binary meets and joins. Then for every assignment \\(f:A\\to M\\) and every formula \\(p\\) on \\(A\\), <a href=\"#X046172N00037\">evaluation</a> satisfies \\(g(p(f))=p(g\\circ f)\\).</p>",
+    "proof": "<p>The variable case is the equality \\(g(f(a))=(g\\circ f)(a)\\). At a meet, preservation by \\(g\\) reduces the assertion to the two induction identities for its arguments. At a join use preservation of joins and the same induction identities.</p>"
   },
   {
     "id": "X046665N00005",
@@ -45,9 +45,9 @@
     "end": 33,
     "name": "ShtukaTheory.Model.eval_le",
     "kind": "Theorem",
-    "title": "An upper bound survives every lattice formula",
-    "body": "<p>Let f assign lattice elements to variables in α. If f(a) ≤ x for every a, then the value at f of every formula built from variables by binary meets and joins is at most x.</p>",
-    "proof": "<p>Induct on the formula. For a variable use the assumption. A meet is at most its left input, which is at most x by induction. For a join both inputs are at most x by induction, so their join is as well.</p>",
+    "title": "A common upper bound survives evaluation",
+    "body": "<p>Let \\(M\\) be a lattice, \\(f:A\\to M\\) and \\(x\\in M\\). If \\(f(a)\\le x\\) for every \\(a\\), then every <a href=\"#X046172N00036\">formula</a> \\(p\\) on \\(A\\) satisfies \\(p(f)\\le x\\).</p>",
+    "proof": "<p>Induct on \\(p\\). A variable uses the hypothesis. At a meet use the bound on the first argument, since the meet lies below that argument. At a join both arguments are bounded by \\(x\\), so their least upper bound is also bounded by \\(x\\).</p>",
     "sources": [
       [
         "ShtukaTheory.Formula",
@@ -71,9 +71,9 @@
     "end": 39,
     "name": "ShtukaTheory.Model.le_eval",
     "kind": "Theorem",
-    "title": "A lower bound survives every lattice formula",
-    "body": "<p>Let f assign lattice elements to variables in α. If x ≤ f(a) for every a, then x is at most the value at f of every formula built from variables by binary meets and joins.</p>",
-    "proof": "<p>Induct on the formula. Variables satisfy the hypothesis. The two induction bounds imply the bound for the meet. For a join it suffices that the left input is at least x, since it lies below the join.</p>",
+    "title": "A common lower bound survives evaluation",
+    "body": "<p>Let \\(M\\) be a lattice, \\(f:A\\to M\\) and \\(x\\in M\\). If \\(x\\le f(a)\\) for every \\(a\\), then every <a href=\"#X046172N00036\">formula</a> \\(p\\) on \\(A\\) satisfies \\(x\\le p(f)\\).</p>",
+    "proof": "<p>For a variable the assertion is assumed. At a meet the two induction bounds place \\(x\\) below both arguments, hence below their greatest lower bound. At a join \\(x\\) is below the first argument and thus below the join.</p>",
     "sources": [
       [
         "ShtukaTheory.Formula",
@@ -97,8 +97,8 @@
     "end": 45,
     "name": "ShtukaTheory.Model.Below",
     "kind": "Definition",
-    "title": "Inequality in every monotone interpretation",
-    "body": "<p>For formulas p,q with variables in the complete rank lattice L, write p ≼ q if in every lattice M and under every monotone assignment f ∶ L → M the value of p is ≤ the value of q.</p>",
+    "title": "Universal order of formulas",
+    "body": "<p>For a complete rank lattice \\(L\\) complete in rank distance and formulas \\(p,q\\) on its underlying set, write \\(p\\preceq q\\) when for every lattice \\(M\\) and every monotone assignment \\(f:L\\to M\\) one has \\(p(f)\\le q(f)\\) under <a href=\"#X046172N00037\">evaluation</a>. This tests inequalities using only the order of the original variables, without requiring \\(f\\) to preserve the lattice operations.</p>",
     "proof": "",
     "sources": [
       [
@@ -123,8 +123,8 @@
     "end": 49,
     "name": "ShtukaTheory.Model.Free",
     "kind": "Definition",
-    "title": "The free lattice on the ordered set of generators",
-    "body": "<p>Form the quotient Free(L) of lattice formulas in variables from L, identifying two formulas exactly when their evaluations agree for every monotone assignment into every lattice. Equivalently the two <a href=\"#X046665N00007\">universal inequalities</a> hold in opposite directions.</p>",
+    "title": "The lattice freely generated by an ordered set of variables",
+    "body": "<p>For \\(L\\) as in <a href=\"#X046665N00007\">the universal order</a>, define \\(\\mathfrak F(L)\\) as the quotient of the formulas on \\(L\\) by equality under every monotone assignment into every lattice. Equivalently, \\(p\\) and \\(q\\) are identified when \\(p\\preceq q\\) and \\(q\\preceq p\\). This is an equivalence relation because equality of evaluations is reflexive, symmetric and transitive for each assignment.</p>",
     "proof": "",
     "sources": [
       [
@@ -156,8 +156,8 @@
     "end": 53,
     "name": "ShtukaTheory.Model.Free.mk",
     "kind": "Definition",
-    "title": "The class of a lattice formula",
-    "body": "<p>Write [p] for the element of <a href=\"#X046665N00008\">Free(L)</a> represented by p.</p>",
+    "title": "The class of a formula",
+    "body": "<p>For a formula \\(p\\) on \\(L\\) let \\(\\langle p\\rangle\\) denote its class in the <a href=\"#X046665N00008\">free lattice</a>. This sends the formal expression to its universal evaluation class.</p>",
     "proof": "",
     "sources": [
       [
@@ -175,9 +175,9 @@
     "end": 55,
     "name": "ShtukaTheory.Model.Free.mk_surjective",
     "kind": "Lemma",
-    "title": "Every free element has a formula",
-    "body": "<p>The map <a href=\"#X046665N00009\">p ↦ [p]</a> onto <a href=\"#X046665N00008\">Free(L)</a> is surjective.</p>",
-    "proof": "<p>The free lattice is a quotient of formulas, and each class has a representative.</p>"
+    "title": "Every class is represented by a formula",
+    "body": "<p>The <a href=\"#X046665N00009\">class map</a> onto \\(\\mathfrak F(L)\\) is surjective.</p>",
+    "proof": "<p>Every element of the <a href=\"#X046665N00008\">quotient</a> is by construction an equivalence class of some formula \\(p\\). That class is the image of \\(p\\) under the class map.</p>"
   },
   {
     "id": "X046665N00011",
@@ -186,28 +186,28 @@
     "name": "ShtukaTheory.Model.Free.eval",
     "kind": "Construction",
     "title": "Evaluation on the free lattice",
-    "body": "<p>A monotone f ∶ L → M to any lattice defines a map <a href=\"#X046665N00008\">Free(L)</a> → M by [p] ↦ <a href=\"#X046172N00037\">p(f)</a>.</p>",
-    "proof": "<p>The equivalence relation tests all monotone evaluations. In particular equivalent representatives have the same value for f.</p>"
+    "body": "<p>For any lattice \\(M\\) and monotone \\(f:L\\to M\\) define \\(\\widehat f:\\mathfrak F(L)\\to M\\) by \\(\\widehat f(\\langle p\\rangle)=p(f)\\), using <a href=\"#X046172N00037\">formula evaluation</a>.</p>",
+    "proof": "<p>If \\(\\langle p\\rangle=\\langle q\\rangle\\) in the <a href=\"#X046665N00008\">free lattice</a>, then every monotone assignment gives identical evaluations. This applies to \\(f\\) itself and proves independence of the representative.</p>"
   },
   {
     "id": "X046665N00012",
     "start": 59,
     "end": 71,
-    "name": "instance : Lattice (Free L)",
+    "name": "Instance at 59",
     "kind": "Construction",
-    "title": "Lattice structure on formula classes",
-    "body": "<p>On <a href=\"#X046665N00008\">Free(L)</a> put x ≤ y if every <a href=\"#X046665N00011\">monotone evaluation</a> sends x below y. Take joins and meets by forming them on representatives.</p>",
-    "proof": "<p>Reflexivity and transitivity follow under every evaluation. Mutual comparison means equality under all evaluations and hence equality in the quotient. Evaluation respects the two operations on formulas, so they descend to classes and satisfy the universal upper and lower bound laws pointwise.</p>"
+    "title": "Order and lattice operations on formula classes",
+    "body": "<p>Equip the <a href=\"#X046665N00008\">free lattice</a> with \\(x\\le y\\) if \\(\\widehat f(x)\\le\\widehat f(y)\\) for every <a href=\"#X046665N00011\">evaluation</a>. The meet and join of \\(\\langle p\\rangle,\\langle q\\rangle\\) are the classes of \\(p\\wedge q\\) and \\(p\\vee q\\).</p>",
+    "proof": "<p>Reflexivity and transitivity hold after each evaluation. Mutual inequalities give equality of evaluations by antisymmetry in each target, hence equality of classes. The two operations are well defined because equivalent arguments have equal evaluations, so their meets and joins do as well. In each target the evaluated join dominates both inputs and lies below any common upper bound. This proves the same two properties for the class of the join in the universal order. The evaluated meet is below both inputs and above every common lower bound, giving the meet law for its class.</p>"
   },
   {
     "id": "X046665N00013",
     "start": 73,
     "end": 77,
-    "name": "instance : BoundedOrder (Free L)",
+    "name": "Instance at 73",
     "kind": "Construction",
-    "title": "Bounds of the free lattice",
-    "body": "<p>The top and bottom of <a href=\"#X046665N00012\">the free lattice</a> are the classes of the variables indexed by ⊤ and ⊥ in L.</p>",
-    "proof": "<p>Under any monotone evaluation, all variable values lie between the images of the original bounds. By <a href=\"#X046665N00005\">the upper bound</a> and <a href=\"#X046665N00006\">the lower bound</a> for formulas, the same holds for every class.</p>"
+    "title": "Extrema of the free lattice",
+    "body": "<p>For the <a href=\"#X046665N00012\">lattice of formula classes</a>, the least and greatest elements are \\(\\langle[\\bot_L]\\rangle\\) and \\(\\langle[\\top_L]\\rangle\\) respectively.</p>",
+    "proof": "<p>For each monotone assignment \\(f:L\\to M\\), \\(f(\\bot_L)\\le f(X)\\le f(\\top_L)\\) for every \\(X\\). By the <a href=\"#X046665N00005\">upper</a> and <a href=\"#X046665N00006\">lower</a> evaluation bounds, every formula value lies between these two values. Thus the indicated classes bound every formula class in the universal order.</p>"
   },
   {
     "id": "X046665N00014",
@@ -216,7 +216,7 @@
     "name": "ShtukaTheory.Model.Shares",
     "kind": "Definition",
     "title": "Shares on formulas",
-    "body": "<p>A system of shares assigns a real number ν(p) to every lattice formula p on L. The assignment respects <a href=\"#X046665N00007\">universal inequality</a>, satisfies ν(p ∧ q) + ν(p ∨ q) = ν(p) + ν(q), and has ν(X) = rk(X) on the formula consisting of the single variable X.</p>",
+    "body": "<p>For a complete rank lattice \\(L\\) complete in rank distance, a system of shares is a real-valued function \\(\\nu\\) on formulas on \\(L\\), monotone for <a href=\"#X046665N00007\">universal order</a>, satisfying</p><div class=\"formula\">\\(\\nu(p\\wedge q)+\\nu(p\\vee q)=\\nu(p)+\\nu(q),\\qquad \\nu([X])=\\operatorname{rk}X\\)</div><p>for all formulas \\(p,q\\) and all \\(X\\in L\\). It specifies ranks for expressions in the generators, including those involving several variables.</p>",
     "proof": "",
     "sources": [
       [
@@ -241,9 +241,9 @@
     "end": 94,
     "name": "ShtukaTheory.Model.Shares.val",
     "kind": "Construction",
-    "title": "A valuation on the free lattice",
-    "body": "<p>Every <a href=\"#X046665N00014\">system of shares</a> gives a valuation v on <a href=\"#X046665N00008\">Free(L)</a> with v([p]) = ν(p).</p>",
-    "proof": "<p>Equivalent formulas are universally below each other, so monotonicity of ν gives equal values. This defines a map on the quotient. For representatives p,q the order relation supplies exactly the universal inequality required to compare their values, and the meet-and-join identity is the stipulated identity for ν.</p>",
+    "title": "The valuation defined by shares",
+    "body": "<p>A <a href=\"#X046665N00014\">system of shares</a> \\(\\nu\\) defines a monotone modular valuation \\(v\\) on the <a href=\"#X046665N00008\">free lattice</a> by \\(v(\\langle p\\rangle)=\\nu(p)\\).</p>",
+    "proof": "<p>Universally equal formulas satisfy the universal inequalities in both directions. Monotonicity of \\(\\nu\\) gives equality of their values, so \\(v\\) is well defined. The order on classes is the universal one, making \\(v\\) monotone. Meets and joins are represented by the corresponding operations on formulas, so modularity is precisely the share identity.</p>",
     "sources": [
       [
         "ShtukaTheory.Model.Shares",
@@ -281,39 +281,39 @@
     "end": 96,
     "name": "ShtukaTheory.Model.Shares.Lat",
     "kind": "Definition",
-    "title": "The rank lattice of a share function",
-    "body": "<p>For <a href=\"#X046665N00014\">shares</a> s on a complete rank lattice L, write L<sub>s</sub> for <a href=\"#X045593N00005\">the completion</a> of <a href=\"#X046665N00008\">Free(L)</a> with respect to <a href=\"#X046665N00015\">the induced valuation</a>.</p>",
+    "title": "The rank lattice associated with shares",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> \\(\\nu\\) on \\(L\\), let \\(L_\\nu\\) be the <a href=\"#X045593N00005\">lattice completion</a> of the <a href=\"#X046665N00008\">free lattice</a> for its <a href=\"#X046665N00015\">valuation</a> \\(v\\). The completion supplies a complete metric lattice in which evaluations of the generators will realize the prescribed ranks.</p>",
     "proof": ""
   },
   {
     "id": "X046665N00017",
     "start": 98,
     "end": 98,
-    "name": "instance : CompleteLattice s.Lat",
+    "name": "Instance at 98",
     "kind": "Construction",
-    "title": "Completeness of the lattice operations",
-    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> L<sub>s</sub> is a complete lattice.</p>",
-    "proof": "<p>Use <a href=\"#X045593N00006\">the complete lattice structure</a> of the valuation completion.</p>"
+    "title": "Order completeness of the share lattice",
+    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> \\(L_\\nu\\) carries a complete lattice structure.</p>",
+    "proof": "<p>Use <a href=\"#X045593N00006\">the complete lattice structure of the completion</a> with \\(v\\) the valuation of the prescribed shares. This supplies joins and meets of arbitrary subsets of \\(L_\\nu\\).</p>"
   },
   {
     "id": "X046665N00018",
     "start": 99,
     "end": 99,
-    "name": "instance : GaussianFoundations.RankLattice s.Lat",
+    "name": "Instance at 99",
     "kind": "Construction",
     "title": "Rank on the share lattice",
-    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> L<sub>s</sub> carries a rank lattice structure.</p>",
-    "proof": "<p>It inherits <a href=\"#X045593N00007\">the rank structure</a> of the valuation completion, with rank on the dense image given by <a href=\"#X045593N00010\">valuation relative to the bottom</a>.</p>"
+    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> \\(L_\\nu\\) has a rank lattice structure whose rank on the image of a class \\(x\\) is \\(v(x)-v(\\bot)\\).</p>",
+    "proof": "<p>Use <a href=\"#X045593N00007\">the rank lattice structure of the completion</a> for the valuation \\(v\\). The stated normalization on the original classes is <a href=\"#X045593N00010\">the completion rank formula</a>.</p>"
   },
   {
     "id": "X046665N00019",
     "start": 100,
     "end": 100,
-    "name": "instance : CompleteSpace s.Lat",
+    "name": "Instance at 100",
     "kind": "Construction",
     "title": "Metric completeness of the share lattice",
-    "body": "<p>The rank metric on <a href=\"#X046665N00016\">L<sub>s</sub></a> is complete.</p>",
-    "proof": "<p>Use <a href=\"#X045593N00008\">metric completeness</a> of the valuation completion.</p>"
+    "body": "<p>The <a href=\"#X046665N00016\">share lattice</a> \\(L_\\nu\\) is complete for its rank distance.</p>",
+    "proof": "<p>The <a href=\"#X045593N00008\">metric completeness of the lattice completion</a> applies to \\(v\\). Its rank lattice is the one defining the rank distance on \\(L_\\nu\\), so every Cauchy sequence for this distance converges in \\(L_\\nu\\).</p>"
   },
   {
     "id": "X046665N00020",
@@ -321,9 +321,9 @@
     "end": 104,
     "name": "ShtukaTheory.Model.Shares.val_sub",
     "kind": "Theorem",
-    "title": "Normalization at the bottom of the free lattice",
-    "body": "<p>Let ν be a <a href=\"#X046665N00014\">system of shares</a> and v its <a href=\"#X046665N00015\">valuation on the free lattice</a>. Then v([p]) − v(⊥) = ν(p).</p>",
-    "proof": "<p>The bottom of the free lattice is represented by the variable ⊥ of L. Thus the left side equals ν(p) minus the share of this variable. That share is rk(⊥) = 0 by the rank condition.</p>",
+    "title": "The valuation at bottom vanishes",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> \\(\\nu\\) and the <a href=\"#X046665N00015\">induced valuation</a> \\(v\\), every formula \\(p\\) satisfies \\(v(\\langle p\\rangle)-v(\\bot)=\\nu(p)\\).</p>",
+    "proof": "<p>The first term is \\(\\nu(p)\\) by definition. By <a href=\"#X046665N00013\">the description of bottom</a>, \\(v(\\bot)=\\nu([\\bot_L])=\\operatorname{rk}\\bot_L=0\\) using the variable identity for shares. Subtract zero.</p>",
     "sources": [
       [
         "ShtukaTheory.Model.Shares",
@@ -354,9 +354,9 @@
     "end": 108,
     "name": "ShtukaTheory.Model.Shares.sub",
     "kind": "Construction",
-    "title": "The canonical map into the share lattice",
-    "body": "<p>For <a href=\"#X046665N00014\">shares</a> s send X ∈ L to j(X) in <a href=\"#X046665N00016\">L<sub>s</sub></a> by taking the free class of the variable X and then its <a href=\"#X045593N00009\">completion image</a>. This defines a flag map.</p>",
-    "proof": "<p>Monotone evaluations show the variable map is monotone. The free top is <a href=\"#X046665N00013\">the top variable</a> and the completion map preserves top. By <a href=\"#X045593N00010\">the completion rank formula</a> and <a href=\"#X046665N00020\">normalization</a>, the rank is s(X) = rk X, so use <a href=\"#X015800N00010\">the rank-preserving construction</a>.</p>"
+    "title": "A rank-preserving map into the share lattice",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> \\(\\nu\\), let \\(j:\\mathfrak F(L)\\to L_\\nu\\) be the <a href=\"#X045593N00009\">canonical map</a> into the <a href=\"#X046665N00016\">share lattice</a>. Define \\(\\iota_\\nu(X)=j(\\langle[X]\\rangle)\\). This gives a flag map from \\(L\\) to \\(L_\\nu\\).</p>",
+    "proof": "<p>When \\(X\\le Y\\), every monotone assignment takes the corresponding variables to ordered values, so their classes are ordered. Applying \\(j\\) preserves this order. By <a href=\"#X046665N00013\">the extrema formula</a> and preservation of top by \\(j\\), \\(\\iota_\\nu(\\top)=\\top\\). By <a href=\"#X045593N00010\">the completion rank formula</a> and <a href=\"#X046665N00020\">normalization</a>, its rank at \\(X\\) is \\(\\nu([X])=\\operatorname{rk}X\\). Thus the <a href=\"#X015800N00010\">rank-preserving flag map construction</a> applies.</p>"
   },
   {
     "id": "X046665N00022",
@@ -364,9 +364,9 @@
     "end": 114,
     "name": "ShtukaTheory.Model.Shares.eval_sub",
     "kind": "Lemma",
-    "title": "A formula in the canonical images",
-    "body": "<p>For every formula p, evaluation at <a href=\"#X046665N00021\">j</a> equals the <a href=\"#X045593N00009\">completion image</a> of <a href=\"#X046665N00009\">[p]</a>.</p>",
-    "proof": "<p>The two constructions agree on variables. The completion map preserves meets and joins. Apply induction to the operands of each formula.</p>"
+    "title": "Evaluation of the generators in the share lattice",
+    "body": "<p>For any formula \\(p\\) on \\(L\\), <a href=\"#X046665N00021\">evaluation on the generators</a> satisfies \\(p(\\iota_\\nu)=j(\\langle p\\rangle)\\), where \\(j\\) is the <a href=\"#X045593N00009\">canonical completion map</a> and \\(\\langle p\\rangle\\) is the <a href=\"#X046665N00009\">formula class</a>.</p>",
+    "proof": "<p>For a variable the identity defines \\(\\iota_\\nu\\). At a meet, apply the two induction identities and use preservation of meets by \\(j\\) to obtain the image of the meet class. At a join, preservation of joins by \\(j\\) gives the same conclusion with the join class.</p>"
   },
   {
     "id": "X046665N00023",
@@ -374,9 +374,9 @@
     "end": 117,
     "name": "ShtukaTheory.Model.Shares.len_eval",
     "kind": "Lemma",
-    "title": "The rank of a formula is its share",
-    "body": "<p>For every p, rk(p(<a href=\"#X046665N00021\">j</a>)) = <a href=\"#X046665N00014\">s(p)</a>.</p>",
-    "proof": "<p>Use <a href=\"#X046665N00022\">evaluation in the completion</a>, then <a href=\"#X045593N00010\">the rank formula</a> and <a href=\"#X046665N00020\">the normalized valuation</a>.</p>"
+    "title": "Shares are ranks of evaluated formulas",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> \\(\\nu\\) and the <a href=\"#X046665N00021\">generator map</a>, \\(\\operatorname{rk}(p(\\iota_\\nu))=\\nu(p)\\) for every formula \\(p\\).</p>",
+    "proof": "<p>By <a href=\"#X046665N00022\">evaluation on generators</a>, the argument of the rank is \\(j(\\langle p\\rangle)\\). Its rank is <a href=\"#X045593N00010\">the valuation difference</a> \\(v(\\langle p\\rangle)-v(\\bot)\\), equal to \\(\\nu(p)\\) by <a href=\"#X046665N00020\">normalization</a>.</p>"
   },
   {
     "id": "X046665N00024",
@@ -384,9 +384,9 @@
     "end": 121,
     "name": "ShtukaTheory.Model.Shares.dense",
     "kind": "Lemma",
-    "title": "Formula values are dense",
-    "body": "<p>The values p(<a href=\"#X046665N00021\">j</a>) for all formulas p form a dense subset of <a href=\"#X046665N00016\">L<sub>s</sub></a>.</p>",
-    "proof": "<p>By <a href=\"#X046665N00022\">the evaluation identity</a> and <a href=\"#X046665N00010\">surjectivity of formula classes</a>, their range is the <a href=\"#X045593N00011\">dense image of the free lattice</a>.</p>"
+    "title": "Evaluated formulas are dense",
+    "body": "<p>The values \\(p(\\iota_\\nu)\\) of all formulas under the <a href=\"#X046665N00021\">generator map</a> form a dense subset of the <a href=\"#X046665N00016\">share lattice</a>.</p>",
+    "proof": "<p>By <a href=\"#X046665N00022\">evaluation on generators</a>, these values are \\(j(\\langle p\\rangle)\\). Since <a href=\"#X046665N00010\">every class has a representative</a>, the range is the full image of the canonical completion map \\(j\\). This image is <a href=\"#X045593N00011\">dense</a>.</p>"
   },
   {
     "id": "X046665N00025",
@@ -394,9 +394,9 @@
     "end": 123,
     "name": "ShtukaTheory.Model.Shares.grade",
     "kind": "Lemma",
-    "title": "The canonical map preserves rank",
-    "body": "<p>The map <a href=\"#X046665N00021\">j</a> is a <a href=\"#X015800N00046\">specialization</a>. Thus rk(j(X)) = rk X for every X.</p>",
-    "proof": "<p>Apply <a href=\"#X046665N00023\">the formula rank identity</a> to the variable X and use <a href=\"#X046665N00014\">the variable axiom</a>.</p>"
+    "title": "The generator map preserves rank",
+    "body": "<p>For every <a href=\"#X046665N00014\">system of shares</a> the <a href=\"#X046665N00021\">generator map</a> \\(\\iota_\\nu\\) is a <a href=\"#X015800N00046\">rank-preserving flag map</a>.</p>",
+    "proof": "<p>Apply the <a href=\"#X046665N00023\">rank formula for evaluated expressions</a> to \\([X]\\). Its evaluation is \\(\\iota_\\nu X\\), and its share is \\(\\operatorname{rk}X\\) by the variable rule.</p>"
   },
   {
     "id": "X046665N00026",
@@ -404,9 +404,9 @@
     "end": 132,
     "name": "ShtukaTheory.Model.Shares.exists_lift",
     "kind": "Theorem",
-    "title": "The extension property of a share lattice",
-    "body": "<p>Let g ∶ L → M be a monotone map of complete rank lattices with complete rank metrics, preserving top. Suppose rk(p(g)) = <a href=\"#X046665N00014\">s(p)</a> for every formula p. Then there is a <a href=\"#X015800N00047\">flag embedding</a> e ∶ <a href=\"#X046665N00016\">L<sub>s</sub></a> → M satisfying e(<a href=\"#X046665N00021\">j</a>(X)) = g(X) for every X.</p>",
-    "proof": "<p>Use <a href=\"#X046665N00011\">evaluation at g</a> on the free lattice. It preserves meets and top. By <a href=\"#X046665N00010\">representing each class by a formula</a> and <a href=\"#X046665N00020\">normalization</a>, its output rank is the valuation difference from the bottom. Apply <a href=\"#X045593N00020\">the embedding theorem for completions</a>. The rank formula supplies <a href=\"#X045593N00018\">the gap estimate</a>, so <a href=\"#X045593N00017\">evaluation of the lift</a> at the variable classes gives the required identities.</p>"
+    "title": "Embedding the share lattice into another realization",
+    "body": "<p>Let \\(\\nu\\) be <a href=\"#X046665N00014\">shares</a> on \\(L\\) and \\(M\\) a complete rank lattice complete in rank distance. Suppose \\(g:L\\to M\\) is monotone, \\(g(\\top)=\\top\\), and \\(\\operatorname{rk}(p(g))=\\nu(p)\\) for every formula \\(p\\). There is a <a href=\"#X015800N00047\">rank- and meet-preserving flag map</a> \\(e\\) from the <a href=\"#X046665N00016\">share lattice</a> to \\(M\\) with \\(e(\\iota_\\nu X)=g(X)\\) for every \\(X\\), where \\(\\iota_\\nu\\) is the <a href=\"#X046665N00021\">generator map</a>.</p>",
+    "proof": "<p>Use <a href=\"#X046665N00011\">evaluation</a> to obtain \\(h:\\mathfrak F(L)\\to M\\). It preserves meets by their definition on representatives, is monotone by the universal order, and preserves top by the hypothesis on \\(g\\). For every \\(x\\) choose a <a href=\"#X046665N00010\">representative</a> \\(x=\\langle p\\rangle\\). Then \\(\\operatorname{rk}(h(x))=\\nu(p)=v(x)-v(\\bot)\\) by <a href=\"#X046665N00020\">normalization</a>. The <a href=\"#X045593N00020\">embedding theorem for the completion</a> therefore gives a rank- and meet-preserving flag map agreeing with the canonical lift of \\(h\\). Monotonicity and this rank formula imply <a href=\"#X045593N00018\">the excess bound</a> with factor one. Thus <a href=\"#X045593N00017\">the lift agrees on the dense image</a>, in particular \\(e(j(\\langle[X]\\rangle))=h(\\langle[X]\\rangle)=g(X)\\).</p>"
   },
   {
     "id": "X046665N00027",
@@ -414,8 +414,8 @@
     "end": 135,
     "name": "ShtukaTheory.Model.Shares.lift",
     "kind": "Definition",
-    "title": "Choosing a lift",
-    "body": "<p>For a map g ∶ L → M let lift<sub>s</sub>(g) be a chosen function <a href=\"#X046665N00016\">L<sub>s</sub></a> → M underlying a <a href=\"#X015800N00047\">flag embedding</a> and satisfying e(<a href=\"#X046665N00021\">j</a>(X)) = g(X), whenever such a function exists. Otherwise the choice imposes no condition.</p>",
+    "title": "A chosen lift of a map on the generators",
+    "body": "<p>For the <a href=\"#X046665N00016\">share lattice</a> \\(L_\\nu\\) and a complete rank lattice \\(M\\) complete in its rank metric, associate to each \\(g:L\\to M\\) a function \\(\\widetilde g:L_\\nu\\to M\\) by choice. Whenever possible choose the underlying function of a <a href=\"#X015800N00047\">rank- and meet-preserving flag map</a> satisfying \\(\\widetilde g(\\iota_\\nu X)=g(X)\\) for every \\(X\\), with \\(\\iota_\\nu\\) the <a href=\"#X046665N00021\">generator map</a>. When such an extension does not exist the choice carries no such guarantee.</p>",
     "proof": ""
   },
   {
@@ -424,9 +424,9 @@
     "end": 140,
     "name": "ShtukaTheory.Model.Shares.lift_spec",
     "kind": "Lemma",
-    "title": "When the chosen lift is an embedding",
-    "body": "<p>If g is monotone, preserves top and satisfies rk(p(g)) = <a href=\"#X046665N00014\">s(p)</a> for all p, then <a href=\"#X046665N00027\">lift<sub>s</sub>(g)</a> underlies an embedding and takes j(X) to g(X).</p>",
-    "proof": "<p>By <a href=\"#X046665N00026\">the extension theorem</a> the selection condition is satisfiable. The chosen function therefore has both properties.</p>"
+    "title": "The chosen lift for a compatible assignment",
+    "body": "<p>For <a href=\"#X046665N00014\">shares</a> \\(\\nu\\), suppose \\(g:L\\to M\\) is monotone, preserves top, and satisfies \\(\\operatorname{rk}(p(g))=\\nu(p)\\) for every formula \\(p\\), with \\(M\\) a complete rank lattice complete in rank distance. The <a href=\"#X046665N00027\">chosen lift</a> is the underlying function of a rank- and meet-preserving flag map and satisfies \\(\\widetilde g(\\iota_\\nu X)=g(X)\\) for every \\(X\\).</p>",
+    "proof": "<p>By <a href=\"#X046665N00026\">existence of an embedding</a> there is a flag map with both properties. Its underlying function witnesses the simultaneous conditions in the choice defining \\(\\widetilde g\\). Thus the selected lift satisfies both of them.</p>"
   },
   {
     "id": "X046665N00029",
@@ -434,8 +434,8 @@
     "end": 144,
     "name": "ShtukaTheory.Model.Shares.ext",
     "kind": "Theorem",
-    "title": "Uniqueness of an embedding on the generators",
-    "body": "<p>If <a href=\"#X015800N00047\">flag embeddings</a> e,f ∶ <a href=\"#X046665N00016\">L<sub>s</sub></a> → M agree on all <a href=\"#X046665N00021\">j(X)</a>, then e = f.</p>",
-    "proof": "<p>They preserve meets and <a href=\"#X015800N00072\">joins</a>, so <a href=\"#X046665N00004\">compatibility with evaluation</a> gives agreement on all formula values. These values are <a href=\"#X046665N00024\">dense</a> and both maps are <a href=\"#X015800N00008\">continuous</a>. Their equality set is closed.</p>"
+    "title": "Embeddings are determined by the generators",
+    "body": "<p>Let \\(e,f\\) be <a href=\"#X015800N00047\">rank- and meet-preserving flag maps</a> from the <a href=\"#X046665N00016\">share lattice</a> \\(L_\\nu\\) to a complete rank lattice \\(M\\) complete in rank distance. If they agree on every <a href=\"#X046665N00021\">generator</a> \\(\\iota_\\nu X\\), then \\(e(Y)=f(Y)\\) for all \\(Y\\in L_\\nu\\).</p>",
+    "proof": "<p>Both maps preserve meets and <a href=\"#X015800N00072\">joins</a>. Thus <a href=\"#X046665N00004\">commutation with evaluation</a> and the common values on generators give equality on every formula value. Such values are <a href=\"#X046665N00024\">dense</a>. Since the maps are <a href=\"#X015800N00008\">continuous</a>, their equalizer is closed in \\(L_\\nu\\). It contains the dense subset and hence the entire lattice.</p>"
   }
 ]

@@ -136,16 +136,20 @@ const Book=(()=>{
     const printedTag=Object.hasOwn(tags,tag)?tag:raw[0]==='E'?raw:tag;
     const showSource=textPanel(m,e.start,e.end,false,'Lean code');
     const mention=kind==='axiom'?'<p>This assertion is assumed without proof.</p>':'';
-    const supplements=here.filter(a=>a!==note).map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${proofPanel(a,a.proof,'Verification',true)}${textPanel(m,a.start,a.end,false,'Lean code')}</section>`).join('');
+    const conditions=raw==='X047635N00006';
+    const extras=here.filter(a=>a!==note);
+    const supplements=conditions?'<ol class="axioms">'+extras.map(a=>`<li class="entry-supplement"><div class="condition">${a.body.replace('<p>',`<p><strong>${entryRef(a.id,a.title)}.</strong> `)}</div></li>`).join('')+'</ol>':extras.map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${proofPanel(a,a.proof,'Verification',true)}${textPanel(m,a.start,a.end,false,'Lean code')}</section>`).join('');
     return `<section class="mathematical-note book-entry"${key} data-address="${raw}">
-      <div class="book-byline"><strong class="entry-kind">${esc(e.kind)} ${position}</strong>
-        <a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>${reviewMark(label,q)}</div>
-      <${level}>${esc(e.title)}</${level}>
+      <${level} class="book-byline"><strong class="entry-kind">${esc(e.kind)} ${position}</strong>
+        <a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>
+        <strong class="entry-title">${esc(e.title)}</strong></${level}>
+      ${reviewMark(label,q)}
       <div class="note-body">${mention}${e.body}</div>${sharedNotice(e.shared)}
+      ${conditions?supplements:''}
       ${proofMarkup(e,auto,answer,q,authored)}
       <div class="entry-tools">${showSource}${linksBox(raw,j,false)}${linksBox(raw,j,true)}</div>
       <div class="book-foot">${directLink(raw,'Permalink')} ${entryRef(loc(sid,step),'§ '+heading(sid).replace(/^§/,'')+' · '+step)} ${pin(m,e.start,e.end,'Lean source · '+e.start+'–'+e.end)}</div>
-      ${pairing}${supplements}</section>`;
+      ${pairing}${conditions?'':supplements}</section>`;
   }
   async function address(id){
     await inventory();
@@ -170,7 +174,7 @@ const Book=(()=>{
     const html=entry(parsed,entries,j,sid,step,n,pack,mode);
     if(mode==='inline')return `<article class="inline-reading">${html}</article>`;
     const model=parsed.model,seq=pack.sections[sid].steps;
-    const surround=`<div class="reading single-reading" data-section="${sid}"><article>${toolbar()}${html}<p class="related">${entryRef(loc(sid,step),'Read the surrounding subsection →')}</p>${turn(sid,step,seq.length)}</article></div>`;
+    const surround=`<div class="reading single-reading" data-section="${sid}" data-start="${step}"><article>${toolbar()}${html}<p class="related">${entryRef(loc(sid,step),'Read the surrounding subsection →')}</p>${turn(sid,step,seq.length)}</article></div>`;
     return {title:id+' · '+viewTitle(model,j),body:trail(sid,true)+surround,view:'volumes',bind:()=>bindPanels()};
   }
 
@@ -201,7 +205,7 @@ const Book=(()=>{
     const v=vOf(cid),j=cids.indexOf(cid);
     const bar=`<nav class="chapter-turn" aria-label="Chapters">${j?entryRef('ch-'+cids[j-1],'← Previous'):'<span></span>'}${entryRef(v?'vol-'+v:'challenge','↑ Up')}${cids[j+1]?entryRef('ch-'+cids[j+1],'Next →'):'<span></span>'}</nav>`;
     return {title:ch.title,body:crumb([entryRef('volumes','Contents'),vlink(v)])+
-      `<div class="reading"><article>${bar}${pageHead(v?vTitle(v)+' · Chapter '+short(cid):'Appendix',esc(ch.title),esc(ch.objective))}${sectionList(ch.sections)}${bar}</article></div>`};
+      `<div class="reading"><article>${bar}${pageHead(v?vTitle(v)+' · Chapter '+short(cid):'Appendix',esc(ch.title),esc(ch.objective))}${cid==='11.4'?openingDefinition():''}${sectionList(ch.sections)}${bar}</article></div>`};
   }
   function sTitle(sid,step,k){
     const text=step[0].trim();
@@ -216,8 +220,22 @@ const Book=(()=>{
     const from=Math.floor((current-1)/perPage)*perPage;
     return `<div class="subsection-menu" data-from="${from}">${total>perPage?'<input type="search" placeholder="Find a subsection…" aria-label="Find a subsection">':''}<div class="step-links">${render(from,from+perPage)}</div>${resultsPager(total,1+from/perPage,perPage)}</div>`;
   }
-  function stepIndex(sid,steps,k){
-    return `<aside class="step-index"><a class="back" href="#ch-${cOf(sid)}">↑ ${esc(byChapter.get(cOf(sid)).title)}</a><div class="eyebrow">${esc(heading(sid))}</div>${sublist(sid,steps,k,true)}<a href="#progress">Editorial progress</a></aside>`;
+  async function mountSteps(node){
+    const sid=node.dataset.steps;
+    if(node.loaded)return node.loaded;
+    node.innerHTML='<p role="status">Opening subsections…</p>';
+    node.loaded=readVolume(vOf(sid)).then(pack=>{
+      const {steps}=pack.sections[sid];
+      const k=node.currentStep||0;
+      node.innerHTML=sublist(sid,steps,k||1);
+      const menu=node.querySelector('.subsection-menu');
+      node.selectStep=attachMenu(menu,sid,steps,k);
+      node.selectStep(k);
+    }).catch(()=>{
+      node.loaded=null;
+      node.innerHTML='<p role="status">Could not load the list. Close and reopen to retry.</p>';
+    });
+    return node.loaded;
   }
   function attachMenu(box,sid,steps,k){
     if(!box)return;
@@ -237,25 +255,24 @@ const Book=(()=>{
       const b=ev.target.closest('[data-page]');
       if(b){draw(+b.dataset.page);box.scrollIntoView({block:'nearest'})}
       const link=ev.target.closest('[data-step-link]');
-      if(link){
-        const target=document.getElementById('sub-'+sid+'-'+link.dataset.stepLink);
-        if(target&&link.dataset.stepLink!=='1'){
+      if(link&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&!ev.shiftKey){
+        const reading=main.querySelector('.book-reading');
+        if(reading?.dataset.section===sid&&reading.goToStep){
           ev.preventDefault();
-          target.scrollIntoView({block:'start'});
-          target.focus({preventScroll:true});
+          reading.goToStep(+link.dataset.stepLink);
         }
       }
     });
     search?.addEventListener('input',()=>draw(1));
     return next=>{
       k=next;
-      if(!search?.value&&Math.floor((k-1)/perPage)!==Number(box.dataset.from)/perPage)draw(Math.ceil(k/perPage));
+      if(k&&!search?.value&&Math.floor((k-1)/perPage)!==Number(box.dataset.from)/perPage)draw(Math.ceil(k/perPage));
       for(const a of links.querySelectorAll('[aria-current]'))a.removeAttribute('aria-current');
       const target=links.querySelector('[data-step-link="'+k+'"]');
       if(!target)return;
       target.setAttribute('aria-current','location');
-      const rail=box.closest('#rail-context');
-      if(rail&&!rail.hidden){
+      const rail=box.closest('#rail-index');
+      if(rail&&!box.closest('[hidden]')&&!rail.matches(':hover,:focus-within')){
         const item=target.getBoundingClientRect(),view=rail.getBoundingClientRect();
         if(item.top<view.top||item.bottom>view.bottom)rail.scrollTop+=item.top-view.top-64;
       }
@@ -334,13 +351,13 @@ const Book=(()=>{
     tech.addEventListener('toggle',()=>fillFiles(tech,sid,files));
     if(!steps.length)return;
     const menus=Array.from(box.querySelectorAll('.subsection-menu'),m=>attachMenu(m,sid,steps,k));
-    let active=k,busy=false,last=k;
+    let active=k,last=k;
     const start=box.querySelector('.section-turn'),end=box.querySelector('.last-turn');
     const container=box.querySelector('.chapter-text'),more=box.querySelector('.continue');
     function observeStep(){
       if(!box.isConnected)return;
       const top=$('.mast').offsetHeight+105;
-      let n=k;
+      let n=+container.querySelector('.book-step').dataset.step;
       for(const el of container.querySelectorAll('.book-step')){
         if(el.getBoundingClientRect().top>top)break;
         n=+el.dataset.step;
@@ -348,6 +365,8 @@ const Book=(()=>{
       if(n===active)return;
       active=n;
       menus.forEach(fn=>fn(n));
+      const host=document.getElementById('steps-'+sid);
+      if(host){host.currentStep=n;host.selectStep?.(n)}
       start.innerHTML=turn(sid,n,steps.length);
     }
     let queue=false;
@@ -361,23 +380,64 @@ const Book=(()=>{
     const obs=more&&'IntersectionObserver' in window?new IntersectionObserver(events=>{
       if(events.some(x=>x.isIntersecting))advance();
     },{rootMargin:'900px 0px'}):null;
+    const pending=new Map();
+    // Keep already read passages, disclosures and annotations live. A jump
+    // across a large section need only fetch the requested subsection.
+    function loadStep(n){
+      const existing=document.getElementById('sub-'+sid+'-'+n);
+      if(existing)return Promise.resolve(existing);
+      if(pending.has(n))return pending.get(n);
+      const job=renderStep(pack,sid,n).then(markup=>{
+        if(!box.isConnected)return;
+        const next=Array.from(container.querySelectorAll('.book-step')).find(el=>+el.dataset.step>n);
+        if(next)next.insertAdjacentHTML('beforebegin',markup);
+        else container.insertAdjacentHTML('beforeend',markup);
+        const target=document.getElementById('sub-'+sid+'-'+n);
+        bindPanels(target);
+        box.querySelectorAll('.step-gap').forEach(gap=>gap.remove());
+        let prev=0;
+        for(const el of container.querySelectorAll('.book-step')){
+          const pos=+el.dataset.step;
+          if(pos>prev+1){
+            const gap=document.createElement('button');
+            gap.className='continue step-gap';gap.type='button';
+            const first=prev+1;
+            gap.textContent='Read §'+short(sid)+'.'+first+' · '+sTitle(sid,steps[first-1],first)+' ↓';
+            gap.onclick=()=>box.goToStep(first);
+            el.before(gap);
+          }
+          prev=pos;
+        }
+        last=prev;
+        end.innerHTML=turn(sid,last,steps.length);
+        if(last===steps.length){more?.remove();obs?.disconnect()}
+        scroll();
+        return target;
+      }).finally(()=>pending.delete(n));
+      pending.set(n,job);
+      return job;
+    }
+    let jump=0;
+    box.goToStep=async n=>{
+      const ticket=++jump;
+      try{
+        const el=await loadStep(n);
+        if(!el||ticket!==jump||!box.isConnected)return;
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:'start'});
+        scroll();
+      }catch{
+        if(box.isConnected&&ticket===jump)location.hash=loc(sid,n);
+      }
+    };
     async function advance(){
-      if(busy||last>=steps.length||!box.isConnected)return;
-      busy=true;
+      if(last>=steps.length||!box.isConnected)return;
       obs?.unobserve(more);
       more.textContent='Opening next subsection…';
       try{
-        const markup=await renderStep(pack,sid,last+1);
-        if(!box.isConnected)return;
-        container.insertAdjacentHTML('beforeend',markup);
-        bindPanels(container.lastElementChild);
-        last++;
-        end.innerHTML=turn(sid,last,steps.length);
-        if(last===steps.length){more.remove();obs?.disconnect()}
-        else {more.textContent='Continue reading ↓';obs?.observe(more)}
-        scroll();
+        await loadStep(last+1);
+        if(more.isConnected){more.textContent='Continue reading ↓';obs?.observe(more)}
       }catch(err){more.textContent=err.message+' Try again ↓'}
-      finally{busy=false}
     }
     if(more){more.onclick=advance;obs?.observe(more)}
     cleanup=()=>{window.removeEventListener('scroll',scroll);obs?.disconnect()};
@@ -393,11 +453,12 @@ const Book=(()=>{
       files.map(i=>edition.moduleGuides[i]?`<div class="note-body">${edition.moduleGuides[i]}</div>`:'').join('')+
       '<p class="hint">This section collects earlier material. Its sources introduce no new declaration.</p>';
     const turner=turn(sid,k,steps.length);
-    const body=trail(sid)+`<div class="reading book-reading" data-section="${sid}" ${old?'id="div-'+old+'"':''}>
-      ${steps.length?stepIndex(sid,steps,k):''}<article>
+    const body=trail(sid)+`<div class="reading book-reading" data-section="${sid}" data-start="${k}" ${old?'id="div-'+old+'"':''}>
+      <article>
       <div class="section-turn">${turner}</div>
       <header class="section-title"><div class="eyebrow">${vTitle(v)} · ${v?'Section '+short(sid):'Specifications'}</div>
       <h1>${esc(head.title)}</h1><div class="book-tools"><span>${units(head.count,'entry','entries')}</span>${toolbar()}</div></header>
+      ${sid==='11.4.1'&&k===1?openingDefinition():''}
       ${intro(sid,steps,k)}
       <div class="chapter-text">${text}</div>
       ${steps.length>k?'<button class="continue" type="button">Continue reading ↓</button>':''}
@@ -423,17 +484,17 @@ const Book=(()=>{
 
   function progress(){
     const t=monograph.total;
-    const fields=[['entries','Total'],['integrated','In text'],['notes','Individual notes'],['statements','Statements'],['proofs','Proofs'],['reviewed','Reviewed'],['untouched','Automatic only'],['outstanding','To review']];
+    const fields=[['entries','Total'],['integrated','In text'],['notes','English notes'],['statements','Statements checked'],['proofs','Arguments checked'],['reviewed','Source checks'],['untouched','Automatic only'],['outstanding','To check']];
     const row=(title,stats)=>`<tr><th scope="row">${title}</th>${fields.map(([k])=>`<td>${number(stats[k])}</td>`).join('')}</tr>`;
     const table=rows=>`<div class="coverage-table" role="region" tabindex="0" aria-label="Coverage figures"><table><thead><tr><th>Part</th>${fields.map(([,name])=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     const all=volumes.map(v=>row(entryRef('vol-'+v.number,roman[v.number]),counts[v.number])).join('')+row(entryRef('s-0.1.1','Appendix'),counts[0])+row('Total',t);
     const desc=`<div class="edition-notes"><p><strong>In text</strong> counts declarations assigned to exactly one subsection, including anonymous instances and examples. The appendix keeps specifications separate from their solutions.</p>
-      <p><strong>Individual notes</strong> include first drafts and shared explanations of identical statements. <strong>Automatic only</strong> counts entries still awaiting an individual note. Unreviewed drafts may misstate hypotheses, notation or proof steps.</p>
-      <p><strong>Statements</strong> and <strong>Proofs</strong> count explicit completion records for the current wording. Proofs include verifications of constructions. A definition may need no proof. Summaries and automatic readings earn no completion credit.</p>
-      <p><strong>Reviewed</strong> requires a recorded internal comparison with the source, including the argument for proved assertions. These are AI-assisted editorial checks. No independent mathematical certification or recompilation of the development is implied. <strong>To review</strong> includes all other entries.</p>
+      <p><strong>English notes</strong> include first drafts and shared explanations of identical statements. <strong>Automatic only</strong> counts entries still awaiting an individual note. Unreviewed drafts may misstate hypotheses, notation or proof steps.</p>
+      <p><strong>Statements checked</strong> and <strong>Arguments checked</strong> count explicit completion records for the current wording. Proofs include verifications of constructions. A definition may need no proof. Summaries and automatic readings earn no completion credit.</p>
+      <p><strong>Source checks</strong> counts entries with an internal comparison with the source, including the argument for proved assertions. These are AI-assisted editorial checks. No independent mathematical certification or recompilation of the development is implied. <strong>To check</strong> includes all other entries.</p>
       <p>The specification contains ${number(t.placeholders)} placeholders. Each remains marked and paired with its submitted solution. The inventory counts ${units(t.axioms,'explicit axiom')} in these files. This count says nothing about axioms inherited from imported libraries.</p></div>`;
     const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'written entry','written entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+
-      table(all)+desc+`<div class="coverage-by-volume">${[11,...volumes.filter(v=>v.number!==11).map(v=>v.number),0].map(v=>`<details class="connections" data-coverage="${v}"><summary>${v?vTitle(v)+' · '+esc(volumes[v-1].title):'Appendix'} <small>${number(counts[v].reviewed)} / ${number(counts[v].entries)} reviewed</small></summary><div></div></details>`).join('')}</div>`;
+      table(all)+desc+`<div class="coverage-by-volume">${[11,...volumes.filter(v=>v.number!==11).map(v=>v.number),0].map(v=>`<details class="connections" data-coverage="${v}"><summary>${v?vTitle(v)+' · '+esc(volumes[v-1].title):'Appendix'} <small>${number(counts[v].reviewed)} / ${number(counts[v].entries)} checked against source</small></summary><div></div></details>`).join('')}</div>`;
     return {title:'Editorial progress',body,bind(){
       for(const d of main.querySelectorAll('[data-coverage]'))d.addEventListener('toggle',async()=>{
         const content=d.querySelector('div');
@@ -477,5 +538,5 @@ const Book=(()=>{
     }
     directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});
   }
-  return {section,chapter,single,oldSection,toolbar,contents,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
+  return {section,chapter,single,oldSection,toolbar,contents,mountSteps,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
 })();

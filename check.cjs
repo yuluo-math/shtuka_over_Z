@@ -36,6 +36,8 @@ async function test(){
   assert.equal(edition.revision,revision);
   assert.equal(chapters.length,4);
   assert.equal(fields.length,7);
+  assert.deepEqual(Array.from(chapters[0].sections.slice(0,2),s=>s.id),['representation','fields']);
+  assert.equal((api.openingDefinition().match(/class="field"/g)||[]).length,7);
   const guideLinks=vm.runInContext('guideLinks',api);
   assert(guideLinks.size>70,'Missing mathematical references in the shtuka chapters');
   for(const [key,readers] of guideLinks){
@@ -44,6 +46,10 @@ async function test(){
     for(const section of readers)assert(notes.has(section),section);
   }
   for(const mode of ['inline','page']){
+    const example=await vm.runInContext("Book.single('X003709N00002','"+mode+"')",api);
+    const heading=(mode==='inline'?example:example.body).match(/<h[13] class="book-byline">([\s\S]*?)<\/h[13]>/)?.[1]||'';
+    assert.match(heading,/Notation 1\.1\.2<\/strong>\s*<a [^>]*>\[X003709N00002\]<\/a>\s*<strong class="entry-title">The absolute Galois group of the rationals<\/strong>/);
+    assert(!heading.includes('book-status')&&!heading.includes('book-review'));
     const out=await vm.runInContext("Book.single('X003352N00002','"+mode+"')",api);
     const body=mode==='inline'?out:out.body;
     assert.match(body,/<strong class="entry-kind">Notation 1\.1\.2<\/strong>\s*<a class="tag-id" href="#X003352N00002" data-direct [^>]*>\[X003352N00002\]<\/a>/);
@@ -203,6 +209,11 @@ async function test(){
     else if(id!=='G026'&&notes.has(id)&&notes.get(id).chapter.id===id)pages.set(id,html);
   };
   const tree=api.contentsTree();
+  for(const [id,h] of Object.entries(book.heads)){
+    if(h.steps)assert(tree.includes('data-steps="'+id+'"'),'Missing submenu for '+id);
+  }
+  for(const chapter of chapters)for(const s of chapter.sections)assert(tree.includes('href="#'+s.id+'"'));
+  for(const [id] of fields)assert(tree.includes('href="#'+id+'"'));
   for(const sid of Object.keys(book.heads))if(sid[0]!=='0')assert(tree.includes('href="#s-'+sid+'"'));
   for(const id of ['main-results',...volumes.map(v=>'book-'+v.number)])assert(tree.includes('href="#'+id+'"'));
   for(const id of [...Object.keys(tags),...Object.keys(manifest.aliases).filter(k=>!Object.hasOwn(tags,k))]){

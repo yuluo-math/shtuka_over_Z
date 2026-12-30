@@ -7,23 +7,30 @@
 .tex-inline.tex-long .katex-base{max-width:none}
 .tex-math a{color:var(--accent);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#94a8c5;text-decoration-thickness:1px}
 .tex-math a:hover{color:var(--copper)}
-.tex-math .katex-display{font-size:1.035em;margin:0;padding:.4em .2em}
+.tex-math .katex-display{font-size:1.035em;margin:0;padding:.12em .1em}
 .tex-display{display:block;overflow-x:auto;max-width:100%;text-align:center;scrollbar-width:thin}
 .tex-display .katex-display>.katex{white-space:normal;width:100%;text-align:center}
-.tex-display .katex-display .katex-base{margin-block:.17em;vertical-align:baseline}
+.tex-display .katex-display .katex-base{margin-block:.06em;vertical-align:baseline}
 .tex-display .katex-display .katex-html{min-width:min-content}
 .tex-display:focus-visible,.tex-long:focus-visible{outline-offset:-1px}
 .subdirs a:has(>.tex-math){display:block;padding-left:57px}
 .subdirs a:has(>.tex-math)>span:first-child{display:inline-block;min-width:57px;margin-left:-57px}
-#rail-context a:has(>.tex-math){display:block}
-#rail-context a:has(>.tex-math)>span:first-child:not(.tex-math){display:inline-block;min-width:27px}
 .tex-math .katex .katex-html span{letter-spacing:normal}
-.formula:has(.tex-display){position:relative;white-space:normal;overflow:visible;padding:20px 16px 26px;margin:20px 0;line-height:1.5}
-.formula .tex-copy{position:absolute;right:8px;bottom:3px;display:block;border:0;background:transparent;color:var(--muted);font:12px/1.6 var(--sans);padding:1px 6px}
-.formula .tex-copy:is(:hover,:focus){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#main .formula{display:block;position:relative;white-space:normal;overflow:visible;max-width:100%;font:inherit;line-height:1.35;color:inherit;text-align:center;background:none;margin:.5em 0;padding:0 1.25em}
+#main .formula.separate-line{margin:.38em 0}
+#main p:has(+.formula){margin-bottom:.45em}
+#main .formula+p{margin-top:.45em}
+#main .formula+.formula{margin-top:.3em}
+.formula .tex-copy{position:absolute;inset:50% 0 auto auto;transform:translateY(-50%);width:23px;height:26px;border:0;border-radius:4px;background:transparent;color:var(--muted);font-size:0;padding:0;opacity:.43}
+.formula .tex-copy::before,.formula .tex-copy::after{content:"";position:absolute;width:9px;height:12px;border:1.3px solid currentColor;border-radius:2px;top:5px;left:4px}
+.formula .tex-copy::after{top:8px;left:7px;background:var(--bg)}
+.formula:hover .tex-copy,.formula .tex-copy:focus{color:var(--accent);opacity:1}
+.formula .tex-copy:hover{background:#dce4ef}
+.formula .tex-copy[data-copied]::before{content:"✓";font:15px var(--sans);border:none;top:2px}
+.formula .tex-copy[data-copied]::after{display:none}
 .formula .tex-raw{display:block;background:var(--bg);border:1px solid var(--rule);width:100%;min-height:72px;margin:10px 0;padding:8px;color:var(--ink);font:14px/1.6 var(--mono)}
 :is(h1,h2,h3,h4,.brand,.result>summary) .katex{font-size:.96em}
-:is(#rail-index,#rail-context,.head nav) .katex{font-size:1.07em}
+:is(#rail-index,.head nav) .katex{font-size:1.07em}
 #book-rail .tex-inline{align-self:baseline}
 #book-rail a:has(>.tex-math){display:block}
 #book-rail a:has(>.tex-math)>span:first-child:not(.tex-math){display:inline-block;min-width:39px}
@@ -34,7 +41,7 @@
 .brand img{vertical-align:middle;margin-right:1px}
 .brand:has(.tex-math) img{margin-right:10px;margin-top:-4px}
 @media(max-width:600px){
-  .formula:has(.tex-display){padding:15px 7px 28px}
+  .formula .tex-copy{opacity:.78}
   .tex-math .katex-display{font-size:1em}
 }
 @media print{

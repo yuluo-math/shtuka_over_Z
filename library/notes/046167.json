@@ -5,8 +5,8 @@
     "end": 13,
     "name": "Motives.meet",
     "kind": "Definition",
-    "title": "A finite meet with a prescribed initial element",
-    "body": "<p>In any meet semilattice, given an element X, a finite set s of indices and a family f, form the meet of X and all f(i) with i ∈ s. Starting with X makes this operation meaningful without a greatest element.</p>",
+    "title": "A finite meet with an initial constraint",
+    "body": "<p>Let \\(V\\) be a meet semilattice, \\(X\\in V\\), \\(s\\) a finite subset of an index set \\(I\\) and \\(f:I\\to V\\). Define \\(M(X,s,f)\\) by starting with \\(X\\) and successively taking the meet with \\(f(i)\\) for \\(i\\in s\\). Associativity and commutativity make the result independent of order. Starting with \\(X\\) avoids a need for a greatest element.</p>",
     "proof": ""
   },
   {
@@ -16,8 +16,8 @@
     "name": "Motives.meet_empty",
     "kind": "Lemma",
     "title": "An empty family of constraints",
-    "body": "<p>For any X and f, the <a href=\"#X046167N00001\">meet starting at X</a> over the empty set is X.</p>",
-    "proof": "<p>There is no factor to combine with the initial element.</p>"
+    "body": "<p>For \\(X\\) in a meet semilattice and \\(f:I\\to V\\), one has \\(M(X,\\varnothing,f)=X\\).</p>",
+    "proof": "<p>With no indices, the <a href=\"#X046167N00001\">finite meet</a> retains its initial value.</p>"
   },
   {
     "id": "X046167N00003",
@@ -26,8 +26,8 @@
     "name": "Motives.meet_insert",
     "kind": "Lemma",
     "title": "Adding one constraint",
-    "body": "<p>For a finite set s and any index i, the <a href=\"#X046167N00001\">meet starting at X</a> over s ∪ {i} equals the meet over s intersected with f(i).</p>",
-    "proof": "<p>Associativity and commutativity move the new factor to the end. If i already belongs to s, idempotence removes its second copy.</p>"
+    "body": "<p>For the <a href=\"#X046167N00001\">finite meet</a> and any \\(i\\in I\\),</p><div class=\"formula\">\\(M(X,s\\cup\\{i\\},f)=M(X,s,f)\\wedge f(i).\\)</div>",
+    "proof": "<p>If \\(i\\) is new, the insertion formula for a commutative fold puts its factor first, and commutativity moves it to the right. If \\(i\\) is already present, idempotence of meet makes its repetition immaterial. Thus the formula holds in both cases.</p>"
   },
   {
     "id": "X046167N00004",
@@ -36,8 +36,8 @@
     "name": "Motives.le_meet_iff",
     "kind": "Lemma",
     "title": "Lower bounds of the finite meet",
-    "body": "<p>In a meet semilattice, Y lies below the <a href=\"#X046167N00001\">meet starting at X</a> over s exactly if Y ≤ X and Y ≤ f(i) for all i ∈ s.</p>",
-    "proof": "<p>Apply the binary lower-bound criterion Y ≤ u ∧ v if and only if Y ≤ u and Y ≤ v successively to the finite fold.</p>"
+    "body": "<p>For \\(X,Y\\) in a meet semilattice and the <a href=\"#X046167N00001\">finite meet</a> on \\(s\\),</p><div class=\"formula\">\\(Y\\le M(X,s,f)\\quad\\Longleftrightarrow\\quad Y\\le X\\ \\text{ and }\\ Y\\le f(i)\\ \\text{for all }i\\in s.\\)</div>",
+    "proof": "<p>At each step use \\(Y\\le A\\wedge B\\) exactly when \\(Y\\le A\\) and \\(Y\\le B\\). Iterating through the finite fold leaves the comparison with the initial \\(X\\) and all the individual comparisons, in both directions.</p>"
   },
   {
     "id": "X046167N00005",
@@ -45,9 +45,9 @@
     "end": 26,
     "name": "Motives.meet_le_base",
     "kind": "Lemma",
-    "title": "The meet retains its initial constraint",
-    "body": "<p>The <a href=\"#X046167N00001\">meet starting at X</a> over any finite family is at most X.</p>",
-    "proof": "<p>The meet is a lower bound for itself. Take the first assertion in <a href=\"#X046167N00004\">the criterion for lower bounds</a>.</p>"
+    "title": "The initial constraint bounds the meet",
+    "body": "<p>The <a href=\"#X046167N00001\">finite meet</a> always satisfies \\(M(X,s,f)\\le X\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X046167N00004\">lower-bound criterion</a> to \\(Y=M(X,s,f)\\). Reflexivity supplies its left side, and the first conclusion gives the result.</p>"
   },
   {
     "id": "X046167N00006",
@@ -55,9 +55,9 @@
     "end": 28,
     "name": "Motives.meet_le",
     "kind": "Lemma",
-    "title": "The meet retains every indexed constraint",
-    "body": "<p>For each i ∈ s the <a href=\"#X046167N00001\">meet starting at X</a> over s is at most f(i).</p>",
-    "proof": "<p>Apply <a href=\"#X046167N00004\">the lower-bound criterion</a> to the meet itself and read off the inequality for i.</p>"
+    "title": "Each indexed constraint bounds the meet",
+    "body": "<p>For the <a href=\"#X046167N00001\">finite meet</a>, if \\(i\\in s\\) then \\(M(X,s,f)\\le f(i)\\).</p>",
+    "proof": "<p>By reflexivity the meet is a lower bound of itself. The second part of the <a href=\"#X046167N00004\">lower-bound criterion</a> therefore gives the inequality at every member of \\(s\\), in particular at \\(i\\).</p>"
   },
   {
     "id": "X046167N00007",
@@ -66,7 +66,7 @@
     "name": "Motives.Strip",
     "kind": "Definition",
     "title": "A labelled strip",
-    "body": "<p>For a type G, a strip B consists of real endpoints ℓ and u, a real number h and a label σ ∈ G. The data alone impose no inequalities.</p>",
+    "body": "<p>For a label set \\(G\\), a strip \\(B\\) consists of three real numbers \\(a_B,b_B,h_B\\) and a label \\(\\sigma_B\\in G\\). Interpret \\(a_B,b_B\\) as endpoints and \\(h_B\\) as height. The data alone do not impose any inequalities.</p>",
     "proof": ""
   },
   {
@@ -76,7 +76,7 @@
     "name": "Motives.Strip.Ok",
     "kind": "Definition",
     "title": "Admissibility of a strip",
-    "body": "<p>A <a href=\"#X046167N00007\">strip</a> is admissible when ℓ ≤ u, u − ℓ ≤ 1/2 and h ≥ 0. Zero width and zero height are both allowed.</p>",
+    "body": "<p>A <a href=\"#X046167N00007\">strip</a> \\(B\\) is admissible when \\(a_B\\le b_B\\), \\(b_B-a_B\\le1/2\\) and \\(h_B\\ge0\\). In particular a strip may have width or height zero.</p>",
     "proof": ""
   },
   {
@@ -86,7 +86,7 @@
     "name": "Motives.Strip.mass",
     "kind": "Definition",
     "title": "Mass of a strip",
-    "body": "<p>For G finite, the mass of a <a href=\"#X046167N00007\">strip</a> B is m(B) = h(u − ℓ)/|G|.</p>",
+    "body": "<p>For a finite label set \\(G\\), the mass of a <a href=\"#X046167N00007\">strip</a> \\(B\\) is its height times its width, normalized by the number of labels,</p><div class=\"formula\">\\(m(B)=\\frac{h_B(b_B-a_B)}{\\#G}.\\)</div>",
     "proof": ""
   },
   {
@@ -96,7 +96,7 @@
     "name": "Motives.Strip.comass",
     "kind": "Definition",
     "title": "Comass of a strip",
-    "body": "<p>For G finite, the comass of a <a href=\"#X046167N00007\">strip</a> B is m̃(B) = h(exp(u) − exp(ℓ))/|G|.</p>",
+    "body": "<p>For a finite label set \\(G\\), the comass of a <a href=\"#X046167N00007\">strip</a> \\(B\\) uses the width after exponentiating the two endpoints,</p><div class=\"formula\">\\(m^\\vee(B)=\\frac{h_B(e^{b_B}-e^{a_B})}{\\#G}.\\)</div>",
     "proof": ""
   },
   {
@@ -105,8 +105,8 @@
     "end": 50,
     "name": "Motives.Strip.Disj",
     "kind": "Definition",
-    "title": "Disjointness at the same label",
-    "body": "<p>Two <a href=\"#X046167N00007\">strips</a> B,B′ are disjoint if equality of their labels implies u ≤ ℓ′ or u′ ≤ ℓ. Different labels need no test on the endpoints. Strips with a common endpoint can be disjoint.</p>",
+    "title": "Separation at a common label",
+    "body": "<p>Two <a href=\"#X046167N00007\">strips</a> \\(B,B'\\) are disjoint in this sense if \\(\\sigma_B=\\sigma_{B'}\\) implies \\(b_B\\le a_{B'}\\) or \\(b_{B'}\\le a_B\\). Thus strips with the same label may share an endpoint. Different labels impose no interval condition.</p>",
     "proof": ""
   },
   {
@@ -115,8 +115,8 @@
     "end": 54,
     "name": "Motives.Strip.Family",
     "kind": "Definition",
-    "title": "A finite family of disjoint strips",
-    "body": "<p>For a family of <a href=\"#X046167N00007\">strips</a> Bᵢ indexed by a type I and a finite subset s ⊆ I, require <a href=\"#X046167N00008\">admissibility</a> for every i ∈ s and <a href=\"#X046167N00011\">disjointness</a> for the strips at any two distinct indices in s.</p>",
+    "title": "A family of disjoint admissible strips",
+    "body": "<p>For finite \\(s\\subseteq I\\) and indexed <a href=\"#X046167N00007\">strips</a> \\(B_i\\) with labels in \\(G\\), the family condition requires every \\(B_i\\) for \\(i\\in s\\) to be <a href=\"#X046167N00008\">admissible</a>, and \\(B_i,B_j\\) to be <a href=\"#X046167N00011\">disjoint</a> whenever \\(i,j\\in s\\) are distinct.</p>",
     "proof": ""
   },
   {
@@ -126,7 +126,7 @@
     "name": "Motives.Strip.Covers",
     "kind": "Definition",
     "title": "Translation and the depth of a covering",
-    "body": "<p>For a group G, prime p, element τ ∈ G and real depth Δ, B covers B′ if both are <a href=\"#X046167N00008\">admissible</a> and some integer j satisfies</p><div class=\"formula\">ℓ′ = ℓ + j log p, u′ = u + j log p, σ = τ<sup>j</sup>σ′,</div><p>with the depth restricted by</p><div class=\"formula\">0 ≤ Δ ≤ (h − h′) log p · exp(min(ℓ,ℓ′)).</div>",
+    "body": "<p>Let \\(G\\) be a group, \\(p\\) a prime, \\(\\tau\\in G\\) and \\(\\Delta\\in\\mathbb R\\). A strip \\(B\\) covers \\(B'\\) for \\(p,\\tau\\) at depth \\(\\Delta\\) when both are <a href=\"#X046167N00008\">admissible</a>, some integer \\(j\\) satisfies</p><div class=\"formula\">\\(a_{B'}=a_B+j\\log p,\\qquad b_{B'}=b_B+j\\log p,\\qquad \\sigma_B=\\tau^j\\sigma_{B'},\\)</div><p>and the depth obeys</p><div class=\"formula\">\\(0\\le\\Delta\\le(h_B-h_{B'})\\log p\\,e^{\\min(a_B,a_{B'})}.\\)</div><p>Thus one signed translation determines both endpoints and the change of label.</p>",
     "proof": ""
   },
   {
@@ -135,8 +135,8 @@
     "end": 64,
     "name": "Motives.Strip.InPeriod",
     "kind": "Definition",
-    "title": "Fitting a family of strips in a period",
-    "body": "<p>Given a family of <a href=\"#X046167N00007\">strips</a>, a finite set s of indices, a prime p and w ∈ ℝ, require a single real x such that every i ∈ s satisfies x ≤ ℓᵢ, uᵢ ≤ x + log p and hᵢ log p ≤ w. The <a href=\"#X046167N00012\">family condition</a> can be imposed separately.</p>",
+    "title": "Fitting strips in a common period",
+    "body": "<p>Let \\(s\\subseteq I\\) be finite, let \\(B_i\\) be <a href=\"#X046167N00007\">strips</a>, \\(p\\) a prime and \\(w\\in\\mathbb R\\). They fit in a period at \\(p\\) with bound \\(w\\) if there exists \\(x\\in\\mathbb R\\) such that for every \\(i\\in s\\),</p><div class=\"formula\">\\(x\\le a_{B_i},\\qquad b_{B_i}\\le x+\\log p,\\qquad h_{B_i}\\log p\\le w.\\)</div><p>This test uses a common origin \\(x\\). It is defined independently of the <a href=\"#X046167N00012\">family condition</a>.</p>",
     "proof": ""
   }
 ]

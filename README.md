@@ -2,7 +2,7 @@
 
 [Main Results](https://yuluo-math.github.io/shtuka_over_Z/) · [Volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Shtukas over ℤ](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Seven conditions](https://yuluo-math.github.io/shtuka_over_Z/#fields) · [G026](https://yuluo-math.github.io/shtuka_over_Z/#G026) · [Full G026 guide](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026)
 
-The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar separates volume links from the buttons that reveal chapters and sections. **This page** lists local entries while reading a chapter.
+The homepage opens with 29 main statements and 16 thematic notes. Expand any number of tags together. Follow a citation in the text to open it in place. The permalink returns to the expanded item. The sidebar is a single outline. Open a volume, chapter or section to see the next level without leaving your place. Choose a subsection to read it. When you move within a section, the reader keeps previously opened passages and proofs.
 
 Browse all 15 volumes and their chapters on the homepage. Each chapter opens to show its sections. The 190 original division links still work. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
 
@@ -12,7 +12,7 @@ This repository provides source navigation and reading notes. The links distingu
 
 ## Mathematical notation
 
-The reader displays inline and centered mathematics with KaTeX. **Copy LaTeX** below a display copies its formula without link markup. KaTeX also supplies a MathML alternative for assistive technology. The reader leaves the Lean source and its line numbers unchanged.
+The reader displays inline and centered mathematics with KaTeX. The **Copy LaTeX** icon beside a display copies its formula without link markup. KaTeX also supplies a MathML alternative for assistive technology. The reader leaves the Lean source and its line numbers unchanged.
 
 Editors can write LaTeX inside `\( … \)` and `\[ … \]`, with doubled backslashes in JSON and JavaScript strings. The reader also converts existing Unicode notation and HTML subscripts and superscripts. Automatic interpretation of notation can be ambiguous, especially in dense formulas. The text, links and pinned Lean source remain available for comparison.
 
@@ -22,7 +22,7 @@ Editors can write LaTeX inside `\( … \)` and `\[ … \]`, with doubled backsla
 
 ## Reading and editing
 
-Open [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), then [Shtukas over the integers](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) or [the two existence problems](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.4). Statements run continuously in the body of the chapter. Further subsections load as the reader approaches them. The right-hand control beside a chapter title reveals its sections.
+Open [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), then [What is a shtuka over the integers?](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) or [the two existence problems](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.4). Statements run continuously in the body of the chapter. Further subsections load as the reader approaches them. In the sidebar the chapter title itself opens the section list. The first link inside a branch opens its overview.
 
 **Expand all proofs** and **Collapse all proofs** also set the initial state for subsequent passages. The Lean code, dependencies and backlinks have independent controls. **Lean source files** at the end of a section preserves its technical index. The source matches and editorial citations in the reference lists do not capture all inferred dependencies.
 

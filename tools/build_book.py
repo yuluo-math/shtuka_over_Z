@@ -137,11 +137,11 @@ def layout(catalog):
                         p = v['root']+'/'+p
                         assert p not in prefixes
                         prefixes[p] = sid
-    heads['0.1.1'] = dict(title='Specifications and their submitted solutions',
+    heads['0.1.1'] = dict(title='Matching each assertion with its submitted solution',
         objective='Compare each specification with the corresponding solution at the same source revision.',
         background='The two columns of the concordance identify declarations with corresponding types. A gap in the specification retains its original status even when the solution supplies a proof.',
         remark='The submitted solution and the specification have different roles. Each has a separate stable address and its own account of the hypotheses.')
-    by_vol[0].append(dict(id='0.1', title='The challenge specification',
+    by_vol[0].append(dict(id='0.1', title='The mathematical problems and their proposed solutions',
                          objective=heads['0.1.1']['objective'], sections=['0.1.1']))
     return by_vol, heads, by_old, prefixes
 

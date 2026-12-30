@@ -5,8 +5,8 @@
     "end": 11,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.bas",
     "kind": "Definition",
-    "title": "The mixed Frobenius and Verschiebung powers",
-    "body": "<p>For monoid elements F,V use the <a href=\"#X006661N00001\">two halves of the homology indices</a> of h to list B(F,V) = (F,F²,…,Fʰ,1,V,…,V<sup>h−1</sup>), with h entries in each half.</p>",
+    "title": "Mixed powers of Frobenius and Verschiebung",
+    "body": "<p>For \\(h\\ge0\\) and elements \\(F,V\\) of any monoid, use the <a href=\"#X006661N00001\">two halves of the homology indices</a> \\(H_h=[h]\\sqcup[h]\\) to form</p><div class=\"formula\">\\(B(F,V)=(F,F^2,\\ldots,F^h,\\ 1,V,\\ldots,V^{h-1}).\\)</div><p>More precisely the two entries indexed by \\(m\\in[h]\\) are \\(F^{m+1}\\) and \\(V^m\\). This convention also gives the empty list when \\(h=0\\).</p>",
     "proof": ""
   },
   {
@@ -14,9 +14,9 @@
     "start": 13,
     "end": 13,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.row",
-    "kind": "Definition",
-    "title": "The evaluation row",
-    "body": "<p>For z ∈ ℂ put r(z) = <a href=\"#X016035N00001\">B(z,z̄)</a>.</p>",
+    "kind": "Notation",
+    "title": "The row of evaluations",
+    "body": "<p>For \\(z\\in\\mathbb C\\) put \\(r(z)=B(z,\\bar z)\\), using the <a href=\"#X016035N00001\">mixed powers</a> indexed by \\(H_h\\). Thus the positive powers of \\(z\\) are followed by the powers of \\(\\bar z\\) starting at \\(1\\).</p>",
     "proof": ""
   },
   {
@@ -24,100 +24,100 @@
     "start": 15,
     "end": 29,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.row_indep",
-    "kind": "Lemma",
-    "title": "Independence of the mixed powers on the roots",
-    "body": "<p>For <a href=\"#X009042N00001\">Weil data</a> w, suppose ∑ₘ cₘ<a href=\"#X016035N00002\">r(z)ₘ</a> = 0 for every complex root z of P. Then all complex coefficients cₘ vanish.</p>",
-    "proof": "<p>If h = 0 there are no indices. Otherwise multiply by z<sup>h−1</sup>. The first half now gives powers h through 2h−1. In the second half use <a href=\"#X011343N00002\">zz̄ = p</a> to get pᵐz<sup>h−1−m</sup>, covering the remaining powers in reverse order. By <a href=\"#X011343N00016\">power independence</a> every scaled coefficient vanishes. Cancel the nonzero powers of p.</p>"
+    "kind": "Theorem",
+    "title": "Independence of mixed powers on the roots",
+    "body": "<p>Let \\(w=(p,P,j)\\) be <a href=\"#X009042N00001\">Weil data</a>. If \\(c_m\\in\\mathbb C\\) for \\(m\\in H_h\\) satisfy \\(\\sum_m c_m r(z)_m=0\\) for the <a href=\"#X016035N00002\">evaluation row</a> at every complex root \\(z\\) of \\(P\\), then every \\(c_m=0\\).</p>",
+    "proof": "<p>The assertion is vacuous for \\(h=0\\). Otherwise multiply the identity by \\(z^{h-1}\\). For an index \\(m\\in[h]\\) the two monomials become</p><div class=\"formula\">\\(z^{h-1}z^{m+1}=z^{h+m},\\qquad z^{h-1}\\bar z^m=p^m z^{h-1-m},\\)</div><p>using <a href=\"#X011343N00002\">the product formula</a> \\(z\\bar z=p\\). The exponents \\(h+m\\) and \\(h-1-m\\) run bijectively through \\(0,\\ldots,2h-1\\). Thus <a href=\"#X011343N00016\">independence of ordinary powers</a> kills every coefficient in the first half and every coefficient times \\(p^m\\) in the second. The latter factors are nonzero since \\(p\\) is prime.</p>"
   },
   {
     "id": "X016035N00004",
     "start": 31,
     "end": 33,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.rel_root",
-    "kind": "Lemma",
-    "title": "The Weil relation for a root and its conjugate",
-    "body": "<p>If z is a complex root of P for <a href=\"#X009042N00001\">Weil data</a>, then z,z̄ satisfy <a href=\"#X013639N00002\">the relation</a>.</p>",
-    "proof": "<p>By <a href=\"#X011343N00002\">the conjugate product</a> both products are p, which is nonzero in ℂ. Apply <a href=\"#X013639N00013\">the root criterion</a>.</p>"
+    "kind": "Theorem",
+    "title": "The Weil relation at a root",
+    "body": "<p>For <a href=\"#X009042N00001\">Weil data</a> \\(w\\), every complex root \\(z\\) of \\(P\\) gives a pair \\((z,\\bar z)\\) satisfying the <a href=\"#X013639N00002\">Weil relation</a>.</p>",
+    "proof": "<p>Both products equal \\(p\\) by <a href=\"#X011343N00002\">the conjugate product formula</a>. Since \\(p\\) is nonzero in \\(\\mathbb C\\), left multiplication by \\(p\\) is injective. Apply the <a href=\"#X013639N00013\">root criterion</a> using \\(P(z)=0\\).</p>"
   },
   {
     "id": "X016035N00005",
     "start": 36,
     "end": 43,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.spanned",
-    "kind": "Construction",
+    "kind": "Definition",
     "title": "The span with tame integral coefficients",
-    "body": "<p>For fixed h,c₀, consider functions f(w,z) on <a href=\"#X009042N00001\">Weil data</a> and complex numbers. Those admitting an expansion f(w,z) = ∑ₘ cₘ(w)<a href=\"#X016035N00002\">r(z)ₘ</a> on every root of P, with <a href=\"#X011343N00032\">tame</a> integer coefficients, form an additive subgroup.</p>",
-    "proof": "<p>The zero coefficients work for zero. Add or negate the coefficient functions in the tame ring to represent sums and negatives.</p>"
+    "body": "<p>Fix \\(h,c_0\\). Let \\(\\mathcal S\\) consist of complex functions \\(f(w,z)\\) of <a href=\"#X009042N00001\">Weil data</a> \\(w\\) and \\(z\\in\\mathbb C\\) admitting <a href=\"#X011343N00032\">tame</a> integer coefficients \\(a_m(w)\\) for which</p><div class=\"formula\">\\(f(w,z)=\\sum_{m\\in H_h}a_m(w)r(z)_m\\qquad(P(z)=0),\\)</div><p>where \\(r\\) is the <a href=\"#X016035N00002\">evaluation row</a>. Tameness refers to the complex images of the coefficient functions. The values away from the roots are unrestricted.</p>",
+    "proof": "<p>The zero coefficients represent zero and are tame. To represent a sum, add the integer coefficients coordinatewise, and to represent a negative, negate them. Both operations preserve tameness and distribute through the displayed expansion. This makes \\(\\mathcal S\\) an additive subgroup.</p>"
   },
   {
     "id": "X016035N00006",
     "start": 45,
     "end": 47,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.spanned_of",
-    "kind": "Lemma",
-    "title": "Membership depends only on root values",
-    "body": "<p>If f lies in <a href=\"#X016035N00005\">the tame integral span</a> and g agrees with f at every root for each w, then g belongs to the span.</p>",
-    "proof": "<p>Use the same coefficient functions. The expansion is required only at the roots.</p>"
+    "kind": "Theorem",
+    "title": "Membership depends only on values at roots",
+    "body": "<p>If \\(f\\) belongs to the <a href=\"#X016035N00005\">tame integral span</a> and \\(g(w,z)=f(w,z)\\) whenever \\(P(z)=0\\), then \\(g\\) belongs to that span.</p>",
+    "proof": "<p>Keep the tame coefficient functions representing \\(f\\). Substituting \\(g(w,z)=f(w,z)\\) in the expansion at each root gives exactly the required expansion for \\(g\\).</p>"
   },
   {
     "id": "X016035N00007",
     "start": 49,
     "end": 53,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.spanned_mul",
-    "kind": "Lemma",
-    "title": "Multiplying by a tame integer coefficient",
-    "body": "<p>The <a href=\"#X016035N00005\">tame integral span</a> is preserved by multiplication by a <a href=\"#X011343N00032\">tame</a> integer function c(w).</p>",
-    "proof": "<p>Multiply each coefficient of the expansion by c. Products are tame and distributivity gives the expansion of cf.</p>"
+    "kind": "Theorem",
+    "title": "Multiplication by tame integers",
+    "body": "<p>If \\(f\\) belongs to the <a href=\"#X016035N00005\">tame integral span</a> and \\(c(w)\\in\\mathbb Z\\) has <a href=\"#X011343N00032\">tame</a> complex image, then \\((w,z)\\mapsto c(w)f(w,z)\\) belongs to the same span.</p>",
+    "proof": "<p>Given coefficients \\(a_m\\) for \\(f\\), the products \\(ca_m\\) are integral and their complex images are products of tame functions. At any root, distribute \\(c(w)\\) over the sum for \\(f\\) and associate each product to get the coefficients \\(c(w)a_m(w)\\).</p>"
   },
   {
     "id": "X016035N00008",
     "start": 55,
     "end": 56,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.spanned_row",
-    "kind": "Lemma",
-    "title": "A single evaluation coordinate lies in the span",
-    "body": "<p>Each <a href=\"#X016035N00002\">coordinate r(z)ₙ</a> belongs to <a href=\"#X016035N00005\">the tame integral span</a>.</p>",
-    "proof": "<p>Use the coefficient one at n and zero elsewhere. These are <a href=\"#X011343N00034\">tame constants</a>.</p>"
+    "kind": "Theorem",
+    "title": "Individual evaluation coordinates",
+    "body": "<p>For each \\(n\\in H_h\\), the function \\((w,z)\\mapsto r(z)_n\\) given by the <a href=\"#X016035N00002\">evaluation row</a> belongs to the <a href=\"#X016035N00005\">tame integral span</a>.</p>",
+    "proof": "<p>Use the coefficients \\(a_m(w)=\\delta_{mn}\\). They are <a href=\"#X011343N00034\">tame constants</a>, and the sum has precisely the value \\(r(z)_n\\).</p>"
   },
   {
     "id": "X016035N00009",
     "start": 58,
     "end": 93,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.spanned_stable",
-    "kind": "Lemma",
-    "title": "Stability of mixed powers under both generators",
-    "body": "<p>For h &gt; 0 and every index n the functions z<a href=\"#X016035N00002\">r(z)ₙ</a> and z̄r(z)ₙ lie in <a href=\"#X016035N00005\">the tame integral span</a>.</p>",
-    "proof": "<p>The powers z⁰,…,zʰ and z̄⁰,…,z̄<sup>h−1</sup> are <a href=\"#X016035N00008\">individual coordinates</a>. For the missing power z̄ʰ, solve <a href=\"#X016035N00004\">the symmetric relation</a> for it using <a href=\"#X011343N00014\">the top coefficient one</a>. The other terms have <a href=\"#X011343N00038\">tame coefficients</a>. Multiply the same relation by z and use <a href=\"#X011343N00002\">zz̄ = p</a> to express z<sup>h+1</sup> in the span. Every remaining product either shifts the exponent within the list or cancels a conjugate pair at the cost of <a href=\"#X011343N00035\">the tame factor p</a>. Use <a href=\"#X016035N00007\">coefficient multiplication</a> and <a href=\"#X016035N00006\">equality on roots</a>.</p>"
+    "kind": "Theorem",
+    "title": "Multiplication by the two generators",
+    "body": "<p>Suppose \\(h&gt;0\\). For every \\(n\\in H_h\\), the functions \\((w,z)\\mapsto z r(z)_n\\) and \\((w,z)\\mapsto\\bar z r(z)_n\\) formed from the <a href=\"#X016035N00002\">evaluation row</a> lie in the <a href=\"#X016035N00005\">tame integral span</a> \\(\\mathcal S\\).</p>",
+    "proof": "<p>The <a href=\"#X016035N00008\">individual coordinates</a> give \\(z^k\\) for \\(0\\le k\\le h\\) and \\(\\bar z^k\\) for \\(0\\le k&lt;h\\), using \\(\\bar z^0=1\\). The two next powers require the <a href=\"#X016035N00004\">Weil relation at a root</a>. Write \\(P_m\\) for the coefficient of \\(X^m\\). Since <a href=\"#X011343N00014\">the top coefficient is one</a>, solving that relation for \\(\\bar z^h\\) gives</p><div class=\"formula\">\\(\\bar z^h=-P_h-z^h-\\sum_{k=1}^{h-1}P_{h+k}(z^k+\\bar z^k).\\)</div><p>Multiplying the same relation by \\(z\\) and using <a href=\"#X011343N00002\">\\(z\\bar z=p\\)</a> gives</p><div class=\"formula\">\\(z^{h+1}=-P_hz-p\\bar z^{h-1}-\\sum_{k=1}^{h-1}P_{h+k}(z^{k+1}+p\\bar z^{k-1}).\\)</div><p>The <a href=\"#X011343N00038\">coefficients of \\(P\\)</a> and <a href=\"#X011343N00035\">the prime \\(p\\)</a> are tame, so both right sides are in \\(\\mathcal S\\) by <a href=\"#X016035N00007\">coefficient multiplication</a> and addition. The identities hold on roots, which <a href=\"#X016035N00006\">suffices for membership</a>.</p><p>Multiplication by the generator of the same type increases the exponent by one, now covered in all cases. In the mixed products, \\(\\bar z z^{m+1}=p z^m\\) and \\(z\\bar z^{m+1}=p\\bar z^m\\) on roots, while \\(z\\bar z^0=z\\). These too lie in \\(\\mathcal S\\) by the same rules.</p>"
   },
   {
     "id": "X016035N00010",
     "start": 95,
     "end": 109,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.values",
-    "kind": "Construction",
-    "title": "Matrices with a prescribed row eigenvalue",
-    "body": "<p>For z ∈ ℂ, let V(z) consist of pairs (A,c) of an integer square matrix on the homology indices and a complex number with <a href=\"#X013640N00002\">Aᵀ acting</a> on <a href=\"#X016035N00002\">r(z)</a> as multiplication by c. This is a subring of the product.</p>",
-    "proof": "<p>The identity and zero give the corresponding values. Sums and negatives work entrywise. For a product the transpose reverses the order of the <a href=\"#X013640N00004\">two actions</a>, and the resulting scalar factors commute.</p>"
+    "kind": "Definition",
+    "title": "A subring defined by an eigenvalue equation",
+    "body": "<p>For \\(z\\in\\mathbb C\\) let \\(\\mathcal V(z)\\) be the subring of \\(\\operatorname{Mat}_{H_h}(\\mathbb Z)\\times\\mathbb C\\) consisting of pairs \\((A,c)\\) with</p><div class=\"formula\">\\(A^{\\mathsf T}r(z)=c\\,r(z),\\)</div><p>using the <a href=\"#X013640N00002\">complex action</a> and <a href=\"#X016035N00002\">evaluation row</a>.</p>",
+    "proof": "<p>The pairs \\((0,0)\\) and \\((I,1)\\) satisfy the equation. Linearity in the entries gives closure under sums and negatives. For \\((A,c),(B,d)\\) in the set, <a href=\"#X013640N00004\">composition of actions</a> gives</p><div class=\"formula\">\\((AB)^{\\mathsf T}r(z)=B^{\\mathsf T}A^{\\mathsf T}r(z)=cB^{\\mathsf T}r(z)=cd\\,r(z).\\)</div><p>Thus multiplication is closed as well.</p>"
   },
   {
     "id": "X016035N00011",
     "start": 111,
     "end": 112,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.mem_values",
-    "kind": "Lemma",
-    "title": "The column equations",
-    "body": "<p>A pair (A,c) belongs to <a href=\"#X016035N00010\">V(z)</a> exactly when ∑ₘ Aₘₙ<a href=\"#X016035N00002\">r(z)ₘ</a> = c r(z)ₙ for each n.</p>",
-    "proof": "<p>Evaluate the transpose action in coordinate n using <a href=\"#X013640N00003\">the entry formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Column equations for the eigenvalue subring",
+    "body": "<p>For an integral square matrix \\(A\\) on \\(H_h\\) and \\(z,c\\in\\mathbb C\\), the condition \\((A,c)\\in\\mathcal V(z)\\) in the <a href=\"#X016035N00010\">eigenvalue subring</a> is equivalent to</p><div class=\"formula\">\\(\\sum_m A_{mn}r(z)_m=c\\,r(z)_n\\qquad(n\\in H_h),\\)</div><p>where \\(r\\) is the <a href=\"#X016035N00002\">evaluation row</a>.</p>",
+    "proof": "<p>By <a href=\"#X013640N00003\">the coordinate formula</a>, the \\(n\\)th component of the transpose action is the sum on the left. Equality of vectors is precisely equality in all components.</p>"
   },
   {
     "id": "X016035N00012",
     "start": 114,
     "end": 116,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.col_eq",
-    "kind": "Lemma",
-    "title": "Recovering an integer column",
-    "body": "<p>For <a href=\"#X009042N00001\">Weil data</a> w, integer columns a,b with ∑ₘ aₘ<a href=\"#X016035N00002\">r(z)ₘ</a> = ∑ₘ bₘr(z)ₘ at every root z are equal.</p>",
-    "proof": "<p>Subtract the two identities and apply <a href=\"#X016035N00003\">mixed-power independence</a> to the complex images of the differences. The integer embedding is injective.</p>"
+    "kind": "Theorem",
+    "title": "Recovering integral columns from the roots",
+    "body": "<p>Fix <a href=\"#X009042N00001\">Weil data</a> \\(w\\). For \\(a,b\\in\\mathbb Z^{H_h}\\) suppose \\(\\sum_m a_m r(z)_m=\\sum_m b_m r(z)_m\\) for the <a href=\"#X016035N00002\">evaluation row</a> at every root \\(z\\) of \\(P\\). Then \\(a_m=b_m\\) for all \\(m\\).</p>",
+    "proof": "<p>Subtract the sums and distribute to obtain a vanishing combination with coefficients \\(a_m-b_m\\) in \\(\\mathbb C\\). By <a href=\"#X016035N00003\">mixed-power independence</a> each difference is zero. The embedding of the integers in \\(\\mathbb C\\) is injective.</p>"
   },
   {
     "id": "X016035N00013",
@@ -125,8 +125,8 @@
     "end": 118,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.Regular",
     "kind": "Definition",
-    "title": "The regular pair of matrices",
-    "body": "<p>For <a href=\"#X009042N00001\">Weil data</a> w call integer matrices F,V regular if (F,z) and (V,z̄) belong to <a href=\"#X016035N00010\">V(z)</a> at every complex root z of P.</p>",
+    "title": "Regular pairs of integral matrices",
+    "body": "<p>For <a href=\"#X009042N00001\">Weil data</a> \\(w\\), call integral square matrices \\(F,V\\) on \\(H_h\\) regular when for every complex root \\(z\\) of \\(P\\) the <a href=\"#X016035N00010\">eigenvalue subring</a> satisfies</p><div class=\"formula\">\\((F,z)\\in\\mathcal V(z),\\qquad(V,\\bar z)\\in\\mathcal V(z).\\)</div><p>These equations encode multiplication by the two generators in the chosen list of mixed powers.</p>",
     "proof": ""
   },
   {
@@ -136,47 +136,47 @@
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.exists_regular",
     "kind": "Theorem",
     "title": "Regular matrices with moderate entries",
-    "body": "<p>For h &gt; 0 one can choose <a href=\"#X016035N00013\">regular matrices</a> F(w),V(w) for every <a href=\"#X009042N00001\">Weil datum</a> with fixed h,c₀, so that along every sequence of moderate primes both have <a href=\"#X009042N00004\">moderate entries</a>.</p>",
-    "proof": "<p>For each n use <a href=\"#X016035N00009\">stability under the generators</a> to choose tame integer expansions of z r(z)ₙ and z̄r(z)ₙ. Use those coefficients as the n-th columns of F,V. The <a href=\"#X016035N00011\">column equations</a> give regularity and <a href=\"#X011343N00036\">tameness of the integers</a> gives moderate entries.</p>"
+    "body": "<p>Fix \\(h&gt;0\\) and \\(c_0\\in\\mathbb R\\). For every <a href=\"#X009042N00001\">Weil datum</a> \\(w\\) one can choose <a href=\"#X016035N00013\">regular matrices</a> \\(F(w),V(w)\\) so that for any index \\(I\\) and sequence \\(w_i\\) with moderate prime sequence \\(p_i\\), both \\(F(w_i)\\) and \\(V(w_i)\\) have <a href=\"#X009042N00004\">moderate entries</a>.</p>",
+    "proof": "<p>For each \\(n\\), <a href=\"#X016035N00009\">stability under the generators</a> supplies tame integral coefficients for \\(z r(z)_n\\) and \\(\\bar z r(z)_n\\). Place these coefficients in column \\(n\\) of \\(F(w)\\) and \\(V(w)\\) respectively. At every root the two expansions give exactly the <a href=\"#X016035N00011\">column equations</a>, hence regularity. Evaluating the chosen <a href=\"#X011343N00036\">tame integer coefficients</a> on any such sequence \\(w_i\\) gives moderate entries in each position.</p>"
   },
   {
     "id": "X016035N00015",
     "start": 128,
     "end": 137,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.Rel.mem",
-    "kind": "Lemma",
-    "title": "Relations inside a product subring",
-    "body": "<p>Let T be a subring of S × S′ containing (F,F′),(V,V′), where F′,V′ satisfy <a href=\"#X013639N00002\">the Weil relation</a>. Then T contains (FV,p), (VF,p), (<a href=\"#X013639N00001\">R(F,V)</a>,0) and (p,p).</p>",
-    "proof": "<p>Multiply the two given elements in each order and use the second-coordinate identities. The natural constant p lies in the subring. Evaluate R inside T and project to both coordinates by <a href=\"#X013639N00003\">transport of the relation polynomial</a>.</p>"
+    "kind": "Theorem",
+    "title": "Transport of relations in a product subring",
+    "body": "<p>Let \\(S,S'\\) be rings and \\(T\\subseteq S\\times S'\\) a subring containing \\((F,F')\\) and \\((V,V')\\). Suppose \\(F',V'\\) satisfy the <a href=\"#X013639N00002\">Weil relation</a> for \\(w\\). Then, with \\(R_w\\) the <a href=\"#X013639N00001\">symmetric expression</a>,</p><div class=\"formula\">\\((FV,p),\\ (VF,p),\\ (R_w(F,V),0),\\ (p,p)\\ \\in T.\\)</div>",
+    "proof": "<p>Multiply the given pairs in both orders and use \\(F'V'=V'F'=p\\). Also \\((p,p)\\) is the natural number \\(p\\) in \\(T\\). Evaluate \\(R_w\\) on the two elements of \\(T\\). By <a href=\"#X013639N00003\">compatibility with ring maps</a>, its image under inclusion followed by either projection is \\(R_w\\) of the projected elements. The second value vanishes by hypothesis, giving the remaining pair.</p>"
   },
   {
     "id": "X016035N00016",
     "start": 143,
     "end": 152,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.Regular.rel",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Regular matrices satisfy the Weil relation",
-    "body": "<p>Let F,V be <a href=\"#X016035N00013\">regular</a> for w. Then FV = VF = pI and <a href=\"#X013639N00001\">R(F,V)</a> = 0.</p>",
-    "proof": "<p>At each root z apply <a href=\"#X016035N00015\">the product subring identities</a> in <a href=\"#X016035N00010\">V(z)</a> using <a href=\"#X016035N00004\">the relation on z,z̄</a>. The matrices in each asserted equality therefore have the same row eigenvalue for every root. Use <a href=\"#X016035N00011\">the column equations</a> and <a href=\"#X016035N00012\">column detection</a>.</p>"
+    "body": "<p>If \\(F,V\\) are <a href=\"#X016035N00013\">regular</a> for \\(w\\), then</p><div class=\"formula\">\\(FV=VF=pI,\\qquad R_w(F,V)=0,\\)</div><p>where \\(R_w\\) is the <a href=\"#X013639N00001\">symmetric expression</a>.</p>",
+    "proof": "<p>First, if at each root \\(z\\) two integral matrices have the same value \\(c\\) in <a href=\"#X016035N00010\">the subring \\(\\mathcal V(z)\\)</a>, their corresponding columns have equal evaluations by <a href=\"#X016035N00011\">the column equations</a>. Thus <a href=\"#X016035N00012\">recovery of columns</a> makes the matrices equal.</p><p>Apply <a href=\"#X016035N00015\">transport in a product subring</a> in \\(\\mathcal V(z)\\) to \\((F,z),(V,\\bar z)\\) using <a href=\"#X016035N00004\">the relation at a root</a>. This gives value \\(p\\) for each of \\(FV,VF,pI\\) and value zero for \\(R_w(F,V)\\). The zero matrix also has value zero. Apply the preceding comparison to obtain all three identities.</p>"
   },
   {
     "id": "X016035N00017",
     "start": 154,
     "end": 160,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.Regular.bas_apply",
-    "kind": "Lemma",
-    "title": "The column selected by the unit power",
-    "body": "<p>Let F,V be <a href=\"#X016035N00013\">regular</a> for w. Suppose h &gt; 0. Let o be the first index of the second half, corresponding to V⁰. For each n, the o-th column of <a href=\"#X016035N00001\">B(F,V)ₙ</a> is the n-th standard vector.</p>",
-    "proof": "<p>At each root z, taking powers in <a href=\"#X016035N00010\">V(z)</a> gives the eigenvalue r(z)ₙ for this matrix. Its o-th column evaluates to r(z)ₙr(z)ₒ = r(z)ₙ by <a href=\"#X016035N00011\">the column equations</a>. This is the evaluation of the n-th standard vector. Apply <a href=\"#X016035N00012\">column detection</a>.</p>"
+    "kind": "Theorem",
+    "title": "A column giving the standard basis",
+    "body": "<p>Suppose \\(h&gt;0\\) and \\(F,V\\) are <a href=\"#X016035N00013\">regular</a> for \\(w\\). Let \\(o\\) be the first index in the second half of \\(H_h\\), corresponding to \\(V^0\\). For the <a href=\"#X016035N00001\">mixed powers</a> one has</p><div class=\"formula\">\\(B(F,V)_{n}\\,e_o=e_n\\qquad(n\\in H_h),\\)</div><p>where the \\(e_m\\) are the standard columns.</p>",
+    "proof": "<p>For every root \\(z\\), raising the appropriate regular pair to its prescribed power in <a href=\"#X016035N00010\">the subring \\(\\mathcal V(z)\\)</a> gives \\((B(F,V)_n,r(z)_n)\\). By <a href=\"#X016035N00011\">the column equations</a>, column \\(o\\) therefore evaluates to \\(r(z)_nr(z)_o=r(z)_n\\) since \\(r(z)_o=1\\). This is also the evaluation of \\(e_n\\). Now use <a href=\"#X016035N00012\">column recovery</a>.</p>"
   },
   {
     "id": "X016035N00018",
     "start": 162,
     "end": 164,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.Regular.eigen",
-    "kind": "Lemma",
-    "title": "All roots occur for the transposed Verschiebung",
-    "body": "<p>Let F,V be <a href=\"#X016035N00013\">regular</a> for w. Suppose h &gt; 0. Every complex root z of P has a nonzero eigenvector for Vᵀ of eigenvalue z.</p>",
-    "proof": "<p>Use <a href=\"#X016035N00002\">r(z̄)</a>. Its coordinate for V⁰ is one. By <a href=\"#X011343N00005\">conjugation of roots</a>, regularity at z̄ gives the eigenvalue z.</p>"
+    "kind": "Theorem",
+    "title": "Eigenvalues of the transposed Verschiebung",
+    "body": "<p>Suppose \\(h&gt;0\\) and \\(F,V\\) are <a href=\"#X016035N00013\">regular</a> for \\(w\\). For every complex root \\(z\\) of \\(P\\) there exists \\(0\\ne t\\in\\mathbb C^{H_h}\\) with \\(V^{\\mathsf T}t=zt\\).</p>",
+    "proof": "<p>Take the <a href=\"#X016035N00002\">evaluation vector</a> \\(t=r(\\bar z)\\). Its coordinate for \\(V^0\\) equals one. Since \\(\\bar z\\) is <a href=\"#X011343N00005\">also a root</a>, regularity there gives the eigenvalue \\(\\overline{\\bar z}=z\\) for \\(V^{\\mathsf T}\\).</p>"
   }
 ]

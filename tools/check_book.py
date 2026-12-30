@@ -22,6 +22,10 @@ def main():
     assert len(where)==n
     extra = edition['mentions']['extras']
     expected, imports, keys = [], [], {}
+    # Volume XI has an individual text for every source entry. Require the
+    # actual texts, including anonymous examples, independently of the ledger.
+    examples={v:k for k,v in edition['exampleNotes'].items()}
+    written=Counter()
     proof, placeholders = Counter(), Counter()
     for b in range(metadata['last']//metadata['batch']+1):
         for path,lines,division,uses,_,_,sha,h in unpack(LIB/'modules'/f'{b}.pack'):
@@ -39,6 +43,21 @@ def main():
             event=[(ln,tag(i,j)) for j,(ln,_,_) in enumerate(h,1)]
             event.extend((ln,f'E{i:06d}L{ln:06d}') for ln,name,kind in extras[1:])
             event.sort(key=lambda r:r[0])
+            if sid.startswith('11.') and event:
+                entries=read(LIB/'notes'/f'{i:06d}.json')
+                by_id={metadata['aliases'].get(e['id'],examples.get(e['id'],e['id'])):e for e in entries}
+                assert len(by_id)==len(entries),('Duplicate entry',i)
+                for line,key in event:
+                    e=by_id.get(key)
+                    assert e and e['start']==line and e['body'].strip(),('Missing English text',key)
+                    written['text']+=1
+                    if key[0]=='E':
+                        kind=next(k for ln,_,k in extras[1:] if ln==line)
+                    else:
+                        kind=metadata['kinds'][h[int(key[8:])-1][1]]
+                    if kind in ('theorem','lemma','example'):
+                        assert e['proof'].strip() and not e.get('placeholder'),('Missing argument',key)
+                        written[kind]+=1
             if len(extras)>1:
                 assert len(set(k for _,k in event))==len(event)
                 keys[i]=[k for _,k in event]
@@ -121,6 +140,10 @@ def main():
     assert checked==quality.keys()
     assert all(x==1 for x in file_count)
     assert expected==cursor
+    xi=report['byVolume']['11']
+    assert written['text']==xi['notes']==xi['entries']
+    assert written['theorem']+written['lemma']==xi['theorems']
+    print('Individual texts in Volume XI and nonempty argument fields',dict(written))
     for field,v in report['total'].items():
         assert v==sum(row[field] for row in report['byVolume'].values())
     print(f'{sum(cursor):,} entries across {n:,} files. All ranges contiguous, all reverse addresses exact, no duplicate or missing owner.')

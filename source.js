@@ -155,7 +155,7 @@ function bindEdges(m){
   }
 }
 function sideNav(m,j,items,reading=false){
-  return `<aside><a class="back" href="#${reading?moduleId(m.i):m.div?'div-'+m.div:'challenge'}">← ${reading?'Module overview':m.div?'Division '+m.div:'Challenge index'}</a>
+  return `<aside data-source-index="${m.i}"><a class="back" href="#${reading?moduleId(m.i):m.div?'div-'+m.div:'challenge'}">← ${reading?'Module overview':m.div?'Division '+m.div:'Challenge index'}</a>
     ${m.path?.startsWith('Motives/AbelianVarieties/Shtukas/')?'<a class="back" href="#shtuka-files">Shtukas directory →</a>':''}
     <div class="eyebrow">${reading?'In this chapter':'In this module'}</div>
     <ol>${items.map(([id,title])=>`<li><a href="#${id}" ${j===id?'aria-current="page"':''}>${esc(title)}</a></li>`).join('')}</ol>

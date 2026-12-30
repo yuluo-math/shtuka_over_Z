@@ -6,7 +6,7 @@
     "name": "ShtukaTheory.Count.Dither",
     "kind": "Definition",
     "title": "Dithering an equipartition",
-    "body": "<p>For a relation q on an abelian group X, integers B,k ≥ 0 and real η,K, a dither consists of a nonempty finite set E, offsets v ∶ E → X, a rounding map ρ ∶ X → X and permutations T(x,b) of E for x ∈ X and 0 ≤ b &lt; B. Require q to be an <a href=\"#X046172N00003\">equipartition</a>. For each x,b at most η·#E samples fail v(T(x,b)e) + bx = v(e) + bρ(x). The natural cardinality of the rounding range is at most exp K. For every y the set of q-classes represented by y + (a−a′) + (v(e)−v(e′)) with a related to a′ has natural cardinality at most k.</p>",
+    "body": "<p>Let \\(X\\) be an abelian group, \\(q\\) an equivalence relation on \\(X\\), \\(B,k\\in\\mathbb N\\) and \\(\\eta,K\\in\\mathbb R\\). A dither for \\((q,B,\\eta,k,K)\\) consists of a finite nonempty set \\(E\\), a map \\(v:E\\to X\\), a rounding map \\(r:X\\to X\\) and permutations \\(\\theta_{x,b}\\) of \\(E\\) for \\(x\\in X\\), \\(0\\le b&lt;B\\). The relation \\(q\\) must be an <a href=\"#X046172N00003\">equipartition</a>. For every \\(x,b\\) the equality \\(v(\\theta_{x,b}e)+bx=v(e)+br(x)\\) may fail for at most \\(\\eta\\lvert E\\rvert\\) choices of \\(e\\). The range of \\(r\\) has cardinality at most \\(\\exp K\\). Finally for each \\(y\\in X\\), at most \\(k\\) distinct \\(q\\)-classes occur among</p><div class=\"formula\">\\(y+(a-a')+(v(e)-v(e')),\\qquad a\\sim_q a',\\quad e,e'\\in E.\\)</div><p>The cardinalities of subsets here use the natural-number cardinality convention. These conditions control both rounding errors and the number of classes that the added differences can reach.</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 29,
     "name": "ShtukaTheory.Count.slide",
     "kind": "Construction",
-    "title": "A slide over a base",
-    "body": "<p>For g ∶ Z → X into an abelian group, the slide σ<sub>g</sub> permutes Z × X by (z,x) ↦ (z,x + g(z)).</p>",
-    "proof": "<p>The first coordinate is unchanged, so subtracting g(z) in the second coordinate gives the inverse.</p>"
+    "title": "Sliding along a function",
+    "body": "<p>Given a set \\(Z\\), an abelian group \\(X\\) and \\(g:Z\\to X\\), the slide \\(s_g\\) is the permutation of \\(Z\\times X\\) defined by \\(s_g(z,x)=(z,x+g(z))\\).</p>",
+    "proof": "<p>Its inverse is \\((z,x)\\mapsto(z,x-g(z))\\). Both composites fix the first coordinate and cancel the added term in the second coordinate.</p>"
   },
   {
     "id": "X048636N00003",
@@ -25,8 +25,8 @@
     "end": 31,
     "name": "ShtukaTheory.Count.moved",
     "kind": "Definition",
-    "title": "Displacement of a flag",
-    "body": "<p>For a permutation g on Ω and a flag y in S on Ω, let M(g,y) = d(g∗y,y), where g∗ denotes transport of flags.</p>",
+    "title": "Displacement under a permutation",
+    "body": "<p>For a system \\(S\\), a permutation \\(g\\) of \\(\\Omega\\) and an \\(S\\)-flag \\(y\\) on \\(\\Omega\\), define the displacement \\(D_S(g,y)=d(g_*y,y)\\), where \\(g_*\\) is transport in \\(S\\). This measures the change in the flag under relabelling by \\(g\\).</p>",
     "proof": ""
   },
   {
@@ -36,8 +36,8 @@
     "name": "ShtukaTheory.Count.moved_le",
     "kind": "Lemma",
     "title": "Displacement of a composite",
-    "body": "<p>For permutations g,h of a finite nonempty set and f = h ∘ g, <a href=\"#X048636N00003\">M(f,y)</a> ≤ M(g,y) + M(h,y).</p>",
-    "proof": "<p>Insert h∗y between h∗g∗y and y and use <a href=\"#X046663N00026\">invariance of distance under transport</a>.</p>"
+    "body": "<p>For permutations \\(f,g,h\\) of a finite nonempty set \\(\\Omega\\) with \\(f(x)=h(g(x))\\) and any flag \\(y\\) in \\(S\\), the <a href=\"#X048636N00003\">displacement</a> satisfies \\(D_S(f,y)\\le D_S(g,y)+D_S(h,y)\\).</p>",
+    "proof": "<p>By functoriality \\(f_*y=h_*g_*y\\). Insert \\(h_*y\\) between this flag and \\(y\\) in the triangle inequality. The <a href=\"#X046663N00026\">isometry of transport</a> identifies the first distance with \\(d(g_*y,y)\\), and the second is \\(D_S(h,y)\\).</p>"
   },
   {
     "id": "X048636N00005",
@@ -45,9 +45,9 @@
     "end": 42,
     "name": "ShtukaTheory.Count.moved_symm",
     "kind": "Lemma",
-    "title": "Inversion preserves displacement",
-    "body": "<p>For every permutation g of a finite nonempty set, <a href=\"#X048636N00003\">M(g⁻¹,y)</a> = M(g,y).</p>",
-    "proof": "<p>Transport the pair g∗y,y by g⁻¹ and use <a href=\"#X046663N00026\">isometry</a> and symmetry of distance.</p>"
+    "title": "Displacement is unchanged by inversion",
+    "body": "<p>For any permutation \\(g\\) of a finite nonempty set and flag \\(y\\) in \\(S\\), the <a href=\"#X048636N00003\">displacements</a> satisfy \\(D_S(g^{-1},y)=D_S(g,y)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X046663N00026\">isometry</a> \\((g^{-1})_*\\) to both arguments of \\(d(g_*y,y)\\). The result is \\(d(y,(g^{-1})_*y)\\). Use symmetry of distance.</p>"
   },
   {
     "id": "X048636N00006",
@@ -55,9 +55,9 @@
     "end": 46,
     "name": "ShtukaTheory.Count.moved_move",
     "kind": "Lemma",
-    "title": "Relabelling a permutation and its flag",
-    "body": "<p>For a bijection e from a finite nonempty set and permutations g,g′ satisfying g′e = eg, <a href=\"#X048636N00003\">M(g′,e∗y)</a> = M(g,y).</p>",
-    "proof": "<p>The first argument in the transported distance is e∗g∗y. Use <a href=\"#X046663N00026\">invariance of distance</a>.</p>"
+    "title": "Conjugating a permutation and transporting a flag",
+    "body": "<p>Let \\(e:\\Omega\\simeq\\Omega'\\) be a bijection from a finite nonempty set and let \\(g,g'\\) be permutations on the respective sets with \\(g'e=eg\\). For an \\(S\\)-flag \\(y\\) on \\(\\Omega\\), \\(D_S(g',e_*y)=D_S(g,y)\\) in the <a href=\"#X048636N00003\">displacement notation</a>.</p>",
+    "proof": "<p>Functoriality and the given identity yield \\(g'_*e_*y=e_*g_*y\\). Applying the <a href=\"#X046663N00026\">distance identity for transport</a> to the pair \\(e_*g_*y,e_*y\\) gives the result.</p>"
   },
   {
     "id": "X048636N00007",
@@ -65,9 +65,9 @@
     "end": 50,
     "name": "ShtukaTheory.Count.moved_add_whole_le₂",
     "kind": "Lemma",
-    "title": "Adding a whole flag reduces displacement",
-    "body": "<p>For a permutation g of a finite nonempty set, <a href=\"#X048636N00003\">M(g,y + W(b))</a> ≤ M(g,y), where W(b) is the whole flag.</p>",
-    "proof": "<p>Transport distributes over addition and <a href=\"#X047627N00027\">fixes W(b)</a>. Apply <a href=\"#X040484N00015\">the distance bound for sums</a> with equal second summands.</p>"
+    "title": "Adding a whole flag cannot increase displacement",
+    "body": "<p>For a permutation \\(g\\) of a finite nonempty set \\(\\Omega\\), a flag \\(y\\) in \\(S\\) and any real \\(b\\), the <a href=\"#X048636N00003\">displacement</a> satisfies \\(D_S(g,y+W_\\Omega(b))\\le D_S(g,y)\\).</p>",
+    "proof": "<p>Transport commutes with addition and <a href=\"#X047627N00027\">fixes the whole flag</a>. The <a href=\"#X040484N00015\">distance estimate for sums</a> therefore bounds the left side by \\(d(g_*y,y)+d(W_\\Omega(b),W_\\Omega(b))\\). The last term is zero.</p>"
   },
   {
     "id": "X048636N00008",
@@ -76,8 +76,8 @@
     "name": "ShtukaTheory.Count.moved_slide_comp",
     "kind": "Lemma",
     "title": "Changing the base coordinates of a slide",
-    "body": "<p>For a bijection e ∶ Γ → Z of finite nonempty sets and g ∶ Z → X with X finite abelian, <a href=\"#X048636N00003\">M</a>(<a href=\"#X048636N00002\">σ<sub>g</sub></a>, e∗y ⊕ w) = M(σ<sub>g∘e</sub>, y ⊕ w).</p>",
-    "proof": "<p>The map e × id intertwines the slides. Apply <a href=\"#X048636N00006\">relabelling</a> and <a href=\"#X046663N00042\">product transport</a>.</p>"
+    "body": "<p>Let \\(e:\\Gamma\\simeq Z\\) be a bijection of finite nonempty sets, \\(X\\) a finite abelian group and \\(g:Z\\to X\\). For \\(S\\)-flags \\(y\\) on \\(\\Gamma\\) and \\(w\\) on \\(X\\), the <a href=\"#X048636N00003\">displacements</a> of the <a href=\"#X048636N00002\">slides</a> satisfy \\(D_S(s_g,e_*y\\oplus w)=D_S(s_{g\\circ e},y\\oplus w)\\).</p>",
+    "proof": "<p>The bijection \\(e\\times\\mathrm{id}_X\\) intertwines the slides since both add \\(g(e(\\gamma))\\) to the last coordinate. Use <a href=\"#X048636N00006\">conjugation invariance</a> and <a href=\"#X046663N00042\">transport of direct sums</a> to obtain the displayed identity.</p>"
   },
   {
     "id": "X048636N00009",
@@ -85,9 +85,9 @@
     "end": 59,
     "name": "ShtukaTheory.Count.moved_slide_snd",
     "kind": "Lemma",
-    "title": "A slide ignoring the first factor",
-    "body": "<p>For <a href=\"#X046172N00014\">exact</a> S, flags y,z,w on finite nonempty Γ,Z,X with X abelian, and g ∶ Z → X, <a href=\"#X048636N00003\">M</a>(<a href=\"#X048636N00002\">σ</a><sub>g∘pr₂</sub>, (y ⊕ z) ⊕ w) = M(σ<sub>g</sub>,z ⊕ w).</p>",
-    "proof": "<p>By <a href=\"#X048636N00006\">relabelling</a> with the product associator, the slide becomes id × σ<sub>g</sub>. Use <a href=\"#X046663N00052\">associativity</a>, <a href=\"#X046663N00042\">product transport</a> and <a href=\"#X046663N00051\">cancellation of a common left factor in the distance</a>.</p>"
+    "title": "A slide independent of the first base coordinate",
+    "body": "<p>Let \\(S\\) be <a href=\"#X046172N00014\">exact</a>, \\(\\Gamma,Z\\) finite nonempty, \\(X\\) a finite abelian group and \\(g:Z\\to X\\). For flags \\(y,z,w\\) in \\(S\\) on the respective sets, the <a href=\"#X048636N00003\">displacement</a> of the <a href=\"#X048636N00002\">slide</a> satisfies</p><div class=\"formula\">\\(D_S(s_{g\\circ\\operatorname{pr}_2},(y\\oplus z)\\oplus w)=D_S(s_g,z\\oplus w).\\)</div>",
+    "proof": "<p>The associating bijection \\((\\Gamma\\times Z)\\times X\\simeq\\Gamma\\times(Z\\times X)\\) intertwines the first slide with \\(\\mathrm{id}_\\Gamma\\times s_g\\). By <a href=\"#X048636N00006\">conjugation</a> and <a href=\"#X046663N00052\">associativity of direct sums</a>, compute the displacement on \\(y\\oplus(z\\oplus w)\\). <a href=\"#X046663N00042\">Transport</a> fixes \\(y\\) and acts on \\(z\\oplus w\\) by \\(s_g\\). The <a href=\"#X046663N00051\">distance formula with a common left summand</a> removes \\(y\\).</p>"
   },
   {
     "id": "X048636N00010",
@@ -95,9 +95,9 @@
     "end": 64,
     "name": "ShtukaTheory.Count.moved_slide_fst",
     "kind": "Lemma",
-    "title": "A slide ignoring the second factor",
-    "body": "<p>For <a href=\"#X046172N00014\">exact</a> S, flags z,y,w on finite nonempty Z,Γ,X with X abelian, and g ∶ Z → X, <a href=\"#X048636N00003\">M</a>(<a href=\"#X048636N00002\">σ</a><sub>g∘pr₁</sub>, (z ⊕ y) ⊕ w) = M(σ<sub>g</sub>,z ⊕ w).</p>",
-    "proof": "<p>Use <a href=\"#X046663N00043\">exchange of factors</a> and <a href=\"#X048636N00008\">change of base</a> to reduce to <a href=\"#X048636N00009\">the slide ignoring the first factor</a>.</p>"
+    "title": "A slide independent of the second base coordinate",
+    "body": "<p>Let \\(S\\) be <a href=\"#X046172N00014\">exact</a>, \\(\\Gamma,Z\\) finite nonempty, \\(X\\) a finite abelian group and \\(g:Z\\to X\\). For flags \\(y,z,w\\) in \\(S\\) on the respective sets, the <a href=\"#X048636N00003\">displacement</a> of the <a href=\"#X048636N00002\">slide</a> satisfies \\(D_S(s_{g\\circ\\operatorname{pr}_1},(z\\oplus y)\\oplus w)=D_S(s_g,z\\oplus w)\\).</p>",
+    "proof": "<p>By <a href=\"#X046663N00043\">commutativity up to exchange</a> the base flag \\(z\\oplus y\\) is obtained from \\(y\\oplus z\\) by swapping coordinates. Use <a href=\"#X048636N00008\">change of base</a> for this swap. The function now depends only on the second coordinate, so <a href=\"#X048636N00009\">the preceding formula</a> applies.</p>"
   },
   {
     "id": "X048636N00011",
@@ -106,8 +106,8 @@
     "name": "ShtukaTheory.Count.Dither.moved_le",
     "kind": "Lemma",
     "title": "Displacement from a bounded number of classes",
-    "body": "<p>Let q on a finite abelian X have <a href=\"#X048636N00001\">a dither</a> with offsets v and class bound k. Let p be an <a href=\"#X046172N00003\">equipartition</a> of finite nonempty Z. Suppose g(z′)−g(z) is a difference of two offsets whenever p relates z,z′. Writing R for reading flags in N, <a href=\"#X048636N00003\">M</a>(<a href=\"#X048636N00002\">σ<sub>g</sub></a>, R(p) ⊕ R(q)) ≤ 10000√(2 log k).</p>",
-    "proof": "<p>The product is <a href=\"#X047627N00036\">the reading of the product partition</a>. Its transport reads the two quotient coordinates after the inverse slide, by <a href=\"#X047627N00035\">transport of readings</a>. These readings have <a href=\"#X046664N00026\">equal entropy</a>. On any original class the first quotient coordinate stays fixed, and the second runs through at most k classes by the dither condition with centre x−g(z). Apply <a href=\"#X046660N00008\">the equal-entropy estimate</a>.</p>"
+    "body": "<p>Let \\(X\\) be a finite abelian group with a <a href=\"#X048636N00001\">dither</a> \\((E,v,r,\\theta)\\) for \\((q,B,\\eta,k,K)\\), and \\(p\\) an <a href=\"#X046172N00003\">equipartition</a> on a finite nonempty set \\(Z\\). Suppose \\(g:Z\\to X\\) satisfies \\(g(z')-g(z)=v(e)-v(e')\\) for some \\(e,e'\\in E\\) whenever \\(z\\sim_p z'\\). In every system \\(N\\) the <a href=\"#X048636N00003\">displacement</a> of the <a href=\"#X048636N00002\">slide</a> satisfies</p><div class=\"formula\">\\(D_N(s_g,\\operatorname{read}_N p\\oplus\\operatorname{read}_N q)\\le10000\\sqrt{2\\log k}.\\)</div>",
+    "proof": "<p>Let \\(F(z,x)=([z]_p,[x]_q)\\). The <a href=\"#X047627N00036\">direct sum of readings</a> reads the kernel partition of \\(F\\), and its <a href=\"#X047627N00035\">transport</a> reads that of \\(F\\circ s_g^{-1}\\). Both are equipartitions with <a href=\"#X046664N00026\">equal entropy</a>. Fix \\((z,x)\\) and vary \\((z',x')\\) in its \\(F\\)-fibre. The first component of \\(F(s_g^{-1}(z',x'))\\) is constant. Its second component is the \\(q\\)-class of</p><div class=\"formula\">\\(x'-g(z')=(x-g(z))+(x'-x)+(g(z)-g(z')).\\)</div><p>The last difference equals \\(v(e)-v(e')\\) by hypothesis with the arguments in the appropriate order. Since \\(x'\\sim_q x\\), the dither bounds the number of classes by \\(k\\). The <a href=\"#X046660N00008\">equal entropy estimate</a> gives the claimed bound.</p>"
   },
   {
     "id": "X048636N00012",
@@ -115,9 +115,9 @@
     "end": 92,
     "name": "ShtukaTheory.Count.dist_move_read",
     "kind": "Lemma",
-    "title": "Rare disagreements of transported readings",
-    "body": "<p>For an <a href=\"#X046172N00003\">equipartition</a> r of finite nonempty Ω of <a href=\"#X046172N00001\">entropy</a> at most V, let g,g′ be permutations. If g(x),g′(x) are in different classes for at most η·#Ω points and η ≥ 0, then d((g⁻¹)∗R(r),(g′⁻¹)∗R(r)) ≤ 10000√(2(ηV + 3√η)).</p>",
-    "proof": "<p>By <a href=\"#X047627N00035\">transport of readings</a> these partitions are given by the classes of g(x),g′(x). Use <a href=\"#X046660N00009\">the Fano estimate</a> with identity predictor and the number of classes as range bound. Their <a href=\"#X046664N00026\">entropies agree</a> and <a href=\"#X046664N00027\">log of the class count</a> is at most V.</p>"
+    "title": "Rare disagreement of two transported readings",
+    "body": "<p>Let \\(r\\) be an <a href=\"#X046172N00003\">equipartition</a> on a finite nonempty set \\(\\Omega\\) with <a href=\"#X046172N00001\">entropy</a> at most \\(V\\), let \\(\\eta\\ge0\\), and let permutations \\(g,g'\\) satisfy \\(g(x)\\sim_r g'(x)\\) outside at most \\(\\eta\\lvert\\Omega\\rvert\\) points. Then in any system \\(N\\),</p><div class=\"formula\">\\(d((g^{-1})_*\\operatorname{read}_N r,(g'^{-1})_*\\operatorname{read}_N r)\\le10000\\sqrt{2(\\eta V+3\\sqrt\\eta)}.\\)</div>",
+    "proof": "<p>By <a href=\"#X047627N00035\">transport of readings</a> the two flags read the kernels of \\(x\\mapsto[g(x)]_r\\) and \\(x\\mapsto[g'(x)]_r\\). Apply the <a href=\"#X046660N00009\">Fano estimate</a> with identity comparison of labels and \\(m=\\lvert\\Omega/r\\rvert\\). Every fibre has at most \\(m\\) possible first labels and the exceptional set is exactly the given one. The <a href=\"#X046664N00026\">two entropies agree</a> and cancel. The <a href=\"#X046664N00027\">entropy of an equipartition</a> is \\(\\log m\\le V\\). Substitute this bound using \\(\\eta\\ge0\\).</p>"
   },
   {
     "id": "X048636N00013",
@@ -125,9 +125,9 @@
     "end": 100,
     "name": "ShtukaTheory.Count.IsMean.moved_le",
     "kind": "Lemma",
-    "title": "Mean displacement of a slide",
-    "body": "<p>Let Ψ be a <a href=\"#X047628N00002\">mean</a> from N to S. On a finite abelian X let each qₐ have <a href=\"#X048636N00001\">a dither</a> with common B,η,k and offsets vₐ. For equipartitions pₐ of a finite nonempty Γ suppose g ∶ Γ → X has g(z′)−g(z) a difference of two vₐ-values whenever pₐ relates z,z′. Write P = Ψ(R(pₐ)) and Q = Ψ(R(qₐ)). Then <a href=\"#X048636N00003\">M</a>(<a href=\"#X048636N00002\">σ<sub>g</sub></a>, P ⊕ Q) ≤ 10000√(2 log k).</p>",
-    "proof": "<p>The product and its transport are means of the respective input products and transports. Apply <a href=\"#X048121N00010\">uniform distance control</a> to <a href=\"#X048636N00011\">the individual estimates</a>.</p>"
+    "title": "Displacement of a slide on means of readings",
+    "body": "<p>Let \\(\\Psi\\) be a <a href=\"#X047628N00002\">mean</a> from \\(N\\) to \\(S\\) on a finite index set \\(\\alpha\\). Let \\(X\\) be a finite abelian group, \\(Z\\) finite nonempty, \\(g:Z\\to X\\), and for each \\(a\\) let \\(p_a\\) be an equipartition of \\(Z\\) and \\(D_a\\) a <a href=\"#X048636N00001\">dither</a> for \\((q_a,B,\\eta,k,K_a)\\) on \\(X\\), with map \\(v_a\\). Suppose \\(z\\sim_{p_a}z'\\) implies \\(g(z')-g(z)=v_a(e)-v_a(e')\\) for suitable indices. Write \\(P=\\Psi_Z((\\operatorname{read}_N p_a)_a)\\) and \\(Q=\\Psi_X((\\operatorname{read}_N q_a)_a)\\). Then the <a href=\"#X048636N00003\">displacement</a> of the <a href=\"#X048636N00002\">slide</a> satisfies \\(D_S(s_g,P\\oplus Q)\\le10000\\sqrt{2\\log k}\\).</p>",
+    "proof": "<p>By the direct sum and transport axioms, both endpoints of this distance are means of the corresponding direct sums and their transports. Use the <a href=\"#X048121N00010\">uniform distance bound for means</a>, since <a href=\"#X048636N00011\">each individual displacement</a> is bounded by the same constant.</p>"
   },
   {
     "id": "X048636N00014",
@@ -135,8 +135,8 @@
     "end": 134,
     "name": "ShtukaTheory.Count.IsMean.moved_translation",
     "kind": "Theorem",
-    "title": "Displacement of a translation read through a permutation",
-    "body": "<p>Let Ψ be a <a href=\"#X047628N00002\">mean</a> from N to S. On a finite abelian X let each qₐ have <a href=\"#X048636N00001\">a dither</a> with common B,η,k and offsets vₐ. For equipartitions pₐ of a finite nonempty Γ suppose g ∶ Γ → X has g(z′)−g(z) a difference of two vₐ-values whenever pₐ relates z,z′. Assume <a href=\"#X046172N00014\">exactness</a> of S. For finite nonempty Z,Ω let W permute Γ × Z so that g(pr₁ W(γ,z)) = g(γ) + f(z). For arbitrary f′ ∶ Ω → X and real u put P = Ψ(R(pₐ)), Q′ = Ψ(R(qₐ) + W<sub>N</sub>(−1)), and let W<sub>S</sub>(c) denote a whole flag. With h(ω,z) = f′(ω) + f(z),</p><div class=\"formula\">M(σ<sub>h</sub>, (0 ⊕ W<sub>S</sub>(−u)) ⊕ Q′) ≤ 2M(W,P ⊕ W<sub>S</sub>(1−u)) + 30000√(2 log k).</div>",
-    "proof": "<p>Put Q = Ψ(R(qₐ)), A = W × id and D = 10000√(2 log k). On (P ⊕ W<sub>S</sub>(1−u)) ⊕ Q, the slide by g(γ) costs at most D by <a href=\"#X048636N00013\">the mean estimate</a> and <a href=\"#X048636N00010\">ignoring the extra factor</a>. The displacement of A is the indicated displacement of W by <a href=\"#X046663N00050\">product isometry</a>. Compose A, the g-slide and A⁻¹, then undo the g-slide. This gives the f(z)-slide with displacement at most 2M(W,P ⊕ W<sub>S</sub>(1−u)) + 2D by <a href=\"#X048636N00004\">subadditivity</a> and <a href=\"#X048636N00005\">inversion</a>.</p><p>By <a href=\"#X048636N00009\">independence of the first factor</a> replace P by W<sub>S</sub>(1) on Ω. The f′-slide costs at most D by <a href=\"#X048636N00013\">the same estimate</a> with equality partitions and <a href=\"#X048121N00012\">preservation of whole flags</a>. Compose the slides and <a href=\"#X048636N00007\">add a whole flag of coefficient −1</a>. By <a href=\"#X047627N00028\">the whole product formula</a> the first two coefficients become 0 and −u. The final flag becomes Q′ by <a href=\"#X047627N00033\">pairing a reading with a whole flag</a> and <a href=\"#X048121N00013\">passage of whole flags through Ψ</a>.</p>"
+    "title": "Bounding a translation through a permutation",
+    "body": "<p>Let \\(\\Psi\\) be a <a href=\"#X047628N00002\">mean</a> from \\(N\\) to an <a href=\"#X046172N00014\">exact system</a> \\(S\\). On a finite abelian group \\(X\\) and a finite nonempty \\(\\Gamma\\), take <a href=\"#X048636N00001\">dithers</a> for \\((q_a,B,\\eta,k,K_a)\\), equipartitions \\(p_a\\) of \\(\\Gamma\\) and \\(g:\\Gamma\\to X\\) satisfying the <a href=\"#X048636N00013\">difference condition</a>. Write \\(P=\\Psi_\\Gamma((\\operatorname{read}_N p_a)_a)\\) and \\(Q=\\Psi_X((\\operatorname{read}_N q_a)_a)\\). For finite nonempty \\(\\Omega,Z\\) let \\(W\\) permute \\(\\Gamma\\times Z\\) with \\(g(\\operatorname{pr}_1 W(\\gamma,z))=g(\\gamma)+f(z)\\) for some \\(f:Z\\to X\\). For any \\(f':\\Omega\\to X\\), \\(u\\in\\mathbb R\\) and \\(h(o,z)=f'(o)+f(z)\\), writing \\(W_A(b)\\) for a whole flag in \\(S\\), one has</p><div class=\"formula\">\\(\\begin{aligned}D_S\\bigl(s_h,(0\\oplus W_Z(-u))\\oplus\\Psi_X((\\operatorname{read}_N q_a+W_{N,X}(-1))_a)\\bigr)&amp;\\le2D_S(W,P\\oplus W_Z(1-u))\\\\&amp;\\quad+30000\\sqrt{2\\log k}.\\end{aligned}\\)</div>",
+    "proof": "<p>Put \\(H=10000\\sqrt{2\\log k}\\) and \\(Y=(P\\oplus W_Z(1-u))\\oplus Q\\). The slide \\(G\\) adding \\(g(\\gamma)\\) moves \\(Y\\) by at most \\(H\\) by <a href=\"#X048636N00013\">the mean bound</a> and <a href=\"#X048636N00010\">omitting the second base factor</a>. Set \\(A=W\\times\\mathrm{id}_X\\). By the <a href=\"#X046663N00050\">distance formula</a> its displacement on \\(Y\\) equals \\(d_0=D_S(W,P\\oplus W_Z(1-u))\\). The conjugate \\(A^{-1}GA\\) adds \\(g(\\operatorname{pr}_1 W(\\gamma,z))\\). By <a href=\"#X048636N00004\">subadditivity</a> and <a href=\"#X048636N00005\">invariance under inversion</a> its displacement is at most \\(2d_0+H\\). Composing with \\(G^{-1}\\) leaves the slide adding \\(f(z)\\), of displacement at most \\(2d_0+2H\\). By <a href=\"#X048636N00009\">omitting the first base factor</a> this estimate holds on \\(W_Z(1-u)\\oplus Q\\) and with any extra first factor.</p><p>For \\(f'\\) use the <a href=\"#X048636N00013\">same mean bound</a> with every base partition the equality relation. Differences on its classes are zero, represented by two equal dither indices. The mean base flag is \\(W_\\Omega(1)\\) by <a href=\"#X048121N00012\">preservation of whole flags</a>. Thus the slide adding \\(f'(o)\\) moves \\((W_\\Omega(1)\\oplus W_Z(1-u))\\oplus Q\\) by at most \\(H\\). Compose the two slides for the bound \\(2d_0+3H\\).</p><p><a href=\"#X048636N00007\">Adding a whole flag</a> of weight \\(-1\\) on the product cannot increase this displacement. By the <a href=\"#X047627N00028\">product formula</a> it changes the first two factors to \\(0,W_Z(-u)\\) and the last to \\(Q+W_X(-1)\\). The <a href=\"#X047627N00033\">reading pairing formula</a> gives opposite pairings at weights \\(1,-1\\), so the <a href=\"#X048121N00013\">whole flag addition identity</a> identifies the last factor with the stated mean. This proves the estimate.</p>"
   }
 ]

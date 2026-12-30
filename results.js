@@ -43,7 +43,7 @@ async function resultBody(id){
   if(topic){
     return `<article class="mathematical-note">
       <div class="result-byline"><span>Thematic note · ${id}</span>${share}</div>
-      <div class="note-body">${topic.body}</div>
+      <div class="note-body">${id==='S001'?openingDefinition():''}${topic.body}</div>
       ${tagSuggestions(topic.links)}
       ${tag.links.map((path,i)=>resultSource(path,'Lean source '+pad(i+1)+' · '+esc(path.split('#')[0].split('/').at(-1)))).join('')}
       <details class="connections"><summary>Source locations on GitHub</summary>${targetLinks(id)}</details>

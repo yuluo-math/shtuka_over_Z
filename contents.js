@@ -1,32 +1,39 @@
 'use strict';
-// The chapter title and disclosure button are separate controls. The first
-// takes readers to the book, the second shows its divisions in the margin.
+// Branches only disclose their children. The first child opens the overview.
 function contentsTree(){
-  const child=(href,key,title)=>`<li><a href="#${href}"><span>${esc(key)}</span>${esc(title)}</a></li>`;
-  const branch=(key,href,prefix,title,items,open=false)=>`<li class="rail-branch">
-    <div class="rail-title"><a href="#${href}">${prefix?`<span>${prefix}</span>`:''}${esc(title)}</a>
-    <button type="button" aria-label="Subsections of ${esc(title)}" aria-controls="rail-${key}" aria-expanded="${open}">${resultChevron}</button></div>
-    <ol id="rail-${key}" ${open?'':'hidden'}>${items}</ol></li>`;
+  const child=(href,key,title)=>`<li><a href="#${href}">${key?`<span>${esc(key)}</span>`:''}${esc(title)}</a></li>`;
+  const branch=(key,href,prefix,title,items,overview,open=false)=>`<li class="rail-branch">
+    <div class="rail-title"><button type="button" class="rail-toggle" aria-controls="rail-${key}" aria-expanded="${open}">
+    ${prefix?`<span class="rail-num">${prefix}</span>`:''}<span class="rail-name">${esc(title)}</span>${resultChevron}</button></div>
+    <ol id="rail-${key}" ${open?'':'hidden'}>${overview?`<li class="rail-overview"><a href="#${href}">${overview}</a></li>`:''}${items}</ol></li>`;
+  const section=sid=>{
+    const h=monograph.heads[sid],n=sid.slice(sid.indexOf('.')+1);
+    return h.steps?branch('s-'+sid,'s-'+sid,n,h.title,`<li class="step-index" id="steps-${sid}" data-steps="${sid}"></li>`,'Introduction'):child('s-'+sid,n,h.title);
+  };
   const results=Object.entries(resultGroups).map(([k,label])=>child('group-'+k,k,label)).join('');
   const books=volumes.map(v=>branch(v.number,'book-'+v.number,roman[v.number],v.title,
     monograph.volumes[v.number].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
-      ch.sections.map(sid=>child('s-'+sid,sid.slice(sid.indexOf('.')+1),monograph.heads[sid].title)).join(''))).join(''))).join('');
-  const guide=chapters.map((c,i)=>child(chapterId(c),pad(i+1),c.title)).join('')+child('shtuka-files','↳','Shtukas directory');
-  const links=[['progress','Editorial progress'],['ch-0.1','Appendix'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
-  return `<ol class="rail-list">${branch('results','main-results','','Main Results',results,true)}</ol>
-    <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}</ol>
-    <div class="rail-label">Guide &amp; indexes</div>
-    <ol class="rail-list">${branch('guide','statement','','Shtukas over ℤ',guide)}
-    ${links.map(([id,title])=>`<li class="rail-title"><a href="#${id}">${title}</a></li>`).join('')}</ol>`;
+      ch.sections.map(section).join(''),'Chapter overview')).join(''),'Volume overview')).join('');
+  const guide=chapters.map((c,i)=>branch('guide-'+i,chapterId(c),pad(i+1),c.title,
+    c.sections.map(s=>s.fields?branch('conditions',s.id,'',s.title,
+      fields.map(([id,title],j)=>child(id,String(j+1),title)).join(''),'Definition'):child(s.id,'',s.title)).join(''),'Read from the beginning')).join('');
+  const links=[['progress','Editorial progress'],['shtuka-files','Shtukas directory'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
+  return `<ol class="rail-list">${branch('results','main-results','','Main Results',results,'All results',true)}
+    ${branch('guide','','','Shtukas over ℤ',guide,'')}</ol>
+    <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}
+    ${branch('appendix','ch-0.1','','Appendix',section('0.1.1'),'Appendix overview')}</ol>
+    <div class="rail-label">Indexes</div>
+    <ol class="rail-list">${links.map(([id,title])=>`<li class="rail-title"><a href="#${id}">${title}</a></li>`).join('')}</ol>`;
 }
 function installContents(){
   if(!document.createElement)return ()=>{};
-  const rail=$('#book-rail'),index=$('#rail-index'),local=$('#rail-context');
+  const rail=$('#book-rail'),index=$('#rail-index');
   const button=$('#panel-toggle'),close=$('#close-panel'),shade=$('#panel-shade');
-  const globalTab=$('#global-tab'),localTab=$('#local-tab');
   const narrow=window.matchMedia('(max-width: 960px)');
-  let desktop=true,drawer=false,localMode=false,tracked=[],lastActive=null;
+  let desktop=true,drawer=false,tracked=[],lastActive=null,homeView=false,host,epoch=0;
   index.innerHTML=contentsTree();
+  const links=new Map(Array.from(index.querySelectorAll('a[href]'),a=>[a.hash.slice(1),a]));
+
   function panel(){
     const open=narrow.matches?drawer:desktop;
     button.setAttribute('aria-expanded',String(open));
@@ -60,59 +67,65 @@ function installContents(){
     if(document.activeElement===from){e.preventDefault();to.focus()}
   });
   function expand(btn,on){
+    const list=document.getElementById(btn.getAttribute('aria-controls'));
     btn.setAttribute('aria-expanded',String(on));
-    document.getElementById(btn.getAttribute('aria-controls')).hidden=!on;
+    list.hidden=!on;
+    const steps=on&&list.querySelector(':scope > [data-steps]');
+    if(steps)Book.mountSteps(steps);
   }
-  function showLocal(on){
-    localMode=on&&!localTab.hidden;
-    index.hidden=localMode;local.hidden=!localMode;
-    globalTab.setAttribute('aria-pressed',String(!localMode));
-    localTab.setAttribute('aria-pressed',String(localMode));
-    reveal();
+  $('#rail-collapse').onclick=()=>{
+    for(const btn of index.querySelectorAll('.rail-toggle[aria-expanded="true"]'))expand(btn,false);
+    index.scrollTop=0;
+  };
+  function go(el){
+    dismiss(false);
+    el.setAttribute('tabindex','-1');
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'start'});
   }
-  localTab.onclick=()=>showLocal(true);
-  globalTab.onclick=()=>showLocal(false);
   rail.addEventListener('click',e=>{
-    const btn=e.target.closest('.rail-title button');
-    if(btn)expand(btn,btn.getAttribute('aria-expanded')!=='true');
+    const btn=e.target.closest('.rail-toggle');
+    if(btn){expand(btn,btn.getAttribute('aria-expanded')!=='true');return}
     const a=e.target.closest('a[href^="#"]');
-    if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
-      dismiss(false);
-      const adjacent=a.nextElementSibling;
-      if(adjacent?.matches('button'))expand(adjacent,true);
-      if(a.closest('#rail-context')){
-        const section=document.getElementById('note-'+a.hash.slice(1));
-        if(section){
-          e.preventDefault();
-          section.setAttribute('tabindex','-1');section.focus({preventScroll:true});
-          section.scrollIntoView({block:'start'});
-        }
-      }
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    dismiss(false);
+    if(e.defaultPrevented)return;
+    const key=a.hash.slice(1),reading=main.querySelector('.reading');
+    let target;
+    if(a.closest('[data-source-index]'))target=document.getElementById('note-'+key);
+    else if(reading?.dataset.guide){
+      target=key===reading.dataset.guide?reading:document.getElementById(key);
+      if(target&&!reading.contains(target))target=null;
+    }else if(reading?.matches('.book-reading')&&key==='s-'+reading.dataset.section){
+      const details=reading.querySelector('.section-intro')?.closest('details');
+      if(details)details.open=true;
+      target=reading;
+    }else if(homeView&&/^(group-|book-|main-results|volumes)/.test(key)){
+      target=document.getElementById(key);
+      if(target?.matches('details'))target.open=true;
     }
+    if(target){e.preventDefault();go(target);active(key)}
   });
   function reveal(){
     if(rail.hidden)return;
-    const scope=localMode?local:index;
-    const link=scope.querySelector('[aria-current]');
-    if(!link)return;
-    const box=scope.getBoundingClientRect(),item=link.getBoundingClientRect();
-    if(item.top<box.top||item.bottom>box.bottom)scope.scrollTop+=item.top-box.top-80;
+    const link=index.querySelector('a[aria-current]:not(.rail-overview a)')||index.querySelector('a[aria-current]');
+    if(!link||link.closest('[hidden]'))return;
+    const box=index.getBoundingClientRect(),item=link.getBoundingClientRect();
+    if(item.top<box.top||item.bottom>box.bottom)index.scrollTop+=item.top-box.top-95;
   }
   function active(key,intoView=false){
     if(lastActive===key&&!intoView)return;
     lastActive=key;
-    for(const a of index.querySelectorAll('[aria-current]'))a.removeAttribute('aria-current');
+    for(const a of index.querySelectorAll('a[aria-current]:not([data-step-link])'))a.removeAttribute('aria-current');
     for(const li of index.querySelectorAll('.in-branch'))li.classList.remove('in-branch');
-    if(!key)return;
-    const link=Array.from(index.querySelectorAll('a')).find(a=>a.hash==='#'+key);
-    if(link){
-      link.setAttribute('aria-current','location');
-      let branch=link.closest('.rail-branch');
-      while(branch){
-        branch.classList.add('in-branch');
-        if(intoView)expand(branch.querySelector('button'),true);
-        branch=branch.parentElement.closest('.rail-branch');
-      }
+    const link=links.get(key)||Array.from(index.querySelectorAll('[data-source-index] a')).find(a=>a.hash==='#'+key);
+    if(!link)return;
+    if(!host?.currentStep||key!=='s-'+host.dataset.steps)link.setAttribute('aria-current','location');
+    let branch=link.closest('.rail-branch');
+    while(branch){
+      branch.classList.add('in-branch');
+      if(intoView)expand(branch.querySelector('.rail-toggle'),true);
+      branch=branch.parentElement.closest('.rail-branch');
     }
     if(intoView)reveal();
   }
@@ -121,12 +134,13 @@ function installContents(){
     queued=false;
     if(!tracked.length)return;
     const margin=$('.mast').offsetHeight+92;
-    let key=tracked[0].id;
-    for(const section of tracked){
+    let key=tracked[0][0];
+    for(const [id,section] of tracked){
       if(section.getBoundingClientRect().top>margin)break;
-      key=section.id;
+      key=id;
     }
     active(key);
+    if(!homeView)return;
     const current=key==='volumes'||key.startsWith('book-')?'volumes':'tags';
     for(const a of document.querySelectorAll('[data-nav]')){
       if(a.dataset.nav===current)a.setAttribute('aria-current','page');
@@ -137,30 +151,43 @@ function installContents(){
     if(!queued&&tracked.length){queued=true;requestAnimationFrame(follow)}
   },{passive:true});
   panel();
-  return function update(id,home){
+  return async function update(id,home){
+    const version=++epoch;
     dismiss(false);
-    const aside=main.querySelector('.reading>aside');
-    local.replaceChildren();
-    if(aside)local.append(aside);
-    localTab.hidden=!aside;
-    showLocal(!!aside);
-    tracked=home?Array.from(main.querySelectorAll('#main-results,.result-group,#volumes,.book')):[];
-    const crumb=main.querySelector('.breadcrumbs a[href^="#div-"]')||main.querySelector('.breadcrumbs a[href^="#book-"]');
-    let key=id;
+    homeView=home;
+    if(host){host.currentStep=0;host.selectStep?.(0);host=null}
+    index.querySelector('[data-source-index]')?.closest('li.source-index')?.remove();
+    const reading=main.querySelector('.reading');
+    const aside=main.querySelector('aside[data-source-index]');
+    aside?.remove();
+    tracked=home?Array.from(main.querySelectorAll('#main-results,.result-group,#volumes,.book'),el=>[el.id,el]):[];
+    let key=id,sid=reading?.dataset.section,step=Number(reading?.dataset.start||0);
+    if(aside){
+      try{[sid,step]=await Book.where(+aside.dataset.sourceIndex)}catch{sid=null}
+      if(version!==epoch)return;
+      const row=document.createElement('li');
+      row.className='source-index';
+      row.append(aside);
+      (document.getElementById('rail-s-'+sid)||index.querySelector('.rail-list')).prepend(row);
+      tracked=Array.from(aside.querySelectorAll('li a'),a=>[a.hash.slice(1),document.getElementById('note-'+a.hash.slice(1))]).filter(([,el])=>el);
+    }
     if(home){
       if(Object.hasOwn(tags,id))key='group-'+id[0];
       else if(!/^(group-|book-|volumes$)/.test(id))key='main-results';
-    }else if(main.querySelector('[data-section]')){
-      const sid=main.querySelector('[data-section]').dataset.section;
-      key=sid.startsWith('0.')?'ch-0.1':'s-'+sid;
-    }else if(id.startsWith('ch-'))key=id;
-    else if(crumb&&!id.startsWith('div-'))key=crumb.hash.slice(1);
-    else if(id.startsWith('vol-'))key='book-'+id.slice(4);
-    else if(notes.has(id))key=chapterId(notes.get(id).chapter);
+    }else if(sid){
+      key='s-'+sid;
+      host=document.getElementById('steps-'+sid);
+      if(host){host.currentStep=aside?0:step;host.selectStep?.(host.currentStep)}
+    }else if(reading?.dataset.guide){
+      const guide=reading.dataset.guide;
+      tracked=[[guide,reading],...Array.from(reading.querySelectorAll('article>section[id],.field[id]'),el=>[el.id,el])];
+      if(!links.has(key))key=guide;
+    }else if(id.startsWith('vol-'))key='book-'+id.slice(4);
     else if(id.startsWith('c-'))key='concordance';
     else if(id.startsWith('imports-'))key='shtuka-files';
-    else if(main.querySelector('.breadcrumbs a[href="#challenge"]'))key='challenge';
+    else if(!links.has(key)&&main.querySelector('.breadcrumbs a[href="#challenge"]'))key='challenge';
     active(key,true);
-    reveal();
+    if(host)await host.loaded;
+    if(version===epoch)reveal();
   };
 }

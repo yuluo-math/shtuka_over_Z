@@ -3,9 +3,9 @@
 // notes. We leave the Lean viewer, metadata, paths and search input untouched.
 const Typeset=(()=>{
   const rendered=new Map(),seen=new WeakSet(),queued=new WeakSet();
-  const ignore='.book-status,.entry-kind,.book-tools,.chapter-turn,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button,kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.citation-head,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
-  const scopes='article,.note-body,.argument,.formula,.overview,.preview,.step-reading,.note-hit,#hits a>span,.related-notes,.result>summary,.book h2,.rail-title>a,.rail-branch ol a,.head nav a,.brand,.subdirs a,.highlights a,.backlinks a,aside a,.standfirst,.pagehead p,.reference-label a,h1,h2,h3,h4,h5';
-  const branchSelector='div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
+  const ignore='.book-status,.entry-kind,.book-tools,.chapter-turn span,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button:not(.rail-toggle),kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.citation-head,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
+  const scopes='.rail-name,.chapter-row a,.book-sections,.chapter-turn a,article,.note-body,.argument,.formula,.overview,.preview,.step-reading,.note-hit,#hits a>span,.related-notes,.result>summary,.book h2,.rail-title>a,.rail-branch ol a,.head nav a,.brand,.subdirs a,.highlights a,.backlinks a,aside a,.standfirst,.pagehead p,.reference-label a,h1,h2,h3,h4,h5';
+  const branchSelector='button.rail-toggle,div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
   const avoid='article small,.rail-title>a>span,.rail-branch ol a>span,aside a>span,.book h2>.num,.subdirs a span,.preview .hint,.source-caption,.hint,.related,.pager,.highlights .eyebrow';
   function escape(s){
     return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -74,8 +74,24 @@ const Typeset=(()=>{
     const parts=MathText.plan(raw,display);
     if(!parts.some(p=>p.tex))return;
     const fragment=document.createDocumentFragment();
-    for(const item of parts){
-      if(item.tex)fragment.append(equation(item));
+    const proseBlock=!display&&parent.matches('p')&&!parent.closest('.hint,.pair,.locator,.book-review,.backlinks');
+    for(const [j,item] of parts.entries()){
+      if(item.tex){
+        // A long identity is a separate line of the argument. Keep sentence
+        // punctuation on that line and keep short expressions in the prose.
+        const line=proseBlock&&!item.display&&item.tex.length>=55&&
+          /[=<>]|\\(?:leq?|geq?|iff|implies|simeq|equiv|cong|subseteq|longrightarrow|xrightarrow)\b/.test(item.tex)&&
+          item.tex.replace(/\\[a-zA-Z]+/g,'x').replace(/[{} _^]/g,'').length>=30;
+        if(!line){fragment.append(equation(item));continue}
+        const next=parts[j+1];
+        const mark=next&&!next.tex?/^[,.;:!?](?=\s|$)/.exec(next.raw)?.[0]||'':'';
+        if(mark)next.raw=next.raw.slice(1);
+        const block=document.createElement('span');
+        block.className='formula separate-line';
+        block.append(equation({...item,display:true,tex:item.tex+mark,raw:item.raw+mark}));
+        copyControl(block);
+        fragment.append(block);
+      }
       else{
         const template=document.createElement('template');
         template.innerHTML=item.raw;
@@ -91,18 +107,20 @@ const Typeset=(()=>{
     const button=document.createElement('button');
     button.className='tex-copy';button.type='button';
     button.textContent='Copy LaTeX';
+    button.setAttribute('aria-label','Copy LaTeX');
+    button.title='Copy LaTeX';
     button.onclick=async()=>{
       const text=Array.from(parent.querySelectorAll('.tex-display'),el=>el.dataset.tex).join(' ');
       try{
         await navigator.clipboard.writeText(text);
-        button.textContent='Copied';
+        button.textContent='Copied';button.dataset.copied='';button.setAttribute('aria-label','Copied');
       }catch{
         const input=document.createElement('textarea');
         input.className='tex-raw';input.readOnly=true;input.value=text;
         button.before(input);input.focus();input.select();
         input.onblur=()=>input.remove();
       }
-      setTimeout(()=>button.textContent='Copy LaTeX',1500);
+      setTimeout(()=>{delete button.dataset.copied;button.textContent='Copy LaTeX';button.setAttribute('aria-label','Copy LaTeX')},1500);
     };
     parent.append(button);
   }

@@ -6,8 +6,8 @@
     "name": "ShtukaTheory.State.pair_sub_le",
     "kind": "Lemma",
     "title": "From a rank estimate to a pairing estimate",
-    "body": "<p>Work in a complete rank lattice with complete metric. Suppose r(⊤) = 1 and y,z are finite flags between the constants −b and b, with b ≥ 0. If ∣r(y(s) ∧ z(t)) − r(y(s))r(z(t))∣ ≤ ε for every s,t, then ∣⟨y,z⟩ − mean(y)mean(z)∣ ≤ ε(2b)².</p>",
-    "proof": "<p>Integrate first over t in [−b,b]. The <a href=\"#X046169N00036\">indicator pairing</a> and <a href=\"#X046169N00032\">mean</a> formulas cancel the endpoint terms, leaving ⟨1<sub>y(s)</sub>,z⟩ − r(y(s))mean(z) with absolute value at most 2bε. Integrate over s and apply the <a href=\"#X046169N00035\">pairing formula</a> and the mean formula again. Each integral exists because the flags are finite.</p>"
+    "body": "<p>Let \\(L\\) be a complete rank lattice complete in its metric with \\(\\operatorname{rk}\\top=1\\). Suppose \\(y,z\\) are finite flags between the constants \\(-b,b\\), where \\(b\\ge0\\). Write \\(r=\\operatorname{rk}\\) and \\(\\ell\\) for the flag mean. If for every \\(s,t\\) one has \\(\\lvert r(y(s)\\wedge z(t))-r(y(s))r(z(t))\\rvert\\le\\varepsilon\\), then</p><div class=\"formula\">\\(\\lvert\\langle y,z\\rangle-\\ell(y)\\ell(z)\\rvert\\le\\varepsilon(2b)^2.\\)</div>",
+    "proof": "<p>Fix \\(s\\) and put \\(X=y(s)\\). The cut functions of finite flags are simple, so the relevant functions of their cuts are integrable on \\([-b,b]\\). Integrate the rank difference in \\(t\\). By the <a href=\"#X046169N00036\">indicator pairing formula</a> and the <a href=\"#X046169N00032\">mean formula</a> for \\(z\\), the boundary terms \\(-br(X)\\) cancel since \\(r(\\top)=1\\). Thus</p><div class=\"formula\">\\(\\lvert\\langle\\mathbf1_X,z\\rangle-r(X)\\ell(z)\\rvert\\le2b\\varepsilon.\\)</div><p>Integrate this difference in \\(s\\). The <a href=\"#X046169N00035\">pairing integral</a> and the mean formula for \\(y\\) have matching boundary terms \\(-b\\ell(z)\\), leaving precisely the difference in the conclusion. The second integration contributes the remaining factor \\(2b\\).</p>"
   },
   {
     "id": "X046667N00002",
@@ -15,9 +15,9 @@
     "end": 37,
     "name": "ShtukaTheory.State.add_mem_Icc_const_two_mul",
     "kind": "Lemma",
-    "title": "Adding two bounded flags",
-    "body": "<p>Work in a complete rank lattice with complete metric. If y,z lie between the constant flags −b and b then y+z lies between −2b and 2b.</p>",
-    "proof": "<p>Use monotonicity of addition on both bounds. Adding constant flags adds their levels.</p>"
+    "title": "Adding two flags with a common bound",
+    "body": "<p>Let \\(y,z\\) be flags on a complete rank lattice complete in its metric. If both lie between the constant flags of values \\(-b\\) and \\(b\\), then \\(y+z\\) lies between the constants of values \\(-2b\\) and \\(2b\\).</p>",
+    "proof": "<p>By monotonicity of addition, add the two lower bounds and separately the two upper bounds. Adding a constant flag acts by a shift, and a shifted constant has value the sum of the two constants. Thus the bounds become \\(-b-b\\) and \\(b+b\\).</p>"
   },
   {
     "id": "X046667N00003",
@@ -25,8 +25,8 @@
     "end": 45,
     "name": "ShtukaTheory.State.Lat",
     "kind": "Definition",
-    "title": "Sublattice of sequences",
-    "body": "<p>Let Mⱼ be complete rank lattices with complete metrics. Call E ⊆ ∏ⱼ Mⱼ a sublattice here if it contains both extreme elements and is closed under binary meets and joins.</p>",
+    "title": "A bounded sublattice of sequences",
+    "body": "<p>Let \\((M_j)_{j\\in J}\\) be a family of complete rank lattices complete in their metrics. A subset \\(E\\subseteq\\prod_j M_j\\) is a bounded sublattice if it contains the bottom and top sequences and is closed under binary meets and binary joins taken pointwise. This permits arbitrary finite lattice operations, including the empty meet and join.</p>",
     "proof": ""
   },
   {
@@ -35,8 +35,8 @@
     "end": 47,
     "name": "ShtukaTheory.State.steps",
     "kind": "Definition",
-    "title": "A simultaneous step",
-    "body": "<p>Let Mⱼ be complete rank lattices with complete metrics. For a family of flags yⱼ and t real, set Y(t) = (<a href=\"#X046169N00001\">yⱼ(t)</a>)ⱼ, the sequence of steps at the same level t.</p>",
+    "title": "Simultaneous steps of a flag family",
+    "body": "<p>Given flags \\(y_j\\) on the complete rank lattices \\(M_j\\), the simultaneous step at \\(t\\in\\mathbb R\\) is \\(Y(t)=(y_j(t))_{j\\in J}\\in\\prod_j M_j\\), obtained by evaluating every <a href=\"#X046169N00001\">step</a> at the same threshold. We use the corresponding capital letter for each family of steps.</p>",
     "proof": ""
   },
   {
@@ -45,8 +45,8 @@
     "end": 52,
     "name": "ShtukaTheory.State.Fin'",
     "kind": "Definition",
-    "title": "Uniformly finite flags over E",
-    "body": "<p>Call y finite over E if every sufficiently large b bounds all the flags yⱼ between −b and b, the <a href=\"#X046667N00004\">simultaneous steps</a> Y(t) take only finitely many values, and all these values belong to E.</p>",
+    "title": "Uniformly finite flags over a subset",
+    "body": "<p>Let \\(E\\subseteq\\prod_jM_j\\) and \\(y=(y_j)_j\\) a family of flags. Call \\(y\\) uniformly finite over \\(E\\) if for every sufficiently large \\(b\\), all \\(y_j\\) lie between the constants \\(-b,b\\), and if the <a href=\"#X046667N00004\">simultaneous steps</a> \\(Y(t)\\) have finite range contained in \\(E\\). In particular the bound and the list of possible step sequences are common to the whole family.</p>",
     "proof": ""
   },
   {
@@ -55,9 +55,9 @@
     "end": 60,
     "name": "ShtukaTheory.State.steps_add_eq_iInf_iSup",
     "kind": "Lemma",
-    "title": "Convolution of simultaneous steps",
-    "body": "<p>For two families y,z the <a href=\"#X046667N00004\">simultaneous step</a> of y+z at t equals</p><div class=\"formula\">⋀<sub>s &lt; t</sub> ⋁<sub>a ∈ ℝ</sub> (Y(a) ∧ Z(s−a)).</div>",
-    "proof": "<p>The product lattice computes joins and meets coordinatewise, so the equality follows from the <a href=\"#X044426N00021\">convolution formula</a> at each index.</p>"
+    "title": "Steps of a sum by convolution",
+    "body": "<p>For two families of flags \\(y,z\\) on \\(M_j\\), write \\(Y,Z\\) for their <a href=\"#X046667N00004\">simultaneous steps</a> and \\((y+z)(t)\\) for the simultaneous step of their pointwise sum. For every real \\(t\\),</p><div class=\"formula\">\\((y+z)(t)=\\bigwedge_{s&lt;t}\\bigvee_{a\\in\\mathbb R}Y(a)\\wedge Z(s-a).\\)</div>",
+    "proof": "<p>Evaluate both sides at \\(j\\). Arbitrary meets and joins in the product are taken componentwise, so the right side becomes \\(\\bigwedge_{s&lt;t}\\bigvee_a y_j(a)\\wedge z_j(s-a)\\). By the <a href=\"#X044426N00021\">cut formula for flag addition</a> this is \\((y_j+z_j)(t)\\). Equality follows in every coordinate.</p>"
   },
   {
     "id": "X046667N00007",
@@ -65,9 +65,9 @@
     "end": 64,
     "name": "ShtukaTheory.State.steps_add_le_iSup",
     "kind": "Lemma",
-    "title": "An upper bound with a level loss",
-    "body": "<p>For δ &gt; 0 the step of y+z at t is at most ⋁ₐ (Y(a) ∧ Z(t−δ−a)).</p>",
-    "proof": "<p>In the outer meet of <a href=\"#X046667N00006\">the convolution</a> use the term s = t−δ.</p>"
+    "title": "A bound with a loss in the threshold",
+    "body": "<p>With \\(Y,Z\\) as in <a href=\"#X046667N00006\">the convolution formula</a>, for \\(t\\in\\mathbb R\\) and \\(\\delta&gt;0\\) one has</p><div class=\"formula\">\\((y+z)(t)\\le\\bigvee_{a\\in\\mathbb R}Y(a)\\wedge Z(t-\\delta-a).\\)</div>",
+    "proof": "<p>In the outer meet of the formula, choose the term indexed by \\(s=t-\\delta\\). It occurs because \\(t-\\delta&lt;t\\), and the meet is bounded by each term.</p>"
   },
   {
     "id": "X046667N00008",
@@ -75,9 +75,9 @@
     "end": 67,
     "name": "ShtukaTheory.State.Fin'.simple",
     "kind": "Lemma",
-    "title": "Finiteness in one coordinate",
-    "body": "<p>If y is <a href=\"#X046667N00005\">finite over E</a>, each yⱼ is a finite flag.</p>",
-    "proof": "<p>Its steps are the image of the finite simultaneous range under projection to j.</p>"
+    "title": "Finiteness in a single component",
+    "body": "<p>If \\(y\\) is <a href=\"#X046667N00005\">uniformly finite</a> over \\(E\\), then each individual flag \\(y_j\\) is finite.</p>",
+    "proof": "<p>Project the finite set of simultaneous steps onto the \\(j\\)th coordinate. It contains every \\(y_j(t)\\) since the latter is the \\(j\\)th coordinate of \\(Y(t)\\). The range of cuts is therefore finite.</p>"
   },
   {
     "id": "X046667N00009",
@@ -85,9 +85,9 @@
     "end": 70,
     "name": "ShtukaTheory.State.Fin'.finite_inf",
     "kind": "Lemma",
-    "title": "A finite range of intersections",
-    "body": "<p>If y,z are <a href=\"#X046667N00005\">finite</a> over E,E′ respectively, then for fixed s there are only finitely many Y(a) ∧ Z(s−a) as a varies.</p>",
-    "proof": "<p>All values lie in the image of the product of the two finite step ranges under meet.</p>"
+    "title": "Finitely many intersections at a fixed threshold",
+    "body": "<p>Let \\(y,z\\) be <a href=\"#X046667N00005\">uniformly finite</a> over \\(E,E'\\) respectively, both subsets of the same product lattice. For fixed \\(s\\in\\mathbb R\\), the family \\(Y(a)\\wedge Z(s-a)\\) as \\(a\\) varies has finite range.</p>",
+    "proof": "<p>Every displayed intersection is in the image of \\(\\operatorname{range}Y\\times\\operatorname{range}Z\\) under the binary meet. This product is finite and hence so is the image.</p>"
   },
   {
     "id": "X046667N00010",
@@ -95,9 +95,9 @@
     "end": 83,
     "name": "ShtukaTheory.State.Fin'.add",
     "kind": "Lemma",
-    "title": "Finite families are closed under addition",
-    "body": "<p>For a <a href=\"#X046667N00003\">sublattice</a> E, the sum of families y,z <a href=\"#X046667N00005\">finite over E</a> is finite over E.</p>",
-    "proof": "<p>Double a common bound by <a href=\"#X046667N00002\">the cap estimate</a>. In <a href=\"#X046667N00006\">the convolution</a> every inner join uses a subset of the finite set of pairwise meets of the original steps. Hence there are only finitely many possible joins, and only finitely many meets of subsets of these joins. All stay in E by finite closure, including the empty operations.</p>"
+    "title": "Addition preserves uniform finiteness",
+    "body": "<p>Let \\(E\\) be a <a href=\"#X046667N00003\">bounded sublattice</a> of the product. If \\(y,z\\) are <a href=\"#X046667N00005\">uniformly finite over \\(E\\)</a>, then so is their pointwise sum.</p>",
+    "proof": "<p>Choose \\(b\\) bounding all flags of the two families. The <a href=\"#X046667N00002\">doubled bound</a> applies to every sum, so any larger radius works as well. For the steps, put \\(F=\\{Y(a)\\wedge Z(a'):a,a'\\in\\mathbb R\\}\\). This set is finite and contained in \\(E\\). Every inner join in <a href=\"#X046667N00006\">the convolution formula</a> is the join of a subset of \\(F\\), so there are at most finitely many such joins. Each belongs to \\(E\\) by join closure and the presence of bottom. The outer meets are then meets of subsets of this second finite set. Again there are finitely many possibilities, all in \\(E\\) by meet closure and the presence of top.</p>"
   },
   {
     "id": "X046667N00011",
@@ -105,8 +105,8 @@
     "end": 90,
     "name": "ShtukaTheory.State.Ind",
     "kind": "Definition",
-    "title": "Asymptotic independence",
-    "body": "<p>Let Mⱼ be complete rank lattices with complete metrics. For an ultrafilter 𝒱 on J, independence of E,E′ requires rⱼ(⊤) = 1 for every j, both E,E′ to be <a href=\"#X046667N00003\">sublattices</a>, and, for every X ∈ E and Y ∈ E′,</p><div class=\"formula\">rⱼ(Xⱼ ∧ Yⱼ) − rⱼ(Xⱼ)rⱼ(Yⱼ) → 0 along 𝒱.</div>",
+    "title": "Asymptotic independence of two sublattices",
+    "body": "<p>Let \\(\\mathcal V\\) be an ultrafilter on \\(J\\). Two subsets \\(E,E'\\subseteq\\prod_jM_j\\) are asymptotically independent if both are <a href=\"#X046667N00003\">bounded sublattices</a>, \\(r_j(\\top)=1\\) for each rank \\(r_j\\), and for every \\(X\\in E\\), \\(Y\\in E'\\) one has</p><div class=\"formula\">\\(r_j(X_j\\wedge Y_j)-r_j(X_j)r_j(Y_j)\\longrightarrow_{\\mathcal V}0.\\)</div><p>The condition measures the failure of the rank of a meet to factor across the two sublattices.</p>",
     "proof": ""
   },
   {
@@ -115,9 +115,9 @@
     "end": 93,
     "name": "ShtukaTheory.State.Ind.symm",
     "kind": "Lemma",
-    "title": "Symmetry of independence",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. Then E′ and E are independent in the opposite order.</p>",
-    "proof": "<p>Exchange the two sublattices and commute the meet and the real product in the convergence condition.</p>"
+    "title": "Symmetry of asymptotic independence",
+    "body": "<p>If \\(E,E'\\) are <a href=\"#X046667N00011\">asymptotically independent</a> along \\(\\mathcal V\\), so are \\(E',E\\).</p>",
+    "proof": "<p>Retain the rank normalization and exchange the two sublattice conditions. For \\(Y\\in E'\\) and \\(X\\in E\\), commutativity of meet and multiplication identifies the new rank difference with the original one for \\(X,Y\\). It therefore tends to zero.</p>"
   },
   {
     "id": "X046667N00013",
@@ -125,9 +125,9 @@
     "end": 98,
     "name": "ShtukaTheory.State.tendsto_zero_of_le",
     "kind": "Lemma",
-    "title": "Arbitrarily small multiples of one constant",
-    "body": "<p>Suppose f is real valued on J and C is real. If for every ε &gt; 0 one eventually has ∣f(j)∣ ≤ εC along 𝒱, then f tends to zero along 𝒱.</p>",
-    "proof": "<p>For any positive radius choose δ &gt; 0 with δC smaller than the radius. Apply the assumption with ε = δ.</p>"
+    "title": "Convergence from arbitrarily small constant multiples",
+    "body": "<p>Let \\(f:J\\to\\mathbb R\\), \\(\\mathcal V\\) an ultrafilter on \\(J\\) and \\(C\\in\\mathbb R\\). If for every \\(\\varepsilon&gt;0\\) one eventually has \\(\\lvert f_j\\rvert\\le\\varepsilon C\\), then \\(f_j\\to0\\) along \\(\\mathcal V\\).</p>",
+    "proof": "<p>Given a target radius \\(\\eta&gt;0\\), choose \\(\\delta&gt;0\\) small enough that \\(\\delta C&lt;\\eta\\), possible for any fixed real \\(C\\). The hypothesis at \\(\\delta\\) gives \\(d(f_j,0)=\\lvert f_j\\rvert\\le\\delta C&lt;\\eta\\) eventually.</p>"
   },
   {
     "id": "X046667N00014",
@@ -135,9 +135,9 @@
     "end": 108,
     "name": "ShtukaTheory.State.Ind.tendsto_pair",
     "kind": "Lemma",
-    "title": "Independence for finite flag pairings",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. If y,z are <a href=\"#X046667N00005\">finite</a> over E,E′ respectively, then ⟨yⱼ,zⱼ⟩ − mean(yⱼ)mean(zⱼ) tends to zero along 𝒱.</p>",
-    "proof": "<p>Choose a common nonnegative bound b. Given ε &gt; 0 the rank error is eventually at most ε for all pairs of simultaneous steps at once, since their ranges are finite. Use <a href=\"#X046667N00008\">coordinate finiteness</a> and <a href=\"#X046667N00001\">the pairing estimate</a> to bound the error by ε(2b)², then apply <a href=\"#X046667N00013\">the convergence criterion</a>.</p>"
+    "title": "Pairings of independent finite flag families",
+    "body": "<p>Let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a> along \\(\\mathcal V\\), and \\(y,z\\) <a href=\"#X046667N00005\">uniformly finite</a> over \\(E,E'\\) respectively. Then</p><div class=\"formula\">\\(\\langle y_j,z_j\\rangle-\\ell(y_j)\\ell(z_j)\\longrightarrow_{\\mathcal V}0.\\)</div>",
+    "proof": "<p>Choose a common nonnegative bound \\(b\\) for both families. For \\(\\varepsilon&gt;0\\) independence gives a rank error of absolute value at most \\(\\varepsilon\\) eventually for each pair in \\(\\operatorname{range}Y\\times\\operatorname{range}Z\\). Both ranges are finite, so these bounds hold simultaneously on a single large set. By <a href=\"#X046667N00008\">componentwise finiteness</a> the <a href=\"#X046667N00001\">pairing estimate</a> applies there and bounds the absolute difference by \\(\\varepsilon(2b)^2\\). Let \\(\\varepsilon\\) vary and use <a href=\"#X046667N00013\">the convergence criterion</a>.</p>"
   },
   {
     "id": "X046667N00015",
@@ -146,7 +146,7 @@
     "name": "ShtukaTheory.State.Below",
     "kind": "Definition",
     "title": "Asymptotic inclusion",
-    "body": "<p>Write X ≼ Y along 𝒱 if the <a href=\"#X003306N00008\">excess</a> rⱼ(Xⱼ) − rⱼ(Xⱼ ∧ Yⱼ) tends to zero along 𝒱.</p>",
+    "body": "<p>For sequences \\(X,Y\\in\\prod_jM_j\\) and an ultrafilter \\(\\mathcal V\\) on \\(J\\), write \\(X\\preccurlyeq_{\\mathcal V}Y\\) if \\(\\operatorname{exc}(X_j,Y_j)\\to0\\) along \\(\\mathcal V\\). By the <a href=\"#X003306N00008\">rank formula for excess</a>, this means the rank lost by replacing \\(X_j\\) by \\(X_j\\wedge Y_j\\) tends to zero.</p>",
     "proof": ""
   },
   {
@@ -155,9 +155,9 @@
     "end": 116,
     "name": "ShtukaTheory.State.Below.of_le",
     "kind": "Lemma",
-    "title": "Ordinary inclusion implies asymptotic inclusion",
-    "body": "<p>If X ≤ Y in the product lattice then <a href=\"#X046667N00015\">X ≼ Y</a>.</p>",
-    "proof": "<p>Each meet Xⱼ ∧ Yⱼ equals Xⱼ, making every excess zero.</p>"
+    "title": "Ordinary inclusion gives asymptotic inclusion",
+    "body": "<p>If \\(X,Y\\in\\prod_jM_j\\) satisfy \\(X\\le Y\\) pointwise, then \\(X\\preccurlyeq_{\\mathcal V}Y\\) in the sense of <a href=\"#X046667N00015\">asymptotic inclusion</a> for every ultrafilter \\(\\mathcal V\\) on \\(J\\).</p>",
+    "proof": "<p>Since \\(X_j\\wedge Y_j=X_j\\) for every \\(j\\), each directional excess is zero. This constant family tends to zero.</p>"
   },
   {
     "id": "X046667N00017",
@@ -166,8 +166,8 @@
     "name": "ShtukaTheory.State.Below.trans",
     "kind": "Lemma",
     "title": "Transitivity of asymptotic inclusion",
-    "body": "<p>If <a href=\"#X046667N00015\">X ≼ Y</a> and Y ≼ Z then X ≼ Z.</p>",
-    "proof": "<p>By the <a href=\"#X003306N00018\">excess triangle inequality</a> the nonnegative excess from X to Z is bounded by the sum of the other two, which tends to zero.</p>"
+    "body": "<p>For three sequences in the same product lattice, if \\(X\\preccurlyeq_{\\mathcal V}Y\\) and \\(Y\\preccurlyeq_{\\mathcal V}Z\\) in the sense of <a href=\"#X046667N00015\">asymptotic inclusion</a>, then \\(X\\preccurlyeq_{\\mathcal V}Z\\).</p>",
+    "proof": "<p>The <a href=\"#X003306N00018\">excess triangle inequality</a> bounds \\(\\operatorname{exc}(X_j,Z_j)\\) above by \\(\\operatorname{exc}(X_j,Y_j)+\\operatorname{exc}(Y_j,Z_j)\\). Both terms tend to zero. The excess on the left is nonnegative, so it also tends to zero.</p>"
   },
   {
     "id": "X046667N00018",
@@ -175,9 +175,9 @@
     "end": 123,
     "name": "ShtukaTheory.State.Below.sup",
     "kind": "Lemma",
-    "title": "Asymptotic upper bounds survive joins",
-    "body": "<p>If <a href=\"#X046667N00015\">X ≼ Z</a> and Y ≼ Z then X ∨ Y ≼ Z.</p>",
-    "proof": "<p>The excess of X ∨ Y over Z ∨ Z lies between zero and the sum of the two excesses over Z. Use Z ∨ Z = Z and pass to the limit.</p>"
+    "title": "A common asymptotic upper bound survives joins",
+    "body": "<p>For sequences \\(X,Y,Z\\) in a product lattice, <a href=\"#X046667N00015\">asymptotic inclusions</a> \\(X\\preccurlyeq_{\\mathcal V}Z\\) and \\(Y\\preccurlyeq_{\\mathcal V}Z\\) imply \\(X\\vee Y\\preccurlyeq_{\\mathcal V}Z\\).</p>",
+    "proof": "<p>The excess inequality for two joins gives</p><div class=\"formula\">\\(0\\le\\operatorname{exc}(X_j\\vee Y_j,Z_j\\vee Z_j)\\le\\operatorname{exc}(X_j,Z_j)+\\operatorname{exc}(Y_j,Z_j).\\)</div><p>The second argument on the left equals \\(Z_j\\), and the two terms on the right tend to zero, giving the claim.</p>"
   },
   {
     "id": "X046667N00019",
@@ -185,9 +185,9 @@
     "end": 134,
     "name": "ShtukaTheory.State.Ind.distrib",
     "kind": "Lemma",
-    "title": "Distributivity up to negligible excess",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. For X,X′ ∈ E and Y ∈ E′ one has <a href=\"#X046667N00015\">(X ∨ X′) ∧ Y ≼ (X ∧ Y) ∨ (X′ ∧ Y)</a>.</p>",
-    "proof": "<p>Let D(U) be the rank error for U and Y. The right side lies below the left. By the rank valuation identity applied to X,X′ and to their meets with Y, the excess is D(X ∨ X′) + D(X ∧ X′) − D(X) − D(X′). Every term tends to zero by closure and independence.</p>"
+    "title": "Distributivity up to vanishing excess",
+    "body": "<p>Let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a> along \\(\\mathcal V\\). For \\(X,X'\\in E\\) and \\(Y\\in E'\\) one has the <a href=\"#X046667N00015\">asymptotic inclusion</a></p><div class=\"formula\">\\((X\\vee X')\\wedge Y\\preccurlyeq_{\\mathcal V}(X\\wedge Y)\\vee(X'\\wedge Y).\\)</div>",
+    "proof": "<p>Suppress the index \\(j\\) and put \\(d(U)=r(U\\wedge Y)-r(U)r(Y)\\). The right-hand lattice expression is bounded by the left-hand one, so the excess in the asserted direction is the difference of the ranks. By the rank valuation identity for \\(X\\wedge Y,X'\\wedge Y\\) and then for \\(X,X'\\), this difference is</p><div class=\"formula\">\\(d(X\\vee X')+d(X\\wedge X')-d(X)-d(X').\\)</div><p>Indeed \\((X\\wedge Y)\\wedge(X'\\wedge Y)=(X\\wedge X')\\wedge Y\\), and the four coefficients of \\(r(Y)\\) cancel. Since \\(E\\) contains the join and the meet, all four errors tend to zero by independence.</p>"
   },
   {
     "id": "X046667N00020",
@@ -195,9 +195,9 @@
     "end": 140,
     "name": "ShtukaTheory.State.Ind.iSup",
     "kind": "Lemma",
-    "title": "Moving a meet past a finite-range join",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. Let X(a) ∈ E for real a have finite range and let Y ∈ E′. If X(a) ∧ Y ≼ Z for all a then (⋁ₐ X(a)) ∧ Y ≼ Z.</p>",
-    "proof": "<p>The set of U ∈ E with U ∧ Y ≼ Z contains bottom by <a href=\"#X046667N00016\">ordinary inclusion</a>. It is closed under joins by <a href=\"#X046667N00019\">asymptotic distributivity</a>, <a href=\"#X046667N00018\">closure of upper bounds</a> and <a href=\"#X046667N00017\">transitivity</a>. Take the join of the finite range.</p>"
+    "title": "A meet with an independent element over a finite-range join",
+    "body": "<p>Let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a> along \\(\\mathcal V\\), \\(X:\\mathbb R\\to E\\) a family of sequences with finite range, \\(Y\\in E'\\) and \\(Z\\in\\prod_j M_j\\). If \\(X(a)\\wedge Y\\preccurlyeq_{\\mathcal V}Z\\) for every \\(a\\), then</p><div class=\"formula\">\\(\\left(\\bigvee_a X(a)\\right)\\wedge Y\\preccurlyeq_{\\mathcal V}Z.\\)</div>",
+    "proof": "<p>Consider all \\(U\\in E\\) with \\(U\\wedge Y\\preccurlyeq_{\\mathcal V}Z\\). This class contains bottom by <a href=\"#X046667N00016\">ordinary inclusion</a>. If \\(U,V\\) belong to it, <a href=\"#X046667N00019\">asymptotic distributivity</a> gives \\((U\\vee V)\\wedge Y\\preccurlyeq_{\\mathcal V}(U\\wedge Y)\\vee(V\\wedge Y)\\). The latter join is <a href=\"#X046667N00018\">asymptotically below</a> \\(Z\\), hence <a href=\"#X046667N00017\">transitivity</a> gives closure under joins. The class contains the finite range of \\(X\\), hence its join as well.</p>"
   },
   {
     "id": "X046667N00021",
@@ -205,9 +205,9 @@
     "end": 146,
     "name": "ShtukaTheory.State.Ind.below",
     "kind": "Lemma",
-    "title": "Comparing a sum step inside an independent factor",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. Let y,z be <a href=\"#X046667N00005\">finite over E</a>, U ∈ E′ and δ &gt; 0. If U ∧ Y(a) ∧ Z(t−δ−a) ≼ V for every a, the step of y+z at t met with U is asymptotically below V.</p>",
-    "proof": "<p>Use <a href=\"#X046667N00007\">the upper bound</a> inside the meet with U. The terms in the join belong to E and have <a href=\"#X046667N00009\">finite range</a>, so <a href=\"#X046667N00020\">the preceding join comparison</a> and <a href=\"#X046667N00017\">transitivity</a> apply.</p>"
+    "title": "Testing a sum step against an independent factor",
+    "body": "<p>Suppose \\(E,E'\\) are <a href=\"#X046667N00011\">asymptotically independent</a>, \\(y,z\\) <a href=\"#X046667N00005\">uniformly finite</a> over \\(E\\), \\(Y_0\\in E'\\), \\(Z_0\\) any sequence, \\(t\\in\\mathbb R\\) and \\(\\delta&gt;0\\). If for every \\(a\\)</p><div class=\"formula\">\\(Y_0\\wedge\\bigl(Y(a)\\wedge Z(t-\\delta-a)\\bigr)\\preccurlyeq_{\\mathcal V}Z_0,\\)</div><p>then \\((y+z)(t)\\wedge Y_0\\preccurlyeq_{\\mathcal V}Z_0\\).</p>",
+    "proof": "<p>The <a href=\"#X046667N00007\">threshold loss bound</a> puts \\((y+z)(t)\\) below the join of \\(Y(a)\\wedge Z(t-\\delta-a)\\). All terms belong to \\(E\\) by meet closure and have <a href=\"#X046667N00009\">finite range</a>. After commuting the meet with \\(Y_0\\), the <a href=\"#X046667N00020\">finite-range join result</a> bounds the meet of that join with \\(Y_0\\) asymptotically by \\(Z_0\\). Apply <a href=\"#X046667N00017\">transitivity</a> with the original pointwise bound.</p>"
   },
   {
     "id": "X046667N00022",
@@ -216,8 +216,8 @@
     "name": "ShtukaTheory.State.Ind.tendsto_dist",
     "kind": "Theorem",
     "title": "Asymptotic interchange of two sums",
-    "body": "<p>Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. Let y,z be <a href=\"#X046667N00005\">finite over E</a> and y′,z′ finite over E′. Write A = (y+z)+(y′+z′) and B = (y+y′)+(z+z′). Then d(Aⱼ,Bⱼ) → 0 along 𝒱.</p>",
-    "proof": "<p>Both sums are <a href=\"#X046667N00010\">finite</a> over the whole product lattice. For any δ &gt; 0 the step A(t) is asymptotically below B(t−3δ). First use <a href=\"#X046667N00007\">the outer sum bound</a> at t−δ, then <a href=\"#X046667N00021\">the independent-factor comparison</a> for each inner sum, using <a href=\"#X046667N00012\">symmetry</a> for the second. This leaves meets of four steps whose levels sum to t−3δ. Regrouping them in pairs gives an ordinary lower bound for B(t−3δ) by <a href=\"#X046169N00016\">the step inequality</a>. The outer join is finite and <a href=\"#X046667N00018\">preserves the comparison</a>.</p><p>Choose a common bound b ≥ 0. Finiteness gives eventual excess at most δ simultaneously for all step comparisons just proved. Integrate over (−b,b] by <a href=\"#X046169N00033\">the excess formula</a>. Outside this interval the shifted second flag is top or the first is bottom. The gap from A to B shifted up by 3δ is thus at most 2bδ. Returning to B costs 3δ by normalization and the shift formula. Both gaps between A and B agree because the sums have equal mean. Thus <a href=\"#X037883N00044\">their first distance</a> is at most 2(2b+3)δ. By <a href=\"#X043873N00043\">the bounded distance inequality</a> the squared distance is at most 2b times this bound. Apply <a href=\"#X046667N00013\">the convergence criterion</a> and take square roots.</p>"
+    "body": "<p>Let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a> along \\(\\mathcal V\\). Suppose \\(y,z\\) are <a href=\"#X046667N00005\">uniformly finite</a> over \\(E\\) and \\(y',z'\\) uniformly finite over \\(E'\\). Put</p><div class=\"formula\">\\(A_j=(y_j+z_j)+(y'_j+z'_j),\\qquad B_j=(y_j+y'_j)+(z_j+z'_j).\\)</div><p>Then \\(d(A_j,B_j)\\to0\\) along \\(\\mathcal V\\).</p>",
+    "proof": "<p>By <a href=\"#X046667N00010\">closure under addition</a> in the full product lattice both families have a common bound \\(b\\ge0\\) and their simultaneous steps have finite ranges. Write \\(A(t),B(t)\\) for these steps. We first prove for every \\(t\\) and \\(\\delta&gt;0\\) that</p><div class=\"formula\">\\(A(t)\\preccurlyeq_{\\mathcal V} B(t-3\\delta).\\)</div><p>Use <a href=\"#X046667N00007\">the threshold loss estimate</a> on the outer sum of \\(A\\). Its upper bound is a finite-range join of meets of steps of \\(y+z\\) and \\(y'+z'\\) at levels \\(a,t-\\delta-a\\). By <a href=\"#X046667N00018\">closure under joins</a> it suffices to compare each meet with \\(B(t-3\\delta)\\). Apply <a href=\"#X046667N00021\">the independent factor test</a> to the first sum and then, using <a href=\"#X046667N00012\">symmetry of independence</a>, to the second sum. We are left with the meet of the four steps at levels</p><div class=\"formula\">\\(c,\\quad a-\\delta-c,\\quad d,\\quad t-\\delta-a-\\delta-d,\\)</div><p>respectively. Regroup these meets into the pairs \\((y,y')\\) and \\((z,z')\\). The <a href=\"#X046169N00016\">addition bound for steps</a> puts them below the corresponding sum steps at the sums of the paired levels. Applying that bound once more gives \\(B(t-3\\delta)\\) because the four levels sum to \\(t-3\\delta\\).</p><p>Fix \\(\\delta&gt;0\\). Since the step ranges are finite, on one large set of indices every pair of steps with the indicated asymptotic inclusion has excess at most \\(\\delta\\). Therefore at each such index \\(j\\) the directional gap \\(G(A_j,\\operatorname{sh}_{3\\delta}B_j)\\) is at most \\(2b\\delta\\). Indeed the <a href=\"#X046169N00033\">gap integral</a> has integrand \\(\\operatorname{exc}(A_j(t),B_j(t-3\\delta))\\), bounded by \\(\\delta\\) and zero outside \\((-b,b]\\) since the second step is top at the lower end and the first is bottom at the upper end.</p><p>A positive shift of \\(B_j\\) dominates \\(B_j\\). The difference of the two directional gaps equals the difference of means, so \\(G(\\operatorname{sh}_{3\\delta}B_j,B_j)=3\\delta\\) by total rank one. The triangle inequality gives \\(G(A_j,B_j)\\le(2b+3)\\delta\\). Additivity of the mean gives \\(\\ell(A_j)=\\ell(B_j)\\), hence \\(G(B_j,A_j)=G(A_j,B_j)\\). By the <a href=\"#X037883N00044\">two-gap formula</a> and <a href=\"#X043873N00043\">the distance estimate on a common interval</a>,</p><div class=\"formula\">\\(d(A_j,B_j)^2\\le2b\\,d_1(A_j,B_j)\\le2b\\cdot2(2b+3)\\delta.\\)</div><p>The <a href=\"#X046667N00013\">small-multiple criterion</a> gives convergence of the squared distances to zero, and taking square roots proves the result.</p>"
   },
   {
     "id": "X046667N00023",
@@ -225,8 +225,8 @@
     "end": 195,
     "name": "ShtukaTheory.State.Made",
     "kind": "Definition",
-    "title": "The closed family generated by E",
-    "body": "<p>In the <a href=\"#X043874N00004\">metric ultralimit</a> of the flag spaces define M(E) as the closure of all <a href=\"#X043874N00013\">limits</a> of families <a href=\"#X046667N00005\">finite over E</a>.</p>",
+    "title": "The closed family generated by a set of sequences",
+    "body": "<p>Fix an ultrafilter \\(\\mathcal V\\) on \\(J\\) and \\(E\\subseteq\\prod_jM_j\\). In the <a href=\"#X043874N00004\">metric ultralimit</a> of the flag spaces let \\(\\mathcal G_\\mathcal V(E)\\) denote the closure of the set of points \\(a\\) that <a href=\"#X043874N00013\">admit a representative</a> \\(y\\) <a href=\"#X046667N00005\">uniformly finite over \\(E\\)</a>. Passing to the closure allows approximation by such flag families even when the given representative has infinitely many simultaneous steps.</p>",
     "proof": ""
   },
   {
@@ -236,8 +236,8 @@
     "name": "ShtukaTheory.State.Made.ind",
     "kind": "Lemma",
     "title": "Checking a closed property on generators",
-    "body": "<p>A property defining a closed set holds throughout <a href=\"#X046667N00023\">M(E)</a> if it holds at each limit of a family finite over E.</p>",
-    "proof": "<p>The closed set contains the generators and hence their closure.</p>"
+    "body": "<p>Suppose \\(a\\in\\mathcal G_\\mathcal V(E)\\), the <a href=\"#X046667N00023\">closed family generated by \\(E\\)</a>. If the locus of a property \\(P\\) is closed in the flag ultralimit and \\(P\\) holds at every point admitting a uniformly finite representative over \\(E\\), then \\(P(a)\\) holds.</p>",
+    "proof": "<p>The generating set is contained in the locus of \\(P\\) by hypothesis. Since that locus is closed it contains the closure of the generating set. This closure contains \\(a\\).</p>"
   },
   {
     "id": "X046667N00025",
@@ -246,8 +246,8 @@
     "name": "ShtukaTheory.State.Made.add",
     "kind": "Lemma",
     "title": "Closure under cone addition",
-    "body": "<p>Suppose 𝒱 is <a href=\"#X043874N00012\">free</a>. For a <a href=\"#X046667N00003\">sublattice</a> E, if a,b ∈ <a href=\"#X046667N00023\">M(E)</a> then a+b ∈ M(E).</p>",
-    "proof": "<p>By <a href=\"#X044427N00024\">continuity of addition</a> it suffices to add two generators. Their sum is the <a href=\"#X044427N00033\">limit of the sums</a>, which are <a href=\"#X046667N00010\">finite over E</a>.</p>"
+    "body": "<p>Let \\(\\mathcal V\\) be a <a href=\"#X043874N00012\">free ultrafilter</a> and \\(E\\) a <a href=\"#X046667N00003\">bounded sublattice</a>. If \\(a,b\\in\\mathcal G_\\mathcal V(E)\\), then their cone sum belongs to the <a href=\"#X046667N00023\">same closed family</a>.</p>",
+    "proof": "<p>Cone addition is <a href=\"#X044427N00024\">jointly continuous</a>, so it is enough to add two generators. Take uniformly finite representatives \\(y,z\\). Their pointwise sum <a href=\"#X044427N00033\">represents the cone sum</a> and is <a href=\"#X046667N00010\">uniformly finite over \\(E\\)</a>. Thus the sum of the two generators is itself a generator, and continuity proves the result on the closure.</p>"
   },
   {
     "id": "X046667N00026",
@@ -255,9 +255,9 @@
     "end": 211,
     "name": "ShtukaTheory.State.Fin'.zero",
     "kind": "Lemma",
-    "title": "The zero family",
-    "body": "<p>For a <a href=\"#X046667N00003\">sublattice</a> E the zero family is <a href=\"#X046667N00005\">finite over E</a>.</p>",
-    "proof": "<p>Zero is bounded by every b ≥ 0 and its step is top at t ≤ 0 and bottom at t &gt; 0. Both belong to E.</p>"
+    "title": "The zero flag family",
+    "body": "<p>For any <a href=\"#X046667N00003\">bounded sublattice</a> \\(E\\) the constant family of zero flags is <a href=\"#X046667N00005\">uniformly finite</a> over \\(E\\).</p>",
+    "proof": "<p>For \\(b\\ge0\\) each zero flag lies between the constants \\(-b,b\\). Its simultaneous step is the top sequence for \\(t\\le0\\) and the bottom sequence for \\(t&gt;0\\). These two sequences belong to \\(E\\), and their set is finite.</p>"
   },
   {
     "id": "X046667N00027",
@@ -266,8 +266,8 @@
     "name": "ShtukaTheory.State.Made.smul",
     "kind": "Lemma",
     "title": "Closure under dilation",
-    "body": "<p>Suppose 𝒱 is <a href=\"#X043874N00012\">free</a>. For a <a href=\"#X046667N00003\">sublattice</a> E and a ∈ <a href=\"#X046667N00023\">M(E)</a>, the cone dilation of a by any real c belongs to M(E).</p>",
-    "proof": "<p>For c ≤ 0 the result is the limit of <a href=\"#X046667N00026\">the zero family</a>. For c &gt; 0 use <a href=\"#X044427N00027\">continuity</a> and <a href=\"#X044427N00034\">dilation of limits</a>. On a generating family, multiply the cap by c and use <a href=\"#X046169N00008\">the old step at t/c</a> as the new step at t. This preserves membership and finite range.</p>"
+    "body": "<p>Let \\(\\mathcal V\\) be <a href=\"#X043874N00012\">free</a> and \\(E\\) a <a href=\"#X046667N00003\">bounded sublattice</a>. For every \\(a\\) in the <a href=\"#X046667N00023\">generated closed family</a> \\(\\mathcal G_\\mathcal V(E)\\) and every real \\(c\\), the dilation \\(c\\cdot a\\) also belongs to it.</p>",
+    "proof": "<p>For \\(c\\le0\\) dilation gives zero, represented by <a href=\"#X046667N00026\">the uniformly finite zero family</a>. For \\(c&gt;0\\), <a href=\"#X044427N00027\">continuity of dilation</a> reduces the assertion to a generator represented by \\(y\\). Its dilate is <a href=\"#X044427N00034\">represented by the pointwise dilates</a>. If all original flags lie between \\(-b,b\\), their dilates lie between \\(-cb,cb\\). By <a href=\"#X046169N00008\">the step formula</a>, the simultaneous step at \\(t\\) is \\(Y(t/c)\\). Its range is therefore finite and contained in \\(E\\), as required.</p>"
   },
   {
     "id": "X046667N00028",
@@ -275,9 +275,9 @@
     "end": 232,
     "name": "ShtukaTheory.State.Ind.interchange",
     "kind": "Theorem",
-    "title": "Exact interchange in the ultralimit",
-    "body": "<p>Suppose 𝒱 is <a href=\"#X043874N00012\">free</a>. Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. For a,b ∈ <a href=\"#X046667N00023\">M(E)</a> and a′,b′ ∈ M(E′) one has (a+b)+(a′+b′) = (a+a′)+(b+b′).</p>",
-    "proof": "<p>Each side varies <a href=\"#X044427N00024\">continuously</a> in each variable. Apply <a href=\"#X046667N00024\">the closed-property principle</a> four times. For generators take <a href=\"#X044427N00033\">sums of representing families</a>. Their distance tends to zero by <a href=\"#X046667N00022\">asymptotic interchange</a>, which gives <a href=\"#X043874N00025\">equality of the limits</a>.</p>"
+    "title": "Exact interchange in the metric ultralimit",
+    "body": "<p>Let \\(\\mathcal V\\) be <a href=\"#X043874N00012\">free</a> and let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a>. For \\(a,b\\in\\mathcal G_\\mathcal V(E)\\) and \\(a',b'\\in\\mathcal G_\\mathcal V(E')\\), the <a href=\"#X046667N00023\">generated families</a> satisfy the cone sum identity</p><div class=\"formula\">\\((a+b)+(a'+b')=(a+a')+(b+b').\\)</div>",
+    "proof": "<p>Both expressions depend continuously on each argument by <a href=\"#X044427N00024\">continuity of cone addition</a>. Equality is a closed condition. Apply the <a href=\"#X046667N00024\">closed property criterion</a> successively to \\(a,b,a',b'\\), reducing to uniformly finite representatives \\(y,z,y',z'\\) over the indicated sublattices.</p><p>By <a href=\"#X044427N00033\">addition of representatives</a> the two expressions are represented by \\((y_j+z_j)+(y'_j+z'_j)\\) and \\((y_j+y'_j)+(z_j+z'_j)\\). Their distance tends to zero by <a href=\"#X046667N00022\">asymptotic interchange</a>. Thus they <a href=\"#X043874N00025\">represent the same point</a>, proving the identity on generators and hence everywhere claimed.</p>"
   },
   {
     "id": "X046667N00029",
@@ -285,9 +285,9 @@
     "end": 235,
     "name": "ShtukaTheory.State.continuous_len'",
     "kind": "Lemma",
-    "title": "Continuity of length",
-    "body": "<p>In an <a href=\"#X044427N00005\">axial cone</a> length is continuous.</p>",
-    "proof": "<p>This is the continuity axiom for the length functional.</p>"
+    "title": "Continuity of length on an axial cone",
+    "body": "<p>For any <a href=\"#X044427N00005\">axial cone</a> \\(X\\), its length function \\(\\ell:X\\to\\mathbb R\\) is continuous.</p>",
+    "proof": "<p>The axial cone structure includes continuity of its length function. Applying that condition to \\(X\\) gives the assertion.</p>"
   },
   {
     "id": "X046667N00030",
@@ -296,8 +296,8 @@
     "name": "ShtukaTheory.State.Ind.pair_eq",
     "kind": "Theorem",
     "title": "Pairing of independent limits",
-    "body": "<p>Suppose 𝒱 is <a href=\"#X043874N00012\">free</a>. Assume E and E′ are <a href=\"#X046667N00011\">independent</a> along 𝒱. With the <a href=\"#X043874N00029\">eventual bound on total ranks</a>, any a ∈ <a href=\"#X046667N00023\">M(E)</a> and b ∈ M(E′) satisfy ⟨a,b⟩ = ℓ(a)ℓ(b), where ℓ denotes length.</p>",
-    "proof": "<p>By <a href=\"#X044427N00029\">continuity of the pairing</a> and <a href=\"#X046667N00029\">continuity of length</a>, apply <a href=\"#X046667N00024\">the closed-property principle</a> twice. For generators the difference is the limit of the corresponding differences by <a href=\"#X044427N00032\">convergence of pairings</a> and <a href=\"#X044427N00039\">convergence of means</a>. This limit is zero by <a href=\"#X046667N00014\">finite independence</a>.</p>"
+    "body": "<p>Let \\(\\mathcal V\\) be <a href=\"#X043874N00012\">free</a>, let \\(E,E'\\) be <a href=\"#X046667N00011\">asymptotically independent</a>, and suppose the top ranks of \\(M_j\\) are <a href=\"#X043874N00029\">eventually bounded</a>. For \\(a\\in\\mathcal G_\\mathcal V(E)\\) and \\(b\\in\\mathcal G_\\mathcal V(E')\\) in the <a href=\"#X046667N00023\">generated families</a>,</p><div class=\"formula\">\\(\\langle a,b\\rangle=\\ell(a)\\ell(b).\\)</div>",
+    "proof": "<p>The <a href=\"#X044427N00029\">pairing</a> and <a href=\"#X046667N00029\">length</a> are continuous, so this equality defines a closed condition in each variable. Apply the <a href=\"#X046667N00024\">criterion on generators</a> first to \\(a\\) and then to \\(b\\). For representatives \\(y,z\\) uniformly finite over \\(E,E'\\) respectively, <a href=\"#X044427N00032\">convergence of the pairing</a> and <a href=\"#X044427N00039\">convergence of the means</a> give</p><div class=\"formula\">\\(\\langle y_j,z_j\\rangle-\\ell(y_j)\\ell(z_j)\\longrightarrow_{\\mathcal V}\\langle a,b\\rangle-\\ell(a)\\ell(b).\\)</div><p>The <a href=\"#X046667N00014\">finite-family estimate</a> also gives limit zero. Uniqueness of the real limit proves the equality.</p>"
   },
   {
     "id": "X046667N00031",
@@ -305,8 +305,8 @@
     "end": 248,
     "name": "ShtukaTheory.State.up",
     "kind": "Definition",
-    "title": "Transporting an ultralimit of flags",
-    "body": "<p>For component functions fⱼ from Mⱼ to Nⱼ, let f↑ be the <a href=\"#X043874N00015\">ultralimit map</a> formed from their flag-image operations.</p>",
+    "title": "Transport between ultralimits of flag spaces",
+    "body": "<p>For an ultrafilter \\(\\mathcal V\\) and functions \\(f_j:M_j\\to N_j\\) between complete rank lattices complete in their metrics, define \\(f_\\uparrow\\) on the flag ultralimits by the <a href=\"#X043874N00015\">ultralimit map</a> of the flag image functions attached to \\(f_j\\). Thus one takes the chosen representative, applies the flag images componentwise and forms the resulting <a href=\"#X043874N00014\">point</a>, using zero if the image family is unbounded along \\(\\mathcal V\\).</p>",
     "proof": ""
   },
   {
@@ -316,8 +316,8 @@
     "name": "ShtukaTheory.State.lim_up",
     "kind": "Lemma",
     "title": "Transport of a representing family",
-    "body": "<p>Let fⱼ be flag-map embeddings Mⱼ → Nⱼ of complete, metrically complete rank lattices. If y has limit a then the family of flags obtained by mapping yⱼ along fⱼ has limit <a href=\"#X046667N00031\">f↑(a)</a>.</p>",
-    "proof": "<p>For genuine flag maps the flag-image operation agrees with mapping flags. These maps preserve zero and distance, so <a href=\"#X043874N00027\">the limit rule for contractions</a> applies with bound zero at the origin.</p>"
+    "body": "<p>Let \\(f_j:M_j\\to N_j\\) be flag map embeddings, and suppose a family of flags \\(y_j\\) represents \\(a\\) in the metric ultralimit along \\(\\mathcal V\\). Then \\(((f_j)_*y_j)_j\\) represents <a href=\"#X046667N00031\">the transported point</a> \\(f_\\uparrow a\\).</p>",
+    "proof": "<p>For each flag map its flag image function agrees with the ordinary induced map. These maps take zero to zero, so their images of the origins are bounded along \\(\\mathcal V\\). Each embedding is isometric on flags and thus nonexpanding. The <a href=\"#X043874N00027\">representative mapping theorem</a> applies to these functions and \\(y\\), yielding the assertion.</p>"
   },
   {
     "id": "X046667N00033",
@@ -325,9 +325,9 @@
     "end": 262,
     "name": "ShtukaTheory.State.isometry_up",
     "kind": "Lemma",
-    "title": "Transport is an isometry",
-    "body": "<p>Let fⱼ be flag-map embeddings Mⱼ → Nⱼ of complete, metrically complete rank lattices. Then <a href=\"#X046667N00031\">f↑</a> preserves distances.</p>",
-    "proof": "<p>Choose representatives of both points. Their images represent the transported points by <a href=\"#X046667N00032\">transport of limits</a>. Take <a href=\"#X043874N00024\">limits of distances</a> and use the isometry in each coordinate.</p>"
+    "title": "Transport by embeddings is an isometry",
+    "body": "<p>Let \\(f_j:M_j\\to N_j\\) be flag map embeddings. For any ultrafilter \\(\\mathcal V\\), <a href=\"#X046667N00031\">transport</a> \\(f_\\uparrow\\) on the flag ultralimits is an isometry.</p>",
+    "proof": "<p>Choose representatives of any \\(a,b\\). By <a href=\"#X046667N00032\">transport of representatives</a> their flag images represent \\(f_\\uparrow a,f_\\uparrow b\\). At each \\(j\\) the two component distances before and after transport agree by the embedding property. Their <a href=\"#X043874N00024\">ultralimits</a> are therefore equal, giving \\(d(f_\\uparrow a,f_\\uparrow b)=d(a,b)\\).</p>"
   },
   {
     "id": "X046667N00034",
@@ -335,9 +335,9 @@
     "end": 272,
     "name": "ShtukaTheory.State.Made.up",
     "kind": "Lemma",
-    "title": "Transport of generated families",
-    "body": "<p>Let fⱼ be flag-map embeddings Mⱼ → Nⱼ of complete, metrically complete rank lattices. Suppose every X ∈ E maps coordinatewise into G. For a ∈ <a href=\"#X046667N00023\">M(E)</a> one has f↑(a) ∈ M(G).</p>",
-    "proof": "<p>The <a href=\"#X046667N00033\">isometry</a> is continuous, so consider generators. Transporting preserves their cap and <a href=\"#X046169N00013\">maps every simultaneous step</a> coordinatewise. Hence the new steps have finite range in G. Apply <a href=\"#X046667N00032\">transport of limits</a>.</p>"
+    "title": "Transport of generated closed families",
+    "body": "<p>Let \\(f_j:M_j\\to N_j\\) be flag map embeddings and \\(\\mathcal V\\) an ultrafilter. Suppose \\(E\\subseteq\\prod_jM_j\\), \\(G\\subseteq\\prod_jN_j\\), and \\((f_j(X_j))_j\\in G\\) for each \\(X\\in E\\). Then \\(f_\\uparrow\\) maps the <a href=\"#X046667N00023\">closed family</a> \\(\\mathcal G_\\mathcal V(E)\\) into \\(\\mathcal G_\\mathcal V(G)\\).</p>",
+    "proof": "<p>Transport is <a href=\"#X046667N00033\">isometric</a>, hence continuous. It suffices to check generators. If \\(y\\) is a uniformly finite representative over \\(E\\), then <a href=\"#X046169N00013\">the steps of its image</a> are \\((f_j(y_j(t)))_j\\). They belong to \\(G\\) by the assumption and range in the image of the original finite step set. The common bounds between constant flags are preserved by each embedding. Thus the image family is uniformly finite over \\(G\\) and by <a href=\"#X046667N00032\">transport of representatives</a> represents the desired transported point. Continuity passes this inclusion to closures.</p>"
   },
   {
     "id": "X046667N00035",
@@ -346,8 +346,8 @@
     "name": "ShtukaTheory.State.Lat.image",
     "kind": "Lemma",
     "title": "The image sublattice",
-    "body": "<p>Let fⱼ be flag-map embeddings Mⱼ → Nⱼ of complete, metrically complete rank lattices. The coordinatewise image of a <a href=\"#X046667N00003\">sublattice</a> E is a sublattice.</p>",
-    "proof": "<p>The maps preserve both endpoints and the embeddings preserve binary meets and joins. Lift each requested operation to E and take its image.</p>"
+    "body": "<p>If \\(E\\subseteq\\prod_jM_j\\) is a <a href=\"#X046667N00003\">bounded sublattice</a> and each \\(f_j:M_j\\to N_j\\) is a flag map embedding, then \\(\\{(f_j(X_j))_j:X\\in E\\}\\) is a bounded sublattice of \\(\\prod_jN_j\\).</p>",
+    "proof": "<p>Each map preserves bottom and top, so the two extremal sequences have preimages in \\(E\\). For images of \\(X,Y\\in E\\), their meet is the image of \\(X\\wedge Y\\) and their join the image of \\(X\\vee Y\\) since the embeddings preserve both operations at each index. Both preimages belong to \\(E\\).</p>"
   },
   {
     "id": "X046667N00036",
@@ -355,8 +355,8 @@
     "end": 298,
     "name": "ShtukaTheory.State.Made.of_tame",
     "kind": "Theorem",
-    "title": "Tame representatives belong to the generated family",
-    "body": "<p>Let E be a <a href=\"#X046667N00003\">sublattice</a> and every total rank equal one. Suppose y represents a, all its <a href=\"#X046667N00004\">simultaneous steps</a> belong to E, and for each ε &gt; 0 some b &gt; 0 eventually gives d(yⱼ,clip<sub>[−b,b]</sub> yⱼ) ≤ ε along 𝒱. Then a ∈ <a href=\"#X046667N00023\">M(E)</a>.</p>",
-    "proof": "<p>For a prescribed radius ε choose the cap with error ε/3 and a grid on [−b,b] of mesh at most ε/3. By <a href=\"#X044425N00047\">the rounding estimate</a> and rank normalization the rounded family is eventually within 2ε/3 of y. It <a href=\"#X043874N00021\">remains bounded</a> and has <a href=\"#X043874N00019\">a limit</a> c with d(c,a) ≤ 2ε/3 by <a href=\"#X043874N00024\">convergence of distances</a>. Each rounded step is top, bottom or an original step at a grid endpoint, so the family is <a href=\"#X046667N00005\">finite over E</a>. These generators approximate a to every positive radius.</p>"
+    "title": "Tame representatives lie in the generated family",
+    "body": "<p>Let \\(E\\) be a <a href=\"#X046667N00003\">bounded sublattice</a> of \\(\\prod_j M_j\\) with each top rank equal to one. Suppose \\(y\\) represents \\(a\\) along \\(\\mathcal V\\), all its <a href=\"#X046667N00004\">simultaneous steps</a> belong to \\(E\\), and for each \\(\\varepsilon&gt;0\\) some \\(b&gt;0\\) satisfies \\(d(y_j,\\operatorname{clip}_{[-b,b]}y_j)\\le\\varepsilon\\) eventually. Then \\(a\\in\\mathcal G_\\mathcal V(E)\\), the <a href=\"#X046667N00023\">generated closed family</a>.</p>",
+    "proof": "<p>Fix \\(\\varepsilon&gt;0\\). Choose \\(b\\) for tolerance \\(\\varepsilon/3\\) and a finite increasing grid \\(g\\) from \\(-b\\) to \\(b\\) of mesh at most \\(\\varepsilon/3\\). Let \\(z_j\\) be \\(y_j\\) rounded to this grid. By <a href=\"#X044425N00047\">the grid estimate</a> and top rank one,</p><div class=\"formula\">\\(d(z_j,y_j)\\le d(z_j,\\operatorname{clip}_{[-b,b]}y_j)+d(\\operatorname{clip}_{[-b,b]}y_j,y_j)\\le2\\varepsilon/3\\)</div><p>eventually. The rounded family is therefore <a href=\"#X043874N00021\">bounded along the ultrafilter</a> and <a href=\"#X043874N00019\">represents a point</a> \\(c\\).</p><p>Every rounded flag lies between the grid endpoints. At any threshold the simultaneous rounded step is either top, bottom or one of the original steps at the right endpoint of a grid interval. All these sequences belong to \\(E\\) and form a finite set. Thus \\(z\\) is <a href=\"#X046667N00005\">uniformly finite over \\(E\\)</a>, so \\(c\\) is a generator. By <a href=\"#X043874N00024\">convergence of distances</a> we have \\(d(a,c)\\le2\\varepsilon/3&lt;\\varepsilon\\). Every open ball about \\(a\\) meets the generating set, which proves the claim.</p>"
   }
 ]

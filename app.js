@@ -21,7 +21,7 @@ function url(s) {
 }
 const src = (s, label, cls='') => '<a class="'+cls+'" href="'+url(s)+'" target="_blank" rel="noopener">'+label+outbound+'</a>';
 const citePattern = /\[([^\]]+)\]\(([^)]+)\)/g;
-const prose = text => text.replace(citePattern,(_,label,dest)=>dest.startsWith('#')?'<a href="'+dest+'">'+label+'</a>':src(dest,label));
+const prose = text => text.replaceAll('<','&lt;').replace(citePattern,(_,label,dest)=>dest.startsWith('#')?'<a href="'+dest+'">'+label+'</a>':src(dest,label));
 const plain = s => s.replace(citePattern,'$1').replace(/<[^>]+>/g,'').replace(/&emsp;|&ensp;/g,' ');
 const anchor = (id,title) => '<a href="#'+id+'" class="section-anchor" aria-label="Permalink to '+esc(title)+'">#</a>';
 const notes = new Map(), reverse = new Map(), guideLinks = new Map(), directory=[];
@@ -41,7 +41,7 @@ for(const c of chapters) {
   record(c.id,c.title,c,[c.name,c.module,c.summary,c.intro],c.kind+' · '+c.module);
   for(const s of c.sections) record(s.id,s.title,c,s.text,c.title);
 }
-for(const [id,title,,,text] of fields) record(id,title,chapters[0],[text,'ShtukaOf '+id],'ShtukaOf · '+id);
+for(const [id,title,,,text] of fields) record(id,title,chapters[0],[text.replaceAll('~P~',' '),'ShtukaOf '+id],'ShtukaOf · '+id);
 for(const id of reverse.keys()) if(!notes.has(id)&&!edition.notes[id]&&!tags[id]) throw Error('Unresolved reference '+id);
 for(const [id,t] of Object.entries(tags)) if(!notes.has(id)) directory.push({id,title:edition.topics[id]?.title||t.title,info:id,keywords:t.name+' '+t.links.join(' ')+' '+(edition.notes[id]?.[1]||'')});
 for(const v of volumes){
@@ -168,34 +168,41 @@ function paragraphs(lines) {
   }
   return out+(list?'</ul>':'');
 }
-function fieldList(){
-  return fields.map(([id,title,def,proof,content],i)=>`
-  <section id="${id}" class="field" tabindex="-1">
-    <h3><span class="num">${pad(i+1)}</span>${title}${anchor(id,title)}</h3>
-    <p>${prose(content)}</p><div class="pair">
-    ${entryRef('X047635N00006F'+pad(i+1),'Detailed condition')}
-    ${src('statement:'+def,'Definition '+def.replace('-','–'))}
-    ${proof.split(',').map(range=>src('proof:'+range,'Proof '+range.replace('-','–'))).join('')}</div>
-    ${backlinks(id)}</section>`).join('');
+function fieldList(withIds=true){
+  return '<ol class="axioms">'+fields.map(([id,title,def,proof,content],i)=>{
+    const label=withIds?`id="${id}" tabindex="-1"`:'';
+    const target='X047635N00006F'+pad(i+1);
+    return `<li class="field" ${label}><div class="condition">
+      ${paragraphs(content.split('~P~')).replace('<p>',`<p><strong>${esc(title)}.</strong> `)}
+      ${withIds?`<details class="condition-references"><summary>References</summary><div class="pair">
+        ${entryRef(target,'Full condition')} ${src('statement:'+def,'Definition '+def.replace('-','–'))}
+        ${proof.split(',').map(range=>src('proof:'+range,'Proof '+range.replace('-','–'))).join('')}</div>
+        ${backlinks(id)}</details>`:''}
+    </div></li>`;
+  }).join('')+'</ol>';
 }
+function openingDefinition(){
+  const [data,tests]=chapters[0].sections;
+  return `<section class="opening-definition"><h2>Definition of a shtuka over the integers</h2>
+  ${paragraphs(data.text)}${paragraphs(tests.text)}${fieldList(false)}
+  <p class="related">${entryRef('two-roles','Why Frobenius enters twice')} · ${entryRef('box-calculus','How the flags measure a vector')} · ${entryRef('witnesses','Theorem D')}</p></section>`;
+}
+
 function chapterSource(chapter){
   const [a,b]=chapter.source.split(':')[1].split('-').map(Number);
   return textPanel({i:Number(chapter.module)},a,b||a,false,'Lean source for this chapter');
 }
 function reader(chapter) {
   const i=chapters.indexOf(chapter), prev=chapters[i-1], next=chapters[i+1];
-  return `<div class="reading"><aside><a class="back" href="#volumes">← All volumes</a>
-    <div class="eyebrow">Shtukas over ℤ</div>
-    <ol>${chapters.map((c,j)=>`<li><a href="#${chapterId(c)}" ${i===j?'aria-current="page"':''}><span>${pad(j+1)}</span>${c.title}</a></li>`).join('')}</ol>
-    <div class="onpage"><div class="eyebrow">On this page</div>${chapter.sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</div></aside>
+  return `<div class="reading guide-reading" data-guide="${chapterId(chapter)}">
     <article>
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
+      ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
+      ${paragraphs(s.text)}${s.fields?fieldList():''}${s.fields?'':backlinks(s.id)}</section>`).join('')}
       <div class="book-tools"><span>Editorial draft · awaiting independent review</span>${Book.toolbar()}</div>
       <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}${chapter.id==='G026'?entryRef('G026','G026 · Main Results'):entryRef('shtuka-files','Shtukas directory')}</div>
       ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.X128940N00002?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
-      ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
-      ${paragraphs(s.text)}${s.fields?fieldList():''}${backlinks(s.id)}</section>`).join('')}
       ${focusLink(+chapter.module)}${chapterSource(chapter)}
       ${chapter.id==='G026'?targetLinks('G026'):''}${backlinks(chapter.id)}
       <div class="pager"><a href="#${prev?chapterId(prev):'volumes'}">← ${prev?.title||'All volumes'}</a><a href="#${next?chapterId(next):'main-results'}">${next?.title||'Main Results'} →</a></div>
@@ -245,6 +252,7 @@ async function route() {
     view='guide';const c=notes.get(id==='guide-G026'?'G026':id).chapter;
     body=reader(c);title=c.title;bind=bindPanels;
     if(id!==chapterId(c))focus=id;
+    if(document.createElement&&main.querySelector('.guide-reading')?.dataset.guide===chapterId(c)){body=undefined;bind=null}
   }
   else if(v){view='volumes';title=v.title;body=volume(v)}
   else {

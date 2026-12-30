@@ -5,8 +5,8 @@
     "end": 9,
     "name": "ShtukaTheory.Galois.logSum",
     "kind": "Definition",
-    "title": "The logarithmic sum of a finite set",
-    "body": "<p>For a finite subset S of ℕ put L(S) = ∑<sub>p∈S</sub> log p. This uses the real logarithm with the value zero at zero, and S is allowed to contain arbitrary natural numbers.</p>",
+    "title": "Logarithmic sum over a finite set",
+    "body": "<p>For a finite \\(S\\subseteq\\mathbb N\\), put \\(L(S)=\\sum_{p\\in S}\\log p\\). The real logarithm is assigned the value zero at zero. The definition allows all natural numbers in \\(S\\).</p>",
     "proof": ""
   },
   {
@@ -16,8 +16,8 @@
     "name": "ShtukaTheory.Galois.logSum_nonneg",
     "kind": "Lemma",
     "title": "Nonnegativity of the logarithmic sum",
-    "body": "<p>Every finite S ⊆ ℕ satisfies <a href=\"#X016043N00001\">L(S)</a> ≥ 0.</p>",
-    "proof": "<p>The real logarithm is nonnegative on natural numbers under the stated convention. Sum these inequalities.</p>"
+    "body": "<p>For every finite \\(S\\subseteq\\mathbb N\\) one has \\(L(S)\\ge0\\).</p>",
+    "proof": "<p>For \\(p\\ge1\\) the real logarithm is nonnegative, and for \\(p=0\\) the convention gives \\(\\log p=0\\). Hence every term in the <a href=\"#X016043N00001\">logarithmic sum</a> is nonnegative.</p>"
   },
   {
     "id": "X016043N00003",
@@ -26,7 +26,7 @@
     "name": "ShtukaTheory.Galois.window",
     "kind": "Definition",
     "title": "A multiplicative window of primes",
-    "body": "<p>For a real x and a finite S ⊆ ℕ, take the primes outside S in the inclusive natural-number interval from ⌈x⌉<sub>ℕ</sub> to ⌊exp(1/2)x⌋<sub>ℕ</sub>. Denote this finite set by W<sub>S</sub>(x). Both endpoints use rounding into ℕ.</p>",
+    "body": "<p>For finite \\(S\\subseteq\\mathbb N\\) and \\(x\\in\\mathbb R\\), define \\(W(S,x)\\) to consist of primes \\(p\\notin S\\) in the integer interval \\([\\lceil x\\rceil_+,\\lfloor e^{1/2}x\\rfloor_+]\\), where the subscript means that negative rounded values are replaced by zero.</p>",
     "proof": ""
   },
   {
@@ -35,9 +35,9 @@
     "end": 18,
     "name": "ShtukaTheory.Galois.mem_window",
     "kind": "Lemma",
-    "title": "Testing the real endpoints of a prime window",
-    "body": "<p>For p ∈ ℕ the condition p ∈ <a href=\"#X016043N00003\">W<sub>S</sub>(x)</a> holds exactly when p is prime, p ∉ S and x ≤ p ≤ exp(1/2)x.</p>",
-    "proof": "<p>Unpack membership and pass from the natural ceiling to the real lower inequality. In the prime case p is nonzero, so the comparison with the natural floor is equivalent to the real upper inequality as well.</p>"
+    "title": "Real endpoints of the prime window",
+    "body": "<p>For finite \\(S\\subseteq\\mathbb N\\), real \\(x\\) and natural \\(p\\),</p><div class=\"formula\">\\(p\\in W(S,x)\\ \\Longleftrightarrow\\ p\\text{ is prime},\\quad p\\notin S,\\quad x\\le p\\le e^{1/2}x.\\)</div>",
+    "proof": "<p>By <a href=\"#X016043N00003\">the definition</a> first impose primality and exclusion from \\(S\\). The lower integer inequality \\(\\lceil x\\rceil_+\\le p\\) is equivalent to \\(x\\le p\\) for every natural \\(p\\). Since a prime is nonzero, the upper inequality \\(p\\le\\lfloor e^{1/2}x\\rfloor_+\\) is equivalent to \\(p\\le e^{1/2}x\\), even when the argument of the floor is negative.</p>"
   },
   {
     "id": "X016043N00005",
@@ -45,8 +45,8 @@
     "end": 20,
     "name": "ShtukaTheory.Galois.frobShare",
     "kind": "Definition",
-    "title": "The mass of a Frobenius condition over p",
-    "body": "<p>For A ⊆ G<sub>ℚ</sub> and p ∈ ℕ, define F(A,p) to be the real value of the <a href=\"#X003702N00018\">measure of algebraic primes</a> on the set of v with p(v) = p and <a href=\"#X003702N00017\">Fr(v)</a> ∈ A.</p>",
+    "title": "Mass of a Frobenius condition over a rational index",
+    "body": "<p>For \\(A\\subseteq G_{\\mathbb Q}\\) and \\(p\\in\\mathbb N\\) put</p><div class=\"formula\">\\(s_A(p)=\\lambda_{\\mathbb R}\\{v:p_v=p,\\ F_v\\in A\\},\\)</div><p>where \\(\\lambda_{\\mathbb R}\\) is the real value of the <a href=\"#X003702N00018\">measure on algebraic primes</a> and \\(F_v\\) is the <a href=\"#X003702N00017\">chosen Frobenius element</a>.</p>",
     "proof": ""
   },
   {
@@ -56,7 +56,7 @@
     "name": "ShtukaTheory.Chebotarev",
     "kind": "Assumption",
     "title": "A uniform Chebotarev estimate in prime windows",
-    "body": "<p>There is a real constant C ≥ 1 with the following property. Let H be an open subgroup of G<sub>ℚ</sub>, S a finite subset of ℕ and A a subset of G<sub>ℚ</sub>. Suppose H is <a href=\"#X013645N00035\">unramified outside S</a> and gk ∈ A for all g ∈ A and k ∈ H. For 0 &lt; ε ≤ 1 and real x with</p><div class=\"formula\">(C [G<sub>ℚ</sub> ∶ H] (1 + <a href=\"#X016043N00001\">L(S)</a>) / ε)<sup>12</sup> ≤ x,</div><p>one has</p><div class=\"formula\">|∑<sub>p∈<a href=\"#X016043N00003\">W<sub>S</sub>(x)</a></sub> (log p / p) <a href=\"#X016043N00005\">F(A,p)</a> − <a href=\"#X003702N00007\">Haar</a>(A)/2| ≤ ε.</div><p>Here Haar(A) denotes the real value of Haar measure. The constant C is common to all choices of H, S, A, ε and x.</p>",
+    "body": "<p>The Chebotarev hypothesis asks for a real constant \\(C\\ge1\\) with the following property. Let \\(H\\subseteq G_{\\mathbb Q}\\) be an open subgroup <a href=\"#X013645N00035\">unramified outside</a> a finite set \\(S\\subseteq\\mathbb N\\), and let \\(A\\subseteq G_{\\mathbb Q}\\) satisfy \\(gk\\in A\\) for all \\(g\\in A\\) and \\(k\\in H\\). For every \\(0&lt;\\varepsilon\\le1\\) and \\(x\\in\\mathbb R\\) satisfying</p><div class=\"formula\">\\(x\\ge\\left(\\frac{C[G_{\\mathbb Q}:H](1+L(S))}{\\varepsilon}\\right)^{12},\\)</div><p>one must have</p><div class=\"formula\">\\(\\left\\lvert\\sum_{p\\in W(S,x)}\\frac{\\log p}{p}\\,s_A(p)-\\frac{\\mu_{\\mathbb R}(A)}2\\right\\rvert\\le\\varepsilon.\\)</div><p>Here \\(L\\) is the <a href=\"#X016043N00001\">logarithmic sum</a>, \\(W\\) the <a href=\"#X016043N00003\">prime window</a>, \\(s_A\\) the <a href=\"#X016043N00005\">Frobenius mass</a> and \\(\\mu_{\\mathbb R}\\) the real value of <a href=\"#X003702N00007\">normalized Haar measure</a>. The same constant must serve every subgroup and every right-invariant set above.</p>",
     "proof": ""
   }
 ]

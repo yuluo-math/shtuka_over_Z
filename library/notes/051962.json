@@ -5,9 +5,9 @@
     "end": 23,
     "name": "ShtukaTheory.System.In.shares",
     "kind": "Construction",
-    "title": "Restricting site shares to a system",
-    "body": "<p>Fix <a href=\"#X051265N00001\">an embedding I</a> of S in a world W. For a site ω, depth Δ and set Ω, assign to a formula p on S.L(Ω) the <a href=\"#X051276N00008\">site share</a> of <a href=\"#X046665N00001\">p renamed by I</a>.</p>",
-    "proof": "<p>The <a href=\"#X051276N00012\">site valuation</a> is monotone on universal comparisons. Such comparisons are preserved under renaming since composing with I preserves monotonicity. Renaming respects both lattice operations, giving modularity, and I preserves ranks, giving the variable condition.</p>"
+    "title": "Pulling a site share back to a system",
+    "body": "<p>Fix a <a href=\"#X051265N00001\">realization</a> \\(I\\) of a system \\(S\\) in a world \\(W\\) with sheaves and places, prime divisors \\(D\\) indexed by primes and sites \\(G\\) over \\(D\\). Write \\(j_A\\colon S_A\\to W_1\\) for its lattice embeddings. For any site \\(\\omega\\), real depth \\(d\\) and set \\(A\\), define a share on formulas over \\(S_A\\) by</p><div class=\"formula\">\\(\\nu_A(p)=s_{\\omega,d}((j_A)_*p),\\)</div><p>using the <a href=\"#X051276N00008\">site share</a> after <a href=\"#X046665N00001\">renaming</a> every variable by \\(j_A\\).</p>",
+    "proof": "<p>Suppose \\(p\\) lies below \\(q\\) for every monotone interpretation. Each monotone interpretation of \\(W_1\\) restricts along \\(j_A\\) to one of \\(S_A\\), so \\((j_A)_*p\\) lies below \\((j_A)_*q\\). Apply monotonicity of the <a href=\"#X051276N00012\">ambient shares</a>. Their valuation identity for the renamed formulas gives the required identity since renaming commutes with both lattice operations. On a variable \\([X]\\) the ambient value is \\(\\operatorname{rk}(j_A X)=\\operatorname{rk}X\\), as \\(j_A\\) is an embedding.</p>"
   },
   {
     "id": "X051962N00002",
@@ -15,8 +15,8 @@
     "end": 25,
     "name": "ShtukaTheory.System.In.red",
     "kind": "Definition",
-    "title": "The reduction map of an embedded system",
-    "body": "<p>For each Ω let r be <a href=\"#X046665N00021\">the canonical map</a> into the completed lattice for <a href=\"#X051962N00001\">the restricted shares</a> at the chosen site and depth.</p>",
+    "title": "Reducing a system at a site",
+    "body": "<p>With \\(I,\\omega,d\\) fixed as above, write \\(R_A\\) for the complete rank lattice attached to the <a href=\"#X051962N00001\">pulled-back share</a> \\(\\nu_A\\). Define the reduction \\(r_A\\colon S_A\\to R_A\\) to be its <a href=\"#X046665N00021\">generator map</a>, sending \\(X\\) to the class of the variable \\([X]\\). This gives a flag map for every \\(A\\).</p>",
     "proof": ""
   },
   {
@@ -25,9 +25,9 @@
     "end": 28,
     "name": "ShtukaTheory.System.In.len_eval",
     "kind": "Lemma",
-    "title": "Rank after reduction in the system",
-    "body": "<p>For any formula p, rk(p(<a href=\"#X051962N00002\">r</a>)) equals the site share of I∗p, the formula renamed by the original embedding.</p>",
-    "proof": "<p>Apply <a href=\"#X046665N00023\">the rank identity</a> to <a href=\"#X051962N00001\">the restricted shares</a>.</p>"
+    "title": "Rank of a reduced formula",
+    "body": "<p>For every formula \\(p\\) on \\(S_A\\), evaluate its variables by the <a href=\"#X051962N00002\">reduction</a> \\(r_A\\). Then \\(\\operatorname{rk}(p(r_A))=s_{\\omega,d}((j_A)_*p)\\).</p>",
+    "proof": "<p>The <a href=\"#X046665N00023\">rank formula for a share lattice</a> gives \\(\\operatorname{rk}(p(r_A))=\\nu_A(p)\\). Substitute the <a href=\"#X051962N00001\">definition of the pulled-back share</a>.</p>"
   },
   {
     "id": "X051962N00004",
@@ -35,9 +35,9 @@
     "end": 33,
     "name": "ShtukaTheory.System.In.exists_embed",
     "kind": "Lemma",
-    "title": "Embedding a reduced system lattice in the site lattice",
-    "body": "<p>For each Ω there is a <a href=\"#X015800N00047\">flag embedding</a> e of <a href=\"#X051962N00002\">the reduced lattice</a> in <a href=\"#X051276N00013\">the site lattice</a> such that e(rX) = r<sub>ω,Δ</sub>(IX).</p>",
-    "proof": "<p>The composite of I with <a href=\"#X051276N00014\">site reduction</a> is monotone and preserves top. By <a href=\"#X046665N00002\">evaluation after renaming</a> and <a href=\"#X051276N00016\">the site rank formula</a>, it realizes all restricted shares. Apply <a href=\"#X046665N00026\">the extension property</a>.</p>"
+    "title": "Embedding the reduced lattice in the site lattice",
+    "body": "<p>For every \\(A\\) there exists a <a href=\"#X015800N00047\">flag embedding</a> \\(e\\colon R_A\\to\\mathcal R_{\\omega,d}\\) from the <a href=\"#X051962N00002\">reduced system lattice</a> into the <a href=\"#X051276N00013\">site lattice</a> with \\(e(r_A X)=r_{\\omega,d}(j_A X)\\) for all \\(X\\), where \\(r_{\\omega,d}\\) is the <a href=\"#X051276N00014\">site reduction</a>.</p>",
+    "proof": "<p>The composite \\(g=r_{\\omega,d}\\circ j_A\\) is monotone and preserves the top. By <a href=\"#X046665N00002\">evaluation under renaming</a>, \\(p(g)=((j_A)_*p)(r_{\\omega,d})\\). Its rank is \\(s_{\\omega,d}((j_A)_*p)=\\nu_A(p)\\) by the <a href=\"#X051276N00016\">site rank formula</a>. The <a href=\"#X046665N00026\">lifting theorem</a> applied to \\(g\\) and \\(\\nu_A\\) now gives the required embedding.</p>"
   },
   {
     "id": "X051962N00005",
@@ -45,8 +45,8 @@
     "end": 39,
     "name": "ShtukaTheory.System.In.spaces",
     "kind": "Definition",
-    "title": "The reduced spaces",
-    "body": "<p>Use <a href=\"#X046665N00016\">the completed lattices</a> of <a href=\"#X051962N00001\">the restricted shares</a> for the new <a href=\"#X046172N00006\">spaces</a>. Define relabelling and left product inclusion by <a href=\"#X046665N00027\">chosen lifts</a> of the old operations followed by <a href=\"#X051962N00002\">reduction</a>. Define the chart flags by mapping the old charts through reduction.</p>",
+    "title": "Spaces obtained by reduction",
+    "body": "<p>Use the <a href=\"#X046665N00016\">completed lattice</a> \\(R_A\\) of the <a href=\"#X051962N00001\">share</a> \\(\\nu_A\\) as the component at \\(A\\) of a new <a href=\"#X046172N00006\">family of spaces</a>. For a bijection \\(e\\colon A\\to B\\) and a left inclusion \\(\\ell_B\\colon S_A\\to S_{A\\times B}\\) define the functions \\(T_e\\) and \\(L_B\\) on \\(R_A\\) by the <a href=\"#X046665N00027\">chosen lifts</a> of \\(r_B\\circ S(e)\\) and \\(r_{A\\times B}\\circ\\ell_B\\), respectively. The chart for \\(q,c\\) is the image of the original chart under <a href=\"#X051962N00002\">reduction</a> \\(r_A\\). The formulas define the functions before one verifies their embedding properties on finite nonempty sets.</p>",
     "proof": ""
   },
   {
@@ -55,9 +55,9 @@
     "end": 46,
     "name": "ShtukaTheory.System.In.neutralSublattice₂",
     "kind": "Construction",
-    "title": "The neutral sublattice in an embedded system",
-    "body": "<p>Fix <a href=\"#X051265N00001\">an embedding I</a> of S in a world W. Take as the neutral sublattice of S.L(Ω) the preimage under I of <a href=\"#X050328N00043\">the neutral sublattice in W</a>.</p>",
-    "proof": "<p>The preimage contains both bounds and is closed under finite joins and meets since I is an embedding. It is closed in the rank metric by <a href=\"#X015800N00008\">continuity</a>. Hence <a href=\"#X047177N00006\">the closed-sublattice construction</a> makes it a complete sublattice.</p>"
+    "title": "The neutral sublattice of a realization",
+    "body": "<p>For a <a href=\"#X051265N00001\">realization</a> \\(I\\) with lattice embeddings \\(j_A\\colon S_A\\to W_1\\), take \\(N_A=j_A^{-1}(N)\\), where \\(N\\) is the <a href=\"#X050328N00043\">neutral sublattice</a> of \\(W_1\\). This defines a complete sublattice of \\(S_A\\) for every set \\(A\\).</p>",
+    "proof": "<p>The embedding \\(j_A\\) takes bottom and top to bottom and top, so both belong to the inverse image. For two members, \\(j_A\\) carries their join and meet to the join and meet of their images in \\(N\\), which again belong to \\(N\\). By <a href=\"#X015800N00008\">continuity</a> of \\(j_A\\), the inverse image of the closed set \\(N\\) is closed. The <a href=\"#X047177N00006\">closed sublattice criterion</a> gives completeness.</p>"
   },
   {
     "id": "X051962N00007",
@@ -65,9 +65,9 @@
     "end": 48,
     "name": "ShtukaTheory.System.In.mem_neutrals",
     "kind": "Lemma",
-    "title": "Testing neutrality by height",
-    "body": "<p>An element X lies in <a href=\"#X051962N00006\">the neutral sublattice</a> exactly when IX has extended height zero.</p>",
-    "proof": "<p>Apply <a href=\"#X050328N00044\">the ambient neutrality test</a> to the preimage definition.</p>"
+    "title": "Membership in the neutral sublattice",
+    "body": "<p>For \\(X\\in S_A\\), membership in the <a href=\"#X051962N00006\">neutral sublattice</a> is equivalent to \\(H(j_A X)=0\\), where \\(H\\) denotes extended height.</p>",
+    "proof": "<p>Membership means \\(j_A X\\in N\\). The <a href=\"#X050328N00044\">ambient criterion</a> identifies this condition with vanishing extended height.</p>"
   },
   {
     "id": "X051962N00008",
@@ -75,8 +75,8 @@
     "end": 50,
     "name": "ShtukaTheory.System.In.Real",
     "kind": "Definition",
-    "title": "A map realized in the ambient world",
-    "body": "<p>Fix <a href=\"#X051265N00001\">an embedding I</a> of S in a world W. Call a flag map f between system lattices realized if it is <a href=\"#X015800N00047\">an embedding</a> and there is a <a href=\"#X036930N00016\">host embedding</a> φ with I(fX) = φ(IX) for every X.</p>",
+    "title": "Embeddings induced by the ambient world",
+    "body": "<p>Given a <a href=\"#X051265N00001\">realization</a> \\(I\\), say that a flag map \\(f\\colon S_A\\to S_B\\) is realized in \\(W\\) if it is a <a href=\"#X015800N00047\">flag embedding</a> and there exists an <a href=\"#X036930N00016\">ambient embedding</a> \\(\\phi\\colon W_1\\to W_1\\) with \\(j_B(fX)=\\phi(j_A X)\\) for every \\(X\\). Thus a single site injection followed by an automorphism induces the whole map on the realized lattice.</p>",
     "proof": ""
   },
   {
@@ -85,9 +85,9 @@
     "end": 55,
     "name": "ShtukaTheory.System.In.Real.ht",
     "kind": "Lemma",
-    "title": "A realized map preserves ambient height",
-    "body": "<p>If f is <a href=\"#X051962N00008\">realized</a>, then the extended heights of I(fX) and IX agree.</p>",
-    "proof": "<p>Substitute I(fX) = φ(IX) and use <a href=\"#X050328N00045\">height invariance for host embeddings</a>.</p>"
+    "title": "Realized embeddings preserve extended height",
+    "body": "<p>If \\(f\\colon S_A\\to S_B\\) is <a href=\"#X051962N00008\">realized</a>, then \\(H(j_B(fX))=H(j_A X)\\) for every \\(X\\in S_A\\).</p>",
+    "proof": "<p>Choose an ambient witness \\(\\phi\\) and replace \\(j_B(fX)\\) by \\(\\phi(j_A X)\\). Apply <a href=\"#X050328N00045\">invariance of height under ambient embeddings</a> to \\(j_A X\\).</p>"
   },
   {
     "id": "X051962N00010",
@@ -95,9 +95,9 @@
     "end": 60,
     "name": "ShtukaTheory.System.In.real_map",
     "kind": "Lemma",
-    "title": "Realizing relabelling",
-    "body": "<p>For a bijection e ∶ Ω → Ω′ with Ω finite nonempty, the <a href=\"#X046172N00019\">original relabelling map</a> is <a href=\"#X051962N00008\">realized</a>.</p>",
-    "proof": "<p>It is <a href=\"#X046172N00021\">an embedding</a>. By <a href=\"#X051265N00001\">the realization of bijections</a> a world automorphism implements it, and <a href=\"#X036930N00020\">an automorphism gives a host embedding</a>.</p>"
+    "title": "Bijections act by realized embeddings",
+    "body": "<p>For a finite nonempty set \\(A\\) and any bijection \\(e\\colon A\\to B\\), the <a href=\"#X046172N00019\">system flag map</a> induced by \\(e\\) is <a href=\"#X051962N00008\">realized</a>.</p>",
+    "proof": "<p>The system gives a <a href=\"#X046172N00021\">flag embedding</a>. The isomorphism condition of the <a href=\"#X051265N00001\">realization</a> supplies an automorphism \\(\\tau\\) with \\(j_B(S(e)X)=\\tau\\cdot j_A X\\) for all \\(X\\). Its action is an <a href=\"#X036930N00020\">ambient embedding</a>, giving the required witness.</p>"
   },
   {
     "id": "X051962N00011",
@@ -105,9 +105,9 @@
     "end": 65,
     "name": "ShtukaTheory.System.In.real_inl",
     "kind": "Lemma",
-    "title": "Realizing the left inclusion",
-    "body": "<p>For finite nonempty Ω,Ω′, the <a href=\"#X046172N00023\">original left inclusion</a> into Ω × Ω′ is <a href=\"#X051962N00008\">realized</a>.</p>",
-    "proof": "<p>Use <a href=\"#X046172N00027\">its embedding property</a> and the <a href=\"#X036930N00025\">left embedding</a> of the product pair furnished by <a href=\"#X051265N00001\">I</a>.</p>"
+    "title": "The left product inclusion is realized",
+    "body": "<p>For finite nonempty \\(A,B\\), the <a href=\"#X046172N00023\">left inclusion</a> \\(\\ell_B\\colon S_A\\to S_{A\\times B}\\) is <a href=\"#X051962N00008\">realized</a>.</p>",
+    "proof": "<p>This inclusion is a <a href=\"#X046172N00027\">flag embedding</a>. Take the pair \\((\\phi,\\psi)\\) supplied by the product clause of the <a href=\"#X051265N00001\">realization</a>. Its <a href=\"#X036930N00025\">first member</a> is an ambient embedding and satisfies \\(j_{A\\times B}(\\ell_B X)=\\phi(j_A X)\\) for all \\(X\\).</p>"
   },
   {
     "id": "X051962N00012",
@@ -115,9 +115,9 @@
     "end": 68,
     "name": "ShtukaTheory.System.In.real_inr",
     "kind": "Lemma",
-    "title": "Realizing the right inclusion",
-    "body": "<p>For finite nonempty Ω,Ω′, the <a href=\"#X046172N00024\">original right inclusion</a> into Ω × Ω′ is <a href=\"#X051962N00008\">realized</a>.</p>",
-    "proof": "<p>It is an embedding as a left inclusion followed by exchange of factors. The product data of <a href=\"#X051265N00001\">I</a> give the required <a href=\"#X036930N00026\">right host embedding</a>.</p>"
+    "title": "The right product inclusion is realized",
+    "body": "<p>For finite nonempty \\(A,B\\), the <a href=\"#X046172N00024\">right inclusion</a> \\(u_A\\colon S_B\\to S_{A\\times B}\\) is <a href=\"#X051962N00008\">realized</a>.</p>",
+    "proof": "<p>First include \\(S_B\\) in \\(S_{B\\times A}\\) on the left and then apply the bijection interchanging factors. These two flag embeddings compose to the right inclusion. The product clause of the <a href=\"#X051265N00001\">realization</a> gives \\((\\phi,\\psi)\\) for the ordered pair \\(A,B\\). Its <a href=\"#X036930N00026\">second member</a> is an ambient embedding satisfying \\(j_{A\\times B}(u_A Y)=\\psi(j_B Y)\\), as required.</p>"
   },
   {
     "id": "X051962N00013",
@@ -125,9 +125,9 @@
     "end": 79,
     "name": "ShtukaTheory.System.In.red_inf",
     "kind": "Lemma",
-    "title": "Reduction preserves meets of neutral elements",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. If X,Y belong to <a href=\"#X051962N00006\">the neutral sublattice</a>, then <a href=\"#X051962N00002\">r</a>(X ∧ Y) = rX ∧ rY.</p>",
-    "proof": "<p>Monotonicity gives ≤. By <a href=\"#X051962N00003\">the formula rank identity</a> the right side has rank equal to the share of IX ∧ IY. This equals rk(IX ∧ IY) by the neutral layer condition and <a href=\"#X051962N00007\">zero height</a>. Both I and <a href=\"#X046665N00025\">r</a> preserve rank, and I preserves meets, so the two sides have equal rank. Strict rank monotonicity gives equality.</p>"
+    "title": "Reduction commutes with meets of neutral elements",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a> for the given sites. For \\(X,Y\\) in the <a href=\"#X051962N00006\">neutral sublattice</a> \\(N_A\\), the <a href=\"#X051962N00002\">reduction</a> satisfies \\(r_A(X\\wedge Y)=r_A X\\wedge r_A Y\\) at every site and real depth.</p>",
+    "proof": "<p>Monotonicity gives \\(\\le\\). The <a href=\"#X051962N00003\">formula rank identity</a> computes the rank on the right as the share of \\([j_A X]\\wedge[j_A Y]\\). The two <a href=\"#X051962N00007\">heights vanish</a>, so neutrality identifies this rank with \\(\\operatorname{rk}(j_A X\\wedge j_A Y)\\). Since \\(j_A\\) preserves meets and ranks, the latter equals \\(\\operatorname{rk}(X\\wedge Y)\\), which is the rank on the left by <a href=\"#X046665N00025\">rank preservation</a>. Strict increase of rank rules out strict inequality.</p>"
   },
   {
     "id": "X051962N00014",
@@ -136,8 +136,8 @@
     "name": "ShtukaTheory.System.In.embed_red",
     "kind": "Lemma",
     "title": "Reduction embeds the neutral sublattice",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. Restricting <a href=\"#X051962N00002\">r</a> to <a href=\"#X051962N00006\">the neutral sublattice</a> gives a <a href=\"#X015800N00047\">flag embedding</a>.</p>",
-    "proof": "<p>The <a href=\"#X047177N00014\">inclusion</a> and <a href=\"#X046665N00025\">reduction</a> preserve rank. The composite preserves meets by <a href=\"#X051962N00013\">the neutral meet identity</a>.</p>"
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For any \\(A\\), the <a href=\"#X051962N00002\">reduction</a> restricted to the <a href=\"#X051962N00006\">neutral sublattice</a> \\(N_A\\) is a <a href=\"#X015800N00047\">flag embedding</a>.</p>",
+    "proof": "<p>The <a href=\"#X047177N00014\">inclusion</a> preserves rank and reduction does too by <a href=\"#X046665N00025\">the generator rank identity</a>, so the composite preserves rank. Meets in the sublattice are inherited and <a href=\"#X051962N00013\">reduction preserves them</a> for any two of its elements.</p>"
   },
   {
     "id": "X051962N00015",
@@ -145,9 +145,9 @@
     "end": 88,
     "name": "ShtukaTheory.System.In.flag_map_add_reduction",
     "kind": "Lemma",
-    "title": "Addition of neutral flags commutes with reduction",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. If every level of x and y lies in <a href=\"#X051962N00006\">the neutral sublattice</a>, then the image of x+y under <a href=\"#X051962N00002\">reduction</a> equals the sum of their images.</p>",
-    "proof": "<p>Use <a href=\"#X047177N00016\">restriction and re-inclusion</a> to regard both flags as images of flags on the neutral sublattice. Addition commutes with the <a href=\"#X047177N00014\">inclusion embedding</a> and with <a href=\"#X051962N00014\">the composite embedding</a> into the reduced lattice. Use <a href=\"#X015800N00021\">composition of flag images</a>.</p>"
+    "title": "Addition of flags with neutral levels",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. Suppose \\(x,y\\) are flags in \\(S_A\\) such that \\(x(t),y(t)\\) lie in the <a href=\"#X051962N00006\">neutral sublattice</a> for every \\(t\\in\\mathbb R\\). Writing \\(r_*\\) for the flag map induced by <a href=\"#X051962N00002\">reduction</a>, one has \\(r_*(x+y)=r_*x+r_*y\\).</p>",
+    "proof": "<p>Let \\(\\iota\\colon N_A\\to S_A\\) be the inclusion. By <a href=\"#X047177N00016\">restriction and inclusion</a>, \\(x=\\iota_*\\bar x\\) and \\(y=\\iota_*\\bar y\\) for their restrictions to \\(N_A\\). As the <a href=\"#X047177N00014\">inclusion is an embedding</a>, \\(x+y=\\iota_*(\\bar x+\\bar y)\\). By <a href=\"#X015800N00021\">composition of flag images</a>, applying \\(r_*\\) gives \\((r_A\\circ\\iota)_*(\\bar x+\\bar y)\\). This <a href=\"#X051962N00014\">composite is an embedding</a>, so it distributes over the sum. Composing the two images back gives \\(r_*x+r_*y\\).</p>"
   },
   {
     "id": "X051962N00016",
@@ -155,9 +155,9 @@
     "end": 99,
     "name": "ShtukaTheory.System.In.Real.lift",
     "kind": "Theorem",
-    "title": "Lifting a realized map to reduced lattices",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. If f is <a href=\"#X051962N00008\">realized</a>, the <a href=\"#X046665N00027\">chosen lift</a> F of r′ ∘ f between reduced lattices underlies an embedding and satisfies F(rX) = r′(fX).</p>",
-    "proof": "<p>The composite is monotone and preserves top. Compute the ranks of its formulas using <a href=\"#X046665N00002\">renaming</a> and <a href=\"#X051962N00003\">the rank identity</a>. By <a href=\"#X046665N00003\">composition of renamings</a> and I(fX) = φ(IX) they are the shares of φ∗(I∗p). The embedding clause of the layer conditions removes φ. Apply <a href=\"#X046665N00028\">the lift criterion</a>.</p>"
+    "title": "Lifting realized embeddings through reduction",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For any <a href=\"#X051962N00008\">realized embedding</a> \\(f\\colon S_A\\to S_B\\), let \\(F\\colon R_A\\to R_B\\) be the <a href=\"#X046665N00027\">chosen lift</a> of \\(X\\mapsto r_B(fX)\\). There exists a flag embedding with underlying function \\(F\\), and \\(F(r_A X)=r_B(fX)\\) for every \\(X\\).</p>",
+    "proof": "<p>Take an ambient witness \\(\\phi\\) with \\(j_B\\circ f=\\phi\\circ j_A\\). The map \\(r_B\\circ f\\) is monotone and preserves the top. By <a href=\"#X046665N00002\">evaluation under renaming</a> and the <a href=\"#X051962N00003\">rank identity</a>,</p><div class=\"formula\">\\(\\operatorname{rk}(p(r_B\\circ f))=s_{\\omega,d}((j_B)_*f_*p)=s_{\\omega,d}(\\phi_*(j_A)_*p).\\)</div><p>The last equality uses <a href=\"#X046665N00003\">composition of renamings</a> and the witness equation. Invariance under \\(\\phi\\) makes this value \\(\\nu_A(p)\\). The <a href=\"#X046665N00028\">specification of the chosen lift</a> therefore yields both assertions.</p>"
   },
   {
     "id": "X051962N00017",
@@ -165,9 +165,9 @@
     "end": 105,
     "name": "ShtukaTheory.System.In.mapM",
     "kind": "Construction",
-    "title": "Relabelling on the reduced lattice",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For a bijection e ∶ Ω → Ω′ from a finite nonempty set, bundle the relabelling of <a href=\"#X051962N00005\">the reduced spaces</a> as a flag map.</p>",
-    "proof": "<p>By <a href=\"#X051962N00010\">realization of relabelling</a> and <a href=\"#X051962N00016\">the lift theorem</a> its chosen function underlies a flag embedding. Take this map with that function.</p>"
+    "title": "Transport on reduced lattices",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For finite nonempty \\(A\\) and a bijection \\(e\\colon A\\to B\\), equip the function \\(T_e\\colon R_A\\to R_B\\) of the <a href=\"#X051962N00005\">reduced spaces</a> with a flag map structure, denoted \\(\\widetilde T_e\\).</p>",
+    "proof": "<p>The original transport is <a href=\"#X051962N00010\">realized</a>, so <a href=\"#X051962N00016\">lifting</a> supplies a flag embedding whose underlying function equals the chosen lift \\(T_e\\). Use its flag map structure on this very function.</p>"
   },
   {
     "id": "X051962N00018",
@@ -175,9 +175,9 @@
     "end": 106,
     "name": "ShtukaTheory.System.In.coe_mapM",
     "kind": "Lemma",
-    "title": "The function underlying reduced relabelling",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For a bijection e from a finite nonempty set, <a href=\"#X051962N00017\">the bundled map</a> acts by the relabelling of <a href=\"#X051962N00005\">the reduced spaces</a>.</p>",
-    "proof": "<p>The map was defined with this precise underlying function.</p>"
+    "title": "Function underlying reduced transport",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A\\) and a bijection \\(e\\colon A\\to B\\), the underlying function of <a href=\"#X051962N00017\">reduced transport</a> \\(\\widetilde T_e\\) is \\(T_e\\) from the <a href=\"#X051962N00005\">reduced spaces</a>.</p>",
+    "proof": "<p>The flag map was defined by putting the witness structure on precisely \\(T_e\\). Forgetting that structure returns \\(T_e\\).</p>"
   },
   {
     "id": "X051962N00019",
@@ -185,9 +185,9 @@
     "end": 108,
     "name": "ShtukaTheory.System.In.embed_map",
     "kind": "Lemma",
-    "title": "Reduced relabelling is an embedding",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For a bijection from a finite nonempty set, <a href=\"#X051962N00017\">reduced relabelling</a> is a <a href=\"#X015800N00047\">flag embedding</a>.</p>",
-    "proof": "<p>This is the embedding conclusion in <a href=\"#X051962N00016\">the lift theorem</a> applied to <a href=\"#X051962N00010\">relabelling</a>. Specifying its equal underlying function does not change the map.</p>"
+    "title": "Reduced transport is an embedding",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A\\) and a bijection \\(e\\colon A\\to B\\), <a href=\"#X051962N00017\">reduced transport</a> \\(\\widetilde T_e\\) is a <a href=\"#X015800N00047\">flag embedding</a>.</p>",
+    "proof": "<p>Apply the <a href=\"#X051962N00016\">lifting theorem</a> to the <a href=\"#X051962N00010\">realized transport</a>. The witness is an embedding. Replacing its underlying function by the equal function \\(T_e\\) preserves the map, hence also rank and meet preservation.</p>"
   },
   {
     "id": "X051962N00020",
@@ -195,9 +195,9 @@
     "end": 109,
     "name": "ShtukaTheory.System.In.map_red",
     "kind": "Lemma",
-    "title": "Relabelling commutes with reduction",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For a bijection e from a finite nonempty set, <a href=\"#X051962N00005\">reduced relabelling</a> sends rX to r(e∗X).</p>",
-    "proof": "<p>Apply the generator identity of <a href=\"#X051962N00016\">the lift theorem</a> to <a href=\"#X051962N00010\">the realized relabelling</a>.</p>"
+    "title": "Transport of a reduced generator",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A\\), any bijection \\(e\\colon A\\to B\\) and \\(X\\in S_A\\), the <a href=\"#X051962N00005\">reduced transport function</a> satisfies \\(T_e(r_A X)=r_B(S(e)X)\\).</p>",
+    "proof": "<p>Apply the generator identity of the <a href=\"#X051962N00016\">lifting theorem</a> to the <a href=\"#X051962N00010\">realized map of the bijection</a>, then evaluate it at \\(X\\).</p>"
   },
   {
     "id": "X051962N00021",
@@ -205,9 +205,9 @@
     "end": 116,
     "name": "ShtukaTheory.System.In.inlFlagMap₂",
     "kind": "Construction",
-    "title": "The reduced left product map",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, bundle the left inclusion of <a href=\"#X051962N00005\">the reduced spaces</a> into the lattice for Ω × Ω′ as a flag map.</p>",
-    "proof": "<p>Use <a href=\"#X051962N00011\">realization of the original left inclusion</a> and <a href=\"#X051962N00016\">the lift theorem</a> to choose the flag map with this function.</p>"
+    "title": "Left inclusion on reduced lattices",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For finite nonempty \\(A,B\\) give the function \\(L_B\\colon R_A\\to R_{A\\times B}\\) of the <a href=\"#X051962N00005\">reduced spaces</a> a flag map structure, denoted \\(\\widetilde L_B\\).</p>",
+    "proof": "<p>The <a href=\"#X051962N00011\">realized left inclusion</a> admits a <a href=\"#X051962N00016\">lift</a> which is a flag embedding with underlying function \\(L_B\\). Use the flag map structure of this witness on \\(L_B\\).</p>"
   },
   {
     "id": "X051962N00022",
@@ -215,9 +215,9 @@
     "end": 118,
     "name": "ShtukaTheory.System.In.inrFlagMap₂",
     "kind": "Construction",
-    "title": "The reduced right product map",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, bundle the right inclusion of <a href=\"#X051962N00005\">the reduced spaces</a> into the lattice for Ω × Ω′ as a flag map.</p>",
-    "proof": "<p>Use <a href=\"#X051962N00021\">the reduced left inclusion</a> for Ω′ × Ω, followed by <a href=\"#X051962N00017\">reduced relabelling</a> by exchange. This is the <a href=\"#X046172N00008\">prescribed right inclusion</a>.</p>"
+    "title": "Right inclusion on reduced lattices",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For finite nonempty \\(A,B\\) write \\(\\tau\\colon B\\times A\\to A\\times B\\) for the swap. Give the right inclusion \\(U_A\\colon R_B\\to R_{A\\times B}\\) in the <a href=\"#X051962N00005\">reduced spaces</a> the flag map structure \\(\\widetilde U_A=\\widetilde T_\\tau\\circ\\widetilde L_A\\).</p>",
+    "proof": "<p>Compose the <a href=\"#X051962N00021\">left inclusion</a> for \\(B,A\\) with <a href=\"#X051962N00017\">reduced transport</a> for \\(\\tau\\). The underlying function is \\(T_\\tau\\circ L_A\\), the <a href=\"#X046172N00008\">right inclusion by definition</a>.</p>"
   },
   {
     "id": "X051962N00023",
@@ -225,9 +225,9 @@
     "end": 119,
     "name": "ShtukaTheory.System.In.coe_inlFlagMap₂",
     "kind": "Lemma",
-    "title": "The function underlying the reduced left product map",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, <a href=\"#X051962N00021\">the bundled map</a> acts by the left inclusion of <a href=\"#X051962N00005\">the reduced spaces</a>.</p>",
-    "proof": "<p>Its underlying function is specified this way in the construction.</p>"
+    "title": "Function underlying the reduced left inclusion",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) the <a href=\"#X051962N00021\">flag map</a> \\(\\widetilde L_B\\) has underlying function \\(L_B\\) of the <a href=\"#X051962N00005\">reduced spaces</a>.</p>",
+    "proof": "<p>The definition installs the flag map structure on \\(L_B\\) itself, so forgetting the structure gives \\(L_B\\).</p>"
   },
   {
     "id": "X051962N00024",
@@ -235,9 +235,9 @@
     "end": 120,
     "name": "ShtukaTheory.System.In.coe_inrFlagMap₂",
     "kind": "Lemma",
-    "title": "The function underlying the reduced right product map",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, <a href=\"#X051962N00022\">the bundled map</a> acts by the right inclusion of <a href=\"#X051962N00005\">the reduced spaces</a>.</p>",
-    "proof": "<p>The left inclusion and exchange defining it are exactly the operations defining the right inclusion.</p>"
+    "title": "Function underlying the reduced right inclusion",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) the <a href=\"#X051962N00022\">flag map</a> \\(\\widetilde U_A\\) has underlying function \\(U_A\\) of the <a href=\"#X051962N00005\">reduced spaces</a>.</p>",
+    "proof": "<p>Both functions first include on the left in \\(R_{B\\times A}\\) and then apply transport by the swap. They coincide by construction.</p>"
   },
   {
     "id": "X051962N00025",
@@ -245,9 +245,9 @@
     "end": 122,
     "name": "ShtukaTheory.System.In.embed_inl",
     "kind": "Lemma",
-    "title": "The reduced left product map is an embedding",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, <a href=\"#X051962N00021\">the reduced left product map</a> is an embedding.</p>",
-    "proof": "<p>Use <a href=\"#X051962N00016\">the embedding conclusion for lifts</a> with <a href=\"#X051962N00011\">the original realized inclusion</a>.</p>"
+    "title": "The reduced left inclusion is an embedding",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) the <a href=\"#X051962N00021\">reduced left inclusion</a> \\(\\widetilde L_B\\colon R_A\\to R_{A\\times B}\\) is a flag embedding.</p>",
+    "proof": "<p>The embedding supplied by <a href=\"#X051962N00016\">lifting</a> the <a href=\"#X051962N00011\">realized left inclusion</a> agrees with \\(\\widetilde L_B\\), since only its function was rewritten by equality. Its embedding property thus holds for \\(\\widetilde L_B\\).</p>"
   },
   {
     "id": "X051962N00026",
@@ -255,9 +255,9 @@
     "end": 124,
     "name": "ShtukaTheory.System.In.embed_inr",
     "kind": "Lemma",
-    "title": "The reduced right product map is an embedding",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, <a href=\"#X051962N00022\">the reduced right product map</a> is an embedding.</p>",
-    "proof": "<p>Compose <a href=\"#X051962N00025\">the left embedding</a> in reversed order of the factors with <a href=\"#X051962N00019\">the relabelling embedding</a>.</p>"
+    "title": "The reduced right inclusion is an embedding",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) the <a href=\"#X051962N00022\">reduced right inclusion</a> \\(\\widetilde U_A\\colon R_B\\to R_{A\\times B}\\) is a flag embedding.</p>",
+    "proof": "<p>The <a href=\"#X051962N00025\">reduced left inclusion</a> into \\(R_{B\\times A}\\) and <a href=\"#X051962N00019\">transport by the swap</a> both preserve ranks and meets. Their composite has these same properties.</p>"
   },
   {
     "id": "X051962N00027",
@@ -265,9 +265,9 @@
     "end": 127,
     "name": "ShtukaTheory.System.In.inl_red",
     "kind": "Lemma",
-    "title": "Reduction and left inclusion",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, writing L for left inclusion, the reduced L sends rX to r(LX).</p>",
-    "proof": "<p>Use <a href=\"#X051962N00016\">the generator identity for lifts</a> with <a href=\"#X051962N00011\">the original left inclusion</a>.</p>"
+    "title": "Left inclusion of a reduced generator",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) and every \\(X\\in S_A\\), one has \\(L_B(r_A X)=r_{A\\times B}(\\ell_B X)\\).</p>",
+    "proof": "<p>Use the generator identity in the <a href=\"#X051962N00016\">lifting theorem</a> for the <a href=\"#X051962N00011\">realized left inclusion</a>. The chosen lift in that identity is \\(L_B\\).</p>"
   },
   {
     "id": "X051962N00028",
@@ -275,9 +275,9 @@
     "end": 129,
     "name": "ShtukaTheory.System.In.inr_red",
     "kind": "Lemma",
-    "title": "Reduction and right inclusion",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, writing R for right inclusion, the reduced R sends rY to r(RY).</p>",
-    "proof": "<p>Express R by <a href=\"#X046172N00008\">exchange after left inclusion</a>. Apply <a href=\"#X051962N00027\">the left identity</a> and <a href=\"#X051962N00020\">the relabelling identity</a>.</p>"
+    "title": "Right inclusion of a reduced generator",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, for finite nonempty \\(A,B\\) and every \\(Y\\in S_B\\), one has \\(U_A(r_B Y)=r_{A\\times B}(u_A Y)\\).</p>",
+    "proof": "<p>Expand the <a href=\"#X046172N00008\">right inclusion</a> as \\(T_\\tau L_A\\), with \\(\\tau\\) exchanging \\(B,A\\). Apply the <a href=\"#X051962N00027\">left generator identity</a> and then the <a href=\"#X051962N00020\">transport identity</a>. The result is \\(r_{A\\times B}(S(\\tau)\\ell_A Y)\\), which is the asserted value by the definition of \\(u_A\\).</p>"
   },
   {
     "id": "X051962N00029",
@@ -285,9 +285,9 @@
     "end": 138,
     "name": "ShtukaTheory.System.In.len_inl_inf_inr",
     "kind": "Lemma",
-    "title": "Rank of a meet between two reduced factors",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. For finite nonempty Ω,Ω′, let L,R denote the left and right inclusions. Suppose I(LX) = φ(IX) and I(RY) = ψ(IY) for every X,Y. For formulas p,q on the corresponding lattices, the rank of L(p(r)) ∧ R(q(r)) in the reduced product equals the share of φ∗(I∗p) ∧ ψ∗(I∗q).</p>",
-    "proof": "<p>The reduced inclusions are <a href=\"#X051962N00025\">left</a> and <a href=\"#X051962N00026\">right embeddings</a>. By <a href=\"#X046665N00004\">compatibility with evaluation</a> move them inside the formulas. Apply <a href=\"#X051962N00027\">left</a> and <a href=\"#X051962N00028\">right commutation with reduction</a>, then <a href=\"#X051962N00003\">the formula rank identity</a>. The two assumed equations identify the renamed variables.</p>"
+    "title": "Rank of the meet of two reduced formulas on a product",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For finite nonempty \\(A,B\\) let \\(\\phi,\\psi\\colon W_1\\to W_1\\) be flag maps with \\(j_{A\\times B}\\ell_B=\\phi j_A\\) and \\(j_{A\\times B}u_A=\\psi j_B\\). For all formulas \\(p\\) over \\(S_A\\) and \\(q\\) over \\(S_B\\),</p><div class=\"formula\">\\(\\operatorname{rk}\\big(L_B(p(r_A))\\wedge U_A(q(r_B))\\big)=s_{\\omega,d}\\big(\\phi_*(j_A)_*p\\wedge\\psi_*(j_B)_*q\\big).\\)</div>",
+    "proof": "<p>The <a href=\"#X051962N00025\">left</a> and <a href=\"#X051962N00026\">right</a> inclusions are embeddings, so they preserve joins and meets. By <a href=\"#X046665N00004\">compatibility with evaluation</a> they act on a formula by acting on its variables. The <a href=\"#X051962N00027\">left</a> and <a href=\"#X051962N00028\">right</a> generator identities thus identify the meet with the evaluation at \\(r_{A\\times B}\\) of \\((\\ell_B)_*p\\wedge(u_A)_*q\\). Apply the <a href=\"#X051962N00003\">rank formula</a>. Renaming by \\(j_{A\\times B}\\) acts on the two sets of variables by \\(\\phi j_A\\) and \\(\\psi j_B\\) by assumption, giving the displayed share.</p>"
   },
   {
     "id": "X051962N00030",
@@ -295,9 +295,9 @@
     "end": 145,
     "name": "ShtukaTheory.System.In.map_map_red",
     "kind": "Lemma",
-    "title": "A commuting square also commutes on flags",
-    "body": "<p>Suppose flag embeddings f,g on the original and <a href=\"#X051962N00002\">reduced lattices</a> satisfy g(rX) = r′(fX) for every X. For every flag y, applying r then g to y gives the same flag as applying f then r′.</p>",
-    "proof": "<p>By <a href=\"#X015800N00019\">evaluation of flag images</a> each level reduces to the given identity for X equal to that level of y.</p>"
+    "title": "A commuting square on flags",
+    "body": "<p>Let \\(f\\colon S_A\\to S_B\\) and \\(g\\colon R_A\\to R_B\\) be flag embeddings with \\(g(r_A X)=r_B(fX)\\) for all \\(X\\), where \\(r_A,r_B\\) are the <a href=\"#X051962N00002\">reductions</a>. Then \\(g_*((r_A)_*y)=(r_B)_*(f_*y)\\) for every flag \\(y\\) on \\(S_A\\).</p>",
+    "proof": "<p>At each real \\(t\\), <a href=\"#X015800N00019\">evaluation of a flag image</a> gives \\(g(r_A(y(t)))\\) on the left and \\(r_B(f(y(t)))\\) on the right. Apply the assumed equality to \\(y(t)\\) and use equality at all levels.</p>"
   },
   {
     "id": "X051962N00031",
@@ -306,8 +306,8 @@
     "name": "ShtukaTheory.System.In.system",
     "kind": "Construction",
     "title": "The system at a site and depth",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. The <a href=\"#X051962N00005\">reduced spaces</a> at any site and any real depth satisfy the axioms of <a href=\"#X046172N00015\">a system</a>.</p>",
-    "proof": "<p>The top has rank one by <a href=\"#X046665N00025\">rank preservation</a>. Use <a href=\"#X051962N00019\">the relabelling embedding</a> and <a href=\"#X051962N00025\">the left product embedding</a>. For the identity, composition, naturality, associativity and unit laws, <a href=\"#X046665N00029\">uniqueness on generators</a> reduces equality to the images rX. Use <a href=\"#X051962N00020\">relabelling</a> and <a href=\"#X051962N00027\">left inclusion</a> on those images, then the corresponding original identities.</p><p>For chart events take reductions of the original events. The half-space events have <a href=\"#X051962N00007\">zero height</a> by <a href=\"#X051265N00001\">the embedded system hypothesis</a>, hence <a href=\"#X047177N00017\">all measurable events lie in the neutral sublattice</a>. Their ranks are preserved and <a href=\"#X051962N00014\">the neutral embedding</a> preserves unions and intersections. The half-space formula and chart congruence follow by applying reduction. The reading distance estimate follows from <a href=\"#X015800N00067\">contraction under a specialization</a>.</p><p>For chart transport use <a href=\"#X051962N00030\">commutation on flags</a>. For product charts use the same identity for both inclusions. Their flags are neutral by <a href=\"#X051962N00009\">invariance of height</a> and the original chart condition, so <a href=\"#X051962N00015\">reduction distributes over their sum</a>. The original product-chart law finishes the construction.</p>"
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a>. For every realization \\(I\\), site \\(\\omega\\) and real depth \\(d\\), the <a href=\"#X051962N00005\">reduced spaces</a> \\(R_A\\) with transports \\(T_e\\), left inclusions \\(L_B\\) and charts \\((r_A)_*x_{q,c}\\) form a <a href=\"#X046172N00015\">system</a>. Here \\(x_{q,c}\\) is the original chart for \\(q,c\\).</p>",
+    "proof": "<p>The <a href=\"#X046665N00025\">rank-preserving reduction</a> takes top to top, so the new total rank is the old one, namely \\(1\\). For finite nonempty sets the <a href=\"#X051962N00019\">transports</a> and <a href=\"#X051962N00025\">left inclusions</a> are embeddings. To compare composites of such embeddings, it suffices by <a href=\"#X046665N00029\">uniqueness on generators</a> to compare them on \\(r_A X\\). The <a href=\"#X051962N00020\">transport</a> and <a href=\"#X051962N00027\">left inclusion</a> formulas move every reduction to the outside. Thus the identity and composition laws become \\(S(1)X=X\\) and \\(S(fe)X=S(f)S(e)X\\). For bijections \\(e,f\\) the product compatibility becomes \\(S(e\\times f)\\ell_B X=\\ell_{B'}S(e)X\\) when \\(f\\colon B\\to B'\\). The associativity comparison becomes \\(S(\\alpha)\\ell_C\\ell_B X=\\ell_{B\\times C}X\\) for the product associator \\(\\alpha\\), and the unit comparison becomes \\(S(\\rho)\\ell_{\\{*\\}} X=X\\) for the right unit bijection \\(\\rho\\). All hold in \\(S\\).</p><p>For a valid finite chart take the original event map \\(E\\). The half-spaces \\(\\{g:t\\le c\\cdot g\\}\\) have neutral images by the <a href=\"#X051962N00007\">height criterion</a> and the chart condition of the <a href=\"#X051265N00001\">realization</a>. The Gaussian measure is a probability measure. Since \\(E\\) gives the measure as rank and preserves measurable unions and intersections, the <a href=\"#X047177N00017\">event sublattice theorem</a> puts every measurable event in \\(N_A\\). Hence \\(r_A E\\) preserves ranks, unions and intersections by the <a href=\"#X051962N00014\">restricted embedding</a>. Its half-space values are the new chart levels by definition.</p><p>Chart congruence survives applying \\((r_A)_*\\). For admissible readings \\(q,q'\\) the flag distance <a href=\"#X015800N00067\">cannot increase</a> under reduction, so the original upper bound \\(10000\\sqrt{2\\operatorname{ent}(q\\wedge q')-\\operatorname{ent}(q)-\\operatorname{ent}(q')}\\) still holds. The <a href=\"#X051962N00030\">commuting square on flags</a> for transports identifies the moved reduced chart with the reduction of the moved original chart, giving the required change of variables.</p><p>For a sum of two charts apply the same commuting square to each inclusion. This gives the two reduced flags obtained from the original charts after inclusion into \\(S_{A\\times B}\\). Every level of these included flags is neutral, since the original chart levels have zero height and the realized inclusions <a href=\"#X051962N00009\">preserve height</a>. Thus <a href=\"#X051962N00015\">additivity on neutral flags</a> identifies their sum with the reduction of their sum in \\(S\\). The original product chart law gives the chart formed by concatenating the two families after pullback along the two projections, with the concatenated coefficients.</p>"
   },
   {
     "id": "X051962N00032",
@@ -315,9 +315,9 @@
     "end": 201,
     "name": "ShtukaTheory.System.In.hom",
     "kind": "Construction",
-    "title": "The reduction morphism of systems",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. The maps <a href=\"#X051962N00002\">r</a> give a <a href=\"#X046172N00016\">system morphism</a> from S to <a href=\"#X051962N00031\">its reduction</a>.</p>",
-    "proof": "<p>They are <a href=\"#X046665N00025\">specializations</a> and commute with <a href=\"#X051962N00020\">relabelling</a> and <a href=\"#X051962N00027\">left inclusion</a>. Charts were defined by mapping the originals. For independence choose the ambient product pair from <a href=\"#X051265N00001\">I</a>. With X fixed in the source, prove rk(L(rX) ∧ R(Y)) = rk(X)rk(Y) for <a href=\"#X046665N00024\">dense formula values</a> Y = q(r). Apply <a href=\"#X051962N00029\">the meet rank formula</a> to the variable X and q, then the one-variable independence law and <a href=\"#X051962N00003\">the formula rank identity</a>. Continuity of the right inclusion, meet and rank extends equality to all Y.</p>"
+    "title": "Reduction is a system morphism",
+    "body": "<p>Under the <a href=\"#X051276N00018\">layer laws</a>, the <a href=\"#X051962N00002\">reductions</a> \\(r_A\\) form a <a href=\"#X046172N00016\">system morphism</a> from \\(S\\) to the <a href=\"#X051962N00031\">system at \\(\\omega,d\\)</a>. In particular, for finite nonempty \\(A,B\\), \\(X\\in S_A\\) and every \\(Y\\in R_B\\),</p><div class=\"formula\">\\(\\operatorname{rk}(L_B(r_A X)\\wedge U_A Y)=\\operatorname{rk}X\\,\\operatorname{rk}Y.\\)</div>",
+    "proof": "<p>Each \\(r_A\\) is a <a href=\"#X046665N00025\">rank-preserving flag map</a> and commutes with <a href=\"#X051962N00020\">transport</a> and <a href=\"#X051962N00027\">left inclusions</a>. The reduced chart is by definition the image of the original one.</p><p>Choose the ambient product pair \\((\\phi,\\psi)\\) of the <a href=\"#X051265N00001\">realization</a>. For fixed \\(X\\) both sides of the displayed identity are continuous in \\(Y\\) by continuity of the right inclusion, meet and rank. Their equality is closed, so by <a href=\"#X046665N00024\">density</a> it suffices to take \\(Y=q(r_B)\\). The <a href=\"#X051962N00029\">product formula</a> with first formula \\([X]\\) gives \\(s_{\\omega,d}([\\phi(j_A X)]\\wedge\\psi_*(j_B)_*q)\\). Independence with a single variable gives \\(\\operatorname{rk}(j_A X)s_{\\omega,d}((j_B)_*q)\\). As \\(j_A\\) preserves rank, the <a href=\"#X051962N00003\">formula identity</a> makes this exactly \\(\\operatorname{rk}X\\,\\operatorname{rk}Y\\).</p>"
   },
   {
     "id": "X051962N00033",
@@ -325,9 +325,9 @@
     "end": 211,
     "name": "ShtukaTheory.System.In.exact_zero",
     "kind": "Theorem",
-    "title": "Exactness of the reduction at nonpositive depth",
-    "body": "<p>Assume <a href=\"#X051276N00018\">the layer conditions</a>. If Δ ≤ 0 the <a href=\"#X051962N00005\">reduced spaces</a> are <a href=\"#X046172N00014\">exact</a>.</p>",
-    "proof": "<p>Choose the ambient product pair. On two formula values <a href=\"#X051962N00029\">the meet rank formula</a> expresses the rank of the product meet as a share. The exactness clause at nonpositive depth factors this share. By <a href=\"#X051962N00003\">the formula rank identity</a> the factors are the two individual ranks. The identity is closed by continuity and holds on the product of the two <a href=\"#X046665N00024\">dense formula ranges</a>, hence everywhere.</p>"
+    "title": "Exactness at nonpositive depth",
+    "body": "<p>Assume the <a href=\"#X051276N00018\">layer laws</a> and \\(d\\le0\\). The <a href=\"#X051962N00005\">reduced spaces</a> are <a href=\"#X046172N00014\">exact</a>. For every pair of finite nonempty sets \\(A,B\\) and \\(X\\in R_A\\), \\(Y\\in R_B\\),</p><div class=\"formula\">\\(\\operatorname{rk}(L_B X\\wedge U_A Y)=\\operatorname{rk}X\\,\\operatorname{rk}Y.\\)</div>",
+    "proof": "<p>Choose a product pair \\((\\phi,\\psi)\\) realizing the two inclusions. For \\(X=p(r_A)\\) and \\(Y=q(r_B)\\) the <a href=\"#X051962N00029\">rank of the product meet</a> is the share of \\(\\phi_*(j_A)_*p\\wedge\\psi_*(j_B)_*q\\). At \\(d\\le0\\) the exact multiplication law gives \\(s_{\\omega,d}((j_A)_*p)s_{\\omega,d}((j_B)_*q)\\), the required product by the <a href=\"#X051962N00003\">rank identity</a>. These pairs are <a href=\"#X046665N00024\">dense</a> in the product of the two lattices. Both sides are continuous in the pair by continuity of the inclusions, meet, rank and multiplication. The equality therefore holds everywhere.</p>"
   },
   {
     "id": "X051962N00034",
@@ -335,8 +335,8 @@
     "end": 218,
     "name": "ShtukaTheory.System.In.exact",
     "kind": "Theorem",
-    "title": "Exactness of an embedded system",
-    "body": "<p>Every system admitting <a href=\"#X051265N00001\">an embedding I</a> in the ambient world is <a href=\"#X046172N00014\">exact</a>.</p>",
-    "proof": "<p>Choose the product pair φ,ψ realizing the two inclusions. I preserves ranks and meets, so the rank of the original meet equals rk(φ(IX) ∧ ψ(IY)). By <a href=\"#X050328N00047\">independence of the product pair</a> this is rk(IX)rk(IY) = rk(X)rk(Y).</p>"
+    "title": "Exactness of a realized system",
+    "body": "<p>Any system \\(S\\) admitting a <a href=\"#X051265N00001\">realization</a> \\(I\\) in a world \\(W\\) is <a href=\"#X046172N00014\">exact</a>. For all finite nonempty \\(A,B\\), \\(X\\in S_A\\) and \\(Y\\in S_B\\), \\(\\operatorname{rk}(\\ell_B X\\wedge u_A Y)=\\operatorname{rk}X\\,\\operatorname{rk}Y\\).</p>",
+    "proof": "<p>Take the ambient product pair \\((\\phi,\\psi)\\) for \\(A,B\\). Because \\(j_{A\\times B}\\) preserves ranks and meets, the left side is \\(\\operatorname{rk}(\\phi(j_A X)\\wedge\\psi(j_B Y))\\). By <a href=\"#X050328N00047\">independence of the product pair</a> this equals \\(\\operatorname{rk}(j_A X)\\operatorname{rk}(j_B Y)\\). Remove the two rank-preserving embeddings to obtain the claim.</p>"
   }
 ]

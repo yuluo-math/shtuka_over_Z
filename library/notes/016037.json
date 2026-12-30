@@ -5,8 +5,8 @@
     "end": 10,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.cx",
     "kind": "Definition",
-    "title": "Viewing integer vectors over ℂ",
-    "body": "<p>Write x<sub>ℂ</sub> for the complex vector obtained by applying the integer embedding to every coordinate of x.</p>",
+    "title": "Complexifying integral vectors",
+    "body": "<p>For any set \\(\\iota\\) and \\(x\\in\\mathbb Z^\\iota\\), write \\(x_{\\mathbb C}\\in\\mathbb C^\\iota\\) for the vector whose \\(a\\)th component is the image of \\(x_a\\) under \\(\\mathbb Z\\hookrightarrow\\mathbb C\\).</p>",
     "proof": ""
   },
   {
@@ -14,20 +14,20 @@
     "start": 13,
     "end": 13,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.complexCast_smul_sub_smul",
-    "kind": "Lemma",
-    "title": "Complexification of an integer combination",
-    "body": "<p>For integers a,b and integer vectors x,y, <a href=\"#X016037N00001\">(ax−by)<sub>ℂ</sub></a> = ax<sub>ℂ</sub>−by<sub>ℂ</sub>.</p>",
-    "proof": "<p>Apply preservation of multiplication and subtraction to every coordinate.</p>"
+    "kind": "Theorem",
+    "title": "Complexification respects integral combinations",
+    "body": "<p>For \\(a,b\\in\\mathbb Z\\) and \\(x,y\\in\\mathbb Z^\\iota\\) with arbitrary \\(\\iota\\), <a href=\"#X016037N00001\">complexification</a> gives</p><div class=\"formula\">\\((ax-by)_{\\mathbb C}=a x_{\\mathbb C}-b y_{\\mathbb C}.\\)</div>",
+    "proof": "<p>In each coordinate the embedding of \\(\\mathbb Z\\) in \\(\\mathbb C\\) preserves subtraction and both products.</p>"
   },
   {
     "id": "X016037N00003",
     "start": 15,
     "end": 16,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.form_complexify",
-    "kind": "Lemma",
-    "title": "Complexification of a bilinear expression",
-    "body": "<p>For finite integer vectors x,y and a square integer matrix Q one has <a href=\"#X013640N00005\">H<sub>Q</sub></a>(<a href=\"#X016037N00001\">x<sub>ℂ</sub></a>,y<sub>ℂ</sub>) = xᵀQy viewed in ℂ.</p>",
-    "proof": "<p>Use <a href=\"#X013640N00006\">the coordinate sums</a>. Conjugation fixes integers and the integer embedding commutes with the finite sums.</p>"
+    "kind": "Theorem",
+    "title": "Integral values of the sesquilinear form",
+    "body": "<p>For a finite set \\(\\iota\\), an integral square matrix \\(Q\\) on \\(\\iota\\) and \\(x,y\\in\\mathbb Z^\\iota\\), the <a href=\"#X013640N00005\">form</a> on <a href=\"#X016037N00001\">complexified vectors</a> has value</p><div class=\"formula\">\\(H_Q(x_{\\mathbb C},y_{\\mathbb C})=x^{\\mathsf T}Qy\\quad\\text{in }\\mathbb C.\\)</div>",
+    "proof": "<p>Expand in <a href=\"#X013640N00006\">coordinates</a>. Complex conjugation fixes each \\(x_a\\). The embedding of the integers preserves finite sums and products, so the resulting sum is the image of \\(\\sum_a x_a\\sum_b Q_{ab}y_b\\).</p>"
   },
   {
     "id": "X016037N00004",
@@ -35,8 +35,8 @@
     "end": 20,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.IsMod",
     "kind": "Definition",
-    "title": "A family closed under moderate combinations",
-    "body": "<p>For an <a href=\"#X003696N00001\">index I</a> consider a set M of sequences of finite integer vectors. Require each coordinate of any member to lie in <a href=\"#X011343N00018\">the moderate sequence ring</a>, and ax−by ∈ M for x,y ∈ M and a,b from that ring.</p>",
+    "title": "Families closed under moderate combinations",
+    "body": "<p>Fix an <a href=\"#X003696N00001\">index</a> \\(I\\) and a finite set \\(\\iota\\). A family \\(M\\subseteq(\\mathbb Z^\\iota)^I\\) is closed under moderate combinations in the following sense. Each coordinate sequence of every \\(x\\in M\\) must belong to the <a href=\"#X011343N00018\">ring of moderate integers</a> \\(\\mathcal M_I\\). For \\(x,y\\in M\\) and \\(a,b\\in\\mathcal M_I\\) we also require \\((a_ix_i-b_iy_i)_{i\\in I}\\in M\\).</p>",
     "proof": ""
   },
   {
@@ -44,20 +44,20 @@
     "start": 24,
     "end": 64,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.gram",
-    "kind": "Lemma",
-    "title": "Transferring positivity to a finite complex span",
-    "body": "<p>Let Q be a sequence of integer matrices with <a href=\"#X009042N00004\">moderate entries</a> and M a <a href=\"#X016037N00004\">family closed under moderate combinations</a>. Assume each x ∈ M is eventually zero or eventually satisfies xᵀQx &gt; 0. For any fixed finite list vₖ ∈ M, eventually every nonzero t in the complex span of the <a href=\"#X016037N00001\">complexified</a> vₖ at that index has Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
-    "proof": "<p>Induct on the list. The empty span is zero. Drop a first vector v if it is eventually zero. Otherwise B(v,v) &gt; 0 eventually, where B(x,y) = xᵀQy. The entries B(vⱼ,vₖ) are moderate by <a href=\"#X011343N00019\">finite summation</a> in the moderate ring. Replace each remaining vector w by 2B(v,v)w−(B(v,w)+B(w,v))v, which still belongs to M. Apply induction to this shorter list.</p><p>By <a href=\"#X016037N00002\">complexification of combinations</a>, any t has the form dv<sub>ℂ</sub>+y with y in the new span. By <a href=\"#X016037N00003\">the complexified pairing formula</a>, H<sub>Q+Qᵀ</sub>(v<sub>ℂ</sub>,y) = 0. Using <a href=\"#X013640N00007\">transpose conjugation</a> the two cross terms have zero total real part. Thus the real value is ∣d∣²B(v,v)+Re H<sub>Q</sub>(y,y). The second term is positive if y ≠ 0 by induction. If y = 0 then d ≠ 0 and the first term is positive.</p>"
+    "kind": "Theorem",
+    "title": "Positivity on finite complex spans",
+    "body": "<p>Let \\(Q_i\\) be integral square matrices on a fixed finite set \\(\\iota\\) with <a href=\"#X009042N00004\">moderate entries</a> along an index \\(I\\). Let \\(M\\) be <a href=\"#X016037N00004\">closed under moderate combinations</a>. Suppose each \\(x\\in M\\) either vanishes eventually or satisfies \\(x_i^{\\mathsf T}Q_ix_i&gt;0\\) eventually. Take a family \\(v_k\\in M\\) indexed by any set \\(\\kappa\\) and a finite subset \\(s\\subseteq\\kappa\\).</p><p>Eventually, simultaneously for every nonzero \\(t\\) in the complex span of the <a href=\"#X016037N00001\">vectors</a> \\((v_{k,i})_{\\mathbb C}\\) for \\(k\\in s\\), the <a href=\"#X013640N00005\">form</a> satisfies \\(\\operatorname{Re}H_{Q_i}(t,t)&gt;0\\).</p>",
+    "proof": "<p>Induct on \\(s\\), allowing the family to vary. The empty span contains only zero. On adjoining \\(a\\notin s\\), discard \\(v_a\\) if it vanishes eventually. Otherwise put \\(B_{kl}=v_k^{\\mathsf T}Qv_l\\), suppressing \\(i\\). Each \\(B_{kl}\\) is moderate by <a href=\"#X011343N00019\">finite summation</a> of products of moderate entries. Eventually \\(B_{aa}&gt;0\\). Put \\(b=2B_{aa}\\), \\(d_k=B_{ak}+B_{ka}\\) and \\(w_k=bv_k-d_kv_a\\). Closure puts every \\(w_k\\) in \\(M\\), so we may apply induction to their span over \\(s\\).</p><p>Work where \\(b&gt;0\\) and the induction conclusion holds. For \\(t=c_a(v_a)_{\\mathbb C}+\\sum_{k\\in s}c_k(v_k)_{\\mathbb C}\\), <a href=\"#X016037N00002\">complexifying the combinations</a> gives</p><div class=\"formula\">\\(t=d(v_a)_{\\mathbb C}+y,\\qquad y=\\sum_{k\\in s}\\frac{c_k}{b}(w_k)_{\\mathbb C},\\qquad d=c_a+\\sum_{k\\in s}\\frac{c_k d_k}{b}.\\)</div><p>By the <a href=\"#X016037N00003\">integral pairing formula</a>, \\(H_{Q+Q^{\\mathsf T}}((v_a)_{\\mathbb C},(w_k)_{\\mathbb C})=bd_k-d_kb=0\\). The same holds with \\(y\\) in the second slot. Hence by <a href=\"#X013640N00007\">transpose conjugation</a>, the two cross terms in \\(H_Q(t,t)\\) are negatives of one another's conjugates. It follows that</p><div class=\"formula\">\\(\\operatorname{Re}H_Q(t,t)=\\lvert d\\rvert^2 B_{aa}+\\operatorname{Re}H_Q(y,y).\\)</div><p>If \\(y\\ne0\\) the second term is positive by induction and the first is nonnegative. If \\(y=0\\), then \\(t\\ne0\\) forces \\(d\\ne0\\), so the first term is positive.</p>"
   },
   {
     "id": "X016037N00006",
     "start": 66,
     "end": 94,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.eliminate",
-    "kind": "Lemma",
-    "title": "Transferring positivity subject to finitely many equations",
-    "body": "<p>Let Q,A be integer matrix sequences with <a href=\"#X009042N00004\">moderate entries</a>, Q square. Let M satisfy <a href=\"#X016037N00004\">closure under moderate combinations</a> and fix a finite set s of rows of A. Suppose each x ∈ M satisfying those rows of Ax = 0 eventually is either eventually zero or eventually has xᵀQx &gt; 0. For any fixed finite family vₖ ∈ M, eventually each nonzero complex linear combination t of their images satisfying the chosen rows at that index has Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
-    "proof": "<p>Induct on s, with <a href=\"#X016037N00005\">the finite span lemma</a> for no equations. Pick a row and denote its evaluation on vₖ by lₖ. These sequences are moderate by <a href=\"#X011343N00019\">finite summation</a>. Restrict M to the sequences satisfying this row eventually, which preserves the required closure. If every lₖ vanishes eventually, apply induction there with the other rows.</p><p>Otherwise some lₐ is eventually nonzero by the ultrafilter property. Replace vₖ by lₐvₖ−lₖvₐ. These vectors satisfy the chosen row exactly. Whenever t = ∑ₖ cₖ(vₖ)<sub>ℂ</sub> satisfies it, ∑ₖ cₖlₖ = 0. By <a href=\"#X016037N00002\">complexification</a> the new vectors reproduce t with coefficients cₖ/lₐ. Apply induction to the remaining equations.</p>"
+    "kind": "Theorem",
+    "title": "Positivity on a span subject to finitely many equations",
+    "body": "<p>Let \\(Q_i\\) be square integral matrices on a finite set \\(\\iota\\) and \\(A_i\\) integral matrices with columns \\(\\iota\\) and rows \\(\\mu\\), both with <a href=\"#X009042N00004\">moderate entries</a>. Fix a finite set \\(s\\subseteq\\mu\\) and a family \\(M\\) <a href=\"#X016037N00004\">closed under moderate combinations</a>. Assume that for each \\(x\\in M\\) satisfying \\((A_ix_i)_e=0\\) eventually for every \\(e\\in s\\), either \\(x_i=0\\) eventually or \\(x_i^{\\mathsf T}Q_ix_i&gt;0\\) eventually.</p><p>For any finite family \\(v_k\\in M\\), eventually every nonzero \\(t\\in\\operatorname{span}_{\\mathbb C}\\{(v_{k,i})_{\\mathbb C}\\}_k\\) with \\((A_it)_e=0\\) for \\(e\\in s\\) has \\(\\operatorname{Re}H_{Q_i}(t,t)&gt;0\\) for the <a href=\"#X013640N00005\">associated form</a>.</p>",
+    "proof": "<p>Induct on the rows, allowing \\(M\\) and the family to vary. With no equations use <a href=\"#X016037N00005\">positivity on finite spans</a>. To adjoin a row \\(e\\), restrict \\(M\\) to the sequences satisfying this row eventually. The restricted family retains coordinate moderation and closure since the row is linear and two eventual equalities hold eventually together. For this family the hypothesis on positivity holds with just the remaining rows.</p><p>Write \\(l_k=(Av_k)_e\\). Each \\(l_k\\) is moderate by <a href=\"#X011343N00019\">finite summation</a>. If all \\(l_k\\) vanish eventually, apply induction in the restricted family to the same vectors. Otherwise some \\(l_a\\) is eventually nonzero by the ultrafilter property. The vectors \\(w_k=l_av_k-l_kv_a\\) belong to \\(M\\) and satisfy the row identically, so induction applies to them in the restricted family.</p><p>Where \\(l_a\\ne0\\), write \\(t=\\sum_k c_k(v_k)_{\\mathbb C}\\). Its \\(e\\)th equation gives \\(\\sum_k c_kl_k=0\\). Thus <a href=\"#X016037N00002\">complexification</a> gives</p><div class=\"formula\">\\(\\sum_k\\frac{c_k}{l_a}(w_k)_{\\mathbb C}=t-\\frac{\\sum_k c_kl_k}{l_a}(v_a)_{\\mathbb C}=t.\\)</div><p>On the eventual set furnished by induction, the other equations now imply positivity for every such nonzero \\(t\\).</p>"
   },
   {
     "id": "X016037N00007",
@@ -65,8 +65,8 @@
     "end": 105,
     "name": "ShtukaTheory.Abelian.Order.WeilPolynomialFrames.transfer",
     "kind": "Theorem",
-    "title": "From moderate integral solutions to every complex solution",
-    "body": "<p>Let Q,A be finite integer matrix sequences with <a href=\"#X009042N00004\">moderate entries</a>, Q square. Suppose every coordinatewise moderate integer vector sequence x with Ax eventually zero either vanishes eventually or has xᵀQx eventually positive. Then eventually every nonzero complex vector t with At = 0 satisfies Re <a href=\"#X013640N00005\">H<sub>Q</sub></a>(t,t) &gt; 0.</p>",
-    "proof": "<p>Take M to be all coordinatewise moderate integer vector sequences, closed under <a href=\"#X016037N00004\">the required combinations</a> by <a href=\"#X011343N00018\">the ring property</a>. Use the constant standard basis vectors and all rows of A in <a href=\"#X016037N00006\">the elimination theorem</a>. The row conditions combine into eventual vanishing of Ax by finiteness. At each index the complexified standard vectors span all complex vectors.</p>"
+    "title": "From moderate integral solutions to all complex solutions",
+    "body": "<p>For finite sets \\(\\iota,\\mu\\), let \\(Q_i\\) and \\(A_i\\) be integral matrices of sizes \\(\\iota\\times\\iota\\) and \\(\\mu\\times\\iota\\) with <a href=\"#X009042N00004\">moderate entries</a>. Assume that every coordinatewise moderate sequence \\(x_i\\in\\mathbb Z^\\iota\\) with \\(A_ix_i=0\\) eventually either vanishes eventually or satisfies \\(x_i^{\\mathsf T}Q_ix_i&gt;0\\) eventually.</p><p>Then eventually the <a href=\"#X013640N00005\">form</a> satisfies</p><div class=\"formula\">\\(\\operatorname{Re}H_{Q_i}(t,t)&gt;0\\qquad(0\\ne t\\in\\mathbb C^\\iota,\\ A_it=0).\\)</div>",
+    "proof": "<p>Take \\(M\\) to consist of all coordinatewise moderate integral sequences. It has the <a href=\"#X016037N00004\">required closure</a> since <a href=\"#X011343N00018\">moderate integers form a ring</a>. Use <a href=\"#X016037N00006\">elimination</a> with all rows and the constant coordinate vectors, whose integral entries are moderate. Finiteness of \\(\\mu\\) combines eventual vanishing in each row into the eventual equation \\(A_ix_i=0\\). Finally, every complex vector \\(t\\) is the combination of the complexified coordinate vectors with coefficients \\(t_a\\), so elimination covers the whole kernel.</p>"
   }
 ]

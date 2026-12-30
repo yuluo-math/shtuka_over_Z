@@ -1,0 +1,32 @@
+[
+  {
+    "id": "X003704N00001",
+    "start": 8,
+    "end": 18,
+    "name": "ShtukaTheory.Theta.Mx.exists_minor_ne_zero",
+    "kind": "Theorem",
+    "title": "A nonzero maximal minor for an injective matrix",
+    "body": "<p>Let \\(F\\) be a field, \\(I,J\\) finite sets and \\(A\\in F^{I\\times J}\\). Suppose \\(Ax=0\\) implies \\(x=0\\) for \\(x\\in F^J\\). Then there is \\(f\\colon J\\to I\\) for which the square matrix \\(B_f=(A_{f(j),k})_{j,k\\in J}\\) has nonzero determinant.</p>",
+    "proof": "<p>The linear map \\(x\\mapsto Ax\\) is injective and therefore has a linear left inverse. Taking its matrix \\(L\\) gives \\(LA=1\\). Suppose \\(\\det B_f=0\\) for every \\(f\\). Row \\(j\\) of \\(LA\\) is the sum of the rows \\(A_{i,\\bullet}\\) with coefficients \\(L_{ji}\\). By multilinearity of the determinant in the rows,</p><div class=\"formula\">\\(1=\\det(LA)=\\sum_{f\\colon J\\to I}\\left(\\prod_{j\\in J}L_{j,f(j)}\\right)\\det B_f.\\)</div><p>Every summand vanishes by assumption, contradicting \\(1\\ne0\\).</p>"
+  },
+  {
+    "id": "X003704N00002",
+    "start": 20,
+    "end": 46,
+    "name": "ShtukaTheory.Theta.Mx.exists_left_inverse'",
+    "kind": "Theorem",
+    "title": "A left inverse with bounded entries",
+    "body": "<p>Let \\(F\\) be a field with real absolute value \\(v\\), let \\(I,J\\) be finite sets and \\(A\\in F^{I\\times J}\\). Assume that \\(Ax=0\\) implies \\(x=0\\) and that for some real \\(M\\) and all \\(x\\in F^J\\),</p><div class=\"formula\">\\(\\bigl(\\forall i,\\ v((Ax)_i)\\le1\\bigr)\\ \\Longrightarrow\\ \\bigl(\\forall j,\\ v(x_j)\\le M\\bigr).\\)</div><p>Then some \\(L\\in F^{J\\times I}\\) satisfies \\(LA=1\\) and \\(v(L_{ji})\\le M\\) for all \\(j,i\\).</p>",
+    "proof": "<p>By the <a href=\"#X003704N00001\">minor lemma</a> there is a row selection with nonzero determinant. Among the finitely many maps \\(f\\colon J\\to I\\) choose one maximizing \\(v(\\det B_f)\\) and write \\(B=B_f\\). Its determinant has positive absolute value, hence \\(B\\) is invertible. The map \\(f\\) is injective, since two equal selected rows would make \\(\\det B=0\\).</p><p>For each \\(i\\in I,k\\in J\\), the row form of Cramer's rule gives</p><div class=\"formula\">\\(\\det B\\,(AB^{-1})_{ik}=\\det(B\\text{ with row }k\\text{ replaced by row }i\\text{ of }A).\\)</div><p>The matrix on the right corresponds to updating \\(f(k)\\) to \\(i\\), so the absolute value of the determinant is at most \\(v(\\det B)\\). Divide by this positive value to get \\(v((AB^{-1})_{ik})\\le1\\). Apply the hypothesis to column \\(k\\) of \\(B^{-1}\\) to obtain \\(v((B^{-1})_{jk})\\le M\\) for every \\(j\\).</p><p>Let \\(R\\) select the rows prescribed by \\(f\\), so \\(R_{ki}\\) is one for \\(i=f(k)\\) and zero otherwise. Set \\(L=B^{-1}R\\). Then \\(LA=B^{-1}B=1\\). By injectivity of \\(f\\) the selected columns of \\(L\\) are the corresponding columns of \\(B^{-1}\\). The remaining columns vanish and satisfy the bound by the hypothesis at \\(x=0\\).</p>"
+  },
+  {
+    "id": "X003704N00003",
+    "start": 48,
+    "end": 64,
+    "name": "ShtukaTheory.Theta.Mx.exists_left_inverse",
+    "kind": "Theorem",
+    "title": "A bounded left inverse over the coefficient subfield",
+    "body": "<p>Let \\(K\\subseteq F\\) be a subfield, \\(v\\) a real absolute value on \\(F\\), \\(I,J\\) finite and \\(A\\in F^{I\\times J}\\) with every entry in \\(K\\). Suppose \\(M\\in\\mathbb R\\) satisfies, for all \\(x\\in F^J\\) and all \\(r&gt;0\\),</p><div class=\"formula\">\\(\\bigl(\\forall i,\\ v((Ax)_i)\\le r\\bigr)\\ \\Longrightarrow\\ \\bigl(\\forall j,\\ v(x_j)\\le Mr\\bigr).\\)</div><p>Then there exists \\(L\\in F^{J\\times I}\\) with \\(LA=1\\) and, for every \\(j,i\\), \\(L_{ji}\\in K\\) and \\(v(L_{ji})\\le M\\).</p>",
+    "proof": "<p>Let \\(e\\colon K\\hookrightarrow F\\) denote inclusion and \\(A'\\) the matrix over \\(K\\) given by the entries of \\(A\\). For \\(x\\in K^J\\), \\(A(e x)=e(A'x)\\) entrywise. Thus the hypothesis at \\(r=1\\) gives the unit bound on \\(A'\\) for the absolute value \\(v\\circ e\\). If \\(A'x=0\\), the same identity gives \\(v(e(x_j))\\le Mr\\) for every \\(r&gt;0\\). Letting \\(r\\) tend to zero from above yields \\(v(e(x_j))\\le0\\), hence \\(x_j=0\\) by definiteness and injectivity. Apply the <a href=\"#X003704N00002\">bounded inverse theorem</a> over \\(K\\) to obtain \\(L'\\) there. Applying \\(e\\) entrywise preserves products and identity matrices, so \\(L=e(L')\\) has \\(LA=1\\), entries in \\(K\\) and the stated bound.</p>"
+  }
+]

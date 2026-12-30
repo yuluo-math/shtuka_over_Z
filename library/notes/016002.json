@@ -6,8 +6,8 @@
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.FormsOntoTheta.eval_smul",
     "kind": "Theorem",
     "title": "Scaling a homogeneous form",
-    "body": "<p>For a homogeneous complex polynomial Q of degree e in any set of variables, c ∈ ℂ and any complex tuple x, one has Q(cx) = cᵉ Q(x).</p>",
-    "proof": "<p>Expand the evaluation as a sum of monomials. Each nonzero coefficient multiplies a monomial whose exponents sum to e, so each term contributes the same factor cᵉ.</p>"
+    "body": "<p>For any index set \\(I\\), a homogeneous complex polynomial \\(Q\\) of degree \\(e\\geq0\\) in variables indexed by \\(I\\), \\(c\\in\\mathbb C\\) and \\(x\\in\\mathbb C^I\\), one has \\(Q(cx)=c^eQ(x)\\).</p>",
+    "proof": "<p>Expand \\(Q\\) as a finite sum of monomials. For a supported exponent \\(\\nu\\), evaluation at \\(cx\\) multiplies the monomial by \\(\\prod_i c^{\\nu_i}=c^{\\sum_i\\nu_i}=c^e\\), since homogeneity gives total degree \\(e\\). Factoring this scalar out of the sum proves the identity.</p>"
   },
   {
     "id": "X016002N00002",
@@ -15,9 +15,9 @@
     "end": 26,
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.FormsOntoTheta.fac_pow",
     "kind": "Theorem",
-    "title": "Raising the exponential factor to a power",
-    "body": "<p>Write F<sub>d</sub>(w,z) = exp(πd⟨w,z⟩ + πd‖w‖²/2) on the Hermitian space ℂᵍ. For d,e ∈ ℕ one has F<sub>d</sub>(w,z)ᵉ = F<sub>ed</sub>(w,z).</p>",
-    "proof": "<p>A natural power of an exponential multiplies its exponent by that power. Linearity in the second inner-product argument gives the formula for the scalar operator ed.</p>"
+    "title": "Raising the theta factor to a power",
+    "body": "<p>For \\(d,e\\geq0\\) and \\(w,z\\in E_g\\) let \\(F_d(w,z)\\) be <a href=\"#X011329N00004\">the exponential factor</a> for \\(d\\,\\mathrm{id}\\). Then \\(F_d(w,z)^e=F_{ed}(w,z)\\).</p>",
+    "proof": "<p>The exponent defining \\(F_d\\) is \\(\\pi\\langle w,dz\\rangle+\\frac{\\pi}{2}\\langle w,dw\\rangle\\). The \\(e\\)th power multiplies the exponent by \\(e\\). Linearity in the second inner product slot converts this to \\(\\pi\\langle w,edz\\rangle+\\frac{\\pi}{2}\\langle w,edw\\rangle\\), the exponent for \\(F_{ed}\\).</p>"
   },
   {
     "id": "X016002N00003",
@@ -25,9 +25,9 @@
     "end": 37,
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.FormsOntoTheta.theta_eval",
     "kind": "Theorem",
-    "title": "Evaluating a homogeneous form gives a theta function",
-    "body": "<p>For a <a href=\"#X013629N00014\">frame</a> F of type (g,n,d) and a homogeneous complex form Q of degree e in n+1 variables, the function z ↦ Q(θ(z)) is a theta function for Ω with scalar operator ed and multiplier χᵉ.</p>",
-    "proof": "<p>Polynomial evaluation in the entire coordinates θᵢ is entire. Translation by Ωa scales the vector by χ(a) times the exponential factor of level d. Apply <a href=\"#X016002N00001\">homogeneity</a> and the <a href=\"#X016002N00002\">factor power identity</a>.</p>"
+    "title": "Evaluating a homogeneous form on a frame",
+    "body": "<p>Let \\(F=(\\Omega,\\chi,\\theta)\\) be a <a href=\"#X013629N00014\">frame</a> of type \\((g,n,d)\\) and \\(Q\\) a homogeneous complex form of degree \\(e\\) in \\(n+1\\) variables. Then \\(z\\mapsto Q(\\theta(z))\\) is a <a href=\"#X011329N00026\">theta function</a> for \\((\\Omega,ed\\,\\mathrm{id},\\chi^e)\\).</p>",
+    "proof": "<p>The polynomial expansion is a finite sum of products of differentiable coordinates of \\(\\theta\\), hence differentiable. For \\(a\\in\\mathbb Z^{2g}\\) put \\(w=\\Omega(a)\\). The frame laws give \\(\\theta(z+w)=\\chi(a)F_d(w,z)\\theta(z)\\). By <a href=\"#X016002N00001\">homogeneity</a> and <a href=\"#X016002N00002\">the power identity</a>,</p><div class=\"formula\">\\(Q(\\theta(z+w))=\\chi(a)^eF_{ed}(w,z)Q(\\theta(z)).\\)</div><p>This is the required transformation law.</p>"
   },
   {
     "id": "X016002N00004",
@@ -35,9 +35,9 @@
     "end": 42,
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.FormsOntoTheta.ev",
     "kind": "Definition",
-    "title": "The evaluation map",
-    "body": "<p>For a <a href=\"#X013629N00014\">frame</a> F and e ∈ ℕ define the complex-linear map ev from degree-e forms in n+1 variables to functions on E by ev(Q)(z) = Q(θ(z)).</p>",
-    "proof": "<p>Evaluation preserves sums and complex scalar multiples pointwise. Equality of functions then gives linearity.</p>"
+    "title": "The evaluation map in a fixed degree",
+    "body": "<p>For a <a href=\"#X013629N00014\">frame</a> \\(F\\) and \\(e\\geq0\\), let \\(H_e\\) be the complex space of degree \\(e\\) homogeneous forms in \\(n+1\\) variables. Define \\(\\operatorname{ev}_{F,e}\\colon H_e\\to\\{f\\colon E_g\\to\\mathbb C\\}\\) by \\(\\operatorname{ev}_{F,e}(Q)(z)=Q(\\theta_F(z))\\). Its range records the functions represented by these forms.</p>",
+    "proof": "<p>Evaluation at a fixed vector preserves polynomial addition and complex scalar multiplication. These equalities hold for every \\(z\\), so the resulting map to the function space is complex linear.</p>"
   },
   {
     "id": "X016002N00005",
@@ -45,9 +45,9 @@
     "end": 53,
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.FormsOntoTheta.ker_ev",
     "kind": "Theorem",
-    "title": "Kernel of evaluation",
-    "body": "<p>For every <a href=\"#X013629N00014\">frame</a> and e ∈ ℕ the kernel of <a href=\"#X016002N00004\">ev</a> consists exactly of the degree-e forms whose underlying polynomials are in <a href=\"#X013629N00016\">I<sub>e</sub>(F)</a>.</p>",
-    "proof": "<p>Membership in the vanishing space requires homogeneity, already supplied by the domain, and vanishing at every θ(z). This is precisely the condition that ev(Q) be the zero function.</p>"
+    "title": "Kernel of evaluation on a frame",
+    "body": "<p>For a <a href=\"#X013629N00014\">frame</a> \\(F\\) and \\(e\\geq0\\), the kernel of <a href=\"#X016002N00004\">evaluation</a> is the inverse image of <a href=\"#X013629N00016\">the vanishing space</a> \\(I_F(e)\\) under inclusion of \\(H_e\\) into the polynomial ring.</p>",
+    "proof": "<p>A form \\(Q\\in H_e\\) already satisfies the degree condition in the definition of \\(I_F(e)\\). Its polynomial belongs to the vanishing ideal of the range of \\(\\theta_F\\) precisely when \\(Q(\\theta_F(z))=0\\) for all \\(z\\). This is equality of the evaluated function with zero, which is membership in the kernel.</p>"
   },
   {
     "id": "X016002N00006",
@@ -55,8 +55,8 @@
     "end": 79,
     "name": "AbelianMotives.ClassicalResults₂.SiegelFamily.onto",
     "kind": "Theorem",
-    "title": "The Hilbert identity gives surjectivity onto theta functions",
-    "body": "<p>The <a href=\"#X013629N00035\">Appell–Humbert inputs</a> imply the <a href=\"#X013629N00046\">restriction assertion</a>. In a frame with d,e &gt; 0 and the <a href=\"#X013629N00017\">degree-e Hilbert identity</a>, every theta function of operator ed and multiplier χᵉ comes from a degree-e form.</p>",
-    "proof": "<p>The space of degree-e forms is finite-dimensional. By rank-nullity, the <a href=\"#X016002N00005\">kernel description</a> and the Hilbert identity, the image of evaluation has dimension (ed)ᵍ. Choose a basis of the image and view it as independent functions. If a theta function f of the prescribed type lay outside the image, adjoining f would yield (ed)ᵍ+1 independent functions. By <a href=\"#X016002N00003\">evaluation compatibility</a> they are all theta functions of the same type. The multiplier χᵉ is nowhere zero since |χ| = 1, so the Appell–Humbert count forbids such a family.</p>"
+    "title": "Surjectivity onto the higher theta space",
+    "body": "<p>Assume <a href=\"#X013629N00035\">the Appell–Humbert inputs</a>. Then <a href=\"#X013629N00046\">the surjectivity assertion</a> holds. For \\(d,e&gt;0\\) and any <a href=\"#X013629N00014\">frame</a> \\(F\\) of type \\((g,n,d)\\) satisfying <a href=\"#X013629N00017\">the Hilbert condition</a> in degree \\(e\\), every <a href=\"#X011329N00026\">theta function</a> \\(f\\) for \\((\\Omega,ed\\,\\mathrm{id},\\chi^e)\\) equals \\(Q\\circ\\theta\\) for a degree \\(e\\) homogeneous complex form \\(Q\\).</p>",
+    "proof": "<p>The space \\(H_e\\) is finite dimensional since it is generated by the monomials of degree \\(e\\). By <a href=\"#X016002N00005\">the kernel description</a>, the kernel identifies with \\(I_F(e)\\), which is already contained in \\(H_e\\). Rank and nullity and the Hilbert condition give</p><div class=\"formula\">\\(\\dim\\operatorname{im}(\\operatorname{ev}_{F,e})=\\dim H_e-\\dim I_F(e)=(ed)^g.\\)</div><p>Choose a basis of the image. Its elements remain independent as functions since inclusion of the image is injective. If \\(f\\) had no representing form, it could not belong to the span of this basis. Adjoining \\(f\\) would therefore yield \\((ed)^g+1\\) independent functions. Each basis element comes from a form and so has the prescribed theta law by <a href=\"#X016002N00003\">evaluation on a frame</a>, as does \\(f\\) by hypothesis. The period is principal, \\(ed&gt;0\\) and \\(\\chi(a)^e\\ne0\\) since \\(\\lvert\\chi(a)\\rvert=1\\). The <a href=\"#X011329N00027\">theta count</a> bounds this independent family by \\((ed)^g\\), a contradiction.</p>"
   }
 ]
