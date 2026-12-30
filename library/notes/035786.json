@@ -1,12 +1,42 @@
 [
   {
+    "id": "X035786N00001",
+    "start": 6,
+    "end": 28,
+    "name": "Nat.card_divisors_pow_le",
+    "kind": "Theorem",
+    "title": "A power bound for the divisor function",
+    "body": "<p>For a positive integer \\(N\\) let \\(d(N)\\) count its positive divisors. For every integer \\(k\\ge0\\),</p><div class=\"formula\">\\(d(N)^k\\le (2k)^{k\\,2^k}N.\\)</div>",
+    "proof": "<p>With \\(0^0=1\\) the case \\(k=0\\) is \\(1\\le N\\). Assume \\(k&gt;0\\). For each prime \\(p\\mid N\\) write \\(v=v_p(N)\\). When \\(p&lt;2^k\\), the <a href=\"#X013178N00004\">elementary power estimate</a> gives \\((v+1)^k\\le k^k2^v\\le k^kp^v\\). For \\(p\\ge2^k\\) we have \\((v+1)^k\\le(2^v)^k=(2^k)^v\\le p^v\\).</p><p>Let \\(r\\) count the prime divisors below \\(2^k\\). Multiplication using the divisor formula yields</p><div class=\"formula\">\\(d(N)^k=\\prod_{p\\mid N}(v_p(N)+1)^k\\le(k^k)^r\\prod_{p\\mid N}p^{v_p(N)}=(k^k)^rN.\\)</div><p>Since \\(r\\le2^k\\) and \\(1\\le k\\le2k\\), the assertion follows.</p>"
+  },
+  {
+    "id": "X035786N00002",
+    "start": 30,
+    "end": 37,
+    "name": "Nat.card_divisors_le_mul_of_le_pow",
+    "kind": "Theorem",
+    "title": "A linear bound at a power threshold",
+    "body": "<p>For \\(k,N\\in\\mathbf N\\) with \\(k&gt;0\\) and \\(X\\ge0\\) real, suppose \\(N\\le X^k\\). Counting positive divisors for \\(N&gt;0\\) and taking \\(d(0)=0\\), one has</p><div class=\"formula\">\\(d(N)\\le (2k)^{2^k}X.\\)</div>",
+    "proof": "<p>For \\(N=0\\) the right side is nonnegative. Otherwise the <a href=\"#X035786N00001\">power bound</a> gives</p><div class=\"formula\">\\(d(N)^k\\le(2k)^{k\\,2^k}N\\le\\bigl((2k)^{2^k}X\\bigr)^k.\\)</div><p>Taking the \\(k\\)th root on the nonnegative reals proves the claim.</p>"
+  },
+  {
     "id": "X035786N00003",
     "start": 39,
     "end": 44,
     "name": "Nat.two_pow_card_primeFactors_le",
     "kind": "Theorem",
-    "title": "A lower bound for the number of divisors",
-    "body": "<p>Let N be a positive integer and let ω(N) count its distinct prime factors. Then 2<sup>ω(N)</sup> is at most the number of positive divisors of N.</p>",
-    "proof": "<p>The divisor-counting formula expresses the number of divisors as ∏<sub>p∣N</sub> (v<sub>p</sub>(N) + 1), with p prime. Every prime in the product has positive exponent, so every factor is at least two. Multiply those lower bounds.</p>"
+    "title": "Counting distinct prime factors by divisors",
+    "body": "<p>Let \\(\\omega(N)\\) be the number of distinct prime divisors of a positive integer \\(N\\). Then \\(2^{\\omega(N)}\\le d(N)\\).</p>",
+    "proof": "<p>In the product \\(d(N)=\\prod_{p\\mid N}(v_p(N)+1)\\) each exponent \\(v_p(N)\\) is positive. Hence each of the \\(\\omega(N)\\) factors is at least two. Multiplication proves the inequality, including the empty product for \\(N=1\\).</p>"
+  },
+  {
+    "id": "X035786N00004",
+    "start": 46,
+    "end": 79,
+    "name": "GrowthScale.le_of_forall_card_divisors_le_imp_le",
+    "kind": "Theorem",
+    "title": "Eliminating a hypothesis on the number of divisors",
+    "body": "<p>Let \\(\\tau\\) be a <a href=\"#X013178N00006\">growth scale</a>, with size \\(\\tau(i)\\) and dimension \\(D(i)\\), whose dimension <a href=\"#X013178N00009\">absorbs</a> \\(x\\mapsto\\operatorname{ack}(4,x)\\). Let \\(s,a,N\\in\\mathbf N\\). Assume every growth scale \\(\\rho\\) with the same dimension \\(D\\) satisfies the implication</p><div class=\"formula\">\\(\\tau(s)\\le\\rho(s),\\quad N\\le2^{\\rho(s)},\\quad d(N)\\le\\rho(s)\\quad\\Longrightarrow\\quad N\\le\\rho(s+a).\\)</div><p>Then \\(N\\le\\tau(s+a+100)\\).</p>",
+    "proof": "<p>The claim is immediate for \\(N=0\\). Otherwise put \\(b=\\lfloor\\log_2 N\\rfloor\\) and \\(X=\\max\\{\\tau(s),d(N),b+1\\}\\). The <a href=\"#X013178N00063\">power scale</a> \\(\\rho(i)=(X+D(0))^{D(i)^i}\\) has dimension \\(D\\) and <a href=\"#X013178N00064\">dominates \\(X\\)</a>. Thus \\(N&lt;2^{b+1}\\le2^{\\rho(s)}\\), and the assumed implication applies. With \\(t=s+a+5\\), <a href=\"#X015590N00036\">the power scale estimate</a> gives</p><div class=\"formula\">\\(N\\le\\rho(s+a)\\le X^{D(t)}.\\)</div><p>Set \\(k=2D(t)\\). As \\(X\\) equals one of the three entries of the maximum,</p><div class=\"formula\">\\(\\begin{aligned}N^2&amp;\\le X^k\\le\\tau(s)^k+d(N)^k+(b+1)^k\\\\&amp;\\le\\left(\\tau(t)^k+(2k)^{k\\,2^k}+k^k\\right)N.\\end{aligned}\\)</div><p>Here \\(\\tau(s)\\le\\tau(t)\\) and \\(N\\ge1\\). The middle term uses <a href=\"#X035786N00001\">the divisor bound</a>, while \\((b+1)^k\\le k^k2^b\\le k^k N\\) by <a href=\"#X013178N00004\">the elementary estimate</a>. Cancel \\(N\\) to bound it by the parenthesis.</p><p>Dimension doubling gives \\(k\\le D(t+1)\\) and \\(2k\\le D(t+2)\\). By <a href=\"#X015590N00031\">absorption of powers of two</a>, \\(2^k\\le D(t+2)\\). The <a href=\"#X013178N00060\">dimension product bound</a> gives \\(k\\,2^k\\le D(t+4)\\). Thus all three bases are at most \\(\\tau(t+4)\\) and all three exponents at most \\(D(t+4)\\). Each term is <a href=\"#X013178N00013\">at most \\(\\tau(t+5)\\)</a>. Two <a href=\"#X013178N00026\">additions</a> bound the sum by \\(\\tau(t+7)\\le\\tau(t+95)=\\tau(s+a+100)\\), as required.</p>"
   }
 ]

@@ -4,10 +4,10 @@
     "start": 6,
     "end": 12,
     "name": "uniformContinuous_uncurry_of_dist_le",
-    "kind": "Lemma",
-    "title": "Uniform continuity from a distance bound in two variables",
-    "body": "<p>Let X, Y and Z be pseudometric spaces. Suppose f ∶ X × Y → Z satisfies</p>\n<div class=\"formula\">d(f(a, b), f(a′, b′)) ≤ d(a, a′) + d(b, b′)</div>\n<p>for all a, a′ ∈ X and b, b′ ∈ Y. Then f is uniformly continuous on X × Y with its product pseudometric.</p>",
-    "proof": "<p>Taking b′ = b shows that a ↦ f(a, b) is 1-Lipschitz for each b. Taking a′ = a gives the same bound for b ↦ f(a, b) for each a. Combining these two bounds gives a 2-Lipschitz map for the maximum product pseudometric. Indeed, by the triangle inequality through f(a′, b), the distance between the images is at most twice the maximum of the two coordinate distances. Every Lipschitz map is uniformly continuous.</p>"
+    "kind": "Theorem",
+    "title": "Uniform continuity from estimates in two variables",
+    "body": "<p>For pseudometric spaces \\(X,Y,Z\\) let \\(f\\colon X\\times Y\\to Z\\) satisfy</p><div class=\"formula\">\\(d_Z(f(a,b),f(a',b'))\\le d_X(a,a')+d_Y(b,b')\\)</div><p>for all \\(a,a'\\in X\\) and \\(b,b'\\in Y\\). Then \\(f\\) is uniformly continuous on the product.</p>",
+    "proof": "<p>Taking \\(b'=b\\) gives a \\(1\\)-Lipschitz bound in the first variable independent of \\(b\\). Taking \\(a'=a\\) gives the same bound in the second variable independent of \\(a\\). Combining the two estimates gives a joint Lipschitz bound of \\(2\\) for the maximum product pseudometric, since the sum of the two distances is at most twice their maximum. A Lipschitz map is uniformly continuous.</p>"
   },
   {
     "id": "V002",
@@ -15,19 +15,19 @@
     "end": 22,
     "name": "DenseRange.exists_lipschitzWith_extension",
     "kind": "Theorem",
-    "title": "Lipschitz extension from a dense range",
-    "body": "<p>Let X be a pseudometric space, Y a complete metric space and I a set. Suppose a ∶ I → X has dense range and b ∶ I → Y satisfies</p>\n<div class=\"formula\">d(b(i), b(j)) ≤ C d(a(i), a(j))   for all i, j ∈ I,</div>\n<p>where C ≥ 0. There exists a C-Lipschitz map f ∶ X → Y such that f(a(i)) = b(i) for every i ∈ I.</p>",
-    "proof": "<p>Write A for the range of a. For each x ∈ A choose s(x) ∈ I with a(s(x)) = x. On A put g(x) = b(s(x)). Applying the assumed inequality to s(x) and s(y) gives</p>\n<div class=\"formula\">d(g(x), g(y)) ≤ C d(a(s(x)), a(s(y))) = C d(x, y).</div>\n<p>Since g is uniformly continuous on the dense subset A and Y is complete, it extends continuously to a map f on X agreeing with g on A. The pairs (x,y) for which d(f(x), f(y)) ≤ C d(x,y) form a closed subset of X × X by continuity. This subset contains A × A, which is dense, so the inequality holds throughout X × X.</p><p>It remains to check the prescribed value for each index, since the chosen representative of a(i) may differ from i. For each i the inequality applied to s(a(i)) and i gives d(b(s(a(i))), b(i)) ≤ C d(a(i), a(i)) = 0. Thus f(a(i)) = g(a(i)) = b(i).</p>"
+    "title": "Extending Lipschitz data from a dense family",
+    "body": "<p>Let \\(X\\) be a pseudometric space, \\(Y\\) a complete metric space, and \\(a\\colon I\\to X\\) a map with dense image. Given \\(C\\ge0\\) and \\(b\\colon I\\to Y\\) satisfying \\(d_Y(b(i),b(j))\\le C d_X(a(i),a(j))\\) for every \\(i,j\\), there exists a \\(C\\)-Lipschitz map \\(f\\colon X\\to Y\\) with \\(f(a(i))=b(i)\\) for all \\(i\\).</p>",
+    "proof": "<p>Choose a preimage \\(s(x)\\) for each \\(x\\in a(I)\\). On this image the map \\(h(x)=b(s(x))\\) is \\(C\\)-Lipschitz by the given estimate. For \\(x=a(i)\\) the estimate bounds \\(d_Y(h(x),b(i))\\) by \\(C d_X(x,x)=0\\), so the values agree even if the choice of preimage differs. Use the Lipschitz extension theorem for a dense subspace with complete target. Explicitly, along any sequence of points of \\(a(I)\\) tending to \\(x\\), the values of \\(h\\) form a Cauchy sequence. Completeness gives a limit, independent of the sequence by the Lipschitz bound. These limits extend \\(h\\), and passing to limits in the inequality preserves the constant \\(C\\).</p>"
   },
   {
     "id": "V003",
     "start": 24,
     "end": 29,
     "name": "TopologicalLattice.of_dist_le",
-    "kind": "Lemma",
-    "title": "A distance criterion for a topological lattice",
-    "body": "<p>Let L be a lattice with a pseudometric. Suppose that for all a, b, a′, b′ ∈ L,</p>\n<div class=\"formula\">d(a ∨ a′, b ∨ b′) ≤ d(a, b) + d(a′, b′),</div>\n<div class=\"formula\">d(a ∧ a′, b ∧ b′) ≤ d(a, b) + d(a′, b′).</div>\n<p>Then L is a topological lattice, meaning that the join and meet are jointly continuous.</p>",
-    "proof": "<p>Apply <a href=\"#V001\">Lemma V001</a> to the meet and to the join separately. Both operations are uniformly continuous, hence continuous, on L × L.</p>"
+    "kind": "Theorem",
+    "title": "A distance criterion for topological lattices",
+    "body": "<p>Suppose a lattice \\(L\\) carries a pseudometric \\(d\\) satisfying, for all \\(a,b,a',b'\\in L\\),</p><div class=\"formula\">\\(\\begin{aligned}d(a\\vee a',b\\vee b')&amp;\\le d(a,b)+d(a',b'),\\\\d(a\\wedge a',b\\wedge b')&amp;\\le d(a,b)+d(a',b').\\end{aligned}\\)</div><p>Then \\(L\\) is a topological lattice.</p>",
+    "proof": "<p>Apply <a href=\"#V001\">uniform continuity in two variables</a> to the join and the meet separately. Each is uniformly continuous, hence continuous, as a function on \\(L\\times L\\). These are the two requirements for a topological lattice.</p>"
   },
   {
     "id": "V004",
@@ -36,8 +36,8 @@
     "name": "completeSpace_of_monotone_or_antitone",
     "kind": "Theorem",
     "title": "Completeness from monotone Cauchy sequences",
-    "body": "<p>Let L be a join semilattice with a pseudometric. Suppose the order relation is closed in L × L and that</p>\n<div class=\"formula\">d(a ∨ b, a ∨ c) ≤ d(b, c)</div>\n<p>for all a, b, c ∈ L. If every nondecreasing or nonincreasing Cauchy sequence in L converges, then L is complete.</p>",
-    "proof": "<p>By the completeness criterion for sequences with prescribed bounds on their tails, it suffices to prove convergence whenever d(u<sub>i</sub>, u<sub>j</sub>) &lt; 2<sup>−n−1</sup> for all i, j ≥ n and every n ≥ 0. To see the reduction, take a Cauchy filter and choose a set in it at each n on which every pair of points has distance less than 2<sup>−n−1</sup>. By taking successive finite intersections, make the sets A<sub>n</sub> decreasing. They are nonempty, so choose u<sub>n</sub> ∈ A<sub>n</sub>. This sequence satisfies the tail bounds. If it converges to z, every point of A<sub>n</sub> is within 2<sup>−n−1</sup> + d(u<sub>n</sub>, z) of z, so the filter also converges to z.</p><p>Now take a sequence satisfying the tail bounds. In particular,</p>\n<div class=\"formula\">d(u<sub>n</sub>, u<sub>n+1</sub>) &lt; 2<sup>−n−1</sup>.</div>\n<p>For each n form the nondecreasing sequence of partial joins</p>\n<div class=\"formula\">j<sub>n,k</sub> = u<sub>n</sub> ∨ u<sub>n+1</sub> ∨ ⋯ ∨ u<sub>n+k</sub>  (k ≥ 0).</div>\n<p>Joining j<sub>n,k</sub> with u<sub>n+k</sub> leaves it unchanged, while joining it with u<sub>n+k+1</sub> gives j<sub>n,k+1</sub>. Consequently,</p>\n<div class=\"formula\">d(j<sub>n,k</sub>, j<sub>n,k+1</sub>) ≤ d(u<sub>n+k</sub>, u<sub>n+k+1</sub>) ≤ 2<sup>−n−1</sup> 2<sup>−k</sup>.</div>\n<p>For each n the bounds are summable in k. The triangle inequality bounds the distance between any two terms by the intervening sum, so this sequence is Cauchy. By hypothesis it converges to some J<sub>n</sub>. The sum over all k is 2<sup>−n</sup>, and j<sub>n,0</sub> = u<sub>n</sub>. Passing to the limit in the bound from the first term gives</p>\n<div class=\"formula\">d(J<sub>n</sub>, u<sub>n</sub>) ≤ 2<sup>−n</sup>.</div>\n<p>Using u<sub>n</sub> and u<sub>n+1</sub> as intermediate points gives</p>\n<div class=\"formula\">d(J<sub>n</sub>, J<sub>n+1</sub>) ≤ 2<sup>−n</sup> + 2<sup>−n−1</sup> + 2<sup>−n−1</sup> = 4 · 2<sup>−n−1</sup>.</div>\n<p>Indeed, the three terms respectively bound d(J<sub>n</sub>, u<sub>n</sub>), d(u<sub>n</sub>, u<sub>n+1</sub>) and d(u<sub>n+1</sub>, J<sub>n+1</sub>). Summing this geometric bound over a tail shows that (J<sub>n</sub>) is Cauchy as well.</p>\n<p>For every i the term j<sub>n,1+i</sub> is at most J<sub>n</sub>, since it is below every later term and the order is closed. Hence u<sub>n+1+i</sub> ≤ j<sub>n,1+i</sub> ≤ J<sub>n</sub>. Taking the join for 0 ≤ i ≤ k gives j<sub>n+1,k</sub> ≤ J<sub>n</sub>. Closedness of the order again yields J<sub>n+1</sub> ≤ J<sub>n</sub> on letting k tend to infinity.</p>\n<p>The hypothesis for nonincreasing Cauchy sequences now gives J<sub>n</sub> → z for some z ∈ L. The bound 0 ≤ d(J<sub>n</sub>, u<sub>n</sub>) ≤ 2<sup>−n</sup> shows that these distances tend to zero. The triangle inequality d(u<sub>n</sub>, z) ≤ d(u<sub>n</sub>, J<sub>n</sub>) + d(J<sub>n</sub>, z) now gives u<sub>n</sub> → z.</p>"
+    "body": "<p>Let \\(L\\) be a join semilattice with a pseudometric \\(d\\) and closed order relation in \\(L\\times L\\). Suppose \\(d(a\\vee b,a\\vee c)\\le d(b,c)\\) for all \\(a,b,c\\in L\\). If every nondecreasing or nonincreasing Cauchy sequence in \\(L\\) converges, then \\(L\\) is complete.</p>",
+    "proof": "<p>By the controlled sequence criterion for completeness it suffices to treat sequences \\(u_n\\) with \\(d(u_n,u_{n+1})&lt;2^{-n-1}\\). Indeed every Cauchy sequence has a subsequence satisfying these bounds, and convergence of that subsequence implies convergence of the full sequence. For fixed \\(n\\) put \\(j_{n,k}=\\bigvee_{i=0}^k u_{n+i}\\). Since \\(u_{n+k}\\le j_{n,k}\\),</p><div class=\"formula\">\\(d(j_{n,k},j_{n,k+1})=d(j_{n,k}\\vee u_{n+k},j_{n,k}\\vee u_{n+k+1})\\le2^{-n-k-1}.\\)</div><p>The geometric tail bound makes this increasing sequence Cauchy. By hypothesis it tends to some \\(J_n\\), and summing the same bounds from \\(k=0\\) gives \\(d(J_n,u_n)\\le2^{-n}\\).</p><p>The sequence \\(J_n\\) is Cauchy by the triangle inequality through \\(u_n,u_{n+1}\\) and the summable estimates. Closedness of the order gives \\(j_{n,k}\\le J_n\\) for each \\(k\\) by taking the limit of the increasing sequence. Hence \\(j_{n+1,k}\\le j_{n,k+1}\\le J_n\\), and passing to the limit yields \\(J_{n+1}\\le J_n\\). This decreasing Cauchy sequence tends to some \\(z\\) by hypothesis. Since \\(d(J_n,u_n)\\to0\\), the original sequence tends to \\(z\\) as well.</p>"
   },
   {
     "id": "V005",
@@ -46,7 +46,7 @@
     "name": "submodularGap",
     "kind": "Definition",
     "title": "The submodularity gap",
-    "body": "<p>For a real-valued function f on a lattice L and x, y ∈ L, the <em>submodularity gap</em> of f at x, y is</p>\n<div class=\"formula\">f(x) + f(y) − f(x ∨ y) − f(x ∧ y).</div>",
+    "body": "<p>For a lattice \\(L\\) and a function \\(f\\colon L\\to\\mathbb R\\) define</p><div class=\"formula\">\\(\\Delta_f(x,y)=f(x)+f(y)-f(x\\vee y)-f(x\\wedge y)\\qquad(x,y\\in L).\\)</div><p>This gap is nonnegative for a submodular function and vanishes identically for a modular one.</p>",
     "proof": ""
   },
   {
@@ -56,7 +56,7 @@
     "name": "ValuedLattice",
     "kind": "Definition",
     "title": "Valued lattices",
-    "body": "<p>A <em>valued lattice</em> is a lattice L equipped with a strictly increasing function v ∶ L → ℝ satisfying the valuation identity</p>\n<div class=\"formula\">v(a ∨ b) + v(a ∧ b) = v(a) + v(b)</div>\n<p>for every a, b ∈ L. Strict increase means that a &lt; b implies v(a) &lt; v(b).</p>",
+    "body": "<p>A valued lattice is a lattice \\(L\\) with a strictly increasing function \\(v\\colon L\\to\\mathbb R\\) satisfying</p><div class=\"formula\">\\(v(a\\vee b)+v(a\\wedge b)=v(a)+v(b)\\qquad(a,b\\in L).\\)</div><p>Thus \\(a&lt;b\\) forces \\(v(a)&lt;v(b)\\), and the <a href=\"#V005\">submodularity gap</a> of \\(v\\) vanishes.</p>",
     "proof": ""
   },
   {
@@ -66,8 +66,8 @@
     "name": "MetricLattice",
     "kind": "Definition",
     "title": "Metric lattices",
-    "body": "<p>A <em>metric lattice</em> is a valued lattice as in <a href=\"#V006\">Definition V006</a> equipped with a metric d such that</p>\n<div class=\"formula\">d(a, b) = v(a ∨ b) − v(a ∧ b)</div>\n<p>for every a, b ∈ L.</p>",
-    "proof": "<p>The metric identity supplies strict increase of the valuation. For a &lt; b one has a ∨ b = b, a ∧ b = a and a ≠ b. Thus 0 &lt; d(a, b) = v(b) − v(a), as required.</p>"
+    "body": "<p>A metric lattice is a <a href=\"#V006\">valued lattice</a> equipped with a metric \\(d\\) satisfying</p><div class=\"formula\">\\(d(a,b)=v(a\\vee b)-v(a\\wedge b)\\qquad(a,b\\in L).\\)</div>",
+    "proof": "<p>With this distance identity the strict increase of \\(v\\) already follows from positivity of distance. For \\(a&lt;b\\) the join is \\(b\\), the meet is \\(a\\), and \\(0&lt;d(a,b)=v(b)-v(a)\\).</p>"
   },
   {
     "id": "V008",
@@ -76,7 +76,7 @@
     "name": "CompleteMetricLattice",
     "kind": "Definition",
     "title": "Complete metric lattices",
-    "body": "<p>A <em>complete metric lattice</em> is a complete lattice L with a metric lattice structure as in <a href=\"#V007\">Definition V007</a>. Its metric space must be complete and its least element ⊥ must satisfy v(⊥) = 0.</p>",
+    "body": "<p>A complete metric lattice is a <a href=\"#V007\">metric lattice</a> with all suprema and infima, normalized by \\(v(\\bot)=0\\), whose metric space is complete. The normalization uses the least element of the complete lattice.</p>",
     "proof": ""
   },
   {
@@ -84,40 +84,40 @@
     "start": 89,
     "end": 89,
     "name": "MetricLattice.val_mono",
-    "kind": "Lemma",
-    "title": "Monotonicity of the valuation",
-    "body": "<p>In a valued lattice, a ≤ b implies v(a) ≤ v(b).</p>",
-    "proof": "<p>If a = b the two values agree. If a &lt; b, strict increase in <a href=\"#V006\">Definition V006</a> gives v(a) &lt; v(b).</p>"
+    "kind": "Theorem",
+    "title": "Monotonicity of a lattice valuation",
+    "body": "<p>In a <a href=\"#V006\">valued lattice</a>, \\(a\\le b\\) implies \\(v(a)\\le v(b)\\).</p>",
+    "proof": "<p>If \\(a=b\\) the values are equal. Otherwise \\(a&lt;b\\), so strict increase gives \\(v(a)&lt;v(b)\\).</p>"
   },
   {
     "id": "V010",
     "start": 91,
     "end": 92,
     "name": "MetricLattice.eq_of_le_of_val_le",
-    "kind": "Lemma",
-    "title": "Equality from an order bound and a valuation bound",
-    "body": "<p>In a valued lattice, if a ≤ b and v(b) ≤ v(a), then a = b.</p>",
-    "proof": "<p>Otherwise a &lt; b, and <a href=\"#V006\">Definition V006</a> gives v(a) &lt; v(b), contradicting v(b) ≤ v(a).</p>"
+    "kind": "Theorem",
+    "title": "Detecting equality by comparison of values",
+    "body": "<p>If \\(a\\le b\\) in a <a href=\"#V006\">valued lattice</a> and \\(v(b)\\le v(a)\\), then \\(a=b\\).</p>",
+    "proof": "<p>Were \\(a\\ne b\\), we would have \\(a&lt;b\\) and hence \\(v(a)&lt;v(b)\\) by strict increase, contradicting the given inequality.</p>"
   },
   {
     "id": "V011",
     "start": 94,
     "end": 101,
     "name": "MetricLattice.instIsModularLattice",
-    "kind": "Proposition",
-    "title": "Modularity of a valued lattice",
-    "body": "<p>Every valued lattice is modular. For x, y, z ∈ L with x ≤ z one has</p>\n<div class=\"formula\">x ∨ (y ∧ z) = (x ∨ y) ∧ z.</div>",
-    "proof": "<p>Write A = x ∨ (y ∧ z) and B = (x ∨ y) ∧ z. Both x and y ∧ z are below x ∨ y and z, so A ≤ B. It suffices by <a href=\"#V010\">Lemma V010</a> to show v(B) ≤ v(A).</p>\n<p>As x ≤ z, we have (x ∨ y) ∨ z = y ∨ z and x ∧ (y ∧ z) = x ∧ y. The identity of <a href=\"#V006\">Definition V006</a> applied to x ∨ y and z, then to x and y ∧ z, gives</p>\n<div class=\"formula\">v(y ∨ z) + v(B) = v(x ∨ y) + v(z),</div>\n<div class=\"formula\">v(A) + v(x ∧ y) = v(x) + v(y ∧ z).</div>\n<p>Applying the same identity to x, y and to y, z gives</p>\n<div class=\"formula\">v(B) = v(x) + v(y) − v(x ∧ y) + v(z) − v(y ∨ z)</div>\n<div class=\"formula\">= v(x) + v(y ∧ z) − v(x ∧ y) = v(A).</div>\n<p>This proves the required inequality.</p>"
+    "kind": "Instance",
+    "title": "The modular law",
+    "body": "<p>Every <a href=\"#V006\">valued lattice</a> is modular. For \\(x,y,z\\) with \\(x\\le z\\),</p><div class=\"formula\">\\(x\\vee(y\\wedge z)=(x\\vee y)\\wedge z.\\)</div>",
+    "proof": "<p>The left side is always at most the right under \\(x\\le z\\). By the <a href=\"#V010\">equality criterion</a> it suffices to compare values. The valuation identity, together with \\(x\\vee y\\vee z=y\\vee z\\) and \\(x\\wedge y\\wedge z=x\\wedge y\\), gives</p><div class=\"formula\">\\(\\begin{aligned}v((x\\vee y)\\wedge z)&amp;=v(x\\vee y)+v(z)-v(y\\vee z)\\\\&amp;=v(x)+v(y)-v(x\\wedge y)+v(z)-v(y\\vee z)\\\\&amp;=v(x)+v(y\\wedge z)-v(x\\wedge y)\\\\&amp;=v(x\\vee(y\\wedge z)).\\end{aligned}\\)</div><p>This proves equality of the two elements.</p>"
   },
   {
     "id": "V012",
     "start": 103,
     "end": 106,
     "name": "MetricLattice.val_inf_supermodular",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Supermodularity after meeting with a fixed element",
-    "body": "<p>For u, a, b in a valued lattice,</p>\n<div class=\"formula\">v(u ∧ a) + v(u ∧ b) ≤ v(u ∧ (a ∨ b)) + v(u ∧ (a ∧ b)).</div>",
-    "proof": "<p>By <a href=\"#V006\">Definition V006</a>, the left side is the sum of the values of the join and the meet of u ∧ a and u ∧ b. Their meet is u ∧ (a ∧ b). Their join is at most u ∧ (a ∨ b), since both elements are below u and a ∨ b. Apply <a href=\"#V009\">Lemma V009</a> to this last inequality.</p>"
+    "body": "<p>For any \\(u,a,b\\) in a <a href=\"#V006\">valued lattice</a>,</p><div class=\"formula\">\\(v(u\\wedge a)+v(u\\wedge b)\\le v(u\\wedge(a\\vee b))+v(u\\wedge(a\\wedge b)).\\)</div>",
+    "proof": "<p>Apply the valuation identity to \\(u\\wedge a\\) and \\(u\\wedge b\\). Their meet equals \\(u\\wedge(a\\wedge b)\\), while their join is at most \\(u\\wedge(a\\vee b)\\). Use <a href=\"#V009\">monotonicity</a> on this join to obtain the inequality.</p>"
   },
   {
     "id": "V013",
@@ -125,8 +125,8 @@
     "end": 108,
     "name": "MetricLattice.relVal",
     "kind": "Definition",
-    "title": "Relative value",
-    "body": "<p>For elements a, b of a valued lattice as in <a href=\"#V006\">Definition V006</a>, the <em>relative value</em> of a with respect to b is</p>\n<div class=\"formula\">r(a, b) = v(a) − v(a ∧ b).</div>",
+    "title": "Relative value of two lattice elements",
+    "body": "<p>For \\(a,b\\) in a <a href=\"#V006\">valued lattice</a> define the relative value</p><div class=\"formula\">\\(r(a,b)=v(a)-v(a\\wedge b).\\)</div><p>It measures the decrease in value on replacing \\(a\\) by the part below both \\(a\\) and \\(b\\).</p>",
     "proof": ""
   },
   {
@@ -134,360 +134,360 @@
     "start": 110,
     "end": 111,
     "name": "MetricLattice.relVal_nonneg",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Nonnegativity of relative value",
-    "body": "<p>For a, b in a valued lattice, r(a, b) ≥ 0.</p>",
-    "proof": "<p>Since a ∧ b ≤ a, <a href=\"#V009\">Lemma V009</a> gives v(a ∧ b) ≤ v(a). Subtracting gives the assertion by <a href=\"#V013\">Definition V013</a>.</p>"
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For any \\(a,b\\in L\\) one has \\(r(a,b)\\ge0\\).</p>",
+    "proof": "<p>The inequality \\(a\\wedge b\\le a\\) implies \\(v(a\\wedge b)\\le v(a)\\) by <a href=\"#V009\">monotonicity</a>. Subtracting gives the claim.</p>"
   },
   {
     "id": "V015",
     "start": 113,
     "end": 115,
     "name": "MetricLattice.relVal_eq_val_sup_sub",
-    "kind": "Lemma",
-    "title": "Relative value in terms of a join",
-    "body": "<p>For a, b in a valued lattice,</p>\n<div class=\"formula\">r(a, b) = v(a ∨ b) − v(b).</div>",
-    "proof": "<p>Rearrange the valuation identity of <a href=\"#V006\">Definition V006</a> to get v(a) − v(a ∧ b) = v(a ∨ b) − v(b). The left side is r(a, b) by <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Computing relative value with a join",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For all \\(a,b\\in L\\) one has \\(r(a,b)=v(a\\vee b)-v(b)\\).</p>",
+    "proof": "<p>By the <a href=\"#V006\">valuation identity</a>, \\(v(a)+v(b)=v(a\\vee b)+v(a\\wedge b)\\). Move \\(v(b)\\) and \\(v(a\\wedge b)\\) to opposite sides to obtain the formula.</p>"
   },
   {
     "id": "V016",
     "start": 117,
     "end": 119,
     "name": "MetricLattice.relVal_eq_zero_iff",
-    "kind": "Lemma",
-    "title": "Vanishing of relative value",
-    "body": "<p>For a, b in a valued lattice, r(a, b) = 0 if and only if a ≤ b.</p>",
-    "proof": "<p>By <a href=\"#V013\">Definition V013</a>, vanishing means v(a) = v(a ∧ b). Since a ∧ b ≤ a, <a href=\"#V010\">Lemma V010</a> gives a ∧ b = a, or equivalently a ≤ b. Conversely, if a ≤ b then a ∧ b = a, and the difference of values vanishes.</p>"
+    "kind": "Theorem",
+    "title": "Relative value detects order",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For \\(a,b\\in L\\), \\(r(a,b)=0\\) if and only if \\(a\\le b\\).</p>",
+    "proof": "<p>Vanishing means \\(v(a)=v(a\\wedge b)\\). Since \\(a\\wedge b\\le a\\), the <a href=\"#V010\">equality criterion</a> gives \\(a\\wedge b=a\\), or \\(a\\le b\\). Conversely that meet identity immediately gives \\(r(a,b)=0\\).</p>"
   },
   {
     "id": "V017",
     "start": 121,
     "end": 122,
     "name": "MetricLattice.relVal_nonpos_iff",
-    "kind": "Lemma",
-    "title": "The order criterion for nonpositive relative value",
-    "body": "<p>For a, b in a valued lattice, r(a, b) ≤ 0 if and only if a ≤ b.</p>",
-    "proof": "<p>Nonnegativity in <a href=\"#V014\">Lemma V014</a> makes the inequality equivalent to r(a, b) = 0. Now apply <a href=\"#V016\">Lemma V016</a>.</p>"
+    "kind": "Theorem",
+    "title": "A nonpositive relative value",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For \\(a,b\\in L\\), \\(r(a,b)\\le0\\) if and only if \\(a\\le b\\).</p>",
+    "proof": "<p>By <a href=\"#V014\">nonnegativity</a> the inequality is equivalent to equality to zero. The <a href=\"#V016\">vanishing criterion</a> identifies the latter with \\(a\\le b\\).</p>"
   },
   {
     "id": "V018",
     "start": 124,
     "end": 125,
     "name": "MetricLattice.relVal_of_ge",
-    "kind": "Lemma",
-    "title": "Relative value along an order interval",
-    "body": "<p>For a, b in a valued lattice with b ≤ a, one has r(a, b) = v(a) − v(b).</p>",
-    "proof": "<p>The hypothesis gives a ∧ b = b. Substitute in <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Relative value on an interval",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. If \\(b\\le a\\) in \\(L\\), then \\(r(a,b)=v(a)-v(b)\\).</p>",
+    "proof": "<p>The assumption gives \\(a\\wedge b=b\\). Substitute this for the meet in \\(v(a)-v(a\\wedge b)\\).</p>"
   },
   {
     "id": "V019",
     "start": 127,
     "end": 129,
     "name": "MetricLattice.val_sub_val",
-    "kind": "Lemma",
-    "title": "A difference of values as a difference of relative values",
-    "body": "<p>For a, b in a valued lattice,</p>\n<div class=\"formula\">v(a) − v(b) = r(a, b) − r(b, a).</div>",
-    "proof": "<p>Expand both relative values by <a href=\"#V013\">Definition V013</a>. Since b ∧ a = a ∧ b, the two terms involving the meet cancel.</p>"
+    "kind": "Theorem",
+    "title": "A difference of values from the two relative values",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For all \\(a,b\\in L\\),</p><div class=\"formula\">\\(v(a)-v(b)=r(a,b)-r(b,a).\\)</div>",
+    "proof": "<p>Expand the right side and use \\(a\\wedge b=b\\wedge a\\). The two meet values cancel, leaving the difference on the left.</p>"
   },
   {
     "id": "V020",
     "start": 131,
     "end": 134,
     "name": "MetricLattice.relVal_triangle",
-    "kind": "Lemma",
-    "title": "The triangle inequality for relative value",
-    "body": "<p>For a, b, c in a valued lattice,</p>\n<div class=\"formula\">r(a, c) ≤ r(a, b) + r(b, c).</div>",
-    "proof": "<p>Apply <a href=\"#V012\">Lemma V012</a> with fixed element b and arguments a, c. Since b ∧ (a ∨ c) ≤ b and b ∧ (a ∧ c) ≤ a ∧ c, <a href=\"#V009\">Lemma V009</a> gives</p>\n<div class=\"formula\">v(a ∧ b) + v(b ∧ c) ≤ v(b ∧ (a ∨ c)) + v(b ∧ (a ∧ c))</div>\n<div class=\"formula\">≤ v(b) + v(a ∧ c).</div>\n<p>Rearranging gives v(a) − v(a ∧ c) ≤ v(a) − v(a ∧ b) + v(b) − v(b ∧ c), which is the desired inequality by <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Triangle inequality for relative value",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For all \\(a,b,c\\in L\\),</p><div class=\"formula\">\\(r(a,c)\\le r(a,b)+r(b,c).\\)</div>",
+    "proof": "<p>Apply <a href=\"#V012\">supermodularity after meeting with \\(b\\)</a> and then <a href=\"#V009\">monotonicity</a> to obtain</p><div class=\"formula\">\\(\\begin{aligned}v(a\\wedge b)+v(b\\wedge c)&amp;\\le v(b\\wedge(a\\vee c))+v(b\\wedge(a\\wedge c))\\\\&amp;\\le v(b)+v(a\\wedge c).\\end{aligned}\\)</div><p>Moving the meet terms to the other side and adding \\(v(a)\\) gives the desired inequality in terms of \\(r\\).</p>"
   },
   {
     "id": "V021",
     "start": 136,
     "end": 138,
     "name": "MetricLattice.relVal_mono",
-    "kind": "Lemma",
-    "title": "Monotonicity in the two arguments of relative value",
-    "body": "<p>If a ≤ a′ and b′ ≤ b in a valued lattice, then r(a, b) ≤ r(a′, b′).</p>",
-    "proof": "<p>Apply <a href=\"#V020\">Lemma V020</a> first with intermediate element a′ and then with intermediate element b′. This gives</p>\n<div class=\"formula\">r(a, b) ≤ r(a, a′) + r(a′, b) ≤ r(a, a′) + r(a′, b′) + r(b′, b).</div>\n<p>The first and last terms of the final sum vanish by <a href=\"#V016\">Lemma V016</a>.</p>"
+    "kind": "Theorem",
+    "title": "Monotonicity in opposite directions",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For \\(a\\le a'\\) and \\(b'\\le b\\) in \\(L\\), \\(r(a,b)\\le r(a',b')\\).</p>",
+    "proof": "<p>Apply the <a href=\"#V020\">triangle inequality</a> twice to obtain \\(r(a,b)\\le r(a,a')+r(a',b')+r(b',b)\\). The first and last terms <a href=\"#V016\">vanish by the order criterion</a>, giving the result.</p>"
   },
   {
     "id": "V022",
     "start": 140,
     "end": 142,
     "name": "MetricLattice.relVal_inf_le",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Relative value with respect to a meet",
-    "body": "<p>For a, b, b′ in a valued lattice,</p>\n<div class=\"formula\">r(a, b ∧ b′) ≤ r(a, b) + r(a, b′).</div>",
-    "proof": "<p>By <a href=\"#V012\">Lemma V012</a> and the inequality v(a ∧ (b ∨ b′)) ≤ v(a) from <a href=\"#V009\">Lemma V009</a>,</p>\n<div class=\"formula\">v(a ∧ b) + v(a ∧ b′) ≤ v(a) + v(a ∧ (b ∧ b′)).</div>\n<p>Rearranging this inequality gives v(a) − v(a ∧ (b ∧ b′)) ≤ (v(a) − v(a ∧ b)) + (v(a) − v(a ∧ b′)). The result follows by <a href=\"#V013\">Definition V013</a>.</p>"
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For all \\(a,b,b'\\in L\\),</p><div class=\"formula\">\\(r(a,b\\wedge b')\\le r(a,b)+r(a,b').\\)</div>",
+    "proof": "<p>By <a href=\"#V012\">supermodularity after meeting with \\(a\\)</a>,</p><div class=\"formula\">\\(v(a\\wedge b)+v(a\\wedge b')\\le v(a\\wedge(b\\vee b'))+v(a\\wedge b\\wedge b').\\)</div><p>The first term on the right is at most \\(v(a)\\) by <a href=\"#V009\">monotonicity</a>. Subtracting from \\(2v(a)\\) now gives the desired relative value bound.</p>"
   },
   {
     "id": "V023",
     "start": 144,
     "end": 145,
     "name": "MetricLattice.relVal_sup_eq_of_le",
-    "kind": "Lemma",
-    "title": "Joining an element below the second argument",
-    "body": "<p>If b ≤ c in a valued lattice, then r(a ∨ b, c) = r(a, c) for every a.</p>",
-    "proof": "<p>Since b ∨ c = c, we have (a ∨ b) ∨ c = a ∨ c. By <a href=\"#V015\">Lemma V015</a> the two relative values are obtained by subtracting v(c) from the values of these equal joins.</p>"
+    "kind": "Theorem",
+    "title": "Adjoining an element below the second argument",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. If \\(b\\le c\\) in \\(L\\), then \\(r(a\\vee b,c)=r(a,c)\\) for every \\(a\\).</p>",
+    "proof": "<p>The <a href=\"#V015\">join expression</a> gives \\(r(a\\vee b,c)=v(a\\vee b\\vee c)-v(c)\\). Since \\(b\\vee c=c\\), this equals \\(v(a\\vee c)-v(c)=r(a,c)\\).</p>"
   },
   {
     "id": "V024",
     "start": 147,
     "end": 148,
     "name": "MetricLattice.relVal_inf_eq_of_le",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Meeting with an element above the first argument",
-    "body": "<p>If a ≤ c in a valued lattice, then r(a, b ∧ c) = r(a, b) for every b.</p>",
-    "proof": "<p>Since a ∧ b ≤ a ≤ c, we get a ∧ (b ∧ c) = (a ∧ b) ∧ c = a ∧ b. Substitute in <a href=\"#V013\">Definition V013</a>.</p>"
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. If \\(a\\le c\\) in \\(L\\), then \\(r(a,b\\wedge c)=r(a,b)\\) for every \\(b\\).</p>",
+    "proof": "<p>Since \\(a\\wedge b\\le a\\le c\\), we have \\(a\\wedge(b\\wedge c)=a\\wedge b\\). Substituting in the definition of \\(r\\) gives equality.</p>"
   },
   {
     "id": "V025",
     "start": 150,
     "end": 151,
     "name": "MetricLattice.relVal_sup_sup_le",
-    "kind": "Lemma",
-    "title": "Joining both arguments with the same element",
-    "body": "<p>For a, b, c in a valued lattice,</p>\n<div class=\"formula\">r(a ∨ c, b ∨ c) ≤ r(a, b).</div>",
-    "proof": "<p>As c ≤ b ∨ c, <a href=\"#V023\">Lemma V023</a> gives r(a ∨ c, b ∨ c) = r(a, b ∨ c). Since b ≤ b ∨ c, this is at most r(a, b) by <a href=\"#V021\">Lemma V021</a>.</p>"
+    "kind": "Theorem",
+    "title": "Joining with a common element",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For any \\(a,b,c\\in L\\) one has \\(r(a\\vee c,b\\vee c)\\le r(a,b)\\).</p>",
+    "proof": "<p>Since \\(c\\le b\\vee c\\), <a href=\"#V023\">absorption in the first argument</a> gives \\(r(a\\vee c,b\\vee c)=r(a,b\\vee c)\\). By <a href=\"#V021\">monotonicity in the second argument</a> and \\(b\\le b\\vee c\\), the latter is at most \\(r(a,b)\\).</p>"
   },
   {
     "id": "V026",
     "start": 153,
     "end": 157,
     "name": "MetricLattice.relVal_inf_add_relVal_sup_le",
-    "kind": "Lemma",
-    "title": "A joint bound for the relative values of meets and joins",
-    "body": "<p>For a, b, a′, b′ in a valued lattice,</p>\n<div class=\"formula\">r(a ∧ a′, b ∧ b′) + r(a ∨ a′, b ∨ b′) ≤ r(a, b) + r(a′, b′).</div>",
-    "proof": "<p>Put x = a ∧ b, y = a′ ∧ b′ and z = (a ∨ a′) ∧ (b ∨ b′). Both x and y lie below each of the joins defining z, so x ∨ y ≤ z. Also (a ∧ a′) ∧ (b ∧ b′) = x ∧ y.</p>\n<p>Expand the left side by <a href=\"#V013\">Definition V013</a> and use the valuation identity of <a href=\"#V006\">Definition V006</a> for a, a′ to obtain</p>\n<div class=\"formula\">v(a) + v(a′) − v(x ∧ y) − v(z).</div>\n<p>By <a href=\"#V009\">Lemma V009</a>, v(z) ≥ v(x ∨ y). Replacing v(z) by this lower bound and applying the valuation identity to x, y bounds the expression above by v(a) + v(a′) − v(x) − v(y). This is r(a, b) + r(a′, b′) by <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Simultaneous comparison for meets and joins",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. For \\(a,b,a',b'\\in L\\),</p><div class=\"formula\">\\(r(a\\wedge a',b\\wedge b')+r(a\\vee a',b\\vee b')\\le r(a,b)+r(a',b').\\)</div>",
+    "proof": "<p>Set \\(p=a\\wedge b\\), \\(q=a'\\wedge b'\\). Then \\((a\\wedge a')\\wedge(b\\wedge b')=p\\wedge q\\), while \\(p\\vee q\\le(a\\vee a')\\wedge(b\\vee b')\\). Expanding the <a href=\"#V013\">two relative values</a>, applying <a href=\"#V009\">monotonicity</a> to the last comparison and using the <a href=\"#V006\">valuation identity</a> twice gives</p><div class=\"formula\">\\(\\begin{aligned}&amp;r(a\\wedge a',b\\wedge b')+r(a\\vee a',b\\vee b')\\\\&amp;\\quad\\le v(a)+v(a')-v(p\\wedge q)-v(p\\vee q)\\\\&amp;\\quad=v(a)+v(a')-v(p)-v(q)=r(a,b)+r(a',b').\\end{aligned}\\)</div>"
   },
   {
     "id": "V027",
     "start": 159,
     "end": 162,
     "name": "MetricLattice.relVal_finset_inf_le_sum",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "A finite meet in the second argument",
-    "body": "<p>Let L be a valued lattice with greatest element ⊤. For any finite subset S of an index set I, any a ∈ L and any family (b<sub>i</sub>) in L,</p>\n<div class=\"formula\">r(a, ⋀<sub>i ∈ S</sub> b<sub>i</sub>) ≤ ∑<sub>i ∈ S</sub> r(a, b<sub>i</sub>).</div>",
-    "proof": "<p>Apply the finite join bound for a subadditive function in the reverse order. Explicitly, the empty meet is ⊤ and r(a, ⊤) = 0 by <a href=\"#V016\">Lemma V016</a>. On adjoining a new index i to S, the meet becomes the meet of the old one with b<sub>i</sub>. By <a href=\"#V022\">Lemma V022</a> its relative value is bounded by the old relative value plus r(a, b<sub>i</sub>). Induction gives the stated sum.</p>"
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. Suppose \\(L\\) has a greatest element. For a finite set \\(S\\), \\(a\\in L\\) and a family \\(b_i\\in L\\),</p><div class=\"formula\">\\(r\\left(a,\\bigwedge_{i\\in S}b_i\\right)\\le\\sum_{i\\in S}r(a,b_i).\\)</div>",
+    "proof": "<p>The empty meet is \\(\\top\\), and \\(r(a,\\top)=0\\) by <a href=\"#V016\">vanishing</a>. Induct on the number of indices, using the <a href=\"#V022\">binary meet inequality</a> on the meet already formed and the new element. Each step adds at most the term for the new index.</p>"
   },
   {
     "id": "V028",
     "start": 164,
     "end": 169,
     "name": "MetricLattice.relVal_finset_sup_le_sum",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "A finite join in the first argument",
-    "body": "<p>Let L be a valued lattice with least element ⊥. For any finite subset S of an index set I, any family (a<sub>i</sub>) in L and any b ∈ L,</p>\n<div class=\"formula\">r(⋁<sub>i ∈ S</sub> a<sub>i</sub>, b) ≤ ∑<sub>i ∈ S</sub> r(a<sub>i</sub>, b).</div>",
-    "proof": "<p>The empty join is ⊥, and r(⊥, b) = 0 by <a href=\"#V016\">Lemma V016</a>. To prove subadditivity, use <a href=\"#V026\">Lemma V026</a> with the two pairs (x, b) and (y, b). Both b ∧ b and b ∨ b equal b, so</p>\n<div class=\"formula\">r(x ∧ y, b) + r(x ∨ y, b) ≤ r(x, b) + r(y, b).</div>\n<p>The first term is nonnegative by <a href=\"#V014\">Lemma V014</a>. Thus joining the previous join with a new element a<sub>i</sub> increases the bound by at most r(a<sub>i</sub>, b). The result follows by induction on S.</p>"
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. Suppose \\(L\\) has a least element. For a finite set \\(S\\), a family \\(a_i\\in L\\) and \\(b\\in L\\),</p><div class=\"formula\">\\(r\\left(\\bigvee_{i\\in S}a_i,b\\right)\\le\\sum_{i\\in S}r(a_i,b).\\)</div>",
+    "proof": "<p>By <a href=\"#V016\">vanishing</a>, \\(r(\\bot,b)=0\\), giving the empty case. Apply the <a href=\"#V026\">joint meet and join inequality</a> with the second entries both equal to \\(b\\). It gives</p><div class=\"formula\">\\(r(x\\wedge y,b)+r(x\\vee y,b)\\le r(x,b)+r(y,b).\\)</div><p>Drop the <a href=\"#V014\">nonnegative meet term</a> and iterate the resulting binary inequality to obtain the finite bound.</p>"
   },
   {
     "id": "V029",
     "start": 171,
     "end": 176,
     "name": "MetricLattice.relVal_map_le_mul",
-    "kind": "Lemma",
-    "title": "Bounding relative value under a monotone map",
-    "body": "<p>Let f ∶ L → L′ be a monotone map of valued lattices. Use v and r in the respective lattices. Let C be a real number satisfying</p>\n<div class=\"formula\">v(f(a)) − v(f(b)) ≤ C (v(a) − v(b))  whenever b ≤ a.</div>\n<p>Then for all a, b ∈ L,</p>\n<div class=\"formula\">r(f(a), f(b)) ≤ C r(a, b).</div>",
-    "proof": "<p>Since f(a ∧ b) ≤ f(b), <a href=\"#V021\">Lemma V021</a> gives r(f(a), f(b)) ≤ r(f(a), f(a ∧ b)). Since f(a ∧ b) ≤ f(a), <a href=\"#V018\">Lemma V018</a> identifies the latter with v(f(a)) − v(f(a ∧ b)). The assumed bound for a ∧ b ≤ a gives at most C (v(a) − v(a ∧ b)), which equals C r(a, b) by <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Controlling relative value by comparable pairs",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. Let \\(f\\colon L\\to L'\\) be a monotone map to another valued lattice, with valuation \\(v'\\) and relative value \\(r'\\). For some \\(C\\in\\mathbb R\\) suppose \\(v'(f(a))-v'(f(b))\\le C(v(a)-v(b))\\) whenever \\(b\\le a\\). Then \\(r'(f(a),f(b))\\le C r(a,b)\\) for every \\(a,b\\in L\\).</p>",
+    "proof": "<p>Monotonicity gives \\(f(a\\wedge b)\\le f(b)\\) and \\(f(a\\wedge b)\\le f(a)\\). Use <a href=\"#V021\">monotonicity of relative value</a> followed by <a href=\"#V018\">the interval formula</a> to obtain</p><div class=\"formula\">\\(\\begin{aligned}r'(f(a),f(b))&amp;\\le r'(f(a),f(a\\wedge b))\\\\&amp;=v'(f(a))-v'(f(a\\wedge b))\\\\&amp;\\le C(v(a)-v(a\\wedge b))=Cr(a,b).\\end{aligned}\\)</div>"
   },
   {
     "id": "V030",
     "start": 178,
     "end": 180,
     "name": "MetricLattice.relVal_map_le",
-    "kind": "Lemma",
-    "title": "Relative value under a valuation-preserving map",
-    "body": "<p>If f ∶ L → L′ is a monotone map of valued lattices and v(f(a)) = v(a) for every a ∈ L, then</p>\n<div class=\"formula\">r(f(a), f(b)) ≤ r(a, b)</div>\n<p>for all a, b ∈ L.</p>",
-    "proof": "<p>Use <a href=\"#V029\">Lemma V029</a> with C = 1. The hypothesis holds with equality because f preserves the values of both arguments.</p>"
+    "kind": "Theorem",
+    "title": "Monotone maps preserving the valuation",
+    "body": "<p>In a valued lattice \\(L\\) write \\(r\\) for the <a href=\"#V013\">relative value</a>. If \\(f\\) is a monotone map from \\(L\\) to a valued lattice \\(L'\\) with \\(v'(f(a))=v(a)\\) for all \\(a\\), then \\(r'(f(a),f(b))\\le r(a,b)\\) for every pair, where \\(r'\\) is relative value in \\(L'\\).</p>",
+    "proof": "<p>The difference of target values equals the difference of the source values for comparable pairs. Apply <a href=\"#V029\">the comparable-pair estimate</a> with \\(C=1\\).</p>"
   },
   {
     "id": "V031",
     "start": 186,
     "end": 187,
     "name": "MetricLattice.dist_of_le",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Distance along an order interval",
-    "body": "<p>If a ≤ b in a metric lattice, then d(a, b) = v(b) − v(a).</p>",
-    "proof": "<p>We have a ∨ b = b and a ∧ b = a. Substitute both equalities into the distance formula of <a href=\"#V007\">Definition V007</a>.</p>"
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a\\le b\\) one has \\(d(a,b)=v(b)-v(a)\\).</p>",
+    "proof": "<p>In the distance formula the join \\(a\\vee b\\) equals \\(b\\), and the meet \\(a\\wedge b\\) equals \\(a\\). Substituting gives the stated difference.</p>"
   },
   {
     "id": "V032",
     "start": 189,
     "end": 192,
     "name": "MetricLattice.dist_eq_dist_val",
-    "kind": "Lemma",
-    "title": "Distance between comparable elements",
-    "body": "<p>If a ≤ b or b ≤ a in a metric lattice, then</p>\n<div class=\"formula\">d(a, b) = |v(a) − v(b)|.</div>",
-    "proof": "<p>By symmetry of distance in both spaces, interchanging a and b reduces the proof to a ≤ b. Then d(a, b) = v(b) − v(a) by <a href=\"#V031\">Lemma V031</a>. This difference is nonnegative by <a href=\"#V009\">Lemma V009</a>, so it equals |v(b) − v(a)| = |v(a) − v(b)|.</p>"
+    "kind": "Theorem",
+    "title": "Distance on comparable elements",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b\\in L\\) satisfying \\(a\\le b\\) or \\(b\\le a\\),</p><div class=\"formula\">\\(d(a,b)=\\lvert v(a)-v(b)\\rvert.\\)</div>",
+    "proof": "<p>By symmetry of both sides we may take \\(a\\le b\\). The <a href=\"#V031\">interval distance</a> gives \\(v(b)-v(a)\\), which is nonnegative by <a href=\"#V009\">monotonicity</a>, hence equals the absolute difference.</p>"
   },
   {
     "id": "V033",
     "start": 194,
     "end": 195,
     "name": "MetricLattice.dist_eq_val_add_sub",
-    "kind": "Lemma",
-    "title": "Distance in terms of the value of the meet",
-    "body": "<p>For a, b in a metric lattice,</p>\n<div class=\"formula\">d(a, b) = v(a) + v(b) − 2v(a ∧ b).</div>",
-    "proof": "<p>By <a href=\"#V007\">Definition V007</a> the distance is v(a ∨ b) − v(a ∧ b). The identity of <a href=\"#V006\">Definition V006</a> gives v(a ∨ b) = v(a) + v(b) − v(a ∧ b). Substitution yields the formula.</p>"
+    "kind": "Theorem",
+    "title": "Distance in terms of the meet",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b\\in L\\), \\(d(a,b)=v(a)+v(b)-2v(a\\wedge b)\\).</p>",
+    "proof": "<p>The <a href=\"#V006\">valuation identity</a> gives \\(v(a\\vee b)=v(a)+v(b)-v(a\\wedge b)\\). Subtract the meet value again to compute the distance.</p>"
   },
   {
     "id": "V034",
     "start": 197,
     "end": 197,
     "name": "MetricLattice.relVal_eq_dist",
-    "kind": "Lemma",
-    "title": "Relative value as a distance",
-    "body": "<p>For a, b in a metric lattice, r(a, b) = d(a ∧ b, a).</p>",
-    "proof": "<p>Apply <a href=\"#V031\">Lemma V031</a> to a ∧ b ≤ a. The resulting difference v(a) − v(a ∧ b) is r(a, b) by <a href=\"#V013\">Definition V013</a>.</p>"
+    "kind": "Theorem",
+    "title": "Relative value as an interval length",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b\\in L\\) the <a href=\"#V013\">relative value</a> satisfies \\(r(a,b)=d(a\\wedge b,a)\\).</p>",
+    "proof": "<p>Apply <a href=\"#V031\">the interval distance formula</a> using \\(a\\wedge b\\le a\\). The result \\(v(a)-v(a\\wedge b)\\) is precisely \\(r(a,b)\\).</p>"
   },
   {
     "id": "V035",
     "start": 199,
     "end": 201,
     "name": "MetricLattice.dist_eq_relVal_add_relVal",
-    "kind": "Lemma",
-    "title": "Distance as a sum of relative values",
-    "body": "<p>For a, b in a metric lattice,</p>\n<div class=\"formula\">d(a, b) = r(a, b) + r(b, a).</div>",
-    "proof": "<p>Expand the distance using <a href=\"#V007\">Definition V007</a> and both relative values using <a href=\"#V013\">Definition V013</a>. Since b ∧ a = a ∧ b, the equality to be proved is</p>\n<div class=\"formula\">v(a ∨ b) − v(a ∧ b) = v(a) + v(b) − 2v(a ∧ b).</div>\n<p>This is the valuation identity of <a href=\"#V006\">Definition V006</a> with 2v(a ∧ b) subtracted from both sides.</p>"
+    "kind": "Theorem",
+    "title": "Distance from the two relative values",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For any \\(a,b\\in L\\), with \\(r\\) the <a href=\"#V013\">relative value</a>,</p><div class=\"formula\">\\(d(a,b)=r(a,b)+r(b,a).\\)</div>",
+    "proof": "<p>Expanding both terms on the right gives \\(v(a)+v(b)-2v(a\\wedge b)\\). The <a href=\"#V006\">valuation identity</a> changes this to \\(v(a\\vee b)-v(a\\wedge b)\\), the defining distance.</p>"
   },
   {
     "id": "V036",
     "start": 203,
     "end": 205,
     "name": "MetricLattice.abs_val_sub_val_le",
-    "kind": "Lemma",
-    "title": "The difference of values is bounded by distance",
-    "body": "<p>For a, b in a metric lattice,</p>\n<div class=\"formula\">|v(a) − v(b)| ≤ d(a, b).</div>",
-    "proof": "<p>Put x = r(a, b) and y = r(b, a). By <a href=\"#V019\">Lemma V019</a> the difference of the values is x − y, and by <a href=\"#V035\">Lemma V035</a> the distance is x + y. We have x, y ≥ 0 by <a href=\"#V014\">Lemma V014</a>. Thus −(x + y) ≤ x − y by nonnegativity of x, and x − y ≤ x + y by nonnegativity of y.</p>"
+    "kind": "Theorem",
+    "title": "Variation of the valuation along a pair",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b\\in L\\), \\(\\lvert v(a)-v(b)\\rvert\\le d(a,b)\\).</p>",
+    "proof": "<p>By the <a href=\"#V019\">difference identity</a>, the expression inside the absolute value is \\(r(a,b)-r(b,a)\\). Both terms are <a href=\"#V014\">nonnegative</a>, so the absolute difference is at most their sum, which <a href=\"#V035\">equals the distance</a>.</p>"
   },
   {
     "id": "V037",
     "start": 207,
     "end": 210,
     "name": "MetricLattice.dist_sup_add_dist_inf_le",
-    "kind": "Lemma",
-    "title": "A joint distance bound for joins and meets",
-    "body": "<p>For a, b, a′, b′ in a metric lattice,</p>\n<div class=\"formula\">d(a ∨ a′, b ∨ b′) + d(a ∧ a′, b ∧ b′) ≤ d(a, b) + d(a′, b′).</div>",
-    "proof": "<p>Write each distance as the sum of the two relative values in <a href=\"#V035\">Lemma V035</a>. Apply <a href=\"#V026\">Lemma V026</a> to the pairs (a, b), (a′, b′) and then to (b, a), (b′, a′). The two bounds have right sides r(a, b) + r(a′, b′) and r(b, a) + r(b′, a′). Adding the bounds gives the result.</p>"
+    "kind": "Theorem",
+    "title": "The combined distance bound for joins and meets",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b,a',b'\\in L\\) one has</p><div class=\"formula\">\\(d(a\\vee a',b\\vee b')+d(a\\wedge a',b\\wedge b')\\le d(a,b)+d(a',b').\\)</div>",
+    "proof": "<p>Apply the <a href=\"#V026\">joint relative value inequality</a> to \\((a,b),(a',b')\\) and then to \\((b,a),(b',a')\\). Add the two inequalities. Each relative value is now paired with its reverse, so <a href=\"#V035\">their sums are the corresponding distances</a>.</p>"
   },
   {
     "id": "V038",
     "start": 212,
     "end": 213,
     "name": "MetricLattice.dist_sup_sup_le_add",
-    "kind": "Lemma",
-    "title": "Distance between joins",
-    "body": "<p>For a, b, a′, b′ in a metric lattice,</p>\n<div class=\"formula\">d(a ∨ a′, b ∨ b′) ≤ d(a, b) + d(a′, b′).</div>",
-    "proof": "<p>Drop the nonnegative distance d(a ∧ a′, b ∧ b′) from the left side of <a href=\"#V037\">Lemma V037</a>.</p>"
+    "kind": "Theorem",
+    "title": "Joint distance bound for joins",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b,a',b'\\in L\\), \\(d(a\\vee a',b\\vee b')\\le d(a,b)+d(a',b')\\).</p>",
+    "proof": "<p>Remove the nonnegative distance between the two meets from the left side of the <a href=\"#V037\">combined bound</a>.</p>"
   },
   {
     "id": "V039",
     "start": 215,
     "end": 216,
     "name": "MetricLattice.dist_inf_inf_le_add",
-    "kind": "Lemma",
-    "title": "Distance between meets",
-    "body": "<p>For a, b, a′, b′ in a metric lattice,</p>\n<div class=\"formula\">d(a ∧ a′, b ∧ b′) ≤ d(a, b) + d(a′, b′).</div>",
-    "proof": "<p>Drop the nonnegative distance d(a ∨ a′, b ∨ b′) from the left side of <a href=\"#V037\">Lemma V037</a>.</p>"
+    "kind": "Theorem",
+    "title": "Joint distance bound for meets",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For \\(a,b,a',b'\\in L\\), \\(d(a\\wedge a',b\\wedge b')\\le d(a,b)+d(a',b')\\).</p>",
+    "proof": "<p>The <a href=\"#V037\">combined bound</a> controls this distance plus the distance of the joins. The latter is nonnegative, so the desired bound follows.</p>"
   },
   {
     "id": "V040",
     "start": 218,
     "end": 219,
     "name": "MetricLattice.lipschitzWith_val",
-    "kind": "Lemma",
-    "title": "The valuation is 1-Lipschitz",
-    "body": "<p>For a metric lattice L, the valuation v ∶ L → ℝ is 1-Lipschitz.</p>",
-    "proof": "<p>Real distance is absolute difference, so <a href=\"#V036\">Lemma V036</a> gives the 1-Lipschitz bound.</p>"
+    "kind": "Theorem",
+    "title": "The valuation is Lipschitz",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). The map \\(v\\colon L\\to\\mathbb R\\) is \\(1\\)-Lipschitz.</p>",
+    "proof": "<p>The real distance between \\(v(a)\\) and \\(v(b)\\) is their absolute difference, <a href=\"#V036\">bounded by \\(d(a,b)\\)</a> for every pair. This is the Lipschitz inequality with constant one.</p>"
   },
   {
     "id": "V041",
     "start": 221,
     "end": 222,
     "name": "MetricLattice.lipschitzWith_val_inf",
-    "kind": "Lemma",
-    "title": "The value of a meet is 1-Lipschitz in one argument",
-    "body": "<p>For each u in a metric lattice L, the function a ↦ v(u ∧ a) from L to ℝ is 1-Lipschitz.</p>",
-    "proof": "<p>Apply <a href=\"#V036\">Lemma V036</a> to u ∧ a and u ∧ b, then <a href=\"#V039\">Lemma V039</a> with the first coordinate fixed at u. This gives</p>\n<div class=\"formula\">|v(u ∧ a) − v(u ∧ b)| ≤ d(u ∧ a, u ∧ b) ≤ d(u, u) + d(a, b) = d(a, b).</div>"
+    "kind": "Theorem",
+    "title": "Valuation after a fixed meet is Lipschitz",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). For every \\(u\\in L\\) the function \\(a\\mapsto v(u\\wedge a)\\) is \\(1\\)-Lipschitz.</p>",
+    "proof": "<p>By <a href=\"#V036\">variation of the valuation</a> and <a href=\"#V039\">the distance bound for meets</a>,</p><div class=\"formula\">\\(\\lvert v(u\\wedge a)-v(u\\wedge b)\\rvert\\le d(u\\wedge a,u\\wedge b)\\le d(u,u)+d(a,b)=d(a,b).\\)</div>"
   },
   {
     "id": "V042",
     "start": 224,
     "end": 224,
     "name": "MetricLattice.continuous_val",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Continuity of the valuation",
-    "body": "<p>The valuation v ∶ L → ℝ of a metric lattice is continuous.</p>",
-    "proof": "<p>By <a href=\"#V040\">Lemma V040</a> the valuation is Lipschitz, hence continuous.</p>"
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). The valuation \\(v\\colon L\\to\\mathbb R\\) is continuous.</p>",
+    "proof": "<p>It is <a href=\"#V040\">\\(1\\)-Lipschitz</a>, so a change in the input by a distance less than \\(\\varepsilon\\) changes its value by less than \\(\\varepsilon\\).</p>"
   },
   {
     "id": "V043",
     "start": 226,
     "end": 227,
-    "name": "instance : TopologicalLattice L",
-    "kind": "Proposition",
-    "title": "The topology of a metric lattice",
-    "body": "<p>Every metric lattice is a topological lattice. In particular, join and meet are jointly continuous.</p>",
-    "proof": "<p>The two inequalities required in <a href=\"#V003\">Lemma V003</a> are precisely those of <a href=\"#V038\">Lemma V038</a> and <a href=\"#V039\">Lemma V039</a>.</p>"
+    "name": "Instance at 226",
+    "kind": "Instance",
+    "title": "Continuity of the lattice operations",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). Then \\(L\\) is a topological lattice.</p>",
+    "proof": "<p>The <a href=\"#V038\">join bound</a> and <a href=\"#V039\">meet bound</a> are precisely the two hypotheses of the <a href=\"#V003\">distance criterion for topological lattices</a>. Thus both operations are jointly continuous.</p>"
   },
   {
     "id": "V044",
     "start": 229,
     "end": 231,
     "name": "MetricLattice.continuous_relVal",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Joint continuity of relative value",
-    "body": "<p>On a metric lattice L, the function (a, b) ↦ r(a, b) from L × L to ℝ is continuous.</p>",
-    "proof": "<p>By <a href=\"#V013\">Definition V013</a> this function is the difference between (a, b) ↦ v(a) and (a, b) ↦ v(a ∧ b). The first projection is continuous, and so is the meet by <a href=\"#V043\">Proposition V043</a>. Composing with the continuous valuation of <a href=\"#V042\">Lemma V042</a> and subtracting gives continuity.</p>"
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). The <a href=\"#V013\">relative value</a> \\(r\\colon L\\times L\\to\\mathbb R\\) is continuous.</p>",
+    "proof": "<p>Both the projection \\((a,b)\\mapsto a\\) and <a href=\"#V043\">the meet operation</a> are continuous. Compose each with the <a href=\"#V042\">continuous valuation</a> and subtract. This yields \\(v(a)-v(a\\wedge b)=r(a,b)\\).</p>"
   },
   {
     "id": "V045",
     "start": 233,
     "end": 236,
     "name": "Filter.Tendsto.relVal",
-    "kind": "Lemma",
-    "title": "Limits of relative values",
-    "body": "<p>Let ℱ be a filter on a set I and let x, y ∶ I → L take values in a metric lattice. If x<sub>i</sub> → a and y<sub>i</sub> → b along ℱ, then r(x<sub>i</sub>, y<sub>i</sub>) → r(a, b) along ℱ.</p>",
-    "proof": "<p>The two convergences give (x<sub>i</sub>, y<sub>i</sub>) → (a, b) in L × L along ℱ. Compose with the function of <a href=\"#V044\">Lemma V044</a>, which is continuous at (a, b).</p>"
+    "kind": "Theorem",
+    "title": "Passing relative values to a limit",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). Let \\(u,w\\colon I\\to L\\) converge to \\(a,b\\) respectively along a filter \\(\\mathcal F\\) on \\(I\\). Then \\(r(u(i),w(i))\\to r(a,b)\\) along \\(\\mathcal F\\).</p>",
+    "proof": "<p>The pair \\((u(i),w(i))\\) converges to \\((a,b)\\) in the product topology. Composition with the <a href=\"#V044\">continuous relative value</a> preserves this convergence.</p>"
   },
   {
     "id": "V046",
     "start": 238,
     "end": 241,
-    "name": "instance : OrderClosedTopology L",
-    "kind": "Proposition",
+    "name": "Instance at 238",
+    "kind": "Instance",
     "title": "Closedness of the order relation",
-    "body": "<p>For a metric lattice L, the set of pairs (a, b) ∈ L × L with a ≤ b is closed.</p>",
-    "proof": "<p>By <a href=\"#V016\">Lemma V016</a> this is the set on which r(a, b) and the constant function 0 agree. Both are continuous by <a href=\"#V044\">Lemma V044</a> and continuity of constant functions. Their equality set is closed because ℝ is Hausdorff.</p>"
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). The subset \\(\\{(a,b)\\in L\\times L:a\\le b\\}\\) is closed.</p>",
+    "proof": "<p>By the <a href=\"#V016\">vanishing criterion</a>, the order relation is the inverse image of \\(\\{0\\}\\) under \\(r\\). The singleton is closed in \\(\\mathbb R\\) and \\(r\\) is <a href=\"#V044\">continuous</a>, giving the result.</p>"
   },
   {
     "id": "V047",
     "start": 243,
     "end": 248,
     "name": "MetricLattice.lipschitzWith_of_val_sub_le",
-    "kind": "Lemma",
-    "title": "A Lipschitz criterion using comparable elements",
-    "body": "<p>Let f ∶ L → L′ be a monotone map between metric lattices. Suppose C ∈ ℝ satisfies</p>\n<div class=\"formula\">v(f(a)) − v(f(b)) ≤ C (v(a) − v(b))  whenever b ≤ a.</div>\n<p>Then f is Lipschitz with constant max(C, 0). The hypothesis allows an arbitrary real C.</p>",
-    "proof": "<p>Using <a href=\"#V035\">Lemma V035</a> in both lattices and <a href=\"#V029\">Lemma V029</a> in both directions, we obtain</p>\n<div class=\"formula\">d(f(a), f(b)) = r(f(a), f(b)) + r(f(b), f(a))</div>\n<div class=\"formula\">≤ C r(a, b) + C r(b, a) = C d(a, b).</div>\n<p>As d(a, b) ≥ 0, the last expression is at most max(C, 0) d(a, b).</p>"
+    "kind": "Theorem",
+    "title": "A Lipschitz criterion on comparable pairs",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). Let \\(f\\colon L\\to L'\\) be monotone into another metric lattice with valuation \\(v'\\) and distance \\(d'\\). Suppose for \\(C\\in\\mathbb R\\) that \\(v'(f(a))-v'(f(b))\\le C(v(a)-v(b))\\) whenever \\(b\\le a\\). Then \\(f\\) is Lipschitz with constant \\(\\max\\{C,0\\}\\).</p>",
+    "proof": "<p>Apply <a href=\"#V029\">control of relative values</a> in both orders. The <a href=\"#V035\">distance decomposition</a> gives</p><div class=\"formula\">\\(\\begin{aligned}d'(f(a),f(b))&amp;=r'(f(a),f(b))+r'(f(b),f(a))\\\\&amp;\\le C(r(a,b)+r(b,a))=Cd(a,b).\\end{aligned}\\)</div><p>Since distances are nonnegative, replacing \\(C\\) by its nonnegative part gives the asserted Lipschitz bound.</p>"
   },
   {
     "id": "V048",
     "start": 250,
     "end": 256,
-    "name": "instance : MetricLattice Lᵒᵈ",
-    "kind": "Construction",
-    "title": "The order dual of a metric lattice",
-    "body": "<p>For a metric lattice L, give the order dual L<sup>op</sup> the original metric and the valuation v<sup>op</sup>(a) = −v(a). This makes L<sup>op</sup> a metric lattice.</p>",
-    "proof": "<p>Duality exchanges join and meet. By the identity of <a href=\"#V006\">Definition V006</a>,</p>\n<div class=\"formula\">−v(a ∧ b) − v(a ∨ b) = −v(a) − v(b),</div>\n<p>which is the dual valuation identity. The dual value of the dual join minus that of the dual meet is</p>\n<div class=\"formula\">−v(a ∧ b) − (−v(a ∨ b)) = v(a ∨ b) − v(a ∧ b) = d(a, b).</div>\n<p>This is the required metric identity, which also gives strict increase by <a href=\"#V007\">Definition V007</a>.</p>"
+    "name": "Instance at 250",
+    "kind": "Instance",
+    "title": "The dual metric lattice",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). The order dual \\(L^{\\mathrm{op}}\\) is a metric lattice with distance \\(d\\) and valuation \\(-v\\).</p>",
+    "proof": "<p>Reversing the order exchanges meet and join. Therefore \\(-v\\) is strictly increasing on the dual, and its <a href=\"#V006\">valuation identity</a> is obtained by negating the original one and interchanging the summands. The dual distance formula gives \\(-v(a\\wedge b)+v(a\\vee b)=d(a,b)\\), so the old metric works unchanged.</p>"
   },
   {
     "id": "V049",
     "start": 260,
     "end": 260,
-    "name": "instance : CompleteSpace Lᵒᵈ",
-    "kind": "Lemma",
-    "title": "Metric completeness of the order dual",
-    "body": "<p>If a metric lattice L is complete as a metric space, then so is L<sup>op</sup>.</p>",
-    "proof": "<p>The metric in <a href=\"#V048\">Construction V048</a> is unchanged. The same Cauchy filters therefore have the same limits in L and its order dual.</p>"
+    "name": "Instance at 260",
+    "kind": "Instance",
+    "title": "Metric completeness in the dual order",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with valuation \\(v\\) and distance \\(d\\). If \\(L\\) is complete as a metric space, its order dual is complete as a metric space too.</p>",
+    "proof": "<p>The <a href=\"#V048\">dual construction</a> leaves all distances unchanged. Thus its Cauchy sequences and their limits are exactly those for the original metric.</p>"
   },
   {
     "id": "V050",
@@ -495,9 +495,9 @@
     "end": 276,
     "name": "MetricLattice.exists_tendsto_of_antitone",
     "kind": "Theorem",
-    "title": "Convergence of decreasing nets with values bounded below",
-    "body": "<p>Let L be a metric lattice complete as a metric space, and let I be a nonempty directed preorder. Let u ∶ I → L be order reversing. If some C ∈ ℝ satisfies C ≤ v(u<sub>i</sub>) for all i, then u converges to an element of L along the filter of upper tails in I.</p>",
-    "proof": "<p>It suffices by metric completeness to prove the tail filter of the net is Cauchy. The filter is proper because I is nonempty and directed. Fix η &gt; 0 and put t = inf<sub>i ∈ I</sub> v(u<sub>i</sub>). The values form a nonempty set bounded below by C. Choose n with v(u<sub>n</sub>) &lt; t + η/2, which is possible by the defining property of the infimum.</p>\n<p>For j ≥ n one has u<sub>j</sub> ≤ u<sub>n</sub>. Hence by <a href=\"#V031\">Lemma V031</a>,</p>\n<div class=\"formula\">d(u<sub>j</sub>, u<sub>n</sub>) = v(u<sub>n</sub>) − v(u<sub>j</sub>) ≤ v(u<sub>n</sub>) − t &lt; η/2.</div>\n<p>The ball of radius η/2 centered at u<sub>n</sub> therefore contains a tail of the net. Any two points of this ball have distance less than η by the triangle inequality. This proves the Cauchy condition.</p>"
+    "title": "Convergence of decreasing families bounded in value",
+    "body": "<p>Let \\(L\\) be a metric lattice whose metric space is complete, with valuation \\(v\\). Let \\(I\\) be a nonempty directed preorder and \\(u\\colon I\\to L\\) order reversing. Suppose \\(C\\le v(u_i)\\) for all \\(i\\) and some \\(C\\in\\mathbb R\\). Then \\(u_i\\) converges along the filter of tails to an element of \\(L\\).</p>",
+    "proof": "<p>Let \\(m=\\inf_i v(u_i)\\), a real number by nonemptiness and the lower bound. Given \\(\\varepsilon&gt;0\\), choose \\(n\\) with \\(v(u_n)&lt;m+\\varepsilon/2\\). For \\(j\\ge n\\), \\(u_j\\le u_n\\), so the <a href=\"#V031\">interval distance</a> gives</p><div class=\"formula\">\\(d(u_j,u_n)=v(u_n)-v(u_j)\\le v(u_n)-m&lt;\\varepsilon/2.\\)</div><p>Hence any two elements of that tail are at distance less than \\(\\varepsilon\\). The tail filter is proper by directedness and nonemptiness, so this is a Cauchy net. Metric completeness supplies its limit.</p>"
   },
   {
     "id": "V051",
@@ -505,29 +505,29 @@
     "end": 280,
     "name": "MetricLattice.exists_tendsto_of_monotone",
     "kind": "Theorem",
-    "title": "Convergence of increasing nets with values bounded above",
-    "body": "<p>Let L be a metric lattice complete as a metric space, and let I be a nonempty directed preorder. Let u ∶ I → L be order preserving. If some C ∈ ℝ satisfies v(u<sub>i</sub>) ≤ C for all i, then u converges to an element of L along the filter of upper tails in I.</p>",
-    "proof": "<p>Pass to the order dual of <a href=\"#V048\">Construction V048</a>, which is metrically complete by <a href=\"#V049\">Lemma V049</a>. The same net is order reversing there and its values −v(u<sub>i</sub>) are bounded below by −C. Apply <a href=\"#V050\">Theorem V050</a>. The metric is unchanged, so this is convergence in L.</p>"
+    "title": "Convergence of increasing families bounded in value",
+    "body": "<p>Let \\(L\\) be a metric lattice whose metric space is complete, with valuation \\(v\\). Let \\(I\\) be a nonempty directed preorder and \\(u\\colon I\\to L\\) increasing in the weak sense. Suppose \\(v(u_i)\\le C\\) for all \\(i\\) and some real \\(C\\). Then \\(u_i\\) converges along the filter of tails.</p>",
+    "proof": "<p>View the same net in the <a href=\"#V048\">order dual</a>, whose valuation is \\(-v\\) and whose metric is <a href=\"#V049\">complete</a>. There the net is decreasing and the values are bounded below by \\(-C\\). Apply the <a href=\"#V050\">decreasing convergence theorem</a>. The distance and hence the limit notion are unchanged.</p>"
   },
   {
     "id": "V052",
     "start": 284,
     "end": 291,
-    "name": "instance : SupConvergenceClass L",
-    "kind": "Proposition",
-    "title": "Convergence to a least upper bound",
-    "body": "<p>Let L be a metric lattice complete as a metric space. If a is a least upper bound of S ⊆ L, then the inclusion S → L tends to a along the filter generated by the upper tails {y ∈ S ∣ x ≤ y} for x ∈ S.</p>",
-    "proof": "<p>If the filter is improper, every set belongs to it, so convergence is automatic. Otherwise S is nonempty and directed in the induced order. The inclusion is monotone, and v(x) ≤ v(a) for x ∈ S by <a href=\"#V009\">Lemma V009</a>. By <a href=\"#V051\">Theorem V051</a> it converges to some b ∈ L.</p>\n<p>The limit of this monotone net is a least upper bound of its range. Indeed, for each x ∈ S the net is eventually at least x, so x ≤ b by the closed order of <a href=\"#V046\">Proposition V046</a>. For any upper bound c of S the entire net is at most c, hence b ≤ c by the same closedness. The range is S, so uniqueness of the least upper bound gives a = b.</p>"
+    "name": "Instance at 284",
+    "kind": "Instance",
+    "title": "Approaching a supremum from within a set",
+    "body": "<p>Let \\(L\\) be a metric lattice whose metric space is complete, with valuation \\(v\\). For any \\(S\\subseteq L\\) with least upper bound \\(a\\), the inclusion \\(S\\to L\\) converges to \\(a\\) along the filter of upper tails of \\(S\\).</p>",
+    "proof": "<p>If the tail filter is improper, convergence is automatic. Otherwise \\(S\\) is nonempty and directed. Its inclusion is monotone and the values are bounded by \\(v(a)\\) by <a href=\"#V009\">monotonicity</a>. The <a href=\"#V051\">increasing convergence theorem</a> gives a limit \\(b\\). By <a href=\"#V046\">closedness of the order</a>, every \\(x\\in S\\) satisfies \\(x\\le b\\) since this holds against the entire tail above \\(x\\). Also \\(b\\le z\\) for every upper bound \\(z\\) by the same closedness. Thus \\(b\\) is a least upper bound and equals \\(a\\).</p>"
   },
   {
     "id": "V053",
     "start": 293,
     "end": 294,
-    "name": "instance : InfConvergenceClass L",
-    "kind": "Proposition",
-    "title": "Convergence to a greatest lower bound",
-    "body": "<p>Let L be a metric lattice complete as a metric space. If a is a greatest lower bound of S ⊆ L, then the inclusion S → L tends to a along the filter generated by the lower tails {y ∈ S ∣ y ≤ x} for x ∈ S.</p>",
-    "proof": "<p>Use <a href=\"#V052\">Proposition V052</a> on the order dual of <a href=\"#V048\">Construction V048</a>, which is complete as a metric space by <a href=\"#V049\">Lemma V049</a>. There a is a least upper bound and upper tails are precisely the original lower tails. The topology is unchanged.</p>"
+    "name": "Instance at 293",
+    "kind": "Instance",
+    "title": "Approaching an infimum from within a set",
+    "body": "<p>Let \\(L\\) be a metric lattice whose metric space is complete, with valuation \\(v\\). For any \\(S\\subseteq L\\) with greatest lower bound \\(a\\), the inclusion \\(S\\to L\\) converges to \\(a\\) along the filter of lower tails of \\(S\\).</p>",
+    "proof": "<p>Use the <a href=\"#V052\">supremum convergence result</a> in the <a href=\"#V048\">dual metric lattice</a>, which is <a href=\"#V049\">metrically complete</a>. The dual supremum is the original infimum, and upper tails in the dual are lower tails for the original order.</p>"
   },
   {
     "id": "V054",
@@ -535,19 +535,19 @@
     "end": 303,
     "name": "MetricLattice.exists_isLUB",
     "kind": "Theorem",
-    "title": "Least upper bounds in a bounded metric lattice",
-    "body": "<p>If a metric lattice L has a least and a greatest element and is complete as a metric space, then every subset S ⊆ L has a least upper bound.</p>",
-    "proof": "<p>If S is empty, ⊥ is its least upper bound. Otherwise let T be the closure of S under binary joins, consisting of joins of nonempty finite subsets of S. It contains S, so it is nonempty. It is directed because x ∨ y ∈ T is an upper bound in T for x, y ∈ T.</p>\n<p>The inclusion T → L is monotone and its values are bounded above by v(⊤) by <a href=\"#V009\">Lemma V009</a>. Thus it converges to some b by <a href=\"#V051\">Theorem V051</a>. By closedness of the order in <a href=\"#V046\">Proposition V046</a>, each x ∈ T is at most b since the net is eventually at least x. Any upper bound of T bounds the whole net and hence also b. Thus b is a least upper bound of T.</p>\n<p>The sets S and T have the same upper bounds. An upper bound of T bounds S by inclusion, and an upper bound of S remains an upper bound upon taking binary joins, so it bounds T. Therefore b is a least upper bound of S.</p>"
+    "title": "Existence of arbitrary suprema in a bounded metric lattice",
+    "body": "<p>Let \\(L\\) be a metric lattice whose metric space is complete, with valuation \\(v\\). If \\(L\\) has both a least and a greatest element, every subset \\(S\\subseteq L\\) has a least upper bound.</p>",
+    "proof": "<p>For the empty subset use \\(\\bot\\). Otherwise take the closure \\(J\\) of \\(S\\) under finite nonempty joins. It is nonempty and directed, and its inclusion is monotone with values bounded by \\(v(\\top)\\) by <a href=\"#V009\">monotonicity</a>. The <a href=\"#V051\">increasing convergence theorem</a> yields a limit \\(b\\). Every element of \\(J\\) lies below \\(b\\), as its upper tail does in the limit by <a href=\"#V046\">closedness of the order</a>. Every upper bound of \\(J\\) is above \\(b\\) by the same closedness. Thus \\(b\\) is the supremum of \\(J\\). The upper bounds of \\(S\\) and of \\(J\\) coincide because upper bounds are preserved by finite joins, proving the claim.</p>"
   },
   {
     "id": "V055",
     "start": 311,
     "end": 322,
     "name": "CompleteMetricLattice.ofBounded",
-    "kind": "Construction",
-    "title": "The complete lattice structure from metric completeness",
-    "body": "<p>Let L be a metric lattice with least element ⊥ and greatest element ⊤. Suppose L is complete as a metric space and v(⊥) = 0. Keeping its given order, binary lattice operations, bounds, valuation and metric, one can give L the structure of a complete metric lattice.</p>",
-    "proof": "<p>For every S ⊆ L choose a least upper bound by <a href=\"#V054\">Theorem V054</a> and take this element as sup S. Write B for the set of all lower bounds of S and define inf S = sup B.</p>\n<p>Each s ∈ S is an upper bound of B, so sup B ≤ s. Hence sup B itself is a lower bound of S. Every lower bound of S belongs to B and is at most sup B. This proves the greatest lower bound property. These choices give all suprema and infima, and the assumed normalization and metric completeness supply the remaining conditions of <a href=\"#V008\">Definition V008</a>.</p>"
+    "kind": "Definition",
+    "title": "Order completeness from boundedness and metric completeness",
+    "body": "<p>Let \\(L\\) be a bounded lattice carrying a metric lattice structure with \\(v(\\bot)=0\\). If its metric space is complete, give \\(L\\) the structure of a <a href=\"#V008\">complete metric lattice</a> by taking the supremum of each subset and taking its infimum to be the supremum of its lower bounds.</p>",
+    "proof": "<p>By <a href=\"#V054\">existence of suprema</a>, each subset and each set of lower bounds has a supremum. For \\(S\\subseteq L\\), every \\(s\\in S\\) is an upper bound on the lower bounds of \\(S\\), so their supremum is at most \\(s\\). This supremum is thus a lower bound itself, and is the greatest one. These operations supply a complete lattice, with the inherited metric, completeness and normalization required by the definition.</p>"
   },
   {
     "id": "V056",
@@ -555,8 +555,8 @@
     "end": 324,
     "name": "CompleteMetricLattice.mass",
     "kind": "Definition",
-    "title": "Mass",
-    "body": "<p>The <em>mass</em> of a complete metric lattice L as in <a href=\"#V008\">Definition V008</a> is the real number</p>\n<div class=\"formula\">m(L) = v(⊤).</div>",
+    "title": "Mass of a complete metric lattice",
+    "body": "<p>For a <a href=\"#V008\">complete metric lattice</a> \\(L\\) define its mass by \\(m(L)=v(\\top)\\). Since \\(v(\\bot)=0\\), this records the total change of value across the entire order interval.</p>",
     "proof": ""
   },
   {
@@ -564,70 +564,70 @@
     "start": 328,
     "end": 328,
     "name": "CompleteMetricLattice.val_top",
-    "kind": "Lemma",
-    "title": "The value of the greatest element",
-    "body": "<p>In a complete metric lattice L, one has v(⊤) = m(L).</p>",
-    "proof": "<p>This is <a href=\"#V056\">Definition V056</a>.</p>"
+    "kind": "Theorem",
+    "title": "The top value",
+    "body": "<p>In a complete metric lattice \\(L\\) the value of the greatest element is \\(v(\\top)=m(L)\\).</p>",
+    "proof": "<p>This is exactly the <a href=\"#V056\">definition of mass</a>.</p>"
   },
   {
     "id": "V058",
     "start": 330,
     "end": 331,
     "name": "CompleteMetricLattice.val_nonneg",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Nonnegativity of the valuation",
-    "body": "<p>For every element a of a complete metric lattice, 0 ≤ v(a).</p>",
-    "proof": "<p>By <a href=\"#V008\">Definition V008</a> one has v(⊥) = 0, and by <a href=\"#V009\">Lemma V009</a> the inequality ⊥ ≤ a gives v(⊥) ≤ v(a).</p>"
+    "body": "<p>Every element \\(a\\) of a <a href=\"#V008\">complete metric lattice</a> satisfies \\(0\\le v(a)\\).</p>",
+    "proof": "<p>From \\(\\bot\\le a\\) and <a href=\"#V009\">monotonicity</a> we have \\(v(\\bot)\\le v(a)\\). The normalization \\(v(\\bot)=0\\) gives the result.</p>"
   },
   {
     "id": "V059",
     "start": 333,
     "end": 334,
     "name": "CompleteMetricLattice.val_le_mass",
-    "kind": "Lemma",
-    "title": "The valuation is bounded by the mass",
-    "body": "<p>For a in a complete metric lattice L, one has v(a) ≤ m(L).</p>",
-    "proof": "<p>Apply <a href=\"#V009\">Lemma V009</a> to a ≤ ⊤ and use <a href=\"#V056\">Definition V056</a> to replace v(⊤) by m(L).</p>"
+    "kind": "Theorem",
+    "title": "The mass bounds every value",
+    "body": "<p>In a complete metric lattice \\(L\\), each \\(a\\in L\\) satisfies \\(v(a)\\le m(L)\\).</p>",
+    "proof": "<p>Apply <a href=\"#V009\">monotonicity</a> to \\(a\\le\\top\\) and use <a href=\"#V056\">the definition of mass</a> to write \\(v(\\top)=m(L)\\).</p>"
   },
   {
     "id": "V060",
     "start": 336,
     "end": 336,
     "name": "CompleteMetricLattice.mass_nonneg",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Nonnegativity of mass",
-    "body": "<p>For a complete metric lattice L, one has 0 ≤ m(L).</p>",
-    "proof": "<p>Apply <a href=\"#V058\">Lemma V058</a> to ⊤ and use <a href=\"#V056\">Definition V056</a>.</p>"
+    "body": "<p>For a complete metric lattice \\(L\\), \\(0\\le m(L)\\).</p>",
+    "proof": "<p>Apply <a href=\"#V058\">nonnegativity of the valuation</a> to \\(\\top\\) and substitute <a href=\"#V056\">the mass</a> for its value.</p>"
   },
   {
     "id": "V061",
     "start": 338,
     "end": 339,
     "name": "CompleteMetricLattice.eq_bot_of_val_nonpos",
-    "kind": "Lemma",
-    "title": "Recognizing the least element by its value",
-    "body": "<p>If a belongs to a complete metric lattice and v(a) ≤ 0, then a = ⊥.</p>",
-    "proof": "<p>The hypothesis says v(a) ≤ v(⊥) by <a href=\"#V008\">Definition V008</a>. Since ⊥ ≤ a, <a href=\"#V010\">Lemma V010</a> gives ⊥ = a. Reversing the equality gives the conclusion.</p>"
+    "kind": "Theorem",
+    "title": "Detecting the bottom by its value",
+    "body": "<p>If \\(a\\) in a <a href=\"#V008\">complete metric lattice</a> satisfies \\(v(a)\\le0\\), then \\(a=\\bot\\).</p>",
+    "proof": "<p>We have \\(\\bot\\le a\\) and \\(v(a)\\le0=v(\\bot)\\). Apply the <a href=\"#V010\">equality criterion for comparable elements</a>.</p>"
   },
   {
     "id": "V062",
     "start": 341,
     "end": 341,
     "name": "CompleteMetricLattice.eq_top_of_mass_le",
-    "kind": "Lemma",
-    "title": "Recognizing the greatest element by its value",
-    "body": "<p>If a belongs to a complete metric lattice L and m(L) ≤ v(a), then a = ⊤.</p>",
-    "proof": "<p>We have a ≤ ⊤ and v(⊤) = m(L) ≤ v(a) by <a href=\"#V056\">Definition V056</a> and the hypothesis. Apply <a href=\"#V010\">Lemma V010</a>.</p>"
+    "kind": "Theorem",
+    "title": "Detecting the top by mass",
+    "body": "<p>If \\(a\\) in a complete metric lattice \\(L\\) satisfies \\(m(L)\\le v(a)\\), then \\(a=\\top\\).</p>",
+    "proof": "<p>The <a href=\"#V056\">mass</a> is \\(v(\\top)\\) and \\(a\\le\\top\\), so the <a href=\"#V010\">equality criterion</a> gives \\(a=\\top\\).</p>"
   },
   {
     "id": "V063",
     "start": 343,
     "end": 344,
     "name": "CompleteMetricLattice.val_sup_le",
-    "kind": "Lemma",
-    "title": "Subadditivity of the valuation on joins",
-    "body": "<p>For a, b in a complete metric lattice,</p>\n<div class=\"formula\">v(a ∨ b) ≤ v(a) + v(b).</div>",
-    "proof": "<p>The identity of <a href=\"#V006\">Definition V006</a> gives v(a ∨ b) = v(a) + v(b) − v(a ∧ b). The subtracted term is nonnegative by <a href=\"#V058\">Lemma V058</a>.</p>"
+    "kind": "Theorem",
+    "title": "Subadditivity on joins",
+    "body": "<p>For \\(a,b\\) in a complete metric lattice, \\(v(a\\vee b)\\le v(a)+v(b)\\).</p>",
+    "proof": "<p>The <a href=\"#V006\">valuation identity</a> gives \\(v(a\\vee b)=v(a)+v(b)-v(a\\wedge b)\\). The subtracted term is <a href=\"#V058\">nonnegative</a>, yielding the bound.</p>"
   },
   {
     "id": "V064",
@@ -635,18 +635,18 @@
     "end": 357,
     "name": "MetricLatticeHom",
     "kind": "Definition",
-    "title": "Homomorphisms of complete metric lattices",
-    "body": "<p>Let L and L′ be complete metric lattices as in <a href=\"#V008\">Definition V008</a>. A <em>metric lattice homomorphism</em> f ∶ L → L′ is an order-preserving map satisfying</p>\n<div class=\"formula\">v(f(a)) = v(a)  for every a ∈ L,　 f(⊤<sub>L</sub>) = ⊤<sub>L′</sub>.</div>\n<p>The two occurrences of v denote the valuations of L′ and L, respectively. Preservation of binary meets and joins is not among the defining conditions.</p>",
+    "title": "Morphisms of complete metric lattices",
+    "body": "<p>A morphism \\(f\\colon L\\to L'\\) of <a href=\"#V008\">complete metric lattices</a> is a monotone map preserving the valuation and the greatest element. In formulas, \\(v'(f(a))=v(a)\\) for every \\(a\\in L\\) and \\(f(\\top_L)=\\top_{L'}\\).</p>",
     "proof": ""
   },
   {
     "id": "V065",
     "start": 359,
     "end": 359,
-    "name": "instance : CoeFun (MetricLatticeHom L L') fun _ => L → L'",
-    "kind": "Definition",
-    "title": "The underlying function of a homomorphism",
-    "body": "<p>For complete metric lattices L and L′ we regard a homomorphism f of <a href=\"#V064\">Definition V064</a> as the function L → L′ underlying its order-preserving map. Thus f(a) denotes the value of this function at a.</p>",
+    "name": "Instance at 359",
+    "kind": "Instance",
+    "title": "Evaluating a metric lattice morphism",
+    "body": "<p>For <a href=\"#V064\">a morphism</a> \\(f\\colon L\\to L'\\) of complete metric lattices, \\(f(a)\\) denotes the value of its underlying monotone map at \\(a\\in L\\).</p>",
     "proof": ""
   },
   {
@@ -654,20 +654,20 @@
     "start": 361,
     "end": 362,
     "name": "MetricLatticeHom.map_bot",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Preservation of the least element",
-    "body": "<p>Every metric lattice homomorphism f ∶ L → L′ sends ⊥<sub>L</sub> to ⊥<sub>L′</sub>.</p>",
-    "proof": "<p>By <a href=\"#V064\">Definition V064</a> and the normalization in <a href=\"#V008\">Definition V008</a>, v(f(⊥<sub>L</sub>)) = v(⊥<sub>L</sub>) = 0. In particular v(f(⊥<sub>L</sub>)) ≤ 0, so <a href=\"#V061\">Lemma V061</a> in L′ gives f(⊥<sub>L</sub>) = ⊥<sub>L′</sub>.</p>"
+    "body": "<p>Every <a href=\"#V064\">morphism</a> \\(f\\colon L\\to L'\\) of complete metric lattices satisfies \\(f(\\bot_L)=\\bot_{L'}\\).</p>",
+    "proof": "<p>By valuation preservation and <a href=\"#V008\">normalization</a>, \\(v'(f(\\bot_L))=v(\\bot_L)=0\\). The <a href=\"#V061\">bottom criterion</a> in \\(L'\\) gives the equality.</p>"
   },
   {
     "id": "V067",
     "start": 364,
     "end": 366,
     "name": "MetricLatticeHom.continuous",
-    "kind": "Lemma",
-    "title": "Continuity of metric lattice homomorphisms",
-    "body": "<p>Every metric lattice homomorphism f ∶ L → L′ is continuous.</p>",
-    "proof": "<p>The map is monotone by <a href=\"#V064\">Definition V064</a>. For b ≤ a, preservation of the valuation gives</p>\n<div class=\"formula\">v(f(a)) − v(f(b)) = v(a) − v(b) = 1 · (v(a) − v(b)).</div>\n<p>Thus <a href=\"#V047\">Lemma V047</a> with C = 1 makes f 1-Lipschitz, hence continuous.</p>"
+    "kind": "Theorem",
+    "title": "Continuity of metric lattice morphisms",
+    "body": "<p>Every <a href=\"#V064\">morphism</a> of complete metric lattices is continuous.</p>",
+    "proof": "<p>For a comparable pair the difference of the image values equals that of the original values. Monotonicity and the <a href=\"#V047\">Lipschitz criterion</a> with \\(C=1\\) give a \\(1\\)-Lipschitz map, hence a continuous one.</p>"
   },
   {
     "id": "V068",
@@ -675,8 +675,8 @@
     "end": 375,
     "name": "IsValuedAction",
     "kind": "Definition",
-    "title": "Valued actions",
-    "body": "<p>Let L be a metric lattice as in <a href=\"#V007\">Definition V007</a> with a greatest element, and let G be a set with a scalar operation G × L → L, written (g, a) ↦ g · a. No multiplication on G is needed. This is a <em>valued action</em> if for every g ∈ G and all a, b ∈ L,</p>\n<div class=\"formula\">g · (a ∧ b) = (g · a) ∧ (g · b),</div>\n<div class=\"formula\">g · ⊤ = ⊤,</div>\n<div class=\"formula\">v(g · a) = v(a).</div>",
+    "title": "Actions preserving a lattice valuation",
+    "body": "<p>Let \\(L\\) be a <a href=\"#V007\">metric lattice</a> with greatest element, and let \\(G\\) be a set of operators on \\(L\\), written \\(a\\mapsto ga\\). The action is valued if for every \\(g\\in G\\) and \\(a,b\\in L\\) one has</p><div class=\"formula\">\\(g(a\\wedge b)=ga\\wedge gb,\\qquad g\\top=\\top,\\qquad v(ga)=v(a).\\)</div><p>The conditions make sense for operators without assuming inverses.</p>",
     "proof": ""
   },
   {
@@ -684,39 +684,39 @@
     "start": 387,
     "end": 388,
     "name": "IsValuedAction.orderIso",
-    "kind": "Construction",
-    "title": "Order automorphisms from a valued group action",
-    "body": "<p>Let a group G act on a metric lattice L with greatest element. Suppose the action is valued in the sense of <a href=\"#V068\">Definition V068</a>. For every g ∈ G, the permutation a ↦ g · a is an order automorphism of L.</p>",
-    "proof": "<p>The group action gives the inverse a ↦ g<sup>−1</sup> · a. If a ≤ b, then a ∧ b = a. Applying g and using <a href=\"#V068\">Definition V068</a> gives (g · a) ∧ (g · b) = g · a, so g · a ≤ g · b. Applying the same argument with g<sup>−1</sup> shows that the inverse is monotone as well. Thus the permutation is an order isomorphism.</p>"
+    "kind": "Definition",
+    "title": "Group elements act by order isomorphisms",
+    "body": "<p>Suppose a group \\(G\\) acts on a metric lattice with greatest element by a <a href=\"#V068\">valued action</a>. Each \\(g\\in G\\) defines an order automorphism \\(a\\mapsto ga\\) with inverse \\(a\\mapsto g^{-1}a\\).</p>",
+    "proof": "<p>The action law gives inverse bijections. The <a href=\"#V068\">meet identity</a> for \\(g\\) makes its map monotone, since \\(a\\wedge b=a\\) implies \\(ga\\wedge gb=ga\\). The same identity for \\(g^{-1}\\) makes the inverse monotone, proving that the bijection is an order isomorphism.</p>"
   },
   {
     "id": "V070",
     "start": 390,
     "end": 390,
     "name": "IsValuedAction.smul_sup",
-    "kind": "Lemma",
-    "title": "Preservation of joins by a valued group action",
-    "body": "<p>For a valued action of a group G on a metric lattice L with greatest element, every g ∈ G and a, b ∈ L satisfy</p>\n<div class=\"formula\">g · (a ∨ b) = (g · a) ∨ (g · b).</div>",
-    "proof": "<p>The order isomorphism of <a href=\"#V069\">Construction V069</a> preserves joins. Indeed, g · (a ∨ b) is an upper bound for g · a and g · b by monotonicity. If c is any such upper bound, monotonicity of the inverse gives a ≤ g<sup>−1</sup> · c and b ≤ g<sup>−1</sup> · c. Hence a ∨ b ≤ g<sup>−1</sup> · c and therefore g · (a ∨ b) ≤ c. This proves the least upper bound property.</p>"
+    "kind": "Theorem",
+    "title": "Preservation of joins by the group action",
+    "body": "<p>If a group \\(G\\) acts by a valued action on a metric lattice with greatest element, then for every \\(g\\in G\\) and \\(a,b\\) in the lattice one has \\(g(a\\vee b)=ga\\vee gb\\).</p>",
+    "proof": "<p>The <a href=\"#V069\">order isomorphism</a> given by \\(g\\) preserves least upper bounds. Indeed \\(g(a\\vee b)\\) is an upper bound of the images and every other upper bound pulls back under \\(g^{-1}\\) to an upper bound of \\(a,b\\). Applying \\(g\\) again gives the required leastness.</p>"
   },
   {
     "id": "V071",
     "start": 396,
     "end": 397,
     "name": "IsValuedAction.relVal_smul",
-    "kind": "Lemma",
-    "title": "Invariance of relative value",
-    "body": "<p>For a valued action as in <a href=\"#V068\">Definition V068</a>, every g ∈ G and a, b ∈ L satisfy</p>\n<div class=\"formula\">r(g · a, g · b) = r(a, b).</div>",
-    "proof": "<p>By <a href=\"#V013\">Definition V013</a> the left side is v(g · a) − v((g · a) ∧ (g · b)). By <a href=\"#V068\">Definition V068</a> the meet equals g · (a ∧ b), and applying valuation invariance to both terms gives v(a) − v(a ∧ b) = r(a, b).</p>"
+    "kind": "Theorem",
+    "title": "Relative value is invariant under a valued action",
+    "body": "<p>For a <a href=\"#V068\">valued action</a> of a family of operators \\(G\\) on a metric lattice with greatest element and all \\(g\\in G\\),</p><div class=\"formula\">\\(r(ga,gb)=r(a,b)\\qquad(a,b\\in L).\\)</div>",
+    "proof": "<p>By the <a href=\"#V013\">definition of relative value</a> and <a href=\"#V068\">preservation of meets and values</a>,</p><div class=\"formula\">\\(r(ga,gb)=v(ga)-v(ga\\wedge gb)=v(ga)-v(g(a\\wedge b))=v(a)-v(a\\wedge b).\\)</div>"
   },
   {
     "id": "V072",
     "start": 399,
     "end": 401,
-    "name": "instance : IsIsometricSMul G L",
-    "kind": "Proposition",
-    "title": "A valued action acts by isometries",
-    "body": "<p>For any valued action as in <a href=\"#V068\">Definition V068</a>, the map a ↦ g · a preserves distances for every g ∈ G.</p>",
-    "proof": "<p>Write the distance as a sum of relative values using <a href=\"#V035\">Lemma V035</a> and apply <a href=\"#V071\">Lemma V071</a> to both ordered pairs. This gives</p>\n<div class=\"formula\">d(g · a, g · b) = r(g · a, g · b) + r(g · b, g · a)</div>\n<div class=\"formula\">= r(a, b) + r(b, a) = d(a, b),</div>\n<p>as required.</p>"
+    "name": "Instance at 399",
+    "kind": "Instance",
+    "title": "The operators of a valued action are isometries",
+    "body": "<p>For a <a href=\"#V068\">valued action</a> of a family of operators on a metric lattice with greatest element, each operator \\(g\\) preserves all distances.</p>",
+    "proof": "<p>Use <a href=\"#V035\">the decomposition into relative values</a>, then <a href=\"#V071\">invariance of relative value</a> in each order, to get</p><div class=\"formula\">\\(d(ga,gb)=r(ga,gb)+r(gb,ga)=r(a,b)+r(b,a)=d(a,b).\\)</div><p>This is the isometry condition.</p>"
   }
 ]

@@ -6,8 +6,8 @@
     "name": "Module.End.exists_toMatrix_eq_diagonal",
     "kind": "Theorem",
     "title": "A basis indexed by roots of unity",
-    "body": "<p>Suppose A is an endomorphism of a finite-dimensional complex vector space and Aᵐ = 1 for a positive integer m. There is a basis indexed by pairs (ζ, i), where ζ ranges over the mth roots of unity and i indexes a basis of the ζ-eigenspace. In this basis A is diagonal with entry ζ at (ζ, i).</p>",
-    "proof": "<p>The polynomial Xᵐ − 1 annihilates A and has no repeated roots over ℂ. Thus A is semisimple and its eigenspaces span. For a nonzero eigenvector v with eigenvalue μ, we have μᵐv = Aᵐv = v. Hence μᵐ = 1.</p><p>The eigenspaces for distinct roots of unity are independent. Their sum is therefore internal and equals the whole space. Collect a basis from each summand. The image of each resulting basis vector is ζ times that vector, which gives the stated matrix column by column.</p>"
+    "body": "<p>Let \\(V\\) be finite dimensional over \\(\\mathbb C\\) and \\(A\\in\\operatorname{End}_{\\mathbb C}(V)\\) satisfy \\(A^m=1\\) for a positive integer \\(m\\). Write \\(\\mu_m\\) for the \\(m\\)th roots of unity and \\(E_\\zeta=\\ker(A-\\zeta\\,1)\\). There is a basis indexed by \\((\\zeta,i)\\) with \\(\\zeta\\in\\mu_m\\) and \\(1\\le i\\le\\dim E_\\zeta\\) in which \\(A\\) is diagonal with entry \\(\\zeta\\) at \\((\\zeta,i)\\).</p>",
+    "proof": "<p>The polynomial \\(X^m-1\\) annihilates \\(A\\). Its derivative \\(m X^{m-1}\\) has no common zero with it, so it splits into distinct linear factors over \\(\\mathbb C\\). Hence \\(A\\) is semisimple and its eigenspaces span \\(V\\). A nonzero eigenvector \\(v\\) with eigenvalue \\(\\lambda\\) satisfies \\(\\lambda^m v=A^mv=v\\), forcing \\(\\lambda^m=1\\). Thus the eigenspaces for \\(\\zeta\\in\\mu_m\\) span \\(V\\) and their sum is direct by independence of distinct eigenspaces. Choose a basis in each and combine them. Each basis vector in \\(E_\\zeta\\) is sent to \\(\\zeta\\) times itself, giving the indicated diagonal entries.</p>"
   },
   {
     "id": "X015628N00002",
@@ -16,7 +16,217 @@
     "name": "Module.End.trace_eq_sum_finrank_eigenspace",
     "kind": "Theorem",
     "title": "The trace of a finite-order operator",
-    "body": "<p>For A acting on a finite-dimensional complex vector space with Aᵐ = 1 and m positive, the trace is the sum of the mth roots of unity weighted by their eigenspace dimensions.</p><div class=\"formula\">tr(A) = ∑_{ζᵐ = 1} dim ker(A − ζI) · ζ.</div>",
-    "proof": "<p>Compute the matrix trace in the <a href=\"#X015628N00001\">eigenbasis</a>. Each index in the ζ-block contributes ζ, and there are dim ker(A − ζI) such indices. Summing first within each block gives the formula.</p>"
+    "body": "<p>Let \\(A\\) be an endomorphism of finite-dimensional complex \\(V\\) and \\(A^m=1\\) with \\(m&gt;0\\). Then</p><div class=\"formula\">\\(\\operatorname{tr}(A)=\\sum_{\\zeta\\in\\mu_m}\\dim_{\\mathbb C}\\ker(A-\\zeta\\,1)\\,\\zeta.\\)</div>",
+    "proof": "<p>In the <a href=\"#X015628N00001\">root of unity eigenbasis</a>, matrix trace equals the sum of diagonal entries. Each \\(\\zeta\\) occurs once for each basis vector of its eigenspace. Grouping these entries by \\(\\zeta\\) gives the formula.</p>"
+  },
+  {
+    "id": "X015628N00003",
+    "start": 44,
+    "end": 51,
+    "name": "Module.End.sum_finrank_inf_eigenspace",
+    "kind": "Theorem",
+    "title": "Counting eigenvectors in a stable subspace",
+    "body": "<p>Let \\(V\\) be finite dimensional over \\(\\mathbb C\\), \\(A^m=1\\) on \\(V\\) for \\(m&gt;0\\) and \\(W\\subseteq V\\) a subspace with \\(AW\\subseteq W\\). Then</p><div class=\"formula\">\\(\\sum_{\\zeta\\in\\mu_m}\\dim_{\\mathbb C}(W\\cap\\ker(A-\\zeta\\,1))=\\dim_{\\mathbb C}W.\\)</div>",
+    "proof": "<p>The restriction \\(A\\vert_W\\) has \\(m\\)th power the identity on \\(W\\). Its <a href=\"#X015628N00001\">eigenbasis</a> has cardinality the sum of its eigenspace dimensions. Inclusion \\(W\\hookrightarrow V\\) identifies the \\(\\zeta\\)-eigenspace of this restriction with \\(W\\cap\\ker(A-\\zeta\\,1)\\) and preserves dimension. Summing proves the equality.</p>"
+  },
+  {
+    "id": "X015628N00004",
+    "start": 55,
+    "end": 77,
+    "name": "Module.End.inv_det_one_sub_smul_eq_exp",
+    "kind": "Theorem",
+    "title": "A trace expansion for a reciprocal determinant",
+    "body": "<p>Let \\(A\\) be an endomorphism of finite order of a finite-dimensional complex vector space \\(V\\). For \\(z\\in\\mathbb C\\) with \\(\\lvert z\\rvert&lt;1\\),</p><div class=\"formula\">\\(\\det(1-zA)^{-1}=\\exp\\bigg(\\sum_{j=1}^\\infty\\frac{\\operatorname{tr}(A^j)z^j}{j}\\bigg).\\)</div>",
+    "proof": "<p>Take \\(m\\) to be the positive order of \\(A\\). In the <a href=\"#X015628N00001\">diagonal basis</a> let \\(\\zeta_i\\) denote the diagonal entries, all of absolute value one. Computing determinants and power traces there gives</p><div class=\"formula\">\\(\\det(1-zA)=\\prod_i(1-\\zeta_i z),\\qquad\\operatorname{tr}(A^j)z^j=\\sum_i(\\zeta_i z)^j.\\)</div><p>For each \\(i\\), \\(\\lvert\\zeta_i z\\rvert&lt;1\\), so the convergent Taylor series \\(\\sum_{j\\ge1}(\\zeta_i z)^j/j\\) equals \\(-\\log(1-\\zeta_i z)\\). Sum the finitely many series and exponentiate. Each factor \\(1-\\zeta_i z\\) is nonzero, so its negative logarithm exponentiates to its inverse. Their product is the claimed reciprocal determinant.</p>"
+  },
+  {
+    "id": "X015628N00005",
+    "start": 81,
+    "end": 88,
+    "name": "MonoidHom.expect_comp_of_surjective",
+    "kind": "Theorem",
+    "title": "Averaging through a surjective group homomorphism",
+    "body": "<p>Let \\(r:G\\to\\Gamma\\) be a surjective homomorphism of finite groups. For \\(f:\\Gamma\\to\\mathbb C\\),</p><div class=\"formula\">\\(\\mathbb E_{g\\in G} f(r(g))=\\mathbb E_{h\\in\\Gamma}f(h),\\)</div><p>where \\(\\mathbb E\\) is the sum divided by the cardinality of the indicated set.</p>",
+    "proof": "<p>Average \\(f(h r(g))\\) over both variables. For fixed \\(h\\) choose \\(u\\in G\\) with \\(r(u)=h\\). The permutation \\(g\\mapsto ug\\) makes the inner average over \\(G\\) equal to the left side. For fixed \\(g\\), right multiplication by \\(r(g)\\) permutes \\(\\Gamma\\), so the average over \\(h\\) is the right side. Interchanging the two finite averages proves the equality.</p>"
+  },
+  {
+    "id": "X015628N00006",
+    "start": 90,
+    "end": 94,
+    "name": "Subgroup.expect_comp_of_map_eq",
+    "kind": "Theorem",
+    "title": "Averaging over an image subgroup",
+    "body": "<p>Let \\(r:G\\to\\Gamma\\) be a group homomorphism and \\(U\\le G\\), \\(V\\le\\Gamma\\) finite subgroups with \\(r(U)=V\\). For \\(f:\\Gamma\\to\\mathbb C\\),</p><div class=\"formula\">\\(\\mathbb E_{u\\in U}f(r(u))=\\mathbb E_{v\\in V}f(v).\\)</div>",
+    "proof": "<p>The restriction \\(U\\to V\\) of \\(r\\) is surjective. Apply the <a href=\"#X015628N00005\">surjective averaging formula</a> to this restriction and \\(f\\vert_V\\).</p>"
+  },
+  {
+    "id": "X015628N00007",
+    "start": 101,
+    "end": 102,
+    "name": "Subgroup.inducedClassFun",
+    "kind": "Definition",
+    "title": "Inducing a function from a subgroup",
+    "body": "<p>For a subgroup \\(H\\) of a finite group \\(G\\) and any function \\(\\varphi:H\\to\\mathbb C\\), define</p><div class=\"formula\">\\(\\operatorname{Ind}_H^G\\varphi(g)=\\frac1{\\#H}\\sum_{\\substack{x\\in G\\\\x^{-1}gx\\in H}}\\varphi(x^{-1}gx).\\)</div><p>The membership condition restricts the sum to conjugates at which \\(\\varphi\\) is defined. No conjugation invariance of \\(\\varphi\\) is required.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015628N00008",
+    "start": 104,
+    "end": 107,
+    "name": "Subgroup.inducedClassFun_conj",
+    "kind": "Theorem",
+    "title": "Induction gives a class function",
+    "body": "<p>Let \\(G\\) be finite, \\(H\\le G\\) and \\(\\varphi:H\\to\\mathbb C\\). For all \\(g,x\\in G\\), \\(\\operatorname{Ind}_H^G\\varphi(xgx^{-1})=\\operatorname{Ind}_H^G\\varphi(g)\\).</p>",
+    "proof": "<p>In the <a href=\"#X015628N00007\">induction sum</a> for \\(xgx^{-1}\\), replace the summation variable \\(y\\) by \\(z=x^{-1}y\\). This is a bijection of \\(G\\), and \\(y^{-1}xgx^{-1}y=z^{-1}gz\\). The membership tests and summands coincide.</p>"
+  },
+  {
+    "id": "X015628N00009",
+    "start": 109,
+    "end": 123,
+    "name": "Subgroup.expect_inducedClassFun_mul",
+    "kind": "Theorem",
+    "title": "Averaging an induced function against a class function",
+    "body": "<p>Let \\(G\\) be finite, \\(H\\le G\\), \\(\\varphi:H\\to\\mathbb C\\) and \\(\\theta:G\\to\\mathbb C\\) invariant under conjugation. Then</p><div class=\"formula\">\\(\\mathbb E_{g\\in G}\\big(\\operatorname{Ind}_H^G\\varphi(g)\\,\\theta(g)\\big)=\\mathbb E_{h\\in H}\\big(\\varphi(h)\\theta(h)\\big).\\)</div>",
+    "proof": "<p>Expand the <a href=\"#X015628N00007\">induction sum</a> and interchange the two finite sums. For fixed \\(x\\in G\\), the terms with \\(x^{-1}gx\\in H\\) correspond bijectively to \\(h\\in H\\) by \\(g=xhx^{-1}\\). For these terms \\(\\theta(g)=\\theta(h)\\), so their sum is \\(\\sum_{h\\in H}\\varphi(h)\\theta(h)\\) independently of \\(x\\). Summing over \\(x\\) cancels the factor \\(1/\\#G\\) and leaves exactly the normalized average over \\(H\\).</p>"
+  },
+  {
+    "id": "X015628N00010",
+    "start": 125,
+    "end": 126,
+    "name": "Subgroup.expect_inducedClassFun",
+    "kind": "Theorem",
+    "title": "Induction preserves the average",
+    "body": "<p>For a finite group \\(G\\), subgroup \\(H\\le G\\) and \\(\\varphi:H\\to\\mathbb C\\),</p><div class=\"formula\">\\(\\mathbb E_{g\\in G}\\operatorname{Ind}_H^G\\varphi(g)=\\mathbb E_{h\\in H}\\varphi(h).\\)</div>",
+    "proof": "<p>The constant function \\(\\theta=1\\) is invariant under conjugation. Use it in the <a href=\"#X015628N00009\">averaging identity</a> and remove the factors of one on both sides.</p>"
+  },
+  {
+    "id": "X015628N00011",
+    "start": 135,
+    "end": 137,
+    "name": "MonoidHom.expect_coe_units",
+    "kind": "Theorem",
+    "title": "The average of a linear character",
+    "body": "<p>Let \\(G\\) be a finite group and \\(\\psi:G\\to\\mathbb C^\\times\\) a homomorphism. Its mean as a complex-valued function is one if \\(\\psi\\) is trivial and zero otherwise.</p>",
+    "proof": "<p>For the trivial character every term is one. Otherwise choose \\(h\\) with \\(\\psi(h)\\ne1\\). Writing \\(S=\\sum_g\\psi(g)\\), left translation gives \\(S=\\sum_g\\psi(hg)=\\psi(h)S\\). Hence \\(S=0\\). Divide by the positive order of \\(G\\) to obtain the mean.</p>"
+  },
+  {
+    "id": "X015628N00012",
+    "start": 139,
+    "end": 152,
+    "name": "MonoidHom.sum_mul_pow_eq_inducedClassFun",
+    "kind": "Theorem",
+    "title": "Inducing from the kernel of a linear character",
+    "body": "<p>Let \\(\\chi,\\psi:G\\to\\mathbb C^\\times\\) be homomorphisms on a finite group. Put \\(H=\\ker\\psi\\), \\(d=[G:H]\\). As complex-valued functions on \\(G\\),</p><div class=\"formula\">\\(\\sum_{j=1}^{d}\\chi\\psi^j=\\operatorname{Ind}_H^G(\\chi\\vert_H).\\)</div>",
+    "proof": "<p>For \\(g\\in G\\), \\(g^d\\in H\\) by Lagrange's theorem on \\(G/H\\), so \\(\\psi(g)^d=1\\). The sum of powers from \\(1\\) to \\(d\\) is \\(d\\) if \\(\\psi(g)=1\\), and zero otherwise by the geometric series identity. Thus the left side is \\(d\\chi(g)\\) for \\(g\\in H\\) and zero off \\(H\\). Since \\(H\\) is normal, the <a href=\"#X015628N00007\">induction sum</a> for \\(g\\notin H\\) is empty. For \\(g\\in H\\) all \\(\\#G\\) conjugates contribute \\(\\chi(g)\\) by multiplicativity and commutativity of \\(\\mathbb C^\\times\\). The factor \\(\\#G/\\#H=d\\) gives the equality.</p>"
+  },
+  {
+    "id": "X015628N00013",
+    "start": 160,
+    "end": 160,
+    "name": "Representation.fixedSpace",
+    "kind": "Notation",
+    "title": "The subspace fixed by a subgroup",
+    "body": "<p>For a complex representation \\(\\rho\\) of a group \\(G\\) on \\(V\\) and \\(H\\le G\\), write \\(V^H\\) for the invariant subspace of the restricted representation \\(\\rho\\vert_H\\). It consists of \\(v\\in V\\) satisfying \\(\\rho(h)v=v\\) for all \\(h\\in H\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015628N00014",
+    "start": 166,
+    "end": 167,
+    "name": "Representation.mem_fixedSpace",
+    "kind": "Theorem",
+    "title": "Membership in a fixed space",
+    "body": "<p>For a complex representation \\(\\rho\\) of \\(G\\) on \\(V\\), \\(H\\le G\\) and \\(v\\in V\\), one has \\(v\\in V^H\\) if and only if \\(H\\subseteq\\operatorname{Stab}_\\rho(v)\\).</p>",
+    "proof": "<p>By the <a href=\"#X015628N00013\">fixed space definition</a>, membership requires every \\(h\\in H\\) to fix \\(v\\). By the <a href=\"#X013166N00013\">vector stabilizer criterion</a>, this is exactly the stated subgroup inclusion.</p>"
+  },
+  {
+    "id": "X015628N00015",
+    "start": 169,
+    "end": 170,
+    "name": "Representation.fixedSpace_anti",
+    "kind": "Theorem",
+    "title": "Larger subgroups have smaller fixed spaces",
+    "body": "<p>For a complex representation of \\(G\\) on \\(V\\) and subgroups \\(H\\le H'\\), one has \\(V^{H'}\\subseteq V^H\\).</p>",
+    "proof": "<p>If \\(v\\in V^{H'}\\), then \\(H\\subseteq H'\\subseteq\\operatorname{Stab}_\\rho(v)\\) by the <a href=\"#X015628N00014\">stabilizer criterion</a>. The same criterion gives \\(v\\in V^H\\).</p>"
+  },
+  {
+    "id": "X015628N00016",
+    "start": 172,
+    "end": 174,
+    "name": "Representation.fixedSpace_sup",
+    "kind": "Theorem",
+    "title": "The fixed space of a generated subgroup",
+    "body": "<p>For a complex representation of \\(G\\) on \\(V\\) and subgroups \\(H,H'\\),</p><div class=\"formula\">\\(V^{\\langle H,H'\\rangle}=V^H\\cap V^{H'}.\\)</div>",
+    "proof": "<p>The <a href=\"#X015628N00014\">stabilizer criterion</a> says that a vector is fixed by \\(\\langle H,H'\\rangle\\) exactly when its stabilizer contains that subgroup. By the defining property of the generated subgroup, this is equivalent to containing both \\(H\\) and \\(H'\\), giving the intersection.</p>"
+  },
+  {
+    "id": "X015628N00017",
+    "start": 177,
+    "end": 183,
+    "name": "Representation.fixedSpace_conj",
+    "kind": "Theorem",
+    "title": "Fixed spaces of conjugate subgroups",
+    "body": "<p>Let \\(\\rho\\) be a complex representation of \\(G\\) on \\(V\\). For every \\(g\\in G\\) and \\(H\\le G\\),</p><div class=\"formula\">\\(V^{gHg^{-1}}=\\rho(g)V^H.\\)</div>",
+    "proof": "<p>The <a href=\"#X013166N00014\">stabilizer of \\(\\rho(g)v\\)</a> is \\(g\\operatorname{Stab}_\\rho(v)g^{-1}\\). Thus \\(gHg^{-1}\\) fixes \\(\\rho(g)v\\) exactly when \\(H\\) fixes \\(v\\) by <a href=\"#X015628N00014\">membership in a fixed space</a>. Since \\(\\rho(g)\\) is surjective with inverse \\(\\rho(g^{-1})\\), the equivalence gives equality of the two subspaces.</p>"
+  },
+  {
+    "id": "X015628N00018",
+    "start": 186,
+    "end": 188,
+    "name": "Representation.finrank_fixedSpace_conj",
+    "kind": "Theorem",
+    "title": "Conjugation preserves the dimension of invariants",
+    "body": "<p>Let \\(\\rho\\) be a complex representation of \\(G\\) on \\(V\\), \\(H\\le G\\) and \\(g\\in G\\). Then \\(V^{gHg^{-1}}\\) and \\(V^H\\) have the same dimension, in particular the same finite rank with the convention that infinite rank is recorded as zero.</p>",
+    "proof": "<p>By the <a href=\"#X015628N00017\">conjugate fixed space formula</a>, \\(\\rho(g)\\) maps \\(V^H\\) onto \\(V^{gHg^{-1}}\\). It is injective with inverse induced by \\(\\rho(g^{-1})\\). The resulting linear isomorphism preserves dimension and hence the stated rank.</p>"
+  },
+  {
+    "id": "X015628N00019",
+    "start": 191,
+    "end": 193,
+    "name": "Representation.apply_mem_fixedSpace",
+    "kind": "Theorem",
+    "title": "The normalizer preserves the fixed space",
+    "body": "<p>Let \\(\\rho\\) be a complex representation of \\(G\\) on \\(V\\), \\(H\\le G\\) and \\(g\\in G\\) satisfy \\(gHg^{-1}=H\\). Then \\(\\rho(g)v\\in V^H\\) for every \\(v\\in V^H\\).</p>",
+    "proof": "<p>The <a href=\"#X015628N00017\">conjugate fixed space formula</a> places \\(\\rho(g)v\\) in \\(V^{gHg^{-1}}\\). Under the normalization hypothesis this is \\(V^H\\).</p>"
+  },
+  {
+    "id": "X015628N00020",
+    "start": 197,
+    "end": 205,
+    "name": "Representation.expect_trace_mul",
+    "kind": "Theorem",
+    "title": "Averaging traces on an invariant subspace",
+    "body": "<p>Let \\(G\\) be finite and \\(\\rho\\) a complex representation on finite-dimensional \\(V\\). Suppose \\(T\\in\\operatorname{End}_{\\mathbb C}(V)\\) and \\(A\\in\\operatorname{End}_{\\mathbb C}(V^G)\\) satisfy \\(iA=Ti\\) for the inclusion \\(i:V^G\\to V\\). Then</p><div class=\"formula\">\\(\\mathbb E_{g\\in G}\\operatorname{tr}_V(T\\rho(g))=\\operatorname{tr}_{V^G} A.\\)</div>",
+    "proof": "<p>The average \\(P=(\\#G)^{-1}\\sum_g\\rho(g)\\) has invariant image by translation of the sum and fixes each invariant vector. Write \\(P=ip\\) with \\(p:V\\to V^G\\) and \\(pi=1\\). By cyclicity of trace for maps between finite-dimensional spaces,</p><div class=\"formula\">\\(\\operatorname{tr}_{V^G} A=\\operatorname{tr}_{V^G}(Api)=\\operatorname{tr}_V(iAp)=\\operatorname{tr}_V(TP).\\)</div><p>Expand \\(P\\) and use linearity of trace to obtain the desired average.</p>"
+  },
+  {
+    "id": "X015628N00021",
+    "start": 209,
+    "end": 213,
+    "name": "Representation.finrank_fixedSpace_add_le",
+    "kind": "Theorem",
+    "title": "A dimension inequality for two fixed spaces",
+    "body": "<p>Let \\(V\\) be a finite-dimensional complex representation of a group \\(G\\). For subgroups \\(H,H'\\le G\\),</p><div class=\"formula\">\\(\\dim V^H+\\dim V^{H'}\\le\\dim V^{H\\cap H'}+\\dim V^{\\langle H,H'\\rangle}.\\)</div>",
+    "proof": "<p>The left side equals \\(\\dim(V^H+V^{H'})+\\dim(V^H\\cap V^{H'})\\) by the subspace dimension formula. The intersection is the <a href=\"#X015628N00016\">fixed space of the generated subgroup</a>. Each summand of the sum lies in \\(V^{H\\cap H'}\\) by <a href=\"#X015628N00015\">order reversal</a>, giving the bound.</p>"
+  },
+  {
+    "id": "X015628N00022",
+    "start": 217,
+    "end": 219,
+    "name": "Representation.expect_character",
+    "kind": "Theorem",
+    "title": "Averaging a character counts fixed vectors",
+    "body": "<p>Let \\(\\rho\\) be a finite-dimensional complex representation of a finite group \\(G\\) on \\(V\\), with character \\(\\chi_\\rho(g)=\\operatorname{tr}\\rho(g)\\). Then \\(\\mathbb E_{g\\in G}\\chi_\\rho(g)=\\dim_\\mathbb C V^G\\).</p>",
+    "proof": "<p>The character sum formula identifies \\((\\#G)^{-1}\\sum_g\\chi_\\rho(g)\\) with the invariant dimension since \\(\\#G\\) is invertible in \\(\\mathbb C\\). Indeed the <a href=\"#X015628N00020\">averaged trace formula</a> with both endomorphisms the identity gives the trace of the identity on \\(V^G\\), equal to its dimension.</p>"
+  },
+  {
+    "id": "X015628N00023",
+    "start": 221,
+    "end": 225,
+    "name": "Representation.expect_inducedClassFun_one_mul_character",
+    "kind": "Theorem",
+    "title": "Recovering subgroup invariants by induction",
+    "body": "<p>Let \\(\\rho\\) be a finite-dimensional complex representation of a finite group \\(G\\) on \\(V\\) and let \\(H\\le G\\). Then</p><div class=\"formula\">\\(\\mathbb E_{g\\in G}\\big(\\operatorname{Ind}_H^G 1(g)\\,\\chi_\\rho(g)\\big)=\\dim_\\mathbb C V^H.\\)</div>",
+    "proof": "<p>The character is conjugation invariant since traces are invariant under similarity. The <a href=\"#X015628N00009\">averaging identity</a> changes the left side into \\(\\mathbb E_{h\\in H}\\chi_\\rho(h)\\). This is the mean of the character of \\(\\rho\\vert_H\\), so the <a href=\"#X015628N00022\">character average</a> equals the dimension of the <a href=\"#X015628N00013\">fixed space</a> \\(V^H\\).</p>"
   }
 ]

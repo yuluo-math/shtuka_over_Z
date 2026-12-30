@@ -1,0 +1,312 @@
+[
+  {
+    "id": "X015584N00001",
+    "start": 13,
+    "end": 14,
+    "name": "Derivation.iterateWord",
+    "kind": "Definition",
+    "title": "Ordered words of derivations",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\) and \\((\\delta_i)_{i\\in I}\\) a family of \\(R\\)-derivations \\(A\\to A\\). For a finite word \\(L=(i_1,\\ldots,i_m)\\) define</p><div class=\"formula\">\\(\\delta_L=\\delta_{i_1}\\circ\\cdots\\circ\\delta_{i_m}\\in\\operatorname{End}_R(A).\\)</div><p>This is the ordered product of the underlying linear endomorphisms. The last letter acts first, so the order is meaningful before any commutativity hypothesis.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00002",
+    "start": 16,
+    "end": 16,
+    "name": "Derivation.iterateWord_nil",
+    "kind": "Theorem",
+    "title": "The empty word",
+    "body": "<p>For a family of derivations \\(\\delta_i\\) of \\(A\\), the <a href=\"#X015584N00001\">empty word</a> satisfies \\(\\delta_{\\varnothing}(a)=a\\) for every \\(a\\in A\\).</p>",
+    "proof": "<p>The empty product of linear endomorphisms is the multiplicative identity in their endomorphism ring. This is the identity function on \\(A\\).</p>"
+  },
+  {
+    "id": "X015584N00003",
+    "start": 18,
+    "end": 19,
+    "name": "Derivation.iterateWord_cons",
+    "kind": "Theorem",
+    "title": "Adding an outer derivative",
+    "body": "<p>If \\(iL\\) denotes a word with first letter \\(i\\) followed by \\(L\\), then \\(\\delta_{iL}(a)=\\delta_i(\\delta_L(a))\\) for every \\(a\\).</p>",
+    "proof": "<p>In <a href=\"#X015584N00001\">the ordered product</a>, the first factor is \\(\\delta_i\\) and the remaining product is \\(\\delta_L\\). Multiplication of these endomorphisms is composition in the indicated order.</p>"
+  },
+  {
+    "id": "X015584N00004",
+    "start": 21,
+    "end": 23,
+    "name": "Derivation.iterateWord_concat",
+    "kind": "Theorem",
+    "title": "Adding an inner derivative",
+    "body": "<p>If \\(Li\\) denotes the word obtained by appending \\(i\\) to \\(L\\), then \\(\\delta_{Li}(a)=\\delta_L(\\delta_i(a))\\) for every \\(a\\).</p>",
+    "proof": "<p>The <a href=\"#X015584N00001\">endomorphism product</a> for a concatenation is the product of the two word products. The singleton product equals \\(\\delta_i\\). The resulting composition \\(\\delta_L\\circ\\delta_i\\) gives the formula.</p>"
+  },
+  {
+    "id": "X015584N00005",
+    "start": 25,
+    "end": 25,
+    "name": "Derivation.IsCommuting",
+    "kind": "Definition",
+    "title": "Pairwise commuting derivations",
+    "body": "<p>A family \\((\\delta_i)_{i\\in I}\\) of \\(R\\)-derivations of a commutative \\(R\\)-algebra \\(A\\) is commuting if \\(\\delta_i(\\delta_j(a))=\\delta_j(\\delta_i(a))\\) for every \\(i,j\\in I\\) and \\(a\\in A\\). This compares their compositions as linear operators.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00006",
+    "start": 27,
+    "end": 30,
+    "name": "Derivation.IsCommuting.iterateWord_eq_of_perm",
+    "kind": "Theorem",
+    "title": "Permutation invariance of iterated derivatives",
+    "body": "<p>Let \\((\\delta_i)\\) be a <a href=\"#X015584N00005\">commuting family</a>. If two finite words \\(L,L'\\) have the same letters with multiplicity, then \\(\\delta_L=\\delta_{L'}\\) as \\(R\\)-linear endomorphisms.</p>",
+    "proof": "<p>For each pair of letters the corresponding endomorphisms commute, since their two composites agree at every input. Hence each adjacent interchange in the <a href=\"#X015584N00001\">ordered product</a> preserves it. A permutation is a product of such interchanges, proving equality.</p>"
+  },
+  {
+    "id": "X015584N00007",
+    "start": 32,
+    "end": 34,
+    "name": "Derivation.IsJet",
+    "kind": "Definition",
+    "title": "Jets obtained by successive differentiations",
+    "body": "<p>For a subset \\(S\\) of a commutative \\(R\\)-algebra \\(A\\) and a family \\((\\delta_i)\\) of \\(R\\)-derivations of \\(A\\), define the property of being a jet of \\(S\\) of order at most \\(m\\) inductively. Every \\(a\\in S\\) has this property for each \\(m\\ge0\\). If \\(a\\) has it at \\(m\\), then \\(\\delta_j(a)\\) has it at \\(m+1\\) for every \\(j\\). Only elements produced by these rules are admitted.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00008",
+    "start": 36,
+    "end": 36,
+    "name": "Derivation.jets",
+    "kind": "Notation",
+    "title": "The set of jets of bounded order",
+    "body": "<p>Write \\(J_m^\\delta(S)\\) for the subset of \\(A\\) of all <a href=\"#X015584N00007\">jets of order at most \\(m\\)</a> of \\(S\\). This collects values of successive derivatives with the indicated bound, keeping the initial elements as well.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00009",
+    "start": 40,
+    "end": 43,
+    "name": "Derivation.monotone_jets",
+    "kind": "Theorem",
+    "title": "Increasing the permitted jet order",
+    "body": "<p>For a family of derivations \\(\\delta\\) and \\(S\\subseteq A\\), the <a href=\"#X015584N00008\">jet sets</a> are increasing, so \\(m\\le n\\) implies \\(J_m^\\delta(S)\\subseteq J_n^\\delta(S)\\).</p>",
+    "proof": "<p>It suffices to increase the order by one. Induct on the formation of a jet. An initial element belongs at every order. If a jet was obtained by applying \\(\\delta_j\\) to one of order at most \\(m\\), the induction hypothesis raises that input bound to \\(m+1\\). Differentiation then produces the same value at order at most \\(m+2\\). Iterating proves the claim.</p>"
+  },
+  {
+    "id": "X015584N00010",
+    "start": 45,
+    "end": 56,
+    "name": "Derivation.jets_singleton_map",
+    "kind": "Theorem",
+    "title": "Transporting the jets of one element",
+    "body": "<p>Let \\(\\delta_i\\) and \\(\\delta_i'\\) be families of derivations of \\(A\\) and \\(B\\) over possibly different base rings, indexed by the same set. Suppose a function \\(f:A\\to B\\) satisfies \\(\\delta_i'(f(a))=f(\\delta_i(a))\\) for all \\(i,a\\). Then for each \\(m\\ge0\\),</p><div class=\"formula\">\\(J_m^{\\delta'}(\\{f(a)\\})=f\\bigl(J_m^\\delta(\\{a\\})\\bigr).\\)</div>",
+    "proof": "<p>Induct on <a href=\"#X015584N00007\">jet formation</a> in \\(B\\). An initial jet lifts to \\(a\\). If a jet has been lifted to \\(b\\), its derivative \\(\\delta_i'(f(b))\\) lifts to \\(\\delta_i(b)\\) at the next order. This gives one inclusion. For the other, induct on formation in \\(A\\). The image of the initial element is \\(f(a)\\), and the image of each derivative is the corresponding derivative of the image by hypothesis.</p>"
+  },
+  {
+    "id": "X015584N00011",
+    "start": 64,
+    "end": 64,
+    "name": "Derivation.multiIterate",
+    "kind": "Definition",
+    "title": "Iterating according to a multi-index",
+    "body": "<p>Let \\(R\\) be a commutative \\(K\\)-algebra over a commutative ring \\(K\\) and \\((D_i)_{i\\in I}\\) a family of \\(K\\)-derivations of \\(R\\). For a finitely supported \\(\\alpha:I\\to\\mathbb N\\), take the multiset with \\(\\alpha_i\\) copies of \\(i\\). Choose its list enumeration and let \\(D^\\alpha\\) be <a href=\"#X015584N00001\">the word endomorphism</a> of that list. For commuting derivations <a href=\"#X015584N00006\">permutation invariance</a> removes any dependence on the enumeration.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00012",
+    "start": 67,
+    "end": 68,
+    "name": "Derivation.multiIterate_zero",
+    "kind": "Theorem",
+    "title": "The zero multi-index",
+    "body": "<p>For any family \\(D\\) of derivations of \\(R\\), one has \\(D^0=1\\) in \\(\\operatorname{End}_K(R)\\).</p>",
+    "proof": "<p>The multiset for the zero multi-index is empty, so <a href=\"#X015584N00011\">the multi-index operator</a> is <a href=\"#X015584N00002\">the empty word</a>, namely the identity.</p>"
+  },
+  {
+    "id": "X015584N00013",
+    "start": 71,
+    "end": 74,
+    "name": "Derivation.map_multiIterate",
+    "kind": "Theorem",
+    "title": "Commuting a ring map with a multi-index operator",
+    "body": "<p>Let \\((D_i)\\) be derivations of a commutative \\(K\\)-algebra \\(R\\) and let \\(f:R\\to R\\) be a ring endomorphism satisfying \\(f(D_i(a))=D_i(f(a))\\) for every \\(i,a\\). Then \\(f(D^\\alpha r)=D^\\alpha(f(r))\\) for every finitely supported \\(\\alpha\\) and \\(r\\in R\\).</p>",
+    "proof": "<p>Induct on the list chosen in <a href=\"#X015584N00011\">the multi-index definition</a>. For the empty list both sides equal \\(f(r)\\). For a first letter \\(i\\), move \\(f\\) past \\(D_i\\) using the hypothesis and then through the remaining word by induction, using <a href=\"#X015584N00003\">the first-letter formula</a>.</p>"
+  },
+  {
+    "id": "X015584N00014",
+    "start": 77,
+    "end": 81,
+    "name": "Derivation.IsCommuting.multiIterate_add_single",
+    "kind": "Theorem",
+    "title": "Increasing one multiplicity in a commuting family",
+    "body": "<p>For <a href=\"#X015584N00005\">commuting</a> \\(K\\)-derivations \\((D_i)\\) of \\(R\\), a finitely supported multi-index \\(\\alpha\\) and the unit index \\(e_j\\),</p><div class=\"formula\">\\(D^{\\alpha+e_j}r=D^\\alpha(D_j r)\\qquad(r\\in R).\\)</div>",
+    "proof": "<p>The list for \\(\\alpha+e_j\\) is a permutation of the list for \\(\\alpha\\) followed by the singleton \\(j\\). Apply <a href=\"#X015584N00006\">permutation invariance</a> and <a href=\"#X015584N00004\">the last-letter formula</a> to the resulting word.</p>"
+  },
+  {
+    "id": "X015584N00015",
+    "start": 85,
+    "end": 93,
+    "name": "Derivation.taylor",
+    "kind": "Definition",
+    "title": "The multivariate Taylor operator",
+    "body": "<p>Let \\(R,E\\) be commutative \\(K\\)-algebras, \\(v:R\\to E\\) a \\(K\\)-algebra map and \\(D_i\\) a finite family of \\(K\\)-derivations of \\(R\\). For \\(\\alpha!=\\prod_i\\alpha_i!\\), define \\(T_{D,v}:R\\to E[[X_i:i\\in I]]\\) by</p><div class=\"formula\">\\(T_{D,v}(r)=\\sum_\\alpha v(D^\\alpha r)\\,\\operatorname{inv}_E(\\alpha!)X^\\alpha.\\)</div><p>Here \\(D^\\alpha\\) is <a href=\"#X015584N00011\">the chosen word operator</a>, and \\(\\operatorname{inv}_E\\) denotes the ring inverse, zero for a nonunit. Each coefficient is \\(K\\)-linear in \\(r\\) by linearity of \\(D^\\alpha\\) and \\(v\\) and multiplication by a fixed scalar. Thus the series assignment is \\(K\\)-linear even before imposing commutation or invertibility of factorials.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00016",
+    "start": 95,
+    "end": 96,
+    "name": "Derivation.coeff_taylor",
+    "kind": "Theorem",
+    "title": "The multi-index Taylor coefficient",
+    "body": "<p>For the <a href=\"#X015584N00015\">Taylor operator</a> attached to \\(D\\) and \\(v:R\\to E\\), every \\(r\\in R\\) and multi-index \\(\\alpha\\) satisfy</p><div class=\"formula\">\\([X^\\alpha]T_{D,v}(r)=v(D^\\alpha r)\\,\\operatorname{inv}_E\\left(\\prod_i\\alpha_i!\\right).\\)</div>",
+    "proof": "<p>The series is defined by assigning this value to its coefficient function at \\(\\alpha\\). Coefficient extraction at that index gives the displayed identity.</p>"
+  },
+  {
+    "id": "X015584N00017",
+    "start": 98,
+    "end": 99,
+    "name": "Derivation.constantCoeff_taylor",
+    "kind": "Theorem",
+    "title": "The Taylor constant term",
+    "body": "<p>For the <a href=\"#X015584N00015\">Taylor operator</a> attached to \\(D\\) and \\(v:R\\to E\\), the constant coefficient of \\(T_{D,v}(r)\\) equals \\(v(r)\\) for every \\(r\\in R\\).</p>",
+    "proof": "<p>Use <a href=\"#X015584N00016\">the coefficient formula</a> at \\(\\alpha=0\\). The <a href=\"#X015584N00012\">zero iterate</a> is the identity and each factorial is \\(0!=1\\). Their product and its ring inverse both equal \\(1\\), leaving \\(v(r)\\).</p>"
+  },
+  {
+    "id": "X015584N00018",
+    "start": 103,
+    "end": 104,
+    "name": "Nat.isUnit_cast_add_one",
+    "kind": "Theorem",
+    "title": "Positive integer scalars in a rational algebra",
+    "body": "<p>Let \\(E\\) be a commutative \\(\\mathbb Q\\)-algebra. For every \\(n\\in\\mathbb N\\) the element \\(n+1\\) of \\(E\\) is a unit.</p>",
+    "proof": "<p>The rational number \\(n+1\\) is nonzero and therefore a unit of \\(\\mathbb Q\\). Its image under \\(\\mathbb Q\\to E\\) is the indicated integer scalar, and a ring map preserves units.</p>"
+  },
+  {
+    "id": "X015584N00019",
+    "start": 106,
+    "end": 111,
+    "name": "Finsupp.prod_factorial_add_single_one",
+    "kind": "Theorem",
+    "title": "A factorial product after increasing one index",
+    "body": "<p>For a finite index set \\(I\\), a multi-index \\(\\alpha\\) and \\(j\\in I\\), write \\(e_j\\) for the unit index at \\(j\\). Then</p><div class=\"formula\">\\(\\prod_{i\\in I}(\\alpha+e_j)_i!=(\\alpha_j+1)\\prod_{i\\in I}\\alpha_i!.\\)</div>",
+    "proof": "<p>Express the multiplier \\(\\alpha_j+1\\) as a product with value \\(\\alpha_i+1\\) at \\(i=j\\) and \\(1\\) elsewhere. Combine the two products term by term. The unchanged positions agree, and the remaining equality is \\((\\alpha_j+1)!=(\\alpha_j+1)\\alpha_j!\\).</p>"
+  },
+  {
+    "id": "X015584N00020",
+    "start": 113,
+    "end": 122,
+    "name": "Finsupp.induction_add_single_one",
+    "kind": "Theorem",
+    "title": "Induction by increasing a single index",
+    "body": "<p>Let \\(P\\) be a property of finitely supported functions \\(\\alpha:I\\to\\mathbb N\\). If \\(P(0)\\) holds and \\(P(\\alpha)\\) implies \\(P(\\alpha+e_j)\\) for every \\(\\alpha\\) and every \\(j\\), then \\(P\\) holds for all \\(\\alpha\\).</p>",
+    "proof": "<p>Induct on the finite support, separating a term \\(n e_j\\) from a remaining multi-index \\(\\beta\\). The zero function is covered by assumption. Given \\(P(\\beta)\\), prove \\(P(\\beta+n e_j)\\) by induction on \\(n\\). The zero case is \\(P(\\beta)\\), and the successor is the given step applied to \\(\\beta+n e_j\\). This completes the support induction.</p>"
+  },
+  {
+    "id": "X015584N00021",
+    "start": 124,
+    "end": 131,
+    "name": "Derivation.IsCommuting.pderiv_taylor",
+    "kind": "Theorem",
+    "title": "Differentiating a multivariate Taylor series",
+    "body": "<p>Let \\(R,E\\) be commutative \\(K\\)-algebras, with \\(E\\) also a \\(\\mathbb Q\\)-algebra. Let \\(D_i\\) be a finite commuting family of \\(K\\)-derivations of \\(R\\) and \\(v:R\\to E\\) a \\(K\\)-algebra map. For \\(T=T_{D,v}\\) and every \\(j,r\\),</p><div class=\"formula\">\\(\\partial_j T(r)=T(D_jr).\\)</div>",
+    "proof": "<p>At \\(\\alpha\\) the left coefficient is \\((\\alpha_j+1)[X^{\\alpha+e_j}]T(r)\\). By <a href=\"#X015584N00016\">the coefficient formula</a>, <a href=\"#X015584N00014\">the increment rule</a> and <a href=\"#X015584N00019\">the factorial identity</a>, it equals</p><div class=\"formula\">\\((\\alpha_j+1)\\frac{v(D^\\alpha(D_j r))}{(\\alpha_j+1)\\alpha!}=\\frac{v(D^\\alpha(D_j r))}{\\alpha!}.\\)</div><p>The factors cancelled are <a href=\"#X015584N00018\">units in \\(E\\)</a>, as are all factorials. This is the coefficient of the right side at every \\(\\alpha\\).</p>"
+  },
+  {
+    "id": "X015584N00022",
+    "start": 133,
+    "end": 143,
+    "name": "Derivation.IsCommuting.taylor_mul",
+    "kind": "Theorem",
+    "title": "Multiplicativity of the Taylor operator",
+    "body": "<p>For a finite commuting family \\(D\\) of \\(K\\)-derivations of \\(R\\) and a \\(K\\)-algebra map \\(v:R\\to E\\) into a commutative rational algebra, <a href=\"#X015584N00015\">the Taylor operator</a> satisfies \\(T(rs)=T(r)T(s)\\) for all \\(r,s\\in R\\).</p>",
+    "proof": "<p>Prove coefficient equality for all \\(r,s\\) at once by <a href=\"#X015584N00020\">multi-index induction</a>. At zero it follows from <a href=\"#X015584N00017\">the constant term</a> and multiplicativity of \\(v\\). Given it at \\(\\alpha\\), compare the coefficients at \\(\\alpha\\) of the partial derivatives in direction \\(j\\). By <a href=\"#X015584N00021\">differentiation</a> and linearity,</p><div class=\"formula\">\\(\\partial_jT(rs)=T(rD_js)+T(sD_jr).\\)</div><p>Induction at \\(\\alpha\\) replaces those two terms at that coefficient by \\(T(r)T(D_js)\\) and \\(T(s)T(D_jr)\\). By the product rule this is the coefficient of \\(\\partial_j(T(r)T(s))\\). Both derivative coefficients are the original coefficients at \\(\\alpha+e_j\\) multiplied by <a href=\"#X015584N00018\">the unit</a> \\(\\alpha_j+1\\). Cancelling gives the induction step.</p>"
+  },
+  {
+    "id": "X015584N00023",
+    "start": 145,
+    "end": 149,
+    "name": "Derivation.IsCommuting.taylor_one",
+    "kind": "Theorem",
+    "title": "The Taylor series of one",
+    "body": "<p>Let \\(D\\) be a finite commuting family of \\(K\\)-derivations of \\(R\\) and \\(v:R\\to E\\) a \\(K\\)-algebra map to a commutative \\(\\mathbb Q\\)-algebra. Then \\(T_{D,v}(1)=1\\).</p>",
+    "proof": "<p>Each partial derivative of \\(T(1)\\) equals \\(T(D_j1)=0\\) by <a href=\"#X015584N00021\">differentiation</a>. The constant coefficient equals \\(v(1)=1\\) by <a href=\"#X015584N00017\">the constant term formula</a>. Over a rational algebra these data determine the series, since every nonconstant coefficient appears in a partial derivative multiplied by <a href=\"#X015584N00018\">a positive integer unit</a>. Thus the series is \\(1\\).</p>"
+  },
+  {
+    "id": "X015584N00024",
+    "start": 151,
+    "end": 155,
+    "name": "Derivation.IsCommuting.taylor_eq_C_add_X",
+    "kind": "Theorem",
+    "title": "The Taylor series of a coordinate",
+    "body": "<p>Let \\(D\\) be a finite commuting family of \\(K\\)-derivations of \\(R\\) and \\(v:R\\to E\\) a \\(K\\)-algebra map to a commutative rational algebra. If \\(D_k t=\\delta_{kj}\\) for every \\(k\\) and a fixed index \\(j\\), then</p><div class=\"formula\">\\(T_{D,v}(t)=v(t)+X_j.\\)</div>",
+    "proof": "<p>The <a href=\"#X015584N00017\">constant term</a> of the left side is \\(v(t)\\). By <a href=\"#X015584N00021\">differentiation</a>, its \\(k\\)th partial derivative is \\(T(D_k t)\\), hence <a href=\"#X015584N00023\">one</a> for \\(k=j\\) and zero for \\(k\\ne j\\). These agree with the derivatives of \\(v(t)+X_j\\). Equality follows because over a rational algebra all nonconstant coefficients are determined by the partial derivatives.</p>"
+  },
+  {
+    "id": "X015584N00025",
+    "start": 157,
+    "end": 158,
+    "name": "Derivation.IsCommuting.taylorHom",
+    "kind": "Definition",
+    "title": "The Taylor algebra homomorphism",
+    "body": "<p>Let \\(D\\) be a finite commuting family of \\(K\\)-derivations of \\(R\\) and \\(v:R\\to E\\) a \\(K\\)-algebra map, with \\(E\\) a commutative \\(\\mathbb Q\\)-algebra. Regard <a href=\"#X015584N00015\">the Taylor operator</a> as a \\(K\\)-algebra homomorphism</p><div class=\"formula\">\\(\\mathcal T_{D,v}:R\\longrightarrow E[[X_i:i\\in I]].\\)</div><p>It is \\(K\\)-linear, <a href=\"#X015584N00022\">preserves products</a> and <a href=\"#X015584N00023\">takes one to one</a>. In particular linearity applied to scalar multiples of one gives the structural scalar identity.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00026",
+    "start": 161,
+    "end": 162,
+    "name": "Derivation.IsCommuting.taylorHom_apply",
+    "kind": "Theorem",
+    "title": "Values of the Taylor algebra map",
+    "body": "<p>Under the hypotheses of <a href=\"#X015584N00025\">the Taylor algebra construction</a>, one has \\(\\mathcal T_{D,v}(r)=T_{D,v}(r)\\) for every \\(r\\in R\\).</p>",
+    "proof": "<p>The algebra map is formed by giving the original linear map its unit and multiplication identities. Its underlying series assignment is unchanged.</p>"
+  },
+  {
+    "id": "X015584N00027",
+    "start": 168,
+    "end": 169,
+    "name": "Derivation.taylorSeries",
+    "kind": "Definition",
+    "title": "The Taylor homomorphism in one variable",
+    "body": "<p>Let \\(R\\) be a commutative \\(K\\)-algebra, \\(E\\) a characteristic-zero field over \\(K\\), \\(\\delta:R\\to R\\) a \\(K\\)-derivation and \\(\\psi:R\\to E\\) a \\(K\\)-algebra map. Define \\(\\mathcal T_{\\delta,\\psi}:R\\to E[[X]]\\) by <a href=\"#X015584N00025\">the Taylor algebra construction</a> with one index and its sole derivation \\(\\delta\\). The family commutes because its only twofold composition is \\(\\delta\\circ\\delta\\), and \\(E\\) admits rational scalars by characteristic zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015584N00028",
+    "start": 171,
+    "end": 173,
+    "name": "Derivation.coeff_taylorSeries",
+    "kind": "Theorem",
+    "title": "The coefficient of order \\(n\\)",
+    "body": "<p>For the <a href=\"#X015584N00027\">one-variable Taylor homomorphism</a>, every \\(n\\ge0\\) and \\(r\\in R\\) satisfy</p><div class=\"formula\">\\([X^n]\\mathcal T_{\\delta,\\psi}(r)=\\frac{\\psi(\\delta^{\\circ n}(r))}{n!}.\\)</div>",
+    "proof": "<p>In <a href=\"#X015584N00016\">the multivariate formula</a> take the index with multiplicity \\(n\\) at the unique letter. Its word has \\(n\\) identical letters, so the endomorphism product acts by the \\(n\\)-fold iterate. The factorial product is just \\(n!\\), whose ring inverse in the characteristic-zero field is the usual inverse.</p>"
+  },
+  {
+    "id": "X015584N00029",
+    "start": 175,
+    "end": 181,
+    "name": "Derivation.coeff_single_taylor",
+    "kind": "Theorem",
+    "title": "Pure coefficients of a multivariate Taylor series",
+    "body": "<p>Let \\(E\\) be a characteristic-zero field over \\(K\\), \\(\\psi:R\\to E\\) a \\(K\\)-algebra map and \\((D_i)\\) any finite family of \\(K\\)-derivations of the commutative \\(K\\)-algebra \\(R\\). For \\(m\\ge0\\), \\(i\\in I\\) and \\(r\\in R\\),</p><div class=\"formula\">\\([X^{m e_i}]T_{D,\\psi}(r)=[X^m]\\mathcal T_{D_i,\\psi}(r).\\)</div>",
+    "proof": "<p>The multiset for \\(m e_i\\) has only the letter \\(i\\) repeated \\(m\\) times, so every list representing it is this repeated word. Thus <a href=\"#X015584N00016\">the Taylor coefficient</a> uses \\((D_i)^{\\circ m}\\), even without commutativity of the family. The factorials outside position \\(i\\) are all \\(1\\), leaving \\(\\psi((D_i)^{\\circ m}(r))/m!\\). Apply <a href=\"#X015584N00028\">the one-variable formula</a>.</p>"
+  },
+  {
+    "id": "X015584N00030",
+    "start": 184,
+    "end": 185,
+    "name": "Derivation.constantCoeff_taylorSeries",
+    "kind": "Theorem",
+    "title": "The constant coefficient in one variable",
+    "body": "<p>For <a href=\"#X015584N00027\">the one-variable Taylor map</a>, \\(\\mathcal T_{\\delta,\\psi}(r)\\) has constant coefficient \\(\\psi(r)\\) for all \\(r\\in R\\).</p>",
+    "proof": "<p>Set \\(n=0\\) in <a href=\"#X015584N00028\">the coefficient formula</a>. The zeroth iterate is the identity and \\(0!=1\\), so the coefficient is \\(\\psi(r)\\).</p>"
+  },
+  {
+    "id": "X015584N00031",
+    "start": 187,
+    "end": 190,
+    "name": "Derivation.derivative_taylorSeries",
+    "kind": "Theorem",
+    "title": "The one-variable Taylor map intertwines differentiation",
+    "body": "<p>Let \\(\\delta\\) be a \\(K\\)-derivation of a commutative \\(K\\)-algebra \\(R\\) and \\(\\psi:R\\to E\\) a \\(K\\)-algebra map to a characteristic-zero field. For every \\(r\\in R\\),</p><div class=\"formula\">\\(\\frac{d}{dX}\\mathcal T_{\\delta,\\psi}(r)=\\mathcal T_{\\delta,\\psi}(\\delta(r)).\\)</div>",
+    "proof": "<p>By <a href=\"#X015584N00028\">the coefficient formula</a>, the degree \\(n\\) coefficient on the left is</p><div class=\"formula\">\\((n+1)\\frac{\\psi(\\delta^{\\circ(n+1)}(r))}{(n+1)!}=\\frac{\\psi(\\delta^{\\circ n}(\\delta(r)))}{n!}.\\)</div><p>Here \\((n+1)!=(n+1)n!\\) and the characteristic-zero field permits cancellation. This is the degree \\(n\\) coefficient on the right for every \\(n\\), proving the identity.</p>"
+  }
+]

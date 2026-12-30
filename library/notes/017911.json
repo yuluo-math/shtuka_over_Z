@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X017911N00001",
+    "start": 8,
+    "end": 8,
+    "name": "Ideal.IsReduction",
+    "kind": "Definition",
+    "title": "Reductions of ideals",
+    "body": "<p>In a commutative ring \\(R\\), an ideal \\(J\\) is a reduction of an ideal \\(I\\) if \\(J\\subseteq I\\) and there exists \\(n\\ge0\\) such that</p><div class=\"formula\">\\(I^{n+1}=JI^n.\\)</div><p>Thus after finitely many steps multiplication by the smaller ideal suffices to produce the next power.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017911N00002",
+    "start": 10,
+    "end": 10,
+    "name": "Ideal.reductionNumber",
+    "kind": "Definition",
+    "title": "The reduction number",
+    "body": "<p>For ideals \\(J,I\\) in a commutative ring put</p><div class=\"formula\">\\(r_J(I)=\\inf\\{n\\in\\mathbb N:I^{n+1}=JI^n\\}.\\)</div><p>If \\(J\\) is a <a href=\"#X017911N00001\">reduction</a> of \\(I\\), this is the least exponent at which the identity holds. The infimum is taken in the natural numbers, with value zero for the empty set.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017911N00003",
+    "start": 12,
+    "end": 22,
+    "name": "Ideal.IsReduction.pow_add_eq",
+    "kind": "Theorem",
+    "title": "The formula for all higher powers",
+    "body": "<p>Let \\(J\\) be a <a href=\"#X017911N00001\">reduction</a> of \\(I\\) in a commutative ring. For every \\(n\\ge r_J(I)\\) and \\(\\ell\\ge0\\),</p><div class=\"formula\">\\(I^{\\ell+n}=J^\\ell I^n.\\)</div>",
+    "proof": "<p>Put \\(r=r_J(I)\\) and \\(n=r+m\\). The defining set of <a href=\"#X017911N00002\">the reduction number</a> is nonempty, so \\(I^{r+1}=JI^r\\). Induct on \\(\\ell\\), starting with equality at zero. For the successor use</p><div class=\"formula\">\\(I^{\\ell+1+n}=I^{r+1}I^{\\ell+m}=J I^{\\ell+n}=J^{\\ell+1}I^n,\\)</div><p>where the last equality uses induction.</p>"
+  },
+  {
+    "id": "X017911N00004",
+    "start": 24,
+    "end": 31,
+    "name": "Ideal.pow_mul_pow_le",
+    "kind": "Theorem",
+    "title": "Bounding a mixed product by a reduction",
+    "body": "<p>Let \\(I,I',J,K\\) be ideals of a commutative ring with \\(I,I'\\subseteq K\\) and \\(I^{n+1}=JI^n\\). If \\(n&lt;i\\) and \\(i+j=N+1\\) for natural numbers \\(n,i,j,N\\), then \\(I^i(I')^j\\subseteq JK^N\\).</p>",
+    "proof": "<p>Write \\(i=n+c+1\\), so \\(N=n+c+j\\). Then</p><div class=\"formula\">\\(I^i(I')^j=JI^n I^c(I')^j\\subseteq JK^nK^cK^j=JK^N.\\)</div>"
+  },
+  {
+    "id": "X017911N00005",
+    "start": 33,
+    "end": 46,
+    "name": "Ideal.IsReduction.sup",
+    "kind": "Theorem",
+    "title": "A common reduction of the sum",
+    "body": "<p>If an ideal \\(J\\) reduces both \\(I\\) and \\(I'\\) in a commutative ring, it also reduces \\(I+I'\\).</p>",
+    "proof": "<p>Choose witnesses \\(n,n'\\) for <a href=\"#X017911N00001\">the reduction equalities</a> and put \\(K=I+I'\\), \\(N=n+n'\\). We have \\(J\\subseteq K\\) and hence \\(JK^N\\subseteq K^{N+1}\\). Expand \\(K^{N+1}\\) in mixed products \\(I^i(I')^j\\) with \\(i+j=N+1\\). Each satisfies \\(i&gt;n\\) or \\(j&gt;n'\\). Apply <a href=\"#X017911N00004\">the mixed product estimate</a> in the first case, and apply it with the factors interchanged in the second. Each product lies in \\(JK^N\\), so their sum does too. This proves the reduction identity at \\(N\\).</p>"
+  },
+  {
+    "id": "X017911N00006",
+    "start": 49,
+    "end": 49,
+    "name": "Ideal.integralClosure",
+    "kind": "Definition",
+    "title": "Integral closure of an ideal by reductions",
+    "body": "<p>For an ideal \\(J\\) in a commutative ring, define its integral closure by</p><div class=\"formula\">\\(\\overline J=\\sum_{I:\\,J\\text{ reduces }I} I.\\)</div><p>The sum is the supremum in the lattice of ideals. The <a href=\"#X017911N00005\">sum property</a> explains how reductions combine in this construction.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017911N00007",
+    "start": 51,
+    "end": 51,
+    "name": "Ideal.IsReduction.le_integralClosure",
+    "kind": "Theorem",
+    "title": "An ideal reduced by a fixed ideal lies in its closure",
+    "body": "<p>If \\(J\\) is a <a href=\"#X017911N00001\">reduction</a> of \\(I\\) in a commutative ring, then \\(I\\subseteq\\overline J\\).</p>",
+    "proof": "<p>The given reduction puts \\(I\\) among the ideals whose supremum defines <a href=\"#X017911N00006\">the integral closure</a>. Each member is contained in that supremum.</p>"
+  },
+  {
+    "id": "X017911N00008",
+    "start": 53,
+    "end": 53,
+    "name": "Ideal.IsReduction.refl",
+    "kind": "Theorem",
+    "title": "An ideal reduces itself",
+    "body": "<p>Every ideal \\(J\\) of a commutative ring is a <a href=\"#X017911N00001\">reduction</a> of itself.</p>",
+    "proof": "<p>Containment is equality. At exponent \\(n=0\\) the identity reads \\(J^1=J J^0\\), and both sides equal \\(J\\).</p>"
+  },
+  {
+    "id": "X017911N00009",
+    "start": 55,
+    "end": 55,
+    "name": "Ideal.le_integralClosure",
+    "kind": "Theorem",
+    "title": "The closure contains the original ideal",
+    "body": "<p>For every ideal \\(J\\) in a commutative ring one has \\(J\\subseteq\\overline J\\).</p>",
+    "proof": "<p>By <a href=\"#X017911N00008\">reflexivity</a>, \\(J\\) reduces itself, so <a href=\"#X017911N00007\">containment for reduced ideals</a> with \\(I=J\\) gives the assertion.</p>"
+  },
+  {
+    "id": "X017911N00010",
+    "start": 57,
+    "end": 59,
+    "name": "Ideal.isReduction_integralClosure",
+    "kind": "Theorem",
+    "title": "The integral closure admits the original ideal as a reduction",
+    "body": "<p>For an ideal \\(J\\) of a Noetherian commutative ring, \\(J\\) is a <a href=\"#X017911N00001\">reduction</a> of its <a href=\"#X017911N00006\">integral closure</a>.</p>",
+    "proof": "<p>The family of ideals reduced by \\(J\\) is nonempty by <a href=\"#X017911N00008\">reflexivity</a> and closed under binary sums by <a href=\"#X017911N00005\">the sum property</a>. Since ascending chains stabilize, the family has a maximal member \\(M\\). For every member \\(I\\), the sum \\(M+I\\) belongs to the family, forcing \\(M+I=M\\). Thus \\(M\\) contains every member and equals their supremum \\(\\overline J\\). Its membership gives the desired reduction.</p>"
+  }
+]

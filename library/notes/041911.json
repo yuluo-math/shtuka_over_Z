@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X041911N00001",
+    "start": 10,
+    "end": 33,
+    "name": "MvPolynomial.range_coeff_subset_aeval_X_pow",
+    "kind": "Theorem",
+    "title": "Recovering all coefficients by a univariate substitution",
+    "body": "<p>Let \\(R\\) be a commutative semiring, \\(I\\) finite with an enumeration \\(e:I\\to\\{0,\\ldots,n-1\\}\\) bijective, and \\(P\\in R[X_i:i\\in I]\\) of total degree below \\(N\\). Every coefficient of \\(P\\) occurs as a coefficient of the univariate polynomial \\(P((X^{N^{e(i)}})_i)\\).</p>",
+    "proof": "<p>For an exponent vector \\(m\\) put \\(f(m)=\\sum_i m_i N^{e(i)}\\). The substituted polynomial is</p><div class=\"formula\">\\(\\sum_{m\\in\\operatorname{supp}P}P_m X^{f(m)}.\\)</div><p>For supported \\(m\\) each digit \\(m_i\\) is at most the total degree and hence below \\(N\\). Uniqueness of the base \\(N\\) expansion gives injectivity of \\(f\\) on the support. If \\(N=1\\) the only possible vector is zero, so the same conclusion holds. Therefore the coefficient at \\(f(m)\\) is exactly \\(P_m\\). Any coefficient outside the original support is zero, and the substituted polynomial has coefficient zero one degree above its natural degree.</p>"
+  },
+  {
+    "id": "X041911N00002",
+    "start": 48,
+    "end": 50,
+    "name": "Size.factorCoeffs",
+    "kind": "Definition",
+    "title": "Coefficients of factors with monic complementary factor",
+    "body": "<p>For a field \\(K\\) and \\(S\\subseteq K\\) define</p><div class=\"formula\">\\(C_g^{\\mathrm{fac}}(S)=\\{[X^i]q:q,r\\in K[X],\\ r\\text{ monic},\\ qr\\in U_g(S),\\ i\\ge0\\}.\\)</div><p>Here \\(U_g(S)=P_g(\\{X\\}\\cup C(S))\\). Monicity of \\(r\\) makes the leading coefficient of \\(q\\) equal to that of the full product.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X041911N00003",
+    "start": 52,
+    "end": 75,
+    "name": "Size.map_mem_smallPolyValues_smallRoots",
+    "kind": "Theorem",
+    "title": "Expressing factor coefficients in terms of roots",
+    "body": "<p>Let \\(\\phi:K\\to K'\\) be a field homomorphism with \\(K'\\) algebraically closed and \\(S\\subseteq K\\). For \\(c\\in C_{\\sigma_s}^{\\mathrm{fac}}(S)\\) one has</p><div class=\"formula\">\\(\\phi(c)\\in P_{\\sigma_{s+3}}\\bigl(R_{\\sigma_s}(\\phi(S))\\bigr).\\)</div>",
+    "proof": "<p>Map a <a href=\"#X041911N00002\">factorization</a> to \\(K'[X]\\), keeping the names \\(q,r\\) for the images. The product stays small by <a href=\"#X022293N00026\">the coefficient image formula</a>, \\(r\\) remains monic, and \\(\\phi(c)\\) is a coefficient of \\(q\\). Set \\(T=R_{\\sigma_s}(\\phi(S))\\). The leading coefficient of \\(q\\) is that of \\(qr\\), thus belongs to \\(P_{\\sigma_s}(T)\\) by <a href=\"#X022293N00022\">coefficient extraction</a> and the <a href=\"#X024099N00027\">generator root bound</a>. If \\(q=0\\) the claim follows from <a href=\"#X020151N00019\">smallness of zero</a>. Otherwise every root of \\(q\\) is a root of the nonzero product \\(qr\\), so belongs to \\(T\\). Their number counted with multiplicity is at most \\(\\deg(qr)\\le\\sigma_s\\) by <a href=\"#X022293N00021\">the degree bound</a>.</p><p>Factor \\(q=\\operatorname{lc}(q)\\prod_\\alpha(X-\\alpha)\\) over \\(K'\\). Each linear factor is small over \\(T\\) at \\(s+1\\) by <a href=\"#X020151N00046\">subtraction</a>. Their <a href=\"#X020151N00050\">product</a> is small at \\(s+2\\), and <a href=\"#X020151N00047\">multiplication</a> by the constant leading coefficient costs one more level. Extract the desired coefficient at \\(s+3\\).</p>"
+  },
+  {
+    "id": "X041911N00004",
+    "start": 77,
+    "end": 84,
+    "name": "Size.smallPolyValues_factorCoeffs_subset",
+    "kind": "Theorem",
+    "title": "Eliminating the coefficients of factors",
+    "body": "<p>For \\(S\\) in a field \\(K\\) and a <a href=\"#X013178N00008\">scale absorbing the identity</a>,</p><div class=\"formula\">\\(P_{\\sigma_s}(C_{\\sigma_s}^{\\mathrm{fac}}(S))\\subseteq R_{\\sigma_{s+20}}(S).\\)</div>",
+    "proof": "<p>Embed \\(K\\) in its algebraic closure by \\(\\phi\\). Put \\(T=R_{\\sigma_s}(\\phi(S))\\). Each factor coefficient maps to \\(P_{\\sigma_{s+3}}(T)\\) by <a href=\"#X041911N00003\">the split factor bound</a>. Thus an expression on the left maps into \\(P_{\\sigma_{s+5}}(T)\\) by <a href=\"#X020151N00011\">mapping</a>, enlarging the original size to level \\(s+3\\) and <a href=\"#X020151N00058\">composing</a>. Its <a href=\"#X024099N00034\">linear equation</a> puts it in \\(R_{\\sigma_{s+6}}(T)\\). <a href=\"#X037759N00013\">Elimination of root generators</a> gives level \\(s+20\\) over \\(\\phi(S)\\), since \\((s+6)+14=s+20\\). Finally <a href=\"#X024099N00021\">descend</a> along \\(\\phi\\).</p>"
+  },
+  {
+    "id": "X041911N00005",
+    "start": 86,
+    "end": 88,
+    "name": "Size.factorCoeffs_subset_smallRoots",
+    "kind": "Theorem",
+    "title": "Each factor coefficient is a small root",
+    "body": "<p>Let \\(S\\) lie in a field and suppose the <a href=\"#X013178N00008\">scale absorbs the identity</a>. If \\(s+20\\le t\\) then \\(C_{\\sigma_s}^{\\mathrm{fac}}(S)\\subseteq R_{\\sigma_t}(S)\\).</p>",
+    "proof": "<p>Each factor coefficient belongs as a <a href=\"#X020151N00044\">single generator</a> to \\(P_{\\sigma_s}(C_{\\sigma_s}^{\\mathrm{fac}}(S))\\). Apply <a href=\"#X041911N00004\">elimination</a> and <a href=\"#X024099N00015\">increase the root level</a> to \\(t\\).</p>"
+  },
+  {
+    "id": "X041911N00006",
+    "start": 90,
+    "end": 100,
+    "name": "Size.isIntegral_of_mem_factorCoeffs",
+    "kind": "Theorem",
+    "title": "Integrality of factor coefficients over the integers",
+    "body": "<p>In any field \\(K\\), if \\(c\\in C_g^{\\mathrm{fac}}(\\varnothing)\\) then \\(c\\) is integral over \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Write \\(c=[X^i]q\\) with \\(r\\) monic and \\(qr\\in U_g(\\varnothing)\\) by <a href=\"#X041911N00002\">definition</a>. By the <a href=\"#X020192N00001\">valuation criterion for integrality</a>, it suffices to prove \\(c\\in O\\) for every valuation ring \\(O\\) of \\(K\\) containing the integers. Let \\(v\\) be its valuation and \\(N\\) the <a href=\"#X024122N00016\">disc norm</a> of radius one. Each <a href=\"#X024122N00018\">coefficient is bounded by that norm</a>, so monicity gives \\(N(r)\\ge1\\). Since \\(X\\) lies in the valuation ring of \\(N\\), so does \\(qr\\) by <a href=\"#X020151N00016\">closure under small expressions</a>. Multiplicativity now gives</p><div class=\"formula\">\\(v(c)\\le N(q)\\le N(q)N(r)=N(qr)\\le1.\\)</div><p>Thus \\(c\\in O\\) for every such \\(O\\).</p>"
+  },
+  {
+    "id": "X041911N00007",
+    "start": 102,
+    "end": 112,
+    "name": "Size.factorCoeffs_subset_smallPolyValues",
+    "kind": "Theorem",
+    "title": "Rational factor coefficients are small integers",
+    "body": "<p>Let \\(s+4\\le t\\). Over \\(K=\\mathbb Q\\) one has \\(C_{\\sigma_s}^{\\mathrm{fac}}(\\varnothing)\\subseteq P_{\\sigma_t}(\\varnothing)\\).</p>",
+    "proof": "<p>By <a href=\"#X041911N00006\">integrality</a> and integral closedness of \\(\\mathbb Z\\) in \\(\\mathbb Q\\), such a coefficient equals an integer \\(n\\). By <a href=\"#X041911N00003\">the split factor estimate</a> in \\(\\mathbb C\\) it is a small expression at level \\(s+3\\) in roots from \\(R_{\\sigma_s}(\\varnothing)\\). Their <a href=\"#X037760N00002\">norms</a> are at most \\(2^{\\sigma_s+1}\\). Thus <a href=\"#X029161N00001\">the absolute value estimate</a> gives</p><div class=\"formula\">\\(\\lvert n\\rvert\\le(2\\cdot 2^{\\sigma_s+1})^{\\sigma_{s+3}}=2^{(\\sigma_s+2)\\sigma_{s+3}}\\le2^{\\sigma_t}.\\)</div><p>Indeed \\(\\sigma_s+2\\le\\sigma_{s+1}\\) by <a href=\"#X013178N00026\">addition</a> and the product in the exponent is at most \\(\\sigma_{s+4}\\) by <a href=\"#X013178N00027\">multiplication</a>. Apply <a href=\"#X020151N00018\">the integer criterion</a>.</p>"
+  },
+  {
+    "id": "X041911N00008",
+    "start": 116,
+    "end": 142,
+    "name": "Size.exists_smul_coeff_mem_factorCoeffs",
+    "kind": "Theorem",
+    "title": "Normalizing a multivariate divisor by one scalar",
+    "body": "<p>Let \\(K\\) be a field, \\(S\\subseteq K\\), and \\(I\\) finite with \\(\\#I\\le D_s\\). Suppose \\(0\\ne P\\in\\mathcal P_{\\sigma_s}(S;I)\\) and \\(Q\\mid P\\). There is \\(c\\in K^\\times\\) such that</p><div class=\"formula\">\\(\\deg(cQ)\\le\\sigma_s,\\qquad [X^m](cQ)\\in C^{\\mathrm{fac}}_{\\sigma_{s+5}}(S)\\quad\\text{for every }m,\\)</div><p>where the degree is total degree.</p>",
+    "proof": "<p>Choose an enumeration \\(e:I\\to\\{0,\\ldots,\\#I-1\\}\\) and take \\(N=\\sigma_{s+1}\\). Define \\(\\phi\\) by \\(X_i\\mapsto X^{N^{e(i)}}\\). Each divisor of \\(P\\) has total degree at most \\(\\deg P\\le\\sigma_s&lt;N\\) by <a href=\"#X022293N00001\">the degree bound</a>. Hence <a href=\"#X041911N00001\">coefficient recovery</a> holds for every divisor under \\(\\phi\\). Now \\(e(i)\\le D_{s+1}\\), so \\(N^{e(i)}\\le\\sigma_{s+2}\\) by <a href=\"#X013178N00013\">the power estimate</a>. Thus the images of all generators are small at level \\(s+3\\) over \\(\\{X\\}\\cup C(S)\\) by <a href=\"#X020151N00048\">the polynomial power bound</a>. By <a href=\"#X020151N00011\">mapping expressions</a> and <a href=\"#X020151N00058\">composition</a> we obtain \\(\\phi(P)\\in U_{\\sigma_{s+5}}(S)\\).</p><p>Write \\(P=QR\\). Since \\(R\\ne0\\), coefficient recovery gives \\(\\phi(R)\\ne0\\). Put \\(c=\\operatorname{lc}(\\phi(R))\\). Then \\(c\\ne0\\) and</p><div class=\"formula\">\\(\\phi(cQ)\\cdot\\bigl(c^{-1}\\phi(R)\\bigr)=\\phi(P)\\)</div><p>has monic second factor. Since \\(cQ\\) still divides \\(P\\), it has the degree bound already proved and every coefficient occurs in \\(\\phi(cQ)\\). The displayed product witnesses <a href=\"#X041911N00002\">the desired factor coefficient membership</a>.</p>"
+  },
+  {
+    "id": "X041911N00009",
+    "start": 150,
+    "end": 153,
+    "name": "Size.SameRelations.support_map_eq",
+    "kind": "Theorem",
+    "title": "The projections have the same support",
+    "body": "<p>For fields \\(K,K'\\), suppose \\(S\\subseteq K\\times K'\\) satisfies \\(E_g(S)\\) and \\(G\\in\\mathcal P_g(S;I)\\). The two coefficient projections \\(G_1,G_2\\) satisfy \\(\\operatorname{supp}G_1=\\operatorname{supp}G_2\\).</p>",
+    "proof": "<p>Each coefficient of \\(G\\) lies in \\(P_g(S)\\) by <a href=\"#X022293N00005\">coefficient extraction</a>, so its two coordinates vanish together by <a href=\"#X029162N00001\">agreement</a>. Since projection commutes with coefficient extraction, the two supports have exactly the same exponent vectors.</p>"
+  },
+  {
+    "id": "X041911N00010",
+    "start": 155,
+    "end": 158,
+    "name": "Size.SameRelations.isUnit_map_iff",
+    "kind": "Theorem",
+    "title": "Simultaneous invertibility of projected polynomials",
+    "body": "<p>For fields \\(K,K'\\) let \\(S\\subseteq K\\times K'\\) satisfy \\(E_g(S)\\) and \\(G\\in\\mathcal P_g(S;I)\\). Then the first coefficient projection of \\(G\\) is a unit if and only if the second is a unit.</p>",
+    "proof": "<p>Over a field a polynomial is a unit exactly when it has total degree zero and nonzero constant coefficient. Both conditions can be read from the support, which must consist of the zero exponent vector alone. Apply <a href=\"#X041911N00009\">support equality</a>.</p>"
+  },
+  {
+    "id": "X041911N00011",
+    "start": 162,
+    "end": 187,
+    "name": "Size.SameRelationsAt.irreducible_map_snd",
+    "kind": "Theorem",
+    "title": "Transferring irreducibility from an algebraically closed field",
+    "body": "<p>Let \\(K\\) be algebraically closed and \\(K'\\) a field. Suppose \\(S\\subseteq K\\times K'\\) has <a href=\"#X041196N00002\">level agreement</a> \\(E^\\sigma_{s+20}(S)\\), and \\(I\\) is finite with \\(\\#I\\le\\sigma_s\\). For \\(G\\in\\mathcal P_{\\sigma_s}(S;I)\\) let \\(G_1,G_2\\) be its coefficient projections. If \\(G_1\\) is irreducible then \\(G_2\\) is irreducible.</p>",
+    "proof": "<p>By <a href=\"#X041196N00004\">restricting agreement</a> to \\(s\\), <a href=\"#X041911N00010\">the unit test</a> and <a href=\"#X029162N00019\">the zero test</a> imply that \\(G_2\\) is a nonzero nonunit. Given \\(G_2=BD\\), both factors have total degree at most \\(\\deg G_2\\le\\sigma_s\\) by <a href=\"#X022293N00019\">the image description</a> and <a href=\"#X022293N00001\">degree bound</a>. <a href=\"#X041196N00005\">Swap the correspondence</a> to put the algebraically closed field on the second side. Apply <a href=\"#X041196N00013\">lifting bounded-degree polynomials</a> to \\(B,D\\) with \\(t=s+9\\). There are an enlarged set \\(S'\\) with agreement at \\(s+9\\) and small polynomials \\(H_0,H_1\\) at \\(s+2\\) whose first projections are \\(B,D\\).</p><p>Write \\(\\widetilde G\\) for \\(G\\) with swapped coefficients. It remains small over \\(S'\\) by <a href=\"#X022293N00019\">mapping coefficients</a> and <a href=\"#X022293N00006\">enlargement</a>. Thus \\(\\widetilde G-H_0H_1\\) is small at level \\(s+9\\) by <a href=\"#X020151N00047\">multiplication</a>, <a href=\"#X020151N00046\">subtraction</a> and monotonicity. Its first projection is zero, so its second projection is zero by <a href=\"#X029162N00019\">the zero test</a>. This factors \\(G_1\\) into the second projections of \\(H_0,H_1\\). Irreducibility makes one a unit. By <a href=\"#X041911N00010\">simultaneous invertibility</a>, the corresponding factor \\(B\\) or \\(D\\) is a unit as well.</p>"
+  }
+]

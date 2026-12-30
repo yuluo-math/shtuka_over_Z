@@ -5,8 +5,8 @@
     "end": 16,
     "name": "Curve.IsSeparating",
     "kind": "Definition",
-    "title": "A separating parameter",
-    "body": "<p>Let K be an extension of the field k. An element t of K is separating if it is transcendental over k and K is a finite separable extension of the rational function field k(t).</p>",
+    "title": "A separating parameter for a field extension",
+    "body": "<p>Let \\(K/k\\) be an extension of fields. A separating parameter is an element \\(t\\in K\\) transcendental over \\(k\\) such that \\(K\\) is finite and separable over \\(k(t)\\). Thus \\(t\\) gives a rational function field inside \\(K\\) over which algebraic calculations can be made in a finite separable extension.</p>",
     "proof": ""
   },
   {
@@ -15,8 +15,8 @@
     "end": 20,
     "name": "Curve.IsFunctionField",
     "kind": "Definition",
-    "title": "Function fields with a separating parameter",
-    "body": "<p>The extension K/k is a function field in the convention of this chapter if K contains a <a href=\"#X015583N00001\">separating parameter</a> over k.</p>",
+    "title": "Function fields admitting a separating parameter",
+    "body": "<p>Call \\(K/k\\) a function field if there exists a <a href=\"#X015583N00001\">separating parameter</a> \\(t\\in K\\). The condition is existential. It places no requirement that every element algebraic over \\(k\\) in \\(K\\) already belong to \\(k\\).</p>",
     "proof": ""
   },
   {
@@ -25,8 +25,18 @@
     "end": 24,
     "name": "Curve.Place",
     "kind": "Definition",
-    "title": "Places trivial on the constants",
-    "body": "<p>A place of K over k is a surjective multiplicative valuation with values in the multiplicative copy of ℤ with a zero adjoined. It must send the image of every nonzero element of k to 1.</p>",
+    "title": "Normalized places trivial on the constants",
+    "body": "<p>For fields \\(K/k\\), write \\(\\Gamma=\\{0\\}\\cup\\{\\exp(n):n\\in\\mathbb Z\\}\\) for the ordered multiplicative copy of \\(\\mathbb Z\\) with a least element \\(0\\) adjoined. Thus \\(\\exp(n)\\exp(m)=\\exp(n+m)\\) and \\(\\exp(0)=1\\). A place \\(P\\) of \\(K/k\\) is a surjective multiplicative valuation \\(v_P:K\\to\\Gamma\\) such that \\(v_P(c)=1\\) for each \\(c\\in k^\\times\\). Write \\(\\mathcal P(K/k)\\) for the set of these places. Surjectivity fixes the normalization of the value group.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00004",
+    "start": 30,
+    "end": 30,
+    "name": "Curve.Place.ord",
+    "kind": "Definition",
+    "title": "Order at a place",
+    "body": "<p>For a <a href=\"#X015583N00003\">place</a> \\(P\\) of \\(K/k\\) and \\(f\\in K\\) define</p><div class=\"formula\">\\(\\operatorname{ord}_P(f)=-\\log v_P(f),\\)</div><p>using the <a href=\"#X013245N00001\">integer order convention</a> with \\(\\log(\\exp n)=n\\) and \\(\\log 0=0\\). Thus \\(\\operatorname{ord}_P(0)=0\\). For a nonzero function a positive order records a zero and a negative order a pole.</p>",
     "proof": ""
   },
   {
@@ -36,7 +46,7 @@
     "name": "Curve.Place.ring",
     "kind": "Definition",
     "title": "The valuation ring of a place",
-    "body": "<p>The ring of a <a href=\"#X015583N00003\">place</a> P is the subring of K consisting of the f for which P(f) ≤ 1.</p>",
+    "body": "<p>For \\(P\\) a <a href=\"#X015583N00003\">place</a> of \\(K/k\\), put \\(\\mathcal O_P=\\{f\\in K:v_P(f)\\le1\\}\\). This is the valuation ring of \\(P\\). The ultrametric inequality and multiplicativity give closure under sums and products, and for every nonzero \\(f\\) at least one of \\(f\\) and \\(f^{-1}\\) belongs to this ring.</p>",
     "proof": ""
   },
   {
@@ -46,7 +56,247 @@
     "name": "Curve.Place.algebraMap_mem_ring",
     "kind": "Theorem",
     "title": "Constants in the valuation ring",
-    "body": "<p>For any <a href=\"#X015583N00003\">place</a> P of K over k, the image of k in K is contained in the <a href=\"#X015583N00005\">valuation ring</a> of P.</p>",
-    "proof": "<p>The image of zero is zero, which belongs to every subring. A nonzero constant has value 1 by the defining condition on P, so it satisfies the required bound.</p>"
+    "body": "<p>For every <a href=\"#X015583N00003\">place</a> \\(P\\) of \\(K/k\\), the image of \\(k\\) in \\(K\\) is contained in the <a href=\"#X015583N00005\">valuation ring</a> \\(\\mathcal O_P\\).</p>",
+    "proof": "<p>The image of zero has valuation zero. If \\(a\\in k^\\times\\), then \\(v_P(a)=1\\) by triviality on constants. Both values are at most one, as required.</p>"
+  },
+  {
+    "id": "X015583N00007",
+    "start": 40,
+    "end": 41,
+    "name": "Instance at 40",
+    "kind": "Lemma",
+    "title": "The constant field action on the valuation ring",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\) the ring \\(\\mathcal O_P\\) carries a \\(k\\)-algebra structure given by the inclusion of constants.</p>",
+    "proof": "<p>By <a href=\"#X015583N00006\">containment of the constants</a>, the map \\(k\\to K\\) takes values in \\(\\mathcal O_P\\). Restricting its codomain gives a unital ring homomorphism into the commutative ring \\(\\mathcal O_P\\), hence the required scalar action.</p>"
+  },
+  {
+    "id": "X015583N00008",
+    "start": 43,
+    "end": 43,
+    "name": "Instance at 43",
+    "kind": "Lemma",
+    "title": "Compatibility of scalar multiplication in the local ring and field",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\), the scalar actions in \\(k\\to\\mathcal O_P\\to K\\) form a tower. In particular \\((a u)f=a(uf)\\) for \\(a\\in k\\), \\(u\\in\\mathcal O_P\\) and \\(f\\in K\\).</p>",
+    "proof": "<p>The <a href=\"#X015583N00007\">map to the local ring</a> followed by inclusion into \\(K\\) is exactly the original map \\(k\\to K\\). Multiplication by the two images of \\(a\\) agrees, so the formula follows by associativity in \\(K\\).</p>"
+  },
+  {
+    "id": "X015583N00009",
+    "start": 45,
+    "end": 45,
+    "name": "Curve.Place.ResidueField",
+    "kind": "Notation",
+    "title": "The residue field of a place",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\) let \\(\\kappa(P)=\\mathcal O_P/\\mathfrak m_P\\), where \\(\\mathfrak m_P\\) is the maximal ideal of the <a href=\"#X015583N00005\">valuation ring</a>. Reduction \\(f\\mapsto\\bar f\\) on \\(\\mathcal O_P\\) and the <a href=\"#X015583N00007\">constant field action</a> make \\(\\kappa(P)\\) an extension field of \\(k\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00010",
+    "start": 47,
+    "end": 47,
+    "name": "Curve.Place.deg",
+    "kind": "Definition",
+    "title": "Degree of a place",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\) define \\(\\deg P\\) as the natural number rank of the <a href=\"#X015583N00009\">residue field</a> over \\(k\\). For a finite residue extension this is \\([\\kappa(P):k]\\). The natural number rank convention assigns zero in infinite dimension.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00011",
+    "start": 49,
+    "end": 49,
+    "name": "Curve.Place.uniformizer",
+    "kind": "Definition",
+    "title": "A choice of uniformizer",
+    "body": "<p>For every place \\(P\\) of \\(K/k\\) choose a uniformizer \\(\\pi_P\\in K\\) with \\(v_P(\\pi_P)=\\exp(-1)\\). Existence follows from <a href=\"#X015583N00003\">surjectivity</a> of the valuation. The minus sign makes \\(\\operatorname{ord}_P(\\pi_P)=1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00012",
+    "start": 51,
+    "end": 57,
+    "name": "Curve.Place.polesLE",
+    "kind": "Definition",
+    "title": "A bound on the pole at one place",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\) and \\(n\\in\\mathbb Z\\), let</p><div class=\"formula\">\\(L_P(n)=\\{f\\in K:v_P(f)\\le\\exp(n)\\}.\\)</div><p>This \\(k\\)-subspace contains zero. The ultrametric inequality gives closure under sums, and \\(v_P(af)=v_P(a)v_P(f)\\le v_P(f)\\) for \\(a\\in k\\) by <a href=\"#X015583N00006\">the constant bound</a>. For \\(n&lt;0\\) the inequality prescribes vanishing of order at least \\(-n\\) for nonzero members.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00013",
+    "start": 59,
+    "end": 60,
+    "name": "Curve.Place.value",
+    "kind": "Definition",
+    "title": "A linear value map at a place",
+    "body": "<p>For a place \\(P\\) of \\(K/k\\) write \\(\\pi:K\\to K/L_P(-1)\\) for the quotient by the <a href=\"#X015583N00012\">subspace of functions vanishing at \\(P\\)</a>, and \\(j:k\\to K/L_P(-1)\\) for the induced map of constants. A nonzero constant has valuation one, so \\(j\\) is injective. Choose a \\(k\\)-linear left inverse \\(\\lambda\\) of \\(j\\) and set</p><div class=\"formula\">\\(\\operatorname{val}_P=\\lambda\\circ\\pi:K\\longrightarrow k.\\)</div><p>This linear map on all of \\(K\\) recovers a constant \\(a\\) when \\(f-a\\) vanishes at \\(P\\). Its <a href=\"#X024097N00052\">multiplicativity on the local ring</a> will use \\(\\deg P=1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00014",
+    "start": 64,
+    "end": 68,
+    "name": "Curve.regularOn",
+    "kind": "Definition",
+    "title": "The algebra of functions regular at specified places",
+    "body": "<p>For a set \\(S\\subseteq\\mathcal P(K/k)\\) define</p><div class=\"formula\">\\(\\mathcal O(S)=\\{f\\in K:v_P(f)\\le1\\text{ for every }P\\in S\\}=\\bigcap_{P\\in S}\\mathcal O_P.\\)</div><p>It is a \\(k\\)-subalgebra of \\(K\\) since every <a href=\"#X015583N00005\">valuation ring</a> is closed under addition and multiplication and <a href=\"#X015583N00006\">contains the constants</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00015",
+    "start": 70,
+    "end": 70,
+    "name": "Curve.finitePlaces",
+    "kind": "Definition",
+    "title": "Finite places relative to a function",
+    "body": "<p>For \\(t\\in K\\) let \\(\\mathcal P_t=\\{P\\in\\mathcal P(K/k):v_P(t)\\le1\\}\\). These are the places finite with respect to \\(t\\), equivalently the places at which \\(t\\) is regular. The term describes the behavior of \\(t\\) at the place.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00016",
+    "start": 73,
+    "end": 73,
+    "name": "Curve.Divisor",
+    "kind": "Notation",
+    "title": "Divisors on a field extension",
+    "body": "<p>A divisor for \\(K/k\\) is a finitely supported integer function on <a href=\"#X015583N00003\">the places</a> of \\(K/k\\). Write</p><div class=\"formula\">\\(\\operatorname{Div}(K/k)=\\bigoplus_{P\\in\\mathcal P(K/k)}\\mathbb Z[P],\\qquad D=\\sum_P D(P)[P].\\)</div><p>The coefficient specifies the local order allowed in the corresponding space of sections.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00017",
+    "start": 79,
+    "end": 79,
+    "name": "Curve.Divisor.deg",
+    "kind": "Definition",
+    "title": "Degree of a divisor",
+    "body": "<p>For a <a href=\"#X015583N00016\">divisor</a> \\(D\\) of \\(K/k\\) define</p><div class=\"formula\">\\(\\deg D=\\sum_P D(P)\\deg P\\in\\mathbb Z.\\)</div><p>This is the additive homomorphism determined by sending \\([P]\\) to the <a href=\"#X015583N00010\">residue degree</a> of \\(P\\). The sum is finite because \\(D\\) has finite support.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00018",
+    "start": 81,
+    "end": 85,
+    "name": "Curve.Divisor.sections",
+    "kind": "Definition",
+    "title": "Sections of a divisor",
+    "body": "<p>For \\(D\\in\\operatorname{Div}(K/k)\\) let</p><div class=\"formula\">\\(L(D)=\\{f\\in K:v_P(f)\\le\\exp(D(P))\\text{ for all }P\\}=\\bigcap_P L_P(D(P)).\\)</div><p>Each <a href=\"#X015583N00012\">local condition</a> defines a \\(k\\)-subspace, so the intersection is a \\(k\\)-subspace. For \\(f\\ne0\\) the condition is \\(\\operatorname{ord}_P(f)+D(P)\\ge0\\) at every place. The valuation inequality includes \\(f=0\\) automatically.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00019",
+    "start": 87,
+    "end": 87,
+    "name": "Curve.Divisor.ell",
+    "kind": "Definition",
+    "title": "The dimension of the space of sections",
+    "body": "<p>Write \\(\\ell(D)\\) for the natural number rank over \\(k\\) of the <a href=\"#X015583N00018\">space of sections</a> \\(L(D)\\) of a divisor \\(D\\) on \\(K/k\\). This is its dimension when finite, with the convention of zero in infinite dimension.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00020",
+    "start": 91,
+    "end": 91,
+    "name": "Curve.div",
+    "kind": "Definition",
+    "title": "The divisor of a function",
+    "body": "<p>For \\(f\\in K\\) define its principal divisor by the finite-support sum</p><div class=\"formula\">\\(\\operatorname{div}(f)=\\sum_P^{\\mathrm{fin}}\\operatorname{ord}_P(f)[P].\\)</div><p>The <a href=\"#X015583N00004\">local order</a> supplies each coefficient when the summands have finite support. The sum convention assigns the zero divisor if the family of summands has infinite support. It also gives \\(\\operatorname{div}(0)=0\\) since every order of zero is zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00021",
+    "start": 93,
+    "end": 93,
+    "name": "Curve.poles",
+    "kind": "Definition",
+    "title": "The pole divisor",
+    "body": "<p>For \\(f\\in K\\) set \\((f)_\\infty=\\operatorname{div}(f)^-\\), the negative part of its <a href=\"#X015583N00020\">principal divisor</a>. Its coefficient at \\(P\\) is \\(\\max\\{0,-\\operatorname{div}(f)(P)\\}\\), so it records pole orders as nonnegative multiplicities when the order family has finite support.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00022",
+    "start": 95,
+    "end": 95,
+    "name": "Curve.diff",
+    "kind": "Notation",
+    "title": "The differential of a function",
+    "body": "<p>For fields \\(K/k\\) denote by \\(d:K\\to\\Omega_{K/k}\\) the universal \\(k\\)-derivation into the module of Kähler differentials. For \\(f\\in K\\) its differential is \\(df=d(f)\\), in particular \\(d(fg)=f\\,dg+g\\,df\\) and \\(dc=0\\) for \\(c\\in k\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00023",
+    "start": 97,
+    "end": 98,
+    "name": "Curve.formRatio",
+    "kind": "Definition",
+    "title": "The coefficient of one differential relative to another",
+    "body": "<p>Given \\(\\omega,\\eta\\in\\Omega_{K/k}\\), let \\(s_\\eta:K\\to\\Omega_{K/k}\\) be the \\(K\\)-linear map \\(u\\mapsto u\\eta\\). Denote by \\(\\lambda_\\eta\\) its chosen linear inverse on the image extended to the whole space when \\(s_\\eta\\) is injective, with the linear left inverse convention in the degenerate case. Define \\(\\operatorname{rat}(\\omega,\\eta)=\\lambda_\\eta(\\omega)\\). If \\(\\eta\\ne0\\) and \\(\\omega=u\\eta\\), this gives \\(u\\). No spanning assumption on \\(\\eta\\) is needed to form the map.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00024",
+    "start": 101,
+    "end": 102,
+    "name": "Curve.dualVectorField",
+    "kind": "Definition",
+    "title": "The vector field associated with a differential",
+    "body": "<p>For \\(\\eta\\in\\Omega_{K/k}\\) put \\(\\partial_\\eta=\\lambda_\\eta\\circ d:K\\to K\\), where \\(\\lambda_\\eta\\) is the <a href=\"#X015583N00023\">coefficient functional</a>. It is a \\(k\\)-derivation since \\(\\lambda_\\eta\\) is \\(K\\)-linear, so applying it to \\(d(fg)=f\\,dg+g\\,df\\) gives the Leibniz rule for \\(\\partial_\\eta\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00025",
+    "start": 104,
+    "end": 104,
+    "name": "Curve.derivation",
+    "kind": "Definition",
+    "title": "Differentiation relative to a parameter",
+    "body": "<p>For \\(t\\in K\\) define the \\(k\\)-derivation \\(\\partial_t:K\\to K\\) by \\(\\partial_t=\\partial_{dt}\\) using the <a href=\"#X015583N00024\">vector field</a> associated with <a href=\"#X015583N00022\">the differential</a> of \\(t\\). When \\(dt\\ne0\\) the coefficient identity gives \\(\\partial_t(t)=1\\), explaining the notation of differentiation with respect to \\(t\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00026",
+    "start": 106,
+    "end": 107,
+    "name": "Curve.formsOn",
+    "kind": "Definition",
+    "title": "Forms generated on a subset",
+    "body": "<p>For any subset \\(A\\subseteq K\\) let</p><div class=\"formula\">\\(\\Omega(A)=\\operatorname{span}_k\\{c\\,du:c,u\\in A\\}\\subseteq\\Omega_{K/k}.\\)</div><p>The coefficients and the arguments of the differentials both lie in \\(A\\). The final linear span is taken over the constant field, so this definition applies even when \\(A\\) has no ring structure.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00027",
+    "start": 110,
+    "end": 110,
+    "name": "Curve.regularForms",
+    "kind": "Definition",
+    "title": "Everywhere regular differentials",
+    "body": "<p>For fields \\(K/k\\) the space of regular forms is the \\(k\\)-subspace</p><div class=\"formula\">\\(\\Omega_{\\mathrm{reg}}(K/k)=\\bigcap_{P\\in\\mathcal P(K/k)}\\Omega(\\mathcal O_P).\\)</div><p>Thus a differential must be a sum of <a href=\"#X015583N00026\">forms generated locally</a> at every place, with the representation allowed to vary with \\(P\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00028",
+    "start": 113,
+    "end": 113,
+    "name": "Curve.genus",
+    "kind": "Definition",
+    "title": "Genus from regular differentials",
+    "body": "<p>Define the genus \\(g(K/k)\\) to be the natural number rank of <a href=\"#X015583N00027\">the space of regular differentials</a> over \\(k\\). It equals \\(\\dim_k\\Omega_{\\mathrm{reg}}(K/k)\\) when this dimension is finite, with zero assigned in infinite dimension by the rank convention.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00029",
+    "start": 116,
+    "end": 116,
+    "name": "Curve.Place.ordForm",
+    "kind": "Definition",
+    "title": "Order of a differential at a place",
+    "body": "<p>Let \\(P\\) be a place of \\(K/k\\) and \\(\\omega\\in\\Omega_{K/k}\\). With the <a href=\"#X015583N00011\">chosen uniformizer</a> \\(\\pi_P\\), define</p><div class=\"formula\">\\(\\operatorname{ord}_P(\\omega)=\\operatorname{ord}_P\\bigl(\\operatorname{rat}(\\omega,d\\pi_P)\\bigr).\\)</div><p>Thus one first takes the <a href=\"#X015583N00023\">coefficient relative to \\(d\\pi_P\\)</a> and then the <a href=\"#X015583N00004\">order of that function</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015583N00030",
+    "start": 119,
+    "end": 119,
+    "name": "Curve.divForm",
+    "kind": "Definition",
+    "title": "The divisor of a differential",
+    "body": "<p>For \\(\\omega\\in\\Omega_{K/k}\\) form the divisor</p><div class=\"formula\">\\(\\operatorname{div}(\\omega)=\\sum_{P\\in\\mathcal P(K/k)}^{\\mathrm{fin}}\\operatorname{ord}_P(\\omega)[P].\\)</div><p>Each <a href=\"#X015583N00029\">local order</a> is computed with its own uniformizer. As for the <a href=\"#X015583N00020\">divisor of a function</a>, the finite-support sum agrees with the ordinary sum when only finitely many summands are nonzero and is defined to be zero otherwise.</p>",
+    "proof": ""
   }
 ]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "X013172N00001",
+    "start": 11,
+    "end": 14,
+    "name": "Derivation.matrix_map_mul",
+    "kind": "Theorem",
+    "title": "Entrywise differentiation of a matrix product",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative semiring \\(R\\) and \\(\\delta:A\\to A\\) an \\(R\\)-derivation. For matrices \\(M,N\\) over \\(A\\) with a common finite inner index set, entrywise differentiation satisfies</p><div class=\"formula\">\\(\\delta(MN)=\\delta(M)N+M\\delta(N).\\)</div>",
+    "proof": "<p>At position \\((i,j)\\) the product is \\(\\sum_k M_{ik}N_{kj}\\). Additivity and the product rule give \\(\\sum_k\\delta(M_{ik})N_{kj}+\\sum_k M_{ik}\\delta(N_{kj})\\). These are the two matrix entries on the right.</p>"
+  },
+  {
+    "id": "X013172N00002",
+    "start": 16,
+    "end": 19,
+    "name": "Derivation.comp_mulVec",
+    "kind": "Theorem",
+    "title": "Differentiating a matrix acting on a vector",
+    "body": "<p>For a commutative algebra \\(A\\) over a commutative semiring \\(R\\), let \\(\\delta:A\\to A\\) be an \\(R\\)-derivation. If \\(M\\) has finitely many columns and \\(x\\) is a vector indexed by them, then \\(\\delta(Mx)=\\delta(M)x+M\\delta(x)\\) entrywise.</p>",
+    "proof": "<p>Apply <a href=\"#X013172N00001\">the matrix product identity</a> to \\(M\\) and the matrix with single column \\(x\\). Taking its unique output column yields the formula.</p>"
+  },
+  {
+    "id": "X013172N00003",
+    "start": 21,
+    "end": 31,
+    "name": "Derivation.apply_mem_of_smul_mem",
+    "kind": "Theorem",
+    "title": "Differentiating a generated algebra into a stable additive submonoid",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative semiring \\(R\\), \\(D:A\\to M\\) an \\(R\\)-derivation and \\(G\\subseteq A\\). Let \\(N\\subseteq M\\) be an additive submonoid stable under the action of every element of \\(R[G]\\). If \\(D(g)\\in N\\) for all \\(g\\in G\\), then \\(D(a)\\in N\\) for every \\(a\\in R[G]\\).</p>",
+    "proof": "<p>Induct on construction from scalars and generators. Scalars have derivative zero, and the generator case is given. Addition is preserved by \\(D\\) and \\(N\\) is additively closed. For \\(x,y\\in R[G]\\) whose derivatives lie in \\(N\\), the terms \\(xD(y)\\) and \\(yD(x)\\) lie there by stability. Their sum is \\(D(xy)\\).</p>"
+  },
+  {
+    "id": "X013172N00004",
+    "start": 38,
+    "end": 47,
+    "name": "Derivation.leibniz_finsetProd",
+    "kind": "Theorem",
+    "title": "The product rule for a finite family",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra, \\(D:A\\to M\\) an \\(R\\)-derivation into an \\(A\\)-module, and \\((f_i)_{i\\in I}\\) a finite family in \\(A\\). Then</p><div class=\"formula\">\\(D\\left(\\prod_{i\\in I}f_i\\right)=\\sum_{i\\in I}\\left(\\prod_{j\\in I\\setminus\\{i\\}} f_j\\right)D(f_i).\\)</div>",
+    "proof": "<p>Induct on the finite set. The empty case is \\(D(1)=0\\). After adjoining \\(a\\notin I\\), the product rule gives the old product times \\(D(f_a)\\) and \\(f_a\\) times the derivative of the old product. Substitute the induction formula into the second term. Each old complementary product gains exactly the factor \\(f_a\\), while the first term corresponds to omitting \\(a\\).</p>"
+  },
+  {
+    "id": "X013172N00005",
+    "start": 49,
+    "end": 57,
+    "name": "Derivation.apply_prod_zpow",
+    "kind": "Theorem",
+    "title": "A product of integer powers",
+    "body": "<p>Let \\(K\\) be a field over a commutative ring \\(R\\), \\(\\delta:K\\to K\\) an \\(R\\)-derivation, \\((\\xi_i)\\) nonzero field elements and \\((a_i)\\) integer exponents. For every finite index set \\(I\\),</p><div class=\"formula\">\\(\\delta\\left(\\prod_{i\\in I}\\xi_i^{a_i}\\right)=\\left(\\sum_{i\\in I}a_i\\frac{\\delta(\\xi_i)}{\\xi_i}\\right)\\prod_{i\\in I}\\xi_i^{a_i}.\\)</div>",
+    "proof": "<p>For an empty product both sides are zero. For a new index \\(i\\) the integer power rule gives \\(\\delta(\\xi_i^{a_i})=a_i\\xi_i^{a_i-1}\\delta(\\xi_i)\\). Since \\(\\xi_i\\ne0\\), write \\(\\xi_i^{a_i-1}=\\xi_i^{a_i}/\\xi_i\\). Apply the product rule to the new factor and the old product, insert the induction formula and factor out the full product. This adds precisely the new summand.</p>"
+  },
+  {
+    "id": "X013172N00006",
+    "start": 59,
+    "end": 68,
+    "name": "Derivation.apply_det",
+    "kind": "Theorem",
+    "title": "The derivative of a determinant",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra and \\(D:A\\to A\\) an \\(R\\)-derivation. For a finite square matrix \\(N\\) over \\(A\\), write \\(D(N)\\) for entrywise differentiation. Then</p><div class=\"formula\">\\(D(\\det N)=\\operatorname{tr}\\bigl(\\operatorname{adj}(N)D(N)\\bigr).\\)</div>",
+    "proof": "<p>Expand the determinant by permutations and use <a href=\"#X013172N00004\">the finite product rule</a> on each term. For a permutation \\(\\sigma\\) and differentiated column \\(j\\), the product is</p><div class=\"formula\">\\(\\left(\\prod_{\\ell\\ne j}N_{\\sigma(\\ell),\\ell}\\right)D(N_{\\sigma(j),j}).\\)</div><p>The signs are integer scalars. Sum first over permutations to obtain the determinant with column \\(j\\) replaced by its derivative, then sum over \\(j\\). By the adjugate form of Cramer’s identity, this replacement determinant is the \\(j\\)th coordinate of \\(\\operatorname{adj}(N)\\) times the derivative column. It is thus the \\(j\\)th diagonal entry of the displayed product, whose sum is the trace.</p>"
+  },
+  {
+    "id": "X013172N00007",
+    "start": 74,
+    "end": 75,
+    "name": "Derivation.logDeriv_mul",
+    "kind": "Theorem",
+    "title": "The logarithmic derivative of a product",
+    "body": "<p>For a field \\(K\\) over a commutative ring \\(R\\) and an \\(R\\)-derivation \\(D:K\\to K\\), if \\(a,b\\in K\\) are nonzero then</p><div class=\"formula\">\\(\\frac{D(ab)}{ab}=\\frac{D(a)}a+\\frac{D(b)}b.\\)</div>",
+    "proof": "<p>Substitute \\(D(ab)=aD(b)+bD(a)\\) into the numerator. Divide the two terms by \\(ab\\) and cancel the respective nonzero factors \\(a\\) and \\(b\\).</p>"
+  },
+  {
+    "id": "X013172N00008",
+    "start": 77,
+    "end": 80,
+    "name": "Derivation.logDeriv_zpow",
+    "kind": "Theorem",
+    "title": "The logarithmic derivative of an integer power",
+    "body": "<p>For an \\(R\\)-derivation \\(D:K\\to K\\) on a field, \\(a\\in K\\) and \\(n\\in\\mathbb Z\\), using \\(0^{-1}=0\\),</p><div class=\"formula\">\\(\\frac{D(a^n)}{a^n}=n\\frac{D(a)}a.\\)</div>",
+    "proof": "<p>If \\(a=0\\), its powers are zero except for the zeroth power \\(1\\). Both \\(0\\) and \\(1\\) have derivative zero and the formula holds. Otherwise the integer power rule gives \\(D(a^n)=n a^{n-1}D(a)\\). Use \\(a^{n-1}=a^n/a\\) and cancel \\(a^n\\).</p>"
+  },
+  {
+    "id": "X013172N00009",
+    "start": 82,
+    "end": 83,
+    "name": "Derivation.logDeriv_inv",
+    "kind": "Theorem",
+    "title": "The logarithmic derivative of an inverse",
+    "body": "<p>For an \\(R\\)-derivation \\(D:K\\to K\\) on a field and \\(a\\in K\\), one has \\(D(a^{-1})/a^{-1}=-D(a)/a\\) with \\(0^{-1}=0\\).</p>",
+    "proof": "<p>Specialize <a href=\"#X013172N00008\">the logarithmic power rule</a> to \\(n=-1\\). The power \\(a^{-1}\\) is the inverse and multiplication by \\(-1\\) gives negation.</p>"
+  },
+  {
+    "id": "X013172N00010",
+    "start": 92,
+    "end": 101,
+    "name": "Derivation.toTrivSqZeroExt",
+    "kind": "Definition",
+    "title": "The graph of a derivation in a square-zero extension",
+    "body": "<p>Let \\(R\\to A\\to T\\) be a tower of commutative rings and let \\(M\\) be a central \\(T\\)-bimodule with compatible \\(A\\)- and \\(R\\)-actions. For an \\(R\\)-derivation \\(D:A\\to M\\) and structure map \\(\\iota:A\\to T\\), define</p><div class=\"formula\">\\(\\Gamma_D:A\\to T\\ltimes M,\\qquad a\\mapsto(\\iota(a),D(a)),\\)</div><p>where \\((t,m)(s,n)=(ts,tn+sm)\\). This is an \\(R\\)-algebra map. Additivity and the zero and unit identities follow componentwise. The second component of the product is \\(\\iota(a)D(b)+\\iota(b)D(a)=D(ab)\\), using centrality and the compatible actions. On scalars the second component vanishes and the first is the structural image in \\(T\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013172N00011",
+    "start": 103,
+    "end": 105,
+    "name": "Derivation.toTrivSqZeroExt_apply",
+    "kind": "Theorem",
+    "title": "Splitting the graph into its two components",
+    "body": "<p>For the <a href=\"#X013172N00010\">graph map</a> of an \\(R\\)-derivation \\(D:A\\to M\\) in \\(T\\ltimes M\\), each \\(a\\in A\\) satisfies</p><div class=\"formula\">\\(\\Gamma_D(a)=(\\iota(a),0)+(0,D(a)).\\)</div>",
+    "proof": "<p>The additive group of the square-zero extension is the direct sum of its two components. Adding the two displayed elements componentwise gives \\((\\iota(a),D(a))\\), the value of the graph.</p>"
+  },
+  {
+    "id": "X013172N00012",
+    "start": 109,
+    "end": 114,
+    "name": "Derivation.map_aeval_eq_sum_pderiv",
+    "kind": "Theorem",
+    "title": "The polynomial chain rule",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra, \\(D:A\\to M\\) an \\(R\\)-derivation into an \\(A\\)-module and \\((x_i)_{i\\in I}\\) a finite family in \\(A\\). For every \\(P\\in R[X_i:i\\in I]\\),</p><div class=\"formula\">\\(D(P(x))=\\sum_i(\\partial_i P)(x)\\,D(x_i).\\)</div>",
+    "proof": "<p>Induct on polynomials. For constants both sides vanish. The sum case follows by linearity of evaluation, differentiation and the finite sum. For \\(PX_j\\), the product rule on the left gives \\(P(x)D(x_j)+x_jD(P(x))\\). On the right use \\(\\partial_i(PX_j)=X_j\\partial_iP+\\delta_{ij}P\\). The first terms sum to \\(x_jD(P(x))\\) by induction and the remaining terms give \\(P(x)D(x_j)\\).</p>"
+  },
+  {
+    "id": "X013172N00013",
+    "start": 116,
+    "end": 119,
+    "name": "Derivation.apply_aeval_of_dual",
+    "kind": "Theorem",
+    "title": "A derivation dual to one variable",
+    "body": "<p>Let \\(D:A\\to A\\) be an \\(R\\)-derivation of a commutative \\(R\\)-algebra, and let \\((x_j)_{j\\in I}\\) be finite with \\(D(x_j)=\\delta_{ij}\\) for a fixed \\(i\\). Then \\(D(P(x))=(\\partial_iP)(x)\\) for every polynomial \\(P\\) over \\(R\\) in these variables.</p>",
+    "proof": "<p>Insert the specified coordinate values into <a href=\"#X013172N00012\">the polynomial chain rule</a>. Each summand vanishes except the one indexed by \\(i\\), whose factor \\(D(x_i)\\) is \\(1\\).</p>"
+  },
+  {
+    "id": "X013172N00014",
+    "start": 121,
+    "end": 130,
+    "name": "IsAlgebraic.exists_aeval_derivative_ne_zero",
+    "kind": "Theorem",
+    "title": "An algebraic element admits a relation with nonzero derivative",
+    "body": "<p>Let \\(B\\) be a domain of characteristic zero and \\(C\\) a commutative \\(B\\)-algebra with injective scalar map. If \\(x\\in C\\) is algebraic over \\(B\\), then some \\(p\\in B[X]\\) satisfies \\(p(x)=0\\) and \\(p'(x)\\ne0\\).</p>",
+    "proof": "<p>Choose a nonzero polynomial of least natural degree vanishing at \\(x\\). Its degree is positive because the structure map is injective. In a characteristic-zero domain the leading term of its derivative has nonzero coefficient, so \\(p'\\) is nonzero and of strictly smaller degree. If \\(p'(x)=0\\) this would contradict the choice of \\(p\\).</p>"
+  },
+  {
+    "id": "X013172N00015",
+    "start": 132,
+    "end": 141,
+    "name": "Derivation.apply_mem_of_mem_span",
+    "kind": "Theorem",
+    "title": "Derivatives of an ideal generated by prescribed elements",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra, \\(B\\) a commutative \\(A\\)-algebra with an \\(R\\)-module structure, \\(D:A\\to B\\) an \\(R\\)-derivation and \\(J\\subseteq B\\) an ideal. If the structural map \\(\\iota:A\\to B\\) and \\(D\\) both send \\(G\\subseteq A\\) into \\(J\\), then \\(D((G))\\subseteq J\\).</p>",
+    "proof": "<p>Induct on the ideal span. The assertion holds on generators, at zero and under addition. For \\(x\\in(G)\\) with \\(D(x)\\in J\\) and \\(a\\in A\\),</p><div class=\"formula\">\\(D(ax)=\\iota(a)D(x)+\\iota(x)D(a).\\)</div><p>The first term belongs to \\(J\\) by induction. Since \\(\\iota^{-1}J\\) contains \\(G\\), it contains \\((G)\\), so \\(\\iota(x)\\in J\\) and the second term also belongs to \\(J\\).</p>"
+  },
+  {
+    "id": "X013172N00016",
+    "start": 143,
+    "end": 152,
+    "name": "Derivation.apply_mem_pow",
+    "kind": "Theorem",
+    "title": "Differentiation lowers ideal powers by at most one",
+    "body": "<p>Let \\(D:A\\to A\\) be an \\(R\\)-derivation of a commutative \\(R\\)-algebra. For any ideal \\(I\\) and \\(n\\ge0\\),</p><div class=\"formula\">\\(D(I^{n+1})\\subseteq I^n.\\)</div>",
+    "proof": "<p>Induct on \\(n\\). At zero the target is the whole ring. For the successor write \\(I^{n+2}=I^{n+1}I\\). Additivity reduces the assertion to products \\(xy\\) with \\(x\\in I^{n+1}\\), \\(y\\in I\\). The term \\(xD(y)\\) belongs to \\(I^{n+1}\\), and \\(yD(x)\\) belongs to \\(I I^n=I^{n+1}\\) by induction. Their sum is \\(D(xy)\\).</p>"
+  },
+  {
+    "id": "X013172N00017",
+    "start": 154,
+    "end": 156,
+    "name": "Derivation.apply_mem_of_mem_adjoin",
+    "kind": "Theorem",
+    "title": "A subalgebra containing derivatives of the generators",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra, \\(B\\subseteq A\\) an \\(R\\)-subalgebra and \\(G\\subseteq B\\). If \\(D:A\\to A\\) is an \\(R\\)-derivation with \\(D(g)\\in B\\) for all \\(g\\in G\\), then \\(D(a)\\in B\\) for every \\(a\\in R[G]\\).</p>",
+    "proof": "<p>Since \\(G\\subseteq B\\), the whole algebra \\(R[G]\\) is contained in \\(B\\). Thus multiplication by any element of \\(R[G]\\) preserves \\(B\\). Apply <a href=\"#X013172N00003\">the stable additive submonoid argument</a> with \\(N=B\\).</p>"
+  },
+  {
+    "id": "X013172N00018",
+    "start": 158,
+    "end": 167,
+    "name": "Derivation.pow_mul_apply_mem",
+    "kind": "Theorem",
+    "title": "A denominator bound for the derivative",
+    "body": "<p>Let \\(S\\subseteq A\\) be a subalgebra of a commutative \\(R\\)-algebra, \\(\\delta:A\\to A\\) an \\(R\\)-derivation and \\(u\\in S\\). Suppose \\(u^s\\delta(y)\\in S\\) for every \\(y\\in S\\) and \\(u^{r+1}x\\in S\\) for some \\(x\\in A\\), with \\(s,r\\ge0\\). Then \\(u^e\\delta(x)\\in S\\) for every \\(e\\ge s+r+2\\).</p>",
+    "proof": "<p>Put \\(y=u^{r+1}x\\). The product and power rules yield</p><div class=\"formula\">\\(u^{s+r+2}\\delta(x)=u\\bigl(u^s\\delta(y)\\bigr)-(r+1)y\\bigl(u^s\\delta(u)\\bigr).\\)</div><p>Both terms belong to \\(S\\) by the hypotheses on \\(u,y\\). Multiply by the further power \\(u^{e-(s+r+2)}\\in S\\) to obtain the stated exponent.</p>"
+  },
+  {
+    "id": "X013172N00019",
+    "start": 169,
+    "end": 179,
+    "name": "Derivation.restrictSubalgebra",
+    "kind": "Definition",
+    "title": "Restricting a derivation to a stable subalgebra",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra and \\(B\\subseteq A\\) a subsemiring with a compatible \\(R\\)-algebra structure. If an \\(R\\)-derivation \\(D:A\\to A\\) takes every \\(b\\in B\\) into \\(B\\), define \\(D_B:B\\to B\\) by \\(D_B(b)=D(b)\\) regarded in \\(B\\). This is an \\(R\\)-derivation. The inclusion preserves addition, multiplication, one and the scalar action by the tower identity. Applying it reduces additivity, scalar linearity, vanishing at one and the Leibniz identity to the corresponding properties of \\(D\\). Its injectivity then gives each equality in \\(B\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013172N00020",
+    "start": 181,
+    "end": 183,
+    "name": "Derivation.extendScalars",
+    "kind": "Definition",
+    "title": "Changing the base of a derivation by enlarging its constants",
+    "body": "<p>Let \\(A\\) be a commutative algebra over commutative rings \\(R\\) and \\(S\\), and let \\(M\\) carry the actions for an \\(R\\)-derivation \\(D:A\\to M\\) and a compatible \\(S\\)-action through \\(A\\). Suppose \\(D(\\iota_S(c))=0\\) for every \\(c\\in S\\). The same function defines an \\(S\\)-derivation. Indeed,</p><div class=\"formula\">\\(D(\\iota_S(c)a)=\\iota_S(c)D(a)+aD(\\iota_S(c))=cD(a).\\)</div><p>This proves \\(S\\)-linearity, while additivity, the value at one and the product rule stay unchanged.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013172N00021",
+    "start": 185,
+    "end": 187,
+    "name": "Derivation.coe_extendScalars",
+    "kind": "Theorem",
+    "title": "Changing the constants preserves the underlying function",
+    "body": "<p>For an \\(R\\)-derivation \\(D:A\\to M\\) and a second scalar ring \\(S\\) satisfying <a href=\"#X013172N00020\">the change of base hypotheses</a>, the resulting \\(S\\)-derivation has the same underlying function \\(A\\to M\\) as \\(D\\).</p>",
+    "proof": "<p>The construction retains each value \\(D(a)\\) and supplies the linearity identity for \\(S\\) by the product rule. Thus the two functions agree at every \\(a\\).</p>"
+  },
+  {
+    "id": "X013172N00022",
+    "start": 191,
+    "end": 200,
+    "name": "MvPolynomial.coeffDerivation",
+    "kind": "Definition",
+    "title": "Differentiation of polynomial coefficients",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra and \\(D:A\\to A\\) an \\(R\\)-derivation. On \\(A[X_i:i\\in I]\\) define</p><div class=\"formula\">\\(D_{\\mathrm{coeff}}\\left(\\sum_\\alpha a_\\alpha X^\\alpha\\right)=\\sum_\\alpha D(a_\\alpha)X^\\alpha.\\)</div><p>As \\(D(0)=0\\), the support stays finite. Additivity and \\(R\\)-linearity follow coefficientwise. In a product \\(FG\\) the coefficient at \\(\\alpha\\) is \\(\\sum_{\\beta+\\gamma=\\alpha}F_\\beta G_\\gamma\\). Applying \\(D\\) and splitting each summand by the product rule gives exactly the coefficient of \\(D_{\\mathrm{coeff}}(F)G+F D_{\\mathrm{coeff}}(G)\\). Hence this is an \\(R\\)-derivation fixing the variables in the sense that their derivatives vanish.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013172N00023",
+    "start": 202,
+    "end": 212,
+    "name": "MvPowerSeries.exists_derivation_coeff_eq",
+    "kind": "Theorem",
+    "title": "Differentiation of formal series coefficients",
+    "body": "<p>For a commutative \\(R\\)-algebra \\(A\\), a set \\(I\\) and an \\(R\\)-derivation \\(\\delta:A\\to A\\), there exists an \\(R\\)-derivation \\(\\delta'\\) of \\(A[[X_i:i\\in I]]\\) with</p><div class=\"formula\">\\([X^\\alpha]\\delta'(f)=\\delta([X^\\alpha]f)\\)</div><p>for all series \\(f\\) and finitely supported multi-indices \\(\\alpha\\).</p>",
+    "proof": "<p>Define an \\(R\\)-linear map by applying \\(\\delta\\) to the coefficient function. At \\(\\alpha\\) the multiplication formula involves only the finite sum over \\(\\beta+\\gamma=\\alpha\\). Consequently</p><div class=\"formula\">\\(\\delta\\left(\\sum_{\\beta+\\gamma=\\alpha}f_\\beta g_\\gamma\\right)=\\sum_{\\beta+\\gamma=\\alpha}\\bigl(\\delta(f_\\beta)g_\\gamma+f_\\beta\\delta(g_\\gamma)\\bigr).\\)</div><p>This is the coefficient of \\(\\delta'(f)g+f\\delta'(g)\\), proving the Leibniz rule at every index.</p>"
+  }
+]

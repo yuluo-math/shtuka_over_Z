@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X020194N00001",
+    "start": 14,
+    "end": 16,
+    "name": "Finset.esymm_val",
+    "kind": "Theorem",
+    "title": "Elementary symmetric sums over subsets",
+    "body": "<p>Let \\(S\\) be a finite subset of a commutative ring \\(R\\). For \\(j\\in\\mathbb N\\) the elementary symmetric function \\(e_j(S)\\) on its elements is</p><div class=\"formula\">\\(e_j(S)=\\sum_{\\substack{T\\subseteq S\\\\\\lvert T\\rvert=j}}\\prod_{x\\in T}x.\\)</div>",
+    "proof": "<p>Apply the subset expansion for elementary symmetric functions of a family indexed by a finite set to the identity map on \\(S\\). Each element occurs once, so the multiset of images is the multiset underlying \\(S\\), giving the formula.</p>"
+  },
+  {
+    "id": "X020194N00002",
+    "start": 18,
+    "end": 20,
+    "name": "Finset.esymm_mem",
+    "kind": "Theorem",
+    "title": "Symmetric sums in a subring",
+    "body": "<p>For a finite subset \\(S\\) of a commutative ring \\(R\\) contained in a subring \\(B\\), \\(e_j(S)\\in B\\) for every \\(j\\in\\mathbb N\\).</p>",
+    "proof": "<p>In the <a href=\"#X020194N00001\">subset expansion</a> all factors in each product belong to \\(B\\). Closure under finite products and finite sums gives the assertion, including the empty product at \\(j=0\\).</p>"
+  },
+  {
+    "id": "X020194N00003",
+    "start": 22,
+    "end": 26,
+    "name": "Finset.esymm_mem_pow",
+    "kind": "Theorem",
+    "title": "Ideal powers containing symmetric sums",
+    "body": "<p>For a finite subset \\(S\\) of a commutative ring \\(R\\) contained in an ideal \\(J\\), one has \\(e_j(S)\\in J^j\\) for each \\(j\\in\\mathbb N\\).</p>",
+    "proof": "<p>Each term of the <a href=\"#X020194N00001\">subset expansion</a> is a product of exactly \\(j\\) elements of \\(J\\), so belongs to the product of \\(j\\) copies of this ideal. Summing preserves membership in \\(J^j\\).</p>"
+  },
+  {
+    "id": "X020194N00004",
+    "start": 28,
+    "end": 32,
+    "name": "Finset.map_esymm_of_mapsTo",
+    "kind": "Theorem",
+    "title": "Symmetric functions fixed by an endomorphism",
+    "body": "<p>Let \\(\\sigma\\) be an injective endomorphism of a commutative ring \\(R\\) and \\(S\\subseteq R\\) finite with \\(\\sigma(S)\\subseteq S\\). Then \\(\\sigma(e_j(S))=e_j(S)\\) for each \\(j\\in\\mathbb N\\).</p>",
+    "proof": "<p>The injective self-map of the finite set \\(S\\) is a permutation. Applying \\(\\sigma\\) to the <a href=\"#X020194N00001\">subset expansion</a> thus permutes the subsets of cardinality \\(j\\) and carries each product to the product over its image. The sum is unchanged.</p>"
+  },
+  {
+    "id": "X020194N00005",
+    "start": 37,
+    "end": 50,
+    "name": "IsIntegral.of_esymm",
+    "kind": "Theorem",
+    "title": "Integrality from the elementary symmetric functions",
+    "body": "<p>Let \\(R\\) be a commutative algebra over a commutative ring \\(A\\), and \\(S\\) a finite multiset in \\(R\\). If every \\(e_j(S)\\) is integral over \\(A\\), then every \\(x\\in S\\) is integral over \\(A\\).</p>",
+    "proof": "<p>The zero ring case is immediate. Otherwise let \\(n\\) be the cardinality with multiplicity, positive since \\(x\\in S\\). The monic polynomial</p><div class=\"formula\">\\(P(X)=\\prod_{s\\in S}(X-s)=\\sum_{j=0}^n(-1)^j e_j(S) X^{n-j}\\)</div><p>vanishes at \\(x\\), since \\(X-x\\) is a factor. All coefficients are integral over \\(A\\), as products of integral signs and the given symmetric functions, with zero coefficients above the degree. By the monic polynomial criterion over integral coefficients, \\(x\\) is integral over \\(A\\). Indeed the coefficients generate an integral \\(A\\)-algebra and the displayed equation makes \\(x\\) integral over that algebra, so transitivity applies.</p>"
+  },
+  {
+    "id": "X020194N00006",
+    "start": 57,
+    "end": 62,
+    "name": "Valuation.map_esymm_le",
+    "kind": "Theorem",
+    "title": "An upper bound for an elementary symmetric function",
+    "body": "<p>Let \\(v\\colon R\\to\\Gamma_0\\) be a valuation on a commutative ring \\(R\\) with values in a linearly ordered abelian group with zero. For a finite \\(S\\subseteq R\\) and \\(j\\in\\mathbb N\\) put \\(M=\\sup_{x\\in S}v(x)\\) with empty supremum zero. Then \\(v(e_j(S))\\le M^j\\).</p>",
+    "proof": "<p>Each product in the <a href=\"#X020194N00001\">subset expansion</a> has \\(j\\) factors, each of value at most \\(M\\). Its value is therefore at most \\(M^j\\). The ultrametric inequality bounds the entire sum by the same quantity.</p>"
+  },
+  {
+    "id": "X020194N00007",
+    "start": 65,
+    "end": 81,
+    "name": "Valuation.exists_pow_le_map_esymm",
+    "kind": "Theorem",
+    "title": "A lower bound from a single root",
+    "body": "<p>Let \\(v\\colon R\\to\\Gamma_0\\) be a valuation on a commutative ring \\(R\\) with values in a linearly ordered abelian group with zero. Let \\(x\\) belong to a finite multiset \\(S\\) in \\(R\\) of cardinality \\(n\\) with multiplicity. Then there is an integer \\(1\\le j\\le n\\) such that \\(v(x)^j\\le v(e_j(S))\\).</p>",
+    "proof": "<p>When \\(v(x)=0\\), choose \\(j=1\\), allowed since \\(n\\ge1\\). Otherwise \\(v(x)&gt;0\\). Evaluating the product of the factors \\(X-s\\) at its root \\(x\\) gives by the elementary symmetric expansion</p><div class=\"formula\">\\(\\sum_{j=1}^n(-1)^j e_j(S)x^{n-j}=-x^n.\\)</div><p>If \\(v(e_j(S))&lt;v(x)^j\\) for every such \\(j\\), multiplication by the positive value \\(v(x)^{n-j}\\) shows every summand has value less than \\(v(x)^n\\). The ultrametric inequality gives the same strict bound on the finite sum, contradicting its equality to \\(-x^n\\).</p>"
+  },
+  {
+    "id": "X020194N00008",
+    "start": 84,
+    "end": 95,
+    "name": "Valuation.sup_pow_eq_sup_esymm",
+    "kind": "Theorem",
+    "title": "Recovering the maximum from symmetric functions",
+    "body": "<p>Let \\(v\\colon R\\to\\Gamma_0\\) be a valuation on a commutative ring \\(R\\) with values in a linearly ordered abelian group with zero. For a finite \\(S\\subseteq R\\) of cardinality \\(n\\) one has, with empty supremum zero,</p><div class=\"formula\">\\(\\left(\\sup_{x\\in S}v(x)\\right)^{n!}=\\sup_{1\\le j\\le n}v\\!\\left(e_j(S)^{n!/j}\\right).\\)</div>",
+    "proof": "<p>Each \\(j\\) in range divides \\(n!\\). Hence the <a href=\"#X020194N00006\">upper bound</a> raised to the power \\(n!/j\\) bounds every term on the right by the left side. For \\(S=\\varnothing\\) both sides are zero, since \\(0!=1\\). Otherwise choose \\(x\\in S\\) of maximal value and choose \\(j\\) by <a href=\"#X020194N00007\">the root bound</a>. Raising \\(v(x)^j\\le v(e_j(S))\\) to \\(n!/j\\) gives a term on the right at least as large as the left, proving equality.</p>"
+  },
+  {
+    "id": "X020194N00009",
+    "start": 97,
+    "end": 101,
+    "name": "Valuation.sup_finsetProd",
+    "kind": "Theorem",
+    "title": "Maximum value of a product of finite sets",
+    "body": "<p>Let \\(v\\colon R\\to\\Gamma_0\\) be a valuation on a commutative ring \\(R\\) with values in a linearly ordered abelian group with zero. Let \\(S\\) be a finite index set and \\(A_i\\subseteq R\\) finite for \\(i\\in S\\). For the pointwise product of sets,</p><div class=\"formula\">\\(\\sup_{x\\in\\prod_{i\\in S}A_i}v(x)=\\prod_{i\\in S}\\sup_{x\\in A_i}v(x),\\)</div><p>with empty supremum zero.</p>",
+    "proof": "<p>Induct on the index set. For the empty family the product set is \\(\\{1\\}\\) and both sides equal one. When adjoining an index the new product set consists of products of one element from the new set and one from the old product. Multiplicativity and <a href=\"#X017972N00002\">the product rule for suprema</a> give the product of the two suprema. Apply the induction hypothesis to the old family.</p>"
+  },
+  {
+    "id": "X020194N00010",
+    "start": 105,
+    "end": 115,
+    "name": "IsLeast.mul_sup_prod",
+    "kind": "Theorem",
+    "title": "Deleting a least factor",
+    "body": "<p>Let \\(S\\) be a finite set and \\(f\\) take values in a linearly ordered abelian group with zero. If \\(\\mu\\) is the least member of \\(f(S)\\), then</p><div class=\"formula\">\\(\\mu\\sup_{\\substack{T\\subseteq S\\\\\\lvert T\\rvert=\\lvert S\\rvert-1}}\\prod_{i\\in T}f(i)=\\prod_{i\\in S}f(i).\\)</div>",
+    "proof": "<p>Choose \\(i\\in S\\) with \\(f(i)=\\mu\\). The subset \\(S\\setminus\\{i\\}\\) is eligible, and multiplying its product by \\(\\mu\\) gives the full product. Hence the left side is at least the right. For the reverse inequality choose a maximizing subset \\(T\\), possible by finiteness and the previous example. It omits a single element \\(j\\). Since \\(\\mu\\le f(j)\\), multiplying the product on \\(T\\) by \\(\\mu\\) gives at most the product on \\(S\\). This argument requires no cancellation, so zero factors are allowed.</p>"
+  }
+]

@@ -1,12 +1,722 @@
 [
   {
+    "id": "X013178N00001",
+    "start": 3,
+    "end": 5,
+    "name": "Nat.pow_le_two_pow_mul",
+    "kind": "Theorem",
+    "title": "An exponential bound on an integer power",
+    "body": "<p>For all \\(x,k\\in\\mathbf N\\), \\(x^k\\le2^{xk}\\).</p>",
+    "proof": "<p>The elementary inequality \\(x&lt;2^x\\) gives \\(x^k\\le(2^x)^k\\) by monotonicity in the nonnegative base. The power law gives \\((2^x)^k=2^{xk}\\).</p>"
+  },
+  {
+    "id": "X013178N00002",
+    "start": 7,
+    "end": 12,
+    "name": "Nat.sq_le_two_pow_succ",
+    "kind": "Theorem",
+    "title": "Bounding a square by a power of two",
+    "body": "<p>For every \\(n\\in\\mathbf N\\), \\(n^2\\le2^{n+1}\\).</p>",
+    "proof": "<p>Induct on \\(n\\). The case \\(n=0\\) gives \\(0\\le2\\). For the step, \\(n&lt;2^n\\) implies \\(n+1\\le2^n\\), so \\(2n+1\\le2^{n+1}\\). By the inductive bound, \\((n+1)^2=n^2+2n+1\\le2^{n+1}+2^{n+1}=2^{n+2}\\).</p>"
+  },
+  {
     "id": "X013178N00003",
     "start": 14,
     "end": 18,
     "name": "Real.exp_natCast_le_two_pow",
     "kind": "Theorem",
-    "title": "A power-of-two bound for the exponential",
-    "body": "<p>For every natural number n, exp(n) ≤ 2<sup>2n</sup>.</p>",
-    "proof": "<p>Write exp(n) = exp(1)<sup>n</sup> and 2<sup>2n</sup> = 4<sup>n</sup>. The estimate exp(1) &lt; 3 gives the bound on the bases, and raising nonnegative numbers to the n-th power preserves the inequality.</p>"
+    "title": "A dyadic bound on the natural exponential",
+    "body": "<p>For every \\(n\\in\\mathbf N\\), \\(e^n\\le2^{2n}\\), viewing the integer on the right as real.</p>",
+    "proof": "<p>Write \\(\\exp(n)=(\\exp1)^n\\) and \\(2^{2n}=4^n\\). Since \\(0&lt;\\exp1&lt;3\\le4\\), taking the \\(n\\)th power preserves the comparison.</p>"
+  },
+  {
+    "id": "X013178N00004",
+    "start": 20,
+    "end": 30,
+    "name": "Nat.add_one_pow_le_pow_self_mul_two_pow",
+    "kind": "Theorem",
+    "title": "Separating a polynomial exponent from its base",
+    "body": "<p>For \\(n,k\\in\\mathbf N\\),</p><div class=\"formula\">\\((n+1)^k\\le k^k 2^n.\\)</div>",
+    "proof": "<p>At \\(k=0\\) this reads \\(1\\le2^n\\) with the natural power convention \\(0^0=1\\). Otherwise set \\(q=\\lfloor n/k\\rfloor\\). Then \\(n&lt;k(q+1)\\) and \\(q+1\\le2^q\\). Thus \\((n+1)^k\\le(k2^q)^k=k^k2^{qk}\\). Since \\(qk\\le n\\), this is at most \\(k^k2^n\\).</p>"
+  },
+  {
+    "id": "X013178N00005",
+    "start": 32,
+    "end": 41,
+    "name": "Nat.le_of_le_mul_log_pow",
+    "kind": "Theorem",
+    "title": "Eliminating a logarithm from a size bound",
+    "body": "<p>Let \\(M,B,d\\in\\mathbf N\\) and let \\(L(M)\\) be the integer base-two logarithm, with \\(L(0)=0\\). If \\(M\\le(B(L(M)+1))^d\\), then</p><div class=\"formula\">\\(M\\le(2dB)^{2d}.\\)</div>",
+    "proof": "<p>For \\(M=0\\) the claim is immediate. If \\(M&gt;0\\), then \\(2^{L(M)}\\le M\\). Square the hypothesis and apply <a href=\"#X013178N00004\">the separated power estimate</a> at \\(n=L(M)\\), \\(k=2d\\) to obtain</p><div class=\"formula\">\\(M^2\\le B^{2d}(L(M)+1)^{2d}\\le B^{2d}(2d)^{2d}M=(2dB)^{2d}M.\\)</div><p>Cancel the positive \\(M\\).</p>"
+  },
+  {
+    "id": "X013178N00006",
+    "start": 43,
+    "end": 49,
+    "name": "GrowthScale",
+    "kind": "Definition",
+    "title": "Growth scales",
+    "body": "<p>A growth scale \\(\\sigma\\) consists of functions \\(D,S:\\mathbf N\\to\\mathbf N\\), its dimension and size, with the following inequalities at every level \\(s\\)</p><div class=\"formula\">\\(2\\le D_s\\le S_s,\\qquad 2D_s\\le D_{s+1},\\qquad S_s^{D_s}\\le S_{s+1}.\\)</div><p>The two sequences play different roles. \\(S_s\\) controls the size of a term and \\(D_s\\) controls how many factors can be combined when passing to the next level.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013178N00007",
+    "start": 53,
+    "end": 53,
+    "name": "Instance at 53",
+    "kind": "Notation",
+    "title": "Evaluating a scale at a level",
+    "body": "<p>When a <a href=\"#X013178N00006\">growth scale</a> \\(\\sigma\\) is used as a function of \\(s\\in\\mathbf N\\), write \\(\\sigma(s)=S_s\\) for its size. The dimension \\(D_s\\) is indicated explicitly.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013178N00008",
+    "start": 55,
+    "end": 55,
+    "name": "GrowthScale.Absorbs",
+    "kind": "Definition",
+    "title": "Absorption by a growth scale",
+    "body": "<p>A <a href=\"#X013178N00006\">growth scale</a> \\(\\sigma=(D,S)\\) absorbs \\(f:\\mathbf N\\to\\mathbf N\\) if for all \\(s,x\\in\\mathbf N\\), \\(x\\le S_s\\) implies \\(f(x)\\le D_{s+1}\\). This bounds all inputs through the size at level \\(s\\) by the next dimension.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013178N00009",
+    "start": 57,
+    "end": 57,
+    "name": "GrowthScale.DimAbsorbs",
+    "kind": "Definition",
+    "title": "Absorption by the dimension sequence",
+    "body": "<p>The dimension sequence of a <a href=\"#X013178N00006\">growth scale</a> \\(\\sigma=(D,S)\\) absorbs \\(f:\\mathbf N\\to\\mathbf N\\) if for all \\(s,x\\in\\mathbf N\\), \\(x\\le D_s\\) implies \\(f(x)\\le D_{s+1}\\). This condition depends only on \\(D\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013178N00010",
+    "start": 61,
+    "end": 62,
+    "name": "GrowthScale.dim_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of dimension",
+    "body": "<p>For any <a href=\"#X013178N00006\">growth scale</a>, the dimension \\(D_s\\) is nondecreasing in the level \\(s\\).</p>",
+    "proof": "<p>For each \\(s\\), nonnegativity of \\(D_s\\) gives \\(D_s\\le2D_s\\le D_{s+1}\\). Iteration of consecutive comparisons proves monotonicity on \\(\\mathbf N\\).</p>"
+  },
+  {
+    "id": "X013178N00011",
+    "start": 64,
+    "end": 64,
+    "name": "GrowthScale.two_le",
+    "kind": "Theorem",
+    "title": "Every size is at least two",
+    "body": "<p>For every <a href=\"#X013178N00006\">growth scale</a> and \\(s\\in\\mathbf N\\), \\(2\\le S_s\\).</p>",
+    "proof": "<p>The two defining bounds at level \\(s\\) give \\(2\\le D_s\\le S_s\\).</p>"
+  },
+  {
+    "id": "X013178N00012",
+    "start": 66,
+    "end": 66,
+    "name": "GrowthScale.one_le",
+    "kind": "Theorem",
+    "title": "Positivity of every size",
+    "body": "<p>For every growth scale and \\(s\\in\\mathbf N\\), \\(1\\le S_s\\).</p>",
+    "proof": "<p>Combine \\(1\\le2\\) with <a href=\"#X013178N00011\">the size lower bound</a> at level \\(s\\).</p>"
+  },
+  {
+    "id": "X013178N00013",
+    "start": 68,
+    "end": 69,
+    "name": "GrowthScale.pow_le_size_succ_of_le_dim",
+    "kind": "Theorem",
+    "title": "A power with bounded base and exponent",
+    "body": "<p>In a growth scale, if \\(a,b,s\\in\\mathbf N\\) satisfy \\(a\\le S_s\\) and \\(b\\le D_s\\), then \\(a^b\\le S_{s+1}\\).</p>",
+    "proof": "<p>Raising the base bound to \\(b\\) gives \\(a^b\\le S_s^b\\). Since <a href=\"#X013178N00012\">the size is at least one</a>, \\(S_s^b\\le S_s^{D_s}\\). The <a href=\"#X013178N00006\">power axiom</a> gives the required next size.</p>"
+  },
+  {
+    "id": "X013178N00014",
+    "start": 71,
+    "end": 72,
+    "name": "GrowthScale.mul_self_le",
+    "kind": "Theorem",
+    "title": "The square of a size",
+    "body": "<p>For every level \\(s\\) of a growth scale, \\(S_s S_s\\le S_{s+1}\\).</p>",
+    "proof": "<p>Use <a href=\"#X013178N00013\">the power estimate</a> with base \\(S_s\\) and exponent \\(2\\), permitted by \\(2\\le D_s\\). Rewrite \\(S_s^2\\) as the product of two copies of \\(S_s\\).</p>"
+  },
+  {
+    "id": "X013178N00015",
+    "start": 74,
+    "end": 75,
+    "name": "GrowthScale.strictMono",
+    "kind": "Theorem",
+    "title": "Strict growth of the sizes",
+    "body": "<p>The size sequence \\(S\\) of any growth scale is strictly increasing.</p>",
+    "proof": "<p>Since <a href=\"#X013178N00011\">each size is at least two</a>, \\(S_s&lt;S_s^2\\). By <a href=\"#X013178N00014\">the square estimate</a>, \\(S_s^2\\le S_{s+1}\\). Strict inequality at consecutive levels implies strict monotonicity on \\(\\mathbf N\\).</p>"
+  },
+  {
+    "id": "X013178N00016",
+    "start": 77,
+    "end": 77,
+    "name": "GrowthScale.mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of sizes",
+    "body": "<p>For every growth scale and natural \\(s\\le t\\), \\(S_s\\le S_t\\).</p>",
+    "proof": "<p>For \\(s=t\\) this is equality. For \\(s&lt;t\\) it follows from <a href=\"#X013178N00015\">strict growth</a> by weakening the strict inequality.</p>"
+  },
+  {
+    "id": "X013178N00017",
+    "start": 79,
+    "end": 84,
+    "name": "GrowthScale.two_pow_mul_le_dim",
+    "kind": "Theorem",
+    "title": "Iterating dimension doubling",
+    "body": "<p>If \\(a\\le D_s\\) in a growth scale, then for every \\(k\\in\\mathbf N\\), \\(2^k a\\le D_{s+k}\\).</p>",
+    "proof": "<p>The case \\(k=0\\) is the premise. If the claim holds at \\(k\\), multiply by two to obtain \\(2^{k+1}a\\le2D_{s+k}\\). By <a href=\"#X013178N00006\">dimension doubling</a> this is at most \\(D_{s+k+1}\\).</p>"
+  },
+  {
+    "id": "X013178N00018",
+    "start": 86,
+    "end": 87,
+    "name": "GrowthScale.two_pow_le_dim",
+    "kind": "Theorem",
+    "title": "An exponential lower bound for dimension",
+    "body": "<p>For each growth scale and \\(s\\in\\mathbf N\\), \\(2^{s+1}\\le D_s\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013178N00017\">iterated doubling</a> with initial level zero, \\(a=2\\le D_0\\) and \\(k=s\\). The bound reads \\(2^s2\\le D_s\\), as required.</p>"
+  },
+  {
+    "id": "X013178N00019",
+    "start": 89,
+    "end": 90,
+    "name": "GrowthScale.le_dim_of_le_add_two",
+    "kind": "Theorem",
+    "title": "A linear threshold for dimension",
+    "body": "<p>If \\(a,s\\in\\mathbf N\\) satisfy \\(a\\le s+2\\), then \\(a\\le D_s\\) in every growth scale.</p>",
+    "proof": "<p>The elementary strict inequality \\(s+1&lt;2^{s+1}\\) gives \\(s+2\\le2^{s+1}\\) by integrality. Apply <a href=\"#X013178N00018\">the exponential lower bound</a> and the assumed comparison.</p>"
+  },
+  {
+    "id": "X013178N00020",
+    "start": 92,
+    "end": 93,
+    "name": "GrowthScale.le_dim_of_le_two_pow",
+    "kind": "Theorem",
+    "title": "Placing a power bound below a dimension",
+    "body": "<p>For \\(a,k,s\\in\\mathbf N\\), if \\(a\\le2^k\\) and \\(k\\le s+1\\), then \\(a\\le D_s\\) for any growth scale.</p>",
+    "proof": "<p>Since the base is two, \\(2^k\\le2^{s+1}\\). Combine the hypothesis with <a href=\"#X013178N00018\">the dimension bound</a>.</p>"
+  },
+  {
+    "id": "X013178N00021",
+    "start": 95,
+    "end": 96,
+    "name": "GrowthScale.le_dim_add_of_le_two_pow",
+    "kind": "Theorem",
+    "title": "Shifting the level by a binary exponent",
+    "body": "<p>For a growth scale and \\(a,k,s\\in\\mathbf N\\), if \\(a\\le2^k\\), then \\(a\\le D_{s+k}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013178N00020\">the power-to-dimension bound</a> at level \\(s+k\\). Its other condition is \\(k\\le s+k+1\\), which follows from \\(s\\ge0\\).</p>"
+  },
+  {
+    "id": "X013178N00022",
+    "start": 98,
+    "end": 98,
+    "name": "GrowthScale.le_two_pow_of_le",
+    "kind": "Theorem",
+    "title": "Passing from size to an exponential bound",
+    "body": "<p>In a growth scale, \\(a\\le S_s\\) for \\(a,s\\in\\mathbf N\\) implies \\(a\\le2^{S_s}\\).</p>",
+    "proof": "<p>The elementary estimate \\(S_s&lt;2^{S_s}\\) gives \\(a\\le S_s&lt;2^{S_s}\\). Weaken this to the stated bound.</p>"
+  },
+  {
+    "id": "X013178N00023",
+    "start": 100,
+    "end": 100,
+    "name": "GrowthScale.le_size_of_level_le",
+    "kind": "Theorem",
+    "title": "Propagating size bounds to later levels",
+    "body": "<p>If \\(a\\le S_s\\) in a growth scale and \\(s\\le t\\), then \\(a\\le S_t\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00016\">size monotonicity</a>, \\(S_s\\le S_t\\). Compose this with \\(a\\le S_s\\).</p>"
+  },
+  {
+    "id": "X013178N00024",
+    "start": 102,
+    "end": 103,
+    "name": "GrowthScale.le_dim_of_level_le",
+    "kind": "Theorem",
+    "title": "Propagating dimension bounds to later levels",
+    "body": "<p>If \\(a\\le D_s\\) in a growth scale and \\(s\\le t\\), then \\(a\\le D_t\\).</p>",
+    "proof": "<p>The <a href=\"#X013178N00010\">monotonicity of dimension</a> gives \\(D_s\\le D_t\\), so \\(a\\le D_s\\le D_t\\).</p>"
+  },
+  {
+    "id": "X013178N00025",
+    "start": 105,
+    "end": 106,
+    "name": "GrowthScale.le_size_of_le_dim",
+    "kind": "Theorem",
+    "title": "Passing from a dimension bound to a later size",
+    "body": "<p>If \\(a\\le D_s\\) in a growth scale and \\(s\\le t\\), then \\(a\\le S_t\\).</p>",
+    "proof": "<p>By the <a href=\"#X013178N00006\">dimension-size comparison</a>, \\(a\\le D_s\\le S_s\\). Propagate this <a href=\"#X013178N00023\">size bound to level \\(t\\)</a>.</p>"
+  },
+  {
+    "id": "X013178N00026",
+    "start": 108,
+    "end": 109,
+    "name": "GrowthScale.add_le",
+    "kind": "Theorem",
+    "title": "An addition bound at the next level",
+    "body": "<p>For a growth scale and \\(a,b\\in\\mathbf N\\) with \\(a,b\\le S_s\\), one has \\(a+b\\le S_{s+1}\\).</p>",
+    "proof": "<p>We have \\(a+b\\le2S_s\\). Since <a href=\"#X013178N00011\">the size is at least two</a>, \\(2S_s\\le S_s^2\\). The <a href=\"#X013178N00014\">square estimate</a> finishes the comparison.</p>"
+  },
+  {
+    "id": "X013178N00027",
+    "start": 111,
+    "end": 112,
+    "name": "GrowthScale.mul_le",
+    "kind": "Theorem",
+    "title": "A product bound at the next level",
+    "body": "<p>In a growth scale, if \\(a,b\\in\\mathbf N\\) satisfy \\(a,b\\le S_s\\), then \\(ab\\le S_{s+1}\\).</p>",
+    "proof": "<p>Multiplication of the two nonnegative bounds yields \\(ab\\le S_sS_s\\). Use <a href=\"#X013178N00014\">the square bound</a>.</p>"
+  },
+  {
+    "id": "X013178N00028",
+    "start": 114,
+    "end": 115,
+    "name": "GrowthScale.factorial_le",
+    "kind": "Theorem",
+    "title": "The factorial of a dimension-bounded integer",
+    "body": "<p>If \\(a\\in\\mathbf N\\) and \\(a\\le D_s\\) in a growth scale, then \\(a!\\le S_{s+1}\\).</p>",
+    "proof": "<p>Every factor of \\(a!\\) is at most \\(a\\), so \\(a!\\le a^a\\) also at \\(a=0\\) by the empty product convention. Since <a href=\"#X013178N00025\">a dimension bound gives a size bound</a>, <a href=\"#X013178N00013\">the power estimate</a> applies with both base and exponent \\(a\\).</p>"
+  },
+  {
+    "id": "X013178N00029",
+    "start": 117,
+    "end": 119,
+    "name": "GrowthScale.sum_le",
+    "kind": "Theorem",
+    "title": "Sums of bounded length and bounded terms",
+    "body": "<p>Let \\(I\\) be a finite set and \\(u_i\\in\\mathbf N\\) for \\(i\\in I\\). If \\(\\#I\\le S_s\\) and every \\(u_i\\le S_s\\) in a growth scale, then \\(\\sum_{i\\in I}u_i\\le S_{s+1}\\).</p>",
+    "proof": "<p>Sum the bounds to obtain \\(\\sum_i u_i\\le(\\#I)S_s\\). Both factors are bounded by \\(S_s\\), so <a href=\"#X013178N00027\">the product estimate</a> applies.</p>"
+  },
+  {
+    "id": "X013178N00030",
+    "start": 121,
+    "end": 123,
+    "name": "GrowthScale.prod_le",
+    "kind": "Theorem",
+    "title": "A product with a dimension bound on its length",
+    "body": "<p>For a finite set \\(I\\) and natural numbers \\(u_i\\), suppose \\(\\#I\\le D_s\\) and \\(u_i\\le S_s\\) for all \\(i\\in I\\) in a growth scale. Then \\(\\prod_{i\\in I}u_i\\le S_{s+1}\\).</p>",
+    "proof": "<p>Multiplying the individual bounds gives \\(\\prod_i u_i\\le S_s^{\\#I}\\). The <a href=\"#X013178N00013\">power estimate</a> applies because the number of factors is at most \\(D_s\\).</p>"
+  },
+  {
+    "id": "X013178N00031",
+    "start": 125,
+    "end": 131,
+    "name": "GrowthScale.encard_biUnion_le",
+    "kind": "Theorem",
+    "title": "Cardinality of an indexed union",
+    "body": "<p>Let \\(I\\) be a set of indices and \\(A_i\\) subsets of another set. For a growth scale suppose \\(s\\le t\\), \\(\\#I\\le S_s\\) and \\(\\#A_i\\le S_t\\) for every \\(i\\in I\\), with cardinalities in \\(\\mathbf N\\cup\\{\\infty\\}\\). Then</p><div class=\"formula\">\\(\\#\\left(\\bigcup_{i\\in I} A_i\\right)\\le S_{t+1}.\\)</div>",
+    "proof": "<p>The finite size bounds ensure that \\(I\\) and each indicated \\(A_i\\) are finite. By <a href=\"#X013178N00023\">monotonicity</a> we have \\(\\#I\\le S_t\\). Counting a union by the sum of the individual cardinalities gives an upper bound \\(\\sum_{i\\in I}\\#A_i\\le(\\#I)S_t\\). Apply <a href=\"#X013178N00027\">the product estimate</a> at level \\(t\\).</p>"
+  },
+  {
+    "id": "X013178N00032",
+    "start": 133,
+    "end": 134,
+    "name": "GrowthScale.add_le_dim",
+    "kind": "Theorem",
+    "title": "Adding two dimension bounds",
+    "body": "<p>For a growth scale and natural numbers \\(a,b\\) with \\(a,b\\le D_s\\), \\(a+b\\le D_{s+1}\\).</p>",
+    "proof": "<p>Add the two bounds and apply <a href=\"#X013178N00006\">dimension doubling</a> to obtain \\(a+b\\le2D_s\\le D_{s+1}\\).</p>"
+  },
+  {
+    "id": "X013178N00033",
+    "start": 136,
+    "end": 141,
+    "name": "GrowthScale.pow_pow_le",
+    "kind": "Theorem",
+    "title": "Repeated exponentiation by a fixed integer",
+    "body": "<p>For a growth scale, let \\(a,b\\in\\mathbf N\\) satisfy \\(a\\le S_s\\), \\(b\\le D_s\\). Then for \\(k\\in\\mathbf N\\), \\(a^{b^k}\\le S_{s+k}\\).</p>",
+    "proof": "<p>At \\(k=0\\) the exponent \\(b^0=1\\) gives the first premise. From \\(a^{b^k}\\le S_{s+k}\\) and \\(b\\le D_{s+k}\\) by <a href=\"#X013178N00024\">dimension monotonicity</a>, the <a href=\"#X013178N00013\">power estimate</a> yields \\((a^{b^k})^b\\le S_{s+k+1}\\). Since the left side is \\(a^{b^{k+1}}\\), induction applies.</p>"
+  },
+  {
+    "id": "X013178N00034",
+    "start": 143,
+    "end": 144,
+    "name": "GrowthScale.le_two_pow_of_le_two_pow",
+    "kind": "Theorem",
+    "title": "Propagation of an exponential size bound",
+    "body": "<p>For a growth scale and natural numbers \\(a,s,t\\), if \\(a\\le2^{S_s}\\) and \\(s\\le t\\), then \\(a\\le2^{S_t}\\).</p>",
+    "proof": "<p>Use <a href=\"#X013178N00016\">monotonicity of sizes</a> to conclude \\(S_s\\le S_t\\). Increasing the exponent of the base two preserves the upper bound.</p>"
+  },
+  {
+    "id": "X013178N00035",
+    "start": 146,
+    "end": 148,
+    "name": "GrowthScale.mul_le_two_pow",
+    "kind": "Theorem",
+    "title": "Multiplying exponential size bounds",
+    "body": "<p>Suppose \\(a,b\\in\\mathbf N\\) are each at most \\(2^{S_s}\\) in a growth scale. Then \\(ab\\le2^{S_{s+1}}\\).</p>",
+    "proof": "<p>Multiplication gives \\(ab\\le2^{S_s}2^{S_s}=2^{S_s+S_s}\\). By <a href=\"#X013178N00026\">the next-level sum bound</a>, \\(S_s+S_s\\le S_{s+1}\\), giving the result.</p>"
+  },
+  {
+    "id": "X013178N00036",
+    "start": 150,
+    "end": 152,
+    "name": "GrowthScale.add_le_two_pow",
+    "kind": "Theorem",
+    "title": "Adding exponential size bounds",
+    "body": "<p>In a growth scale, if \\(a,b\\in\\mathbf N\\) satisfy \\(a,b\\le2^{S_s}\\), then \\(a+b\\le2^{S_{s+1}}\\).</p>",
+    "proof": "<p>First \\(a+b\\le2\\cdot2^{S_s}\\). By <a href=\"#X013178N00011\">the size lower bound</a> and <a href=\"#X013178N00022\">passage to an exponential bound</a>, \\(2\\le2^{S_s}\\). Thus <a href=\"#X013178N00035\">the product estimate for exponential bounds</a> applies to the two factors.</p>"
+  },
+  {
+    "id": "X013178N00037",
+    "start": 154,
+    "end": 156,
+    "name": "GrowthScale.pow_le_two_pow",
+    "kind": "Theorem",
+    "title": "A power with exponentially bounded base",
+    "body": "<p>If \\(a,b\\in\\mathbf N\\) satisfy \\(a\\le2^{S_s}\\) and \\(b\\le S_s\\) in a growth scale, then \\(a^b\\le2^{S_{s+1}}\\).</p>",
+    "proof": "<p>Raise the base bound to \\(b\\) to get \\(a^b\\le(2^{S_s})^b=2^{S_sb}\\). By <a href=\"#X013178N00027\">the size product bound</a>, \\(S_sb\\le S_{s+1}\\), proving the claim.</p>"
+  },
+  {
+    "id": "X013178N00038",
+    "start": 158,
+    "end": 159,
+    "name": "GrowthScale.factorial_le_two_pow",
+    "kind": "Theorem",
+    "title": "An exponential bound on a factorial",
+    "body": "<p>In a growth scale, \\(a\\in\\mathbf N\\) with \\(a\\le S_s\\) satisfies \\(a!\\le2^{S_{s+1}}\\).</p>",
+    "proof": "<p>The factorial bound \\(a!\\le a^a\\) holds for all \\(a\\) including zero. By <a href=\"#X013178N00022\">exponential comparison</a> the base is at most \\(2^{S_s}\\), while the exponent is at most \\(S_s\\). Apply <a href=\"#X013178N00037\">the power bound</a>.</p>"
+  },
+  {
+    "id": "X013178N00039",
+    "start": 165,
+    "end": 165,
+    "name": "GrowthScale.cast_le",
+    "kind": "Theorem",
+    "title": "Real comparison of natural bounds",
+    "body": "<p>If \\(a\\in\\mathbf N\\) and \\(a\\le S_s\\) in a growth scale, then \\(\\iota(a)\\le\\iota(S_s)\\) in \\(\\mathbf R\\), where \\(\\iota:\\mathbf N\\to\\mathbf R\\) is the standard inclusion.</p>",
+    "proof": "<p>The inclusion of natural numbers into the ordered field \\(\\mathbf R\\) preserves order. Apply it to \\(a\\le S_s\\).</p>"
+  },
+  {
+    "id": "X013178N00040",
+    "start": 167,
+    "end": 167,
+    "name": "GrowthScale.ofNat_le",
+    "kind": "Theorem",
+    "title": "A real numeral below a size",
+    "body": "<p>For a natural numeral \\(a\\ge2\\) with \\(a\\le S_s\\) in a growth scale, the corresponding real numeral satisfies \\(a\\le S_s\\) in \\(\\mathbf R\\).</p>",
+    "proof": "<p>The real numeral is the image of the natural number \\(a\\) under the usual inclusion. Thus <a href=\"#X013178N00039\">the real comparison</a> applies to the given bound.</p>"
+  },
+  {
+    "id": "X013178N00041",
+    "start": 169,
+    "end": 170,
+    "name": "GrowthScale.one_le_cast",
+    "kind": "Theorem",
+    "title": "The real size is at least one",
+    "body": "<p>For every growth scale and every \\(s\\in\\mathbf N\\), the real value of \\(S_s\\) is at least \\(1\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013178N00039\">real comparison</a> to <a href=\"#X013178N00012\">the natural lower bound</a> \\(1\\le S_s\\). The inclusion sends the natural unit to the real unit.</p>"
+  },
+  {
+    "id": "X013178N00042",
+    "start": 172,
+    "end": 173,
+    "name": "GrowthScale.eventually_le",
+    "kind": "Theorem",
+    "title": "Eventual domination of real constants",
+    "body": "<p>Let \\(S_s\\) be the sizes in a growth scale. For every \\(x\\in\\mathbf R\\), \\(x\\le S_s\\) for all sufficiently large \\(s\\in\\mathbf N\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00015\">strict growth</a>, the natural number sequence \\(S_s\\) tends to infinity. The standard inclusion of \\(\\mathbf N\\) into \\(\\mathbf R\\) tends to positive infinity as well. The composite eventually exceeds any fixed real bound \\(x\\).</p>"
+  },
+  {
+    "id": "X013178N00043",
+    "start": 175,
+    "end": 176,
+    "name": "GrowthScale.le_cast_size_of_level_le",
+    "kind": "Theorem",
+    "title": "Propagating a real size bound",
+    "body": "<p>In a growth scale, if \\(x\\in\\mathbf R\\) satisfies \\(x\\le S_s\\) and \\(s\\le t\\), then \\(x\\le S_t\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00016\">monotonicity</a> the natural sizes satisfy \\(S_s\\le S_t\\). Apply <a href=\"#X013178N00039\">real comparison</a> and compose with the hypothesis on \\(x\\).</p>"
+  },
+  {
+    "id": "X013178N00044",
+    "start": 178,
+    "end": 179,
+    "name": "GrowthScale.add_le_cast",
+    "kind": "Theorem",
+    "title": "Adding two real size bounds",
+    "body": "<p>For \\(x,y\\in\\mathbf R\\) with \\(x,y\\le S_s\\) in a growth scale, \\(x+y\\le S_{s+1}\\).</p>",
+    "proof": "<p>Add the hypotheses, giving \\(x+y\\le S_s+S_s\\) in \\(\\mathbf R\\). By <a href=\"#X013178N00026\">the natural sum estimate</a> and preservation of addition and order by the real inclusion, \\(S_s+S_s\\le S_{s+1}\\).</p>"
+  },
+  {
+    "id": "X013178N00045",
+    "start": 181,
+    "end": 182,
+    "name": "GrowthScale.mul_le_cast",
+    "kind": "Theorem",
+    "title": "Multiplying two real size bounds",
+    "body": "<p>Let \\(x,y\\in\\mathbf R\\) satisfy \\(x,y\\le S_s\\) and \\(y\\ge0\\) in a growth scale. Then \\(xy\\le S_{s+1}\\).</p>",
+    "proof": "<p>First \\(xy\\le S_sy\\) since \\(y\\ge0\\). Since \\(S_s\\ge0\\), \\(S_sy\\le S_s^2\\). Now use <a href=\"#X013178N00014\">the square bound</a> included in the reals.</p>"
+  },
+  {
+    "id": "X013178N00046",
+    "start": 184,
+    "end": 185,
+    "name": "GrowthScale.pow_le_cast",
+    "kind": "Theorem",
+    "title": "A real base with a dimension-bounded exponent",
+    "body": "<p>For \\(0\\le x\\le S_s\\) real and \\(b\\in\\mathbf N\\) with \\(b\\le D_s\\) in a growth scale, \\(x^b\\le S_{s+1}\\).</p>",
+    "proof": "<p>Monotonicity of natural powers on nonnegative reals yields \\(x^b\\le S_s^b\\). The <a href=\"#X013178N00013\">integer power bound</a> with base \\(S_s\\) carries to the reals, proving the result.</p>"
+  },
+  {
+    "id": "X013178N00047",
+    "start": 187,
+    "end": 188,
+    "name": "GrowthScale.le_size_mul_of_level_le",
+    "kind": "Theorem",
+    "title": "Propagating a size multiple",
+    "body": "<p>For a growth scale, suppose \\(x,y\\in\\mathbf R\\) satisfy \\(x\\le S_sy\\) and \\(y\\ge0\\). If \\(s\\le t\\), then \\(x\\le S_ty\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00016\">monotonicity of size</a> and <a href=\"#X013178N00039\">real comparison</a>, \\(S_s\\le S_t\\) in \\(\\mathbf R\\). Multiplication by the nonnegative \\(y\\) gives \\(S_sy\\le S_ty\\), which suffices.</p>"
+  },
+  {
+    "id": "X013178N00048",
+    "start": 190,
+    "end": 196,
+    "name": "GrowthScale.mul_mul_le",
+    "kind": "Theorem",
+    "title": "Combining size factors from different levels",
+    "body": "<p>For a growth scale, real \\(y\\ge0\\) and levels \\(s,t,r\\) with \\(\\max(s,t)&lt;r\\), one has \\(S_s(S_ty)\\le S_ry\\).</p>",
+    "proof": "<p>Let \\(u=\\max(s,t)\\). Both sizes are at most \\(S_u\\) by <a href=\"#X013178N00016\">monotonicity</a>, hence \\(S_sS_t\\le S_{u+1}\\) by <a href=\"#X013178N00027\">multiplication</a>. Since \\(u+1\\le r\\), <a href=\"#X013178N00023\">propagation</a> gives \\(S_sS_t\\le S_r\\). Include this inequality in the reals, multiply by \\(y\\ge0\\) and reassociate.</p>"
+  },
+  {
+    "id": "X013178N00049",
+    "start": 198,
+    "end": 202,
+    "name": "GrowthScale.sum_le_size_mul_of_card_le",
+    "kind": "Theorem",
+    "title": "A real sum bounded by size times a uniform bound",
+    "body": "<p>Let \\(I\\) be a finite type with \\(\\#I\\le S_s\\) in a growth scale. Let \\(y\\ge0\\) be real and \\(f:I\\to\\mathbf R\\) satisfy \\(f(i)\\le y\\) for each \\(i\\). Then \\(\\sum_{i\\in I}f(i)\\le S_sy\\).</p>",
+    "proof": "<p>Sum all the pointwise bounds to obtain \\(\\sum_i f(i)\\le(\\#I)y\\). The <a href=\"#X013178N00039\">real cardinality comparison</a> gives \\(\\#I\\le S_s\\) in \\(\\mathbf R\\), and multiplication by \\(y\\ge0\\) gives the result.</p>"
+  },
+  {
+    "id": "X013178N00050",
+    "start": 204,
+    "end": 206,
+    "name": "GrowthScale.mul_inv_le_inv",
+    "kind": "Theorem",
+    "title": "Transferring a bound to reciprocal sizes",
+    "body": "<p>For a growth scale and \\(x\\in\\mathbf R\\) satisfying \\(xS_s\\le S_t\\), one has \\(x S_t^{-1}\\le S_s^{-1}\\) in the reals.</p>",
+    "proof": "<p>Both sizes are <a href=\"#X013178N00041\">at least one</a> and hence positive. Multiplying the proposed inequality by \\(S_t S_s&gt;0\\) makes it exactly \\(xS_s\\le S_t\\). The multiplication preserves equivalence, proving the assertion.</p>"
+  },
+  {
+    "id": "X013178N00051",
+    "start": 208,
+    "end": 209,
+    "name": "GrowthScale.inv_lt_inv",
+    "kind": "Theorem",
+    "title": "Strict decrease of reciprocal sizes",
+    "body": "<p>For levels \\(s&lt;t\\) of a growth scale one has \\(S_t^{-1}&lt;S_s^{-1}\\) in \\(\\mathbf R\\).</p>",
+    "proof": "<p>The <a href=\"#X013178N00015\">strict increase of sizes</a> and <a href=\"#X013178N00041\">lower bound</a> give \\(0&lt;1\\le S_s&lt;S_t\\). Inversion reverses strict inequalities between positive reals.</p>"
+  },
+  {
+    "id": "X013178N00052",
+    "start": 211,
+    "end": 212,
+    "name": "GrowthScale.inv_le_one",
+    "kind": "Theorem",
+    "title": "Reciprocal sizes lie below one",
+    "body": "<p>For each level \\(s\\) the reciprocal of the real size satisfies \\(S_s^{-1}\\le1\\).</p>",
+    "proof": "<p>Apply decreasingness of inversion on positive reals to <a href=\"#X013178N00041\">the inequality \\(1\\le S_s\\)</a>.</p>"
+  },
+  {
+    "id": "X013178N00053",
+    "start": 214,
+    "end": 219,
+    "name": "GrowthScale.log_natCast_le",
+    "kind": "Theorem",
+    "title": "Logarithms of numbers bounded by a power of two",
+    "body": "<p>For a growth scale and \\(a\\in\\mathbf N\\) with \\(a\\le 2^{S_s}\\) one has \\(\\log a\\le S_s\\), with \\(\\log 0=0\\).</p>",
+    "proof": "<p>The convention at zero gives the claim there. For positive \\(a\\), monotonicity and \\(\\log 2&lt;1\\) give</p><div class=\"formula\">\\(\\log a\\le \\log(2^{S_s})=S_s\\log 2\\le S_s.\\)</div>"
+  },
+  {
+    "id": "X013178N00054",
+    "start": 223,
+    "end": 224,
+    "name": "GrowthScale.Absorbs.mono",
+    "kind": "Theorem",
+    "title": "Absorption passes to smaller functions",
+    "body": "<p>Let \\(f,g:\\mathbf N\\to\\mathbf N\\) satisfy \\(f\\le g\\) pointwise. If a scale \\(\\sigma\\) <a href=\"#X013178N00008\">absorbs</a> \\(g\\), then it absorbs \\(f\\).</p>",
+    "proof": "<p>Given \\(x\\le S_s\\), apply the two hypotheses in order to get \\(f(x)\\le g(x)\\le D_{s+1}\\).</p>"
+  },
+  {
+    "id": "X013178N00055",
+    "start": 226,
+    "end": 227,
+    "name": "GrowthScale.Absorbs.dimAbsorbs",
+    "kind": "Theorem",
+    "title": "From size to dimension in the input",
+    "body": "<p>If \\(\\sigma\\) <a href=\"#X013178N00008\">absorbs</a> a function \\(f:\\mathbf N\\to\\mathbf N\\), then its <a href=\"#X013178N00009\">dimension sequence absorbs</a> \\(f\\).</p>",
+    "proof": "<p>For \\(x\\le D_s\\), the scale inequality \\(D_s\\le S_s\\) gives \\(x\\le S_s\\). Absorption now yields \\(f(x)\\le D_{s+1}\\).</p>"
+  },
+  {
+    "id": "X013178N00056",
+    "start": 229,
+    "end": 234,
+    "name": "GrowthScale.Absorbs.iterate_le",
+    "kind": "Theorem",
+    "title": "Absorption of iterates",
+    "body": "<p>Suppose \\(\\sigma\\) <a href=\"#X013178N00008\">absorbs</a> \\(f:\\mathbf N\\to\\mathbf N\\) and \\(a\\le S_s\\). For every \\(k\\ge0\\) one has \\(f^{\\circ k}(a)\\le S_{s+k}\\).</p>",
+    "proof": "<p>The identity iterate gives the original bound. Given the bound at \\(k\\), absorption and <a href=\"#X013178N00025\">comparison of dimension with size</a> give</p><div class=\"formula\">\\(f^{\\circ(k+1)}(a)=f(f^{\\circ k}(a))\\le D_{s+k+1}\\le S_{s+k+1}.\\)</div>"
+  },
+  {
+    "id": "X013178N00057",
+    "start": 236,
+    "end": 237,
+    "name": "GrowthScale.Absorbs.le_dim_succ_of_le_size",
+    "kind": "Theorem",
+    "title": "The identity as an absorbed function",
+    "body": "<p>If \\(\\sigma\\) <a href=\"#X013178N00008\">absorbs</a> the identity and \\(a\\le S_s\\), then \\(a\\le D_{s+1}\\).</p>",
+    "proof": "<p>Use absorption at \\(x=a\\). The value of the identity at this argument is \\(a\\) itself.</p>"
+  },
+  {
+    "id": "X013178N00058",
+    "start": 239,
+    "end": 240,
+    "name": "GrowthScale.Absorbs.le_of_le_two_pow",
+    "kind": "Theorem",
+    "title": "Two levels for a power of two",
+    "body": "<p>If \\(\\sigma\\) absorbs the identity and \\(a\\le 2^{S_s}\\), then \\(a\\le S_{s+2}\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00057\">identity absorption</a>, \\(S_s\\le D_{s+1}\\). Since \\(2\\le S_{s+1}\\), the <a href=\"#X013178N00013\">power estimate</a> at \\(s+1\\) bounds \\(2^{S_s}\\) by \\(S_{s+2}\\).</p>"
+  },
+  {
+    "id": "X013178N00059",
+    "start": 242,
+    "end": 247,
+    "name": "GrowthScale.Absorbs.pow_two_pow_sq_le",
+    "kind": "Theorem",
+    "title": "Bounding a power with exponential exponent",
+    "body": "<p>Suppose \\(\\sigma\\) absorbs the identity and \\(a,b\\in\\mathbf N\\) satisfy \\(a,b\\le S_s\\). Then</p><div class=\"formula\">\\(a^{2^{b^2}}\\le S_{s+5}.\\)</div>",
+    "proof": "<p>The <a href=\"#X013178N00013\">power estimate</a> with \\(2\\le D_s\\) gives \\(b^2\\le S_{s+1}\\). Thus \\(2^{b^2}\\le2^{S_{s+1}}\\), which <a href=\"#X013178N00058\">costs two levels</a>. Applying <a href=\"#X013178N00057\">identity absorption</a> gives</p><div class=\"formula\">\\(2^{b^2}\\le S_{s+3}\\le D_{s+4}.\\)</div><p>Now \\(a\\le S_{s+4}\\) by <a href=\"#X013178N00016\">monotonicity</a>, so a final power estimate proves the claim.</p>"
+  },
+  {
+    "id": "X013178N00060",
+    "start": 249,
+    "end": 253,
+    "name": "GrowthScale.DimAbsorbs.mul_le_dim_add_two",
+    "kind": "Theorem",
+    "title": "Products controlled by dimensions",
+    "body": "<p>Assume the dimension sequence of \\(\\sigma\\) <a href=\"#X013178N00009\">absorbs</a> \\(x\\mapsto2^x\\). For \\(a,b\\le D_s\\) in \\(\\mathbf N\\), one has \\(ab\\le D_{s+2}\\).</p>",
+    "proof": "<p>The <a href=\"#X013178N00032\">sum estimate</a> gives \\(a+b\\le D_{s+1}\\). Since \\(n\\le2^n\\) for all natural \\(n\\),</p><div class=\"formula\">\\(ab\\le 2^a2^b=2^{a+b}\\le D_{s+2},\\)</div><p>where the final inequality uses dimension absorption.</p>"
+  },
+  {
+    "id": "X013178N00061",
+    "start": 255,
+    "end": 257,
+    "name": "GrowthScale.DimAbsorbs.pow_le_dim_add_three",
+    "kind": "Theorem",
+    "title": "Powers controlled by dimensions",
+    "body": "<p>If the dimension sequence of \\(\\sigma\\) absorbs \\(x\\mapsto2^x\\) and \\(a,b\\le D_s\\) are natural numbers, then \\(a^b\\le D_{s+3}\\).</p>",
+    "proof": "<p>Use the <a href=\"#X013178N00001\">elementary comparison</a> \\(a^b\\le2^{ab}\\). The <a href=\"#X013178N00060\">product bound</a> gives \\(ab\\le D_{s+2}\\), so absorption bounds \\(2^{ab}\\) by \\(D_{s+3}\\).</p>"
+  },
+  {
+    "id": "X013178N00062",
+    "start": 259,
+    "end": 270,
+    "name": "GrowthScale.ofDim",
+    "kind": "Definition",
+    "title": "Constructing sizes from prescribed dimensions",
+    "body": "<p>Let \\(d:\\mathbf N\\to\\mathbf N\\) satisfy \\(2\\le d_s\\) and \\(2d_s\\le d_{s+1}\\) for all \\(s\\). For \\(B\\ge d_0\\) in \\(\\mathbf N\\), form a <a href=\"#X013178N00006\">growth scale</a> by setting</p><div class=\"formula\">\\(D_s=d_s,\\qquad S_s=B^{d_s^s}.\\)</div>",
+    "proof": "<p>The dimension conditions are given. At level zero \\(S_0=B\\ge d_0\\). For \\(s&gt;0\\), one has \\(d_s\\le d_s^s&lt;B^{d_s^s}\\) since \\(B\\ge2\\). Finally \\(d_s\\le d_{s+1}\\), so</p><div class=\"formula\">\\(S_s^{D_s}=B^{d_s^s d_s}=B^{d_s^{s+1}}\\le B^{d_{s+1}^{s+1}}=S_{s+1}.\\)</div>"
+  },
+  {
+    "id": "X013178N00063",
+    "start": 272,
+    "end": 273,
+    "name": "GrowthScale.powers",
+    "kind": "Definition",
+    "title": "A power scale with a prescribed lower bound",
+    "body": "<p>Given \\(\\sigma=(D,S)\\) and \\(X\\in\\mathbf N\\), write \\(P_X(\\sigma)\\) for <a href=\"#X013178N00062\">the scale with prescribed dimensions</a> \\(D_s\\) and base \\(X+D_0\\). Its size at \\(s\\) is \\((X+D_0)^{D_s^s}\\).</p>",
+    "proof": "<p>The original dimensions satisfy both required bounds, and \\(D_0\\le X+D_0\\) makes the base admissible.</p>"
+  },
+  {
+    "id": "X013178N00064",
+    "start": 275,
+    "end": 276,
+    "name": "GrowthScale.le_powers",
+    "kind": "Theorem",
+    "title": "The parameter bounds the power scale from below",
+    "body": "<p>For every \\(X,s\\in\\mathbf N\\), the size \\(P_X(\\sigma)(s)\\) is at least \\(X\\).</p>",
+    "proof": "<p>At zero the <a href=\"#X013178N00063\">base formula</a> yields \\(P_X(\\sigma)(0)=X+D_0\\ge X\\). Pass to any higher level by <a href=\"#X013178N00023\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X013178N00065",
+    "start": 278,
+    "end": 278,
+    "name": "GrowthScale.DimAbsorbs.powers",
+    "kind": "Theorem",
+    "title": "Dimension absorption for a power scale",
+    "body": "<p>If the dimensions of \\(\\sigma\\) absorb \\(f:\\mathbf N\\to\\mathbf N\\), then those of \\(P_X(\\sigma)\\) absorb \\(f\\) for every \\(X\\in\\mathbf N\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00063\">construction</a>, the input and output dimension bounds at each pair of consecutive levels are unchanged.</p>"
+  },
+  {
+    "id": "X013178N00066",
+    "start": 280,
+    "end": 285,
+    "name": "GrowthScale.powers_le_pow",
+    "kind": "Theorem",
+    "title": "A power bound in terms of the dimension",
+    "body": "<p>For \\(X\\ge2\\) and every \\(s\\in\\mathbf N\\) the <a href=\"#X013178N00063\">power scale</a> satisfies</p><div class=\"formula\">\\(P_X(\\sigma)(s)\\le X^{D_s^{s+1}}.\\)</div>",
+    "proof": "<p>By <a href=\"#X013178N00010\">monotonicity</a>, \\(D_0\\le D_s\\). Put \\(d=D_s\\ge2\\). Since \\(X,d\\ge2\\), we have \\(X+d\\le Xd\\). Also \\(d\\le 2^{d-1}\\le X^{d-1}\\), so \\(Xd\\le X^d\\). Raising \\(X+D_0\\le X^d\\) to \\(d^s\\) gives</p><div class=\"formula\">\\((X+D_0)^{d^s}\\le(X^d)^{d^s}=X^{d^{s+1}}.\\)</div>"
+  },
+  {
+    "id": "X013178N00067",
+    "start": 287,
+    "end": 292,
+    "name": "GrowthScale.powers_le_pow_size",
+    "kind": "Theorem",
+    "title": "A power bound in terms of the original size",
+    "body": "<p>For \\(X\\ge2\\) and each \\(s\\in\\mathbf N\\), one has \\(P_X(\\sigma)(s)\\le X^{S_{s+2}}\\).</p>",
+    "proof": "<p>We have \\(D_s\\le S_{s+1}\\) by <a href=\"#X013178N00025\">comparison of levels</a>, and \\(s+1\\le D_{s+1}\\) by <a href=\"#X013178N00019\">the linear lower bound</a>. Hence the <a href=\"#X013178N00013\">power estimate</a> gives \\(D_s^{s+1}\\le S_{s+2}\\). Apply <a href=\"#X013178N00066\">the dimension bound</a> and monotonicity of exponentiation with base \\(X\\).</p>"
+  },
+  {
+    "id": "X013178N00068",
+    "start": 294,
+    "end": 296,
+    "name": "GrowthScale.slowest",
+    "kind": "Definition",
+    "title": "A scale with exactly doubling dimensions",
+    "body": "<p>For \\(n,X\\in\\mathbf N\\), define \\(\\lambda_{n,X}\\) by <a href=\"#X013178N00062\">the construction from dimensions</a> with</p><div class=\"formula\">\\(D_s=(n+2)2^s,\\qquad S_s=(X+n+2)^{((n+2)2^s)^s}.\\)</div>",
+    "proof": "<p>Each dimension is at least two because \\(2^s\\ge1\\). The next is twice the preceding one, and the base \\(X+n+2\\) is at least \\(D_0=n+2\\). These are the three required conditions.</p>"
+  },
+  {
+    "id": "X013178N00069",
+    "start": 298,
+    "end": 299,
+    "name": "GrowthScale.le_slowest",
+    "kind": "Theorem",
+    "title": "A uniform size bound from below",
+    "body": "<p>For all \\(n,X,s\\in\\mathbf N\\) one has \\(X\\le\\lambda_{n,X}(s)\\).</p>",
+    "proof": "<p>The <a href=\"#X013178N00068\">initial size</a> is \\(X+n+2\\ge X\\). Now use <a href=\"#X013178N00023\">monotonicity</a> from level zero to \\(s\\).</p>"
+  },
+  {
+    "id": "X013178N00070",
+    "start": 301,
+    "end": 302,
+    "name": "GrowthScale.le_dim_slowest",
+    "kind": "Theorem",
+    "title": "A uniform dimension bound from below",
+    "body": "<p>For all \\(n,X,s\\in\\mathbf N\\) the dimension of \\(\\lambda_{n,X}\\) at level \\(s\\) is at least \\(n\\).</p>",
+    "proof": "<p>By <a href=\"#X013178N00068\">the defining formula</a> the initial dimension is \\(n+2\\ge n\\). The <a href=\"#X013178N00024\">dimension comparison</a> preserves this lower bound at level \\(s\\).</p>"
+  },
+  {
+    "id": "X013178N00071",
+    "start": 304,
+    "end": 310,
+    "name": "GrowthScale.slowest_le_pow",
+    "kind": "Theorem",
+    "title": "An upper bound for the scale with doubling dimensions",
+    "body": "<p>For \\(n,X,s,m\\in\\mathbf N\\) with \\(n+1+s\\le m\\), one has</p><div class=\"formula\">\\(\\lambda_{n,X}(s)\\le (X+n+2)^{2^{m^2}}.\\)</div>",
+    "proof": "<p>Since \\(n+1&lt;2^{n+1}\\), the exponent of the base in <a href=\"#X013178N00068\">the size formula</a> satisfies</p><div class=\"formula\">\\(((n+2)2^s)^s\\le(2^{n+1}2^s)^s=2^{(n+1+s)s}\\le2^{m^2}.\\)</div><p>The last step uses \\(s\\le m\\) as well. The base is positive, so increasing its exponent preserves the bound.</p>"
+  },
+  {
+    "id": "X013178N00072",
+    "start": 312,
+    "end": 325,
+    "name": "GrowthScale.DimAbsorbs.exists_growthScale_between_levels",
+    "kind": "Theorem",
+    "title": "A growth scale between two levels",
+    "body": "<p>Suppose the dimensions of \\(\\sigma\\) absorb \\(x\\mapsto 2^x\\). For every \\(s\\) there is a growth scale \\(\\tau\\) such that \\(S_s\\le\\tau(t)\\) for all \\(t\\), and \\(\\tau(t)\\le S_{s+10}\\) for every \\(t\\le D_s\\).</p>",
+    "proof": "<p>Take \\(\\tau=\\lambda_{0,S_s}\\). Its <a href=\"#X013178N00069\">lower bound</a> holds for every \\(t\\). For \\(t\\le D_s\\), the <a href=\"#X013178N00032\">dimension sum bound</a> gives \\(1+t\\le D_{s+1}\\), so <a href=\"#X013178N00071\">the upper estimate</a> gives</p><div class=\"formula\">\\(\\tau(t)\\le (S_s+2)^{2^{D_{s+1}^2}}.\\)</div><p>By <a href=\"#X013178N00026\">the size sum bound</a> and monotonicity, \\(S_s+2\\le S_{s+1}\\le S_{s+9}\\). By <a href=\"#X013178N00061\">the dimension power bound</a>, \\(D_{s+1}^2\\le D_{s+4}\\). Applying absorption and <a href=\"#X013178N00010\">dimension monotonicity</a> yields \\(2^{D_{s+1}^2}\\le D_{s+5}\\le D_{s+9}\\). Now <a href=\"#X013178N00013\">raise the bounded base to this exponent</a> at level \\(s+9\\).</p>"
   }
 ]

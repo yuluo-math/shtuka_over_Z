@@ -1,0 +1,342 @@
+[
+  {
+    "id": "X017923N00001",
+    "start": 6,
+    "end": 8,
+    "name": "Magnitudes",
+    "kind": "Definition",
+    "title": "Magnitudes with specified lower bounds",
+    "body": "<p>Fix \\(k\\in\\mathbf N\\) and positive integers \\(K_i\\) indexed by \\(i\\in\\{0,\\ldots,k-1\\}\\). A system of magnitudes for \\(K\\) is a real tuple \\(M=(M_i)_i\\) together with the bounds \\(K_i\\le M_i\\) for every \\(i\\). These lower bounds allow comparisons between products with different exponents.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00002",
+    "start": 14,
+    "end": 16,
+    "name": "Magnitudes.Monomial",
+    "kind": "Definition",
+    "title": "Formal monomials with integer exponents",
+    "body": "<p>A monomial in \\(k\\) variables is a pair \\(m=(c,u)\\) with \\(c\\in\\mathbf Q\\) and \\(u\\in\\mathbf Z^k\\). We retain the exponent vector even when \\(c=0\\). Negative exponents will be evaluated using positive magnitudes.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00003",
+    "start": 22,
+    "end": 22,
+    "name": "Magnitudes.Monomial.instDecidableEq",
+    "kind": "Lemma",
+    "title": "Deciding equality of formal monomials",
+    "body": "<p>For fixed \\(k\\in\\mathbf N\\) equality of two <a href=\"#X017923N00002\">monomials</a> in \\(k\\) variables is decidable.</p>",
+    "proof": "<p>Two pairs \\((c,u)\\) and \\((d,v)\\) are equal exactly when \\(c=d\\) and \\(u=v\\). Equality is decidable in \\(\\mathbf Q\\) and \\(\\mathbf Z\\), and checking \\(u=v\\) requires just the \\(k\\) coordinate comparisons. These tests decide the conjunction.</p>"
+  },
+  {
+    "id": "X017923N00004",
+    "start": 24,
+    "end": 24,
+    "name": "Magnitudes.Monomial.mul",
+    "kind": "Definition",
+    "title": "Multiplication of formal monomials",
+    "body": "<p>For <a href=\"#X017923N00002\">monomials</a> \\(m=(c,u)\\), \\(m'=(d,v)\\) in \\(k\\) variables put \\(mm'=(cd,u+v)\\), where \\((u+v)_i=u_i+v_i\\). Multiplication combines coefficients and adds each variable's exponents.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00005",
+    "start": 26,
+    "end": 26,
+    "name": "Magnitudes.Monomial.zpow",
+    "kind": "Definition",
+    "title": "Integer powers of a monomial",
+    "body": "<p>For \\(m=(c,u)\\) in \\(k\\) variables and \\(n\\in\\mathbf Z\\) define \\(m^n=(c^n,(u_i n)_i)\\). The power of the rational coefficient uses the convention \\(0^{-1}=0\\) when needed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00006",
+    "start": 28,
+    "end": 29,
+    "name": "Magnitudes.Monomial.coeffAt",
+    "kind": "Definition",
+    "title": "Adjusting a coefficient to a new exponent vector",
+    "body": "<p>For \\(m=(c,u)\\), positive integer lower bounds \\(K\\) and \\(v\\in\\mathbf Z^k\\), set</p><div class=\"formula\">\\(c_K(m,v)=c\\prod_i K_i^{\\max(u_i-v_i,-99)}\\in\\mathbf Q.\\)</div><p>When \\(v\\ge u\\) coordinatewise, each exponent difference is nonpositive. Replacing differences below \\(-99\\) by \\(-99\\) keeps the power factors at least as large because \\(K_i\\ge1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00007",
+    "start": 31,
+    "end": 33,
+    "name": "Magnitudes.Monomial.addBound",
+    "kind": "Definition",
+    "title": "A common monomial for an additive bound",
+    "body": "<p>For \\(m=(c,u)\\), \\(m'=(d,u')\\) and positive integer lower bounds \\(K\\), let \\(v_i=\\max(u_i,u'_i)\\). Define</p><div class=\"formula\">\\(B_K(m,m')=(c_K(m,v)+c_K(m',v),v).\\)</div><p>The <a href=\"#X017923N00006\">two adjusted coefficients</a> are taken at the same exponent vector so their evaluations can be added as a single term.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00008",
+    "start": 37,
+    "end": 37,
+    "name": "Magnitudes.eval",
+    "kind": "Definition",
+    "title": "Evaluation at a system of magnitudes",
+    "body": "<p>For <a href=\"#X017923N00001\">magnitudes</a> \\(M\\) with lower bounds \\(K\\) and a <a href=\"#X017923N00002\">monomial</a> \\(m=(c,u)\\) in \\(k\\) variables, define its real value by</p><div class=\"formula\">\\(E_M(m)=c\\prod_{i=0}^{k-1}M_i^{u_i}.\\)</div><p>The rational coefficient is included in \\(\\mathbf R\\) and the finite product uses integer powers.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00009",
+    "start": 41,
+    "end": 41,
+    "name": "Magnitudes.var_pos",
+    "kind": "Theorem",
+    "title": "Positivity of each magnitude",
+    "body": "<p>For a system \\(M\\) with positive integer lower bounds \\(K\\), \\(M_i&gt;0\\) at every coordinate \\(i\\).</p>",
+    "proof": "<p>The real image of \\(K_i\\) is positive since \\(K_i\\) is a positive integer. The <a href=\"#X017923N00001\">magnitude condition</a> gives \\(0&lt;K_i\\le M_i\\).</p>"
+  },
+  {
+    "id": "X017923N00010",
+    "start": 43,
+    "end": 44,
+    "name": "Magnitudes.prod_pos",
+    "kind": "Theorem",
+    "title": "Positivity of the power product",
+    "body": "<p>Given magnitudes \\(M\\) in \\(k\\) variables and any \\(v\\in\\mathbf Z^k\\), \\(\\prod_i M_i^{v_i}&gt;0\\).</p>",
+    "proof": "<p>By <a href=\"#X017923N00009\">positivity of magnitudes</a>, every integer power of each \\(M_i\\) is positive, including the reciprocals occurring for negative exponents. A finite product of positive numbers is positive, and the empty product is one.</p>"
+  },
+  {
+    "id": "X017923N00011",
+    "start": 46,
+    "end": 49,
+    "name": "Magnitudes.eval_mul",
+    "kind": "Theorem",
+    "title": "Evaluation of products",
+    "body": "<p>For <a href=\"#X017923N00001\">magnitudes</a> \\(M\\) and monomials \\(m,m'\\) in \\(k\\) variables, \\(E_M(mm')=E_M(m)E_M(m')\\).</p>",
+    "proof": "<p>Let \\(m=(c,u)\\) and \\(m'=(d,v)\\). By <a href=\"#X017923N00004\">multiplication</a> the left side is \\(cd\\prod_i M_i^{u_i+v_i}\\). The bases are <a href=\"#X017923N00009\">nonzero</a>, so the addition law for integer powers gives \\(M_i^{u_i+v_i}=M_i^{u_i}M_i^{v_i}\\). Separate the finite product and use <a href=\"#X017923N00008\">evaluation</a> on the two factors.</p>"
+  },
+  {
+    "id": "X017923N00012",
+    "start": 51,
+    "end": 52,
+    "name": "Magnitudes.eval_zpow",
+    "kind": "Theorem",
+    "title": "Evaluation of integer powers",
+    "body": "<p>For magnitudes \\(M\\), any monomial \\(m\\) and any \\(n\\in\\mathbf Z\\), \\(E_M(m^n)=E_M(m)^n\\).</p>",
+    "proof": "<p>Writing \\(m=(c,u)\\), <a href=\"#X017923N00005\">the formal power</a> evaluates to \\(c^n\\prod_i M_i^{u_in}\\). Each power is \\((M_i^{u_i})^n\\) and the inclusion of \\(\\mathbf Q\\) into \\(\\mathbf R\\) preserves integer powers. Distributing the common power over the coefficient and the finite product gives the assertion.</p>"
+  },
+  {
+    "id": "X017923N00013",
+    "start": 54,
+    "end": 68,
+    "name": "Magnitudes.eval_le_eval_coeffAt",
+    "kind": "Theorem",
+    "title": "Increasing the exponents in an upper bound",
+    "body": "<p>Let \\(M\\) have lower bounds \\(K\\), let \\(m=(c,u)\\) with \\(E_M(m)\\ge0\\), and let \\(v\\in\\mathbf Z^k\\) satisfy \\(u_i\\le v_i\\) for every \\(i\\). Then</p><div class=\"formula\">\\(E_M(m)\\le E_M((c_K(m,v),v)).\\)</div>",
+    "proof": "<p>For each \\(i\\) divide by the positive \\(M_i^{v_i}\\). Since \\(v_i-u_i\\ge0\\) and \\(M_i\\ge K_i&gt;0\\), the reciprocal of the corresponding nonnegative power gives</p><div class=\"formula\">\\(\\frac{M_i^{u_i}}{M_i^{v_i}}=M_i^{u_i-v_i}\\le K_i^{u_i-v_i}\\le K_i^{\\max(u_i-v_i,-99)}.\\)</div><p>The last comparison uses \\(K_i\\ge1\\). Multiply back by \\(M_i^{v_i}\\) and take the product over all coordinates. The <a href=\"#X017923N00010\">power product is strictly positive</a>, so \\(E_M(m)\\ge0\\) implies \\(c\\ge0\\). Multiplication by \\(c\\) preserves the bound. Combining all the \\(K_i\\) factors gives <a href=\"#X017923N00006\">the adjusted coefficient</a>.</p>"
+  },
+  {
+    "id": "X017923N00014",
+    "start": 70,
+    "end": 71,
+    "name": "Magnitudes.IsMonomial",
+    "kind": "Definition",
+    "title": "Exact monomial representation",
+    "body": "<p>For magnitudes \\(M\\), a real \\(x\\) is represented by \\(m\\) when \\(x=E_M(m)\\) with <a href=\"#X017923N00008\">evaluation</a> at these fixed magnitudes. This condition records an equality at \\(M\\), allowing the coefficient to have either sign.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00015",
+    "start": 73,
+    "end": 74,
+    "name": "Magnitudes.IsBoundedBy",
+    "kind": "Definition",
+    "title": "A monomial majorant",
+    "body": "<p>For magnitudes \\(M\\), a real number \\(x\\) is bounded by a monomial \\(m\\) if \\(\\lvert x\\rvert\\le E_M(m)\\) with <a href=\"#X017923N00008\">evaluation</a> at \\(M\\). Absolute values are taken only on the left, so every such majorant has nonnegative value.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017923N00016",
+    "start": 78,
+    "end": 78,
+    "name": "Instance at 78",
+    "kind": "Lemma",
+    "title": "The monomial for one",
+    "body": "<p>For any magnitudes \\(M\\) the number \\(1\\) is <a href=\"#X017923N00014\">represented</a> by \\((1,0)\\), with zero exponent vector.</p>",
+    "proof": "<p>Every factor \\(M_i^0\\) equals one, so <a href=\"#X017923N00008\">evaluation</a> gives \\(1\\cdot\\prod_i1=1\\).</p>"
+  },
+  {
+    "id": "X017923N00017",
+    "start": 80,
+    "end": 80,
+    "name": "Instance at 80",
+    "kind": "Lemma",
+    "title": "Natural constants as monomials",
+    "body": "<p>For any magnitudes \\(M\\) and integer \\(n\\in\\mathbf N\\) with \\(n\\ge2\\), the real numeral \\(n\\) is <a href=\"#X017923N00014\">represented</a> by \\((n,0)\\).</p>",
+    "proof": "<p>The coefficient \\(n\\) is first regarded as rational and then real. All exponents are zero, so <a href=\"#X017923N00008\">evaluation</a> gives \\(n\\) times the product of ones, equal to \\(n\\).</p>"
+  },
+  {
+    "id": "X017923N00018",
+    "start": 84,
+    "end": 84,
+    "name": "Instance at 84",
+    "kind": "Lemma",
+    "title": "Exact representations of products",
+    "body": "<p>For magnitudes \\(M\\), if \\(x,y\\in\\mathbf R\\) are <a href=\"#X017923N00014\">represented</a> by \\(m,m'\\) respectively, then \\(xy\\) is represented by \\(mm'\\).</p>",
+    "proof": "<p>Substitute \\(x=E_M(m)\\) and \\(y=E_M(m')\\) in the product. The <a href=\"#X017923N00011\">evaluation law</a> identifies the result with \\(E_M(mm')\\).</p>"
+  },
+  {
+    "id": "X017923N00019",
+    "start": 86,
+    "end": 86,
+    "name": "Instance at 86",
+    "kind": "Lemma",
+    "title": "Exact representations of reciprocals",
+    "body": "<p>If \\(m\\) <a href=\"#X017923N00014\">represents</a> \\(x\\) at magnitudes \\(M\\), then \\(m^{-1}\\) represents \\(x^{-1}\\), using zero for the reciprocal of zero.</p>",
+    "proof": "<p>Apply <a href=\"#X017923N00012\">integer power evaluation</a> at \\(n=-1\\). It gives \\(E_M(m^{-1})=E_M(m)^{-1}=x^{-1}\\).</p>"
+  },
+  {
+    "id": "X017923N00020",
+    "start": 88,
+    "end": 88,
+    "name": "Instance at 88",
+    "kind": "Lemma",
+    "title": "Exact representations of quotients",
+    "body": "<p>If \\(m,m'\\) <a href=\"#X017923N00014\">represent</a> real \\(x,y\\) at magnitudes \\(M\\), then \\(m(m')^{-1}\\) represents \\(x/y\\), with division by zero assigned zero.</p>",
+    "proof": "<p>Write \\(x/y=xy^{-1}\\). By <a href=\"#X017923N00019\">reciprocal representation</a>, \\((m')^{-1}\\) represents \\(y^{-1}\\). Apply <a href=\"#X017923N00018\">product representation</a>.</p>"
+  },
+  {
+    "id": "X017923N00021",
+    "start": 90,
+    "end": 90,
+    "name": "Instance at 90",
+    "kind": "Lemma",
+    "title": "Exact representations of natural powers",
+    "body": "<p>For magnitudes \\(M\\), if \\(m\\) <a href=\"#X017923N00014\">represents</a> a real \\(x\\), then \\(m^n\\) represents \\(x^n\\) for every \\(n\\in\\mathbf N\\).</p>",
+    "proof": "<p>View \\(n\\) as an integer. By <a href=\"#X017923N00012\">integer power evaluation</a>, \\(E_M(m^n)=E_M(m)^n=x^n\\), since the integer and natural powers agree at a nonnegative integer exponent.</p>"
+  },
+  {
+    "id": "X017923N00022",
+    "start": 92,
+    "end": 93,
+    "name": "Instance at 92",
+    "kind": "Lemma",
+    "title": "An absolute majorant from an exact representation",
+    "body": "<p>If \\(x\\) is <a href=\"#X017923N00014\">represented</a> at \\(M\\) by \\(m=(c,u)\\), then \\(x\\) is <a href=\"#X017923N00015\">bounded</a> by \\((\\lvert c\\rvert,u)\\).</p>",
+    "proof": "<p>The <a href=\"#X017923N00010\">coordinate product</a> is positive. Consequently \\(\\lvert x\\rvert=\\lvert c\\prod_i M_i^{u_i}\\rvert=\\lvert c\\rvert\\prod_i M_i^{u_i}\\), the evaluation of the proposed majorant.</p>"
+  },
+  {
+    "id": "X017923N00023",
+    "start": 97,
+    "end": 99,
+    "name": "Magnitudes.pos_of_isMonomial",
+    "kind": "Theorem",
+    "title": "Positivity from the formal coefficient",
+    "body": "<p>If a monomial \\(m=(c,u)\\) represents \\(x\\) at magnitudes \\(M\\) and \\(c&gt;0\\), then \\(x&gt;0\\).</p>",
+    "proof": "<p>By <a href=\"#X017923N00014\">representation</a>, \\(x=c\\prod_i M_i^{u_i}\\). The coefficient remains positive in \\(\\mathbf R\\), and <a href=\"#X017923N00010\">the product is positive</a>, so their product is positive.</p>"
+  },
+  {
+    "id": "X017923N00024",
+    "start": 101,
+    "end": 103,
+    "name": "Magnitudes.isMonomial",
+    "kind": "Theorem",
+    "title": "Replacing a monomial by an equal one",
+    "body": "<p>If \\(x\\) is <a href=\"#X017923N00014\">represented</a> by \\(m\\) at \\(M\\) and \\(m=m'\\) as formal monomials, then \\(x\\) is represented by \\(m'\\).</p>",
+    "proof": "<p>Substitute the equality \\(m=m'\\) in \\(x=E_M(m)\\) to obtain \\(x=E_M(m')\\).</p>"
+  },
+  {
+    "id": "X017923N00025",
+    "start": 105,
+    "end": 106,
+    "name": "Magnitudes.isMonomial_var",
+    "kind": "Theorem",
+    "title": "Representation of a single magnitude",
+    "body": "<p>For each index \\(i\\), let \\(e_i\\in\\mathbf Z^k\\) have value one at \\(i\\) and zero elsewhere. Then \\((1,e_i)\\) <a href=\"#X017923N00014\">represents</a> \\(M_i\\).</p>",
+    "proof": "<p>In <a href=\"#X017923N00008\">evaluation</a> the sole nonconstant factor is \\(M_i^1=M_i\\). Every other exponent is zero, and the coefficient is one.</p>"
+  },
+  {
+    "id": "X017923N00026",
+    "start": 108,
+    "end": 113,
+    "name": "Magnitudes.isMonomial_of_var_eq",
+    "kind": "Theorem",
+    "title": "Recovering a numerator from a magnitude ratio",
+    "body": "<p>Suppose \\(x\\) is represented at \\(M\\) by \\(m\\), \\(M_i=y/x\\) for real \\(y\\), and \\(m'=m(1,e_i)\\) with \\(e_i\\) the \\(i\\)th coordinate vector. Then \\(m'\\) represents \\(y\\).</p>",
+    "proof": "<p>Since \\(M_i\\) is <a href=\"#X017923N00009\">positive</a>, \\(y/x\\) is nonzero. Thus \\(x\\ne0\\) under the zero convention for division. By <a href=\"#X017923N00011\">evaluation of products</a> and <a href=\"#X017923N00025\">the coordinate representation</a>, \\(E_M(m')=xM_i=x(y/x)=y\\).</p>"
+  },
+  {
+    "id": "X017923N00027",
+    "start": 119,
+    "end": 120,
+    "name": "Magnitudes.eval_nonneg",
+    "kind": "Theorem",
+    "title": "Every majorant has nonnegative value",
+    "body": "<p>If \\(x\\) is <a href=\"#X017923N00015\">bounded</a> by \\(m\\) at \\(M\\), then \\(E_M(m)\\ge0\\).</p>",
+    "proof": "<p>The defining inequality gives the chain \\(0\\le\\lvert x\\rvert\\le E_M(m)\\).</p>"
+  },
+  {
+    "id": "X017923N00028",
+    "start": 122,
+    "end": 122,
+    "name": "Instance at 122",
+    "kind": "Lemma",
+    "title": "Taking absolute values preserves a majorant",
+    "body": "<p>For magnitudes \\(M\\), if \\(m\\) <a href=\"#X017923N00015\">bounds</a> \\(x\\in\\mathbf R\\), then \\(m\\) also bounds \\(\\lvert x\\rvert\\).</p>",
+    "proof": "<p>Since \\(\\lvert\\lvert x\\rvert\\rvert=\\lvert x\\rvert\\), the required inequality is the original one.</p>"
+  },
+  {
+    "id": "X017923N00029",
+    "start": 124,
+    "end": 125,
+    "name": "Instance at 124",
+    "kind": "Lemma",
+    "title": "Majorants for natural powers",
+    "body": "<p>If \\(m\\) bounds \\(x\\) at \\(M\\), then \\(m^n\\) bounds \\(x^n\\) for every natural \\(n\\).</p>",
+    "proof": "<p>Raise \\(0\\le\\lvert x\\rvert\\le E_M(m)\\) to the power \\(n\\). With <a href=\"#X017923N00012\">power evaluation</a>, this gives \\(\\lvert x^n\\rvert=\\lvert x\\rvert^n\\le E_M(m)^n=E_M(m^n)\\).</p>"
+  },
+  {
+    "id": "X017923N00030",
+    "start": 127,
+    "end": 130,
+    "name": "Instance at 127",
+    "kind": "Lemma",
+    "title": "Majorants for products",
+    "body": "<p>Suppose \\(m,m'\\) bound \\(x,y\\) respectively at the same magnitudes \\(M\\). Then \\(mm'\\) bounds \\(xy\\).</p>",
+    "proof": "<p>The majorants have <a href=\"#X017923N00027\">nonnegative evaluations</a>, so we can multiply the two inequalities. By <a href=\"#X017923N00011\">product evaluation</a>, \\(\\lvert xy\\rvert=\\lvert x\\rvert\\lvert y\\rvert\\le E_M(m)E_M(m')=E_M(mm')\\).</p>"
+  },
+  {
+    "id": "X017923N00031",
+    "start": 132,
+    "end": 133,
+    "name": "Instance at 132",
+    "kind": "Lemma",
+    "title": "A quotient bound using a reciprocal majorant",
+    "body": "<p>For magnitudes \\(M\\), if \\(m\\) bounds \\(x\\) and \\(m'\\) bounds \\(y^{-1}\\), then \\(mm'\\) bounds \\(x/y\\), using zero as the inverse of zero.</p>",
+    "proof": "<p>Since \\(x/y=xy^{-1}\\), apply <a href=\"#X017923N00030\">the product bound</a> to the given majorants of the numerator and reciprocal denominator.</p>"
+  },
+  {
+    "id": "X017923N00032",
+    "start": 135,
+    "end": 140,
+    "name": "Instance at 135",
+    "kind": "Lemma",
+    "title": "Adding two monomial bounds",
+    "body": "<p>For magnitudes \\(M\\) with lower bounds \\(K\\), suppose \\(m=(c,u)\\) bounds \\(x\\) and \\(m'=(d,u')\\) bounds \\(y\\). Then <a href=\"#X017923N00007\">the common monomial</a> \\(B_K(m,m')\\) bounds \\(x+y\\).</p>",
+    "proof": "<p>Put \\(v_i=\\max(u_i,u'_i)\\). Both evaluations are <a href=\"#X017923N00027\">nonnegative</a>, so <a href=\"#X017923N00013\">the exponent adjustment</a> applies to each with vector \\(v\\). The triangle inequality yields</p><div class=\"formula\">\\(\\lvert x+y\\rvert\\le E_M(m)+E_M(m')\\le\\bigl(c_K(m,v)+c_K(m',v)\\bigr)\\prod_i M_i^{v_i}.\\)</div><p>This last expression is the evaluation of \\(B_K(m,m')\\) by construction.</p>"
+  },
+  {
+    "id": "X017923N00033",
+    "start": 142,
+    "end": 144,
+    "name": "Magnitudes.boundedBy_of_nonneg_of_le",
+    "kind": "Theorem",
+    "title": "Transferring a majorant to a smaller nonnegative value",
+    "body": "<p>Suppose \\(m\\) bounds \\(x\\) at \\(M\\). If \\(0\\le y\\le x\\), then \\(m\\) bounds \\(y\\).</p>",
+    "proof": "<p>By nonnegativity of \\(y\\), \\(\\lvert y\\rvert=y\\le x\\le\\lvert x\\rvert\\). Now apply <a href=\"#X017923N00015\">the given majorant</a> to obtain \\(\\lvert y\\rvert\\le E_M(m)\\).</p>"
+  },
+  {
+    "id": "X017923N00034",
+    "start": 146,
+    "end": 150,
+    "name": "Magnitudes.le_monomial",
+    "kind": "Theorem",
+    "title": "A coefficient and exponent test for numerical comparison",
+    "body": "<p>Let \\(M\\) have lower bounds \\(K\\). Suppose \\(m=(c,u)\\) bounds \\(x\\) at \\(M\\) and \\(m'=(d,v)\\) represents \\(y\\) there. If \\(u_i\\le v_i\\) for all \\(i\\) and \\(c_K(m,v)\\le d\\), then \\(x\\le y\\).</p>",
+    "proof": "<p>Starting with the given bound and <a href=\"#X017923N00027\">nonnegativity of its evaluation</a>, apply <a href=\"#X017923N00013\">the exponent adjustment</a> to obtain</p><div class=\"formula\">\\(x\\le\\lvert x\\rvert\\le E_M(m)\\le c_K(m,v)\\prod_i M_i^{v_i}\\le d\\prod_i M_i^{v_i}=y.\\)</div><p>The coefficient inequality is preserved by the real inclusion and multiplication by <a href=\"#X017923N00010\">the positive power product</a>. The last equality is the exact representation of \\(y\\).</p>"
+  }
+]

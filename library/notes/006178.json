@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X006178N00001",
+    "start": 11,
+    "end": 11,
+    "name": "GeneralLemmas.LevelOne.eulerFunction",
+    "kind": "Definition",
+    "title": "Euler's function from the pentagonal series",
+    "body": "<p>For \\(k\\in\\mathbb Z\\) put \\(P(k)=k(3k-1)/2\\). The complex pentagonal series has coefficient \\(c_{P(k)}=(-1)^k\\) and \\(c_n=0\\) outside this range. In particular its <a href=\"#X034621N00009\">constant coefficient</a> is \\(1\\). For \\(x\\in\\mathbb C\\) define</p><div class=\"formula\">\\(\\Phi(x)=\\sum_{n\\ge0}c_n x^n.\\)</div><p>Here the infinite sum is assigned zero if the family is not summable. On the open unit disk the <a href=\"#X006178N00002\">series converges absolutely</a> and gives the <a href=\"#X006178N00005\">infinite product</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006178N00002",
+    "start": 16,
+    "end": 22,
+    "name": "GeneralLemmas.LevelOne.hasSum_eulerFunction_pentagonalSeries",
+    "kind": "Theorem",
+    "title": "Absolute convergence in the unit disk",
+    "body": "<p>Let \\(x\\in\\mathbb C\\) satisfy \\(\\lvert x\\rvert&lt;1\\). With \\(c_n\\) the pentagonal coefficients, the series \\(\\sum_{n\\ge0}c_nx^n\\) converges absolutely to <a href=\"#X006178N00001\">Euler's function</a> \\(\\Phi(x)\\).</p>",
+    "proof": "<p>If \\(n=P(k)\\) then \\(c_n=(-1)^k\\) has modulus \\(1\\). For the other indices \\(c_n=0\\). Thus in both cases \\(\\lvert c_nx^n\\rvert\\le\\lvert x\\rvert^n\\). The geometric series converges, so the given series is absolutely summable and its sum agrees with the defining infinite sum.</p>"
+  },
+  {
+    "id": "X006178N00003",
+    "start": 24,
+    "end": 29,
+    "name": "GeneralLemmas.LevelOne.hasSum_pair",
+    "kind": "Theorem",
+    "title": "Pairing the pentagonal exponents",
+    "body": "<p>For \\(x\\in\\mathbb C\\) with \\(\\lvert x\\rvert&lt;1\\), the following sum converges to <a href=\"#X006178N00001\">Euler's function</a>, where \\(P(j)=j(3j-1)/2\\).</p><div class=\"formula\">\\(\\Phi(x)=\\sum_{k\\ge0}(-1)^k\\bigl(x^{P(-k)}-x^{P(k+1)}\\bigr).\\)</div>",
+    "proof": "<p>The map \\(P\\) is injective on \\(\\mathbb Z\\). Indeed, \\(P(i)=P(j)\\) implies \\((i-j)(3(i+j)-1)=0\\), and the second factor cannot vanish for integers. Terms outside its range are zero. We may therefore reindex the <a href=\"#X006178N00002\">absolutely convergent series</a> by the integers. The integers are exhausted once each by \\(-k\\) and \\(k+1\\) for \\(k\\ge0\\). Since \\((-1)^{-k}=(-1)^k\\) and \\((-1)^{k+1}=-(-1)^k\\), grouping the two terms gives precisely the asserted summand.</p>"
+  },
+  {
+    "id": "X006178N00004",
+    "start": 31,
+    "end": 37,
+    "name": "GeneralLemmas.LevelOne.bound",
+    "kind": "Theorem",
+    "title": "A uniform geometric bound for the auxiliary series",
+    "body": "<p>Let \\(r=\\lvert x\\rvert&lt;1\\) for \\(x\\in\\mathbb C\\). For \\(k,n\\in\\mathbb N\\) put \\(a_{k,n}=x^{(k+1)n}\\prod_{i=0}^n(1-x^{k+i+1})\\). Then</p><div class=\"formula\">\\(\\lvert a_{k,n}\\rvert\\le r^n\\exp\\bigl((1-r)^{-1}\\bigr).\\)</div>",
+    "proof": "<p>Since \\((k+1)n\\ge n\\), the initial power has modulus at most \\(r^n\\). For each factor, \\(k+i+1\\ge i\\) gives \\(\\lvert1-x^{k+i+1}\\rvert\\le1+r^i\\le\\exp(r^i)\\). The product is bounded by \\(\\exp(\\sum_{i=0}^n r^i)\\), which is at most \\(\\exp((1-r)^{-1})\\) by the geometric sum formula. Multiplying the two bounds gives the estimate uniformly in \\(k\\).</p>"
+  },
+  {
+    "id": "X006178N00005",
+    "start": 39,
+    "end": 50,
+    "name": "GeneralLemmas.LevelOne.hasProd_eulerFunction",
+    "kind": "Theorem",
+    "title": "Euler's product on the open unit disk",
+    "body": "<p>For \\(x\\in\\mathbb C\\) with \\(\\lvert x\\rvert&lt;1\\), the product of the factors \\(1-x^{n+1}\\), \\(n\\in\\mathbb N\\), converges and</p><div class=\"formula\">\\(\\prod_{m=1}^{\\infty}(1-x^m)=\\Phi(x),\\)</div><p>where \\(\\Phi\\) is defined by the <a href=\"#X006178N00001\">pentagonal series</a>.</p>",
+    "proof": "<p>Write \\(r=\\lvert x\\rvert\\). For each \\(k\\ge0\\) the terms \\(-x^{n+k+1}\\) are absolutely summable, with moduli \\(r^{k+1}r^n\\). The infinite product criterion for \\(1+u_n\\) with \\(\\sum_n\\lvert u_n\\rvert&lt;\\infty\\) gives convergence of every shifted product. Also \\(x^n\\to0\\). For \\(A_k=\\sum_{n\\ge0}a_{k,n}\\) with the <a href=\"#X006178N00004\">auxiliary terms</a>, the geometric bound gives absolute convergence and</p><div class=\"formula\">\\(\\lvert A_k\\rvert\\le\\frac{\\exp((1-r)^{-1})}{1-r}.\\)</div><p>We spell out the recurrence in the pentagonal number theorem. If \\(Q_j=\\prod_{m=1}^j(1-x^m)\\), then \\(Q_j-Q_{j+1}=x^{j+1}Q_j\\). Sum this identity from \\(j=0\\) and separate the first term to obtain \\(Q_\\infty=1-x-x^2A_0\\). For the other shifts put</p><div class=\"formula\">\\(b_{k,n}=x^{(k+1)n}(x^{2k+n+3}-1)\\prod_{i=0}^{n-1}(1-x^{k+i+2}).\\)</div><p>Expanding the last factor in \\(b_{k,n+1}\\) gives \\(b_{k,n+1}-b_{k,n}=a_{k,n}+x^{3k+5}a_{k+1,n}\\). As \\(n\\to\\infty\\), the shifted product converges and the initial power tends to zero, so \\(b_{k,n}\\to0\\). Telescoping from \\(b_{k,0}=x^{2k+3}-1\\) yields \\(A_k=1-x^{2k+3}-x^{3k+5}A_{k+1}\\).</p><p>With \\(P(j)=j(3j-1)/2\\), substitution through index \\(k\\) gives</p><div class=\"formula\">\\(\\begin{aligned}Q_\\infty&amp;=\\sum_{j=0}^k(-1)^j\\bigl(x^{P(-j)}-x^{P(j+1)}\\bigr)\\\\&amp;\\quad+(-1)^{k+1}x^{(k+1)(3k+4)/2}A_k.\\end{aligned}\\)</div><p>Indeed the last exponent is \\(P(-k-1)\\), and adding \\(2k+3\\) and \\(3k+5\\) to it produces \\(P(k+2)\\) and \\(P(-k-2)\\) respectively. This proves the iteration from its initial case \\(k=0\\). The exponent \\((k+1)(3k+4)/2\\) is at least \\(k\\), so the uniform bound on \\(A_k\\) makes the remainder tend to zero. The <a href=\"#X006178N00003\">paired series</a> now identifies the limit with \\(\\Phi(x)\\).</p>"
+  },
+  {
+    "id": "X006178N00006",
+    "start": 58,
+    "end": 74,
+    "name": "GeneralLemmas.LevelOne.norm_derivative_le",
+    "kind": "Theorem",
+    "title": "Cauchy's estimate at a prescribed height",
+    "body": "<p>Let \\(F\\) be holomorphic on the upper half-plane \\(\\mathbb H\\) and write \\(D=(2\\pi i)^{-1}d/dz\\). For \\(z\\in\\mathbb H\\) put \\(y=\\operatorname{Im}z\\). If \\(M\\in\\mathbb R\\) satisfies \\(\\lvert F(w)\\rvert\\le M\\) for every \\(w\\in\\mathbb H\\) with \\(\\operatorname{Im}w\\ge y/2\\), then</p><div class=\"formula\">\\(\\lvert DF(z)\\rvert\\le\\frac{M}{\\pi y}.\\)</div>",
+    "proof": "<p>Take the closed disk of radius \\(y/2\\) about \\(z\\). Its points satisfy \\(\\lvert\\operatorname{Im}w-y\\rvert\\le\\lvert w-z\\rvert\\le y/2\\), so it lies in \\(\\mathbb H\\) and the bound applies on its boundary. The function is holomorphic on an open set containing the closed disk. Cauchy's first derivative estimate gives \\(\\lvert F'(z)\\rvert\\le M/(y/2)\\). Division by \\(\\lvert2\\pi i\\rvert=2\\pi\\) proves the result.</p>"
+  },
+  {
+    "id": "X006178N00007",
+    "start": 76,
+    "end": 82,
+    "name": "GeneralLemmas.LevelOne.derivative_isZero",
+    "kind": "Theorem",
+    "title": "The derivative of a bounded holomorphic function at infinity",
+    "body": "<p>If \\(F\\colon\\mathbb H\\to\\mathbb C\\) is holomorphic and bounded as \\(\\operatorname{Im}z\\to\\infty\\), then \\(DF(z)\\to0\\) as \\(\\operatorname{Im}z\\to\\infty\\), where \\(D=(2\\pi i)^{-1}d/dz\\).</p>",
+    "proof": "<p>Choose real \\(M,A\\) with \\(\\lvert F(w)\\rvert\\le M\\) whenever \\(\\operatorname{Im}w\\ge A\\). Given \\(\\varepsilon&gt;0\\), take</p><div class=\"formula\">\\(y=\\operatorname{Im}z\\ge\\max\\{2A,M/(\\pi\\varepsilon)\\}.\\)</div><p>Every point of height at least \\(y/2\\) has height at least \\(A\\). Thus the <a href=\"#X006178N00006\">derivative estimate</a> yields \\(\\lvert DF(z)\\rvert\\le M/(\\pi y)\\le\\varepsilon\\). This threshold works for every real part of \\(z\\).</p>"
+  },
+  {
+    "id": "X006178N00008",
+    "start": 84,
+    "end": 88,
+    "name": "GeneralLemmas.LevelOne.tendsto_E",
+    "kind": "Theorem",
+    "title": "The value of an Eisenstein series at the cusp",
+    "body": "<p>Let \\(k\\in\\mathbb N\\) be even and \\(k\\ge3\\). The normalized Eisenstein series \\(E_k\\) of level one tends to \\(1\\) as \\(\\operatorname{Im}z\\to\\infty\\).</p>",
+    "proof": "<p>Translation by \\(1\\) is a period by the level one transformation law. Holomorphy and boundedness at infinity give the convergent expansion \\(E_k(z)=\\sum_{n\\ge0}a_nq^n\\) with \\(q=e^{2\\pi iz}\\). Since \\(\\lvert q\\rvert=e^{-2\\pi\\operatorname{Im}z}\\to0\\), the limit of this expansion is its constant term. The constant coefficient formula for normalized Eisenstein series of even weight \\(k\\ge3\\) gives \\(a_0=1\\), as in the <a href=\"#X034621N00003\">weight four formula</a>.</p>"
+  },
+  {
+    "id": "X006178N00009",
+    "start": 90,
+    "end": 111,
+    "name": "GeneralLemmas.LevelOne.normalizedDerivOfComplex_E₄",
+    "kind": "Theorem",
+    "title": "Ramanujan's differential identity in weight four",
+    "body": "<p>On \\(\\mathbb H\\) let \\(E_2,E_4,E_6\\) denote the normalized Eisenstein series and \\(D=(2\\pi i)^{-1}d/dz\\). Then</p><div class=\"formula\">\\(DE_4=\\frac{E_2E_4-E_6}{3}.\\)</div>",
+    "proof": "<p>Consider the weight four Serre derivative \\(F=DE_4-\\frac4{12}E_2E_4\\). To determine its constant term, the convergent expansion \\(E_2(z)=1-24\\sum_{n\\ge1}\\sigma_1(n)q^n\\) with \\(q=e^{2\\pi iz}\\) gives \\(E_2\\to1\\) at infinity. The <a href=\"#X006178N00008\">cusp limits</a> give \\(E_4,E_6\\to1\\). In particular \\(E_4\\) is bounded there, so <a href=\"#X006178N00007\">its derivative tends to zero</a>. Thus \\(F\\to-1/3\\).</p><p>The Serre derivative transformation law applied to the holomorphic weight four form \\(E_4\\) gives \\(F\\vert_6\\gamma=F\\) for every \\(\\gamma\\in\\mathrm{SL}_2(\\mathbb Z)\\). The Serre derivative is holomorphic. Its limit gives boundedness at infinity, and every transform \\(F\\vert_6\\gamma\\) has the same bound. This is the cusp criterion for \\(F\\) to be a level one modular form of weight six.</p><p>The level one dimension formula gives \\(\\dim_{\\mathbb C}M_6=1\\). Since \\(E_6\\to1\\), it is nonzero and spans this space. Write \\(F=cE_6\\). Taking the limit at infinity gives \\(c=-1/3\\) by uniqueness of the limit. Substitution into the expression for \\(F\\) and rearrangement prove the identity.</p>"
+  },
+  {
+    "id": "X006178N00010",
+    "start": 113,
+    "end": 121,
+    "name": "GeneralLemmas.LevelOne.normalizedDerivOfComplex_discriminant",
+    "kind": "Theorem",
+    "title": "The normalized derivative of the modular discriminant",
+    "body": "<p>For the modular discriminant \\(\\Delta\\) and the weight two Eisenstein series \\(E_2\\) on \\(\\mathbb H\\), one has</p><div class=\"formula\">\\(D\\Delta=E_2\\Delta,\\qquad D=\\frac{1}{2\\pi i}\\frac{d}{dz}.\\)</div>",
+    "proof": "<p>Fix \\(z\\in\\mathbb H\\). Since the upper half-plane is open, \\(\\Delta\\) agrees with \\(\\eta^{24}\\) on a complex neighborhood of \\(z\\), where \\(\\eta\\) is Dedekind's eta function. The latter is holomorphic and nonzero there. Its logarithmic derivative satisfies \\(\\eta'(z)/\\eta(z)=(\\pi i/12)E_2(z)\\). Multiplying by \\(\\eta(z)\\) and applying the power rule gives</p><div class=\"formula\">\\(D\\Delta(z)=\\frac{24}{2\\pi i}\\eta(z)^{23}\\frac{\\pi i}{12}E_2(z)\\eta(z)=E_2(z)\\Delta(z).\\)</div><p>This holds for every point of the upper half-plane.</p>"
+  }
+]

@@ -4,89 +4,89 @@
     "start": 9,
     "end": 10,
     "name": "EuclideanCone.coneSum_singleton",
-    "kind": "Lemma",
-    "title": "Cone sum over a singleton",
-    "body": "<p>For points uᵢ of a <a href=\"#X013150N00003\">CAT(0) cone</a> the <a href=\"#X015569N00020\">chosen cone sum</a> over {a} equals u<sub>a</sub>.</p>",
-    "proof": "<p>The only possible enumeration is the one-element list [a]. The right fold gives u<sub>a</sub> ∔ 0 = u<sub>a</sub> by <a href=\"#X013150N00039\">the right identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "A one-term cone sum",
+    "body": "<p>For a <a href=\"#X013150N00003\">CAT\\((0)\\) cone</a> \\(X\\), \\(u:I\\to X\\) and \\(a\\in I\\), the <a href=\"#X015569N00020\">finite cone sum</a> satisfies \\(\\Sigma_{\\{a\\}}u=u(a)\\).</p>",
+    "proof": "<p>The enumeration of the singleton consists solely of \\(a\\). The sum is therefore \\(u(a)\\dotplus0=u(a)\\) by <a href=\"#X013150N00039\">the right identity</a>.</p>"
   },
   {
     "id": "X017895N00002",
     "start": 12,
     "end": 23,
     "name": "EuclideanCone.coneSum_induction_on₂",
-    "kind": "Proposition",
-    "title": "Simultaneous induction on two cone sums",
-    "body": "<p>Let uᵢ ∈ X and wᵢ ∈ Y for two CAT(0) cones, and let s be a finite set of indices. Suppose P(∅,0,0) holds and for each i ∈ s, each finite t missing i, and all x,y,</p><div class=\"formula\">P(t,x,y) ⇒ P(t ∪ {i},uᵢ ∔ x,wᵢ ∔ y).</div><p>Then P(s,Σ<sup>∔</sup><sub>i∈s</sub> uᵢ,Σ<sup>∔</sup><sub>i∈s</sub> wᵢ) holds.</p>",
-    "proof": "<p>For any list of distinct indices from s, prove the assertion for its underlying finite set and the two right folds along that same list. The empty list gives the base case. For a head i and tail L the induction hypothesis supplies P for the tail. Distinctness gives i ∉ L, so the step applies to the two tail values. It produces the right folds for the full list.</p><p>Now take the list chosen for s in <a href=\"#X015569N00020\">the cone sum definition</a>. Both sums use it, so the list conclusion is precisely the required one.</p>"
+    "kind": "Theorem",
+    "title": "Induction on two cone sums with common indices",
+    "body": "<p>Let \\(X,Y\\) be CAT\\((0)\\) cones, \\(u:I\\to X\\), \\(w:I\\to Y\\) and \\(S\\subseteq I\\) finite. Suppose a predicate \\(P(T,x,y)\\) on finite \\(T\\subseteq I\\), \\(x\\in X\\) and \\(y\\in Y\\) satisfies \\(P(\\varnothing,0,0)\\) and, whenever \\(i\\in S\\), \\(i\\notin T\\),</p><div class=\"formula\">\\(P(T,x,y)\\ \\Longrightarrow\\ P(T\\cup\\{i\\},u(i)\\dotplus x,w(i)\\dotplus y)\\)</div><p>for every \\(x,y\\). Then \\(P(S,\\Sigma_S u,\\Sigma_S w)\\) holds.</p>",
+    "proof": "<p>For any list of distinct indices from \\(S\\), use the same <a href=\"#X015569N00020\">right-associated summation</a> on this list for both families. Induct on the list to prove the predicate for its underlying finite set and the two resulting points. An empty list gives the base assumption. For a list beginning with \\(i\\), its tail has no repeated indices and omits \\(i\\). Apply the induction hypothesis to the tail, then the assumed step with \\(i\\). Taking the chosen enumeration of \\(S\\) gives the statement.</p>"
   },
   {
     "id": "X017895N00003",
     "start": 26,
     "end": 30,
     "name": "EuclideanCone.coneSum_induction_on",
-    "kind": "Lemma",
-    "title": "Induction on one cone sum",
-    "body": "<p>Suppose P(∅,0), and for i ∈ s, every finite t missing i and every x, suppose P(t,x) implies P(t ∪ {i},uᵢ ∔ x). Then P(s,Σ<sup>∔</sup><sub>i∈s</sub> uᵢ).</p>",
-    "proof": "<p>Apply <a href=\"#X017895N00002\">simultaneous induction</a> with both families equal to u and the predicate (t,x,y) ↦ P(t,x). It ignores the second sum, so the stated base and step supply all its hypotheses.</p>"
+    "kind": "Theorem",
+    "title": "Induction on a single cone sum",
+    "body": "<p>Let \\(X\\) be a CAT\\((0)\\) cone, \\(u:I\\to X\\) and \\(S\\subseteq I\\) finite. Suppose \\(P(T,x)\\) is a predicate on finite subsets of \\(I\\) and points of \\(X\\) with \\(P(\\varnothing,0)\\), and for every \\(i\\in S\\), finite \\(T\\) omitting \\(i\\), and \\(x\\in X\\),</p><div class=\"formula\">\\(P(T,x)\\ \\Longrightarrow\\ P(T\\cup\\{i\\},u(i)\\dotplus x).\\)</div><p>Then \\(P(S,\\Sigma_Su)\\).</p>",
+    "proof": "<p>Use <a href=\"#X017895N00002\">induction on paired sums</a> with \\(Y=X\\) and \\(w=u\\). Let the paired predicate be \\(Q(T,x,y)=P(T,x)\\) independent of the last point. Its base and step reduce to the two given assumptions, and the conclusion is the desired predicate.</p>"
   },
   {
     "id": "X017895N00004",
     "start": 32,
     "end": 39,
     "name": "EuclideanCone.coneSum_eq_single",
-    "kind": "Lemma",
-    "title": "A single possibly nonzero term",
-    "body": "<p>If a ∈ s and uᵢ = 0 for every i ≠ a, then Σ<sup>∔</sup><sub>i∈s</sub> uᵢ = u<sub>a</sub>.</p>",
-    "proof": "<p>Use <a href=\"#X017895N00003\">cone sum induction</a> to show the value at the current set t is u<sub>a</sub> if a ∈ t and 0 otherwise. This holds initially. When the new index is a, the old set omits a and the new value is u<sub>a</sub> ∔ 0. At any other index the added term is 0, so the value is unchanged. Apply the <a href=\"#X013150N00039\">right</a> and <a href=\"#X013150N00040\">left</a> identity laws and use a ∈ s at the end.</p>"
+    "kind": "Theorem",
+    "title": "A cone sum supported at one index",
+    "body": "<p>For a CAT\\((0)\\) cone \\(X\\), let \\(u:I\\to X\\), \\(S\\subseteq I\\) finite and \\(a\\in S\\). If \\(u(i)=0\\) for all \\(i\\ne a\\), then \\(\\Sigma_S u=u(a)\\).</p>",
+    "proof": "<p>Use <a href=\"#X017895N00003\">single-sum induction</a> with the assertion that the partial value is \\(u(a)\\) if \\(a\\) is among the indices and \\(0\\) otherwise. This holds for the empty list. When the newly added index is \\(a\\), the old list omits it and its value is \\(0\\), so the new value is \\(u(a)\\) by <a href=\"#X013150N00039\">the right identity</a>. Otherwise the added value is \\(0\\) and <a href=\"#X013150N00040\">the left identity</a> leaves the assertion unchanged. Since \\(a\\in S\\), the final value is \\(u(a)\\).</p>"
   },
   {
     "id": "X017895N00005",
     "start": 41,
     "end": 43,
     "name": "EuclideanCone.coneSum_single",
-    "kind": "Lemma",
-    "title": "Summing a point-supported family",
-    "body": "<p>For a finite type of indices with decidable equality, give index i the value x and every other index the value 0. The cone sum over all indices is x.</p>",
-    "proof": "<p>Index i belongs to the whole finite set. Apply <a href=\"#X017895N00004\">the single-term identity</a> and evaluate the family at i.</p>"
+    "kind": "Theorem",
+    "title": "Summing a family concentrated at one point",
+    "body": "<p>Let \\(I\\) be finite, \\(i\\in I\\) and \\(x\\) in a CAT\\((0)\\) cone. For the family \\(u\\) taking value \\(x\\) at \\(i\\) and \\(0\\) elsewhere, \\(\\Sigma_Iu=x\\).</p>",
+    "proof": "<p>The index \\(i\\) is in the full finite set \\(I\\) and every other input vanishes. By <a href=\"#X017895N00004\">the one-index support formula</a>, \\(\\Sigma_Iu=u(i)=x\\).</p>"
   },
   {
     "id": "X017895N00006",
     "start": 45,
     "end": 48,
     "name": "EuclideanCone.coneSum_single_smul",
-    "kind": "Lemma",
-    "title": "A unit weight at one index",
-    "body": "<p>On a finite index type with decidable equality write δᵢ(j) = 1 when i = j and 0 otherwise. Then Σ<sup>∔</sup><sub>j</sub> δᵢ(j)uⱼ = uᵢ.</p>",
-    "proof": "<p>At j ≠ i, <a href=\"#X013150N00014\">zero dilation</a> sends uⱼ to the apex. At j = i the unit dilation fixes uᵢ. Apply <a href=\"#X017895N00004\">the single-term formula</a> to the weighted family.</p>"
+    "kind": "Theorem",
+    "title": "Selecting a term with scalar weights",
+    "body": "<p>Let \\(I\\) be finite, \\(i\\in I\\) and \\(u:I\\to X\\) for a CAT\\((0)\\) cone \\(X\\). With \\(a_j=1\\) if \\(j=i\\) and \\(a_j=0\\) otherwise,</p><div class=\"formula\">\\(\\Sigma_I(j\\mapsto a_j u(j))=u(i).\\)</div>",
+    "proof": "<p>For \\(j\\ne i\\) the weighted point is the apex by <a href=\"#X013150N00014\">zero dilation</a>. The <a href=\"#X017895N00004\">single support formula</a> leaves \\(a_i u(i)=1u(i)=u(i)\\).</p>"
   },
   {
     "id": "X017895N00007",
     "start": 50,
     "end": 51,
     "name": "EuclideanCone.coneSum_congr",
-    "kind": "Lemma",
-    "title": "Only terms on the indexing set matter",
-    "body": "<p>If uᵢ = vᵢ for every i ∈ s then Σ<sup>∔</sup><sub>i∈s</sub> uᵢ = Σ<sup>∔</sup><sub>i∈s</sub> vᵢ.</p>",
-    "proof": "<p>Every entry of the list chosen for s belongs to s. Mapping that list by u or v therefore gives identical lists of points. The <a href=\"#X015569N00020\">right folds</a> agree.</p>"
+    "kind": "Theorem",
+    "title": "Agreement on the summation set",
+    "body": "<p>If \\(u,v:I\\to X\\) take values in a CAT\\((0)\\) cone and agree on a finite subset \\(S\\subseteq I\\), then \\(\\Sigma_Su=\\Sigma_Sv\\).</p>",
+    "proof": "<p>Every entry of the chosen enumeration of \\(S\\) is an index at which the families agree. Thus the lists of values coincide, and applying <a href=\"#X015569N00020\">the same right-associated sum</a> to both gives identical results.</p>"
   },
   {
     "id": "X017895N00008",
     "start": 53,
     "end": 56,
     "name": "EuclideanCone.map_coneSum",
-    "kind": "Lemma",
-    "title": "Transport of a cone sum by an additive map",
-    "body": "<p>Let f ∶ X → Y be a map of CAT(0) cones satisfying f(0) = 0 and f(x ∔ y) = f(x) ∔ f(y). Then</p><div class=\"formula\">f(Σ<sup>∔</sup><sub>i∈s</sub> uᵢ) = Σ<sup>∔</sup><sub>i∈s</sub> f(uᵢ).</div>",
-    "proof": "<p>Follow the right fold of the chosen list. The empty tail maps to the apex. For a head with tail value x, applying f to uᵢ ∔ x gives f(uᵢ) ∔ f(x). Induction on the tail now gives the fold of the image list, which is the stated cone sum.</p>"
+    "kind": "Theorem",
+    "title": "Mapping a cone sum",
+    "body": "<p>Let \\(X,Y\\) be CAT\\((0)\\) cones and \\(f:X\\to Y\\) satisfy \\(f(0)=0\\) and \\(f(x\\dotplus y)=f(x)\\dotplus f(y)\\) for all \\(x,y\\in X\\). Then for \\(u:I\\to X\\) and every finite \\(S\\subseteq I\\), \\(f(\\Sigma_Su)=\\Sigma_S(f\\circ u)\\).</p>",
+    "proof": "<p>Work along the chosen list in <a href=\"#X015569N00020\">the definition of the sum</a>. On the empty list the required equality is \\(f(0)=0\\). If the equality holds for a tail with sum \\(x\\), applying the binary preservation identity to \\(u(i)\\dotplus x\\) proves it after prepending \\(i\\). This proves the claim on the whole list.</p>"
   },
   {
     "id": "X017895N00009",
     "start": 58,
     "end": 62,
     "name": "EuclideanCone.sum_inner_le_inner_coneSum",
-    "kind": "Proposition",
-    "title": "A pairing bound for the chosen finite sum",
-    "body": "<p>For a fixed point z in a CAT(0) cone and a finite family on s,</p><div class=\"formula\">∑<sub>i∈s</sub> ⟨z,uᵢ⟩ ≤ ⟨z,Σ<sup>∔</sup><sub>i∈s</sub> uᵢ⟩.</div>",
-    "proof": "<p>Apply <a href=\"#X017895N00003\">cone sum induction</a> to this inequality. The empty case is <a href=\"#X013150N00012\">pairing with the apex</a>. If the current cone sum is x, the new ordinary real sum is bounded by ⟨z,uᵢ⟩ + ⟨z,x⟩ by induction. This is at most ⟨z,uᵢ ∔ x⟩ by <a href=\"#X013150N00029\">superadditivity</a>, proving the step.</p>"
+    "kind": "Theorem",
+    "title": "Superadditivity for a finite cone sum",
+    "body": "<p>For a point \\(z\\) of a CAT\\((0)\\) cone \\(X\\), a family \\(u:I\\to X\\) and finite \\(S\\subseteq I\\),</p><div class=\"formula\">\\(\\sum_{i\\in S}\\langle z,u(i)\\rangle\\le\\langle z,\\Sigma_Su\\rangle.\\)</div>",
+    "proof": "<p>Use <a href=\"#X017895N00003\">single-sum induction</a>. On the empty set the left side is zero and the right side <a href=\"#X013150N00012\">pairs \\(z\\) with the apex</a>, giving zero. If the inequality holds for \\(T\\) with partial cone sum \\(x\\), the real sum after adding \\(i\\notin T\\) is bounded by \\(\\langle z,u(i)\\rangle+\\langle z,x\\rangle\\). By <a href=\"#X013150N00029\">binary superadditivity</a> this is at most \\(\\langle z,u(i)\\dotplus x\\rangle\\), as required.</p>"
   }
 ]

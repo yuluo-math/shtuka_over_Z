@@ -5,8 +5,208 @@
     "end": 10,
     "name": "Padic.norm_natCast_le_of_dvd",
     "kind": "Theorem",
-    "title": "Divisibility reverses the ℓ-adic norm",
-    "body": "<p>Fix a prime ℓ. If the natural number M divides M′, their images in ℚℓ satisfy ‖M′‖ ≤ ‖M‖.</p>",
-    "proof": "<p>Write M′ = Mc for a natural number c. The norm of the product is ‖M‖ ‖c‖, and the ultrametric inequality gives ‖c‖ ≤ 1. This argument also covers M = 0.</p>"
+    "title": "Divisibility reverses the \\(\\ell\\)-adic norm",
+    "body": "<p>Fix a prime \\(\\ell\\). If \\(M,M'\\in\\mathbb N\\) and \\(M\\mid M'\\), then their images in \\(\\mathbb Q_\\ell\\) satisfy \\(\\lvert M'\\rvert_\\ell\\le\\lvert M\\rvert_\\ell\\).</p>",
+    "proof": "<p>Write \\(M'=Mc\\) with \\(c\\in\\mathbb N\\). The ultrametric inequality applied to a sum of copies of one gives \\(\\lvert c\\rvert_\\ell\\le1\\). Thus \\(\\lvert M'\\rvert_\\ell=\\lvert M\\rvert_\\ell\\lvert c\\rvert_\\ell\\le\\lvert M\\rvert_\\ell\\), including when \\(M=0\\).</p>"
+  },
+  {
+    "id": "X015591N00002",
+    "start": 16,
+    "end": 21,
+    "name": "PadicInt.natCast_dvd_iff",
+    "kind": "Theorem",
+    "title": "Testing divisibility in the \\(\\ell\\)-adic integers",
+    "body": "<p>Let \\(\\ell\\) be prime, \\(N\\) a positive integer and \\(x\\in\\mathbb Z_\\ell\\). With \\(e=v_\\ell(N)\\) one has</p><div class=\"formula\">\\(N\\mid x\\text{ in }\\mathbb Z_\\ell\\quad\\Longleftrightarrow\\quad x\\bmod\\ell^e=0.\\)</div>",
+    "proof": "<p>Write \\(N=\\ell^e u\\) with \\(u\\) prime to \\(\\ell\\). Then \\(\\lvert u\\rvert_\\ell=1\\), so \\(u\\) is a unit of \\(\\mathbb Z_\\ell\\). Thus \\(N\\mid x\\) is equivalent to \\(\\ell^e\\mid x\\). This means \\(x\\) belongs to \\(\\ell^e\\mathbb Z_\\ell\\), the kernel of reduction to \\(\\mathbb Z/\\ell^e\\mathbb Z\\).</p>"
+  },
+  {
+    "id": "X015591N00003",
+    "start": 23,
+    "end": 24,
+    "name": "PadicInt.dvd_iff_norm_le",
+    "kind": "Theorem",
+    "title": "Divisibility and the valuation norm",
+    "body": "<p>For a prime \\(\\ell\\) and \\(a,x\\in\\mathbb Z_\\ell\\), \\(a\\mid x\\) if and only if \\(\\lvert x\\rvert_\\ell\\le\\lvert a\\rvert_\\ell\\).</p>",
+    "proof": "<p>A factorization \\(x=ay\\) in \\(\\mathbb Z_\\ell\\) gives the norm inequality since \\(\\lvert y\\rvert_\\ell\\le1\\). Conversely if \\(a\\ne0\\), the inequality gives \\(\\lvert x/a\\rvert_\\ell\\le1\\), so \\(x/a\\) belongs to the valuation ring \\(\\mathbb Z_\\ell\\). If \\(a=0\\) it forces \\(x=0\\), which is divisible by zero.</p>"
+  },
+  {
+    "id": "X015591N00004",
+    "start": 28,
+    "end": 28,
+    "name": "Nat.Primes.fact_prime",
+    "kind": "Instance",
+    "title": "The prime underlying a prime index",
+    "body": "<p>Let \\(\\mathcal P\\) be the set of prime natural numbers. An index \\(\\ell\\in\\mathcal P\\) carries the assertion that its underlying natural number is prime. This permits the use of \\(\\mathbb Q_\\ell\\) and \\(\\mathbb Z_\\ell\\) directly with indices in \\(\\mathcal P\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015591N00005",
+    "start": 30,
+    "end": 30,
+    "name": "ProfiniteInt",
+    "kind": "Definition",
+    "title": "The ring of profinite integers",
+    "body": "<p>Define the profinite integers by the product</p><div class=\"formula\">\\(\\widehat{\\mathbb Z}=\\prod_{\\ell\\in\\mathcal P}\\mathbb Z_\\ell,\\)</div><p>where <a href=\"#X015591N00004\">the indices</a> range over all primes. Addition and multiplication are coordinatewise. With its product topology this is a compact Hausdorff commutative topological ring since every factor has these properties. It has characteristic zero since the integer map into each factor is injective.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015591N00006",
+    "start": 35,
+    "end": 36,
+    "name": "Instance at 35",
+    "kind": "Instance",
+    "title": "Torsion freeness of the profinite integers",
+    "body": "<p>The <a href=\"#X015591N00005\">profinite integers</a> form a torsion-free \\(\\mathbb Z\\)-module. Indeed, if \\(n\\in\\mathbb Z\\) is nonzero and \\(nx=0\\), every coordinate satisfies \\(nx_\\ell=0\\) in the characteristic zero domain \\(\\mathbb Z_\\ell\\). Hence each \\(x_\\ell=0\\) and \\(x=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015591N00007",
+    "start": 40,
+    "end": 41,
+    "name": "ProfiniteInt.toPadicInt",
+    "kind": "Definition",
+    "title": "Projection to an \\(\\ell\\)-adic factor",
+    "body": "<p>For a prime \\(\\ell\\), let \\(p_\\ell:\\widehat{\\mathbb Z}\\to\\mathbb Z_\\ell\\) be evaluation at the coordinate \\(\\ell\\), so \\(p_\\ell(x)=x_\\ell\\). This is a unital ring homomorphism because the operations on the <a href=\"#X015591N00005\">product</a> are coordinatewise.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015591N00008",
+    "start": 43,
+    "end": 44,
+    "name": "ProfiniteInt.ext_toPadicInt",
+    "kind": "Theorem",
+    "title": "Equality is tested one prime at a time",
+    "body": "<p>If \\(x,y\\in\\widehat{\\mathbb Z}\\) satisfy \\(p_\\ell(x)=p_\\ell(y)\\) for every prime \\(\\ell\\), then \\(x=y\\).</p>",
+    "proof": "<p>The <a href=\"#X015591N00007\">projections</a> give the values of the two indexed families. The hypothesis gives equality at every index in their domain of primes, hence equality of the families.</p>"
+  },
+  {
+    "id": "X015591N00009",
+    "start": 46,
+    "end": 47,
+    "name": "ProfiniteInt.dvd_iff_forall_dvd",
+    "kind": "Theorem",
+    "title": "Divisibility is coordinatewise",
+    "body": "<p>For \\(x,y\\in\\widehat{\\mathbb Z}\\), one has \\(x\\mid y\\) precisely when \\(p_\\ell(x)\\mid p_\\ell(y)\\) in \\(\\mathbb Z_\\ell\\) for every prime \\(\\ell\\).</p>",
+    "proof": "<p>A factorization \\(y=xz\\) gives the coordinate factorizations by the <a href=\"#X015591N00007\">projection homomorphisms</a>. Conversely choose \\(z_\\ell\\) with \\(y_\\ell=x_\\ell z_\\ell\\) at each prime. The family \\(z=(z_\\ell)_\\ell\\) lies in the full product, and <a href=\"#X015591N00008\">coordinate equality</a> gives \\(y=xz\\).</p>"
+  },
+  {
+    "id": "X015591N00010",
+    "start": 49,
+    "end": 52,
+    "name": "ProfiniteInt.reduce",
+    "kind": "Definition",
+    "title": "Reduction of profinite integers modulo \\(N\\)",
+    "body": "<p>For \\(N&gt;0\\) define the unital ring map \\(r_N:\\widehat{\\mathbb Z}\\to\\mathbb Z/N\\mathbb Z\\) by the composite</p><div class=\"formula\">\\(\\widehat{\\mathbb Z}\\longrightarrow\\prod_{\\ell\\mid N}\\mathbb Z/\\ell^{v_\\ell(N)}\\mathbb Z\\xrightarrow{\\ \\sim\\ }\\mathbb Z/N\\mathbb Z,\\)</div><p>where the product runs over prime divisors. The first map applies \\(p_\\ell\\) and then reduction modulo \\(\\ell^{v_\\ell(N)}\\). The second is the inverse of the Chinese remainder isomorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015591N00011",
+    "start": 54,
+    "end": 65,
+    "name": "ProfiniteInt.reduce_eq_zero_iff_dvd",
+    "kind": "Theorem",
+    "title": "The kernel of reduction modulo \\(N\\)",
+    "body": "<p>For \\(N&gt;0\\) and \\(x\\in\\widehat{\\mathbb Z}\\), \\(r_N(x)=0\\) if and only if \\(N\\mid x\\) in \\(\\widehat{\\mathbb Z}\\).</p>",
+    "proof": "<p>The <a href=\"#X015591N00010\">Chinese remainder description</a> gives zero exactly when each component reduction at a prime dividing \\(N\\) vanishes. At a prime not dividing \\(N\\) the exponent is zero and reduction modulo one is automatically zero. Thus vanishing is equivalent by the <a href=\"#X015591N00002\">local test</a> to \\(N\\mid p_\\ell(x)\\) for every prime. The <a href=\"#X015591N00009\">product divisibility criterion</a> gives the claim.</p>"
+  },
+  {
+    "id": "X015591N00012",
+    "start": 67,
+    "end": 69,
+    "name": "ProfiniteInt.reduce_eq_iff_exists_add",
+    "kind": "Theorem",
+    "title": "Equal residues and differences divisible by \\(N\\)",
+    "body": "<p>For \\(N&gt;0\\) and \\(x,y\\in\\widehat{\\mathbb Z}\\),</p><div class=\"formula\">\\(r_N(x)=r_N(y)\\quad\\Longleftrightarrow\\quad x=y+Nw\\text{ for some }w\\in\\widehat{\\mathbb Z}.\\)</div>",
+    "proof": "<p>Since \\(r_N\\) is additive, equality means \\(r_N(x-y)=0\\). By the <a href=\"#X015591N00011\">kernel calculation</a> this says \\(x-y=Nw\\) for some \\(w\\), which is equivalent to the displayed equation.</p>"
+  },
+  {
+    "id": "X015591N00013",
+    "start": 71,
+    "end": 75,
+    "name": "ProfiniteInt.reduce_eq_iff_forall_norm_le",
+    "kind": "Theorem",
+    "title": "Equal residues expressed by local norms",
+    "body": "<p>For \\(N&gt;0\\) and \\(x,y\\in\\widehat{\\mathbb Z}\\),</p><div class=\"formula\">\\(r_N(x)=r_N(y)\\quad\\Longleftrightarrow\\quad \\lvert p_\\ell(x)-p_\\ell(y)\\rvert_\\ell\\le\\lvert N\\rvert_\\ell\\quad\\text{for every prime }\\ell,\\)</div><p>where the norms are taken in \\(\\mathbb Q_\\ell\\).</p>",
+    "proof": "<p>Equality of the residues is equivalent to \\(N\\mid x-y\\) by the <a href=\"#X015591N00011\">kernel formula</a>. By <a href=\"#X015591N00009\">coordinate divisibility</a>, this is \\(N\\mid p_\\ell(x)-p_\\ell(y)\\) at every prime. Apply the <a href=\"#X015591N00003\">valuation norm criterion</a> to each coordinate.</p>"
+  },
+  {
+    "id": "X015591N00014",
+    "start": 77,
+    "end": 85,
+    "name": "ProfiniteInt.intCast_dvd_iff",
+    "kind": "Theorem",
+    "title": "Integer divisibility is reflected in the profinite completion",
+    "body": "<p>For \\(n,m\\in\\mathbb Z\\), the image of \\(n\\) divides the image of \\(m\\) in \\(\\widehat{\\mathbb Z}\\) if and only if \\(n\\mid m\\) in \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Any integral factorization maps into the completion. Conversely suppose the divisibility holds there. If \\(n=0\\), then the image of \\(m\\) is zero, hence \\(m=0\\) by characteristic zero. If \\(n\\ne0\\), apply <a href=\"#X015591N00010\">reduction</a> modulo \\(\\lvert n\\rvert\\). The image of \\(n\\) is zero, so divisibility forces the image of \\(m\\) to vanish. This gives \\(\\lvert n\\rvert\\mid m\\) in \\(\\mathbb Z\\), equivalent to \\(n\\mid m\\).</p>"
+  },
+  {
+    "id": "X015591N00015",
+    "start": 87,
+    "end": 89,
+    "name": "ProfiniteInt.exists_eq_intCast_add",
+    "kind": "Theorem",
+    "title": "Choosing an integer representative modulo \\(N\\)",
+    "body": "<p>For every \\(N&gt;0\\) and \\(x\\in\\widehat{\\mathbb Z}\\) there exist \\(z\\in\\mathbb Z\\) and \\(w\\in\\widehat{\\mathbb Z}\\) such that \\(x=z+Nw\\).</p>",
+    "proof": "<p>Choose \\(z\\) to be the least nonnegative representative of \\(r_N(x)\\). Since reduction preserves integers, \\(r_N(z)=r_N(x)\\). The <a href=\"#X015591N00012\">equal residue criterion</a> supplies \\(w\\).</p>"
+  },
+  {
+    "id": "X015591N00016",
+    "start": 91,
+    "end": 93,
+    "name": "ProfiniteInt.apply_eq_reduce",
+    "kind": "Theorem",
+    "title": "Uniqueness of a residue homomorphism",
+    "body": "<p>For \\(N&gt;0\\), any unital ring homomorphism \\(f:\\widehat{\\mathbb Z}\\to\\mathbb Z/N\\mathbb Z\\) satisfies \\(f(x)=r_N(x)\\) for every \\(x\\in\\widehat{\\mathbb Z}\\).</p>",
+    "proof": "<p>Use an <a href=\"#X015591N00015\">integer representative</a> to write \\(x=z+Nw\\). Both \\(f\\) and \\(r_N\\) send \\(z\\) to its integer residue and kill \\(Nw\\) because the image of \\(N\\) is zero. Therefore their values agree on every \\(x\\).</p>"
+  },
+  {
+    "id": "X015591N00017",
+    "start": 95,
+    "end": 97,
+    "name": "ProfiniteInt.castHom_reduce",
+    "kind": "Theorem",
+    "title": "Compatibility of reductions under divisibility",
+    "body": "<p>Let \\(N,N'&gt;0\\) with \\(N\\mid N'\\), and let \\(q:\\mathbb Z/N'\\mathbb Z\\to\\mathbb Z/N\\mathbb Z\\) be the canonical map. Then \\(q(r_{N'}(x))=r_N(x)\\) for every \\(x\\in\\widehat{\\mathbb Z}\\).</p>",
+    "proof": "<p>The composite \\(q\\circ r_{N'}\\) is a unital ring homomorphism into \\(\\mathbb Z/N\\mathbb Z\\). The <a href=\"#X015591N00016\">uniqueness theorem</a> identifies it with \\(r_N\\).</p>"
+  },
+  {
+    "id": "X015591N00018",
+    "start": 99,
+    "end": 101,
+    "name": "ProfiniteInt.natCast_val_reduce",
+    "kind": "Theorem",
+    "title": "Reducing a chosen representative to a divisor of the modulus",
+    "body": "<p>If \\(N,N'&gt;0\\) and \\(N\\mid N'\\), the least nonnegative representative of \\(r_{N'}(x)\\) maps to \\(r_N(x)\\) in \\(\\mathbb Z/N\\mathbb Z\\) for every \\(x\\in\\widehat{\\mathbb Z}\\).</p>",
+    "proof": "<p>The chosen integer represents \\(r_{N'}(x)\\) modulo \\(N'\\). Mapping it modulo \\(N\\) amounts to applying the canonical quotient homomorphism to that class. The <a href=\"#X015591N00017\">compatibility formula</a> identifies the result with \\(r_N(x)\\).</p>"
+  },
+  {
+    "id": "X015591N00019",
+    "start": 103,
+    "end": 105,
+    "name": "ProfiniteInt.toZModPow_toPadicInt",
+    "kind": "Theorem",
+    "title": "Reduction modulo a prime power uses a single factor",
+    "body": "<p>For a prime \\(\\ell\\), \\(j\\in\\mathbb N\\) and \\(x\\in\\widehat{\\mathbb Z}\\), the reduction of \\(p_\\ell(x)\\) modulo \\(\\ell^j\\) equals \\(r_{\\ell^j}(x)\\).</p>",
+    "proof": "<p>Compose the <a href=\"#X015591N00007\">projection</a> with reduction \\(\\mathbb Z_\\ell\\to\\mathbb Z/\\ell^j\\mathbb Z\\). It is a unital ring homomorphism to the residue ring of positive modulus \\(\\ell^j\\). By <a href=\"#X015591N00016\">uniqueness</a> it agrees with \\(r_{\\ell^j}\\), also for \\(j=0\\).</p>"
+  },
+  {
+    "id": "X015591N00020",
+    "start": 107,
+    "end": 109,
+    "name": "ProfiniteInt.ext_reduce",
+    "kind": "Theorem",
+    "title": "All finite residues determine a profinite integer",
+    "body": "<p>Let \\(x,y\\in\\widehat{\\mathbb Z}\\). If \\(r_N(x)=r_N(y)\\) for every positive integer \\(N\\), then \\(x=y\\).</p>",
+    "proof": "<p>Fix a prime \\(\\ell\\). The <a href=\"#X015591N00019\">prime power formula</a> shows \\(p_\\ell(x)\\) and \\(p_\\ell(y)\\) have equal reductions modulo every \\(\\ell^j\\). Their difference lies in every \\(\\ell^j\\mathbb Z_\\ell\\), whose intersection is zero since a nonzero \\(\\ell\\)-adic integer has finite valuation. Thus all coordinates agree. Apply <a href=\"#X015591N00008\">coordinate equality</a>.</p>"
+  },
+  {
+    "id": "X015591N00021",
+    "start": 111,
+    "end": 117,
+    "name": "ProfiniteInt.continuous_reduce",
+    "kind": "Theorem",
+    "title": "Continuity of reduction",
+    "body": "<p>For each \\(N&gt;0\\), the <a href=\"#X015591N00010\">reduction map</a> \\(r_N:\\widehat{\\mathbb Z}\\to\\mathbb Z/N\\mathbb Z\\) is continuous for the product topology on the source and discrete topology on the target.</p>",
+    "proof": "<p>By the <a href=\"#X015591N00011\">kernel identity</a>, \\(\\ker r_N=N\\widehat{\\mathbb Z}\\). This is the image of the compact <a href=\"#X015591N00005\">profinite ring</a> under continuous multiplication by \\(N\\), hence compact and closed in the Hausdorff product. The kernel has finite index because the target is finite. Its complement is the union of finitely many other closed cosets, so the kernel is open. This gives continuity at zero, hence everywhere by additivity and translation.</p>"
   }
 ]

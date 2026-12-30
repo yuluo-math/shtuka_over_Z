@@ -145,7 +145,7 @@ def main():
                             assert len(segments)==1 and anchor==keys[i][a],file
                             actual.append([title,[j+1 for j in order[a:z]]])
                 assert actual==plans[file],file
-            if vol=='12' or sid.startswith('11.4.') or sid in {f'3.2.{i}' for i in range(21,27)}:
+            if vol=='12' or sid.startswith(('11.3.', '11.4.', '11.5.', '11.7.')) or sid in {f'3.2.{i}' for i in range(21,27)}:
                 assert len(head.get('transitions',{}))==len(section['steps']), (sid,'missing introduction')
             if sid in captions:
                 assert len(captions[sid])==len(section['steps']),sid

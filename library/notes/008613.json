@@ -1124,1260 +1124,1260 @@
     "start": 232,
     "end": 233,
     "name": "AnalyticAt.comp'",
-    "kind": "Lemma",
-    "title": "Composition of analytic maps at a point",
-    "body": "<p>Let E,F,G be normed spaces over a nontrivially normed field. If f ∶ E → F is analytic at x and g ∶ F → G is analytic at f(x), then z ↦ g(f(z)) is analytic at x.</p>",
-    "proof": "<p>Choose convergent multilinear expansions for f at x and g at f(x). In the second expansion substitute the positive-degree terms of f(x + h) − f(x). For degree n the resulting coefficient is the finite sum over ordered compositions of n. The local power-series composition theorem gives convergence to g(f(x + h)) on a smaller ball, which is the required expansion.</p>"
+    "kind": "Theorem",
+    "title": "Composing analytic maps",
+    "body": "<p>Let \\(E,F,G\\) be normed spaces over a nontrivially normed field \\(K\\). Suppose \\(f\\colon E\\to F\\) is analytic at \\(x\\) and \\(g\\colon F\\to G\\) is analytic at \\(f(x)\\). Then \\(y\\mapsto g(f(y))\\) is analytic at \\(x\\).</p>",
+    "proof": "<p>Use the local power series composition theorem with inner series centred at \\(x\\) and outer series centred at \\(f(x)\\). The constant term of the inner series is exactly the centre for the outer expansion. By continuity of \\(f\\) at \\(x\\) we can shrink the first neighbourhood so that its image lies in the neighbourhood of convergence of the second series. The composition theorem supplies a convergent series there, after further shrinking if necessary, with sum \\(g(f(y))\\). This is analyticity at \\(x\\).</p>"
   },
   {
     "id": "X008613N00114",
     "start": 235,
     "end": 236,
     "name": "Array.eraseP_toArray",
-    "kind": "Lemma",
-    "title": "Erasing by a test commutes with conversion to an array",
-    "body": "<p>Let p be a Boolean test on list entries. Removing the first entry satisfying p after converting a list to an array gives the array of the list obtained by the same removal.</p>",
-    "proof": "<p>Both operations scan the entries in order. Every entry before the first success is copied, that entry is omitted, and the remaining suffix is copied. With no success both return the original sequence. Conversion preserves all these entries and their order.</p>"
+    "kind": "Theorem",
+    "title": "Deleting the first entry that passes a test",
+    "body": "<p>For a finite list \\(L\\) with entries in a set \\(A\\) let \\(\\operatorname{arr}(L)\\) be its array in the same order. Given a Boolean predicate \\(P\\) on \\(A\\), deleting the first entry satisfying \\(P\\) in \\(\\operatorname{arr}(L)\\) gives the array of the list obtained by that deletion in \\(L\\). If there is no such entry both operations keep the input.</p>",
+    "proof": "<p>Conversion preserves length and every entry at its position. Thus the first matching position is the same in both representations, if it exists. The entries before that position remain fixed, and each subsequent entry moves one position to the left in both results. In the absence of a match both sequences remain unchanged. The resulting arrays therefore agree at every position and have the same length.</p>"
   },
   {
     "id": "X008613N00115",
     "start": 238,
     "end": 239,
     "name": "Array.erase_toArray",
-    "kind": "Lemma",
-    "title": "Erasing a specified entry commutes with conversion",
-    "body": "<p>With a Boolean equality test on entries, deleting the first match for a from the array of a list gives the array of the list with its first match for a deleted.</p>",
-    "proof": "<p>Deletion uses the same Boolean comparison with a in both representations. Apply <a href=\"#X008613N00114\">compatibility of test-based erasure</a> to that comparison.</p>"
+    "kind": "Theorem",
+    "title": "Deleting one occurrence of a value",
+    "body": "<p>Let \\(L\\) be a list of elements equipped with a Boolean equality test, and fix a target \\(a\\). Converting \\(L\\) to an array and deleting the first occurrence of \\(a\\) gives the same array as deleting that occurrence in \\(L\\) before conversion, with the same comparison test used throughout.</p>",
+    "proof": "<p>Deletion of a specified value tests each entry for a match with \\(a\\). Apply the <a href=\"#X008613N00114\">predicate deletion identity</a> to that test. It compares exactly the two deletions in question, including the case where no entry matches.</p>"
   },
   {
     "id": "X008613N00116",
     "start": 241,
     "end": 242,
     "name": "Array.pairwise_iff_get",
-    "kind": "Lemma",
-    "title": "Pairwise relations in an array",
-    "body": "<p>An array satisfies a pairwise relation R if and only if R holds between the entries at i and j for every pair of valid indices i &lt; j.</p>",
-    "proof": "<p>Reading an array in order gives the same list of entries with the same valid indices. Induct on this list. Its first element must be related to every later element, which accounts for the pairs starting at zero. The induction hypothesis on the tail handles exactly the pairs with positive first index.</p>"
+    "kind": "Theorem",
+    "title": "A pairwise condition by positions",
+    "body": "<p>Let \\(x=(x_0,\\ldots,x_{n-1})\\) be an array in a set \\(A\\) with a binary relation \\(R\\). The entries satisfy \\(R\\) pairwise in their given order if and only if \\(R(x_i,x_j)\\) holds for every \\(0\\le i&lt;j&lt;n\\).</p>",
+    "proof": "<p>The defining pairwise condition relates each entry to every later entry. Thus a pair of positions \\(i&lt;j\\) gives the required relation. Conversely, for a fixed position \\(i\\) every later entry is \\(x_j\\) for some \\(i&lt;j&lt;n\\). The assumed inequalities of positions therefore supply every required relation. No symmetry of \\(R\\) is used.</p>"
   },
   {
     "id": "X008613N00117",
     "start": 244,
     "end": 245,
     "name": "Associated.instIsTrans",
-    "kind": "Lemma",
-    "title": "Transitivity of association",
-    "body": "<p>In any monoid the relation of being associated is transitive.</p>",
-    "proof": "<p>If au = b and bv = c with u,v units, then a(uv) = c and uv is a unit. Thus a is associated to c.</p>"
+    "kind": "Theorem",
+    "title": "Transitivity of association in a monoid",
+    "body": "<p>Call elements \\(x,y\\) of a monoid associated when \\(xu=y\\) for a unit \\(u\\). This relation is transitive.</p>",
+    "proof": "<p>Suppose \\(xu=y\\) and \\(yv=z\\) for units \\(u,v\\). Then \\(x(uv)=(xu)v=yv=z\\). The element \\(uv\\) is a unit with inverse \\(v^{-1}u^{-1}\\), so \\(x\\) and \\(z\\) are associated.</p>"
   },
   {
     "id": "X008613N00118",
     "start": 247,
     "end": 248,
     "name": "Asymptotics.isBigOTVS.isBigO",
-    "kind": "Lemma",
-    "title": "From topological big O to a norm estimate",
-    "body": "<p>Let f,g take values in seminormed spaces over the same nontrivially normed field. Along any filter, the topological vector space estimate f = O(g) implies the ordinary seminorm estimate ‖f‖ ≤ C‖g‖ eventually for some C.</p>",
-    "proof": "<p>Choose a scalar c with ‖c‖ &gt; 1. Apply the topological estimate to the unit ball in the target of f. It supplies r &gt; 0 such that eventually the gauge of f for this ball is at most the gauge of g for the ball of radius r. The former is at least ‖f‖, and the latter is at most ‖c‖‖g‖/r by rescaling with successive integer powers of c. Thus C = ‖c‖/r works.</p>"
+    "kind": "Theorem",
+    "title": "A gauge bound gives a norm bound",
+    "body": "<p>Let \\(E,F\\) be seminormed spaces over a nontrivially normed field \\(K\\), let \\(f\\colon A\\to E\\), \\(g\\colon A\\to F\\) and let \\(\\mathcal L\\) be a filter on \\(A\\). For a zero neighbourhood \\(U\\) put \\(p_U(y)=\\inf\\{\\lvert c\\rvert:c\\in K,\\ y\\in cU\\}\\) in \\([0,\\infty]\\). Suppose that for each zero neighbourhood \\(U\\) in \\(E\\) there is a zero neighbourhood \\(V\\) in \\(F\\) such that \\(p_U(f(x))\\le p_V(g(x))\\) eventually along \\(\\mathcal L\\). Then \\(f=O(g)\\) along \\(\\mathcal L\\).</p>",
+    "proof": "<p>Choose \\(c\\in K\\) with \\(q=\\lvert c\\rvert&gt;1\\) and use \\(U=B_E(0,1)\\). Take \\(r&gt;0\\) with \\(B_F(0,r)\\subseteq V\\). Inclusion reverses the gauge inequality, and membership in a scalar multiple of the unit ball bounds the seminorm by the absolute value of that scalar. Hence eventually</p><div class=\"formula\">\\(\\lVert f(x)\\rVert\\le p_U(f(x))\\le p_V(g(x))\\le p_{B_F(0,r)}(g(x)).\\)</div><p>For \\(\\lVert y\\rVert&gt;0\\) choose an integer \\(m\\) with \\(q^{m-1}\\le\\lVert y\\rVert/r&lt;q^m\\). Then \\(y\\in c^m B_F(0,r)\\) and \\(q^m\\le(q/r)\\lVert y\\rVert\\). If \\(\\lVert y\\rVert=0\\), arbitrarily small powers \\(q^m\\) with \\(m\\) negative give gauge zero. Substituting \\(y=g(x)\\) gives the required eventual bound with constant \\(q/r\\).</p>"
   },
   {
     "id": "X008613N00119",
     "start": 250,
     "end": 251,
     "name": "Asymptotics.isEquivalent_of_tendsto_one'",
-    "kind": "Lemma",
-    "title": "A ratio tending to one gives asymptotic equivalence",
-    "body": "<p>For functions u,v into a normed field, if u/v tends to 1 along a filter then u and v are asymptotically equivalent there.</p>",
-    "proof": "<p>Eventually u/v is nonzero, so v is nonzero there too. Consequently u − v = (u/v − 1)v eventually. The first factor tends to zero, giving u − v = o(v), the defining estimate.</p>"
+    "kind": "Theorem",
+    "title": "A quotient tending to one",
+    "body": "<p>Let \\(u,v\\colon A\\to K\\) take values in a normed field, and let \\(\\mathcal L\\) be a filter on \\(A\\). Suppose \\(u/v\\to1\\) along \\(\\mathcal L\\), with the quotient defined to be zero when the denominator vanishes. Then \\(u\\sim v\\) along \\(\\mathcal L\\), meaning \\(u-v=o(v)\\).</p>",
+    "proof": "<p>Choose a neighbourhood of \\(1\\) excluding \\(0\\). Eventually \\(u/v\\) lies in that neighbourhood, so \\(v\\) cannot vanish there. Writing \\(q=u/v\\) gives \\(u=qv\\) eventually. For each \\(\\varepsilon&gt;0\\) we eventually have \\(\\lvert q-1\\rvert&lt;\\varepsilon\\), hence \\(\\lvert u-v\\rvert=\\lvert q-1\\rvert\\lvert v\\rvert\\le\\varepsilon\\lvert v\\rvert\\). This proves the assertion without a separate nonvanishing assumption.</p>"
   },
   {
     "id": "X008613N00120",
     "start": 253,
     "end": 254,
     "name": "BialgHom.End_toSemigroup_toMul_mul",
-    "kind": "Lemma",
-    "title": "Multiplying bialgebra endomorphisms",
-    "body": "<p>Let A be a semiring carrying an algebra structure and a coalgebra structure over a commutative semiring R. The product of two bialgebra endomorphisms φ,ψ is φ ∘ ψ.</p>",
-    "proof": "<p>Multiplication of endomorphisms is defined by composition in this order. Evaluating the product on a gives φ(ψ(a)).</p>"
+    "kind": "Theorem",
+    "title": "Multiplying endomorphisms preserving algebra and coalgebra structure",
+    "body": "<p>Let \\(R\\) be a commutative semiring and \\(A\\) a semiring with an \\(R\\)-algebra structure and \\(R\\)-linear comultiplication and counit. For two endomorphisms \\(\\varphi_1,\\varphi_2\\) preserving the algebra and coalgebra data, their product in the endomorphism semigroup is \\(\\varphi_1\\circ\\varphi_2\\).</p>",
+    "proof": "<p>The semigroup multiplication is defined by composition. In particular both expressions act on any \\(x\\in A\\) as \\(\\varphi_1(\\varphi_2(x))\\), which determines the endomorphism.</p>"
   },
   {
     "id": "X008613N00121",
     "start": 256,
     "end": 257,
     "name": "BilinForm.apply_eq_dotProduct_toMatrix_mulVec",
-    "kind": "Lemma",
-    "title": "Evaluating a form in basis coordinates",
-    "body": "<p>Let B be a bilinear form on a module over a commutative semiring R. For a finite basis b with decidable index equality, write A for <a href=\"#X008613N00012\">its matrix</a> and [x] for the coordinate column of x. Then B(x,y) = [x]ᵀA[y].</p>",
-    "proof": "<p>Expand x = ∑ x<sub>i</sub>b<sub>i</sub> and y = ∑ y<sub>j</sub>b<sub>j</sub>. Bilinearity gives ∑<sub>i,j</sub> x<sub>i</sub>B(b<sub>i</sub>,b<sub>j</sub>)y<sub>j</sub>. Summing first over j gives the i-th entry of A[y] inside the dot product with [x].</p>"
+    "kind": "Theorem",
+    "title": "Evaluating a bilinear form on two vectors",
+    "body": "<p>Let \\(M\\) be a semimodule over a commutative semiring \\(R\\) with finite basis \\(b=(b_i)_{i\\in I}\\). Write \\([x]_b\\) for the column of coordinates of \\(x\\) and \\([B]_b\\) for the <a href=\"#X008613N00012\">matrix</a> of an \\(R\\)-bilinear form \\(B\\). For every \\(x,y\\in M\\),</p><div class=\"formula\">\\(B(x,y)=[x]_b^{\\mathsf T}[B]_b[y]_b.\\)</div>",
+    "proof": "<p>Put \\(\\xi=[x]_b\\) and \\(\\eta=[y]_b\\). Substituting \\(x=\\sum_i\\xi_i b_i\\) and \\(y=\\sum_j\\eta_j b_j\\) and using linearity in each variable gives \\(\\sum_i\\xi_i\\sum_j B(b_i,b_j)\\eta_j\\). The inner sum is the \\(i\\)th entry of \\([B]_b\\eta\\). Taking the dot product with \\(\\xi\\) proves the equality.</p>"
   },
   {
     "id": "X008613N00122",
     "start": 259,
     "end": 260,
     "name": "BilinForm.dotProduct_toMatrix_mulVec",
-    "kind": "Lemma",
-    "title": "Evaluating on prescribed coordinate columns",
-    "body": "<p>Let b be a finite basis with decidable index equality over a commutative semiring. If A is the matrix of B in b and u,v are coordinate columns, then uᵀAv = B(∑ u<sub>i</sub>b<sub>i</sub>,∑ v<sub>i</sub>b<sub>i</sub>).</p>",
-    "proof": "<p>The vectors in the two arguments have coordinate columns u and v. Substitute them into <a href=\"#X008613N00121\">the coordinate formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Recovering a pairing from coordinate columns",
+    "body": "<p>Let \\(R\\) be a commutative semiring and \\(b=(b_i)_{i\\in I}\\) a finite basis of an \\(R\\)-semimodule \\(M\\). If \\(B\\) is bilinear on \\(M\\) and \\(\\xi,\\eta\\in R^I\\), then</p><div class=\"formula\">\\(\\xi^{\\mathsf T}[B]_b\\eta=B\\left(\\sum_i\\xi_i b_i,\\sum_j\\eta_j b_j\\right).\\)</div>",
+    "proof": "<p>The vectors on the right have coordinate columns \\(\\xi\\) and \\(\\eta\\) because \\(b\\) is a basis. Apply the <a href=\"#X008613N00121\">evaluation formula</a> to those vectors and read the resulting equality from right to left.</p>"
   },
   {
     "id": "X008613N00123",
     "start": 262,
     "end": 263,
     "name": "BilinForm.mul_toMatrix",
-    "kind": "Lemma",
-    "title": "Left multiplication of a form matrix",
-    "body": "<p>In a finite basis b with decidable index equality over a commutative semiring, let A represent B. For a square matrix M of the same size, MA represents (x,y) ↦ B(Tx,y) where T has matrix Mᵀ.</p>",
-    "proof": "<p>By <a href=\"#X008613N00121\">evaluation in coordinates</a>, B(Tx,y) = (Mᵀ[x])ᵀA[y] = [x]ᵀMA[y]. The representing matrix is therefore MA.</p>"
+    "kind": "Theorem",
+    "title": "Left multiplication of the matrix of a form",
+    "body": "<p>Let \\(M\\) have finite basis \\(b\\) over a commutative semiring \\(R\\), let \\(B\\) be an \\(R\\)-bilinear form on \\(M\\) and let \\(P\\) be a square matrix indexed by the basis. If \\(f\\) has matrix \\(P^{\\mathsf T}\\) in \\(b\\), then \\(P[B]_b\\) is the matrix of \\((x,y)\\mapsto B(fx,y)\\).</p>",
+    "proof": "<p>By the <a href=\"#X008613N00128\">first-variable rule</a> the required matrix is \\([f]_b^{\\mathsf T}[B]_b\\). Substituting \\([f]_b=P^{\\mathsf T}\\) and transposing twice gives \\(P[B]_b\\).</p>"
   },
   {
     "id": "X008613N00124",
     "start": 265,
     "end": 266,
     "name": "BilinForm.mul_toMatrix_mul",
-    "kind": "Lemma",
-    "title": "Two-sided matrix multiplication for a form",
-    "body": "<p>Over a commutative semiring take modules with finite bases b,c indexed by I,J with decidable equality, and let A be the matrix of B in b. Given a J × I matrix M and an I × J matrix N, MAN is the matrix in c of (x,y) ↦ B(Tx,Uy), where T,U have matrices Mᵀ,N from c to b.</p>",
-    "proof": "<p>The two inputs of B have b-coordinate columns Mᵀ[x]<sub>c</sub> and N[y]<sub>c</sub>. By <a href=\"#X008613N00121\">the coordinate formula</a> the value is [x]<sub>c</sub>ᵀMAN[y]<sub>c</sub>. Evaluation on the basis c identifies its matrix.</p>"
+    "kind": "Theorem",
+    "title": "A rectangular matrix on each side",
+    "body": "<p>Let \\(M,N\\) be semimodules over a commutative semiring \\(R\\) with finite bases \\(b,c\\) indexed by \\(I,J\\) respectively. Let \\(B\\) be bilinear on \\(M\\), \\(P\\in R^{J\\times I}\\) and \\(Q\\in R^{I\\times J}\\). Define \\(f,g\\colon N\\to M\\) by the matrices \\(P^{\\mathsf T},Q\\) in these bases. Then</p><div class=\"formula\">\\(P[B]_bQ=[(x,y)\\mapsto B(fx,gy)]_c.\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X008613N00127\">two-variable composition formula</a> to \\(f,g\\). The left factor is the transpose of \\(P^{\\mathsf T}\\), namely \\(P\\), while the right factor is \\(Q\\). The product therefore has both indices in \\(J\\), as required for the form on \\(N\\).</p>"
   },
   {
     "id": "X008613N00125",
     "start": 268,
     "end": 269,
     "name": "BilinForm.toMatrix_apply",
-    "kind": "Lemma",
-    "title": "Entries of the matrix of a bilinear form",
-    "body": "<p>For a bilinear form B over a commutative semiring and a finite basis b with decidable index equality, the (i,j)-entry of its matrix is B(b<sub>i</sub>,b<sub>j</sub>).</p>",
-    "proof": "<p>The <a href=\"#X008613N00012\">basis-to-matrix equivalence</a> takes precisely these values as the entries. Evaluating it at i,j gives the formula.</p>"
+    "kind": "Theorem",
+    "title": "The entries of the matrix of a form",
+    "body": "<p>Let \\(B\\) be a bilinear form on a semimodule over a commutative semiring \\(R\\) with finite basis \\(b=(b_i)_{i\\in I}\\). For all \\(i,j\\in I\\), \\(([B]_b)_{ij}=B(b_i,b_j)\\).</p>",
+    "proof": "<p>The <a href=\"#X008613N00012\">matrix construction</a> evaluates the form on ordered pairs of basis vectors. Its entry with row \\(i\\) and column \\(j\\) is therefore the value at \\((b_i,b_j)\\).</p>"
   },
   {
     "id": "X008613N00126",
     "start": 271,
     "end": 272,
     "name": "BilinForm.toMatrix_basisFun",
-    "kind": "Lemma",
-    "title": "The matrix in the coordinate basis",
-    "body": "<p>On R<sup>I</sup> for a commutative semiring R and finite I with decidable equality, taking the matrix in the coordinate basis is the usual matrix equivalence for forms on R<sup>I</sup>.</p>",
-    "proof": "<p>Both maps assign to B the entries B(e<sub>i</sub>,e<sub>j</sub>) by <a href=\"#X008613N00125\">the entry formula</a>. Equality of every entry for every form gives equality of the linear equivalences.</p>"
+    "kind": "Theorem",
+    "title": "The coordinate basis gives the usual matrix",
+    "body": "<p>For a commutative semiring \\(R\\) and a finite index set \\(I\\) with decidable equality, let \\(e_i\\) be the standard basis of \\(R^I\\). The bilinear-form matrix equivalence for this basis equals the usual coordinate matrix equivalence on \\(R^I\\).</p>",
+    "proof": "<p>For any bilinear form \\(B\\), the <a href=\"#X008613N00125\">entry formula</a> gives \\(B(e_i,e_j)\\) at \\((i,j)\\). The coordinate matrix equivalence is defined by these same evaluations on the single-coordinate vectors. Agreement on all entries for every \\(B\\) proves equality of the two equivalences.</p>"
   },
   {
     "id": "X008613N00127",
     "start": 274,
     "end": 275,
     "name": "BilinForm.toMatrix_comp",
-    "kind": "Lemma",
-    "title": "Precomposing both inputs of a bilinear form",
-    "body": "<p>Let b,c be finite bases with decidable index equality of R-modules M,N over a commutative semiring. Let A represent B on M and let L,D represent ℓ,r ∶ N → M from c to b. Then the matrix in c of B(ℓx,ry) is LᵀAD.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00124\">the two-sided matrix formula</a> with left matrix Lᵀ and right matrix D. Transposing twice gives L, and the maps reconstructed from L,D are ℓ,r.</p>"
+    "kind": "Theorem",
+    "title": "Pulling a form back along two maps",
+    "body": "<p>Let \\(M,N\\) be semimodules over a commutative semiring \\(R\\) with finite bases \\(b,c\\). For linear maps \\(f,g\\colon N\\to M\\) put \\(F=[f]_{c,b}\\) and \\(G=[g]_{c,b}\\). For every bilinear form \\(B\\) on \\(M\\) one has</p><div class=\"formula\">\\([(x,y)\\mapsto B(fx,gy)]_c=F^{\\mathsf T}[B]_bG.\\)</div>",
+    "proof": "<p>At row \\(i\\) and column \\(j\\) the left-hand side is \\(B(fc_i,gc_j)\\) by <a href=\"#X008613N00125\">evaluation on the basis</a>. The two vectors have coordinate columns \\(F_{\\cdot i}\\) and \\(G_{\\cdot j}\\). The <a href=\"#X008613N00121\">coordinate identity</a> gives \\(\\sum_{k,\\ell}F_{ki}([B]_b)_{k\\ell}G_{\\ell j}\\), the required entry of the matrix product.</p>"
   },
   {
     "id": "X008613N00128",
     "start": 277,
     "end": 278,
     "name": "BilinForm.toMatrix_compLeft",
-    "kind": "Lemma",
-    "title": "Precomposing the first input",
-    "body": "<p>For a finite basis b with decidable index equality over a commutative semiring, let A represent a bilinear form B and L an endomorphism f. The matrix of (x,y) ↦ B(fx,y) is LᵀA.</p>",
-    "proof": "<p>Use <a href=\"#X008613N00127\">precomposition in both arguments</a> with f on the left and the identity on the right. Its right-hand matrix factor is the identity.</p>"
+    "kind": "Theorem",
+    "title": "Changing the first argument",
+    "body": "<p>Let \\(M\\) be a semimodule with finite basis \\(b\\) over a commutative semiring \\(R\\). For a bilinear form \\(B\\) and an endomorphism \\(f\\) of \\(M\\), the matrix of \\((x,y)\\mapsto B(fx,y)\\) is \\([f]_b^{\\mathsf T}[B]_b\\).</p>",
+    "proof": "<p>Take the second map to be the identity in the <a href=\"#X008613N00127\">two-variable formula</a>, with \\(b\\) as both bases. The identity matrix on the right drops out, leaving the indicated product.</p>"
   },
   {
     "id": "X008613N00129",
     "start": 280,
     "end": 281,
     "name": "BilinForm.toMatrix_compRight",
-    "kind": "Lemma",
-    "title": "Precomposing the second input",
-    "body": "<p>For a finite basis b with decidable index equality over a commutative semiring, let A represent a bilinear form B and L an endomorphism f. The matrix of (x,y) ↦ B(x,fy) is AL.</p>",
-    "proof": "<p>In <a href=\"#X008613N00127\">the precomposition formula</a> take the identity as first map and f as second. The transpose of the identity matrix is the identity.</p>"
+    "kind": "Theorem",
+    "title": "Changing the second argument",
+    "body": "<p>Let \\(M\\) be a semimodule over a commutative semiring \\(R\\) with finite basis \\(b\\). For a bilinear form \\(B\\) and an endomorphism \\(f\\) of \\(M\\), the matrix of \\((x,y)\\mapsto B(x,fy)\\) is \\([B]_b[f]_b\\).</p>",
+    "proof": "<p>Use the <a href=\"#X008613N00127\">two-variable formula</a> with the identity on the first argument and \\(f\\) on the second. The transpose of the identity is the identity, so the only extra factor is \\([f]_b\\) on the right.</p>"
   },
   {
     "id": "X008613N00130",
     "start": 283,
     "end": 284,
     "name": "BilinForm.toMatrix_mul",
-    "kind": "Lemma",
-    "title": "Right multiplication of a form matrix",
-    "body": "<p>In a finite basis b with decidable index equality over a commutative semiring, suppose A represents B. For a square matrix M of the same size, AM represents (x,y) ↦ B(x,Ty) where T is the endomorphism defined by M.</p>",
-    "proof": "<p>The matrix of the endomorphism defined by M in b is M. Substitute this into <a href=\"#X008613N00129\">the formula for the second input</a>.</p>"
+    "kind": "Theorem",
+    "title": "Right multiplication of the matrix of a form",
+    "body": "<p>For a semimodule \\(M\\) with finite basis \\(b\\) over a commutative semiring \\(R\\), let \\(B\\) be bilinear and \\(P\\) a square matrix indexed by \\(b\\). If \\(f\\) is the endomorphism with matrix \\(P\\), then \\([B]_bP\\) represents \\((x,y)\\mapsto B(x,fy)\\) in \\(b\\).</p>",
+    "proof": "<p>The <a href=\"#X008613N00129\">second-variable formula</a> gives the matrix \\([B]_b[f]_b\\). The matrix-to-map correspondence takes \\(P\\) to the unique map with \\([f]_b=P\\). Substitution proves the assertion.</p>"
   },
   {
     "id": "X008613N00131",
     "start": 286,
     "end": 287,
     "name": "BilinForm.toMatrix_mul_basis_toMatrix",
-    "kind": "Lemma",
-    "title": "Changing basis for a form",
-    "body": "<p>Let b,c be finite bases with decidable index equality of one module over a commutative semiring. Write P for the matrix whose columns are the b-coordinates of c. If A is the matrix of B in b, then PᵀAP is its matrix in c.</p>",
-    "proof": "<p>The identity map from the c-coordinates to the b-coordinates has matrix P. Apply <a href=\"#X008613N00127\">the two-input formula</a> to the identity in both positions. The resulting form is B itself.</p>"
+    "kind": "Theorem",
+    "title": "Change of basis for bilinear forms",
+    "body": "<p>Let \\(b,c\\) be finite bases of a semimodule \\(M\\) over a commutative semiring \\(R\\). Allow their index sets to differ. Write \\(P\\) for the matrix whose \\(j\\)th column is \\([c_j]_b\\). For any bilinear form \\(B\\) on \\(M\\) one has \\(P^{\\mathsf T}[B]_bP=[B]_c\\).</p>",
+    "proof": "<p>The identity map of \\(M\\) has matrix \\(P\\) from basis \\(c\\) to basis \\(b\\). Insert that map in both slots of the <a href=\"#X008613N00127\">composition formula</a>. The form stays \\(B\\), now expressed in \\(c\\), and the matrix product is the one displayed.</p>"
   },
   {
     "id": "X008613N00132",
     "start": 289,
     "end": 290,
     "name": "BilinForm.toMatrix_symm",
-    "kind": "Lemma",
-    "title": "Inverse to the matrix equivalence for forms",
-    "body": "<p>For a finite basis b with decidable index equality over a commutative semiring, the inverse to taking a bilinear form’s matrix is the construction A ↦ ((x,y) ↦ [x]ᵀA[y]).</p>",
-    "proof": "<p>This is the inverse in <a href=\"#X008613N00012\">the defining equivalence</a>. It takes B’s matrix back to B by <a href=\"#X008613N00121\">evaluation in coordinates</a>, and the unit coordinate columns recover every entry of a given A.</p>"
+    "kind": "Theorem",
+    "title": "The inverse matrix correspondence",
+    "body": "<p>Let \\(M\\) have finite basis \\(b\\) over a commutative semiring \\(R\\). The inverse of the <a href=\"#X008613N00012\">matrix equivalence</a> from bilinear forms to matrices is the linear map sending a matrix \\(A\\) to \\((x,y)\\mapsto [x]_b^{\\mathsf T}A[y]_b\\).</p>",
+    "proof": "<p>This is the reconstruction map in the <a href=\"#X008613N00012\">basis construction</a>. On basis pairs it gives the corresponding entries of \\(A\\), and expanding both arguments recovers any form from its matrix. These are the two inverse identities, so the equivalences agree.</p>"
   },
   {
     "id": "X008613N00133",
     "start": 292,
     "end": 293,
     "name": "BilinForm.toMatrix_toBilin",
-    "kind": "Lemma",
-    "title": "Recovering a matrix from its form",
-    "body": "<p>For a finite basis b with decidable index equality over a commutative semiring and a square matrix A indexed by b, the matrix in b of the form associated to A is A.</p>",
-    "proof": "<p>The associated form is obtained by <a href=\"#X008613N00132\">the inverse equivalence</a>. Applying the forward equivalence cancels this inverse.</p>"
+    "kind": "Theorem",
+    "title": "Taking the matrix after reconstruction",
+    "body": "<p>Let \\(b\\) be a finite basis of an \\(R\\)-semimodule \\(M\\) over a commutative semiring. If \\(A\\) is a square matrix indexed by \\(b\\), then the <a href=\"#X008613N00132\">form reconstructed from it</a> has matrix exactly \\(A\\) in that basis.</p>",
+    "proof": "<p>At \\((b_i,b_j)\\) the reconstructed form is \\(e_i^{\\mathsf T}Ae_j=A_{ij}\\), since the coordinate vectors of \\(b_i,b_j\\) are \\(e_i,e_j\\). The <a href=\"#X008613N00125\">entry identity</a> now gives equality in every position.</p>"
   },
   {
     "id": "X008613N00134",
     "start": 295,
     "end": 296,
     "name": "BilinearForm.toMatrixAux_eq",
-    "kind": "Lemma",
-    "title": "Evaluation on a basis agrees with the matrix equivalence",
-    "body": "<p>For a bilinear form B over a commutative semiring and a finite basis b with decidable index equality, evaluating B on the underlying family of b gives its matrix in b.</p>",
-    "proof": "<p>By <a href=\"#X008613N00013\">evaluation on a family</a> and <a href=\"#X008613N00125\">the basis entry formula</a>, both matrices have (i,j)-entry B(b<sub>i</sub>,b<sub>j</sub>). They agree entrywise.</p>"
+    "kind": "Theorem",
+    "title": "Agreement of evaluation with the basis construction",
+    "body": "<p>Let \\(b=(b_i)_{i\\in I}\\) be a finite basis of a semimodule \\(M\\) over a commutative semiring \\(R\\). For every bilinear form \\(B\\), the <a href=\"#X008613N00013\">evaluation matrix</a> of the family \\(i\\mapsto b_i\\) equals \\([B]_b\\).</p>",
+    "proof": "<p>At each \\((i,j)\\) the family evaluation gives \\(B(b_i,b_j)\\). By the <a href=\"#X008613N00125\">basis entry formula</a>, this is exactly the corresponding entry of \\([B]_b\\). Entrywise equality proves the claim.</p>"
   },
   {
     "id": "X008613N00135",
     "start": 298,
     "end": 299,
     "name": "BitVec.getLsb'_ofFnBE",
-    "kind": "Lemma",
-    "title": "Reading a big-endian vector from the low end",
-    "body": "<p>Write n bits in big-endian order using a function f on the indices 0,…,n − 1. For any valid i, the bit at offset i from the least significant end is f(n − 1 − i).</p>",
-    "proof": "<p>In big-endian order the first supplied bit has highest significance. Counting i places from the other end selects the reversed index n − 1 − i.</p>"
+    "kind": "Theorem",
+    "title": "Reading a big-endian word from the low end",
+    "body": "<p>Let \\(n\\in\\mathbb N\\) and let \\(f\\) assign a bit to each position \\(0\\le i&lt;n\\). Form a word by taking \\(f(0)\\) to be the most significant bit and continuing in order. The bit at offset \\(i\\) from the least significant end is \\(f(n-1-i)\\) for every \\(i&lt;n\\).</p>",
+    "proof": "<p>The positions counted from the most significant end are \\(0,\\ldots,n-1\\). Counting from the opposite end reverses this list, so its \\(i\\)th position corresponds to \\(n-1-i\\) in the original numbering. The given encoding assigns that position the indicated value.</p>"
   },
   {
     "id": "X008613N00136",
     "start": 301,
     "end": 302,
     "name": "BitVec.getLsb'_ofFnLE",
-    "kind": "Lemma",
-    "title": "Reading a little-endian vector from the low end",
-    "body": "<p>For a vector of n bits constructed in little-endian order from f, the bit at offset i from the least significant end is f(i) for each i &lt; n.</p>",
-    "proof": "<p>The construction places the value at index zero in the least significant position and increases significance with the index. Reading with that same indexing returns f(i).</p>"
+    "kind": "Theorem",
+    "title": "Reading a little-endian word from the low end",
+    "body": "<p>Let \\(f\\) assign a bit to each of the \\(n\\) positions \\(0,\\ldots,n-1\\). In the little-endian word formed from \\(f\\), the bit at every offset \\(i&lt;n\\) from the least significant end is \\(f(i)\\).</p>",
+    "proof": "<p>Little-endian encoding places \\(f(0)\\) at the low end and increments the index by one at each successive bit. The reader uses precisely that order, so the value at offset \\(i\\) is the entry of \\(f\\) at \\(i\\).</p>"
   },
   {
     "id": "X008613N00137",
     "start": 304,
     "end": 305,
     "name": "BitVec.getMsb'_ofFnBE",
-    "kind": "Lemma",
-    "title": "Reading a big-endian vector from the high end",
-    "body": "<p>For a vector of n bits constructed in big-endian order from f, the bit at offset i from the most significant end is f(i) for each i &lt; n.</p>",
-    "proof": "<p>That offset is n − 1 − i from the low end. Apply <a href=\"#X008613N00135\">the low-end formula</a> and use n − 1 − (n − 1 − i) = i.</p>"
+    "kind": "Theorem",
+    "title": "Reading a big-endian word from the high end",
+    "body": "<p>For a bit assignment \\(f\\) on \\(0,\\ldots,n-1\\), the bit at offset \\(i&lt;n\\) from the most significant end of its big-endian word equals \\(f(i)\\).</p>",
+    "proof": "<p>The most significant bit is assigned the entry at index zero. Both writing and reading proceed from that end, so after \\(i\\) positions the same index \\(i\\) is used. This gives the desired value for every valid offset.</p>"
   },
   {
     "id": "X008613N00138",
     "start": 307,
     "end": 308,
     "name": "BitVec.getMsb'_ofFnLE",
-    "kind": "Lemma",
-    "title": "Reading a little-endian vector from the high end",
-    "body": "<p>For a vector of n bits constructed in little-endian order from f, the bit at offset i from the most significant end is f(n − 1 − i) for i &lt; n.</p>",
-    "proof": "<p>The given position is n − 1 − i from the low end. Apply <a href=\"#X008613N00136\">the little-endian reading rule</a> at that index.</p>"
+    "kind": "Theorem",
+    "title": "Reading a little-endian word from the high end",
+    "body": "<p>Suppose \\(f\\) assigns bits to the positions \\(0,\\ldots,n-1\\) in order from least to most significant. For \\(i&lt;n\\), the bit at offset \\(i\\) from the most significant end of the resulting word equals \\(f(n-1-i)\\).</p>",
+    "proof": "<p>A position at offset \\(i\\) from the high end is at offset \\(n-1-i\\) from the low end. Apply the <a href=\"#X008613N00136\">low-end formula</a> at that valid index.</p>"
   },
   {
     "id": "X008613N00139",
     "start": 310,
     "end": 311,
     "name": "Bool.and'_eq_and",
-    "kind": "Lemma",
-    "title": "The two forms of Boolean conjunction",
-    "body": "<p>The alternative Boolean conjunction of a and b equals their usual Boolean conjunction.</p>",
-    "proof": "<p>They have the same defining computation. A false first argument gives false and a true first argument gives b.</p>"
+    "kind": "Theorem",
+    "title": "Boolean conjunction",
+    "body": "<p>For Boolean values \\(a,b\\), the alternative operation of conjunction agrees with ordinary Boolean conjunction \\(a\\land b\\).</p>",
+    "proof": "<p>If \\(a\\) is false, both operations return false. If \\(a\\) is true, both return \\(b\\). These are precisely the two branches defining the operations.</p>"
   },
   {
     "id": "X008613N00140",
     "start": 313,
     "end": 314,
     "name": "Bool.not'_eq_not",
-    "kind": "Lemma",
-    "title": "The two forms of Boolean negation",
-    "body": "<p>The alternative Boolean negation of a equals the usual negation of a.</p>",
-    "proof": "<p>Both computations exchange true and false, and the defining expressions agree.</p>"
+    "kind": "Theorem",
+    "title": "Boolean negation",
+    "body": "<p>The alternative negation of any Boolean value \\(a\\) agrees with its ordinary negation \\(\\neg a\\).</p>",
+    "proof": "<p>Both definitions send true to false and false to true. These two cases exhaust the input set.</p>"
   },
   {
     "id": "X008613N00141",
     "start": 316,
     "end": 317,
     "name": "Bool.or'_eq_or",
-    "kind": "Lemma",
-    "title": "The two forms of Boolean disjunction",
-    "body": "<p>The alternative Boolean disjunction of a and b equals their usual Boolean disjunction.</p>",
-    "proof": "<p>Their defining computations coincide. A true first argument gives true and a false first argument gives b.</p>"
+    "kind": "Theorem",
+    "title": "Boolean disjunction",
+    "body": "<p>For any Boolean inputs \\(a,b\\), the alternative disjunction equals ordinary Boolean disjunction \\(a\\lor b\\).</p>",
+    "proof": "<p>Both forms return true for \\(a\\) true and \\(b\\) for \\(a\\) false. Hence the outputs agree for all pairs of inputs.</p>"
   },
   {
     "id": "X008613N00142",
     "start": 319,
     "end": 320,
     "name": "Cardinal.instWellFoundedLT",
-    "kind": "Lemma",
-    "title": "Well-founded order on cardinals",
-    "body": "<p>Strict comparison of cardinals in a fixed universe is well founded.</p>",
-    "proof": "<p>Represent each cardinal by its initial ordinal. A strict decrease of cardinals gives a strict decrease of these ordinals. Pulling back the well-founded ordinal order along this assignment gives the assertion.</p>"
+    "kind": "Theorem",
+    "title": "Well-foundedness of cardinal order",
+    "body": "<p>Strict inequality on cardinals is well founded. Every nonempty set of cardinals has a least member.</p>",
+    "proof": "<p>Represent each cardinal by its initial ordinal. This representation preserves and reflects strict order. The set of initial ordinals representing members of a nonempty set of cardinals therefore has a least member by well-ordering of the ordinals. Its cardinal is least in the original set.</p>"
   },
   {
     "id": "X008613N00143",
     "start": 322,
     "end": 323,
     "name": "Cardinal.le_range_of_union_finset_eq_top",
-    "kind": "Lemma",
-    "title": "How many distinct finite sets can cover an infinite set",
-    "body": "<p>Let X be infinite and suppose a family f of finite subsets covers X. The cardinality of X is at most that of the range of f, so repetitions do not affect the bound.</p>",
-    "proof": "<p>Write I for the distinct members of the family. If I were finite, its union would be finite. Thus I is infinite. The disjoint union of its finite members has cardinal at most #I · ℵ₀ = #I and maps onto X. This gives the required bound.</p>"
+    "kind": "Theorem",
+    "title": "How many different finite sets cover an infinite set",
+    "body": "<p>Let \\(B\\) be infinite and let \\(f\\) assign a finite subset of \\(B\\) to every element of a set \\(A\\). Suppose \\(\\bigcup_{a\\in A} f(a)=B\\). Then \\(\\lvert B\\rvert\\le\\lvert\\operatorname{im}f\\rvert\\).</p>",
+    "proof": "<p>Put \\(\\mathcal S=\\operatorname{im}f\\). Repeated occurrences of a set do not affect its union, so \\(\\bigcup\\mathcal S=B\\). If \\(\\mathcal S\\) were finite this would make \\(B\\) finite. Thus \\(\\mathcal S\\) is infinite. Each of its members is finite and hence has cardinal at most \\(\\aleph_0\\). The disjoint union of the members surjects onto \\(B\\), giving \\(\\lvert B\\rvert\\le\\lvert\\mathcal S\\rvert\\aleph_0=\\lvert\\mathcal S\\rvert\\).</p>"
   },
   {
     "id": "X008613N00144",
     "start": 325,
     "end": 326,
     "name": "Cardinal.mk_emptyCollection_iff",
-    "kind": "Lemma",
-    "title": "Zero cardinality of a subset",
-    "body": "<p>A subset S has cardinal zero if and only if S is empty.</p>",
-    "proof": "<p>Cardinal zero means that the type of elements of S has no member. This is exactly the assertion that no point belongs to S.</p>"
+    "kind": "Theorem",
+    "title": "Cardinality zero",
+    "body": "<p>For a subset \\(S\\) of any set, \\(\\lvert S\\rvert=0\\) if and only if \\(S=\\varnothing\\).</p>",
+    "proof": "<p>An empty set has cardinal zero. Conversely, if \\(x\\in S\\) the map sending the unique point of a singleton to \\(x\\) embeds a singleton in \\(S\\), so \\(1\\le\\lvert S\\rvert\\). Cardinality zero therefore precludes every element.</p>"
   },
   {
     "id": "X008613N00145",
     "start": 328,
     "end": 329,
     "name": "Cardinal.mk_iUnion_Ordinal_le_of_le",
-    "kind": "Lemma",
-    "title": "A cardinal bound for an ordinal-indexed union",
-    "body": "<p>Let κ be infinite and α an ordinal of cardinal at most κ. If #A<sub>j</sub> ≤ κ for each j &lt; α, then #(⋃<sub>j &lt; α</sub> A<sub>j</sub>) ≤ κ.</p>",
-    "proof": "<p>The disjoint union maps onto the union. It has at most κ fibers over an index set of size at most κ, and each fiber has size at most κ. The bound follows from κ · κ = κ.</p>"
+    "kind": "Theorem",
+    "title": "An ordinal-indexed union of small sets",
+    "body": "<p>Let \\(\\kappa\\ge\\aleph_0\\) be a cardinal and \\(\\alpha\\) an ordinal with \\(\\lvert\\alpha\\rvert\\le\\kappa\\). Suppose \\((S_\\xi)_{\\xi&lt;\\alpha}\\) are subsets of a common set, with \\(\\lvert S_\\xi\\rvert\\le\\kappa\\) for each \\(\\xi&lt;\\alpha\\). Then \\(\\left\\lvert\\bigcup_{\\xi&lt;\\alpha}S_\\xi\\right\\rvert\\le\\kappa\\).</p>",
+    "proof": "<p>The initial segment of ordinals below \\(\\alpha\\) has cardinal \\(\\lvert\\alpha\\rvert\\). For each index choose an injection of \\(S_\\xi\\) into a set of size \\(\\kappa\\). This bounds the disjoint union by \\(\\lvert\\alpha\\rvert\\kappa\\le\\kappa^2=\\kappa\\), since \\(\\kappa\\) is infinite. Forgetting the index maps the disjoint union onto the given union, so the same bound holds there.</p>"
   },
   {
     "id": "X008613N00146",
     "start": 331,
     "end": 332,
     "name": "Cardinal.mk_iUnion_Ordinal_lift_le_of_le",
-    "kind": "Lemma",
-    "title": "Comparing the ordinal and union across universes",
-    "body": "<p>Let κ be infinite and suppose the cardinal of α is at most κ after both cardinals are lifted to a common universe. If #A<sub>j</sub> ≤ κ for j &lt; α then #(⋃<sub>j &lt; α</sub> A<sub>j</sub>) ≤ κ in the universe of the sets.</p>",
-    "proof": "<p>Make the disjoint-union estimate of <a href=\"#X008613N00145\">the ordinal union bound</a> after lifting the indices and sets to a common universe. Cardinal lifting preserves the size comparisons and infinite products used there. Reflect the final inequality back to the original universe of κ.</p>"
+    "kind": "Theorem",
+    "title": "The union bound across size conventions",
+    "body": "<p>Let \\(\\alpha\\) be an ordinal and let \\(S_\\xi\\subseteq B\\) for \\(\\xi&lt;\\alpha\\). Let \\(\\kappa\\) be an infinite cardinal in the size universe of \\(B\\). Assume \\(\\lvert S_\\xi\\rvert\\le\\kappa\\) for each \\(\\xi&lt;\\alpha\\) and that after embedding both cardinals into a common larger universe one has \\(\\lvert\\alpha\\rvert\\le\\kappa\\). Then \\(\\left\\lvert\\bigcup_{\\xi&lt;\\alpha}S_\\xi\\right\\rvert\\le\\kappa\\) in the original universe of \\(B\\).</p>",
+    "proof": "<p>In the common universe, the lifted cardinal of the index set is bounded by the lift of \\(\\kappa\\), which is still infinite. Each lifted set has size at most that cardinal. Apply the <a href=\"#X008613N00145\">ordinal union bound</a> there. Lifting commutes with the union up to the bijection sending each original element to its copy. Since lifting reflects cardinal inequalities, the resulting inequality descends to the universe of \\(B\\).</p>"
   },
   {
     "id": "X008613N00147",
     "start": 334,
     "end": 335,
     "name": "Cardinal.natCast_eq_toENat_iff",
-    "kind": "Lemma",
-    "title": "A finite number equal to an extended cardinal size",
-    "body": "<p>Let e(κ) be the extended natural number equal to κ for finite cardinals and ∞ otherwise. For n natural, n = e(κ) if and only if the cardinal n equals κ.</p>",
-    "proof": "<p>If κ is infinite both equalities are false. If κ is finite, write it as a natural number m. Both equalities reduce to n = m.</p>"
+    "kind": "Theorem",
+    "title": "A finite value of an extended cardinal",
+    "body": "<p>For a cardinal \\(\\kappa\\) write \\(e(\\kappa)\\in\\mathbb N\\cup\\{\\infty\\}\\) for its finite size if finite, and \\(\\infty\\) otherwise. For \\(n\\in\\mathbb N\\), \\(n=e(\\kappa)\\) holds exactly when \\(n=\\kappa\\) as cardinals.</p>",
+    "proof": "<p>If \\(\\kappa\\) is infinite the two equalities are both false. Otherwise write \\(\\kappa=m\\) with \\(m\\) finite. Both equalities are then equivalent to equality of the natural numbers \\(n,m\\).</p>"
   },
   {
     "id": "X008613N00148",
     "start": 337,
     "end": 338,
     "name": "Cardinal.natCast_le_toENat_iff",
-    "kind": "Lemma",
-    "title": "Lower bounds by natural numbers",
-    "body": "<p>Let e(κ) record a finite cardinal as a natural number and send infinite cardinals to ∞. For n natural, n ≤ e(κ) if and only if n ≤ κ as cardinals.</p>",
-    "proof": "<p>For an infinite κ every natural number is below both κ and ∞. For finite κ the two comparisons are the same natural-number inequality.</p>"
+    "kind": "Theorem",
+    "title": "Finite lower bounds for a cardinal",
+    "body": "<p>Let \\(\\kappa\\) be a cardinal and \\(n\\) a natural number. With the <a href=\"#X008613N00147\">extended size</a>, \\(n\\le e(\\kappa)\\) if and only if \\(n\\le\\kappa\\).</p>",
+    "proof": "<p>When \\(\\kappa\\) is finite both comparisons are the ordinary comparison of natural numbers. If it is infinite, both \\(e(\\kappa)=\\infty\\) and \\(\\kappa\\) dominate every finite number. The two inequalities therefore agree in either case.</p>"
   },
   {
     "id": "X008613N00149",
     "start": 340,
     "end": 341,
     "name": "Cardinal.natCast_lt_toENat_iff",
-    "kind": "Lemma",
-    "title": "Strict lower bounds by natural numbers",
-    "body": "<p>For a cardinal κ let e(κ) be its extended natural size. For n natural, n &lt; e(κ) if and only if n &lt; κ as cardinals.</p>",
-    "proof": "<p>Combine <a href=\"#X008613N00148\">the non-strict comparison</a> with the negation of <a href=\"#X008613N00147\">the equality comparison</a>. In both linear orders this is precisely strict inequality.</p>"
+    "kind": "Theorem",
+    "title": "Strict finite lower bounds",
+    "body": "<p>For a cardinal \\(\\kappa\\) and \\(n\\in\\mathbb N\\), the <a href=\"#X008613N00147\">extended size</a> satisfies \\(n&lt;e(\\kappa)\\) if and only if \\(n&lt;\\kappa\\).</p>",
+    "proof": "<p>On finite cardinals the map preserves the ordinary strict order. If \\(\\kappa\\) is infinite, \\(n&lt;\\aleph_0\\le\\kappa\\) and \\(n&lt;\\infty=e(\\kappa)\\), so both sides hold.</p>"
   },
   {
     "id": "X008613N00150",
     "start": 343,
     "end": 344,
     "name": "Cardinal.ord_nat",
-    "kind": "Lemma",
-    "title": "Initial ordinal of a finite cardinal",
-    "body": "<p>The initial ordinal of the cardinal n is the finite ordinal n.</p>",
-    "proof": "<p>The ordinal n has n elements. Every smaller ordinal is a smaller finite ordinal and hence has fewer than n elements, so n is the least ordinal of that cardinality.</p>"
+    "kind": "Theorem",
+    "title": "The initial ordinal of a finite cardinal",
+    "body": "<p>For every natural number \\(n\\), the initial ordinal of the cardinal \\(n\\) is the finite ordinal \\(n\\).</p>",
+    "proof": "<p>The finite ordinal \\(n\\) has precisely \\(n\\) predecessors and therefore cardinal \\(n\\). Every smaller ordinal is some finite ordinal \\(m&lt;n\\) and has cardinal \\(m\\), strictly smaller. Hence \\(n\\) is the least ordinal of its cardinality.</p>"
   },
   {
     "id": "X008613N00151",
     "start": 346,
     "end": 347,
     "name": "Cardinal.three_le",
-    "kind": "Lemma",
-    "title": "Avoiding two chosen elements",
-    "body": "<p>If a type has cardinal at least three, then for any x,y it has an element z distinct from both.</p>",
-    "proof": "<p>Otherwise all its elements would belong to {x,y}, a set of size at most two. This contradicts the lower bound, even when x = y.</p>"
+    "kind": "Theorem",
+    "title": "Choosing a point outside a given pair",
+    "body": "<p>Let \\(X\\) have cardinal at least \\(3\\). For every \\(x,y\\in X\\) there is a \\(z\\in X\\) with \\(z\\ne x\\) and \\(z\\ne y\\).</p>",
+    "proof": "<p>If no such \\(z\\) existed then every element of \\(X\\) would belong to \\(\\{x,y\\}\\). This gives \\(\\lvert X\\rvert\\le2\\), contradicting \\(\\lvert X\\rvert\\ge3\\). The same reasoning covers \\(x=y\\).</p>"
   },
   {
     "id": "X008613N00152",
     "start": 349,
     "end": 350,
     "name": "Cardinal.toENat_eq_nat",
-    "kind": "Lemma",
-    "title": "Recognizing a finite cardinal by its extended size",
-    "body": "<p>For any cardinal κ and natural number n, the extended natural size e(κ) equals n exactly when κ equals the cardinal n.</p>",
-    "proof": "<p>Reverse the two equalities in <a href=\"#X008613N00147\">the finite-size criterion</a>. The same argument applies in every universe.</p>"
+    "kind": "Theorem",
+    "title": "Recovering a finite cardinal from its size",
+    "body": "<p>If \\(\\kappa\\) is a cardinal and \\(n\\in\\mathbb N\\), then \\(e(\\kappa)=n\\) if and only if \\(\\kappa=n\\), with \\(e\\) the <a href=\"#X008613N00147\">extended size</a>.</p>",
+    "proof": "<p>Reverse the equality on each side of the <a href=\"#X008613N00147\">finite size criterion</a>. Equality is symmetric both for cardinals and for extended natural numbers.</p>"
   },
   {
     "id": "X008613N00153",
     "start": 352,
     "end": 353,
     "name": "Cardinal.toENat_eq_natCast_iff",
-    "kind": "Lemma",
-    "title": "Extended cardinal size equal to a natural number",
-    "body": "<p>A cardinal κ has extended size n, for n natural, if and only if κ = n.</p>",
-    "proof": "<p>This is <a href=\"#X008613N00152\">the finite-cardinal criterion</a> with the finite cardinal written as the canonical image of n.</p>"
+    "kind": "Theorem",
+    "title": "Testing equality with a natural number",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and a cardinal \\(\\kappa\\), equality of the extended natural number \\(e(\\kappa)\\) with \\(n\\) is equivalent to equality of \\(\\kappa\\) with the finite cardinal represented by \\(n\\).</p>",
+    "proof": "<p>This is the <a href=\"#X008613N00152\">finite equality test</a> with the embeddings of \\(n\\) into the two number systems made explicit. In particular an infinite \\(\\kappa\\) cannot meet either equality.</p>"
   },
   {
     "id": "X008613N00154",
     "start": 355,
     "end": 356,
     "name": "Cardinal.toENat_le_nat",
-    "kind": "Lemma",
-    "title": "A finite upper bound on an extended cardinal size",
-    "body": "<p>For a cardinal κ and a natural number n, e(κ) ≤ n if and only if κ ≤ n as cardinals.</p>",
-    "proof": "<p>Negate <a href=\"#X008613N00149\">the strict lower-bound comparison</a> and use totality of both orders.</p>"
+    "kind": "Theorem",
+    "title": "A finite upper bound detects finiteness",
+    "body": "<p>For any cardinal \\(\\kappa\\) and natural number \\(n\\), \\(e(\\kappa)\\le n\\) if and only if \\(\\kappa\\le n\\), where \\(e\\) is the <a href=\"#X008613N00147\">extended size</a>.</p>",
+    "proof": "<p>If \\(\\kappa\\) is infinite, its extended size is \\(\\infty\\) and neither upper bound can hold. For finite \\(\\kappa\\) both are the same comparison of natural numbers.</p>"
   },
   {
     "id": "X008613N00155",
     "start": 358,
     "end": 359,
     "name": "Cardinal.toENat_le_natCast_iff",
-    "kind": "Lemma",
-    "title": "Extended size bounded by a natural number",
-    "body": "<p>For any natural n the inequality e(κ) ≤ n is equivalent to κ ≤ n, with n interpreted in the appropriate ordered type.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00154\">the finite upper-bound comparison</a> to the canonical image of n.</p>"
+    "kind": "Theorem",
+    "title": "Comparing with a finite cardinal on the right",
+    "body": "<p>Let \\(n\\in\\mathbb N\\) and let \\(\\kappa\\) be a cardinal. The inequality \\(e(\\kappa)\\le n\\) of extended natural numbers is equivalent to the cardinal inequality \\(\\kappa\\le n\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X008613N00154\">finite upper bound criterion</a> to \\(n\\). The embedding of the numeral on the right preserves the finite order, giving the two indicated inequalities.</p>"
   },
   {
     "id": "X008613N00156",
     "start": 361,
     "end": 362,
     "name": "Cardinal.toENat_lt_natCast_iff",
-    "kind": "Lemma",
-    "title": "Strict finite upper bounds on a cardinal",
-    "body": "<p>For any cardinal κ and natural number n the inequalities e(κ) &lt; n and κ &lt; n are equivalent.</p>",
-    "proof": "<p>Negate <a href=\"#X008613N00148\">the comparison n ≤ e(κ)</a>. Totality identifies the negations with the stated strict inequalities.</p>"
+    "kind": "Theorem",
+    "title": "Strict finite upper bounds",
+    "body": "<p>For a cardinal \\(\\kappa\\) and \\(n\\in\\mathbb N\\), the <a href=\"#X008613N00147\">extended size</a> satisfies \\(e(\\kappa)&lt;n\\) exactly when \\(\\kappa&lt;n\\).</p>",
+    "proof": "<p>In a linear order a strict upper bound is the negation of the reverse weak inequality. Negate the equivalence \\(n\\le e(\\kappa)\\iff n\\le\\kappa\\) from the <a href=\"#X008613N00148\">finite lower bound test</a>. This also covers \\(n=0\\).</p>"
   },
   {
     "id": "X008613N00157",
     "start": 364,
     "end": 365,
     "name": "Cardinal.unbounded_of_unbounded_iUnion",
-    "kind": "Lemma",
-    "title": "A cofinal member of a small indexed family",
-    "body": "<p>In a linear order X, let ⋃<sub>i∈I</sub> S<sub>i</sub> be cofinal and suppose #I &lt; cof(X). Then S<sub>i</sub> is cofinal for some i.</p>",
-    "proof": "<p>Otherwise choose for each i a point x<sub>i</sub> above every element of S<sub>i</sub>, using the failure of cofinality and linearity. For any x the union contains some y ≥ x. If y belongs to S<sub>i</sub>, then x ≤ y &lt; x<sub>i</sub>. The set of chosen points is cofinal and has cardinal at most #I, contradicting the definition of cofinality.</p>"
+    "kind": "Theorem",
+    "title": "Cofinality in a small indexed union",
+    "body": "<p>Let \\(A\\) be a linearly ordered set, \\(I\\) an index set and \\(S_i\\subseteq A\\) for \\(i\\in I\\). A set is cofinal if each \\(a\\in A\\) is at most some member of it. Suppose \\(\\bigcup_i S_i\\) is cofinal and \\(\\lvert I\\rvert&lt;\\operatorname{cf}(A)\\), where \\(\\operatorname{cf}(A)\\) is the least cardinality of a cofinal subset. Then some \\(S_i\\) is cofinal.</p>",
+    "proof": "<p>Take \\(\\mathcal S=\\{S_i:i\\in I\\}\\). Its union is the given union and \\(\\lvert\\mathcal S\\rvert\\le\\lvert I\\rvert&lt;\\operatorname{cf}(A)\\). The <a href=\"#X008613N00158\">cofinal family criterion</a> yields a cofinal member of \\(\\mathcal S\\). By the definition of the range, this member equals \\(S_i\\) for some \\(i\\).</p>"
   },
   {
     "id": "X008613N00158",
     "start": 367,
     "end": 368,
     "name": "Cardinal.unbounded_of_unbounded_sUnion",
-    "kind": "Lemma",
-    "title": "A cofinal set in a small union",
-    "body": "<p>Let 𝒮 be a set of subsets of a linear order X. If ⋃𝒮 is cofinal and #𝒮 &lt; cof(X), some S ∈ 𝒮 is cofinal.</p>",
-    "proof": "<p>Index the members by the elements of 𝒮 itself. The indexed union is ⋃𝒮, so <a href=\"#X008613N00157\">the cofinal-family criterion</a> supplies a cofinal member with the required membership.</p>"
+    "kind": "Theorem",
+    "title": "A cofinal member of a family",
+    "body": "<p>Let \\(\\mathcal S\\) be a set of subsets of a linearly ordered set \\(A\\). Suppose its union is cofinal and \\(\\lvert\\mathcal S\\rvert&lt;\\operatorname{cf}(A)\\), the least size of a cofinal subset of \\(A\\). Then some \\(S\\in\\mathcal S\\) is itself cofinal.</p>",
+    "proof": "<p>If no member were cofinal, for each \\(S\\) choose \\(a_S\\in A\\) such that no element of \\(S\\) is at least \\(a_S\\). By linearity every \\(x\\in S\\) satisfies \\(x&lt;a_S\\). Given any \\(a\\in A\\), cofinality of the union gives \\(S\\) and \\(x\\in S\\) with \\(a\\le x&lt;a_S\\). Thus the set of the \\(a_S\\) is cofinal, although its size is at most \\(\\lvert\\mathcal S\\rvert&lt;\\operatorname{cf}(A)\\). This contradiction proves the claim.</p>"
   },
   {
     "id": "X008613N00159",
     "start": 370,
     "end": 371,
     "name": "CategoryTheory.CategoryOfElements.costructuredArrowULiftYonedaEquivalence_inverse_obj",
-    "kind": "Lemma",
-    "title": "A lifted Yoneda arrow determines an element",
-    "body": "<p>Let F be a presheaf of types and let y′ be Yoneda with hom sets lifted to the target universe of F. The inverse equivalence from arrows y′(X) → F to the opposite of the category of elements of F sends η to the opposite of (Xᵒᵖ,η<sub>X</sub>(id<sub>X</sub>)), using the lifted identity.</p>",
-    "proof": "<p>The lifted Yoneda correspondence evaluates η at the identity. Its value belongs to F(X), so it specifies an object of the category of elements over Xᵒᵖ. Reversing arrows places that object in the required opposite category.</p>"
+    "kind": "Theorem",
+    "title": "The element selected by a map from a representable",
+    "body": "<p>Let \\(F\\colon\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}\\) be a presheaf, allowing its values to lie in a larger size universe than the hom-sets. Write \\(h_X\\) for the representable \\(\\mathcal C(-,X)\\) with its values transported to that universe. Under the inverse Yoneda equivalence from \\((h\\downarrow F)\\) to \\((\\int F)^{\\mathrm{op}}\\), a transformation \\(\\alpha\\colon h_X\\to F\\) gives the opposite of the element \\((X^{\\mathrm{op}},\\alpha_X(1_X))\\).</p>",
+    "proof": "<p>The Yoneda bijection evaluates a transformation at the identity of the representing object, viewed in the larger universe. Indeed naturality forces \\(\\alpha_Y(g)=F(g)(\\alpha_X(1_X))\\) for any \\(g\\colon Y\\to X\\). The resulting value lies in \\(F(X)\\) and therefore pairs with \\(X^{\\mathrm{op}}\\) in the category of elements. The inverse functor records that pair in its opposite category.</p>"
   },
   {
     "id": "X008613N00160",
     "start": 373,
     "end": 374,
     "name": "CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalenceInverseπ_hom_app",
-    "kind": "Lemma",
-    "title": "Projection after the inverse Yoneda equivalence",
-    "body": "<p>For a presheaf F and a natural transformation η ∶ y(X) → F, the forward component of the isomorphism comparing the two projections to the base category is id<sub>X</sub>. One projection remembers X directly and the other passes through the opposite category of elements.</p>",
-    "proof": "<p>The <a href=\"#X008613N00163\">inverse equivalence</a> attaches to X the section η<sub>X</sub>(id<sub>X</sub>). Forgetting it leaves X unchanged. Both projections also retain the same underlying arrows, so the comparison is the identity.</p>"
+    "kind": "Theorem",
+    "title": "Projecting a Yoneda arrow to its source",
+    "body": "<p>Let \\(F\\) be a presheaf of sets on \\(\\mathcal C\\). An object of \\((h\\downarrow F)\\) consists of a natural transformation \\(\\alpha\\colon h_X\\to F\\) with \\(h_X=\\mathcal C(-,X)\\). Compare projection to \\(X\\) with the functor that first uses the <a href=\"#X008613N00163\">inverse Yoneda equivalence</a> and then forgets the chosen element. The canonical comparison from the latter to the former has component \\(1_X\\) at \\(\\alpha\\).</p>",
+    "proof": "<p>Evaluation at \\(1_X\\) supplies an element of \\(F(X)\\) while leaving its base \\(X\\) unchanged after reversing the opposite. The two projections also send a morphism over \\(u\\colon X\\to Y\\) to the very same \\(u\\). The specified comparison is consequently the identity natural isomorphism, whose component is \\(1_X\\).</p>"
   },
   {
     "id": "X008613N00161",
     "start": 376,
     "end": 377,
     "name": "CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalenceInverseπ_inv_app",
-    "kind": "Lemma",
-    "title": "The reverse projection comparison",
-    "body": "<p>At an arrow y(X) → F for a presheaf F, the inverse comparison between projection to X and projection through the opposite category of elements has component id<sub>X</sub>.</p>",
-    "proof": "<p>The <a href=\"#X008613N00160\">forward component</a> is the identity of X, and the inverse of this morphism is the identity as well.</p>"
+    "kind": "Theorem",
+    "title": "The inverse comparison of projections",
+    "body": "<p>For a presheaf \\(F\\) on \\(\\mathcal C\\) and a transformation \\(\\alpha\\colon\\mathcal C(-,X)\\to F\\), the inverse of the <a href=\"#X008613N00160\">comparison of projections</a> from the Yoneda comma category has component \\(1_X\\) at \\(\\alpha\\).</p>",
+    "proof": "<p>The forward component at \\(\\alpha\\) is the identity of \\(X\\) by the <a href=\"#X008613N00160\">projection formula</a>. Components of an inverse natural isomorphism are the inverses of the components. The inverse of \\(1_X\\) is \\(1_X\\).</p>"
   },
   {
     "id": "X008613N00162",
     "start": 379,
     "end": 380,
     "name": "CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalence_functor",
-    "kind": "Lemma",
-    "title": "The Yoneda functor from the opposite category of elements",
-    "body": "<p>For a presheaf F, the forward functor of the Yoneda equivalence from the opposite category of elements to arrows y(X) → F sends (Xᵒᵖ,x) to the natural transformation u ↦ F(u)(x).</p>",
-    "proof": "<p>At Y this sends each u ∶ Y → X to a section over Y. Functoriality of restriction proves naturality. A morphism in the opposite category of elements is an arrow in the base satisfying the restriction relation, precisely the commutative triangle between the two Yoneda arrows. This is the stated functor.</p>"
+    "kind": "Theorem",
+    "title": "From a presheaf element to a natural transformation",
+    "body": "<p>Let \\(F\\colon\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}\\) take values in the universe of the hom-sets. The forward functor of the Yoneda equivalence \\((\\int F)^{\\mathrm{op}}\\simeq(h\\downarrow F)\\) sends \\((X,x)\\), with \\(x\\in F(X)\\), to \\(\\alpha_x\\colon h_X\\to F\\) given by \\(\\alpha_{x,Y}(g)=F(g)x\\) for \\(g\\colon Y\\to X\\). It sends an arrow over \\(u\\colon X\\to X'\\) to the comma arrow over \\(u\\).</p>",
+    "proof": "<p>Functoriality gives \\(F(v)F(g)x=F(gv)x\\), proving naturality. An arrow over \\(u\\) in the opposite category of elements satisfies \\(x=F(u)x'\\). Thus \\(\\alpha_{x',Y}(ug)=F(g)F(u)x'=F(g)x\\), which is the comma triangle. The construction preserves identities and composites since it keeps the underlying arrows. These are the object and arrow assignments defining the forward functor.</p>"
   },
   {
     "id": "X008613N00163",
     "start": 382,
     "end": 383,
     "name": "CategoryTheory.CategoryOfElements.costructuredArrowYonedaEquivalence_inverse",
-    "kind": "Lemma",
-    "title": "The inverse functor in the Yoneda equivalence",
-    "body": "<p>For a presheaf F, the inverse to <a href=\"#X008613N00162\">the Yoneda functor on elements</a> sends an arrow η ∶ y(X) → F to the opposite of (Xᵒᵖ,η<sub>X</sub>(id<sub>X</sub>)).</p>",
-    "proof": "<p>A triangle over an arrow X → Y gives exactly the restriction equality on the two sections by evaluation at the identity and naturality. This is the arrow obtained by reversing the functor from opposite costructured arrows. Evaluation and reconstruction undo each other by the identity law and naturality.</p>"
+    "kind": "Theorem",
+    "title": "Recovering a presheaf element by evaluation",
+    "body": "<p>Let \\(F\\colon\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}\\) take values in the universe of the hom-sets. The inverse to the <a href=\"#X008613N00162\">Yoneda comma functor</a> sends \\(\\alpha\\colon h_X\\to F\\) to the pair \\((X,\\alpha_X(1_X))\\) in \\((\\int F)^{\\mathrm{op}}\\) and retains the underlying map of each comma arrow.</p>",
+    "proof": "<p>A comma arrow over \\(u\\colon X\\to X'\\) satisfies \\(\\alpha=\\alpha'\\circ h_u\\). Evaluating at \\(1_X\\) and applying naturality gives \\(\\alpha_X(1_X)=\\alpha'_X(u)=F(u)\\alpha'_{X'}(1_{X'})\\), exactly the relation in the opposite category of elements. Evaluation of \\(\\alpha_x\\) returns \\(x\\) by the identity law. Conversely, naturality gives \\(\\alpha_Y(g)=F(g)\\alpha_X(1_X)\\), recovering every component of \\(\\alpha\\). Both constructions retain the arrows.</p>"
   },
   {
     "id": "X008613N00164",
     "start": 385,
     "end": 386,
     "name": "CategoryTheory.CategoryOfElements.instHasInitialElementsOfIsCorepresentable",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "The universal element of a corepresentable functor",
-    "body": "<p>If a type-valued functor F on C is corepresentable, its category of elements has an initial object.</p>",
-    "proof": "<p>Choose a natural bijection Hom(A,−) ≃ F. Let u ∈ F(A) correspond to id<sub>A</sub>. For each (X,x), the unique arrow v ∶ A → X corresponding to x satisfies F(v)(u) = x by naturality. This gives the unique morphism from (A,u) to (X,x).</p>"
+    "body": "<p>If \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\) is corepresentable, its category of elements has an initial object. A morphism \\((X,x)\\to(Y,y)\\) in this category is a map \\(u\\colon X\\to Y\\) with \\(F(u)x=y\\).</p>",
+    "proof": "<p>Choose a natural bijection \\(\\eta_Y\\colon\\mathcal C(A,Y)\\simeq F(Y)\\) and put \\(a=\\eta_A(1_A)\\). For every \\(y\\in F(Y)\\) there is a unique \\(u\\colon A\\to Y\\) with \\(\\eta_Y(u)=y\\). Naturality says \\(\\eta_Y(u)=F(u)a\\), so this is precisely the unique arrow \\((A,a)\\to(Y,y)\\). Thus \\((A,a)\\) is initial.</p>"
   },
   {
     "id": "X008613N00165",
     "start": 388,
     "end": 389,
     "name": "CategoryTheory.CategoryOfElements.instHasInitialElementsOppositeOfIsRepresentable",
-    "kind": "Lemma",
-    "title": "An initial element for a representable presheaf",
-    "body": "<p>For a representable presheaf F on C, the category of elements of F as a functor on Cᵒᵖ has an initial object.</p>",
-    "proof": "<p>Representation by A in C gives corepresentation by Aᵒᵖ in Cᵒᵖ. Apply <a href=\"#X008613N00164\">the universal-element construction</a> there. The identity section over A is initial with this choice of arrow directions.</p>"
+    "kind": "Theorem",
+    "title": "The category of elements of a representable presheaf",
+    "body": "<p>Let \\(F\\colon\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}\\) be representable. The category of elements of this functor on \\(\\mathcal C^{\\mathrm{op}}\\) has an initial object.</p>",
+    "proof": "<p>Write \\(F(X)\\simeq\\mathcal C(X,A)\\) naturally in \\(X\\). The right side is \\(\\mathcal C^{\\mathrm{op}}(A^{\\mathrm{op}},X^{\\mathrm{op}})\\), so \\(F\\) is corepresentable on \\(\\mathcal C^{\\mathrm{op}}\\). By the <a href=\"#X008613N00164\">universal element construction</a>, the element corresponding to \\(1_A\\) is initial. The underlying map in \\(\\mathcal C\\) for an arrow from it to \\((X,x)\\) is the unique \\(X\\to A\\) representing \\(x\\).</p>"
   },
   {
     "id": "X008613N00166",
     "start": 391,
     "end": 392,
     "name": "CategoryTheory.CategoryOfElements.instHasLimitsOfShapeElements",
-    "kind": "Lemma",
-    "title": "Limits in the category of elements",
-    "body": "<p>Let F ∶ C → Type be a functor and I a diagram shape whose objects are small in the target universe. If C has I-shaped limits and F preserves them, the category of elements of F has I-shaped limits.</p>",
-    "proof": "<p>Take the limit L of the underlying diagram in C. The marked elements of the objects form a compatible family. Preservation of the limit gives a unique u ∈ F(L) projecting to them. For any other cone, its unique underlying map to L sends its marked element to u because their projections agree. This yields the required unique map of cones.</p>"
+    "kind": "Theorem",
+    "title": "Lifting limits to the category of elements",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\) be a functor and let \\(\\mathcal I\\) be an indexing category whose objects form a small type up to equivalence in the size universe of the values of \\(F\\). Suppose \\(\\mathcal C\\) has limits of shape \\(\\mathcal I\\) and \\(F\\) preserves them. Then \\(\\int F\\) has limits of shape \\(\\mathcal I\\).</p>",
+    "proof": "<p>Given a diagram of elements \\((X_i,x_i)\\), let \\((L,\\pi_i)\\) be a limit of the underlying diagram. The elements \\(x_i\\) form a compatible family since every diagram arrow is a morphism of elements. As \\(F\\) preserves the limit, there is a unique \\(x\\in F(L)\\) with \\(F(\\pi_i)x=x_i\\) for each \\(i\\). Thus the projections define a cone with vertex \\((L,x)\\).</p><p>Any cone with vertex \\((Y,y)\\) gives a unique underlying map \\(u\\colon Y\\to L\\). The projections of \\(F(u)y\\) are the \\(x_i\\) by the cone equations. Uniqueness of the compatible lift gives \\(F(u)y=x\\), so \\(u\\) is a morphism of elements. Its underlying uniqueness proves uniqueness in \\(\\int F\\).</p>"
   },
   {
     "id": "X008613N00167",
     "start": 394,
     "end": 395,
     "name": "CategoryTheory.CategoryOfElements.instLocallySmallElements",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Local smallness of a category of elements",
-    "body": "<p>If C is locally small in a universe and F takes values in types of that universe, the category of elements of F is locally small there too.</p>",
-    "proof": "<p>An arrow (X,x) → (Y,y) is an arrow v ∶ X → Y satisfying F(v)(x) = y. This hom set is a subtype of the small hom set of C and is therefore small.</p>"
+    "body": "<p>Suppose \\(\\mathcal C\\) is locally small in a size universe \\(\\mathcal U\\) and \\(F\\) takes values in sets of \\(\\mathcal U\\). Then \\(\\int F\\) is locally small in \\(\\mathcal U\\).</p>",
+    "proof": "<p>For elements \\((X,x)\\) and \\((Y,y)\\) the hom-set is the subset of \\(\\mathcal C(X,Y)\\) cut out by \\(F(u)x=y\\). Choose a small set equivalent to \\(\\mathcal C(X,Y)\\) and transport this condition to it. Its satisfying elements form a small subset, giving a small representative for the required hom-set.</p>"
   },
   {
     "id": "X008613N00168",
     "start": 397,
     "end": 398,
     "name": "CategoryTheory.CategoryOfElements.structuredArrowEquivalence_counitIso",
-    "kind": "Lemma",
-    "title": "Counit for the singleton-arrow description",
-    "body": "<p>For a type-valued functor F the counit of the equivalence between its category of elements and arrows ∗ → F(X) is the identity isomorphism on the composite that evaluates and then reconstructs the arrow.</p>",
-    "proof": "<p>By <a href=\"#X008613N00170\">evaluation at the unique point</a> and <a href=\"#X008613N00169\">reconstruction</a>, the new arrow takes the sole point to the original value. It is the same arrow and the maps between such arrows are unchanged. The counit is therefore given by identities.</p>"
+    "kind": "Theorem",
+    "title": "The counit for points as singleton maps",
+    "body": "<p>For \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\) let \\(1\\) denote a singleton. The equivalence \\(\\int F\\simeq(1\\downarrow F)\\) identifies elements with maps from \\(1\\). Its counit, from the composite of the inverse followed by the forward functor to the identity of \\((1\\downarrow F)\\), is the identity isomorphism.</p>",
+    "proof": "<p>An object \\(p\\colon1\\to F(X)\\) gives \\(p(*)\\) by <a href=\"#X008613N00170\">evaluation</a>. The <a href=\"#X008613N00169\">forward construction</a> sends this element to the function on \\(1\\) with constant value \\(p(*)\\), which is \\(p\\) since \\(*\\) is its only input. The two constructions preserve the underlying arrows. Hence the chosen counit has the identity at each object and is natural.</p>"
   },
   {
     "id": "X008613N00169",
     "start": 400,
     "end": 401,
     "name": "CategoryTheory.CategoryOfElements.structuredArrowEquivalence_functor",
-    "kind": "Lemma",
-    "title": "Turning an element into a singleton arrow",
-    "body": "<p>For F ∶ C → Type, the forward functor to the category of arrows from a point to F sends (X,x) to the function ∗ → F(X) taking the point to x.</p>",
-    "proof": "<p>An arrow u ∶ X → Y between marked objects satisfies F(u)(x) = y. This says that the triangle of singleton arrows commutes. Keeping u on arrows thus gives the functor in the equivalence.</p>"
+    "kind": "Theorem",
+    "title": "Sending an element to a singleton map",
+    "body": "<p>For \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\), the forward functor \\(\\int F\\to(1\\downarrow F)\\) sends \\((X,x)\\) to \\(p_x\\colon1\\to F(X)\\) with \\(p_x(*)=x\\). It carries each arrow to the comma arrow with the same underlying map in \\(\\mathcal C\\).</p>",
+    "proof": "<p>An element arrow over \\(u\\colon X\\to Y\\) has \\(F(u)x=y\\). Evaluating at the sole point of \\(1\\) gives \\(F(u)p_x=p_y\\). This is the comma condition, and identities and compositions are preserved because the base maps are unchanged. These assignments are the defining ones for the forward functor.</p>"
   },
   {
     "id": "X008613N00170",
     "start": 403,
     "end": 404,
     "name": "CategoryTheory.CategoryOfElements.structuredArrowEquivalence_inverse",
-    "kind": "Lemma",
-    "title": "Recovering an element from a singleton arrow",
-    "body": "<p>For a functor F ∶ C → Type, the inverse functor from the category of arrows ∗ → F(X) to the category of elements sends η to (X,η(∗)).</p>",
-    "proof": "<p>Evaluate the commutative triangle of any morphism at the unique point. The resulting equality is precisely preservation of the marked element. The underlying morphism therefore defines an arrow of elements, compatibly with identities and composition.</p>"
+    "kind": "Theorem",
+    "title": "Evaluating a singleton map",
+    "body": "<p>For \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\) the inverse functor \\((1\\downarrow F)\\to\\int F\\) sends \\(p\\colon1\\to F(X)\\) to \\((X,p(*))\\). It sends an arrow over \\(u\\colon X\\to Y\\) to the element arrow over \\(u\\).</p>",
+    "proof": "<p>For a target \\(q\\colon1\\to F(Y)\\) the comma condition reads \\(F(u)p=q\\). Evaluation at \\(*\\) gives \\(F(u)p(*)=q(*)\\), as required. Evaluation reverses the <a href=\"#X008613N00169\">singleton construction</a> on objects, and the two assignments preserve the same underlying maps, proving the inverse description.</p>"
   },
   {
     "id": "X008613N00171",
     "start": 406,
     "end": 407,
     "name": "CategoryTheory.CategoryOfElements.structuredArrowEquivalence_unitIso",
-    "kind": "Lemma",
-    "title": "Unit for the singleton-arrow description",
-    "body": "<p>The unit of the equivalence from the category of elements of F ∶ C → Type to arrows ∗ → F(X) is the identity natural isomorphism.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00169\">the forward functor</a> and then <a href=\"#X008613N00170\">its inverse</a>. Evaluation of the constant function at its unique argument gives the original element. All underlying arrows are retained, so the comparison with the identity functor is the identity.</p>"
+    "kind": "Theorem",
+    "title": "The unit for points as singleton maps",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\). Under the equivalence \\(\\int F\\simeq(1\\downarrow F)\\), the unit from the identity of \\(\\int F\\) to the forward functor followed by its inverse is the identity isomorphism.</p>",
+    "proof": "<p>For \\((X,x)\\), sending \\(x\\) to its <a href=\"#X008613N00169\">singleton map</a> and then <a href=\"#X008613N00170\">evaluating</a> returns \\((X,x)\\). Every arrow is also unchanged. Thus the unit components are the identity maps on these pairs, and naturality follows from the identity laws.</p>"
   },
   {
     "id": "X008613N00172",
     "start": 409,
     "end": 410,
     "name": "CategoryTheory.CosimplicialObject.Truncated.whiskering_map_app_app",
-    "kind": "Lemma",
-    "title": "Whiskering a transformation by a truncated cosimplicial object",
-    "body": "<p>Let τ ∶ H → K be a natural transformation between functors C → D and F an n-truncated cosimplicial object of C. At degree c the transformation H ∘ F → K ∘ F has component τ<sub>F(c)</sub>.</p>",
-    "proof": "<p>Whiskering evaluates τ on the objects of F. At the chosen truncated simplex c this means evaluation at F(c).</p>"
+    "kind": "Theorem",
+    "title": "Changing the target functor on truncated diagrams",
+    "body": "<p>Fix \\(n\\in\\mathbb N\\). Let \\(F\\colon\\Delta_{\\le n}\\to\\mathcal C\\) be a truncated cosimplicial object and \\(\\tau\\colon H\\Rightarrow K\\) a transformation between functors \\(\\mathcal C\\to\\mathcal D\\). The induced transformation \\(HF\\Rightarrow KF\\) has component \\(\\tau_{F(c)}\\) at each \\(c\\in\\Delta_{\\le n}\\).</p>",
+    "proof": "<p>Whiskering on the right by \\(F\\) evaluates the components of \\(\\tau\\) on the objects of \\(F\\). For \\(u\\colon c\\to d\\), naturality of \\(\\tau\\) at \\(F(u)\\) gives \\(K(Fu)\\tau_{F(c)}=\\tau_{F(d)}H(Fu)\\). Thus these are precisely the components of the induced transformation.</p>"
   },
   {
     "id": "X008613N00173",
     "start": 412,
     "end": 413,
     "name": "CategoryTheory.CosimplicialObject.Truncated.whiskering_obj_map_app",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Applying a functor to a truncated cosimplicial map",
-    "body": "<p>For H ∶ C → D and a map α ∶ X → Y of n-truncated cosimplicial objects of C, the component at c of its image under H is H(α<sub>c</sub>).</p>",
-    "proof": "<p>Postcomposition acts on natural transformations by applying H to each component. The component at c is therefore the image of α<sub>c</sub>.</p>"
+    "body": "<p>Let \\(F,G\\colon\\Delta_{\\le n}\\to\\mathcal C\\) be truncated cosimplicial objects, \\(\\alpha\\colon F\\Rightarrow G\\) and \\(H\\colon\\mathcal C\\to\\mathcal D\\). At every object \\(c\\) of \\(\\Delta_{\\le n}\\), the component of the induced map \\(HF\\Rightarrow HG\\) is \\(H(\\alpha_c)\\).</p>",
+    "proof": "<p>A map of these diagrams consists of the arrows \\(\\alpha_c\\) subject to naturality. Applying \\(H\\) to each arrow and each naturality square preserves composition and equality. Thus the component at \\(c\\) is the image of \\(\\alpha_c\\) under \\(H\\).</p>"
   },
   {
     "id": "X008613N00174",
     "start": 415,
     "end": 416,
     "name": "CategoryTheory.CosimplicialObject.id_app",
-    "kind": "Lemma",
-    "title": "Identity of a cosimplicial object",
-    "body": "<p>For a cosimplicial object F ∶ Δ → C and a simplex c, the component of the identity of F at c is id<sub>F(c)</sub>.</p>",
-    "proof": "<p>In a functor category the identity natural transformation has identity morphisms for its components. Evaluating that definition at c gives the equality.</p>"
+    "kind": "Theorem",
+    "title": "The identity on a cosimplicial object",
+    "body": "<p>For a category \\(\\mathcal C\\) and a cosimplicial object \\(F\\colon\\Delta\\to\\mathcal C\\), the component of \\(1_F\\) at any \\(c\\in\\Delta\\) is \\(1_{F(c)}\\).</p>",
+    "proof": "<p>The identity transformation in a functor category is the family of identity arrows. For every simplex map \\(u\\colon c\\to d\\) its naturality equation reduces to \\(F(u)1_{F(c)}=1_{F(d)}F(u)\\), which follows from the unit laws.</p>"
   },
   {
     "id": "X008613N00175",
     "start": 418,
     "end": 419,
     "name": "CategoryTheory.CosimplicialObject.whiskering_map_app_app",
-    "kind": "Lemma",
-    "title": "Whiskering a transformation by a cosimplicial object",
-    "body": "<p>For functors H,K ∶ C → D, a natural transformation τ ∶ H → K, and a cosimplicial object F, the degree-c component of the induced map H ∘ F → K ∘ F is τ<sub>F(c)</sub>.</p>",
-    "proof": "<p>The whiskered transformation is obtained by evaluating the original transformation along F, so at c the argument is F(c). This is the unrestricted version of <a href=\"#X008613N00172\">the truncated formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "A transformation evaluated on a cosimplicial object",
+    "body": "<p>Let \\(H,K\\colon\\mathcal C\\to\\mathcal D\\) be functors, \\(\\tau\\colon H\\Rightarrow K\\), and \\(F\\colon\\Delta\\to\\mathcal C\\) cosimplicial. The map from \\(HF\\) to \\(KF\\) induced by \\(\\tau\\) has value \\(\\tau_{F(c)}\\) at any simplex \\(c\\).</p>",
+    "proof": "<p>Postcomposition by the varying functor acts on \\(F\\) by evaluating the natural transformation at each object \\(F(c)\\). For a simplex map \\(u\\), naturality of \\(\\tau\\) at \\(F(u)\\) makes these components commute with the structure arrows. This gives the stated map of diagrams.</p>"
   },
   {
     "id": "X008613N00176",
     "start": 421,
     "end": 422,
     "name": "CategoryTheory.CosimplicialObject.whiskering_obj_map_app",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Applying a functor to a cosimplicial map",
-    "body": "<p>If α ∶ X → Y is a morphism of cosimplicial objects in C and H ∶ C → D, then the induced transformation H ∘ X → H ∘ Y has component H(α<sub>c</sub>) at c.</p>",
-    "proof": "<p>Postcomposition sends each component arrow through H. Naturality is preserved because H preserves the two composites in every naturality square.</p>"
+    "body": "<p>Suppose \\(H\\colon\\mathcal C\\to\\mathcal D\\) and \\(\\alpha\\colon F\\Rightarrow G\\) is a map of cosimplicial objects of \\(\\mathcal C\\). The induced transformation \\(HF\\Rightarrow HG\\) has component \\(H(\\alpha_c)\\) at \\(c\\in\\Delta\\).</p>",
+    "proof": "<p>For \\(u\\colon c\\to d\\) one has \\(G(u)\\alpha_c=\\alpha_dF(u)\\). Applying \\(H\\) gives precisely the naturality relation between \\(H(\\alpha_c)\\) and \\(H(\\alpha_d)\\) for the postcomposed diagrams. The map induced by \\(H\\) acts on the individual arrows by this rule.</p>"
   },
   {
     "id": "X008613N00177",
     "start": 424,
     "end": 425,
     "name": "CategoryTheory.CosimplicialObject.whiskering_obj_obj_map",
-    "kind": "Lemma",
-    "title": "Cosimplicial structure maps after postcomposition",
-    "body": "<p>For F ∶ Δ → C and H ∶ C → D the cosimplicial object obtained by postcomposition sends each arrow u of Δ to H(F(u)).</p>",
-    "proof": "<p>The action of a composite functor on arrows is the composite of its two actions. Apply F to u and then H to the resulting arrow.</p>"
+    "kind": "Theorem",
+    "title": "Structure arrows after postcomposition",
+    "body": "<p>Given a cosimplicial object \\(F\\colon\\Delta\\to\\mathcal C\\) and a functor \\(H\\colon\\mathcal C\\to\\mathcal D\\), the induced diagram sends each simplex map \\(u\\colon c\\to d\\) to \\(H(F(u))\\).</p>",
+    "proof": "<p>Postcomposition forms the composite functor \\(H\\circ F\\). Its action on arrows first applies \\(F\\), obtaining \\(F(c)\\to F(d)\\), and then applies \\(H\\). The result has source \\(H(F(c))\\) and target \\(H(F(d))\\), as claimed.</p>"
   },
   {
     "id": "X008613N00178",
     "start": 427,
     "end": 428,
     "name": "CategoryTheory.CosimplicialObject.whiskering_obj_obj_obj",
-    "kind": "Lemma",
-    "title": "Cosimplicial terms after postcomposition",
-    "body": "<p>For a cosimplicial object F ∶ Δ → C and a functor H ∶ C → D, the value of their postcomposition at c is H(F(c)).</p>",
-    "proof": "<p>Postcomposition produces the composite H ∘ F. Its action on objects evaluates F first and H second.</p>"
+    "kind": "Theorem",
+    "title": "Objects of a postcomposed cosimplicial diagram",
+    "body": "<p>For \\(F\\colon\\Delta\\to\\mathcal C\\) cosimplicial and \\(H\\colon\\mathcal C\\to\\mathcal D\\), the cosimplicial object induced by \\(H\\) has value \\(H(F(c))\\) at each \\(c\\in\\Delta\\).</p>",
+    "proof": "<p>Evaluating the postcomposition functor at \\(F\\) gives \\(H\\circ F\\). Evaluation at \\(c\\) therefore first selects \\(F(c)\\) and then applies \\(H\\) to this object.</p>"
   },
   {
     "id": "X008613N00179",
     "start": 430,
     "end": 431,
     "name": "CategoryTheory.Functor.mapCochainComplexPlusCompι_hom_app_f",
-    "kind": "Lemma",
-    "title": "Underlying complexes after applying a functor",
-    "body": "<p>Let C,D have zero morphisms and let F ∶ C → D preserve them. For a bounded below cochain complex X in C, the comparison from applying F in the bounded below category and then forgetting the bound to applying F to the underlying complex has component id<sub>F(Xⁱ)</sub> in every integer degree i.</p>",
-    "proof": "<p>Both procedures give the same terms F(Xⁱ) and the same differentials F(dⁱ). Preservation of zero morphisms ensures the complex equations and the lower bound. The comparison is the identity map of this complex, hence the identity in degree i.</p>"
+    "kind": "Theorem",
+    "title": "Forgetting a lower bound after applying a functor",
+    "body": "<p>Let \\(\\mathcal C,\\mathcal D\\) be categories with zero morphisms and let \\(F\\colon\\mathcal C\\to\\mathcal D\\) preserve zero morphisms. Let \\(X\\) be a bounded-below cochain complex in \\(\\mathcal C\\). The comparison from applying \\(F\\) in bounded-below complexes and then forgetting the bound to forgetting the bound first and applying \\(F\\) degreewise has component \\(1_{F(X^j)}\\) for every \\(j\\in\\mathbb Z\\).</p>",
+    "proof": "<p>In each construction the term in degree \\(j\\) is \\(F(X^j)\\) and its outgoing differential is \\(F(d^j)\\). Consecutive differentials compose to \\(F(0)=0\\). Preservation of zero morphisms also preserves the vanishing terms below a bound, since an object with zero identity is zero. Thus the two underlying complexes coincide, and their canonical comparison uses the identity in each degree.</p>"
   },
   {
     "id": "X008613N00180",
     "start": 433,
     "end": 434,
     "name": "CategoryTheory.Functor.mapCochainComplexPlusCompι_inv_app_f",
-    "kind": "Lemma",
-    "title": "Inverse comparison for bounded below cochains",
-    "body": "<p>If F ∶ C → D preserves zero morphisms between categories with zero morphisms, the inverse comparison for a bounded below complex X also has component id<sub>F(Xⁱ)</sub> in every degree i.</p>",
-    "proof": "<p>The <a href=\"#X008613N00179\">forward comparison</a> is the identity map on the termwise image complex. Its inverse is itself, so the degree-i component is unchanged.</p>"
+    "kind": "Theorem",
+    "title": "The inverse comparison on bounded-below complexes",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathcal D\\) preserve zero morphisms between categories with zero morphisms, and let \\(X\\) be a bounded-below cochain complex. The inverse of the <a href=\"#X008613N00179\">comparison with the underlying complex</a> is the identity on \\(F(X^j)\\) in every integer degree \\(j\\).</p>",
+    "proof": "<p>Both complexes have term \\(F(X^j)\\) in degree \\(j\\). By the <a href=\"#X008613N00179\">forward comparison</a>, the arrow there is the identity. Evaluating an inverse isomorphism in degree \\(j\\) gives the inverse of that arrow, which is again the identity.</p>"
   },
   {
     "id": "X008613N00181",
     "start": 436,
     "end": 437,
     "name": "CategoryTheory.FunctorToTypes.eqToHom_map_comp_apply",
-    "kind": "Lemma",
-    "title": "Composing transports of functor values",
-    "body": "<p>Let F ∶ C → Type, let p identify X with Y and q identify Y with Z. Transporting x ∈ F(X) first along p and then along q gives transport along the composite equality.</p>",
-    "proof": "<p>The two morphisms associated to p and q compose to the morphism associated to their composite equality. Applying F preserves composition. Evaluate this equality of functions at x.</p>"
+    "kind": "Theorem",
+    "title": "Transport through two identifications",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathbf{Set}\\) be a functor. Given identifications \\(p\\colon X=Y\\) and \\(q\\colon Y=Z\\), write \\(e_p,e_q\\) for the corresponding canonical arrows and \\(e_{pq}\\) for the arrow of the concatenated identification. For \\(x\\in F(X)\\), \\(F(e_q)(F(e_p)x)=F(e_{pq})x\\).</p>",
+    "proof": "<p>The canonical arrows satisfy \\(e_q\\circ e_p=e_{pq}\\), since after making both identifications each is an identity. Functoriality carries this equality to \\(F(e_q)\\circ F(e_p)=F(e_{pq})\\). Evaluating at \\(x\\) gives the result.</p>"
   },
   {
     "id": "X008613N00182",
     "start": 439,
     "end": 440,
     "name": "CategoryTheory.FunctorToTypes.hcomp",
-    "kind": "Lemma",
-    "title": "Horizontal composition on elements",
-    "body": "<p>Let σ ∶ F → G for functors C → Type and ρ ∶ I → J for functors D → C, with D small. At W ∈ D the horizontal composite sends x ∈ F(I(W)) to G(ρ<sub>W</sub>)(σ<sub>I(W)</sub>(x)).</p>",
-    "proof": "<p>Use the expression for horizontal composition that first applies the component of σ at I(W) and then the image under G of ρ<sub>W</sub>. The alternative order gives the same value by naturality of σ.</p>"
+    "kind": "Theorem",
+    "title": "Horizontal composition on an element",
+    "body": "<p>Let \\(I,J\\colon\\mathcal D\\to\\mathcal C\\) be functors from a small category, \\(\\rho\\colon I\\Rightarrow J\\), and let \\(\\sigma\\colon F\\Rightarrow G\\) be a transformation between set-valued functors on \\(\\mathcal C\\). At \\(W\\in\\mathcal D\\) the horizontal composite \\(FI\\Rightarrow GJ\\) sends \\(x\\in F(IW)\\) to \\(G(\\rho_W)(\\sigma_{IW}(x))\\).</p>",
+    "proof": "<p>First use \\(\\sigma\\) at \\(IW\\) to land in \\(G(IW)\\) and then apply \\(G\\) to \\(\\rho_W\\). The other description of horizontal composition applies \\(F(\\rho_W)\\) first and then \\(\\sigma_{JW}\\). Naturality of \\(\\sigma\\) at \\(\\rho_W\\) identifies the two composites, giving the stated evaluation.</p>"
   },
   {
     "id": "X008613N00183",
     "start": 442,
     "end": 443,
     "name": "CategoryTheory.FunctorToTypes.hom_inv_id_app_apply",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "A natural isomorphism followed by its inverse",
-    "body": "<p>For a natural isomorphism α ∶ F ≃ G with concrete target and x in the underlying set of F(X), one has α<sub>X</sub>⁻¹(α<sub>X</sub>(x)) = x.</p>",
-    "proof": "<p>Evaluate the inverse law at X. The underlying functions compose as the morphisms do, so their value on x is the value of the identity of F(X).</p>"
+    "body": "<p>Let \\(F,G\\colon\\mathcal C\\to\\mathcal D\\) be functors into a concrete category and \\(\\alpha\\colon F\\simeq G\\) a natural isomorphism. For \\(X\\in\\mathcal C\\) and \\(x\\) in the underlying set of \\(F(X)\\), \\(\\alpha_X^{-1}(\\alpha_X(x))=x\\).</p>",
+    "proof": "<p>The inverse identity for \\(\\alpha\\) has component \\(\\alpha_X^{-1}\\circ\\alpha_X=1_{F(X)}\\). The forgetful functor preserves composition and identities, so evaluating this equality at \\(x\\) gives the claim.</p>"
   },
   {
     "id": "X008613N00184",
     "start": 445,
     "end": 446,
     "name": "CategoryTheory.FunctorToTypes.inv_hom_id_app_apply",
-    "kind": "Lemma",
-    "title": "An inverse component followed by the forward component",
-    "body": "<p>For a natural isomorphism α ∶ F ≃ G with concrete target and x in the underlying set of G(X), one has α<sub>X</sub>(α<sub>X</sub>⁻¹(x)) = x.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00183\">the componentwise inverse identity</a> to the inverse natural isomorphism.</p>"
+    "kind": "Theorem",
+    "title": "A natural inverse followed by the original map",
+    "body": "<p>For functors \\(F,G\\colon\\mathcal C\\to\\mathcal D\\) into a concrete category, let \\(\\alpha\\colon F\\simeq G\\). If \\(y\\) belongs to the underlying set of \\(G(X)\\), then \\(\\alpha_X(\\alpha_X^{-1}(y))=y\\).</p>",
+    "proof": "<p>Evaluate \\(\\alpha\\alpha^{-1}=1_G\\) at \\(X\\). Passing to the underlying functions gives a composite equal to the identity of the underlying set of \\(G(X)\\). Its value at \\(y\\) is \\(y\\).</p>"
   },
   {
     "id": "X008613N00185",
     "start": 448,
     "end": 449,
     "name": "CategoryTheory.FunctorToTypes.map_hom_map_inv_apply",
-    "kind": "Lemma",
-    "title": "Applying a functor to an inverse and then the original map",
-    "body": "<p>Let F ∶ C → D have concrete target and f ∶ Y → X be invertible. For x in the underlying set of F(X), F(f)(F(f⁻¹)(x)) = x.</p>",
-    "proof": "<p>Apply F to f ∘ f⁻¹ = id<sub>X</sub>. Functoriality identifies the result with the composite of the two images. Evaluating at x proves the equation.</p>"
+    "kind": "Theorem",
+    "title": "Applying a functor to an inverse and then to the arrow",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathcal D\\) take values in a concrete category. For an isomorphism \\(f\\colon Y\\to X\\) and \\(x\\) in the underlying set of \\(F(X)\\), \\(F(f)(F(f^{-1})(x))=x\\).</p>",
+    "proof": "<p>Since \\(f\\circ f^{-1}=1_X\\), functoriality gives \\(F(f)\\circ F(f^{-1})=1_{F(X)}\\). On underlying functions this equality holds at each input, in particular at \\(x\\).</p>"
   },
   {
     "id": "X008613N00186",
     "start": 451,
     "end": 452,
     "name": "CategoryTheory.FunctorToTypes.map_inv_map_hom_apply",
-    "kind": "Lemma",
-    "title": "Applying a functor to a map and then its inverse",
-    "body": "<p>For F ∶ C → D with concrete target, an invertible f ∶ X → Y and x in the underlying set of F(X), F(f⁻¹)(F(f)(x)) = x.</p>",
-    "proof": "<p>Use <a href=\"#X008613N00185\">the inverse-first calculation</a> with f⁻¹ as the chosen isomorphism, observing that its inverse is f.</p>"
+    "kind": "Theorem",
+    "title": "Applying a functor to an arrow and then to its inverse",
+    "body": "<p>Let \\(F\\colon\\mathcal C\\to\\mathcal D\\) be a functor into a concrete category. If \\(f\\colon X\\to Y\\) is invertible and \\(x\\) is in the underlying set of \\(F(X)\\), then \\(F(f^{-1})(F(f)(x))=x\\).</p>",
+    "proof": "<p>Apply \\(F\\) to \\(f^{-1}\\circ f=1_X\\). Preservation of composition and identities yields \\(F(f^{-1})\\circ F(f)=1_{F(X)}\\). Evaluation on the underlying set proves the equality.</p>"
   },
   {
     "id": "X008613N00187",
     "start": 454,
     "end": 455,
     "name": "CategoryTheory.FunctorToTypes.naturality",
-    "kind": "Lemma",
-    "title": "Naturality at an element",
-    "body": "<p>Let φ ∶ F → G be a natural transformation into a concrete category and u ∶ X → Y a morphism. For x in F(X), φ<sub>Y</sub>(F(u)(x)) = G(u)(φ<sub>X</sub>(x)).</p>",
-    "proof": "<p>The naturality square equates the two composites from F(X) to G(Y). Passing to their underlying functions preserves composition. Evaluate the resulting equality at x.</p>"
+    "kind": "Theorem",
+    "title": "Naturality on underlying elements",
+    "body": "<p>For functors \\(F,G\\colon\\mathcal C\\to\\mathcal D\\) into a concrete category, let \\(\\varphi\\colon F\\Rightarrow G\\). For \\(f\\colon X\\to Y\\) and each \\(x\\) in the underlying set of \\(F(X)\\) one has \\(\\varphi_Y(F(f)x)=G(f)(\\varphi_X x)\\).</p>",
+    "proof": "<p>The naturality square at \\(f\\) commutes, so \\(\\varphi_Y\\circ F(f)=G(f)\\circ\\varphi_X\\). Passing to underlying functions respects both compositions. Applying the resulting equality to \\(x\\) gives the formula.</p>"
   },
   {
     "id": "X008613N00188",
     "start": 457,
     "end": 458,
     "name": "CategoryTheory.Limits.Cofan.isColimit_iff_isIso_sigmaDesc",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Recognizing a coproduct by its comparison map",
-    "body": "<p>Suppose the coproduct of a family (X<sub>i</sub>) exists. A cofan with vertex Y is a coproduct cocone if and only if the induced map ∐ X<sub>i</sub> → Y is an isomorphism.</p>",
-    "proof": "<p>If both objects satisfy the coproduct property, their universal maps to each other are inverse because their composites agree with the identity on each injection. Conversely transport the universal factorization for the chosen coproduct along the comparison isomorphism. This gives existence and uniqueness of factorizations for the given cofan.</p>"
+    "body": "<p>Let \\((X_i)_{i\\in I}\\) be a family with a chosen coproduct \\(P\\) and injections \\(\\iota_i\\). Given arrows \\(u_i\\colon X_i\\to Q\\), they exhibit \\(Q\\) as a coproduct if and only if the induced arrow \\(u\\colon P\\to Q\\) satisfying \\(u\\iota_i=u_i\\) is invertible.</p>",
+    "proof": "<p>If \\(Q\\) also has the coproduct property, there is a unique \\(v\\colon Q\\to P\\) with \\(vu_i=\\iota_i\\). Both \\(vu\\) and \\(1_P\\) agree on the \\(\\iota_i\\), and \\(uv\\) and \\(1_Q\\) agree on the \\(u_i\\). Uniqueness gives both inverse identities. Conversely, for arrows \\(a_i\\colon X_i\\to Y\\) let \\(a\\colon P\\to Y\\) be their unique extension. Then \\(au^{-1}\\) extends them to \\(Q\\). Any other extension \\(b\\) satisfies \\(bu=a\\), hence \\(b=au^{-1}\\).</p>"
   },
   {
     "id": "X008613N00189",
     "start": 460,
     "end": 461,
     "name": "CategoryTheory.Limits.CompleteLattice.instPreservesFiniteColimitsToFunctorToOrderHom",
-    "kind": "Lemma",
-    "title": "Finite colimits of join semilattices as categories",
-    "body": "<p>Let A,B be join semilattices with bottom, regarded as categories by their orders. A map preserving binary joins and bottom induces a functor preserving finite colimits.</p>",
-    "proof": "<p>The colimit of a finite diagram in a poset is the join of its objects, with the empty join equal to bottom. The two algebraic assumptions give preservation of every finite join by induction, hence of these colimits.</p>"
+    "kind": "Theorem",
+    "title": "Finite joins as finite colimits",
+    "body": "<p>Let \\(P,Q\\) be join semilattices with bottom. A map \\(f\\colon P\\to Q\\) preserving binary joins and bottom induces a functor between their order categories that preserves finite colimits.</p>",
+    "proof": "<p>If \\(x\\le y\\), then \\(x\\vee y=y\\) gives \\(f(x)\\vee f(y)=f(y)\\), so \\(f\\) is monotone. A cocone in an order category is an upper bound of the objects of the diagram. Its colimit is their least upper bound. For finitely many objects this is their iterated join, with bottom for the empty diagram. Both computations are preserved by \\(f\\), so the image of each finite colimit is again a colimit.</p>"
   },
   {
     "id": "X008613N00190",
     "start": 463,
     "end": 464,
     "name": "CategoryTheory.Limits.CompleteLattice.instPreservesFiniteLimitsToFunctorToOrderHom",
-    "kind": "Lemma",
-    "title": "Finite limits of meet semilattices as categories",
-    "body": "<p>Let A,B be meet semilattices with top, regarded as categories by their orders. A map preserving binary meets and top induces a functor preserving finite limits.</p>",
-    "proof": "<p>Finite limits in these categories are meets of the objects of the diagram. The empty meet is top. Induction using the two preservation laws shows that the image of every such meet is the meet of the images.</p>"
+    "kind": "Theorem",
+    "title": "Finite meets as finite limits",
+    "body": "<p>Let \\(P,Q\\) be meet semilattices with top and \\(f\\colon P\\to Q\\) a map preserving binary meets and top. Its functor on order categories preserves finite limits.</p>",
+    "proof": "<p>From \\(x\\le y\\) we get \\(x\\wedge y=x\\), hence \\(f(x)\\wedge f(y)=f(x)\\) and \\(f(x)\\le f(y)\\). Cones are lower bounds, with a limiting cone given by the greatest lower bound. For a finite diagram this is a finite meet, interpreted as top when the diagram is empty. Since \\(f\\) preserves each binary meet and the empty meet, it preserves these limits.</p>"
   },
   {
     "id": "X008613N00191",
     "start": 466,
     "end": 467,
     "name": "CategoryTheory.Limits.Types.Limit.lift_π_apply",
-    "kind": "Lemma",
-    "title": "Coordinates of the map into a limit of types",
-    "body": "<p>Let a diagram F of types have a limit with projections π<sub>j</sub>. For a cone with vertex S and legs s<sub>j</sub>, let u ∶ S → lim F be its universal map. Then π<sub>j</sub>(u(x)) = s<sub>j</sub>(x) for x ∈ S.</p>",
-    "proof": "<p>The defining factorization of u is π<sub>j</sub> ∘ u = s<sub>j</sub>. Evaluate that identity at x.</p>"
+    "kind": "Theorem",
+    "title": "Evaluating the lift to a limit",
+    "body": "<p>Let \\(F\\colon\\mathcal J\\to\\mathbf{Set}\\) have a limit \\(L\\) with projections \\(\\pi_j\\). A cone \\((S,(s_j))\\) determines a map \\(u\\colon S\\to L\\). For each \\(j\\in\\mathcal J\\) and every \\(x\\in S\\) one has \\(\\pi_j(u(x))=s_j(x)\\).</p>",
+    "proof": "<p>The defining condition for the map from the cone to the limit is \\(\\pi_j\\circ u=s_j\\). Applying the two functions to \\(x\\) gives the equality.</p>"
   },
   {
     "id": "X008613N00192",
     "start": 469,
     "end": 470,
     "name": "CategoryTheory.Limits.Types.Limit.lift_π_apply'",
-    "kind": "Lemma",
-    "title": "Coordinates of the canonical limit lift in types",
-    "body": "<p>For a diagram of types whose indexing objects lie in the same universe as the values, the j-th projection of the map from a cone, evaluated at x, is the j-th leg of the cone evaluated at x.</p>",
-    "proof": "<p>In this universe one can take the limit of compatible families. Apply <a href=\"#X008613N00191\">the projection formula for the lift</a> to this limit.</p>"
+    "kind": "Theorem",
+    "title": "The coordinates of the lift for a small diagram",
+    "body": "<p>Suppose the objects of \\(\\mathcal J\\) and the values of \\(F\\colon\\mathcal J\\to\\mathbf{Set}\\) lie in the same size universe. Given a cone \\((S,(s_j))\\), the canonical lift \\(u\\colon S\\to\\lim F\\) has \\(\\pi_j(u(x))=s_j(x)\\) for each \\(j\\) and \\(x\\in S\\).</p>",
+    "proof": "<p>In this size range the limit of sets exists as the subset of \\(\\prod_j F(j)\\) satisfying all compatibility equations. The tuple \\((s_j(x))_j\\) belongs to it by the cone equations. The map sending \\(x\\) to this tuple is the unique lift, so its \\(j\\)th coordinate is \\(s_j(x)\\), as in the <a href=\"#X008613N00191\">general lift formula</a>.</p>"
   },
   {
     "id": "X008613N00193",
     "start": 472,
     "end": 473,
     "name": "CategoryTheory.Limits.Types.Limit.map_π_apply",
-    "kind": "Lemma",
-    "title": "Coordinates of an induced map of limits",
-    "body": "<p>For a natural transformation α ∶ F → G between diagrams of types with limits, the j-th coordinate of (lim α)(x) is α<sub>j</sub>(π<sub>j</sub>(x)).</p>",
-    "proof": "<p>The induced map is the lift of the cone with legs α<sub>j</sub> ∘ π<sub>j</sub>. Applying <a href=\"#X008613N00191\">the universal projection formula</a> gives the equality at x.</p>"
+    "kind": "Theorem",
+    "title": "How a transformation acts on a limit",
+    "body": "<p>Let \\(F,G\\colon\\mathcal J\\to\\mathbf{Set}\\) have limits, and write \\(\\pi_j^F,\\pi_j^G\\) for their projections. For a transformation \\(\\alpha\\colon F\\Rightarrow G\\) and \\(x\\in\\lim F\\), the induced map \\(\\lim\\alpha\\) satisfies</p><div class=\"formula\">\\(\\pi_j^G((\\lim\\alpha)(x))=\\alpha_j(\\pi_j^F(x))\\)</div><p>for every \\(j\\in\\mathcal J\\).</p>",
+    "proof": "<p>Naturality makes the maps \\(\\alpha_j\\pi_j^F\\) a cone over \\(G\\) with vertex \\(\\lim F\\). Its lift is \\(\\lim\\alpha\\) by definition. Apply the <a href=\"#X008613N00191\">evaluation formula</a> to this cone and the element \\(x\\).</p>"
   },
   {
     "id": "X008613N00194",
     "start": 475,
     "end": 476,
     "name": "CategoryTheory.Limits.Types.Limit.map_π_apply'",
-    "kind": "Lemma",
-    "title": "Maps between canonical limits of types",
-    "body": "<p>For two diagrams of types in the universe of their indexing objects, a natural transformation α induces a map of limits whose j-th coordinate is obtained by applying α<sub>j</sub> to the old j-th coordinate.</p>",
-    "proof": "<p>The compatible-family limits exist in this universe. Substitute them into <a href=\"#X008613N00193\">the formula for induced maps of limits</a>.</p>"
+    "kind": "Theorem",
+    "title": "Mapping compatible tuples",
+    "body": "<p>Let \\(F,G\\colon\\mathcal J\\to\\mathbf{Set}\\) have values in the same size universe as the objects of \\(\\mathcal J\\). For any \\(\\alpha\\colon F\\Rightarrow G\\), \\(j\\in\\mathcal J\\) and \\(x\\in\\lim F\\), the \\(j\\)th projection of \\((\\lim\\alpha)(x)\\) is \\(\\alpha_j(\\pi_j^F(x))\\).</p>",
+    "proof": "<p>Both limits exist by the <a href=\"#X008613N00192\">compatible tuple construction</a>. In particular the <a href=\"#X008613N00193\">map on limits</a> applies without an additional existence hypothesis. Its coordinate formula gives the stated value.</p>"
   },
   {
     "id": "X008613N00195",
     "start": 478,
     "end": 479,
     "name": "CategoryTheory.Limits.Types.Limit.w_apply",
-    "kind": "Lemma",
-    "title": "Compatibility of the coordinates of a limit point",
-    "body": "<p>Suppose F is a diagram of types with a limit and u ∶ j → k is a diagram arrow. For every limit point x one has F(u)(π<sub>j</sub>(x)) = π<sub>k</sub>(x).</p>",
-    "proof": "<p>The projections form a cone, so F(u) ∘ π<sub>j</sub> = π<sub>k</sub>. Evaluating at x gives the equality.</p>"
+    "kind": "Theorem",
+    "title": "Compatibility of projections on elements",
+    "body": "<p>Let \\(F\\colon\\mathcal J\\to\\mathbf{Set}\\) admit a limit \\(L\\) with projections \\(\\pi_j\\). For every arrow \\(u\\colon j\\to k\\) and \\(x\\in L\\) one has \\(F(u)(\\pi_j(x))=\\pi_k(x)\\).</p>",
+    "proof": "<p>The projections are the legs of a cone, so \\(F(u)\\circ\\pi_j=\\pi_k\\). Since these are functions with source \\(L\\), applying them to \\(x\\) proves the equality.</p>"
   },
   {
     "id": "X008613N00196",
     "start": 481,
     "end": 482,
     "name": "CategoryTheory.Limits.Types.Limit.w_apply'",
-    "kind": "Lemma",
-    "title": "Compatibility in the canonical limit of types",
-    "body": "<p>For a diagram F valued in the universe of its indexing objects, the coordinates of x ∈ lim F satisfy F(u)(x<sub>j</sub>) = x<sub>k</sub> for every u ∶ j → k.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00195\">cone compatibility</a> to the canonical limit in the category of types, whose elements are compatible families.</p>"
+    "kind": "Theorem",
+    "title": "The defining equations for a small limit of sets",
+    "body": "<p>For a functor \\(F\\colon\\mathcal J\\to\\mathbf{Set}\\) whose values lie in the same size universe as the objects of \\(\\mathcal J\\), every \\(x\\in\\lim F\\) satisfies \\(F(u)(\\pi_j(x))=\\pi_k(x)\\) whenever \\(u\\colon j\\to k\\).</p>",
+    "proof": "<p>The limit exists by the <a href=\"#X008613N00192\">small diagram construction</a>. Its elements are compatible tuples and the projections read their coordinates. The equation for the arrow \\(u\\) is one of the compatibility equations, equivalently the <a href=\"#X008613N00195\">cone identity</a>.</p>"
   },
   {
     "id": "X008613N00197",
     "start": 484,
     "end": 485,
     "name": "CategoryTheory.Limits.WeightedCone.coyoneda_pt",
-    "kind": "Lemma",
-    "title": "Vertex of the corepresentable weighted cone",
-    "body": "<p>For F ∶ J → C and j ∈ J, the canonical cone weighted by Hom(j,−) has vertex F(j).</p>",
-    "proof": "<p>To each arrow u ∶ j → k the cone assigns the leg F(u) ∶ F(j) → F(k). These legs have common source F(j) by construction and are compatible by functoriality.</p>"
+    "kind": "Theorem",
+    "title": "The vertex of the co-Yoneda cone",
+    "body": "<p>For a functor \\(F\\colon\\mathcal J\\to\\mathcal C\\) and an object \\(j\\in\\mathcal J\\), the canonical cone with weight \\(\\mathcal J(j,-)\\) has vertex \\(F(j)\\).</p>",
+    "proof": "<p>For each \\(k\\) and each \\(u\\colon j\\to k\\) the indicated cone uses the arrow \\(F(u)\\colon F(j)\\to F(k)\\). For \\(v\\colon k\\to l\\), the relation \\(F(v)F(u)=F(vu)\\) is the compatibility with the weight. The common source in this construction is exactly \\(F(j)\\).</p>"
   },
   {
     "id": "X008613N00198",
     "start": 487,
     "end": 488,
     "name": "CategoryTheory.Limits.colimit.pre_desc_assoc",
-    "kind": "Lemma",
-    "title": "Restricting a cocone before descent",
-    "body": "<p>Let E ∶ K → J and F ∶ J → C with both colimits colim(F ∘ E) and colim F. Given a cocone on F with vertex Y and a map h ∶ Y → Z, passing through the canonical map of colimits, descending to Y and applying h gives the same arrow as descending directly by the restricted cocone and applying h.</p>",
-    "proof": "<p>Precompose each candidate with the injection from F(E(k)). By the defining equations for the comparison and descent maps, both composites are the leg at E(k) followed by h. The coprojections of a colimit jointly determine maps from it.</p>"
+    "kind": "Theorem",
+    "title": "Restriction of a diagram and the colimit map",
+    "body": "<p>Let \\(E\\colon\\mathcal K\\to\\mathcal J\\) and \\(F\\colon\\mathcal J\\to\\mathcal C\\) be functors with colimits for \\(F\\) and \\(FE\\). Let \\(p\\colon\\operatorname{colim}(FE)\\to\\operatorname{colim}F\\) be the comparison. Given a cocone \\(c\\) on \\(F\\) with vertex \\(T\\) and \\(h\\colon T\\to Z\\), write \\(d_c\\) for the induced map to \\(T\\) and \\(cE\\) for the restricted cocone. Then</p><div class=\"formula\">\\(h\\circ d_c\\circ p=h\\circ d_{cE}.\\)</div>",
+    "proof": "<p>Precompose with the injection from \\(F(Ek)\\) for each \\(k\\in\\mathcal K\\). The comparison takes it to the injection at \\(Ek\\) for \\(F\\), so the left side gives \\(h c_{Ek}\\). The right side gives the same arrow by the defining equation for the restricted cocone. The colimit injections determine a map out of the colimit uniquely.</p>"
   },
   {
     "id": "X008613N00199",
     "start": 490,
     "end": 491,
     "name": "CategoryTheory.Limits.initial.to_comp_assoc",
-    "kind": "Lemma",
-    "title": "A composite out of the initial object",
-    "body": "<p>In a category with initial object 0, let u<sub>P</sub> ∶ 0 → P and u<sub>Q</sub> ∶ 0 → Q be the initial maps. For f ∶ P → Q and h ∶ Q → Z one has h ∘ f ∘ u<sub>P</sub> = h ∘ u<sub>Q</sub>.</p>",
-    "proof": "<p>Initiality gives f ∘ u<sub>P</sub> = u<sub>Q</sub>. Compose with h and use associativity.</p>"
+    "kind": "Theorem",
+    "title": "A composite from an initial object",
+    "body": "<p>Let \\(\\mathcal C\\) have initial object \\(0\\) and write \\(u_P\\colon0\\to P\\) for the unique arrow to \\(P\\). For any \\(f\\colon P\\to Q\\) and \\(h\\colon Q\\to Z\\) one has \\(h\\circ f\\circ u_P=h\\circ u_Q\\).</p>",
+    "proof": "<p>By initiality both \\(fu_P\\) and \\(u_Q\\) are the unique map from \\(0\\) to \\(Q\\). Compose their equality with \\(h\\) and use associativity.</p>"
   },
   {
     "id": "X008613N00200",
     "start": 493,
     "end": 494,
     "name": "CategoryTheory.Limits.instHasCoproductSigmaFstSndOfSigmaObj",
-    "kind": "Lemma",
-    "title": "Flattening an iterated coproduct",
-    "body": "<p>For objects X<sub>i,j</sub> indexed by i ∈ I and j ∈ J<sub>i</sub>, assume each coproduct over J<sub>i</sub> exists and the coproduct of those objects over I exists. Then the coproduct indexed by all dependent pairs (i,j) exists.</p>",
-    "proof": "<p>Use the iterated coproduct and compose the two levels of injections. Given maps from each X<sub>i,j</sub> into a common target, first descend in j and then in i. The two universal properties give the desired factorizations and successively force uniqueness.</p>"
+    "kind": "Theorem",
+    "title": "Combining iterated coproducts",
+    "body": "<p>Let \\(I\\) be a set, let \\(J_i\\) be a set for each \\(i\\in I\\) and let \\(X_{ij}\\) be objects of a category. Assume each \\(P_i=\\coprod_{j\\in J_i}X_{ij}\\) exists and so does \\(P=\\coprod_{i\\in I}P_i\\). Then the coproduct of the family indexed by all pairs \\((i,j)\\) with \\(j\\in J_i\\) exists.</p>",
+    "proof": "<p>For each pair use the composite \\(X_{ij}\\to P_i\\to P\\). Given arrows from the \\(X_{ij}\\) to \\(T\\), first extend uniquely over each \\(P_i\\), then extend those maps uniquely over \\(P\\). The resulting map has the prescribed composites. Two such maps agree on each \\(P_i\\) by uniqueness for the inner coproducts, hence on \\(P\\) by uniqueness for the outer one.</p>"
   },
   {
     "id": "X008613N00201",
     "start": 496,
     "end": 497,
     "name": "CategoryTheory.MorphismProperty.isomorphisms_op",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Isomorphisms in the opposite category",
-    "body": "<p>Reversing the class of isomorphisms in a category C gives exactly the isomorphisms of Cᵒᵖ.</p>",
-    "proof": "<p>If g is inverse to f, reversing arrows exchanges the two inverse identities. Thus gᵒᵖ is inverse to fᵒᵖ. The converse follows by reversing again.</p>"
+    "body": "<p>For a category \\(\\mathcal C\\), a morphism of \\(\\mathcal C^{\\mathrm{op}}\\) is invertible exactly when the corresponding arrow of \\(\\mathcal C\\) is invertible. Thus the opposite of the isomorphism property is the isomorphism property on the opposite category.</p>",
+    "proof": "<p>If \\(g\\) is an inverse of \\(f\\), reversing the two inverse equations interchanges their order and exhibits \\(g^{\\mathrm{op}}\\) as an inverse of \\(f^{\\mathrm{op}}\\). Reversing a pair of inverse equations in the opposite category proves the converse. This gives equality of the properties on every arrow.</p>"
   },
   {
     "id": "X008613N00202",
     "start": 499,
     "end": 500,
     "name": "CategoryTheory.NatTrans.Coequifibered_of_isIso",
-    "kind": "Lemma",
-    "title": "Pushout squares for a natural isomorphism",
-    "body": "<p>A natural transformation that is an isomorphism is coequifibered.</p>",
-    "proof": "<p>By <a href=\"#X008613N00099\">the naturality-square argument</a>, the inverse components give the unique map out of the lower right corner of each square. This is precisely <a href=\"#X008613N00006\">the coequifibered condition</a>.</p>"
+    "kind": "Theorem",
+    "title": "The pushout property for a natural isomorphism",
+    "body": "<p>Let \\(F,G\\colon\\mathcal J\\to\\mathcal C\\) be functors and let \\(\\alpha\\colon F\\Rightarrow G\\) be invertible. Every naturality square of \\(\\alpha\\) is a pushout.</p>",
+    "proof": "<p>For an arbitrary \\(u\\colon i\\to j\\), the vertical arrows of the naturality square are \\(\\alpha_i\\) and \\(\\alpha_j\\), both isomorphisms. The <a href=\"#X008613N00099\">pushout criterion for natural isomorphisms</a> applies to this square, and its conclusion for every \\(u\\) is the <a href=\"#X008613N00006\">coequifibered condition</a>.</p>"
   },
   {
     "id": "X008613N00203",
     "start": 502,
     "end": 503,
     "name": "CategoryTheory.NatTrans.equifibered_of_discrete",
-    "kind": "Lemma",
-    "title": "Pullback squares over a discrete category",
-    "body": "<p>For two diagrams on a discrete category, every natural transformation is equifibered, meaning all its naturality squares are pullbacks.</p>",
-    "proof": "<p>The only arrows in the indexing category are identities. The corresponding squares have identity horizontal arrows. Any compatible pair into the upper right and lower left determines its unique map to the upper left by the top identity.</p>"
+    "kind": "Theorem",
+    "title": "Pullbacks for discrete diagrams",
+    "body": "<p>For a discrete category on a set \\(I\\), let \\(F,G\\) be diagrams with values in a category \\(\\mathcal C\\). Every natural transformation \\(\\alpha\\colon F\\Rightarrow G\\) is equifibered, meaning that each naturality square is a pullback.</p>",
+    "proof": "<p>The only arrows in the indexing category are identities. Their images in both diagrams are identities. For an index \\(i\\), a compatible pair of arrows into \\(F(i)\\) and \\(G(i)\\) consists of \\(a\\colon T\\to F(i)\\) and \\(b=\\alpha_i a\\). The unique mediating arrow to the upper left object is \\(a\\). Thus each square is a pullback.</p>"
   },
   {
     "id": "X008613N00204",
     "start": 505,
     "end": 506,
     "name": "CategoryTheory.NatTrans.equifibered_of_isIso",
-    "kind": "Lemma",
-    "title": "Pullback squares for a natural isomorphism",
-    "body": "<p>Every natural isomorphism is equifibered.</p>",
-    "proof": "<p>In each naturality square both vertical maps are invertible. Compose a map to the lower left corner with the inverse of the left component. Compatibility and cancellation of the right component show this map also realizes the prescribed map to the upper right. Invertibility on the left forces uniqueness.</p>"
+    "kind": "Theorem",
+    "title": "The pullback property for a natural isomorphism",
+    "body": "<p>For arbitrary functors \\(F,G\\colon\\mathcal J\\to\\mathcal C\\) and an invertible \\(\\alpha\\colon F\\Rightarrow G\\), every naturality square of \\(\\alpha\\) is a pullback.</p>",
+    "proof": "<p>Let \\(u\\colon i\\to j\\) and take \\(a\\colon T\\to F(j)\\) and \\(b\\colon T\\to G(i)\\) with \\(\\alpha_j a=G(u)b\\). Set \\(c=\\alpha_i^{-1}b\\). Then \\(\\alpha_i c=b\\), and naturality gives \\(\\alpha_j F(u)c=G(u)b=\\alpha_j a\\). Cancelling \\(\\alpha_j\\) gives \\(F(u)c=a\\). Invertibility of \\(\\alpha_i\\) gives uniqueness of \\(c\\).</p>"
   },
   {
     "id": "X008613N00205",
     "start": 508,
     "end": 509,
     "name": "CategoryTheory.ObjectProperty.instCommShiftHomFunctorLiftCompιIso",
-    "kind": "Lemma",
-    "title": "A lifted functor and inclusion commute with shifts",
-    "body": "<p>Let C,E have shifts by an additive monoid A. Let P be a shift-stable property of objects of C. If F ∶ E → C commutes with shifts and lands in P, the forward comparison from its lift to the full subcategory on P followed by inclusion back to F commutes with the shifts.</p>",
-    "proof": "<p>The lifted shift comparison is defined by retaining the comparison of F in the full subcategory. After inclusion the two comparison maps are the same, and the natural identification with F has identity components. The square expressing compatibility with each shift therefore commutes.</p>"
+    "kind": "Theorem",
+    "title": "Lifting a functor to a shift-stable subcategory",
+    "body": "<p>Let \\(A\\) be an additive monoid acting by shifts on categories \\(\\mathcal E,\\mathcal C\\). Let \\(P\\) be a property of objects of \\(\\mathcal C\\) stable under all these shifts, \\(i\\colon\\mathcal C_P\\hookrightarrow\\mathcal C\\) the full inclusion, and \\(F\\colon\\mathcal E\\to\\mathcal C\\) a functor equipped with shift comparisons. Suppose \\(P(FX)\\) holds for every \\(X\\). For the induced lift \\(\\bar F\\) to \\(\\mathcal C_P\\), the canonical transformation \\(i\\bar F\\to F\\) commutes with the shifts.</p>",
+    "proof": "<p>Stability gives the full subcategory the restricted shifts. The lift uses the comparison arrows of \\(F\\) inside that full subcategory. After inclusion these are precisely the original comparison arrows. At each \\(X\\) the comparison \\(i\\bar F(X)\\to F(X)\\) is the identity, so for every \\(a\\in A\\) the two paths in the shift compatibility square reduce to the same comparison for \\(F\\) at \\((X,a)\\).</p>"
   },
   {
     "id": "X008613N00206",
     "start": 511,
     "end": 512,
     "name": "CategoryTheory.Sheaf.isSheafFor_bind",
-    "kind": "Lemma",
-    "title": "Gluing along a composite of sieves",
-    "body": "<p>Let U be a sieve on X and for each f ∶ Y → X in U choose a sieve B<sub>f</sub> on Y. Suppose a presheaf of types P is a sheaf for U and each B<sub>f</sub>, and separated for every pullback of each B<sub>f</sub>. Then P is a sheaf for the sieve of composites f ∘ g with g in B<sub>f</sub>.</p>",
-    "proof": "<p>Start with a compatible family on the composites. For fixed f glue its values at f ∘ g along B<sub>f</sub> to a section t<sub>f</sub>. For h into Y, compare the restriction of t<sub>f</sub> along h with t<sub>f ∘ h</sub>. By separatedness on B<sub>f ∘ h</sub> it suffices to compare them after each arrow ℓ of that sieve. By separatedness on the pullback of B<sub>f</sub> along h ∘ ℓ, restrict once more. Both sections now equal the prescribed value on the same composite. Thus the t<sub>f</sub> are compatible. Glue them on U. Uniqueness follows first on each B<sub>f</sub> and then on U.</p>"
+    "kind": "Theorem",
+    "title": "Gluing along a composite sieve",
+    "body": "<p>Let \\(P\\) be a presheaf of sets on \\(\\mathcal C\\), \\(U\\) a sieve on \\(X\\), and \\(B_f\\) a sieve on \\(Y\\) for each \\(f\\colon Y\\to X\\) in \\(U\\). Suppose \\(P\\) is a sheaf for \\(U\\) and for each \\(B_f\\), and is separated for every pullback \\(g^*B_f\\) along a map \\(g\\) into \\(Y\\). Then \\(P\\) is a sheaf for the sieve of composites \\(fh\\) with \\(f\\in U\\) and \\(h\\in B_f\\).</p>",
+    "proof": "<p>Take a matching family \\(s\\) on the composite sieve. For each \\(f\\), the family \\(h\\mapsto s_{fh}\\) on \\(B_f\\) is compatible by associativity and compatibility of \\(s\\). Glue it to \\(t_f\\in P(Y)\\).</p><p>To prove \\(g^*t_f=t_{fg}\\), it suffices by separatedness for \\(B_{fg}\\) to check after restriction by each \\(l\\in B_{fg}\\). By separatedness for \\((gl)^*B_f\\) we can check once more after every \\(m\\) with \\(glm\\in B_f\\). On the first side the resulting restriction is \\(s_{fglm}\\). On the other side \\(lm\\in B_{fg}\\) since \\(B_{fg}\\) is a sieve, so it too is \\(s_{fglm}\\). The two separatedness tests give the desired equality.</p><p>The \\(t_f\\) therefore form a matching family on \\(U\\). Their gluing restricts along \\(fh\\) to \\(h^*t_f=s_{fh}\\). Two global gluings agree upon restriction to each \\(f\\) by separatedness for \\(B_f\\), and then globally by separatedness for \\(U\\).</p>"
   },
   {
     "id": "X008613N00207",
     "start": 514,
     "end": 515,
     "name": "CategoryTheory.Sheaf.isSheafFor_trans",
-    "kind": "Lemma",
-    "title": "Transferring the sheaf property between sieves",
-    "body": "<p>Let R,S be sieves on X and P a presheaf of types. Assume P is a sheaf for R, is separated for pullbacks of R along arrows of S, and is a sheaf for pullbacks of S along arrows of R. Then P is a sheaf for S.</p>",
-    "proof": "<p>For each f in R use the sieve f∗S. Its further pullbacks are pullbacks along composites still in R, so P is separated for them. By <a href=\"#X008613N00206\">two-stage gluing</a> P is a sheaf for the composite sieve, which is R ∩ S. Indeed each composite lies in both, and an arrow in both is obtained by using an identity as second arrow. A compatible family on S thus glues uniquely on R ∩ S. At an arrow of S, pullback of this intersection is the pullback of R. Separatedness there identifies the restriction of the glued section with the original value. Uniqueness on the smaller sieve forces uniqueness on S.</p>"
+    "kind": "Theorem",
+    "title": "Transitivity of the sheaf condition",
+    "body": "<p>Let \\(P\\) be a presheaf of sets and \\(R,S\\) sieves on an object \\(X\\). Assume \\(P\\) is a sheaf for \\(R\\), is separated for \\(f^*R\\) whenever \\(f\\in S\\), and is a sheaf for \\(g^*S\\) whenever \\(g\\in R\\). Then \\(P\\) is a sheaf for \\(S\\).</p>",
+    "proof": "<p>Let \\(s\\) be a matching family on \\(S\\). For \\(g\\in R\\), glue \\(h\\mapsto s_{gh}\\) on \\(g^*S\\) to a section \\(t_g\\). For an arrow \\(u\\) into the source of \\(g\\), one has \\(gu\\in R\\). Both \\(u^*t_g\\) and \\(t_{gu}\\) restrict on each \\(h\\in(gu)^*S\\) to \\(s_{guh}\\), so separatedness there gives equality. Thus the \\(t_g\\) glue over \\(R\\) to a section \\(t\\) on \\(X\\).</p><p>For \\(f\\in S\\) compare \\(f^*t\\) with \\(s_f\\) on \\(f^*R\\). If \\(h\\) belongs to that sieve then \\(fh\\in R\\cap S\\), so \\(1\\) belongs to \\((fh)^*S\\) and \\(t_{fh}=s_{fh}\\). Hence \\(h^*f^*t=t_{fh}=h^*s_f\\). Separatedness for \\(f^*R\\) yields \\(f^*t=s_f\\). Any other gluing restricts along each \\(g\\in R\\) to \\(t_g\\) by uniqueness on \\(g^*S\\). Uniqueness on \\(R\\) then proves it equals \\(t\\).</p>"
   },
   {
     "id": "X008613N00208",
     "start": 517,
     "end": 518,
     "name": "CategoryTheory.SimplicialObject.Truncated.whiskering_map_app_app",
-    "kind": "Lemma",
-    "title": "Whiskering with a truncated simplicial object",
-    "body": "<p>Let τ ∶ H → K be a transformation between functors C → D. For an n-truncated simplicial object F in C, the induced map H ∘ F → K ∘ F has component τ<sub>F(c)</sub> at a truncated simplex c.</p>",
-    "proof": "<p>A simplicial object is a diagram on the opposite simplex category. Whiskering evaluates the transformation at F(c), exactly as in <a href=\"#X008613N00172\">the cosimplicial component calculation</a> with the indexing category reversed.</p>"
+    "kind": "Theorem",
+    "title": "Changing the functor on a truncated simplicial diagram",
+    "body": "<p>Fix \\(n\\in\\mathbb N\\) and functors \\(H,K\\colon\\mathcal C\\to\\mathcal D\\) with \\(\\tau\\colon H\\Rightarrow K\\). For \\(F\\colon\\Delta_{\\le n}^{\\mathrm{op}}\\to\\mathcal C\\) the induced map \\(HF\\Rightarrow KF\\) has component \\(\\tau_{F(c)}\\) at every \\(c\\in\\Delta_{\\le n}^{\\mathrm{op}}\\).</p>",
+    "proof": "<p>The component of a transformation after precomposition by \\(F\\) is evaluated at the corresponding object of \\(F\\). For \\(u\\colon c\\to d\\) in the opposite simplex category, naturality of \\(\\tau\\) at \\(F(u)\\) supplies the compatibility of \\(\\tau_{F(c)}\\) and \\(\\tau_{F(d)}\\).</p>"
   },
   {
     "id": "X008613N00209",
     "start": 520,
     "end": 521,
     "name": "CategoryTheory.SimplicialObject.Truncated.whiskering_obj_map_app",
-    "kind": "Lemma",
-    "title": "Functorial image of a truncated simplicial map",
-    "body": "<p>For H ∶ C → D and a map α ∶ X → Y of n-truncated simplicial objects in C, the component of H applied to α at c is H(α<sub>c</sub>).</p>",
-    "proof": "<p>Postcompose both diagrams by H. Applying H to each component of α gives the transformation between the composites and hence the asserted degree-c map.</p>"
+    "kind": "Theorem",
+    "title": "A functor applied to a truncated simplicial map",
+    "body": "<p>Let \\(F,G\\colon\\Delta_{\\le n}^{\\mathrm{op}}\\to\\mathcal C\\) and \\(\\alpha\\colon F\\Rightarrow G\\). For \\(H\\colon\\mathcal C\\to\\mathcal D\\) the induced simplicial map \\(HF\\Rightarrow HG\\) in degrees at most \\(n\\) has component \\(H(\\alpha_c)\\) at \\(c\\).</p>",
+    "proof": "<p>Postcomposition applies \\(H\\) to each arrow in the diagram of the transformation. In particular it takes the arrow \\(F(c)\\to G(c)\\) to \\(H(\\alpha_c)\\). Applying \\(H\\) to the naturality equations preserves those equations, giving the requisite simplicial map.</p>"
   },
   {
     "id": "X008613N00210",
     "start": 523,
     "end": 524,
     "name": "CategoryTheory.SimplicialObject.Truncated.whiskering_obj_obj_map",
-    "kind": "Lemma",
-    "title": "Structure arrows of a truncated simplicial composite",
-    "body": "<p>For an n-truncated simplicial object F and a functor H out of its target, the composite sends u in the opposite truncated simplex category to H(F(u)).</p>",
-    "proof": "<p>The underlying diagram is H ∘ F. Its map on arrows applies first F, which already incorporates the opposite indexing category, then H.</p>"
+    "kind": "Theorem",
+    "title": "The arrows in a truncated simplicial diagram",
+    "body": "<p>For \\(F\\colon\\Delta_{\\le n}^{\\mathrm{op}}\\to\\mathcal C\\), \\(H\\colon\\mathcal C\\to\\mathcal D\\) and \\(u\\colon c\\to d\\) in \\(\\Delta_{\\le n}^{\\mathrm{op}}\\), the arrow of the induced diagram at \\(u\\) is \\(H(F(u))\\).</p>",
+    "proof": "<p>The induced diagram is the composite \\(HF\\). The arrow \\(u\\) already belongs to the opposite category, so \\(F(u)\\) goes from \\(F(c)\\) to \\(F(d)\\). Applying \\(H\\) gives the stated arrow with no further change of direction.</p>"
   },
   {
     "id": "X008613N00211",
     "start": 526,
     "end": 527,
     "name": "CategoryTheory.SimplicialObject.Truncated.whiskering_obj_obj_obj",
-    "kind": "Lemma",
-    "title": "Terms of a truncated simplicial composite",
-    "body": "<p>For an n-truncated simplicial object F in C and H ∶ C → D the object in degree c of their composite is H(F(c)).</p>",
-    "proof": "<p>Postcomposition acts on objects by ordinary functor composition. Evaluate it at the truncated simplex c.</p>"
+    "kind": "Theorem",
+    "title": "The terms of a truncated simplicial diagram",
+    "body": "<p>Given \\(F\\colon\\Delta_{\\le n}^{\\mathrm{op}}\\to\\mathcal C\\) and \\(H\\colon\\mathcal C\\to\\mathcal D\\), the induced truncated diagram has value \\(H(F(c))\\) at every \\(c\\in\\Delta_{\\le n}^{\\mathrm{op}}\\).</p>",
+    "proof": "<p>The functor on truncated diagrams is defined by postcomposition with \\(H\\). On objects the composite evaluates \\(F\\) at \\(c\\) and then \\(H\\) at the resulting object of \\(\\mathcal C\\).</p>"
   },
   {
     "id": "X008613N00212",
     "start": 529,
     "end": 530,
     "name": "CategoryTheory.SimplicialObject.whiskering_map_app_app",
-    "kind": "Lemma",
-    "title": "Whiskering with a simplicial object",
-    "body": "<p>Given a natural transformation τ ∶ H → K of functors C → D and a simplicial object F in C, the component at c of the induced transformation H ∘ F → K ∘ F is τ<sub>F(c)</sub>.</p>",
-    "proof": "<p>Precomposition of a transformation with the diagram F evaluates its components along F. This gives the same rule as <a href=\"#X008613N00208\">the truncated construction</a> in all degrees.</p>"
+    "kind": "Theorem",
+    "title": "A natural transformation on simplicial objects",
+    "body": "<p>Suppose \\(H,K\\colon\\mathcal C\\to\\mathcal D\\) and \\(\\tau\\colon H\\Rightarrow K\\). For a simplicial object \\(F\\colon\\Delta^{\\mathrm{op}}\\to\\mathcal C\\), the induced simplicial map \\(HF\\Rightarrow KF\\) is \\(\\tau_{F(c)}\\) at each \\(c\\in\\Delta^{\\mathrm{op}}\\).</p>",
+    "proof": "<p>For an arrow \\(u\\colon c\\to d\\) of the indexing category, the square with vertical arrows \\(\\tau_{F(c)}\\) and \\(\\tau_{F(d)}\\) commutes by naturality at \\(F(u)\\). This is the family of arrows obtained by evaluating the transformation of postcomposition functors on \\(F\\).</p>"
   },
   {
     "id": "X008613N00213",
     "start": 532,
     "end": 533,
     "name": "CategoryTheory.SimplicialObject.whiskering_obj_map_app",
-    "kind": "Lemma",
-    "title": "Functorial image of a simplicial map",
-    "body": "<p>For H ∶ C → D and a morphism α of simplicial objects in C, the resulting map of simplicial objects in D has component H(α<sub>c</sub>) in degree c.</p>",
-    "proof": "<p>The definition of postcomposition applies the functor to each component morphism. This formula satisfies the simplicial compatibility conditions by preservation of composition.</p>"
+    "kind": "Theorem",
+    "title": "Taking the image of a simplicial map",
+    "body": "<p>Let \\(\\alpha\\colon F\\Rightarrow G\\) be a map of simplicial objects in \\(\\mathcal C\\) and \\(H\\colon\\mathcal C\\to\\mathcal D\\) a functor. The image map \\(HF\\Rightarrow HG\\) is given in degree \\(c\\) by \\(H(\\alpha_c)\\).</p>",
+    "proof": "<p>The component \\(\\alpha_c\\) is the arrow \\(F(c)\\to G(c)\\). Applying \\(H\\) at each degree takes it to \\(H(\\alpha_c)\\), and the images of the original commuting squares are commuting squares for the new diagrams. These are precisely the components of the induced map.</p>"
   },
   {
     "id": "X008613N00214",
     "start": 535,
     "end": 536,
     "name": "CategoryTheory.SimplicialObject.whiskering_obj_obj_map",
-    "kind": "Lemma",
-    "title": "Structure arrows of a simplicial composite",
-    "body": "<p>For a simplicial object F ∶ Δᵒᵖ → C and H ∶ C → D, the resulting simplicial object in D sends an arrow u of Δᵒᵖ to H(F(u)).</p>",
-    "proof": "<p>This is the arrow rule for the composite H ∘ F. It gives <a href=\"#X008613N00210\">the truncated formula</a> on restricting to any finite range of degrees.</p>"
+    "kind": "Theorem",
+    "title": "Images of simplicial structure maps",
+    "body": "<p>Let \\(F\\colon\\Delta^{\\mathrm{op}}\\to\\mathcal C\\) be simplicial and \\(H\\colon\\mathcal C\\to\\mathcal D\\) a functor. For every \\(u\\colon c\\to d\\) in \\(\\Delta^{\\mathrm{op}}\\), the structure map of the postcomposed object is \\(H(F(u))\\).</p>",
+    "proof": "<p>The structure map of \\(F\\) at the specified arrow runs from \\(F(c)\\) to \\(F(d)\\). The arrow part of the composite applies \\(H\\) to this map, giving \\(H(F(c))\\to H(F(d))\\) as stated.</p>"
   },
   {
     "id": "X008613N00215",
     "start": 538,
     "end": 539,
     "name": "CategoryTheory.SimplicialObject.whiskering_obj_obj_obj",
-    "kind": "Lemma",
-    "title": "Terms of a simplicial composite",
-    "body": "<p>For F ∶ Δᵒᵖ → C and H ∶ C → D, the simplicial object obtained by applying H to F has value H(F(c)) at c.</p>",
-    "proof": "<p>The object part of the composite functor is the composite of the object assignments. Evaluate at c.</p>"
+    "kind": "Theorem",
+    "title": "Images of the terms of a simplicial object",
+    "body": "<p>If \\(F\\) is a simplicial object of \\(\\mathcal C\\) and \\(H\\colon\\mathcal C\\to\\mathcal D\\) is a functor, the value at \\(c\\in\\Delta^{\\mathrm{op}}\\) of the induced simplicial object in \\(\\mathcal D\\) equals \\(H(F(c))\\).</p>",
+    "proof": "<p>By definition the induced object is \\(H\\circ F\\). Evaluation at \\(c\\) is consequently the application of the object map of \\(H\\) to the value of \\(F\\) there.</p>"
   },
   {
     "id": "X008613N00216",
     "start": 541,
     "end": 542,
     "name": "CategoryTheory.comp_apply'",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Composition in a concrete category",
-    "body": "<p>For morphisms f ∶ X → Y and g ∶ Y → Z in a concrete category and x in the underlying set of X, the underlying function of g ∘ f sends x to g(f(x)).</p>",
-    "proof": "<p>The forgetful functor to types preserves composition. Evaluation of the resulting composite of functions at x gives the formula.</p>"
+    "body": "<p>Let \\(\\mathcal C\\) be a concrete category. For morphisms \\(f\\colon X\\to Y\\) and \\(g\\colon Y\\to Z\\) and an element \\(x\\) of the underlying set of \\(X\\), one has \\((g\\circ f)(x)=g(f(x))\\).</p>",
+    "proof": "<p>The forgetful functor to sets preserves composition. Its image of \\(g\\circ f\\) is the composite of the underlying functions of \\(g\\) and \\(f\\). Evaluating that composite gives the equality.</p>"
   },
   {
     "id": "X008613N00217",
     "start": 544,
     "end": 545,
     "name": "CategoryTheory.hom_inv_id_apply",
-    "kind": "Lemma",
-    "title": "Evaluating an isomorphism and its inverse",
-    "body": "<p>For an isomorphism f ∶ X ≃ Y in a concrete category and x in X, f⁻¹(f(x)) = x.</p>",
-    "proof": "<p>Use <a href=\"#X008613N00216\">the rule for composition</a> and the identity f⁻¹ ∘ f = id<sub>X</sub>. Its underlying function fixes x.</p>"
+    "kind": "Theorem",
+    "title": "An isomorphism acts invertibly on elements",
+    "body": "<p>Let \\(u\\colon X\\simeq Y\\) be an isomorphism in a concrete category. For every \\(x\\) in the underlying set of \\(X\\), \\(u^{-1}(u(x))=x\\).</p>",
+    "proof": "<p>The composite \\(u^{-1}\\circ u\\) equals \\(1_X\\). Apply the <a href=\"#X008613N00216\">composition rule</a> to the left side and evaluate the identity on \\(x\\) on the right.</p>"
   },
   {
     "id": "X008613N00218",
     "start": 547,
     "end": 548,
     "name": "CategoryTheory.inv_hom_id_apply",
-    "kind": "Lemma",
-    "title": "Evaluating the inverse and then the isomorphism",
-    "body": "<p>For an isomorphism f ∶ X ≃ Y in a concrete category and y in Y, f(f⁻¹(y)) = y.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00217\">the inverse law on elements</a> to f⁻¹ at y.</p>"
+    "kind": "Theorem",
+    "title": "The other inverse identity on elements",
+    "body": "<p>If \\(u\\colon X\\simeq Y\\) is an isomorphism in a concrete category, then \\(u(u^{-1}(y))=y\\) for each \\(y\\) in the underlying set of \\(Y\\).</p>",
+    "proof": "<p>Evaluate \\(u\\circ u^{-1}=1_Y\\) at \\(y\\). By the <a href=\"#X008613N00216\">composition rule</a> its left side is \\(u(u^{-1}(y))\\), while its right side is \\(y\\).</p>"
   },
   {
     "id": "X008613N00219",
     "start": 550,
     "end": 551,
     "name": "CategoryTheory.mapPair_equifibered",
-    "kind": "Lemma",
-    "title": "Every transformation of discrete diagrams is equifibered",
-    "body": "<p>For a discrete category on any index set and diagrams F,G with common target, each natural transformation F → G has pullback naturality squares.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00203\">the discrete-diagram argument</a>. Each square comes from an identity, so its horizontal identity maps give the pullback property.</p>"
+    "kind": "Theorem",
+    "title": "Cartesian squares for families of arrows",
+    "body": "<p>Let \\(I\\) be a set, \\(F,G\\colon I_{\\mathrm{disc}}\\to\\mathcal C\\) two families of objects regarded as functors on the discrete category, and \\(\\alpha\\colon F\\Rightarrow G\\) a family of arrows. Then \\(\\alpha\\) is equifibered, so every naturality square is a pullback.</p>",
+    "proof": "<p>Apply the <a href=\"#X008613N00203\">discrete diagram criterion</a> to these two functors. Its sole requirement on the index is discreteness, which holds for \\(I_{\\mathrm{disc}}\\). In particular no condition on the individual arrows of \\(\\alpha\\) is required.</p>"
   },
   {
     "id": "X008613N00220",
     "start": 553,
     "end": 554,
     "name": "CharP.pi",
-    "kind": "Lemma",
-    "title": "Characteristic of a function semiring",
-    "body": "<p>If R is a semiring of characteristic p and I is nonempty, the pointwise semiring of functions I → R has characteristic p.</p>",
-    "proof": "<p>The image of n ∈ ℕ is the constant function with value n in R. As I is nonempty this function vanishes exactly when its value does, which is equivalent to p dividing n.</p>"
+    "kind": "Theorem",
+    "title": "The characteristic of a function semiring",
+    "body": "<p>Let \\(I\\) be a nonempty set, \\(R\\) a semiring and \\(p\\in\\mathbb N\\) such that \\(n\\cdot1_R=0\\) exactly when \\(p\\mid n\\) for all \\(n\\in\\mathbb N\\). Then the pointwise semiring \\(R^I\\) has the same characteristic \\(p\\).</p>",
+    "proof": "<p>The natural number \\(n\\) gives the constant function with value \\(n\\cdot1_R\\). If \\(p\\mid n\\) this is zero. Conversely if it is the zero function, evaluation at any chosen \\(i\\in I\\) gives \\(n\\cdot1_R=0\\), hence \\(p\\mid n\\). The chosen index is where nonemptiness enters.</p>"
   },
   {
     "id": "X008613N00221",
     "start": 556,
     "end": 557,
     "name": "CharP.pi'",
-    "kind": "Lemma",
-    "title": "Characteristic of a function ring",
-    "body": "<p>If R is a commutative ring of characteristic p and I is nonempty, the ring of functions I → R has characteristic p.</p>",
-    "proof": "<p>Forget the additive inverses and apply <a href=\"#X008613N00220\">the semiring calculation</a>. The test for characteristic uses the same natural-number multiples of the unit in both structures.</p>"
+    "kind": "Theorem",
+    "title": "The characteristic of a ring of functions",
+    "body": "<p>Let \\(R\\) be a commutative ring of characteristic \\(p\\in\\mathbb N\\) and \\(I\\) nonempty. The ring of all functions \\(I\\to R\\), with operations taken pointwise, has characteristic \\(p\\).</p>",
+    "proof": "<p>Forget the additive inverses of \\(R\\) and apply the <a href=\"#X008613N00220\">semiring result</a>. Addition, one and zero on the function ring are unchanged under this restriction, so the natural multiples of one vanish for precisely the same \\(n\\) as before.</p>"
   },
   {
     "id": "X008613N00222",
     "start": 559,
     "end": 560,
     "name": "CharTwo.CommRing.sq_inj",
-    "kind": "Lemma",
-    "title": "Equal squares in characteristic two",
-    "body": "<p>In a commutative ring of characteristic two without zero divisors, x² = y² if and only if x = y.</p>",
-    "proof": "<p>The identity (x − y)² = x² − y² holds in characteristic two. Equality of the squares therefore gives (x − y)² = 0. Since a product of two nonzero elements cannot be zero, x − y = 0. The converse follows by substitution.</p>"
+    "kind": "Theorem",
+    "title": "Equality of squares in characteristic two",
+    "body": "<p>Let \\(R\\) be a commutative ring of characteristic \\(2\\) without zero divisors. For \\(x,y\\in R\\) one has \\(x^2=y^2\\) if and only if \\(x=y\\).</p>",
+    "proof": "<p>Suppose \\(x^2=y^2\\). As \\(2=0\\) in \\(R\\), \\((x-y)^2=x^2-2xy+y^2=2y^2=0\\). The absence of zero divisors gives \\(x-y=0\\), hence \\(x=y\\). Substitution proves the reverse implication.</p>"
   },
   {
     "id": "X008613N00223",
     "start": 562,
     "end": 563,
     "name": "CharTwo.CommRing.sq_injective",
-    "kind": "Lemma",
-    "title": "Injectivity of squaring in characteristic two",
-    "body": "<p>In a commutative ring of characteristic two without zero divisors, x ↦ x² is injective.</p>",
-    "proof": "<p>The forward implication of <a href=\"#X008613N00222\">the equal-squares criterion</a> says exactly that equal images imply equal inputs.</p>"
+    "kind": "Theorem",
+    "title": "Injectivity of squaring",
+    "body": "<p>If \\(R\\) is a commutative ring of characteristic \\(2\\) without zero divisors, then \\(x\\mapsto x^2\\) is injective on \\(R\\).</p>",
+    "proof": "<p>Given any \\(x,y\\) with equal images, the <a href=\"#X008613N00222\">equality of squares criterion</a> gives \\(x=y\\). This is precisely injectivity.</p>"
   },
   {
     "id": "X008613N00224",
     "start": 565,
     "end": 566,
     "name": "ClosedSubmodule.mem_orthogonal_iff",
-    "kind": "Lemma",
-    "title": "Membership in the orthogonal complement of a closed subspace",
-    "body": "<p>Let E be an inner-product space over a real or complex scalar field. Let K be a closed linear subspace. A vector v belongs to the orthogonal complement of the underlying submodule if and only if it belongs to the closed orthogonal complement K<sup>⊥</sup>.</p>",
-    "proof": "<p>Both conditions require ⟨u,v⟩ = 0 for every u ∈ K. Each vanishing condition defines a closed set by continuity of the inner product, so forming the closed complement adds no condition on v.</p>"
+    "kind": "Theorem",
+    "title": "Orthogonality to a closed subspace",
+    "body": "<p>Let \\(E\\) be a real or complex inner product space, \\(K\\) a closed linear subspace and \\(v\\in E\\). Write \\(K_0\\) for its underlying linear subspace. Then \\(v\\in K_0^\\perp\\) if and only if \\(v\\in K^\\perp\\), where the latter complement is viewed as a closed subspace.</p>",
+    "proof": "<p>Both membership conditions require \\(\\langle x,v\\rangle=0\\) for every \\(x\\in K\\). Passing from \\(K\\) to its underlying subspace changes neither the elements tested nor the inner product. Thus the two predicates agree.</p>"
   },
   {
     "id": "X008613N00225",
     "start": 568,
     "end": 569,
     "name": "ClosedSubmodule.orthogonal_toSubmodule_eq",
-    "kind": "Lemma",
-    "title": "Forgetting closedness commutes with orthogonal complement",
-    "body": "<p>Let E be an inner-product space over a real or complex scalar field. For any closed linear subspace K, the submodule underlying K<sup>⊥</sup> equals the orthogonal complement of the submodule underlying K.</p>",
-    "proof": "<p>By <a href=\"#X008613N00224\">the membership criterion</a> the two submodules contain exactly the same vectors. Equality follows by extensionality.</p>"
+    "kind": "Theorem",
+    "title": "Forgetting closedness of an orthogonal complement",
+    "body": "<p>For a closed subspace \\(K\\) in a real or complex inner product space, let \\(K_0\\) denote the same subspace without its closedness data. Then \\((K^\\perp)_0=(K_0)^\\perp\\) as linear subspaces.</p>",
+    "proof": "<p>For each vector \\(v\\), membership of the left side means \\(v\\in K^\\perp\\). By the <a href=\"#X008613N00224\">membership criterion</a> this is equivalent to \\(v\\in(K_0)^\\perp\\). Equality of the subspaces follows by extensionality.</p>"
   },
   {
     "id": "X008613N00226",
     "start": 571,
     "end": 572,
     "name": "CoalgHom.End_toSemigroup_toMul_mul",
-    "kind": "Lemma",
-    "title": "Product of coalgebra endomorphisms",
-    "body": "<p>For a module A over a commutative semiring R with coalgebra structure maps, the product of two coalgebra endomorphisms f,g is f ∘ g.</p>",
-    "proof": "<p>Endomorphism multiplication is composition. The underlying linear map first applies g and then f, and the composite commutes with the structure maps because both factors do.</p>"
+    "kind": "Theorem",
+    "title": "The product of coalgebra endomorphisms",
+    "body": "<p>Let \\(R\\) be a commutative semiring and \\(A\\) an \\(R\\)-semimodule equipped with comultiplication and counit. For endomorphisms \\(\\varphi,\\psi\\) preserving these data, the endomorphism product satisfies \\(\\varphi\\psi=\\varphi\\circ\\psi\\).</p>",
+    "proof": "<p>The product on these endomorphisms is defined by composing the underlying linear maps. Composition preserves the given comultiplication and counit identities, and the two expressions take each \\(x\\) to \\(\\varphi(\\psi(x))\\).</p>"
   },
   {
     "id": "X008613N00227",
     "start": 574,
     "end": 575,
     "name": "CommGrpCat.forget_map",
-    "kind": "Lemma",
-    "title": "Forgetting a morphism of commutative groups",
-    "body": "<p>In any concrete category, in particular that of commutative groups, the forgetful functor sends a morphism f to the corresponding function on the underlying types.</p>",
-    "proof": "<p>The map part of the forgetful functor takes the underlying function of f and views it as a <a href=\"#X008613N00019\">morphism of types</a>. Both sides describe precisely this operation.</p>"
+    "kind": "Theorem",
+    "title": "The underlying function of a morphism",
+    "body": "<p>Let \\(U\\colon\\mathcal C\\to\\mathbf{Set}\\) be the forgetful functor of a concrete category. For \\(f\\colon X\\to Y\\), the arrow \\(U(f)\\) is the <a href=\"#X008613N00019\">set map</a> given by the underlying function of \\(f\\). In particular a homomorphism of commutative groups acts on elements by its original function.</p>",
+    "proof": "<p>The action of the forgetful functor on arrows takes a morphism to its underlying function viewed as an arrow of sets. Thus both functions take each \\(x\\) to \\(f(x)\\) and coincide.</p>"
   },
   {
     "id": "X008613N00228",
     "start": 577,
     "end": 578,
     "name": "CommMonCat.forget_map",
-    "kind": "Lemma",
-    "title": "Forgetting a morphism of commutative monoids",
-    "body": "<p>For any concrete category, including commutative monoids, the image of a morphism under the functor to types is its underlying function regarded as a morphism of types.</p>",
-    "proof": "<p>Use <a href=\"#X008613N00227\">the general description of the forgetful functor</a>. The additional monoid laws do not change the map on underlying elements.</p>"
+    "kind": "Theorem",
+    "title": "Forgetting the operation of a commutative monoid",
+    "body": "<p>For any concrete category \\(\\mathcal C\\) and morphism \\(f\\colon X\\to Y\\), forgetting the structure gives the set arrow \\(x\\mapsto f(x)\\). For commutative monoids this leaves the function of a monoid homomorphism unchanged.</p>",
+    "proof": "<p>The <a href=\"#X008613N00227\">underlying function formula</a> applies to every concrete category. Its evaluation at an element of the source identifies the image arrow with the original function, including for commutative monoids.</p>"
   },
   {
     "id": "X008613N00229",
     "start": 580,
     "end": 581,
     "name": "CommRingCat.epi_iff_tmul_eq_tmul",
-    "kind": "Lemma",
-    "title": "Epimorphisms of commutative rings and tensor products",
-    "body": "<p>A commutative ring map R → S is a categorical epimorphism if and only if the multiplication μ ∶ S ⊗<sub>R</sub> S → S is injective.</p>",
-    "proof": "<p>If R → S is epic, the maps s ↦ s ⊗ 1 and s ↦ 1 ⊗ s agree because they agree on R. Thus a ⊗ b = ab ⊗ 1. By additivity every tensor equals its product tensored with 1, proving injectivity. Conversely injectivity gives s ⊗ 1 = 1 ⊗ s. For maps u,v ∶ S → T agreeing on R, the balanced product a ⊗ b ↦ u(a)v(b) sends this identity to u(s) = v(s). Hence R → S is epic.</p>"
+    "kind": "Theorem",
+    "title": "Ring epimorphisms and the multiplication map",
+    "body": "<p>Let \\(S\\) be a commutative algebra over a commutative ring \\(R\\). The structure map \\(R\\to S\\) is an epimorphism of commutative rings if and only if multiplication \\(\\mu\\colon S\\otimes_R S\\to S\\) is injective.</p>",
+    "proof": "<p>The homomorphisms \\(i_1(s)=s\\otimes1\\) and \\(i_2(s)=1\\otimes s\\) agree on \\(R\\) by balancing. If the structure map is epic they are equal. Then \\(s\\otimes t=i_1(s)i_2(t)=i_1(st)\\), so \\(i_1\\mu\\) is the identity on pure tensors and hence on the tensor product. Thus \\(\\mu\\) is injective.</p><p>Conversely, if \\(\\mu\\) is injective then \\(\\mu i_1=\\mu i_2=1_S\\) implies \\(i_1=i_2\\). Given homomorphisms \\(u,v\\colon S\\to T\\) of commutative rings agreeing on \\(R\\), the rule \\(s\\otimes t\\mapsto u(s)v(t)\\) defines a homomorphism by the tensor universal property. Composing it with \\(i_1,i_2\\) gives \\(u,v\\) respectively, so \\(u=v\\). This proves epimorphy.</p>"
   },
   {
     "id": "X008613N00230",
     "start": 583,
     "end": 584,
     "name": "CommRingCat.forget_map",
-    "kind": "Lemma",
-    "title": "Forgetting a ring homomorphism",
-    "body": "<p>For any concrete category, in particular commutative rings, the forgetful functor takes f ∶ X → Y to the morphism of types defined by the underlying function of f.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00227\">the general formula for maps</a> to the chosen category. Evaluated on x this morphism has value f(x).</p>"
+    "kind": "Theorem",
+    "title": "Forgetting a commutative ring homomorphism",
+    "body": "<p>For any concrete category and any arrow \\(f\\colon X\\to Y\\), the forgetful functor sends \\(f\\) to its underlying function, regarded as a morphism of sets. In particular a commutative ring homomorphism gives this same function of the underlying sets.</p>",
+    "proof": "<p>By the <a href=\"#X008613N00227\">concrete forgetful functor formula</a>, the function obtained on forgetting takes \\(x\\) to \\(f(x)\\) for every element of the source. This determines the map of sets uniquely.</p>"
   },
   {
     "id": "X008613N00231",
     "start": 586,
     "end": 587,
     "name": "CommRingCat.forget_obj",
-    "kind": "Lemma",
-    "title": "The underlying type of a ring",
-    "body": "<p>In a concrete category such as commutative rings, applying the forgetful functor to X gives its underlying type.</p>",
-    "proof": "<p>This is the object assignment defining the forgetful functor. For a commutative ring it retains the carrier of the ring.</p>"
+    "kind": "Theorem",
+    "title": "The set underlying a commutative ring",
+    "body": "<p>For every object \\(X\\) of any concrete category, the value at \\(X\\) of its forgetful functor to sets is the underlying set of \\(X\\). In the category of commutative rings this is the set of ring elements.</p>",
+    "proof": "<p>A concrete structure specifies the carrier of each object. The object assignment of its forgetful functor is precisely this carrier, proving the stated equality.</p>"
   },
   {
     "id": "X008613N00232",
     "start": 589,
     "end": 590,
     "name": "CommSemiRingCat.forget_map",
-    "kind": "Lemma",
-    "title": "Forgetting a semiring homomorphism",
-    "body": "<p>In a concrete category such as commutative semirings, applying the forgetful functor to f gives its underlying function as a morphism of types.</p>",
-    "proof": "<p>This follows from <a href=\"#X008613N00227\">the map assignment for a concrete category</a>. In the semiring case the function is simply the action of the semiring homomorphism on elements.</p>"
+    "kind": "Theorem",
+    "title": "Forgetting a commutative semiring homomorphism",
+    "body": "<p>If \\(f\\colon X\\to Y\\) is an arrow of a concrete category, its image under the forgetful functor is the set map given by its underlying function. In particular this applies to a homomorphism of commutative semirings.</p>",
+    "proof": "<p>Use the <a href=\"#X008613N00227\">underlying function identity</a> on \\(f\\). The forgetful functor preserves the value at each element of the source, so the two arrows in sets coincide.</p>"
   },
   {
     "id": "X008613N00233",
     "start": 592,
     "end": 593,
     "name": "CommSemiRingCat.forget_obj",
-    "kind": "Lemma",
-    "title": "The underlying type of a semiring",
-    "body": "<p>For any concrete category, including commutative semirings, the image of X under the forgetful functor to types is the carrier of X.</p>",
-    "proof": "<p>Apply <a href=\"#X008613N00231\">the definition on objects</a>. Forgetting the specified operations leaves the underlying type.</p>"
+    "kind": "Theorem",
+    "title": "The set underlying a commutative semiring",
+    "body": "<p>For an arbitrary concrete category, the forgetful functor sends each object to its carrier set. For a commutative semiring the carrier is the set on which addition and multiplication were defined.</p>",
+    "proof": "<p>Apply the <a href=\"#X008613N00231\">object formula for the forgetful functor</a> in the given concrete category. The formula depends only on its assignment of underlying sets, so it applies equally to semirings.</p>"
   },
   {
     "id": "X008613N00234",
     "start": 595,
     "end": 596,
     "name": "CompleteLattice.IsCompactElement.directed_sSup_lt_of_lt",
-    "kind": "Lemma",
-    "title": "A directed supremum strictly below a compact element",
-    "body": "<p>Let k be compact in a complete lattice and S a nonempty directed subset whose members are strictly below k. Then sup S &lt; k.</p>",
-    "proof": "<p>The pointwise bounds make k an upper bound. If k ≤ sup S, compactness would supply x ∈ S with k ≤ x, contradicting x &lt; k. This proves strict inequality.</p>"
+    "kind": "Theorem",
+    "title": "A directed join strictly below a compact element",
+    "body": "<p>Let \\(k\\) be a compact element of a complete lattice \\(L\\). If \\(S\\subseteq L\\) is nonempty and directed upward and every \\(s\\in S\\) satisfies \\(s&lt;k\\), then \\(\\bigvee S&lt;k\\).</p>",
+    "proof": "<p>Every \\(s\\) lies below \\(k\\), hence \\(\\bigvee S\\le k\\). If \\(k\\le\\bigvee S\\), compactness applied to the nonempty directed set \\(S\\) gives \\(s\\in S\\) with \\(k\\le s\\), contradicting \\(s&lt;k\\). The bound is therefore strict.</p>"
   },
   {
     "id": "X008613N00235",
     "start": 598,
     "end": 599,
     "name": "CompleteLattice.IsSupClosedCompact.wellFoundedGT",
-    "kind": "Lemma",
-    "title": "Attained joins imply the ascending chain condition",
-    "body": "<p>Suppose every nonempty subset of a complete lattice closed under binary joins contains its supremum. Then the strict greater-than relation is well founded.</p>",
-    "proof": "<p>The range of an increasing sequence is nonempty and closed under binary joins, since the larger index realizes the join. Its supremum is therefore one of its terms. All later terms are equal to that term, so increasing sequences stabilize. This is the ascending chain criterion for well-foundedness of the reverse strict order.</p>"
+    "kind": "Theorem",
+    "title": "Attainment of joins forces stabilization",
+    "body": "<p>Suppose \\(L\\) is a complete lattice in which each nonempty subset closed under binary joins contains its supremum. Then the strict reverse order \\(&gt;\\) on \\(L\\) is well founded.</p>",
+    "proof": "<p>For an increasing sequence \\(a_0\\le a_1\\le\\cdots\\), the range is nonempty and closed under joins since \\(a_m\\vee a_n=a_{\\max(m,n)}\\). Its supremum is therefore \\(a_N\\) for some \\(N\\). For \\(m\\ge N\\) one has \\(a_N\\le a_m\\le a_N\\), so the sequence stabilizes. In particular no strictly increasing infinite sequence exists. If a nonempty subset had no maximal element, repeatedly choosing a larger one within it would give such a sequence. Thus every nonempty subset has a maximal element.</p>"
   },
   {
     "id": "X008613N00236",
     "start": 601,
     "end": 602,
     "name": "CompleteLattice.isCompactElement_finsetSup",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Finite joins of compact elements",
-    "body": "<p>In a complete lattice, the join of a finite family of compact elements is compact.</p>",
-    "proof": "<p>Suppose the join is below the supremum of a nonempty directed set S. For each term choose a member of S above it by compactness. By directedness a single member bounds all finitely many choices, and hence their join. For the empty family choose any member of S, which bounds the bottom element.</p>"
+    "body": "<p>Let \\(L\\) be a complete lattice, \\(I\\) a finite subset of a set \\(A\\) and \\(f\\colon A\\to L\\). If every \\(f(i)\\) with \\(i\\in I\\) is compact, then \\(\\bigvee_{i\\in I} f(i)\\) is compact.</p>",
+    "proof": "<p>Suppose this join lies below the supremum of a nonempty directed set \\(S\\). For each \\(i\\in I\\), compactness gives \\(s_i\\in S\\) with \\(f(i)\\le s_i\\). Directedness supplies a common upper bound in \\(S\\) for these finitely many \\(s_i\\), by successively taking bounds for pairs. When \\(I\\) is empty take any member of \\(S\\). In either case one member bounds the given join, as required.</p>"
   },
   {
     "id": "X008613N00237",
     "start": 604,
     "end": 605,
     "name": "CompleteLattice.isCompactElement_iff_exists_le_iSup_of_le_iSup",
-    "kind": "Lemma",
-    "title": "Finite witnesses for compactness",
-    "body": "<p>In a complete lattice k is compact precisely when every inequality k ≤ sup<sub>i∈I</sub> s<sub>i</sub> already holds with the supremum replaced by a finite subjoin, for all I in the lattice’s universe.</p>",
-    "proof": "<p>The finite subjoins form a nonempty directed set, including the empty join, with the same supremum as the family. Compactness yields a finite witness. Conversely index a nonempty directed set by its members and apply the asserted finite-witness property. A common upper bound for those finitely many members within the set is then above k, as required.</p>"
+    "kind": "Theorem",
+    "title": "Compactness by finite subfamilies",
+    "body": "<p>For an element \\(k\\) of a complete lattice \\(L\\), compactness is equivalent to the following condition. For every family \\((a_i)_{i\\in I}\\) indexed in the size universe of \\(L\\), if \\(k\\le\\bigvee_i a_i\\) then there is a finite \\(J\\subseteq I\\) with \\(k\\le\\bigvee_{i\\in J}a_i\\).</p>",
+    "proof": "<p>If \\(k\\) is compact, take the nonempty directed family of finite joins, including the empty join. Union of two finite index sets provides a common upper bound. Its supremum equals the full join, since each individual term occurs and every finite join is below the full one. Compactness gives a suitable finite join.</p><p>Conversely apply the finite-subfamily condition to the inclusion of a nonempty directed subset \\(S\\) whose supremum bounds \\(k\\). A finite subset has join above \\(k\\), and directedness bounds that finite subset by one member of \\(S\\). If the subset is empty, use any member of \\(S\\). Thus a single member bounds \\(k\\), proving compactness.</p>"
   },
   {
     "id": "X008613N00238",
     "start": 607,
     "end": 608,
     "name": "CompleteLattice.isSupClosedCompact_iff_wellFoundedGT",
-    "kind": "Lemma",
-    "title": "An order criterion for attained suprema",
-    "body": "<p>For a complete lattice, every nonempty subset closed under binary joins contains its supremum if and only if the strict greater-than relation is well founded.</p>",
-    "proof": "<p>The forward direction is <a href=\"#X008613N00235\">the ascending chain argument</a>. Conversely choose a maximal member m of a nonempty join-closed S by well-foundedness. For each x ∈ S, m ∨ x belongs to S and lies above m. Maximality forces m ∨ x = m, so m is the greatest element and equals sup S.</p>"
+    "kind": "Theorem",
+    "title": "When nonempty join-closed sets contain their supremum",
+    "body": "<p>In a complete lattice \\(L\\) the following are equivalent. Every nonempty subset closed under binary joins contains its supremum. The relation \\(&gt;\\) is well founded.</p>",
+    "proof": "<p>The <a href=\"#X008613N00235\">stabilization argument</a> proves the first condition implies the second. Conversely, suppose \\(&gt;\\) is well founded and \\(S\\) is nonempty and closed under joins. Choose a maximal \\(m\\in S\\). For any \\(s\\in S\\) we have \\(m\\vee s\\in S\\) and \\(m\\le m\\vee s\\), so maximality forces \\(m\\vee s=m\\). Thus \\(s\\le m\\). As \\(m\\) belongs to \\(S\\) and bounds it above, it is its supremum.</p>"
   },
   {
     "id": "X008613N00239",

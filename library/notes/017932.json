@@ -1,0 +1,332 @@
+[
+  {
+    "id": "X017932N00001",
+    "start": 10,
+    "end": 14,
+    "name": "LaurentSeries.exists_poleOrderLE_of_finite",
+    "kind": "Theorem",
+    "title": "A uniform bound divisible by the width",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(N&gt;0\\) an integer and \\((\\phi_i)_{i\\in I}\\) a finite family in \\(R((X))\\). There exists \\(a\\in\\mathbb N\\) such that every \\(\\phi_i\\) has <a href=\"#X015593N00002\">pole order at most</a> \\(aN\\).</p>",
+    "proof": "<p>For each \\(i\\) choose a <a href=\"#X015593N00003\">nonnegative bound</a> \\(A_i\\). Finiteness gives a common upper bound \\(a\\in\\mathbb N\\), with \\(a=0\\) permissible for the empty family. Now \\(A_i\\le a\\le aN\\), so <a href=\"#X015593N00008\">enlarging the bound</a> gives the assertion.</p>"
+  },
+  {
+    "id": "X017932N00002",
+    "start": 16,
+    "end": 17,
+    "name": "LaurentSeries.PoleOrderLE.smul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication preserves a pole bound",
+    "body": "<p>If \\(\\phi\\in R((X))\\) over a commutative ring has pole order at most \\(A\\in\\mathbb Z\\), then \\(c\\phi\\) has the same bound for every \\(c\\in R\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00010\">initial coefficient</a> in degree \\(-A\\) is multiplied by \\(c\\) and all earlier coefficients remain zero by the <a href=\"#X015593N00017\">scalar multiplication rule</a>. This gives the asserted bound even when the new coefficient vanishes.</p>"
+  },
+  {
+    "id": "X017932N00003",
+    "start": 19,
+    "end": 21,
+    "name": "LaurentSeries.PoleOrderLE.sum",
+    "kind": "Theorem",
+    "title": "A common pole bound for sums",
+    "body": "<p>Let \\((\\phi_i)_{i\\in s}\\) be a finite family in \\(R((X))\\) over a commutative ring. If each has pole order at most \\(A\\in\\mathbb Z\\), so does \\(\\sum_{i\\in s}\\phi_i\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00007\">zero series</a> satisfies every bound. Inductively add one summand at a time, using <a href=\"#X015593N00028\">stability under addition</a> with the common bound \\(A\\).</p>"
+  },
+  {
+    "id": "X017932N00004",
+    "start": 23,
+    "end": 25,
+    "name": "LaurentSeries.PoleOrderLE.prod",
+    "kind": "Theorem",
+    "title": "Adding pole bounds in a product",
+    "body": "<p>Suppose \\(\\phi_i\\in R((X))\\) over a commutative ring have pole orders at most \\(A_i\\in\\mathbb Z\\) for \\(i\\) in a finite set \\(s\\). Then \\(\\prod_{i\\in s}\\phi_i\\) has pole order at most \\(\\sum_{i\\in s} A_i\\).</p>",
+    "proof": "<p>The series \\(\\phi_i\\) vanish in degrees below \\(-A_i\\). The <a href=\"#X015593N00022\">formula for the initial term of a product</a> gives vanishing below \\(\\sum_i(-A_i)=-\\sum_iA_i\\), as required.</p>"
+  },
+  {
+    "id": "X017932N00005",
+    "start": 27,
+    "end": 34,
+    "name": "LaurentSeries.hasSum_coeff_mul_ofPowerSeries",
+    "kind": "Theorem",
+    "title": "Convolution against a power series",
+    "body": "<p>Let \\(R\\) be a commutative ring equipped with a topology. For \\(\\phi=\\sum_{j\\in\\mathbb Z}a_jX^j\\in R((X))\\), \\(g=\\sum_{m\\ge0}b_mX^m\\in R[[X]]\\) and \\(n\\in\\mathbb Z\\), the sum</p><div class=\"formula\">\\(\\sum_{m\\ge0}a_{n-m}b_m\\)</div><p>converges to the coefficient of \\(X^n\\) in \\(\\phi g\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X015593N00003\">pole bound</a> \\(A\\in\\mathbb N\\) for \\(\\phi\\). Outside \\(0\\le m&lt;\\max(n+A+1,0)\\) one has \\(n-m&lt;-A\\), so the summand vanishes. The series thus converges to its finite sum. Applying the <a href=\"#X013181N00006\">interval convolution formula</a> to \\(g\\phi\\) with lower bounds \\(0\\) and \\(-A\\) gives precisely that sum, including the case of an empty interval.</p>"
+  },
+  {
+    "id": "X017932N00006",
+    "start": 38,
+    "end": 40,
+    "name": "LaurentSeries.substXPow",
+    "kind": "Construction",
+    "title": "Replacing the parameter by a power",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(e\\) a positive integer. To model a change of width define the ring endomorphism</p><div class=\"formula\">\\(U_e\\colon R((X))\\longrightarrow R((X)),\\qquad \\sum_n a_nX^n\\longmapsto\\sum_n a_n X^{en}.\\)</div>",
+    "proof": "<p>Multiplication by \\(e\\) is additive and strictly increasing on \\(\\mathbb Z\\), hence injective and order preserving in both directions onto its image. Transporting supports along this embedding preserves their lower bounds, carries degree zero to zero and respects the convolution pairs because \\(ei+ej=e(i+j)\\). This is the Hahn series homomorphism induced by the embedding.</p>"
+  },
+  {
+    "id": "X017932N00007",
+    "start": 42,
+    "end": 43,
+    "name": "LaurentSeries.coeff_substXPow",
+    "kind": "Theorem",
+    "title": "Coefficients at the dilated exponents",
+    "body": "<p>For \\(e\\ge1\\), \\(f\\in R((X))\\) over a commutative ring and \\(n\\in\\mathbb Z\\), the coefficient of \\(X^{en}\\) in \\(U_e f\\) is the coefficient of \\(X^n\\) in \\(f\\).</p>",
+    "proof": "<p>In the <a href=\"#X017932N00006\">embedding of exponents</a>, the only preimage of \\(en\\) is \\(n\\), so the coefficient is carried unchanged.</p>"
+  },
+  {
+    "id": "X017932N00008",
+    "start": 45,
+    "end": 49,
+    "name": "LaurentSeries.coeff_substXPow_eq_ite",
+    "kind": "Theorem",
+    "title": "The full coefficient formula for substitution",
+    "body": "<p>For \\(e\\ge1\\), \\(f=\\sum_m a_m X^m\\in R((X))\\) over a commutative ring and \\(n\\in\\mathbb Z\\),</p><div class=\"formula\">\\([X^n] U_e f=\\begin{cases}a_{n/e}&amp;e\\mid n,\\\\0&amp;e\\nmid n.\\end{cases}\\)</div>",
+    "proof": "<p>If \\(e\\mid n\\), apply the <a href=\"#X017932N00007\">coefficient identity</a> to \\(n/e\\) and use \\(e(n/e)=n\\). Otherwise \\(n\\) lies outside the image of the exponent embedding, where the extended coefficients are zero.</p>"
+  },
+  {
+    "id": "X017932N00009",
+    "start": 51,
+    "end": 59,
+    "name": "LaurentSeries.substXPow_coe",
+    "kind": "Theorem",
+    "title": "Compatibility with expansion of power series",
+    "body": "<p>For a commutative ring \\(R\\), \\(g\\in R[[X]]\\) and \\(e\\ge1\\), the series \\(U_e g\\) in \\(R((X))\\) is the image of the power series \\(g(X^e)\\).</p>",
+    "proof": "<p>At an exponent \\(n&lt;0\\) both coefficients vanish, since any quotient \\(n/e\\) occurring in the <a href=\"#X017932N00008\">substitution formula</a> is negative. For \\(n\\ge0\\), divisibility and the quotient agree with those in \\(\\mathbb N\\), giving exactly the power series expansion coefficient. Equality follows coefficientwise.</p>"
+  },
+  {
+    "id": "X017932N00010",
+    "start": 61,
+    "end": 66,
+    "name": "LaurentSeries.StartsWith.substXPow",
+    "kind": "Theorem",
+    "title": "Initial terms under substitution",
+    "body": "<p>Let \\(R\\) be a commutative ring. If \\(\\phi\\in R((X))\\) <a href=\"#X015593N00009\">starts</a> in degree \\(n\\in\\mathbb Z\\) with coefficient \\(c\\), then \\(U_e\\phi\\) starts in degree \\(en\\) with coefficient \\(c\\) for \\(e\\ge1\\). Here the specified coefficient may vanish.</p>",
+    "proof": "<p>For \\(m&lt;en\\) a multiple of \\(e\\), one has \\(m/e&lt;n\\), while at other \\(m\\) the <a href=\"#X017932N00008\">coefficient formula</a> already gives zero. At \\(en\\) the <a href=\"#X017932N00007\">coefficient</a> is \\(c\\).</p>"
+  },
+  {
+    "id": "X017932N00011",
+    "start": 68,
+    "end": 71,
+    "name": "LaurentSeries.StartsWith.rescale",
+    "kind": "Theorem",
+    "title": "Rescaling the variable of a regular series",
+    "body": "<p>Suppose \\(g\\in R[[X]]\\) over a commutative ring, viewed in \\(R((X))\\), starts in degree \\(n\\ge0\\) with coefficient \\(c\\). For \\(\\zeta\\in R\\), \\(g(\\zeta X)\\) starts in degree \\(n\\) with coefficient \\(\\zeta^n c\\).</p>",
+    "proof": "<p>Negative coefficients vanish for both power series. For \\(0\\le m&lt;n\\) the old zero coefficient is multiplied by \\(\\zeta^m\\), and in degree \\(n\\) the same rule gives \\(\\zeta^n c\\).</p>"
+  },
+  {
+    "id": "X017932N00012",
+    "start": 73,
+    "end": 82,
+    "name": "LaurentSeries.coeff_pow_char",
+    "kind": "Theorem",
+    "title": "Frobenius on Laurent series",
+    "body": "<p>Let \\(R\\) be a commutative ring of prime characteristic \\(p\\). For \\(\\phi=\\sum_j a_j X^j\\in R((X))\\) and \\(n\\in\\mathbb Z\\),</p><div class=\"formula\">\\([X^n]\\phi^p=\\begin{cases}a_{n/p}^p&amp;p\\mid n,\\\\0&amp;p\\nmid n.\\end{cases}\\)</div>",
+    "proof": "<p>The injection of constants gives \\(R((X))\\) characteristic \\(p\\). Compare its Frobenius with \\(U_p\\) followed by <a href=\"#X013181N00011\">coefficientwise Frobenius</a> on \\(R\\). By <a href=\"#X013181N00010\">extensionality for Laurent series homomorphisms</a> it suffices to compare these maps on power series. There <a href=\"#X017932N00009\">substitution agrees with expansion</a> and the power series Frobenius identity says exactly that expansion by \\(p\\) followed by coefficientwise Frobenius gives the \\(p\\)th power. Taking the coefficient in degree \\(n\\) and using the <a href=\"#X017932N00008\">substitution formula</a> proves the claim.</p>"
+  },
+  {
+    "id": "X017932N00013",
+    "start": 94,
+    "end": 95,
+    "name": "Modular.eulerDerivative",
+    "kind": "Definition",
+    "title": "The Euler derivative",
+    "body": "<p>For a commutative ring \\(R\\) and \\(\\phi\\in R((X))\\) define \\(\\Theta\\phi=X\\,d\\phi/dX\\) using the formal Laurent series derivative. Multiplication by \\(X\\) restores the exponent lowered by differentiation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017932N00014",
+    "start": 97,
+    "end": 99,
+    "name": "Modular.coeff_eulerDerivative",
+    "kind": "Theorem",
+    "title": "Action on a single exponent",
+    "body": "<p>For every \\(\\phi\\in R((X))\\) over a commutative ring and \\(n\\in\\mathbb Z\\), \\([X^n]\\Theta\\phi=n[X^n]\\phi\\).</p>",
+    "proof": "<p>Multiplication by the monomial \\(X\\) selects the coefficient of degree \\(n-1\\) in the derivative. Formal differentiation gives \\(((n-1)+1)[X^n]\\phi=n[X^n]\\phi\\).</p>"
+  },
+  {
+    "id": "X017932N00015",
+    "start": 101,
+    "end": 107,
+    "name": "Modular.coeffSubring",
+    "kind": "Definition",
+    "title": "A prescribed ring of coefficients",
+    "body": "<p>For a subring \\(S\\) of a commutative ring \\(R\\), write \\(\\mathcal L(S)\\) for the subring of \\(R((X))\\) consisting of all \\(\\phi\\) with \\([X^n]\\phi\\in S\\) for every integer \\(n\\).</p>",
+    "proof": "<p>The coefficients of zero and one belong to \\(S\\). Addition and negation act coefficientwise. A coefficient of a product is a finite sum of products of coefficients of the factors, and hence belongs to \\(S\\) by its ring axioms.</p>"
+  },
+  {
+    "id": "X017932N00016",
+    "start": 109,
+    "end": 111,
+    "name": "Modular.single_mem_coeffSubring",
+    "kind": "Theorem",
+    "title": "Monomials over a subring",
+    "body": "<p>For \\(S\\subseteq R\\) a subring of a commutative ring, \\(c\\in S\\) and \\(n\\in\\mathbb Z\\), one has \\(cX^n\\in\\mathcal L(S)\\).</p>",
+    "proof": "<p>Every coefficient is either \\(c\\) or \\(0\\), both in \\(S\\), as required by the <a href=\"#X017932N00015\">definition</a>.</p>"
+  },
+  {
+    "id": "X017932N00017",
+    "start": 113,
+    "end": 115,
+    "name": "Modular.ofPowerSeries_mem_coeffSubring",
+    "kind": "Theorem",
+    "title": "Regular series over a subring",
+    "body": "<p>If \\(S\\) is a subring of a commutative ring \\(R\\) and \\(g\\in R[[X]]\\) has all coefficients in \\(S\\), its image in \\(R((X))\\) belongs to \\(\\mathcal L(S)\\).</p>",
+    "proof": "<p>The negative coefficients are zero, and those in nonnegative degrees are the given coefficients of \\(g\\). All lie in \\(S\\).</p>"
+  },
+  {
+    "id": "X017932N00018",
+    "start": 117,
+    "end": 121,
+    "name": "Modular.coeff_smul_mem",
+    "kind": "Theorem",
+    "title": "Integral coefficients and additive subgroups",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(T\\) an additive subgroup of \\(R\\) and \\(c\\in T\\). If \\(\\phi\\in\\mathcal L(\\mathbb Z\\cdot1_R)\\), then \\([X^n]\\,c\\phi\\in T\\) for every \\(n\\in\\mathbb Z\\).</p>",
+    "proof": "<p>Fix \\(n\\) and write \\([X^n]\\phi=k1_R\\) with \\(k\\in\\mathbb Z\\) since the coefficient belongs to the prime subring. The desired coefficient is \\(c(k1_R)=kc\\), an integer multiple of an element of \\(T\\).</p>"
+  },
+  {
+    "id": "X017932N00019",
+    "start": 123,
+    "end": 128,
+    "name": "Subring.zpow_mem_of_inv_mem",
+    "kind": "Theorem",
+    "title": "Integer powers in a subring",
+    "body": "<p>Let \\(S\\) be a subring of a field \\(K\\). If \\(x,x^{-1}\\in S\\), then \\(x^k\\in S\\) for every \\(k\\in\\mathbb Z\\), using the convention \\(0^{-1}=0\\).</p>",
+    "proof": "<p>Write \\(k=m\\) or \\(k=-m\\) with \\(m\\in\\mathbb N\\). Closure under natural powers applied respectively to \\(x\\) and to \\(x^{-1}\\) proves the claim since \\(x^{-m}=(x^{-1})^m\\).</p>"
+  },
+  {
+    "id": "X017932N00020",
+    "start": 130,
+    "end": 141,
+    "name": "LaurentSeries.StartsWith.inv_mem_coeffSubring",
+    "kind": "Theorem",
+    "title": "Inverting a series with unit leading coefficient",
+    "body": "<p>Let \\(S\\) be a subring of a field \\(K\\). Suppose \\(\\phi\\in\\mathcal L(S)\\) vanishes below degree \\(n\\in\\mathbb Z\\), has coefficient \\(c\\ne0\\) there in degree \\(n\\), and \\(c^{-1}\\in S\\). Then \\(\\phi^{-1}\\in\\mathcal L(S)\\).</p>",
+    "proof": "<p>By <a href=\"#X013181N00022\">lifting the coefficients</a> through \\(S\\hookrightarrow K\\), write \\(\\phi\\) as the image of \\(g\\in S((X))\\). Injectivity gives vanishing below \\(n\\) in \\(g\\) and its degree \\(n\\) coefficient maps to \\(c\\). This coefficient is a unit of \\(S\\) with inverse represented by \\(c^{-1}\\). Therefore \\(g\\) has <a href=\"#X015593N00025\">order \\(n\\)</a> and a unit leading coefficient. The Hahn series unit criterion makes \\(g\\) a unit in \\(S((X))\\). Its inverse maps to the inverse of \\(\\phi\\), so every coefficient of \\(\\phi^{-1}\\) lies in \\(S\\).</p>"
+  },
+  {
+    "id": "X017932N00021",
+    "start": 143,
+    "end": 145,
+    "name": "Modular.substXPow_mem_coeffSubring",
+    "kind": "Theorem",
+    "title": "Substitution preserves the coefficient ring",
+    "body": "<p>Let \\(S\\) be a subring of a commutative ring \\(R\\). For \\(\\phi\\in\\mathcal L(S)\\) and an integer \\(e&gt;0\\), one has \\(U_e\\phi\\in\\mathcal L(S)\\).</p>",
+    "proof": "<p>By the <a href=\"#X017932N00008\">coefficient formula</a> each new coefficient is either zero or an old coefficient, in either case in \\(S\\).</p>"
+  },
+  {
+    "id": "X017932N00022",
+    "start": 147,
+    "end": 151,
+    "name": "Modular.mapRingHom_eq_self_of_mem_coeffSubring_bot",
+    "kind": "Theorem",
+    "title": "Endomorphisms fix integral series",
+    "body": "<p>If \\(\\phi\\in R((X))\\) has coefficients in \\(\\mathbb Z\\cdot1_R\\) for a commutative ring \\(R\\), every ring endomorphism \\(\\sigma\\) of \\(R\\) fixes \\(\\phi\\) under the <a href=\"#X013181N00011\">action on coefficients</a>.</p>",
+    "proof": "<p>Each coefficient equals \\(m1_R\\) for some \\(m\\in\\mathbb Z\\). Such an element is fixed by \\(\\sigma\\) since it preserves \\(1\\), addition and negation. Thus all coefficients are unchanged.</p>"
+  },
+  {
+    "id": "X017932N00023",
+    "start": 159,
+    "end": 160,
+    "name": "Modular.stdAddChar_eq_pow",
+    "kind": "Theorem",
+    "title": "The standard additive character as a power",
+    "body": "<p>For \\(N\\ge1\\), write \\(e_N(t)=\\exp(2\\pi i\\widetilde t/N)\\) for the standard character of \\(\\mathbb Z/N\\mathbb Z\\), with \\(\\widetilde t\\) the least nonnegative representative. For every \\(t\\), \\(e_N(t)=e_N(1)^{\\widetilde t}\\).</p>",
+    "proof": "<p>In \\(\\mathbb Z/N\\mathbb Z\\), the sum of \\(\\widetilde t\\) copies of \\(1\\) is \\(t\\). Apply the additive character, which carries sums to products.</p>"
+  },
+  {
+    "id": "X017932N00024",
+    "start": 162,
+    "end": 165,
+    "name": "Modular.stdAddChar_natCast_mul",
+    "kind": "Theorem",
+    "title": "Compatibility on changing the modulus",
+    "body": "<p>For positive integers \\(N,a\\) and any \\(t\\in\\mathbb Z\\), one has \\(e_{Na}(at)=e_N(t)\\), reducing each argument at its indicated modulus.</p>",
+    "proof": "<p>For an integer argument the exponential formula can use the integer itself, since changing it by a multiple of the modulus has no effect. Cancelling \\(a\\ne0\\) gives \\(2\\pi i(at)/(Na)=2\\pi it/N\\).</p>"
+  },
+  {
+    "id": "X017932N00025",
+    "start": 167,
+    "end": 170,
+    "name": "Modular.eq_zero_of_eq_stdAddChar_mul",
+    "kind": "Theorem",
+    "title": "Vanishing outside the invariant exponents",
+    "body": "<p>Let \\(N\\ge1\\) and \\(m\\in\\mathbb Z\\) with \\(N\\nmid m\\). If \\(z\\in\\mathbb C\\) satisfies \\(z=e_N(m)z\\), then \\(z=0\\).</p>",
+    "proof": "<p>Primitivity of the standard character on the cyclic group gives \\(e_N(m)=1\\) exactly when \\(m\\) is zero modulo \\(N\\). Hence \\(1-e_N(m)\\ne0\\), and \\((1-e_N(m))z=0\\) forces \\(z=0\\).</p>"
+  },
+  {
+    "id": "X017932N00026",
+    "start": 173,
+    "end": 175,
+    "name": "Modular.isPrimitiveRoot_stdAddChar",
+    "kind": "Theorem",
+    "title": "The primitive root at one",
+    "body": "<p>For each \\(N\\ge1\\), \\(\\zeta_N=e_N(1)\\) is a primitive \\(N\\)th root of unity.</p>",
+    "proof": "<p>The integer argument formula gives \\(\\zeta_N=\\exp(2\\pi i/N)\\). Its \\(k\\)th power is \\(1\\) precisely when \\(k/N\\) is integral, so its order is \\(N\\).</p>"
+  },
+  {
+    "id": "X017932N00027",
+    "start": 178,
+    "end": 179,
+    "name": "Modular.cyclotomicExponent",
+    "kind": "Definition",
+    "title": "The cyclotomic exponent modulo the level",
+    "body": "<p>For \\(N\\ge1\\) and a field automorphism \\(\\sigma\\) of \\(\\mathbb C\\), let \\(\\chi_N(\\sigma)\\in\\mathbb Z/N\\mathbb Z\\) be the residue underlying its modular cyclotomic character. The group \\(\\mu_N(\\mathbb C)\\) has \\(N\\) elements, so the character gives the power by which \\(\\sigma\\) acts on these roots.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017932N00028",
+    "start": 182,
+    "end": 182,
+    "name": "Modular.isUnit_cyclotomicExponent",
+    "kind": "Theorem",
+    "title": "Invertibility of the cyclotomic exponent",
+    "body": "<p>For every positive integer \\(N\\) and automorphism \\(\\sigma\\) of \\(\\mathbb C\\), \\(\\chi_N(\\sigma)\\) is a unit modulo \\(N\\).</p>",
+    "proof": "<p>The <a href=\"#X017932N00027\">defining character</a> takes values in the unit group of \\(\\mathbb Z/N\\mathbb Z\\). Its inverse there witnesses invertibility of the underlying residue.</p>"
+  },
+  {
+    "id": "X017932N00029",
+    "start": 184,
+    "end": 188,
+    "name": "Modular.map_stdAddChar",
+    "kind": "Theorem",
+    "title": "Galois action on the standard character",
+    "body": "<p>For \\(N\\ge1\\), \\(\\sigma\\in\\operatorname{Aut}(\\mathbb C)\\) and \\(t\\in\\mathbb Z/N\\mathbb Z\\),</p><div class=\"formula\">\\(\\sigma(e_N(t))=e_N\\bigl(\\chi_N(\\sigma)t\\bigr).\\)</div>",
+    "proof": "<p>Since \\(Nt=0\\), one has \\(e_N(t)^N=e_N(0)=1\\). Apply the cyclotomic character property to this root. Raising the value of the character to the power represented by \\(\\chi_N(\\sigma)\\) multiplies its argument by that residue, giving the formula.</p>"
+  },
+  {
+    "id": "X017932N00030",
+    "start": 190,
+    "end": 192,
+    "name": "Modular.cyclotomicExponent_eq",
+    "kind": "Theorem",
+    "title": "Reading the exponent from a primitive root",
+    "body": "<p>Let \\(N&gt;0\\), \\(\\sigma\\in\\operatorname{Aut}(\\mathbb C)\\) and \\(l\\in\\mathbb N\\). If \\(\\sigma(e_N(1))=e_N(1)^l\\), then \\(\\chi_N(\\sigma)=l\\) in \\(\\mathbb Z/N\\mathbb Z\\).</p>",
+    "proof": "<p>The <a href=\"#X017932N00029\">action formula</a> at \\(1\\) gives \\(e_N(\\chi_N(\\sigma))=e_N(l)\\) by additivity. Injectivity of \\(e_N\\) on the cyclic group identifies the residues.</p>"
+  },
+  {
+    "id": "X017932N00031",
+    "start": 195,
+    "end": 195,
+    "name": "Modular.cyclotomicIntegers",
+    "kind": "Definition",
+    "title": "Cyclotomic integers of a given level",
+    "body": "<p>For \\(N\\ge1\\), let \\(\\mathcal O_N=\\mathbb Z[\\zeta_N]\\subset\\mathbb C\\) be the smallest subring containing the <a href=\"#X017932N00026\">standard primitive root</a>. This ring records the factors introduced by translations of a local parameter.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017932N00032",
+    "start": 197,
+    "end": 198,
+    "name": "Modular.stdAddChar_mem_cyclotomicIntegers",
+    "kind": "Theorem",
+    "title": "Character values are cyclotomic integers",
+    "body": "<p>For \\(N\\ge1\\) and \\(t\\in\\mathbb Z/N\\mathbb Z\\), \\(e_N(t)\\in\\mathcal O_N\\).</p>",
+    "proof": "<p>The generator \\(\\zeta_N\\) belongs to the <a href=\"#X017932N00031\">generated subring</a>. That subring contains every natural power of it, in particular the <a href=\"#X017932N00023\">power representing \\(e_N(t)\\)</a>.</p>"
+  },
+  {
+    "id": "X017932N00033",
+    "start": 200,
+    "end": 204,
+    "name": "Modular.cyclotomicIntegers_le",
+    "kind": "Theorem",
+    "title": "Valuation rings contain the cyclotomic integers",
+    "body": "<p>For every positive integer \\(N\\) and every valuation subring \\(V\\) of \\(\\mathbb C\\), one has \\(\\mathcal O_N\\subseteq V\\).</p>",
+    "proof": "<p>Let \\(v\\) denote its multiplicative valuation. Since \\(\\zeta_N^N=1\\), one has \\(v(\\zeta_N)^N=1\\), hence \\(v(\\zeta_N)\\le1\\) as \\(N&gt;0\\). Thus \\(\\zeta_N\\in V\\) and the <a href=\"#X017932N00031\">subring it generates</a> is contained in \\(V\\).</p>"
+  }
+]

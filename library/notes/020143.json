@@ -5,8 +5,8 @@
     "end": 14,
     "name": "EuclideanCone.IsConeEmbedding",
     "kind": "Definition",
-    "title": "Embeddings of CAT(0) cones",
-    "body": "<p>A map j ∶ Y → X of <a href=\"#X013150N00003\">CAT(0) cones</a> is a <i>cone embedding</i> when it preserves the pairing,</p><div class=\"formula\">⟨j(y),j(y′)⟩ = ⟨y,y′⟩ for every y,y′ ∈ Y.</div>",
+    "title": "Cone embeddings",
+    "body": "<p>For <a href=\"#X013150N00003\">CAT\\((0)\\) cones</a> \\(Y,X\\), a map \\(j:Y\\to X\\) is a cone embedding if</p><div class=\"formula\">\\(\\langle j(y),j(y')\\rangle=\\langle y,y'\\rangle\\qquad(y,y'\\in Y).\\)</div><p>This definition specifies preservation of a single pairing. The metric and the cone operations can then be recovered from it.</p>",
     "proof": ""
   },
   {
@@ -14,100 +14,100 @@
     "start": 21,
     "end": 22,
     "name": "EuclideanCone.IsConeEmbedding.isometry",
-    "kind": "Lemma",
-    "title": "A cone embedding preserves distance",
-    "body": "<p>Every <a href=\"#X020143N00001\">cone embedding</a> j is an isometry.</p>",
-    "proof": "<p>By <a href=\"#X013150N00015\">the distance formula</a> and <a href=\"#X013150N00013\">self-pairing</a>, the squared distance between two points is the sum of their self-pairings minus twice their mutual pairing. All three are preserved by j. Nonnegativity of distance gives preservation of the distances themselves.</p>"
+    "kind": "Theorem",
+    "title": "An embedding is an isometry",
+    "body": "<p>For a <a href=\"#X020143N00001\">cone embedding</a> \\(j:Y\\to X\\) of CAT\\((0)\\) cones, \\(d(j(y),j(y'))=d(y,y')\\) for all \\(y,y'\\in Y\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00015\">squared distance</a> and <a href=\"#X013150N00013\">the diagonal formula</a>,</p><div class=\"formula\">\\(d(j(y),j(y'))^2=\\langle j(y),j(y)\\rangle+\\langle j(y'),j(y')\\rangle-2\\langle j(y),j(y')\\rangle.\\)</div><p>Preservation of all three pairings gives \\(d(y,y')^2\\). Both distances are nonnegative, so they agree.</p>"
   },
   {
     "id": "X020143N00003",
     "start": 24,
     "end": 25,
     "name": "EuclideanCone.IsConeEmbedding.norm_map",
-    "kind": "Lemma",
-    "title": "A cone embedding preserves the norm",
-    "body": "<p>For a cone embedding j, ‖j(y)‖ = ‖y‖ for every y.</p>",
-    "proof": "<p>The squares are the self-pairings by <a href=\"#X013150N00013\">the norm identity</a> and agree by <a href=\"#X020143N00001\">the embedding hypothesis</a>. The norms are nonnegative.</p>"
+    "kind": "Theorem",
+    "title": "Preservation of the radial norm",
+    "body": "<p>For a <a href=\"#X020143N00001\">cone embedding</a> \\(j:Y\\to X\\), \\(\\lVert j(y)\\rVert=\\lVert y\\rVert\\) for every \\(y\\in Y\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00013\">the diagonal formula</a>, the squares of these norms are \\(\\langle j(y),j(y)\\rangle\\) and \\(\\langle y,y\\rangle\\). They agree by hypothesis, and taking nonnegative square roots proves equality.</p>"
   },
   {
     "id": "X020143N00004",
     "start": 27,
     "end": 28,
     "name": "EuclideanCone.IsConeEmbedding.isNormPreservingContraction",
-    "kind": "Lemma",
-    "title": "The contraction attached to an embedding",
-    "body": "<p>A cone embedding is a <a href=\"#X015569N00013\">norm-preserving contraction</a>.</p>",
-    "proof": "<p>Use <a href=\"#X020143N00003\">norm preservation</a> and weaken <a href=\"#X020143N00002\">equality of distances</a> to the required inequality.</p>"
+    "kind": "Theorem",
+    "title": "An embedding is a norm-preserving contraction",
+    "body": "<p>Every cone embedding \\(j:Y\\to X\\) is a <a href=\"#X015569N00013\">norm-preserving contraction</a>.</p>",
+    "proof": "<p>The <a href=\"#X020143N00003\">radial norms are preserved</a>, and by <a href=\"#X020143N00002\">isometry</a>, \\(d(j(y),j(y'))=d(y,y')\\) for all inputs. Equality implies the distance inequality required of a contraction.</p>"
   },
   {
     "id": "X020143N00005",
     "start": 30,
     "end": 30,
     "name": "EuclideanCone.IsConeEmbedding.map_smul",
-    "kind": "Lemma",
-    "title": "Embedding and dilation",
-    "body": "<p>For a cone embedding j and c ≥ 0 one has j(cy) = c j(y).</p>",
-    "proof": "<p>Apply <a href=\"#X015569N00015\">homogeneity of norm-preserving contractions</a> to <a href=\"#X020143N00004\">the contraction carried by j</a>.</p>"
+    "kind": "Theorem",
+    "title": "Embeddings respect dilations",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\), \\(c\\ge0\\) and \\(y\\in Y\\), \\(j(cy)=cj(y)\\).</p>",
+    "proof": "<p>By <a href=\"#X020143N00004\">the contraction property</a>, \\(j\\) satisfies the hypotheses for <a href=\"#X015569N00015\">preservation of dilations</a>. Applying that result at \\(c,y\\) gives the claimed equality.</p>"
   },
   {
     "id": "X020143N00006",
     "start": 32,
     "end": 32,
     "name": "EuclideanCone.IsConeEmbedding.map_zero",
-    "kind": "Lemma",
-    "title": "Embedding and the apex",
-    "body": "<p>A cone embedding j satisfies j(0) = 0.</p>",
-    "proof": "<p>Use <a href=\"#X020143N00004\">the associated contraction</a> and <a href=\"#X015569N00016\">preservation of the apex</a>.</p>"
+    "kind": "Theorem",
+    "title": "Embeddings preserve the apex",
+    "body": "<p>A cone embedding \\(j:Y\\to X\\) maps \\(0\\) to \\(0\\).</p>",
+    "proof": "<p>The map is a <a href=\"#X020143N00004\">norm-preserving contraction</a>. By <a href=\"#X015569N00016\">the apex property</a> of these maps its value at the apex of \\(Y\\) is the apex of \\(X\\).</p>"
   },
   {
     "id": "X020143N00007",
     "start": 34,
     "end": 35,
     "name": "EuclideanCone.IsConeEmbedding.map_coneAdd",
-    "kind": "Lemma",
-    "title": "Embedding and cone addition",
-    "body": "<p>A cone embedding j satisfies j(y ∔ y′) = j(y) ∔ j(y′).</p>",
-    "proof": "<p>By <a href=\"#X020143N00004\">the contraction property</a> we may use <a href=\"#X015569N00018\">the additive pair criterion</a>. The required upper bound on the image pairing holds with equality by <a href=\"#X020143N00001\">the embedding definition</a>.</p>"
+    "kind": "Theorem",
+    "title": "Embeddings preserve binary cone sums",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. For all \\(y,y'\\in Y\\),</p><div class=\"formula\">\\(j(y\\dotplus y')=j(y)\\dotplus j(y').\\)</div>",
+    "proof": "<p>By <a href=\"#X020143N00004\">the contraction property</a> the <a href=\"#X015569N00018\">sum preservation criterion</a> applies as soon as \\(\\langle j(y),j(y')\\rangle\\le\\langle y,y'\\rangle\\). This inequality holds with equality by <a href=\"#X020143N00001\">the embedding condition</a>.</p>"
   },
   {
     "id": "X020143N00008",
     "start": 37,
     "end": 38,
     "name": "EuclideanCone.IsConeEmbedding.isOpposite",
-    "kind": "Lemma",
-    "title": "Embedding an opposite pair",
-    "body": "<p>If n,n′ are <a href=\"#X017898N00001\">opposite</a> then j(n),j(n′) are opposite under any cone embedding j.</p>",
-    "proof": "<p>By <a href=\"#X020143N00007\">addition preservation</a> their sum is j(n ∔ n′) = j(0), which is 0 by <a href=\"#X020143N00006\">apex preservation</a>.</p>"
+    "kind": "Theorem",
+    "title": "Images of opposite pairs",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\), if \\(n,n'\\in Y\\) are <a href=\"#X017898N00001\">opposite</a>, then \\(j(n)\\) and \\(j(n')\\) are opposite in \\(X\\).</p>",
+    "proof": "<p>By <a href=\"#X020143N00007\">preservation of sums</a> and <a href=\"#X020143N00006\">of the apex</a>, \\(j(n)\\dotplus j(n')=j(n\\dotplus n')=j(0)=0\\). This is the defining condition for opposition.</p>"
   },
   {
     "id": "X020143N00009",
     "start": 40,
     "end": 41,
     "name": "EuclideanCone.IsConeEmbedding.comp",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Composition of cone embeddings",
-    "body": "<p>If i ∶ Z → Y and j ∶ Y → X are cone embeddings then j ∘ i is a cone embedding.</p>",
-    "proof": "<p>First replace the pairing of j(i(z)),j(i(z′)) by that of i(z),i(z′), then by the pairing of z,z′ using <a href=\"#X020143N00001\">preservation of pairings</a> twice.</p>"
+    "body": "<p>For CAT\\((0)\\) cones \\(Z,Y,X\\) and <a href=\"#X020143N00001\">cone embeddings</a> \\(i:Z\\to Y\\), \\(j:Y\\to X\\), the composite \\(j\\circ i\\) is a cone embedding.</p>",
+    "proof": "<p>For \\(z,z'\\in Z\\) apply the pairing identity first to \\(j\\) and then to \\(i\\). It gives \\(\\langle j(i(z)),j(i(z'))\\rangle=\\langle i(z),i(z')\\rangle=\\langle z,z'\\rangle\\).</p>"
   },
   {
     "id": "X020143N00010",
     "start": 43,
     "end": 46,
     "name": "EuclideanCone.IsConeEmbedding.isSubcone_range",
-    "kind": "Lemma",
-    "title": "Image of a cone embedding",
-    "body": "<p>The image of a cone embedding j is a <a href=\"#X015569N00019\">subcone</a>.</p>",
-    "proof": "<p>By <a href=\"#X020143N00006\">the apex identity</a> it contains 0. For an image point j(y), its c-dilate is j(cy) by <a href=\"#X020143N00005\">homogeneity</a>. For two image points their sum is j(y ∔ y′) by <a href=\"#X020143N00007\">additivity</a>. These are exactly the three subcone conditions.</p>"
+    "kind": "Theorem",
+    "title": "The image is a subcone",
+    "body": "<p>For any cone embedding \\(j:Y\\to X\\), its range \\(j(Y)\\) is a <a href=\"#X015569N00019\">subcone</a> of \\(X\\).</p>",
+    "proof": "<p>By <a href=\"#X020143N00006\">preservation of the apex</a>, \\(0=j(0)\\) belongs to the range. For \\(c\\ge0\\) and \\(y,y'\\in Y\\), <a href=\"#X020143N00005\">dilation preservation</a> gives \\(cj(y)=j(cy)\\) and <a href=\"#X020143N00007\">sum preservation</a> gives \\(j(y)\\dotplus j(y')=j(y\\dotplus y')\\). These exhibit preimages for both operations.</p>"
   },
   {
     "id": "X020143N00011",
     "start": 48,
     "end": 52,
     "name": "EuclideanCone.IsConeEmbedding.exists_isGradientOn_inner",
-    "kind": "Proposition",
-    "title": "Gradient of pairing with an ambient point",
-    "body": "<p>Let j ∶ Y → X be a cone embedding and x ∈ X. The function F<sub>x</sub>(y) = ⟨x,j(y)⟩ has a <a href=\"#X017897N00001\">gradient</a> on all of Y.</p>",
-    "proof": "<p>The function is continuous by <a href=\"#X020143N00002\">isometry</a> and <a href=\"#X013150N00024\">continuity of pairing</a>. The <a href=\"#X013150N00049\">Cauchy–Schwarz upper bound</a> and <a href=\"#X020143N00003\">norm preservation</a> give F<sub>x</sub>(y) ≤ ‖x‖‖y‖. It is homogeneous by <a href=\"#X020143N00005\">dilation preservation</a> and <a href=\"#X013150N00017\">right homogeneity</a>. It is superadditive by <a href=\"#X020143N00007\">addition preservation</a> and <a href=\"#X013150N00029\">pairing superadditivity</a>. Apply <a href=\"#X017897N00005\">the gradient existence theorem</a>.</p>"
+    "kind": "Theorem",
+    "title": "A gradient of the pulled-back pairing",
+    "body": "<p>Given a cone embedding \\(j:Y\\to X\\) and \\(x\\in X\\), the function \\(f_x:Y\\to\\mathbf R\\) given by \\(f_x(y)=\\langle x,j(y)\\rangle\\) has a <a href=\"#X017897N00001\">gradient</a> on all of \\(Y\\).</p>",
+    "proof": "<p>The <a href=\"#X020143N00002\">isometry</a> \\(j\\) is continuous, so <a href=\"#X013150N00024\">continuity of the pairing</a> gives continuity of \\(f_x\\). The <a href=\"#X013150N00049\">upper Cauchy inequality</a> and <a href=\"#X020143N00003\">norm preservation</a> show \\(f_x(y)\\le\\lVert x\\rVert\\lVert y\\rVert\\). Using <a href=\"#X020143N00005\">preservation of dilations</a> and <a href=\"#X013150N00017\">right homogeneity</a> gives \\(f_x(cy)=c f_x(y)\\) for \\(c\\ge0\\). By <a href=\"#X020143N00007\">sum preservation</a> and <a href=\"#X013150N00029\">superadditivity of the pairing</a>, \\(f_x(y\\dotplus y')\\ge f_x(y)+f_x(y')\\). All assumptions of <a href=\"#X017897N00005\">gradient existence</a> thus hold on \\(Y\\).</p>"
   },
   {
     "id": "X020143N00012",
@@ -115,8 +115,8 @@
     "end": 54,
     "name": "EuclideanCone.IsConeEmbedding.nearest",
     "kind": "Definition",
-    "title": "Nearest-point coordinate in the source cone",
-    "body": "<p>For j ∶ Y → X a cone embedding and x ∈ X, write p(x) ∈ Y for a <a href=\"#X020143N00011\">chosen gradient of F<sub>x</sub></a>. The actual point in the embedded image is j(p(x)). Gradients are <a href=\"#X017897N00004\">unique</a>.</p>",
+    "title": "Projection associated with an embedding",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\), define \\(p_j:X\\to Y\\) by taking \\(p_j(x)\\) to be <a href=\"#X020143N00011\">a gradient of the pulled-back pairing</a> \\(y\\mapsto\\langle x,j(y)\\rangle\\) on \\(Y\\). By <a href=\"#X017897N00004\">uniqueness of gradients</a> this specifies a point of \\(Y\\) independently of the choice. Its image under \\(j\\) will give the nearest point in the embedded cone.</p>",
     "proof": ""
   },
   {
@@ -124,30 +124,30 @@
     "start": 56,
     "end": 56,
     "name": "EuclideanCone.IsConeEmbedding.isGradientOn_nearest",
-    "kind": "Lemma",
-    "title": "Gradient property of the selected point",
-    "body": "<p>For every x ∈ X the point p(x) is a gradient of y ↦ ⟨x,j(y)⟩ on Y.</p>",
-    "proof": "<p>The point in <a href=\"#X020143N00012\">the definition</a> was selected from <a href=\"#X020143N00011\">the existence assertion</a>. Its witness property is precisely this gradient condition.</p>"
+    "kind": "Theorem",
+    "title": "The defining gradient inequalities for the projection",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. For every \\(x\\in X\\), the <a href=\"#X020143N00012\">projection</a> \\(p=p_j(x)\\) is a gradient of \\(y\\mapsto\\langle x,j(y)\\rangle\\) on \\(Y\\). Explicitly,</p><div class=\"formula\">\\(\\langle x,j(y)\\rangle\\le\\langle p,y\\rangle\\quad(y\\in Y),\\qquad \\lVert p\\rVert^2\\le\\langle x,j(p)\\rangle.\\)</div>",
+    "proof": "<p>The point chosen in the definition witnesses <a href=\"#X020143N00011\">existence of this gradient</a>. Its domain is the whole of \\(Y\\), so membership is automatic and the two inequalities are exactly the remaining parts of the gradient condition.</p>"
   },
   {
     "id": "X020143N00014",
     "start": 58,
     "end": 59,
     "name": "EuclideanCone.IsConeEmbedding.inner_le_inner_nearest",
-    "kind": "Lemma",
-    "title": "Supporting inequality for projection",
-    "body": "<p>For every x ∈ X and y ∈ Y, ⟨x,j(y)⟩ ≤ ⟨p(x),y⟩.</p>",
-    "proof": "<p>Use the supporting inequality of <a href=\"#X020143N00013\">the selected gradient</a>. Every y belongs to the domain Y on which this condition holds.</p>"
+    "kind": "Theorem",
+    "title": "A supporting inequality for the projection",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\) and points \\(x\\in X\\), \\(y\\in Y\\), \\(\\langle x,j(y)\\rangle\\le\\langle p_j(x),y\\rangle\\).</p>",
+    "proof": "<p>Apply the upper pairing bound of <a href=\"#X020143N00013\">the projection gradient</a> to \\(y\\), which belongs to its full domain \\(Y\\).</p>"
   },
   {
     "id": "X020143N00015",
     "start": 61,
     "end": 62,
     "name": "EuclideanCone.IsConeEmbedding.inner_apply_nearest",
-    "kind": "Lemma",
-    "title": "Contact identity for projection",
-    "body": "<p>For every x ∈ X, ⟨x,j(p(x))⟩ = ‖p(x)‖².</p>",
-    "proof": "<p>Apply <a href=\"#X017897N00002\">the gradient contact identity</a> to <a href=\"#X020143N00013\">the selected gradient</a>.</p>"
+    "kind": "Theorem",
+    "title": "Equality at the projection point",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\) and any \\(x\\in X\\),</p><div class=\"formula\">\\(\\langle x,j(p_j(x))\\rangle=\\lVert p_j(x)\\rVert^2.\\)</div>",
+    "proof": "<p>The <a href=\"#X017897N00002\">contact identity</a> for the <a href=\"#X020143N00013\">projection gradient</a> identifies the value of the pulled-back function at its gradient with the squared norm of that gradient.</p>"
   },
   {
     "id": "X020143N00016",
@@ -155,39 +155,39 @@
     "end": 67,
     "name": "EuclideanCone.IsConeEmbedding.dist_sq_add_le",
     "kind": "Theorem",
-    "title": "Pythagorean inequality for a cone embedding",
-    "body": "<p>For x ∈ X, y ∈ Y and p = p(x),</p><div class=\"formula\">d(x,j(p))² + d(p,y)² ≤ d(x,j(y))².</div>",
-    "proof": "<p>Expand the squared distances with <a href=\"#X013150N00015\">the metric identity</a>. By <a href=\"#X020143N00003\">preservation of norms</a> and <a href=\"#X020143N00015\">the contact identity</a>, the first term equals ‖x‖²−‖p‖². Adding the second gives ‖x‖² + ‖y‖² − 2⟨p,y⟩. By <a href=\"#X020143N00014\">the supporting inequality</a> this is at most ‖x‖² + ‖j(y)‖² − 2⟨x,j(y)⟩, as required.</p>"
+    "title": "The Pythagorean inequality for an embedding",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. For \\(x\\in X\\), \\(y\\in Y\\) and \\(p=p_j(x)\\),</p><div class=\"formula\">\\(d(x,j(p))^2+d(p,y)^2\\le d(x,j(y))^2.\\)</div>",
+    "proof": "<p>By <a href=\"#X013150N00015\">squared distance</a>, <a href=\"#X020143N00003\">norm preservation</a> and <a href=\"#X020143N00015\">contact</a>, the first squared distance equals \\(\\lVert x\\rVert^2-\\lVert p\\rVert^2\\). Adding the expanded second squared distance gives \\(\\lVert x\\rVert^2+\\lVert y\\rVert^2-2\\langle p,y\\rangle\\). The <a href=\"#X020143N00014\">supporting bound</a> gives an upper bound \\(\\lVert x\\rVert^2+\\lVert j(y)\\rVert^2-2\\langle x,j(y)\\rangle=d(x,j(y))^2\\).</p>"
   },
   {
     "id": "X020143N00017",
     "start": 69,
     "end": 70,
     "name": "EuclideanCone.IsConeEmbedding.dist_apply_nearest_le",
-    "kind": "Lemma",
-    "title": "Nearest-point bound",
-    "body": "<p>For x ∈ X and y ∈ Y one has d(x,j(p(x))) ≤ d(x,j(y)).</p>",
-    "proof": "<p>Drop the nonnegative term d(p(x),y)² from <a href=\"#X020143N00016\">the Pythagorean inequality</a> and compare nonnegative square roots.</p>"
+    "kind": "Theorem",
+    "title": "The embedded projection minimizes distance",
+    "body": "<p>For every cone embedding \\(j:Y\\to X\\) and \\(x\\in X\\), \\(y\\in Y\\), \\(d(x,j(p_j(x)))\\le d(x,j(y))\\).</p>",
+    "proof": "<p>Drop the nonnegative term \\(d(p_j(x),y)^2\\) from <a href=\"#X020143N00016\">the Pythagorean inequality</a> and take square roots of the remaining nonnegative squared distances.</p>"
   },
   {
     "id": "X020143N00018",
     "start": 73,
     "end": 77,
     "name": "EuclideanCone.IsConeEmbedding.eq_nearest_of_dist_le",
-    "kind": "Lemma",
-    "title": "Uniqueness at the minimum distance",
-    "body": "<p>If d(x,j(y)) ≤ d(x,j(p(x))) then y = p(x).</p>",
-    "proof": "<p>By <a href=\"#X020143N00016\">the Pythagorean inequality</a> and the assumed bound, d(p(x),y)² ≤ 0. The metric separates points, so y = p(x).</p>"
+    "kind": "Theorem",
+    "title": "Characterizing the minimizer by comparison",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. If \\(x\\in X\\), \\(y\\in Y\\) satisfy \\(d(x,j(y))\\le d(x,j(p_j(x)))\\), then \\(y=p_j(x)\\).</p>",
+    "proof": "<p>Insert the squared comparison into <a href=\"#X020143N00016\">the Pythagorean inequality</a> to get \\(d(x,j(p_j(x)))^2+d(p_j(x),y)^2\\le d(x,j(p_j(x)))^2\\). Hence \\(d(p_j(x),y)=0\\) and the points coincide.</p>"
   },
   {
     "id": "X020143N00019",
     "start": 79,
     "end": 79,
     "name": "EuclideanCone.IsConeEmbedding.nearest_apply",
-    "kind": "Lemma",
-    "title": "Projection retracts the embedding",
-    "body": "<p>For every y ∈ Y, p(j(y)) = y.</p>",
-    "proof": "<p>Take x = j(y) in <a href=\"#X020143N00018\">uniqueness at the minimum</a>. The candidate y gives distance zero, no larger than any other distance. Reverse the resulting equality.</p>"
+    "kind": "Theorem",
+    "title": "The projection retracts the embedding",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\) and \\(y\\in Y\\), \\(p_j(j(y))=y\\).</p>",
+    "proof": "<p>Take \\(x=j(y)\\) in <a href=\"#X020143N00018\">the minimizer criterion</a>. Since \\(d(j(y),j(y))=0\\) is at most the distance from \\(j(y)\\) to any image point, the criterion identifies \\(y\\) with the projection.</p>"
   },
   {
     "id": "X020143N00020",
@@ -195,58 +195,58 @@
     "end": 85,
     "name": "EuclideanCone.IsConeEmbedding.dist_nearest_le",
     "kind": "Theorem",
-    "title": "Projection is nonexpansive",
-    "body": "<p>For every x,x′ ∈ X one has d(p(x),p(x′)) ≤ d(x,x′).</p>",
-    "proof": "<p>Set b = p(x), b′ = p(x′). By <a href=\"#X020143N00013\">their gradient descriptions</a> apply <a href=\"#X017897N00003\">the two-point gradient bound</a> to F<sub>x</sub> and F<sub>x′</sub>. The difference to be bounded is</p><div class=\"formula\">⟨x,j(b)⟩ − ⟨x′,j(b)⟩ − ⟨x,j(b′)⟩ + ⟨x′,j(b′)⟩.</div><p>By <a href=\"#X013150N00046\">the four-point estimate</a> this is at most d(x,x′)d(j(b),j(b′)), which equals d(x,x′)d(b,b′) by <a href=\"#X020143N00002\">isometry</a>. Thus δ = d(x,x′) works.</p>"
+    "title": "Nonexpansiveness of the projection",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\) and \\(x,x'\\in X\\),</p><div class=\"formula\">\\(d(p_j(x),p_j(x'))\\le d(x,x').\\)</div>",
+    "proof": "<p>Put \\(p=p_j(x)\\), \\(p'=p_j(x')\\) and \\(f_u(y)=\\langle u,j(y)\\rangle\\). The <a href=\"#X013150N00046\">mixed difference estimate</a> gives</p><div class=\"formula\">\\((f_x(p)-f_{x'}(p))-(f_x(p')-f_{x'}(p'))\\le d(x,x')d(j(p),j(p'))=d(x,x')d(p,p'),\\)</div><p>where we used <a href=\"#X020143N00002\">isometry of \\(j\\)</a>. Apply <a href=\"#X017897N00003\">gradient stability</a> to <a href=\"#X020143N00013\">the two projection gradients</a> with nonnegative constant \\(d(x,x')\\).</p>"
   },
   {
     "id": "X020143N00021",
     "start": 87,
     "end": 93,
     "name": "EuclideanCone.IsConeEmbedding.nearest_smul",
-    "kind": "Lemma",
-    "title": "Projection commutes with dilation",
-    "body": "<p>For every c ≥ 0 and x ∈ X one has p(cx) = c p(x).</p>",
-    "proof": "<p>Write b = p(x). By homogeneity and <a href=\"#X020143N00014\">support</a>, ⟨cx,j(y)⟩ ≤ c⟨b,y⟩ = ⟨cb,y⟩. At y = cb, use <a href=\"#X020143N00005\">homogeneity of j</a>, <a href=\"#X013150N00018\">homogeneity in both entries</a> and <a href=\"#X020143N00015\">contact</a> to get ⟨cx,j(cb)⟩ = c²‖b‖² = ‖cb‖². Thus cb is a gradient for F<sub>cx</sub>. Use <a href=\"#X017897N00004\">gradient uniqueness</a> with <a href=\"#X020143N00013\">the selected gradient</a>.</p>"
+    "kind": "Theorem",
+    "title": "Projection respects nonnegative dilations",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. Then \\(p_j(cx)=c\\,p_j(x)\\) for \\(x\\in X\\) and \\(c\\ge0\\).</p>",
+    "proof": "<p>Put \\(p=p_j(x)\\). For \\(y\\in Y\\) the <a href=\"#X020143N00014\">supporting inequality</a> gives \\(\\langle cx,j(y)\\rangle\\le c\\langle p,y\\rangle=\\langle cp,y\\rangle\\). By <a href=\"#X020143N00005\">preservation of dilations</a>, <a href=\"#X013150N00018\">two-variable homogeneity</a> and <a href=\"#X020143N00015\">contact</a>,</p><div class=\"formula\">\\(\\langle cx,j(cp)\\rangle=c^2\\langle x,j(p)\\rangle=c^2\\lVert p\\rVert^2=\\lVert cp\\rVert^2.\\)</div><p>Thus \\(cp\\) is a gradient for the function associated with \\(cx\\). By <a href=\"#X017897N00004\">uniqueness</a> it coincides with <a href=\"#X020143N00013\">the chosen gradient</a> \\(p_j(cx)\\).</p>"
   },
   {
     "id": "X020143N00022",
     "start": 95,
     "end": 97,
     "name": "EuclideanCone.IsConeEmbedding.norm_nearest_le",
-    "kind": "Lemma",
-    "title": "Projection does not increase the norm",
-    "body": "<p>For every x ∈ X one has ‖p(x)‖ ≤ ‖x‖.</p>",
-    "proof": "<p>Use <a href=\"#X020143N00020\">nonexpansion</a> with x′ = j(0). By <a href=\"#X020143N00019\">retraction</a> and <a href=\"#X020143N00006\">apex preservation</a>, the two distances to these base points are the stated norms.</p>"
+    "kind": "Theorem",
+    "title": "Projection decreases the radial norm",
+    "body": "<p>For a cone embedding \\(j:Y\\to X\\) and \\(x\\in X\\), \\(\\lVert p_j(x)\\rVert\\le\\lVert x\\rVert\\).</p>",
+    "proof": "<p>Apply <a href=\"#X020143N00020\">nonexpansiveness</a> to \\(x\\) and \\(j(0)\\). The <a href=\"#X020143N00019\">retraction identity</a> gives \\(p_j(j(0))=0\\), and <a href=\"#X020143N00006\">apex preservation</a> gives \\(j(0)=0\\). Both distances reduce to radial norms.</p>"
   },
   {
     "id": "X020143N00023",
     "start": 100,
     "end": 107,
     "name": "EuclideanCone.IsConeEmbedding.nearest_coneAdd",
-    "kind": "Proposition",
-    "title": "A sufficient condition for translating a projection",
-    "body": "<p>Suppose x ∈ X and y ∈ Y satisfy ⟨y,p(x)⟩ ≤ ⟨j(y),x⟩. Then</p><div class=\"formula\">p(x ∔ j(y)) = p(x) ∔ y.</div>",
-    "proof": "<p>Set w = p(x ∔ j(y)). By <a href=\"#X020143N00020\">nonexpansion</a>, <a href=\"#X015569N00001\">the summand distance</a> and <a href=\"#X020143N00003\">norm preservation</a>, d(w,p(x)) ≤ ‖y‖. The assumed comparison, <a href=\"#X013150N00033\">the sum pairing identity</a> and <a href=\"#X020143N00014\">support at x ∔ j(y)</a> give</p><div class=\"formula\">⟨y,p(x)⟩ + ‖y‖² ≤ ⟨j(y),x ∔ j(y)⟩ ≤ ⟨y,w⟩.</div><p>Here we used symmetry and commutativity to place the summands as needed. Now <a href=\"#X015569N00005\">the distance and pairing criterion</a> yields w = p(x) ∔ y.</p>"
+    "kind": "Theorem",
+    "title": "When projection commutes with a displacement",
+    "body": "<p>Let \\(j:Y\\to X\\) be a cone embedding. For \\(x\\in X\\) and \\(y\\in Y\\), suppose \\(\\langle y,p_j(x)\\rangle\\le\\langle j(y),x\\rangle\\). Then</p><div class=\"formula\">\\(p_j(x\\dotplus j(y))=p_j(x)\\dotplus y.\\)</div>",
+    "proof": "<p>Put \\(p=p_j(x)\\) and \\(w=p_j(x\\dotplus j(y))\\). By <a href=\"#X020143N00020\">nonexpansiveness</a>, <a href=\"#X015569N00001\">distance to a summand</a> and <a href=\"#X020143N00003\">norm preservation</a>, \\(d(w,p)\\le d(x\\dotplus j(y),x)=\\lVert j(y)\\rVert=\\lVert y\\rVert\\). Also, by hypothesis and <a href=\"#X013150N00033\">the summand pairing identity</a>,</p><div class=\"formula\">\\(\\langle y,p\\rangle+\\lVert y\\rVert^2\\le\\langle j(y),j(y)\\dotplus x\\rangle\\le\\langle y,w\\rangle.\\)</div><p>The last inequality uses commutativity and <a href=\"#X020143N00014\">the supporting inequality</a> for \\(x\\dotplus j(y)\\). These are exactly the two hypotheses of <a href=\"#X015569N00005\">the sum recognition criterion</a>, so \\(w=p\\dotplus y\\).</p>"
   },
   {
     "id": "X020143N00024",
     "start": 109,
     "end": 114,
     "name": "EuclideanCone.IsConeEmbedding.nearest_map",
-    "kind": "Proposition",
-    "title": "Naturality of projection for a commuting square",
-    "body": "<p>Let j ∶ Y → X and j′ ∶ Y′ → X′ be cone embeddings with projections p,p′. Suppose f ∶ X → X′ is an isometry, g ∶ Y → Y′ is surjective, and j′(g(y)) = f(j(y)) for every y. Then p′(f(x)) = g(p(x)).</p>",
-    "proof": "<p>By surjectivity choose y with g(y) = p′(f(x)). By the commuting square and isometry, the distances from f(x) to j′(g(p(x))) and to j′(g(y)) are d(x,j(p(x))) and d(x,j(y)). The first is no larger than the second by <a href=\"#X020143N00017\">minimality</a>. Apply <a href=\"#X020143N00018\">uniqueness</a> for j′ to get the desired equality.</p>"
+    "kind": "Theorem",
+    "title": "Transporting nearest points between embeddings",
+    "body": "<p>Let \\(j:Y\\to X\\) and \\(j':Y'\\to X'\\) be cone embeddings, \\(f:X\\to X'\\) an isometry and \\(g:Y\\to Y'\\) surjective. Suppose \\(j'(g(y))=f(j(y))\\) for all \\(y\\in Y\\). Then</p><div class=\"formula\">\\(p_{j'}(f(x))=g(p_j(x))\\qquad(x\\in X).\\)</div>",
+    "proof": "<p>Choose \\(y\\) with \\(g(y)=p_{j'}(f(x))\\) by surjectivity. Commutation and isometry give</p><div class=\"formula\">\\(d(f(x),j'(g(p_j(x))))=d(x,j(p_j(x)))\\le d(x,j(y))=d(f(x),j'(p_{j'}(f(x)))).\\)</div><p>The comparison is <a href=\"#X020143N00017\">minimality of \\(p_j\\)</a>. Apply <a href=\"#X020143N00018\">the minimizer criterion</a> for \\(j'\\) to identify \\(g(p_j(x))\\) with the projection of \\(f(x)\\).</p>"
   },
   {
     "id": "X020143N00025",
     "start": 118,
     "end": 120,
     "name": "EuclideanCone.group_smul_coneAdd",
-    "kind": "Lemma",
-    "title": "Isometric monoid actions preserve cone addition",
-    "body": "<p>Let a monoid G act isometrically on a CAT(0) cone and commute with nonnegative dilations. For every g ∈ G, g·(x ∔ y) = g·x ∔ g·y.</p>",
-    "proof": "<p>For fixed g the action map preserves pairings by <a href=\"#X013150N00028\">invariance of the pairing</a>. It is thus a <a href=\"#X020143N00001\">cone embedding</a>, so apply <a href=\"#X020143N00007\">its addition law</a>.</p>"
+    "kind": "Theorem",
+    "title": "An isometric action preserves addition",
+    "body": "<p>Let a monoid \\(G\\) act isometrically on a CAT\\((0)\\) cone \\(X\\) and commute with all nonnegative dilations. Then for \\(g\\in G\\) and \\(x,y\\in X\\),</p><div class=\"formula\">\\(g(x\\dotplus y)=gx\\dotplus gy.\\)</div>",
+    "proof": "<p>By <a href=\"#X013150N00028\">invariance of the pairing</a> the map \\(x\\mapsto gx\\) is a <a href=\"#X020143N00001\">cone embedding</a>. Apply <a href=\"#X020143N00007\">preservation of cone sums</a> to this embedding.</p>"
   }
 ]
