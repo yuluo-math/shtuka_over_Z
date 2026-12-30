@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Independently expand the published ranges and compare to the source inventory."""
 from collections import Counter
-from build_book import BOOK, CHALLENGE, LIB, REVIEW, js, unpack, digest, read, tag
+from build_book import BOOK, CHALLENGE, LIB, REVIEW, ROOT, js, unpack, digest, read, tag
 from build_index import encode
 from hashlib import sha256
+import re
 
 def main():
     directory = js('monograph')
+    captions = read(ROOT/'content'/'subsections.json')
+    assert set(captions) <= set(directory['heads'])
     edition = js('edition')
     report = read(BOOK/'coverage.json')
     metadata = read(LIB/'index.json')
@@ -78,6 +81,18 @@ def main():
                 assert where[i][0]==sid
                 assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
             assert len(section['steps'])==count['subsections']==head['steps']
+            if sid in captions:
+                assert captions[sid] == [[*segments[0][:2], title] for title, _, _, segments in section['steps']],sid
+            for key, label in head.get('landmarks', []):
+                assert label and where[int(key[1:7])][0] == sid, (sid,key)
+            text = ' '.join([head.get('opening',''), *head.get('exposition', [])])
+            targets = [k for k, _ in head.get('landmarks', [])]
+            targets.extend(re.findall(r'\]\(#([^)]+)\)',text))
+            assert not re.search(r'\]\((?!#)',text), (sid,'unresolved citation')
+            for key in targets:
+                assert re.fullmatch(r'X\d{6}N\d{5}',key), (sid,key)
+                i = int(key[1:7])
+                assert 0 < int(key[8:]) <= expected[i]-len(extra.get(str(i),[0]))+1,key
             pos=0
             last=-1
             for step,(title,anchor,offset,segments) in enumerate(section['steps'],1):

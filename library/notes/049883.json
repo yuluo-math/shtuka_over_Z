@@ -5,9 +5,9 @@
     "end": 22,
     "name": "ShtukaTheory.Lang.NoRel.comp",
     "kind": "Lemma",
-    "title": "Restricting a family without short relations",
-    "body": "<p>For a finite family x in an R-module satisfying <a href=\"#X048640N00001\">the no-relation condition</a> at n,b, every subfamily indexed by an injection satisfies it too.</p>",
-    "proof": "<p>Extend the integer coefficients of any short relation by zero. The bound is preserved and the extended sum is unchanged. All extended coefficients vanish, so the original coefficients do as well.</p>"
+    "title": "Restricting a list without short relations",
+    "body": "<p>Let \\(R\\) be a commutative adic ring of parameter \\(L\\), \\(M\\) an \\(R\\)-module and \\(x:J\\to M\\) a finite list with <a href=\"#X048640N00001\">no short relation</a> at \\(n,b\\in\\mathbb N\\). For an injection \\(e:J'\\to J\\) from a finite set, \\(x\\circ e\\) also has no short relation there.</p>",
+    "proof": "<p>Given coefficients \\(c\\) of a short relation on \\(J'\\), extend them along \\(e\\) by zero off its image. On the image they are well defined by injectivity, and outside it \\(0&lt;L^b\\) preserves the strict bound. Reindexing the sum leaves the combination unchanged modulo \\(L^nM\\). The original property forces the extended list to vanish, hence \\(c=0\\).</p>"
   },
   {
     "id": "X049883N00002",
@@ -16,7 +16,7 @@
     "name": "ShtukaTheory.Lang.Dep",
     "kind": "Definition",
     "title": "Dependence on a list of sequences",
-    "body": "<p>Fix an index I and a commutative <a href=\"#X003696N00013\">adic ring</a> R of base L. For a finite family xⱼ of sequences in an R-module, y is dependent on x if there exist an integer sequence d of some real <a href=\"#X047631N00006\">size</a>, and integer sequences uⱼ, such that dy + ∑ⱼ uⱼxⱼ is <a href=\"#X047631N00004\">null</a>. The latter coefficients have no growth condition.</p>",
+    "body": "<p>Let \\(I\\) be an <a href=\"#X003696N00001\">index</a>, \\(R\\) a commutative <a href=\"#X003696N00013\">adic ring</a> and \\(M\\) an \\(R\\)-module. For a finite family \\(x_j:I\\to M\\) indexed by \\(J\\), call \\(y:I\\to M\\) dependent on \\(x\\) if some \\(d:I\\to\\mathbb Z\\) of <a href=\"#X047631N00006\">exact size</a> \\(a\\in\\mathbb R\\) and some integer families \\(u_j\\) make</p><div class=\"formula\">\\(i\\longmapsto d_i y_i+\\sum_{j\\in J}u_j(i)x_j(i)\\)</div><p><a href=\"#X047631N00004\">null</a>. Only the coefficient of the tested sequence is required to have an exact size.</p>",
     "proof": ""
   },
   {
@@ -26,8 +26,8 @@
     "name": "ShtukaTheory.Lang.independent_cons",
     "kind": "Lemma",
     "title": "Adjoining an independent sequence",
-    "body": "<p>If x is <a href=\"#X048124N00001\">independent</a> and y is not <a href=\"#X049883N00002\">dependent</a> on x, adjoining y at the beginning yields another independent list.</p>",
-    "proof": "<p>Consider a null combination with moderate coefficients. Unless the coefficient of y is eventually zero, it is eventually nonzero by the ultrafilter property and has <a href=\"#X006653N00121\">a definite integer size</a>, contradicting nondependence. Remove this term and use independence of x.</p>"
+    "body": "<p>In the <a href=\"#X049883N00002\">indexed setting</a>, suppose \\(x\\) is an <a href=\"#X048124N00001\">independent</a> list of length \\(k\\) and \\(y\\) is not <a href=\"#X049883N00002\">dependent</a> on it. Then the list of length \\(k+1\\) obtained by putting \\(y\\) first and \\(x\\) after it is independent.</p>",
+    "proof": "<p>Take a null relation with moderate coefficients \\(m_j\\). If the leading coefficient \\(m_0\\) were not eventually zero, the ultrafilter would make it eventually nonzero. By <a href=\"#X006653N00121\">the exact size theorem for moderate integers</a>, it would have some exact size. Splitting off the first term of the relation would exhibit dependence of \\(y\\), a contradiction. Thus \\(m_0\\) is eventually zero. The tail relation remains null by eventual equality and independence of \\(x\\) makes every remaining coefficient eventually zero.</p>"
   },
   {
     "id": "X049883N00004",
@@ -35,18 +35,18 @@
     "end": 49,
     "name": "ShtukaTheory.Lang.exists_factor",
     "kind": "Lemma",
-    "title": "Factoring every dependent sequence",
-    "body": "<p>Fix an index I and a commutative <a href=\"#X003696N00013\">adic ring</a> R of base L. For a finite family xⱼ in a finite free module M there are k ≤ #κ and linear fᵢ ∶ Rᵏ → M such that every <a href=\"#X049883N00002\">dependent</a> y agrees with some fᵢ(zᵢ) up to a <a href=\"#X047631N00004\">null</a> sequence.</p>",
-    "proof": "<p>At each i use <a href=\"#X011350N00004\">a free summand</a> of rank k = min(rank M,#κ) containing all xⱼᵢ. Choose its coordinate inclusion fᵢ and projection πᵢ. Apply 1−fᵢπᵢ to a dependence. This kills every xⱼᵢ, so d(y−fπy) is null by <a href=\"#X048125N00036\">preservation under linear maps</a>. Cancel d using <a href=\"#X048125N00049\">its definite size</a> and take z = πy.</p>"
+    "title": "Factoring all dependent sequences through one free module",
+    "body": "<p>For a commutative <a href=\"#X003696N00013\">adic ring</a> \\(R\\), index \\(I\\), finite free \\(R\\)-module \\(M\\) and finite family \\(x_j:I\\to M\\) indexed by \\(J\\), there are \\(k\\le\\#J\\) and linear maps \\(f_i:R^k\\to M\\) such that for every \\(y\\) <a href=\"#X049883N00002\">dependent</a> on \\(x\\) there are \\(z_i\\in R^k\\) for which \\((y_i-f_i(z_i))_i\\) is <a href=\"#X047631N00004\">null</a>.</p>",
+    "proof": "<p>Set \\(k=\\min(\\operatorname{rank}_R M,\\#J)\\). At each \\(i\\) use <a href=\"#X011350N00004\">the adic summand theorem</a> to place all \\(x_j(i)\\) in a free summand of rank \\(k\\). Choose coordinates on it. Let \\(f_i\\) be the coordinate inclusion and \\(\\pi_i:M\\to R^k\\) the projection along its complement. Then \\(f_i\\pi_i(x_j(i))=x_j(i)\\) for all \\(j\\). Given a dependence relation with leading coefficient \\(d\\), <a href=\"#X048125N00036\">apply the linear maps</a> \\(1-f_i\\pi_i\\) to this null family. The terms involving the \\(x_j\\) disappear, leaving \\(d_i(y_i-f_i\\pi_i(y_i))\\) null. Since \\(d\\) has exact size, <a href=\"#X048125N00049\">cancellation for null sequences</a> gives the result with \\(z_i=\\pi_i(y_i)\\).</p>"
   },
   {
     "id": "X049883N00005",
     "start": 54,
     "end": 54,
     "name": "ShtukaTheory.Lang.unitBall",
-    "kind": "Definition",
-    "title": "Coefficient balls",
-    "body": "<p>In a fibre φ over systems Sᵢ write U(a) for the <a href=\"#X047631N00020\">ball</a> of radius parameter a in the <a href=\"#X047631N00016\">completed group</a> of R for the standard <a href=\"#X047183N00005\">β family</a>.</p>",
+    "kind": "Notation",
+    "title": "Balls of completed coefficients",
+    "body": "<p>For an indexed <a href=\"#X047183N00006\">fibre</a> \\(\\varphi\\) over \\(S_i\\), a commutative adic ring \\(R\\) and <a href=\"#X047631N00003\">noise groups</a>, let \\(U(a)\\) denote the <a href=\"#X047631N00020\">ball</a> of the <a href=\"#X047183N00005\">scalar boxes</a> \\(\\beta_{S_i,R}\\) in the <a href=\"#X047631N00016\">completion</a> \\(\\widehat R_\\varphi\\), for each real \\(a\\). These balls bound the coefficients of vector combinations.</p>",
     "proof": ""
   },
   {
@@ -54,9 +54,9 @@
     "start": 57,
     "end": 57,
     "name": "ShtukaTheory.Lang.times",
-    "kind": "Definition",
+    "kind": "Notation",
     "title": "Multiplying a completed coefficient by a vector",
-    "body": "<p>For a sequence yᵢ ∈ M write F(y) for the map from the <a href=\"#X047631N00016\">completion</a> of R to that of M given by the <a href=\"#X047631N00019\">action</a> of the linear maps r ↦ ryᵢ.</p>",
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a>, for a family \\(y:I\\to M\\) in an \\(R\\)-module define \\(T_y:\\widehat R_\\varphi\\to\\widehat M_\\varphi\\) to be the <a href=\"#X047631N00019\">induced additive map</a> on <a href=\"#X047631N00016\">completions</a> of the linear maps \\(r\\mapsto ry_i\\). Write \\(T_y(c)\\) for the resulting completed vector.</p>",
     "proof": ""
   },
   {
@@ -66,8 +66,8 @@
     "name": "ShtukaTheory.Lang.act_times",
     "kind": "Lemma",
     "title": "Naturality of vector multiplication",
-    "body": "<p>For a family fᵢ ∶ M → P of linear maps, applying the <a href=\"#X047631N00019\">induced action</a> to <a href=\"#X049883N00006\">F(y)</a>(c) gives F(fy)(c).</p>",
-    "proof": "<p>Use <a href=\"#X048125N00096\">composition of actions</a>. The composite sends r to rfᵢ(yᵢ), so apply <a href=\"#X048125N00103\">extensionality</a>.</p>"
+    "body": "<p>For an indexed family of linear maps \\(f_i:M\\to P\\) between finite free modules in the <a href=\"#X049883N00005\">coefficient setting</a>, a family \\(y:I\\to M\\) and \\(c\\in\\widehat R_\\varphi\\), the <a href=\"#X047631N00019\">induced action</a> satisfies \\(\\widehat f(T_y(c))=T_{f(y)}(c)\\), with \\(f(y)_i=f_i(y_i)\\).</p>",
+    "proof": "<p>By <a href=\"#X048125N00096\">composition of actions</a> the left side is induced by \\(r\\mapsto f_i(ry_i)\\). This equals \\(rf_i(y_i)\\) by linearity at every index, so <a href=\"#X048125N00103\">pointwise equality of maps</a> and <a href=\"#X049883N00006\">the definition</a> give the result.</p>"
   },
   {
     "id": "X049883N00008",
@@ -76,8 +76,8 @@
     "name": "ShtukaTheory.Lang.times_congr",
     "kind": "Lemma",
     "title": "Multiplication ignores null differences",
-    "body": "<p>If y−z is <a href=\"#X047631N00004\">null</a>, then <a href=\"#X049883N00006\">F(y)</a> = F(z).</p>",
-    "proof": "<p>After evaluation at any scalar sequence, the difference of the underlying linear maps is a <a href=\"#X048125N00039\">scalar multiple of a null sequence</a>. Use <a href=\"#X048125N00050\">pointwise nullity</a> and <a href=\"#X048125N00105\">invariance of the action</a>.</p>"
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a> with \\(M\\) finite free, if \\(y,z:I\\to M\\) have <a href=\"#X047631N00004\">null difference</a>, then \\(T_y=T_z\\) as <a href=\"#X049883N00006\">maps of completions</a>.</p>",
+    "proof": "<p>For every scalar family \\(c_i\\) the family \\(c_i(y_i-z_i)\\) is <a href=\"#X048125N00039\">null by scalar multiplication</a>. Since it equals \\(c_i y_i-c_i z_i\\), the <a href=\"#X048125N00050\">test by all inputs</a> shows that the two families of linear maps have null difference. <a href=\"#X048125N00105\">Congruence of induced actions</a> gives the equality.</p>"
   },
   {
     "id": "X049883N00009",
@@ -85,9 +85,9 @@
     "end": 66,
     "name": "ShtukaTheory.Lang.times_zero",
     "kind": "Lemma",
-    "title": "Multiplication by a null vector",
-    "body": "<p>If y is <a href=\"#X047631N00004\">null</a>, then <a href=\"#X049883N00006\">F(y)</a>(c) = 0 for every c.</p>",
-    "proof": "<p>Replace y by zero by <a href=\"#X049883N00008\">null congruence</a> and apply <a href=\"#X048125N00099\">the zero action</a>.</p>"
+    "title": "A null vector acts by zero",
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a> with \\(M\\) finite free, for every <a href=\"#X047631N00004\">null</a> family \\(y:I\\to M\\) and every \\(c\\in\\widehat R_\\varphi\\), one has \\(T_y(c)=0\\).</p>",
+    "proof": "<p>Its difference from the zero family is null, so apply <a href=\"#X049883N00008\">congruence</a> to the <a href=\"#X049883N00006\">multiplication map</a>. For the zero family the inducing maps are zero and <a href=\"#X048125N00099\">the induced action vanishes</a>.</p>"
   },
   {
     "id": "X049883N00010",
@@ -96,8 +96,8 @@
     "name": "ShtukaTheory.Lang.times_sum",
     "kind": "Lemma",
     "title": "Multiplication by a finite integral combination",
-    "body": "<p>For integer sequences mⱼ and vectors xⱼ, <a href=\"#X049883N00006\">F</a>(∑ⱼ mⱼxⱼ)(c) = ∑ⱼ F(xⱼ)(mⱼc).</p>",
-    "proof": "<p>Move the integral coefficients into the maps by <a href=\"#X048125N00109\">compatibility with scalar actions</a>, combine the <a href=\"#X048125N00102\">finite sum of actions</a> and evaluate the resulting linear map at a scalar.</p>"
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a>, take a finite list \\(x_j:I\\to M\\) in a finite free module, arbitrary integer families \\(m_j:I\\to\\mathbb Z\\) and \\(c\\in\\widehat R_\\varphi\\). For <a href=\"#X049883N00006\">vector multiplication</a>,</p><div class=\"formula\">\\(T_{\\sum_j m_jx_j}(c)=\\sum_j T_{x_j}(m_j c),\\)</div><p>where the sum in the subscript is pointwise and the coefficient uses the action of an integer family.</p>",
+    "proof": "<p>By <a href=\"#X048125N00109\">compatibility with scalar action</a>, put the family multipliers into the inducing maps. Use <a href=\"#X048125N00102\">additivity of actions over finite sums</a> to combine the right side into one action. At index \\(i\\) its map sends \\(r\\) to \\(\\sum_j m_j(i)(rx_j(i))=r\\sum_j m_j(i)x_j(i)\\) since integer multiplication commutes with scalar multiplication. This is the map defining the left side.</p>"
   },
   {
     "id": "X049883N00011",
@@ -106,8 +106,8 @@
     "name": "ShtukaTheory.Lang.times_mem",
     "kind": "Lemma",
     "title": "A vector contributes to a kernel ball",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Let y be a <a href=\"#X047183N00016\">vector of bound a</a> with gᵢ(yᵢ) = 0 eventually for linear gᵢ ∶ M → Q to a finite free module. If c ∈ <a href=\"#X049883N00005\">U(ε)</a> and ε+a ≤ T then <a href=\"#X049883N00006\">F(y)</a>(c) belongs to the <a href=\"#X048124N00002\">kernel part</a> at T.</p>",
-    "proof": "<p>The <a href=\"#X048645N00032\">bounded-map estimate</a> puts it in the ball of parameter ε+a, hence in the ball at T by <a href=\"#X048645N00035\">monotonicity</a>. Its image is F(gy)(c) by <a href=\"#X049883N00007\">naturality</a>, zero by <a href=\"#X049883N00009\">nullity</a>.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">the element functor noise laws</a> in the <a href=\"#X049883N00005\">coefficient setting</a>. Let \\(M,Q\\) be finite free \\(R\\)-modules, \\(Y\\) a <a href=\"#X047183N00017\">lattice</a> on \\(M\\), \\(g_i:M\\to Q\\) linear and \\(y:I\\to M\\) have <a href=\"#X047183N00016\">vector bound</a> \\(a\\) for \\(Y\\) with \\(g_i(y_i)=0\\) eventually. For \\(c\\in U(\\varepsilon)\\) and \\(\\varepsilon+a\\le T\\), the <a href=\"#X049883N00006\">multiple</a> \\(T_y(c)\\) lies in the <a href=\"#X048124N00002\">kernel part</a> \\(P_{Y,g}(T)\\).</p>",
+    "proof": "<p>By <a href=\"#X048645N00032\">bounded action on balls</a> applied to the scalar lattice and \\(Y\\), \\(T_y(c)\\in B_Y(\\varepsilon+a)\\subseteq B_Y(T)\\) by <a href=\"#X048645N00035\">monotonicity</a>. Also \\(\\widehat g(T_y(c))=T_{g(y)}(c)\\) by <a href=\"#X049883N00007\">naturality</a>, and \\(g(y)\\) is null by eventual equality to zero. Thus the image vanishes by <a href=\"#X049883N00009\">null vector multiplication</a>.</p>"
   },
   {
     "id": "X049883N00012",
@@ -115,9 +115,9 @@
     "end": 79,
     "name": "ShtukaTheory.Lang.sizeLE_of_lt",
     "kind": "Lemma",
-    "title": "Size from a coefficient bound",
-    "body": "<p>If b has <a href=\"#X047631N00005\">power size</a> ε and integer coefficients cᵢ eventually satisfy ∣cᵢ∣ &lt; L<sup>bᵢ</sup>, then c has <a href=\"#X003696N00004\">size at most ε</a>.</p>",
-    "proof": "<p>Compare its absolute value with the powers defining the given size bound.</p>"
+    "title": "Size from a strict digit bound",
+    "body": "<p>For an index \\(I\\), commutative adic ring \\(R\\) with parameter \\(L\\) and \\(b:I\\to\\mathbb N\\) of <a href=\"#X047631N00005\">power size</a> \\(\\varepsilon\\), suppose \\(c:I\\to\\mathbb Z\\) satisfies \\(\\lvert c_i\\rvert&lt;L^{b_i}\\) eventually. Then \\(c\\) has <a href=\"#X003696N00004\">size at most</a> \\(\\varepsilon\\).</p>",
+    "proof": "<p>Exact size of \\(L^{b_i}\\) implies its upper size bound \\(\\varepsilon\\). For any exponent greater than \\(\\varepsilon\\), the corresponding eventual upper bound on \\(L^{b_i}\\) also bounds \\(\\lvert c_i\\rvert\\) by the assumed inequality.</p>"
   },
   {
     "id": "X049883N00013",
@@ -125,9 +125,9 @@
     "end": 87,
     "name": "ShtukaTheory.Lang.noRel_of_independent",
     "kind": "Lemma",
-    "title": "Independence rules out short residue relations",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Suppose xⱼ are <a href=\"#X048124N00001\">independent</a> vectors of common bound T and n,b have <a href=\"#X047631N00005\">power sizes</a> ν,ε with T+ε &lt; ν. Eventually xⱼᵢ satisfy <a href=\"#X048640N00001\">the no-relation condition</a> at nᵢ,bᵢ.</p>",
-    "proof": "<p>Test any family of bounded coefficient tuples giving relations. Each coefficient has <a href=\"#X049883N00012\">size at most ε</a>, hence is moderate. The sum is a vector of bound T+ε by <a href=\"#X048645N00084\">scalar multiplication</a> and <a href=\"#X048645N00017\">addition</a>. Its divisibility at n forces <a href=\"#X048645N00090\">nullity</a> since the bound is strictly below ν. Independence makes every coefficient eventually zero. Finiteness and uniform choice over potential counterexamples give the assertion at each sufficiently large index.</p>"
+    "title": "Independence excludes short residue relations",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. In a <a href=\"#X047183N00017\">lattice</a> \\(Y\\) on a finite free \\(R\\)-module suppose the finite list \\(x_j:I\\to M\\) is <a href=\"#X048124N00001\">independent</a> and each \\(x_j\\) has vector bound \\(T\\). Let \\(n,b\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\nu,\\varepsilon\\) with \\(T+\\varepsilon&lt;\\nu\\). Then eventually \\(((x_j(i))_j)\\) has <a href=\"#X048640N00001\">no short relation</a> at \\(n_i,b_i\\).</p>",
+    "proof": "<p>By uniform selection it suffices to test any family of coefficient lists \\(c_i\\) satisfying the relation conditions eventually. Indeed if violations occurred on an ultrafilter set one could select a nonzero violating list there. Each coefficient family has size at most \\(\\varepsilon\\) by <a href=\"#X049883N00012\">the digit bound</a>, hence is moderate. By <a href=\"#X048645N00084\">integer scaling of vector bounds</a> and <a href=\"#X048645N00017\">closure under finite sums</a>, \\(y_i=\\sum_j c_i(j)x_j(i)\\) has vector bound \\(T+\\varepsilon\\). It is eventually in \\(L^{n_i}M\\), hence <a href=\"#X048645N00090\">null</a> since \\(T+\\varepsilon&lt;\\nu\\). Independence gives eventual vanishing for each coefficient, and finiteness of the list gives eventual simultaneous vanishing.</p>"
   },
   {
     "id": "X049883N00014",
@@ -136,8 +136,8 @@
     "name": "ShtukaTheory.Lang.exists_pows",
     "kind": "Lemma",
     "title": "Two levels separated by a prescribed bound",
-    "body": "<p>Fix an index I and a commutative <a href=\"#X003696N00013\">adic ring</a> R of base L. For any T and ε ≥ 0 there are levels b ≤ n of <a href=\"#X047631N00005\">power sizes</a> ε,ν with T+ε &lt; ν.</p>",
-    "proof": "<p>Choose <a href=\"#X048645N00048\">a large power</a> n of size ν at least ε and larger than T+ε. Use <a href=\"#X048125N00024\">the smaller power construction</a> for b.</p>"
+    "body": "<p>For any index \\(I\\), commutative <a href=\"#X003696N00013\">adic ring</a> \\(R\\), real \\(T\\) and \\(\\varepsilon\\ge0\\), there exist \\(n,b:I\\to\\mathbb N\\) and \\(\\nu\\in\\mathbb R\\) such that \\(n,b\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\nu,\\varepsilon\\) respectively, \\(b\\le n\\) pointwise and \\(T+\\varepsilon&lt;\\nu\\).</p>",
+    "proof": "<p>Use <a href=\"#X048645N00048\">arbitrarily large power sizes</a> to choose \\(n\\) with size \\(\\nu\\ge\\varepsilon\\) and \\(\\nu&gt;T+\\varepsilon\\). The <a href=\"#X048125N00024\">smaller exponent construction</a> for \\(0\\le\\varepsilon\\le\\nu\\) then yields a family \\(b\\le n\\) of the desired size.</p>"
   },
   {
     "id": "X049883N00015",
@@ -146,8 +146,8 @@
     "name": "ShtukaTheory.Lang.proj_mem_N",
     "kind": "Lemma",
     "title": "Projecting a ball to a noise subgroup",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Let n be a <a href=\"#X003696N00009\">modulus</a>, b ≤ n of <a href=\"#X047631N00005\">power size</a> ε. If c is in the ball at ε then its <a href=\"#X047631N00018\">projection</a> at n belongs to the <a href=\"#X047631N00014\">noise subgroup</a> for Y(n,b).</p>",
-    "proof": "<p>The <a href=\"#X047631N00024\">ball projection law</a> identifies precisely this subgroup with the image of the ball.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(Y\\) be a <a href=\"#X047183N00017\">lattice</a> on a finite free module in a fibre \\(\\varphi\\). For a <a href=\"#X003696N00009\">modulus</a> \\(n\\) and \\(b\\le n\\) of <a href=\"#X047631N00005\">power size</a> \\(\\varepsilon\\), if \\(c\\in B_Y(\\varepsilon)\\) then its <a href=\"#X047631N00018\">projection</a> \\(\\operatorname{pr}_n c\\) lies in <a href=\"#X047631N00014\">the noise subgroup</a> \\(N_\\varphi((Y_i(n_i,b_i))_i)\\).</p>",
+    "proof": "<p>The <a href=\"#X047631N00024\">ball projection law</a> identifies this subgroup with \\(\\operatorname{pr}_n(B_Y(\\varepsilon))\\). The element \\(c\\) itself witnesses membership.</p>"
   },
   {
     "id": "X049883N00016",
@@ -156,8 +156,8 @@
     "name": "ShtukaTheory.Lang.direct_of_noRel",
     "kind": "Lemma",
     "title": "Directness detected by a residue projection",
-    "body": "<p>Suppose b ≤ n have <a href=\"#X047631N00005\">power sizes</a> ε,ν respectively. Suppose the finite family xⱼ eventually satisfies <a href=\"#X048640N00001\">the no-relation condition</a> at n,b. If cⱼ ∈ <a href=\"#X049883N00005\">U(ε)</a> and ∑ⱼ <a href=\"#X049883N00006\">F(xⱼ)</a>(cⱼ) projects to zero at n, every cⱼ is zero.</p>",
-    "proof": "<p>Use <a href=\"#X047634N00058\">the standard lattice</a> and <a href=\"#X049883N00015\">ball projection</a> to place the coefficient projections in the β noise subgroups. The projected sum is the corresponding residue combination by <a href=\"#X048125N00092\">compatibility of actions</a>. Thus <a href=\"#X048640N00012\">residue directness</a> makes each projection zero. Since ε ≤ ν, <a href=\"#X048645N00037\">detection in a ball</a> gives cⱼ = 0.</p>"
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a> assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. For a finite free module \\(M\\), let \\(x_j:I\\to M\\) be a finite list. Suppose \\(b\\le n\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\varepsilon,\\nu\\) respectively and eventually the list has <a href=\"#X048640N00001\">no short relation</a> at \\(n_i,b_i\\). If \\(c_j\\in U(\\varepsilon)\\) and \\(\\operatorname{pr}_n(\\sum_j T_{x_j}(c_j))=0\\), then \\(c_j=0\\) for each \\(j\\).</p>",
+    "proof": "<p>Use <a href=\"#X047634N00058\">the scalar lattice theorem</a> and <a href=\"#X049883N00015\">projection of a ball</a> to see that all \\(\\operatorname{pr}_n c_j\\) lie in the scalar digit noise subgroup. By <a href=\"#X048125N00092\">projection of the induced action</a>, the projected relation is the sum of the rays of \\(x_j\\) on these coefficients. <a href=\"#X048640N00012\">Directness modulo the residue level</a> gives \\(\\operatorname{pr}_n c_j=0\\) for every \\(j\\). Since \\(b\\le n\\) implies \\(\\varepsilon\\le\\nu\\), <a href=\"#X048645N00037\">detection on the ball</a> gives \\(c_j=0\\) in the completion.</p>"
   },
   {
     "id": "X049883N00017",
@@ -166,8 +166,8 @@
     "name": "ShtukaTheory.Lang.direct_of_independent",
     "kind": "Lemma",
     "title": "Directness for independent vectors",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Suppose the finite family xⱼ consists of <a href=\"#X048124N00001\">independent</a> vectors of possibly different bounds. For any a, a relation ∑ⱼ <a href=\"#X049883N00006\">F(xⱼ)</a>(cⱼ) = 0 with all cⱼ ∈ <a href=\"#X049883N00005\">U(a)</a> forces every cⱼ = 0.</p>",
-    "proof": "<p>Take a common upper bound T on the vector bounds and apply <a href=\"#X049883N00014\">the two-level construction</a> with ε = ∣a∣. Enlarge the coefficient balls by <a href=\"#X048645N00035\">monotonicity</a>. Use <a href=\"#X049883N00013\">absence of short relations</a> and <a href=\"#X049883N00016\">projected directness</a>.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. For a <a href=\"#X047183N00017\">lattice</a> \\(Y\\) on a finite free module, let \\(x_j:I\\to M\\) be a finite <a href=\"#X048124N00001\">independent</a> list with vector bounds \\(\\tau_j\\). If \\(c_j\\in U(a)\\) for a common real \\(a\\) and \\(\\sum_j T_{x_j}(c_j)=0\\) using <a href=\"#X049883N00006\">completed multiplication</a>, then every coefficient is zero.</p>",
+    "proof": "<p>Choose \\(T\\) bounding the finitely many \\(\\tau_j\\) and increase each vector bound to \\(T\\). Use <a href=\"#X049883N00014\">separated powers</a> with \\(\\varepsilon=\\lvert a\\rvert\\). All coefficients belong to the corresponding <a href=\"#X049883N00005\">scalar ball</a> by <a href=\"#X048645N00035\">monotonicity</a>. The list eventually has <a href=\"#X049883N00013\">no short relation</a>, and the given zero relation projects to zero. Apply <a href=\"#X049883N00016\">directness from a projection</a>.</p>"
   },
   {
     "id": "X049883N00018",
@@ -175,8 +175,8 @@
     "end": 113,
     "name": "ShtukaTheory.Lang.spanned",
     "kind": "Definition",
-    "title": "The subgroup spanned with individual bounds",
-    "body": "<p>For a finite list xⱼ and real αⱼ let S(x,α) be the sum of the images of <a href=\"#X049883N00005\">U(αⱼ)</a> under <a href=\"#X049883N00006\">F(xⱼ)</a> in the completion of M.</p>",
+    "title": "The subgroup spanned with individual coefficient bounds",
+    "body": "<p>For a finite list \\(x_j:I\\to M\\) in the <a href=\"#X049883N00005\">coefficient setting</a> and real numbers \\(\\alpha_j\\), define the bounded span in \\(\\widehat M_\\varphi\\) by</p><div class=\"formula\">\\(S(x,\\alpha)=\\bigvee_j T_{x_j}(U(\\alpha_j)).\\)</div><p>Thus one takes the finite sum of the images of the individual coefficient balls by <a href=\"#X049883N00006\">completed multiplication</a>, allowing a different bound for each vector.</p>",
     "proof": ""
   },
   {
@@ -186,8 +186,8 @@
     "name": "ShtukaTheory.Lang.inside_spanned",
     "kind": "Lemma",
     "title": "A bounded span lies inside the lattice",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. For vectors xⱼ of bounds τⱼ and arbitrary α, <a href=\"#X049883N00018\">S(x,α)</a> is <a href=\"#X047631N00021\">inside</a> Y.</p>",
-    "proof": "<p>The <a href=\"#X047634N00058\">standard lattice</a> supplies the coefficient balls. Map them by the <a href=\"#X048645N00051\">bounded actions</a> and take their <a href=\"#X048645N00071\">finite sum</a>.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(Y\\) be a <a href=\"#X047183N00017\">lattice</a> on a finite free module \\(M\\) and let a finite list \\(x_j:I\\to M\\) have vector bounds \\(\\tau_j\\). For any real bounds \\(\\alpha_j\\), the <a href=\"#X049883N00018\">bounded span</a> \\(S(x,\\alpha)\\) is <a href=\"#X047631N00021\">inside</a> \\(Y\\), meaning it is contained in a ball and its projections at all moduli are definable.</p>",
+    "proof": "<p>Each \\(U(\\alpha_j)\\) is inside <a href=\"#X047634N00058\">the scalar lattice</a>. By <a href=\"#X048645N00051\">the bounded image theorem</a> its image under \\(T_{x_j}\\) is inside \\(Y\\), using the vector bound \\(\\tau_j\\). Apply <a href=\"#X048645N00071\">closure under finite joins</a>.</p>"
   },
   {
     "id": "X049883N00020",
@@ -196,8 +196,8 @@
     "name": "ShtukaTheory.Lang.hdim_unitBall_eq",
     "kind": "Lemma",
     "title": "Dimension of a coefficient ball",
-    "body": "<p>For a ≥ 0 the <a href=\"#X047631N00022\">completed dimension</a> of <a href=\"#X049883N00005\">U(a)</a> equals a.</p>",
-    "proof": "<p>Apply <a href=\"#X047631N00024\">the ball dimension law</a> to the <a href=\"#X047634N00058\">standard lattice</a> of rank one.</p>"
+    "body": "<p>In the <a href=\"#X049883N00005\">coefficient setting</a> with <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>, for any \\(a\\ge0\\) the <a href=\"#X047631N00022\">completed dimension</a> of the coefficient ball satisfies \\(\\operatorname{hdim}U(a)=a\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X047631N00024\">ball dimension formula</a> to <a href=\"#X047634N00058\">the scalar lattice</a>. The module \\(R\\) over itself has rank one, giving \\(1\\cdot a=a\\).</p>"
   },
   {
     "id": "X049883N00021",
@@ -205,9 +205,9 @@
     "end": 125,
     "name": "ShtukaTheory.Lang.hdim_spanned_le_sum",
     "kind": "Lemma",
-    "title": "Upper bound for the dimension of a span",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. For vectors xⱼ of bounds τⱼ and αⱼ ≥ 0, the <a href=\"#X047631N00022\">completed dimension</a> of <a href=\"#X049883N00018\">S(x,α)</a> is at most ∑ⱼ αⱼ.</p>",
-    "proof": "<p>By <a href=\"#X048645N00071\">subadditivity</a> bound the dimension by the sum of the image dimensions. Each is bounded by the <a href=\"#X048645N00056\">dimension of its source</a>, equal to αⱼ by <a href=\"#X049883N00020\">the coefficient formula</a>.</p>"
+    "title": "Upper dimension bound for a bounded span",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. For a <a href=\"#X047183N00017\">lattice</a> \\(Y\\) on finite free \\(M\\), a finite list \\(x_j:I\\to M\\) of vector bounds \\(\\tau_j\\) and nonnegative \\(\\alpha_j\\), the <a href=\"#X047631N00022\">completed dimension</a> of <a href=\"#X049883N00018\">the bounded span</a> satisfies \\(\\operatorname{hdim} S(x,\\alpha)\\le\\sum_j\\alpha_j\\).</p>",
+    "proof": "<p>By <a href=\"#X048645N00071\">the finite join bound</a> used in <a href=\"#X049883N00019\">the inside assertion</a>, it suffices to bound the dimension of each image. By <a href=\"#X048645N00056\">the image dimension inequality</a> for the bounded action \\(T_{x_j}\\) this is at most \\(\\operatorname{hdim}U(\\alpha_j)=\\alpha_j\\) by <a href=\"#X049883N00020\">the scalar formula</a>. Sum these inequalities.</p>"
   },
   {
     "id": "X049883N00022",
@@ -215,9 +215,9 @@
     "end": 129,
     "name": "ShtukaTheory.Lang.spanned_le",
     "kind": "Lemma",
-    "title": "The bounded span in a kernel",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. For linear gᵢ to a finite free module, suppose vectors xⱼ of bounds τⱼ satisfy gᵢ(xⱼᵢ) = 0 eventually for each j and αⱼ+τⱼ ≤ T. Then <a href=\"#X049883N00018\">S(x,α)</a> lies in the <a href=\"#X048124N00002\">kernel part</a> at T.</p>",
-    "proof": "<p>Each image lies in this subgroup by <a href=\"#X049883N00011\">the individual estimate</a>, so its sum does too.</p>"
+    "title": "A bounded span in the kernel",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(M,Q\\) be finite free, \\(Y\\) a <a href=\"#X047183N00017\">lattice</a> on \\(M\\), \\(g_i:M\\to Q\\) linear, and \\(x_j:I\\to M\\) a finite list with vector bounds \\(\\tau_j\\) and \\(g_i(x_j(i))=0\\) eventually for each \\(j\\). If \\(\\alpha_j+\\tau_j\\le T\\) for all \\(j\\), then <a href=\"#X049883N00018\">the span</a> \\(S(x,\\alpha)\\) is contained in <a href=\"#X048124N00002\">the kernel part</a> \\(P_{Y,g}(T)\\).</p>",
+    "proof": "<p>For each \\(j\\), <a href=\"#X049883N00011\">the kernel ball assertion</a> puts every \\(T_{x_j}(c)\\) with \\(c\\in U(\\alpha_j)\\) in \\(P_{Y,g}(T)\\). This subgroup contains each individual image and therefore their join.</p>"
   },
   {
     "id": "X049883N00023",
@@ -225,9 +225,9 @@
     "end": 143,
     "name": "ShtukaTheory.Lang.sum_le_hdim_spanned",
     "kind": "Lemma",
-    "title": "A lower bound from finite-level independence",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Suppose b ≤ n have <a href=\"#X047631N00005\">power sizes</a> ε,ν respectively. Assume the vectors xⱼ of bounds τⱼ eventually satisfy <a href=\"#X048640N00001\">the no-relation condition</a> at n,b. For 0 ≤ αⱼ ≤ ε one has ∑ⱼ αⱼ ≤ hdim <a href=\"#X049883N00018\">S(x,α)</a>.</p>",
-    "proof": "<p>Project each coefficient ball to level n. By <a href=\"#X049883N00015\">projection</a> and monotonicity it lands in the β noise subgroup at b. By <a href=\"#X048640N00012\">directness modulo n</a> and <a href=\"#X048640N00011\">dimension of a direct sum</a>, the sum of their images has dimension equal to the sum of the projected coefficient dimensions. Each is αⱼ by <a href=\"#X048645N00047\">detection at sufficient level</a> and <a href=\"#X049883N00020\">the coefficient formula</a>. The sum lies in the projected span by <a href=\"#X048125N00114\">compatibility</a>. Apply <a href=\"#X049883N00019\">boundedness of the span</a> and <a href=\"#X048645N00049\">the projection bound</a>.</p>"
+    "title": "A lower dimension bound from finite-level independence",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(Y\\) be a <a href=\"#X047183N00017\">lattice</a> on a finite free module \\(M\\), with a finite list \\(x_j:I\\to M\\) of vector bounds \\(\\tau_j\\). Let \\(b\\le n\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\varepsilon,\\nu\\) respectively and suppose eventually the list has <a href=\"#X048640N00001\">no short relation</a> at \\(n_i,b_i\\). For \\(\\alpha_j\\in[0,\\varepsilon]\\),</p><div class=\"formula\">\\(\\sum_j\\alpha_j\\le\\operatorname{hdim}S(x,\\alpha).\\)</div>",
+    "proof": "<p>Let \\(A_j=\\operatorname{pr}_n U(\\alpha_j)\\), definable by the scalar lattice laws. As \\(\\alpha_j\\le\\varepsilon\\), each \\(A_j\\) lies in the scalar digit noise subgroup at \\(n,b\\) by <a href=\"#X049883N00015\">ball projection</a>. The induced residue rays are thus <a href=\"#X048640N00012\">direct on these subgroups</a>. Their image join has dimension \\(\\sum_j\\dim A_j\\) by <a href=\"#X048640N00011\">dimension of a direct sum</a>. Since \\(\\alpha_j\\le\\varepsilon\\le\\nu\\), <a href=\"#X048645N00047\">dimension at a sufficiently large projection</a> and <a href=\"#X049883N00020\">the scalar formula</a> give \\(\\dim A_j=\\operatorname{hdim} U(\\alpha_j)=\\alpha_j\\).</p><p>By <a href=\"#X048125N00114\">compatibility of images and projection</a>, each ray image lies in the projection of <a href=\"#X049883N00018\">the bounded span</a>. The latter is definable by <a href=\"#X049883N00019\">the inside assertion</a>. Its dimension is at least the dimension of the join and <a href=\"#X048645N00049\">at most</a> the completed dimension of the span, as desired.</p>"
   },
   {
     "id": "X049883N00024",
@@ -235,9 +235,9 @@
     "end": 151,
     "name": "ShtukaTheory.Lang.hdim_spanned_eq_sum",
     "kind": "Lemma",
-    "title": "Exact dimension of an independent span",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. For <a href=\"#X048124N00001\">independent</a> vectors xⱼ of bounds τⱼ and αⱼ ≥ 0, hdim <a href=\"#X049883N00018\">S(x,α)</a> = ∑ⱼ αⱼ.</p>",
-    "proof": "<p>Choose T bounding all τⱼ and ε ≥ 0 bounding all αⱼ. Apply <a href=\"#X049883N00014\">the two-level construction</a> and <a href=\"#X049883N00013\">absence of short relations</a>. The <a href=\"#X049883N00023\">lower bound</a> matches <a href=\"#X049883N00021\">the upper bound</a>.</p>"
+    "title": "Exact dimension of an independent bounded span",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. For a <a href=\"#X047183N00017\">lattice</a> \\(Y\\) on a finite free module \\(M\\), a finite <a href=\"#X048124N00001\">independent</a> list \\(x_j:I\\to M\\) with vector bounds \\(\\tau_j\\) and arbitrary nonnegative \\(\\alpha_j\\), the <a href=\"#X049883N00018\">bounded span</a> satisfies \\(\\operatorname{hdim}S(x,\\alpha)=\\sum_j\\alpha_j\\).</p>",
+    "proof": "<p>Choose \\(T\\) bounding all \\(\\tau_j\\) and \\(a\\) bounding all \\(\\alpha_j\\). Use <a href=\"#X049883N00014\">separated power sizes</a> with \\(\\varepsilon=\\lvert a\\rvert\\). After increasing all vector bounds to \\(T\\), <a href=\"#X049883N00013\">independence excludes short relations</a> at these levels. Each \\(\\alpha_j\\in[0,\\varepsilon]\\), so the <a href=\"#X049883N00023\">lower bound</a> applies. The <a href=\"#X049883N00021\">upper bound</a> gives equality.</p>"
   },
   {
     "id": "X049883N00025",
@@ -246,8 +246,8 @@
     "name": "ShtukaTheory.Lang.growth_mod",
     "kind": "Lemma",
     "title": "Growth controlled by a residue image",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Let A,B be <a href=\"#X047631N00021\">inside</a> Y and A lie in the ball at T. Take fᵢ ∶ P → M linear with P finite free, and t of <a href=\"#X047631N00005\">power size</a> a. Assume every projection of an element of A at t lies in the image of the induced residue map. If any z in the ball at T−a with Lᵗz ∈ A belongs to B, then hdim A ≤ hdim B + a rank P.</p>",
-    "proof": "<p>By <a href=\"#X048645N00061\">the dimension decomposition</a> separate the projection at t from its kernel on A. By <a href=\"#X047631N00024\">ball division</a> every kernel element is Lᵗz with z in the ball at T−a, hence in B. Its subgroup therefore has dimension at most hdim B by <a href=\"#X048645N00056\">the image bound</a>. Another division writes each element of A as an element of the ball at a plus a multiple of Lᵗ. Thus the projection lies in the <a href=\"#X049883N00015\">noise subgroup</a> at (t,t), as well as in the given image. Their intersection has dimension at most a rank P by the ball range bound.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a> for a fibre \\(\\varphi\\). Let \\(M,P\\) be finite free over the adic ring \\(R\\) of parameter \\(L\\), \\(Y\\) a <a href=\"#X047183N00017\">lattice</a> on \\(M\\) and \\(A,B\\) subgroups <a href=\"#X047631N00021\">inside</a> \\(Y\\). Let \\(f_i:P\\to M\\) be linear and \\(t\\) of <a href=\"#X047631N00005\">power size</a> \\(a\\). Put \\(m_i=L^{t_i}\\) and let \\(\\bar f_i\\) be the residue map at \\(t_i\\). Suppose \\(A\\subseteq B_Y(T)\\), every \\(\\operatorname{pr}_t w\\) with \\(w\\in A\\) lies in the image of \\(E_\\varphi(\\bar f)\\), and \\(z\\in B_Y(T-a)\\) with \\(mz\\in A\\) always implies \\(z\\in B\\). Then</p><div class=\"formula\">\\(\\operatorname{hdim} A\\le\\operatorname{hdim} B+\\operatorname{rank}_R(P)\\,a.\\)</div>",
+    "proof": "<p>By <a href=\"#X048645N00061\">the dimension splitting formula</a>, the dimension of \\(A\\) is the sum of \\(\\dim\\operatorname{pr}_t A\\) and \\(\\operatorname{hdim}(A\\cap\\ker\\operatorname{pr}_t)\\). For an element \\(w\\) of the latter subgroup the <a href=\"#X047631N00024\">ball division law</a> writes \\(w=mz\\) with \\(z\\in B_Y(T-a)\\). The hypothesis puts \\(z\\in B\\). Thus this subgroup lies in \\(mB\\), whose completed dimension is <a href=\"#X048645N00056\">at most that of \\(B\\)</a> because \\(m\\) has exact integer size \\(a\\) and its multiplication is bounded.</p><p>For \\(w\\in A\\), the division with remainder clause of <a href=\"#X047631N00024\">the ball laws</a> at \\(T=(T-a)+a\\) gives \\(w=u+mz\\) with \\(u\\in B_Y(a)\\) and \\(z\\in B_Y(T-a)\\). The second term projects to zero. Hence \\(\\operatorname{pr}_t w=\\operatorname{pr}_t u\\) belongs by <a href=\"#X049883N00015\">ball projection</a> to \\(N_\\varphi((Y_i(t_i,t_i))_i)\\) and by hypothesis to the range of \\(E_\\varphi(\\bar f)\\). The range intersection dimension bound in the ball laws is \\(\\operatorname{rank}_R(P)a\\). Add the two estimates.</p>"
   },
   {
     "id": "X049883N00026",
@@ -256,8 +256,8 @@
     "name": "ShtukaTheory.Lang.growth",
     "kind": "Lemma",
     "title": "Growth controlled by an image in the completion",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Let A,B be <a href=\"#X047631N00021\">inside</a> Y. Suppose A lies in the <a href=\"#X048124N00002\">kernel part</a> of g at T and in the image of the <a href=\"#X047631N00019\">action</a> of fᵢ ∶ P → M with P finite free. If a ≥ 0 and the part at T−a lies in B, then hdim A ≤ hdim B + a rank P.</p>",
-    "proof": "<p>Choose <a href=\"#X048125N00022\">a power of size a</a>. The residue image condition of <a href=\"#X049883N00025\">the growth estimate</a> follows from <a href=\"#X048125N00092\">projection of the action</a>. If Lᵗz lies in A then Lᵗ annihilates the image of z under g. The <a href=\"#X047631N00025\">scalar cancellation law</a> makes that image zero, so the prescribed ball condition puts z in B.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(M,P,Q\\) be finite free, \\(Y\\) a <a href=\"#X047183N00017\">lattice</a> on \\(M\\), and \\(A,B\\) subgroups <a href=\"#X047631N00021\">inside</a> it. Take linear \\(g_i:M\\to Q\\), \\(f_i:P\\to M\\) and \\(a\\ge0\\). Suppose \\(A\\subseteq P_{Y,g}(T)\\), \\(A\\subseteq\\operatorname{im}\\widehat f\\) and \\(P_{Y,g}(T-a)\\subseteq B\\), where \\(P_{Y,g}\\) denotes the <a href=\"#X048124N00002\">kernel part</a> and \\(\\widehat f\\) the <a href=\"#X047631N00019\">induced action</a>. Then \\(\\operatorname{hdim} A\\le\\operatorname{hdim} B+\\operatorname{rank}_R(P)a\\).</p>",
+    "proof": "<p>Choose <a href=\"#X048125N00022\">an exponent family</a> \\(t\\) of power size \\(a\\). Apply <a href=\"#X049883N00025\">the residue growth bound</a>. The first inclusion gives the ball condition. The second implies the projected range condition since <a href=\"#X048125N00092\">projection commutes with action</a>. Finally suppose \\(z\\in B_Y(T-a)\\) and \\(mz\\in A\\) for \\(m_i=L^{t_i}\\). Then \\(m\\widehat g(z)=\\widehat g(mz)=0\\). The <a href=\"#X047631N00025\">integer cancellation law</a> applies to this exact-size family, giving \\(\\widehat g(z)=0\\). Thus \\(z\\in P_{Y,g}(T-a)\\subseteq B\\) as required.</p>"
   },
   {
     "id": "X049883N00027",
@@ -265,9 +265,9 @@
     "end": 188,
     "name": "ShtukaTheory.Lang.growth_list",
     "kind": "Lemma",
-    "title": "A growth estimate for a list of vectors",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Suppose b ≤ n have <a href=\"#X047631N00005\">power sizes</a> ε,ν respectively. Let B be <a href=\"#X047631N00021\">inside</a> Y and contain the kernel part at T−a, a ≥ 0. Suppose xⱼ are vectors of bound T−ε eventually killed by g, with <a href=\"#X048640N00001\">no short relations</a> at n,b eventually. If each xⱼ agrees modulo <a href=\"#X047631N00004\">null sequences</a> with fᵢ(zⱼᵢ) for linear fᵢ ∶ P → M from a finite free P, then #κ · ε ≤ hdim B + a rank P.</p>",
-    "proof": "<p>Give every coefficient ball parameter ε. By <a href=\"#X049883N00023\">the lower bound</a> the span has dimension at least #κ · ε and lies in the <a href=\"#X049883N00022\">kernel part at T</a>. It lies in the image of the action of f by <a href=\"#X049883N00007\">naturality</a> and <a href=\"#X049883N00008\">null congruence</a>. Apply <a href=\"#X049883N00026\">the growth inequality</a>.</p>"
+    "title": "Growth estimate for a finite list of vectors",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(Y\\) be a <a href=\"#X047183N00017\">lattice</a> on finite free \\(M\\), \\(B\\) a subgroup <a href=\"#X047631N00021\">inside</a> it, and \\(f_i:P\\to M\\), \\(g_i:M\\to Q\\) linear with \\(P,Q\\) finite free. Let \\(a\\ge0\\), and \\(b\\le n\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\varepsilon,\\nu\\) respectively. Suppose a finite list \\(x_j:I\\to M\\), \\(j\\in J\\), has vector bounds \\(T-\\varepsilon\\), satisfies \\(g_i(x_j(i))=0\\) eventually for each \\(j\\), and eventually has <a href=\"#X048640N00001\">no short relation</a> at \\(n_i,b_i\\). If each \\(x_j\\) agrees modulo <a href=\"#X047631N00004\">null families</a> with \\((f_i(z_j(i)))_i\\) for some \\(z_j:I\\to P\\), and \\(P_{Y,g}(T-a)\\subseteq B\\), then</p><div class=\"formula\">\\(\\#J\\,\\varepsilon\\le\\operatorname{hdim} B+\\operatorname{rank}_R(P)a.\\)</div>",
+    "proof": "<p>Take \\(A=S(x,\\alpha)\\) with all \\(\\alpha_j=\\varepsilon\\ge0\\). Its <a href=\"#X049883N00023\">lower dimension bound</a> is \\(\\#J\\,\\varepsilon\\). It is <a href=\"#X049883N00019\">inside</a> \\(Y\\) and <a href=\"#X049883N00022\">contained in the kernel part</a> at \\(T\\) because \\(\\varepsilon+(T-\\varepsilon)=T\\). For each \\(j\\) and coefficient \\(c\\), <a href=\"#X049883N00008\">congruence</a> and <a href=\"#X049883N00007\">naturality</a> give \\(T_{x_j}(c)=T_{f(z_j)}(c)=\\widehat f(T_{z_j}(c))\\). Hence \\(A\\subseteq\\operatorname{im}\\widehat f\\). Apply <a href=\"#X049883N00026\">the growth estimate</a> and combine the inequalities.</p>"
   },
   {
     "id": "X049883N00028",
@@ -276,8 +276,8 @@
     "name": "ShtukaTheory.Lang.card_mul_le",
     "kind": "Lemma",
     "title": "Bounding the number of vectors in a fixed image",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. Suppose b ≤ n have <a href=\"#X047631N00005\">power sizes</a> ε,ν respectively. Suppose xⱼ have common bound T ≥ 0, eventually have <a href=\"#X048640N00001\">no short relations</a> at n,b and agree up to <a href=\"#X047631N00004\">null sequences</a> with images under fᵢ ∶ P → M for P finite free. If T rank P &lt; ε then #κ ≤ rank P.</p>",
-    "proof": "<p>Apply <a href=\"#X049883N00027\">the list estimate</a> with zero g, total parameter T+ε, decrement T+ε and B = 0. The part at zero is trivial by <a href=\"#X047631N00024\">the ball laws</a>. Hence #κ · ε ≤ (T+ε) rank P, incompatible with #κ ≥ rank P+1.</p>"
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. Let \\(M,P\\) be finite free, \\(Y\\) a <a href=\"#X047183N00017\">lattice</a> on \\(M\\), \\(f_i:P\\to M\\) linear, \\(r=\\operatorname{rank}_R P\\), and \\(T\\ge0\\). Let \\(b\\le n\\) have <a href=\"#X047631N00005\">power sizes</a> \\(\\varepsilon,\\nu\\) respectively. Suppose \\(x_j:I\\to M\\) for \\(j\\in J\\) finite have vector bounds \\(T\\), eventually have <a href=\"#X048640N00001\">no short relation</a> at \\(n_i,b_i\\), and each differs by a <a href=\"#X047631N00004\">null family</a> from \\(f_i(z_j(i))\\) for some \\(z_j:I\\to P\\). If \\(rT&lt;\\varepsilon\\), then \\(\\#J\\le r\\).</p>",
+    "proof": "<p>Use <a href=\"#X049883N00027\">the list growth estimate</a> with the zero map \\(g_i:M\\to R\\), subgroup \\(B=0\\), threshold \\(T+\\varepsilon\\) and increment \\(a=T+\\varepsilon\\). This is nonnegative and the remaining threshold is zero, whose <a href=\"#X047631N00024\">ball is zero</a>. Since the zero subgroup has dimension zero we get \\(\\#J\\,\\varepsilon\\le r(T+\\varepsilon)\\). If \\(\\#J\\ge r+1\\), nonnegativity of \\(\\varepsilon\\) gives \\((r+1)\\varepsilon\\le r(T+\\varepsilon)\\), contradicting \\(\\varepsilon&gt;rT\\).</p>"
   },
   {
     "id": "X049883N00029",
@@ -285,9 +285,9 @@
     "end": 207,
     "name": "ShtukaTheory.Lang.exists_ker",
     "kind": "Lemma",
-    "title": "A uniform parametrization of kernels",
-    "body": "<p>For finite free M,Q suppose gᵢ ∶ M → Q is eventually surjective. There are k with k+rank Q = rank M and linear maps fᵢ ∶ Rᵏ → M, πᵢ ∶ M → Rᵏ with fᵢπᵢ(y) = y for every y ∈ ker gᵢ eventually.</p>",
-    "proof": "<p>Use <a href=\"#X049255N00004\">the splitting</a> into Rᵏ and Q with gᵢ eventually the second projection. Take inclusion and projection of the first factor. They reconstruct any element with vanishing second component.</p>"
+    "title": "A simultaneous parametrization of kernels",
+    "body": "<p>For finite free modules \\(M,Q\\) over a commutative adic ring \\(R\\) and eventually surjective linear maps \\(g_i:M\\to Q\\) on an index \\(I\\), there exist \\(k\\in\\mathbb N\\) with \\(k+\\operatorname{rank}_R Q=\\operatorname{rank}_R M\\) and linear maps \\(f_i:R^k\\to M\\), \\(\\pi_i:M\\to R^k\\) such that eventually for every \\(y\\in\\ker g_i\\), \\(f_i\\pi_i(y)=y\\).</p>",
+    "proof": "<p>Take <a href=\"#X049255N00004\">the simultaneous splittings</a> \\(e_i:R^k\\times Q\\to M\\). Define \\(f_i(z)=e_i(z,0)\\) and \\(\\pi_i=\\operatorname{pr}_1 e_i^{-1}\\). Eventually \\(g_i e_i=\\operatorname{pr}_2\\). At these indices write \\(y=e_i(z,q)\\), so \\(g_i y=0\\) implies \\(q=0\\) and \\(f_i\\pi_i(y)=e_i(z,0)=y\\).</p>"
   },
   {
     "id": "X049883N00030",
@@ -295,8 +295,8 @@
     "end": 218,
     "name": "ShtukaTheory.Lang.card_le_rank",
     "kind": "Theorem",
-    "title": "Independent vectors in a kernel",
-    "body": "<p>In a fibre with the <a href=\"#X047634N00004\">state</a> and <a href=\"#X047631N00025\">noise laws</a> let Y be a <a href=\"#X047183N00017\">lattice</a> on a finite free module M over the adic ring R. For eventually surjective gᵢ ∶ M → Q with Q finite free, let xⱼ be <a href=\"#X048124N00001\">independent</a> vectors of bounds τⱼ eventually killed by g. Then #κ + rank Q ≤ rank M.</p>",
-    "proof": "<p>Choose <a href=\"#X049883N00029\">a kernel parametrization</a> of rank k and T ≥ 0 above every τⱼ. Use <a href=\"#X049883N00014\">two levels</a> with ε = kT+1. By <a href=\"#X049883N00013\">independence</a> there are eventually no short relations. Each vector agrees eventually with fᵢπᵢ(xⱼᵢ), so <a href=\"#X049883N00028\">the cardinality estimate</a> gives #κ ≤ k. Add rank Q.</p>"
+    "title": "The rank bound for independent vectors in a kernel",
+    "body": "<p>Assume <a href=\"#X047634N00004\">state theory</a> and <a href=\"#X047631N00025\">element functor noise laws</a>. For finite free \\(R\\)-modules \\(M,Q\\) let \\(Y\\) be a <a href=\"#X047183N00017\">lattice</a> on \\(M\\) and \\(g_i:M\\to Q\\) eventually surjective linear maps. Suppose the finite list \\(x_j:I\\to M\\), \\(j\\in J\\), is <a href=\"#X048124N00001\">independent</a>, has vector bounds \\(\\tau_j\\) and satisfies \\(g_i(x_j(i))=0\\) eventually for each \\(j\\). Then</p><div class=\"formula\">\\(\\#J+\\operatorname{rank}_R Q\\le\\operatorname{rank}_R M.\\)</div>",
+    "proof": "<p>Take \\(k,f_i,\\pi_i\\) from <a href=\"#X049883N00029\">the kernel parametrization</a>. Choose \\(T\\) bounding all \\(\\tau_j\\) and enlarge all bounds to \\(\\lvert T\\rvert\\). With \\(\\varepsilon=k\\lvert T\\rvert+1\\), choose <a href=\"#X049883N00014\">separated powers</a> for \\(\\lvert T\\rvert,\\varepsilon\\). By <a href=\"#X049883N00013\">independence at separated levels</a> the list eventually has no short relation there. Each \\(x_j\\) agrees eventually with \\(f_i(\\pi_i(x_j(i)))\\) by the kernel equations, so the difference is null. Since \\(\\operatorname{rank}_R R^k=k\\) and \\(k\\lvert T\\rvert&lt;\\varepsilon\\), <a href=\"#X049883N00028\">the image cardinality bound</a> gives \\(\\#J\\le k\\). Use \\(k+\\operatorname{rank}_R Q=\\operatorname{rank}_R M\\).</p>"
   }
 ]

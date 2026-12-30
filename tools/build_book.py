@@ -205,6 +205,8 @@ def build(options):
     assert edition['revision'] == meta['revision'] == catalog['revision']
     assert edition['mentions']['revision'] == meta['revision']
     volumes, heads, by_old, prefixes = layout(catalog)
+    captions = read(ROOT/'content'/'subsections.json')
+    assert set(captions) <= set(heads), 'Subsection captions for an unknown section'
     aliases = meta['aliases']
     examples = {v:k for k,v in edition['exampleNotes'].items()}
     titles = {key_for(id,aliases,examples):v[1] for id,v in edition['notes'].items()}
@@ -321,6 +323,13 @@ def build(options):
             if not lengths[i]:
                 addresses[i][1]=max(1,min(len(steps),addresses[i][1]))
         assert position==ledger['entries']
+        if sid in captions:
+            # Pin the opening passage as well as the number. If the partition
+            # changes, an editor must check the mathematical scope of each title.
+            assert len(captions[sid]) == len(steps), (sid, 'subsection count changed')
+            for (file, start, title), step in zip(captions[sid], steps):
+                assert step[3][0][:2] == [file, start] and title.strip(), (sid, file, start)
+                step[0] = title
         ledger['integrated']=position
         ledger['subsections']=len(steps)
         ledger['untouched']=position-ledger['notes']

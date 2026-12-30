@@ -17,6 +17,7 @@ const Book=(()=>{
   const xExamples=new Map(Object.entries(edition.exampleNotes||{}).map(([x,u])=>[u,x]));
   const canon=id=>xExamples.get(id)||canonical(id);
   const isTagKey=id=>/^X\d{6}N\d{5}$|^E\d{6}L\d{6}$/.test(id);
+  const sectionLinks=new Map();
   const chapterLink=c=>entryRef('ch-'+c.id,(vOf(c.id)?'Chapter '+short(c.id)+' · ':'')+c.title);
   const vlink=v=>v?entryRef('vol-'+v,vTitle(v)+' · '+volumes[v-1].title):entryRef('challenge','Challenge');
   const trail=(sid,inside=false)=>crumb([entryRef('volumes','Contents'),vlink(vOf(sid)),chapterLink(byChapter.get(cOf(sid))),...(inside?[entryRef(loc(sid),heading(sid))]:[])]);
@@ -76,8 +77,10 @@ const Book=(()=>{
       const {refs,ins,external}=table(j);
       const note=(await noteData(i)).find(row=>canon(row.id)===key);
       const all=new Map();
-      for(const k of citationKeys(note?.id||key,back))all.set(k,{k,role:'Text'});
+      // Keep narrative entry points visible even for results cited thousands of times.
       if(back)for(const k of guideLinks.get(key)||[])all.set(k,{k,role:'Shtukas over ℤ',label:notes.get(k).title});
+      if(back)for(const sid of sectionLinks.get(key)||[])all.set(loc(sid),{k:loc(sid),role:'Introduction',label:vTitle(vOf(sid))+' · '+heading(sid)});
+      for(const k of citationKeys(note?.id||key,back))if(!all.has(k))all.set(k,{k,role:'Text'});
       if(!back)for(const [label,,,,id] of note?.sources||[])if(id&&isTagKey(canon(id)))all.set(canon(id),{k:canon(id),role:'Source',label});
       const items=back?ins.map(n=>({id:Concordant.address(n),n})):refs.values();
       for(const {id,n,source,token} of items){
@@ -293,12 +296,12 @@ const Book=(()=>{
     const principal=guide?.links?.at(-1);
     const goal=head.objective?esc(head.objective):principal?'Establish the result on '+entryRef(...principal)+'.':esc(chapter.objective);
     const dependency=requires.length?`<details class="section-prereqs"><summary>${units(requires.length,'related section')}</summary><ul>${requires.map(([id,n])=>`<li>${entryRef(loc(id),heading(id))} <small>${units(n,'source import')}</small></li>`).join('')}</ul></details>`:'';
-    const links=guide?.links||[];
+    const links=head.landmarks||guide?.links||[];
     const landmarks=links.length?links:steps.length?[steps[0],steps[Math.floor(steps.length/2)],steps.at(-1)].filter((x,j,a)=>a.indexOf(x)===j).map(([title,key])=>[key,title]):[];
     const path=landmarks.length?`<div class="section-links"><h3>Results in this section</h3><ol>${landmarks.filter(([key,title])=>key&&title).map(([key,title])=>`<li>${entryRef(key,title)}</li>`).join('')}</ol></div>`:'';
-    const context=guide?.body||'<p>'+esc(head.background||'')+'</p>';
+    const context=head.exposition?paragraphs(head.exposition):guide?.body||'<p>'+esc(head.background||'')+'</p>';
     const first=steps.length?`<p class="start-reading">${entryRef(loc(sid),'Read from the beginning →')}</p>`:'';
-    const text=`<div class="section-intro"><p><strong>Main objective.</strong> ${goal}</p>
+    const text=`<div class="section-intro">${head.opening?paragraphs([head.opening]):''}<p><strong>Main objective.</strong> ${goal}</p>
       <h3>Background and notation</h3>${context}${path}${dependency}
       ${head.remark?'<p class="book-remark"><em>Remark.</em> '+esc(head.remark)+'</p>':''}
       </div>`;
@@ -461,7 +464,17 @@ const Book=(()=>{
   }
   function register(directory){
     for(const c of byChapter.values())directory.push({id:'ch-'+c.id,title:c.title,info:vTitle(vOf(c.id))+' · Chapter '+short(c.id),keywords:c.objective});
-    for(const [id,h] of Object.entries(heads))directory.push({id:loc(id),title:h.title,info:vTitle(vOf(id))+' · §'+short(id),keywords:[h.objective,h.background,h.remark].join(' ')});
+    for(const [id,h] of Object.entries(heads)){
+      const text=[h.opening,h.objective,h.background,...h.exposition||[],h.remark].join(' ');
+      const links=h.landmarks||edition.divisions[h.division]?.links||[];
+      directory.push({id:loc(id),title:h.title,info:vTitle(vOf(id))+' · §'+short(id),keywords:plain(text)+' '+links.map(([,label])=>label).join(' ')});
+      const targets=links.map(([key])=>key);
+      for(const [,,href] of text.matchAll(citePattern))if(href.startsWith('#'))targets.push(href.slice(1));
+      for(const key of targets.map(canon).filter(isTagKey)){
+        if(!sectionLinks.has(key))sectionLinks.set(key,new Set());
+        sectionLinks.get(key).add(id);
+      }
+    }
     directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});
   }
   return {section,chapter,single,oldSection,toolbar,contents,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};

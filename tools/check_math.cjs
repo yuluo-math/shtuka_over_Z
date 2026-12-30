@@ -102,6 +102,12 @@ async function run(){
     const plan=vm.runInContext('monograph',api);
     for(const [id,h] of Object.entries(plan.heads)){
       for(const k of ['title','objective','background','remark'])passage(id,h[k]);
+      if(h.opening)passage(id,api.paragraphs([h.opening]));
+      if(h.exposition)passage(id,api.paragraphs(h.exposition));
+      for(const [,label] of h.landmarks||[])passage(id,label);
+    }
+    for(const [id,rows] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'content/subsections.json'))))){
+      for(const [,,title] of rows)passage(id,title);
     }
     for(const [id,[digest,flags,report]] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'content/reviews.json')))))passage(id,report);
     const {chapters,fields}=vm.runInContext('({chapters,fields})',api);
