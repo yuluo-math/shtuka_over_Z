@@ -6,7 +6,7 @@ The homepage opens with 29 main statements and 16 thematic notes. Expand any num
 
 Browse all 15 volumes and their chapters on the homepage. Each chapter opens to show its sections. The 190 original division links still work. Choose a volume to jump to it, or use **Collapse all** to scan the titles. [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#book-11) and [Volume XV](https://yuluo-math.github.io/shtuka_over_Z/#book-15) link to the English guide to the shtuka statements in [constantterm/gln at 9924a353](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). Part of the GLₙ Handbook.
 
-Start with [the seven fields of ShtukaOf](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Statement/RepresentationHasShtuka.lean#L30-L47). Follow [Theorem D for a fixed system](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/Shtukas/Shtuka/RepresentationHasShtuka.lean#L51-L97), [the existence theorem](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Motives/AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Shtukas.lean#L7-L14) and [the additional clauses of G026](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Definitions.lean#L62-L63).
+Start with [the definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement). The [construction and proof of Theorem D](https://yuluo-math.github.io/shtuka_over_Z/#theorem-d) use a fixed system of places. The next chapter [constructs a common system](https://yuluo-math.github.io/shtuka_over_Z/#assembly) for the arithmetic applications. The last chapter explains the [additional assertion for every base](https://yuluo-math.github.io/shtuka_over_Z/#guide-G026). Each mathematical citation expands in place and the source is available with the entry.
 
 This repository provides source navigation and reading notes. The links distinguish the specification in Challenge.lean from declarations in the solution. The checks compare the edition with the written source. They do not run Lean or certify the proofs.
 
@@ -34,7 +34,7 @@ Open [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), then [Plac
 
 Serve this directory with `python3 -m http.server 8000` and open http://localhost:8000/. The reader fetches gzip-compressed JSON on demand and needs an HTTP origin. No build step or package installation is required. Press `/` to search, then use the arrow keys and Enter. Direct links include `#statement`, `#frobenius`, `#theorem-d`, `#assembly` and `#G026`.
 
-- `guide.js` contains the four chapters and the statement–proof pairs for the seven fields. A citation such as `[Theorem D](#theorem-d)` creates a backlink. A locator like `[trace bound](weights:23)` opens the pinned source.
+- `guide.js` contains the four chapters and the seven conditions in the definition. Links between chapters give backlinks in the guide. References to a mathematical tag appear under **Used by** on its entry.
 - `catalog.js` records the source revision, 15 volumes, 190 source divisions and 45 persistent tags. Module counts measure import coverage. They carry no proof-review status.
 - `app.js` renders the guide, index and local search. `art.js` draws the cover illustration. New content should preserve existing URL fragments.
 

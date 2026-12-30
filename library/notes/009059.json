@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X009059N00001",
+    "start": 7,
+    "end": 7,
+    "name": "Weights.LFunction.half",
+    "kind": "Definition",
+    "title": "Open right half-plane",
+    "body": "<p>For \\(c\\in\\mathbb R\\) write \\(H_c=\\{z\\in\\mathbb C:\\operatorname{Re}z&gt;c\\}\\). This specifies both the region of convergence of a series and the larger regions to which holomorphic expressions may extend.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009059N00002",
+    "start": 9,
+    "end": 9,
+    "name": "Weights.LFunction.mem_half",
+    "kind": "Theorem",
+    "title": "Membership in a right half-plane",
+    "body": "<p>For \\(c\\in\\mathbb R\\) and \\(z\\in\\mathbb C\\), \\(z\\in H_c\\) if and only if \\(c&lt;\\operatorname{Re}z\\).</p>",
+    "proof": "<p>This is the membership condition in the <a href=\"#X009059N00001\">defining set</a>.</p>"
+  },
+  {
+    "id": "X009059N00003",
+    "start": 11,
+    "end": 11,
+    "name": "Weights.LFunction.isOpen_half",
+    "kind": "Theorem",
+    "title": "Openness of the half-plane",
+    "body": "<p>For \\(c\\in\\mathbb R\\), <a href=\"#X009059N00001\">the half-plane</a> \\(H_c\\) is open.</p>",
+    "proof": "<p>It is the strict comparison set of the continuous constant function \\(c\\) and the continuous real part.</p>"
+  },
+  {
+    "id": "X009059N00004",
+    "start": 13,
+    "end": 13,
+    "name": "Weights.LFunction.isPreconnected_half",
+    "kind": "Theorem",
+    "title": "Connectedness of the half-plane",
+    "body": "<p>For \\(c\\in\\mathbb R\\), <a href=\"#X009059N00001\">the half-plane</a> \\(H_c\\) is preconnected.</p>",
+    "proof": "<p>It is a convex real half-space, so the line segment between any two points stays inside it. Convexity implies preconnectedness.</p>"
+  },
+  {
+    "id": "X009059N00005",
+    "start": 15,
+    "end": 44,
+    "name": "Weights.LFunction.isExactOn_half",
+    "kind": "Theorem",
+    "title": "Primitives on a half-plane",
+    "body": "<p>Let \\(c\\in\\mathbb R\\) and \\(f:\\mathbb C\\to\\mathbb C\\) be complex differentiable at each point of <a href=\"#X009059N00001\">the half-plane</a> \\(H_c\\). Then there is a function \\(F:\\mathbb C\\to\\mathbb C\\) with \\(F'(z)=f(z)\\) throughout \\(H_c\\).</p>",
+    "proof": "<p>Use \\(\\phi(u)=c+(1+u)/(1-u)\\) for \\(\\lvert u\\rvert&lt;1\\). Here \\(1-u\\ne0\\) and \\(\\operatorname{Re}\\phi(u)-c=(1-\\lvert u\\rvert^2)/\\lvert1-u\\rvert^2&gt;0\\). Hence \\(f(\\phi(u))\\,2/(1-u)^2\\) is holomorphic on the open unit ball. The primitive theorem for a ball gives a primitive \\(G\\) there.</p><p>For \\(z\\in H_c\\) set \\(u(z)=(z-c-1)/(z-c+1)\\). The denominator has positive real part, and \\(\\lvert z-c+1\\rvert^2-\\lvert z-c-1\\rvert^2=4(\\operatorname{Re}z-c)&gt;0\\), so \\(\\lvert u(z)\\rvert&lt;1\\). We have \\(1-u(z)=2/(z-c+1)\\) and \\(\\phi(u(z))=z\\). Since \\(u'(z)=2/(z-c+1)^2\\), the chain rule gives</p><div class=\"formula\">\\(\\frac{d}{dz}G(u(z))=f(z)\\frac{2}{(1-u(z))^2}\\frac{2}{(z-c+1)^2}=f(z).\\)</div><p>Take \\(F=G\\circ u\\) on the half-plane, with arbitrary values outside it.</p>"
+  },
+  {
+    "id": "X009059N00006",
+    "start": 46,
+    "end": 72,
+    "name": "Weights.LFunction.exists_LSeries",
+    "kind": "Theorem",
+    "title": "Mellin continuation from a square-root partial-sum bound",
+    "body": "<p>Let \\(f:\\mathbb N\\to\\mathbb C\\) and \\(C\\in\\mathbb N\\). Suppose \\(A(x)=\\sum_{1\\le n\\le\\lfloor x\\rfloor}f(n)=O(\\sqrt{x}(\\log x)^C)\\) as \\(x\\to\\infty\\). Then there exists \\(g:\\mathbb C\\to\\mathbb C\\) holomorphic on <a href=\"#X009059N00001\">the half-plane</a> \\(H_{1/2}\\) such that for \\(s\\in H_1\\) where the Dirichlet series is summable, \\(\\sum_{n\\ge1} f(n)n^{-s}=g(s)\\).</p>",
+    "proof": "<p>For every \\(r&gt;1/2\\) the estimate \\((\\log x)^C=o(x^{r-1/2})\\) implies \\(A(x)=O(x^r)\\). Also \\(A\\) vanishes below \\(1\\). Take</p><div class=\"formula\">\\(g(s)=s\\,\\mathcal M A(-s)=s\\int_0^\\infty A(x)x^{-s-1}\\,dx.\\)</div><p>At \\(s\\in H_{1/2}\\) choose \\(1/2&lt;r&lt;\\operatorname{Re}s\\). The step function \\(A\\) is locally integrable on the positive axis. Its bound at infinity gives convergence on the side \\(\\operatorname{Re}(-s)&lt;-r\\), and at zero it vanishes, in particular satisfying the bound \\(O(x^{\\operatorname{Re}s+1})\\). These strict bounds put \\(-s\\) inside the strip of holomorphy in the Mellin differentiability theorem. Composition with negation and multiplication by \\(s\\) preserve holomorphy.</p><p>For \\(s\\in H_1\\) use the partial-summation integral formula for the summable Dirichlet series. The required bound at integer arguments is \\(A(n)=O(n)\\), from \\(r=1\\). The formula gives \\(s\\int_1^\\infty A(x)x^{-s-1}\\,dx\\). The endpoint has measure zero and the missing interval contributes zero, so this equals \\(g(s)\\).</p>"
+  },
+  {
+    "id": "X009059N00007",
+    "start": 76,
+    "end": 76,
+    "name": "Weights.LFunction.two_le_placeNorm",
+    "kind": "Theorem",
+    "title": "Lower bound for a residue cardinality",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\), the <a href=\"#X003603N00005\">norm</a> \\(q_v\\) satisfies \\(2\\le q_v\\).</p>",
+    "proof": "<p>The absolute norm of a height-one prime of \\(\\mathcal O_K\\) exceeds \\(1\\), since its finite residue field has distinct elements \\(0,1\\). As a natural number it is at least \\(2\\).</p>"
+  },
+  {
+    "id": "X009059N00008",
+    "start": 78,
+    "end": 78,
+    "name": "Weights.LFunction.one_lt_placeNorm₅",
+    "kind": "Theorem",
+    "title": "The real norm exceeds one",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\), the real image of \\(q_v\\) satisfies \\(1&lt;q_v\\).</p>",
+    "proof": "<p>Cast the <a href=\"#X009059N00007\">integer lower bound</a> to \\(\\mathbb R\\) and use \\(1&lt;2\\).</p>"
+  },
+  {
+    "id": "X009059N00009",
+    "start": 80,
+    "end": 80,
+    "name": "Weights.LFunction.placeNorm_pos₅",
+    "kind": "Theorem",
+    "title": "Positivity of the real norm",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\), the real image of \\(q_v\\) is positive.</p>",
+    "proof": "<p>Combine \\(0&lt;1\\) with <a href=\"#X009059N00008\">the strict lower bound</a>.</p>"
+  },
+  {
+    "id": "X009059N00010",
+    "start": 82,
+    "end": 82,
+    "name": "Weights.LFunction.placeNorm_cast_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing of the complex norm parameter",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\), the image of \\(q_v\\) in \\(\\mathbb C\\) is nonzero.</p>",
+    "proof": "<p>Its real value is <a href=\"#X009059N00009\">strictly positive</a>, and the real embedding into \\(\\mathbb C\\) is injective.</p>"
+  },
+  {
+    "id": "X009059N00011",
+    "start": 84,
+    "end": 85,
+    "name": "Weights.LFunction.norm_placeNorm_cpow_neg",
+    "kind": "Theorem",
+    "title": "Modulus of a complex prime power",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\) and \\(z\\in\\mathbb C\\), \\(\\lvert q_v^{-z}\\rvert=q_v^{-\\operatorname{Re}z}\\), with the power on the right real.</p>",
+    "proof": "<p>The <a href=\"#X009059N00009\">positive integer base</a> has real logarithm. Taking the modulus of \\(\\exp(-z\\log q_v)\\) therefore gives \\(\\exp(-\\operatorname{Re}z\\log q_v)\\), as claimed.</p>"
+  },
+  {
+    "id": "X009059N00012",
+    "start": 87,
+    "end": 88,
+    "name": "Weights.LFunction.differentiable_placeNorm_cpow_neg",
+    "kind": "Theorem",
+    "title": "Entire dependence on the exponent",
+    "body": "<p>For every finite place \\(v\\) of a number field \\(K\\), the function \\(z\\mapsto q_v^{-z}\\) on \\(\\mathbb C\\) is entire.</p>",
+    "proof": "<p>The base is <a href=\"#X009059N00010\">nonzero</a>, so complex powering with that fixed base is differentiable in the exponent. Compose with \\(z\\mapsto-z\\).</p>"
+  },
+  {
+    "id": "X009059N00013",
+    "start": 90,
+    "end": 92,
+    "name": "Weights.LFunction.finite_placeNorm_le",
+    "kind": "Theorem",
+    "title": "Finitely many places of bounded norm",
+    "body": "<p>Let \\(K\\) be a number field. For each \\(n\\in\\mathbb N\\) the set of finite places \\(v\\) with \\(q_v\\le n\\) is finite.</p>",
+    "proof": "<p>There are finitely many ideals of \\(\\mathcal O_K\\) with absolute norm at most \\(n\\). The map from a height-one prime to its ideal is injective, so the inverse image of that finite set is finite.</p>"
+  },
+  {
+    "id": "X009059N00014",
+    "start": 94,
+    "end": 117,
+    "name": "Weights.LFunction.summable_placeNorm_rpow",
+    "kind": "Theorem",
+    "title": "Summability of negative powers over places",
+    "body": "<p>For a number field \\(K\\) and real \\(s&lt;-1\\), \\(\\sum_v q_v^s\\) is summable over its finite places.</p>",
+    "proof": "<p>Let \\(a_n\\) count ideals of \\(\\mathcal O_K\\) of absolute norm \\(n\\). Each fiber is finite. The sum \\(\\sum_{1\\le k\\le n}a_k\\) counts the disjoint fibers in that interval and is bounded by the number of ideals of norm at most \\(n\\). The ideal-counting limit for the latter number divided by \\(n\\) is finite, so the partial sums are \\(O(n)\\). The summability criterion for Dirichlet series with nonnegative coefficients gives summability at \\(-s&gt;1\\).</p><p>Regroup the nonnegative sum over all ideals by their norms. For \\(n\\ge1\\) the fiber sum is \\(a_n n^s\\), the norm of the corresponding Dirichlet term. At \\(n=0\\) both are taken to be zero, using the convention \\(0^s=0\\) for this nonzero exponent. Each fiber is summable by finiteness, hence the full sum is summable. Restrict by the injection sending a place to its underlying ideal.</p>"
+  },
+  {
+    "id": "X009059N00015",
+    "start": 119,
+    "end": 128,
+    "name": "Weights.LFunction.holomorphic_tsum",
+    "kind": "Theorem",
+    "title": "Normal convergence and termwise differentiation",
+    "body": "<p>Let \\((F_i:\\mathbb C\\to\\mathbb C)_{i\\in I}\\) be any family holomorphic on <a href=\"#X009059N00001\">the half-plane</a> \\(H_x\\) for some \\(x\\in\\mathbb R\\). Suppose for each \\(y&gt;x\\) there is a summable \\(u:I\\to\\mathbb R\\) with \\(\\lvert F_i(z)\\rvert\\le u(i)\\) for all \\(i\\) and \\(z\\in H_y\\). At every \\(z\\in H_x\\) the family of values is summable, \\(F=\\sum_i F_i\\) is differentiable there, and the derivatives sum to \\(F'(z)\\).</p>",
+    "proof": "<p>Choose \\(x&lt;y&lt;\\operatorname{Re}z\\) and the majorant for \\(H_y\\). It gives summability at \\(z\\) by norm comparison. All summands are holomorphic on \\(H_y\\subset H_x\\). On this <a href=\"#X009059N00003\">open</a> neighborhood the holomorphic series theorem for a summable uniform norm bound gives differentiability of the sum and convergence of the series of derivatives to its derivative at \\(z\\).</p>"
+  },
+  {
+    "id": "X009059N00016",
+    "start": 130,
+    "end": 130,
+    "name": "Weights.LFunction.dirichlet",
+    "kind": "Definition",
+    "title": "A Dirichlet series over finite places",
+    "body": "<p>For a number field \\(K\\) and coefficients \\(b_v\\in\\mathbb C\\) indexed by its finite places, put \\(D_b(s)=\\sum_v b_v q_v^{-s}\\) for \\(s\\in\\mathbb C\\), interpreted as the indexed sum with value zero if not summable. Grouping by the norm recovers an ordinary Dirichlet series in the region of summability.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009059N00017",
+    "start": 134,
+    "end": 145,
+    "name": "Weights.LFunction.dirichlet_spec",
+    "kind": "Theorem",
+    "title": "Dirichlet series and its logarithmically weighted derivative",
+    "body": "<p>Let \\(K\\) be a number field and \\(b_v\\in\\mathbb C\\) satisfy \\(\\lvert b_v\\rvert\\le B\\) for a real \\(B\\) and all finite places \\(v\\). For \\(\\operatorname{Re}s&gt;1\\), the <a href=\"#X009059N00016\">series</a> sums to \\(D_b(s)\\), which is differentiable at \\(s\\), and</p><div class=\"formula\">\\(\\sum_v b_v\\log q_v\\,q_v^{-s}=-D_b'(s).\\)</div>",
+    "proof": "<p>The summands are <a href=\"#X009059N00012\">entire</a>. For \\(y&gt;1\\) and \\(\\operatorname{Re}z&gt;y\\), their <a href=\"#X009059N00011\">moduli</a> are bounded by \\(Bq_v^{-y}\\) since \\(q_v&gt;1\\). This majorant is <a href=\"#X009059N00014\">summable</a>. Apply <a href=\"#X009059N00015\">termwise differentiation</a>. The derivative of \\(b_vq_v^{-s}\\) is \\(-b_v\\log q_v\\,q_v^{-s}\\), since the logarithm of the positive integer \\(q_v\\) is real. Negating the resulting series gives the displayed formula.</p>"
+  },
+  {
+    "id": "X009059N00018",
+    "start": 147,
+    "end": 196,
+    "name": "Weights.LFunction.exists_exp_dirichlet",
+    "kind": "Theorem",
+    "title": "Exponentiating the continued prime sum",
+    "body": "<p>For a number field \\(K\\), let \\(b_v\\in\\mathbb C\\) be bounded in modulus by a real \\(B\\) at all finite places. Suppose \\(m,C\\in\\mathbb N\\) and</p><div class=\"formula\">\\(\\sum_{q_v\\le x} b_v\\log q_v-mx=O(\\sqrt{x}(\\log x)^C)\\qquad(x\\to\\infty).\\)</div><p>There is \\(G:\\mathbb C\\to\\mathbb C\\) holomorphic on \\(H_{1/2}\\) with \\(\\exp D_b(s)=\\exp G(s)/(s-1)^m\\) for all \\(s\\in H_1\\), where \\(D_b\\) is the <a href=\"#X009059N00016\">place series</a>.</p>",
+    "proof": "<p>Put \\(c_n=\\sum_{q_v=n}b_v\\log q_v\\) using the <a href=\"#X009059N00013\">finite norm fibers</a>. For \\(x\\ge0\\) the disjoint union of the fibers \\(1\\le n\\le\\lfloor x\\rfloor\\) consists of the places in the sum, since \\(q_v\\ge2\\). Thus the partial sums of \\(c_n-m\\) equal the given remainder plus \\(m(x-\\lfloor x\\rfloor)\\). This bounded correction satisfies the same estimate since eventually \\(\\sqrt{x}\\) and \\(\\log x\\) are at least one. Use <a href=\"#X009059N00006\">Mellin continuation</a> to get \\(g\\) holomorphic on \\(H_{1/2}\\) for the series of \\(c_n-m\\).</p><p>For \\(s\\in H_1\\) group <a href=\"#X009059N00017\">the derivative series</a> by norm. The contribution at \\(n\\ge1\\) is \\(c_n n^{-s}\\), and the zero fiber is empty. Hence the series of \\(c_n\\) sums to \\(-D_b'(s)\\). Subtracting \\(m\\zeta(s)\\) shows that the series of \\(c_n-m\\) is summable there and equals \\(g(s)\\). Write \\(\\zeta(s)=(s-1)^{-1}+\\zeta_0(s)\\) with \\(\\zeta_0\\) entire. Then</p><div class=\"formula\">\\(D_b'(s)=-(g(s)+m\\zeta_0(s))-\\frac{m}{s-1}.\\)</div><p>By <a href=\"#X009059N00005\">exactness</a> the first term has a primitive \\(G\\) on \\(H_{1/2}\\), normalized by \\(G(2)=D_b(2)\\). For \\(s\\in H_1\\) the number \\(s-1\\) has positive real part, so the principal logarithm is differentiable there. Thus \\(G(s)-m\\log(s-1)\\) has the same derivative as \\(D_b(s)\\) and agrees at \\(2\\). By <a href=\"#X009059N00003\">openness</a> and <a href=\"#X009059N00004\">preconnectedness</a> they agree throughout \\(H_1\\). Exponentiation and \\(\\exp(m\\log(s-1))=(s-1)^m\\) give the formula.</p>"
+  }
+]

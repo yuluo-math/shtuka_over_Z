@@ -9,7 +9,7 @@ function mainResults(){
     const group=Object.keys(tags).filter(id=>id[0]===key);
     return `<section class="result-group" id="group-${key}" aria-labelledby="heading-${key}" tabindex="-1">
       <div class="group-heading"><h2 id="heading-${key}">${label}</h2><span>${group[0]}–${group.at(-1)}</span></div>
-      ${group.map(id=>`<details class="result" id="${id}"><summary><span class="tag-id">${id}</span><span>${esc(resultName(id))}</span>${resultChevron}</summary>
+      ${group.map(id=>`<details class="result" id="${id}"><summary><span>${esc(resultName(id))}</span><a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a>${resultChevron}</summary>
         <div class="result-content"></div></details>`).join('')}</section>`;
   });
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
@@ -22,6 +22,7 @@ function mainResults(){
       <div class="group-shortcuts">${Object.entries(resultGroups).map(([key,label])=>`<a href="#group-${key}">${key==='G'?'Statements':label}</a>`).join('')}</div>
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
     </div>
+    ${Book.toolbar()}
     ${Book.toolbar()}
     ${groups.join('')}
   </section>`;
@@ -60,9 +61,11 @@ async function resultBody(id){
     <p class="hint">The specification leaves a proof placeholder. This note follows the submitted argument. Its dependencies have not been independently verified here.</p>
     ${id==='G026'?'<p class="related"><a href="#guide-G026">Read the full G026 guide →</a> &nbsp; <a href="#statement">The seven conditions on a shtuka →</a></p>':''}
     ${relatedTags(id,false)}
-    ${textPanel({i},e.start,e.end,false,'Lean code · submitted solution')}
-    ${resultSource(tag.links[0],'Lean code · specification')}
-    ${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,false)}${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,true)}
+    <div class="entry-tools">
+      ${textPanel({i},e.start,e.end,false,'Lean code')}
+      ${resultSource(tag.links[0],'Specification')}
+      ${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,false)}${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,true)}
+    </div>
     <div class="result-foot">${entryRef('c-'+Number(id.slice(1)),'Compare both texts')} ${directLink(canonical(id),'Full entry and references →')}</div>
   </article>`;
 }

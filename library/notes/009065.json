@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X009065N00001",
+    "start": 7,
+    "end": 13,
+    "name": "Weights.Purity.card_primes",
+    "kind": "Theorem",
+    "title": "Counting primes satisfying a condition",
+    "body": "<p>For any decidable property \\(P\\) of natural numbers and \\(x\\in\\mathbb N\\), the number of primes whose values are at most \\(x\\) and satisfy \\(P\\) equals the cardinality of the finite set of integers obtained by filtering the primes at most \\(x\\) by \\(P\\).</p>",
+    "proof": "<p>Send a prime in the first set to its underlying integer. Primality and the upper bound put it in the finite prime set and the property passes through the filter. Conversely recover a prime from the primality of a filtered integer, retaining the bound and property. The maps are inverse.</p>"
+  },
+  {
+    "id": "X009065N00002",
+    "start": 15,
+    "end": 32,
+    "name": "Weights.Purity.tendsto_rpow_div_primes",
+    "kind": "Theorem",
+    "title": "A sublinear power is negligible compared with the prime count",
+    "body": "<p>For \\(t\\in\\mathbb R\\) with \\(t&lt;1\\), let \\(\\pi(x)\\) count the primes at most \\(x\\in\\mathbb N\\). Then \\(x^t/\\pi(x)\\to0\\) as \\(x\\to\\infty\\).</p>",
+    "proof": "<p>Chebyshev’s lower bound gives \\(\\pi(x)\\ge(x\\log2-\\log(x+1))/\\log x\\) for \\(x\\ge2\\). Eventually \\(\\log(x+1)\\le(x+1)/8\\) since \\(\\log u=o(u)\\). Using \\(\\log2&gt;1/2\\) gives \\(\\pi(x)\\ge x/(4\\log x)\\) there. Hence \\(0\\le x^t/\\pi(x)\\le4\\log x/x^{1-t}\\), whose upper bound tends to zero because \\(1-t&gt;0\\).</p>"
+  },
+  {
+    "id": "X009065N00003",
+    "start": 34,
+    "end": 51,
+    "name": "Weights.Purity.densityOne_of_count",
+    "kind": "Theorem",
+    "title": "Few exceptional primes imply density one",
+    "body": "<p>Let \\(P\\) be a decidable condition on natural numbers and \\(C,t\\in\\mathbb R\\) with \\(t&lt;1\\). If the number of primes \\(p\\le x\\) failing \\(P\\) is at most \\(Cx^t\\) for every sufficiently large integer \\(x\\), then \\(P\\) has <a href=\"#X003603N00002\">density one</a> on primes ordered by value.</p>",
+    "proof": "<p>Divide the exceptional count by \\(\\pi(x)\\). Its nonnegative ratio is eventually bounded by \\(Cx^t/\\pi(x)\\) and tends to zero by <a href=\"#X009065N00002\">the prime count comparison</a>. For \\(x\\ge2\\) the denominator is positive since \\(2\\) is counted. By <a href=\"#X009065N00001\">the counting identity</a> and the partition into satisfying and failing primes, the desired proportion equals one minus this ratio.</p>"
+  },
+  {
+    "id": "X009065N00004",
+    "start": 53,
+    "end": 90,
+    "name": "Weights.Purity.densityOne_of_sq",
+    "kind": "Theorem",
+    "title": "A mean square estimate implies a density-one bound",
+    "body": "<p>Let \\(a\\colon\\mathbb N\\to\\mathbb R\\), \\(P\\) a property of natural numbers and \\(u,\\theta\\ge0\\) with \\(u&lt;1+2\\theta\\). Suppose \\(\\sum_{p\\le x\\ {\\rm prime}}a(p)^2\\log p=O(x^u)\\) as real \\(x\\to+\\infty\\), and for every sufficiently large prime \\(p\\), \\(\\lvert a(p)\\rvert\\le p^\\theta\\) implies \\(P(p)\\). Then \\(P\\) holds with <a href=\"#X003603N00002\">density one</a> on primes ordered by value.</p>",
+    "proof": "<p>Restrict the estimate to integer \\(x\\) with bounding constant \\(C\\ge0\\). Let \\(N\\) be a threshold for the implication. Put \\(t=u/(1+2\\theta)&lt;1\\) and \\(y=x^t\\). For \\(x\\ge1\\), \\(y\\ge1\\) and \\(x^u=y(y^\\theta)^2\\). Among failing primes at most \\(x\\), at most \\(N+\\lceil y\\rceil\\) are below \\(N+\\lceil y\\rceil\\). Each remaining one satisfies \\(\\lvert a(p)\\rvert&gt;p^\\theta\\ge y^\\theta\\) and \\(\\log p\\ge\\log2&gt;1/2\\). Since all summands are nonnegative, the number of these remaining primes times \\((y^\\theta)^2/2\\) is at most \\(Cy(y^\\theta)^2\\). Cancel the positive common power. The full exceptional count is therefore at most \\(N+\\lceil y\\rceil+2Cy\\le(N+2+2C)y\\). Apply <a href=\"#X009065N00003\">the counting criterion</a>.</p>"
+  },
+  {
+    "id": "X009065N00005",
+    "start": 92,
+    "end": 109,
+    "name": "Weights.Purity.isBigO_of_cancels",
+    "kind": "Theorem",
+    "title": "Absorbing the main term and logarithms into a power",
+    "body": "<p>Let \\(a\\colon\\mathbb N\\to\\mathbb Z\\), \\(\\theta,\\gamma,u\\in\\mathbb R\\) and \\(k=\\lfloor\\theta\\rfloor_+=\\max(0,\\lfloor\\theta\\rfloor)\\). Suppose <a href=\"#X003710N00008\">cancellation</a> holds for \\(a,\\theta,\\gamma\\), and \\(\\theta+1/2&lt;u\\) with either \\(\\gamma=0\\) or \\(k+1\\le u\\). Then \\(\\sum_{p\\le x\\ {\\rm prime}}a(p)\\log p=O(x^u)\\) as \\(x\\to+\\infty\\).</p>",
+    "proof": "<p>For the exponent \\(C\\) in the cancellation estimate, \\((\\log x)^C=o(x^{u-(\\theta+1/2)})\\) since the power on the right is positive. Multiplying by \\(x^{\\theta+1/2}\\) bounds the error by \\(O(x^u)\\). The main term \\(\\gamma x^{k+1}/(k+1)\\) is zero when \\(\\gamma=0\\). Otherwise \\(x^{k+1}\\le x^u\\) for \\(x\\ge1\\), so it too is \\(O(x^u)\\). Adding the two estimates proves the claim.</p>"
+  }
+]

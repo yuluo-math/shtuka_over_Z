@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X011361N00001",
+    "start": 7,
+    "end": 7,
+    "name": "Weights.Field.Root",
+    "kind": "Definition",
+    "title": "Square root error with a logarithmic loss",
+    "body": "<p>For a function \\(f\\colon\\mathbb N\\to\\mathbb C\\), write \\(\\mathcal R(f)\\) if some \\(C\\in\\mathbb N\\) satisfies \\(f(N)=O(\\sqrt N(\\log N)^C)\\) as \\(N\\to\\infty\\). Allowing the logarithmic exponent to vary lets one combine independently obtained estimates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011361N00002",
+    "start": 9,
+    "end": 13,
+    "name": "Weights.Field.root_iff",
+    "kind": "Theorem",
+    "title": "Increasing the logarithmic exponent",
+    "body": "<p>For \\(f\\colon\\mathbb N\\to\\mathbb C\\), <a href=\"#X011361N00001\">the error condition</a> \\(\\mathcal R(f)\\) is equivalent to \\(f(N)=O(\\sqrt N(\\log N)^C)\\) for every sufficiently large natural exponent \\(C\\).</p>",
+    "proof": "<p>If the estimate holds for \\(C_0\\), then eventually \\(\\log N\\ge1\\), so the comparison function for \\(C_0\\) is at most that for each \\(C\\ge C_0\\). Transitivity gives the claimed estimates. Conversely choose one exponent in the eventual range.</p>"
+  },
+  {
+    "id": "X011361N00003",
+    "start": 15,
+    "end": 16,
+    "name": "Weights.Field.Root.add",
+    "kind": "Theorem",
+    "title": "Adding two square root errors",
+    "body": "<p>For \\(f,g\\colon\\mathbb N\\to\\mathbb C\\), if \\(\\mathcal R(f)\\) and \\(\\mathcal R(g)\\), then \\(\\mathcal R(f+g)\\).</p>",
+    "proof": "<p>For every sufficiently large \\(C\\) the estimates for \\(f\\) and \\(g\\) hold simultaneously by <a href=\"#X011361N00002\">the exponent criterion</a>. Add the estimates with this common comparison function and apply the criterion again.</p>"
+  },
+  {
+    "id": "X011361N00004",
+    "start": 18,
+    "end": 18,
+    "name": "Weights.Field.Root.const_mul",
+    "kind": "Theorem",
+    "title": "Multiplying an error by a constant",
+    "body": "<p>For \\(f\\colon\\mathbb N\\to\\mathbb C\\) with \\(\\mathcal R(f)\\) and \\(c\\in\\mathbb C\\), \\(\\mathcal R(cf)\\) holds.</p>",
+    "proof": "<p>Keep the exponent of <a href=\"#X011361N00001\">the original estimate</a> and multiply its bounding constant by \\(\\lvert c\\rvert\\), using \\(\\lvert cf(N)\\rvert=\\lvert c\\rvert\\lvert f(N)\\rvert\\).</p>"
+  },
+  {
+    "id": "X011361N00005",
+    "start": 20,
+    "end": 21,
+    "name": "Weights.Field.Root.congr",
+    "kind": "Theorem",
+    "title": "Replacing a sequence by an eventually equal one",
+    "body": "<p>If \\(f,g\\colon\\mathbb N\\to\\mathbb C\\) satisfy \\(f(N)=g(N)\\) for every sufficiently large \\(N\\) and \\(\\mathcal R(f)\\) holds, then \\(\\mathcal R(g)\\) holds.</p>",
+    "proof": "<p>Intersect the range of equality with the range where the bound for \\(f\\) holds. On that tail it gives the identical <a href=\"#X011361N00001\">bound</a> for \\(g\\).</p>"
+  },
+  {
+    "id": "X011361N00006",
+    "start": 23,
+    "end": 25,
+    "name": "Weights.Field.root_const",
+    "kind": "Theorem",
+    "title": "Constant sequences satisfy the error estimate",
+    "body": "<p>For each \\(c\\in\\mathbb C\\) the constant sequence \\(N\\mapsto c\\) satisfies \\(\\mathcal R\\).</p>",
+    "proof": "<p>Since \\(\\sqrt N\\to\\infty\\), the constant \\(c\\) is \\(o(\\sqrt N)\\), hence \\(O(\\sqrt N)\\). Take exponent zero in <a href=\"#X011361N00001\">the definition</a>.</p>"
+  },
+  {
+    "id": "X011361N00007",
+    "start": 27,
+    "end": 30,
+    "name": "Weights.Field.root_sum",
+    "kind": "Theorem",
+    "title": "Finite sums of square root errors",
+    "body": "<p>Let \\(I\\) be a set, \\(S\\subseteq I\\) finite and \\(f_i\\colon\\mathbb N\\to\\mathbb C\\) satisfy \\(\\mathcal R(f_i)\\) for all \\(i\\in I\\). Then \\(\\mathcal R(N\\mapsto\\sum_{i\\in S}f_i(N))\\).</p>",
+    "proof": "<p>The empty sum is <a href=\"#X011361N00006\">the zero constant</a>. Adjoining one index outside a smaller set adds its error sequence to the previous sum. Apply <a href=\"#X011361N00003\">closure under addition</a> and induct on the finite set.</p>"
+  },
+  {
+    "id": "X011361N00008",
+    "start": 32,
+    "end": 74,
+    "name": "Weights.Field.abel_bound",
+    "kind": "Theorem",
+    "title": "A finite Abel summation estimate",
+    "body": "<p>Let \\(c\\colon\\mathbb N\\to\\mathbb R\\), \\(\\theta,B\\ge0\\), \\(N\\in\\mathbb N\\) and \\(S_n=\\sum_{m=1}^n c(m)\\). Suppose \\(\\lvert S_n\\rvert\\le Bn^\\theta\\sqrt n\\) for all \\(n\\le N\\). Then</p><div class=\"formula\">\\(\\displaystyle\\left\\lvert\\sum_{m=1}^N\\frac{c(m)}{m^\\theta}-\\frac{S_N}{N^\\theta}\\right\\rvert\\le3B\\theta\\sqrt N,\\)</div><p>where the endpoint term is zero at \\(N=0\\).</p>",
+    "proof": "<p>Let \\(D_N\\) be the difference inside the absolute value. The cases \\(N=0,1\\) have \\(D_N=0\\). For the induction step from \\(x=N\\ge1\\) to \\(N+1\\), the partial sum hypotheses restrict to the smaller range. Expanding both sums cancels the newest term and gives</p><div class=\"formula\">\\(\\displaystyle D_{N+1}=D_N+\\frac{S_N}{x^\\theta}\\left(1-\\left(\\frac{x}{x+1}\\right)^\\theta\\right).\\)</div><p>For \\(u=x/(x+1)\\) we have \\(0&lt;u\\le1\\). The inequalities \\(\\log u\\ge1-u^{-1}=-1/x\\) and \\(\\exp(t)\\ge1+t\\) give \\(0\\le1-u^\\theta\\le\\theta/x\\). Moreover \\(\\sqrt x/x\\le3(\\sqrt{x+1}-\\sqrt x)\\), since \\((\\sqrt x+\\sqrt x/(3x))^2=x+2/3+1/(9x)\\le x+1\\). Hence by induction and \\(\\lvert S_N/x^\\theta\\rvert\\le B\\sqrt x\\),</p><div class=\"formula\">\\(\\lvert D_{N+1}\\rvert\\le3B\\theta\\sqrt x+B\\theta\\sqrt x/x\\le3B\\theta\\sqrt{x+1}.\\)</div>"
+  },
+  {
+    "id": "X011361N00009",
+    "start": 76,
+    "end": 101,
+    "name": "Weights.Field.root_div",
+    "kind": "Theorem",
+    "title": "Removing a power from the summands",
+    "body": "<p>Let \\(c\\colon\\mathbb N\\to\\mathbb R\\), \\(\\theta\\ge0\\), \\(C\\in\\mathbb N\\) and \\(S_N=\\sum_{m=1}^N c(m)\\). If \\(S_N=O(N^{\\theta+1/2}(\\log N)^C)\\), then \\(N\\mapsto\\sum_{m=1}^N c(m)/m^\\theta\\), viewed in \\(\\mathbb C\\), satisfies <a href=\"#X011361N00001\">the square root error condition</a>.</p>",
+    "proof": "<p>Replace \\(\\log n\\) by \\(\\max(1,\\log n)\\) in the bound. The comparison is positive for \\(n&gt;0\\), so by enlarging the constant to \\(B\\ge0\\) we get a bound for every positive \\(n\\). For \\(N&gt;0\\) large enough that \\(\\log N\\ge1\\), all \\(0\\le n\\le N\\) satisfy \\(\\lvert S_n\\rvert\\le B(\\log N)^C n^\\theta\\sqrt n\\) by monotonicity, with \\(S_0=0\\). Apply <a href=\"#X011361N00008\">the finite estimate</a> with constant \\(B(\\log N)^C\\). The remaining endpoint term has modulus at most \\(B(\\log N)^C\\sqrt N\\). Adding the bounds gives \\((3B\\theta+B)\\sqrt N(\\log N)^C\\), also for the complex norm.</p>"
+  },
+  {
+    "id": "X011361N00010",
+    "start": 103,
+    "end": 115,
+    "name": "Weights.Field.power_sum",
+    "kind": "Theorem",
+    "title": "The integral estimate for power sums",
+    "body": "<p>For all \\(k,N\\in\\mathbb N\\) one has</p><div class=\"formula\">\\(\\displaystyle\\left\\lvert\\frac{N^{k+1}}{k+1}-\\sum_{m=1}^N m^k\\right\\rvert\\le N^k.\\)</div>",
+    "proof": "<p>The function \\(x^k\\) is nondecreasing on \\([0,N]\\). Its integral \\(N^{k+1}/(k+1)\\) lies between the left and right sums on the unit intervals, \\(\\sum_{m=0}^{N-1}m^k\\) and \\(\\sum_{m=1}^Nm^k\\). Reindexing the latter by \\(m\\mapsto m+1\\), their difference telescopes to \\(N^k-0^k\\le N^k\\). This bounds the stated discrepancy, also for the empty interval.</p>"
+  },
+  {
+    "id": "X011361N00011",
+    "start": 117,
+    "end": 120,
+    "name": "Weights.Field.primesLE_eq",
+    "kind": "Theorem",
+    "title": "Primes as a filtered interval",
+    "body": "<p>For every \\(N\\in\\mathbb N\\), the primes at most \\(N\\) are exactly the prime members of \\(\\{m\\in\\mathbb N:0&lt;m\\le N\\}\\).</p>",
+    "proof": "<p>Every prime is positive, so a prime at most \\(N\\) meets the lower and upper interval bounds. Conversely membership in the filtered interval gives both primality and the upper bound.</p>"
+  },
+  {
+    "id": "X011361N00012",
+    "start": 122,
+    "end": 122,
+    "name": "Weights.Field.floor_half",
+    "kind": "Theorem",
+    "title": "The integer part of a half weight",
+    "body": "<p>For every \\(w\\in\\mathbb N\\), the natural floor of the real number \\(w/2\\) equals the quotient of \\(w\\) by \\(2\\) in \\(\\mathbb N\\).</p>",
+    "proof": "<p>Euclidean division gives \\(w=2k+r\\) with \\(0\\le r&lt;2\\). Then \\(k\\le w/2&lt;k+1\\) in \\(\\mathbb R\\), so the natural floor equals \\(k\\).</p>"
+  },
+  {
+    "id": "X011361N00013",
+    "start": 124,
+    "end": 155,
+    "name": "Weights.Field.root_of_cancels",
+    "kind": "Theorem",
+    "title": "Normalizing a prime sum by a half weight",
+    "body": "<p>Let \\(a\\colon\\mathbb N\\to\\mathbb Z\\), \\(w\\in\\mathbb N\\) and \\(r\\in\\mathbb R\\). Suppose <a href=\"#X003710N00008\">cancellation</a> holds for \\(a,w/2,r\\). Put \\(r'=r\\) for even \\(w\\) and \\(r'=0\\) for odd \\(w\\). Then</p><div class=\"formula\">\\(\\displaystyle N\\longmapsto\\sum_{p\\le N\\ {\\rm prime}}a(p)\\frac{\\log p}{p^{w/2}}-r'N\\)</div><p>satisfies <a href=\"#X011361N00001\">the square root error condition</a>.</p>",
+    "proof": "<p>Put \\(\\theta=w/2\\), \\(k=\\lfloor\\theta\\rfloor\\). Restrict the given estimate to natural \\(N\\). By <a href=\"#X011361N00012\">the floor identity</a> its main term is \\(rN^{k+1}/(k+1)\\) and the error is \\(O(N^{\\theta+1/2}(\\log N)^C)\\) for some \\(C\\). Every \\(N^b\\) with \\(0\\le b\\le\\theta+1/2\\) fits this error for \\(N,\\log N\\ge1\\). For \\(w=2k\\), <a href=\"#X011361N00010\">the power sum estimate</a> replaces the main term by \\(r\\sum_{m=1}^Nm^\\theta\\) with error at most \\(\\lvert r\\rvert N^k\\). For \\(w=2k+1\\), \\(k+1=\\theta+1/2\\), so the entire main term fits the error. Thus in both cases the new main term is \\(r'\\sum_{m=1}^Nm^\\theta\\).</p><p>Take \\(c(m)=\\mathbf1_{\\rm prime}(m)a(m)\\log m-r'm^\\theta\\). By <a href=\"#X011361N00011\">the prime interval identity</a> its partial sums satisfy the preceding error estimate. Apply <a href=\"#X011361N00009\">power removal</a>. For each \\(m\\ge1\\) the subtracted term divided by \\(m^\\theta\\) is \\(r'\\). Summing and filtering again gives the desired expression.</p>"
+  },
+  {
+    "id": "X011361N00014",
+    "start": 159,
+    "end": 221,
+    "name": "Weights.Field.sum_places",
+    "kind": "Theorem",
+    "title": "Passing a prime estimate to all finite places",
+    "body": "<p>Let \\(K\\) be a number field, \\(q_v\\) the norm of a finite place, \\(g(v),h(n)\\in\\mathbb C\\) functions of places and natural numbers respectively, and \\(m\\in\\mathbb C\\). Assume \\(g(v)=O(\\log q_v)\\) off a finite set, \\(\\sum_{q_v=p}g(v)=h(p)\\) for all sufficiently large \\(p\\in\\mathbb N\\), and \\(\\mathcal R(N\\mapsto\\sum_{p\\le N\\ {\\rm prime}}h(p)-mN)\\). Then for some \\(C\\in\\mathbb N\\) and real \\(x\\to+\\infty\\),</p><div class=\"formula\">\\(\\displaystyle\\sum_{q_v\\le x}g(v)-mx=O(\\sqrt x(\\log x)^C).\\)</div>",
+    "proof": "<p>Put \\(d=[K:\\mathbb Q]\\). As <a href=\"#X006598N00011\">\\(q_v\\ge2\\)</a>, enlarge the bound to \\(\\lvert g(v)\\rvert\\le B\\log q_v\\) for every \\(v\\), with \\(B\\ge0\\). Among the <a href=\"#X006598N00019\">finitely many places</a> with \\(q_v\\le N\\), those of nonprime norm have <a href=\"#X006598N00008\">\\(q_v=p^f\\)</a> with <a href=\"#X006598N00007\">positive residue degree</a> \\(f\\ge2\\). Thus the underlying prime satisfies \\(p\\le\\lfloor\\sqrt N\\rfloor\\). There are <a href=\"#X006598N00014\">at most \\(d\\) places above each prime</a>, so the sum of these terms has modulus at most \\(dB\\sqrt N\\log N\\) for \\(N\\ge1\\).</p><p>The sum over primes \\(p\\le N\\) of \\(\\sum_{q_v=p}g(v)-h(p)\\) is eventually constant by the comparison hypothesis and hence <a href=\"#X011361N00006\">has square root error</a>. The sets of places of distinct prime norms are disjoint and their union is exactly the prime-norm portion of the bounded set. <a href=\"#X011361N00003\">Adding</a> the nonprime contribution, the eventual constant and the given error proves \\(\\mathcal R(N\\mapsto\\sum_{q_v\\le N}g(v)-mN)\\).</p><p>Take a <a href=\"#X011361N00002\">common exponent</a> for this bound and the constant \\(m\\). For \\(x\\ge1\\) let \\(N=\\lfloor x\\rfloor\\). The sets \\(q_v\\le x\\) and \\(q_v\\le N\\) agree, and \\(\\lvert m(N-x)\\rvert\\le\\lvert m\\rvert\\). As \\(N\\to\\infty\\) with \\(x\\), adding this correction and using \\(\\sqrt N(\\log N)^C\\le\\sqrt x(\\log x)^C\\) gives the claim.</p>"
+  }
+]
