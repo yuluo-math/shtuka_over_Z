@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X015617N00001",
+    "start": 8,
+    "end": 13,
+    "name": "Science.SixExponentials.exists_step",
+    "kind": "Lemma",
+    "title": "Locating the last successful step before failure",
+    "body": "<p>Let \\(P\\) be a predicate on \\(\\mathbb N\\), suppose \\(P(N)\\) holds, and assume \\(P(M)\\) fails for some \\(M\\ge N\\). Then some \\(m\\ge N\\) satisfies \\(P(m)\\) and fails \\(P(m+1)\\).</p>",
+    "proof": "<p>Otherwise \\(P(n)\\) would imply \\(P(n+1)\\) for every \\(n\\ge N\\). Starting from \\(P(N)\\), induction would give \\(P(M)\\) at the specified counterexample, a contradiction.</p>"
+  },
+  {
+    "id": "X015617N00002",
+    "start": 15,
+    "end": 25,
+    "name": "Science.SixExponentials.norm_sum_nat_mul_le",
+    "kind": "Lemma",
+    "title": "The size of a bounded integer combination",
+    "body": "<p>For a finite family \\(y_j\\in\\mathbb C\\) and natural numbers \\(n_j\\le M\\),</p><div class=\"formula\">\\(\\left\\lvert\\sum_j n_j y_j\\right\\rvert\\le M\\left(1+\\sum_j\\lvert y_j\\rvert\\right).\\)</div>",
+    "proof": "<p>By the triangle inequality each contribution is bounded by \\(n_j\\lvert y_j\\rvert\\le M\\lvert y_j\\rvert\\). Sum and factor out \\(M\\ge0\\). Adding \\(M\\) to this upper bound yields the stated form.</p>"
+  },
+  {
+    "id": "X015617N00003",
+    "start": 27,
+    "end": 34,
+    "name": "Science.SixExponentials.sum_nat_mul_injective",
+    "kind": "Lemma",
+    "title": "Distinct points in a rectangular grid",
+    "body": "<p>Suppose \\((y_j)_{j\\in J}\\) is a finite family of complex numbers linearly independent over \\(\\mathbb Q\\). For every \\(M\\in\\mathbb N\\) the map</p><div class=\"formula\">\\(\\{0,\\ldots,M-1\\}^{J}\\longrightarrow\\mathbb C,\\qquad n\\longmapsto\\sum_j n_jy_j\\)</div><p>is injective.</p>",
+    "proof": "<p>Equality for \\(m,n\\) gives \\(\\sum_j(m_j-n_j)y_j=0\\) with rational coefficients after embedding the indices in \\(\\mathbb Q\\). By independence every difference vanishes, so all coordinates agree.</p>"
+  },
+  {
+    "id": "X015617N00004",
+    "start": 36,
+    "end": 158,
+    "name": "Science.SixExponentials.exists_two_pow_le",
+    "kind": "Lemma",
+    "title": "An arithmetic lower bound against a disk full of zeros",
+    "body": "<p>Let \\(K\\) be a number field with embedding \\(\\sigma\\colon K\\hookrightarrow\\mathbb C\\). Let \\(x_i\\) and \\(y_j\\) be two finite families of complex numbers, each linearly independent over \\(\\mathbb Q\\), indexed by \\(I,J\\) of sizes \\(d,h\\), with \\(h\\ge2\\). Suppose \\(\\alpha_{ij}\\in K\\) satisfy \\(\\sigma(\\alpha_{ij})=\\exp(x_i y_j)\\). There is a constant \\(C\\ge0\\) such that whenever \\(N,L\\ge1\\) are integers with \\(2N^h\\le L^d\\), there exists an integer \\(M\\ge N\\) satisfying</p><div class=\"formula\">\\(2^{M^h}\\le C^{LM}.\\)</div>",
+    "proof": "<p>Take \\(c\\ge1\\) from <a href=\"#X013221N00002\">Siegel’s lemma</a> for \\(K\\) and \\(E,H\\) from <a href=\"#X013221N00004\">the monomial bound</a> for the \\(\\alpha_{ij}\\). Put</p><div class=\"formula\">\\(X=1+\\sum_i\\lvert x_i\\rvert,\\quad Y=1+\\sum_j\\lvert y_j\\rvert,\\quad Q=2^d,\\quad A=cQH,\\quad D=[K:\\mathbb Q]-1.\\)</div><p>Fix admissible \\(N,L\\). For \\(0\\le l_i&lt;L\\) and \\(n\\in\\mathbb N^J\\) set</p><div class=\"formula\">\\(w_l=\\sum_i l_i x_i,\\quad p_n=\\sum_j n_j y_j,\\quad b_{nl}=\\prod_{i,j}\\alpha_{ij}^{l_i n_j}.\\)</div><p>Expansion of the product \\(w_lp_n\\) gives \\(\\sigma(b_{nl})=\\exp(w_l p_n)\\). If all \\(n_j\\le T\\) then \\(l_i n_j\\le LT\\), so \\(E^{LT}b_{nl}\\) is integral and has house at most \\(H^{LT}\\). Apply Siegel’s lemma to the matrix \\(E^{LN}b_{nl}\\) on the \\(N^h\\) rows with \\(n_j&lt;N\\) and \\(L^d\\) columns. The size assumption supplies a nonzero integral vector \\(\\xi\\) in its kernel with \\(h_K(\\xi_l)\\le cL^d H^{LN}\\), where \\(h_K\\) denotes the house.</p><p>Consider the entire function \\(F(z)=\\sum_l\\sigma(\\xi_l)e^{w_l z}\\). For every integer \\(a\\ge0\\),</p><div class=\"formula\">\\(\\sigma\\left(\\sum_l \\xi_l E^a b_{nl}\\right)=E^a F(p_n).\\)</div><p>Taking \\(a=LN\\) shows that \\(F\\) vanishes on the initial grid because \\(E\\ne0\\). It cannot vanish on every grid of size at least \\(N\\). Otherwise every \\(n\\in\\mathbb N^J\\) would be covered by the grid of side \\(N+\\sum_j n_j\\). The frequencies \\(w_l\\) are distinct by <a href=\"#X015617N00003\">grid injectivity</a>, so <a href=\"#X013221N00006\">independence of exponentials</a> would give \\(\\sigma(\\xi_l)=0\\) for all \\(l\\), contrary to \\(\\xi\\ne0\\). By <a href=\"#X015617N00001\">the step lemma</a>, there exists \\(M\\ge N\\) such that \\(F\\) vanishes at all \\(p_m\\) with \\(m_j&lt;M\\) but \\(F(p_n)\\ne0\\) at some \\(n\\) with \\(n_j\\le M\\).</p><p>Put \\(u=LM\\). Since \\(L\\le u\\le2^u\\), we have \\(L^d\\le Q^u\\). Also \\(u\\ge1\\) and \\(LN\\le u\\), so \\(h_K(\\xi_l)\\le A^u\\). Now \\(\\gamma=\\sum_l\\xi_l E^u b_{nl}\\) is integral and nonzero because \\(\\sigma(\\gamma)=E^u F(p_n)\\ne0\\). Summing the house bounds gives \\(h_K(\\gamma)\\le L^d A^u H^u\\le(QAH)^u\\). The <a href=\"#X013221N00003\">lower bound at one embedding</a> yields</p><div class=\"formula\">\\(1\\le \\lvert E\\rvert^u\\lvert F(p_n)\\rvert\\bigl((QAH)^u\\bigr)^D.\\)</div><p>For the analytic estimate put \\(r=MY&gt;0\\). By <a href=\"#X015617N00002\">the grid norm bound</a> all the earlier zeros and the point \\(p_n\\) have modulus at most \\(r\\), while \\(\\lvert w_l\\rvert\\le LX\\). On \\(\\lvert z\\rvert=5r\\) we therefore have</p><div class=\"formula\">\\(\\lvert F(z)\\rvert\\le L^d A^u\\exp(5LXM Y)\\le(QA e^{5XY})^u.\\)</div><p>The earlier grid has exactly \\(M^h\\) distinct points by <a href=\"#X015617N00003\">injectivity</a>. The <a href=\"#X013222N00002\">Schwarz bound</a> with \\(R=5r\\) contributes the factor \\((2r/(5r-r))^{M^h}=2^{-M^h}\\) at \\(p_n\\). Substituting in the lower bound and using \\(\\lvert E\\rvert\\le H\\) gives</p><div class=\"formula\">\\(2^{M^h}\\le\\left(H(QA e^{5XY})(QAH)^D\\right)^u.\\)</div><p>The quantity in parentheses is the required \\(C\\), independent of \\(N,L,M\\).</p>"
+  },
+  {
+    "id": "X015617N00005",
+    "start": 160,
+    "end": 212,
+    "name": "Science.SixExponentials.exists_transcendental_exp_mul",
+    "kind": "Theorem",
+    "title": "The six exponentials theorem for two independent families",
+    "body": "<p>Let \\((x_i)_{i\\in I}\\) and \\((y_j)_{j\\in J}\\) be finite families of complex numbers, each linearly independent over \\(\\mathbb Q\\). Write \\(d=\\#I\\) and \\(h=\\#J\\). If \\(d+h&lt;dh\\), then at least one of the numbers \\(\\exp(x_i y_j)\\) is transcendental over \\(\\mathbb Q\\).</p>",
+    "proof": "<p>Suppose all the exponentials were algebraic. The field they generate over \\(\\mathbb Q\\) inside \\(\\mathbb C\\) is a number field, since the family is finite and each generator is integral over \\(\\mathbb Q\\). The size inequality forces \\(h\\ge2\\) and \\(d\\ge1\\). Use the inclusion of this field into \\(\\mathbb C\\) to apply <a href=\"#X015617N00004\">the arithmetic and analytic estimate</a>, obtaining a fixed \\(C\\ge0\\).</p><p>Choose \\(k\\in\\mathbb N\\) with \\(C&lt;2^k\\), put \\(t=2k+1\\) and take \\(N=t^d\\), \\(L=2t^h\\). They are positive and \\(2N^h=2t^{dh}\\le2^d t^{dh}=L^d\\). Thus there is \\(M\\ge t^d\\) with</p><div class=\"formula\">\\(2^{M^h}\\le C^{LM}\\le2^{kLM},\\qquad M^h\\le2k\\,t^hM.\\)</div><p>The strict integer inequality \\(d+h&lt;dh\\) gives \\(h+1\\le d(h-1)\\). Since \\(t\\ge1\\) and \\(M\\ge t^d\\),</p><div class=\"formula\">\\(t^h t=t^{h+1}\\le t^{d(h-1)}\\le M^{h-1}.\\)</div><p>Multiply by \\(M\\) and combine with the upper bound for \\(M^h\\). Cancelling \\(t^hM&gt;0\\) yields \\(t\\le2k\\), contradicting \\(t=2k+1\\).</p>"
+  }
+]

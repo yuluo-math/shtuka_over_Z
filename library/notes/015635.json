@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X015635N00001",
+    "start": 11,
+    "end": 17,
+    "name": "CompleteMetricLattice.val_iSup_le",
+    "kind": "Theorem",
+    "title": "Bounding an arbitrary join by finite sums",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\((z_i)_{i\\in I}\\) be a family in \\(L\\). If \\(C\\in\\mathbb R\\) and \\(\\sum_{i\\in F}v(z_i)\\le C\\) for every finite \\(F\\subseteq I\\), then \\(v(\\bigvee_{i\\in I}z_i)\\le C\\).</p>",
+    "proof": "<p>Apply the <a href=\"#V028\">finite join estimate for relative values</a> against \\(\\bot\\). Since \\(v(\\bot)=0\\), this gives</p><div class=\"formula\">\\(v\\left(\\bigvee_{i\\in F}z_i\\right)\\le\\sum_{i\\in F}v(z_i)\\le C.\\)</div><p>The finite subsets ordered by inclusion form a directed set. Their finite joins increase to \\(\\bigvee_{i\\in I}z_i\\), since both have exactly the same upper bounds. By <a href=\"#V052\">convergence to the supremum</a> and <a href=\"#V042\">continuity of \\(v\\)</a> the bound persists in the limit.</p>"
+  },
+  {
+    "id": "X015635N00002",
+    "start": 19,
+    "end": 27,
+    "name": "CompleteMetricLattice.le_limsup_sup",
+    "kind": "Theorem",
+    "title": "Testing a limsup by eventual upper bounds",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(z\\colon I\\to L\\), let \\(\\mathcal F\\) be a filter on \\(I\\), and take \\(y,w\\in L\\). Suppose \\(y\\le b\\vee w\\) whenever \\(z_i\\le b\\) eventually along \\(\\mathcal F\\). Then</p><div class=\"formula\">\\(y\\le(\\limsup_{\\mathcal F}z_i)\\vee w.\\)</div>",
+    "proof": "<p>Let \\(B\\) be the set of eventual upper bounds of \\(z\\). It contains \\(\\top\\) and is closed under binary meets, since two eventual inequalities hold simultaneously eventually. Thus it is downward directed. Its net toward smaller bounds <a href=\"#V053\">converges to its infimum</a>, which is \\(\\limsup_{\\mathcal F}z_i\\). By <a href=\"#V043\">continuity of joins</a> and <a href=\"#V046\">closedness of order</a>, the inequalities \\(y\\le b\\vee w\\) pass to this limit.</p>"
+  },
+  {
+    "id": "X015635N00003",
+    "start": 29,
+    "end": 35,
+    "name": "CompleteMetricLattice.limsup_sup_filter",
+    "kind": "Theorem",
+    "title": "Limsup for a join of filters",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). For filters \\(\\mathcal F,\\mathcal G\\) on \\(I\\) and \\(z\\colon I\\to L\\),</p><div class=\"formula\">\\(\\limsup_{\\mathcal F\\vee\\mathcal G}z_i=(\\limsup_{\\mathcal F}z_i)\\vee(\\limsup_{\\mathcal G}z_i).\\)</div>",
+    "proof": "<p>Let \\(y\\) denote the left side. For eventual upper bounds \\(b\\) along \\(\\mathcal F\\) and \\(c\\) along \\(\\mathcal G\\), the element \\(c\\vee b\\) bounds \\(z\\) eventually in both filters, hence in their join. Thus \\(y\\le c\\vee b\\). Fixing \\(b\\) and using the <a href=\"#X015635N00002\">eventual bound criterion</a> gives \\(y\\le(\\limsup_{\\mathcal G}z_i)\\vee b\\). Commute the join and apply the criterion to \\(b\\) to obtain the desired upper bound. Conversely every eventual upper bound for the filter join is a bound in each filter, so each separate limsup is at most \\(y\\).</p>"
+  },
+  {
+    "id": "X015635N00004",
+    "start": 40,
+    "end": 40,
+    "name": "outerPart",
+    "kind": "Definition",
+    "title": "An outer part defined by shrinking intervals",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). For any \\(e\\colon\\mathbb R^2\\to L\\) and \\(U\\subseteq\\mathbb R\\), put</p><div class=\"formula\">\\(\\mathcal F_U=\\bigvee_{x\\in U\\cap[0,1]}\\big(\\mathcal N_{&lt;x}(x)\\times\\mathcal N_{&gt;x}(x)\\big),\\qquad E(U)=\\limsup_{(u,w)\\to\\mathcal F_U}e(u,w).\\)</div><p>Here the two neighborhood filters approach \\(x\\) strictly from the left and right. Thus an eventual upper bound for this limsup construction must bound \\(e(u,w)\\) on sufficiently small intervals straddling each such \\(x\\), with the neighborhood allowed to depend on \\(x\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015635N00005",
+    "start": 42,
+    "end": 44,
+    "name": "outerPart_union",
+    "kind": "Theorem",
+    "title": "Unions become joins",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Fix \\(e\\colon\\mathbb R^2\\to L\\) and write \\(E(U)\\) for its <a href=\"#X015635N00004\">outer part</a> on \\(U\\subseteq\\mathbb R\\). For any \\(U,V\\subseteq\\mathbb R\\), \\(E(U\\cup V)=E(U)\\vee E(V)\\).</p>",
+    "proof": "<p>Intersecting \\(U\\cup V\\) with \\([0,1]\\) yields the union of the two restricted sets. Consequently the defining filter is \\(\\mathcal F_U\\vee\\mathcal F_V\\). Apply <a href=\"#X015635N00003\">the filter join formula</a> to \\(e\\).</p>"
+  },
+  {
+    "id": "X015635N00006",
+    "start": 46,
+    "end": 46,
+    "name": "outerPart_mono",
+    "kind": "Theorem",
+    "title": "The outer part is increasing",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Fix \\(e\\colon\\mathbb R^2\\to L\\) and write \\(E(U)\\) for its <a href=\"#X015635N00004\">outer part</a> on \\(U\\subseteq\\mathbb R\\). For all \\(U\\subseteq V\\subseteq\\mathbb R\\), we have \\(E(U)\\le E(V)\\).</p>",
+    "proof": "<p>The identity \\(U\\cup V=V\\) and <a href=\"#X015635N00005\">preservation of unions</a> give \\(E(U)\\vee E(V)=E(V)\\), which is the order relation claimed.</p>"
+  },
+  {
+    "id": "X015635N00007",
+    "start": 49,
+    "end": 52,
+    "name": "IsEquidistributed",
+    "kind": "Definition",
+    "title": "Equidistribution of an interval family",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Fix \\(e\\colon\\mathbb R^2\\to L\\) and write \\(E(U)\\) for its <a href=\"#X015635N00004\">outer part</a> on \\(U\\subseteq\\mathbb R\\). Call \\(e\\) equidistributed if the following three conditions hold. Enlarging the interval increases its value, so \\(e(u,w)\\le e(u',w')\\) whenever \\(u'\\le u\\) and \\(w\\le w'\\). At every dyadic scale \\(k\\in\\mathbb N\\) one has</p><div class=\"formula\">\\(w&lt;u+2^{-k}\\quad\\Longrightarrow\\quad v(e(u,w))\\le 2^{-k}v(\\top).\\)</div><p>Finally \\(E(\\mathbb R)=\\top\\). The first two conditions are local controls and the last requires the whole family near \\([0,1]\\) to account for the top element.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015635N00008",
+    "start": 59,
+    "end": 66,
+    "name": "IsEquidistributed.outerPart_le_iSup",
+    "kind": "Theorem",
+    "title": "Estimating the outer part by a cover",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). If \\(U\\subseteq\\mathbb R\\) and the open intervals \\((u_i,w_i)\\) for \\(i\\in I\\) cover \\(U\\cap[0,1]\\), then</p><div class=\"formula\">\\(E(U)\\le\\bigvee_{i\\in I}e(u_i,w_i).\\)</div>",
+    "proof": "<p>For each \\(x\\in U\\cap[0,1]\\) choose \\(i\\) with \\(u_i&lt;x&lt;w_i\\). On the product of the one-sided neighborhoods \\((u_i,x)\\) and \\((x,w_i)\\), monotonicity gives \\(e(u,w)\\le e(u_i,w_i)\\). Thus the displayed join is an eventual upper bound in every filter making up \\(\\mathcal F_U\\). It bounds the limsup in their join, giving the result.</p>"
+  },
+  {
+    "id": "X015635N00009",
+    "start": 68,
+    "end": 76,
+    "name": "IsEquidistributed.exists_val_le_mul_volume",
+    "kind": "Theorem",
+    "title": "A small ball with a slightly larger interval",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). Given \\(c&gt;1\\), \\(\\delta&gt;0\\) and \\(x\\in\\mathbb R\\), there exist radii \\(0&lt;r&lt;\\delta\\) and \\(r'&gt;r\\) with</p><div class=\"formula\">\\(v(e(x-r',x+r'))\\le c\\,m\\,\\lambda(\\overline B(x,r)),\\)</div><p>where \\(\\lambda\\) is Lebesgue measure.</p>",
+    "proof": "<p>Choose an integer \\(k\\ge0\\) with \\(2^{-k}&lt;\\delta\\) and put \\(r=2^{-k}/(2c)\\). Then \\(0&lt;r&lt;\\delta\\) and \\(r&lt;2^{-k}/2\\). Choose \\(r'\\) strictly between these last two radii. Since \\(2r'&lt;2^{-k}\\), the dyadic bound gives</p><div class=\"formula\">\\(v(e(x-r',x+r'))\\le 2^{-k}m=c\\,m\\,(2r)=c\\,m\\,\\lambda(\\overline B(x,r)).\\)</div>"
+  },
+  {
+    "id": "X015635N00010",
+    "start": 80,
+    "end": 108,
+    "name": "IsEquidistributed.val_outerPart_le",
+    "kind": "Theorem",
+    "title": "The valuation is bounded by outer measure",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). For every \\(U\\subseteq\\mathbb R\\) let \\(\\ell(U)\\) denote its Lebesgue outer measure restricted to the unit interval, namely \\(\\lambda^*(U\\cap[0,1])\\). Then</p><div class=\"formula\">\\(v(E(U))\\le m\\,\\ell(U).\\)</div>",
+    "proof": "<p>Fix \\(\\varepsilon&gt;0\\). At each \\(x\\) admit those positive radii \\(r\\) for which there is an \\(r'&gt;r\\) with</p><div class=\"formula\">\\(v(e(x-r',x+r'))\\le(1+\\varepsilon)m\\,\\lambda(\\overline B(x,r)).\\)</div><p>By <a href=\"#X015635N00009\">the small-ball estimate</a>, such radii accumulate at zero. Apply the Besicovitch covering theorem with prescribed radii on \\(\\mathbb R\\) to \\(U\\cap[0,1]\\), using the outer regular, \\(\\sigma\\)-finite Lebesgue measure. It supplies countably many closed balls \\(B_x=\\overline B(x,r_x)\\) at admissible radii covering this set, with \\(\\sum_x\\lambda(B_x)\\le\\ell(U)+\\varepsilon\\). This version of the theorem requires no measurability of the covered set.</p><p>Choose a witness \\(r'_x&gt;r_x\\) for each ball. The larger open intervals cover \\(U\\cap[0,1]\\), so <a href=\"#X015635N00008\">the covering bound</a> gives \\(E(U)\\le\\bigvee_x e(x-r'_x,x+r'_x)\\). For every finite set \\(F\\) of centers,</p><div class=\"formula\">\\(\\sum_{x\\in F}v(e(x-r'_x,x+r'_x))\\le(1+\\varepsilon)m\\sum_{x\\in F}\\lambda(B_x)\\le(1+\\varepsilon)m(\\ell(U)+\\varepsilon).\\)</div><p>All measures used on the right are finite because \\(\\ell(U)\\le1\\) and the total satisfies the covering bound. Apply <a href=\"#X015635N00001\">the finite-sum criterion</a> and monotonicity of \\(v\\). Finally let \\(\\varepsilon\\) decrease to zero to obtain the assertion.</p>"
+  },
+  {
+    "id": "X015635N00011",
+    "start": 110,
+    "end": 115,
+    "name": "IsEquidistributed.val_outerPart",
+    "kind": "Theorem",
+    "title": "The valuation of a measurable outer part",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). For every Borel set \\(U\\subseteq\\mathbb R\\),</p><div class=\"formula\">\\(v(E(U))=m\\,\\ell(U),\\qquad \\ell(U)=\\lambda(U\\cap[0,1]).\\)</div>",
+    "proof": "<p>By <a href=\"#X015635N00005\">preservation of unions</a>, \\(E(U)\\vee E(U^c)=\\top\\). Hence <a href=\"#V063\">subadditivity of \\(v\\) on joins</a> gives \\(m\\le v(E(U))+v(E(U^c))\\). The <a href=\"#X015635N00010\">outer measure bound</a> gives \\(v(E(U^c))\\le m(1-\\ell(U))\\), since the restricted measure has total mass one and \\(U\\) is measurable. Thus \\(v(E(U))\\ge m\\ell(U)\\), and the opposite bound follows from the same estimate applied to \\(U\\).</p>"
+  },
+  {
+    "id": "X015635N00012",
+    "start": 117,
+    "end": 122,
+    "name": "IsEquidistributed.outerPart_inter",
+    "kind": "Theorem",
+    "title": "Intersections become meets",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). For Borel sets \\(U,V\\subseteq\\mathbb R\\),</p><div class=\"formula\">\\(E(U\\cap V)=E(U)\\wedge E(V).\\)</div>",
+    "proof": "<p>By <a href=\"#X015635N00006\">monotonicity</a> the left side is at most the right. Using the valuation identity, <a href=\"#X015635N00005\">the union formula</a> and <a href=\"#X015635N00011\">the measure formula</a> on the two sets and their union gives</p><div class=\"formula\">\\(v(E(U)\\wedge E(V))=m\\big(\\ell(U)+\\ell(V)-\\ell(U\\cup V)\\big)=m\\ell(U\\cap V).\\)</div><p>The last equality is inclusion-exclusion for the finite measure on \\([0,1]\\). The intersection is measurable, so this equals \\(v(E(U\\cap V))\\). <a href=\"#V010\">Strict increase on comparable elements</a> proves equality.</p>"
+  },
+  {
+    "id": "X015635N00013",
+    "start": 124,
+    "end": 130,
+    "name": "IsEquidistributed.hom",
+    "kind": "Definition",
+    "title": "Pulling back measurable sets to lattice elements",
+    "body": "<p>Let \\(L\\) be a complete metric lattice with valuation \\(v\\). Let \\(e\\colon\\mathbb R^2\\to L\\) be <a href=\"#X015635N00007\">equidistributed</a>, with <a href=\"#X015635N00004\">outer part</a> \\(E\\) and mass \\(m=v(\\top)\\). Let \\(X\\) be a measurable space and \\(\\varphi\\colon\\mathbb R\\to X\\) measurable for the Borel structure on \\(\\mathbb R\\). Then \\(A\\mapsto E(\\varphi^{-1}(A))\\) is a bounded lattice homomorphism from the lattice of measurable subsets of \\(X\\) to \\(L\\).</p>",
+    "proof": "<p>Inverse images commute with unions and intersections and are measurable on measurable sets. Thus the <a href=\"#X015635N00005\">union</a> and <a href=\"#X015635N00012\">intersection</a> formulas give preservation of joins and meets. The preimage of \\(X\\) is \\(\\mathbb R\\), with outer part \\(\\top\\). The preimage of \\(\\varnothing\\) is empty. Its defining filter is the empty join, for which every element is an eventual upper bound. The infimum of these bounds is \\(\\bot\\).</p>"
+  }
+]

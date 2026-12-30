@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X022311N00001",
+    "start": 7,
+    "end": 23,
+    "name": "Science.PrimeNumberTheorem.fejer_tail",
+    "kind": "Lemma",
+    "title": "Making the Fejér tail small",
+    "body": "<p>Let \\(K(u)=\\operatorname{sinc}(u/2)^2\\) be <a href=\"#X015625N00005\">the Fejér kernel</a>. For every \\(\\varepsilon&gt;0\\) there exists \\(R&gt;0\\) such that \\(\\int_{\\lvert u\\rvert&gt;R}K(u)\\,du\\le\\varepsilon\\).</p>",
+    "proof": "<p>The measurable sets \\(E_n=\\{u:\\lvert u\\rvert&gt;n+1\\}\\) decrease to the empty set because every real number is bounded above by some natural number. Since <a href=\"#X020189N00004\">the kernel is integrable</a>, continuity of its integral on decreasing sets gives \\(\\int_{E_n}K\\to0\\). Choose \\(n\\) for which this integral is at most \\(\\varepsilon\\) and set \\(R=n+1\\).</p>"
+  },
+  {
+    "id": "X022311N00002",
+    "start": 25,
+    "end": 98,
+    "name": "Science.PrimeNumberTheorem.tendsto_zero_of_smoothed",
+    "kind": "Lemma",
+    "title": "Removing smoothing under a one-sided bound",
+    "body": "<p>Let \\(D\\colon\\mathbb R\\to\\mathbb R\\) be measurable with \\(\\lvert D(x)\\rvert\\le b\\) everywhere. Assume \\(m&gt;0\\) and \\(D(x+s)\\ge D(x)-ms\\) whenever \\(x&gt;0\\) and \\(s\\ge0\\). If for every \\(T&gt;0\\) one has</p><div class=\"formula\">\\(I_T(x)=\\int_{\\mathbb R}D(x-u/T)K(u)\\,du\\longrightarrow0\\qquad(x\\to+\\infty),\\)</div><p>then \\(D(x)\\to0\\) as \\(x\\to+\\infty\\).</p>",
+    "proof": "<p>Let \\(c=\\int_{\\mathbb R}K&gt;0\\) by <a href=\"#X020189N00005\">positivity of the mass</a>. Given \\(\\varepsilon&gt;0\\), choose \\(R&gt;0\\) by <a href=\"#X022311N00001\">the tail estimate</a> so that \\(\\tau=\\int_{\\lvert u\\rvert&gt;R}K\\le\\varepsilon c/(8(b+1))\\). We have \\(b\\ge0\\), \\(\\tau\\ge0\\) and \\(2b\\tau\\le\\varepsilon c/4\\). Put \\(T=8mR/\\varepsilon\\), so \\(m(2R/T)=\\varepsilon/4\\). The integrands are measurable and bounded in absolute value by \\(bK\\), hence integrable.</p><p>For all sufficiently large \\(x\\) we have \\(x&gt;2R/T\\) and \\(\\lvert I_T(x\\pm R/T)\\rvert\\le\\varepsilon c/4\\). If \\(\\lvert u\\rvert\\le R\\), the arguments \\(x+(R-u)/T\\) and \\(x-(R+u)/T\\) lie respectively just above and below \\(x\\), at distance at most \\(2R/T\\). The second is positive. The one-sided inequality applied at \\(x\\) and at the second argument gives</p><div class=\"formula\">\\(D(x+(R-u)/T)\\ge D(x)-\\varepsilon/4,\\qquad D(x-(R+u)/T)\\le D(x)+\\varepsilon/4.\\)</div><p>On the tail either value differs from \\(D(x)\\) by at most \\(2b\\). Integrate the comparisons against <a href=\"#X020189N00002\">the nonnegative kernel</a>. The error term on the tail integrates to \\(2b\\tau\\), yielding</p><div class=\"formula\">\\(\\begin{aligned}(D(x)-\\varepsilon/4)c-2b\\tau&amp;\\le I_T(x+R/T)\\le\\varepsilon c/4,\\\\ -\\varepsilon c/4&amp;\\le I_T(x-R/T)\\le(D(x)+\\varepsilon/4)c+2b\\tau.\\end{aligned}\\)</div><p>Use \\(2b\\tau\\le\\varepsilon c/4\\) and divide by \\(c\\) to obtain \\(\\lvert D(x)\\rvert\\le3\\varepsilon/4&lt;\\varepsilon\\).</p>"
+  },
+  {
+    "id": "X022311N00003",
+    "start": 100,
+    "end": 135,
+    "name": "Science.PrimeNumberTheorem.laplace_fejer",
+    "kind": "Lemma",
+    "title": "A Fourier representation of a damped Laplace integral",
+    "body": "<p>Suppose \\(D\\) is measurable and real valued on \\(\\mathbb R\\) with \\(\\lvert D\\rvert\\le b\\), and \\(H\\colon\\mathbb C\\to\\mathbb C\\) satisfies \\(H(s)=\\int_0^\\infty D(v)e^{-sv}\\,dv\\) for \\(\\Re s&gt;0\\). For real \\(T,x\\) and \\(\\varepsilon&gt;0\\),</p><div class=\"formula\">\\(\\int_0^\\infty D(v)e^{-\\varepsilon v}K(T(x-v))\\,dv=\\int_{-1}^1(1-\\lvert t\\rvert)e^{-itTx}H(\\varepsilon-itT)\\,dt.\\)</div>",
+    "proof": "<p>For each real \\(t\\), \\(\\varepsilon-itT\\) has positive real part. Substitute the Laplace integral into the right side, combining exponentials by</p><div class=\"formula\">\\(e^{-itTx}e^{-(\\varepsilon-itT)v}=e^{-\\varepsilon v}e^{-itT(x-v)}.\\)</div><p>The integrand is measurable and bounded in absolute value by \\(\\lvert1-\\lvert t\\rvert\\rvert\\,b\\,e^{-\\varepsilon v}\\), integrable on \\([-1,1]\\times(0,\\infty)\\) because its factors are continuous on the compact interval and exponentially integrable on the half-line. Fubini's theorem permits exchanging the integrations. The inner integral over \\(t\\) is <a href=\"#X020189N00006\">the Fourier expression for \\(K\\)</a> at \\(T(x-v)\\), giving the desired formula.</p>"
+  },
+  {
+    "id": "X022311N00004",
+    "start": 137,
+    "end": 174,
+    "name": "Science.PrimeNumberTheorem.fejer_boundary",
+    "kind": "Lemma",
+    "title": "Taking the Laplace transform to the imaginary axis",
+    "body": "<p>Let \\(D,H\\) satisfy <a href=\"#X022311N00003\">the boundedness and Laplace hypotheses</a>, and suppose \\(H\\) is continuous on \\(\\Re s\\ge0\\). For \\(T&gt;0\\) and real \\(x\\),</p><div class=\"formula\">\\(\\int_0^\\infty D(v)K(T(x-v))\\,dv=\\int_{-1}^1(1-\\lvert t\\rvert)e^{-itTx}H(-itT)\\,dt.\\)</div>",
+    "proof": "<p>Let \\(\\varepsilon\\downarrow0\\) in <a href=\"#X022311N00003\">the damped identity</a>. The <a href=\"#X020189N00004\">integrable kernel</a> remains integrable under the affine change \\(v\\mapsto T(x-v)\\) because \\(T\\ne0\\). On \\(v&gt;0\\) the damping factor is at most one in absolute value, so \\(bK(T(x-v))\\) is an integrable majorant by <a href=\"#X020189N00002\">nonnegativity</a>. Measurability follows from that of \\(D\\) and <a href=\"#X020189N00001\">continuity of \\(K\\)</a>. Dominated convergence gives the left limit.</p><p>For the other side use \\(H(\\max(\\varepsilon,0)-itT)\\) to stay in the closed half-plane for every real parameter. The resulting integrand is jointly continuous in \\((\\varepsilon,t)\\). Integration over \\([-1,1]\\) is therefore continuous in \\(\\varepsilon\\), and the values for \\(\\varepsilon&gt;0\\) agree with the original ones. Taking the value at zero proves the equality of the two limits.</p>"
+  },
+  {
+    "id": "X022311N00005",
+    "start": 176,
+    "end": 217,
+    "name": "Science.PrimeNumberTheorem.tendsto_zero_of_laplace",
+    "kind": "Theorem",
+    "title": "A Tauberian limit from continuous boundary values",
+    "body": "<p>Suppose \\(D\\colon\\mathbb R\\to\\mathbb R\\) is measurable, bounded by \\(\\lvert D(x)\\rvert\\le b\\), and zero for \\(x\\le0\\). Let \\(m&gt;0\\) satisfy \\(D(x+s)\\ge D(x)-ms\\) for \\(x&gt;0\\), \\(s\\ge0\\). If the Laplace integral \\(\\int_0^\\infty D(v)e^{-sv}\\,dv\\) on \\(\\Re s&gt;0\\) agrees there with a function \\(H\\) continuous on \\(\\Re s\\ge0\\), then \\(D(x)\\to0\\) as \\(x\\to+\\infty\\).</p>",
+    "proof": "<p>By <a href=\"#X022311N00002\">removal of smoothing</a> it suffices to prove \\(I_T(x)\\to0\\) for each fixed \\(T&gt;0\\). Change variables \\(u=T(x-v)\\) and use the vanishing of \\(D\\) on the nonpositive half-line. By <a href=\"#X022311N00004\">the boundary formula</a>,</p><div class=\"formula\">\\(\\begin{aligned}I_T(x)&amp;=T\\int_0^\\infty D(v)K(T(x-v))\\,dv\\\\ &amp;=T\\int_{-1}^{1}e^{-itTx}(1-\\lvert t\\rvert)H(-itT)\\,dt.\\end{aligned}\\)</div><p>The function \\(f(t)=\\mathbf1_{(-1,1]}(t)(1-\\lvert t\\rvert)H(-itT)\\) is integrable by continuity on the compact interval before extension by zero. With the Fourier convention \\(e^{-2\\pi i t\\xi}\\), the last integral including its factor is \\(T\\widehat f(Tx/(2\\pi))\\). Since \\(T&gt;0\\), the frequency tends to \\(+\\infty\\). The Riemann–Lebesgue lemma gives convergence to zero, and taking real parts gives the required real limit.</p>"
+  }
+]
