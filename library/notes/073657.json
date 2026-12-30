@@ -1,0 +1,472 @@
+[
+  {
+    "id": "X073657N00001",
+    "start": 10,
+    "end": 10,
+    "name": "HeightLimitLattices.ResiduesAndBoxes",
+    "kind": "Notation",
+    "title": "Outcomes with residues and box coordinates",
+    "body": "<p>For row and type sets \\(R,D\\), natural \\(N,J\\), and sizes \\(M\\colon D\\to\\mathbb N\\), let \\([n]=\\{0,\\ldots,n-1\\}\\) and put</p><div class=\"formula\">\\(\\Omega(R,D,N,J,M)=(\\mathbb Z/N\\mathbb Z)^R\\times\\prod_{(d,a)\\in D\\times[J]}[M_d].\\)</div><p>Thus an outcome consists of residues \\(u\\) and a vector of bounded integers \\(z\\), with one box of each type for each label.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00002",
+    "start": 11,
+    "end": 13,
+    "name": "Instance at 11",
+    "kind": "Instance",
+    "title": "Finiteness of the affine unit group",
+    "body": "<p>For finite \\(R,C\\) and a finite commutative ring \\(S\\), the units of \\(\\operatorname{Aff}(R,C;S)\\) form a finite set.</p>",
+    "proof": "<p>Sending <a href=\"#X073002N00008\">an affine pair</a> to its two matrices is injective into a product of finite sets. The underlying monoid is therefore finite. Forgetting the inverse embeds the units in it by uniqueness of inverses.</p>"
+  },
+  {
+    "id": "X073657N00003",
+    "start": 16,
+    "end": 16,
+    "name": "HeightLimitLattices.ResiduesAndBoxes.ξ",
+    "kind": "Definition",
+    "title": "Box parameters in a ring",
+    "body": "<p>For \\(\\omega=(u,z)\\) in <a href=\"#X073657N00001\">the outcome space</a> and a commutative ring \\(S\\), let \\(\\xi_S(\\omega)_{d,a}\\) be the image of \\(z_{d,a}\\) in \\(S\\). This supplies the parameter vector for affine evaluation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00004",
+    "start": 17,
+    "end": 17,
+    "name": "HeightLimitLattices.ResiduesAndBoxes.mv",
+    "kind": "Definition",
+    "title": "Moving the residue coordinates",
+    "body": "<p>Take finite \\(R,D\\) and let \\(C=D\\times[J]\\). An affine pair \\(k\\) with entries in \\(S=\\mathbb Z/N\\mathbb Z\\) moves \\(\\omega=(u,z)\\) to \\(k\\omega=(a_ku+b_k\\xi_S(\\omega),z)\\) by <a href=\"#X073002N00015\">affine evaluation</a>. Keeping \\(z\\) fixed permits repeated use of the same parameters.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00005",
+    "start": 18,
+    "end": 21,
+    "name": "HeightLimitLattices.ResiduesAndBoxes.mv_mul",
+    "kind": "Theorem",
+    "title": "Compatibility of moves with multiplication",
+    "body": "<p>For finite \\(R,D\\), affine pairs \\(k,k'\\) over \\(\\mathbb Z/N\\mathbb Z\\) with columns \\(D\\times[J]\\), and every outcome \\(\\omega\\), one has \\((kk')\\omega=k(k'\\omega)\\).</p>",
+    "proof": "<p>Both <a href=\"#X073657N00004\">moves</a> fix the boxes. With \\(\\xi=\\xi_S(\\omega)\\) the iterated first component is \\(a_k(a_{k'}u+b_{k'}\\xi)+b_k\\xi=(a_ka_{k'})u+(a_kb_{k'}+b_k)\\xi\\), the first component for <a href=\"#X073002N00009\">the product</a>.</p>"
+  },
+  {
+    "id": "X073657N00006",
+    "start": 22,
+    "end": 22,
+    "name": "HeightLimitLattices.ResiduesAndBoxes.mv_one",
+    "kind": "Theorem",
+    "title": "The identity move",
+    "body": "<p>For finite \\(R,D\\) and every <a href=\"#X073657N00001\">outcome</a> \\(\\omega\\), the identity affine pair fixes \\(\\omega\\).</p>",
+    "proof": "<p>The pair \\((1,0)\\) gives first component \\(1u+0\\xi=u\\) and leaves the boxes unchanged by <a href=\"#X073657N00004\">the move formula</a>.</p>"
+  },
+  {
+    "id": "X073657N00007",
+    "start": 23,
+    "end": 27,
+    "name": "HeightLimitLattices.ResiduesAndBoxes.perm",
+    "kind": "Definition",
+    "title": "A permutation action with fixed auxiliary data",
+    "body": "<p>For finite \\(R,D\\) and any set \\(H\\), the affine units over \\(\\mathbb Z/N\\mathbb Z\\) on \\(R,D\\times[J]\\) act by permutations of \\(\\Omega(R,D,N,J,M)\\times H\\) via \\((\\omega,h)\\mapsto(k\\omega,h)\\). This defines a homomorphism to the permutation group.</p>",
+    "proof": "<p>By <a href=\"#X073657N00005\">multiplication of moves</a> and <a href=\"#X073657N00006\">the identity move</a> these maps compose by multiplication and send identity to identity. The action of \\(k^{-1}\\) is therefore a two-sided inverse for that of \\(k\\).</p>"
+  },
+  {
+    "id": "X073657N00008",
+    "start": 30,
+    "end": 59,
+    "name": "HeightLimitLattices.Setup",
+    "kind": "Definition",
+    "title": "Arithmetic parameters for atoms",
+    "body": "<p>Fix finite \\(R,D\\). The data \\(S\\) consist of an ultrafilter \\(\\mathcal U\\) on \\(\\mathbb N\\) containing the tails, number fields \\(L_j\\), natural sequences \\(P^0_j,N_j,T_j,J_j\\) and sizes \\(M_{jd}\\in\\mathbb N\\). Require \\(N_j,J_j\\ne0\\), \\(P^0_j\\ge3\\), \\(P^0_j,J_j\\to\\infty\\) in the ordinary sense and a fixed \\(c\\in\\mathbb N\\) with</p><div class=\"formula\">\\( (P^0_j)^2\\le N_j,\\quad N_j\\mid(P^0_j)^c,\\quad (P^0_j)^2\\le M_{jd},\\quad M_{jd}\\mid N_j\\)</div><p>for every \\(j,d\\). Write \\(C_j=D\\times[J_j]\\), \\(\\Omega_j=\\Omega(R,D,N_j,J_j,M_j)\\) as in <a href=\"#X073657N00001\">the outcome construction</a>, \\(G_j=\\operatorname{Aff}(R,C_j;\\mathbb Z/N_j\\mathbb Z)^\\times\\), \\(\\Sigma_j=M_{T_j}(R\\times(C_j\\sqcup[J_j]))\\) using <a href=\"#X073002N00001\">bounded monomials</a>. Supply a <a href=\"#X073002N00026\">labelling</a> \\(\\nu_j\\) at \\(w_j=(P^0_j)^{P^0_j}\\) of</p><div class=\"formula\">\\(\\widehat\\Omega_j=\\Omega_j\\times\\left([N_j]^{[J_j]}\\times(\\mathbb Z/(N_jP^0_j)\\mathbb Z)^{[J_j]}\\right).\\)</div><p>Take real heights \\(1\\le H^0_j\\le H_j\\) with \\((T_j+1)\\log P^0_j\\le H^0_j\\). For some real \\(C\\), eventually along \\(\\mathcal U\\) require <a href=\"#X068308N00053\">smallness</a> of \\(L_j\\) at \\(CH^0_j\\) and \\(\\log(2\\#((G_j\\times\\Sigma_j)\\times B_{L_j})+2)\\le CH^0_j\\). Finally take nonempty finite prime sets \\(\\mathcal P_j\\subseteq(P^0_j,2P^0_j]\\) with \\(H^0_j/\\#\\mathcal P_j\\to0\\) along \\(\\mathcal U\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00009",
+    "start": 64,
+    "end": 64,
+    "name": "HeightLimitLattices.Setup.C",
+    "kind": "Notation",
+    "title": "Columns at a level",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a>, \\(C_j=D\\times[J_j]\\) indexes the box parameters in the affine action. Each type occurs \\(J_j\\) times.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00010",
+    "start": 65,
+    "end": 65,
+    "name": "HeightLimitLattices.Setup.Ω",
+    "kind": "Notation",
+    "title": "The base sample at a level",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a>, put \\(\\Omega_j=\\Omega(R,D,N_j,J_j,M_j)\\). This <a href=\"#X073657N00001\">residue and box space</a> retains exactly the variables on which the affine moves act.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00011",
+    "start": 66,
+    "end": 66,
+    "name": "HeightLimitLattices.Setup.G",
+    "kind": "Notation",
+    "title": "The modular affine groups",
+    "body": "<p>At level \\(j\\) of <a href=\"#X073657N00008\">data \\(S\\)</a>, let \\(G_j=\\operatorname{Aff}(R,C_j;\\mathbb Z/N_j\\mathbb Z)^\\times\\). These <a href=\"#X073657N00002\">finite groups</a> permute the base samples.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00012",
+    "start": 67,
+    "end": 67,
+    "name": "HeightLimitLattices.Setup.σ",
+    "kind": "Notation",
+    "title": "The monomial groups",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a> use \\(\\Sigma_j=M_{T_j}(R\\times(C_j\\sqcup[J_j]))\\), equipped with <a href=\"#X073002N00005\">the auxiliary cyclic structure</a>. The second summand of columns allows substitutions with no parameter term there.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00013",
+    "start": 68,
+    "end": 68,
+    "name": "HeightLimitLattices.Setup.LevelLogScale",
+    "kind": "Definition",
+    "title": "Logarithmic level scale",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a> write \\(\\lambda_j=\\log P^0_j\\). This positive real normalizes logarithms of class counts across levels.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00014",
+    "start": 69,
+    "end": 69,
+    "name": "HeightLimitLattices.Setup.reg",
+    "kind": "Notation",
+    "title": "Arithmetic data of the level construction",
+    "body": "<p>Associate to <a href=\"#X073657N00008\">the parameters</a> the <a href=\"#X071615N00005\">arithmetic data</a> \\(\\mathcal R_S\\) with the same ultrafilter, fields, heights and prime sets, groups \\(G_j,\\Sigma_j\\), and homomorphisms \\(G_j\\to\\Gamma_{\\rm names}\\) obtained by composing <a href=\"#X073657N00007\">the permutation action</a> on \\(\\widehat\\Omega_j\\) with the homomorphism of \\(\\nu_j\\).</p>",
+    "proof": "<p>Both maps are homomorphisms. The required eventual field and size bounds and the limit for the prime counts are exactly the imposed conditions of \\(S\\). Finiteness follows from <a href=\"#X073657N00002\">affine finiteness</a> and <a href=\"#X073002N00002\">monomial finiteness</a>.</p>"
+  },
+  {
+    "id": "X073657N00015",
+    "start": 70,
+    "end": 70,
+    "name": "HeightLimitLattices.Setup.τ",
+    "kind": "Definition",
+    "title": "Substitution at a level",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a>, any commutative ring \\(F\\) and \\(h\\in\\operatorname{Aff}(R,C_j;F)\\), let \\(\\tau_j(h)=\\tau_{[J_j],T_j}(h)\\) be <a href=\"#X073002N00020\">the substitution matrix</a> on \\(\\Sigma_j\\). This puts the extra \\(J_j\\) columns in the linear part alone.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00016",
+    "start": 71,
+    "end": 71,
+    "name": "HeightLimitLattices.Setup.LevelPrimeIndex",
+    "kind": "Notation",
+    "title": "Pairs of levels and primes",
+    "body": "<p>Use \\(\\mathcal I_2=\\coprod_j\\mathcal P_j\\) for the set of pairs \\(i=(j,p)\\) with \\(p\\) selected at level \\(j\\) in <a href=\"#X073657N00008\">the arithmetic parameters</a>. It records the modulus for the extra row variables.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00017",
+    "start": 72,
+    "end": 72,
+    "name": "Instance at 72",
+    "kind": "Instance",
+    "title": "Primality of a selected modulus",
+    "body": "<p>For \\(i=(j,p)\\in\\mathcal I_2\\) the underlying natural number \\(p\\) is prime.</p>",
+    "proof": "<p>Membership means \\(p\\) is one of the rational primes in \\(\\mathcal P_j\\) by <a href=\"#X073657N00016\">definition of the index</a>.</p>"
+  },
+  {
+    "id": "X073657N00018",
+    "start": 73,
+    "end": 73,
+    "name": "HeightLimitLattices.Setup.RowsResiduesBoxes",
+    "kind": "Notation",
+    "title": "Adjoining prime field rows",
+    "body": "<p>For \\(i=(j,p)\\in\\mathcal I_2\\) define \\(W_i=\\mathbb F_p^R\\times\\Omega_j\\) using <a href=\"#X073657N00010\">the base sample</a>. An outcome \\((u,\\omega)\\) now has a fresh prime field entry in each row.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00019",
+    "start": 75,
+    "end": 75,
+    "name": "Instance at 75",
+    "kind": "Instance",
+    "title": "Finiteness of the augmented sample",
+    "body": "<p>For every <a href=\"#X073657N00016\">index</a> \\(i=(j,p)\\) the <a href=\"#X073657N00018\">augmented sample</a> \\(W_i\\) is finite.</p>",
+    "proof": "<p>The row set and \\(\\mathbb F_p\\) are finite. In \\(\\Omega_j\\) the residue ring is finite since \\(N_j\\ne0\\), and the remaining coordinates range over a finite product of finite boxes. Hence both factors are finite.</p>"
+  },
+  {
+    "id": "X073657N00020",
+    "start": 76,
+    "end": 76,
+    "name": "HeightLimitLattices.Setup.F",
+    "kind": "Notation",
+    "title": "A filter uniform over selected primes",
+    "body": "<p>On <a href=\"#X073657N00016\">pairs</a> let \\(\\mathcal F\\) be the inverse image of \\(\\mathcal U\\) along \\((j,p)\\mapsto j\\). An eventual property must hold for all selected primes at each level in some member of \\(\\mathcal U\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00021",
+    "start": 77,
+    "end": 77,
+    "name": "HeightLimitLattices.Setup.Var",
+    "kind": "Notation",
+    "title": "Variables of the augmented samples",
+    "body": "<p>Write \\(\\mathcal V_S\\) for all families \\(Y=(Y_i)_{i\\in\\mathcal I_2}\\) of equivalence relations on the respective <a href=\"#X073657N00018\">samples</a> \\(W_i\\). Each variable can therefore depend on both the level and the prime.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00022",
+    "start": 78,
+    "end": 78,
+    "name": "HeightLimitLattices.Setup.IntegralAffineSequences",
+    "kind": "Notation",
+    "title": "Sequences of integral affine units",
+    "body": "<p>Write \\(\\mathcal H_S=\\prod_j\\operatorname{Aff}(R,C_j;\\mathbb Z)^\\times\\) for the group of integral affine sequences. These can be reduced at either the base modulus or a selected prime.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00023",
+    "start": 79,
+    "end": 80,
+    "name": "HeightLimitLattices.Setup.Pol",
+    "kind": "Definition",
+    "title": "Polynomial size in the prime scale",
+    "body": "<p>For sets \\(I_j\\) and maps \\(x_j\\colon I_j\\to F\\) with \\(F\\) equipped with a norm, impose polynomial size if some \\(c\\in\\mathbb N\\) satisfies \\(\\lVert x_j(a)\\rVert\\le(P^0_j)^c\\) for all \\(a\\in I_j\\) eventually along \\(\\mathcal U\\). This permits varying index sets under one exponent.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00024",
+    "start": 81,
+    "end": 83,
+    "name": "HeightLimitLattices.Setup.BoundedTranslationShearSubgroup",
+    "kind": "Definition",
+    "title": "The subgroup generated by bounded translations and shears",
+    "body": "<p>In <a href=\"#X073657N00022\">the integral sequence group</a> let \\(\\mathcal H_S^{\\rm b}\\) be the subgroup generated by all sequences of <a href=\"#X073002N00016\">translations</a> \\(\\operatorname{tr}(b_j)\\) with \\(b_j\\in\\mathbb Z^{R\\times C_j}\\) of <a href=\"#X073657N00023\">polynomial size</a> uniformly in both entries, together with <a href=\"#X073002N00018\">shears</a> \\(\\operatorname{sh}_{r,r'}(c_j)\\) for fixed distinct rows \\(r,r'\\) and integers \\(c_j\\) of polynomial size.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00025",
+    "start": 85,
+    "end": 85,
+    "name": "HeightLimitLattices.Setup.dg",
+    "kind": "Definition",
+    "title": "Reduction of integral affine sequences",
+    "body": "<p>For \\(h\\in\\mathcal H_S\\) put \\(\\delta(h)_j\\in G_j\\) equal to the reduction of \\(h_j\\) modulo \\(N_j\\) by <a href=\"#X073002N00014\">change of coefficients</a>. This supplies modular moves from integral sequences.</p>",
+    "proof": "<p>The coefficient homomorphism sends both inverse identities for \\(h_j\\) to the corresponding identities modulo \\(N_j\\), so the reduced pair is a unit.</p>"
+  },
+  {
+    "id": "X073657N00026",
+    "start": 86,
+    "end": 87,
+    "name": "HeightLimitLattices.Setup.pb",
+    "kind": "Definition",
+    "title": "Simultaneous pullback on the two residue spaces",
+    "body": "<p>For \\(k\\in\\prod_jG_j\\), \\(h\\in\\mathcal H_S\\) and \\(Y\\in\\mathcal V_S\\), define \\(P_{k,h}Y\\) at \\(i=(j,p)\\) by pulling \\(Y_i\\) back along</p><div class=\"formula\">\\( (u,\\omega)\\longmapsto\\left((h_j\\bmod p)(u,\\xi_{\\mathbb F_p}(\\omega)),\\,k_j\\omega\\right).\\)</div><p>The first entry uses <a href=\"#X073002N00015\">affine evaluation</a> and the second <a href=\"#X073657N00004\">the modular move</a>. This allows the two transformations to be chosen independently.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00027",
+    "start": 88,
+    "end": 88,
+    "name": "HeightLimitLattices.Setup.atom",
+    "kind": "Definition",
+    "title": "A row atom",
+    "body": "<p>For \\(r\\in R\\) and arbitrary integer functions \\(f_j\\colon\\Omega_j\\to\\mathbb Z\\), let \\(A_r(f)\\) be the <a href=\"#X073657N00021\">variable</a> whose partition at \\((j,p)\\) records equality of \\(u_r-f_j(\\omega)\\) in \\(\\mathbb F_p\\) on <a href=\"#X073657N00018\">the augmented sample</a>. It observes one row relative to a base function.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00028",
+    "start": 89,
+    "end": 89,
+    "name": "HeightLimitLattices.Setup.partitionVariable",
+    "kind": "Definition",
+    "title": "Lifting base partitions",
+    "body": "<p>Given partitions \\(Y_j\\) of the base samples \\(\\Omega_j\\), let \\(\\widetilde Y\\) on the <a href=\"#X073657N00018\">augmented samples</a> be the family with \\(\\widetilde Y_{j,p}=\\operatorname{pr}_2^*Y_j\\). Thus its observations ignore the new prime field rows.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00029",
+    "start": 90,
+    "end": 90,
+    "name": "HeightLimitLattices.Setup.Sml",
+    "kind": "Notation",
+    "title": "Small variables",
+    "body": "<p>Call \\(Y\\in\\mathcal V_S\\) small if it has <a href=\"#X073002N00032\">few classes</a> for <a href=\"#X073657N00020\">the filter</a> \\(\\mathcal F\\) and <a href=\"#X073657N00013\">the scale</a> \\(\\lambda_j=\\log P^0_j\\) at \\((j,p)\\). This makes the size restriction uniform over primes of each retained level.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00030",
+    "start": 94,
+    "end": 109,
+    "name": "HeightLimitLattices.Plain",
+    "kind": "Definition",
+    "title": "A cone of augmented partitions",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a> take a Hadamard metric cone \\(Y\\), a map \\(p\\colon\\mathcal V_S\\to Y\\) satisfying <a href=\"#X073002N00033\">the point laws</a> for \\(\\mathcal F,\\lambda\\), a closed <a href=\"#X071615N00002\">subcone</a> \\(K\\subseteq Y\\), and maps \\(M(k,t)\\colon Y\\to Y\\) for \\(k\\in\\prod_jG_j\\) and integral matrices \\(t_j\\) on \\(\\Sigma_j\\). Write \\(\\tau(h)=(\\tau_j(h_j))_j\\). Require <a href=\"#X071615N00001\">the cone isometry laws</a> for \\(M(k,\\tau(h))\\) for all \\(k\\) and \\(h\\in\\mathcal H_S\\).</p><p>For every <a href=\"#X073657N00027\">atom</a> \\(Z=A_r(f)\\) with \\(\\lvert f_j(\\omega)\\rvert\\le N_j\\) everywhere require \\(p(Z)\\in K\\) and</p><div class=\"formula\">\\(M(k,\\tau(h))p(Z)=p(P_{k,h}Z)\\)</div><p>for all \\(k\\) and all \\(h\\) in <a href=\"#X073657N00024\">the subgroup generated by bounded translations and shears</a>, using <a href=\"#X073657N00026\">simultaneous pullback</a>. For each <a href=\"#X073657N00029\">small</a> <a href=\"#X073657N00028\">lifted partition</a> \\(Z=\\widetilde Y'\\) require membership \\(p(Z)\\in K\\) and the same equality for all \\(k\\) and all \\(h\\in\\mathcal H_S\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00031",
+    "start": 112,
+    "end": 118,
+    "name": "HeightLimitLattices.Arena",
+    "kind": "Definition",
+    "title": "Realization of the partition cone over fields and places",
+    "body": "<p>For an arithmetic model \\(A\\) and <a href=\"#X073657N00008\">data \\(S\\)</a> require a <a href=\"#X073657N00030\">cone of augmented partitions</a> \\((Y,p,K,M)\\) and a <a href=\"#X070959N00019\">field limit cone</a> \\((X,K_X,\\ldots)\\) for \\(A\\) on <a href=\"#X071615N00007\">the tower</a> of \\(\\mathcal R_S\\). Supply a map \\(i\\colon Y\\to X\\) satisfying <a href=\"#X071615N00003\">the isometry laws on \\(K\\)</a> and \\(i(K)\\subseteq K_X\\). For every <a href=\"#X070959N00008\">selection of places</a> with scale parameter \\(\\eta_j\\ge H^0_j\\) at every level require a <a href=\"#X071615N00020\">compatible realization</a> for this field cone and \\(K,i,M\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00032",
+    "start": 120,
+    "end": 123,
+    "name": "HeightLimitLattices.Slow",
+    "kind": "Definition",
+    "title": "Allowing slowly increasing numbers of columns",
+    "body": "<p>A property \\(\\mathcal Q\\) of <a href=\"#X073657N00008\">data \\(S\\)</a> holds for slowly growing \\(J\\) if for every finite \\(R,D\\) and natural sequences \\(P^0,T\\) with \\(P^0_j\\to\\infty\\), \\(\\log T_j/\\log P^0_j\\to1\\) and \\(T_j\\le P^0_j\\) for every \\(j\\), there exists a natural sequence \\(b_j\\to\\infty\\) such that \\(\\mathcal Q(S)\\) holds for every \\(S\\) on \\(R,D\\) with these \\(P^0,T\\) and \\(J_j\\le b_j+1\\) for all \\(j\\). These are ordinary sequential limits.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00033",
+    "start": 124,
+    "end": 124,
+    "name": "HeightLimitLattices.LatticeSettingStatement",
+    "kind": "Definition",
+    "title": "Existence assertion for the lattice setting",
+    "body": "<p>For every arithmetic model \\(A\\) endowed with <a href=\"#X065740N00016\">degree data</a>, the property that <a href=\"#X073657N00031\">a realization over fields and places</a> exists for \\(A,S\\) is required to hold for <a href=\"#X073657N00032\">slowly growing \\(J\\)</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00034",
+    "start": 128,
+    "end": 128,
+    "name": "HeightLimitLattices.Setup.Hat",
+    "kind": "Notation",
+    "title": "An enlarged sample for evaluation",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a> write \\(\\widehat\\Omega_j=\\Omega_j\\times([N_j]^{[J_j]}\\times(\\mathbb Z/(N_jP^0_j)\\mathbb Z)^{[J_j]})\\). Denote a sample by \\(\\widehat\\omega=(\\omega,y,z)\\), separating the auxiliary box labels \\(y\\) from the auxiliary residues \\(z\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00035",
+    "start": 129,
+    "end": 129,
+    "name": "Instance at 129",
+    "kind": "Instance",
+    "title": "Nonzero auxiliary modulus",
+    "body": "<p>For <a href=\"#X073657N00008\">data \\(S\\)</a> and every \\(j\\) one has \\(N_jP^0_j\\ne0\\).</p>",
+    "proof": "<p>Here \\(N_j\\ne0\\) by hypothesis and \\(P^0_j\\ge3\\) implies \\(P^0_j\\ne0\\). Their product is nonzero in \\(\\mathbb N\\).</p>"
+  },
+  {
+    "id": "X073657N00036",
+    "start": 131,
+    "end": 131,
+    "name": "Instance at 131",
+    "kind": "Instance",
+    "title": "Finiteness of the enlarged sample",
+    "body": "<p>For each \\(j\\), <a href=\"#X073657N00034\">the enlarged sample</a> \\(\\widehat\\Omega_j\\) is finite.</p>",
+    "proof": "<p>The base sample is finite by the finite row and box products and \\(N_j\\ne0\\). The two additional vectors have finite index sets and finite entries, using <a href=\"#X073657N00035\">nonvanishing</a> for the last residue ring. Their product is finite.</p>"
+  },
+  {
+    "id": "X073657N00037",
+    "start": 132,
+    "end": 132,
+    "name": "HeightLimitLattices.Setup.V",
+    "kind": "Notation",
+    "title": "Grid variables at one level",
+    "body": "<p>Let \\(V_j=R\\times(C_j\\sqcup[J_j])\\) for <a href=\"#X073657N00008\">data \\(S\\)</a>. This identifies <a href=\"#X073657N00012\">the monomial group</a> as \\(M_{T_j}(V_j)\\) and separates row and column indices for each grid coordinate.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00038",
+    "start": 134,
+    "end": 134,
+    "name": "HeightLimitLattices.Setup.col",
+    "kind": "Definition",
+    "title": "The column vector of a sample",
+    "body": "<p>For \\(\\widehat\\omega=(\\omega,y,z)\\in\\widehat\\Omega_j\\), write \\(q(\\widehat\\omega)\\in\\mathbb N^{C_j\\sqcup[J_j]}\\) for the vector equal to the box entries of \\(\\omega\\) on \\(C_j\\) and to \\(y\\) on \\([J_j]\\). These are the integer columns used in evaluation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00039",
+    "start": 135,
+    "end": 135,
+    "name": "HeightLimitLattices.Setup.row",
+    "kind": "Definition",
+    "title": "Evaluating the rows",
+    "body": "<p>Given a commutative ring \\(F\\), an array \\(u\\in F^{V_j}\\) and an <a href=\"#X073657N00034\">enlarged sample</a> \\(\\widehat\\omega\\), let</p><div class=\"formula\">\\(\\rho(u,\\widehat\\omega)_r=\\sum_{c\\in C_j\\sqcup[J_j]}u_{r,c}\\,q(\\widehat\\omega)_c\\in F.\\)</div><p>The entries of <a href=\"#X073657N00038\">the column vector</a> are mapped naturally into \\(F\\). This gives one value for each row.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00040",
+    "start": 136,
+    "end": 136,
+    "name": "HeightLimitLattices.Setup.sc",
+    "kind": "Definition",
+    "title": "Normalizing partition lengths",
+    "body": "<p>At level \\(j\\) put \\(s_j=(\\sqrt{\\max(\\lambda_j,0)})^{-1}\\in\\mathbb R_{\\ge0}\\) with <a href=\"#X073657N00013\">the logarithmic scale</a> \\(\\lambda_j\\). Since \\(P^0_j\\ge3\\) this is \\(1/\\sqrt{\\log P^0_j}\\), the dilation for normalizing squared norms.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00041",
+    "start": 137,
+    "end": 138,
+    "name": "HeightLimitLattices.Setup.ptB",
+    "kind": "Definition",
+    "title": "A point obtained by inverse evaluation",
+    "body": "<p>Take an arithmetic model \\(A\\), a <a href=\"#X071615N00017\">characteristic zero cone</a> \\(Z\\) for \\(A,\\mathcal R_S\\) and a <a href=\"#X071615N00018\">residue cone</a> \\(B\\) over it, with maps \\(V,q_B\\). For partitions \\(Y_i\\) of \\(\\widehat\\Omega_j\\) indexed by <a href=\"#X071615N00008\">triples</a> \\(i=(j,p,d)\\) define</p><div class=\"formula\">\\(p_B(Y)=V\\!\\left(1,(E_{T_j}(p_{\\overline{\\mathbb F}_p}))^{-1}_{jp}\\right)q_B\\!\\left((s_j F_{A_p}(P_{\\nu_j}(Y_i)))_i\\right).\\)</div><p>Here \\(A_p\\) is the residue model, \\(P_{\\nu_j}\\) is <a href=\"#X073002N00027\">the labelled unit level</a>, \\(s_j\\) is <a href=\"#X073657N00040\">the normalization</a>, and <a href=\"#X073002N00006\">the evaluation matrices</a> use the <a href=\"#X073002N00007\">exponent grid</a> on \\(V_j\\). The matrix inverse is taken at each level and prime with the zero value for singular matrices.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00042",
+    "start": 139,
+    "end": 140,
+    "name": "HeightLimitLattices.Setup.lin",
+    "kind": "Definition",
+    "title": "Linear observations on enlarged samples",
+    "body": "<p>Take \\(G_j'\\colon\\widehat\\Omega_j\\to\\mathbb Z\\), coefficients \\(l_{jp}\\in\\mathbb F_p^R\\) and points \\(x_i\\in\\mathbb F_p^{V_j}\\) for triples \\(i=(j,p,d)\\). Define \\(\\mathcal L(G',l,x)_i\\) by equality of the observations</p><div class=\"formula\">\\(\\widehat\\omega\\longmapsto G'_j(\\widehat\\omega)+l_{jp}\\cdot\\rho(x_i,\\widehat\\omega)\\quad\\text{in }\\mathbb F_p,\\)</div><p>using <a href=\"#X073657N00039\">row evaluation</a>. This permits a common integer term across all primes and monomials at the level.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00043",
+    "start": 141,
+    "end": 142,
+    "name": "HeightLimitLattices.Setup.Star",
+    "kind": "Definition",
+    "title": "A free auxiliary residue",
+    "body": "<p>For integer functions \\(G'_j\\) on <a href=\"#X073657N00034\">the enlarged samples</a>, write \\(\\operatorname{Star}(G')\\) if at each \\(j\\) there is \\(a\\in[J_j]\\) such that for every \\((\\omega,y,z)\\),</p><div class=\"formula\">\\(G'_j(\\omega,y,z)=\\operatorname{rep}(z_a)+G'_j(\\omega,y,z[a\\mapsto0]).\\)</div><p>Here \\(\\operatorname{rep}\\) is the least nonnegative representative. One auxiliary coordinate then enters additively with coefficient one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00044",
+    "start": 143,
+    "end": 143,
+    "name": "HeightLimitLattices.Setup.toId",
+    "kind": "Definition",
+    "title": "Returning to the augmented sample",
+    "body": "<p>For \\(i=(j,p,d)\\) let \\(u_i=p_{\\mathbb F_p}(d)\\) be <a href=\"#X073002N00007\">the exponent point</a>. Define \\(\\iota_i\\colon\\widehat\\Omega_j\\to W_{j,p}\\) by \\(\\iota_i(\\omega,y,z)=(\\rho(u_i,(\\omega,y,z)),\\omega)\\). This uses <a href=\"#X073657N00039\">the evaluated rows</a> as the fresh prime coordinates and retains the original base sample.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00045",
+    "start": 145,
+    "end": 159,
+    "name": "HeightLimitLattices.Setup.BarLaws",
+    "kind": "Definition",
+    "title": "Laws for inverse evaluation in the residue cone",
+    "body": "<p>Fix \\(S,A,Z,B\\) as in <a href=\"#X073657N00041\">inverse evaluation</a>, with \\(Z\\) having subcone \\(K_0\\), \\(B\\) having family map \\(F_B\\) and operators \\(V\\). Write \\(i=(j,p,d)\\), \\(u_i=p_{\\mathbb F_p}(d)\\) and use <a href=\"#X071615N00009\">the filter</a> \\(\\mathfrak m\\) on triples and scale \\(\\lambda_j\\). The laws require \\(T_j\\le P^0_j\\) at every level, \\(J_j/\\lambda_j\\to0\\) along \\(\\mathcal U\\), and <a href=\"#X073002N00033\">the point axioms</a> for \\(p_B\\) on \\(\\widehat\\Omega_j\\) along \\(\\mathfrak m\\).</p><p>For partitions \\(Y_i\\) with <a href=\"#X073002N00032\">few classes</a> and permutations \\(g_{jp}\\) of \\(\\widehat\\Omega_j\\) require</p><div class=\"formula\">\\(V((\\pi_{\\nu_j}(g_{jp}))_{jp},1)p_B(Y)=p_B(((g_{jp}^{-1})^*Y_i)_i).\\)</div><p>When \\(Y_i=Y_j'\\) depends only on level and has few classes, every <a href=\"#X071615N00015\">eventually invertible residue family</a> \\(t\\) must satisfy \\(V(1,t)p_B(Y)=p_B(Y)\\). For \\(Y_i=Y'_{jd}\\) independent of the prime and <a href=\"#X070959N00002\">\\(\\operatorname{Det}_{(P^0_j)^c}(\\top,Y'_{jd})\\)</a> for some fixed natural \\(c\\) and all \\(j,d\\), require \\(p_B(Y)=F_B(\\mathrm{const}_x)\\) for some \\(x\\in K_0\\).</p><p>For every <a href=\"#X073657N00042\">linear observation</a> with <a href=\"#X073657N00043\">a free residue</a>, put \\(P(G',l,x)=p_B(\\mathcal L(G',l,x))\\). For any \\(b_j\\in\\mathbb Z^{V_j}\\), distinct \\(r,r'\\in R\\) and integers \\(c_j\\) require</p><div class=\"formula\">\\(\\begin{aligned}V(1,(\\overline{D_{T_j}(b_j)})_{jp})P(G',l,u)&amp;=P(G',l,u+\\bar b),\\\\V(1,(\\overline{\\tau_j(\\operatorname{sh}_{r,r'}(c_j))})_{jp})P(G',l,u)&amp;=P(G',l',u),\\\\ l'_{jp}&amp;=l_{jp}+c_j(l_{jp})_r e_{r'}.\\end{aligned}\\)</div><p>Bars denote reduction at \\(p\\), with <a href=\"#X073002N00021\">shift</a> and <a href=\"#X073002N00018\">shear</a> matrices acting over its algebraic closure. Finally for every \\(\\varepsilon&gt;0\\) require eventual <a href=\"#X073002N00025\">\\(\\varepsilon\\)-near uniformity</a> along \\(\\mathfrak m\\) of \\(\\widehat\\omega=(\\omega,y,z)\\mapsto(\\iota_i(\\widehat\\omega),z)\\) using <a href=\"#X073657N00044\">the return map</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00046",
+    "start": 162,
+    "end": 162,
+    "name": "HeightLimitLattices.ValueAlongCurveStatement",
+    "kind": "Definition",
+    "title": "The assertion on values along curves",
+    "body": "<p>For every arithmetic model \\(A\\) require that for <a href=\"#X073657N00032\">slowly growing \\(J\\)</a>, all <a href=\"#X071615N00017\">characteristic zero cones</a> \\(Z\\) for \\(A,\\mathcal R_S\\) and all <a href=\"#X071615N00018\">residue cones</a> \\(B\\) over \\(Z\\) satisfy <a href=\"#X073657N00045\">the inverse evaluation laws</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073657N00047",
+    "start": 163,
+    "end": 165,
+    "name": "HeightLimitLattices.AtomStatement₂",
+    "kind": "Definition",
+    "title": "The assertion on a single row observation",
+    "body": "<p>For every arithmetic model \\(A\\), finite \\(R,D\\), <a href=\"#X073657N00008\">data \\(S\\)</a>, characteristic zero cone \\(Z\\) with subcone \\(K_0\\) and residue cone \\(B\\) with family map \\(F_B\\), assume <a href=\"#X073657N00045\">the inverse evaluation laws</a>. For every row \\(r\\) require \\(k\\in K_0\\) such that</p><div class=\"formula\">\\(F_B(\\mathrm{const}_k)=p_B(\\mathcal L(G',l,u)),\\)</div><p>where \\(G'_j(\\omega,y,z)=\\operatorname{rep}(z_0)\\), \\(l_{jp}=e_r\\) and \\(u_{j,p,d}=p_{\\mathbb F_p}(d)\\). Thus the <a href=\"#X073657N00042\">linear observation</a> uses the first auxiliary residue and just one evaluated row.</p>",
+    "proof": ""
+  }
+]

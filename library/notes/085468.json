@@ -1,13 +1,103 @@
 [
   {
+    "id": "X085468N00001",
+    "start": 14,
+    "end": 14,
+    "name": "JetModuleSystems.rnR",
+    "kind": "Notation",
+    "title": "Translating a submodule",
+    "body": "<p>For a finite length system \\(M\\) over a commutative ring \\(R\\) with group action \\(\\alpha\\) of \\(G\\), write \\(gS=\\alpha(g)_I(S)\\) for the image of a subobject on a finite coordinate set \\(I\\). This is the action on subobjects used to translate individual degrees.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X085468N00002",
+    "start": 15,
+    "end": 16,
+    "name": "JetModuleSystems.act_pjR",
+    "kind": "Theorem",
+    "title": "Coordinate formula for projection",
+    "body": "<p>For a predicate \\(E\\) on a finite coordinate set \\(I\\) and \\(x\\in M.W^I\\), the <a href=\"#X083144N00001\">projection matrix</a> \\(P_E\\) satisfies \\((P_E x)_a=x_a\\) if \\(E(a)\\) and zero otherwise.</p>",
+    "proof": "<p>Expand the matrix action as a sum. The diagonal definition kills every term except possibly that with index \\(a\\). Its scalar is one if \\(E(a)\\) and zero otherwise.</p>"
+  },
+  {
+    "id": "X085468N00003",
+    "start": 17,
+    "end": 17,
+    "name": "JetModuleSystems.vanishingOnSubmodule",
+    "kind": "Definition",
+    "title": "Vanishing on a coordinate set",
+    "body": "<p>For a finite length system over \\(R\\) and a predicate \\(E\\) on \\(I\\), set \\(Z(E)=P_E^{-1}(\\bot)\\). This subobject imposes zero coordinates on the selected set.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X085468N00004",
+    "start": 18,
+    "end": 20,
+    "name": "JetModuleSystems.mem_vanishingOnSubmodule",
+    "kind": "Theorem",
+    "title": "Membership in the vanishing subobject",
+    "body": "<p>For \\(x\\in M.W^I\\), \\(x\\in Z(E)\\) if and only if \\(x_a=0\\) whenever \\(E(a)\\).</p>",
+    "proof": "<p>Membership means \\(P_Ex=0\\). Test this equality coordinatewise by <a href=\"#X085468N00002\">the projection formula</a>. Outside \\(E\\) the equality holds identically.</p>"
+  },
+  {
+    "id": "X085468N00005",
+    "start": 21,
+    "end": 21,
+    "name": "JetModuleSystems.translate_vanishingOnSubmodule",
+    "kind": "Theorem",
+    "title": "Vanishing conditions are translation invariant",
+    "body": "<p>For every \\(g\\in G\\) and predicate \\(E\\), \\(gZ(E)=Z(E)\\) under <a href=\"#X085468N00001\">the action</a>.</p>",
+    "proof": "<p>The action commutes with inverse images and fixes bottom. Apply these facts to <a href=\"#X085468N00003\">the defining inverse image</a>.</p>"
+  },
+  {
     "id": "X085468N00006",
     "start": 23,
     "end": 25,
     "name": "JetModuleSystems.mem_gradedPiece_iff",
     "kind": "Theorem",
-    "title": "Representing a graded piece by coordinates",
-    "body": "<p>In a finite-length module system over a commutative ring, give the finite coordinate set weights d and let S be a submodule. A vector y belongs to its graded piece at c exactly when some x ∈ S vanishes in weights below c and y is obtained from x by keeping the coordinates of weight c and setting all others to zero.</p>",
-    "proof": "<p>An element of the piece is an image of a vector in the intersection of S with the submodule vanishing below c. Expanding membership in the intersection and the coordinate formula for the projection gives the two conditions. Conversely those conditions place x in the intersection, and coordinatewise equality identifies its projection with y.</p>"
+    "title": "Representatives of a graded piece",
+    "body": "<p>For degrees \\(d:I\\to\\mathbb N\\), level \\(c\\) and a subobject \\(S\\), a vector \\(y\\) belongs to the <a href=\"#X083144N00002\">piece</a> \\(P_c^d S\\) exactly if some \\(x\\in S\\) vanishes where \\(d&lt;c\\) and \\(y_a=x_a\\) for \\(d(a)=c\\), \\(y_a=0\\) otherwise.</p>",
+    "proof": "<p>The defining image uses the projection onto \\(d=c\\) of \\(S\\wedge Z(d&lt;c)\\). By <a href=\"#X085468N00004\">vanishing membership</a> the preimage has precisely the stated restrictions. The <a href=\"#X085468N00002\">projection formula</a> identifies its image with \\(y\\) in both directions.</p>"
+  },
+  {
+    "id": "X085468N00007",
+    "start": 26,
+    "end": 26,
+    "name": "JetModuleSystems.translate_gradedPiece",
+    "kind": "Theorem",
+    "title": "Translation commutes with taking a piece",
+    "body": "<p>For \\(g\\in G\\), \\(g(P_c^d S)=P_c^d(gS)\\).</p>",
+    "proof": "<p>Commute the action through the defining image and meet. The remaining vanishing constraint is unchanged by <a href=\"#X085468N00005\">translation invariance</a>.</p>"
+  },
+  {
+    "id": "X085468N00008",
+    "start": 27,
+    "end": 27,
+    "name": "JetModuleSystems.gradedPiece_mono₂",
+    "kind": "Theorem",
+    "title": "Monotonicity of each graded piece",
+    "body": "<p>If \\(S\\le S'\\) then \\(P_c^d S\\le P_c^d S'\\) for every \\(d,c\\).</p>",
+    "proof": "<p>Intersect the inclusion with \\(Z(d&lt;c)\\) and apply monotonicity of the projection image.</p>"
+  },
+  {
+    "id": "X085468N00009",
+    "start": 28,
+    "end": 28,
+    "name": "JetModuleSystems.gradedPiece_le_vanishingOnSubmodule",
+    "kind": "Theorem",
+    "title": "Support of a graded piece",
+    "body": "<p>For every subobject \\(S\\), \\(P_c^d S\\le Z(d\\ne c)\\).</p>",
+    "proof": "<p>In <a href=\"#X085468N00006\">the representative formula</a> each coordinate of the image off \\(d=c\\) is zero. Apply <a href=\"#X085468N00004\">vanishing membership</a>.</p>"
+  },
+  {
+    "id": "X085468N00010",
+    "start": 29,
+    "end": 30,
+    "name": "JetModuleSystems.le_gradedPiece",
+    "kind": "Theorem",
+    "title": "Subobjects already supported in one degree",
+    "body": "<p>If \\(S'\\le S\\) and \\(S'\\le Z(d\\ne c)\\) then \\(S'\\le P_c^d S\\).</p>",
+    "proof": "<p>For \\(x\\in S'\\) take \\(x\\) itself as representative in <a href=\"#X085468N00006\">the piece criterion</a>. It vanishes below \\(c\\) and equals its own projection since it vanishes away from \\(c\\).</p>"
   },
   {
     "id": "X085468N00011",
@@ -16,8 +106,28 @@
     "name": "JetModuleSystems.gradedTranslateSubmodule_mono",
     "kind": "Theorem",
     "title": "Monotonicity of graded translation",
-    "body": "<p>For a group acting on a finite-length module system, fix a weight function d and group elements ρ(a) on the finite coordinate set. Write T(d,ρ,S) for the sum over a of the translates by ρ(a) of the <a href=\"#X085468N00006\">pieces</a> of S at d(a). If S ⊆ S′ then T(d,ρ,S) ⊆ T(d,ρ,S′).</p>",
-    "proof": "<p>Pass to the graded piece at each weight, apply monotonicity of the translating map and then take the supremum over a.</p>"
+    "body": "<p>For a group action on a finite length system let \\(T(d,\\rho,S)=\\bigvee_{a\\in I}\\rho(a)P_{d(a)}^d S\\) for \\(d:I\\to\\mathbb N\\), \\(\\rho:I\\to G\\), using <a href=\"#X085468N00006\">the graded pieces</a>. Then \\(S\\le S'\\) gives \\(T(d,\\rho,S)\\le T(d,\\rho,S')\\).</p>",
+    "proof": "<p>Apply <a href=\"#X085468N00008\">piece monotonicity</a>, then order preservation by each group element. Take the join of these inequalities.</p>"
+  },
+  {
+    "id": "X085468N00012",
+    "start": 32,
+    "end": 32,
+    "name": "JetModuleSystems.le_grR",
+    "kind": "Theorem",
+    "title": "Each translated piece lies in the grading",
+    "body": "<p>For \\(a\\in I\\), \\(\\rho(a)P_{d(a)}^d S\\le T(d,\\rho,S)\\).</p>",
+    "proof": "<p>This is the inclusion of the \\(a\\)-th summand into <a href=\"#X085468N00011\">the defining join</a>.</p>"
+  },
+  {
+    "id": "X085468N00013",
+    "start": 33,
+    "end": 35,
+    "name": "JetModuleSystems.rn_grR",
+    "kind": "Theorem",
+    "title": "Outer and inner translations",
+    "body": "<p>For \\(g,g'\\in G\\) and every \\(d,\\rho,S\\), \\(gT(d,\\rho,g'S)=T(d,a\\mapsto g\\rho(a)g',S)\\).</p>",
+    "proof": "<p>The action of \\(g\\) is an order isomorphism and distributes over the join. Commute \\(g'\\) past each piece by <a href=\"#X085468N00007\">the piece identity</a> and compose the three actions in order.</p>"
   },
   {
     "id": "X085468N00014",
@@ -25,9 +135,39 @@
     "end": 39,
     "name": "JetModuleSystems.grR_congr",
     "kind": "Theorem",
-    "title": "Graded translation depends on the ordering of weights",
-    "body": "<p>Let d and d′ induce the same weak ordering on all pairs of indices. Then the <a href=\"#X085468N00011\">graded translates</a> they define with the same group elements and submodule agree.</p>",
-    "proof": "<p>The strict comparison with d(a) is the negation of a reverse weak comparison. Equality with d(a) is the conjunction of two weak comparisons. Both tests are therefore unchanged on replacing d by d′. By the <a href=\"#X085468N00006\">coordinate description</a> the pieces agree, so the suprema of their translates agree.</p>"
+    "title": "Dependence on the ordering of degrees",
+    "body": "<p>If \\(d'(a)\\le d'(b)\\) exactly when \\(d(a)\\le d(b)\\) for every \\(a,b\\), the <a href=\"#X085468N00011\">graded translates</a> for \\(d'\\) and \\(d\\) of any \\(S\\) with the same \\(\\rho\\) agree.</p>",
+    "proof": "<p>Strict comparison is the negation of the opposite weak comparison and equality is the conjunction of the two weak comparisons. Thus for every \\(a\\) the vanishing and projection tests in <a href=\"#X085468N00006\">the representative description</a> are unchanged. The pieces and hence their translated joins coincide.</p>"
+  },
+  {
+    "id": "X085468N00015",
+    "start": 40,
+    "end": 76,
+    "name": "JetModuleSystems.length_graded_over_ring",
+    "kind": "Theorem",
+    "title": "Length is preserved by graded translation",
+    "body": "<p>If \\(\\rho\\) is constant on every fibre of \\(d\\) then \\(\\ell(T(d,\\rho,S))=\\ell(S)\\) for every subobject \\(S\\).</p>",
+    "proof": "<p>Write \\(U_n\\) for the join of translated pieces indexed by \\(d(a)&lt;n\\), and \\(V_n=S\\wedge Z(d&lt;n)\\). Induct on \\(n\\) to prove \\(\\ell(U_n)+\\ell(V_n)=\\ell(S)\\). At zero the join is empty and \\(V_0=S\\). The kernel on \\(V_n\\) of projection to degree \\(n\\) is \\(V_{n+1}\\) by <a href=\"#X085468N00004\">the vanishing criterion</a>, since one adds precisely the equality level to the vanishing set. Hence \\(\\ell(V_n)=\\ell(P_n^d S)+\\ell(V_{n+1})\\).</p><p>Choose \\(g\\) the common translation on degree \\(n\\), taking the identity if the degree is absent. By <a href=\"#X085468N00007\">translation compatibility</a> and <a href=\"#X085468N00009\">support</a>, \\(gP_n^dS\\) vanishes off degree \\(n\\) and all earlier pieces vanish on degree \\(n\\). Their join \\(U_n\\) therefore meets \\(gP_n^d S\\) in zero. Also \\(U_{n+1}=U_n\\vee gP_n^d S\\) by splitting the indices, since an absent degree gives the zero piece by support. Modularity and invariance of length give \\(\\ell(U_{n+1})=\\ell(U_n)+\\ell(P_n^d S)\\), completing the induction. Take \\(n\\) one larger than the finite supremum of the degrees. Then \\(V_n=0\\) and \\(U_n\\) is the full join.</p>"
+  },
+  {
+    "id": "X085468N00016",
+    "start": 77,
+    "end": 96,
+    "name": "JetModuleSystems.map_gradedPiece_le_of_triangular",
+    "kind": "Theorem",
+    "title": "Triangular matrices on graded pieces",
+    "body": "<p>Let \\(t:I\\to K\\) be <a href=\"#X014019N00007\">triangular</a> for source degrees \\(d\\) and target degrees \\(d'\\), with equal-degree part \\(t_0\\). Then \\(t_0(P_c^d S)\\le P_c^{d'}(t S)\\).</p>",
+    "proof": "<p>Lift \\(y\\in P_c^d S\\) to \\(x\\in S\\) as in <a href=\"#X085468N00006\">the coordinate description</a>. For a row with \\(d'(a)\\le c\\), all terms of \\((t x)_a\\) vanish except possibly when \\(d(b)=c=d'(a)\\). Indeed below \\(c\\) the input is zero, and \\(d(b)&gt;d'(a)\\) forces a zero coefficient. Thus \\(tx\\) vanishes below \\(c\\) and on degree \\(c\\) agrees with \\(t_0 y\\). Off degree \\(c\\) the latter vanishes since \\(t_0\\) only links equal degrees. Hence \\(tx\\) represents \\(t_0 y\\).</p>"
+  },
+  {
+    "id": "X085468N00017",
+    "start": 97,
+    "end": 112,
+    "name": "JetModuleSystems.map_gradedTranslateSubmodule_le_of_triangular",
+    "kind": "Theorem",
+    "title": "Triangular maps between translated gradings",
+    "body": "<p>Let \\(\\rho\\) be constant on \\(d\\) fibres. For \\(t,t_0\\) as in <a href=\"#X085468N00016\">the triangular comparison</a> assume \\(t_0(a',a)\\ne0\\) implies \\(\\rho'(a')=\\rho(a)\\). Then \\(t_0T(d,\\rho,S)\\le T(d',\\rho',tS)\\).</p>",
+    "proof": "<p>Test on each summand of <a href=\"#X085468N00011\">the join</a> using image and inverse image adjunction, and commute the action with the image. For a fixed \\(a\\), if \\(t_0(a',b)\\ne0\\) for some \\(d(b)=d(a)\\) then \\(d'(a')=d(a)\\) and \\(\\rho'(a')=\\rho(b)=\\rho(a)\\). Apply (16) and <a href=\"#X085468N00012\">the summand inclusion</a> at \\(a'\\). If there is no such entry, columns of degree \\(d(a)\\) vanish and the piece vanishes elsewhere by <a href=\"#X085468N00009\">support</a>, so its image and its translate are zero.</p>"
   },
   {
     "id": "X085468N00018",
@@ -35,8 +175,508 @@
     "end": 119,
     "name": "JetModuleSystems.gradedTranslateSubmodule_mul_le_comp",
     "kind": "Theorem",
-    "title": "Graded translations with a coarser partition",
-    "body": "<p>Use the <a href=\"#X085468N00011\">graded translate</a> T. Suppose d′ is constant on each fibre of d. For two families of group elements ρ′ and ρ, with multiplication taken pointwise,</p><div class=\"formula\">T(d,ρ′ρ,S) ⊆ T(d′,ρ′,T(d,ρ,S)).</div>",
-    "proof": "<p>Fix an index a and factor the action of ρ′(a)ρ(a) into its two actions. After the first translation the piece belongs to T(d,ρ,S) and is supported on the fibre d = d(a). The assumption puts this support inside d′ = d′(a), so it belongs to the corresponding graded piece for d′. Translate by ρ′(a) and take the supremum over a.</p>"
+    "title": "Successive translation with coarser degree fibres",
+    "body": "<p>If \\(d(a)=d(b)\\) implies \\(d'(a)=d'(b)\\) for all \\(a,b\\), then for any two translation families the <a href=\"#X085468N00011\">graded translates</a> satisfy</p><div class=\"formula\">\\(T(d,\\rho'\\rho,S)\\le T(d',\\rho',T(d,\\rho,S)).\\)</div>",
+    "proof": "<p>For each \\(a\\) factor the action of \\(\\rho'(a)\\rho(a)\\). The first translate lies in \\(T(d,\\rho,S)\\) by <a href=\"#X085468N00012\">summand inclusion</a>. By <a href=\"#X085468N00007\">translation of pieces</a> and <a href=\"#X085468N00009\">support</a> it is supported where \\(d=d(a)\\), hence where \\(d'=d'(a)\\). Use <a href=\"#X085468N00010\">the supported subobject criterion</a> for the latter piece, then apply \\(\\rho'(a)\\) and take the join.</p>"
+  },
+  {
+    "id": "X085468N00019",
+    "start": 120,
+    "end": 122,
+    "name": "JetModuleSystems.sub_map_add_le_sup",
+    "kind": "Theorem",
+    "title": "Image under a sum of matrices",
+    "body": "<p>For matrices \\(s,t:I\\to K\\) over \\(R\\), \\((s+t)S\\le sS\\vee tS\\).</p>",
+    "proof": "<p>Each image vector is \\(sx+tx\\) with \\(x\\in S\\), a sum of vectors in the two indicated images.</p>"
+  },
+  {
+    "id": "X085468N00020",
+    "start": 123,
+    "end": 125,
+    "name": "JetModuleSystems.sub_map_smul_le",
+    "kind": "Theorem",
+    "title": "Image under scalar multiplication",
+    "body": "<p>For \\(c\\in R\\) and \\(t:I\\to K\\), \\((ct)S\\le tS\\).</p>",
+    "proof": "<p>For \\(x\\in S\\), \\(cx\\) belongs to \\(S\\). Commutativity of \\(R\\) in each summand gives \\((ct)x=t(cx)\\).</p>"
+  },
+  {
+    "id": "X085468N00021",
+    "start": 126,
+    "end": 128,
+    "name": "JetModuleSystems.sub_map_le_of_mem_span",
+    "kind": "Theorem",
+    "title": "Image bounds extend to a span",
+    "body": "<p>If \\(t S\\le Y\\) for every matrix \\(t\\) in a set \\(E\\), then the same holds throughout its \\(R\\)-linear span.</p>",
+    "proof": "<p>The zero matrix maps to bottom. The matrices satisfying the inclusion are closed under addition by <a href=\"#X085468N00019\">the sum bound</a> and scalar multiplication by <a href=\"#X085468N00020\">the scalar bound</a>. Their submodule contains \\(E\\), hence its span.</p>"
+  },
+  {
+    "id": "X085468N00022",
+    "start": 129,
+    "end": 129,
+    "name": "JetModuleSystems.sub_length_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity of subobject length",
+    "body": "<p>Every subobject \\(S\\) in a finite length system has \\(\\ell(S)\\ge0\\).</p>",
+    "proof": "<p>Its length is the nonnegative valuation of its rank lattice.</p>"
+  },
+  {
+    "id": "X085468N00023",
+    "start": 130,
+    "end": 130,
+    "name": "JetModuleSystems.sub_length_mono",
+    "kind": "Theorem",
+    "title": "Order bounds length",
+    "body": "<p>For subobjects on the same coordinates, \\(S\\le S'\\) implies \\(\\ell(S)\\le\\ell(S')\\).</p>",
+    "proof": "<p>Apply monotonicity of the lattice valuation, which on this lattice is length.</p>"
+  },
+  {
+    "id": "X085468N00024",
+    "start": 131,
+    "end": 131,
+    "name": "JetModuleSystems.sub_length_le_card",
+    "kind": "Theorem",
+    "title": "Length bounded by the coordinate count",
+    "body": "<p>In a system of mass one, \\(\\ell(S)\\le\\lvert I\\rvert\\) for every subobject on \\(I\\).</p>",
+    "proof": "<p>Use <a href=\"#X085468N00023\">monotonicity</a> for \\(S\\le\\top\\). The top length is \\(\\lvert I\\rvert\\) times the mass, giving the bound.</p>"
+  },
+  {
+    "id": "X085468N00025",
+    "start": 132,
+    "end": 132,
+    "name": "JetModuleSystems.sub_length_sup_le",
+    "kind": "Theorem",
+    "title": "Length of a join is subadditive",
+    "body": "<p>For subobjects on \\(I\\), \\(\\ell(S\\vee S')\\le\\ell(S)+\\ell(S')\\).</p>",
+    "proof": "<p>Modularity expresses the left side as the sum on the right minus \\(\\ell(S\\wedge S')\\). Use <a href=\"#X085468N00022\">nonnegativity</a>.</p>"
+  },
+  {
+    "id": "X085468N00026",
+    "start": 133,
+    "end": 137,
+    "name": "JetModuleSystems.length_map_sup_map_le_add_length_map_sub",
+    "kind": "Theorem",
+    "title": "Length cost of changing an image",
+    "body": "<p>For \\(t,t':I\\to K\\) and any subobject \\(S\\) on \\(I\\), \\(\\ell(tS\\vee t'S)\\le\\ell(t'S)+\\ell((t-t')\\top_I)\\).</p>",
+    "proof": "<p>Write \\(t=t'+(t-t')\\). By <a href=\"#X085468N00019\">the sum bound</a> the join lies in \\(t'S\\vee(t-t')S\\). Apply <a href=\"#X085468N00025\">length subadditivity</a>, then enlarge \\(S\\) in the difference term to top by monotonicity.</p>"
+  },
+  {
+    "id": "X085468N00027",
+    "start": 138,
+    "end": 143,
+    "name": "JetModuleSystems.length_le_length_map_add_colength",
+    "kind": "Theorem",
+    "title": "Defect bound for the length of an image",
+    "body": "<p>In a mass one system, for \\(t:I\\to K\\) and any \\(S\\) on \\(I\\), \\(\\ell(S)\\le\\ell(tS)+\\lvert I\\rvert-\\ell(t\\top_I)\\).</p>",
+    "proof": "<p>The difference of the first two lengths is the length of \\(S\\wedge\\ker t\\). By <a href=\"#X085468N00023\">monotonicity</a> it is bounded by the kernel length on top, which is \\(\\lvert I\\rvert-\\ell(t\\top_I)\\) by the image and kernel formula and mass one.</p>"
+  },
+  {
+    "id": "X085468N00028",
+    "start": 144,
+    "end": 149,
+    "name": "JetModuleSystems.pi_map_le",
+    "kind": "Theorem",
+    "title": "Mapping out of a product",
+    "body": "<p>Let \\(t:I\\times N\\to K\\) be a matrix on finite coordinates with column blocks \\(t_q\\). If \\(t_qS_q\\le Y\\) for every \\(q\\in N\\), then \\(t(\\prod_q S_q)\\le Y\\).</p>",
+    "proof": "<p>For a vector \\(x\\) in the product, its section \\(x_q\\) belongs to \\(S_q\\). Summing the matrix action first over \\(I\\) gives \\(tx=\\sum_q t_qx_q\\). Each summand belongs to \\(Y\\), as does the sum.</p>"
+  },
+  {
+    "id": "X085468N00029",
+    "start": 150,
+    "end": 152,
+    "name": "JetModuleSystems.map_le_pi",
+    "kind": "Theorem",
+    "title": "Mapping into a product",
+    "body": "<p>For a matrix \\(t:I\\to K\\times N\\) with row blocks \\(t_q\\), if \\(t_q S\\le Y_q\\) for every \\(q\\) then \\(tS\\le\\prod_q Y_q\\).</p>",
+    "proof": "<p>For \\(x\\in S\\) the \\(q\\)-section of \\(tx\\) equals \\(t_q x\\) and lies in \\(Y_q\\). These are exactly the product membership conditions.</p>"
+  },
+  {
+    "id": "X085468N00030",
+    "start": 153,
+    "end": 155,
+    "name": "JetModuleSystems.pi_map_pi",
+    "kind": "Theorem",
+    "title": "Maps between two products",
+    "body": "<p>For \\(t:I\\times N\\to K\\times N'\\) with blocks \\(t_{q'q}\\), if \\(t_{q'q} S_q\\le Y_{q'}\\) for every \\(q,q'\\), then \\(t(\\prod_qS_q)\\le\\prod_{q'}Y_{q'}\\).</p>",
+    "proof": "<p>By <a href=\"#X085468N00029\">the target product criterion</a> each column block maps \\(S_q\\) into the whole target product. Apply <a href=\"#X085468N00028\">the source criterion</a>.</p>"
+  },
+  {
+    "id": "X085468N00031",
+    "start": 159,
+    "end": 159,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.le_of",
+    "kind": "Theorem",
+    "title": "Reflecting order through finite coordinates",
+    "body": "<p>In an <a href=\"#X083144N00006\">ultrafilter module system</a> \\(S\\), for \\(x,y\\in T_{I,j}\\) let \\(E\\) be the coordinate identification. Then \\(Ex\\le Ey\\) implies \\(x\\le y\\).</p>",
+    "proof": "<p>The map \\(E\\) is an order isomorphism, so applying its monotone inverse gives the claim.</p>"
+  },
+  {
+    "id": "X085468N00032",
+    "start": 160,
+    "end": 160,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.ext'",
+    "kind": "Theorem",
+    "title": "Finite lattice elements by their images",
+    "body": "<p>For \\(x,y\\in T_{I,j}\\) of a module system, if \\(Ex=Ey\\) under its coordinate identification then \\(x=y\\).</p>",
+    "proof": "<p>An order isomorphism is injective since applying its inverse recovers each input.</p>"
+  },
+  {
+    "id": "X085468N00033",
+    "start": 161,
+    "end": 162,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.copies_apply_eq_pi",
+    "kind": "Theorem",
+    "title": "Coordinate description of copies",
+    "body": "<p>For \\(x\\in T_{I,j}\\) and \\(s:N_j\\to G_j\\), the finite copy map satisfies \\(E(C_s x)=\\prod_{q\\in N_j}s(q)(Ex)\\).</p>",
+    "proof": "<p>The copy axiom expresses it as the finite product map on the individually renamed elements. Use the product embedding axiom, then the renaming embedding axiom in each component.</p>"
+  },
+  {
+    "id": "X085468N00034",
+    "start": 163,
+    "end": 164,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.embed_copies_one_eq_pi",
+    "kind": "Theorem",
+    "title": "Untwisted copies",
+    "body": "<p>For every \\(x\\in T_{I,j}\\) one has \\(E(C_1x)=\\prod_{q\\in N_j} Ex\\).</p>",
+    "proof": "<p>In <a href=\"#X085468N00033\">the copy formula</a> each action is by the identity and preserves the subobject.</p>"
+  },
+  {
+    "id": "X085468N00035",
+    "start": 165,
+    "end": 165,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rn_inf",
+    "kind": "Theorem",
+    "title": "Finite renamings preserve meets",
+    "body": "<p>Each renaming by \\(g\\in G_j\\) on \\(T_{I,j}\\) preserves binary meets.</p>",
+    "proof": "<p>Apply <a href=\"#X085468N00032\">coordinate injectivity</a>. The embedding preserves meets and intertwines renaming with a group action which itself preserves meets.</p>"
+  },
+  {
+    "id": "X085468N00036",
+    "start": 166,
+    "end": 167,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.pi_inf",
+    "kind": "Theorem",
+    "title": "The product map preserves meets",
+    "body": "<p>At every stage the product map from the family lattice on \\(N_j\\) with entries in \\(T_{I,j}\\) to \\(T_{I\\times N,j}\\) preserves meets.</p>",
+    "proof": "<p>After embedding, a product of componentwise meets is the meet of the products by the product membership test. The component identifications preserve meets. Conclude by <a href=\"#X085468N00032\">injectivity</a>.</p>"
+  },
+  {
+    "id": "X085468N00037",
+    "start": 168,
+    "end": 168,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.copy_inf₂",
+    "kind": "Theorem",
+    "title": "Finite copies preserve meets",
+    "body": "<p>For every \\(s:N_j\\to G_j\\) the finite copy map \\(C_s\\) on \\(T_{I,j}\\) preserves binary meets.</p>",
+    "proof": "<p>By <a href=\"#X085468N00033\">the copy formula</a> its embedded value is the product of the translated values. Each translation preserves meets, and products commute with componentwise intersections. Reflect equality by <a href=\"#X085468N00032\">injectivity</a>.</p>"
+  },
+  {
+    "id": "X085468N00038",
+    "start": 169,
+    "end": 170,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.mp_sup",
+    "kind": "Theorem",
+    "title": "Matrix images preserve joins",
+    "body": "<p>For every \\(R_j\\)-matrix \\(\\theta:I_j\\to K_j\\) the finite image map \\(M_\\theta\\) satisfies \\(M_\\theta(x\\vee y)=M_\\theta x\\vee M_\\theta y\\).</p>",
+    "proof": "<p>Under the coordinate isomorphisms \\(M_\\theta\\) is ordinary submodule image. Linear images carry sums to sums and the embeddings carry joins to joins. Use <a href=\"#X085468N00032\">injectivity</a> in the target.</p>"
+  },
+  {
+    "id": "X085468N00039",
+    "start": 171,
+    "end": 173,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.op_inf",
+    "kind": "Theorem",
+    "title": "Asymptotic full rank gives meet preservation",
+    "body": "<p>For \\(\\theta:I\\to K\\) satisfying <a href=\"#X083144N00013\">the rank condition</a>, the induced map of limit lattices preserves meets.</p>",
+    "proof": "<p>Represent two inputs by sequences using surjectivity of the class map. Their join is represented by termwise joins. The operator class formula and <a href=\"#X085468N00038\">finite join preservation</a> then prove preservation of joins. For a length preserving monotone map, the image of the meet lies below the meet of the images, with equal values by modularity and join preservation. Hence they agree.</p>"
+  },
+  {
+    "id": "X085468N00040",
+    "start": 174,
+    "end": 174,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.op_eq",
+    "kind": "Theorem",
+    "title": "The operator in the full rank case",
+    "body": "<p>If \\(\\theta\\) satisfies <a href=\"#X083144N00013\">the rank condition</a>, its filtration operator \\(O_\\theta\\) is the filtration map induced by the corresponding limit lattice operator.</p>",
+    "proof": "<p>Evaluate <a href=\"#X083144N00015\">the definition</a> at any input. The assumed condition selects exactly the induced filtration map.</p>"
+  },
+  {
+    "id": "X085468N00041",
+    "start": 175,
+    "end": 176,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.cls_le",
+    "kind": "Theorem",
+    "title": "An eventual order test",
+    "body": "<p>For sequences \\(x_j,y_j\\) in \\(T_{I,j}\\), if \\(E_jx_j\\le E_jy_j\\) eventually then \\([x]\\le[y]\\) in the limit lattice.</p>",
+    "proof": "<p><a href=\"#X085468N00031\">Reflect order</a> at each stage of the eventual set. The ultralimit class map respects such inequalities.</p>"
+  },
+  {
+    "id": "X085468N00042",
+    "start": 177,
+    "end": 180,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.cls_le_iff",
+    "kind": "Theorem",
+    "title": "Order of classes by excess length",
+    "body": "<p>For sequences \\(x_j,y_j\\) in \\(T_{I,j}\\), \\([x]\\le[y]\\) exactly when \\(\\ell(E_jx_j\\vee E_jy_j)-\\ell(E_jy_j)=o(I)\\) in <a href=\"#X082527N00002\">normalized size</a>.</p>",
+    "proof": "<p>The ultralimit criterion asks that the relative valuation tend to zero. It is the value of the join minus the value of \\(y_j\\). Since \\(E_j\\) preserves joins and values are lengths divided by \\(\\lvert I_j\\rvert\\), this is the stated normalized difference.</p>"
+  },
+  {
+    "id": "X085468N00043",
+    "start": 181,
+    "end": 183,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.hull_le",
+    "kind": "Theorem",
+    "title": "Testing the hull on each pair",
+    "body": "<p>For a <a href=\"#X083144N00007\">pair family</a> \\(\\mathcal V\\), stage \\(j\\) and sequence \\(u\\), \\(E_j(\\operatorname{hull}_{\\mathcal V}(u)_j)\\le Y\\) exactly when \\(t(g E_j u_j)\\le Y\\) for each \\((g,t)\\in\\mathcal V_j\\).</p>",
+    "proof": "<p>Expand <a href=\"#X083144N00019\">the hull</a> as a join. The order isomorphism preserves this join and identifies each summand with the indicated translated image. A join is bounded by \\(Y\\) precisely when all terms are.</p>"
+  },
+  {
+    "id": "X085468N00044",
+    "start": 184,
+    "end": 185,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.mass_T",
+    "kind": "Theorem",
+    "title": "Mass of the finite coordinate lattice",
+    "body": "<p>For every exponential index family \\(I\\) and stage \\(j\\), \\(T_{I,j}\\) has mass one.</p>",
+    "proof": "<p>Embed top, which goes to top. Its length is \\(\\lvert I_j\\rvert\\) times the module mass one. Divide by the <a href=\"#X082527N00001\">positive coordinate count</a> to compute the valuation.</p>"
+  },
+  {
+    "id": "X085468N00045",
+    "start": 186,
+    "end": 186,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.mass_N",
+    "kind": "Theorem",
+    "title": "Mass of the limit lattice",
+    "body": "<p>For every \\(I\\) the limit lattice \\(N_I\\) of an ultrafilter module system has mass one.</p>",
+    "proof": "<p>The ultralimit construction makes the mass the limit of the finite masses. They are <a href=\"#X085468N00044\">identically one</a>, so uniqueness of the limit gives the result.</p>"
+  },
+  {
+    "id": "X085468N00046",
+    "start": 189,
+    "end": 189,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_nn",
+    "kind": "Theorem",
+    "title": "Nonnegative module rank",
+    "body": "<p>For every stage \\(j\\) and matrix \\(t\\) over \\(R_j\\), its module rank \\(r(t)\\) is nonnegative.</p>",
+    "proof": "<p>It is the length of the image of top by the system rank identity. Apply <a href=\"#X085468N00022\">nonnegativity of length</a>.</p>"
+  },
+  {
+    "id": "X085468N00047",
+    "start": 190,
+    "end": 190,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_le",
+    "kind": "Theorem",
+    "title": "Rank bounded by both sizes",
+    "body": "<p>For \\(t:I\\to K\\) over \\(R_j\\) on arbitrary finite coordinate sets, \\(r(t)\\le\\lvert I\\rvert\\) and \\(r(t)\\le\\lvert K\\rvert\\).</p>",
+    "proof": "<p>The length of \\(t\\top_I\\) is at most the source length by the image and kernel formula and at most the target top length by inclusion. Use <a href=\"#X085468N00024\">mass one</a> on both sides.</p>"
+  },
+  {
+    "id": "X085468N00048",
+    "start": 191,
+    "end": 191,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_add",
+    "kind": "Theorem",
+    "title": "Rank of a sum",
+    "body": "<p>For matrices \\(t,t':I\\to K\\) over \\(R_j\\), \\(r(t+t')\\le r(t)+r(t')\\).</p>",
+    "proof": "<p>The image of top lies in the join of the two images by <a href=\"#X085468N00019\">the sum estimate</a>. Use <a href=\"#X085468N00023\">monotonicity</a> and <a href=\"#X085468N00025\">subadditivity</a> of length.</p>"
+  },
+  {
+    "id": "X085468N00049",
+    "start": 192,
+    "end": 192,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_smul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication cannot increase rank",
+    "body": "<p>For \\(c\\in R_j\\) and any matrix \\(t\\) over that ring, \\(r(ct)\\le r(t)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X085468N00020\">the scalar image bound</a> to top and compare lengths by <a href=\"#X085468N00023\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X085468N00050",
+    "start": 193,
+    "end": 193,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_sub",
+    "kind": "Theorem",
+    "title": "Rank on reversing a difference",
+    "body": "<p>For \\(t,t'\\) of equal shape over \\(R_j\\), \\(r(t-t')\\le r(t'-t)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X085468N00049\">the scalar inequality</a> to \\(t'-t\\) with scalar \\(-1\\) and simplify.</p>"
+  },
+  {
+    "id": "X085468N00051",
+    "start": 194,
+    "end": 196,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_mul",
+    "kind": "Theorem",
+    "title": "Product inequalities for module rank",
+    "body": "<p>For \\(t:I\\to K\\), \\(s:K\\to M\\) over \\(R_j\\), \\(r(st)\\le r(s)\\), \\(r(st)\\le r(t)\\) and \\(r(s)+r(t)\\le r(st)+\\lvert K\\rvert\\).</p>",
+    "proof": "<p>Compute rank by the length of \\(s(t\\top_I)\\). This image is contained in \\(s\\top_K\\) and has length no greater than \\(t\\top_I\\). Apply <a href=\"#X085468N00027\">the defect bound</a> to \\(s\\) on \\(t\\top_I\\) to get \\(r(t)\\le r(st)+\\lvert K\\rvert-r(s)\\).</p>"
+  },
+  {
+    "id": "X085468N00052",
+    "start": 197,
+    "end": 197,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_one",
+    "kind": "Theorem",
+    "title": "Rank of the identity",
+    "body": "<p>For any finite \\(I\\) the identity on \\(I\\) over \\(R_j\\) has rank \\(\\lvert I\\rvert\\).</p>",
+    "proof": "<p>Its image of top is top, whose length is the number of coordinates times the system mass one.</p>"
+  },
+  {
+    "id": "X085468N00053",
+    "start": 198,
+    "end": 198,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.rk_zero",
+    "kind": "Theorem",
+    "title": "Rank of the zero matrix",
+    "body": "<p>The zero matrix of any finite shape over \\(R_j\\) has rank zero.</p>",
+    "proof": "<p>The image of top is bottom and bottom has length zero.</p>"
+  },
+  {
+    "id": "X085468N00054",
+    "start": 201,
+    "end": 202,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.sim",
+    "kind": "Theorem",
+    "title": "Full asymptotic rank forces equal limiting sizes",
+    "body": "<p>For an <a href=\"#X083144N00006\">ultrafilter module system</a>, let \\(\\theta:I\\to K\\) satisfy <a href=\"#X083144N00013\">asymptotic full rank</a>, namely \\(n+m-2r(\\theta)=o(I)\\) for sizes \\(n=\\lvert I_j\\rvert,m=\\lvert K_j\\rvert\\). Then \\(I\\sim K\\) in <a href=\"#X082527N00009\">size</a>.</p>",
+    "proof": "<p>By <a href=\"#X085468N00047\">both rank bounds</a>, \\(\\lvert n-m\\rvert\\le n+m-2r(\\theta)\\) at each stage. Use <a href=\"#X082527N00004\">absolute domination</a>.</p>"
+  },
+  {
+    "id": "X085468N00055",
+    "start": 203,
+    "end": 206,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.iff",
+    "kind": "Theorem",
+    "title": "Testing the column defect",
+    "body": "<p>For \\(\\theta:I\\to K\\) with sizes \\(n,m\\), <a href=\"#X083144N00013\">asymptotic full rank</a> is equivalent to \\(I\\sim K\\) and \\(n-r(\\theta)=o(I)\\).</p>",
+    "proof": "<p>Necessity follows from <a href=\"#X085468N00054\">size comparison</a> and \\(0\\le n-r(\\theta)\\le n+m-2r(\\theta)\\) by (47). Conversely \\(m-n=o(K)\\) by <a href=\"#X082527N00013\">symmetry</a>, hence \\(o(I)\\) by <a href=\"#X082527N00014\">transfer</a>. Add this to twice the column defect to recover the total defect.</p>"
+  },
+  {
+    "id": "X085468N00056",
+    "start": 207,
+    "end": 208,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.of_rk",
+    "kind": "Theorem",
+    "title": "Increasing the rank eventually",
+    "body": "<p>If \\(\\theta,\\theta':I\\to K\\) are matrix families over the system, \\(\\theta\\) has asymptotically full rank and eventually \\(r(\\theta_j)\\le r(\\theta'_j)\\), then \\(\\theta'\\) has asymptotically full rank.</p>",
+    "proof": "<p>Its total defect is nonnegative by <a href=\"#X085468N00047\">the rank bounds</a> and eventually bounded above by that of \\(\\theta\\). Apply <a href=\"#X082527N00007\">nonnegative domination</a>.</p>"
+  },
+  {
+    "id": "X085468N00057",
+    "start": 209,
+    "end": 211,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.left",
+    "kind": "Theorem",
+    "title": "Eventual left inverses",
+    "body": "<p>Suppose \\(I\\sim K\\) and eventually \\(\\theta_j:I_j\\to K_j\\) has a left inverse over \\(R_j\\). Then \\(\\theta\\) has asymptotically full rank.</p>",
+    "proof": "<p>For such a left inverse \\(\\phi\\), \\(r(\\theta_j)\\ge r(\\phi\\theta_j)=\\lvert I_j\\rvert\\) by <a href=\"#X085468N00051\">product bounds</a> and <a href=\"#X085468N00052\">identity rank</a>. The reverse bound is (47), so the column defect is eventually zero. Apply <a href=\"#X085468N00055\">the criterion</a>.</p>"
+  },
+  {
+    "id": "X085468N00058",
+    "start": 212,
+    "end": 212,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.one",
+    "kind": "Theorem",
+    "title": "Identity matrices satisfy the rank condition",
+    "body": "<p>The identity family on every \\(I\\) has asymptotically full rank.</p>",
+    "proof": "<p>Use <a href=\"#X085468N00057\">eventual left inverses</a> with the identity itself and <a href=\"#X082527N00010\">reflexivity of size comparison</a>.</p>"
+  },
+  {
+    "id": "X085468N00059",
+    "start": 213,
+    "end": 215,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.mul",
+    "kind": "Theorem",
+    "title": "Full rank is stable under composition",
+    "body": "<p>If \\(\\theta:I\\to K\\) and \\(\\phi:K\\to M\\) have asymptotically full rank then so does \\(\\phi\\theta\\).</p>",
+    "proof": "<p>The endpoint sizes agree asymptotically by (54) and <a href=\"#X082527N00015\">transitivity</a>. Let \\(n,m\\) denote the first two sizes. From (47) and <a href=\"#X085468N00051\">product inequalities</a>, \\(0\\le n-r(\\phi\\theta)\\le(n-r(\\theta))+(m-r(\\phi))\\). The two terms are negligible by <a href=\"#X085468N00055\">the criterion</a>, using <a href=\"#X082527N00014\">transfer</a> for the second. Add and apply the criterion again.</p>"
+  },
+  {
+    "id": "X085468N00060",
+    "start": 216,
+    "end": 220,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.of_mul",
+    "kind": "Theorem",
+    "title": "Full rank of the factors",
+    "body": "<p>If \\(\\theta:I\\to K\\), \\(\\phi:K\\to M\\) satisfy \\(I\\sim K\\) and \\(\\phi\\theta\\) has asymptotically full rank, then \\(\\phi\\) and \\(\\theta\\) each have asymptotically full rank.</p>",
+    "proof": "<p>By (54), \\(K\\sim I\\sim M\\). With \\(n,m\\) the first two sizes and \\(r=r(\\phi\\theta)\\), <a href=\"#X085468N00051\">product bounds</a> give \\(0\\le n-r(\\theta)\\le n-r=o(I)\\) and \\(0\\le m-r(\\phi)\\le(m-n)+(n-r)=o(K)\\) by <a href=\"#X082527N00014\">size transfer</a>. Use <a href=\"#X085468N00055\">the criterion</a> for both.</p>"
+  },
+  {
+    "id": "X085468N00061",
+    "start": 221,
+    "end": 222,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.nr",
+    "kind": "Theorem",
+    "title": "Full rank survives a near perturbation",
+    "body": "<p>If \\(\\theta:I\\to K\\) has asymptotically full rank and \\(\\theta'\\) is <a href=\"#X083144N00014\">near</a> it, meaning \\(r(\\theta-\\theta')=o(I)\\), then \\(\\theta'\\) has asymptotically full rank.</p>",
+    "proof": "<p>By <a href=\"#X085468N00048\">subadditivity</a> applied to \\(\\theta=(\\theta-\\theta')+\\theta'\\), the nonnegative column defect for \\(\\theta'\\) is bounded by that of \\(\\theta\\) plus \\(r(\\theta-\\theta')\\). Both are negligible. The size comparison is unchanged, so <a href=\"#X085468N00055\">the criterion</a> applies.</p>"
+  },
+  {
+    "id": "X085468N00062",
+    "start": 223,
+    "end": 225,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.mx",
+    "kind": "Theorem",
+    "title": "Matrices of injections between comparable families",
+    "body": "<p>For eventually injective \\(e_j:I_j\\to K_j\\) with \\(I\\sim K\\), the <a href=\"#X014019N00006\">coordinate matrices</a> \\(M_{e_j}\\) over \\(R_j\\) have asymptotically full rank.</p>",
+    "proof": "<p>On the injective set \\((M_{e_j}^{\\mathsf T}M_{e_j})_{ab}\\) equals one for \\(e_j(a)=e_j(b)\\) and zero otherwise. This is identity by injectivity, so apply <a href=\"#X085468N00057\">the left inverse test</a>.</p>"
+  },
+  {
+    "id": "X085468N00063",
+    "start": 226,
+    "end": 227,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AsymptoticMatrixCondition.equiv",
+    "kind": "Theorem",
+    "title": "Reindexing matrices have full rank",
+    "body": "<p>For bijections \\(e_j:I_j\\to K_j\\) the matrices \\(M_{e_j}\\) have asymptotically full rank.</p>",
+    "proof": "<p>They meet <a href=\"#X085468N00062\">the injection criterion</a> because bijections are injective and give <a href=\"#X082527N00011\">equal cardinalities</a> everywhere.</p>"
+  },
+  {
+    "id": "X085468N00064",
+    "start": 228,
+    "end": 228,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AreNearMatrices.of_eq",
+    "kind": "Theorem",
+    "title": "Eventually equal matrices are near",
+    "body": "<p>If \\(\\theta_j=\\theta'_j\\) eventually then \\(\\theta,\\theta'\\) are <a href=\"#X083144N00014\">near</a>.</p>",
+    "proof": "<p>Their difference eventually has <a href=\"#X085468N00053\">rank zero</a>. Its absolute rank is then dominated by the zero sequence, which is negligible.</p>"
+  },
+  {
+    "id": "X085468N00065",
+    "start": 229,
+    "end": 229,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AreNearMatrices.symm",
+    "kind": "Theorem",
+    "title": "Symmetry of nearness",
+    "body": "<p>If \\(\\theta\\) is near \\(\\theta'\\) then \\(\\theta'\\) is near \\(\\theta\\).</p>",
+    "proof": "<p>By <a href=\"#X085468N00050\">difference reversal</a>, \\(0\\le r(\\theta'-\\theta)\\le r(\\theta-\\theta')\\). The upper bound is negligible by hypothesis.</p>"
+  },
+  {
+    "id": "X085468N00066",
+    "start": 230,
+    "end": 231,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AreNearMatrices.trans",
+    "kind": "Theorem",
+    "title": "Transitivity of nearness",
+    "body": "<p>If \\(\\theta,\\theta'\\) are near and \\(\\theta',\\theta''\\) are near on the same coordinates, then \\(\\theta,\\theta''\\) are near.</p>",
+    "proof": "<p>Expand \\(\\theta-\\theta''=(\\theta-\\theta')+(\\theta'-\\theta'')\\). Its nonnegative rank is at most the sum of the two negligible ranks by <a href=\"#X085468N00048\">subadditivity</a> and <a href=\"#X082527N00008\">addition of errors</a>.</p>"
+  },
+  {
+    "id": "X085468N00067",
+    "start": 232,
+    "end": 235,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.AreNearMatrices.mul",
+    "kind": "Theorem",
+    "title": "Products of near matrix families",
+    "body": "<p>For \\(I\\sim K\\), suppose \\(\\theta,\\theta':I\\to K\\) and \\(\\phi,\\phi':K\\to M\\) are near in their respective pairs. Then \\(\\phi\\theta,\\phi'\\theta'\\) are near.</p>",
+    "proof": "<p>Expand the difference as \\((\\phi-\\phi')\\theta+\\phi'(\\theta-\\theta')\\). By <a href=\"#X085468N00048\">subadditivity</a> and <a href=\"#X085468N00051\">the product bounds</a> its rank is at most \\(r(\\phi-\\phi')+r(\\theta-\\theta')\\). Transfer the first error from \\(K\\) to \\(I\\) by <a href=\"#X082527N00014\">size comparison</a> and add.</p>"
+  },
+  {
+    "id": "X085468N00068",
+    "start": 236,
+    "end": 239,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.mp_nr",
+    "kind": "Theorem",
+    "title": "Comparing images under near matrices",
+    "body": "<p>For \\(I\\sim K\\) and near \\(\\theta,\\theta':I\\to K\\), every sequence \\(x_j\\in T_{I,j}\\) satisfies \\([M_{\\theta_j}x_j]\\le[M_{\\theta'_j}x_j]\\).</p>",
+    "proof": "<p>Use <a href=\"#X085468N00042\">the order criterion</a> in the target. Under the coordinate embeddings the images are \\(\\theta_j E_jx_j\\) and \\(\\theta'_j E_jx_j\\). The excess length of their join over the second image is nonnegative by monotonicity and bounded by \\(r(\\theta_j-\\theta'_j)\\) by <a href=\"#X085468N00026\">the image perturbation bound</a>. This is \\(o(K)\\) by <a href=\"#X082527N00014\">size transfer</a> and symmetry of \\(I\\sim K\\).</p>"
   }
 ]

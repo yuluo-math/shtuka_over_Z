@@ -1,0 +1,192 @@
+[
+  {
+    "id": "X073666N00001",
+    "start": 8,
+    "end": 8,
+    "name": "HeightLimitLattices.Ending.dig",
+    "kind": "Definition",
+    "title": "Digits above an initial modulus",
+    "body": "<p>For natural numbers \\(M,\\lambda,j,x\\) define the \\(j\\)th digit above \\(M\\) by</p><div class=\"formula\">\\(D_{M,j}(x)=\\left[\\left\\lfloor x/(M\\lambda^j)\\right\\rfloor\\right]\\in\\mathbb Z/\\lambda\\mathbb Z.\\)</div><p>The radix \\(\\lambda\\) is understood. Use natural division with quotient zero for divisor zero and identify the residue ring at modulus zero with \\(\\mathbb Z\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073666N00002",
+    "start": 10,
+    "end": 13,
+    "name": "HeightLimitLattices.Ending.mod_mul_iff",
+    "kind": "Theorem",
+    "title": "Splitting a remainder at a product",
+    "body": "<p>For \\(a,b,x,x'\\in\\mathbb N\\) equality of the remainders of \\(x,x'\\) modulo \\(ab\\) is equivalent to equality of their remainders modulo \\(a\\) and equality of the remainders of \\(\\lfloor x/a\\rfloor,\\lfloor x'/a\\rfloor\\) modulo \\(b\\).</p>",
+    "proof": "<p>Taking the remainder modulo \\(a\\) of \\(x\\bmod ab\\) gives \\(x\\bmod a\\). Its quotient by \\(a\\) is \\(\\lfloor x/a\\rfloor\\bmod b\\). Conversely</p><div class=\"formula\">\\(x\\bmod ab=(x\\bmod a)+a(\\lfloor x/a\\rfloor\\bmod b).\\)</div><p>These identities follow by successive division and also hold if a divisor is zero, with remainder equal to the dividend and quotient zero.</p>"
+  },
+  {
+    "id": "X073666N00003",
+    "start": 15,
+    "end": 21,
+    "name": "HeightLimitLattices.Ending.mod_iff",
+    "kind": "Theorem",
+    "title": "A prefix records exactly one remainder",
+    "body": "<p>For \\(M,\\lambda,x,x',b\\in\\mathbb N\\) one has</p><div class=\"formula\">\\(x\\bmod(M\\lambda^b)=x'\\bmod(M\\lambda^b)\\)</div><p>precisely when \\(x\\bmod M=x'\\bmod M\\) and the <a href=\"#X073666N00001\">digits</a> \\(D_{M,j}(x),D_{M,j}(x')\\) agree for every \\(j&lt;b\\).</p>",
+    "proof": "<p>For \\(b=0\\) there are no digits and the modulus is \\(M\\). In passing from \\(b\\) to \\(b+1\\), <a href=\"#X073666N00002\">split the product</a> \\((M\\lambda^b)\\lambda\\). Its first test is the old prefix condition by induction. Its second test is equality of the two quotients modulo \\(\\lambda\\), exactly equality of digit \\(b\\).</p>"
+  },
+  {
+    "id": "X073666N00004",
+    "start": 23,
+    "end": 24,
+    "name": "HeightLimitLattices.Ending.mod_iff₁",
+    "kind": "Theorem",
+    "title": "Ordinary radix prefixes",
+    "body": "<p>For natural \\(\\lambda,x,x',b\\) one has \\(x\\bmod\\lambda^b=x'\\bmod\\lambda^b\\) if and only if \\(D_{1,j}(x)=D_{1,j}(x')\\) for every \\(j&lt;b\\).</p>",
+    "proof": "<p>Use the <a href=\"#X073666N00003\">prefix test</a> with \\(M=1\\). The initial remainders are both zero.</p>"
+  },
+  {
+    "id": "X073666N00005",
+    "start": 26,
+    "end": 30,
+    "name": "HeightLimitLattices.Ending.div_iff",
+    "kind": "Theorem",
+    "title": "The quotient encoded by all high digits",
+    "body": "<p>Let \\(N,\\lambda,I,x,x'\\) be natural numbers with \\(x,x'&lt;N\\lambda^I\\). Then</p><div class=\"formula\">\\(\\lfloor x/N\\rfloor=\\lfloor x'/N\\rfloor\\quad\\Longleftrightarrow\\quad D_{N,j}(x)=D_{N,j}(x')\\ \\text{for all }j&lt;I.\\)</div>",
+    "proof": "<p>Both quotients are below \\(\\lambda^I\\), so equality is equivalent to equality modulo this power. Apply the <a href=\"#X073666N00004\">ordinary digit test</a> to them. Successive division by \\(N\\) and \\(\\lambda^j\\) equals division by \\(N\\lambda^j\\), giving the displayed digits.</p>"
+  },
+  {
+    "id": "X073666N00006",
+    "start": 32,
+    "end": 38,
+    "name": "HeightLimitLattices.Ending.sub_eq_of_mod",
+    "kind": "Theorem",
+    "title": "Subtracting numbers with a common remainder",
+    "body": "<p>For \\(M,x,x'\\in\\mathbb N\\) with \\(x\\bmod M=x'\\bmod M\\), the following equality holds in \\(\\mathbb Z\\)</p><div class=\"formula\">\\(x-x'=M(\\lfloor x/M\\rfloor-\\lfloor x'/M\\rfloor).\\)</div>",
+    "proof": "<p>Write each number as \\(M\\) times its quotient plus its remainder. Subtract the two decompositions in \\(\\mathbb Z\\) so the common remainder cancels without truncated subtraction.</p>"
+  },
+  {
+    "id": "X073666N00007",
+    "start": 40,
+    "end": 41,
+    "name": "HeightLimitLattices.Ending.mod_iff_dvd",
+    "kind": "Theorem",
+    "title": "Remainder equality as integer divisibility",
+    "body": "<p>For any \\(M,x,x'\\in\\mathbb N\\), \\(x\\bmod M=x'\\bmod M\\) if and only if \\(M\\mid x-x'\\) in \\(\\mathbb Z\\).</p>",
+    "proof": "<p>The <a href=\"#X073666N00006\">difference identity</a> gives divisibility. Conversely divisibility makes the difference of the two remainders a multiple of \\(M\\). For \\(M&gt;0\\) its absolute value is smaller than \\(M\\), so it vanishes. For \\(M=0\\) divisibility already means equality.</p>"
+  },
+  {
+    "id": "X073666N00008",
+    "start": 43,
+    "end": 46,
+    "name": "HeightLimitLattices.Ending.val_rel",
+    "kind": "Theorem",
+    "title": "The integer error in a modular sum",
+    "body": "<p>For \\(N_0&gt;0\\), write \\([z]_0\\) for the least nonnegative representative of \\(z\\in\\mathbb Z/N_0\\mathbb Z\\). For \\(z,y\\) in this ring and \\(m\\in\\mathbb Z\\) there is \\(k\\in\\mathbb Z\\) such that</p><div class=\"formula\">\\([z+my]_0=[z]_0+m[y]_0+N_0k.\\)</div>",
+    "proof": "<p>Reducing both \\([z+my]_0\\) and \\([z]_0+m[y]_0\\) gives \\(z+my\\). Their integer difference belongs to \\(N_0\\mathbb Z\\), giving \\(k\\).</p>"
+  },
+  {
+    "id": "X073666N00009",
+    "start": 48,
+    "end": 70,
+    "name": "HeightLimitLattices.Ending.carry",
+    "kind": "Theorem",
+    "title": "Carries cancel on a common prefix",
+    "body": "<p>Let \\(N_0=N\\lambda^I&gt;0\\), \\(b&lt;I\\), \\(\\eta\\in\\mathbb Z\\) and \\(z,z',y,y'\\in\\mathbb Z/N_0\\mathbb Z\\). Apply remainders and <a href=\"#X073666N00001\">digits</a> to their least nonnegative representatives. Suppose \\(y,y'\\) agree modulo \\(\\lambda^b\\) and \\(z,z'\\) modulo \\(N\\lambda^b\\). Put \\(u=z+N\\eta y\\), \\(u'=z'+N\\eta y'\\). Then \\(u,u'\\) agree modulo \\(N\\lambda^b\\) and</p><div class=\"formula\">\\(D_{N,b}(u)-D_{N,b}(u')=D_{N,b}(z)-D_{N,b}(z')+\\eta\\bigl(D_{1,b}(y)-D_{1,b}(y')\\bigr).\\)</div>",
+    "proof": "<p>Write \\(M=N\\lambda^b\\), \\(I=b+1+c\\), and use \\(\\Delta\\) for first minus second. The <a href=\"#X073666N00008\">modular correction formula</a> and <a href=\"#X073666N00006\">common remainder subtraction</a> give for the integer representatives</p><div class=\"formula\">\\(\\Delta [u]_0=M\\left(\\Delta\\lfloor[z]_0/M\\rfloor+\\eta\\Delta\\lfloor[y]_0/\\lambda^b\\rfloor+\\lambda^{c+1}\\Delta k\\right),\\)</div><p>since \\(N_0=M\\lambda^{c+1}\\). This proves <a href=\"#X073666N00007\">agreement of the remainders</a>. The left side is therefore also \\(M\\Delta\\lfloor[u]_0/M\\rfloor\\). Cancel \\(M\\ne0\\) in the integers and reduce modulo \\(\\lambda\\) to remove the correction term.</p>"
+  },
+  {
+    "id": "X073666N00010",
+    "start": 73,
+    "end": 73,
+    "name": "HeightLimitLattices.Ending.loE",
+    "kind": "Definition",
+    "title": "The low residue vector",
+    "body": "<p>For \\(E:R\\to\\mathbb Z/N_0\\mathbb Z\\) and \\(N\\in\\mathbb N\\), define \\(L_N(E)_\\rho\\) as the class of the canonical natural value of \\(E_\\rho\\) modulo \\(N\\). This records the residue below the digit word. No divisibility of \\(N_0\\) by \\(N\\) is needed for the definition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073666N00011",
+    "start": 74,
+    "end": 74,
+    "name": "HeightLimitLattices.Ending.hE",
+    "kind": "Definition",
+    "title": "The high digit word",
+    "body": "<p>For \\(E:R\\to\\mathbb Z/N_0\\mathbb Z\\) and \\(N,\\lambda,I\\in\\mathbb N\\), set \\(H(E)_{j,\\rho}=D_{N,j}([E_\\rho]_0)\\) for \\(0\\le j&lt;I\\). Here \\([\\,\\cdot\\,]_0\\) denotes the canonical natural value. This gives \\(I\\) successive letters in \\((\\mathbb Z/\\lambda\\mathbb Z)^R\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073666N00012",
+    "start": 75,
+    "end": 75,
+    "name": "HeightLimitLattices.Ending.yE",
+    "kind": "Definition",
+    "title": "The ordinary digit word of a scalar",
+    "body": "<p>For \\(y\\in\\mathbb Z/N_0\\mathbb Z\\) and \\(\\lambda,I\\in\\mathbb N\\), write \\(Y(y)_j=D_{1,j}([y]_0)\\) for \\(0\\le j&lt;I\\), with \\([y]_0\\) the canonical natural value. This word has scalar letters in \\(\\mathbb Z/\\lambda\\mathbb Z\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073666N00013",
+    "start": 76,
+    "end": 76,
+    "name": "HeightLimitLattices.Ending.topE",
+    "kind": "Definition",
+    "title": "The complementary top vector",
+    "body": "<p>For \\(Z:R\\to\\mathbb Z/N_0\\mathbb Z\\) define</p><div class=\"formula\">\\(T(Z)_\\rho=\\left[\\left\\lfloor[Z_\\rho]_0/\\lambda^I\\right\\rfloor\\right]\\in\\mathbb Z/N\\mathbb Z,\\)</div><p>using the canonical natural value of each component. The divisor is the length-\\(I\\) radix power, so this vector complements the ordinary low digits.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X073666N00014",
+    "start": 78,
+    "end": 79,
+    "name": "HeightLimitLattices.Ending.fin_lt",
+    "kind": "Theorem",
+    "title": "Changing the ambient index set of a prefix",
+    "body": "<p>For a predicate \\(P\\) on \\(\\mathbb N\\) and \\(b\\le I\\), testing \\(P(j)\\) for all \\(j\\in[I]\\) with \\(j&lt;b\\) is equivalent to testing it for all natural numbers \\(j&lt;b\\).</p>",
+    "proof": "<p>Any natural \\(j&lt;b\\) satisfies \\(j&lt;I\\) by the bound on \\(b\\), and every such finite index has an underlying natural value below \\(b\\). The two tests therefore cover precisely the same numbers.</p>"
+  },
+  {
+    "id": "X073666N00015",
+    "start": 81,
+    "end": 88,
+    "name": "HeightLimitLattices.Ending.K2_res",
+    "kind": "Theorem",
+    "title": "The residue partition of two words",
+    "body": "<p>Let \\(E:\\Omega\\to(\\mathbb Z/N_0\\mathbb Z)^R\\) and \\(y:\\Omega\\to\\mathbb Z/N_0\\mathbb Z\\). For \\(b\\le I\\) the <a href=\"#X073005N00001\">partition</a> \\(K_2(L_N(E),H(E),Y(y);b,b)\\) identifies two samples precisely when the natural values of all \\(E_\\rho\\) agree modulo \\(N\\lambda^b\\) and those of \\(y\\) agree modulo \\(\\lambda^b\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X073005N00002\">two-prefix description</a>, using the <a href=\"#X073666N00014\">index conversion</a>. For each \\(\\rho\\), equality of \\(L_N(E)_\\rho\\) and of its first \\(b\\) high digits is the <a href=\"#X073666N00003\">prefix test</a> for \\(E_\\rho\\). Interchanging the universal quantifiers over positions and coordinates gives the vector condition. The scalar word is treated by the <a href=\"#X073666N00004\">ordinary prefix test</a>.</p>"
+  },
+  {
+    "id": "X073666N00016",
+    "start": 91,
+    "end": 97,
+    "name": "HeightLimitLattices.Ending.parts_lemma84",
+    "kind": "Theorem",
+    "title": "High digits determine the cell",
+    "body": "<p>Suppose \\(N_0=N\\lambda^I&gt;0\\) and \\(E,E'\\in(\\mathbb Z/N_0\\mathbb Z)^R\\). The <a href=\"#X073666N00011\">high words</a> agree exactly when the <a href=\"#X071626N00007\">cell vectors</a> of side \\(N\\) agree, that is, when \\(\\lfloor[E_\\rho]_0/N\\rfloor=\\lfloor[E'_\\rho]_0/N\\rfloor\\) for every \\(\\rho\\).</p>",
+    "proof": "<p>Each representative is below \\(N\\lambda^I\\). The <a href=\"#X073666N00005\">quotient test</a> gives the equivalence at each coordinate. Interchange the position and coordinate tests to obtain equality of the words.</p>"
+  },
+  {
+    "id": "X073666N00017",
+    "start": 99,
+    "end": 105,
+    "name": "HeightLimitLattices.Ending.topE_iff",
+    "kind": "Theorem",
+    "title": "Top entries determine the complementary cell",
+    "body": "<p>For \\(N_0=N\\lambda^I&gt;0\\) and \\(Z,Z'\\in(\\mathbb Z/N_0\\mathbb Z)^R\\), equality of the <a href=\"#X073666N00013\">top vectors</a> is equivalent to equality of <a href=\"#X071626N00007\">cell vectors</a> of side \\(\\lambda^I\\).</p>",
+    "proof": "<p>At each coordinate \\([Z_\\rho]_0&lt;\\lambda^I N\\) gives \\(\\lfloor[Z_\\rho]_0/\\lambda^I\\rfloor&lt;N\\), and likewise for \\(Z'\\). Reduction modulo \\(N\\) on these quotients retains their exact values.</p>"
+  },
+  {
+    "id": "X073666N00018",
+    "start": 107,
+    "end": 108,
+    "name": "HeightLimitLattices.Ending.eq_of_div_mod",
+    "kind": "Theorem",
+    "title": "Reconstructing a residue from quotient and remainder",
+    "body": "<p>Let \\(N_0&gt;0\\), \\(z,z'\\in\\mathbb Z/N_0\\mathbb Z\\) and \\(M\\in\\mathbb N\\). If their least representatives have equal quotients and equal remainders upon division by \\(M\\), then \\(z=z'\\).</p>",
+    "proof": "<p>For either representative multiply its quotient by \\(M\\) and add its remainder. These reconstructions agree, so the represented classes agree as well.</p>"
+  },
+  {
+    "id": "X073666N00019",
+    "start": 110,
+    "end": 132,
+    "name": "HeightLimitLattices.Ending.unif_digits",
+    "kind": "Theorem",
+    "title": "Uniformity after retaining one scalar word",
+    "body": "<p>Let \\(\\Omega,R,\\Gamma\\) be finite, \\(\\rho_0\\in R\\), and \\(N_0=N\\lambda^I\\) with \\(N,\\lambda&gt;0\\). Suppose \\((E,Z,w)\\) is uniform on \\((\\mathbb Z/N_0\\mathbb Z)^R\\times(\\mathbb Z/N_0\\mathbb Z)^R\\times\\Gamma\\). Then</p><div class=\"formula\">\\(\\bigl(L_N(E),H(E),Y(Z_{\\rho_0}),(T(Z),w)\\bigr)\\)</div><p>is uniform on the product of its <a href=\"#X073666N00010\">low vector</a>, <a href=\"#X073666N00011\">high word</a>, <a href=\"#X073666N00012\">scalar word</a>, <a href=\"#X073666N00013\">top vector</a> and label alphabets.</p>",
+    "proof": "<p>First keep the ordinary digit words of all \\(Z_\\rho\\) for \\(\\rho\\ne\\rho_0\\) as an extra factor. This enlarged coordinate map is injective. Indeed \\(H(E)\\) <a href=\"#X073666N00016\">recovers the quotients</a> by \\(N\\) and \\(L_N(E)\\) gives the remainders. Likewise \\(T(Z)\\) <a href=\"#X073666N00017\">recovers the quotients</a> by \\(\\lambda^I\\), while the full set of ordinary words <a href=\"#X073666N00004\">recovers the remainders</a>. Thus <a href=\"#X073666N00018\">reconstruction</a> gives \\(E,Z\\), and the label was retained.</p><p>For \\(d=\\#R\\) the extra factor has size \\(\\lambda^{I(d-1)}\\). The enlarged target therefore has size</p><div class=\"formula\">\\(N^d\\lambda^{Id}\\lambda^I N^d\\,\\#\\Gamma\\,\\lambda^{I(d-1)}=N_0^{2d}\\#\\Gamma,\\)</div><p>the size of the source. Hence the map is bijective. Apply <a href=\"#X072342N00003\">uniform relabelling</a>, then <a href=\"#X072342N00004\">take the marginal</a> discarding the extra words.</p>"
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X011773N00001",
+    "start": 11,
+    "end": 12,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.trigKernel",
+    "kind": "Definition",
+    "title": "A shifted Fourier kernel",
+    "body": "<p>For \\(p,n\\in\\mathbb N\\), \\(u\\in\\mathbb C\\), let \\(K_{p,n}(u)=\\sum_{a=0}^{n-1}\\exp(2\\pi i(a-p)u)\\). The frequencies are integers and become symmetric when \\(n=2p+1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011773N00002",
+    "start": 14,
+    "end": 15,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sint",
+    "kind": "Definition",
+    "title": "Interpolation on a period",
+    "body": "<p>For \\(\\varphi:\\mathbb C\\to\\mathbb C\\) and \\(p,n\\in\\mathbb N\\), put \\(P(t)=n^{-1}\\sum_{j=0}^{n-1}\\varphi(j/n)K_{p,n}(t-j/n)\\) using <a href=\"#X011773N00001\">the Fourier kernel</a>. This averages the translates weighted by samples. Division by zero has value zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011773N00003",
+    "start": 17,
+    "end": 17,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul",
+    "kind": "Definition",
+    "title": "Sine vanishing on the grid",
+    "body": "<p>For \\(n\\in\\mathbb N\\), put \\(b_n(t)=\\sin(\\pi nt)\\) for \\(t\\in\\mathbb C\\). This will divide the interpolation error.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011773N00004",
+    "start": 19,
+    "end": 25,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.trigKernel_add_one",
+    "kind": "Theorem",
+    "title": "Period of the kernel",
+    "body": "<p>For all \\(p,n\\in\\mathbb N\\) and \\(u\\in\\mathbb C\\), \\(K_{p,n}(u+1)=K_{p,n}(u)\\).</p>",
+    "proof": "<p>Translation multiplies each <a href=\"#X011773N00001\">summand</a> by \\(\\exp(2\\pi i(a-p))=1\\) since \\(a-p\\) is integral.</p>"
+  },
+  {
+    "id": "X011773N00005",
+    "start": 27,
+    "end": 31,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.trigInterp_add_one",
+    "kind": "Theorem",
+    "title": "Period of the interpolant",
+    "body": "<p>For any \\(\\varphi:\\mathbb C\\to\\mathbb C\\), \\(p,n\\in\\mathbb N\\) and \\(t\\in\\mathbb C\\), \\(P(t+1)=P(t)\\).</p>",
+    "proof": "<p>Write \\(t+1-j/n=(t-j/n)+1\\) and apply <a href=\"#X011773N00004\">kernel periodicity</a> termwise in <a href=\"#X011773N00002\">the interpolant</a>.</p>"
+  },
+  {
+    "id": "X011773N00006",
+    "start": 33,
+    "end": 56,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.trigKernel_int",
+    "kind": "Theorem",
+    "title": "Values of the kernel on the grid",
+    "body": "<p>For \\(p,n\\in\\mathbb N\\), \\(n&gt;0\\), and \\(e\\in\\mathbb Z\\), \\(K_{p,n}(e/n)\\) equals \\(n\\) if \\(n\\mid e\\) and zero otherwise.</p>",
+    "proof": "<p>With \\(\\xi_n=\\exp(2\\pi i/n)\\), <a href=\"#X011773N00001\">the sum</a> becomes \\(\\xi_n^{-pe}\\sum_{a&lt;n}(\\xi_n^e)^a\\) by the integer exponential law. By <a href=\"#X009439N00006\">primitivity</a>, if \\(n\\mid e\\) both the prefactor and the ratio equal one. Otherwise the ratio differs from one and its \\(n\\)th power is one, so the geometric sum vanishes.</p>"
+  },
+  {
+    "id": "X011773N00007",
+    "start": 58,
+    "end": 80,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sint_intCast_div",
+    "kind": "Theorem",
+    "title": "Reproduction modulo a period",
+    "body": "<p>For \\(p,n\\in\\mathbb N\\) with \\(n&gt;0\\), any \\(\\varphi:\\mathbb C\\to\\mathbb C\\) and \\(l\\in\\mathbb Z\\), let \\(j_0\\) be the least nonnegative residue of \\(l\\) modulo \\(n\\). Then \\(P(l/n)=\\varphi(j_0/n)\\).</p>",
+    "proof": "<p>At \\(l/n\\) the kernel arguments in <a href=\"#X011773N00002\">the sum</a> are \\((l-j)/n\\). By <a href=\"#X011773N00006\">the grid formula</a> only \\(j\\equiv l\\bmod n\\) contributes. Exactly \\(j_0\\) lies in the index range and its factor \\(n\\) cancels the normalization.</p>"
+  },
+  {
+    "id": "X011773N00008",
+    "start": 82,
+    "end": 95,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.per_int",
+    "kind": "Theorem",
+    "title": "Integral shifts within a strip",
+    "body": "<p>Let \\(\\varphi:\\mathbb C\\to\\mathbb C\\) satisfy \\(\\varphi(t+1)=\\varphi(t)\\) whenever \\(\\lvert\\Im t\\rvert\\le Y\\), with \\(Y\\in\\mathbb R\\). Then \\(\\varphi(t+q)=\\varphi(t)\\) there for all \\(q\\in\\mathbb Z\\).</p>",
+    "proof": "<p>Start at zero. To pass from \\(q\\) to \\(q+1\\) use periodicity at \\(t+q\\), and to pass to \\(q-1\\) use it at \\(t+q-1\\). These points keep the same imaginary part. Induction in both directions proves the claim.</p>"
+  },
+  {
+    "id": "X011773N00009",
+    "start": 103,
+    "end": 110,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.norm_sin_sq",
+    "kind": "Theorem",
+    "title": "Squared modulus of complex sine",
+    "body": "<p>For \\(z=x+iy\\) with \\(x,y\\) real, \\(\\lvert\\sin z\\rvert^2=\\sin^2 x+\\sinh^2 y\\).</p>",
+    "proof": "<p>The sine addition formula gives \\(\\sin z=\\sin x\\cosh y+i\\cos x\\sinh y\\). Square the two components and add, using \\(\\cosh^2 y=1+\\sinh^2 y\\) and \\(\\cos^2 x+\\sin^2 x=1\\).</p>"
+  },
+  {
+    "id": "X011773N00010",
+    "start": 112,
+    "end": 113,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.pi_mul_nat_mul_re",
+    "kind": "Theorem",
+    "title": "Real part of the scaled argument",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and \\(z\\in\\mathbb C\\), \\(\\Re(\\pi nz)=\\pi n\\Re z\\).</p>",
+    "proof": "<p>The imaginary part of \\(\\pi n\\) vanishes, leaving just the product of real parts.</p>"
+  },
+  {
+    "id": "X011773N00011",
+    "start": 115,
+    "end": 116,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.pi_mul_nat_mul_im",
+    "kind": "Theorem",
+    "title": "Imaginary part of the scaled argument",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and \\(z\\in\\mathbb C\\), \\(\\Im(\\pi nz)=\\pi n\\Im z\\).</p>",
+    "proof": "<p>In the imaginary part of a product the term containing \\(\\Im(\\pi n)\\) vanishes.</p>"
+  },
+  {
+    "id": "X011773N00012",
+    "start": 118,
+    "end": 123,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_norm_ge",
+    "kind": "Theorem",
+    "title": "Lower bound for the nodal sine",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and \\(z\\in\\mathbb C\\), \\(\\lvert\\sinh(\\pi n\\Im z)\\rvert\\le\\lvert b_n(z)\\rvert\\).</p>",
+    "proof": "<p>Apply <a href=\"#X011773N00009\">the squared identity</a> at \\(\\pi nz\\) and <a href=\"#X011773N00011\">scale the imaginary part</a>. Discard the nonnegative sine square and take square roots.</p>"
+  },
+  {
+    "id": "X011773N00013",
+    "start": 125,
+    "end": 131,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_norm_le",
+    "kind": "Theorem",
+    "title": "Upper bound for the nodal sine",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and \\(z\\in\\mathbb C\\), \\(\\lvert b_n(z)\\rvert\\le\\cosh(\\pi n\\Im z)\\).</p>",
+    "proof": "<p>In <a href=\"#X011773N00009\">the identity</a> at \\(\\pi nz\\), bound the real sine square by one. By <a href=\"#X011773N00011\">imaginary scaling</a> the result is \\(\\cosh^2(\\pi n\\Im z)\\), and \\(\\cosh\\) is positive.</p>"
+  },
+  {
+    "id": "X011773N00014",
+    "start": 133,
+    "end": 137,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_hasDerivAt",
+    "kind": "Theorem",
+    "title": "Derivative of the nodal sine",
+    "body": "<p>For \\(n\\in\\mathbb N\\) the function \\(b_n\\) is complex differentiable at every \\(t\\), with \\(b_n'(t)=\\cos(\\pi nt)\\pi n\\).</p>",
+    "proof": "<p>The linear argument has derivative \\(\\pi n\\). Compose it with sine in <a href=\"#X011773N00003\">the formula</a> and apply the chain rule.</p>"
+  },
+  {
+    "id": "X011773N00015",
+    "start": 139,
+    "end": 141,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.pi_mul_odd_mul_add_one",
+    "kind": "Theorem",
+    "title": "Argument shift for odd order",
+    "body": "<p>For \\(p,n\\in\\mathbb N\\) with \\(n=2p+1\\) and \\(t\\in\\mathbb C\\), \\(\\pi n(t+1)=(\\pi nt+\\pi)+p(2\\pi)\\).</p>",
+    "proof": "<p>Expand the left side and substitute \\(\\pi n=2\\pi p+\\pi\\) in the constant term.</p>"
+  },
+  {
+    "id": "X011773N00016",
+    "start": 143,
+    "end": 145,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_add_one",
+    "kind": "Theorem",
+    "title": "Antiperiodicity of sine",
+    "body": "<p>If \\(n=2p+1\\) with \\(p\\in\\mathbb N\\), then \\(b_n(t+1)=-b_n(t)\\) for all complex \\(t\\).</p>",
+    "proof": "<p>By <a href=\"#X011773N00015\">the argument shift</a>, remove the \\(p\\) full periods, then translate sine by \\(\\pi\\) to reverse its sign.</p>"
+  },
+  {
+    "id": "X011773N00017",
+    "start": 147,
+    "end": 151,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_deriv_add_one",
+    "kind": "Theorem",
+    "title": "Antiperiodicity of the derivative",
+    "body": "<p>If \\(n=2p+1\\) with \\(p\\in\\mathbb N\\), then \\(b_n'(t+1)=-b_n'(t)\\) for all complex \\(t\\).</p>",
+    "proof": "<p>Apply <a href=\"#X011773N00015\">the shift</a> to the cosine in <a href=\"#X011773N00014\">the derivative</a>. Its \\(p\\) full periods have no effect and the extra \\(\\pi\\) reverses its sign.</p>"
+  },
+  {
+    "id": "X011773N00018",
+    "start": 153,
+    "end": 161,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sinPiMul_deriv_ne",
+    "kind": "Theorem",
+    "title": "Simplicity of the sine zeros",
+    "body": "<p>If \\(n&gt;0\\) is integral and \\(b_n(z)=0\\), then \\(b_n'(z)\\ne0\\).</p>",
+    "proof": "<p>The identity \\(\\sin^2 w+\\cos^2 w=1\\) forces \\(\\cos(\\pi nz)\\ne0\\). In <a href=\"#X011773N00014\">the derivative formula</a> the other factor \\(\\pi n\\) is also nonzero.</p>"
+  },
+  {
+    "id": "X011773N00019",
+    "start": 163,
+    "end": 171,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.exists_int_of_sinPiMul_eq_zero",
+    "kind": "Theorem",
+    "title": "Location of the sine zeros",
+    "body": "<p>For \\(n&gt;0\\) integral and \\(z\\in\\mathbb C\\), \\(b_n(z)=0\\) implies \\(z=k/n\\) for some integer \\(k\\).</p>",
+    "proof": "<p>The zeros of complex sine are precisely the integral multiples of \\(\\pi\\). Thus \\(\\pi nz=k\\pi\\), and \\(\\pi n\\ne0\\) permits cancellation.</p>"
+  },
+  {
+    "id": "X011773N00020",
+    "start": 173,
+    "end": 190,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.exp_pi_lt",
+    "kind": "Theorem",
+    "title": "A numerical exponential bound",
+    "body": "<p>One has \\(\\exp(\\pi)&lt;23.5\\).</p>",
+    "proof": "<p>Use \\(\\pi&lt;3.1416\\), \\(e&lt;2.7182818286\\), and \\(e^x&lt;1/(1-x)\\) for \\(0&lt;x&lt;1\\), the latter by comparison of the exponential and geometric series. Thus \\(e^\\pi&lt;e^3e^{0.1416}&lt;2.7182818286^3/(1-0.1416)&lt;23.5\\) by rational arithmetic.</p>"
+  },
+  {
+    "id": "X011773N00021",
+    "start": 192,
+    "end": 199,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.cosh_pi_le",
+    "kind": "Theorem",
+    "title": "A numerical hyperbolic bound",
+    "body": "<p>One has \\(\\cosh\\pi\\le12\\).</p>",
+    "proof": "<p>Since \\(e^\\pi\\ge1+\\pi&gt;4\\), \\(e^{-\\pi}\\le1/4\\). Use <a href=\"#X011773N00020\">the exponential estimate</a> to bound \\((e^\\pi+e^{-\\pi})/2\\) by \\((23.5+1/4)/2&lt;12\\).</p>"
+  },
+  {
+    "id": "X011773N00022",
+    "start": 207,
+    "end": 232,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.norm_trigKernel_le",
+    "kind": "Theorem",
+    "title": "Growth of the symmetric kernel",
+    "body": "<p>For \\(n=2p+1\\), \\(p\\in\\mathbb N\\), and \\(u\\in\\mathbb C\\), \\(\\lvert K_{p,n}(u)\\rvert\\le n\\exp(2\\pi p\\lvert\\Im u\\rvert)\\).</p>",
+    "proof": "<p>The real part of each exponent in <a href=\"#X011773N00001\">the kernel</a> is \\(-2\\pi(a-p)\\Im u\\). Since \\(0\\le a\\le2p\\), its upper bound is \\(2\\pi p\\lvert\\Im u\\rvert\\). Bound the modulus of each exponential accordingly and add the \\(n\\) bounds.</p>"
+  },
+  {
+    "id": "X011773N00023",
+    "start": 234,
+    "end": 264,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.norm_trigInterp_le",
+    "kind": "Theorem",
+    "title": "Growth of the trigonometric interpolant",
+    "body": "<p>Let \\(p\\in\\mathbb N\\), \\(n=2p+1\\), and \\(\\varphi:\\mathbb C\\to\\mathbb C\\) satisfy \\(\\lvert\\varphi(j/n)\\rvert\\le\\varepsilon\\) for \\(0\\le j&lt;n\\). Then \\(\\lvert P(t)\\rvert\\le n\\varepsilon\\exp(2\\pi p\\lvert\\Im t\\rvert)\\) for all \\(t\\in\\mathbb C\\).</p>",
+    "proof": "<p>The sample at zero shows \\(\\varepsilon\\ge0\\). In <a href=\"#X011773N00002\">the weighted sum</a>, each kernel argument has imaginary part \\(\\Im t\\). By <a href=\"#X011773N00022\">kernel growth</a> each product is bounded by \\(\\varepsilon n\\exp(2\\pi p\\lvert\\Im t\\rvert)\\). Sum over \\(n\\) terms and divide by \\(n&gt;0\\).</p>"
+  },
+  {
+    "id": "X011773N00024",
+    "start": 266,
+    "end": 287,
+    "name": "IsogenyEstimate.TranscendenceArgument.InterpolationBounds.sub_sint_eq_zero_of_sinPiMul_eq_zero",
+    "kind": "Theorem",
+    "title": "Vanishing of the error at all sine zeros",
+    "body": "<p>Let \\(p\\in\\mathbb N\\), \\(n=2p+1\\), \\(Y\\ge0\\), and let \\(\\varphi:\\mathbb C\\to\\mathbb C\\) satisfy \\(\\varphi(t+1)=\\varphi(t)\\) on \\(\\lvert\\Im t\\rvert\\le Y\\). If \\(b_n(z)=0\\) then \\(\\varphi(z)-P(z)=0\\) and \\(\\Im z=0\\).</p>",
+    "proof": "<p>By <a href=\"#X011773N00019\">the zero description</a>, \\(z=k/n\\) with \\(k\\in\\mathbb Z\\), so it is real. Write \\(k=j+nq\\) with \\(0\\le j&lt;n\\). By <a href=\"#X011773N00007\">grid reproduction</a>, \\(P(z)=\\varphi(j/n)\\). Since \\(j/n\\) is in the strip, <a href=\"#X011773N00008\">integral periodicity</a> makes this \\(\\varphi(j/n+q)=\\varphi(z)\\).</p>"
+  }
+]
