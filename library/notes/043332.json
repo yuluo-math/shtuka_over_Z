@@ -1,12 +1,72 @@
 [
   {
+    "id": "X043332N00001",
+    "start": 18,
+    "end": 25,
+    "name": "ModularTori.IntegerModularPolynomials.coeff_swap",
+    "kind": "Theorem",
+    "title": "Coefficients under exchange of variables",
+    "body": "<p>For \\(p=\\sum_i p_i(X)Y^i\\in\\mathbf C[X][Y]\\) let \\(p^\\sigma(X,Y)=p(Y,X)\\). For every \\(i,j\\in\\mathbf N\\),</p><div class=\"formula\">\\([X^i]([Y^j]p^\\sigma)=[X^j]p_i.\\)</div>",
+    "proof": "<p>Both coefficient operations and exchange are additive, so it suffices to treat \\(p=a(X)Y^n\\). Then \\(p^\\sigma=a(Y)X^n\\). Its indicated coefficient is \\([Y^j]a(Y)\\) when \\(i=n\\), zero otherwise. The right side has the same two values because \\(p_i\\) is \\(a\\) when \\(i=n\\) and zero otherwise.</p>"
+  },
+  {
     "id": "X043332N00002",
     "start": 27,
     "end": 31,
     "name": "ModularTori.IntegerModularPolynomials.natDegree_swap_le",
     "kind": "Theorem",
     "title": "Reading a bivariate degree after swapping variables",
-    "body": "<p>Write p(X,Y) = ∑ᵢ pᵢ(X)Yⁱ with pᵢ ∈ ℂ[X]. The natural degree in the outer variable after exchanging X and Y is at most m if and only if every pᵢ has natural degree at most m.</p>",
-    "proof": "<p>A degree bound is equivalent to vanishing of all coefficients above the bound. The <a href=\"#X043332N00001\">coefficient identity for the swap</a> exchanges the two coefficient indices. In one direction take each inner coefficient of the zero outer coefficients. In the other direction all those inner coefficients vanish separately, so the outer coefficient polynomial is zero.</p>"
+    "body": "<p>Let \\(p=\\sum_i p_i(X)Y^i\\in\\mathbf C[X][Y]\\) and \\(m\\in\\mathbf N\\). Then the natural degree in \\(Y\\) of \\(p^\\sigma(X,Y)=p(Y,X)\\) is at most \\(m\\) if and only if each \\(p_i(X)\\) has natural degree at most \\(m\\), assigning degree zero to the zero polynomial here.</p>",
+    "proof": "<p>The degree bound for \\(p^\\sigma\\) means \\([Y^j]p^\\sigma=0\\) whenever \\(j&gt;m\\). Taking every coefficient in \\(X\\) and applying <a href=\"#X043332N00001\">the coefficient identity for the swap</a> gives \\([X^j]p_i=0\\) for all \\(i\\) and all \\(j&gt;m\\). Conversely these vanishing coefficients imply every coefficient of \\([Y^j]p^\\sigma\\) vanishes for each \\(j&gt;m\\), giving the claimed degree bound.</p>"
+  },
+  {
+    "id": "X043332N00003",
+    "start": 33,
+    "end": 62,
+    "name": "ModularTori.IntegerModularPolynomials.exists_sep",
+    "kind": "Theorem",
+    "title": "Removing multiplicities while preserving the zero locus",
+    "body": "<p>Let \\(\\Phi\\in\\mathbf C[X][Y]\\) be monic in \\(Y\\). There exist a monic divisor \\(\\Psi\\in\\mathbf C[X][Y]\\) and a nonzero polynomial \\(w\\in\\mathbf C[X]\\) such that \\(\\Psi(x,y)=0\\) if and only if \\(\\Phi(x,y)=0\\) for all complex \\(x,y\\), and \\(\\Psi(a,Y)\\) is separable whenever \\(w(a)\\ne0\\).</p>",
+    "proof": "<p>Set \\(K=\\mathbf C(X)\\). The image of \\(\\Phi\\) in \\(K[Y]\\) is monic and nonzero. Choose a squarefree \\(g\\) there and \\(n\\in\\mathbf N\\) with \\(g\\mid\\Phi\\) and \\(\\Phi\\mid g^n\\). The monic associate of \\(g\\) is a monic divisor of \\(\\Phi\\). Since \\(\\mathbf C[X]\\) is integrally closed, this associate descends to a polynomial \\(\\Psi\\) over \\(\\mathbf C[X]\\) by the descent theorem for divisors of monic polynomials. Injectivity preserves monicity and monic division reflects divisibility, giving</p><div class=\"formula\">\\(\\Psi\\mid\\Phi,\\qquad\\Phi\\mid\\Psi^n\\)</div><p>already over \\(\\mathbf C[X]\\). The first divisibility gives one inclusion of zero sets and the second gives the reverse, since a complex number whose power vanishes is zero.</p><p>In characteristic zero the squarefree polynomial \\(\\Psi\\) over \\(K\\) is separable. Take \\(w=\\operatorname{Res}_Y(\\Psi,\\partial_Y\\Psi)\\). For maps of \\(\\mathbf C[X]\\) into characteristic zero fields, monicity preserves the degree of \\(\\Psi\\) and the derivative degree formula preserves that of \\(\\partial_Y\\Psi\\). Thus the resultant commutes with these maps. Over \\(K\\) separability gives a nonzero resultant, proving \\(w\\ne0\\). At \\(X=a\\) with \\(w(a)\\ne0\\) the resultant is a unit, so \\(\\Psi(a,Y)\\) and its derivative are coprime. This is separability.</p>"
+  },
+  {
+    "id": "X043332N00004",
+    "start": 64,
+    "end": 82,
+    "name": "ModularTori.IntegerModularPolynomials.coeff_fixed",
+    "kind": "Theorem",
+    "title": "Invariance of coefficient polynomials under field embeddings",
+    "body": "<p>Let \\(\\Psi=\\sum_i p_i(X)Y^i\\in\\mathbf C[X][Y]\\) be monic, with \\(\\Psi(a,Y)\\) separable whenever \\(w(a)\\ne0\\) for some nonzero \\(w\\in\\mathbf C[X]\\). Suppose \\(\\Psi(x,y)=0\\) exactly when <a href=\"#X006834N00003\">the level \\(N\\) modular relation</a> holds. For every ring homomorphism \\(\\sigma\\colon\\mathbf C\\to\\mathbf C\\) and every \\(i\\), coefficientwise application gives \\(\\sigma(p_i)=p_i\\).</p>",
+    "proof": "<p>Take a natural number \\(a\\) with \\(w(a)\\ne0\\). The polynomial \\(P=\\Psi(a,Y)\\) is monic and separable, and the roots of \\(\\sigma P\\) are the \\(\\sigma\\)-images of the roots of \\(P\\) because \\(P\\) splits over \\(\\mathbf C\\). If \\(z\\) is a root, <a href=\"#X042773N00022\">the specialization formula</a> gives the level \\(N\\) relation between \\(a,z\\). By <a href=\"#X036234N00011\">transport of modular relations</a> and \\(\\sigma(a)=a\\) it also holds between \\(a,\\sigma z\\). Thus every root of \\(\\sigma P\\) is a root of \\(P\\). Separability excludes repeated roots in \\(\\sigma P\\), so the root multiset inclusion gives \\(\\sigma P\\mid P\\). Monicity and equality of degrees yield equality.</p><p>Taking the \\(i\\)th coefficient gives \\(p_i(a)=\\sigma(p_i(a))=(\\sigma p_i)(a)\\). The natural numbers have infinite image in \\(\\mathbf C\\) and \\(w\\) has only finitely many roots. Equality at all remaining values proves the polynomial identity.</p>"
+  },
+  {
+    "id": "X043332N00005",
+    "start": 84,
+    "end": 140,
+    "name": "ModularTori.IntegerModularPolynomials.coeff_height",
+    "kind": "Theorem",
+    "title": "A uniform height estimate for modular coefficients",
+    "body": "<p>There is \\(\\kappa\\ge0\\) such that for every \\(N\\in\\mathbf N\\) and every \\(\\Psi=\\sum_i p_i(X)Y^i\\) monic in \\(Y\\) with both \\(\\deg_Y\\Psi\\) and all \\(\\deg p_i\\) at most \\(N^4\\), if \\(\\Psi(x,y)=0\\) implies <a href=\"#X006834N00003\">the level \\(N\\) relation</a>, then every \\([X^j]p_i\\) is algebraic over \\(\\mathbf Q\\) with</p><div class=\"formula\">\\(h([X^j]p_i)\\le\\kappa(N^4+1)^6.\\)</div>",
+    "proof": "<p>Let \\(C_2&gt;0\\) be the constant of <a href=\"#X038185N00010\">the isogeny height bound</a> and \\(C&gt;0\\) that of <a href=\"#X020691N00026\">the interpolation estimate</a>. Write \\(m=N^4\\), \\(u=m+1\\ge1\\). Then \\(\\log N\\le N\\le m\\) with the adopted convention at zero, \\(\\log(m+2)\\le u\\), and <a href=\"#X042773N00018\">the integer height bound</a> gives \\(h(a)\\le u\\) for \\(0\\le a\\le m\\).</p><p>Fix integers \\(0\\le a,b\\le m\\). For a root \\(y\\) of \\(\\Psi(a,Y)\\), <a href=\"#X042773N00022\">the root criterion</a> gives the relation at \\((a,y)\\), so \\(y\\) is <a href=\"#X037254N00001\">algebraic</a> and \\(h(y)\\le C_2(h(a)+\\log N+1)\\le3C_2u\\). Comparing the squares of \\(-y\\) and \\(y\\) by <a href=\"#X020691N00011\">the power law</a> gives \\(h(-y)=h(y)\\). Thus \\(b-y\\) is algebraic and by <a href=\"#X020691N00010\">the sum bound</a></p><div class=\"formula\">\\(h(b-y)\\le h(b)+h(y)+\\log 2\\le(3C_2+2)u.\\)</div><p>The monic specialization splits, so \\(\\Psi(a,b)\\) is the product of at most \\(m\\) such factors with multiplicity. It is algebraic and <a href=\"#X042773N00017\">the product bound</a> gives height at most \\((3C_2+2)u^2\\).</p><p>At fixed \\(a\\), <a href=\"#X018525N00013\">interpolation</a> in \\(Y\\) gives algebraic coefficients \\(p_i(a)\\) of height at most \\(Cu^2((3C_2+2)u^2+\\log(m+2))\\le C(3C_2+3)u^4\\). Interpolate again in \\(X\\) using \\(\\deg p_i\\le m\\). The coefficients are algebraic and have height at most</p><div class=\"formula\">\\(Cu^2\\big(C(3C_2+3)u^4+\\log(m+2)\\big)\\le C\\big(C(3C_2+3)+1\\big)u^6.\\)</div><p>This gives the required nonnegative constant.</p>"
+  },
+  {
+    "id": "X043332N00006",
+    "start": 142,
+    "end": 197,
+    "name": "ModularTori.IntegerModularPolynomials.exists_int",
+    "kind": "Theorem",
+    "title": "Clearing denominators with a controlled integral row",
+    "body": "<p>There is \\(\\kappa\\ge0\\) such that for every \\(N\\ge1\\), writing \\(m=N^4\\), there exist integers \\(a_{ij}\\) for \\(i,j\\in\\mathbf N\\), \\(d\\in\\mathbf N\\) with \\(d\\le m\\) and \\(D\\in\\mathbf N\\) nonzero, satisfying</p><div class=\"formula\">\\(a_{d0}=D,\\qquad a_{dj}=0\\ (1\\le j\\le m),\\qquad\\lvert a_{ij}\\rvert\\le\\exp\\big(\\kappa(m+1)^8\\big).\\)</div><p>For all complex \\(x,y\\) one has</p><div class=\"formula\">\\(\\sum_{0\\le i,j\\le m}a_{ij}x^jy^i=0\\quad\\Longleftrightarrow\\quad \\operatorname{ModRel}_N(x,y).\\)</div>",
+    "proof": "<p>Use <a href=\"#X020693N00015\">existence of a monic modular equation</a> \\(\\Phi\\) of degree at most \\(m\\) in each variable. Choose <a href=\"#X043332N00003\">a generically separable divisor</a> \\(\\Psi\\) with the same zero set. Its outer degree is at most \\(m\\) by divisibility. Swapping variables preserves divisibility and nonvanishing, so <a href=\"#X043332N00002\">the swapped degree criterion</a> bounds each inner degree by \\(m\\) as well. Let \\(d=\\deg_Y\\Psi\\).</p><p>By <a href=\"#X043332N00005\">the height estimate</a>, each coefficient is algebraic with height at most \\(\\kappa_0(m+1)^6\\) for a uniform \\(\\kappa_0\\ge0\\). By <a href=\"#X043332N00004\">coefficient invariance</a> all these coefficients are fixed by every complex field endomorphism, hence <a href=\"#X018539N00013\">rational</a>. Write them \\(r_p\\) for \\(p=(i,j)\\). By <a href=\"#X020691N00020\">the rational height formula</a>, both the absolute numerator and positive denominator of each \\(r_p\\) are at most \\(E=\\exp(\\kappa_0(m+1)^6)\\ge1\\).</p><p>Let \\(S=\\{0,\\dots,m\\}^2\\) and take</p><div class=\"formula\">\\(D=\\prod_{q\\in S}\\operatorname{den}(r_q),\\qquad a_p=\\operatorname{num}(r_p)\\prod_{q\\in S\\setminus\\{p\\}}\\operatorname{den}(r_q).\\)</div><p>Then \\(D\\ne0\\) and \\(a_p=Dr_p\\) on \\(S\\). Monicity of \\(\\Psi\\) gives the asserted row at \\(d\\). For every \\(p\\) the denominator product is bounded by \\(E^{(m+1)^2}\\), and the numerator by the same quantity, so the required bound holds with \\(\\kappa=2\\kappa_0\\). Finally expand first in \\(Y\\), then in \\(X\\), using the two degree bounds. The displayed sum equals \\(D\\Psi(x,y)\\), giving the equivalence.</p>"
+  },
+  {
+    "id": "X043332N00007",
+    "start": 199,
+    "end": 262,
+    "name": "ModularTori.IntegerModularPolynomials.smallModularPolynomials_holds",
+    "kind": "Theorem",
+    "title": "Small integral modular equations",
+    "body": "<p>The <a href=\"#X018548N00019\">small modular polynomial assertion</a> holds. There exist \\(c\\in\\mathbf N\\) and \\(\\Phi_N\\in\\mathbf Z[X,Y]\\) such that for each \\(N\\ge1\\), \\(\\deg_{\\rm tot}\\Phi_N\\le(N+1)^c\\) and the coefficient norm \\(\\lVert\\Phi_N\\rVert_1\\le2^{(N+1)^c}\\). Over \\(\\mathbf C\\) their zero sets are exactly the <a href=\"#X006834N00003\">level \\(N\\) relations</a>. Over any characteristic zero field, \\(\\Phi_N(u,v)=0\\) implies \\(v\\) algebraic over \\(\\mathbf Q(u)\\).</p>",
+    "proof": "<p>Choose the data of <a href=\"#X043332N00006\">the integral row construction</a>, and \\(k\\) with \\(2^k&gt;2(\\kappa+1)\\). For \\(N\\ge1\\) put \\(m=N^4\\), \\(u_0=m+1\\) and take</p><div class=\"formula\">\\(\\Phi_N(X,Y)=\\sum_{0\\le i,j\\le m}a_{ij}X^jY^i,\\qquad c=k+32.\\)</div><p>The value at level zero may be arbitrary. Substituting any pair evaluates the displayed sum term by term, giving the complex relation criterion. The total degree is bounded by \\(2N^4\\le2(N+1)^{k+31}\\le(N+1)^c\\).</p><p>By subadditivity of <a href=\"#X004215N00001\">the coefficient norm</a> and the individual estimates,</p><div class=\"formula\">\\(\\lVert\\Phi_N\\rVert_1\\le u_0^2\\exp(\\kappa u_0^8)\\le\\exp((\\kappa+1)u_0^8),\\)</div><p>since \\(1\\le u_0\\) and \\(u_0^2\\le\\exp(u_0^8)\\). Now \\(u_0\\le(N+1)^4\\) and \\(2(\\kappa+1)\\le(N+1)^k\\). Hence \\(2(\\kappa+1)u_0^8\\le(N+1)^{k+32}\\). Using \\(\\log 2&gt;1/2\\) proves the norm bound.</p><p>In a characteristic zero field take the polynomial \\(\\sum_{i,j\\le m}a_{ij}u^jY^i\\) over \\(\\mathbf Q(u)\\). Its coefficient at \\(Y^d\\) is \\(D\\ne0\\) by the integral row condition and characteristic zero, so it is nonzero. If \\(\\Phi_N(u,v)=0\\) its evaluation at \\(v\\) vanishes, proving the required algebraicity.</p>"
   }
 ]
