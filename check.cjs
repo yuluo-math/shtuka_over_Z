@@ -36,6 +36,19 @@ async function test(){
   assert.equal(edition.revision,revision);
   assert.equal(chapters.length,4);
   assert.equal(fields.length,7);
+  const guideLinks=vm.runInContext('guideLinks',api);
+  assert(guideLinks.size>70,'Missing mathematical references in the shtuka chapters');
+  for(const [key,readers] of guideLinks){
+    const model=await api.moduleData(Number(key.slice(1,7)));
+    assert(model.headers[Number(key.slice(8))-1],key);
+    for(const section of readers)assert(notes.has(section),section);
+  }
+  for(const mode of ['inline','page']){
+    const out=await vm.runInContext("Book.single('X003352N00002','"+mode+"')",api);
+    const body=mode==='inline'?out:out.body;
+    assert.match(body,/<strong class="entry-kind">Notation 1\.1\.2<\/strong>\s*<a class="tag-id" href="#X003352N00002" data-direct [^>]*>\[X003352N00002\]<\/a>/);
+    assert.match(body,/<div class="entry-tools">\s*<details class="source-box"[^>]*>[\s\S]*?data-book-links="out"[^>]*>[\s\S]*?data-book-links="in"/);
+  }
   assert.equal(volumes.length,15);
   assert.equal(volumes.flatMap(v=>v.sections).length,190);
   assert.equal(volumes.flatMap(v=>v.sections).reduce((n,d)=>n+d[2],0),129496);

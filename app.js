@@ -24,7 +24,7 @@ const citePattern = /\[([^\]]+)\]\(([^)]+)\)/g;
 const prose = text => text.replace(citePattern,(_,label,dest)=>dest.startsWith('#')?'<a href="'+dest+'">'+label+'</a>':src(dest,label));
 const plain = s => s.replace(citePattern,'$1').replace(/<[^>]+>/g,'').replace(/&emsp;|&ensp;/g,' ');
 const anchor = (id,title) => '<a href="#'+id+'" class="section-anchor" aria-label="Permalink to '+esc(title)+'">#</a>';
-const notes = new Map(), reverse = new Map(), directory=[];
+const notes = new Map(), reverse = new Map(), guideLinks = new Map(), directory=[];
 function record(id,title,chapter,content=[],label='') {
   if(notes.has(id)) throw Error('Duplicate anchor '+id);
   notes.set(id,{title,chapter});
@@ -32,8 +32,9 @@ function record(id,title,chapter,content=[],label='') {
   for(const line of content) for(const [, ,dest] of line.matchAll(citePattern)) {
     if(!dest.startsWith('#'))continue;
     const key=dest.slice(1);
-    if(!reverse.has(key))reverse.set(key,new Set());
-    reverse.get(key).add(id);
+    const citations=/^X\d{6}N\d{5}$/.test(key)?guideLinks:reverse;
+    if(!citations.has(key))citations.set(key,new Set());
+    citations.get(key).add(id);
   }
 }
 for(const c of chapters) {
@@ -90,11 +91,15 @@ function book(v) {
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
     </summary>
     <div class="book-body">
+      ${n===11?shtukaContents():''}
       ${Book.contents(n)}
-      ${related.length?`<div class="related-notes"><span>Shtukas over ℤ</span>${n===11?'<a href="#shtuka-files">All source folders →</a>':''}${related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join('')}</div>`:''}
+      ${n===15?related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join(''):''}
       <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} overview ${arrow}</a>
     </div>
   </details>`;
+}
+function shtukaContents(){
+  return `<nav class="shtuka-contents" aria-label="Shtukas over ℤ">${chapters.map((c,i)=>`<a href="#${chapterId(c)}"><span>${i+1}</span>${c.title}</a>`).join('')}<a href="#shtuka-files">Lean source files</a></nav>`;
 }
 function home(){
   return mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
@@ -167,7 +172,7 @@ function fieldList(){
   return fields.map(([id,title,def,proof,content],i)=>`
   <section id="${id}" class="field" tabindex="-1">
     <h3><span class="num">${pad(i+1)}</span>${title}${anchor(id,title)}</h3>
-    <p>${prose(content)}</p><div class="pair"><code>${id}</code>
+    <p>${prose(content)}</p><div class="pair">
     ${entryRef('X047635N00006F'+pad(i+1),'Detailed condition')}
     ${src('statement:'+def,'Definition '+def.replace('-','–'))}
     ${proof.split(',').map(range=>src('proof:'+range,'Proof '+range.replace('-','–'))).join('')}</div>
@@ -186,6 +191,7 @@ function reader(chapter) {
     <article>
       <div class="eyebrow">Chapter ${pad(i+1)} <i></i> ${chapter.kind}</div>
       <h1>${chapter.title}</h1><p class="standfirst">${chapter.intro}</p>
+      <div class="book-tools"><span>Editorial draft · awaiting independent review</span>${Book.toolbar()}</div>
       <div class="locator">${src(chapter.source,esc(chapter.name))}${moduleRef(+chapter.module,'Module '+chapter.module)}${chapter.id==='G026'?entryRef('G026','G026 · Main Results'):entryRef('shtuka-files','Shtukas directory')}</div>
       ${chapter.id==='statement'?'<p class="related"><a href="#read-47635">Read the definitions and all seven conditions →</a></p>':chapter.id==='theorem-d'?'<p class="related"><a href="#X051286N00002">Read the detailed proof of Theorem D →</a></p>':chapter.id==='G026'&&edition.notes.X128940N00002?'<p class="related"><a href="#X128940N00002">Read the argument for all three conjuncts →</a></p>':''}
       ${chapter.sections.map(s=>`<section id="${s.id}" tabindex="-1"><h2>${s.title}${anchor(s.id,s.title)}</h2>
@@ -201,7 +207,7 @@ function pageHead(kicker,title,subtitle){
 function volume(v) {
   return `<a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number],esc(v.title),esc(v.scope))+
     `<div class="locator">${src(v.root,v.root)}<span>${units(monograph.volumes[v.number].length,'chapter')}</span><span>${units(monograph.counts[v.number].entries,'entry','entries')}</span>${entryRef('progress','Editorial progress')}</div>`+
-    Book.contents(v.number,true);
+    (v.number===11?shtukaContents():'')+Book.contents(v.number,true);
 }
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');

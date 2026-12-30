@@ -77,6 +77,7 @@ const Book=(()=>{
       const note=(await noteData(i)).find(row=>canon(row.id)===key);
       const all=new Map();
       for(const k of citationKeys(note?.id||key,back))all.set(k,{k,role:'Text'});
+      if(back)for(const k of guideLinks.get(key)||[])all.set(k,{k,role:'Shtukas over ℤ',label:notes.get(k).title});
       if(!back)for(const [label,,,,id] of note?.sources||[])if(id&&isTagKey(canon(id)))all.set(canon(id),{k:canon(id),role:'Source',label});
       const items=back?ins.map(n=>({id:Concordant.address(n),n})):refs.values();
       for(const {id,n,source,token} of items){
@@ -134,13 +135,12 @@ const Book=(()=>{
     const mention=kind==='axiom'?'<p>This assertion is assumed without proof.</p>':'';
     const supplements=here.filter(a=>a!==note).map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${proofPanel(a,a.proof,'Verification',true)}${textPanel(m,a.start,a.end,false,'Lean code')}</section>`).join('');
     return `<section class="mathematical-note book-entry"${key} data-address="${raw}">
-      <div class="book-byline"><a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>
-        <span class="entry-kind">${esc(e.kind)} ${position}</span>${reviewMark(label,q)}</div>
+      <div class="book-byline"><strong class="entry-kind">${esc(e.kind)} ${position}</strong>
+        <a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>${reviewMark(label,q)}</div>
       <${level}>${esc(e.title)}</${level}>
       <div class="note-body">${mention}${e.body}</div>${sharedNotice(e.shared)}
       ${proofMarkup(e,auto,answer,q,authored)}
-      ${showSource}
-      ${linksBox(raw,j,false)}${linksBox(raw,j,true)}
+      <div class="entry-tools">${showSource}${linksBox(raw,j,false)}${linksBox(raw,j,true)}</div>
       <div class="book-foot">${directLink(raw,'Permalink')} ${entryRef(loc(sid,step),'§ '+heading(sid).replace(/^§/,'')+' · '+step)} ${pin(m,e.start,e.end,'Lean source · '+e.start+'–'+e.end)}</div>
       ${pairing}${supplements}</section>`;
   }

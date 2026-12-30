@@ -86,7 +86,7 @@
     "name": "Weights.Rep.coeff_smul",
     "kind": "Theorem",
     "title": "Scaling a coefficient",
-    "body": "<p>For a group \\(G\\) over a field \\(k\\), let \\(\\psi\\colon G\\to k^\\times\\), \\(f\\colon G\\to k\\) and \\(a,c\\in k\\), with \\(\\psi\\) multiplicative. If \\(\\operatorname{Coeff}_\\psi(f,a)\\), then \\(\\operatorname{Coeff}_\\psi(cf,ca)\\).</p>",
+    "body": "<p>Let \\(G\\) be a group and \\(k\\) a field. Let \\(\\psi\\colon G\\to k^\\times\\), \\(f\\colon G\\to k\\) and \\(a,c\\in k\\), with \\(\\psi\\) multiplicative. If \\(\\operatorname{Coeff}_\\psi(f,a)\\), then \\(\\operatorname{Coeff}_\\psi(cf,ca)\\).</p>",
     "proof": "<p>Take the same <a href=\"#X003673N00009\">witness</a> \\(\\mu\\) with \\(E_\\psi(\\mu)=1\\). By <a href=\"#X009066N00007\">scaling evaluation</a>, \\(E_{cf}(x\\mu)=cE_f(x\\mu)=c(aE_\\psi(x))=(ca)E_\\psi(x)\\) for every \\(x\\in k[G]\\).</p>"
   },
   {
@@ -248,5 +248,145 @@
     "title": "Semisimplicity with only the two extreme subspaces",
     "body": "<p>Let \\(G\\) be a group and \\(V\\) a representation over a field \\(k\\). If every subrepresentation \\(S\\) is \\(0\\) or \\(V\\), then the representation is semisimple.</p>",
     "proof": "<p>For \\(S=0\\) take \\(V\\) as invariant complement, and for \\(S=V\\) take \\(0\\). In each case the sum is \\(V\\) and the intersection is zero, so every subrepresentation has an invariant complement.</p>"
+  },
+  {
+    "id": "X009066N00026",
+    "start": 176,
+    "end": 208,
+    "name": "Weights.Rep.exists_chain",
+    "kind": "Theorem",
+    "title": "Realizing a chain length by an operator and a trace coefficient",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field, \\(\\rho\\) a representation on a finite-dimensional \\(k\\)-space \\(V\\), \\(\\psi\\colon G\\to k^\\times\\) a character, and \\(t_\\rho\\) the trace character. There exist \\(n\\in\\mathbb N\\) and \\(\\mu\\in k[G]\\) such that \\(V\\) admits a <a href=\"#X009066N00015\">\\(\\psi\\)-chain</a> of length \\(n\\) and</p><div class=\"formula\">\\(E_\\psi(\\mu)=1,\\qquad \\operatorname{rank}\\rho(\\mu)\\le n,\\qquad \\operatorname{Coeff}_\\psi(t_\\rho,n\\cdot1_k).\\)</div><p>Here \\(E_\\psi\\) and \\(\\rho\\) on the group algebra denote linear extensions.</p>",
+    "proof": "<p>Induct strongly on \\(\\dim_k V\\). If every subrepresentation is zero or all of \\(V\\), the action is <a href=\"#X009066N00025\">semisimple</a>. Put \\(n=\\dim V_\\psi\\). The <a href=\"#X009066N00021\">eigenspace flag</a> gives the chain, a <a href=\"#X003673N00014\">normalized projection</a> gives \\(\\mu\\) with image \\(V_\\psi\\), and the <a href=\"#X003673N00017\">semisimple trace formula</a> gives the coefficient.</p><p>Otherwise choose a nonzero proper subrepresentation \\(S\\) and put \\(W=V/S\\). Since \\(\\dim S+\\dim W=\\dim V\\) and both summands are positive, apply induction to \\(S,W\\), obtaining \\((n,\\mu)\\) and \\((m,\\nu)\\) respectively. <a href=\"#X009066N00024\">Concatenation</a> gives length \\(n+m\\), and <a href=\"#X003673N00006\">multiplicativity</a> gives \\(E_\\psi(\\mu\\nu)=1\\).</p><p>Write \\(i\\colon S\\to V\\) for inclusion and \\(q\\colon V\\to W\\) for projection. Equivariance on group elements extends by linearity to \\(\\rho(x)i=i\\rho_S(x)\\) and \\(q\\rho(x)=\\rho_W(x)q\\) for all \\(x\\in k[G]\\). Choose a linear right inverse \\(s\\) of the surjection \\(q\\). For \\(v\\in V\\), the vector \\(u=\\rho(\\nu)v-sq\\rho(\\nu)v\\) lies in \\(S\\). Consequently</p><div class=\"formula\">\\(\\rho(\\mu\\nu)v=i\\rho_S(\\mu)u+\\rho(\\mu)s\\rho_W(\\nu)qv.\\)</div><p>The image is contained in \\(i(\\operatorname{im}\\rho_S(\\mu))+\\rho(\\mu)s(\\operatorname{im}\\rho_W(\\nu))\\). A linear image cannot increase dimension, and the dimension of the sum is at most the sum of dimensions, hence at most \\(n+m\\).</p><p>Finally <a href=\"#X009066N00023\">character additivity</a> identifies \\(t_\\rho\\) with \\(t_{\\rho_S}+t_{\\rho_W}\\). The first summand is a <a href=\"#X009066N00006\">class function</a>, so <a href=\"#X003673N00010\">addition of coefficients</a> applied to the two inductive coefficients gives \\((n+m)\\cdot1_k\\). This proves all four requirements.</p>"
+  },
+  {
+    "id": "X009066N00027",
+    "start": 210,
+    "end": 212,
+    "name": "Weights.Rep.coeff_character",
+    "kind": "Theorem",
+    "title": "The multiplicity is a coefficient of the character",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field, \\(\\rho\\) a finite-dimensional \\(k\\)-representation and \\(\\psi\\colon G\\to k^\\times\\) a character. The <a href=\"#X003673N00009\">coefficient</a> of \\(t_\\rho\\) for \\(\\psi\\) exists and equals \\(m_\\rho(\\psi)\\cdot1_k\\).</p>",
+    "proof": "<p>Take \\(n,\\mu\\) from the <a href=\"#X009066N00026\">simultaneous construction</a>. Its chain gives \\(n\\le m_\\rho(\\psi)\\) by <a href=\"#X009066N00018\">the supremum bound</a>. Apply the <a href=\"#X009066N00016\">rank estimate</a> to a <a href=\"#X009066N00019\">maximal length chain</a> and this normalized \\(\\mu\\). It yields \\(m_\\rho(\\psi)\\le\\operatorname{rank}\\rho(\\mu)\\le n\\). Thus \\(n=m_\\rho(\\psi)\\) as natural numbers. Substitution into the constructed coefficient gives the claim, with uniqueness by <a href=\"#X009066N00006\">cyclicity of the character</a> and <a href=\"#X009066N00011\">coefficient uniqueness</a>.</p>"
+  },
+  {
+    "id": "X009066N00028",
+    "start": 214,
+    "end": 218,
+    "name": "Weights.Rep.multiplicityOf_pos_iff",
+    "kind": "Theorem",
+    "title": "Detecting positive multiplicity",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field, \\(\\rho\\) a representation on a finite-dimensional \\(k\\)-space \\(V\\) and \\(\\psi\\colon G\\to k^\\times\\) a character. Then \\(m_\\rho(\\psi)&gt;0\\) precisely when there are subrepresentations \\(A\\subsetneq B\\) with \\(\\rho(g)v-\\psi(g)v\\in A\\) for every \\(g\\in G\\) and \\(v\\in B\\).</p>",
+    "proof": "<p>If \\(m_\\rho(\\psi)&gt;0\\), a <a href=\"#X009066N00019\">chain attaining it</a> has a first pair, which meets the conditions. Conversely, the given pair alone is a chain of length one, since there are no distinct ordered indices to compare. Thus <a href=\"#X009066N00018\">the length bound</a> gives \\(1\\le m_\\rho(\\psi)\\).</p>"
+  },
+  {
+    "id": "X009066N00029",
+    "start": 220,
+    "end": 229,
+    "name": "Weights.Rep.isRoot_of_multiplicityOf_pos",
+    "kind": "Theorem",
+    "title": "Eigenvalues forced by a scalar subquotient",
+    "body": "<p>Let \\(G\\) be a group and \\(k\\) a field. Let \\(\\rho\\) be a representation on a finite-dimensional \\(k\\)-space \\(V\\) and \\(\\psi\\colon G\\to k^\\times\\) a character. If \\(m_\\rho(\\psi)&gt;0\\), then for each \\(\\sigma\\in G\\) the element \\(\\psi(\\sigma)\\) is a root of the characteristic polynomial of \\(\\rho(\\sigma)\\).</p>",
+    "proof": "<p>Take \\(A\\subsetneq B\\) as in <a href=\"#X009066N00028\">the positive multiplicity criterion</a> and \\(v\\in B\\setminus A\\). Put \\(T=\\rho(\\sigma)-\\psi(\\sigma)I\\). We have \\(Tv\\in A\\) and \\(T(A)\\subseteq A\\) by stability. If \\(T\\) were injective, its restriction to the finite-dimensional \\(A\\) would also be injective and therefore surjective. Some \\(w\\in A\\) would then satisfy \\(Tw=Tv\\), forcing \\(w=v\\) and contradicting \\(v\\notin A\\). Hence \\(\\ker T\\ne0\\), so \\(\\psi(\\sigma)\\) is an eigenvalue and therefore a root of the characteristic polynomial.</p>"
+  },
+  {
+    "id": "X009066N00030",
+    "start": 231,
+    "end": 232,
+    "name": "Weights.Rep.finrank_part_le",
+    "kind": "Theorem",
+    "title": "The simultaneous eigenspace gives a lower bound",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field, \\(\\rho\\) a representation on a finite-dimensional \\(k\\)-space \\(V\\) and \\(\\psi\\colon G\\to k^\\times\\) a character. Then \\(\\dim_k V_\\psi\\le m_\\rho(\\psi)\\), where \\(V_\\psi\\) is the common eigenspace for \\(\\psi\\).</p>",
+    "proof": "<p>The <a href=\"#X009066N00021\">basis flag construction</a> gives a \\(\\psi\\)-chain of length \\(\\dim V_\\psi\\). Apply the <a href=\"#X009066N00018\">length bound</a> to that chain.</p>"
+  },
+  {
+    "id": "X009066N00031",
+    "start": 234,
+    "end": 237,
+    "name": "Weights.Rep.multiplicityOf_semisimple",
+    "kind": "Theorem",
+    "title": "Multiplicity in a semisimple representation",
+    "body": "<p>Let \\(G\\) be a group and \\(\\rho\\) a semisimple representation on a finite-dimensional space \\(V\\) over a field \\(k\\). For every character \\(\\psi\\colon G\\to k^\\times\\) one has \\(m_\\rho(\\psi)=\\dim_k V_\\psi\\).</p>",
+    "proof": "<p>Take a <a href=\"#X003673N00014\">normalized group algebra element</a> \\(\\mu\\) acting as a projection onto the common eigenspace \\(V_\\psi\\). Since \\(E_\\psi(\\mu)=1\\), the <a href=\"#X009066N00016\">rank bound</a> on an <a href=\"#X009066N00019\">attaining chain</a> gives \\(m_\\rho(\\psi)\\le\\operatorname{rank}\\rho(\\mu)=\\dim V_\\psi\\). The <a href=\"#X009066N00030\">eigenspace lower bound</a> gives the other inequality.</p>"
+  },
+  {
+    "id": "X009066N00032",
+    "start": 241,
+    "end": 248,
+    "name": "Weights.Rep.multiplicityOf_map",
+    "kind": "Theorem",
+    "title": "Transport of multiplicities in characteristic zero",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field of characteristic zero, \\(j\\colon k\\hookrightarrow k'\\) a field embedding, and \\(\\rho,\\tau\\) finite-dimensional representations of \\(G\\) over \\(k,k'\\) respectively. If \\(t_\\tau(g)=j(t_\\rho(g))\\) for every \\(g\\in G\\), then for every character \\(\\psi\\colon G\\to k^\\times\\) one has \\(m_\\tau(j\\circ\\psi)=m_\\rho(\\psi)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009066N00013\">change of coefficient field</a> to <a href=\"#X009066N00027\">the trace coefficient of \\(\\rho\\)</a>. The character hypothesis gives a coefficient \\(j(m_\\rho(\\psi)\\cdot1_k)\\) of \\(t_\\tau\\) for \\(j\\circ\\psi\\). The <a href=\"#X009066N00027\">trace formula</a> for \\(\\tau\\) gives \\(m_\\tau(j\\circ\\psi)\\cdot1_{k'}\\) for the same coefficient. These agree by <a href=\"#X009066N00011\">uniqueness</a> since \\(t_\\tau\\) is <a href=\"#X009066N00006\">cyclic</a>. The latter integer image also equals \\(j(m_\\tau(j\\circ\\psi)\\cdot1_k)\\). Cancel \\(j\\) by injectivity and then use characteristic zero in \\(k\\) to recover equality of natural numbers.</p>"
+  },
+  {
+    "id": "X009066N00033",
+    "start": 250,
+    "end": 252,
+    "name": "Weights.Rep.multiplicityOf_congr",
+    "kind": "Theorem",
+    "title": "Multiplicity depends only on the character",
+    "body": "<p>Let \\(G\\) be a group and \\(k\\) a field of characteristic zero. If two finite-dimensional \\(k\\)-representations \\(\\tau,\\rho\\) of \\(G\\) satisfy \\(t_\\tau(g)=t_\\rho(g)\\) for all \\(g\\in G\\), then \\(m_\\tau(\\psi)=m_\\rho(\\psi)\\) for every character \\(\\psi\\colon G\\to k^\\times\\).</p>",
+    "proof": "<p>Use <a href=\"#X009066N00032\">transport of multiplicities</a> with the identity embedding of \\(k\\). Its composition with \\(\\psi\\) is \\(\\psi\\) itself.</p>"
+  },
+  {
+    "id": "X009066N00034",
+    "start": 254,
+    "end": 259,
+    "name": "Weights.Rep.multiplicityOf_add",
+    "kind": "Theorem",
+    "title": "An additive character identity gives additive multiplicities",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field of characteristic zero and \\(\\rho,\\rho',\\tau\\) finite-dimensional \\(k\\)-representations. If \\(t_\\tau(g)=t_\\rho(g)+t_{\\rho'}(g)\\) for every \\(g\\in G\\), then for every character \\(\\psi\\colon G\\to k^\\times\\),</p><div class=\"formula\">\\(m_\\tau(\\psi)=m_\\rho(\\psi)+m_{\\rho'}(\\psi).\\)</div>",
+    "proof": "<p>The <a href=\"#X009066N00027\">trace coefficients</a> for \\(\\rho,\\rho'\\) add by <a href=\"#X003673N00010\">coefficient addition</a> since \\(t_\\rho\\) is <a href=\"#X009066N00006\">cyclic</a>. By the given identity the result is a coefficient of \\(t_\\tau\\). This character is cyclic too, so <a href=\"#X009066N00011\">uniqueness</a> identifies the sum with the trace coefficient of \\(\\tau\\). The equality in \\(k\\) is the image of the claimed natural number identity, which follows by characteristic zero.</p>"
+  },
+  {
+    "id": "X009066N00035",
+    "start": 261,
+    "end": 267,
+    "name": "Weights.Rep.multiplicityOf_sum",
+    "kind": "Theorem",
+    "title": "Multiplicity for a finite sum of characters",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field of characteristic zero and \\(S\\) a finite subset of a set \\(I\\). Let \\(\\rho_i\\) for \\(i\\in I\\) and \\(\\tau\\) be finite-dimensional \\(k\\)-representations, possibly on different spaces. If \\(t_\\tau(g)=\\sum_{i\\in S}t_{\\rho_i}(g)\\) for every \\(g\\in G\\), then</p><div class=\"formula\">\\(m_\\tau(\\psi)=\\sum_{i\\in S}m_{\\rho_i}(\\psi)\\qquad(\\psi\\colon G\\to k^\\times\\text{ a character}).\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X009066N00012\">finite combination formula</a> with all scalars \\(1\\) to the <a href=\"#X009066N00006\">cyclic characters</a> \\(t_{\\rho_i}\\) and their <a href=\"#X009066N00027\">multiplicity coefficients</a>. Substitute \\(t_\\tau\\) for the sum. By <a href=\"#X009066N00011\">uniqueness</a> for this cyclic character the resulting coefficient equals the image of \\(m_\\tau(\\psi)\\) in \\(k\\). The embedding of natural numbers in \\(k\\) preserves finite sums and is injective, proving the formula.</p>"
+  },
+  {
+    "id": "X009066N00036",
+    "start": 269,
+    "end": 276,
+    "name": "Weights.Rep.multiplicityOf_twist",
+    "kind": "Theorem",
+    "title": "Invariance of multiplicity under simultaneous twisting",
+    "body": "<p>Let \\(G\\) be a group, \\(k\\) a field of characteristic zero, \\(\\rho,\\tau\\) finite-dimensional \\(k\\)-representations and \\(\\phi\\colon G\\to k^\\times\\) a character. If \\(t_\\tau(g)=\\phi(g)t_\\rho(g)\\) for every \\(g\\in G\\), then \\(m_\\tau(\\phi\\psi)=m_\\rho(\\psi)\\) for every character \\(\\psi\\colon G\\to k^\\times\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009066N00014\">twisting of coefficients</a> to the <a href=\"#X009066N00027\">trace coefficient</a> of \\(\\rho\\) for \\(\\psi\\). The assumed identity makes this a coefficient of \\(t_\\tau\\) for \\(\\phi\\psi\\). As \\(t_\\tau\\) is <a href=\"#X009066N00006\">cyclic</a>, <a href=\"#X009066N00011\">uniqueness</a> identifies it with the image of \\(m_\\tau(\\phi\\psi)\\) in \\(k\\). Injectivity on natural numbers in characteristic zero gives the conclusion.</p>"
+  },
+  {
+    "id": "X009066N00037",
+    "start": 282,
+    "end": 282,
+    "name": "Weights.Rep.overClosure_apply",
+    "kind": "Theorem",
+    "title": "Action after passage to the algebraic closure",
+    "body": "<p>For a prime \\(\\ell\\), a group \\(G\\) and a representation \\(\\rho\\) on a \\(\\mathbb Q_\\ell\\)-space \\(T\\), write \\(F=\\overline{\\mathbb Q}_\\ell\\) and \\(\\rho_F\\) for its <a href=\"#X006662N00008\">scalar extension</a> to \\(F\\otimes_{\\mathbb Q_\\ell}T\\). Then for each \\(g\\in G\\), \\(\\rho_F(g)=1\\otimes\\rho(g)\\).</p>",
+    "proof": "<p>The extended action is the composite of \\(\\rho\\) with extension of endomorphisms. Evaluating at \\(g\\) gives the map \\(a\\otimes v\\mapsto a\\otimes\\rho(g)v\\), which is the stated operator.</p>"
+  },
+  {
+    "id": "X009066N00038",
+    "start": 284,
+    "end": 286,
+    "name": "Weights.Rep.character_overClosure",
+    "kind": "Theorem",
+    "title": "Character after scalar extension",
+    "body": "<p>Let \\(\\ell\\) be prime, \\(G\\) a group, \\(T\\) a finite-dimensional \\(\\mathbb Q_\\ell\\)-space and \\(\\rho\\) a representation on \\(T\\). For \\(j\\colon\\mathbb Q_\\ell\\hookrightarrow F=\\overline{\\mathbb Q}_\\ell\\) and \\(g\\in G\\), \\(t_{\\rho_F}(g)=j(t_\\rho(g))\\).</p>",
+    "proof": "<p>By <a href=\"#X009066N00037\">the extended action formula</a> the character on the left is the trace of \\(1\\otimes\\rho(g)\\). In a basis extended from \\(T\\) the matrix entries are the images under \\(j\\) of those of \\(\\rho(g)\\). Summing the diagonal entries commutes with \\(j\\), which proves the trace comparison.</p>"
+  },
+  {
+    "id": "X009066N00039",
+    "start": 288,
+    "end": 290,
+    "name": "Weights.Rep.charpoly_overClosure",
+    "kind": "Theorem",
+    "title": "Characteristic polynomial after scalar extension",
+    "body": "<p>Let \\(\\ell\\) be prime, \\(G\\) a group, \\(\\rho\\) a representation on a finite-dimensional \\(\\mathbb Q_\\ell\\)-space \\(T\\), and \\(j\\colon\\mathbb Q_\\ell\\hookrightarrow F=\\overline{\\mathbb Q}_\\ell\\). For all \\(g\\in G\\),</p><div class=\"formula\">\\(\\operatorname{charpoly}(\\rho_F(g))=j_*\\operatorname{charpoly}(\\rho(g)),\\)</div><p>where \\(j_*\\) acts coefficientwise.</p>",
+    "proof": "<p>Use <a href=\"#X009066N00037\">the action formula</a> and a basis of \\(T\\). If \\(A\\) represents \\(\\rho(g)\\), then \\(j(A)\\) represents the extended operator in the extended basis. Applying \\(j_*\\) to \\(\\det(XI-A)\\) gives \\(\\det(XI-j(A))\\), since the determinant is a sum of signed products. This is exactly the characteristic polynomial on the left.</p>"
   }
 ]

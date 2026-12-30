@@ -18,5 +18,325 @@
     "title": "Evaluation of a lattice valuation",
     "body": "<p>For a <a href=\"#X003682N00001\">valuation</a> v on a lattice, v(x) denotes its real value at x.</p>",
     "proof": "<p>Use the evaluation function stored in the valuation.</p>"
+  },
+  {
+    "id": "X003682N00003",
+    "start": 16,
+    "end": 16,
+    "name": "AbelianMotives.Flags.Val.gap",
+    "kind": "Definition",
+    "title": "The directed gap of a valuation",
+    "body": "<p>Let \\(V\\) be a lattice and \\(v:V\\to\\mathbb R\\) a <a href=\"#X003682N00001\">valuation</a>, so \\(v\\) is monotone and \\(v(x\\wedge y)+v(x\\vee y)=v(x)+v(y)\\). Define the gap from \\(x\\) to \\(y\\) by</p><div class=\"formula\">\\(g_v(x,y)=v(x)-v(x\\wedge y).\\)</div><p>It measures the decrease in value when \\(x\\) is replaced by its common part with \\(y\\). The order of the arguments matters.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003682N00004",
+    "start": 17,
+    "end": 17,
+    "name": "AbelianMotives.Flags.Val.d1",
+    "kind": "Definition",
+    "title": "Symmetrizing the gap",
+    "body": "<p>Let \\(v\\) be a <a href=\"#X003682N00001\">valuation</a> on a lattice \\(V\\). For \\(x,y\\in V\\) set</p><div class=\"formula\">\\(d_v(x,y)=g_v(x,y)+g_v(y,x).\\)</div><p>This construction counts both <a href=\"#X003682N00003\">directed gaps</a>. It allows zero distance between distinct elements when the valuation is constant on a nontrivial interval.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003682N00005",
+    "start": 19,
+    "end": 19,
+    "name": "AbelianMotives.Flags.Val.gap_eq",
+    "kind": "Theorem",
+    "title": "The meet expression for a gap",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and all \\(x,y\\in V\\), \\(g_v(x,y)=v(x)-v(x\\wedge y)\\).</p>",
+    "proof": "<p>By <a href=\"#X003682N00003\">definition</a>, the gap subtracts the value on the meet from the value on the first argument. Evaluating it at \\(x,y\\) gives the identity.</p>"
+  },
+  {
+    "id": "X003682N00006",
+    "start": 20,
+    "end": 21,
+    "name": "AbelianMotives.Flags.Val.gap_eq_sup",
+    "kind": "Theorem",
+    "title": "The join expression for a gap",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\),</p><div class=\"formula\">\\(g_v(x,y)=v(x\\vee y)-v(y).\\)</div>",
+    "proof": "<p>The <a href=\"#X003682N00001\">valuation identity</a> gives \\(v(x)+v(y)=v(x\\wedge y)+v(x\\vee y)\\). Subtracting \\(v(x\\wedge y)+v(y)\\) yields the result by the <a href=\"#X003682N00005\">meet expression</a>.</p>"
+  },
+  {
+    "id": "X003682N00007",
+    "start": 22,
+    "end": 22,
+    "name": "AbelianMotives.Flags.Val.gap_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity of the gap",
+    "body": "<p>For every valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(0\\le g_v(x,y)\\).</p>",
+    "proof": "<p>As \\(x\\wedge y\\le x\\), monotonicity gives \\(v(x\\wedge y)\\le v(x)\\). Subtract \\(v(x\\wedge y)\\) and apply the <a href=\"#X003682N00005\">meet expression</a>.</p>"
+  },
+  {
+    "id": "X003682N00008",
+    "start": 23,
+    "end": 24,
+    "name": "AbelianMotives.Flags.Val.gap_self",
+    "kind": "Theorem",
+    "title": "The gap on the diagonal",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and \\(x\\in V\\), \\(g_v(x,x)=0\\).</p>",
+    "proof": "<p>By the <a href=\"#X003682N00005\">meet expression</a> and idempotence, \\(g_v(x,x)=v(x)-v(x\\wedge x)=v(x)-v(x)=0\\).</p>"
+  },
+  {
+    "id": "X003682N00009",
+    "start": 25,
+    "end": 26,
+    "name": "AbelianMotives.Flags.Val.gap_inf",
+    "kind": "Theorem",
+    "title": "Restriction of the second argument to the meet",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). For every \\(x,y\\in V\\), \\(g_v(x,x\\wedge y)=g_v(x,y)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X003682N00005\">meet expression</a> to both sides. Their subtracted terms agree because \\(x\\wedge(x\\wedge y)=(x\\wedge x)\\wedge y=x\\wedge y\\).</p>"
+  },
+  {
+    "id": "X003682N00010",
+    "start": 27,
+    "end": 28,
+    "name": "AbelianMotives.Flags.Val.gap_of_le",
+    "kind": "Theorem",
+    "title": "Vanishing in increasing order",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). Whenever \\(x,y\\in V\\) satisfy \\(x\\le y\\), one has \\(g_v(x,y)=0\\).</p>",
+    "proof": "<p>The hypothesis gives \\(x\\wedge y=x\\). Substitution into the <a href=\"#X003682N00005\">meet expression</a> leaves \\(v(x)-v(x)=0\\).</p>"
+  },
+  {
+    "id": "X003682N00011",
+    "start": 29,
+    "end": 30,
+    "name": "AbelianMotives.Flags.Val.gap_of_ge",
+    "kind": "Theorem",
+    "title": "The gap in decreasing order",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). Whenever \\(x,y\\in V\\) satisfy \\(y\\le x\\), one has \\(g_v(x,y)=v(x)-v(y)\\).</p>",
+    "proof": "<p>Now \\(x\\wedge y=y\\), so the <a href=\"#X003682N00005\">meet expression</a> reads \\(g_v(x,y)=v(x)-v(y)\\).</p>"
+  },
+  {
+    "id": "X003682N00012",
+    "start": 31,
+    "end": 33,
+    "name": "AbelianMotives.Flags.Val.gap_mono_left",
+    "kind": "Theorem",
+    "title": "Increasing the first argument",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\) and let \\(x,y,z\\in V\\). If \\(x\\le y\\), then \\(g_v(x,z)\\le g_v(y,z)\\).</p>",
+    "proof": "<p>Since \\(x\\vee z\\le y\\vee z\\), monotonicity gives \\(v(x\\vee z)\\le v(y\\vee z)\\). Subtract \\(v(z)\\) and use the <a href=\"#X003682N00006\">join expression</a> twice.</p>"
+  },
+  {
+    "id": "X003682N00013",
+    "start": 34,
+    "end": 35,
+    "name": "AbelianMotives.Flags.Val.gap_anti_right",
+    "kind": "Theorem",
+    "title": "Increasing the second argument",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\) and let \\(x,y,z\\in V\\). If \\(y\\le z\\), then \\(g_v(x,z)\\le g_v(x,y)\\).</p>",
+    "proof": "<p>One has \\(x\\wedge y\\le x\\wedge z\\), so \\(v(x\\wedge y)\\le v(x\\wedge z)\\). Subtraction from \\(v(x)\\) reverses the inequality, yielding the claim by the <a href=\"#X003682N00005\">meet expression</a>.</p>"
+  },
+  {
+    "id": "X003682N00014",
+    "start": 36,
+    "end": 37,
+    "name": "AbelianMotives.Flags.Val.gap_mono",
+    "kind": "Theorem",
+    "title": "Joint order comparison of directed gaps",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\) and \\(x,y,z,w\\in V\\). If \\(x\\le z\\) and \\(w\\le y\\), then \\(g_v(x,y)\\le g_v(z,w)\\).</p>",
+    "proof": "<p>First <a href=\"#X003682N00013\">decrease the second argument</a> from \\(y\\) to \\(w\\), obtaining \\(g_v(x,y)\\le g_v(x,w)\\). Then <a href=\"#X003682N00012\">increase the first</a> from \\(x\\) to \\(z\\) to get \\(g_v(x,w)\\le g_v(z,w)\\).</p>"
+  },
+  {
+    "id": "X003682N00015",
+    "start": 38,
+    "end": 38,
+    "name": "AbelianMotives.Flags.Val.sub_le_gap",
+    "kind": "Theorem",
+    "title": "A valuation difference is bounded by the gap",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(v(x)-v(y)\\le g_v(x,y)\\).</p>",
+    "proof": "<p>The inequality \\(x\\wedge y\\le y\\) implies \\(v(x\\wedge y)\\le v(y)\\). Subtracting both sides from \\(v(x)\\) gives \\(v(x)-v(y)\\le v(x)-v(x\\wedge y)\\), which is the <a href=\"#X003682N00005\">directed gap</a>.</p>"
+  },
+  {
+    "id": "X003682N00016",
+    "start": 39,
+    "end": 42,
+    "name": "AbelianMotives.Flags.Val.gap_triangle",
+    "kind": "Theorem",
+    "title": "The directed triangle inequality",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and any \\(x,y,z\\in V\\),</p><div class=\"formula\">\\(g_v(x,z)\\le g_v(x,y)+g_v(y,z).\\)</div>",
+    "proof": "<p>Apply <a href=\"#X003682N00014\">joint order comparison</a> to \\(x\\le x\\vee y\\) and \\(y\\wedge z\\le z\\). This bounds the left side by \\(g_v(x\\vee y,y\\wedge z)\\). As \\(y\\wedge z\\le y\\le x\\vee y\\), the <a href=\"#X003682N00011\">decreasing order formula</a> identifies this with</p><div class=\"formula\">\\(v(x\\vee y)-v(y\\wedge z)=(v(x\\vee y)-v(y))+(v(y)-v(y\\wedge z)).\\)</div><p>Apply the <a href=\"#X003682N00006\">join formula</a> to the first difference and the <a href=\"#X003682N00005\">meet formula</a> to the second.</p>"
+  },
+  {
+    "id": "X003682N00017",
+    "start": 43,
+    "end": 46,
+    "name": "AbelianMotives.Flags.Val.gap_inf_right_le",
+    "kind": "Theorem",
+    "title": "Meeting both arguments on the right",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y,z\\in V\\),</p><div class=\"formula\">\\(g_v(x\\wedge z,y\\wedge z)\\le g_v(x,y).\\)</div>",
+    "proof": "<p>By associativity, commutativity and idempotence, \\((x\\wedge z)\\wedge(y\\wedge z)=(x\\wedge z)\\wedge y\\). Hence the <a href=\"#X003682N00005\">meet expression</a> identifies the left side with \\(g_v(x\\wedge z,y)\\). Since \\(x\\wedge z\\le x\\), <a href=\"#X003682N00012\">monotonicity in the first argument</a> gives the inequality.</p>"
+  },
+  {
+    "id": "X003682N00018",
+    "start": 47,
+    "end": 50,
+    "name": "AbelianMotives.Flags.Val.gap_sup_right_le",
+    "kind": "Theorem",
+    "title": "Joining both arguments on the right",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y,z\\in V\\),</p><div class=\"formula\">\\(g_v(x\\vee z,y\\vee z)\\le g_v(x,y).\\)</div>",
+    "proof": "<p>The identity \\((x\\vee z)\\vee(y\\vee z)=x\\vee(y\\vee z)\\) and the <a href=\"#X003682N00006\">join expression</a> show that the left side equals \\(g_v(x,y\\vee z)\\). Since \\(y\\le y\\vee z\\), the <a href=\"#X003682N00013\">order reversal in the second argument</a> bounds this by \\(g_v(x,y)\\).</p>"
+  },
+  {
+    "id": "X003682N00019",
+    "start": 51,
+    "end": 52,
+    "name": "AbelianMotives.Flags.Val.gap_inf_left_le",
+    "kind": "Theorem",
+    "title": "Meeting both arguments on the left",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). For \\(x,y,z\\in V\\), \\(g_v(x\\wedge y,x\\wedge z)\\le g_v(y,z)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X003682N00017\">right meet estimate</a> to \\(y,z\\) with common factor \\(x\\). Commuting \\(y\\wedge x\\) and \\(z\\wedge x\\) gives the two meets in the statement.</p>"
+  },
+  {
+    "id": "X003682N00020",
+    "start": 53,
+    "end": 54,
+    "name": "AbelianMotives.Flags.Val.gap_sup_left_le",
+    "kind": "Theorem",
+    "title": "Joining both arguments on the left",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). For \\(x,y,z\\in V\\), \\(g_v(x\\vee y,x\\vee z)\\le g_v(y,z)\\).</p>",
+    "proof": "<p>By the <a href=\"#X003682N00018\">right join estimate</a>, \\(g_v(y\\vee x,z\\vee x)\\le g_v(y,z)\\). Commutativity of the join gives the required form.</p>"
+  },
+  {
+    "id": "X003682N00021",
+    "start": 55,
+    "end": 56,
+    "name": "AbelianMotives.Flags.Val.gap_inf_le",
+    "kind": "Theorem",
+    "title": "The gap between two meets",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and any \\(x,y,z,w\\in V\\),</p><div class=\"formula\">\\(g_v(x\\wedge y,z\\wedge w)\\le g_v(x,z)+g_v(y,w).\\)</div>",
+    "proof": "<p>Use the <a href=\"#X003682N00016\">directed triangle inequality</a> with intermediate element \\(x\\wedge w\\). The first gap \\(g_v(x\\wedge y,x\\wedge w)\\) is at most \\(g_v(y,w)\\) by the <a href=\"#X003682N00019\">left meet estimate</a>. The second gap \\(g_v(x\\wedge w,z\\wedge w)\\) is at most \\(g_v(x,z)\\) by the <a href=\"#X003682N00017\">right meet estimate</a>. Add these bounds and commute the summands.</p>"
+  },
+  {
+    "id": "X003682N00022",
+    "start": 57,
+    "end": 58,
+    "name": "AbelianMotives.Flags.Val.gap_sup_le",
+    "kind": "Theorem",
+    "title": "The gap between two joins",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and any \\(x,y,z,w\\in V\\),</p><div class=\"formula\">\\(g_v(x\\vee y,z\\vee w)\\le g_v(x,z)+g_v(y,w).\\)</div>",
+    "proof": "<p>Insert \\(x\\vee w\\) in the <a href=\"#X003682N00016\">directed triangle inequality</a>. The <a href=\"#X003682N00020\">left join estimate</a> bounds \\(g_v(x\\vee y,x\\vee w)\\) by \\(g_v(y,w)\\), while the <a href=\"#X003682N00018\">right join estimate</a> bounds \\(g_v(x\\vee w,z\\vee w)\\) by \\(g_v(x,z)\\). Summing proves the claim.</p>"
+  },
+  {
+    "id": "X003682N00023",
+    "start": 59,
+    "end": 61,
+    "name": "AbelianMotives.Flags.Val.gap_add_source",
+    "kind": "Theorem",
+    "title": "Subadditivity in the source",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y,z\\in V\\), \\(g_v(x\\vee y,z)\\le g_v(x,z)+g_v(y,z)\\).</p>",
+    "proof": "<p>Use the <a href=\"#X003682N00022\">two-join estimate</a> with both target elements equal to \\(z\\). Idempotence gives \\(z\\vee z=z\\), proving the assertion.</p>"
+  },
+  {
+    "id": "X003682N00024",
+    "start": 62,
+    "end": 64,
+    "name": "AbelianMotives.Flags.Val.gap_add_target",
+    "kind": "Theorem",
+    "title": "Subadditivity in the target",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y,z\\in V\\), \\(g_v(x,y\\wedge z)\\le g_v(x,y)+g_v(x,z)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X003682N00021\">two-meet estimate</a> with sources \\(x,x\\) and targets \\(y,z\\). The source meet equals \\(x\\), giving the result.</p>"
+  },
+  {
+    "id": "X003682N00025",
+    "start": 65,
+    "end": 65,
+    "name": "AbelianMotives.Flags.Val.d1_eq",
+    "kind": "Theorem",
+    "title": "Distance as a sum of ordered gaps",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(d_v(x,y)=g_v(x,y)+g_v(y,x)\\).</p>",
+    "proof": "<p>Expand the <a href=\"#X003682N00004\">symmetrized gap</a> at \\(x,y\\). Its two summands are exactly the gaps in the stated orders.</p>"
+  },
+  {
+    "id": "X003682N00026",
+    "start": 66,
+    "end": 66,
+    "name": "AbelianMotives.Flags.Val.gap_le_d1",
+    "kind": "Theorem",
+    "title": "Each gap is bounded by the distance",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(g_v(x,y)\\le d_v(x,y)\\).</p>",
+    "proof": "<p>The <a href=\"#X003682N00025\">distance formula</a> adds \\(g_v(y,x)\\) to \\(g_v(x,y)\\), and this added term is <a href=\"#X003682N00007\">nonnegative</a>.</p>"
+  },
+  {
+    "id": "X003682N00027",
+    "start": 67,
+    "end": 69,
+    "name": "AbelianMotives.Flags.Val.d1_eq_sub",
+    "kind": "Theorem",
+    "title": "Distance as a difference of values",
+    "body": "<p>Let \\(v\\) be a valuation on a lattice \\(V\\). For any \\(x,y\\in V\\),</p><div class=\"formula\">\\(d_v(x,y)=v(x\\vee y)-v(x\\wedge y).\\)</div>",
+    "proof": "<p>In the <a href=\"#X003682N00025\">sum of gaps</a>, use the <a href=\"#X003682N00006\">join formula</a> for \\(g_v(x,y)\\) and the <a href=\"#X003682N00005\">meet formula</a> for \\(g_v(y,x)\\). Their sum is \\(v(x\\vee y)-v(y)+v(y)-v(y\\wedge x)\\). Cancel the middle terms and commute the meet.</p>"
+  },
+  {
+    "id": "X003682N00028",
+    "start": 70,
+    "end": 71,
+    "name": "AbelianMotives.Flags.Val.d1_comm",
+    "kind": "Theorem",
+    "title": "Symmetry of the distance",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(d_v(x,y)=d_v(y,x)\\).</p>",
+    "proof": "<p>In the <a href=\"#X003682N00027\">difference formula</a>, both \\(x\\vee y\\) and \\(x\\wedge y\\) remain unchanged when \\(x,y\\) are interchanged. Their valuation difference is therefore symmetric.</p>"
+  },
+  {
+    "id": "X003682N00029",
+    "start": 72,
+    "end": 73,
+    "name": "AbelianMotives.Flags.Val.d1_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity of the distance",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x,y\\in V\\), \\(0\\le d_v(x,y)\\).</p>",
+    "proof": "<p>Combine <a href=\"#X003682N00007\">gap nonnegativity</a> with the <a href=\"#X003682N00026\">gap bound</a> to get \\(0\\le g_v(x,y)\\le d_v(x,y)\\).</p>"
+  },
+  {
+    "id": "X003682N00030",
+    "start": 74,
+    "end": 75,
+    "name": "AbelianMotives.Flags.Val.d1_self",
+    "kind": "Theorem",
+    "title": "Self-distance vanishes",
+    "body": "<p>For a valuation \\(v\\) on a lattice \\(V\\) and \\(x\\in V\\), \\(d_v(x,x)=0\\).</p>",
+    "proof": "<p>In the <a href=\"#X003682N00025\">sum of gaps</a> both terms equal \\(g_v(x,x)\\), which is <a href=\"#X003682N00008\">zero</a>. Their sum is zero.</p>"
+  },
+  {
+    "id": "X003682N00031",
+    "start": 76,
+    "end": 78,
+    "name": "AbelianMotives.Flags.Val.d1_triangle",
+    "kind": "Theorem",
+    "title": "Triangle inequality for the valuation distance",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and all \\(x,y,z\\in V\\),</p><div class=\"formula\">\\(d_v(x,z)\\le d_v(x,y)+d_v(y,z).\\)</div>",
+    "proof": "<p>By the <a href=\"#X003682N00016\">directed triangle inequality</a>, \\(g_v(x,z)\\le g_v(x,y)+g_v(y,z)\\) and \\(g_v(z,x)\\le g_v(z,y)+g_v(y,x)\\). Add these inequalities and pair each gap with its reverse using the <a href=\"#X003682N00025\">distance formula</a>.</p>"
+  },
+  {
+    "id": "X003682N00032",
+    "start": 79,
+    "end": 82,
+    "name": "AbelianMotives.Flags.Val.abs_sub_le_d1",
+    "kind": "Theorem",
+    "title": "The valuation is Lipschitz for its distance",
+    "body": "<p>For every valuation \\(v\\) on a lattice \\(V\\) and all \\(x,y\\in V\\),</p><div class=\"formula\">\\(\\lvert v(x)-v(y)\\rvert\\le d_v(x,y).\\)</div>",
+    "proof": "<p>By the <a href=\"#X003682N00015\">signed difference bound</a> and <a href=\"#X003682N00026\">gap domination</a>, \\(v(x)-v(y)\\le g_v(x,y)\\le d_v(x,y)\\). Interchanging \\(x,y\\) gives \\(v(y)-v(x)\\le d_v(y,x)=d_v(x,y)\\) by <a href=\"#X003682N00028\">symmetry</a>. The two inequalities bound the absolute difference.</p>"
+  },
+  {
+    "id": "X003682N00033",
+    "start": 83,
+    "end": 85,
+    "name": "AbelianMotives.Flags.Val.d1_inf_le",
+    "kind": "Theorem",
+    "title": "Continuity estimate for the meet",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and all \\(x,y,z,w\\in V\\),</p><div class=\"formula\">\\(d_v(x\\wedge y,z\\wedge w)\\le d_v(x,z)+d_v(y,w).\\)</div>",
+    "proof": "<p>The <a href=\"#X003682N00021\">two-meet gap inequality</a> bounds the forward gap by \\(g_v(x,z)+g_v(y,w)\\). Applied to \\(z,w,x,y\\) it bounds the reverse gap by \\(g_v(z,x)+g_v(w,y)\\). Add and regroup using the <a href=\"#X003682N00025\">distance formula</a>.</p>"
+  },
+  {
+    "id": "X003682N00034",
+    "start": 86,
+    "end": 88,
+    "name": "AbelianMotives.Flags.Val.d1_sup_le",
+    "kind": "Theorem",
+    "title": "Continuity estimate for the join",
+    "body": "<p>For any valuation \\(v\\) on a lattice \\(V\\) and all \\(x,y,z,w\\in V\\),</p><div class=\"formula\">\\(d_v(x\\vee y,z\\vee w)\\le d_v(x,z)+d_v(y,w).\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X003682N00022\">two-join gap inequality</a> first to \\(x,y,z,w\\) and then to \\(z,w,x,y\\). Summing bounds the two opposing gaps by \\(g_v(x,z)+g_v(y,w)+g_v(z,x)+g_v(w,y)\\). Group each ordered gap with its reverse by the <a href=\"#X003682N00025\">distance formula</a>.</p>"
   }
 ]
