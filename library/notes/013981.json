@@ -1,0 +1,422 @@
+[
+  {
+    "id": "X013981N00001",
+    "start": 16,
+    "end": 16,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.pn",
+    "kind": "Definition",
+    "title": "Summing norms of polynomial coefficients",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) put \\(p(P)=\\sum_{i\\in\\operatorname{supp}P}\\lVert P_i\\rVert_1\\). Thus the index of the extra variable is summed separately from the ten exponents inside each coefficient.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013981N00002",
+    "start": 18,
+    "end": 18,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_zero'",
+    "kind": "Theorem",
+    "title": "Norm of the zero coefficient",
+    "body": "<p>The zero element of \\(\\mathcal P\\) satisfies \\(\\lVert0\\rVert_1=0\\).</p>",
+    "proof": "<p>Its support is empty, so the defining sum vanishes.</p>"
+  },
+  {
+    "id": "X013981N00003",
+    "start": 20,
+    "end": 25,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_eq_sum",
+    "kind": "Theorem",
+    "title": "Enlarging the coefficient index set",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) and a finite \\(S\\subset\\mathbf N\\) containing its support, <a href=\"#X013981N00001\">the norm sum</a> satisfies \\(p(P)=\\sum_{i\\in S}\\lVert P_i\\rVert_1\\).</p>",
+    "proof": "<p>All additional indices have coefficient zero, whose <a href=\"#X013981N00002\">norm vanishes</a>. Thus extending the support sum to \\(S\\) leaves it unchanged.</p>"
+  },
+  {
+    "id": "X013981N00004",
+    "start": 27,
+    "end": 29,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_add_le",
+    "kind": "Theorem",
+    "title": "Triangle inequality for coefficients",
+    "body": "<p>For \\(a,b\\in\\mathcal P\\), \\(\\lVert a+b\\rVert_1\\le\\lVert a\\rVert_1+\\lVert b\\rVert_1\\).</p>",
+    "proof": "<p>Use <a href=\"#X006956N00012\">the norm estimate for sums</a> on the two indices \\(0,1\\) with respective entries \\(a,b\\). Expand both two-term sums.</p>"
+  },
+  {
+    "id": "X013981N00005",
+    "start": 31,
+    "end": 31,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_mul_le",
+    "kind": "Theorem",
+    "title": "Submultiplicativity for coefficients",
+    "body": "<p>For \\(a,b\\in\\mathcal P\\), \\(\\lVert ab\\rVert_1\\le\\lVert a\\rVert_1\\lVert b\\rVert_1\\).</p>",
+    "proof": "<p>Use the norm part of <a href=\"#X006956N00013\">the product estimates</a> in ten variables, bounding the convolution sum by the product of absolute coefficient sums.</p>"
+  },
+  {
+    "id": "X013981N00006",
+    "start": 33,
+    "end": 38,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_add_le",
+    "kind": "Theorem",
+    "title": "Adding relation polynomials",
+    "body": "<p>For \\(P,Q\\in\\mathcal P[Z]\\) one has \\(p(P+Q)\\le p(P)+p(Q)\\).</p>",
+    "proof": "<p>The union of the two supports contains the support of the sum. Write all three sums over this union by <a href=\"#X013981N00003\">extension</a> and apply <a href=\"#X013981N00004\">the triangle inequality</a> to \\(P_i+Q_i\\) at every index.</p>"
+  },
+  {
+    "id": "X013981N00007",
+    "start": 40,
+    "end": 47,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_sum_le",
+    "kind": "Theorem",
+    "title": "Finite sums of relation polynomials",
+    "body": "<p>For a finite subset \\(s\\subset I\\) and \\(P_i\\in\\mathcal P[Z]\\), one has \\(p(\\sum_{i\\in s}P_i)\\le\\sum_{i\\in s}p(P_i)\\).</p>",
+    "proof": "<p>Induct on \\(s\\). The empty sum has empty polynomial support. On adding a new index split both sums and use <a href=\"#X013981N00006\">binary addition</a> and the induction bound for the old subset.</p>"
+  },
+  {
+    "id": "X013981N00008",
+    "start": 49,
+    "end": 52,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_monomial_le",
+    "kind": "Theorem",
+    "title": "Norm sum for a monomial",
+    "body": "<p>For \\(n\\in\\mathbf N\\), \\(a\\in\\mathcal P\\), one has \\(p(aZ^n)\\le\\lVert a\\rVert_1\\).</p>",
+    "proof": "<p>Its support lies in \\(\\{n\\}\\). Extend the sum to this singleton by <a href=\"#X013981N00003\">the support rule</a>, leaving just the norm of \\(a\\).</p>"
+  },
+  {
+    "id": "X013981N00009",
+    "start": 54,
+    "end": 63,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_mul_le",
+    "kind": "Theorem",
+    "title": "Multiplication of relation polynomials",
+    "body": "<p>For \\(P,Q\\in\\mathcal P[Z]\\), one has \\(p(PQ)\\le p(P)p(Q)\\).</p>",
+    "proof": "<p>Expand the product as the double sum of \\((P_iQ_j)Z^{i+j}\\) over the two supports. Apply <a href=\"#X013981N00007\">the sum estimate</a> twice and <a href=\"#X013981N00008\">the monomial bound</a> to each term. By <a href=\"#X013981N00005\">coefficient multiplication</a> the resulting sum is at most \\(\\sum_i\\sum_j\\lVert P_i\\rVert_1\\lVert Q_j\\rVert_1\\), which factors as claimed.</p>"
+  },
+  {
+    "id": "X013981N00010",
+    "start": 65,
+    "end": 65,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_one'",
+    "kind": "Theorem",
+    "title": "Unit coefficient norm",
+    "body": "<p>In \\(\\mathcal P\\) one has \\(\\lVert1\\rVert_1=1\\).</p>",
+    "proof": "<p>Only the zero exponent contributes, with absolute coefficient one.</p>"
+  },
+  {
+    "id": "X013981N00011",
+    "start": 67,
+    "end": 68,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_C_le",
+    "kind": "Theorem",
+    "title": "Norm sum for a constant polynomial",
+    "body": "<p>For \\(a\\in\\mathcal P\\) viewed as constant in \\(Z\\), \\(p(a)\\le\\lVert a\\rVert_1\\).</p>",
+    "proof": "<p>It is the monomial with exponent zero, so apply <a href=\"#X013981N00008\">the monomial estimate</a>.</p>"
+  },
+  {
+    "id": "X013981N00012",
+    "start": 70,
+    "end": 72,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_X_le",
+    "kind": "Theorem",
+    "title": "Norm sum of the relation variable",
+    "body": "<p>For the indeterminate \\(Z\\) over \\(\\mathcal P\\), \\(p(Z)\\le1\\).</p>",
+    "proof": "<p>Use <a href=\"#X013981N00008\">the monomial estimate</a> at exponent one with coefficient one, whose <a href=\"#X013981N00010\">norm is one</a>.</p>"
+  },
+  {
+    "id": "X013981N00013",
+    "start": 74,
+    "end": 77,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_pow_le",
+    "kind": "Theorem",
+    "title": "Norm sums for powers",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) and \\(i\\in\\mathbf N\\) one has \\(p(P^i)\\le p(P)^i\\).</p>",
+    "proof": "<p>At zero the <a href=\"#X013981N00011\">constant estimate</a> and <a href=\"#X013981N00010\">unit norm</a> give \\(p(1)\\le1\\). For a successor apply <a href=\"#X013981N00009\">multiplication</a> to \\(P^iP\\) and use the induction bound on \\(P^i\\).</p>"
+  },
+  {
+    "id": "X013981N00014",
+    "start": 79,
+    "end": 83,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_map_le",
+    "kind": "Theorem",
+    "title": "Mapping the coefficient ring",
+    "body": "<p>Let \\(f:\\mathcal P\\to\\mathcal P\\) be a ring homomorphism, \\(P\\in\\mathcal P[Z]\\) and \\(d,M\\in\\mathbf N\\). Assume \\(\\lVert f(a)\\rVert_1\\le M\\lVert a\\rVert_1\\) for every \\(\\deg a\\le d\\) and \\(\\deg P_n\\le d\\) for all \\(n\\). Then the coefficientwise image \\(f_*P\\) satisfies \\(p(f_*P)\\le p(P)M\\).</p>",
+    "proof": "<p>Its support lies in that of \\(P\\). Use <a href=\"#X013981N00003\">the extension formula</a> to sum over the latter, and apply the assumed estimate to each \\(P_n\\). Factor the constant \\(M\\) out of the sum.</p>"
+  },
+  {
+    "id": "X013981N00015",
+    "start": 85,
+    "end": 85,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.HasLinearCoeffDegreeBound",
+    "kind": "Definition",
+    "title": "A linear bound on coefficient degrees",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) and \\(a,b\\in\\mathbf N\\), write \\(W(P;a,b)\\) if \\(\\deg P_n\\le a+bn\\) for every \\(n\\in\\mathbf N\\). This tracks the dependence of the inner degree on the outer index.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013981N00016",
+    "start": 87,
+    "end": 88,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_mono",
+    "kind": "Theorem",
+    "title": "Enlarging the two degree parameters",
+    "body": "<p>If \\(W(P;a,b)\\) and \\(a\\le a'\\), \\(b\\le b'\\), then \\(W(P;a',b')\\) for <a href=\"#X013981N00015\">the linear degree condition</a>.</p>",
+    "proof": "<p>At each \\(n\\), use \\(\\deg P_n\\le a+bn\\le a'+b'n\\) by nonnegativity of \\(n\\).</p>"
+  },
+  {
+    "id": "X013981N00017",
+    "start": 90,
+    "end": 93,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_add",
+    "kind": "Theorem",
+    "title": "A common degree bound for a sum",
+    "body": "<p>For \\(P,Q\\in\\mathcal P[Z]\\), if \\(W(P;a,b)\\) and \\(W(Q;a,b)\\), then \\(W(P+Q;a,b)\\).</p>",
+    "proof": "<p>The coefficient of index \\(n\\) is \\(P_n+Q_n\\) of degree at most \\(\\max(\\deg P_n,\\deg Q_n)\\). Both arguments are at most \\(a+bn\\).</p>"
+  },
+  {
+    "id": "X013981N00018",
+    "start": 95,
+    "end": 95,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_zero",
+    "kind": "Theorem",
+    "title": "The linear degree condition at zero",
+    "body": "<p>For all \\(a,b\\in\\mathbf N\\), \\(W(0;a,b)\\) holds in \\(\\mathcal P[Z]\\).</p>",
+    "proof": "<p>Every coefficient is zero of natural total degree zero, bounded by \\(a+bn\\).</p>"
+  },
+  {
+    "id": "X013981N00019",
+    "start": 97,
+    "end": 104,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_sum",
+    "kind": "Theorem",
+    "title": "Linear degree bounds for finite sums",
+    "body": "<p>For a finite subset \\(s\\subset I\\) and \\(P_i\\in\\mathcal P[Z]\\), if \\(W(P_i;a,b)\\) on \\(s\\), then \\(W(\\sum_{i\\in s}P_i;a,b)\\).</p>",
+    "proof": "<p>Induct on the finite set. For the empty set apply <a href=\"#X013981N00018\">the zero bound</a>. For an inserted index apply <a href=\"#X013981N00017\">the binary sum bound</a> to its polynomial and the old sum, using the hypothesis at the index and induction on the remainder.</p>"
+  },
+  {
+    "id": "X013981N00020",
+    "start": 106,
+    "end": 113,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_mul",
+    "kind": "Theorem",
+    "title": "Linear degree bounds under multiplication",
+    "body": "<p>If \\(P,Q\\in\\mathcal P[Z]\\) satisfy \\(W(P;a,b)\\) and \\(W(Q;a',b)\\), then \\(W(PQ;a+a',b)\\).</p>",
+    "proof": "<p>For the coefficient of index \\(n\\), sum \\(P_iQ_j\\) over \\(i+j=n\\). Each product has degree at most \\((a+bi)+(a'+bj)=a+a'+bn\\). The degree of the sum is at most the supremum of the term degrees.</p>"
+  },
+  {
+    "id": "X013981N00021",
+    "start": 115,
+    "end": 119,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_C",
+    "kind": "Theorem",
+    "title": "Linear degree bounds on constants",
+    "body": "<p>If \\(p_0\\in\\mathcal P\\) has degree at most \\(a\\), its constant polynomial in \\(Z\\) satisfies \\(W(p_0;a,b)\\) for every \\(b\\in\\mathbf N\\).</p>",
+    "proof": "<p>The index-zero coefficient is \\(p_0\\) and uses the given bound. Every other coefficient has degree zero.</p>"
+  },
+  {
+    "id": "X013981N00022",
+    "start": 121,
+    "end": 126,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.hasLinearCoeffDegreeBound_C_mul_X_pow",
+    "kind": "Theorem",
+    "title": "A degree condition for a single nonzero index",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) and \\(m,a,b\\in\\mathbf N\\), if \\(\\deg p_0\\le a+bm\\), then \\(W(p_0Z^m;a,b)\\).</p>",
+    "proof": "<p>At index \\(m\\) the required bound is the assumption. Every coefficient away from \\(m\\) is zero of total degree zero.</p>"
+  },
+  {
+    "id": "X013981N00023",
+    "start": 128,
+    "end": 130,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_X",
+    "kind": "Theorem",
+    "title": "The relation variable has zero intercept",
+    "body": "<p>For every \\(b\\in\\mathbf N\\), \\(W(Z;0,b)\\) holds over \\(\\mathcal P\\).</p>",
+    "proof": "<p>The coefficient at index one is one and all other coefficients are zero. Each has total degree zero, bounded by \\(bn\\).</p>"
+  },
+  {
+    "id": "X013981N00024",
+    "start": 132,
+    "end": 133,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_one",
+    "kind": "Theorem",
+    "title": "Linear degree bounds for the unit",
+    "body": "<p>For every \\(a,b\\in\\mathbf N\\), \\(W(1;a,b)\\) holds over \\(\\mathcal P\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013981N00021\">the constant bound</a> to \\(1\\in\\mathcal P\\), of degree zero and hence of degree at most \\(a\\).</p>"
+  },
+  {
+    "id": "X013981N00025",
+    "start": 135,
+    "end": 138,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_pow",
+    "kind": "Theorem",
+    "title": "Linear degree bounds on powers",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) with \\(W(P;a,b)\\) and any \\(i\\in\\mathbf N\\), one has \\(W(P^i;ia,b)\\).</p>",
+    "proof": "<p>For \\(i=0\\) use <a href=\"#X013981N00024\">the unit bound</a> with intercept zero. The successor follows from <a href=\"#X013981N00020\">the product bound</a> for \\(P^iP\\) and \\(ia+a=(i+1)a\\).</p>"
+  },
+  {
+    "id": "X013981N00026",
+    "start": 140,
+    "end": 145,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_shift",
+    "kind": "Theorem",
+    "title": "Moving the intercept to the slope",
+    "body": "<p>For \\(P\\in\\mathcal P[Z]\\) with <a href=\"#X013981N00015\">linear bound</a> \\(W(P;a,b)\\) and \\(P_0=0\\), one has \\(W(P;0,a+b)\\).</p>",
+    "proof": "<p>At index zero the coefficient vanishes. For \\(n\\ge1\\) the original bound satisfies \\(a+bn\\le an+bn=(a+b)n\\).</p>"
+  },
+  {
+    "id": "X013981N00027",
+    "start": 147,
+    "end": 149,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_map",
+    "kind": "Theorem",
+    "title": "A coefficient map preserving degree bounds",
+    "body": "<p>If \\(f:\\mathcal P\\to\\mathcal P\\) is a ring endomorphism with \\(\\deg f(p_0)\\le\\deg p_0\\) for every \\(p_0\\) and \\(P\\in\\mathcal P[Z]\\) satisfies \\(W(P;a,b)\\), then \\(W(f_*P;a,b)\\).</p>",
+    "proof": "<p>For each \\(n\\) the new coefficient is \\(f(P_n)\\) and has degree at most \\(\\deg P_n\\le a+bn\\).</p>"
+  },
+  {
+    "id": "X013981N00028",
+    "start": 151,
+    "end": 156,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_C_le",
+    "kind": "Theorem",
+    "title": "Norm bound for embedded integers",
+    "body": "<p>For \\(a\\in\\mathbf Z\\) embedded in \\(\\mathcal P\\), \\(\\lVert a\\rVert_1\\le\\lvert a\\rvert\\).</p>",
+    "proof": "<p>For \\(a=0\\) use <a href=\"#X013981N00002\">the zero norm</a>. Otherwise its support is the zero exponent alone with coefficient \\(a\\), yielding the claimed bound.</p>"
+  },
+  {
+    "id": "X013981N00029",
+    "start": 158,
+    "end": 160,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_X'",
+    "kind": "Theorem",
+    "title": "Norm equality for the inner variables",
+    "body": "<p>For \\(i&lt;10\\) one has \\(\\lVert X_i\\rVert_1=1\\) in \\(\\mathcal P\\).</p>",
+    "proof": "<p>The support of \\(X_i\\) consists of the single unit exponent at \\(i\\), with coefficient one.</p>"
+  },
+  {
+    "id": "X013981N00030",
+    "start": 162,
+    "end": 166,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_mvNorm_atY_le",
+    "kind": "Theorem",
+    "title": "Sizes after evaluation on the first block",
+    "body": "<p>For \\(b\\in\\mathbf Z[L,A,P,Q,R]\\) the <a href=\"#X009425N00004\">first-block polynomial</a> has \\(\\deg b(Y)\\le\\deg b\\) and \\(\\lVert b(Y)\\rVert_1\\le\\lVert b\\rVert_1\\).</p>",
+    "proof": "<p>Each substitution \\(Y_i\\) has degree one and <a href=\"#X013981N00029\">norm one</a>. The degree part of <a href=\"#X006956N00015\">the substitution estimates</a> applies, and the norm part gives multiplier \\(1^{\\deg b}\\).</p>"
+  },
+  {
+    "id": "X013981N00031",
+    "start": 168,
+    "end": 172,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_mvNorm_iterate_derivation_le",
+    "kind": "Theorem",
+    "title": "Degree and norm of an embedded derivative",
+    "body": "<p>For \\(j\\in\\mathbf N\\) and \\(i&lt;5\\) the polynomial \\((D^j X_i)(Y)\\) has degree at most \\(1+2j\\) and norm at most \\((100(j+1))^j\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009434N00023\">the iterated derivative estimates</a> in the five original variables. Then use <a href=\"#X013981N00030\">first-block substitution</a> to preserve both bounds.</p>"
+  },
+  {
+    "id": "X013981N00032",
+    "start": 174,
+    "end": 176,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_C_natCast_mul_le",
+    "kind": "Theorem",
+    "title": "A natural scalar on the left",
+    "body": "<p>For \\(n\\in\\mathbf N\\) and \\(p_0\\in\\mathcal P\\), \\(\\deg(np_0)\\le\\deg p_0\\).</p>",
+    "proof": "<p>The product degree is bounded by the sum of the degrees and \\(n\\) has degree zero.</p>"
+  },
+  {
+    "id": "X013981N00033",
+    "start": 178,
+    "end": 183,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.hasLinearCoeffDegreeBound_taylorTailPolynomial",
+    "kind": "Theorem",
+    "title": "Linear growth of Taylor tail coefficients",
+    "body": "<p>For all \\(\\mu,T,c\\in\\mathbf N\\) the <a href=\"#X009425N00006\">Taylor tail</a> satisfies \\(W(H_{\\mu,T,c};2\\mu+3,2)\\).</p>",
+    "proof": "<p>The separate factorial constant has inner degree zero. In every summand with \\(\\mu&lt;j&lt;T\\), the coefficient has degree at most \\(1+2j\\) by <a href=\"#X013981N00032\">scalar multiplication</a> and <a href=\"#X013981N00031\">the derivative estimate</a>. Since \\(1+2j=2\\mu+3+2(j-\\mu-1)\\) this gives <a href=\"#X013981N00022\">the monomial condition</a> at the assigned exponent. Use <a href=\"#X013981N00019\">finite sums</a> and <a href=\"#X013981N00017\">addition</a>.</p>"
+  },
+  {
+    "id": "X013981N00034",
+    "start": 185,
+    "end": 190,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.hasLinearCoeffDegreeBound_taylorTailPolynomial_zero",
+    "kind": "Theorem",
+    "title": "A uniform degree bound for the Taylor tail",
+    "body": "<p>For all \\(\\mu,T,c\\in\\mathbf N\\), \\(W(H_{\\mu,T,c};2T,0)\\) holds for the <a href=\"#X009425N00006\">Taylor tail</a>.</p>",
+    "proof": "<p>The factorial constant has degree zero. For each \\(\\mu&lt;j&lt;T\\) the <a href=\"#X013981N00031\">derivative bound</a> and <a href=\"#X013981N00032\">scaling</a> give degree at most \\(1+2j\\le2T\\). Use <a href=\"#X013981N00022\">the monomial bound</a> with slope zero and then <a href=\"#X013981N00019\">the sum bound</a> and <a href=\"#X013981N00017\">addition</a>.</p>"
+  },
+  {
+    "id": "X013981N00035",
+    "start": 192,
+    "end": 194,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_C_mul_X_pow_le",
+    "kind": "Theorem",
+    "title": "Norm sum of a constant times a power",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) and \\(m\\in\\mathbf N\\) the product of the constant \\(p_0\\) and \\(Z^m\\) has \\(p(p_0Z^m)\\le\\lVert p_0\\rVert_1\\).</p>",
+    "proof": "<p>This product is the monomial of exponent \\(m\\) with coefficient \\(p_0\\). Use <a href=\"#X013981N00008\">the single monomial estimate</a>.</p>"
+  },
+  {
+    "id": "X013981N00036",
+    "start": 196,
+    "end": 228,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_taylorTailPolynomial_le",
+    "kind": "Theorem",
+    "title": "Norm sum of the Taylor tail",
+    "body": "<p>For \\(\\mu,T,c\\in\\mathbf N\\) one has</p><div class=\"formula\">\\(p(H_{\\mu,T,c})\\le(3T+1)(c+1)^3\\mu!T!(100T)^T.\\)</div>",
+    "proof": "<p>Put \\(B=(c+1)^3\\mu!T!(100T)^T\\). The last power is at least one, including \\(T=0\\) by the zeroth-power convention. Thus the separate constant term has norm sum at most \\(\\mu!T!\\le B\\) by <a href=\"#X013981N00011\">constant bounds</a> and <a href=\"#X013981N00028\">integer norms</a>. In a term indexed by \\(i&lt;3\\) and \\(\\mu&lt;j&lt;T\\), use \\(c^{i+1}\\le(c+1)^3\\), \\(T!/j!\\le T!\\) and <a href=\"#X013981N00031\">the derivative norm</a> at most \\((100(j+1))^j\\le(100T)^T\\). By <a href=\"#X013981N00005\">the product estimate</a> and <a href=\"#X013981N00035\">monomial bound</a> this term contributes at most \\(B\\). There are three choices of \\(i\\) and at most \\(T\\) choices of \\(j\\). Apply <a href=\"#X013981N00007\">the sum bound</a> to both sums and <a href=\"#X013981N00006\">addition</a> to include the constant.</p>"
+  },
+  {
+    "id": "X013981N00037",
+    "start": 230,
+    "end": 232,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_mul_C_natCast_le",
+    "kind": "Theorem",
+    "title": "A natural scalar on the right",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) and \\(n\\in\\mathbf N\\), \\(\\deg(p_0 n)\\le\\deg p_0\\).</p>",
+    "proof": "<p>Use the degree bound for products, with the second factor a constant of degree zero.</p>"
+  },
+  {
+    "id": "X013981N00038",
+    "start": 234,
+    "end": 235,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_mul_C_natCast_le",
+    "kind": "Theorem",
+    "title": "Norm after right multiplication by a natural number",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) and \\(n\\in\\mathbf N\\), \\(\\lVert p_0 n\\rVert_1\\le\\lVert p_0\\rVert_1 n\\).</p>",
+    "proof": "<p>Use <a href=\"#X013981N00005\">submultiplicativity</a> and bound the second norm by <a href=\"#X013981N00028\">the absolute integer value</a>, here \\(n\\).</p>"
+  },
+  {
+    "id": "X013981N00039",
+    "start": 237,
+    "end": 238,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_C_natCast_mul_le",
+    "kind": "Theorem",
+    "title": "Norm after left multiplication by a natural number",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) and \\(n\\in\\mathbf N\\), \\(\\lVert n p_0\\rVert_1\\le n\\lVert p_0\\rVert_1\\).</p>",
+    "proof": "<p>In <a href=\"#X013981N00005\">the product norm inequality</a> bound the first factor by <a href=\"#X013981N00028\">the constant estimate</a> for the integer \\(n\\).</p>"
+  },
+  {
+    "id": "X013981N00040",
+    "start": 240,
+    "end": 253,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.combinedRelationPoly_hasLinearCoeffDegreeBound_gen",
+    "kind": "Theorem",
+    "title": "Linear degree bounds for the combined relation",
+    "body": "<p>Take \\(\\lambda\\in\\mathcal P^{10}\\), \\(\\mu,T',c\\in\\mathbf N\\), \\(N,P\\in\\mathcal P[Z]\\), \\(\\alpha,\\beta\\in\\mathcal P\\). Let \\(J=Z\\cdot H_{\\mu,T'+\\mu,c}(\\lambda)\\), where substitution acts on coefficients, and \\(k=\\deg_Z P\\) the natural degree. For natural bounds suppose \\(W(J;a_1,b)\\), \\(\\deg\\alpha\\le d_\\alpha\\), \\(\\deg\\beta\\le d_\\beta\\), \\(W(N;d_N,0)\\) and \\(\\deg P_n\\le d_P\\) for all \\(n\\). Then the <a href=\"#X009425N00009\">combined relation</a> satisfies</p><div class=\"formula\">\\(W(B;d_\\alpha+d_N+d_\\beta+d_P+ka_1,b).\\)</div>",
+    "proof": "<p>Put \\(F=(T'+\\mu)!\\). In \\(F^k\\alpha N\\) the <a href=\"#X013981N00032\">scalar does not increase degree</a>. Raise the slope for \\(N\\) to \\(b\\) by <a href=\"#X013981N00016\">monotonicity</a>, then use <a href=\"#X013981N00021\">constants</a> and <a href=\"#X013981N00020\">products</a> to obtain intercept \\(d_\\alpha+d_N\\). In the second sum the coefficient \\(P_{k-i}F^{k-i}\\) has degree at most \\(d_P\\) by <a href=\"#X013981N00037\">right scaling</a>. Its product with \\(J^i\\) has intercept \\(d_P+ia_1\\le d_P+ka_1\\) and slope \\(b\\) by <a href=\"#X013981N00025\">the power rule</a> and <a href=\"#X013981N00020\">products</a>. <a href=\"#X013981N00019\">Sum</a> over \\(0\\le i\\le k\\) and multiply by \\(\\beta\\) to add \\(d_\\beta\\) to the latter intercept. Enlarge both intercepts to their sum, then <a href=\"#X013981N00017\">add</a>.</p>"
+  },
+  {
+    "id": "X013981N00041",
+    "start": 255,
+    "end": 278,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.coeffNormSum_Rprime_le",
+    "kind": "Theorem",
+    "title": "A general norm bound for the combined relation",
+    "body": "<p>For \\(\\lambda,\\mu,T',c,N,P,\\alpha,\\beta\\) and \\(J,k\\) as in <a href=\"#X013981N00040\">the combined degree estimate</a>, write \\(F=(T'+\\mu)!\\). If \\(1\\le L\\) in \\(\\mathbf N\\) and \\(p(J)\\le L\\), the <a href=\"#X009425N00009\">combined relation</a> satisfies</p><div class=\"formula\">\\(p(B)\\le F^k\\lVert\\alpha\\rVert_1p(N)+\\lVert\\beta\\rVert_1\\left(\\sum_{n=0}^k\\lVert P_n\\rVert_1\\right)F^kL^k.\\)</div><p>No coefficient degree hypotheses are needed here.</p>",
+    "proof": "<p>Apply <a href=\"#X013981N00006\">addition</a>, <a href=\"#X013981N00009\">multiplication</a>, <a href=\"#X013981N00011\">the constant bound</a> and <a href=\"#X013981N00039\">scalar norms</a> to bound the first term by \\(F^k\\lVert\\alpha\\rVert_1p(N)\\) and remove the factor \\(\\beta\\) from the second at cost \\(\\lVert\\beta\\rVert_1\\). In the latter sum, <a href=\"#X013981N00038\">right scaling</a> and <a href=\"#X013981N00013\">powers</a> bound each term by \\(\\lVert P_{k-i}\\rVert_1 F^{k-i}L^i\\). Since \\(F,L\\ge1\\) and \\(0\\le i\\le k\\), this is at most \\(\\lVert P_{k-i}\\rVert_1F^kL^k\\). Use <a href=\"#X013981N00007\">the finite sum estimate</a>, factor out the common powers and reverse \\(i\\mapsto k-i\\).</p>"
+  },
+  {
+    "id": "X013981N00042",
+    "start": 280,
+    "end": 288,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_X_mul_map_taylorTailPolynomial_le",
+    "kind": "Theorem",
+    "title": "Norm cost of substituting into the Taylor tail",
+    "body": "<p>For \\(\\lambda\\in\\mathcal P^{10}\\) with \\(\\lVert\\lambda_i\\rVert_1\\le M\\) and \\(M\\ge1\\), and natural \\(\\mu,T,c\\),</p><div class=\"formula\">\\(p\\big(Z\\cdot H_{\\mu,T,c}(\\lambda)\\big)\\le p(H_{\\mu,T,c})M^{2T}.\\)</div><p>The substitution acts only on the coefficients.</p>",
+    "proof": "<p>By <a href=\"#X013981N00009\">multiplication</a> and <a href=\"#X013981N00012\">the norm of \\(Z\\)</a> the prefactor costs at most one. Every coefficient has degree at most \\(2T\\) by <a href=\"#X013981N00034\">the uniform degree bound</a>. The <a href=\"#X006956N00015\">substitution estimate</a> multiplies its norm by at most \\(M\\) raised to its degree, hence by at most \\(M^{2T}\\). Apply <a href=\"#X013981N00014\">the coefficient map inequality</a>.</p>"
+  }
+]

@@ -1893,7 +1893,7 @@ const catalog = {
    ]
   },
   "G025": {
-   "title": "Points and zeros",
+   "title": "Rational points and orders of vanishing",
    "name": "Results.points_are_zeros_definition",
    "links": [
     "Challenge.lean#L37753",
@@ -1902,7 +1902,7 @@ const catalog = {
    "refs": []
   },
   "G026": {
-   "title": "Shtukas over ℤ",
+   "title": "Shtukas over the integers and their seven defining conditions",
    "name": "Results.shtukas_definition",
    "links": [
     "Challenge.lean#L37755",
@@ -1911,7 +1911,7 @@ const catalog = {
    "refs": []
   },
   "G027": {
-   "title": "Period rings",
+   "title": "Fontaine’s period rings and the representations they detect",
    "name": "Results.periodRings",
    "links": [
     "Challenge.lean#L37757",
@@ -1920,7 +1920,7 @@ const catalog = {
    "refs": []
   },
   "G028": {
-   "title": "Arthur form",
+   "title": "Arthur parameters in the spherical spectrum",
    "name": "Results.arthurForm",
    "links": [
     "Challenge.lean#L37770-L37773",
@@ -1929,7 +1929,7 @@ const catalog = {
    "refs": []
   },
   "G029": {
-   "title": "Generic temperedness",
+   "title": "Temperedness for generic representations with Iwahori fixed vectors",
    "name": "Results.genericTempered",
    "links": [
     "Challenge.lean#L37775",

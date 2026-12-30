@@ -23,7 +23,6 @@ function mainResults(){
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
     </div>
     ${Book.toolbar()}
-    ${Book.toolbar()}
     ${groups.join('')}
   </section>`;
 }

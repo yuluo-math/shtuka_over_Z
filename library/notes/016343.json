@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X016343N00001",
+    "start": 20,
+    "end": 27,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.dpow_add_lt",
+    "kind": "Theorem",
+    "title": "Adding two smaller powers",
+    "body": "<p>For natural \\(\\delta,a,b,e\\) with \\(\\delta\\ge2\\) and \\(a,b&lt;e\\), one has \\(\\delta^a+\\delta^b\\le\\delta^e\\).</p>",
+    "proof": "<p>Each term is at most \\(\\delta^{e-1}\\) since \\(e&gt;0\\). Their sum is at most \\(2\\delta^{e-1}\\le\\delta\\delta^{e-1}=\\delta^e\\).</p>"
+  },
+  {
+    "id": "X016343N00002",
+    "start": 29,
+    "end": 33,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.tmul",
+    "kind": "Theorem",
+    "title": "Multiplying two exponential estimates",
+    "body": "<p>For naturals \\(\\delta\\ge2\\), \\(a,b&lt;e\\), \\(x\\le2^{\\delta^a}\\) and \\(y\\le2^{\\delta^b}\\), one has \\(xy\\le2^{\\delta^e}\\).</p>",
+    "proof": "<p>Multiply the bounds. The exponent \\(\\delta^a+\\delta^b\\) is at most \\(\\delta^e\\) by <a href=\"#X016343N00001\">addition of powers</a>.</p>"
+  },
+  {
+    "id": "X016343N00003",
+    "start": 35,
+    "end": 36,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.tmono",
+    "kind": "Theorem",
+    "title": "Monotonicity of iterated bounds",
+    "body": "<p>For naturals \\(\\delta\\ge1\\), \\(a\\le e\\) and \\(x\\le2^{\\delta^a}\\), one has \\(x\\le2^{\\delta^e}\\).</p>",
+    "proof": "<p>The power of \\(\\delta\\) increases weakly with the exponent, and raising two to these powers preserves the order.</p>"
+  },
+  {
+    "id": "X016343N00004",
+    "start": 38,
+    "end": 43,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.add_le_two_pow_pow",
+    "kind": "Theorem",
+    "title": "Adding two exponential estimates",
+    "body": "<p>For naturals \\(\\delta\\ge2\\), \\(a,b&lt;e\\), \\(x\\le2^{\\delta^a}\\) and \\(y\\le2^{\\delta^b}\\), one has \\(x+y\\le2^{\\delta^e}\\).</p>",
+    "proof": "<p>By <a href=\"#X016343N00003\">monotonicity</a>, each summand is at most \\(2^{\\delta^{e-1}}\\). Their sum is thus bounded by \\(2^{\\delta^{e-1}}2^{\\delta^0}\\). Use <a href=\"#X016343N00002\">the product estimate</a> since both \\(e-1\\) and \\(0\\) are below \\(e\\).</p>"
+  },
+  {
+    "id": "X016343N00005",
+    "start": 45,
+    "end": 51,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.pow_le_two_pow_pow",
+    "kind": "Theorem",
+    "title": "Powers with a bounded exponent",
+    "body": "<p>For naturals \\(\\delta\\ge1\\), \\(x\\le2^{\\delta^a}\\), \\(k\\le\\delta^b\\) and \\(a+b\\le e\\), one has \\(x^k\\le2^{\\delta^e}\\).</p>",
+    "proof": "<p>Raise the first estimate to \\(k\\) and bound \\(\\delta^a k\\le\\delta^a\\delta^b=\\delta^{a+b}\\le\\delta^e\\).</p>"
+  },
+  {
+    "id": "X016343N00006",
+    "start": 53,
+    "end": 54,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.le_two_pow_pow_of_le_pow",
+    "kind": "Theorem",
+    "title": "Passing to an exponential bound",
+    "body": "<p>For naturals \\(x,\\delta,a\\), if \\(x\\le\\delta^a\\) then \\(x\\le2^{\\delta^a}\\).</p>",
+    "proof": "<p>Apply the elementary inequality \\(n&lt;2^n\\) at \\(n=\\delta^a\\) and use transitivity.</p>"
+  },
+  {
+    "id": "X016343N00007",
+    "start": 56,
+    "end": 57,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.factorial_le_two_pow_pow",
+    "kind": "Theorem",
+    "title": "Factorials with a bounded argument",
+    "body": "<p>For natural \\(\\delta\\ge1\\) and \\(n\\le\\delta^a\\) one has \\(n!\\le2^{\\delta^{2a}}\\).</p>",
+    "proof": "<p>Use \\(n!\\le n^n\\). By <a href=\"#X016343N00006\">exponential enlargement</a> the base is at most \\(2^{\\delta^a}\\) and the exponent is at most \\(\\delta^a\\). Use <a href=\"#X016343N00005\">the power estimate</a> with both indices \\(a\\).</p>"
+  },
+  {
+    "id": "X016343N00008",
+    "start": 59,
+    "end": 102,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.sizes",
+    "kind": "Theorem",
+    "title": "Sizes of the monomial box and truncation order",
+    "body": "<p>For natural \\(\\delta\\ge1024\\) and \\(1\\le K\\le\\delta\\) define \\(A=20\\delta^{63}K\\), \\(D=\\delta^{86}A^9+1\\), \\(D_0=10D\\), \\(T'=KD_0\\). Then</p><div class=\"formula\">\\(T'\\le\\delta^{673},\\quad D_0+\\delta^{63}T'+1\\le AD,\\quad 10K\\delta^{86}A^8&lt;D,\\quad D\\le\\delta^{673}.\\)</div>",
+    "proof": "<p>One has \\(20K\\le A\\le20\\delta^{64}\\), \\(20^{10}\\le\\delta^5\\), and \\(A^9\\le20^9\\delta^{576}\\). Since \\(\\delta^{86}A^9\\ge1\\), \\(D\\le2\\cdot20^9\\delta^{662}\\). Hence \\(T'\\le20^{10}\\delta^{663}\\le\\delta^{668}\\) and \\(D\\le20^{10}\\delta^{662}\\le\\delta^{667}\\), both at most \\(\\delta^{673}\\). For the second bound put \\(X=\\delta^{63}K\\ge2\\). Then \\(D_0+\\delta^{63}T'+1=10D+10XD+1\\le20XD=AD\\) since \\(D\\ge1\\). Finally \\(10K\\le A\\) gives \\(10K\\delta^{86}A^8\\le\\delta^{86}A^9&lt;D\\).</p>"
+  },
+  {
+    "id": "X016343N00009",
+    "start": 104,
+    "end": 121,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.count_ineq",
+    "kind": "Theorem",
+    "title": "Strict excess of box monomials",
+    "body": "<p>Use \\(A,D,D_0,T'\\) from <a href=\"#X016343N00008\">the size estimates</a> for \\(\\delta\\ge1024\\), \\(1\\le K\\le\\delta\\). For natural \\(2\\le z\\le10\\) and \\(\\rho\\le\\delta^{86}\\) one has</p><div class=\"formula\">\\(T'\\rho(D_0+\\delta^{63}T'+1)^{z-2}&lt;D^z.\\)</div>",
+    "proof": "<p>Bound the left side by \\(10KD\\delta^{86}(AD)^{z-2}\\) using the size estimates. This equals \\((10K\\delta^{86}A^{z-2})D^{z-1}\\). Since \\(A\\ge1\\) and \\(z-2\\le8\\), the first factor is at most \\(10K\\delta^{86}A^8&lt;D\\). Multiply by \\(D^{z-1}&gt;0\\) and combine powers.</p>"
+  },
+  {
+    "id": "X016343N00010",
+    "start": 127,
+    "end": 130,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.support_C_mul_of_ne_zero",
+    "kind": "Theorem",
+    "title": "Support under nonzero integer scaling",
+    "body": "<p>For \\(n\\in\\mathbf Z\\setminus\\{0\\}\\) and \\(p_0\\in\\mathcal P\\), \\(\\operatorname{supp}(np_0)=\\operatorname{supp}p_0\\).</p>",
+    "proof": "<p>The coefficient of exponent \\(m\\) in the product is \\(n(p_0)_m\\). Over the integers this is nonzero exactly when \\((p_0)_m\\) is nonzero.</p>"
+  },
+  {
+    "id": "X016343N00011",
+    "start": 132,
+    "end": 133,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_C_mul_of_ne_zero",
+    "kind": "Theorem",
+    "title": "Degree under nonzero integer scaling",
+    "body": "<p>If \\(n\\) is a nonzero integer and \\(p_0\\in\\mathcal P\\), then \\(\\deg(np_0)=\\deg p_0\\).</p>",
+    "proof": "<p>Total degree is the supremum of the exponent sums on the support, unchanged by <a href=\"#X016343N00010\">nonzero scaling</a>.</p>"
+  },
+  {
+    "id": "X016343N00012",
+    "start": 135,
+    "end": 137,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.lead_C_mul",
+    "kind": "Theorem",
+    "title": "Leading condition under nonzero scaling",
+    "body": "<p>Let \\(j&lt;10\\), \\(n\\in\\mathbf Z\\setminus\\{0\\}\\) and \\(p_0\\in\\mathcal P\\) satisfy <a href=\"#X006946N00011\">the leading condition</a> \\(\\operatorname{Lead}_j(p_0)\\). Then \\(\\operatorname{Lead}_j(np_0)\\).</p>",
+    "proof": "<p>By <a href=\"#X016343N00010\">support preservation</a> the variable set is unchanged. By <a href=\"#X016343N00011\">degree preservation</a> the degree remains positive and the prescribed pure power is the same. Its coefficient is multiplied by \\(n\\ne0\\), hence remains nonzero.</p>"
+  },
+  {
+    "id": "X016343N00013",
+    "start": 139,
+    "end": 142,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.deg_le_one_of_hom",
+    "kind": "Theorem",
+    "title": "Degree bound for homogeneous linear polynomials",
+    "body": "<p>For \\(p_0\\in\\mathcal P\\) homogeneous of degree one, \\(\\deg p_0\\le1\\).</p>",
+    "proof": "<p>The zero polynomial has natural degree zero. Otherwise homogeneity gives degree exactly one.</p>"
+  },
+  {
+    "id": "X016343N00014",
+    "start": 147,
+    "end": 148,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.sh_deg",
+    "kind": "Theorem",
+    "title": "Degree of the direct shear",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with each \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\deg(\\sigma_{j,c}H)=\\deg H\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009432N00020\">the shear theorem E1b</a> for ten variables with the given coefficient bound. Its direct degree identity gives the claim.</p>"
+  },
+  {
+    "id": "X016343N00015",
+    "start": 150,
+    "end": 151,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.totalDegree_bind_shearInv",
+    "kind": "Theorem",
+    "title": "Degree of the inverse shear",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\deg(\\sigma^-_{j,c}H)=\\deg H\\).</p>",
+    "proof": "<p>Use the inverse degree identity of <a href=\"#X009432N00020\">E1b</a> with \\(n=10\\) and bound \\(b\\).</p>"
+  },
+  {
+    "id": "X016343N00016",
+    "start": 153,
+    "end": 154,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.sh_norm",
+    "kind": "Theorem",
+    "title": "Norm of the direct shear",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\lVert\\sigma_{j,c}H\\rVert_1\\le\\lVert H\\rVert_1(b+1)^{\\deg H}\\).</p>",
+    "proof": "<p>The norm estimate of <a href=\"#X009432N00020\">E1b</a> for the direct substitution applies with coefficient bound \\(b\\), giving multiplier \\((b+1)^{\\deg H}\\).</p>"
+  },
+  {
+    "id": "X016343N00017",
+    "start": 156,
+    "end": 157,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.mvNorm_bind_shearInv_le",
+    "kind": "Theorem",
+    "title": "Norm of the inverse shear",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\lVert\\sigma^-_{j,c}H\\rVert_1\\le\\lVert H\\rVert_1(b+1)^{\\deg H}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009432N00020\">E1b</a> to the inverse shear. The signed coefficients there have the same absolute bounds, giving the indicated multiplier.</p>"
+  },
+  {
+    "id": "X016343N00018",
+    "start": 159,
+    "end": 160,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.bind_shear_bind_shearInv",
+    "kind": "Theorem",
+    "title": "A direct substitution after its inverse",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\sigma_{j,c}(\\sigma^-_{j,c}H)=H\\).</p>",
+    "proof": "<p>Use <a href=\"#X009432N00020\">E1b</a> in ten variables. Its composition with the direct shear outside cancels the inverse on each polynomial.</p>"
+  },
+  {
+    "id": "X016343N00019",
+    "start": 162,
+    "end": 163,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.bind_shearInv_bind_shear",
+    "kind": "Theorem",
+    "title": "An inverse substitution after the direct one",
+    "body": "<p>For \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(H\\in\\mathcal P\\), \\(\\sigma^-_{j,c}(\\sigma_{j,c}H)=H\\).</p>",
+    "proof": "<p>Use the inverse-on-the-outside composition identity in <a href=\"#X009432N00020\">E1b</a>, taking the given \\(b\\) as uniform bound.</p>"
+  },
+  {
+    "id": "X016343N00020",
+    "start": 165,
+    "end": 166,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Lead_sh",
+    "kind": "Theorem",
+    "title": "Preserving a later leading variable",
+    "body": "<p>Let \\(j&lt;j'&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\), and \\(H\\in\\mathcal P\\) satisfy \\(\\operatorname{Lead}_{j'}(H)\\). Then \\(\\operatorname{Lead}_{j'}(\\sigma_{j,c}H)\\).</p>",
+    "proof": "<p>The last assertion of <a href=\"#X009432N00020\">E1b</a> preserves the pure leading power and variable restriction since \\(j&lt;j'\\). The <a href=\"#X016343N00014\">degree identity</a> preserves positivity.</p>"
+  },
+  {
+    "id": "X016343N00021",
+    "start": 168,
+    "end": 170,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.Wd_sh",
+    "kind": "Theorem",
+    "title": "Shearing coefficients with a linear degree bound",
+    "body": "<p>Let \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(P\\in\\mathcal P[Z]\\) satisfy <a href=\"#X013981N00015\">the degree condition</a> \\(W(P;a,b')\\). Then \\(W((\\sigma_{j,c})_*P;a,b')\\).</p>",
+    "proof": "<p>The coefficient map preserves degree by <a href=\"#X016343N00014\">the shear degree identity</a>, so use <a href=\"#X013981N00027\">the coefficient map rule</a>.</p>"
+  },
+  {
+    "id": "X016343N00022",
+    "start": 172,
+    "end": 175,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.polyNorm_map_shear_le",
+    "kind": "Theorem",
+    "title": "Shearing a uniformly bounded coefficient family",
+    "body": "<p>Let \\(j&lt;10\\), \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) and \\(P\\in\\mathcal P[Z]\\) satisfy \\(W(P;D,0)\\). Then \\(p((\\sigma_{j,c})_*P)\\le p(P)(b+1)^D\\).</p>",
+    "proof": "<p>Every coefficient has degree at most \\(D\\). Apply <a href=\"#X016343N00016\">the shear norm bound</a> and enlarge each power to \\((b+1)^D\\) since \\(b+1\\ge1\\). The <a href=\"#X013981N00014\">coefficient norm rule</a> sums these estimates.</p>"
+  },
+  {
+    "id": "X016343N00023",
+    "start": 177,
+    "end": 181,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.aeval_shearInv_shear",
+    "kind": "Theorem",
+    "title": "Sheared coordinates at the inverse tuple",
+    "body": "<p>For a field \\(F\\), \\(\\xi\\in F^{10}\\), \\(i,j&lt;10\\) and \\(c\\in\\mathbf N^{10}\\) with \\(c_i\\le b\\) for every coordinate, let \\(\\xi'_k=(\\sigma^-_{j,c}X_k)(\\xi)\\). Then \\((\\sigma_{j,c}X_i)(\\xi')=\\xi_i\\).</p>",
+    "proof": "<p>Composition of evaluation and substitution identifies the left side with \\(\\sigma^-_{j,c}(\\sigma_{j,c}X_i)\\) evaluated at \\(\\xi\\). By <a href=\"#X016343N00019\">the composition law</a> this is \\(X_i(\\xi)=\\xi_i\\).</p>"
+  },
+  {
+    "id": "X016343N00024",
+    "start": 185,
+    "end": 195,
+    "name": "IsogenyEstimate.X.RelationPolyNorms.combinedRelationPoly_coeff0",
+    "kind": "Theorem",
+    "title": "The constant coefficient before the second shear",
+    "body": "<p>Let \\(B\\) be <a href=\"#X009425N00009\">the combined relation</a> for \\(\\lambda\\in\\mathcal P^{10}\\), natural \\(\\mu,T',c\\), \\(N,P\\in\\mathcal P[Z]\\) and \\(\\alpha,\\beta\\in\\mathcal P\\). For \\(k=\\deg_Z P\\) its natural degree in the second input,</p><div class=\"formula\">\\(B_0=((T'+\\mu)!)^k(\\alpha N_0+\\beta\\operatorname{lc}P).\\)</div>",
+    "proof": "<p>Separate index zero in the reversed sum. Each remaining summand contains \\(Z^{i+1}\\) with \\(i\\ge0\\) and contributes nothing to index zero. The separated term gives \\(\\beta P_k((T'+\\mu)!)^k\\) and the first product contributes \\(\\alpha N_0((T'+\\mu)!)^k\\). Combine them using \\(P_k=\\operatorname{lc}P\\).</p>"
+  }
+]

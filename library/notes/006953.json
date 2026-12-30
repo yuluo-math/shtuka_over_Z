@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X006953N00001",
+    "start": 11,
+    "end": 36,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.digits_inj",
+    "kind": "Theorem",
+    "title": "Uniqueness of bounded digits",
+    "body": "<p>For \\(b,k\\in\\mathbf N\\), let \\(a,c\\in\\mathbf N^k\\) with \\(a_i,c_i&lt;b\\) for all \\(i\\). If \\(\\sum_{i&lt;k}a_i b^i=\\sum_{i&lt;k}c_i b^i\\), then \\(a=c\\).</p>",
+    "proof": "<p>Induct on \\(k\\). There is just one empty tuple. For length \\(k+1\\), \\(a_0&lt;b\\) implies \\(b&gt;0\\). Each sum for a tuple \\(d\\) is \\(d_0+b\\sum_{i&lt;k}d_{i+1}b^i\\). Reduction modulo \\(b\\) identifies \\(a_0=c_0\\). Cancel this digit and then the positive factor \\(b\\). The induction hypothesis identifies the remaining digits.</p>"
+  },
+  {
+    "id": "X006953N00002",
+    "start": 38,
+    "end": 38,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kroneckerExponent",
+    "kind": "Definition",
+    "title": "Kronecker exponent in eleven variables",
+    "body": "<p>For \\(n\\in\\mathbf N\\) and \\(m\\in\\mathbf N^{11}\\) put \\(e_n(m)=\\sum_{i=0}^{10}m_i(n+1)^i\\). Exponents with each \\(m_i\\le n\\) thus become bounded digits.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006953N00003",
+    "start": 40,
+    "end": 41,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kron",
+    "kind": "Definition",
+    "title": "Kronecker substitution",
+    "body": "<p>For \\(n\\in\\mathbf N\\) let \\(K_n:\\mathbf Z[X_0,\\ldots,X_{10}]\\to\\mathbf Z[T]\\) fix the integers and send \\(X_i\\) to \\(T^{(n+1)^i}\\). The polynomial universal property gives a ring homomorphism for this choice of images.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006953N00004",
+    "start": 43,
+    "end": 51,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kron_monomial",
+    "kind": "Theorem",
+    "title": "Image of a monomial",
+    "body": "<p>For \\(n\\in\\mathbf N\\), \\(a\\in\\mathbf Z\\) and \\(m\\in\\mathbf N^{11}\\), <a href=\"#X006953N00003\">Kronecker substitution</a> gives \\(K_n(aX^m)=aT^{e_n(m)}\\).</p>",
+    "proof": "<p>The product becomes \\(a\\prod_i(T^{(n+1)^i})^{m_i}\\). Combine powers of \\(T\\) and use <a href=\"#X006953N00002\">the exponent sum</a>, with zero digits contributing factors one.</p>"
+  },
+  {
+    "id": "X006953N00005",
+    "start": 53,
+    "end": 58,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kron_coeff",
+    "kind": "Theorem",
+    "title": "Coefficients after Kronecker substitution",
+    "body": "<p>For \\(n,k\\in\\mathbf N\\) and \\(f=\\sum_m f_mX^m\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\), one has</p><div class=\"formula\">\\([T^k]K_n f=\\sum_{\\substack{m\\in\\operatorname{supp}f\\\\ e_n(m)=k}}f_m.\\)</div>",
+    "proof": "<p>Expand \\(f\\) over its support, apply additivity and use <a href=\"#X006953N00004\">the monomial formula</a>. A term contributes its coefficient precisely for the indicated exponent.</p>"
+  },
+  {
+    "id": "X006953N00006",
+    "start": 60,
+    "end": 64,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.sum_le_of_mem_support",
+    "kind": "Theorem",
+    "title": "Digit sum in a bounded support",
+    "body": "<p>For \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) of total degree at most \\(n\\) and \\(m\\in\\operatorname{supp}f\\), one has \\(\\sum_{i=0}^{10}m_i\\le n\\).</p>",
+    "proof": "<p>The monomial of exponent \\(m\\) has degree at most the total degree by the definition as a maximum. Extending the sum over nonzero entries to all eleven indices leaves it unchanged.</p>"
+  },
+  {
+    "id": "X006953N00007",
+    "start": 66,
+    "end": 71,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.le_of_mem_support",
+    "kind": "Theorem",
+    "title": "Individual digit bound",
+    "body": "<p>For \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) of degree at most \\(n\\) and \\(m\\) in its support, \\(m_i\\le n\\) for every \\(i\\).</p>",
+    "proof": "<p>Each entry is at most the sum since all entries are nonnegative. Apply <a href=\"#X006953N00006\">the digit sum bound</a>.</p>"
+  },
+  {
+    "id": "X006953N00008",
+    "start": 73,
+    "end": 82,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kroneckerExponent_lt",
+    "kind": "Theorem",
+    "title": "Range of the encoded exponent",
+    "body": "<p>If \\(\\sum_i m_i\\le n\\) for \\(m\\in\\mathbf N^{11}\\), then \\(e_n(m)&lt;(n+1)^{11}\\).</p>",
+    "proof": "<p>All weights are at most \\((n+1)^{10}\\) because \\(i\\le10\\) and \\(n+1\\ge1\\). Thus \\(e_n(m)\\le n(n+1)^{10}&lt;(n+1)(n+1)^{10}\\), the strict inequality using positivity of the last factor.</p>"
+  },
+  {
+    "id": "X006953N00009",
+    "start": 84,
+    "end": 89,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kroneckerExponent_injective",
+    "kind": "Theorem",
+    "title": "Injectivity on the digit box",
+    "body": "<p>For \\(m,m'\\in\\mathbf N^{11}\\) with every entry at most \\(n\\), equality \\(e_n(m)=e_n(m')\\) implies \\(m=m'\\).</p>",
+    "proof": "<p>Use <a href=\"#X006953N00001\">digit uniqueness</a> with length eleven and base \\(n+1\\). Both digit bounds are strict for this base, and equality of tuples gives equality of exponents.</p>"
+  },
+  {
+    "id": "X006953N00010",
+    "start": 91,
+    "end": 100,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kronecker_coeff_kroneckerExponent",
+    "kind": "Theorem",
+    "title": "Recovery of a supported coefficient",
+    "body": "<p>For \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) of degree at most \\(n\\) and \\(m\\in\\operatorname{supp}f\\), one has \\([T^{e_n(m)}]K_n f=f_m\\).</p>",
+    "proof": "<p>In <a href=\"#X006953N00005\">the coefficient sum</a>, every supported exponent lies in the digit box by <a href=\"#X006953N00007\">the individual bound</a>. By <a href=\"#X006953N00009\">injectivity</a> only \\(m\\) contributes, and it is present by assumption.</p>"
+  },
+  {
+    "id": "X006953N00011",
+    "start": 102,
+    "end": 112,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kron_natDegree_lt",
+    "kind": "Theorem",
+    "title": "Degree of the univariate image",
+    "body": "<p>If \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) has degree at most \\(n\\), then \\(\\deg K_n f&lt;(n+1)^{11}\\), with natural degree zero for the zero polynomial.</p>",
+    "proof": "<p>By <a href=\"#X006953N00006\">the digit sum</a> and <a href=\"#X006953N00008\">exponent bound</a>, no supported exponent can contribute at an index \\(k\\ge(n+1)^{11}\\) in <a href=\"#X006953N00005\">the coefficient sum</a>. The degree is therefore at most \\((n+1)^{11}-1\\), and the cutoff is positive.</p>"
+  },
+  {
+    "id": "X006953N00012",
+    "start": 114,
+    "end": 134,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.kron_norm_le",
+    "kind": "Theorem",
+    "title": "Norm bound under the substitution",
+    "body": "<p>For \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) of degree at most \\(n\\), put \\(D=(n+1)^{11}\\). Then \\(\\sum_{k&lt;D}\\lvert[T^k]K_n f\\rvert\\le\\lVert f\\rVert_1\\).</p>",
+    "proof": "<p>Apply the triangle inequality in <a href=\"#X006953N00005\">the coefficient formula</a> and interchange the finite sums. Each supported \\(m\\) contributes \\(\\lvert f_m\\rvert\\) exactly once because <a href=\"#X006953N00008\">its index lies below the cutoff</a> by <a href=\"#X006953N00006\">the digit sum bound</a>. Sum over \\(m\\).</p>"
+  },
+  {
+    "id": "X006953N00013",
+    "start": 136,
+    "end": 156,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.norm_le_kron",
+    "kind": "Theorem",
+    "title": "Reverse norm bound under the substitution",
+    "body": "<p>For \\(f\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) of degree at most \\(n\\) and \\(D=(n+1)^{11}\\), one has \\(\\lVert f\\rVert_1\\le\\sum_{k&lt;D}\\lvert[T^k]K_n f\\rvert\\).</p>",
+    "proof": "<p>Use <a href=\"#X006953N00010\">coefficient recovery</a> in the sum defining \\(\\lVert f\\rVert_1\\). By <a href=\"#X006953N00007\">the digit bounds</a> and <a href=\"#X006953N00009\">injectivity</a>, this sum equals the sum over the image of the support under \\(e_n\\). This image lies in \\([0,D)\\) by <a href=\"#X006953N00006\">the digit sum</a> and <a href=\"#X006953N00008\">range bound</a>. All extra terms are nonnegative.</p>"
+  },
+  {
+    "id": "X006953N00014",
+    "start": 158,
+    "end": 206,
+    "name": "IsogenyEstimate.G.KroneckerFactorBound.uni_bound",
+    "kind": "Theorem",
+    "title": "An integral factor bound in one variable",
+    "body": "<p>Let \\(D\\in\\mathbf N\\), \\(g,f\\in\\mathbf Z[T]\\) with \\(g\\mid f\\), \\(f\\ne0\\), and \\(\\deg g,\\deg f&lt;D\\). Then</p><div class=\"formula\">\\(\\sum_{k&lt;D}\\lvert g_k\\rvert\\le2^{\\deg g}\\sum_{k&lt;D}\\lvert f_k\\rvert.\\)</div>",
+    "proof": "<p>Write \\(f=gh\\) with \\(h\\ne0\\) and view all polynomials over \\(\\mathbf C\\). The embedding preserves degrees and the absolute values of coefficients. Write \\(\\mathcal M\\) for Mahler measure. Since \\(h\\) is a nonzero integral polynomial, \\(\\mathcal M(h)\\ge1\\). The coefficient bound by Mahler measure for a factor with complementary measure at least one gives \\(\\lvert g_k\\rvert\\le\\binom{\\deg g}k\\mathcal M(gh)\\). Also \\(\\mathcal M(f)\\) is at most the sum of absolute values of its coefficients, which can be taken over \\(k&lt;D\\) by the degree bound. Sum the first inequality. The binomial coefficients add to \\(2^{\\deg g}\\) since all those beyond \\(\\deg g\\) vanish. Substitution of the second inequality proves the result over the reals and hence for the integral sums.</p>"
+  },
+  {
+    "id": "X006953N00015",
+    "start": 213,
+    "end": 245,
+    "name": "IsogenyEstimate.G.mvPolynomial_factor_bound",
+    "kind": "Theorem",
+    "title": "An eleven-variable factor bound",
+    "body": "<p>The assertion <a href=\"#X004215N00021\">G6</a> holds. For any \\(n\\in\\mathbf N\\) and \\(P,\\chi\\in\\mathbf Z[X_0,\\ldots,X_{10}]\\) with \\(0\\ne\\chi\\), \\(P\\mid\\chi\\) and \\(\\deg\\chi\\le n\\),</p><div class=\"formula\">\\(\\lVert P\\rVert_1\\le2^{(n+1)^{11}}\\lVert\\chi\\rVert_1.\\)</div>",
+    "proof": "<p>Write \\(\\chi=PQ\\). Both factors are nonzero, so additivity of total degree over the domain gives \\(\\deg P\\le n\\). Choose any supported term of \\(\\chi\\). <a href=\"#X006953N00010\">Coefficient recovery</a> shows \\(K_n\\chi\\ne0\\). The substitution preserves divisibility, and <a href=\"#X006953N00011\">both univariate degrees</a> are less than \\(D=(n+1)^{11}\\). Apply <a href=\"#X006953N00014\">the univariate bound</a> to \\(K_nP\\mid K_n\\chi\\), bounding its factor \\(2^{\\deg K_nP}\\) by \\(2^D\\). The <a href=\"#X006953N00013\">reverse norm bound</a> on \\(P\\) and <a href=\"#X006953N00012\">direct bound</a> on \\(\\chi\\) give the desired inequality.</p>"
+  }
+]

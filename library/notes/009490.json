@@ -1,0 +1,362 @@
+[
+  {
+    "id": "X009490N00001",
+    "start": 16,
+    "end": 17,
+    "name": "Abc.ProjectiveModel.mapCoefficients",
+    "kind": "Definition",
+    "title": "Replacing polynomial coefficients",
+    "body": "<p>For commutative rings \\(A,B\\), any function \\(l:A\\to B\\) and \\(p=\\sum_m a_m X^m\\in A[X_s:s\\in S]\\), put</p><div class=\"formula\">\\(l_*p=\\sum_{m\\in\\operatorname{supp}p}l(a_m)X^m\\in B[X_s:s\\in S].\\)</div><p>Only terms in the original support are used. This makes the construction meaningful even when \\(l(0)\\ne0\\), and allows coefficient projections that need not preserve multiplication.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00002",
+    "start": 19,
+    "end": 24,
+    "name": "Abc.ProjectiveModel.isWeightedHomogeneous_mapCoeff",
+    "kind": "Theorem",
+    "title": "Weights after coefficient replacement",
+    "body": "<p>Let \\(w:S\\to M\\) assign weights in a commutative additive monoid. If \\(p\\in A[X_s:s\\in S]\\) is weighted homogeneous of degree \\(d\\in M\\) and \\(l:A\\to B\\) is any function of commutative rings, then <a href=\"#X009490N00001\">the replacement</a> \\(l_*p\\) is weighted homogeneous of degree \\(d\\).</p>",
+    "proof": "<p>Every exponent \\(m\\) in the support of \\(p\\) has weight \\(\\sum_s m_sw(s)=d\\). Thus each replacement monomial has the required weight, even if its new coefficient is zero. Their finite sum remains in the same homogeneous submodule.</p>"
+  },
+  {
+    "id": "X009490N00003",
+    "start": 26,
+    "end": 29,
+    "name": "Abc.ProjectiveModel.eval₂_mapCoeff",
+    "kind": "Theorem",
+    "title": "Evaluation with replaced coefficients",
+    "body": "<p>For commutative rings \\(A,B,\\Omega\\), a function \\(l:A\\to B\\), a homomorphism \\(e:B\\to\\Omega\\), a point \\(x\\in\\Omega^S\\) and \\(p=\\sum_m a_mX^m\\in A[X_s:s\\in S]\\), <a href=\"#X009490N00001\">coefficient replacement</a> gives</p><div class=\"formula\">\\((l_*p)_e(x)=\\sum_{m\\in\\operatorname{supp}p}e(l(a_m))\\prod_{s\\in\\operatorname{supp}m}x_s^{m_s}.\\)</div>",
+    "proof": "<p>Evaluation via \\(e\\) distributes over the defining sum. On each monomial it maps the coefficient by \\(e\\) and takes the product of the indicated powers of coordinates, yielding the displayed formula.</p>"
+  },
+  {
+    "id": "X009490N00004",
+    "start": 31,
+    "end": 49,
+    "name": "Abc.ProjectiveModel.eval₂_smul_of_multihomogeneous",
+    "kind": "Theorem",
+    "title": "Block scaling of a multihomogeneous polynomial",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(e:A\\to\\Omega\\) a homomorphism to a field and \\(p\\) a polynomial over \\(A\\) in the blocks \\((X_{j,i})_{i\\in I_j}\\) for \\(j\\in J\\). Suppose each monomial has the same finitely supported multidegree \\(d:J\\to\\mathbf N\\). For points \\(x'_j=c_jx_j\\) with \\(x_j\\in\\Omega^{I_j}\\) and \\(c_j\\in\\Omega\\) we have</p><div class=\"formula\">\\(p_e(x')=\\left(\\prod_{j\\in\\operatorname{supp}d}c_j^{d_j}\\right)p_e(x).\\)</div>",
+    "proof": "<p>For an exponent \\(m\\) put \\(w(m)_j=\\sum_i m_{j,i}\\). The product of \\(c_j^{w(m)_j}\\) over its support equals the product of \\(c_j^{m_{j,i}}\\) over the support of \\(m\\). Both products are one for the zero exponent, agree on exponents supported at one coordinate, and turn addition into multiplication by the power law. Expanding the evaluation of a monomial at \\(x'\\) therefore extracts the factor indexed by \\(w(m)=d\\). It is common to the finite sum.</p>"
+  },
+  {
+    "id": "X009490N00005",
+    "start": 51,
+    "end": 52,
+    "name": "Abc.ProjectiveModel.finsupp_prod_pow_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing of a product of powers",
+    "body": "<p>If \\(c_j\\ne0\\) in a field \\(\\Omega\\) for all \\(j\\in J\\) and \\(d:J\\to\\mathbf N\\) has finite support, then \\(\\prod_{j\\in\\operatorname{supp}d}c_j^{d_j}\\ne0\\).</p>",
+    "proof": "<p>Each power of a nonzero element is nonzero. A finite product of such elements remains nonzero in a field, including the empty product \\(1\\).</p>"
+  },
+  {
+    "id": "X009490N00006",
+    "start": 65,
+    "end": 91,
+    "name": "Abc.ProjectiveModel.nonempty_gradedAlgebra_of_homogeneous_ker",
+    "kind": "Theorem",
+    "title": "A graded quotient of a polynomial algebra",
+    "body": "<p>Let \\(K\\) be a field, \\(A\\) a commutative \\(K\\)-algebra and \\(\\pi:K[X_i:i\\in I]\\to A\\) a surjective \\(K\\)-algebra map. Suppose \\(\\pi(p)=0\\) implies \\(\\pi(p_n)=0\\) for every homogeneous part \\(p_n\\) of \\(p\\). Then the images \\(A_n\\) of the degree \\(n\\) subspaces form a grading of \\(A\\) as a \\(K\\)-algebra.</p>",
+    "proof": "<p>Every \\(a\\in A\\) lifts to some \\(p\\), and summing its homogeneous parts through its total degree expresses \\(a\\) as the finite sum of their images. To prove directness, consider a finite relation \\(\\sum_n a_n=0\\) with \\(a_n\\in A_n\\) and choose homogeneous lifts \\(q_n\\) of the terms in its support. Their sum is killed by \\(\\pi\\). Its degree \\(m\\) part is \\(q_m\\) for each \\(m\\) in the support, so \\(\\pi(q_m)=0\\) by hypothesis. Thus every \\(a_m\\) vanishes. Finally \\(1=\\pi(1)\\in A_0\\), and the product of two homogeneous lifts of degrees \\(m,n\\) gives a lift of degree \\(m+n\\). This equips the internal direct sum with the required algebra grading.</p>"
+  },
+  {
+    "id": "X009490N00007",
+    "start": 113,
+    "end": 122,
+    "name": "Abc.ProjectiveModel.weightedHomogeneous_eval_character_mul",
+    "kind": "Theorem",
+    "title": "Scaling by a character of the weight monoid",
+    "body": "<p>Let \\(A,\\Omega\\) be commutative rings, \\(e:A\\to\\Omega\\) a ring map, \\(w:S\\to M\\) weights in a commutative additive monoid and \\(\\chi:M\\to\\Omega\\) satisfy \\(\\chi(0)=1\\), \\(\\chi(a+b)=\\chi(a)\\chi(b)\\). For a weighted homogeneous polynomial \\(p\\) over \\(A\\) of weight \\(d\\) and \\(x\\in\\Omega^S\\),</p><div class=\"formula\">\\(p_e((\\chi(w(s))x_s)_s)=\\chi(d)p_e(x).\\)</div>",
+    "proof": "<p>For an exponent \\(m\\) in the support, the powers of the extra factors multiply to \\(\\prod_s\\chi(w(s))^{m_s}=\\chi(\\sum_s m_sw(s))=\\chi(d)\\). Pull this common factor out of the finite monomial expansion after applying \\(e\\) to coefficients.</p>"
+  },
+  {
+    "id": "X009490N00008",
+    "start": 124,
+    "end": 128,
+    "name": "Abc.ProjectiveModel.powerProduct",
+    "kind": "Definition",
+    "title": "The character attached to a family of scalars",
+    "body": "<p>For \\(c:J\\to\\Omega\\) in a commutative ring define a character on the additive monoid of finitely supported functions \\(J\\to\\mathbf N\\) by</p><div class=\"formula\">\\(\\chi_c(d)=\\prod_{j\\in\\operatorname{supp}d}c_j^{d_j}.\\)</div><p>The zero function maps to one by the empty product. For \\(d+d'\\) use the union of the supports and insert the missing factors \\(c_j^0=1\\). The power law gives \\(\\chi_c(d+d')=\\chi_c(d)\\chi_c(d')\\), so this character records simultaneous scaling in all blocks.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00009",
+    "start": 130,
+    "end": 142,
+    "name": "Abc.ProjectiveModel.exists_factor_multihomogeneous_eval_mul",
+    "kind": "Theorem",
+    "title": "One nonzero factor for a whole multidegree",
+    "body": "<p>Fix a homomorphism \\(e:A\\to\\Omega\\) from a commutative ring to a field, a family \\(c_j\\in\\Omega^\\times\\) for \\(j\\in J\\), and a finitely supported multidegree \\(d:J\\to\\mathbf N\\). There is a single \\(t\\ne0\\) in \\(\\Omega\\) such that for every point \\(x=(x_{j,i})\\) over \\(\\Omega\\) and every polynomial \\(p\\) over \\(A\\) of multidegree \\(d\\) in these blocks,</p><div class=\"formula\">\\(p_e((c_j x_{j,i})_{j,i})=t\\,p_e(x).\\)</div>",
+    "proof": "<p>Take \\(t=\\chi_c(d)\\) for the <a href=\"#X009490N00008\">power product</a>, nonzero by <a href=\"#X009490N00005\">nonvanishing of powers</a>. It sends the unit weight of the \\(j\\)th block to \\(c_j\\), so the <a href=\"#X009490N00007\">character formula</a> gives the assertion independently of \\(x\\) and \\(p\\).</p>"
+  },
+  {
+    "id": "X009490N00010",
+    "start": 144,
+    "end": 150,
+    "name": "Abc.ProjectiveModel.homogeneous_eval_smul_of_ringHom",
+    "kind": "Theorem",
+    "title": "Ordinary homogeneity after change of coefficients",
+    "body": "<p>For a homomorphism \\(e:A\\to\\Omega\\) of commutative rings, \\(c\\in\\Omega\\), \\(x\\in\\Omega^S\\) and a homogeneous polynomial \\(p\\) over \\(A\\) of degree \\(d\\), one has \\(p_e(cx)=c^d p_e(x)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009490N00007\">weighted scaling</a> with all weights equal to \\(1\\in\\mathbf N\\) and the character \\(n\\mapsto c^n\\). Every variable is multiplied by \\(c^1=c\\), and the total weight is \\(d\\).</p>"
+  },
+  {
+    "id": "X009490N00011",
+    "start": 152,
+    "end": 155,
+    "name": "Abc.ProjectiveModel.eval_ringHom_comp_eq_map_eval",
+    "kind": "Theorem",
+    "title": "Transporting evaluation through a ring map",
+    "body": "<p>Let \\(e:A\\to\\Omega\\) be a homomorphism of commutative rings, \\(p\\in A[X_s:s\\in S]\\) and \\(x\\in A^S\\). Evaluation with coefficients mapped by \\(e\\) satisfies \\(p_e((e(x_s))_s)=e(p(x))\\).</p>",
+    "proof": "<p>The two maps on the polynomial ring are homomorphisms agreeing on a constant \\(a\\) with value \\(e(a)\\) and on a variable \\(X_s\\) with value \\(e(x_s)\\). The universal property of the polynomial ring gives equality.</p>"
+  },
+  {
+    "id": "X009490N00012",
+    "start": 157,
+    "end": 191,
+    "name": "Abc.ProjectiveModel.exists_coefficient_parts_of_field_extension",
+    "kind": "Theorem",
+    "title": "Separating the coefficients of a field extension",
+    "body": "<p>For a field homomorphism \\(e:A\\to\\Omega\\) and variable set \\(S\\) there exist an index set \\(B\\), additive maps \\(l_b:\\Omega\\to A\\) satisfying \\(l_b(e(a)x)=a l_b(x)\\) and maps \\(\\pi_b:\\Omega[X_s:s\\in S]\\to A[X_s:s\\in S]\\) such that</p><div class=\"formula\">\\([X^m]\\pi_b(p)=l_b([X^m]p),\\qquad \\pi_b(p)(w)=l_b(p((e(w_s))_s))\\quad(w\\in A^S).\\)</div><p>For every \\(x\\in\\Omega^S\\), vanishing of \\((\\pi_b(p))_e(x)\\) for all \\(b\\) implies \\(p(x)=0\\).</p>",
+    "proof": "<p>Give \\(\\Omega\\) its \\(A\\)-vector space structure via \\(e\\) and choose a basis \\((v_b)_{b\\in B}\\). The coordinate functionals \\(l_b\\) are additive and have the stated scalar law. Use <a href=\"#X009490N00001\">coefficient replacement</a> with \\(l_b\\). The coefficient formula follows by selecting exponent \\(m\\) in the sum, with \\(l_b(0)=0\\) outside the support. For an \\(A\\)-point \\(w\\) every monomial value is in \\(A\\) before applying \\(e\\). Moving this scalar through \\(l_b\\) and adding proves the evaluation formula.</p><p>Let \\(T\\) be the union of the finite basis supports of the finitely many nonzero coefficients \\(a_m\\) of \\(p\\). Expand \\(a_m=\\sum_{b\\in T}e(l_b(a_m))v_b\\) in the monomial sum and interchange finite sums. Then \\(p(x)=\\sum_{b\\in T}(\\pi_b(p))_e(x)v_b\\), which proves the vanishing assertion for arbitrary \\(\\Omega\\)-points.</p>"
+  },
+  {
+    "id": "X009490N00013",
+    "start": 193,
+    "end": 198,
+    "name": "Abc.ProjectiveModel.continuous_eval_of_continuous_coordinates",
+    "kind": "Theorem",
+    "title": "Continuity of polynomial evaluation",
+    "body": "<p>Let \\(X\\) be a topological space, \\(A\\) a commutative ring, \\(e:A\\to\\mathbf C\\) a homomorphism and \\(g:X\\to\\mathbf C^S\\) have continuous coordinates. Then \\(x\\mapsto p_e(g(x))\\) is continuous for each polynomial \\(p\\) over \\(A\\) in these coordinates.</p>",
+    "proof": "<p>Expand \\(p\\) in monomials. The value of each is a constant complex coefficient times a finite product of natural powers of continuous functions. These products and their finite sum are continuous.</p>"
+  },
+  {
+    "id": "X009490N00014",
+    "start": 218,
+    "end": 219,
+    "name": "Abc.ProjectiveModel.affineSection",
+    "kind": "Definition",
+    "title": "A section on the image of an affine open immersion",
+    "body": "<p>Given an open immersion \\(j:\\operatorname{Spec}S\\to Y\\), put \\(U=j(\\operatorname{Spec}S)\\). Define \\(\\alpha_j:S\\to\\Gamma(U,\\mathcal O_Y)\\) by first identifying \\(S\\) with the global sections of its spectrum, then using the inverse of pullback by \\(j\\) onto that spectrum. These are ring isomorphisms, so \\(\\alpha_j\\) regards each element of \\(S\\) as a regular function on the image open.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00015",
+    "start": 221,
+    "end": 222,
+    "name": "Abc.ProjectiveModel.surjective_imageSections",
+    "kind": "Theorem",
+    "title": "All sections on the affine image arise from its ring",
+    "body": "<p>For an open immersion \\(j:\\operatorname{Spec}S\\to Y\\) the <a href=\"#X009490N00014\">section map</a> \\(\\alpha_j:S\\to\\Gamma(j(\\operatorname{Spec}S),\\mathcal O_Y)\\) is surjective.</p>",
+    "proof": "<p>Both identifications in the construction of \\(\\alpha_j\\) are isomorphisms. Their composite is bijective on underlying sets and hence has every section in its image.</p>"
+  },
+  {
+    "id": "X009490N00016",
+    "start": 224,
+    "end": 234,
+    "name": "Abc.ProjectiveModel.specMap_comp_value_imageSections",
+    "kind": "Theorem",
+    "title": "Evaluating a section on a point of an affine chart",
+    "body": "<p>Let \\(j:\\operatorname{Spec}S\\to Y\\) be an open immersion with image \\(U\\). For any ring map \\(\\phi:S\\to R\\), \\(P=j\\circ\\operatorname{Spec}\\phi\\) takes all of \\(\\operatorname{Spec}R\\) into \\(U\\), and every \\(a\\in S\\) satisfies \\(\\alpha_j(a)(P)=\\phi(a)\\) under the <a href=\"#X004251N00031\">section value convention</a>.</p>",
+    "proof": "<p>The preimage of \\(U\\) under \\(j\\) is its whole source, so the same holds for \\(P\\). Pull back <a href=\"#X009490N00014\">the section</a> first by \\(j\\) and then by \\(\\operatorname{Spec}\\phi\\). The first pullback cancels the inverse image identification in \\(\\alpha_j\\). Naturality of the isomorphism between affine global sections and their ring identifies the second pullback with \\(\\phi\\), giving the formula.</p>"
+  },
+  {
+    "id": "X009490N00017",
+    "start": 236,
+    "end": 242,
+    "name": "Abc.ProjectiveModel.exists_eq_specMap_comp",
+    "kind": "Theorem",
+    "title": "Factoring a point through an affine open",
+    "body": "<p>Let \\(j:\\operatorname{Spec}S\\to Y\\) be an open immersion. If a morphism \\(P:\\operatorname{Spec}R\\to Y\\) takes all its points into the image of \\(j\\), then \\(P=j\\circ\\operatorname{Spec}\\phi\\) for some ring map \\(\\phi:S\\to R\\).</p>",
+    "proof": "<p>The image inclusion gives a lift of \\(P\\) to the source of \\(j\\) by the universal property of an open immersion. This lift is a morphism between affine schemes, so full faithfulness of the affine spectrum functor expresses it as \\(\\operatorname{Spec}\\phi\\) for a map \\(S\\to R\\). Composing with \\(j\\) gives \\(P\\).</p>"
+  },
+  {
+    "id": "X009490N00018",
+    "start": 244,
+    "end": 247,
+    "name": "Abc.ProjectiveModel.basicOpen_imageSections",
+    "kind": "Theorem",
+    "title": "A principal open inside the affine image",
+    "body": "<p>For an open immersion \\(j:\\operatorname{Spec}S\\to Y\\) and \\(a\\in S\\), the basic open of <a href=\"#X009490N00014\">the image section</a> satisfies \\(D(\\alpha_j(a))=j(D(a))\\).</p>",
+    "proof": "<p>Under the canonical affine identification, the basic open of the section corresponding to \\(a\\) is the prime spectrum open \\(D(a)\\). The open immersion identifies that section with \\(\\alpha_j(a)\\) on its image and preserves the stalkwise unit condition defining the basic open. Taking the image gives the equality.</p>"
+  },
+  {
+    "id": "X009490N00019",
+    "start": 249,
+    "end": 256,
+    "name": "Abc.ProjectiveModel.eval₂_smul_of_isHomogeneous_degree",
+    "kind": "Theorem",
+    "title": "Scaling a homogeneous expression over a ring",
+    "body": "<p>Let \\(S,R\\) be commutative rings, \\(e:S\\to R\\) a homomorphism, \\(Q\\) a homogeneous polynomial over \\(S\\) of degree \\(l\\), \\(v\\in R^I\\) and \\(c\\in R\\). Then \\(Q_e(cv)=c^lQ_e(v)\\).</p>",
+    "proof": "<p>For each monomial of exponent \\(m\\) in \\(Q\\), write \\((cv_i)^{m_i}=c^{m_i}v_i^{m_i}\\). The product over the support of \\(m\\) contributes \\(c^{\\sum_i m_i}=c^l\\) by homogeneity. Factoring this out of the finite sum gives the identity.</p>"
+  },
+  {
+    "id": "X009490N00020",
+    "start": 260,
+    "end": 271,
+    "name": "Abc.ProjectiveModel.geometricallyIntegral_comp_of_isOpenImmersion",
+    "kind": "Theorem",
+    "title": "Geometric integrality on a nonempty open",
+    "body": "<p>For a field \\(F\\), suppose \\(s:Y\\to\\operatorname{Spec}F\\) is geometrically integral and \\(v:V\\to Y\\) is an open immersion with \\(V\\) nonempty. Then \\(s\\circ v\\) is geometrically integral.</p>",
+    "proof": "<p>For any field map \\(F\\to K\\), the base change \\(Y_K\\) is integral. The map \\(\\operatorname{Spec}K\\to\\operatorname{Spec}F\\) is surjective since both spaces are singletons. Its pullback \\(V_K\\to V\\) is surjective, so \\(V_K\\) is nonempty. By associativity of fibre products, any pullback representing \\(V_K\\) is identified with \\(V\\times_Y Y_K\\), an open subscheme of \\(Y_K\\). A nonempty open subscheme of an integral scheme is integral. This works over every such \\(K\\).</p>"
+  },
+  {
+    "id": "X009490N00021",
+    "start": 276,
+    "end": 280,
+    "name": "Abc.ProjectiveModel.pow_mul_algebraMap_away_mk",
+    "kind": "Theorem",
+    "title": "Clearing powers in a degree zero localization",
+    "body": "<p>Let \\(A=\\bigoplus_{n\\ge0}A_n\\) be a graded commutative algebra over a field \\(K\\), and \\(f\\in A_1\\). For \\(a\\in A_n\\) the image of the homogeneous fraction \\(a/f^n\\in A_{(f)}\\) in the ordinary localization \\(A_f\\) satisfies \\(f^n(a/f^n)=a\\), where elements of \\(A\\) denote their images.</p>",
+    "proof": "<p>The map \\(A_{(f)}\\to A_f\\) sends the homogeneous fraction to the localization fraction with numerator \\(a\\) and denominator the image of \\(f^n\\). This denominator equals the \\(n\\)th power of the image of \\(f\\). Multiplication by it cancels its inverse in \\(A_f\\), leaving the image of \\(a\\).</p>"
+  },
+  {
+    "id": "X009490N00022",
+    "start": 282,
+    "end": 283,
+    "name": "Abc.ProjectiveModel.awayConstant",
+    "kind": "Definition",
+    "title": "Constants in a homogeneous localization",
+    "body": "<p>For a graded commutative algebra \\(A=\\bigoplus_{n\\ge0}A_n\\) over \\(K\\) and \\(f\\in A\\), give the degree zero localization \\(A_{(f)}\\) its map of constants \\(\\iota_f:K\\to A_{(f)}\\) by composing \\(K\\to A_0\\) with the canonical homomorphism \\(A_0\\to A_{(f)}\\). Thus a scalar is represented by its degree zero image over denominator one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00023",
+    "start": 285,
+    "end": 288,
+    "name": "Abc.ProjectiveModel.algebraMap_comp_awayConstants",
+    "kind": "Theorem",
+    "title": "Compatibility of localized constants",
+    "body": "<p>Let \\(A=\\bigoplus_{n\\ge0}A_n\\) be a graded commutative \\(K\\)-algebra and \\(f\\in A\\). The composite \\(K\\xrightarrow{\\iota_f}A_{(f)}\\to A_f\\) of the <a href=\"#X009490N00022\">constant map</a> with the natural inclusion equals \\(K\\to A\\to A_f\\).</p>",
+    "proof": "<p>On each \\(a\\in K\\) the first route gives the ordinary fraction with numerator the scalar image of \\(a\\) and denominator one. The localization identity for denominator one identifies it with the image under the second route. Equality on all scalars proves the equality of homomorphisms.</p>"
+  },
+  {
+    "id": "X009490N00024",
+    "start": 290,
+    "end": 291,
+    "name": "Abc.ProjectiveModel.projOver",
+    "kind": "Definition",
+    "title": "The projective spectrum over the ground field",
+    "body": "<p>For a nonnegatively graded commutative algebra \\(A=\\bigoplus_{n\\ge0}A_n\\) over a field \\(K\\), regard \\(\\operatorname{Proj}A\\) as a \\(K\\)-scheme by the structural morphism</p><div class=\"formula\">\\(\\operatorname{Proj}A\\longrightarrow\\operatorname{Spec}A_0\\longrightarrow\\operatorname{Spec}K.\\)</div><p>The first map is the canonical projection to the spectrum of the degree zero ring. The second comes from the scalar map \\(K\\to A_0\\), so the construction retains the base field without requiring \\(A_0=K\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00025",
+    "start": 296,
+    "end": 296,
+    "name": "Abc.ProjectiveModel.awayChart",
+    "kind": "Definition",
+    "title": "The affine chart of a homogeneous element",
+    "body": "<p>Let \\(A=\\bigoplus_{n\\ge0}A_n\\) be a graded commutative algebra over a field \\(K\\). For \\(f\\in A_m\\), \\(m&gt;0\\), denote by \\(j_f:\\operatorname{Spec} A_{(f)}\\to\\operatorname{Proj} A\\) the canonical chart of the <a href=\"#X009490N00024\">projective spectrum over \\(K\\)</a>. The ring \\(A_{(f)}\\) is the degree zero localization, whose fractions \\(a/f^r\\) have \\(a\\in A_{rm}\\). This chart realizes ratios of equal degree as functions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00026",
+    "start": 298,
+    "end": 299,
+    "name": "Instance at 298",
+    "kind": "Instance",
+    "title": "The chart morphism is an open immersion",
+    "body": "<p>For a homogeneous element \\(f\\) of strictly positive degree in a graded commutative algebra over a field, the <a href=\"#X009490N00025\">chart morphism</a> \\(j_f\\) is an open immersion.</p>",
+    "proof": "<p>In the affine presentation of the projective spectrum the canonical morphism from the spectrum of the degree zero localization identifies that affine scheme with the corresponding basic open subscheme. The map \\(j_f\\) is this canonical morphism and hence is an open immersion.</p>"
+  },
+  {
+    "id": "X009490N00027",
+    "start": 301,
+    "end": 302,
+    "name": "Abc.ProjectiveModel.image_top_awayChart",
+    "kind": "Theorem",
+    "title": "Image of a homogeneous chart",
+    "body": "<p>For \\(f\\in A_m\\), \\(m&gt;0\\), in a graded commutative algebra \\(A\\) over a field, <a href=\"#X009490N00025\">the chart</a> satisfies \\(j_f(\\operatorname{Spec} A_{(f)})=D_+(f)\\).</p>",
+    "proof": "<p>The image of the whole source of an open immersion equals its open range. In the projective spectrum construction the open range of \\(j_f\\) is the set of homogeneous primes avoiding \\(f\\), precisely \\(D_+(f)\\).</p>"
+  },
+  {
+    "id": "X009490N00028",
+    "start": 304,
+    "end": 306,
+    "name": "Abc.ProjectiveModel.awayChart_comp_hom",
+    "kind": "Theorem",
+    "title": "The structure map on a homogeneous chart",
+    "body": "<p>For a graded commutative \\(K\\)-algebra \\(A\\) over a field and \\(f\\in A_m\\), \\(m&gt;0\\), the composite of \\(j_f\\) with the <a href=\"#X009490N00024\">structure map</a> to \\(\\operatorname{Spec}K\\) is \\(\\operatorname{Spec}\\iota_f\\), where \\(\\iota_f:K\\to A_{(f)}\\) is the <a href=\"#X009490N00022\">constant map</a>.</p>",
+    "proof": "<p>The canonical projection to \\(\\operatorname{Spec}A_0\\) restricts on this chart to the map induced by \\(A_0\\to A_{(f)}\\). Composing with the map to \\(\\operatorname{Spec}K\\) gives the spectrum of the composite \\(K\\to A_0\\to A_{(f)}\\) by contravariance.</p>"
+  },
+  {
+    "id": "X009490N00029",
+    "start": 308,
+    "end": 315,
+    "name": "Abc.ProjectiveModel.specMap_awayMap_comp_awayChart",
+    "kind": "Theorem",
+    "title": "Restriction from one homogeneous chart to a product chart",
+    "body": "<p>Let \\(f\\in A_m\\), \\(g\\in A_n\\), \\(m&gt;0\\) in a graded commutative algebra over a field and \\(x=fg\\in A_{m+n}\\). Write \\(\\rho:A_{(f)}\\to A_{(x)}\\) for the restriction \\(a/f^r\\mapsto ag^r/x^r\\). For every ring map \\(\\phi:A_{(x)}\\to R\\),</p><div class=\"formula\">\\(j_f\\circ\\operatorname{Spec}(\\phi\\circ\\rho)=j_x\\circ\\operatorname{Spec}\\phi.\\)</div>",
+    "proof": "<p>The transition from the basic open \\(D_+(x)\\) to \\(D_+(f)\\) in the construction of the projective spectrum is induced by \\(\\rho\\), so \\(j_f\\circ\\operatorname{Spec}\\rho=j_x\\). Precompose this equality with \\(\\operatorname{Spec}\\phi\\) and use contravariance of the spectrum.</p>"
+  },
+  {
+    "id": "X009490N00030",
+    "start": 317,
+    "end": 327,
+    "name": "Abc.ProjectiveModel.exists_ringHom_of_mem_awayChart",
+    "kind": "Theorem",
+    "title": "A point in a chart gives a map of algebras",
+    "body": "<p>Let \\(A\\) be a graded commutative algebra over a field \\(K\\), \\(f\\in A_m\\) with \\(m&gt;0\\), and \\(e:K\\to R\\) a ring map. Suppose \\(P:\\operatorname{Spec}R\\to\\operatorname{Proj}A\\) is over \\(K\\) via \\(e\\) and has image in \\(U=j_f(\\operatorname{Spec}A_{(f)})\\). There exists \\(\\phi:A_{(f)}\\to R\\) with \\(\\phi\\circ\\iota_f=e\\) such that \\(\\alpha_{j_f}(a)(P)=\\phi(a)\\) for all \\(a\\in A_{(f)}\\).</p>",
+    "proof": "<p>By <a href=\"#X009490N00017\">factorization through an affine open</a> write \\(P=j_f\\circ\\operatorname{Spec}\\phi\\). Composing with the structure map gives \\(\\operatorname{Spec}(\\phi\\circ\\iota_f)\\) by <a href=\"#X009490N00028\">chart compatibility</a>. It equals \\(\\operatorname{Spec}e\\) since \\(P\\) is over \\(K\\), so faithfulness gives \\(\\phi\\circ\\iota_f=e\\). The <a href=\"#X009490N00016\">evaluation formula</a> gives the remaining assertion.</p>"
+  },
+  {
+    "id": "X009490N00031",
+    "start": 331,
+    "end": 360,
+    "name": "Abc.ProjectiveModel.geometricallyIntegral_proj",
+    "kind": "Theorem",
+    "title": "Geometric integrality of the projective spectrum",
+    "body": "<p>Suppose \\(A=\\bigoplus_{n\\ge0} A_n\\) is a graded domain over a field \\(K\\) with \\(\\operatorname{Spec}A\\) geometrically integral over \\(K\\). If there exists \\(0\\ne f\\in A_1\\), then <a href=\"#X009490N00024\">the projective spectrum</a> is geometrically integral over \\(K\\).</p>",
+    "proof": "<p>For any homogeneous \\(g\\) of positive degree the ring \\(A_{(g)}\\) injects into \\(A_g\\), which is reduced as a localization of a domain. Thus the standard affine open cover shows that \\(\\operatorname{Proj}A\\) is reduced. Since \\(f\\ne0\\), \\(A_f\\) is a domain. The injection \\(A_{(f)}\\to A_f\\) gives a dominant map of affine spectra, since its kernel is contained in the nilradical.</p><p>The zero homogeneous prime lies on \\(\\operatorname{Proj}A\\) because it misses the positive degree element \\(f\\) of the irrelevant ideal. Every homogeneous prime contains zero, so this point has dense closure. It lies in <a href=\"#X009490N00027\">the image of \\(j_f\\)</a>, making \\(j_f\\) dominant. Therefore the composite</p><div class=\"formula\">\\(u:\\operatorname{Spec}A_f\\longrightarrow\\operatorname{Spec}A_{(f)}\\xrightarrow{j_f}\\operatorname{Proj}A\\)</div><p>is dominant, hence schematically dominant since the target is reduced. It is quasi-compact since the source is affine and the target quasi-separated.</p><p>By <a href=\"#X009490N00028\">the chart structure map</a> and <a href=\"#X009490N00023\">compatibility of constants</a>, the structure map of this composite is that of \\(D(f)\\subset\\operatorname{Spec} A\\). This is a nonempty open because \\(A_f\\) is a domain, so it is <a href=\"#X009490N00020\">geometrically integral</a>. Apply <a href=\"#X004251N00006\">descent along a quasi-compact schematically dominant map</a> to \\(u\\) to conclude.</p>"
+  },
+  {
+    "id": "X009490N00032",
+    "start": 367,
+    "end": 367,
+    "name": "Abc.ProjectiveModel.variable_mem_degree_one",
+    "kind": "Theorem",
+    "title": "The variables have degree one",
+    "body": "<p>Let \\(\\pi:K[X_i:i\\in I]\\to A\\) be a homomorphism of commutative algebras over a field and let \\(A_n\\) be the images of the subspaces of degree \\(n\\) homogeneous polynomials. Then \\(x_i=\\pi(X_i)\\) belongs to \\(A_1\\) for every \\(i\\).</p>",
+    "proof": "<p>The variable \\(X_i\\) is homogeneous of degree one. It is a preimage of \\(x_i\\) in the specified degree one subspace, proving the claim directly from the description of \\(A_1\\).</p>"
+  },
+  {
+    "id": "X009490N00033",
+    "start": 369,
+    "end": 386,
+    "name": "Abc.ProjectiveModel.eval₂_ratios_eq_away_mk",
+    "kind": "Theorem",
+    "title": "Evaluation at coordinate ratios in a chart",
+    "body": "<p>Let \\(A=\\bigoplus A_n\\) be a graded commutative algebra over a field \\(K\\) and \\(\\pi:K[X_i:i\\in I]\\to A\\) a \\(K\\)-algebra map whose degree \\(n\\) homogeneous images are exactly \\(A_n\\). Put \\(x_i=\\pi(X_i)\\). For \\(j\\in I\\) and any homogeneous polynomial \\(p\\) of degree \\(n\\), evaluation in \\(A_{(x_j)}\\) satisfies</p><div class=\"formula\">\\(p_{\\iota_{x_j}}\\left((x_i/x_j)_i\\right)=\\frac{\\pi(p)}{x_j^n}.\\)</div>",
+    "proof": "<p>The <a href=\"#X009490N00032\">degree one property</a> defines the coordinate ratios. Embed the homogeneous localization into \\(A_{x_j}\\) and multiply by the unit \\(x_j^n\\). The right side becomes \\(\\pi(p)\\) by <a href=\"#X009490N00021\">clearing the denominator</a>. On the left <a href=\"#X009490N00019\">scaling</a> brings \\(x_j\\) into every coordinate, giving \\(x_i\\) by the same clearing identity with exponent one. By <a href=\"#X009490N00023\">compatibility of constants</a> the resulting expression is evaluation at the images of all \\(x_i\\) with the original scalar map, hence the image of \\(\\pi(p)\\) by the polynomial universal property. Cancel the unit and use injectivity.</p>"
+  },
+  {
+    "id": "X009490N00034",
+    "start": 388,
+    "end": 399,
+    "name": "Abc.ProjectiveModel.isProper_proj_of_surjective",
+    "kind": "Theorem",
+    "title": "Properness for a finite homogeneous presentation",
+    "body": "<p>Let \\(A=\\bigoplus A_n\\) be a graded commutative algebra over a field \\(K\\), and \\(\\pi:K[X_i:i\\in I]\\to A\\) a surjective \\(K\\)-algebra map from a polynomial algebra on a finite set \\(I\\). Suppose the images of homogeneous polynomials of degree \\(n\\) form \\(A_n\\) for every \\(n\\). Then \\(\\operatorname{Proj}A\\to\\operatorname{Spec}K\\) is proper.</p>",
+    "proof": "<p>The presentation gives finite type over \\(K\\), hence over \\(A_0\\) since \\(K\\to A\\) factors through \\(A_0\\). Every element of \\(A_0\\) lifts to a homogeneous polynomial of degree zero, which is constant. Thus \\(K\\to A_0\\) is surjective and \\(\\operatorname{Spec}A_0\\to\\operatorname{Spec}K\\) is a closed immersion. The properness theorem for the projective spectrum of a finitely generated graded algebra gives properness over \\(\\operatorname{Spec} A_0\\). Its composite with the closed immersion is proper.</p>"
+  },
+  {
+    "id": "X009490N00035",
+    "start": 401,
+    "end": 451,
+    "name": "Abc.ProjectiveModel.projCoordinates",
+    "kind": "Definition",
+    "title": "Projective charts from homogeneous coordinates",
+    "body": "<p>Let \\(\\pi:K[X_i:i\\in I]\\to A\\) be a surjection of commutative algebras over a field, with grading \\(A=\\bigoplus A_n\\) given in each degree by the images of homogeneous polynomials of that degree. Put \\(x_i=\\pi(X_i)\\). The associated <a href=\"#X006998N00003\">projective charts</a> on \\(\\operatorname{Proj}A\\) are</p><div class=\"formula\">\\(U_j=D_+(x_j),\\qquad t_{ji}=\\alpha_{j_{x_j}}(x_i/x_j)\\in\\Gamma(U_j,\\mathcal O).\\)</div><p>Indeed \\(x_j\\) has <a href=\"#X009490N00032\">degree one</a>, and \\(U_j\\) is the <a href=\"#X009490N00027\">affine image</a> of the corresponding chart. The \\(x_i\\) generate \\(A\\) over \\(A_0\\), since constants come from \\(A_0\\) and taking sums and products by variables gives all polynomial images. Hence the standard opens cover. The ratio \\(x_j/x_j\\) equals one in the ordinary localization and thus in its degree zero subring. The inverse image of \\(D_+(x_i)\\) on the \\(j\\)th chart is \\(D(x_i/x_j)\\), so <a href=\"#X009490N00018\">the basic open formula</a> gives \\(U_j\\cap U_i=D(t_{ji})\\).</p><p>Any \\(P:\\operatorname{Spec}R\\to\\operatorname{Proj}A\\) in both opens <a href=\"#X009490N00017\">factors</a> through the chart for \\(x_jx_i\\). Restricting each ratio there by <a href=\"#X009490N00029\">the product chart map</a> and <a href=\"#X009490N00016\">evaluating</a> reduces \\(t_{jk}(P)=t_{ji}(P)t_{ik}(P)\\) to an equality of fractions. In the full localization it reads</p><div class=\"formula\">\\(\\frac{x_kx_i}{x_jx_i}=\\frac{x_i^2}{x_jx_i}\\frac{x_kx_j}{x_jx_i}.\\)</div><p>This holds by multiplication, hence holds in the degree zero subring.</p><p>Finally every section on \\(U_j\\) <a href=\"#X009490N00015\">comes from</a> some \\(a/x_j^n\\) with \\(a\\in A_n\\). Lift \\(a\\) to a homogeneous \\(p\\) of degree \\(n\\). By <a href=\"#X009490N00033\">evaluation at ratios</a> this section equals the polynomial in the coordinate ratios given by \\(p\\). On every \\(K\\)-point with values in any \\(K\\)-algebra \\(R\\) lying in \\(U_j\\), the <a href=\"#X009490N00030\">chart homomorphism</a> therefore gives its value by the same polynomial in the \\(t_{ji}(P)\\). This verifies the generation condition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009490N00036",
+    "start": 453,
+    "end": 491,
+    "name": "Abc.ProjectiveModel.exists_proj_point_iff",
+    "kind": "Theorem",
+    "title": "Equations for a projective point over a ring",
+    "body": "<p>Let \\(\\pi:K[X_i:i\\in I]\\to A\\) be a surjection of commutative algebras over a field, and let the grading \\(A=\\bigoplus A_n\\) consist of the images of the homogeneous pieces. Suppose \\(\\pi(p)=0\\) implies \\(\\pi(p_n)=0\\) for every homogeneous component \\(p_n\\) of \\(p\\). Given a ring map \\(e:K\\to R\\) and \\(y\\in R^I\\) with some coordinate a unit, there exists a \\(K\\)-morphism \\(P:\\operatorname{Spec}R\\to\\operatorname{Proj}A\\) with <a href=\"#X006998N00004\">coordinates</a> \\(y\\) in the <a href=\"#X009490N00035\">specified charts</a> if and only if</p><div class=\"formula\">\\(p_e(y)=0\\quad\\text{for every homogeneous }p\\in\\ker\\pi.\\)</div>",
+    "proof": "<p>Suppose \\(P\\) is represented on \\(U_j\\) with \\(y_j\\) invertible and \\(y_i=y_j t_{ji}(P)\\). The <a href=\"#X009490N00030\">chart map</a> \\(\\phi:A_{(x_j)}\\to R\\), with \\(x_i=\\pi(X_i)\\), sends the ratios to these section values and restricts to \\(e\\) on constants. For homogeneous \\(p\\) of degree \\(n\\), <a href=\"#X009490N00019\">scaling</a> and <a href=\"#X009490N00033\">evaluation at ratios</a> give</p><div class=\"formula\">\\(p_e(y)=y_j^n\\phi\\left(\\frac{\\pi(p)}{x_j^n}\\right).\\)</div><p>If \\(\\pi(p)=0\\), this fraction vanishes by injection into the ordinary localization.</p><p>Conversely the assumed equations kill every component of each element of \\(\\ker\\pi\\), so summing components shows that evaluation factors through \\(\\psi:A\\to R\\) with \\(\\psi(\\pi(p))=p_e(y)\\). Choose \\(j\\) with \\(y_j\\) a unit. Since \\(\\psi(x_j)=y_j\\), it extends to \\(\\ell:A_{x_j}\\to R\\). Restrict \\(\\ell\\) to \\(\\phi:A_{(x_j)}\\to R\\) and put \\(P=j_{x_j}\\circ\\operatorname{Spec}\\phi\\). By <a href=\"#X009490N00028\">the chart structure map</a> and <a href=\"#X009490N00023\">localized constants</a>, the map on constants is \\(\\psi\\) on scalars, namely \\(e\\). Thus \\(P\\) is over \\(K\\). It takes values in \\(U_j\\) and evaluates the sections there by \\(\\phi\\) by <a href=\"#X009490N00016\">affine evaluation</a>. Applying \\(\\ell\\) to \\(x_j(x_i/x_j)=x_i\\) gives \\(y_jt_{ji}(P)=y_i\\) for all \\(i\\), as required.</p>"
+  }
+]
