@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X011588N00001",
+    "start": 9,
+    "end": 47,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.siegel_holds",
+    "kind": "Theorem",
+    "title": "Siegel's lemma with an arbitrary set of rows",
+    "body": "<p>The <a href=\"#X009276N00005\">row version of Siegel's lemma</a> holds. Let \\(A=(A_{ik})\\) have integral entries indexed by any set of rows and a finite set of \\(n\\) columns. Let \\(B\\ge1\\) be a natural number with \\(\\lvert A_{ik}\\rvert\\le B\\). If the homogeneous system has a nonzero rational solution, then it has a nonzero integral solution \\(z\\) with</p><div class=\"formula\">\\(\\lvert z_k\\rvert\\le(nB)^n\\qquad\\text{for every column }k.\\)</div>",
+    "proof": "<p>Regard the rows as vectors in \\(\\mathbb Q^n\\). Choose a linearly independent subfamily spanning their span, of finite cardinality \\(r\\). If \\(x\\) is the nonzero rational solution, the functional \\(v\\mapsto\\sum_k v_k x_k\\) kills this span. It is nonzero on the coordinate vector corresponding to any \\(x_k\\ne0\\), so \\(r&lt;n\\). For any integral vector \\(z\\) solving the selected equations, the functional given by \\(z\\) kills their rational span. It therefore kills all rows, giving all the original integral equations by injectivity of \\(\\mathbb Z\\to\\mathbb Q\\).</p><p>If \\(r=0\\), the vector with all entries one is nonzero since \\(n&gt;0\\), solves the empty system and satisfies the bound. If \\(r&gt;0\\), apply the finite matrix form of Siegel's lemma to the selected matrix \\(A_0\\). This produces nonzero integral \\(z\\) with \\(A_0z=0\\) and</p><div class=\"formula\">\\(\\lVert z\\rVert_\\infty\\le\\bigl(n\\max(1,\\lVert A_0\\rVert_\\infty)\\bigr)^{r/(n-r)}\\le(nB)^n.\\)</div><p>Here the matrix norm is the maximum absolute entry. We used \\(B\\ge1\\), \\(nB\\ge1\\) and \\(r/(n-r)\\le r\\le n\\). Every coordinate is bounded by this norm, and the span argument gives the full system.</p>"
+  },
+  {
+    "id": "X011588N00002",
+    "start": 49,
+    "end": 51,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.aeval_mon",
+    "kind": "Theorem",
+    "title": "Evaluating a monomial in finitely many variables",
+    "body": "<p>Let \\(L\\) be a commutative algebra over a commutative ring \\(R\\), with structure map \\(\\iota\\). For a finite variable set \\(I\\), \\(a\\in R\\), exponents \\(s_i\\in\\mathbb N\\) and \\(y_i\\in L\\), the value of \\(aX^s\\) at \\(y\\) is \\(\\iota(a)\\prod_{i\\in I}y_i^{s_i}\\).</p>",
+    "proof": "<p>Monomial evaluation multiplies the image of its coefficient by the indicated powers over the support of \\(s\\). Outside that support the extra factors are \\(y_i^0=1\\), so the product extends to all of \\(I\\).</p>"
+  },
+  {
+    "id": "X011588N00003",
+    "start": 53,
+    "end": 67,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.reflect",
+    "kind": "Theorem",
+    "title": "Reflecting exponents in a box",
+    "body": "<p>Let \\(G\\in\\mathbb Q[X_i:i\\in I]\\) for finite \\(I\\), with \\(\\deg_i G\\le n\\) for all \\(i\\). There is \\(G'\\) with the same individual degree bounds such that for every tuple \\(y\\) of nonzero elements of a characteristic-zero field,</p><div class=\"formula\">\\(G(y)\\left(\\prod_i y_i^{-1}\\right)^n=G'((y_i^{-1})_i).\\)</div>",
+    "proof": "<p>For every exponent \\(s\\) in the support of \\(G\\), we have \\(s_i\\le n\\). Form \\(G'=\\sum_s G_s\\prod_i X_i^{n-s_i}\\). Each monomial has degree at most \\(n\\) in each variable, so the sum does too. By <a href=\"#X011588N00002\">monomial evaluation</a> it suffices to check each factor of each summand. Since \\(y_i\\ne0\\), \\(y_i^{s_i}(y_i^{-1})^n=(y_i^{-1})^{n-s_i}\\). Multiplying and summing yields the identity.</p>"
+  },
+  {
+    "id": "X011588N00004",
+    "start": 69,
+    "end": 101,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.refl_holds",
+    "kind": "Theorem",
+    "title": "Algebraic independence and the inverse coordinate chart",
+    "body": "<p>The <a href=\"#X009276N00006\">inversion criterion</a> holds. If \\(y=(y_i)_{i\\in I}\\) is a finite algebraically independent family over \\(\\mathbb Q\\) in a characteristic-zero field, then \\((y_i^{-1})_i\\) is algebraically independent. Moreover for any rational polynomial \\(G\\) and \\(D\\in\\mathbb N\\) we have</p><div class=\"formula\">\\(\\bigl(\\forall i,\\ \\deg_iG\\le D\\bigr)\\quad\\Longleftrightarrow\\quad\\exists G'\\in\\mathbb Q[X_i:i\\in I],\\quad G(y)\\left(\\prod_i y_i^{-1}\\right)^D=G'(y^{-1}).\\)</div>",
+    "proof": "<p>Every \\(y_i\\) is nonzero. Suppose \\(G(y^{-1})=0\\). Reflect \\(G\\) at its total degree using <a href=\"#X011588N00003\">the box identity</a>. Applied at \\(y^{-1}\\) it says the reflected polynomial vanishes at \\(y\\), hence is zero by independence. Applied at \\(y\\) it gives \\(G(y)=0\\) after cancellation of the nonzero product of inverses. Thus \\(G=0\\), proving independence of \\(y^{-1}\\).</p><p>The forward implication is <a href=\"#X011588N00003\">reflection</a> at \\(D\\). Conversely, given \\(G'\\), reflect it at \\(n=\\deg G'\\) to obtain \\(G''\\) with individual degrees at most \\(n\\). Write \\(M_r=\\prod_i X_i^r\\). At \\(y^{-1}\\) the reflection identity says \\(G''(y)=G'(y^{-1})M_n(y)\\). Hence \\(G(y)M_n(y)=M_D(y)G''(y)\\) because \\(M_D(y)M_D(y^{-1})=1\\). By independence this is an identity of polynomials. If \\(G=0\\) the bound holds. Otherwise for each \\(i\\) the degree of the left hand side is \\(\\deg_iG+n\\) by additivity for nonzero products, and that of the right hand side is at most \\(D+n\\). Subtract \\(n\\) to obtain the result.</p>"
+  },
+  {
+    "id": "X011588N00005",
+    "start": 103,
+    "end": 114,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.coeff_le_circle",
+    "kind": "Theorem",
+    "title": "Coefficients from the unit circle",
+    "body": "<p>Let \\(p\\in\\mathbb C[X]\\) and \\(B\\in\\mathbb R\\). If \\(\\lvert p(x)\\rvert\\le B\\) for every \\(\\lvert x\\rvert=1\\), then \\(\\lvert [X^k]p\\rvert\\le B\\) for every \\(k\\in\\mathbb N\\).</p>",
+    "proof": "<p>Repeated complex differentiation agrees with evaluation of the iterated polynomial derivative by induction on \\(k\\). The polynomial is entire, so Cauchy's estimate at zero on the unit circle gives \\(\\lvert p^{(k)}(0)\\rvert\\le k!B\\). The constant term of the iterated derivative is \\(k![X^k]p\\). Divide by \\(k!&gt;0\\).</p>"
+  },
+  {
+    "id": "X011588N00006",
+    "start": 116,
+    "end": 125,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.lead_prod",
+    "kind": "Theorem",
+    "title": "The extremal coefficient of a product",
+    "body": "<p>Let \\(q_i\\) be polynomials over a commutative ring satisfying \\(\\deg q_i\\le n_i\\) for natural numbers \\(n_i\\). For a finite set \\(S\\) put \\(N=\\sum_{i\\in S}n_i\\). Then</p><div class=\"formula\">\\(\\deg\\prod_{i\\in S}q_i\\le N,\\qquad [X^N]\\prod_{i\\in S}q_i=\\prod_{i\\in S}[X^{n_i}]q_i,\\)</div><p>with degree zero assigned to the zero polynomial.</p>",
+    "proof": "<p>The empty product is one and \\(N=0\\). On inserting a new factor \\(q_j\\), the degree of the product is at most the sum of the degree bounds. In the coefficient convolution at \\(n_j+N\\), the only possibly nonzero summand pairs the coefficient at \\(n_j\\) of \\(q_j\\) with that at \\(N\\) of the old product. The induction formula gives the assertion.</p>"
+  },
+  {
+    "id": "X011588N00007",
+    "start": 127,
+    "end": 196,
+    "name": "SiegelZilberPink.ScaleAuxiliaryFunction.shear_holds",
+    "kind": "Theorem",
+    "title": "Choosing a shear with constant top coefficient",
+    "body": "<p>Assume the <a href=\"#X009276N00002\">degree and coefficient bound</a>. Then <a href=\"#X009276N00007\">the shear assertion</a> holds. Let \\(P\\ne0\\) be an integral polynomial in a finite set of variables, of total degree \\(d\\). There exist natural numbers \\(1\\le c_i\\le d+1\\) and a nonzero integer \\(N\\) such that \\(Q(X,U)=P(X+cU)\\) has degree \\(d\\) in \\(U\\) with coefficient \\(N\\) at \\(U^d\\). Whenever \\(\\mathrm{PS}(P,D,B)\\) <a href=\"#X004060N00001\">holds</a>, each coefficient of \\(Q\\) in \\(U\\) has size \\((D,(D+2)^D B)\\).</p>",
+    "proof": "<p>Let \\(H\\) be the sum of the terms of \\(P\\) of total degree \\(d\\). The support is finite and nonempty, so some exponent attains \\(d\\), and its nonzero coefficient persists in \\(H\\). Every individual degree of \\(H\\) is at most \\(d\\). Thus some point \\(c\\) of the grid \\(\\{1,\\ldots,d+1\\}^I\\) satisfies \\(H(c)\\ne0\\). Indeed vanishing on the grid would imply that every one-variable slice has more roots than its degree, and induction in the remaining variables applied to its coefficients forces \\(H=0\\). Put \\(N=H(c)\\).</p><p>Each linear polynomial \\(X_i+c_iU\\) has \\(U\\)-degree at most one and coefficient \\(c_i\\) at degree one. The <a href=\"#X011588N00006\">product formula</a> gives the degree bound \\(\\sum_i s_i\\) for \\(\\prod_i(X_i+c_i U)^{s_i}\\) and coefficient \\(\\prod_i c_i^{s_i}\\) there. Expanding \\(P\\) by <a href=\"#X011588N00002\">monomial evaluation</a>, terms of total degree below \\(d\\) contribute nothing at degree \\(d\\). The others contribute exactly \\(H(c)=N\\). This proves both the degree and the leading coefficient assertions.</p><p>Now suppose \\(\\mathrm{PS}(P,D,B)\\), so \\(d\\le D\\) by the degree hypothesis. Fix a complex tuple \\(t\\) with \\(\\lvert t_i\\rvert\\le\\rho\\), \\(\\rho\\ge1\\). For \\(\\lvert U\\rvert=1\\) we have \\(\\lvert t_i+c_iU\\rvert\\le\\rho+d+1\\le(D+2)\\rho\\). Thus</p><div class=\"formula\">\\(\\lvert Q(t,U)\\rvert=\\lvert P(t+cU)\\rvert\\le B((D+2)\\rho)^D.\\)</div><p>Apply <a href=\"#X011588N00005\">the unit circle coefficient estimate</a> to \\(Q(t,U)\\). Its coefficient at \\(U^k\\) is precisely the value at \\(t\\) of the corresponding coefficient polynomial, proving the required size bound for every \\(k\\).</p>"
+  }
+]

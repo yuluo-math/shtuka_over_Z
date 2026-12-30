@@ -1,0 +1,192 @@
+[
+  {
+    "id": "X018576N00001",
+    "start": 11,
+    "end": 12,
+    "name": "SiegelZilberPink.SiegelHeightBound.steps_zero",
+    "kind": "Theorem",
+    "title": "A chain of length zero",
+    "body": "<p>For any relation \\(r\\) on a set \\(X\\), write \\(a\\xrightarrow[r]{k}b\\) for an <a href=\"#X013875N00007\">exactly \\(k\\) step chain</a>. Then \\(a\\xrightarrow[r]{0}b\\) if and only if \\(a=b\\).</p>",
+    "proof": "<p>Both endpoints must be the vertex indexed by zero. Conversely the single vertex \\(a=b\\) gives a chain without any edge conditions.</p>"
+  },
+  {
+    "id": "X018576N00002",
+    "start": 13,
+    "end": 22,
+    "name": "SiegelZilberPink.SiegelHeightBound.steps_succ",
+    "kind": "Theorem",
+    "title": "Removing the last edge",
+    "body": "<p>For a relation \\(r\\) on \\(X\\), \\(k\\in\\mathbf N\\) and \\(a,c\\in X\\), one has</p><div class=\"formula\">\\(a\\xrightarrow[r]{k+1}c\\ \\Longleftrightarrow\\ \\exists b\\in X,\\quad a\\xrightarrow[r]{k}b\\ \\text{ and }\\ r(b,c).\\)</div>",
+    "proof": "<p>In a <a href=\"#X013875N00007\">chain</a> of length \\(k+1\\) take \\(b\\) to be the vertex with index \\(k\\). The preceding vertices through \\(b\\) supply the shorter chain, and the last edge gives \\(r(b,c)\\). Conversely keep the vertices through index \\(k\\) and append \\(c\\). Edges with index less than \\(k\\) are unchanged, while the edge at \\(k\\) is the given pair.</p>"
+  },
+  {
+    "id": "X018576N00003",
+    "start": 23,
+    "end": 23,
+    "name": "SiegelZilberPink.SiegelHeightBound.steps_one",
+    "kind": "Theorem",
+    "title": "One step is a related pair",
+    "body": "<p>For every relation \\(r\\) on \\(X\\) and \\(a,b\\in X\\), \\(a\\xrightarrow[r]{1}b\\) is equivalent to \\(r(a,b)\\).</p>",
+    "proof": "<p>By <a href=\"#X018576N00002\">removing the last edge</a> we need a vertex \\(y\\) with \\(a\\xrightarrow[r]{0}y\\) and \\(r(y,b)\\). The <a href=\"#X018576N00001\">length zero criterion</a> forces \\(y=a\\), giving exactly the desired equivalence.</p>"
+  },
+  {
+    "id": "X018576N00004",
+    "start": 24,
+    "end": 27,
+    "name": "SiegelZilberPink.SiegelHeightBound.Steps.pad",
+    "kind": "Theorem",
+    "title": "Lengthening a chain at its endpoint",
+    "body": "<p>Let \\(r\\) be a relation on \\(X\\). If \\(a\\xrightarrow[r]{k}b\\), \\(r(b,b)\\) and \\(k\\le m\\) in \\(\\mathbf N\\), then \\(a\\xrightarrow[r]{m}b\\).</p>",
+    "proof": "<p>Start with the given chain at length \\(k\\). For each increase of the length by one, <a href=\"#X018576N00002\">append the edge</a> from \\(b\\) to itself. Induction up to \\(m\\) preserves the endpoint.</p>"
+  },
+  {
+    "id": "X018576N00005",
+    "start": 28,
+    "end": 33,
+    "name": "SiegelZilberPink.SiegelHeightBound.Steps.trans",
+    "kind": "Theorem",
+    "title": "Concatenation adds lengths",
+    "body": "<p>For any relation \\(r\\) on \\(X\\), chains \\(a\\xrightarrow[r]{k}b\\) and \\(b\\xrightarrow[r]{m}c\\) give \\(a\\xrightarrow[r]{k+m}c\\).</p>",
+    "proof": "<p>Induct on \\(m\\), allowing \\(c\\) to vary. For \\(m=0\\) one has <a href=\"#X018576N00001\">equality</a> \\(b=c\\). Otherwise <a href=\"#X018576N00002\">split off</a> the last edge \\(y\\to c\\) of the second chain. The induction hypothesis joins \\(a\\) to \\(y\\) in \\(k+m-1\\) steps, and appending that edge gives \\(k+m\\) steps.</p>"
+  },
+  {
+    "id": "X018576N00006",
+    "start": 34,
+    "end": 40,
+    "name": "SiegelZilberPink.SiegelHeightBound.Steps.symm",
+    "kind": "Theorem",
+    "title": "Reversal preserves the number of steps",
+    "body": "<p>Let \\(r\\) be symmetric on \\(X\\). For all \\(a,b\\in X\\) and \\(k\\in\\mathbf N\\), \\(a\\xrightarrow[r]{k}b\\) implies \\(b\\xrightarrow[r]{k}a\\).</p>",
+    "proof": "<p>At length zero use <a href=\"#X018576N00001\">equality of endpoints</a>. For length \\(n+1\\) <a href=\"#X018576N00002\">remove the last edge</a> \\(y\\to b\\). Symmetry gives a <a href=\"#X018576N00003\">single step</a> \\(b\\to y\\) and induction gives \\(n\\) steps from \\(y\\) to \\(a\\). <a href=\"#X018576N00005\">Concatenate</a> to obtain \\(1+n=n+1\\) steps.</p>"
+  },
+  {
+    "id": "X018576N00007",
+    "start": 41,
+    "end": 44,
+    "name": "SiegelZilberPink.SiegelHeightBound.Steps.map",
+    "kind": "Theorem",
+    "title": "Mapping chains by a relation preserving function",
+    "body": "<p>Let \\(r,r'\\) be relations on \\(X,Y\\) and \\(f:X\\to Y\\) satisfy \\(r(x,y)\\Rightarrow r'(f(x),f(y))\\) for all \\(x,y\\in X\\). Then \\(a\\xrightarrow[r]{k}b\\) implies \\(f(a)\\xrightarrow[r']{k}f(b)\\).</p>",
+    "proof": "<p>Given vertices \\(x_0=a,\\ldots,x_k=b\\) of the <a href=\"#X013875N00007\">chain</a>, use \\(f(x_i)\\) at index \\(i\\). The hypothesis applies to each pair with \\(i&lt;k\\), and the endpoint equalities follow by applying \\(f\\).</p>"
+  },
+  {
+    "id": "X018576N00008",
+    "start": 45,
+    "end": 51,
+    "name": "SiegelZilberPink.SiegelHeightBound.Steps.flat",
+    "kind": "Theorem",
+    "title": "Replacing each edge by a chain",
+    "body": "<p>For a relation \\(r\\) on \\(X\\) let \\(A(x,y)\\) mean \\(x\\xrightarrow[r]{k}y\\). If \\(a\\xrightarrow[A]{m}b\\), then \\(a\\xrightarrow[r]{mk}b\\) for all \\(m,k\\in\\mathbf N\\).</p>",
+    "proof": "<p>Induct on \\(m\\). When \\(m=0\\), apply <a href=\"#X018576N00001\">the zero step criterion</a> for both relations. At \\(m=n+1\\) <a href=\"#X018576N00002\">split</a> the last \\(A\\)-edge from the first \\(n\\). Induction gives \\(nk\\) steps for the first part and the last edge gives \\(k\\) by definition. <a href=\"#X018576N00005\">Concatenation</a> yields \\(nk+k=(n+1)k\\).</p>"
+  },
+  {
+    "id": "X018576N00009",
+    "start": 52,
+    "end": 52,
+    "name": "SiegelZilberPink.SiegelHeightBound.steps_refl",
+    "kind": "Theorem",
+    "title": "Constant chains of arbitrary length",
+    "body": "<p>For any relation \\(r\\) on \\(X\\) and \\(b\\in X\\) with \\(r(b,b)\\), one has \\(b\\xrightarrow[r]{k}b\\) for every natural \\(k\\).</p>",
+    "proof": "<p>Equality gives a <a href=\"#X018576N00001\">zero step chain</a>. <a href=\"#X018576N00004\">Lengthen it</a> to \\(k\\) using the loop \\(r(b,b)\\).</p>"
+  },
+  {
+    "id": "X018576N00010",
+    "start": 55,
+    "end": 56,
+    "name": "SiegelZilberPink.SiegelHeightBound.chainOperations_holds",
+    "kind": "Theorem",
+    "title": "The six operations on chains",
+    "body": "<p>For relations \\(r,r'\\) on arbitrary sets \\(X,Y\\), the <a href=\"#X016250N00018\">chain laws</a> hold. A chain of length \\(k\\) can be extended to any length \\(m\\ge k\\) at a terminal loop. Composable chains of lengths \\(k,m\\) give length \\(k+m\\). Symmetry of \\(r\\) allows reversal, and \\(r(a,b)\\) is equivalent to a chain of length one. A map carrying \\(r\\) into \\(r'\\) carries chains to chains of equal length. Finally \\(m\\) successive chains of length \\(k\\) give length \\(mk\\).</p>",
+    "proof": "<p>Apply <a href=\"#X018576N00004\">extension</a>, <a href=\"#X018576N00005\">concatenation</a> and <a href=\"#X018576N00006\">reversal</a> for the first three assertions. Read the <a href=\"#X018576N00003\">one step criterion</a> in the opposite order for the fourth. The <a href=\"#X018576N00007\">image construction</a> and <a href=\"#X018576N00008\">replacement of edges</a> give the last two.</p>"
+  },
+  {
+    "id": "X018576N00011",
+    "start": 58,
+    "end": 127,
+    "name": "SiegelZilberPink.SiegelHeightBound.assembled_statement_holds",
+    "kind": "Theorem",
+    "title": "Short displacements generate the acting group",
+    "body": "<p>Assume the <a href=\"#X016250N00018\">chain laws</a>. Let a group \\(G\\) act on \\(X\\) preserving a reflexive symmetric relation \\(r\\). Let \\(F,H\\subseteq X\\), \\(F\\) stable under \\(G\\), \\(f_0\\in F\\), \\(T\\subseteq X\\) finite and \\(k\\in\\mathbf N\\). Suppose each \\(x\\in H\\) reaches some \\(f\\in F\\) by \\(k\\) steps and any two points in \\(F\\) are joined by a finite \\(r\\)-chain with both endpoints of every edge in \\(H\\), allowing the empty chain. Suppose each \\(f\\in F\\) has a translate in \\(T\\). Put \\(n=\\#T\\) and \\(m=(2n+1)(2k+1)\\). Then</p><div class=\"formula\">\\(\\{\\gamma\\in G:f_0\\xrightarrow[r]{m}\\gamma f_0\\}\\)</div><p>generates \\(G\\) as a monoid. Also every \\(f\\in F\\) has some translate reachable from \\(f_0\\) in \\(m\\) steps.</p>",
+    "proof": "<p>Write \\(A(x,y)\\) for a chain of \\(2k+1\\) steps from \\(x\\) to \\(y\\). This is reflexive by <a href=\"#X018576N00009\">constant chains</a>, symmetric by <a href=\"#X018576N00006\">reversal</a> and invariant by <a href=\"#X018576N00007\">mapping chains</a>. First any property of points of \\(F\\) holding at \\(f_0\\) and preserved by \\(A\\)-edges in \\(F\\) holds throughout \\(F\\). Indeed, along a given \\(r\\)-chain from \\(f_0\\) with edges in \\(H\\), prove inductively that the property holds at each \\(f\\in F\\) reachable in \\(k\\) steps from the current vertex. At the start, pad the \\(k\\) steps to \\(2k+1\\). For an edge \\(x\\to y\\) take \\(f_1\\in F\\) reachable from \\(x\\) in \\(k\\) steps. From \\(f_1\\) go back to \\(x\\), cross to \\(y\\) and continue to any such \\(f\\) from \\(y\\), using \\(k+1+k\\) steps. This proves the induction. At the last vertex in \\(F\\) use its constant chain.</p><p>Let \\(B_j(f)\\) mean that \\(f_0\\) reaches some translate of \\(f\\) in \\(j\\) steps for \\(A\\). This condition is constant on orbits, increases with \\(j\\) and always holds at \\(f_0\\). We claim that either \\(B_j\\) holds throughout \\(F\\) or at least \\(j+1\\) points of \\(T\\) satisfy it. For \\(j=0\\) count a translate of \\(f_0\\). If \\(B_{j+1}\\) adds no point of \\(F\\) to \\(B_j\\), then \\(B_j\\) propagates across \\(A\\)-edges in \\(F\\) by translating each edge by a witnessing group element. The first paragraph gives all of \\(F\\). If a new point appears, so does its translate in \\(T\\), increasing the previous count by at least one. This proves the claim by induction, so \\(B_n\\) holds throughout \\(F\\). Padding to \\(2n+1\\) and <a href=\"#X018576N00008\">expanding each edge</a> gives the assertion on translates.</p><p>Let \\(M\\) be the monoid generated by the displayed set. Propagate on \\(F\\) the property that \\(f_0\\xrightarrow[A]{n}\\delta f\\) implies \\(\\delta^{-1}\\in M\\) for every \\(\\delta\\in G\\). At \\(f_0\\) translate the chain by \\(\\delta^{-1}\\), reverse it, pad and expand to see that \\(\\delta^{-1}\\) is a generator. For an edge \\(A(f,f')\\) choose \\(f_0\\xrightarrow[A]{n}\\alpha f\\) using \\(B_n(f)\\). Given \\(f_0\\xrightarrow[A]{n}\\delta f'\\), concatenate</p><div class=\"formula\">\\(f_0\\xrightarrow[A]{n}\\alpha f\\xrightarrow[A]{1}\\alpha f'\\xrightarrow[A]{n}\\alpha\\delta^{-1}f_0,\\)</div><p>where the last part reverses the given chain translated by \\(\\alpha\\delta^{-1}\\). Its expansion shows \\(\\alpha\\delta^{-1}\\in M\\). The property at \\(f\\) gives \\(\\alpha^{-1}\\in M\\), so \\(\\delta^{-1}=\\alpha^{-1}(\\alpha\\delta^{-1})\\in M\\). Finally for \\(\\gamma\\in G\\) take \\(f=\\gamma f_0\\in F\\) and \\(\\delta=\\gamma^{-1}\\), using the constant chain at \\(f_0\\). Thus \\(\\gamma\\in M\\) as required.</p>"
+  },
+  {
+    "id": "X018576N00012",
+    "start": 129,
+    "end": 130,
+    "name": "SiegelZilberPink.SiegelHeightBound.lineRestriction",
+    "kind": "Definition",
+    "title": "A polynomial on a parametrized line",
+    "body": "<p>For any index set \\(d\\), a complex polynomial \\(h\\) in variables \\(X_i\\) for \\(i\\in d\\) and \\(b,o\\in\\mathbf C^d\\), define \\(h_{b,o}\\in\\mathbf C[T]\\) by the substitution \\(X_i\\mapsto b_i+To_i\\). This records the restriction of \\(h\\) to the line through \\(b\\) with direction \\(o\\), including the constant parametrization \\(o=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018576N00013",
+    "start": 131,
+    "end": 140,
+    "name": "SiegelZilberPink.SiegelHeightBound.eval_lineRestriction",
+    "kind": "Theorem",
+    "title": "Evaluating the line polynomial",
+    "body": "<p>For \\(h\\in\\mathbf C[X_i:i\\in d]\\), \\(b,o\\in\\mathbf C^d\\) and \\(t\\in\\mathbf C\\), the <a href=\"#X018576N00012\">restriction</a> satisfies \\(h_{b,o}(t)=h(b+to)\\).</p>",
+    "proof": "<p>The composite of substitution and evaluation at \\(t\\) is a complex algebra map taking each \\(X_i\\) to \\(b_i+to_i\\). Evaluation at the vector \\(b+to\\) has these same values on the generators, hence agrees on every polynomial.</p>"
+  },
+  {
+    "id": "X018576N00014",
+    "start": 141,
+    "end": 145,
+    "name": "SiegelZilberPink.SiegelHeightBound.lineRestriction_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing of a restriction through a regular base point",
+    "body": "<p>If a complex polynomial \\(h\\) on \\(\\mathbf C^d\\) satisfies \\(h(b)\\ne0\\), then \\(h_{b,o}\\) is a nonzero polynomial for every \\(o\\in\\mathbf C^d\\).</p>",
+    "proof": "<p>By <a href=\"#X018576N00013\">evaluation</a>, \\(h_{b,o}(0)=h(b)\\ne0\\). The zero polynomial would evaluate to zero there.</p>"
+  },
+  {
+    "id": "X018576N00015",
+    "start": 146,
+    "end": 150,
+    "name": "SiegelZilberPink.SiegelHeightBound.zer_eq_roots_lineRestriction",
+    "kind": "Theorem",
+    "title": "Punctures as distinct roots",
+    "body": "<p>Let \\(h\\) be a complex polynomial on \\(\\mathbf C^d\\) with \\(h(b)\\ne0\\). For every direction \\(o\\) the <a href=\"#X013875N00011\">puncture set</a> \\(P_o\\) is the set of roots of \\(h_{b,o}\\) with repetitions discarded.</p>",
+    "proof": "<p>The <a href=\"#X018576N00014\">nonzero restriction</a> has \\(t\\) in its root multiset precisely when \\(h_{b,o}(t)=0\\). Discarding repetitions leaves this membership test unchanged. By <a href=\"#X018576N00013\">evaluation on the line</a> the test is \\(h(b+to)=0\\).</p>"
+  },
+  {
+    "id": "X018576N00016",
+    "start": 151,
+    "end": 152,
+    "name": "SiegelZilberPink.SiegelHeightBound.lineZeros_finite",
+    "kind": "Theorem",
+    "title": "Finitely many punctures in every direction",
+    "body": "<p>For a complex polynomial \\(h\\) on \\(\\mathbf C^d\\) and \\(b\\) with \\(h(b)\\ne0\\), each set \\(\\{t\\in\\mathbf C:h(b+to)=0\\}\\) is finite, for arbitrary \\(o\\in\\mathbf C^d\\).</p>",
+    "proof": "<p>By the <a href=\"#X018576N00015\">root description</a> this is the underlying set of a finite multiset of polynomial roots.</p>"
+  },
+  {
+    "id": "X018576N00017",
+    "start": 154,
+    "end": 191,
+    "name": "SiegelZilberPink.SiegelHeightBound.ZLb_holds",
+    "kind": "Theorem",
+    "title": "A ball with a polynomial zero set removed",
+    "body": "<p>Let \\(d\\) be finite and \\(D\\) a nonzero polynomial on \\(\\mathbf C^d\\). For \\(b,w\\in\\mathbf C^d\\) and \\(r\\in\\mathbf R\\), the set \\(U_b=\\{x:D(x-b)\\ne0\\}\\) is dense and \\(B(w,r)\\cap U_b\\) is preconnected.</p>",
+    "proof": "<p>For \\(x,y\\) in the intersection consider, for real \\(s\\), the paths</p><div class=\"formula\">\\(\\gamma_s(t)=x+\\big(t+is\\,t(1-t)\\big)(y-x),\\qquad 0\\le t\\le1.\\)</div><p>Convexity keeps \\(\\gamma_0\\) in the ball. Joint continuity and compactness of the interval give the same containment for all sufficiently small \\(s\\). By <a href=\"#X018576N00016\">finiteness</a>, \\(D(x-b+z(y-x))\\) has only finitely many zeros \\(z\\). Choose such an \\(s\\) avoiding the finitely many values \\(\\operatorname{Im}z/(\\operatorname{Re}z(1-\\operatorname{Re}z))\\) for roots with \\(\\operatorname{Re}z\\ne0,1\\). If the path met the excluded set, it would do so at an interior \\(t\\) since the endpoints belong to \\(U_b\\). The corresponding root would have real part \\(t\\) and imaginary part \\(st(1-t)\\), contrary to the choice of \\(s\\). Thus every pair is joined inside the intersection.</p><p>For density, choose \\(x_0\\) with \\(D(x_0)\\ne0\\), possible since \\(\\mathbf C\\) is infinite and \\(D\\) is nonzero. Given \\(z\\in\\mathbf C^d\\), the points \\(b+x_0+t(z-b-x_0)\\) belong to \\(U_b\\) except at finitely many \\(t\\) by <a href=\"#X018576N00016\">the same finiteness</a>. Let \\(t\\) approach \\(1\\) avoiding those values. The points approach \\(z\\), proving density.</p>"
+  },
+  {
+    "id": "X018576N00018",
+    "start": 193,
+    "end": 197,
+    "name": "SiegelZilberPink.SiegelHeightBound.analyticAt_actF₂",
+    "kind": "Theorem",
+    "title": "Analyticity of a translated section",
+    "body": "<p>Assume the <a href=\"#X009279N00008\">analytic action laws</a>. Let \\(E\\) be a complex normed space, \\(e\\) finite, \\(F=\\operatorname{Sym}_g(\\mathbf C)\\times\\mathbf C^e\\) and \\(\\gamma\\in\\operatorname{Sp}_{2g}(\\mathbf Z)\\). If \\(\\sigma:E\\to F\\) is analytic at \\(x\\) and \\(\\sigma_1(x)\\) belongs to <a href=\"#X006842N00006\">Siegel space</a>, then \\(y\\mapsto\\gamma\\cdot\\sigma(y)\\) is analytic at \\(x\\).</p>",
+    "proof": "<p>Both components of \\(\\sigma\\) are analytic by composition with the projections. The action on symmetric coordinates is analytic at \\(\\sigma_1(x)\\), so \\(y\\mapsto\\gamma\\cdot\\sigma_1(y)\\) is analytic at \\(x\\). Pair it with \\(\\sigma_2\\), which is unchanged in the <a href=\"#X006842N00035\">fiber action</a>.</p>"
+  },
+  {
+    "id": "X018576N00019",
+    "start": 199,
+    "end": 207,
+    "name": "SiegelZilberPink.SiegelHeightBound.cov_sec",
+    "kind": "Theorem",
+    "title": "One ball supports sections through all its lifted points",
+    "body": "<p>Assume <a href=\"#X009279N00008\">analyticity and equivariance on Siegel space</a>. For finite \\(d,e\\) and \\(F=\\operatorname{Sym}_g(\\mathbf C)\\times\\mathbf C^e\\), let \\(S\\subseteq\\mathbf C^d\\times F\\) be an <a href=\"#X006842N00038\">analytic cover</a> for \\(h\\) and \\(\\Gamma\\le\\operatorname{Sp}_{2g}(\\mathbf Z)\\) whose symmetric coordinates <a href=\"#X013875N00019\">lie in Siegel space</a>. If \\(h(b)\\ne0\\), some \\(r&gt;0\\) works for every \\((x,q)\\in S\\) with \\(x\\in B(b,r)\\). There exists a section \\(\\sigma:\\mathbf C^d\\to F\\) analytic on \\(B(b,r)\\) with \\(\\sigma(x)=q\\) and \\((y,\\sigma(y))\\in S\\) for all \\(y\\) in that ball.</p>",
+    "proof": "<p>Choose the radius and finite family of local analytic sections supplied by the cover at \\(b\\). For a given \\((x,q)\\) there is a section \\(\\sigma_0\\) in the family and a \\(\\gamma\\in\\Gamma\\) with \\(q=\\gamma\\cdot\\sigma_0(x)\\). By <a href=\"#X018576N00018\">analyticity of translates</a>, \\(\\sigma(y)=\\gamma\\cdot\\sigma_0(y)\\) is analytic throughout the same ball since the graph of \\(\\sigma_0\\) lies in \\(S\\). Stability under \\(\\Gamma\\) puts its translated graph in \\(S\\), and the value at \\(x\\) is \\(q\\).</p>"
+  }
+]

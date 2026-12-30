@@ -1,0 +1,242 @@
+[
+  {
+    "id": "X011553N00001",
+    "start": 17,
+    "end": 29,
+    "name": "MainClauses.IntegralRep.induce_closed",
+    "kind": "Theorem",
+    "title": "Continuous induction with the prescribed dimension",
+    "body": "<p>Let \\(G\\) be a topological group, \\(H\\) an open subgroup of finite index, \\(\\ell\\) prime and \\(R:H\\to M_r(\\overline{\\mathbf Q}_\\ell)\\) a continuous representation. There is a continuous \\(R':G\\to M_{r[G:H]}(\\overline{\\mathbf Q}_\\ell)\\) whose trace is <a href=\"#X006811N00019\">induced</a> from \\(\\operatorname{tr}R\\). Moreover \\(R'(g)=I\\) whenever every \\(x^{-1}gx\\) for \\(x\\in G\\) lies in \\(H\\) and has image \\(I\\) under \\(R\\).</p>",
+    "proof": "<p>Choose representatives \\(r_x\\) for \\(x\\in G/H\\). Use the <a href=\"#X009203N00010\">block representation</a> with \\((x,y)\\) block \\(\\widetilde R(r_x^{-1}g r_y)\\), where \\(\\widetilde R\\) is <a href=\"#X009203N00003\">extension by zero</a>. Each block is continuous since the <a href=\"#X009203N00005\">extension is continuous</a> for open \\(H\\) and the argument is continuous. Flatten the blocks using the row and column indices \\((x,i)\\) with \\(1\\le i\\le r\\), and renumber by a bijection with \\(r[G:H]\\) coordinates. This ring isomorphism preserves the representation law and each resulting entry remains continuous.</p><p>Sum the diagonal entries block by block. For \\(r_x^{-1}gr_x\\in H\\) the contribution is the trace of \\(R(r_x^{-1}gr_x)\\), and otherwise it is zero. This gives the induced trace. Under the kernel hypothesis the <a href=\"#X009203N00009\">block identity criterion</a> makes the original block matrix the identity, which the ring isomorphism preserves.</p>"
+  },
+  {
+    "id": "X011553N00002",
+    "start": 36,
+    "end": 36,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.powerSum",
+    "kind": "Definition",
+    "title": "Root power sums over a field",
+    "body": "<p>For \\(P\\in L[X]\\) over a field \\(L\\) and \\(m\\in\\mathbf N\\), define \\(s_m(P)=\\sum_{z\\in\\operatorname{Roots}_L(P)}z^m\\) with roots in \\(L\\) counted with multiplicity. At \\(m=0\\) this counts the roots in the field, viewed as a scalar in \\(L\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011553N00003",
+    "start": 38,
+    "end": 42,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.powerSum_prod",
+    "kind": "Lemma",
+    "title": "Power sums of a product",
+    "body": "<p>Let \\(t\\) be a finite multiset of indices and let \\(P_i\\in L[X]\\) be monic for \\(i\\in t\\). For every \\(m\\in\\mathbf N\\) one has \\(s_m(\\prod_{i\\in t}P_i)=\\sum_{i\\in t}s_m(P_i)\\).</p>",
+    "proof": "<p>Each polynomial occurring is nonzero by monicity. Thus the roots of the product with multiplicities are the multiset sum of their root multisets. Taking \\(m\\)th powers and adding gives exactly the sum of the individual <a href=\"#X011553N00002\">power sums</a>.</p>"
+  },
+  {
+    "id": "X011553N00004",
+    "start": 46,
+    "end": 48,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.powerSum_charpoly",
+    "kind": "Lemma",
+    "title": "Power sums after extending matrix coefficients",
+    "body": "<p>Let \\(\\phi:A\\hookrightarrow L\\) be an embedding of fields with \\(L\\) algebraically closed. For \\(M\\in M_n(A)\\) and \\(m\\in\\mathbf N\\),</p><div class=\"formula\">\\(s_m(\\phi(\\chi_M))=\\phi(\\operatorname{tr}(M^m)).\\)</div>",
+    "proof": "<p>The polynomial on the left is the characteristic polynomial of the entrywise image \\(\\phi M\\). The <a href=\"#X009215N00009\">trace formula for powers</a> gives \\(s_m(\\chi_{\\phi M})=\\operatorname{tr}((\\phi M)^m)\\). Entrywise extension respects both powers and traces, giving the identity.</p>"
+  },
+  {
+    "id": "X011553N00005",
+    "start": 52,
+    "end": 53,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.eq_of_powerSum",
+    "kind": "Lemma",
+    "title": "Determining a monic polynomial by power sums",
+    "body": "<p>Over an algebraically closed field \\(L\\) of characteristic zero, two monic polynomials \\(P,Q\\) with \\(s_m(P)=s_m(Q)\\) for every \\(m\\in\\mathbf N\\) are equal.</p>",
+    "proof": "<p>By <a href=\"#X009215N00008\">the Newton criterion</a> their root multisets coincide. Both polynomials split into products of monic linear factors with just those roots and multiplicities, hence agree.</p>"
+  },
+  {
+    "id": "X011553N00006",
+    "start": 55,
+    "end": 66,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.powerSum_X_pow_sub",
+    "kind": "Lemma",
+    "title": "Power sums of a binomial",
+    "body": "<p>Let \\(L\\) be algebraically closed of characteristic zero, \\(f\\in\\mathbf N\\) positive and \\(a\\in L\\). For \\(m\\in\\mathbf N\\),</p><div class=\"formula\">\\(s_m(X^f-a)=\\begin{cases}f a^{m/f}&amp;f\\mid m,\\\\0&amp;f\\nmid m.\\end{cases}\\)</div>",
+    "proof": "<p>Choose a primitive \\(f\\)th root of unity \\(\\zeta\\) and \\(\\alpha\\) with \\(\\alpha^f=a\\). The roots with multiplicity are \\(\\alpha\\zeta^i\\) for \\(0\\le i&lt;f\\), including \\(f\\) copies of zero when \\(a=0\\). Their power sum is \\(\\alpha^m\\sum_{i=0}^{f-1}(\\zeta^m)^i\\). If \\(f\\mid m\\), then \\(\\zeta^m=1\\) and \\(\\alpha^m=a^{m/f}\\). Otherwise the geometric ratio differs from one and has \\(f\\)th power one, so the sum vanishes.</p>"
+  },
+  {
+    "id": "X011553N00007",
+    "start": 68,
+    "end": 75,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.powerSum_expand",
+    "kind": "Lemma",
+    "title": "Effect of the substitution by a power",
+    "body": "<p>For monic \\(P\\in L[X]\\) over an algebraically closed field of characteristic zero and positive \\(f\\in\\mathbf N\\),</p><div class=\"formula\">\\(s_m(P(X^f))=\\begin{cases}f s_{m/f}(P)&amp;f\\mid m,\\\\0&amp;f\\nmid m\\end{cases}\\qquad(m\\in\\mathbf N).\\)</div>",
+    "proof": "<p>Split \\(P\\) into its monic linear factors and apply the substitution \\(X\\mapsto X^f\\). This yields the product of \\(X^f-a\\) over the root multiset of \\(P\\). Each factor is monic since \\(f&gt;0\\). Use <a href=\"#X011553N00003\">additivity of power sums</a> and sum the <a href=\"#X011553N00006\">binomial formula</a> over all \\(a\\).</p>"
+  },
+  {
+    "id": "X011553N00008",
+    "start": 82,
+    "end": 86,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.forall_pow_eq_iff",
+    "kind": "Lemma",
+    "title": "The period of finite field Frobenius",
+    "body": "<p>Let \\(F\\) be a finite field of characteristic \\(p\\) with \\(p\\) prime and \\(m\\in\\mathbf N\\). Then</p><div class=\"formula\">\\(\\big(\\forall x\\in F,\\ x^{p^m}=x\\big)\\quad\\Longleftrightarrow\\quad\\log_p(\\#F)\\mid m.\\)</div>",
+    "proof": "<p>As an extension of \\(\\mathbf F_p\\) the field \\(F\\) has degree \\(d\\) and order \\(p^d\\), so the integer logarithm is \\(d\\). The Frobenius automorphism over \\(\\mathbf F_p\\) has order \\(d\\). Its \\(m\\)th power sends \\(x\\) to \\(x^{p^m}\\) and is the identity precisely when \\(d\\) divides \\(m\\).</p>"
+  },
+  {
+    "id": "X011553N00009",
+    "start": 88,
+    "end": 94,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.exists_pow",
+    "kind": "Lemma",
+    "title": "Comparing two maps out of a finite field",
+    "body": "<p>Let \\(F\\) be a finite field of prime characteristic \\(p\\) and \\(D\\) a commutative domain. Given ring maps \\(\\phi,\\psi:F\\to D\\), there exists \\(m\\in\\mathbf N\\) such that \\(\\psi(x)=\\phi(x)^{p^m}\\) for every \\(x\\in F\\).</p>",
+    "proof": "<p>The finite group \\(\\operatorname{Gal}(F/\\mathbf F_p)\\) acts with fixed field \\(\\mathbf F_p\\). The maps agree there since a unital map from the prime field is determined by \\(1\\). Give the finite group the discrete topology. It is compact with locally constant orbit maps, so <a href=\"#X009211N00004\">simultaneous translation</a> gives \\(g\\) with \\(\\psi=\\phi\\circ g\\). This Galois group is generated by Frobenius, so \\(g(x)=x^{p^m}\\) for some \\(m\\). Mapping powers by \\(\\phi\\) gives the result.</p>"
+  },
+  {
+    "id": "X011553N00010",
+    "start": 101,
+    "end": 104,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.degree_spec",
+    "kind": "Lemma",
+    "title": "The positive residue degree",
+    "body": "<p>For a finite place \\(v\\) of a number field \\(K\\) over a prime \\(p\\), put \\(f_v=\\lfloor\\log_p q_v\\rfloor\\). Then \\(f_v&gt;0\\) and \\(p^{f_v}=q_v\\).</p>",
+    "proof": "<p>The <a href=\"#X009207N00005\">prime power formula</a> gives \\(q_v=p^f\\) for an integer \\(f&gt;0\\). Since \\(p&gt;1\\), the integer logarithm of \\(p^f\\) to base \\(p\\) equals \\(f\\), proving both claims.</p>"
+  },
+  {
+    "id": "X011553N00011",
+    "start": 107,
+    "end": 108,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.charP_residue",
+    "kind": "Lemma",
+    "title": "Characteristic of the residue ring",
+    "body": "<p>If the prime ideal \\(\\mathfrak p_v\\subseteq\\mathcal O_K\\) of a place \\(v\\) contains the rational prime \\(p\\), then \\(\\mathcal O_K/\\mathfrak p_v\\) has characteristic \\(p\\).</p>",
+    "proof": "<p>The image of \\(p\\) vanishes because \\(p\\in\\mathfrak p_v\\). In the nonzero quotient the characteristic divides \\(p\\) and cannot be one. Primality forces it to be \\(p\\).</p>"
+  },
+  {
+    "id": "X011553N00012",
+    "start": 117,
+    "end": 122,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.red_pow",
+    "kind": "Lemma",
+    "title": "Reduction of a Frobenius power",
+    "body": "<p>Let \\(\\mathfrak P\\) be an ideal of \\(\\mathcal O_{\\overline{\\mathbf Q}}\\), \\(p\\in\\mathbf N\\) and \\(\\tau\\in G_{\\mathbf Q}\\) with \\(\\tau x-x^p\\in\\mathfrak P\\) for every algebraic integer \\(x\\). For \\(g\\in G_{\\mathbf Q}\\) and \\(m\\in\\mathbf N\\), <a href=\"#X009211N00013\">translated reduction</a> satisfies \\(r_{\\tau^m g}(x)=r_g(x)^{p^m}\\).</p>",
+    "proof": "<p>For \\(m=0\\) both sides equal \\(r_g(x)\\). If the formula holds for \\(m\\), apply the congruence to \\(\\tau^m gx\\) to get \\(r_{\\tau^{m+1}g}(x)=r_{\\tau^m g}(x)^p\\). Substitution gives exponent \\(p^m p=p^{m+1}\\).</p>"
+  },
+  {
+    "id": "X011553N00013",
+    "start": 126,
+    "end": 127,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.redOn_pow",
+    "kind": "Lemma",
+    "title": "Restriction of the power congruence",
+    "body": "<p>Let \\(\\mathbf Q\\subseteq k\\subseteq\\overline{\\mathbf Q}\\). Under the <a href=\"#X011553N00012\">congruence hypothesis</a> on \\(\\tau,p,\\mathfrak P\\), for every \\(m\\in\\mathbf N\\), \\(g\\in G_{\\mathbf Q}\\) and \\(x\\in\\mathcal O_k\\) one has \\(r^k_{\\tau^m g}(x)=r^k_g(x)^{p^m}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X011553N00012\">the power congruence</a> to the image of \\(x\\) in \\(\\mathcal O_{\\overline{\\mathbf Q}}\\). The two translated reductions of that image are the <a href=\"#X009211N00015\">restricted reductions</a>.</p>"
+  },
+  {
+    "id": "X011553N00014",
+    "start": 129,
+    "end": 130,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.mem_ker",
+    "kind": "Lemma",
+    "title": "The kernel contains the rational integer",
+    "body": "<p>Let \\(\\mathbf Q\\subseteq k\\subseteq\\overline{\\mathbf Q}\\) and \\(p\\in\\mathbf N\\) with \\(p\\in\\mathfrak P\\) for an ideal of \\(\\mathcal O_{\\overline{\\mathbf Q}}\\). Then \\(p\\in\\ker r_g^k\\) for every \\(g\\in G_{\\mathbf Q}\\).</p>",
+    "proof": "<p>The integer \\(p\\) maps to the same integer under the subfield inclusion and \\(g\\). Its reduction is zero by the assumption on \\(\\mathfrak P\\), proving membership in the kernel.</p>"
+  },
+  {
+    "id": "X011553N00015",
+    "start": 134,
+    "end": 135,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.place",
+    "kind": "Definition",
+    "title": "The place pulled back by an embedding",
+    "body": "<p>Let \\(\\mathbf Q\\subseteq k\\subseteq\\overline{\\mathbf Q}\\) and \\(\\mathfrak P\\) be a prime of \\(\\mathcal O_{\\overline{\\mathbf Q}}\\) containing a rational prime \\(p\\). For \\(g\\in G_{\\mathbf Q}\\) define \\(v_g\\) by \\(\\mathfrak p_{v_g}=\\ker r^k_g\\). The kernel is prime since the target is a domain, and <a href=\"#X011553N00014\">contains \\(p\\)</a>, which is nonzero in \\(\\mathcal O_k\\). Thus it defines a place in the sense of <a href=\"#X004032N00002\">the chosen prime ideals</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011553N00016",
+    "start": 139,
+    "end": 139,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.mem_place",
+    "kind": "Lemma",
+    "title": "Membership in the pulled-back place",
+    "body": "<p>For \\(k,\\mathfrak P,p\\) as in <a href=\"#X011553N00015\">the place construction</a>, every \\(g\\in G_{\\mathbf Q}\\) and every \\(x\\in\\mathcal O_k\\) satisfy \\(x\\in\\mathfrak p_{v_g}\\Longleftrightarrow r_g^k(x)=0\\).</p>",
+    "proof": "<p>The defining ideal is the kernel of the restricted reduction map, whose elements are exactly those mapping to zero.</p>"
+  },
+  {
+    "id": "X011553N00017",
+    "start": 141,
+    "end": 141,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.place_liesOver",
+    "kind": "Lemma",
+    "title": "The rational prime of the pulled-back place",
+    "body": "<p>For \\(k,\\mathfrak P,p\\) as in <a href=\"#X011553N00015\">the construction</a>, every \\(v_g\\) lies over \\(p\\).</p>",
+    "proof": "<p>By <a href=\"#X011553N00014\">kernel membership</a>, \\(p\\) belongs to the defining prime ideal. This is precisely <a href=\"#X004032N00009\">the relation of lying over</a>.</p>"
+  },
+  {
+    "id": "X011553N00018",
+    "start": 145,
+    "end": 151,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.exists_place",
+    "kind": "Lemma",
+    "title": "Surjectivity onto the places above a prime",
+    "body": "<p>Let \\(k\\subseteq\\overline{\\mathbf Q}\\) be a number field and \\(\\mathfrak P\\) a prime of \\(\\mathcal O_{\\overline{\\mathbf Q}}\\) over the rational prime \\(p\\). For every \\(v\\) of \\(k\\) over \\(p\\) there exists \\(g\\in G_{\\mathbf Q}\\) such that the <a href=\"#X011553N00015\">pulled-back place</a> \\(v_g\\) equals \\(v\\).</p>",
+    "proof": "<p>The <a href=\"#X009220N00014\">subfield facts</a>, using <a href=\"#X009207N00022\">place</a> and <a href=\"#X009209N00025\">Frobenius</a> results, supply a Frobenius at \\(v\\) and thus a prime \\(\\mathfrak Q\\) above \\(v\\). This prime contains \\(p\\) by contraction. By <a href=\"#X009211N00012\">transitivity</a> choose \\(g\\) with \\(g\\mathfrak Q=\\mathfrak P\\). For \\(x\\in\\mathcal O_k\\) the condition \\(r_g^k(x)=0\\) means \\(gx\\in\\mathfrak P\\), equivalently \\(x\\in\\mathfrak Q\\). By contraction this says exactly \\(x\\in\\mathfrak p_v\\), proving equality.</p>"
+  },
+  {
+    "id": "X011553N00019",
+    "start": 156,
+    "end": 161,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.mem_iff_dvd",
+    "kind": "Lemma",
+    "title": "The fixed cosets of a Frobenius power",
+    "body": "<p>Let \\(k\\subseteq\\overline{\\mathbf Q}\\) be a number field with fixing subgroup \\(H\\). Let \\(p\\) be prime with all rational inertia at \\(p\\) fixing \\(k\\), \\(\\mathfrak P\\) a prime over \\(p\\) and \\(\\tau\\) a Frobenius at \\(\\mathfrak P\\). For \\(g\\in G_{\\mathbf Q}\\) and \\(m\\in\\mathbf N\\), with \\(f_v\\) the <a href=\"#X011553N00010\">residue degree</a>,</p><div class=\"formula\">\\(g^{-1}\\tau^m g\\in H\\quad\\Longleftrightarrow\\quad f_{v_g}\\mid m.\\)</div>",
+    "proof": "<p>By <a href=\"#X009211N00017\">separation of embeddings</a> the subgroup condition means \\(r_g^k=r_{\\tau^m g}^k\\). The <a href=\"#X011553N00013\">power congruence</a> and <a href=\"#X011553N00016\">kernel criterion</a> make this equivalent to \\(x^{p^m}-x\\in\\mathfrak p_{v_g}\\) for every \\(x\\in\\mathcal O_k\\). The place <a href=\"#X011553N00017\">lies over \\(p\\)</a>, so the residue field has <a href=\"#X011553N00011\">characteristic \\(p\\)</a> and <a href=\"#X009211N00005\">order \\(q_{v_g}\\)</a>. Every residue lifts, so the condition says its \\(m\\)th Frobenius power is the identity. The <a href=\"#X011553N00008\">period formula</a> gives precisely \\(f_{v_g}\\mid m\\).</p>"
+  },
+  {
+    "id": "X011553N00020",
+    "start": 163,
+    "end": 174,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.place_eq_iff",
+    "kind": "Lemma",
+    "title": "Places as Frobenius orbits on cosets",
+    "body": "<p>Let \\(k\\subseteq\\overline{\\mathbf Q}\\) be a number field with fixing subgroup \\(H\\), \\(p\\) prime with rational inertia fixing \\(k\\), and \\(\\tau\\) Frobenius at a chosen prime \\(\\mathfrak P\\) over \\(p\\). For \\(g,g'\\in G_{\\mathbf Q}\\),</p><div class=\"formula\">\\(v_{g'}=v_g\\quad\\Longleftrightarrow\\quad \\exists m\\in\\mathbf N,\\ \\tau^m gH=g'H.\\)</div>",
+    "proof": "<p>The coset equality means \\(r_{\\tau^m g}^k=r_{g'}^k\\) by <a href=\"#X009211N00017\">separation of embeddings</a>. Thus it asks for \\(r_{g'}^k(x)=r_g^k(x)^{p^m}\\) for all \\(x\\) by <a href=\"#X011553N00013\">the power formula</a>. If the places coincide, both reductions factor through the common finite residue field of <a href=\"#X011553N00011\">characteristic \\(p\\)</a>. Apply <a href=\"#X011553N00009\">comparison of the two maps</a> into the quotient domain \\(\\mathcal O_{\\overline{\\mathbf Q}}/\\mathfrak P\\) to obtain this \\(m\\). Conversely \\(p^m&gt;0\\) and a positive power vanishes in the domain exactly when the element vanishes. Hence the kernels coincide, giving equality of places.</p>"
+  },
+  {
+    "id": "X011553N00021",
+    "start": 176,
+    "end": 190,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.card_fibre",
+    "kind": "Lemma",
+    "title": "The size of a fiber of the place map",
+    "body": "<p>In the unramified setting of <a href=\"#X011553N00020\">the orbit description</a>, choose a representative \\(g_x\\) of each coset \\(x\\in G_{\\mathbf Q}/H\\). For every place \\(v\\) of \\(k\\) above \\(p\\),</p><div class=\"formula\">\\(\\#\\{x:v_{g_x}=v\\}=f_v.\\)</div>",
+    "proof": "<p>Choose \\(g\\) with \\(v_g=v\\) by <a href=\"#X011553N00018\">surjectivity</a>. By <a href=\"#X011553N00020\">the orbit description</a>, the required cosets are exactly \\(\\tau^m gH\\) for \\(m\\ge0\\). The <a href=\"#X011553N00019\">fixed coset criterion</a> shows the return times to \\(gH\\) are precisely the multiples of \\(f_v\\), so the least positive period is \\(f_v\\), which is <a href=\"#X011553N00010\">positive</a>. The powers for \\(0\\le m&lt;f_v\\) are distinct since a repetition would yield a smaller positive return time. Reducing an arbitrary exponent modulo the period gives one of these cosets. They therefore form a bijective list of the fiber.</p>"
+  },
+  {
+    "id": "X011553N00022",
+    "start": 192,
+    "end": 197,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.frob",
+    "kind": "Lemma",
+    "title": "The returning Frobenius element",
+    "body": "<p>Assume the unramified setting of <a href=\"#X011553N00019\">the fixed coset criterion</a>. For \\(g\\in G_{\\mathbf Q}\\) set \\(v=v_g\\) and \\(f=f_v\\). Then \\(\\sigma=g^{-1}\\tau^f g\\) belongs to \\(H\\) and is a <a href=\"#X006811N00047\">Frobenius for \\(k\\)</a> at \\(v\\).</p>",
+    "proof": "<p>Membership follows from <a href=\"#X011553N00019\">the criterion</a> since \\(f\\mid f\\). The prime \\(\\ker r_g\\) contracts to \\(\\mathfrak p_v\\) by definition. For each algebraic integer \\(z\\), <a href=\"#X011553N00012\">the power formula</a> and <a href=\"#X011553N00010\">the degree identity</a> give</p><div class=\"formula\">\\(r_g(\\sigma z)=r_{\\tau^f g}(z)=r_g(z)^{p^f}=r_g(z)^{q_v}.\\)</div><p>Thus \\(\\sigma z-z^{q_v}\\) belongs to that prime, proving the Frobenius congruence.</p>"
+  },
+  {
+    "id": "X011553N00023",
+    "start": 200,
+    "end": 219,
+    "name": "MainClauses.IntegralRep.InducedCharpoly.induced_pow",
+    "kind": "Lemma",
+    "title": "Induced values at all Frobenius powers",
+    "body": "<p>Let \\(k\\subseteq\\overline{\\mathbf Q}\\) be a number field with fixing subgroup \\(H\\), and \\(\\tau\\) a rational Frobenius at a chosen prime over \\(p\\), where \\(p\\) is prime and rational inertia fixes \\(k\\). For fields \\(A,L\\) let \\(\\phi:A\\hookrightarrow L\\) be an embedding, \\(\\chi:H\\to A\\) a function and \\(a(v,j)\\in L\\) for places \\(v\\) of \\(k\\) and \\(j\\in\\mathbf N\\). Suppose \\(\\phi(\\chi(\\sigma^j))=a(v,j)\\) for all \\(v\\mid p\\), Frobenius elements \\(\\sigma\\) there and \\(j\\in\\mathbf N\\). Then for every \\(m\\in\\mathbf N\\),</p><div class=\"formula\">\\(\\phi\\big(\\operatorname{Ind}_H^{G_{\\mathbf Q}}\\chi(\\tau^m)\\big)=\\sum_{\\substack{v\\mid p\\\\ f_v\\mid m}} f_v\\,a(v,m/f_v).\\)</div>",
+    "proof": "<p>The open subgroup \\(H\\) has finite index in the compact Galois group. Group the finite <a href=\"#X006811N00019\">induction sum</a> by the <a href=\"#X011553N00015\">places</a> of representatives \\(g\\), all of which <a href=\"#X011553N00017\">lie over \\(p\\)</a>. There are <a href=\"#X009207N00011\">finitely many such places</a>. For \\(v=v_g\\), the summand is zero unless \\(f_v\\mid m\\) by <a href=\"#X011553N00019\">the fixed coset criterion</a>. If \\(f_v\\mid m\\), write</p><div class=\"formula\">\\(g^{-1}\\tau^m g=(g^{-1}\\tau^{f_v}g)^{m/f_v}.\\)</div><p>The element inside parentheses is <a href=\"#X011553N00022\">Frobenius at \\(v\\)</a>. Thus after applying \\(\\phi\\) every summand in the fiber equals \\(a(v,m/f_v)\\). There are <a href=\"#X011553N00021\">exactly \\(f_v\\) cosets</a> there. Summing proves the formula.</p>"
+  },
+  {
+    "id": "X011553N00024",
+    "start": 224,
+    "end": 240,
+    "name": "MainClauses.IntegralRep.induced_charpoly",
+    "kind": "Theorem",
+    "title": "Characteristic polynomial of an induced Frobenius",
+    "body": "<p>Let \\(k\\subseteq\\overline{\\mathbf Q}\\) be a number field with fixing subgroup \\(H\\), \\(p\\) a prime with rational inertia fixing \\(k\\) and \\(\\tau\\) a rational Frobenius at \\(p\\). Let \\(A\\) have characteristic zero and \\(T:H\\to M_d(A)\\), \\(R':G_{\\mathbf Q}\\to M_N(A)\\) be representations over the field \\(A\\) satisfying \\(\\operatorname{tr}R'=\\operatorname{Ind}_H^{G_{\\mathbf Q}}(\\operatorname{tr}T)\\). Suppose \\(P_v\\in A[X]\\) satisfy \\(\\chi_{T(\\sigma)}=P_v\\) for every \\(v\\mid p\\) and Frobenius \\(\\sigma\\) there. Then</p><div class=\"formula\">\\(\\chi_{R'(\\tau)}(X)=\\prod_{v\\mid p}P_v(X^{f_v}),\\qquad f_v=\\lfloor\\log_p q_v\\rfloor.\\)</div>",
+    "proof": "<p>Choose a prime witnessing the Frobenius congruence for \\(\\tau\\). Map coefficients into an algebraic closure \\(L\\) of \\(A\\) by \\(\\phi\\). The product is <a href=\"#X009207N00011\">finite</a>. For every \\(v\\mid p\\) choose a Frobenius using <a href=\"#X009220N00014\">the subfield facts</a> with <a href=\"#X009207N00022\">place</a> and <a href=\"#X009209N00025\">Frobenius</a> results. Then \\(P_v\\) is monic as a characteristic polynomial, and \\(f_v&gt;0\\) by <a href=\"#X011553N00010\">the degree identity</a>, so the substituted polynomial is monic too.</p><p>By <a href=\"#X011553N00004\">the trace formula</a>, for all \\(j\\ge0\\) one has \\(\\phi(\\operatorname{tr}T(\\sigma^j))=s_j(\\phi(P_v))\\). For each \\(m\\ge0\\) the same formula on the left and the induced trace hypothesis give, by <a href=\"#X011553N00023\">the power induction identity</a>,</p><div class=\"formula\">\\(s_m(\\phi(\\chi_{R'(\\tau)}))=\\sum_{\\substack{v\\mid p\\\\ f_v\\mid m}} f_v\\,s_{m/f_v}(\\phi(P_v)).\\)</div><p>By <a href=\"#X011553N00007\">the substitution formula</a> and <a href=\"#X011553N00003\">additivity</a> the right side is the \\(m\\)th power sum of the product of the substituted polynomials over \\(L\\). The two monic polynomials coincide by <a href=\"#X011553N00005\">determination from power sums</a>. Since coefficient extension commutes with substitution and is injective, equality descends to \\(A\\).</p>"
+  }
+]
