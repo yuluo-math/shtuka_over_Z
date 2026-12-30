@@ -62,6 +62,13 @@ function testBasics(){
   assert.equal(items.filter(p=>p.display).length,1);
   assert(items.find(p=>p.display).tex.endsWith(','));
   assert(flow(String.raw`We get \[x=y\].`)[0].display);
+  const pair=flow(String.raw`\[MN=t^w I,\qquad R(g)\varphi_g(M)=M\quad(g\in G).\]`)[0];
+  const source=math.plainTex(pair), visual=math.visual(pair);
+  assert.equal(visual.split('\\allowbreak ').join(''),source);
+  assert.equal(visual.split('\\allowbreak ').length,3);
+  assert.equal(math.plainTex(pair),source);
+  const nested=flow(String.raw`\[\sum_{i\in I}\frac{a_i\quad b_i}{c_i}=1\]`)[0];
+  assert.equal(math.visual(nested),nested.tex);
   const expr=s=>math.plan(s,true).map(math.plainTex).join('').replaceAll(' ','');
   assert.equal(expr('ℚ<sub>ℓ</sub>'),'\\mathbb{Q}_{\\ell}');
   assert.equal(expr('End<sub>ℚ<sub>ℓ</sub></sub>(V)'),'\\operatorname{End}_{\\mathbb{Q}_{\\ell}}(V)');

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X011438N00001",
+    "start": 20,
+    "end": 29,
+    "name": "PeriodRingTheory.norm_natCast_of_not_dvd",
+    "kind": "Theorem",
+    "title": "Integers prime to \\(p\\) have norm one",
+    "body": "<p>Let \\(p\\) be prime and \\(F\\) an ultrametric normed field with \\(\\lVert p\\rVert_F&lt;1\\). If \\(u\\in\\mathbb N\\) is not divisible by \\(p\\), then \\(\\lVert u\\rVert_F=1\\).</p>",
+    "proof": "<p>Since \\(p\\) and \\(u\\) are coprime, choose integers \\(a,b\\) with \\(ap+bu=1\\). Every integer has norm at most one by the ultrametric inequality, so \\(\\lVert ax\\rVert_F\\le\\lVert x\\rVert_F\\) for every \\(x\\in F\\), and similarly for \\(b\\). If \\(\\lVert u\\rVert_F&lt;1\\), both summands in the Bézout identity would have norm less than one. Their sum would have norm less than one as well, a contradiction. Thus \\(\\lVert u\\rVert_F=1\\).</p>"
+  },
+  {
+    "id": "X011438N00002",
+    "start": 31,
+    "end": 55,
+    "name": "PeriodRingTheory.exists_norm_choose",
+    "kind": "Theorem",
+    "title": "Choosing a binomial coefficient with at most one factor of \\(p\\)",
+    "body": "<p>For \\(p,F\\) as in <a href=\"#X011438N00001\">the norm lemma</a>, let \\(n\\in\\mathbb N\\) satisfy \\(n\\ge2\\). Then there is \\(m&gt;0\\) with \\(2m\\le n\\) and</p><div class=\"formula\">\\(\\lVert p\\rVert_F\\le\\left\\lVert\\binom nm\\right\\rVert_F.\\)</div>",
+    "proof": "<p>Choose \\(j\\) such that \\(p^j\\le\\lfloor n/2\\rfloor&lt;p^{j+1}\\) and set \\(m=p^j\\). The exponent of \\(p\\) in \\(\\binom nm\\) counts indices \\(i\\) with</p><div class=\"formula\">\\((m\\bmod p^i)+((n-m)\\bmod p^i)\\ge p^i.\\)</div><p>This is the carry formula for the binomial coefficient. For \\(i\\le j\\) the first residue is zero and the second is less than \\(p^i\\). For \\(i\\ge j+2\\) one has \\(p^i\\ge2p^{j+1}&gt;n\\), whereas the sum of the residues is at most \\(n\\). Thus only \\(i=j+1\\) can contribute.</p><p>Write \\(\\binom nm=p^eu\\) with \\(p\\nmid u\\) and \\(e\\le1\\). By <a href=\"#X011438N00001\">the norm lemma</a>, its norm is \\(\\lVert p\\rVert_F^e\\), which is at least \\(\\lVert p\\rVert_F\\) since \\(\\lVert p\\rVert_F&lt;1\\).</p>"
+  },
+  {
+    "id": "X011438N00003",
+    "start": 58,
+    "end": 72,
+    "name": "PeriodRingTheory.exists_root_near",
+    "kind": "Theorem",
+    "title": "A nearby root from the norm of a polynomial value",
+    "body": "<p>Let \\(F\\) be an algebraically closed normed field. For \\(P\\in F[X]\\) of degree \\(d&gt;0\\) with leading coefficient \\(a\\) and for every \\(x\\in F\\), there exists a root \\(y\\) of \\(P\\) such that</p><div class=\"formula\">\\(\\lVert a\\rVert_F\\lVert x-y\\rVert_F^d\\le\\lVert P(x)\\rVert_F.\\)</div>",
+    "proof": "<p>Since \\(F\\) is algebraically closed, \\(P\\) has \\(d\\) roots counted with multiplicity. Choose a root \\(y\\) minimizing the distance to \\(x\\). Factoring \\(P\\) into linear factors gives</p><div class=\"formula\">\\(\\lVert P(x)\\rVert_F=\\lVert a\\rVert_F\\prod_{P(z)=0}\\lVert x-z\\rVert_F\\ge\\lVert a\\rVert_F\\lVert x-y\\rVert_F^d,\\)</div><p>where repeated roots occur with their multiplicities.</p>"
+  },
+  {
+    "id": "X011438N00004",
+    "start": 78,
+    "end": 159,
+    "name": "PeriodRingTheory.ax_orbit",
+    "kind": "Theorem",
+    "title": "Ax’s fixed point estimate for a finite orbit",
+    "body": "<p>Let \\(F\\) be an algebraically closed ultrametric normed field of characteristic zero, let \\(p\\) be prime with \\(\\lVert p\\rVert_F&lt;1\\), and let a group \\(G\\) act on \\(F\\) by norm-preserving ring automorphisms. Suppose the orbit of \\(x\\in F\\) lies in a finite set \\(S\\) of cardinality at most \\(n\\in\\mathbb N\\), and \\(\\lVert gx-x\\rVert_F\\le r\\) for all \\(g\\in G\\) with \\(r\\in\\mathbb R\\). Then some \\(y\\in F^G\\) satisfies</p><div class=\"formula\">\\(\\lVert x-y\\rVert_F\\le(\\lVert p\\rVert_F^{-1})^{2-2/n}r.\\)</div>",
+    "proof": "<p>Put \\(Q=\\lVert p\\rVert_F^{-1}\\ge1\\). We have \\(r\\ge0\\) by taking the identity, and \\(n\\ge1\\) since \\(x\\) belongs to its orbit. Use strong induction on \\(n\\), allowing \\(x,r,S\\) to vary. Let \\(T\\) be the subset of \\(S\\) consisting of orbit points, and write \\(d=\\#T\\le n\\). If \\(d\\le1\\) then \\(x\\) is fixed and suffices. Otherwise <a href=\"#X011438N00002\">choose</a> \\(m&gt;0\\) with \\(2m\\le d\\) and \\(\\lVert\\binom dm\\rVert_F\\ge\\lVert p\\rVert_F\\).</p><p>The monic polynomial \\(f(X)=\\prod_{s\\in T}(X-s)\\) of degree \\(d\\) is invariant under \\(G\\), since each group element permutes \\(T\\). Let \\(D\\) be its Hasse derivative of order \\(d-m\\), so \\(D(X)\\) is the coefficient of \\(Y^{d-m}\\) in \\(f(X+Y)\\). Thus \\(D\\) has degree \\(m\\) and leading coefficient \\(\\binom dm\\ne0\\), and its coefficients are invariant by the coefficient formula for the Hasse derivative. In</p><div class=\"formula\">\\(f(x+Y)=\\prod_{s\\in T}(Y+x-s)\\)</div><p>the coefficient \\(D(x)\\) is the sum of products of \\(m\\) differences \\(x-s\\). Each has norm at most \\(r\\), so \\(\\lVert D(x)\\rVert_F\\le r^m\\) by ultrametricity. The <a href=\"#X011438N00003\">nearby root estimate</a> supplies a root \\(y\\) with</p><div class=\"formula\">\\(\\lVert p\\rVert_F\\lVert x-y\\rVert_F^m\\le\\lVert D(x)\\rVert_F\\le r^m.\\)</div><p>Thus \\(\\lVert x-y\\rVert_F\\le r'=Q^{1/m}r\\), and \\(r'\\ge r\\).</p><p>The orbit of \\(y\\) lies in the set of roots of \\(D\\), of size at most \\(m\\). Moreover</p><div class=\"formula\">\\(gy-y=(gx-x)-g(x-y)+(x-y),\\)</div><p>so \\(\\lVert gy-y\\rVert_F\\le r'\\) by norm invariance and ultrametricity. Since \\(m&lt;n\\), induction gives a fixed \\(z\\) with \\(\\lVert y-z\\rVert_F\\le Q^{2-2/m}r'=Q^{2-1/m}r\\). Now \\(2/n\\le1/m\\le1\\), so both \\(1/m\\) and \\(2-1/m\\) are at most \\(2-2/n\\). Taking the maximum of the two bounds for \\(x-y\\) and \\(y-z\\) proves the assertion for \\(z\\).</p>"
+  },
+  {
+    "id": "X011438N00005",
+    "start": 164,
+    "end": 194,
+    "name": "PeriodRingTheory.ax",
+    "kind": "Theorem",
+    "title": "Ax’s approximation theorem for the completed algebraic closure",
+    "body": "<p>Let \\(\\mathcal O\\) be a complete discrete valuation ring with perfect residue field of prime characteristic \\(p\\), fraction field \\(K\\) of characteristic zero, \\(\\Omega=\\overline K\\) and <a href=\"#X009114N00013\">completed algebraic closure</a> \\(C\\) with embedding \\(\\iota\\colon\\Omega\\to C\\). There is \\(c\\ge1\\) such that for every subgroup \\(H\\le G_K\\), \\(x\\in C\\) and \\(r&gt;0\\), if \\(\\lVert gx-x\\rVert_C\\le r\\) for all \\(g\\in H\\), then there exists \\(y\\in\\Omega^H\\) with</p><div class=\"formula\">\\(\\lVert x-\\iota(y)\\rVert_C\\le cr.\\)</div>",
+    "proof": "<p>Give \\(\\Omega\\) the norm induced from \\(C\\) by \\(\\iota\\). It is ultrametric by <a href=\"#X009114N00021\">the completed inequality</a>, and <a href=\"#X009114N00035\">the field conditions</a> give \\(\\lVert p\\rVert_\\Omega&lt;1\\). Put \\(Q=\\lVert p\\rVert_\\Omega^{-1}\\ge1\\) and take \\(c=Q^2\\).</p><p>By <a href=\"#X009114N00030\">density</a> choose \\(a\\in\\Omega\\) with \\(\\lVert x-\\iota(a)\\rVert_C&lt;r\\). Every \\(H\\)-translate of \\(a\\) is a root of its minimal polynomial over \\(K\\), so its orbit lies in a finite set of size \\(n\\), the number of distinct roots. The action on \\(\\Omega\\) preserves the norm by <a href=\"#X009114N00026\">equivariance</a> and <a href=\"#X009114N00027\">the completed isometry</a>. For \\(g\\in H\\) we have</p><div class=\"formula\">\\(\\iota(ga-a)=(gx-x)-g(x-\\iota(a))+(x-\\iota(a)),\\)</div><p>whose norm is at most \\(r\\). Apply <a href=\"#X011438N00004\">the finite orbit estimate</a> to obtain \\(y\\in\\Omega^H\\) with \\(\\lVert a-y\\rVert_\\Omega\\le Q^{2-2/n}r\\le cr\\). The ultrametric inequality now gives \\(\\lVert x-\\iota(y)\\rVert_C\\le\\max(r,cr)=cr\\).</p>"
+  },
+  {
+    "id": "X011438N00006",
+    "start": 199,
+    "end": 211,
+    "name": "PeriodRingTheory.exists_eq_of_fixed",
+    "kind": "Theorem",
+    "title": "Elements fixed by an open subgroup are algebraic",
+    "body": "<p>In <a href=\"#X011438N00005\">the setting of Ax’s theorem</a>, let \\(H\\le G_K\\) be open. If \\(c\\in C\\) satisfies \\(gc=c\\) for every \\(g\\in H\\), then \\(c=\\iota(y)\\) for some \\(y\\in\\Omega\\).</p>",
+    "proof": "<p>The pointwise stabilizer of \\(\\Omega^H\\) contains \\(H\\) and is therefore open. By the infinite Galois correspondence, \\(\\Omega^H/K\\) is finite. Let \\(a\\ge1\\) be the constant from <a href=\"#X011438N00005\">Ax’s theorem</a>. For each \\(\\varepsilon&gt;0\\) use \\(r=\\varepsilon/(2a)\\). Every displacement of \\(c\\) under \\(H\\) is zero, so there is \\(y\\in\\Omega^H\\) with \\(\\lVert c-\\iota(y)\\rVert_C\\le ar=\\varepsilon/2&lt;\\varepsilon\\). By <a href=\"#X009114N00039\">closedness of a finite intermediate field</a>, \\(c\\) belongs to \\(\\iota(\\Omega^H)\\), proving the assertion.</p>"
+  }
+]

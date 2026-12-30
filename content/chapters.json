@@ -333,22 +333,1304 @@
   ],
   "3": [
     {
-      "title": "Constructing \\(p\\)-adic period rings",
-      "objective": "Construct the rings in which the comparison maps take values and identify their additional structures.",
+      "title": "Period rings and Frobenius eigenvectors",
+      "objective": "Construct the period rings and use the Galois action and Frobenius to study lattices in them.",
       "sections": [
         {
-          "division": "03.02",
-          "title": "Fontaine’s maps, the de Rham filtration and admissibility"
+          "title": "Solving Frobenius equations in a Gauss completion",
+          "opening": "Let \\(S\\) be a perfect valuation ring of characteristic \\(p\\), with multiplicative valuation \\(v\\), and fix \\(0<\\rho<1\\). We want to change basis for a semilinear operator whose matrix is close to \\(D=\\operatorname{diag}(p^{a_1},\\ldots,p^{a_d})\\). The useful notion of proximity is that each entry of the difference tends to zero under repeated Frobenius.",
+          "objective": "Construct the Gauss completion of \\(W_p(S)[1/p]\\) and show that this decay condition gives a Frobenius eigenbasis after a suitable iterate on the coefficients.",
+          "exposition": [
+            "For a Witt vector with coordinates \\(x_n\\) the [Teichmüller digits](#X003797N00001) are \\(d_n=x_n^{1/p^n}\\). They give the expansion \\(x=\\sum_{n\\ge0}p^n[d_n]\\) and the [Gauss valuation](#X003797N00019) \\(v_\\rho(x)=\\sup_n v(d_n)\\rho^n\\). Addition can produce a carry from one digit to the next. The [carry estimate](#X003797N00015) bounds it by the larger of the two input values. For products, if the zeroth digit falls short of the supremum, removing it leaves a strictly smaller error in the [reverse product estimate](#X003797N00018). This proves multiplicativity and gives a norm with \\(\\lVert p\\rVert=\\rho\\) on the localization.",
+            "On its [completion](#X006711N00006) \\(B_\\rho\\), Frobenius \\(\\varphi\\) is nonexpanding. The [family of valuations](#X006711N00038) obtained by replacing \\(v\\) with \\(v^P\\) for \\(P\\ge1\\) satisfies \\(N_P(\\varphi x)=N_{pP}(x)\\). Logarithmic convexity shows that every \\(N_P\\) detects zero, hence \\(\\varphi\\) is injective. The elements with \\(\\varphi^n x\\to0\\) form the [closure of fractions](#X006711N00058) whose integral numerators have every Witt coordinate in the maximal ideal.",
+            "Write \\(\\Phi=\\varphi^h\\) for \\(h>0\\). On this closed subgroup the [scalar equation](#X006711N00060) \\(p^a y-p^b\\Phi(y)=w\\) has a solution of norm at most \\(C\\lVert w\\rVert\\) for any \\(a,b\\ge0\\). If \\(a>b\\), the proof splits off an integral Witt tail and sums corrections using inverse Frobenius on that tail. The discarded digits decay fast enough for the forward series. Applying the scalar estimate to each matrix entry solves \\(YD-D\\Phi(Y)=E\\Phi(X)\\) with a bound proportional to \\(\\lVert E\\rVert\\lVert X\\rVert\\)."
+          ],
+          "remark": "For an initial matrix \\(A\\), take \\(E=\\Phi^k(A-D)\\) with \\(k\\) large. The [convergent correction](#X006711N00061) then gives an invertible \\(P\\) satisfying \\(\\Phi^k(A)\\Phi(P)=PD\\). The iterate acts on the coefficients of \\(A\\) while the semilinear action on the new basis is still \\(\\Phi\\).",
+          "landmarks": [
+            [
+              "X003797N00019",
+              "The multiplicative Witt valuation"
+            ],
+            [
+              "X006711N00038",
+              "A logarithmically convex family of valuations"
+            ],
+            [
+              "X006711N00060",
+              "The scalar Frobenius equation"
+            ],
+            [
+              "X006711N00062",
+              "A Frobenius eigenbasis"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/WittVectorGaussValuation",
+            "PeriodRings/GaussNormCompletion"
+          ]
+        },
+        {
+          "title": "Fontaine’s map and the de Rham, crystalline and semistable period rings",
+          "opening": "Take a commutative ring \\(R\\) in which the prime \\(p\\) is a nonunit. Compatible systems of \\(p\\)th roots modulo \\(p\\) form the pretilt \\(R^\\flat\\). How can these residue data produce a filtered ring with a prescribed residue field and a uniformizer that transforms by the cyclotomic character?",
+          "objective": "Construct Fontaine’s homomorphism, determine the filtration of the positive de Rham ring and use logarithms to obtain crystalline and semistable periods.",
+          "exposition": [
+            "Let \\(C\\) be an algebraically closed complete nonarchimedean field of characteristic zero. Assume \\(R\\) maps densely into its closed unit ball, \\(\\lVert p\\rVert_C<1\\) and divisibility in \\(R\\) is detected by [comparison of norms](#X006710N00001). The finite Fontaine maps on \\(A=W_p(R^\\flat)\\) take values modulo \\(p^{n+1}R\\). Their compatible representatives define [Fontaine’s map](#X006710N00011) \\(\\theta:A\\to C\\) by passage to the limit. For \\(x\\in R^\\flat\\) put \\(x^\\sharp=\\theta([x])\\). The [lifting of root sequences](#X006710N00030) makes sharp surjective onto the unit ball and turns comparisons of sharp norms into divisibility in the pretilt.",
+            "Choosing \\(\\varpi^\\sharp=p\\) gives the [kernel generator](#X006710N00045) \\(\\xi=[\\varpi]-p\\). Complete \\(A[1/p]\\) at \\((\\xi)\\) to form \\(B_{\\mathrm{dR}}^+\\). The [extended residue map](#X009115N00010) onto \\(C\\) has kernel \\(\\mathrm{Fil}^1\\), and the [higher filtration ideals](#X009115N00023) are generated by \\(\\iota(\\xi)^m\\). Approximation by Witt vectors and cancellation in \\(A\\) show that \\(\\iota(\\xi)\\) remains regular in the completion. Every nonzero element is a unit times a power of this element, proving that \\(B_{\\mathrm{dR}}^+\\) is a [discrete valuation ring](#X009115N00032). Its fraction field is \\(B_{\\mathrm{dR}}\\).",
+            "For \\(y\\equiv1\\bmod\\mathrm{Fil}^1\\) the [filtered logarithm](#X011442N00016) is a unit times \\(y-1\\). A compatible system of primitive roots of unity gives a [cyclotomic period](#X011442N00025) \\(t=\\log\\iota([\\varepsilon_0])\\) generating \\(\\mathrm{Fil}^1\\). The factorials in the logarithm series place \\(t\\) in the [integral crystalline ring](#X011442N00034) \\(A_{\\mathrm{cris}}\\). Adjoining inverses of cyclotomic periods gives \\(B_{\\mathrm{cris}}\\), and adjoining logarithms of \\(\\iota([\\varpi])/p\\) gives \\(B_{\\mathrm{st}}\\). Different choices of the normalized logarithm [differ by an integral crystalline period](#X011442N00030)."
+          ],
+          "remark": "A group acting on \\(R\\) has a [unique lift](#X009115N00047) to the de Rham field compatible with the Witt action and the first filtration ideal. When it also acts compatibly and isometrically on \\(C\\), the [transformation law](#X011442N00046) \\(g(t)=q_p(\\chi)t\\) follows from its action by the exponent \\(\\chi\\bmod p^n\\) on the roots of unity at every level.",
+          "landmarks": [
+            [
+              "X006710N00011",
+              "Fontaine’s homomorphism"
+            ],
+            [
+              "X009115N00032",
+              "The discrete valuation ring of positive de Rham periods"
+            ],
+            [
+              "X011442N00025",
+              "A cyclotomic uniformizer"
+            ],
+            [
+              "X011442N00046",
+              "The action on the cyclotomic period"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/Defs",
+            "PeriodRings/FontaineTheta",
+            "PeriodRings/DeRhamPeriodRing",
+            "PeriodRings/Logarithm"
+          ]
+        },
+        {
+          "title": "Embedding the Gauss completion and interpolating Frobenius eigenvectors",
+          "opening": "The Gauss norm and the de Rham filtration give two ways of completing \\(A[1/p]\\), where \\(A=W_p(R^\\flat)\\). How can we compare the resulting rings and recover information about a Frobenius eigenvector from its first few residues?",
+          "objective": "Embed the Gauss completion into \\(B_{\\mathrm{dR}}^+\\), construct a cyclotomic period there and use Frobenius evaluations to interpolate eigenvectors and divide them by powers of the period.",
+          "exposition": [
+            "Let \\(C\\) be complete, algebraically closed and ultrametric of characteristic zero, with \\(R\\to C\\) satisfying [the period-ring conditions](#X006710N00001). Write \\(q=\\lVert p\\rVert_C\\) and use [the valuation](#X009117N00004) \\(v(s)=\\lVert s^\\sharp\\rVert_C\\) on \\(R^\\flat\\). In the Gauss completion \\(B\\) at radius \\(\\rho=q^{3/2}\\) the norm of \\(p\\) is \\(\\rho\\). On the de Rham side use the [additive subgroups](#X011439N00001) \\(L(k,m)=p^k\\iota(A)+\\operatorname{Fil}^mB_{\\mathrm{dR}}^+\\). The bound \\(\\lVert x\\rVert_B\\le\\rho^{k+m}\\) ensures that the [comparison map](#X013735N00016) sends \\(x\\) into \\(L(k,m)\\). This estimate lets us pass from Witt vectors with denominators to the whole completion.",
+            "For \\(\\varpi^\\sharp=p\\), write \\(\\xi=[\\varpi]-p\\). If \\(j(x)=0\\) under comparison, the [filtration divisibility theorem](#X013735N00022) gives \\(x=\\xi^n y_n\\) in \\(B\\) for every \\(n\\), where we identify \\(\\xi\\) with its image. The Gauss valuations \\(N_P\\) obtained by raising \\(v\\) to the power \\(P\\ge1\\) satisfy \\(N_P(\\xi)=q^{\\min(P,3/2)}\\). Logarithmic convexity at the midpoint of \\(1\\) and \\(2\\) gives \\(N_{3/2}(x)^2\\le q^{n/2}N_1(x)N_2(x)\\). Letting \\(n\\) tend to infinity proves [injectivity](#X013735N00024). The image of \\(\\varphi(B)\\) in the de Rham field consists of [crystalline periods](#X013735N00027).",
+            "For \\(v(\\eta-1)<1\\) the [normalized powers](#X016120N00009) \\(p^{-n}([\\eta]^{p^n}-1)\\) converge in \\(B\\) to a logarithm satisfying \\(\\varphi(\\ell(\\eta))=p\\ell(\\eta)\\). A system of roots of unity gives a [nonzero period](#X016120N00015) \\(t_B\\) whose image generates \\(\\operatorname{Fil}^1\\). Define \\(e_i(x)=\\theta^+(j(\\varphi^i x))\\). If \\(\\varphi^h x=p^a x\\) for \\(h>0\\) and \\(a\\in\\mathbb Z\\), vanishing of \\(e_0(x),\\ldots,e_{h-1}(x)\\) gives [exact division](#X016120N00026) by \\(t_B\\), lowering the exponent to \\(a-h\\)."
+          ],
+          "remark": "For \\(a\\ge h\\), [bounded interpolation](#X016120N00046) prescribes all \\(h\\) residues in the closed unit ball. The proof lifts one value at a time and uses Lagrange polynomials on a periodic orbit in the tilt. For any integer \\(a\\), sufficiently precise congruences in \\(L(k,N)\\) on the first \\(h\\) iterates give [approximate division by \\(t_B^N\\)](#X016120N00051), with quotient in the eigenspace of exponent \\(a-Nh\\).",
+          "landmarks": [
+            [
+              "X013735N00024",
+              "Injectivity of the comparison map"
+            ],
+            [
+              "X016120N00026",
+              "Exact division by the cyclotomic period"
+            ],
+            [
+              "X016120N00046",
+              "Bounded interpolation of Frobenius evaluations"
+            ],
+            [
+              "X016120N00051",
+              "Approximate division by powers of the period"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TiltValuation",
+            "PeriodRings/CanonicalTopology",
+            "PeriodRings/MapToDeRhamRing",
+            "PeriodRings/Tilt",
+            "PeriodRings/TiltPeriodRing"
+          ]
+        },
+        {
+          "title": "The completed algebraic closure and the fixed points of inertia",
+          "opening": "Let \\(\\mathcal O\\) be a complete discrete valuation ring with perfect residue field \\(\\kappa\\) of characteristic \\(p\\) and characteristic-zero fraction field \\(K\\). Write \\(\\Omega=\\overline K\\), \\(R\\) for the integral closure of \\(\\mathcal O\\) in \\(\\Omega\\) and \\(C=\\widehat\\Omega\\). Which elements of \\(R^\\flat\\) are fixed by inertia, and which norms can occur on the corresponding fixed elements of \\(C\\)?",
+          "objective": "Identify the inertia invariants of \\(R^\\flat\\) with an algebraic closure of \\(\\kappa\\) and prove discreteness of the norms fixed by inertia inside any open subgroup of \\(G_K\\).",
+          "exposition": [
+            "Normalize a uniformizer of \\(\\mathcal O\\) to have absolute value \\(1/2\\). The spectral norm extends this absolute value to \\(\\Omega\\), where the [closed unit ball](#X009114N00011) is precisely \\(R\\). Every \\(g\\in G_K\\) acts by an [isometry on \\(C\\)](#X009114N00024). Inertia \\(I_K\\) consists of the elements for which \\(\\lVert gc-c\\rVert_C<1\\) whenever \\(\\lVert c\\rVert_C\\le1\\). [Ax’s approximation theorem](#X011438N00005) bounds the distance from a nearly fixed element to the algebraic fixed field by a constant times the displacement. The proof reduces the size of a finite orbit by taking a Hasse derivative of the polynomial with that orbit as its roots.",
+            "The [Witt coefficient maps](#X011437N00006) \\(\\kappa\\to R^\\flat\\) and \\(W_p(\\kappa)\\to\\mathcal O\\) are compatible with Fontaine’s map. Over the fraction field of \\(W_p(\\kappa)\\) the extension \\(\\Omega\\) is algebraic and separable. Formal étaleness lifts the map \\(\\Omega\\to C\\) to an [equivariant embedding](#X011437N00010) into \\(B_{\\mathrm{dR}}^+\\). Integral elements satisfy monic Witt-coefficient equations there. Reducing these equations shows that every element of the closed unit ball of \\(C\\) has a [residue representative](#X013736N00015) \\(x^\\sharp\\) with \\(x\\) in the integral closure \\(\\bar\\kappa\\) of \\(\\kappa\\) in \\(R^\\flat\\). The root theorem for the tilt makes \\(\\bar\\kappa\\) [algebraically closed](#X013736N00009).",
+            "For an open subgroup \\(U\\le G_K\\), a [weighted sum over cosets](#X013736N00021) allows us to realize the norm of any nonzero \\(U\\cap I_K\\)-fixed element of \\(C\\) by an element of \\(\\Omega^U\\). The latter field is finite over \\(K\\). Thus these norms are [integer powers of one number](#X013736N00024) \\(r\\) with \\(0<r<1\\). If \\(x\\in R^\\flat\\) is fixed by \\(U\\cap I_K\\), subtract its representative \\(y\\in\\bar\\kappa\\). The difference has sharp norm less than one and is still fixed. If it were nonzero, all its successive \\(p\\)th roots would be fixed as well, contradicting discreteness of the norms."
+          ],
+          "remark": "Consequently \\((R^\\flat)^{U\\cap I_K}=\\bar\\kappa\\) for every open \\(U\\). In particular [inertia alone](#X013736N00026) has this fixed field, and [the kernel of the action on \\(\\bar\\kappa\\)](#X013736N00017) is exactly inertia.",
+          "landmarks": [
+            [
+              "X011438N00005",
+              "Ax’s approximation theorem"
+            ],
+            [
+              "X011437N00010",
+              "The equivariant de Rham embedding"
+            ],
+            [
+              "X013736N00024",
+              "A uniformizer for the fixed norms"
+            ],
+            [
+              "X013736N00026",
+              "Inertia invariants of the tilt"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/AbsoluteValue",
+            "PeriodRings/AxTheorem",
+            "PeriodRings/AlgebraicClosureEmbedding",
+            "PeriodRings/ResidueFieldInertia"
+          ]
+        },
+        {
+          "title": "Sen’s theorem and restrictions on crystalline ramification",
+          "opening": "Let \\(K\\) be a complete discretely valued field of characteristic zero with perfect residue field of characteristic \\(p\\), and let \\(C=\\widehat{\\overline K}\\). A continuous \\(p\\)-adic representation can become trivial after a change of basis over \\(C\\) for the semilinear action. What does this imply about inertia? A second question concerns the period rings themselves. When does a semistable period already lie in the crystalline ring?",
+          "objective": "Prove Sen’s inertia criterion from estimates for trace-one elements, then use the semistable logarithm and Gauss valuations to restrict crystalline periods satisfying integral equations.",
+          "exposition": [
+            "Let \\(H\\le G_K\\) be closed and contain \\(V\\cap I_K\\) for some neighbourhood \\(V\\) of the identity. For \\(\\rho\\colon H\\to\\operatorname{GL}_d(\\mathbb Q_p)\\) suppose \\(M\\in\\operatorname{GL}_d(C)\\) satisfies \\(\\rho(g)g(M)=M\\) after applying a scalar map \\(\\mathbb Q_p\\to C\\) preserving unit balls. The [congruence subgroups](#X003796N00041) \\(\\Gamma_n\\) test the entries of both \\(\\rho(g)-1\\) and \\(\\rho(g^{-1})-1\\) against \\(q^n\\), where \\(q=\\lVert p\\rVert_C\\). Ax’s theorem approximates the entries of \\(M\\) by \\(\\Gamma_n\\)-fixed elements. With the inverse matrix these approximations give [periods](#X003796N00042) whose displacements detect the deeper groups \\(\\Gamma_{n+k}\\).",
+            "For finite-index subgroups \\(A\\le B\\le H\\), write \\(T(A,B)\\) for the infimum of the norms of \\(A\\)-fixed elements whose translates over \\(B/A\\) sum to one. This quantity [multiplies in towers](#X003796N00016). For each period, increasing the displacement precision by a fixed amount [squares the lower bound](#X003796N00033) on the trace infimum. The intersection estimate for all the periods gives an upper bound with an exponent growing only linearly in the precision. Comparing them and using the discrete gap in the fixed norms forces \\(\\Gamma_n\\cap I_K\\subseteq\\Gamma_{n+1}\\) for all large \\(n\\). Thus [Sen’s theorem](#X016119N00003) gives an open \\(U\\le G_K\\) with \\(\\rho\\) trivial on \\(H\\cap U\\cap I_K\\).",
+            "For the crystalline question take \\(R\\) with [the period-ring field conditions](#X006710N00001), put \\(A=W_p(R^\\flat)\\) and choose \\(\\varpi^\\sharp=p\\). Set \\(T=\\iota([\\varpi])/p-1\\) and let \\(S\\) consist of the elements of \\(B_{\\mathrm{dR}}^+\\) represented by polynomials in \\(T\\) with coefficients from \\(A\\) modulo every filtration ideal. This ring [contains \\(A_{\\mathrm{cris}}\\)](#X013737N00030). For \\(u=\\log(1+T)\\), the [exceptional coefficient](#X013737N00024) of \\(p^ku\\) at degree \\(p^{k+1}\\) is \\(\\pm p^{-1}\\). Isolating it at increasing precisions proves [transcendence of \\(u\\) over \\(S\\)](#X013737N00031). Consequently a positive de Rham period in \\(B_{\\mathrm{st}}\\) is [crystalline](#X013737N00034) if some nonzero integer multiple is integral over \\(A\\)."
+          ],
+          "remark": "The final [value group constraint](#X016118N00015) uses a Gauss radius \\(q^r\\) with irrational \\(r\\). Suppose \\(x\\in B_{\\mathrm{dR}}^+\\) has crystalline image and \\(zp^j=x^kp^i\\) for \\(i,j\\ge0\\) and \\(k>0\\), with \\(z\\) and \\(z^{-1}\\) integral over \\(A\\). Applying the two monic equations in opposite directions forces equality of the relevant Gauss values. It follows that \\(q^{r(j-i-kn)}\\) occurs as a norm in \\(C\\) for some \\(n\\in\\mathbb Z\\).",
+          "landmarks": [
+            [
+              "X003796N00035",
+              "Sen’s criterion for a subgroup tower"
+            ],
+            [
+              "X016119N00003",
+              "Sen’s inertia theorem"
+            ],
+            [
+              "X013737N00031",
+              "Transcendence of the logarithm"
+            ],
+            [
+              "X016118N00015",
+              "A constraint on crystalline ramification"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TraceOneElements",
+            "PeriodRings/SenTheorem",
+            "PeriodRings/Transcendence",
+            "PeriodRings/GaussNormRamification"
+          ]
+        },
+        {
+          "title": "Cyclotomic periods and approximation in a Kummer tower",
+          "opening": "Let \\(K\\) be a complete discretely valued field of characteristic zero with perfect residue field of characteristic \\(p\\). Write \\(G_K\\) for its absolute Galois group, \\(I\\) for inertia and \\(C\\) for the completed algebraic closure. A period fixed by all of \\(G_K\\) is severely constrained. How does the answer change when we ask only for invariance under those elements of inertia that fix a compatible sequence of roots?",
+          "objective": "Identify the fixed field in \\(B_{\\mathrm{dR}}\\) and approximate positive de Rham periods fixed over a Kummer tower by polynomials at finite levels.",
+          "exposition": [
+            "A [cyclotomic period](#X018428N00006) \\(t\\) generates the first filtration ideal in \\(B_{\\mathrm{dR}}^+\\) and satisfies \\(gt=\\chi(g)t\\). No nonzero integral power of \\(\\chi\\) becomes trivial on \\(U\\cap I\\) for an open subgroup \\(U\\) of \\(G_K\\). Write a nonzero period as \\(x=u t^a\\) with \\(u\\) a unit and \\(a\\in\\mathbb Z\\). If \\(\\psi(g)gx=x\\) on \\(U\\cap I\\) for a continuous character \\(\\psi\\) of \\(G_K\\), then [comparison on the unit factor](#X018428N00015) gives \\(\\psi\\chi^a=1\\) on inertia inside some open subgroup. In particular a fixed period has order zero. Subtracting the lift of its residue leaves a [fixed element of positive filtration](#X018428N00017), which must vanish. Thus [the fixed field is \\(K\\)](#X018428N00019).",
+            "For the tower we need coefficients fixed by inertia. In the tilt of the integers of the algebraic closure take the subring \\(\\kappa\\) of [inertia invariants](#X020632N00001). In the Gauss completion \\(B\\) take [the images of Witt vectors with coordinates in \\(\\kappa\\), allowing powers of \\(p\\) in the denominator](#X020632N00010). They form a [field](#X020632N00015) \\(K_0\\) that is [closed in \\(B\\)](#X020632N00021). The construction also gives [continuity of the orbit maps](#X020632N00027) on all of \\(B\\).",
+            "Choose [Kummer data](#X022708N00005) with \\(U\\) fixing \\(\\varpi^\\sharp\\), and let \\(H=U\\cap I\\). Write \\(r_n(\\varpi)\\) for the \\(p^n\\)th root of \\(\\varpi\\) in the tilt and \\(\\pi_n=r_n(\\varpi)^\\sharp\\). Inside \\(H\\) the [stabilizer of \\(\\pi_n\\)](#X022708N00025) has index \\(p^n\\), and every nonzero element of \\(C\\) fixed by that stabilizer has norm an integral power of \\(\\lVert\\pi_n\\rVert\\). Put \\(T_n=\\iota_B([r_n(\\varpi)])\\). The polynomial algebras \\(K_0[T_n]\\) increase with \\(n\\) and [are fixed](#X022708N00018) by \\(H_\\infty=H\\cap\\operatorname{Stab}(\\varpi)\\)."
+          ],
+          "remark": "The [approximation theorem](#X022708N00030) has two independent orders of precision. Given \\(x\\in(B_{\\mathrm{dR}}^+)^{H_\\infty}\\) and \\(m,k\\ge0\\), one obtains \\(x\\equiv j_B(f(T_n))+p^k\\iota_+(b)\\pmod{\\operatorname{Fil}^m}\\) for some \\(n\\), \\(f\\in K_0[X]\\) and Witt vector \\(b\\). The second summand keeps track of the size of the integral error even in the quotient by the filtration.",
+          "landmarks": [
+            [
+              "X018428N00019",
+              "The de Rham fixed field"
+            ],
+            [
+              "X020632N00021",
+              "Closedness of the Witt coefficient field"
+            ],
+            [
+              "X022708N00025",
+              "Stabilizers and value groups at finite level"
+            ],
+            [
+              "X022708N00030",
+              "Approximation of invariant periods"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TateCyclotomicCharacter",
+            "PeriodRings/ResidueWittField",
+            "PeriodRings/KummerTower"
+          ]
+        },
+        {
+          "title": "Frobenius eigenvectors and the reduction of monodromy",
+          "opening": "A de Rham representation has a full set of periods over \\(B_{\\mathrm{dR}}\\). To prove potential semistability one must find such periods in \\(B_{\\mathrm{st}}\\) after restricting to an open subgroup. A [cyclotomic twist](#X020631N00016) first gives a period matrix \\(M\\) over \\(B_{\\mathrm{dR}}^+\\) with nonzero determinant. The difficulty is to retain its column lattice while moving the calculation to a ring with Frobenius.",
+          "objective": "Reduce potential semistability to an existence statement for matrices of Frobenius eigenvectors and a splitting statement for scalar cocycles on inertia.",
+          "exposition": [
+            "For a positive integer \\(h\\) seek [a matrix \\(E\\)](#X020631N00002) whose columns satisfy \\(\\varphi^h E_k=p^{s_k}E_k\\), with a left inverse up to a power of \\(t\\). At every translate \\(j\\varphi^i\\) for \\(0\\le i<h\\), its columns must span the same lattice as \\(M\\). The change of basis \\(\\rho(g)gE=EU(g)\\) then gives a [block triangular cocycle](#X020631N00007). Its entries satisfy \\(p^{s_j}\\varphi^h(U_{jk}(g))=p^{s_k}U_{jk}(g)\\). On the [equal-weight blocks](#X020631N00008) this makes every entry fixed by \\(\\varphi^h\\).",
+            "A [simultaneous triangular change of basis](#X003792N00006) preserves the splitting equations over the local de Rham ring. For the diagonal blocks [Sen’s argument](#X020631N00013) gives triviality on inertia in an open subgroup. The [integral form of Hilbert’s Theorem 90](#X016121N00004) then permits [a further change of basis](#X020631N00014) on a smaller open subgroup. For the other blocks, the [scalar extension hypotheses](#X006709N00002) allow a logarithmic cocycle \\(\\tau\\) to remain after subtraction of a coboundary. Adjoining a variable with \\(gX=X+\\tau(g)\\) absorbs this term. [Splitting polynomial cocycles](#X006709N00015) and [induction through the blocks](#X006709N00020) give a polynomial matrix, which can be [evaluated to produce semistable periods](#X020631N00015).",
+            "The [monodromy implication](#X020631N00018) assumes the eigenvector construction for every \\(M\\) of nonzero determinant and the scalar hypotheses for each \\(h>0\\) on \\(H\\cap I\\) when \\(H\\) is open and fixes all \\(p^2\\)th roots of unity. It yields semistability on some open subgroup for every continuous de Rham representation of the given dimension. To address the first input, [the approximation argument](#X020630N00019) obtains exact matrices from uniformly bounded pairs approximating both lattices and the inverse relation \\(GE=t^N I\\). For an eigenvector, vanishing to order \\(N\\) at all \\(h\\) translates implies [divisibility by \\(t^N\\)](#X022710N00008)."
+          ],
+          "remark": "Two restrictions help with the scalar hypotheses. An [inertia invariant eigenvector](#X024562N00002) of nonzero weight must vanish in the Gauss completion. In the more general period ring setting a relation \\(gy-y=\\alpha\\tau(g)\\) on inertia in an open subgroup forces [the comparison image \\(j(\\varphi\\alpha)\\) to vanish](#X024562N00003).",
+          "landmarks": [
+            [
+              "X006709N00020",
+              "Splitting the triangular cocycle"
+            ],
+            [
+              "X020631N00018",
+              "Conditional monodromy theorem"
+            ],
+            [
+              "X020630N00019",
+              "Exact matrices from approximate pairs"
+            ],
+            [
+              "X024562N00002",
+              "Vanishing of fixed eigenvectors"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/BlockTriangularSplitting",
+            "PeriodRings/Devissage",
+            "PeriodRings/UnramifiedHilbert90",
+            "PeriodRings/MonodromyTheorem",
+            "PeriodRings/NearlyVanishingEigenvectors",
+            "PeriodRings/ApproximateEigenbases",
+            "PeriodRings/LogarithmEigenvectors",
+            "PeriodRings/InertiaInvariants"
+          ]
+        },
+        {
+          "title": "Gauss norms and limits of Kummer coboundaries",
+          "opening": "The comparison map \\(j_B:B\\to B_{\\mathrm{dR}}^+\\) carries a Galois difference \\(gy-y\\) to a de Rham coboundary. How far can we reverse this construction when the values of a function \\(c\\) are Frobenius eigenvectors? Fix [Kummer data](#X022708N00005) \\((U,\\varpi,E)\\), put \\(H=U\\cap I_K\\) and let \\(H_\\infty\\) be the stabilizer of \\(\\varpi\\) in \\(H\\). We first recover a splitting at a single \\(\\tau\\in H\\) whose Kummer factor \\(\\eta=\\kappa_\\varpi(\\tau)\\) gives a primitive \\(p\\)-th root of unity after one inverse Frobenius and sharp.",
+          "objective": "For \\(\\varphi^h(c(g))=p^ac(g)\\) with \\(a,h>0\\), deduce [a splitting at \\(\\tau\\)](#X031105N00025) from de Rham coboundaries for every Frobenius iterate with primitives fixed by \\(H_\\infty\\).",
+          "exposition": [
+            "Write \\(T_n(x)\\) for the image in \\(B\\) of the Teichmüller lift of the \\(p^n\\)-th root of \\(x\\) in the tilt. For \\(i\\ne0\\) the difference of the \\(i\\)-th powers is \\(u_n(i)=T_n(\\varpi)^i(T_n(\\eta)^i-1)\\) in the fraction field of \\(B\\). At \\(i=0\\) put \\(u_n(0)=\\lg\\eta\\). This extra term records the logarithm that may survive in the splitting. A [finite sum](#X024561N00007) \\(d_n(b)=\\sum_i b_i u_n(i)\\) with \\(b_i\\in K_0\\) has a useful rigidity property. At irrational parameters in a suitable gap, the degrees separate the norms of its nonzero summands, so [each is bounded by the norm of the sum](#X024561N00028).",
+            "The de Rham primitives give [congruences with restricted support](#X026390N00006) by simultaneous approximation at finitely many iterates. Subtracting [independent solutions of the homogeneous congruence](#X026390N00007) allows us to [tighten the support bounds](#X028010N00033). The [two-gap estimate](#X028010N00030) then controls the error between two ranges of Gauss parameters. After a Frobenius shift this gives [uniform approximation](#X028010N00035) of \\(c(\\tau)\\) by \\(d_n(b)\\) for \\(1\\leq P\\leq p^{h+1}\\)."
+          ],
+          "remark": "The positive powers give elements of \\(B\\), while the negative powers need only lie in its fraction field. The [Frobenius recurrence](#X031105N00020) controls the latter using the errors at \\(P\\) and \\(p^hP\\). After one Frobenius the positive sums [converge](#X031105N00022), as do the coefficients \\(b_0\\). Removing this Frobenius yields \\(c(\\tau)=\\tau y-y+\\alpha\\lg\\eta\\) with \\(y\\in B^{H_\\infty}\\) and \\(\\alpha\\in K_0\\) of exponents \\(a\\) and \\(a-h\\) for \\(\\varphi^h\\).",
+          "landmarks": [
+            [
+              "X024561N00028",
+              "Separation at an irrational parameter"
+            ],
+            [
+              "X026390N00006",
+              "Congruences from de Rham primitives"
+            ],
+            [
+              "X028010N00035",
+              "Uniform approximation on an annulus"
+            ],
+            [
+              "X031105N00025",
+              "Splitting at a Kummer generator"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TermDegrees",
+            "PeriodRings/ExtensionSplitting",
+            "PeriodRings/PolynomialsAtPoints",
+            "PeriodRings/InterpolationCongruence",
+            "PeriodRings/LimitOfCoboundaries",
+            "PeriodRings/FirstGapBounds",
+            "PeriodRings/ApproximateCoboundaries"
+          ]
+        },
+        {
+          "title": "Positive-slope cocycles on the Kummer tower",
+          "opening": "Let \\(H=U\\cap I_K\\) for [Kummer data](#X022708N00005) \\((U,\\varpi,E)\\) and suppose \\(U\\) fixes all \\(p^2\\)-th roots of unity. A continuous cocycle \\(c\\) on \\(H\\) with \\(\\varphi^h(c(g))=p^ac(g)\\) for \\(a,h>0\\) can first be studied on the subgroup \\(H_\\infty\\) fixing \\(\\varpi\\). There the logarithm of \\(\\kappa_\\varpi\\) vanishes. Thus a splitting on \\(H\\) with a logarithmic term necessarily restricts to an ordinary coboundary on \\(H_\\infty\\).",
+          "objective": "Prove that [a splitting on \\(H\\)](#X032523N00006) exists if the first \\(h\\) Frobenius iterates of \\(c\\) become coboundaries over \\(B_{\\mathrm{dR}}^+\\).",
+          "exposition": [
+            "Elements of the tilt with finite \\(H_\\infty\\)-orbit [detect the action](#X024564N00004) of this subgroup. Given an open subgroup of \\(G_K\\), one can [choose a finite quotient](#X026389N00002) of \\(H_\\infty\\) whose kernel lies inside it, and a tilt element whose trace is a prescribed \\(p\\)-power root of \\(\\varpi\\). Taking the kernel small makes the values of \\(c\\) there small. Weighted averaging with these traces gives [a correction](#X028009N00009) that reduces the norm of a cocycle in a suitable closed subgroup by a fixed factor less than one.",
+            "Iterating and using completeness [splits cocycles](#X028009N00021) whose values tend to zero under iterated Frobenius. Positive slope ensures this decay. For a primitive \\(z\\) of \\(c\\) on \\(H_\\infty\\), the difference \\(p^az-\\varphi^h(z)\\) is invariant there. Solving the corresponding Frobenius equation with invariant coefficients lets us [choose \\(z\\) in the original eigenspace](#X028009N00022)."
+          ],
+          "remark": "Subtract \\(gz-z\\) from \\(c(g)\\). The new cocycle vanishes on \\(H_\\infty\\), so its de Rham primitives are fixed there. The first \\(h\\) splittings [propagate to all iterates](#X032523N00004). A splitting at one Kummer generator then extends to all of \\(H\\) by [continuity and the cocycle law](#X024565N00005). Adding back the first coboundary gives \\(c(g)=gy-y+\\alpha\\lg(\\kappa_\\varpi(g))\\) with \\(\\alpha\\in K_0\\) and \\(\\varphi^h(\\alpha)=p^{a-h}\\alpha\\).",
+          "landmarks": [
+            [
+              "X024565N00005",
+              "Detection at a Kummer generator"
+            ],
+            [
+              "X026389N00002",
+              "Prescribed traces in the tilt"
+            ],
+            [
+              "X028009N00022",
+              "Splitting on the tower subgroup"
+            ],
+            [
+              "X032523N00006",
+              "The positive-slope splitting theorem"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TopologicalGenerators",
+            "PeriodRings/KummerCocycle",
+            "PeriodRings/Untilt",
+            "PeriodRings/KummerFaithfulAction",
+            "PeriodRings/AlmostPurityTrace",
+            "PeriodRings/AlmostPurityCohomology",
+            "PeriodRings/PositiveSlopeSplitting",
+            "PeriodRings/LatticeBases"
+          ]
+        },
+        {
+          "title": "Frobenius eigenbases for de Rham lattices",
+          "opening": "A matrix \\(M\\) over \\(D=B_{\\mathrm{dR}}^+\\) with nonzero determinant defines a lattice by its columns. We seek a matrix over the Gauss completion \\(B\\) whose columns are eigenvectors of a common power \\(\\varphi^h\\) and whose images under \\(j_B\\varphi^i\\) span that same lattice for every \\(0\\leq i<h\\). A change of basis over \\(D\\) is allowed at each iterate. The exponents of the eigenvectors must work at all of them.",
+          "objective": "Construct [a single period ring](#X033840N00013) with both the lattice splitting property and the extension properties on the prescribed open subgroups of inertia.",
+          "exposition": [
+            "[Integral bases](#X011441N00003) give the desired lattice at any finite list of successive iterates, with equations comparing each basis to its Frobenius transform. To treat increasingly long lists at once, pass to [a valued ultralimit](#X011443N00003) of the tilt, whose residue field is algebraically closed. Over the Witt vectors of this residue field, [Dieudonné–Manin theory](#X003794N00020) gives a common iterate and nonnegative column exponents. [Lifting the eigenbasis](#X018429N00004) and [approximating its entries](#X018429N00005) recover matrices over \\(B\\) with exact eigenvector equations and arbitrarily precise lattice congruences.",
+            "Let \\(t\\) be the cyclotomic period. Choose \\(M'\\) with \\(MM'=j_B(t)^N I\\) using the adjugate and a unit. The [simultaneous approximations](#X022709N00002) for the two lattices give [an exact pair](#X022709N00004) satisfying \\(GE=t^{N+2}I\\) and \\(j_B(\\varphi^i(E))=j_B(t)M\\gamma_i\\) with \\(\\gamma_i\\) invertible. The first filtration condition allows [division by \\(t\\)](#X016120N00026) in every entry of \\(E\\). The product identity excludes a zero column after division, so negative exponent vanishing forces all the shifted exponents to remain nonnegative."
+          ],
+          "remark": "To use one cocycle for every subgroup, choose \\(p^\\flat\\) with sharp \\(p\\) and put \\(\\tau(g)=\\lg(\\kappa_{p^\\flat}(g))\\). On \\(U\\cap I_K\\), the Kummer logarithm for \\(\\varpi\\) multiplied by \\(\\deg E_{\\mathrm{Kum}}\\), the degree of its defining polynomial, [differs from \\(\\tau\\) by a coboundary](#X033840N00011). This converts the splitting on a chosen tower into the [extension properties](#X033840N00012) for the same periods that realize the lattices.",
+          "landmarks": [
+            [
+              "X011443N00003",
+              "A valued ultralimit of the tilt"
+            ],
+            [
+              "X003794N00020",
+              "Dieudonné–Manin eigenvectors"
+            ],
+            [
+              "X033840N00010",
+              "Frobenius eigencolumns for a lattice"
+            ],
+            [
+              "X033840N00013",
+              "Existence of the period ring"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "PeriodRings/TiltUltralimit",
+            "PeriodRings/UltralimitApproximation",
+            "PeriodRings/DieudonneManin",
+            "PeriodRings/FrobeniusEigenbasis",
+            "PeriodRings/UltralimitLatticeEigenvectors",
+            "PeriodRings/LatticeSplitting",
+            "PeriodRings/PeriodRingProperties"
+          ]
         }
       ]
     },
     {
-      "title": "The de Rham property of arithmetic Galois representations",
-      "objective": "Read the de Rham conditions and comparison maps with their scalar structures in place.",
+      "title": "When is an arithmetic representation de Rham?",
+      "objective": "Use local period matrices to detect a failure of admissibility and rule it out under the global arithmetic hypotheses.",
       "sections": [
         {
-          "division": "03.01",
-          "title": "From a local period identity to global de Rham admissibility"
+          "title": "Period matrices and admissible vectors",
+          "opening": "Let \\(W\\) be a module over a commutative ring \\(k\\) and \\(B\\) a commutative \\(k\\)-algebra. Suppose a relation \\(T\\) specifies which operators \\(a(\\sigma)\\) on \\(W\\) are paired with which algebra endomorphisms \\(\\phi\\) of \\(B\\). We want the simultaneous fixed tensors for \\(\\phi\\otimes a(\\sigma)\\) to span \\(B\\otimes_k W\\) over \\(B\\). It suffices to express each \\(1\\otimes x\\) as a linear combination of fixed tensors. Such an \\(x\\) is called [admissible](#X016115N00002).",
+          "objective": "Show how [period matrices for integral forms](#X092080N00001) imply admissibility for semisimple arithmetic representations, and formulate the local condition that bounds the weights.",
+          "exposition": [
+            "Suppose the operators act on a finite family \\(u_i\\) by matrices \\(C(\\sigma)\\) and that [a period matrix](#X016115N00007) satisfies \\(C(\\sigma)\\phi(M)=M\\) for every permitted pair, with \\(MN=I\\). The tensors \\(\\sum_i M_{ij}\\otimes u_i\\) are fixed, and the columns of \\(N\\) [recover the tensors](#X016115N00006) \\(1\\otimes u_i\\). The same argument for left multiplication on a matrix algebra passes to the represented space by [equivariant maps](#X016115N00005).",
+            "For a simple representation with arithmetic character one can choose a basis and an integral form to which the period hypothesis applies. This proves [admissibility in the simple case](#X092080N00002). For a semisimple representation of a subgroup, induction to the full Galois group supplies simple constituents with arithmetic characters. Evaluation at the identity maps appropriate constituents onto the simple pieces of the subgroup representation, giving [the semisimple conclusion](#X092080N00003). This argument depends on the period hypothesis for integral forms."
+          ],
+          "remark": "The [local weight condition](#X003786N00017) keeps track of a denominator before the filtration generator \\(t\\) is inverted. It asks for an equivariant matrix \\(M\\) over \\(B_{\\mathrm{dR}}^+\\) with \\(MN=t^wI\\) and \\((t)=\\operatorname{Fil}^1\\). The accompanying [finite free covers](#X003786N00027) of a power series ring provide a setting for recording values along [primes above the parameter](#X003786N00029) that do not contain \\(p\\).",
+          "landmarks": [
+            [
+              "X016115N00006",
+              "Fixed tensors from a period matrix"
+            ],
+            [
+              "X092080N00001",
+              "The hypothesis on integral forms"
+            ],
+            [
+              "X092080N00003",
+              "Admissibility for semisimple arithmetic representations"
+            ],
+            [
+              "X003786N00017",
+              "Weights bounded by a filtration power"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Global/InvariantSpan",
+            "DeRham/Global/IntegralForms",
+            "DeRham/PeriodRings/Defs"
+          ]
+        },
+        {
+          "title": "From compatible roots to Fontaine’s homomorphism",
+          "opening": "A compatible system of roots modulo \\(p\\) carries a great deal of information about its lifts to characteristic zero. The first problem is to recover a value in \\(\\mathbf C_p\\) independently of any representatives chosen in the algebraic closure.",
+          "objective": "Construct the Galois-equivariant map \\(\\theta\\colon A_{\\inf}\\to\\mathbf C_p\\) and determine what its values on Teichmüller representatives recover.",
+          "exposition": [
+            "Write \\(\\mathcal O\\) for the integers of \\(\\overline{\\mathbf Q}_p\\) and put \\(q=p^{-1}\\). In \\(T=\\varprojlim_{x\\mapsto x^p}\\mathcal O/p\\mathcal O\\) a point \\(x=(x_n)\\) satisfies \\(x_{n+1}^p=x_n\\). For instance one can reduce [compatible primitive roots](#X006706N00015) \\(\\epsilon_n\\) of order \\(p^n\\). A Galois element \\(g\\) fixes \\(\\epsilon_n\\) precisely when [the cyclotomic character](#X011436N00011) satisfies \\(\\lvert\\chi(g)-1\\rvert_p\\le q^n\\). Thus individual terms of the system record finite levels of the Galois action.",
+            "For \\(A_{\\inf}=W(T)\\) the [finite Fontaine map](#X013734N00014) at index \\(n\\) sends the representative \\([x]\\) to \\(a^{p^n}\\) modulo \\(p^{n+1}\\) whenever \\(a\\) lifts \\(x_n\\). The [compatibility of these maps](#X013734N00015) ensures that lifts of consecutive values differ by at most \\(q^{n+1}\\). Taking limits gives a [ring homomorphism](#X013734N00026). In particular \\(x^\\sharp=\\theta([x])\\) satisfies \\(\\lvert x^\\sharp-a^{p^n}\\rvert_p\\le q^{n+1}\\). This uniform bound lets one compare all Galois conjugates and proves [equivariance](#X016117N00028)."
+          ],
+          "remark": "If \\(x\\) was obtained from an exact system \\(y_{n+1}^p=y_n\\) in \\(\\mathcal O\\), one can [recover every \\(y_n\\)](#X016117N00024) by applying sharp to the \\(p^n\\)th root of \\(x\\). For a general system these sharp values still [determine \\(x\\)](#X016117N00026). The single map \\(x\\mapsto x^\\sharp\\) already reaches [every element of the closed unit ball](#X016117N00025).",
+          "landmarks": [
+            [
+              "X011436N00011",
+              "The cyclotomic stabilizer at a finite level"
+            ],
+            [
+              "X016117N00017",
+              "Fontaine’s homomorphism"
+            ],
+            [
+              "X016117N00025",
+              "Surjectivity of sharp on the unit ball"
+            ],
+            [
+              "X016117N00028",
+              "Galois equivariance"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Cyclotomic/AlgebraicIntegersLemmas",
+            "DeRham/Cyclotomic/AlgebraicIntegers",
+            "DeRham/Cyclotomic/Character",
+            "DeRham/Tilt/ThetaLimit",
+            "DeRham/Tilt/Theta"
+          ]
+        },
+        {
+          "title": "From local period matrices to the arithmetic de Rham criterion",
+          "opening": "Consider a continuous semisimple representation of \\(G_F\\) over \\(\\overline{\\mathbf Q}_\\ell\\) for a number field \\(F\\). Away from finitely many places, assume inertia acts trivially and the inverse Frobenius polynomials have algebraic integer coefficients in a common number field, with every complex root of modulus \\(q_v^{w/2}\\). The [arithmetic criterion](#X009113N00001) asks whether sufficiently many de Rham periods exist at every embedding of \\(\\overline F\\) into \\(\\overline{\\mathbf Q}_\\ell\\).",
+          "objective": "Reduce the arithmetic criterion to local admissibility for the integral representations obtained by left multiplication.",
+          "exposition": [
+            "For a local representation \\(\\rho\\), an [admissible period matrix](#X020626N00002) consists of \\(M,N\\) over \\(B_{\\mathrm{dR}}\\) with \\(MN=I\\) and \\(\\rho(g)\\phi(M)=M\\) for every compatible lift \\(\\phi\\) of \\(g\\). Its columns are invariant for the combined action on coefficients and vectors. To study failure of the period conditions one also formulates [a local identity](#X018423N00009) and [a congruence assertion for nonadmissible representations](#X020626N00004). They compare two rectangular matrices modulo \\((p^K,[p^\\flat])\\). Their square blocks agree there, while the extra row measures a difference controlled by the cyclotomic character.",
+            "For the global argument take a basis \\(b\\) of an integral matrix algebra over \\(\\mathbf Z_\\ell\\) and express left multiplication by \\(R(\\sigma)\\) in that basis. At an embedding \\(e\\), the relation \\(e\\sigma=ge\\) identifies \\(\\sigma\\) with the restriction of the local element \\(g\\). Consequently [local admissibility for these forms](#X092686N00001) gives [period matrices for the global relation](#X092686N00002). Semisimplicity and the arithmetic trace condition then put \\(1\\otimes x\\) in the invariant span for every vector \\(x\\), which yields [the whole period space](#X092686N00003)."
+          ],
+          "remark": "The [reduction theorem](#X092686N00004) is conditional on local admissibility at every prime. Its conversion of the purity hypothesis uses the residue degree \\(f_v\\) at a place over \\(p\\), so that \\(q_v^{w/2}=(\\sqrt p)^{f_v w}\\).",
+          "landmarks": [
+            [
+              "X018423N00009",
+              "The local matrix identity"
+            ],
+            [
+              "X020626N00002",
+              "Admissibility by a period matrix"
+            ],
+            [
+              "X092686N00002",
+              "Period matrices for integral forms"
+            ],
+            [
+              "X092686N00004",
+              "Reduction of the arithmetic criterion"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocalIdentity/Statement",
+            "DeRham/LocalToGlobal/Statement",
+            "DeRham/Global/PeriodRingComparison",
+            "DeRham/Global/Statement",
+            "DeRham/Global/DeRhamOfAdmissible"
+          ]
+        },
+        {
+          "title": "The tilt norm and the irrational Gauss norm",
+          "opening": "To complete the fraction field of \\(A_{\\inf}\\) one needs a multiplicative norm. A formula in terms of Witt coordinates has to respect Witt addition, which couples different coordinates. The norm on the tilt provides the divisibility estimates that make this possible.",
+          "objective": "Construct an ultrametric Gauss norm at an irrational parameter and obtain a complete field with a dense localization of \\(A_{\\inf}\\).",
+          "exposition": [
+            "Put \\(\\lVert x\\rVert_\\flat=\\lvert x^\\sharp\\rvert_p\\) on \\(T=\\mathcal O_{\\overline{\\mathbf Q}_p}^\\flat\\) and \\(q=p^{-1}\\). The [coefficient criterion](#X018425N00024) identifies \\(x_n=0\\) with \\(\\lVert x\\rVert_\\flat\\le q^{p^n}\\). It turns stabilization of the coefficients into [convergence](#X018425N00036). By approximating compatible quotients of sharp values one obtains [the divisibility criterion](#X018425N00027), \\(x\\mid y\\) exactly when \\(\\lVert y\\rVert_\\flat\\le\\lVert x\\rVert_\\flat\\). Thus if \\(a=[a_0]+pb\\) lies in the Fontaine kernel, \\(\\lVert a_0\\rVert_\\flat\\le q\\) gives \\(p^\\flat\\mid a_0\\). Iterating this step proves that the kernel is [principal](#X018425N00047), generated by \\(\\omega=[p^\\flat]-p\\).",
+            "For \\(r>0\\) give \\(p^n[x]\\) size \\(q^n\\lVert x\\rVert_\\flat^r\\). The [ideal generated by terms of size at most \\(c\\)](#X020628N00021) is stable under addition. Removing the first Teichmüller term from a vector in this ideal and dividing by \\(p\\) leaves a [tail bounded at level \\(pc\\)](#X020628N00028). This connects ideal membership to the individual terms of the expansion and gives the strong triangle inequality for the [Gauss norm](#X020628N00034) \\(G_r(a)=\\sup_n q^n\\lVert a_n^{1/p^n}\\rVert_\\flat^r\\)."
+          ],
+          "remark": "Nonzero tilt norms are rational powers of \\(q\\). If \\(r\\) is irrational, two nonzero terms at different indices cannot have equal sizes. A [strictly dominant term](#X020628N00052) then controls each nonzero vector, giving [multiplicativity](#X020628N00053). For \\(q<r<1\\), the [completed field](#X022705N00002) admits approximations with denominator a power of the single element \\(p[p^\\flat]\\).",
+          "landmarks": [
+            [
+              "X018425N00027",
+              "Divisibility in the tilt"
+            ],
+            [
+              "X018425N00047",
+              "The principal Fontaine kernel"
+            ],
+            [
+              "X020628N00053",
+              "Multiplicativity at an irrational parameter"
+            ],
+            [
+              "X022705N00002",
+              "Construction of the Robba field"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Tilt/Basic",
+            "DeRham/RobbaRings/GaussNorm",
+            "DeRham/RobbaRings/CompletedFractionField",
+            "DeRham/RobbaRings/GaussIrrationalRadiusField"
+          ]
+        },
+        {
+          "title": "Two endpoint norms and Fontaine evaluation on the Robba interval",
+          "opening": "The norm of a Teichmüller lift in the extended Robba field \\(B\\) is \\(\\lVert x\\rVert_\\flat^r\\), whereas its Fontaine value has absolute value \\(\\lVert x\\rVert_\\flat\\). To bound evaluation on fractions one needs to account for the denominator at the same time as the numerator. The second endpoint supplied by Frobenius provides the missing estimate.",
+          "objective": "Construct the interval algebra with its Galois action and extend Fontaine’s homomorphism to it while retaining the principal kernel.",
+          "exposition": [
+            "Choose an irrational \\(r\\) with \\(1/p<r<1\\) and let \\(j_B\\colon A_{\\inf}\\to B\\) be the field evaluation. Pair \\(j_B(a)\\) with \\(j_B(\\varphi(a))\\), where \\(\\varphi\\) is Witt Frobenius. The [interval algebra](#X024558N00043) \\(\\mathcal R\\) is the closure in \\(B\\times B\\) of the \\(\\mathbf Q_p\\)-algebra generated by these pairs and the inverse pair for \\([p^\\flat]\\). Its norm is the [maximum of the endpoint norms](#X024558N00053). Denote the resulting Witt map by \\(j_I\\). Fractions with denominators \\(j_I(p[p^\\flat])^k\\) are [dense](#X024558N00067), so maps bounded on these fractions [extend by continuity](#X026387N00005).",
+            "On a tilted coefficient Frobenius replaces the exponent \\(r\\) in the norm by \\(pr\\). Since \\(r<1<pr\\), every real \\(t\\ge0\\) satisfies \\(t\\le\\max(t^r,t^{pr})\\). Applied to a coefficient norm divided by \\(p^{-k}\\), this yields [the necessary bound on Fontaine evaluation](#X026387N00026). The [extended map](#X028007N00022) \\(\\Theta\\colon\\mathcal R\\to\\mathbf C_p\\) is contractive. Isometries of the tilt extend to the two endpoints, giving a Galois action with [continuous orbits](#X028007N00021) for which \\(\\Theta\\) is [equivariant](#X028007N00026)."
+          ],
+          "remark": "To identify [the kernel](#X028007N00027), approximate \\(b\\in\\ker\\Theta\\) by a fraction \\(b'\\) to precision \\(p^{-n}\\). Then \\(\\Theta(b')/p^n\\) lies in the unit ball. Write it as \\(x^\\sharp\\) and subtract \\(j_I(p^n[x])\\) from \\(b'\\). The result is an exact kernel element whose denominator can be cleared. The Witt kernel theorem gives divisibility by \\(j_I(\\omega)\\), and [closedness of this ideal](#X026387N00029) passes divisibility to \\(b\\).",
+          "landmarks": [
+            [
+              "X024558N00043",
+              "The interval algebra"
+            ],
+            [
+              "X026387N00026",
+              "The two-endpoint bound"
+            ],
+            [
+              "X028007N00021",
+              "Continuous Galois orbits"
+            ],
+            [
+              "X028007N00027",
+              "The kernel after completion"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/RobbaRings/Basic",
+            "DeRham/RobbaRings/DenseLocalization",
+            "DeRham/RobbaRings/Action"
+          ]
+        },
+        {
+          "title": "The logarithm and the cyclotomic period",
+          "opening": "In the Robba interval \\(B_I\\), the specialization \\(\\theta_I\\) has [kernel](#X028007N00027) generated by the image of \\(\\omega=[p^\\flat]-p\\). To study a Galois action on powers of this ideal we want a generator that transforms by a character. The compatible system \\(\\varepsilon\\) of primitive \\(p\\)-power roots of unity suggests taking the logarithm of its Teichmüller lift.",
+          "objective": "Construct the cyclotomic period \\(t\\) and prove that it generates the specialization kernel, with each ideal \\(t^kB_I\\) closed.",
+          "exposition": [
+            "In a complete ultrametric commutative normed \\(\\mathbf Q_p\\)-algebra with \\(\\lVert1\\rVert=1\\), begin with \\(L_k(x)=p^{-k}(x^{p^k}-1)\\). Successive \\(p\\)th powers bring every \\(x\\) with \\(\\lVert x-1\\rVert<1\\) into the ball of radius \\(p^{-2}\\) about one. There the error in replacing a \\(p\\)th power by its linear term controls the differences \\(L_{k+1}(x)-L_k(x)\\). The [limit](#X003785N00029) takes [products to sums](#X003785N00033) and [preserves distances](#X003785N00037) on the smaller ball.",
+            "Write \\(R\\) and \\(\\Phi\\) for restriction and Frobenius at the two ends of the interval. The [period](#X031104N00002) \\(t=\\log([\\varepsilon^\\flat])\\) satisfies \\(\\theta_I(t)=0\\), \\(\\Phi(t)=pR(t)\\) and [the Galois law](#X031104N00016) \\(g(t)=\\chi(g)t\\). Its [restriction is nonzero](#X031104N00017), since a sufficiently large \\(p\\)-power of the lifted element lies in the ball where the logarithm preserves distances. Write \\(t=\\omega u\\) in \\(B_I\\). Comparing the endpoint norms of \\(t\\) and \\(\\omega\\) gives the hypothesis of the [unit criterion](#X029594N00026) for \\(u\\), so the two generators are [associates](#X031104N00018)."
+          ],
+          "remark": "The endpoint norms also give a [uniform estimate](#X031104N00019) \\(\\lVert b\\rVert\\le p^c\\lVert tb\\rVert\\). Iterating it shows that a convergent sequence of multiples of \\(t^k\\) has Cauchy quotients. This proves [closedness](#X031104N00020), the property needed to pass period divisibility from finite sums to convergent series.",
+          "landmarks": [
+            [
+              "X003785N00037",
+              "The logarithm as a local isometry"
+            ],
+            [
+              "X029594N00026",
+              "A unit criterion from endpoint norms"
+            ],
+            [
+              "X031104N00018",
+              "The period generates the specialization kernel"
+            ],
+            [
+              "X031104N00020",
+              "Closedness of the period ideals"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocallyAnalytic/PadicLogarithm",
+            "DeRham/PeriodRings/DominantTerms",
+            "DeRham/PeriodRings/CyclotomicPeriod"
+          ]
+        },
+        {
+          "title": "Simultaneous congruences and approximation on chains of intervals",
+          "opening": "For \\(A_{\\inf}=W(F)\\) with \\(F\\) the tilt, the [legs](#X032521N00001) \\(\\lambda_m(a)=\\iota(\\varphi_W^m a)\\) send a single Witt vector to several copies of the Robba interval. Their endpoints match by \\(\\Phi(\\lambda_m(a))=R(\\lambda_{m+1}(a))\\). We ask how much freedom remains to prescribe the values modulo powers of the period \\(t\\), and how closely a given [chain](#X035062N00001) of matching intervals can be represented by one Witt fraction.",
+          "objective": "Construct elementary modifications at finitely many legs and approximate a bounded chain at an interior leg by a small Witt vector after scaling.",
+          "exposition": [
+            "The factor \\(\\xi_j=p-[(p^\\flat)^{1/p^j}]\\) is [divisible by the period at its own leg](#X032521N00030). At every other leg its specialization has [norm at least \\(\\lVert p\\rVert\\)](#X032521N00014). This gives [simultaneous congruences](#X032521N00040) with a common power of \\(p\\) clearing the denominators. For row vectors a different argument keeps track of the determinant after reduction to the Witt ring of the residue field. Raising the order of a congruence by one [multiplies the reduced determinant by \\(p\\)](#X032521N00036). Extracting a row then gives an [elementary modification](#X032521N00041) with a bound on the power of \\(p\\) in one reduced coordinate.",
+            "For approximation, write \\(q=p^{-1}\\) and let \\(T_n(c)\\) be the norm of the \\(p^n\\)th root of the \\(n\\)th Witt coordinate. With denominator \\((p[p^\\flat])^k\\), the [Gauss criterion](#X033836N00037) measures the \\(n\\)th term at leg \\(j\\) by \\((q^n/q^k)w_n^{p^j}\\), where \\(w_n=(T_n(c)/q^k)^r\\) and \\(r\\) is the Robba radius. At a shared endpoint the terms with \\(w_n\\ge1\\) stay controlled to the left, and those with \\(w_n<1\\) stay controlled to the right. This [splitting](#X033836N00039) lets us correct the mismatch of two approximations and obtain [one fraction for the whole chain](#X033836N00045)."
+          ],
+          "remark": "If the chain through \\(a+b\\) is bounded by one, both outside endpoints constrain the approximation at \\(a\\). For \\(\\tau>0\\) and \\(\\lvert s\\rvert_\\flat\\le q^\\tau\\), the [interior estimate](#X035062N00005) approximates \\([s]R(z_a)\\) in the Robba field by the image of a small Witt vector with error at most \\(q^K\\) whenever \\(K+1\\le p^a\\) and \\(K\\le(p^b-1)\\tau\\). Here [smallness](#X032521N00025) means that every Witt coordinate has tilted norm strictly less than one.",
+          "landmarks": [
+            [
+              "X032521N00040",
+              "Simultaneous approximation modulo powers of the period"
+            ],
+            [
+              "X032521N00041",
+              "Elementary modifications with a controlled coordinate"
+            ],
+            [
+              "X033836N00039",
+              "Splitting a numerator at a common endpoint"
+            ],
+            [
+              "X035062N00005",
+              "Small approximation inside a chain"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocalIdentity/ElementaryModifications",
+            "DeRham/Cyclotomic/CharacterSurjective",
+            "DeRham/LocalIdentity/TeichmullerGaussNorms",
+            "DeRham/LocalIdentity/Gluing"
+          ]
+        },
+        {
+          "title": "Cyclotomic levels and the construction of residue operators",
+          "opening": "Let \\(\\ell\\) be a prime and \\(A_{\\inf}=W(R^\\flat)\\), where \\(R\\) is the integral closure of \\(\\mathbf Z_\\ell\\) in \\(\\overline{\\mathbf Q}_\\ell\\). We want a coefficient in \\(A_{\\inf}\\) to act on a family of cyclic groups of increasing order. Two choices intervene. We must choose finite number fields in which to represent the coefficients and lift the tilt coordinates to integral elements. The action must be independent of the resulting ambiguity.",
+          "objective": "Construct [residue operators](#X067638N00035) that realize the integer action, bound kernel dimensions and detect injectivity for a sequence of roots.",
+          "exposition": [
+            "Fix an algebraically closed Galois extension \\(\\Omega/\\mathbf Q\\) and an embedding into \\(\\overline{\\mathbf Q}_\\ell\\). The [cyclotomic level](#X088625N00001) \\(C_n\\) is the kernel of the reduction of the cyclotomic character modulo \\(\\ell^n\\). Its index is [at most \\(\\ell^n\\)](#X088625N00003), and for \\(n\\ge1\\) the passage from \\(C_n\\) to \\(C_{n+i}\\) costs [at most \\(\\ell^i\\)](#X088625N00004) in relative index. A [change of embedding](#X088625N00007) by an element of cyclotomic character one permits a prescribed prime over \\(\\ell\\) in a finite Galois subfield. Combining this freedom with finite approximation gives [a family of bands](#X088625N00010) on which the same chosen stacks have the required local actions.",
+            "At length \\(k\\ge1\\), [lift](#X067638N00001) the \\((k-1)\\)-st tilt component of each Witt coefficient. Write \\(H_k\\) for the [vanishing ideal](#X049284N00005) in which the \\(i\\)-th Witt coordinate \\(x_i\\) satisfies \\(\\lVert x_i^{\\ell^{k-1-i}}\\rVert\\le\\ell^{-1/2}\\) for \\(i<k\\). An [admissible lift](#X003929N00020) agrees with an integer in the first \\(k\\) coordinates after reduction modulo the open unit ball. For a coefficient map \\(\\theta:O\\to R\\), the elements with admissible lift represented modulo \\(H_k\\) by a Witt vector over \\(O\\) form a [subring](#X067638N00026). Addition and multiplication of representatives work because the errors in lifting vanish to the required precision."
+          ],
+          "remark": "At lengths \\(L_k=rk\\) the [operator theorem](#X067638N00036) acts on the element group associated to \\(\\mathbf Z/\\ell^{L_k}\\mathbf Z\\). Integer comparison uses congruence modulo \\((\\ell^{L_k},[\\ell^\\flat])\\). For a coefficient differing from \\(\\ell^{j_k}\\) by a [small element](#X018423N00006), the kernel dimension is bounded by the value of the sequence \\(j_k\\log\\ell\\). For the Teichmüller lift of an \\(\\ell^{j_k}\\)-th root of \\(\\ell^\\flat\\), compatible integral representatives and \\(e^{u_k}/(\\delta_k\\ell^{j_k})\\to0\\) give injectivity. The two estimates will be used on different rows of a matrix.",
+          "landmarks": [
+            [
+              "X088625N00010",
+              "Bands with common integral data"
+            ],
+            [
+              "X033835N00009",
+              "Lifting a Teichmüller root"
+            ],
+            [
+              "X067638N00026",
+              "The represented subring"
+            ],
+            [
+              "X067638N00036",
+              "Residue operators and root injectivity"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Global/CongruenceSubgroups",
+            "DeRham/Global/CyclotomicLevels",
+            "DeRham/Global/IntegralLifts",
+            "DeRham/Global/ResidueOperators",
+            "DeRham/Global/RootsAndInequalities"
+          ]
+        },
+        {
+          "title": "Graph pairings and mass between cyclotomic levels",
+          "opening": "Let \\(\\pi:K\\to\\operatorname{Gal}(\\Omega/\\mathbf Q)\\) be the Galois projection of a rank zero tower with windows. Set \\(J_n=\\pi^{-1}C_n\\) for the [cyclotomic levels](#X088625N00001). At a place \\(v\\) over \\(\\ell\\) write \\(\\kappa_v\\) for the local kernel on points \\((u,h)\\in\\mathbf R\\times K\\). How much mass on the slice \\(u=0\\) must leave \\(J_n\\) when we pass to a deeper level?",
+          "objective": "Prove that one gap \\(m_0\\) works for all \\(n\\ge1\\) in the [strict lower bound](#X090833N00007) \\(\\kappa_v\\{(0,h):h\\in J_n\\setminus J_{n+m_0}\\}>\\ell^{-m_0}\\) at almost every place over \\(\\ell\\).",
+          "exposition": [
+            "To measure a relation between two operators, first make its graph into a point. The [graph rows](#X089447N00005) of a Witt matrix place its negative entries alongside a diagonal block formed from the entries of one. The [membership criterion](#X089447N00019) recovers the operator equation on projected coordinates. The [graph construction](#X089447N00021) gives a moving and a constant family, with common residue operators available for generic situations. For a pair of graphs of Teichmüller lifts, the [test point](#X072227N00005) is the noise of subtraction. Its pairing measures the dimension left when we require the two points of the graphs to agree.",
+            "A change of frequency is governed by the [Frobenius step](#X090156N00022). It compares the pairing at \\(l+p\\log\\ell\\) with a second pairing in which only the first summand moves down to \\(l\\). There is also a [comparison at one frequency](#X090156N00021). Here a subgroup and a displaced coset lie on the same real slice. The [divisor construction](#X079003N00015) uses small balls about representatives of the subgroup and a slightly higher divisor about the displaced coset. Controlling the increase in ball volume keeps their integrals close enough to obtain a [bridge](#X079003N00016)."
+          ],
+          "remark": "If the lower bound failed for every gap \\(2k\\), we could choose \\(n=n_k\\) and a [band carrying cyclotomic graphs](#X090833N00006) with \\(p=n+2k\\). The mass of a suitable coset on the degree \\(p\\) slice is at least \\(\\ell^{-n}\\), while the disputed mass is at most \\(\\ell^{-2k}\\). The Frobenius step would then give comparisons for the graph test along a whole sequence of lengths \\(k\\). The two roots at the higher frequency have equal \\(\\ell^{2k}\\)-th powers. At the lower frequency the third root minus one divides an \\(\\ell^{p-1}\\)-th root of \\(\\ell\\). These are exactly the conditions under which the [graph estimates rule out the comparisons](#X072227N00009).",
+          "landmarks": [
+            [
+              "X089447N00021",
+              "Regular families of graphs"
+            ],
+            [
+              "X072227N00009",
+              "The obstruction from Teichmüller graphs"
+            ],
+            [
+              "X090156N00022",
+              "The Frobenius step"
+            ],
+            [
+              "X090833N00007",
+              "Uniform cyclotomic mass"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Global/Graphs",
+            "DeRham/Global/ArtinMeasureLemmas",
+            "DeRham/Global/TeichmullerGraphs",
+            "DeRham/Global/MaximumPrincipleOneFrequency",
+            "DeRham/Global/MaximumPrinciple",
+            "DeRham/Global/ArtinMeasure"
+          ]
+        },
+        {
+          "title": "Choosing a level shift and measuring linked solutions",
+          "opening": "We need to compare two sheets at a common logarithmic frequency \\(l\\). The first must lie over \\(C_{n+i}\\) and the second over \\(C_n\\setminus C_{n+m_0}\\). The band and frequency used in this comparison must also satisfy prescribed [transport constraints](#X042165N00027). These include an estimate on excess per unit volume, so a positive measure band chosen without regard to its volume need not suffice.",
+          "objective": "Choose a [generic situation admitting the shift](#X091472N00005) and express the dimensions tested by the comparison through a [definable group of linear solutions](#X072907N00026).",
+          "exposition": [
+            "The [mass estimate](#X090833N00007) and the relative index bound give [measurable cells](#X091472N00003) on which a fixed coset has enough mass. Mildness bounds the integral of the mass outside the given level. Markov's inequality then shows that the cells [cover at least half](#X091472N00004) of the fibre for large indices. Refine them by the prescribed partition and take finitely many disjoint pieces with more than a quarter of the total volume. At a common sufficiently large frequency choose the piece of [least excess per unit volume](#X003784N00003). Its density is at most four times the total excess divided by the fibre volume. This choice permits [prescribing the depth ratio](#X066967N00001) \\(\\delta_k/e^{u_k}\\), which can eventually be a reciprocal power of \\(k\\).",
+            "For the comparison take \\(l=u_k+i_k\\log\\ell\\). The identity \\(e^l(\\theta_k/\\ell^{i_k})=e^{u_k}\\theta_k\\) matches the shifted depth to the chosen situation. The [one-frequency principle](#X090156N00021) can now be applied with a second summand held fixed. Its test point will come from the kernel of a single [link homomorphism](#X072907N00003) on four registers."
+          ],
+          "remark": "The five links connect two block graphs to input vectors \\(m,\\mu\\). [Eliminating their auxiliary coordinates](#X072907N00007) leaves \\(\\sum_a h_a(\\Psi_a m)=\\sum_a s_a(R_a\\mu)\\). Zero inputs force every auxiliary entry to vanish, so projection to the two inputs [preserves dimension](#X072907N00025). A further [bound from one row](#X072907N00027) uses a complementary power of \\(\\ell\\) to separate a subgroup of solutions from the image of multiplication by another power. This is the step that turns a single constraint on the row into a bound on the size of the solutions.",
+          "landmarks": [
+            [
+              "X066967N00001",
+              "Prescribed depth ratios"
+            ],
+            [
+              "X091472N00005",
+              "The level shift"
+            ],
+            [
+              "X072907N00026",
+              "Definable solutions after elimination"
+            ],
+            [
+              "X072907N00027",
+              "A dimension bound from one row"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Global/LeastDensity",
+            "DeRham/Global/BandAndFrequency",
+            "DeRham/Global/CellsOfPlaces",
+            "DeRham/Global/LevelShift",
+            "DeRham/Global/LinearSystem"
+          ]
+        },
+        {
+          "title": "Admissibility from the local matrix identities",
+          "opening": "Let \\(R\\) be an [integral form](#X070859N00013) of rank \\(r>0\\) over an adic base \\(B\\) at \\(\\ell\\). Choose a \\(\\mathbf Z_\\ell\\)-basis of the full matrix algebra and let \\(\\sigma\\) describe left multiplication by \\(R\\) in this basis. Under the [local hypothesis](#X020626N00004), failure of admissibility of the restriction of \\(\\sigma\\) produces two matrix identities with sharply different consequences for the dimension of their solution groups.",
+          "objective": "Prove [admissibility for the restricted representation](#X092079N00030) and deduce the [de Rham conclusion](#X093308N00001) for arithmetic representations assuming the local hypothesis at every prime.",
+          "exposition": [
+            "Suppose the base generator is associated to \\(\\ell^m\\) and write \\(L_k=mk\\). The local data involve the twisted action \\(\\Psi\\mapsto g(\\Psi)\\sigma(\\mathrm{res}(g)^{-1})\\), with the scalar matrix lifted to \\(A_{\\inf}\\). Congruent cyclotomic characters give [congruent twisted translates](#X036181N00027) under the prescribed invariance. This allows [extension to the global group](#X036181N00036) by choosing representatives modulo \\(\\ell^{3L_k}\\). The resulting [packages](#X036181N00038) give a pair of matrices \\(A,A'\\) at each sheet. On the source they coincide modulo the local ideal. On the target their ordinary rows agree with the same multiple of the identity, while their [extra row difference](#X036181N00031) has a prescribed annihilator and a controlled linear combination.",
+            "Put the two block graphs together with boxes of radii \\(D\\). The [test pairing](#X092079N00027) measures the dimension of the linked solutions. At the source every element of the common box lifts to a solution, giving a [lower bound](#X092079N00028) of \\(r^2\\deg(D)k\\) up to a small error. At the target the ordinary rows and [injectivity on a shifted box](#X092079N00018) force the two inputs to agree after transport. The extra row then gives the [upper bound](#X092079N00029) \\((d c_k-t_k)\\log\\ell\\) up to a small error, where \\(d\\) is the basis cardinality."
+          ],
+          "remark": "Let \\(C_0=r^2 w\\) times the number of infinite places of the base field. The local hypothesis supplies \\(Q>C_0\\) and \\(0<\\epsilon Q<1\\). With \\(i_k=\\lfloor\\epsilon mk\\rfloor\\), the target parameters are \\(c_k=Qi_k\\) and \\(t_k=(C_0+1)i_k\\). Choose the radii so that \\(r^2\\deg D=\\epsilon m\\log\\ell\\,(Qd-C_0)\\). The [level shift](#X091472N00005) bounds the source pairing by the target pairing plus a [small test cost](#X092079N00026). The [numerical comparison](#X073579N00026) would therefore make the positive linear sequence \\(\\epsilon m\\log\\ell\\,k\\) small. The defining estimate for the scale excludes this, proving admissibility.",
+          "landmarks": [
+            [
+              "X036181N00036",
+              "Extension of local matrix identities"
+            ],
+            [
+              "X073579N00020",
+              "The target row operators"
+            ],
+            [
+              "X092079N00030",
+              "Admissibility of left multiplication"
+            ],
+            [
+              "X093308N00001",
+              "The conditional de Rham theorem"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Global/LocalData",
+            "DeRham/Global/BlockMatrices",
+            "DeRham/Global/AbsolutelyIrreducible",
+            "DeRham/Global/Reduction"
+          ]
+        },
+        {
+          "title": "Cyclotomic invariants in the integral tilt",
+          "opening": "Let \\(R\\) be the [integral tilt](#X003786N00004) and \\(H=\\ker\\chi_p\\) the kernel of the [cyclotomic character](#X009112N00032). The group \\(H\\) fixes the system \\(\\varepsilon\\) of roots of unity and every inverse Frobenius iterate \\(\\varepsilon^{1/p^n}\\). How much of \\(R\\) can we recover from these elements by ring operations and limits?",
+          "objective": "Identify \\(R^H\\) with the [closed cyclotomic subring](#X022707N00007) \\(R_{\\mathrm{cyc}}\\) generated by the elements \\(\\varepsilon^{1/p^n}\\).",
+          "exposition": [
+            "The [inclusion](#X022707N00024) \\(R_{\\mathrm{cyc}}\\subseteq R^H\\) follows by continuity. In the other direction, we first need a supply of elements with finite orbit. For a suitable subring \\(B\\subseteq R\\) we pass to its [untilt](#X020629N00014) \\(\\overline{\\theta(W(B))}\\) in \\(\\mathbb C_p\\). Approximation there gives a fixed error bound in the tilt. Applying this to \\(x^{1/p^n}\\) and then taking \\(p^n\\)th powers drives the error to zero. The resulting [density theorem](#X020629N00034), applied to the [relative algebraic closure](#X022707N00030) of \\(R_{\\mathrm{cyc}}\\), leads to [approximation by integral elements](#X022707N00031).",
+            "For an integral element fixed by \\(H\\) we pass to the field generated by \\(R_{\\mathrm{cyc}}\\) inside the fraction field of \\(R\\). A norm-preserving endomorphism fixing this base field restricts on the unit ball to an endomorphism fixing \\(\\varepsilon\\). Such an endomorphism is [realized by an element of \\(H\\)](#X024560N00011). A [fixed-element criterion](#X026388N00001) then brings the integral element back into \\(R_{\\mathrm{cyc}}\\).",
+            "The remaining difficulty is that an integral approximation \\(x'\\) to a fixed \\(x\\) need not be fixed by \\(H\\). Choose a [finite-index level](#X028008N00007) \\(J\\) fixing \\(x'\\) and a \\(J\\)-fixed integral \\(a\\) with \\(\\lvert\\operatorname{Tr}_J(a)\\rvert_\\flat>1/2\\), where the trace sums over \\(H/J\\). Both \\(u=\\operatorname{Tr}_J(a)\\) and \\(w=\\operatorname{Tr}_J(ax')\\) are [cyclotomic](#X028008N00016). Since \\(\\lvert ux-w\\rvert_\\flat\\le\\lvert x-x'\\rvert_\\flat\\), sufficiently accurate approximations allow [division by \\(u\\)](#X022707N00023) inside the cyclotomic subring and give the [fixed ring theorem](#X028008N00020)."
+          ],
+          "remark": "A large trace plays the role of a denominator here. Its lower bound is independent of the index of \\(J\\), so passing to a smaller subgroup to fix a more accurate approximation does not spoil the error estimate.",
+          "landmarks": [
+            [
+              "X022707N00031",
+              "Approximation by integral elements"
+            ],
+            [
+              "X024560N00011",
+              "Realization of tilt endomorphisms"
+            ],
+            [
+              "X026388N00030",
+              "Descent of integral fixed elements"
+            ],
+            [
+              "X028008N00020",
+              "The cyclotomic fixed ring"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Tilt/ApproximateRoots",
+            "DeRham/Tilt/Untilt",
+            "DeRham/Tilt/FontaineWintenberger",
+            "DeRham/Tilt/Endomorphisms",
+            "DeRham/Tilt/FractionField",
+            "DeRham/Tilt/CyclotomicGaloisGroup"
+          ]
+        },
+        {
+          "title": "Invariant bases and estimates for cyclotomic descent",
+          "opening": "Let \\(\\rho\\colon G_{\\mathbb Q_p}\\to M_d(\\mathbb Z_p)\\) be a continuous representation and let \\(B_I\\) be the [extended Robba interval algebra](#X024558N00044). After extending coefficients to \\(B_I\\), can we choose a basis in which the action of \\(H=\\ker\\chi_p\\) reduces to the action on the coefficients?",
+          "objective": "Construct an invertible matrix \\(Y\\) over \\(B_I\\) satisfying \\(h(Y)\\rho_I(h^{-1})=Y\\) for every \\(h\\in H\\), where \\(\\rho_I\\) denotes the [extended representation](#X032520N00001).",
+          "exposition": [
+            "We first solve a finite problem. At a suitable level \\(J\\), the reduction of \\(\\rho\\) is trivial on \\(J\\). Independence of the characters of the multiplicative monoid of \\(J\\)-fixed tilt elements gives [invariant rows spanning over the fraction field](#X029593N00002). Taking inverse Frobenius iterates makes the [residual determinant](#X029593N00005) as close to norm one as needed. Lifting each entry by its Teichmüller representative produces a matrix whose displacement under the [twisted action](#X032520N00002) is at most \\(p^{-1}\\).",
+            "A [normalized trace](#X031103N00010) provides a bounded [averaging operator](#X032520N00018). Successive corrections halve the displacement, and the [fixed point estimate](#X006708N00018) with constant \\(3/2\\) keeps the total correction within \\(3/(2p)\\). The [determinant estimate](#X031103N00014) gives the same error bound for the determinant. Comparing it with the lift of the residual determinant at both ends of the interval proves [invertibility of the fixed matrix](#X032520N00019).",
+            "To descend further one needs estimates for changes of basis and for the action on coefficients. The [Tate–Sen hypotheses](#X006708N00008) use a projection and a lower bound for \\(\\gamma-1\\) on its kernel. With solvability there, a [contraction argument](#X006708N00013) produces a change of basis for matrices sufficiently close to the identity. For the coefficient estimates, a parameter \\(T=E-1\\) of norm \\(p^{-\\alpha}\\) with \\(\\alpha\\) irrational separates the norms of distinct nonzero Laurent terms. A [dominant monomial](#X032519N00012) persists in the closure and gives [closure under inversion](#X032519N00013)."
+          ],
+          "remark": "For a continuous isometric \\(\\mathbb Q_p\\)-algebra endomorphism \\(f\\), the [final estimate](#X032519N00014) bounds the displacement of every \\(a\\) in this closure by \\(\\lVert f(a)-a\\rVert\\lVert T\\rVert\\le\\lVert f(E)-E\\rVert\\lVert a\\rVert\\). It is enough to measure the motion of one generator.",
+          "landmarks": [
+            [
+              "X006708N00015",
+              "Descent near the identity"
+            ],
+            [
+              "X029593N00005",
+              "A residual matrix with large determinant"
+            ],
+            [
+              "X032520N00019",
+              "An invariant basis on the interval"
+            ],
+            [
+              "X032519N00014",
+              "Control by the motion of one generator"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/TateSen/SuccessiveApproximation",
+            "DeRham/TateSen/Matrices",
+            "DeRham/Invariants/Hilbert90Finite",
+            "DeRham/Invariants/UnitsAndDeterminants",
+            "DeRham/Invariants/Hilbert90",
+            "DeRham/Cyclotomic/LaurentPolynomials"
+          ]
+        },
+        {
+          "title": "Cyclotomic layers and the fixed rings of the Robba algebras",
+          "opening": "Let \\(H\\) be the kernel of the cyclotomic character \\(\\chi\\) of \\(G_{\\mathbf Q_p}\\). In the extended Robba interval algebra \\(B_I\\) and its endpoint field \\(B\\), the compatible roots of unity give many elements fixed by \\(H\\). How can we tell whether these account for every fixed element?",
+          "objective": "Identify the fixed rings \\(B_I^H\\) and \\(B^H\\) by explicit cyclotomic generators and closure.",
+          "exposition": [
+            "Write \\(\\epsilon^\\flat\\) for the chosen system of roots of unity in the tilt. Its [Teichmüller lifts](#X033834N00001) \\(E_j=\\iota_I([(\\epsilon^\\flat)^{1/p^j}])\\) have restrictions \\(e_j\\in B\\). For \\(j\\ge1\\) the [closed algebra](#X033834N00003) \\(K_j=\\overline{\\mathbf Q_p[e_j,(e_j-1)^{-1}]}\\) is a field. Indeed, with \\(q=p^{-1}\\) and radius \\(r\\), the [parameter norm](#X033834N00023) is \\(\\Vert e_j-1\\Vert=q^{r/((p-1)p^{j-1})}\\). The [irrational exponent](#X033834N00014) separates the norms of distinct Laurent terms. The resulting dominant term estimate controls [inverses](#X033834N00027) even after completion.",
+            "The \\(K_j\\) form an [increasing tower](#X033834N00034) whose union is [dense](#X033834N00036) in \\(K_\\infty\\). Its interval counterpart is the [closed algebra](#X033834N00005) \\(\\Lambda_\\infty\\) generated over \\(\\mathbf Q_p\\) by the \\(E_j\\) for \\(j\\ge0\\) and \\((E_2-1)^{-1}\\). Both [endpoint maps](#X035061N00027) carry this algebra into \\(K_\\infty\\). To show that invariant Witt vectors have image in \\(\\Lambda_\\infty\\), we first [lift constant coefficients](#X035061N00020) and then [approximate the successive remainders](#X035061N00022) in the interval norm.",
+            "Given \\(b\\in B_I\\), choose a [finite level approximation](#X035061N00039) \\(z=V\\iota_I(a)\\) with \\(V\\in\\Lambda_\\infty\\). A [weighted average](#X035061N00042) \\(s=\\sum_i c_i g_i(z)\\) lies in \\(\\Lambda_\\infty\\), where \\(g_i\\in H\\), \\(\\sum_i c_i=1\\) and \\(\\Vert c_i\\Vert\\le2\\). If \\(b\\) is fixed by \\(H\\), the [error bound](#X035061N00043) \\(\\Vert b-s\\Vert\\le2\\Vert b-z\\Vert\\) proves \\(b\\in\\Lambda_\\infty\\) by closedness. This gives the [interval fixed ring](#X035061N00044)."
+          ],
+          "remark": "For the [fixed field](#X035061N00045), it suffices to approximate an invariant field element by restrictions of interval elements. These approximants may move under \\(H\\). Equivariance of restriction and the same error bound applied in \\(B\\) give the required limit in \\(K_\\infty\\).",
+          "landmarks": [
+            [
+              "X033834N00027",
+              "Inversion in the positive layers"
+            ],
+            [
+              "X035061N00042",
+              "Bounded averaging"
+            ],
+            [
+              "X035061N00044",
+              "The interval fixed ring"
+            ],
+            [
+              "X035061N00045",
+              "The fixed field"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Cyclotomic/Fields",
+            "DeRham/Invariants/AxSenTate"
+          ]
+        },
+        {
+          "title": "Integral Frobenius lifts and invariant bases",
+          "opening": "A fixed basis for a Galois representation over the interval algebra is more useful if both the change of basis and its inverse have integral entries. To compare such bases at the two endpoints, we need to lift restriction through Frobenius without leaving the integral subring.",
+          "objective": "Construct the integral lift, describe the cyclotomic approximation of integral invariants and find an integral basis fixed by the twisted action of \\(\\ker\\chi\\).",
+          "exposition": [
+            "Put \\(U(x)=\\iota_I([x])\\) for \\(x\\) in the tilt and let \\(p^\\flat\\) come from the chosen roots of \\(p\\). The [integral subring](#X036183N00001) \\(A_I^0=\\overline{\\iota_I(A_{\\inf})[U(p^\\flat)^{-1}]}\\) satisfies the [endpoint inequality](#X036183N00018) \\(\\Vert\\operatorname{res}(b)\\Vert^p\\le\\Vert\\varphi(b)\\Vert\\). Applied to differences, it shows that a Cauchy sequence of Frobenius images has Cauchy preimages, since the interval norm is the maximum of the two endpoint norms. Thus \\(\\varphi(A_I^0)\\) is [closed](#X036183N00019). Taking roots on Witt coefficients first gives the [lift](#X036183N00020) on fractions and then, by closure, on \\(A_I^0\\).",
+            "For \\(H=\\ker\\chi\\) the [fixed ring](#X035061N00044) in \\(B_I\\) is \\(\\Lambda_\\infty\\). Inside \\(A_I^0\\) one can approximate a fixed element using only ring operations on the \\(E_j\\) and \\((E_2-1)^{-1}\\) before taking limits. The proof lifts [invariant Witt vectors](#X037199N00017), controls [inversion](#X037199N00024) and uses [weighted averages](#X038124N00006) to place the approximants in the [closed subring](#X037199N00001).",
+            "Let \\(\\rho:G_{\\mathbf Q_p}\\to\\mathrm{GL}_d(\\mathbf Z_p)\\) be continuous and let \\(h\\star Y=h(Y)\\rho(h^{-1})\\) with coefficients extended to \\(B_I\\). Starting with a Teichmüller lift of a basis in the tilt, [matrix averaging](#X038123N00009) and [successive approximation](#X038123N00001) give a fixed matrix \\(Y\\) at distance at most \\(3/(2p)\\) from the lift. The determinant estimate makes \\(\\det Y\\) a [unit in the integral ring](#X038123N00002). Thus the [invariant basis](#X038123N00010) admits an integral inverse \\(Q\\), with \\(QY=1\\)."
+          ],
+          "remark": "On \\(A_I^0\\) the equation \\(\\varphi(\\psi b)=\\operatorname{res}(b)\\) determines \\(\\psi b\\) [uniquely](#X039022N00010). Entrywise application of \\(\\psi\\) respects [matrix multiplication](#X039022N00014) and the [twisted action](#X039022N00017), so the lift preserves the equations defining the basis.",
+          "landmarks": [
+            [
+              "X036183N00020",
+              "Lifting restriction through Frobenius"
+            ],
+            [
+              "X038124N00008",
+              "Integral cyclotomic approximation"
+            ],
+            [
+              "X039022N00017",
+              "The lift and the twisted action"
+            ],
+            [
+              "X039022N00018",
+              "An integral invariant basis"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/Invariants/IntegralFractions",
+            "DeRham/Invariants/InvariantWittVectors",
+            "DeRham/Invariants/IntegralInvariants",
+            "DeRham/Invariants/IntegralBasis",
+            "DeRham/Invariants/IntegralRing"
+          ]
+        },
+        {
+          "title": "Normalized traces and the Tate–Sen estimate",
+          "opening": "The positive cyclotomic layers \\(K_j\\) have dense union in \\(K_\\infty\\). We seek a projection back to a fixed \\(K_{n+1}\\) for which the distance from an element to its projection is controlled by its displacement under a single Galois element.",
+          "objective": "Construct a normalized trace at every index and prove the Tate–Sen conditions with constant \\(p^3\\) for the specified Galois elements.",
+          "exposition": [
+            "Write \\(t_j=\\Vert e_{j+1}-1\\Vert\\) and \\(q=p^{-1}\\). Each \\(x\\in K_{j+2}\\) has a [power expansion](#X035063N00025) \\(x=\\sum_{i<p}e_{j+2}^i a_i\\) with \\(a_i\\in K_{j+1}\\). Translation by one reduces the [coefficient estimate](#X035063N00023) to a comparison of terms in powers of \\(e_{j+2}-1\\). As \\(t_j=t_{j+1}^p\\), the estimate takes the form \\(t_j\\Vert a_i\\Vert\\le t_{j+1}\\Vert x\\Vert\\). Applied to the difference of two expansions it gives uniqueness of every coefficient.",
+            "The [projection](#X036187N00003) \\(\\psi_j(x)=a_0\\) fixes \\(K_{j+1}\\). Iterating the projections from \\(K_{n+m+1}\\) down to \\(K_{n+1}\\) gives a [finite trace](#X036187N00014) satisfying \\(t_n\\Vert T_{n,m}(x)\\Vert\\le t_{n+m}\\Vert x\\Vert\\). All the intermediate scales cancel. The traces [agree on overlaps](#X036187N00019) because the extra projections fix the smaller layers. Since \\(q\\le t_n\\) and \\(t_{n+m}<1\\), their [common Lipschitz bound](#X036187N00029) is \\(p\\). Passing to limits gives the [normalized trace](#X037200N00009) \\(R\\) on \\(K_\\infty\\).",
+            "Suppose \\(\\Vert\\chi(\\gamma)-1\\Vert=q^k\\), \\(k\\ge2\\) and \\(n\\ge k+2\\). At each step above \\(K_{n+1}\\), the [transformed coefficients](#X036187N00034) \\(b_i\\) of \\(\\gamma x\\) satisfy \\(b_0=\\gamma a_0\\) and \\(\\Vert b_i-a_i\\Vert\\ge q\\Vert a_i\\Vert\\) for \\(0<i<p\\). The constant coefficient therefore permits induction, while the other coefficients are controlled by \\(\\gamma x-x\\). The [finite estimate](#X037200N00005) passes to the [limit](#X037200N00006) to give \\(R(\\gamma x)=\\gamma R(x)\\) and \\(q^3\\Vert x-R(x)\\Vert\\le\\Vert\\gamma x-x\\Vert\\)."
+          ],
+          "remark": "On the kernel of \\(R\\) this gives \\(\\Vert x\\Vert\\le p^3\\Vert\\gamma x-x\\Vert\\). This is the lower bound needed for [Tate–Sen descent](#X037200N00010).",
+          "landmarks": [
+            [
+              "X035063N00025",
+              "Power expansions"
+            ],
+            [
+              "X036187N00018",
+              "The trace bound at finite depth"
+            ],
+            [
+              "X037200N00009",
+              "Existence of normalized traces"
+            ],
+            [
+              "X037200N00010",
+              "The Tate–Sen conditions"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/TateSen/PowerBasis",
+            "DeRham/TateSen/FiniteLevelTraces",
+            "DeRham/TateSen/NormalizedTraces"
+          ]
+        },
+        {
+          "title": "Tate–Sen descent to an integral overconvergent basis",
+          "opening": "Let \\(\\rho:G_p\\to\\mathrm{GL}_d(\\mathbb Z_p)\\) be a continuous representation of \\(G_p=G_{\\mathbb Q_p}\\). An [integral invariant basis](#X039022N00018) gives inverse matrices \\(Y,Q\\) with \\(h\\star Y=Y\\) on \\(\\ker\\chi\\), where \\(g\\star Y=g(Y)\\rho(g^{-1})\\). How can we choose the basis so that all the matrices \\((g\\star Y)Q\\) have coefficients at one finite cyclotomic level?",
+          "objective": "Construct an integral invariant basis whose Galois matrices lie in \\(\\Lambda_{n+1}\\) and whose change of basis \\(Y\\psi(Q)\\) lies in \\(\\Lambda_{n+2}\\) for some \\(n\\ge0\\).",
+          "exposition": [
+            "Write \\(\\widetilde B_I\\) for the extended Robba interval algebra, \\(\\widetilde B\\) for its endpoint field and \\(r\\) for restriction. The [level conditions](#X038125N00009) on \\(b\\in\\Lambda_{n+1}\\) are \\(r(b)\\in K_{n+2}\\) and \\(\\varphi(b)\\in K_{n+1}\\). Accordingly we use two normalized traces, of indices \\(n+1\\) and \\(n\\). On the base level both fix the corresponding endpoint. On \\(E_{N+3}^i a\\) with \\(N\\ge n\\), \\(p\\nmid i\\) and \\(a\\in\\Lambda_{N+1}\\), both vanish. [Induction on cyclotomic powers](#X038125N00019) shows that the two traces [define one interval projection](#X039023N00002).",
+            "Suppose \\(\\Vert\\chi(\\gamma)-1\\Vert=p^{-k}\\) with \\(k\\ge2\\) and \\(n\\ge k+2\\). On each summand killed by the traces, a [contraction at the two endpoints](#X038125N00026) solves \\((\\gamma-1)y=x\\). The [closed range estimate](#X038125N00004) extends solvability to the whole kernel. In the integral ring \\(A_I\\) the same argument needs an [integral inverse](#X039854N00003) for the coefficient of the equation. Applying the criterion to the Witt vector lifting \\(\\gamma E_{N+3}^i-E_{N+3}^i\\) gives the [integral solution](#X039854N00017) and leads to [integral Tate–Sen descent](#X040676N00011)."
+          ],
+          "remark": "The [basis construction](#X041453N00006) first brings the single matrix \\((\\gamma\\star Y)Q\\) into a finite level. The cocycle law then gives an intertwining equation for each \\((g\\star Y)Q\\). The same argument at the endpoints controls \\(\\varphi(Y)r(Q)\\), and [lifting through Frobenius](#X041453N00005) gives the required bound on the level of \\(Y\\psi(Q)\\).",
+          "landmarks": [
+            [
+              "X038125N00026",
+              "Solvability on one cyclotomic summand"
+            ],
+            [
+              "X039023N00010",
+              "The interval Tate–Sen conditions"
+            ],
+            [
+              "X040676N00011",
+              "Integral descent and solvability"
+            ],
+            [
+              "X041453N00006",
+              "An integral overconvergent basis"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/TateSen/IntervalLevels",
+            "DeRham/TateSen/IntervalConditions",
+            "DeRham/TateSen/IntegralLevels",
+            "DeRham/TateSen/IntegralConditions",
+            "DeRham/TateSen/IntegralOverconvergence"
+          ]
+        },
+        {
+          "title": "Binomial expansions of cyclotomic actions",
+          "opening": "Let \\(T\\) be a linear action of \\(G_p\\) on an ultrametric Banach space over \\(\\mathbb Q_p\\), with continuous orbits and trivial action of \\(\\ker\\chi\\). Its value at \\(g\\) depends only on \\(\\chi(g)\\). We seek a convergent power series for \\(T_gv\\) in the coordinate \\(z_g=\\chi(g)-1\\) near zero.",
+          "objective": "Derive a binomial expansion from a uniform bound on the action near one, and give an explicit radius when the displacement of one Galois element is known.",
+          "exposition": [
+            "In a complete commutative ultrametric normed \\(\\mathbb Q_p\\)-algebra with unit of norm one, the [binomial series](#X016116N00012) \\(F(D,x)=\\sum_{i\\ge0}x^i\\binom{D}{i}\\) converges for \\(pM\\Vert x\\Vert<1\\) when \\(M\\ge\\max(1,\\Vert D\\Vert)\\). Its [multiplication law](#X016116N00017) expresses powers of \\(F(D,u-1)\\) in terms of powers of \\(u\\). The [quadratic remainder](#X018424N00007) then tends to zero after the rescaling in the logarithm limit. This gives [the identity](#X018424N00010) \\(\\log F(D,u-1)=(\\log u)D\\).",
+            "Put \\(q=1/p\\). If \\(\\Vert T_\\gamma-1\\Vert\\le q^2\\) and \\(\\Vert z_\\gamma\\Vert=q^k\\) with \\(k\\ge2\\), work in the closed commutative algebra generated by \\(T_\\gamma-1\\). Taking \\(D=(\\log\\chi(\\gamma))^{-1}\\log T_\\gamma\\) [interpolates powers](#X018424N00011) of \\(T_\\gamma\\) on a sufficiently small disk. [Approximation by powers](#X011436N00017) and continuity extend the series to every \\(g\\) in that disk. If the original bound is only \\(q^{q^m}\\), replacing \\(\\gamma\\) by \\(\\gamma^{p^{m+1}}\\) [brings the operator into the smaller ball](#X022704N00002). The [resulting expansion](#X022704N00009) converges for \\(\\Vert z_g\\Vert\\le q^{k+m+3}\\)."
+          ],
+          "remark": "The nonzero cyclotomic coordinates approach zero. This makes the coefficients [unique](#X020627N00004) and turns multiplication of orbit values into [convolution of coefficients](#X039853N00007). On a fixed layer \\(K_{n+1}\\), the displacement of one Teichmüller generator [controls the whole layer](#X039853N00011), providing the uniform hypothesis for the [linear expansion](#X039853N00019).",
+          "landmarks": [
+            [
+              "X018424N00010",
+              "The logarithm of a binomial series"
+            ],
+            [
+              "X020627N00009",
+              "The infinitesimal operator"
+            ],
+            [
+              "X022704N00009",
+              "Explicit growth and radius"
+            ],
+            [
+              "X039853N00019",
+              "Expansions on a fixed cyclotomic layer"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocallyAnalytic/BinomialSeries",
+            "DeRham/LocallyAnalytic/BinomialLogarithm",
+            "DeRham/LocallyAnalytic/Actions",
+            "DeRham/LocallyAnalytic/OperatorBinomialSeries",
+            "DeRham/LocallyAnalytic/CauchyProducts"
+          ]
+        },
+        {
+          "title": "Taylor expansions compatible with Frobenius",
+          "opening": "A basis over the Robba interval algebra gives successive bases by applying the [integral lift](#X039022N00007) \\(\\psi\\) to each entry. The identity \\(\\varphi(\\psi b)=r(b)\\) connects the endpoints of two successive bases. We need an analogous identity for every coefficient of the expansion of the twisted Galois orbit.",
+          "objective": "Construct a family of local expansions with common growth estimates, Frobenius compatibility and explicit change of basis formulas involving powers of the period.",
+          "exposition": [
+            "On a field layer, [evaluating the expansion](#X040675N00001) at a small field element \\(X\\) produces a continuous algebra map carrying \\(r(t_I)\\) to \\((1+X)r(t_I)\\). This determines nearby maps by [the period criterion](#X039853N00017). On the interval, [specialization](#X041452N00007) maps \\(\\Lambda_{n+1}\\) into \\(\\mathbb Q_p[\\zeta_{n+2}]\\), which is fixed whenever \\(\\Vert\\chi(g)-1\\Vert\\le p^{-(n+2)}\\). Thus the positive degree coefficients of the specialized orbit vanish by uniqueness.",
+            "In particular the linear coefficient \\(Na\\) lies in the kernel of specialization, generated by \\(t_I\\). [Cancellation of the period](#X042134N00002) keeps the quotient in the level. Comparing the degree one coefficients in \\(g(t_Ia)=(gt_I)(ga)\\) gives \\(N(t_Ia)=t_INa+t_Ia\\). The binomial recursion now makes the coefficient of degree \\(k\\) [divisible by \\(t_I^k\\)](#X042134N00005). The [Leibniz rule](#X042134N00008) carries these powers into the formula for a change of basis."
+          ],
+          "remark": "For \\(Y_m=\\psi^m(Y)\\) let \\(c_{m,k}\\) be the degree \\(k\\) coefficient of the twisted orbit in \\(z_g=\\chi(g)-1\\). The [basis estimate](#X042744N00014) gives a common disk for two consecutive expansions. Mapping the later series by \\(\\varphi\\) and the earlier one by \\(r\\) gives the same sum on that disk. Uniqueness gives \\(\\varphi(c_{m+1,k})=r(c_{m,k})\\). Together with the norm bounds and the change of basis formula this yields the [Frobenius-compatible family](#X043305N00016).",
+          "landmarks": [
+            [
+              "X040675N00002",
+              "Taylor expansion determined by the period"
+            ],
+            [
+              "X042134N00005",
+              "Divisibility of Taylor coefficients"
+            ],
+            [
+              "X042744N00014",
+              "Coefficient bounds in a basis"
+            ],
+            [
+              "X043305N00016",
+              "Frobenius-compatible expansions"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocallyAnalytic/AnalyticVectors",
+            "DeRham/LocallyAnalytic/ThetaOnLevels",
+            "DeRham/LocallyAnalytic/Taylor",
+            "DeRham/LocallyAnalytic/BasisExpansion",
+            "DeRham/LocallyAnalytic/FrobeniusTransport"
+          ]
+        },
+        {
+          "title": "A Padé dichotomy for filtered endomorphisms",
+          "opening": "Let \\(N\\) preserve a decreasing filtration \\(D=F_0\\supseteq F_1\\supseteq\\cdots\\) of a \\(\\mathbb Q_p\\)-vector space. Suppose a nonzero polynomial \\(b\\) satisfies \\(b(N-k)F_k\\subseteq F_{k+1}\\). Can a single shift of \\(N\\) make its binomial coefficients move every vector predictably far into the filtration?",
+          "objective": "Prove that either shifted binomial operators carry \\(D\\) into the prescribed filtration steps or Padé approximation produces arbitrarily long intervals of cancellation followed by a coefficient detected in a fixed quotient.",
+          "exposition": [
+            "First consider the formal series \\(\\mathcal B_x(X)=\\sum_{i\\ge0}\\binom{x}{i} X^i\\) in a finite-dimensional commutative algebra over \\(\\mathbb Q_p\\). Choose a nonzero scalar polynomial \\(Q\\) of degree at most \\(W\\) so that a prescribed block of coefficients of \\(\\mathcal B_xQ\\) just beyond degree \\(W\\) vanishes. There are enough unknowns when \\(W\\) equals the dimension of the space of tuples of these coefficients. The [differential identity](#X022706N00005) \\((1+X)\\mathcal B_x'=x\\mathcal B_x\\) shows that a [vanishing tail](#X022706N00006) forces a product of distinct integral shifts of \\(x\\) to vanish. In the absence of such a relation the block must end at a [nonzero coefficient](#X022706N00008).",
+            "For \\(v\\in D\\), the [annihilator](#X024559N00008) of its class modulo \\(F_k\\) contains \\(\\prod_{j<k}b(X-j)\\) by [successive shifts](#X024559N00010). Coprime factors can be [cancelled](#X024559N00011) in this ideal. The key test concerns annihilators modulo \\(F_{o+1}\\) containing a nonzero polynomial coprime to all \\(b(X-\\ell)\\) for \\(\\ell>o\\). If each such ideal contains a product of distinct factors \\(X-c\\) with \\(c\\in\\mathbb Z\\), a bound \\(a\\) for the absolute values of the integer roots of \\(b\\) gives \\(\\binom{N+a}{2a+1+k}D\\subseteq F_k\\) for all \\(k\\)."
+          ],
+          "remark": "In the other case a suitable annihilator gives a finite-dimensional quotient of \\(\\mathbb Q_p[X]\\) in which the Padé construction applies. The [dichotomy](#X024559N00012) then gives vectors \\(z_j\\) vanishing for \\(j>W\\). The sums \\(\\sum_{i+j=k}\\binom{N}{i} z_j\\) lie in \\(F_P\\) for \\(W<k<P\\), while the sum at \\(P\\) lies outside \\(F_{o+1}\\). The difference \\(P-W-o\\) can be made arbitrarily large.",
+          "landmarks": [
+            [
+              "X022706N00006",
+              "An obstruction to a vanishing tail"
+            ],
+            [
+              "X022706N00008",
+              "Padé cancellation for the binomial series"
+            ],
+            [
+              "X024559N00010",
+              "Successive shifts through the filtration"
+            ],
+            [
+              "X024559N00012",
+              "The filtered dichotomy"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/SenTheory/PadeBinomial",
+            "DeRham/SenTheory/Pade"
+          ]
+        },
+        {
+          "title": "How approximate eigenvectors give a de Rham basis",
+          "opening": "Suppose we can find eigenvectors modulo higher and higher powers of the [cyclotomic period](#X031104N00002) \\(t_I\\). We want a matrix fixed by the twisted Galois action. Two issues arise. The congruences give exact equations only after completion, and they hold only for elements sufficiently close to the kernel of the cyclotomic character.",
+          "objective": "Deduce the [weight condition](#X003786N00017) from a compatible system of approximate eigenmatrices whose sum is invertible after evaluation.",
+          "exposition": [
+            "The [interval comparison](#X032522N00025) takes \\(t_I\\) to a regular generator \\(t\\) of the first filtration ideal in \\(B_{\\mathrm{dR}}^+\\). Write \\(\\varphi_g\\) for the [lift](#X032522N00024) of \\(g\\) to this ring and \\(R\\) for the given representation with scalars extended. The approximations have [limits](#X003787N00006) \\(z_k\\). On a sufficiently deep cyclotomic subgroup \\(U\\) these limits satisfy",
+            "=\\(\\varphi_u(z_k)R(u^{-1})=\\chi(u)^k z_k\\qquad(u\\in U).\\)",
+            "For \\(0\\leq k\\leq w\\), multiplication by \\(t^{w-k}\\) makes the character on the right independent of \\(k\\). A [finite coset sum](#X003787N00001), weighted by a polynomial separating one coset from the others, expresses the resulting rows in the span of fixed rows. Choosing a [matrix of minimal determinant order](#X003787N00003) from this span gives the two matrices in [period matrix descent](#X006707N00001)."
+          ],
+          "remark": "The factor \\(t^w\\) in \\(MN=t^w I\\) records the price of choosing the same character on every row. Inverting \\(t\\) makes \\(M\\) invertible, while the identity over \\(B_{\\mathrm{dR}}^+\\) still bounds its denominators.",
+          "landmarks": [
+            [
+              "X032522N00025",
+              "The interval comparison"
+            ],
+            [
+              "X003787N00001",
+              "Finite-index descent"
+            ],
+            [
+              "X006707N00001",
+              "The period matrix"
+            ],
+            [
+              "X033839N00003",
+              "The weight criterion"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/PeriodRings/PrincipalCompletion",
+            "DeRham/PeriodRings/DeRhamPeriodRing",
+            "DeRham/PeriodRings/GaloisDescentLattices",
+            "DeRham/PeriodRings/PeriodMatrix",
+            "DeRham/PeriodRings/Descent"
+          ]
+        },
+        {
+          "title": "Binomial projectors, Sen polynomials and high order poles",
+          "opening": "Given a continuous representation \\(\\rho\\colon G_{\\mathbf Q_p}\\to\\operatorname{Mat}_d(\\mathbf Z_p)\\), consider the twisted action \\(g\\star Y=g(Y)\\rho(g^{-1})\\) on interval matrices. Near the kernel of the cyclotomic character the parameter \\(x_g=\\chi(g)-1\\) is small. An [expansion](#X041451N00009) writes \\(g\\star v\\) as a convergent series with coefficients \\(\\binom Ni v\\) in powers of \\(x_g\\). What does divisibility of these coefficients by the period \\(t\\) tell us about the weights of \\(\\rho\\)?",
+          "objective": "Prove a weight criterion and use the Sen polynomial to produce poles of arbitrarily large order from a transport for a representation that is not de Rham.",
+          "exposition": [
+            "For a distinguished matrix \\(y\\) with \\(Qy=1\\), suppose \\(\\binom N{w+k}y\\) is divisible by \\(t^k\\) for every \\(k\\ge0\\). The [truncated projectors](#X042136N00008) form signed sums of the binomial coefficients. Applying \\(N-j\\) to the projector for weight \\(j\\) leaves just a [boundary term](#X042136N00009). As the truncation increases, this term vanishes to increasing order. The resulting approximate eigenmatrices add up to \\(y\\) at the first precision and give the [weight condition](#X042136N00015). If the condition fails, the [first missing power](#X042136N00016) is detected by a nonzero specialization.",
+            "To control larger failures, work in the space \\(D\\) of matrices \\(v\\) with \\(vQ\\) in a fixed cyclotomic layer. Its period filtration is \\(F^kD=t^kD\\) by [factorization](#X043306N00007). Specializing \\(vQ\\) gives a map to matrices over a finite cyclotomic extension, and its kernel lies in \\(F^1D\\). Thus \\(D/F^1D\\) is finite dimensional. The [shift identity](#X043306N00013) \\(N(t^kv)=t^k(Nv+kv)\\) transports an annihilating polynomial on this quotient to a [single polynomial](#X043306N00015) \\(b\\ne0\\) satisfying \\(b(N-k)F^kD\\subset F^{k+1}D\\) for all \\(k\\)."
+          ],
+          "remark": "The [filtered Padé dichotomy](#X024559N00012) now applies. One alternative gives the [weight criterion for a twist](#X043306N00017), which would make \\(\\rho\\) de Rham. In the other, the [row construction](#X043876N00001) uses the coefficients of a given transport to form a series \\(S\\) with \\(t^k\\mid S_k\\) for \\(k<P\\) but \\(S_P=t^{P-\\Delta}\\omega\\), where some coordinate of \\(\\omega\\) survives specialization. The loss \\(\\Delta\\) can be made arbitrarily large.",
+          "landmarks": [
+            [
+              "X041451N00009",
+              "Expansion of the twisted action"
+            ],
+            [
+              "X042136N00016",
+              "The first failure of divisibility"
+            ],
+            [
+              "X043306N00015",
+              "A common polynomial for the graded actions"
+            ],
+            [
+              "X043876N00001",
+              "Row series with arbitrarily large poles"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocallyAnalytic/CocycleExpansion",
+            "DeRham/SenTheory/FirstPole",
+            "DeRham/SenTheory/BinomialProjectors",
+            "DeRham/SenTheory/SenPolynomial",
+            "DeRham/SenTheory/HighOrderPole"
+          ]
+        },
+        {
+          "title": "Separating the leading term of the local identity",
+          "opening": "For a continuous representation that fails the [de Rham condition](#X018423N00002), we want to exhibit the failure in a single coefficient of a Galois transform. Put \\(x_g=\\chi(g)-1\\). The idea is to cancel all the terms of degree below \\(P\\) in \\(x_g\\) and to bound the remainder beyond degree \\(P\\).",
+          "objective": "Produce an [identity over the interval ring](#X044431N00019) with a distinguished term of degree \\(P\\) and uniform estimates on all the auxiliary chains.",
+          "exposition": [
+            "First consider a row series \\(h\\) and a matrix series \\(C\\). If \\(QC_0=I\\), we can [recover](#X036185N00004) the coefficients of \\(h\\) successively from \\(h*C\\). The same recursion [preserves congruences](#X036185N00006) when the entries of the matrices preserve the subgroup in which the errors lie. The [translated coefficients](#X036185N00010) then express a polynomial in powers of a shifted variable, while the [ultrametric tail bound](#X036185N00013) controls the remaining terms.",
+            "The estimates must hold as the number of Frobenius steps grows. In the [ring of controlled chains](#X036184N00004), a row of length \\(3i\\) has norm at most \\(p^{bi}\\) for an exponent \\(b\\) independent of \\(i\\). The family \\(T_{i,m}=p^{m-i}t_I\\) glues across adjacent legs and has \\(T_{i,i}=t_I\\). [Division on the diagonal](#X036184N00018) therefore retains a bound of the same form."
+          ],
+          "remark": "In the final estimate, an error bounded by \\(\\lVert x_g\\rVert^{P+1}p^{bi}\\) is one order higher in \\(x_g\\) than the distinguished term. The restriction \\(\\lVert x_g\\rVert\\leq p^{-bi}\\) keeps the growth in \\(i\\) under control.",
+          "landmarks": [
+            [
+              "X036185N00008",
+              "Divisibility after changing coefficients"
+            ],
+            [
+              "X036184N00018",
+              "Division on the diagonal"
+            ],
+            [
+              "X036184N00019",
+              "Interpolating residues"
+            ],
+            [
+              "X044431N00019",
+              "The interval identity"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocalIdentity/Convolutions",
+            "DeRham/LocalIdentity/BoundedChains",
+            "DeRham/LocalIdentity/Identity"
+          ]
+        },
+        {
+          "title": "From estimates on the interval to integral congruences",
+          "opening": "The [interval identity](#X044431N00019) bounds an error by a real number. The global argument requires a congruence in the Witt ring \\(A_{\\inf}\\). We pass between the two using the restriction of an interval element to the Robba field.",
+          "objective": "Prove the [local identity](#X018423N00009) at each prime \\(p\\), with its two different bounds on the size of \\(\\chi(g)-1\\).",
+          "exposition": [
+            "At precision \\(K\\), a Witt vector \\(a\\) [approximates](#X045056N00015) an interval element \\(y\\) if the distance in the Robba field between the image of \\(a\\) and \\(\\operatorname{res}(y)\\) is at most \\(p^{-K}\\). When the restriction itself has norm at most \\(p^{-K}\\), the [ideal membership criterion](#X045056N00023) gives",
+            "=\\(a\\in\\mathfrak m_K=(p^K,[p^\\flat])\\subset A_{\\inf}.\\)",
+            "The approximation is [compatible with the twisted matrix action](#X045056N00025). This lets us transfer estimates for the Galois translates as well as for the original matrices. The [period chains](#X045056N00033) put the desired value of \\(t_I\\) at a chosen leg, with a bound that can be absorbed by taking \\(i=\\lfloor\\varepsilon_0 K\\rfloor\\) and \\(\\varepsilon_0\\) sufficiently small."
+          ],
+          "remark": "The congruences for invariance of the coefficients are imposed when \\(\\lVert\\chi(g)-1\\rVert\\leq p^{-3K}\\). The comparison of the resulting matrix sums holds throughout the larger range \\(\\lVert\\chi(g)-1\\rVert\\leq p^{-n}\\).",
+          "landmarks": [
+            [
+              "X045056N00015",
+              "Approximation at precision \\(K\\)"
+            ],
+            [
+              "X045056N00024",
+              "From norms to ideal membership"
+            ],
+            [
+              "X045056N00025",
+              "Twisted matrix action"
+            ],
+            [
+              "X045598N00001",
+              "The local identity"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocalIdentity/Approximation",
+            "DeRham/LocalIdentity/Main"
+          ]
+        },
+        {
+          "title": "Why the sign of a cyclotomic weight matters",
+          "opening": "Which [powers of the cyclotomic character](#X042745N00001) can satisfy the period matrix condition with a given \\(w\\)? In dimension one the equation is \\(\\chi(g)^k\\varphi_g(M)=M\\), so the period must transform by the inverse character. We must still rule out other possible weights.",
+          "objective": "Prove [Tate vanishing](#X042135N00019) for nonzero integral powers of \\(\\chi\\) in \\(\\mathbf C_p\\) and determine the weight range for \\(\\chi^k\\).",
+          "exposition": [
+            "An eigenvector for any power of \\(\\chi\\) is fixed by \\(H=\\ker\\chi\\). A [trace-one element](#X036186N00010) for a finite-index subgroup of \\(H\\) permits averaging with a controlled norm. Successive corrections yield an [invariant lift](#X036186N00018) of the given element through \\(\\theta_I\\).",
+            "The [vanishing argument](#X042135N00018) estimates the image under \\(\\theta_I\\) of a vector satisfying an eigenrelation modulo \\(t_I\\). When this is applied to an eigenvector in \\(\\mathbf C_p\\) of nonzero integral weight, the image must be zero. Thus a nonzero leading coefficient of a period cannot carry a nontrivial residual cyclotomic character."
+          ],
+          "remark": "In these conventions \\(\\chi^{-1}\\) has weight \\(1\\). Indeed the [one-dimensional criterion](#X042745N00004) reads \\(0\\leq-k\\leq w\\). The sign comes from the location of \\(\\chi(g)^k\\) in the period equation.",
+          "landmarks": [
+            [
+              "X036186N00010",
+              "Averaging with trace one"
+            ],
+            [
+              "X036186N00018",
+              "Lifting a fixed element"
+            ],
+            [
+              "X042135N00019",
+              "Tate vanishing"
+            ],
+            [
+              "X042745N00004",
+              "The weights of a cyclotomic character"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/PeriodRings/InvariantsLift",
+            "DeRham/PeriodRings/TateVanishing",
+            "DeRham/PeriodRings/WeightsNontrivial"
+          ]
+        },
+        {
+          "title": "The local obstruction and the global de Rham theorem",
+          "opening": "Let \\(\\rho\\) be a continuous representation of the absolute Galois group of a number field \\(F\\) over \\(\\overline{\\mathbf Q}_\\ell\\). The [arithmetic hypotheses](#X009113N00001) give a finite exceptional set and a number field \\(E\\) containing the coefficients of the inverse Frobenius polynomials away from it. How do these data constrain the representation at \\(\\ell\\)?",
+          "objective": "Prove the [local obstruction](#X020626N00004) at every prime and apply the [global reduction](#X093308N00001) to deduce the de Rham property under the stated arithmetic hypotheses.",
+          "exposition": [
+            "The [admissibility comparison](#X033837N00004) passes from a twisted period matrix over \\(B_{\\mathrm{dR}}^+\\) to an invertible one over its fraction field. Consequently a failure of admissibility implies a failure of the de Rham condition used in the [local identity](#X045598N00001). The [thin product estimate](#X033838N00012) controls the scalar factors in that identity modulo \\((p^K,[p^\\flat])\\), and [extraction of the unit part](#X033838N00015) isolates a power of \\(p\\) in the exceptional row.",
+            "The [resulting local assertion](#X046177N00003) supplies the input required at each prime in the global reduction. Away from the exceptional set the representation is unramified, each prescribed polynomial has algebraic integer coefficients, and under every complex embedding of \\(E\\) its roots have absolute value \\((\\mathrm N\\mathfrak p)^{w/2}\\). With a stable complement for every invariant subspace, these are the hypotheses of the [global theorem](#X094010N00001)."
+          ],
+          "remark": "The Frobenius convention affects the purity hypothesis. If \\(\\sigma\\) induces the \\(\\mathrm N\\mathfrak p\\)-power map on the residue field, the polynomial in this theorem is the characteristic polynomial of \\(\\rho(\\sigma^{-1})\\).",
+          "landmarks": [
+            [
+              "X033837N00004",
+              "From periods to admissibility"
+            ],
+            [
+              "X033838N00012",
+              "Controlling thin products"
+            ],
+            [
+              "X046177N00003",
+              "The local obstruction"
+            ],
+            [
+              "X094010N00001",
+              "The global de Rham theorem"
+            ]
+          ],
+          "inOrder": true,
+          "paths": [
+            "DeRham/LocalToGlobal/DeRhamEndomorphisms",
+            "DeRham/LocalToGlobal/ThinElements",
+            "DeRham/LocalToGlobal/Main",
+            "DeRham/Global/Main"
+          ]
         }
       ]
     }

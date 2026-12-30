@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X003795N00001",
+    "start": 9,
+    "end": 9,
+    "name": "PeriodRingTheory.Gap",
+    "kind": "Definition",
+    "title": "A gap between consecutive scales",
+    "body": "<p>For natural numbers \\(p,\\ell\\) and a real \\(P\\), write \\(\\operatorname{Gap}_p(\\ell,P)\\) for the simultaneous inequalities</p><div class=\"formula\">\\(1\\leq P,\\qquad \\frac32p^\\ell&lt;pP,\\qquad P&lt;\\frac32p^\\ell.\\)</div><p>Thus \\(P\\) and \\(pP\\) lie strictly on opposite sides of the chosen scale.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003795N00002",
+    "start": 11,
+    "end": 12,
+    "name": "PeriodRingTheory.deg",
+    "kind": "Definition",
+    "title": "The degree of an indexed term",
+    "body": "<p>For a prime \\(p\\), natural numbers \\(e,\\ell,n\\) and an integer \\(i\\), define a rational degree</p><div class=\"formula\">\\(D_{\\ell,n}(i)=\\frac{i}{p^n}+\\frac{ep}{p-1}p^{u(i)},\\qquad u(i)=\\begin{cases}-\\ell&amp;i=0,\\\\ \\min\\{v_p(i)-n,-\\ell\\}&amp;i\\ne0.\\end{cases}\\)</div><p>Here \\(v_p(i)\\) is the usual exponent of \\(p\\) in a nonzero integer. We suppress the fixed parameters \\(p,e\\). The special value at zero uses the upper cutoff directly.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003795N00003",
+    "start": 16,
+    "end": 33,
+    "name": "PeriodRingTheory.exists_deg_eq",
+    "kind": "Lemma",
+    "title": "Writing the degree with a truncated valuation",
+    "body": "<p>Suppose \\(\\ell\\leq n\\). For each integer \\(i\\) and \\(e\\in\\mathbb N\\) there is \\(0\\leq a\\leq n-\\ell\\) with \\(p^a\\mid i\\) and, if \\(a&lt;n-\\ell\\), \\(p^{a+1}\\nmid i\\), such that the <a href=\"#X003795N00002\">degree</a> is</p><div class=\"formula\">\\(D_{\\ell,n}(i)=\\frac{i+\\dfrac{ep}{p-1}p^a}{p^n}.\\)</div>",
+    "proof": "<p>Put \\(m=n-\\ell\\). For \\(i=0\\) choose \\(a=m\\). Divisibility is automatic, the extra condition is vacuous, and \\(-\\ell=m-n\\). If \\(i\\ne0\\), take \\(a=\\min\\{v_p(i),m\\}\\). This ensures \\(p^a\\mid i\\), and \\(a&lt;m\\) implies \\(a=v_p(i)\\) so the next power cannot divide \\(i\\). In this case \\(\\min\\{v_p(i)-n,-\\ell\\}=a-n\\). In either case \\(p^{a-n}=p^a/p^n\\) because \\(p\\ne0\\) in \\(\\mathbb Q\\). Substitute in the definition and combine denominators.</p>"
+  },
+  {
+    "id": "X003795N00004",
+    "start": 35,
+    "end": 36,
+    "name": "PeriodRingTheory.sub_one_pos",
+    "kind": "Lemma",
+    "title": "Positivity of the denominator",
+    "body": "<p>For every prime \\(p\\) one has \\(0&lt;p-1\\) in \\(\\mathbb Q\\).</p>",
+    "proof": "<p>Primality implies \\(1&lt;p\\) in \\(\\mathbb N\\). The order-preserving inclusion into \\(\\mathbb Q\\) and subtraction of one give the claim.</p>"
+  },
+  {
+    "id": "X003795N00005",
+    "start": 38,
+    "end": 58,
+    "name": "PeriodRingTheory.deg_injective",
+    "kind": "Theorem",
+    "title": "Distinct indices have distinct degrees",
+    "body": "<p>For each prime \\(p\\), \\(e\\geq0\\) and \\(\\ell\\leq n\\), the function \\(i\\mapsto D_{\\ell,n}(i)\\) from \\(\\mathbb Z\\) to \\(\\mathbb Q\\) is injective.</p>",
+    "proof": "<p>Let \\(D_{\\ell,n}(i)=D_{\\ell,n}(j)\\) and choose the exponents \\(a,b\\) from the <a href=\"#X003795N00003\">truncated valuation formula</a>. Clearing the common nonzero denominator \\(p^n\\) gives</p><div class=\"formula\">\\(i+\\frac{ep}{p-1}p^a=j+\\frac{ep}{p-1}p^b.\\)</div><p>If \\(a&lt;b\\), write \\(b=a+c\\) with \\(c&gt;0\\). Using <a href=\"#X003795N00004\">positivity of \\(p-1\\)</a> and the geometric sum formula yields the integer identity</p><div class=\"formula\">\\(i=j+p^{a+1}e\\sum_{k=0}^{c-1}p^k.\\)</div><p>Both terms on the right are divisible by \\(p^{a+1}\\), since \\(p^b\\mid j\\). This contradicts the nondivisibility condition for \\(a&lt;n-\\ell\\). The reverse strict inequality gives the same contradiction with \\(i,j\\) exchanged. Thus \\(a=b\\) and the cleared equation gives \\(i=j\\).</p>"
+  },
+  {
+    "id": "X003795N00006",
+    "start": 60,
+    "end": 100,
+    "name": "PeriodRingTheory.card_bad",
+    "kind": "Theorem",
+    "title": "Counting indices that cross a degree threshold",
+    "body": "<p>Fix a prime \\(p\\), \\(e,r,n\\in\\mathbb N\\) with \\(r\\leq n\\), and \\(d\\in\\mathbb Q\\). There is a finite set \\(S\\subseteq\\mathbb Z\\) of cardinality at most \\(er\\) containing every \\(i\\) with</p><div class=\"formula\">\\(D_{r,n}(i)&lt;d\\leq D_{0,n}(i).\\)</div>",
+    "proof": "<p>Induct on \\(r\\). At zero use the empty set. For the step \\(r+1\\leq n\\) let \\(S\\) be the preceding set and put \\(m=n-r-1\\), \\(A=ep/(p-1)\\), \\(x=dp^r-A\\). Enlarge \\(S\\) by the set</p><div class=\"formula\">\\(\\{p^{m+1}k:k\\in\\mathbb Z,\\ \\lceil x\\rceil\\leq k&lt;\\lceil x\\rceil+e\\}.\\)</div><p>There are at most \\(e\\) new elements, giving the bound \\(e(r+1)\\). If \\(D_{r,n}(i)&lt;d\\) already, the previous set covers \\(i\\). It remains to consider \\(D_{r+1,n}(i)&lt;d\\leq D_{r,n}(i)\\).</p><p>Take the two <a href=\"#X003795N00003\">truncated exponents</a> \\(a\\leq m\\), \\(b\\leq m+1\\) for \\(r+1\\) and \\(r\\), respectively. They cannot agree since the degrees differ. If \\(b\\leq m\\), the smaller of \\(a,b\\) would be strictly below its cutoff and yet the next power would divide \\(i\\), a contradiction. Hence \\(b=m+1\\), and the same divisibility argument forces \\(a=m\\). Write \\(i=p^{m+1}k\\). Substituting in the two degree inequalities gives</p><div class=\"formula\">\\(k+A/p&lt;dp^r\\leq k+A.\\)</div><p>Since \\(A-A/p=e\\), this is \\(x\\leq k&lt;x+e\\), equivalently \\(\\lceil x\\rceil\\leq k&lt;\\lceil x\\rceil+e\\) for integral \\(k\\). Thus the displayed enlargement includes every new index.</p>"
+  },
+  {
+    "id": "X003795N00007",
+    "start": 105,
+    "end": 107,
+    "name": "PeriodRingTheory.val_aeval_le",
+    "kind": "Lemma",
+    "title": "Integral polynomial values in a valuation ring",
+    "body": "<p>Let \\(Q\\) be a field with a multiplicative valuation \\(v\\) taking values in \\(\\mathbb R_{\\geq0}\\). If \\(v(x)\\leq1\\) and \\(f\\in\\mathbb Z[X]\\), then \\(v(f(x))\\leq1\\).</p>",
+    "proof": "<p>The element \\(x\\) belongs to the valuation ring \\(\\{z:v(z)\\leq1\\}\\). Evaluate \\(f\\) in that ring at \\(x\\). Its image under the inclusion in \\(Q\\) is \\(f(x)\\), so \\(f(x)\\) still belongs to the valuation ring.</p>"
+  },
+  {
+    "id": "X003795N00008",
+    "start": 110,
+    "end": 130,
+    "name": "PeriodRingTheory.val_pow_p_sub_one",
+    "kind": "Lemma",
+    "title": "The two possible sizes of a prime power difference",
+    "body": "<p>Let \\(p\\) be prime and \\(v:Q\\to\\mathbb R_{\\geq0}\\) a multiplicative valuation on a field. If \\(r=v(x-1)&lt;1\\) and \\(r^{p-1}\\ne v(p)\\), then</p><div class=\"formula\">\\(v(x^p-1)=r\\max\\{r^{p-1},v(p)\\}.\\)</div>",
+    "proof": "<p>By divisibility of the intermediate binomial coefficients by \\(p\\), there is \\(R\\in\\mathbb Z[X]\\) with \\((1+X)^p=1+X^p+pXR(X)\\). Differentiating at zero gives \\(p=pR(0)\\) since \\(p\\geq2\\), hence \\(R(0)=1\\). Write \\(R(X)=1+XS(X)\\). The <a href=\"#X003795N00007\">integral evaluation bound</a> gives \\(v(S(x-1))\\leq1\\), so \\(v(R(x-1))=1\\). Now</p><div class=\"formula\">\\(x^p-1=(x-1)\\big((x-1)^{p-1}+pR(x-1)\\big).\\)</div><p>The summands inside the parentheses have distinct values \\(r^{p-1}\\) and \\(v(p)\\). Their sum therefore has the larger value, and multiplication by \\(x-1\\) gives the formula.</p>"
+  },
+  {
+    "id": "X003795N00009",
+    "start": 132,
+    "end": 156,
+    "name": "PeriodRingTheory.val_zpow_sub_one",
+    "kind": "Lemma",
+    "title": "Exponents prime to the residue characteristic",
+    "body": "<p>Let \\(p\\) be prime and let \\(v\\) be a multiplicative real nonnegative valuation on a field \\(Q\\) with \\(v(p)&lt;1\\). If \\(v(x-1)&lt;1\\) and \\(u\\in\\mathbb Z\\) is not divisible by \\(p\\), then \\(v(x^u-1)=v(x-1)\\).</p>",
+    "proof": "<p>Since \\(v(x-1)&lt;1\\), we have \\(v(x)=1\\). First take \\(m\\in\\mathbb N\\) prime to \\(p\\). Integers have value at most one. If \\(v(m)&lt;1\\) then a Bézout identity \\(ap+bm=1\\) would give \\(v(1)&lt;1\\) by the ultrametric inequality, so \\(v(m)=1\\). For every \\(i\\), the factorization \\(x^i-1=(x-1)\\sum_{j&lt;i}x^j\\) shows \\(v(x^i-1)&lt;1\\), since the geometric sum has value at most one. Consequently</p><div class=\"formula\">\\(v\\left(\\sum_{i&lt;m}x^i-m\\right)&lt;1=v(m).\\)</div><p>Thus \\(\\sum_{i&lt;m}x^i\\) has value one, and factoring \\(x^m-1\\) proves the claim for \\(u=m\\). If \\(u=-m\\), we have \\(x\\ne0\\) and \\(x^{-m}-1=-(x^m-1)/x^m\\). Since \\(v(x^m)=1\\), the same value follows.</p>"
+  },
+  {
+    "id": "X003795N00010",
+    "start": 158,
+    "end": 181,
+    "name": "PeriodRingTheory.val_pow_pow_sub_one",
+    "kind": "Theorem",
+    "title": "Iteration across the change of valuation regime",
+    "body": "<p>Let \\(p\\) be prime and \\(v\\) a multiplicative valuation into \\(\\mathbb R_{\\geq0}\\) on a field \\(Q\\). Put \\(P=v(p)&lt;1\\) and \\(r=v(y-1)&lt;1\\). Suppose an integer \\(m\\geq0\\) satisfies</p><div class=\"formula\">\\(r^{p^{m+1}(p-1)}&lt;P&lt;r^{p^m(p-1)}.\\)</div><p>For each \\(k\\geq0\\) we have</p><div class=\"formula\">\\(v(y^{p^k}-1)=P^{\\max\\{k-m-1,0\\}}r^{p^{\\min\\{k,m+1\\}}}.\\)</div>",
+    "proof": "<p>Set \\(r_k=v(y^{p^k}-1)\\). At \\(k=0\\) the formula gives \\(r_0=r\\). Assuming it at \\(k\\), the right side is strictly less than one. If \\(k\\leq m\\), it equals \\(r^{p^k}\\), so \\(r_k^{p-1}\\geq r^{p^m(p-1)}&gt;P\\). By the <a href=\"#X003795N00008\">prime power difference formula</a>, \\(r_{k+1}=r_k^p=r^{p^{k+1}}\\). This gives the required expression through \\(k+1=m+1\\).</p><p>If \\(k&gt;m\\), induction gives \\(r_k=P^{k-m-1}r^{p^{m+1}}\\). Then \\(r_k^{p-1}\\leq r^{p^{m+1}(p-1)}&lt;P\\). The same formula now gives \\(r_{k+1}=Pr_k=P^{k-m}r^{p^{m+1}}\\). These cases prove the assertion at every step.</p>"
+  },
+  {
+    "id": "X003795N00011",
+    "start": 183,
+    "end": 191,
+    "name": "PeriodRingTheory.val_le_sum",
+    "kind": "Lemma",
+    "title": "No cancellation among terms of distinct values",
+    "body": "<p>Let \\(S\\) be a finite set of indices and \\(f_i\\) elements of a field with multiplicative valuation \\(v\\) into \\(\\mathbb R_{\\geq0}\\). Suppose \\(v(f_i)=v(f_j)\\) for \\(i,j\\in S\\) implies \\(i=j\\). Then for each \\(i\\in S\\), \\(v(f_i)\\leq v(\\sum_{j\\in S}f_j)\\).</p>",
+    "proof": "<p>Fix \\(i\\in S\\) so the set is nonempty. Choose \\(k\\in S\\) maximizing \\(v(f_k)\\). Every other value is strictly smaller by the hypothesis. The valuation of a sum with a unique largest term equals that largest value, so \\(v(\\sum_{j\\in S}f_j)=v(f_k)\\geq v(f_i)\\).</p>"
+  }
+]

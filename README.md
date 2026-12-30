@@ -22,6 +22,10 @@ Editors can write LaTeX inside `\( … \)` and `\[ … \]`, with doubled backsla
 
 ## Reading and editing
 
+[Volume III](https://yuluo-math.github.io/shtuka_over_Z/#vol-3) develops period rings and de Rham representations in 36 sections. The [period matrix criterion](https://yuluo-math.github.io/shtuka_over_Z/#s-3.2.21) explains how approximate eigenvectors give exact equations after completion. The [last section](https://yuluo-math.github.io/shtuka_over_Z/#s-3.2.26) applies the local obstruction to arithmetic representations. Each entry in Volumes III and XI has an English text and an internal comparison with the pinned source.
+
+The chapter plan can specify a mathematical sequence of individual files with `inOrder`. Changes must still respect local dependencies. When a section is divided, `content/previous-steps.json` records the old bookmark, new location and first source position. The build verifies these positions and the reader updates the address without adding a history entry.
+
 Open [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), then [What is a shtuka over the integers?](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) or [the two existence problems](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.4). Statements run continuously in the body of the chapter. Further subsections load as the reader approaches them. In the sidebar the chapter title itself opens the section list. The first link inside a branch opens its overview.
 
 **Expand all proofs** and **Collapse all proofs** also set the initial state for subsequent passages. The Lean code, dependencies and backlinks have independent controls. **Lean source files** at the end of a section preserves its technical index. The source matches and editorial citations in the reference lists do not capture all inferred dependencies.

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "X009086N00001",
+    "start": 9,
+    "end": 12,
+    "name": "PCurvatureTheory.Hull.Boxes.resize",
+    "kind": "Definition",
+    "title": "Changing the width of a jet",
+    "body": "<p>Let \\(\\sigma\\) be finite, \\(R\\) a semiring and \\(W,M\\in\\mathbb N\\). Define \\(\\rho_{M,W}\\colon J_W(R)\\to J_M(R)\\) on <a href=\"#X003745N00001\">jets</a> by retaining all coefficients whose multi-index occurs in both widths, discarding coefficients outside the target width and filling the remaining places with zero.</p>",
+    "proof": "<p>For each target coordinate the rule is either a fixed coordinate projection or the zero map. Both preserve sums and scalar multiplication, so the array map is \\(R\\)-linear.</p>"
+  },
+  {
+    "id": "X009086N00002",
+    "start": 17,
+    "end": 18,
+    "name": "PCurvatureTheory.Hull.Boxes.resize_apply",
+    "kind": "Lemma",
+    "title": "The coordinate rule for a change of width",
+    "body": "<p>For \\(x\\in J_W(R)\\) over a semiring and \\((\\mu,k)\\in m\\times D_M\\),</p><div class=\"formula\">\\((\\rho_{M,W}x)(\\mu,k)=\\begin{cases}x(\\mu,k)&amp;k_s&lt;W\\ \\text{for every }s,\\\\0&amp;\\text{otherwise}.\\end{cases}\\)</div>",
+    "proof": "<p>In the first case \\(k\\) defines a source index with the same integer coordinates. In the second it lies outside the source range. These are exactly the cases of <a href=\"#X009086N00001\">the defining rule</a>.</p>"
+  },
+  {
+    "id": "X009086N00003",
+    "start": 20,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.Boxes.resize_resize",
+    "kind": "Lemma",
+    "title": "Restriction after extension by zero",
+    "body": "<p>For \\(W\\le M\\) and \\(x\\in J_W(R)\\), \\(\\rho_{W,M}\\rho_{M,W}x=x\\).</p>",
+    "proof": "<p>At any original coordinate one has \\(k_s&lt;W\\le M\\) for every \\(s\\). Both applications of <a href=\"#X009086N00002\">the coordinate formula</a> preserve this coordinate and its value.</p>"
+  },
+  {
+    "id": "X009086N00004",
+    "start": 24,
+    "end": 26,
+    "name": "PCurvatureTheory.Hull.Boxes.comp_resize",
+    "kind": "Lemma",
+    "title": "Changing coefficients and width",
+    "body": "<p>For a semiring homomorphism \\(f\\colon R\\to S\\) and \\(x\\in J_W(R)\\) one has \\(f\\circ\\rho_{M,W}x=\\rho_{M,W}(f\\circ x)\\).</p>",
+    "proof": "<p>At an index retained by <a href=\"#X009086N00002\">the rule</a> both sides give \\(f(x(\\mu,k))\\). At every other index the left side gives \\(f(0)=0\\), the value on the right.</p>"
+  },
+  {
+    "id": "X009086N00005",
+    "start": 28,
+    "end": 31,
+    "name": "PCurvatureTheory.Hull.Boxes.forall_resize",
+    "kind": "Lemma",
+    "title": "Preservation of coordinate conditions",
+    "body": "<p>Let \\(P\\) be a predicate on a semiring \\(R\\) with \\(P(0)\\). If every coordinate of \\(x\\in J_W(R)\\) satisfies \\(P\\), then so does every coordinate of \\(\\rho_{M,W}x\\).</p>",
+    "proof": "<p>By <a href=\"#X009086N00002\">the coordinate rule</a>, each output value is either a coordinate of \\(x\\), covered by the hypothesis, or zero, covered by \\(P(0)\\).</p>"
+  },
+  {
+    "id": "X009086N00006",
+    "start": 33,
+    "end": 34,
+    "name": "PCurvatureTheory.Hull.Boxes.norm_resize_le",
+    "kind": "Lemma",
+    "title": "Changing width is contractive",
+    "body": "<p>For finite \\(m,\\sigma\\) and complex jets \\(x\\in J_W(\\mathbb C)\\) one has \\(\\lVert\\rho_{M,W}x\\rVert_\\infty\\le\\lVert x\\rVert_\\infty\\).</p>",
+    "proof": "<p>The inequality \\(\\lvert z\\rvert\\le\\lVert x\\rVert_\\infty\\) holds at zero and on all coordinates of \\(x\\). By <a href=\"#X009086N00005\">preservation of coordinate conditions</a> it holds on the resized jet. Taking the supremum gives the estimate.</p>"
+  },
+  {
+    "id": "X009086N00007",
+    "start": 38,
+    "end": 41,
+    "name": "PCurvatureTheory.Hull.Boxes.Cut",
+    "kind": "Definition",
+    "title": "Three kinds of cuts",
+    "body": "<p>To express several truncations with the same <a href=\"#X006685N00004\">letters</a>, use a label set \\(\\Gamma\\) with symbols \\(\\operatorname{share}(c)\\) for \\(c\\in\\mathbb R_{\\ge0}\\), \\(\\operatorname{degree}(d)\\) for \\(d\\in\\mathbb R_{\\ge0}\\) and \\(\\operatorname{width}(w)\\) for \\(w\\in\\mathbb N\\). The first label refers to a proportion of the working width, the other two to the original scale.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00008",
+    "start": 43,
+    "end": 46,
+    "name": "PCurvatureTheory.Hull.Boxes.Cut.eval",
+    "kind": "Definition",
+    "title": "Evaluating cuts at two scales",
+    "body": "<p>At original scale \\(N\\in\\mathbb N\\) and working width \\(M\\in\\mathbb N\\), the <a href=\"#X009086N00007\">cut labels</a> have values</p><div class=\"formula\">\\(u_{N,M}(\\operatorname{share}(c))=\\lfloor cM\\rfloor,\\quad u_{N,M}(\\operatorname{degree}(d))=\\lfloor dN\\rfloor+1,\\quad u_{N,M}(\\operatorname{width}(w))=wN.\\)</div><p>The extra unit in the degree cut includes the last exponent allowed by a weak degree inequality.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00009",
+    "start": 48,
+    "end": 50,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage",
+    "kind": "Definition",
+    "title": "A stage of the construction",
+    "body": "<p>A stage \\(s\\) for a number field \\(F\\) and constant labels \\(\\alpha\\) consists of natural numbers \\(N_s,M_s\\) and a function \\(k_s\\colon\\alpha\\to\\mathcal O_F\\). It records the original scale, the working width and all values of the integral constants at that stage.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00010",
+    "start": 52,
+    "end": 52,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage.env",
+    "kind": "Definition",
+    "title": "The environment at a stage",
+    "body": "<p>To a <a href=\"#X009086N00009\">stage</a> \\(s\\) attach the <a href=\"#X006685N00006\">environment</a> \\(e_s=(1,u_{N_s,M_s},k_s)\\) with identity automorphism and the <a href=\"#X009086N00008\">cuts at its two scales</a>. This specifies how to evaluate every word whose cut labels belong to \\(\\Gamma\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00011",
+    "start": 54,
+    "end": 55,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage.Names",
+    "kind": "Definition",
+    "title": "Naming a matrix by integral constants",
+    "body": "<p>For a <a href=\"#X009086N00009\">stage</a> \\(s\\), numerator labels \\(\\nu\\colon I\\times J\\to\\alpha\\) and a denominator label \\(\\delta\\in\\alpha\\), say that these labels name a matrix \\(A\\in F^{I\\times J}\\) at \\(s\\) if</p><div class=\"formula\">\\(k_s(\\delta)\\ne0,\\qquad k_s(\\nu(i,j))=k_s(\\delta)A_{ij}\\quad(i\\in I,\\ j\\in J).\\)</div><p>The second equality takes place in \\(F\\) and uses a common denominator for the entire matrix.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00012",
+    "start": 57,
+    "end": 59,
+    "name": "PCurvatureTheory.Hull.Boxes.late",
+    "kind": "Definition",
+    "title": "The filter of late stages",
+    "body": "<p>Fix \\(F,\\alpha\\) and \\(b\\in\\mathbb R\\). Define \\(\\mathcal F_b\\) on <a href=\"#X009086N00009\">stages</a> as the infimum of the pullbacks of the filter at infinity by \\(s\\mapsto N_s\\) and of the neighborhood filter of \\(b\\) by \\(s\\mapsto M_s/N_s\\), together with the following principal filters. For each \\(K\\in\\mathbb N\\) with \\(K&gt;0\\) include the filter generated by \\(K\\mid M_s\\). For each \\(a\\in\\alpha\\) and \\(\\varepsilon&gt;0\\) include the filter generated by</p><div class=\"formula\">\\(\\operatorname{house}(k_s(a))\\le e^{\\varepsilon N_s}.\\)</div><p>Thus a statement that holds eventually for \\(\\mathcal F_b\\) may use any fixed finite collection of these bounds.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00013",
+    "start": 61,
+    "end": 65,
+    "name": "PCurvatureTheory.Hull.Boxes.tendsto_late",
+    "kind": "Lemma",
+    "title": "A criterion for convergence to late stages",
+    "body": "<p>Let \\(\\mathcal L\\) be a filter on a set \\(X\\) and \\(s\\colon X\\to\\operatorname{Stage}(F,\\alpha)\\), writing \\(N_x=N_{s(x)}\\), \\(M_x=M_{s(x)}\\). The map tends to \\(\\mathcal F_b\\) along \\(\\mathcal L\\) if and only if \\(N_x\\to\\infty\\), \\(M_x/N_x\\to b\\), each \\(K&gt;0\\) in \\(\\mathbb N\\) divides \\(M_x\\) eventually and, for each \\(a\\in\\alpha\\) and \\(\\varepsilon&gt;0\\), eventually \\(\\operatorname{house}(k_{s(x)}(a))\\le e^{\\varepsilon N_x}\\).</p>",
+    "proof": "<p>Convergence to an infimum of filters means convergence to each constituent. For the two pullbacks in <a href=\"#X009086N00012\">the definition</a>, this is convergence of the corresponding composites. For each principal filter it is eventual membership in its generating set. These give precisely the four stated conditions.</p>"
+  },
+  {
+    "id": "X009086N00014",
+    "start": 67,
+    "end": 67,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma2",
+    "kind": "Lemma",
+    "title": "The original scale tends to infinity",
+    "body": "<p>Along \\(\\mathcal F_b\\) the original scale satisfies \\(N_s\\to\\infty\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009086N00013\">the convergence criterion</a> to the identity map of the stage space with filter \\(\\mathcal F_b\\). Its first condition gives the assertion.</p>"
+  },
+  {
+    "id": "X009086N00015",
+    "start": 69,
+    "end": 69,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma10",
+    "kind": "Lemma",
+    "title": "The limiting ratio of the widths",
+    "body": "<p>Along \\(\\mathcal F_b\\) one has \\(M_s/N_s\\to b\\) in \\(\\mathbb R\\).</p>",
+    "proof": "<p>The identity map tends to \\(\\mathcal F_b\\) along itself. Take the second condition of <a href=\"#X009086N00013\">the criterion</a>.</p>"
+  },
+  {
+    "id": "X009086N00016",
+    "start": 71,
+    "end": 71,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma4",
+    "kind": "Lemma",
+    "title": "Eventual divisibility of the working width",
+    "body": "<p>For each fixed positive integer \\(K\\), eventually along \\(\\mathcal F_b\\) one has \\(K\\mid M_s\\).</p>",
+    "proof": "<p>Apply the third condition of <a href=\"#X009086N00013\">the criterion</a> to the identity map and specialize it at \\(K&gt;0\\).</p>"
+  },
+  {
+    "id": "X009086N00017",
+    "start": 73,
+    "end": 74,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma3",
+    "kind": "Lemma",
+    "title": "Eventual bounds on the constants",
+    "body": "<p>For every \\(a\\in\\alpha\\) and \\(\\varepsilon&gt;0\\), eventually along \\(\\mathcal F_b\\) one has \\(\\operatorname{house}(k_s(a))\\le e^{\\varepsilon N_s}\\).</p>",
+    "proof": "<p>Apply the last condition of <a href=\"#X009086N00013\">the convergence criterion</a> to the identity map with the specified label and positive exponent.</p>"
+  },
+  {
+    "id": "X009086N00018",
+    "start": 76,
+    "end": 80,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma8",
+    "kind": "Lemma",
+    "title": "An additive estimate for the width",
+    "body": "<p>For all \\(c\\in\\mathbb R\\) and \\(\\varepsilon&gt;0\\), eventually along \\(\\mathcal F_b\\) one has</p><div class=\"formula\">\\(\\lvert cM_s-cbN_s\\rvert\\le\\varepsilon N_s.\\)</div>",
+    "proof": "<p>By <a href=\"#X009086N00015\">the limiting ratio</a> one eventually has \\(\\lvert c(M_s/N_s)-cb\\rvert&lt;\\varepsilon\\). By <a href=\"#X009086N00014\">growth of the original scale</a> we may also suppose \\(N_s&gt;0\\). Multiply through by \\(N_s\\) and use its positivity to move it inside the absolute value.</p>"
+  },
+  {
+    "id": "X009086N00019",
+    "start": 82,
+    "end": 83,
+    "name": "PCurvatureTheory.Hull.Boxes.late_le",
+    "kind": "Lemma",
+    "title": "Absorbing constants in the linear error",
+    "body": "<p>For \\(c\\in\\mathbb R\\) and \\(\\varepsilon&gt;0\\) one eventually has \\(c\\le\\varepsilon N_s\\) along \\(\\mathcal F_b\\).</p>",
+    "proof": "<p>By <a href=\"#X009086N00014\">growth of the original scale</a>, \\(N_s\\) tends to infinity also as a real variable. Multiplication by the positive number \\(\\varepsilon\\) preserves this limit, hence the product eventually exceeds \\(c\\).</p>"
+  },
+  {
+    "id": "X009086N00020",
+    "start": 85,
+    "end": 88,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma7",
+    "kind": "Lemma",
+    "title": "A lower bound of smaller slope",
+    "body": "<p>For \\(d&lt;b\\) and \\(c\\in\\mathbb R\\) one eventually has \\(dN_s+c\\le M_s\\) along \\(\\mathcal F_b\\).</p>",
+    "proof": "<p>Take \\(\\eta=(b-d)/2&gt;0\\). By <a href=\"#X009086N00018\">the width estimate</a> with multiplier \\(1\\) we eventually have \\(M_s\\ge bN_s-\\eta N_s\\). By <a href=\"#X009086N00019\">absorption of constants</a> we may also require \\(c\\le\\eta N_s\\). Then \\(dN_s+c\\le(d+\\eta)N_s=(b-\\eta)N_s\\le M_s\\).</p>"
+  },
+  {
+    "id": "X009086N00021",
+    "start": 90,
+    "end": 91,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma1",
+    "kind": "Lemma",
+    "title": "Growth of the working width",
+    "body": "<p>If \\(b&gt;0\\), then \\(M_s\\to\\infty\\) along \\(\\mathcal F_b\\).</p>",
+    "proof": "<p>For any integer threshold \\(n\\ge0\\) apply <a href=\"#X009086N00020\">the smaller slope bound</a> with \\(d=0\\) and \\(c=n\\). This gives \\(n\\le M_s\\) eventually, as required.</p>"
+  },
+  {
+    "id": "X009086N00022",
+    "start": 93,
+    "end": 94,
+    "name": "PCurvatureTheory.Hull.Boxes.late_width",
+    "kind": "Lemma",
+    "title": "Room for the original jet",
+    "body": "<p>For an integer \\(w\\ge0\\) with \\(w&lt;b\\), eventually along \\(\\mathcal F_b\\) one has \\(wN_s\\le M_s\\).</p>",
+    "proof": "<p>Apply <a href=\"#X009086N00020\">the smaller slope bound</a> with \\(d=w\\) and \\(c=0\\) and read the resulting real inequality between natural numbers as an integer inequality.</p>"
+  },
+  {
+    "id": "X009086N00023",
+    "start": 96,
+    "end": 102,
+    "name": "PCurvatureTheory.Hull.Boxes.boxes_lemma9",
+    "kind": "Lemma",
+    "title": "Polynomial growth is negligible on the exponential scale",
+    "body": "<p>For \\(C\\in\\mathbb R\\), \\(k\\ge0\\) integral and \\(\\varepsilon&gt;0\\), eventually along \\(\\mathcal F_b\\) one has \\(C M_s^k\\le e^{\\varepsilon N_s}\\).</p>",
+    "proof": "<p>The standard comparison of a power with an exponential and <a href=\"#X009086N00014\">growth of \\(N_s\\)</a> give \\(N_s^k/e^{\\varepsilon N_s}\\to0\\). By <a href=\"#X009086N00015\">the ratio limit</a> the factor \\(C(M_s/N_s)^k\\) tends to \\(Cb^k\\). Their product tends to zero and is eventually at most one. Since \\(N_s&gt;0\\) eventually, the product equals \\(CM_s^k/e^{\\varepsilon N_s}\\). Multiply by the positive exponential.</p>"
+  },
+  {
+    "id": "X009086N00024",
+    "start": 106,
+    "end": 107,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage.act",
+    "kind": "Definition",
+    "title": "Words acting on complex coefficient arrays",
+    "body": "<p>For finite \\(\\sigma\\), a stage \\(s\\) and an embedding \\(\\iota\\colon F\\to\\mathbb C\\), define a ring homomorphism</p><div class=\"formula\">\\(A_{s,\\iota}\\colon\\mathcal W(F,\\sigma,\\Gamma,\\alpha)\\longrightarrow\\operatorname{End}_{\\mathbb C}(\\mathbb C^{D_{M_s}}).\\)</div><p>Evaluate the word in <a href=\"#X009086N00010\">the stage environment</a> at width \\(M_s\\), apply \\(\\iota\\) to the entries and take the linear operator corresponding to the resulting matrix.</p>",
+    "proof": "<p>The <a href=\"#X006685N00008\">word evaluation</a> is a ring homomorphism. Entrywise extension of scalars preserves matrix addition, multiplication and identity, as does the identification of matrices with endomorphisms acting on columns. Their composite is therefore a ring homomorphism.</p>"
+  },
+  {
+    "id": "X009086N00025",
+    "start": 109,
+    "end": 110,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage.act_apply",
+    "kind": "Lemma",
+    "title": "The complex action on a vector",
+    "body": "<p>For every word \\(w\\) and \\(x\\in\\mathbb C^{D_{M_s}}\\),</p><div class=\"formula\">\\(A_{s,\\iota}(w)x=\\iota(\\operatorname{ev}_{e_s,M_s}(w))x.\\)</div>",
+    "proof": "<p>The final matrix identification in <a href=\"#X009086N00024\">the definition of the action</a> sends a matrix to multiplication on column vectors. Applying it to \\(x\\) gives this expression.</p>"
+  },
+  {
+    "id": "X009086N00026",
+    "start": 112,
+    "end": 114,
+    "name": "PCurvatureTheory.Hull.Boxes.mat_mulVec",
+    "kind": "Lemma",
+    "title": "Applying a matrix of words by blocks",
+    "body": "<p>Let \\(J,\\sigma\\) be finite, \\(e\\) any environment, \\(M\\) a width, \\(T\\) an \\(I\\) by \\(J\\) matrix of words and \\(x\\in J_M(F)\\) with outputs \\(J\\). Write \\(x_j(l)=x(j,l)\\). For \\(i\\in I\\), \\(k\\in D_M\\),</p><div class=\"formula\">\\((T(e,M)x)(i,k)=\\sum_{j\\in J}(\\operatorname{ev}_{e,M}(T_{ij})x_j)(k).\\)</div>",
+    "proof": "<p>Expand multiplication by <a href=\"#X006685N00009\">the matrix of evaluations</a> as a sum over \\((j,l)\\in J\\times D_M\\). Summing first over \\(l\\) gives the \\(k\\)th coordinate of the evaluation of \\(T_{ij}\\) applied to \\(x_j\\). The remaining sum runs over \\(j\\).</p>"
+  },
+  {
+    "id": "X009086N00027",
+    "start": 116,
+    "end": 118,
+    "name": "PCurvatureTheory.Hull.Boxes.Stage.mat_mulVec",
+    "kind": "Lemma",
+    "title": "Complex evaluation by blocks at a stage",
+    "body": "<p>For finite \\(J,\\sigma\\), a matrix \\(T\\) of words with rows \\(I\\) and columns \\(J\\), a stage \\(s\\), an embedding \\(\\iota\\) and complex jets \\(x\\) with outputs \\(J\\) and width \\(M_s\\), one has</p><div class=\"formula\">\\((\\iota(T(e_s,M_s))x)(i,k)=\\sum_{j\\in J}(A_{s,\\iota}(T_{ij})x_j)(k).\\)</div>",
+    "proof": "<p>By <a href=\"#X009086N00025\">the action formula</a> each summand on the right is the inner sum over \\(l\\in D_{M_s}\\) of \\(\\iota(\\operatorname{ev}_{e_s,M_s}(T_{ij})_{kl})x(j,l)\\). Summing over \\(j\\) gives the product-index sum defining the left side by <a href=\"#X006685N00009\">block evaluation</a>.</p>"
+  },
+  {
+    "id": "X009086N00028",
+    "start": 120,
+    "end": 123,
+    "name": "PCurvatureTheory.Hull.Boxes.mat_mul",
+    "kind": "Lemma",
+    "title": "Multiplicativity of matrix evaluation",
+    "body": "<p>Let \\(J,\\sigma\\) be finite, \\(S,T\\) matrices over the ring of words of respective sizes \\(I\\times J\\) and \\(J\\times\\Lambda\\). For every environment \\(e\\) and width \\(M\\),</p><div class=\"formula\">\\((ST)(e,M)=S(e,M)T(e,M).\\)</div>",
+    "proof": "<p>At entry \\(((i,k),(\\lambda,l))\\), use <a href=\"#X006685N00008\">the evaluation homomorphism</a> on \\(\\sum_j S_{ij}T_{j\\lambda}\\). Taking the \\((k,l)\\) entry gives the sum over \\(j\\in J\\) and \\(u\\in D_M\\) of \\(\\operatorname{ev}(S_{ij})_{ku}\\operatorname{ev}(T_{j\\lambda})_{ul}\\). This is exactly the product of the <a href=\"#X006685N00009\">expanded matrices</a> at the given entry.</p>"
+  },
+  {
+    "id": "X009086N00029",
+    "start": 125,
+    "end": 125,
+    "name": "PCurvatureTheory.Hull.Boxes.push",
+    "kind": "Definition",
+    "title": "Applying a word matrix to the outputs",
+    "body": "<p>Let \\(m\\) be finite, \\(\\mathcal R\\) a <a href=\"#X006685N00011\">recipe</a> with test matrix \\(P\\) and output matrix \\(O\\), and \\(T\\) a \\(\\Lambda\\) by \\(m\\) matrix of words. Define \\(T_*\\mathcal R\\) by retaining both internal index sets and \\(P\\) and replacing \\(O\\) by \\(TO\\). Its output index set is now \\(\\Lambda\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009086N00030",
+    "start": 127,
+    "end": 130,
+    "name": "PCurvatureTheory.Hull.Boxes.hull_push",
+    "kind": "Lemma",
+    "title": "The hull after a change of outputs",
+    "body": "<p>For the <a href=\"#X009086N00029\">modified recipe</a>, any environment \\(e\\), width \\(M\\), real \\(a\\) and finite \\(\\sigma\\) one has</p><div class=\"formula\">\\(Z_{T_*\\mathcal R}(e,M,a)=T(e,M)Z_{\\mathcal R}(e,M,a).\\)</div>",
+    "proof": "<p>By <a href=\"#X006685N00012\">the definition of the hull</a>, both recipes start with the same space \\(\\operatorname{Step}(P(e,M),e^{aM})\\). The modified output matrix evaluates by <a href=\"#X009086N00028\">multiplicativity</a> to \\(T(e,M)O(e,M)\\). The image under this product is the image under \\(T(e,M)\\) of the original output space.</p>"
+  }
+]

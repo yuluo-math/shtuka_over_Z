@@ -1,13 +1,83 @@
 [
   {
+    "id": "X020630N00001",
+    "start": 7,
+    "end": 8,
+    "name": "PeriodRingTheory.smul_mat_cancel",
+    "kind": "Lemma",
+    "title": "Cancelling a nonzero scalar on matrices",
+    "body": "<p>Let \\(D\\) be a commutative domain, \\(a\\in D\\) nonzero and \\(X,Y\\in M_d(D)\\). If \\(aX=aY\\) then \\(X=Y\\).</p>",
+    "proof": "<p>Entrywise the equality reads \\(aX_{ij}=aY_{ij}\\). Each pair of entries agrees by cancellation in the domain, proving the matrix equality.</p>"
+  },
+  {
+    "id": "X020630N00002",
+    "start": 10,
+    "end": 17,
+    "name": "PeriodRingTheory.mul_eq_smul_comm",
+    "kind": "Lemma",
+    "title": "Reversing an exact scalar matrix product",
+    "body": "<p>Let \\(M,M'\\in M_d(D)\\) over a commutative domain and suppose \\(MM'=aI_d\\) with \\(a\\ne0\\). Then \\(M'M=aI_d\\).</p>",
+    "proof": "<p>Taking determinants gives \\(\\det M\\det M'=a^d\\ne0\\), hence \\(\\det M\\ne0\\). By the adjugate identity,</p><div class=\"formula\">\\(\\begin{aligned}(\\det M)M'M&amp;=\\operatorname{adj}(M)(MM')M\\\\&amp;=a\\operatorname{adj}(M)M=(\\det M)aI_d.\\end{aligned}\\)</div><p>Apply <a href=\"#X020630N00001\">scalar cancellation</a> to obtain the result.</p>"
+  },
+  {
+    "id": "X020630N00003",
+    "start": 23,
+    "end": 33,
+    "name": "PeriodRingTheory.supRing",
+    "kind": "Definition",
+    "title": "The entrywise supremum norm as a ring norm",
+    "body": "<p>Let \\(A\\) be an ultrametric normed commutative ring. On \\(M_d(A)\\) use the entrywise supremum norm \\(\\lVert X\\rVert=\\sup_{i,j}\\lVert X_{ij}\\rVert\\), with the empty supremum of nonnegative values taken to be zero. With matrix multiplication this defines a normed ring.</p>",
+    "proof": "<p>The additive norm is the finite product norm. For multiplicativity bounds use the ultrametric inequality on the finite sum in each entry, obtaining</p><div class=\"formula\">\\(\\lVert(XY)_{ij}\\rVert\\leq\\sup_k\\lVert X_{ik}Y_{kj}\\rVert\\leq\\lVert X\\rVert\\lVert Y\\rVert.\\)</div><p>Taking the supremum over \\(i,j\\) gives submultiplicativity with no dimension factor.</p>"
+  },
+  {
+    "id": "X020630N00004",
+    "start": 37,
+    "end": 38,
+    "name": "PeriodRingTheory.ultra_mat",
+    "kind": "Lemma",
+    "title": "Ultrametricity of the matrix norm",
+    "body": "<p>For \\(A\\) as in the <a href=\"#X020630N00003\">supremum norm construction</a>, \\(M_d(A)\\) has an ultrametric distance.</p>",
+    "proof": "<p>Matrices with this norm are a finite product of finite products of \\(A\\). Each entry satisfies the strong triangle inequality, so taking suprema gives the same inequality for the distance of matrices.</p>"
+  },
+  {
+    "id": "X020630N00005",
+    "start": 40,
+    "end": 42,
+    "name": "PeriodRingTheory.complete_mat",
+    "kind": "Lemma",
+    "title": "Completeness of the matrix ring",
+    "body": "<p>If the ultrametric normed commutative ring \\(A\\) is complete, then \\(M_d(A)\\) is complete for the <a href=\"#X020630N00003\">entrywise supremum norm</a>.</p>",
+    "proof": "<p>A Cauchy sequence is Cauchy in each entry. Completeness of \\(A\\) gives entrywise limits. Finiteness of the two index sets makes this convergence uniform, hence gives convergence in the matrix norm.</p>"
+  },
+  {
+    "id": "X020630N00006",
+    "start": 46,
+    "end": 55,
+    "name": "PeriodRingTheory.norm_smul_mat",
+    "kind": "Lemma",
+    "title": "Exact scaling of the supremum norm",
+    "body": "<p>Assume the norm on the ultrametric normed commutative ring \\(A\\) is multiplicative. For \\(a\\in A\\) and \\(X\\in M_d(A)\\), \\(\\lVert aX\\rVert=\\lVert a\\rVert\\lVert X\\rVert\\) in the <a href=\"#X020630N00003\">entrywise norm</a>.</p>",
+    "proof": "<p>For every \\(i,j\\), \\(\\lVert aX_{ij}\\rVert=\\lVert a\\rVert\\lVert X_{ij}\\rVert\\leq\\lVert a\\rVert\\lVert X\\rVert\\). Taking suprema gives one inequality. For \\(a=0\\) both sides vanish. Otherwise \\(\\lVert a\\rVert&gt;0\\) and the entrywise identity implies \\(\\lVert X_{ij}\\rVert\\leq\\lVert aX\\rVert/\\lVert a\\rVert\\). Taking suprema and multiplying by \\(\\lVert a\\rVert\\) proves the reverse inequality.</p>"
+  },
+  {
+    "id": "X020630N00007",
+    "start": 57,
+    "end": 95,
+    "name": "PeriodRingTheory.exists_swap",
+    "kind": "Theorem",
+    "title": "Reversing an approximate scalar matrix product",
+    "body": "<p>Let \\(A\\) be an ultrametric normed commutative ring with multiplicative norm and \\(\\lVert1\\rVert=1\\). Fix \\(0\\ne T\\in A\\), \\(c\\geq1\\) and \\(\\epsilon&gt;0\\). There exists \\(\\delta&gt;0\\) such that all \\(E,G\\in M_d(A)\\) with \\(\\lVert E\\rVert,\\lVert G\\rVert\\leq c\\) satisfy</p><div class=\"formula\">\\(\\lVert GE-TI_d\\rVert\\leq\\delta\\quad\\Longrightarrow\\quad\\lVert EG-TI_d\\rVert\\leq\\epsilon.\\)</div>",
+    "proof": "<p>Put \\(K=d!\\,c^d&gt;0\\). The determinant expansion bounds the norm of the determinant of any matrix whose entries have norms at most \\(c\\) by \\(K\\). This bounds \\(\\lVert\\det G\\rVert\\). It also gives \\(\\lVert\\operatorname{adj}(E)\\rVert\\leq K\\) by expressing each adjugate entry as a determinant with one row replaced by a standard row, since \\(c\\geq1\\). By continuity of the determinant at \\(TI_d\\), choose \\(\\delta_0&gt;0\\) so that \\(\\lVert X-TI_d\\rVert&lt;\\delta_0\\) implies \\(\\lVert\\det X-T^d\\rVert&lt;\\lVert T^d\\rVert\\). Take</p><div class=\"formula\">\\(\\delta=\\min\\left\\{\\frac{\\delta_0}{2},\\frac{\\epsilon\\lVert T^d\\rVert}{K^2c}\\right\\}.\\)</div><p>Then \\(\\lVert\\det(GE)\\rVert=\\lVert T^d\\rVert\\) by the ultrametric inequality, so \\(\\lVert T^d\\rVert\\leq K\\lVert\\det E\\rVert\\). The adjugate identity gives</p><div class=\"formula\">\\((\\det E)(EG-TI_d)=E(GE-TI_d)\\operatorname{adj}(E).\\)</div><p>By <a href=\"#X020630N00006\">exact scalar scaling</a> and <a href=\"#X020630N00003\">submultiplicativity</a>, \\(\\lVert\\det E\\rVert\\lVert EG-TI_d\\rVert\\leq c\\delta K\\). Combining the estimates gives \\(\\lVert T^d\\rVert\\lVert EG-TI_d\\rVert\\leq K^2c\\delta\\leq\\epsilon\\lVert T^d\\rVert\\). Cancelling the positive scalar proves the claim.</p>"
+  },
+  {
     "id": "X020630N00008",
     "start": 110,
     "end": 112,
     "name": "PeriodRingTheory.cyclotomicPeriod_spec",
     "kind": "Theorem",
-    "title": "The three properties of the chosen cyclotomic period",
-    "body": "<p>For <a href=\"#X016120N00016\">t<sub>B</sub></a> one has Fil¹ = (j(t<sub>B</sub>)), fr(t<sub>B</sub>) = pt<sub>B</sub>, and j(t<sub>B</sub>) is a cyclotomic period.</p>",
-    "proof": "<p>Take the auxiliary ε and ξ supplied with the <a href=\"#X016120N00015\">chosen t</a>. Retain the filtration equality, the eigenvector identity and the cyclotomic logarithm property in that order.</p>",
+    "title": "Three properties of the chosen cyclotomic period",
+    "body": "<p>Use the <a href=\"#X018426N00001\">integral norm and density setup</a>, the Gauss completion \\(B\\), its Frobenius \\(\\varphi\\), and the comparison map \\(j:B\\to D=B_{\\mathrm{dR}}^+\\). For the <a href=\"#X016120N00016\">chosen element</a> \\(t=t_B\\) one has</p><div class=\"formula\">\\(\\operatorname{Fil}^1D=(j(t)),\\qquad \\varphi(t)=pt,\\qquad j(t)\\text{ is a cyclotomic period}.\\)</div>",
+    "proof": "<p>The <a href=\"#X016120N00015\">simultaneous construction</a> supplies \\(t\\) with auxiliary elements \\(\\varepsilon,\\xi\\). Its conclusions include the indicated first filtration identity, the <a href=\"#X006711N00045\">eigenvector equation</a> with iterate and weight both one, and the cyclotomic logarithm condition on \\(j(t)\\). These are exactly the three assertions.</p>",
     "sources": [
       [
         "PeriodRingTheory.tB",
@@ -38,5 +108,115 @@
         "X006711N00045"
       ]
     ]
+  },
+  {
+    "id": "X020630N00009",
+    "start": 114,
+    "end": 114,
+    "name": "PeriodRingTheory.toDeRham_t_ne_zero",
+    "kind": "Lemma",
+    "title": "Nonvanishing after comparison",
+    "body": "<p>The <a href=\"#X020630N00008\">chosen period</a> has \\(j(t)\\ne0\\) in \\(D\\).</p>",
+    "proof": "<p>The third property in <a href=\"#X020630N00008\">the period construction</a> identifies \\(j(t)\\) as a cyclotomic period. The nonvanishing theorem for such periods applied with \\(C\\) gives the claim.</p>"
+  },
+  {
+    "id": "X020630N00010",
+    "start": 116,
+    "end": 117,
+    "name": "PeriodRingTheory.mem_fil_iff_cyclotomicPeriod_pow_dvd",
+    "kind": "Lemma",
+    "title": "Filtration as divisibility by the period",
+    "body": "<p>For \\(x\\in D\\) and \\(n\\geq0\\), one has \\(x\\in\\operatorname{Fil}^nD\\) if and only if \\(j(t)^n\\mid x\\).</p>",
+    "proof": "<p>By <a href=\"#X009115N00025\">the filtration power identity</a>, \\(\\operatorname{Fil}^n=(\\operatorname{Fil}^1)^n\\). The <a href=\"#X020630N00008\">first filtration identity</a> gives \\((j(t))^n=(j(t)^n)\\), whose membership condition is exactly divisibility.</p>"
+  },
+  {
+    "id": "X020630N00011",
+    "start": 119,
+    "end": 123,
+    "name": "PeriodRingTheory.exists_den",
+    "kind": "Lemma",
+    "title": "One denominator for all entries and iterates",
+    "body": "<p>Use \\(\\sigma_\\ell=j\\varphi^\\ell\\) for \\(\\ell\\geq0\\) and \\(L_{k,N}=p^k\\iota(A_{\\inf})+\\operatorname{Fil}^ND\\) for the <a href=\"#X011439N00001\">comparison lattice</a>. Given \\(c\\in\\mathbb R\\) and \\(N\\geq0\\), some \\(r\\geq0\\) satisfies \\(p^r\\sigma_\\ell(X)_{ij}\\in L_{0,N}\\) for every \\(X\\in M_d(B)\\) of norm at most \\(c\\), every \\(\\ell\\geq0\\) and all \\(i,j\\).</p>",
+    "proof": "<p>Use the exponent in <a href=\"#X018426N00002\">the uniform scalar estimate</a> for \\(c,N\\). Each entry has norm bounded by the matrix norm, so the same exponent works for every entry at every iterate.</p>"
+  },
+  {
+    "id": "X020630N00012",
+    "start": 125,
+    "end": 129,
+    "name": "PeriodRingTheory.mul_mem_lat_mat",
+    "kind": "Lemma",
+    "title": "Multiplying matrices with a denominator bound",
+    "body": "<p>Suppose \\(X,Y\\in M_d(D)\\) satisfy \\(p^rX_{ij}\\in L_{0,N}\\) and \\(Y_{ij}\\in L_{k+r,N}\\) for every \\(i,j\\). Then all entries of \\(XY\\) and \\(YX\\) lie in \\(L_{k,N}\\).</p>",
+    "proof": "<p>In each entry of \\(XY\\) the summands \\(X_{i\\ell}Y_{\\ell j}\\) lie in \\(L_{k,N}\\) by <a href=\"#X011439N00003\">the scalar product estimate</a>. For \\(YX\\) commute the two scalar factors in each summand and apply the same estimate. The additive subgroup \\(L_{k,N}\\) is closed under the resulting finite sums.</p>"
+  },
+  {
+    "id": "X020630N00013",
+    "start": 131,
+    "end": 134,
+    "name": "PeriodRingTheory.Col",
+    "kind": "Definition",
+    "title": "Approximate inclusion of eigenvector columns",
+    "body": "<p>Fix \\(N,h,k\\in\\mathbb N\\), \\(M\\in M_d(D)\\), integer column weights \\(s_j\\) and a real bound \\(c\\). Write \\(\\mathcal C_k(M,s;c)\\) for the matrices \\(E\\in M_d(B)\\) of <a href=\"#X020630N00003\">supremum norm</a> at most \\(c\\) satisfying</p><div class=\"formula\">\\(\\varphi^h(E_{ij})=p^{s_j}E_{ij},\\qquad \\sigma_\\ell(E)-MX_\\ell\\in M_d(L_{k,N})\\quad(0\\leq\\ell&lt;h)\\)</div><p>for some \\(X_\\ell\\in M_d(D)\\) at each \\(\\ell\\). Here \\(M_d(L_{k,N})\\) means the entrywise condition on the <a href=\"#X020630N00011\">additive lattice</a>, and the <a href=\"#X006711N00045\">eigenvalue</a> uses integer powers of the unit \\(p\\) in \\(B\\). The norm and eigenvector equations are exact. The inclusion in the column space of \\(M\\) is tested modulo \\(L_{k,N}\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020630N00014",
+    "start": 138,
+    "end": 140,
+    "name": "PeriodRingTheory.Col.anti",
+    "kind": "Lemma",
+    "title": "Weakening the precision of a column condition",
+    "body": "<p>For \\(k\\leq k'\\) one has \\(\\mathcal C_{k'}(M,s;c)\\subseteq\\mathcal C_k(M,s;c)\\) with the <a href=\"#X020630N00013\">column condition</a> at fixed \\(N,h\\).</p>",
+    "proof": "<p>Keep the norm bound, eigenvector equations and all witnesses \\(X_\\ell\\). The <a href=\"#X011439N00002\">lattice inclusion</a> \\(L_{k',N}\\subseteq L_{k,N}\\) gives the weaker error condition.</p>"
+  },
+  {
+    "id": "X020630N00015",
+    "start": 142,
+    "end": 146,
+    "name": "PeriodRingTheory.Eig.sum_mul",
+    "kind": "Lemma",
+    "title": "Summing products of complementary weights",
+    "body": "<p>Let \\(x_i,y_i\\in B\\) for \\(0\\leq i&lt;d\\) and let \\(a_i,b\\in\\mathbb Z\\). If \\(\\varphi^h(x_i)=p^{a_i}x_i\\) and \\(\\varphi^h(y_i)=p^{b-a_i}y_i\\) for each \\(i\\), then</p><div class=\"formula\">\\(\\varphi^h\\left(\\sum_i x_iy_i\\right)=p^b\\sum_i x_iy_i.\\)</div>",
+    "proof": "<p>For every \\(i\\), multiplicativity of \\(\\varphi^h\\) gives the product eigenvalue \\(p^{a_i}p^{b-a_i}=p^b\\), using the unit \\(p\\) for negative exponents. Additivity and distribution of the common scalar across the sum give the result.</p>"
+  },
+  {
+    "id": "X020630N00016",
+    "start": 148,
+    "end": 176,
+    "name": "PeriodRingTheory.exists_near_mat",
+    "kind": "Theorem",
+    "title": "Approximate divisibility of a paired matrix",
+    "body": "<p>Fix <a href=\"#X020630N00013\">column data</a> with \\(h&gt;0\\) and \\(M'M=j(t)^NI_d\\). Put \\(s_i^\\vee=Nh-s_i\\). For every \\(\\epsilon&gt;0\\) there is \\(k\\) such that if \\(E\\in\\mathcal C_k(M,s;c)\\) and \\(G^{\\mathsf T}\\in\\mathcal C_k((M')^{\\mathsf T},s^\\vee;c)\\), then some \\(\\Gamma\\in M_d(B)\\) satisfies</p><div class=\"formula\">\\(\\varphi^h(\\Gamma_{ij})=p^{s_j-s_i}\\Gamma_{ij},\\qquad \\lVert GE-t^N\\Gamma\\rVert\\leq\\epsilon.\\)</div>",
+    "proof": "<p>For entry \\((i,j)\\) use the <a href=\"#X016120N00051\">approximate divisibility theorem for one eigenvector</a> with weight \\(Nh-s_i+s_j\\), exponent \\(N\\) and tolerance \\(\\epsilon\\). Let \\(k_{ij}\\) be its required precision, put \\(k_0=\\sup_{i,j}k_{ij}\\) and choose the <a href=\"#X020630N00011\">common denominator exponent</a> \\(r\\) for \\(c,N\\). Take \\(k=k_0+r\\). The \\((i,j)\\) entry of \\(GE\\) has the desired input weight \\(Nh-s_i+s_j\\) since each summand is a product of an eigenvector of weight \\(Nh-s_i\\) and one of weight \\(s_j\\).</p><p>Fix \\(\\ell&lt;h\\). Write \\(A=\\sigma_\\ell(E)\\), \\(B_1=\\sigma_\\ell(G)\\), \\(R_1=A-MX\\) and \\(R_2=B_1-Y^{\\mathsf T}M'\\), with \\(R_1,R_2\\) entrywise in \\(L_{k,N}\\) by the two column conditions, transposing the second. Expanding and using \\(M'M=j(t)^NI_d\\) gives</p><div class=\"formula\">\\(\\sigma_\\ell(GE)=j(t)^NY^{\\mathsf T}X+R_2A+B_1R_1-R_2R_1.\\)</div><p>The first term lies entrywise in \\(\\operatorname{Fil}^N\\) by <a href=\"#X020630N00010\">period divisibility</a>. For the next two terms use the denominator bound on \\(A,B_1\\) and <a href=\"#X020630N00012\">the matrix product estimate</a>, noting that transpose preserves the supremum norm. For the last term use the same estimate with denominator exponent zero after weakening \\(R_2\\) to \\(L_{0,N}\\) and \\(R_1\\) to \\(L_{k_0,N}\\). Hence every entry of the sum lies in \\(L_{k_0,N}\\), in particular in its required \\(L_{k_{ij},N}\\).</p><p>The scalar theorem now gives \\(\\Gamma_{ij}\\) of weight \\(Nh-s_i+s_j-Nh=s_j-s_i\\) with entrywise error at most \\(\\epsilon\\). Taking the supremum proves the result.</p>"
+  },
+  {
+    "id": "X020630N00017",
+    "start": 178,
+    "end": 213,
+    "name": "PeriodRingTheory.Col.exists_step",
+    "kind": "Theorem",
+    "title": "Improving the comparison precision without moving far",
+    "body": "<p>Fix \\(h&gt;0\\), \\(M'M=j(t)^NI_d\\), \\(c\\geq1\\), and the <a href=\"#X020630N00013\">column conditions</a> with weights \\(s\\) and \\(s_i^\\vee=Nh-s_i\\). Assume for every \\(k\\geq0\\) and \\(\\delta&gt;0\\) there exist \\(E,G\\) with</p><div class=\"formula\">\\(E\\in\\mathcal C_k(M,s;c),\\qquad G^{\\mathsf T}\\in\\mathcal C_k((M')^{\\mathsf T},s^\\vee;c),\\qquad \\lVert EG-t^NI_d\\rVert\\leq\\delta.\\)</div><p>Then for each \\(\\epsilon&gt;0\\) there is a \\(k\\) such that every \\(F\\in\\mathcal C_k(M,s;c)\\) can be approximated to error at most \\(\\epsilon\\) by an \\(F'\\in\\mathcal C_{k'}(M,s;c)\\) at any prescribed \\(k'\\geq0\\).</p>",
+    "proof": "<p>Put \\(T=t^N\\) and \\(\\delta=\\lVert T\\rVert\\min\\{\\epsilon,1\\}/c&gt;0\\) by <a href=\"#X016120N00024\">nonvanishing of the period</a>. Choose \\(k\\) from <a href=\"#X020630N00016\">paired divisibility</a> at tolerance \\(\\delta\\). Let \\(r\\) be the <a href=\"#X020630N00011\">denominator exponent</a> for the bound \\(C_0=\\max\\{c^2,\\delta\\}/\\lVert T\\rVert\\) at filtration degree \\(N\\). Given \\(F,k'\\), choose \\(E,G\\) in the hypothesis at level \\(\\max\\{k,k'+r\\}\\) and tolerance \\(\\delta\\). By <a href=\"#X020630N00014\">weakening precision</a> and pairing \\(F\\) with \\(G\\), we get \\(\\Gamma\\) of entry weights \\(s_j-s_i\\) with \\(\\lVert GF-T\\Gamma\\rVert\\leq\\delta\\).</p><p>Set \\(F'=E\\Gamma\\). The identity</p><div class=\"formula\">\\(T(F-E\\Gamma)=E(GF-T\\Gamma)-(EG-TI_d)F\\)</div><p>and <a href=\"#X020630N00006\">scalar scaling</a> give \\(\\lVert F-E\\Gamma\\rVert\\leq c\\delta/\\lVert T\\rVert=\\min\\{\\epsilon,1\\}\\) by the ultrametric inequality. In particular \\(\\lVert E\\Gamma\\rVert\\leq\\max\\{\\lVert F\\rVert,1\\}\\leq c\\). Also \\(\\lVert T\\Gamma\\rVert\\leq\\max\\{\\lVert GF\\rVert,\\delta\\}\\leq\\max\\{c^2,\\delta\\}\\), whence \\(\\lVert\\Gamma\\rVert\\leq C_0\\).</p><p>The <a href=\"#X020630N00015\">complementary weight identity</a> gives the required column weights for \\(E\\Gamma\\). For \\(\\ell&lt;h\\), choose a comparison witness \\(X\\) for \\(E\\) at precision \\(k'+r\\). The witness \\(X\\sigma_\\ell(\\Gamma)\\) for \\(F'\\) has error</p><div class=\"formula\">\\(\\sigma_\\ell(E\\Gamma)-MX\\sigma_\\ell(\\Gamma)=(\\sigma_\\ell(E)-MX)\\sigma_\\ell(\\Gamma).\\)</div><p>The chosen denominator bound for \\(\\Gamma\\) and <a href=\"#X020630N00012\">the matrix product estimate</a> put this error entrywise in \\(L_{k',N}\\). This proves all three column conditions.</p>"
+  },
+  {
+    "id": "X020630N00018",
+    "start": 215,
+    "end": 265,
+    "name": "PeriodRingTheory.Col.exists_lim",
+    "kind": "Theorem",
+    "title": "Passing to an exact de Rham inclusion",
+    "body": "<p>Fix \\(h&gt;0\\), \\(M'M=MM'=j(t)^NI_d\\), \\(c\\geq1\\) and assume the <a href=\"#X020630N00017\">approximate products hypothesis</a> at all precisions and positive tolerances. For each \\(\\epsilon&gt;0\\) there exists \\(k\\) such that every \\(F\\in\\mathcal C_k(M,s;c)\\) has an approximation \\(F'\\) with</p><div class=\"formula\">\\(\\lVert F-F'\\rVert\\leq\\epsilon,\\qquad F'\\in\\mathcal C_{k'}(M,s;c)\\quad\\text{for all }k'\\geq0.\\)</div><p>For each \\(0\\leq\\ell&lt;h\\) there is \\(Z\\in M_d(D)\\) with \\(\\sigma_\\ell(F')=MZ\\).</p>",
+    "proof": "<p>For \\(n\\geq0\\) let \\(k_n\\) be the precision supplied by <a href=\"#X020630N00017\">the improvement step</a> for tolerance \\(\\epsilon/2^{n+1}\\). Take \\(k=k_0\\), set \\(F_0=F\\), and recursively choose \\(F_{n+1}\\) at precision \\(\\max\\{k_{n+1},n+1\\}\\) with</p><div class=\"formula\">\\(\\lVert F_n-F_{n+1}\\rVert\\leq\\epsilon/2^{n+1}.\\)</div><p>By <a href=\"#X020630N00014\">weakening</a> each \\(F_n\\) meets the next input condition. The geometric bound makes the sequence Cauchy. By <a href=\"#X020630N00005\">matrix completeness</a> it converges to \\(F'\\) with distance from \\(F\\) at most \\(\\sum_{n\\geq0}\\epsilon/2^{n+1}=\\epsilon\\). The bound \\(c\\) persists by continuity of the norm. So do the entrywise Frobenius equations by continuity of iterated Frobenius and scalar multiplication.</p><p>Fix \\(k'\\) and \\(\\ell&lt;h\\). Put \\(\\rho=\\lVert p\\rVert_B\\). Choose \\(n\\geq k'\\) large enough that \\(\\lVert F'-F_{n+1}\\rVert&lt;\\rho^{k'+N}\\). By the <a href=\"#X006711N00032\">iterated Frobenius estimate</a> and <a href=\"#X013735N00019\">comparison norm bound</a>, \\(\\sigma_\\ell(F'-F_{n+1})\\) lies entrywise in \\(L_{k',N}\\). Adding this difference to the comparison error of \\(F_{n+1}\\) at precision \\(k'\\) proves the column condition for \\(F'\\) at that precision.</p><p>To prove exact inclusion, use <a href=\"#X009115N00021\">integral approximation</a> entrywise on \\(M'\\) and take the largest denominator exponent \\(r\\), so that \\(p^rM'\\) lies entrywise in \\(L_{0,N}\\). Increasing any of the individual exponents to \\(r\\) is allowed since this additive group is stable under integer multiplication. For any \\(k'\\) choose \\(X\\) with \\(\\sigma_\\ell(F')-MX\\) in \\(M_d(L_{k'+r,N})\\). By <a href=\"#X020630N00012\">the product estimate</a>,</p><div class=\"formula\">\\(M'\\sigma_\\ell(F')-j(t)^NX\\in M_d(L_{k',N}).\\)</div><p>The subtracted term lies in \\(M_d(\\operatorname{Fil}^N)\\), hence in every \\(M_d(L_{k',N})\\). The <a href=\"#X009115N00033\">intersection criterion</a> now gives \\(M'\\sigma_\\ell(F')\\in M_d(\\operatorname{Fil}^N)\\). By <a href=\"#X020630N00010\">divisibility</a> write \\(M'\\sigma_\\ell(F')=j(t)^NZ\\). Left multiplication by \\(M\\) and \\(MM'=j(t)^NI_d\\) give \\(j(t)^N\\sigma_\\ell(F')=j(t)^NMZ\\). Cancel using <a href=\"#X020630N00009\">nonvanishing</a>, the <a href=\"#X009115N00031\">domain property</a> and <a href=\"#X020630N00001\">scalar cancellation</a>.</p>"
+  },
+  {
+    "id": "X020630N00019",
+    "start": 267,
+    "end": 347,
+    "name": "PeriodRingTheory.exists_of_col",
+    "kind": "Theorem",
+    "title": "Constructing an exact eigenbasis from approximate pairs",
+    "body": "<p>Let \\(h&gt;0\\), \\(MM'=j(t)^NI_d\\), \\(c\\geq1\\), \\(s_j\\in\\mathbb Z\\) and \\(s_j^\\vee=Nh-s_j\\). Assume that at every \\(k\\geq0\\) there are matrices \\(E,G\\) over \\(B\\) with the <a href=\"#X020630N00013\">column conditions</a> and estimate</p><div class=\"formula\">\\(E\\in\\mathcal C_k(M,s;c),\\qquad G^{\\mathsf T}\\in\\mathcal C_k((M')^{\\mathsf T},s^\\vee;c),\\qquad \\lVert GE-t^NI_d\\rVert\\leq\\lVert p\\rVert_B^k.\\)</div><p>Then some \\(E,G\\) satisfy \\(\\varphi^h(E_{ij})=p^{s_j}E_{ij}\\) and \\(GE=t^NI_d\\). Moreover, for each \\(\\ell&lt;h\\) there is an invertible \\(Z_\\ell\\in M_d(D)\\) with \\(\\sigma_\\ell(E)=MZ_\\ell\\).</p>",
+    "proof": "<p>Write \\(T=t^N\\), \\(T_+=j(t)^N\\). Both are nonzero by <a href=\"#X020630N00009\">nonvanishing</a>. By the <a href=\"#X009115N00031\">domain property</a> and <a href=\"#X020630N00002\">exact reversal</a> we also have \\(M'M=T_+I_d\\). For any precision \\(k\\) and tolerance \\(\\delta&gt;0\\), go to a level \\(n\\geq k\\) with \\(\\lVert p\\rVert_B^n\\leq\\delta\\) and use <a href=\"#X020630N00014\">weakening</a>. This gives the required column conditions with \\(\\lVert GE-TI_d\\rVert\\leq\\delta\\). The <a href=\"#X020630N00007\">approximate reversal estimate</a> then gives pairs with \\(\\lVert EG-TI_d\\rVert\\) as small as desired, because both matrix norms are bounded by \\(c\\).</p><p>Apply <a href=\"#X020630N00018\">the limit theorem</a> with \\(\\epsilon=\\lVert T\\rVert/(2c)\\), both to \\(M,s\\) and to \\((M')^{\\mathsf T},s^\\vee\\) with complementary matrix \\(M^{\\mathsf T}\\). In the second application transpose and interchange the pairs, since \\(G^{\\mathsf T}E^{\\mathsf T}=(EG)^{\\mathsf T}\\) and the norm is unchanged by transposition. Choose \\(E_0,G_0\\) at a common precision above both thresholds, with \\(\\lVert G_0E_0-TI_d\\rVert\\leq\\lVert T\\rVert/2\\). Obtain limits \\(E,F\\) within \\(\\epsilon\\) of \\(E_0,G_0^{\\mathsf T}\\) respectively, satisfying their column conditions at every precision and the exact inclusions</p><div class=\"formula\">\\(\\sigma_\\ell(E)=MZ,\\qquad \\sigma_\\ell(F)=(M')^{\\mathsf T}Z'\\)</div><p>for each \\(\\ell&lt;h\\), with \\(Z,Z'\\) depending on \\(\\ell\\).</p><p>The <a href=\"#X020630N00016\">paired approximation</a> now puts every entry of \\(F^{\\mathsf T}E\\) arbitrarily close to multiples of \\(T\\). Since <a href=\"#X013735N00006\">the principal ideal is closed</a>, write \\(F^{\\mathsf T}E=T\\Gamma\\). The identity</p><div class=\"formula\">\\(T(I_d-\\Gamma)=(G_0^{\\mathsf T}-F)^{\\mathsf T}E+G_0(E_0-E)-(G_0E_0-TI_d)\\)</div><p>bounds the right side by \\(\\lVert T\\rVert/2\\) using the ultrametric inequality and \\(c\\epsilon=\\lVert T\\rVert/2\\). By <a href=\"#X020630N00006\">scalar scaling</a>, \\(\\lVert I_d-\\Gamma\\rVert\\leq1/2\\). Thus \\(\\Gamma\\) is invertible by the geometric series in the <a href=\"#X020630N00005\">complete matrix ring</a>. Set \\(G=\\Gamma^{-1}F^{\\mathsf T}\\). This gives \\(GE=TI_d\\), and \\(E\\) has the required weights by its column conditions.</p><p>It remains to check that \\(Z\\) is invertible. By <a href=\"#X020630N00008\">the cyclotomic relation</a> and induction, \\(\\sigma_\\ell(t)=p^\\ell j(t)\\). Apply \\(\\sigma_\\ell\\) to \\(F^{\\mathsf T}E=T\\Gamma\\) and use the two exact inclusions to obtain</p><div class=\"formula\">\\(T_+(Z')^{\\mathsf T}Z=(Z')^{\\mathsf T}M'MZ=p^{\\ell N}T_+\\sigma_\\ell(\\Gamma).\\)</div><p>Cancel \\(T_+\\) by <a href=\"#X020630N00001\">scalar cancellation</a>. The right side after cancellation is invertible since <a href=\"#X009115N00007\">\\(p\\) is a unit in \\(D\\)</a> and \\(\\Gamma\\) is invertible. Thus \\(\\det((Z')^{\\mathsf T})\\det Z\\) is a unit, implying that \\(\\det Z\\) is a unit. This proves the desired invertibility for each \\(\\ell\\).</p>"
   }
 ]

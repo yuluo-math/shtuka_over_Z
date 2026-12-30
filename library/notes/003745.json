@@ -5,8 +5,8 @@
     "end": 14,
     "name": "PCurvatureTheory.Hull.Jet",
     "kind": "Notation",
-    "title": "Jets with a separate bound in each variable",
-    "body": "<p>For output indices m, variables σ, a width W and a coefficient type R, a jet is an array x(μ,k) with μ ∈ m and k an assignment of an integer 0 ≤ kₛ &lt; W to each s ∈ σ. Each entry belongs to R. The width bounds each component of the multi-index separately.</p>",
+    "title": "Jets with separate degree bounds",
+    "body": "<p>Let \\(m\\) index the outputs and \\(\\sigma\\) the variables. For a width \\(W\\in\\mathbb N\\) write \\(D_W=\\{0,\\ldots,W-1\\}^{\\sigma}\\). A jet over a set \\(R\\) is an array</p><div class=\"formula\">\\(J_W(R)=\\{x\\colon m\\times D_W\\to R\\}.\\)</div><p>Thus the entry \\(x(\\mu,k)\\) has one exponent \\(k_s&lt;W\\) for each variable \\(s\\). The width bounds each exponent separately.</p>",
     "proof": ""
   },
   {
@@ -15,8 +15,8 @@
     "end": 26,
     "name": "PCurvatureTheory.Hull.Box",
     "kind": "Definition",
-    "title": "The data defining a box of polynomial jets",
-    "body": "<p>A box for m outputs and variables σ specifies finite sets I of tests and J of polynomials, a map m → J selecting an output polynomial, a nonnegative degree allowance for each (j,s), and a common nonnegative size bound. For each test i it also specifies a complex center and a strictly positive radius in each variable, and a nonnegative bound for that test.</p>",
+    "title": "Polynomial tests on a family of polydiscs",
+    "body": "<p>A box \\(B\\) for outputs \\(m\\) and variables \\(\\sigma\\) has finite sets \\(I\\) of tests and \\(J\\) of polynomials, and a map \\(o\\colon m\\to J\\) selecting an output polynomial. It prescribes nonnegative real degree allowances \\(d_{js}\\) and a common nonnegative real size \\(S\\). Each \\(i\\in I\\) specifies a center \\((z_{is})_{s\\in\\sigma}\\) in \\(\\mathbb C^\\sigma\\), strictly positive real radii \\(r_{is}\\), and a nonnegative real bound \\(M_i\\). The radii describe the polydisc on which test \\(i\\) will be imposed.</p>",
     "proof": ""
   },
   {
@@ -25,8 +25,8 @@
     "end": 33,
     "name": "PCurvatureTheory.Hull.Box.body",
     "kind": "Definition",
-    "title": "Which jets belong to the body of a box",
-    "body": "<p>Fix a <a href=\"#X003745N00002\">box</a>, a complex matrix A indexed by I and J, a width W and an integer scale N ≥ 0. A complex <a href=\"#X003745N00001\">jet</a> belongs to the body if one family of complex polynomials fⱼ realizes all its entries and satisfies the following bounds.</p><ol><li>In each variable s the degree of fⱼ is at most N times the prescribed degree allowance. Every coefficient has norm at most size<sup>N</sup>.</li><li>On the closed polydisc of test i, the absolute value of ∑ⱼ Aᵢⱼ fⱼ is at most boundᵢ<sup>N</sup>.</li><li>The entry at (μ,k) is the coefficient of the monomial with exponent k in the polynomial selected by μ.</li></ol>",
+    "title": "The body of a box",
+    "body": "<p>For a <a href=\"#X003745N00002\">box</a> with \\(\\sigma\\) finite, a complex matrix \\(A=(A_{ij})_{I\\times J}\\) and integers \\(W,N\\ge0\\), define \\(\\mathcal B_B(A,W,N)\\subseteq J_W(\\mathbb C)\\) by the following existence requirement. A single family \\(f_j\\in\\mathbb C[X_s:s\\in\\sigma]\\) must realize the <a href=\"#X003745N00001\">jet</a> by \\(x(\\mu,k)=[X^k]f_{o(\\mu)}\\) and satisfy, for every \\(j,s\\) and every monomial \\(X^\\nu\\),</p><div class=\"formula\">\\(\\deg_{X_s}f_j\\le d_{js}N,\\qquad \\lvert[X^\\nu]f_j\\rvert\\le S^N.\\)</div><p>For every \\(i\\in I\\) and every \\(z\\) with \\(\\lvert z_s-z_{is}\\rvert\\le r_{is}\\) for all \\(s\\) it must also satisfy</p><div class=\"formula\">\\(\\left\\lvert\\sum_{j\\in J}A_{ij} f_j(z)\\right\\rvert\\le M_i^N.\\)</div><p>The coefficient bound applies even to monomials outside the recorded jet.</p>",
     "proof": ""
   },
   {
@@ -35,8 +35,8 @@
     "end": 35,
     "name": "PCurvatureTheory.Hull.Low",
     "kind": "Definition",
-    "title": "Integral vectors with bounded house",
-    "body": "<p>A vector over the number field F is low at bound r if each coordinate is integral over ℤ and its house is at most r. The latter bound is simultaneous over the complex embeddings of F.</p>",
+    "title": "Integral vectors of bounded house",
+    "body": "<p>For a number field \\(F\\), a set \\(\\kappa\\) and \\(r\\in\\mathbb R\\), call \\(v\\in F^\\kappa\\) low at \\(r\\) if each \\(v_k\\) is integral over \\(\\mathbb Z\\) and has house at most \\(r\\). Thus \\(\\lvert\\iota(v_k)\\rvert\\le r\\) for every complex embedding \\(\\iota\\) and every coordinate \\(k\\).</p>",
     "proof": ""
   },
   {
@@ -46,7 +46,7 @@
     "name": "PCurvatureTheory.Hull.hull",
     "kind": "Definition",
     "title": "The arithmetic hull of a complex set",
-    "body": "<p>Fix a finite coordinate set, an embedding ι of the number field F into ℂ, a complex set B, real parameters L and a, and a natural number N. Form the F-linear span of all <a href=\"#X003745N00004\">integral vectors of house at most exp(aN)</a> for which there exists b ∈ B with</p><div class=\"formula\">‖ι(v) − exp(aN)b‖ ≤ exp((a − L)N).</div><p>This span is the hull. The approximation requirement is imposed on the generating vectors.</p>",
+    "body": "<p>Fix a finite coordinate set \\(\\kappa\\), an embedding \\(\\iota\\colon F\\to\\mathbb C\\) of a number field, \\(B\\subseteq\\mathbb C^\\kappa\\), \\(L,a\\in\\mathbb R\\) and \\(N\\ge0\\) integral. The hull \\(\\mathcal H_\\iota(B,L,a,N)\\) is the \\(F\\)-span of the vectors \\(v\\in F^\\kappa\\) <a href=\"#X003745N00004\">low at \\(e^{aN}\\)</a> for which some \\(b\\in B\\) satisfies</p><div class=\"formula\">\\(\\lVert\\iota(v)-e^{aN}b\\rVert_\\infty\\le e^{(a-L)N}.\\)</div><p>The bound on the house and the approximation condition select the generators before taking the span.</p>",
     "proof": ""
   },
   {
@@ -55,8 +55,8 @@
     "end": 41,
     "name": "PCurvatureTheory.Hull.Box.hull",
     "kind": "Definition",
-    "title": "The arithmetic hull associated to a box",
-    "body": "<p>Take a <a href=\"#X003745N00002\">box</a> with finite output and variable sets, a matrix A over F and an embedding ι into ℂ. For width factor w and scale N use the <a href=\"#X003745N00003\">body</a> with matrix ι(A), width wN and scale N. The <a href=\"#X003745N00005\">arithmetic hull</a> of that set at L,a,N is the subspace of F-valued jets denoted here by Z(A,a,N), with the remaining data understood.</p>",
+    "title": "The arithmetic hull of a box",
+    "body": "<p>Let \\(m,\\sigma\\) be finite and let \\(B\\) be a <a href=\"#X003745N00002\">box</a>. Given an embedding \\(\\iota\\colon F\\to\\mathbb C\\), \\(A\\in F^{I\\times J}\\), \\(w,N\\in\\mathbb N\\) and \\(L,a\\in\\mathbb R\\), define</p><div class=\"formula\">\\(Z_B(A,w,L,a,N)=\\mathcal H_\\iota\\!\\left(\\mathcal B_B(\\iota(A),wN,N),L,a,N\\right)\\subseteq J_{wN}(F).\\)</div><p>Thus the <a href=\"#X003745N00003\">body</a> has width proportional to the scale, and we apply the <a href=\"#X003745N00005\">arithmetic hull</a> at that same scale. When the remaining data are fixed abbreviate this space to \\(Z(A,a,N)\\).</p>",
     "proof": ""
   },
   {
@@ -65,8 +65,8 @@
     "end": 43,
     "name": "PCurvatureTheory.Hull.Small",
     "kind": "Definition",
-    "title": "Coefficients of sublinear logarithmic height",
-    "body": "<p>A sequence a of elements of F is small along a filter 𝒰 on the natural numbers when its logarithmic height divided by N tends to zero along 𝒰.</p>",
+    "title": "Sublinear logarithmic height",
+    "body": "<p>A sequence \\(a\\colon\\mathbb N\\to F\\) in the number field is small along a filter \\(\\mathcal U\\) on \\(\\mathbb N\\) if</p><div class=\"formula\">\\(\\lim_{N\\to\\mathcal U}\\frac{h_1(a(N))}{N}=0,\\)</div><p>where \\(h_1\\) denotes logarithmic height. This condition allows the coefficients of a matrix to vary with the scale.</p>",
     "proof": ""
   },
   {
@@ -75,8 +75,8 @@
     "end": 48,
     "name": "PCurvatureTheory.Hull.Orthogonal",
     "kind": "Definition",
-    "title": "An orthogonality condition controlling cancellation",
-    "body": "<p>Fix a filter 𝒰, an embedding ι of F into ℂ and finitely many complex sequences cₗ. Orthogonality here first requires a common C such that eventually, for every l, exp(−CN) ≤ |cₗ(N)| ≤ exp(CN).</p><p>For every choice of <a href=\"#X003745N00007\">small</a> coefficient sequences aₗ in F and every ε &gt; 0, eventually along 𝒰 each term ι(aₗ(N))cₗ(N) has absolute value at most exp(εN) times the absolute value of the sum over all indices. In particular, a vanishing sum then forces each term to vanish.</p>",
+    "title": "Orthogonality against coefficients of small height",
+    "body": "<p>For a finite set \\(\\Lambda\\), a filter \\(\\mathcal U\\) on \\(\\mathbb N\\) and an embedding \\(\\iota\\colon F\\to\\mathbb C\\), call complex sequences \\(c_\\ell(N)\\) orthogonal if two conditions hold. First, some common \\(C\\in\\mathbb R\\) satisfies \\(e^{-CN}\\le\\lvert c_\\ell(N)\\rvert\\le e^{CN}\\) for every \\(\\ell\\) eventually along \\(\\mathcal U\\). Second, for every family of <a href=\"#X003745N00007\">small sequences</a> \\(a_\\ell\\) and every \\(\\varepsilon&gt;0\\), eventually for all \\(\\ell\\)</p><div class=\"formula\">\\(\\lvert\\iota(a_\\ell(N))c_\\ell(N)\\rvert\\le e^{\\varepsilon N}\\left\\lvert\\sum_{k\\in\\Lambda}\\iota(a_k(N))c_k(N)\\right\\rvert.\\)</div><p>In particular, at these scales a vanishing sum forces every summand to vanish.</p>",
     "proof": ""
   },
   {
@@ -85,8 +85,8 @@
     "end": 51,
     "name": "PCurvatureTheory.Hull.Near",
     "kind": "Definition",
-    "title": "Approximation up to an auxiliary subspace",
-    "body": "<p>Fix a finite coordinate set and an embedding ι of F into ℂ. A set S is near an F-subspace Z with errors r and d if a single complex subspace E of dimension at most d works for every x ∈ S. Each x must be within norm distance r of some vector in the sum of E and the complex span of ι(Z).</p>",
+    "title": "Approximation with a bounded loss of dimension",
+    "body": "<p>Let \\(\\kappa\\) be finite, \\(\\iota\\colon F\\to\\mathbb C\\), \\(S\\subseteq\\mathbb C^\\kappa\\), \\(Z\\le F^\\kappa\\) and \\(r,d\\in\\mathbb R\\). Write \\(\\operatorname{Near}_\\iota(S,Z;r,d)\\) if there is a complex subspace \\(E\\le\\mathbb C^\\kappa\\) of dimension at most \\(d\\) such that each \\(x\\in S\\) admits</p><div class=\"formula\">\\(z\\in\\operatorname{span}_{\\mathbb C}\\iota(Z)+E,\\qquad \\lVert x-z\\rVert_\\infty\\le r.\\)</div><p>One auxiliary subspace must work for the entire set \\(S\\).</p>",
     "proof": ""
   },
   {
@@ -96,7 +96,7 @@
     "name": "PCurvatureTheory.Hull.lattice",
     "kind": "Definition",
     "title": "The integral lattice of a subspace",
-    "body": "<p>Given an F-linear subspace Z of an array space over a number field F, take all arrays with entries in 𝒪<sub>F</sub> whose images in F belong to Z. This is the lattice used to test congruences.</p>",
+    "body": "<p>For \\(Z\\le F^\\kappa\\) define \\(\\mathcal L(Z)\\) to consist of all vectors in \\(\\mathcal O_F^\\kappa\\) whose coordinatewise images in \\(F\\) belong to \\(Z\\). This is the lattice whose images will be compared modulo ideals.</p>",
     "proof": ""
   },
   {
@@ -105,8 +105,8 @@
     "end": 56,
     "name": "PCurvatureTheory.Hull.length",
     "kind": "Definition",
-    "title": "Logarithmic size of the reduced image",
-    "body": "<p>Given an ideal 𝔞 of 𝒪<sub>F</sub>, an integral matrix f with finitely many columns and a subspace Z in its source, apply f to the <a href=\"#X003745N00010\">lattice of Z</a> and reduce the resulting vectors coordinatewise modulo 𝔞. The length in this definition is the natural logarithm of the natural cardinality of that image.</p>",
+    "title": "Logarithmic size of a reduced image",
+    "body": "<p>For finite \\(\\kappa\\), a subspace \\(Z\\le F^\\kappa\\), an ideal \\(\\mathfrak a\\subseteq\\mathcal O_F\\) and \\(f\\in M_{\\Lambda\\times\\kappa}(\\mathcal O_F)\\) define</p><div class=\"formula\">\\(\\ell_{\\mathfrak a}(f,Z)=\\log\\#\\{fv\\bmod\\mathfrak a:v\\in\\mathcal L(Z)\\}.\\)</div><p>Reduction is coordinatewise after applying \\(f\\) to the <a href=\"#X003745N00010\">integral lattice</a>. Here \\(\\#\\) is the natural cardinality, with value zero for an infinite set. The logarithm is the natural logarithm with \\(\\log 0=0\\).</p>",
     "proof": ""
   },
   {
@@ -115,8 +115,8 @@
     "end": 59,
     "name": "PCurvatureTheory.Hull.onJets",
     "kind": "Definition",
-    "title": "A matrix acting on each jet coefficient",
-    "body": "<p>For a matrix f from the output indices m to Λ and a <a href=\"#X003745N00001\">jet</a> of width W in a finite variable set, put a copy of f on every diagonal block indexed by a multi-index. Distinct multi-indices do not mix, and f acts on the output coordinate in each block.</p>",
+    "title": "Extending a matrix to jets",
+    "body": "<p>For a finite variable set \\(\\sigma\\), \\(W\\ge0\\) and a matrix \\(f=(f_{\\lambda\\mu})\\) over a set with zero, define \\(f_W\\) on the <a href=\"#X003745N00001\">jet indices</a> by</p><div class=\"formula\">\\((f_W)_{(\\lambda,k),(\\mu,l)}=\\begin{cases}f_{\\lambda\\mu}&amp;k=l,\\\\0&amp;k\\ne l.\\end{cases}\\)</div><p>It has one diagonal block \\(f\\) for each multi-index. Whenever matrix multiplication is defined, the operation applies \\(f\\) separately to the outputs at each exponent.</p>",
     "proof": ""
   },
   {
@@ -125,8 +125,8 @@
     "end": 62,
     "name": "PCurvatureTheory.Hull.Congruent",
     "kind": "Definition",
-    "title": "One direction of a congruence between subspaces",
-    "body": "<p>To compare Z with Z′ modulo 𝔞 at loss d, choose a subspace Y ⊆ Z with dim Z ≤ dim Y + d. For each vector in the <a href=\"#X003745N00010\">lattice</a> of Y there must exist a vector in the lattice of Z′ congruent to it in every coordinate modulo 𝔞. This condition has a direction. To reverse it one must supply a new comparison.</p>",
+    "title": "Congruence with a permitted loss of dimension",
+    "body": "<p>For \\(Z,Z'\\le F^\\kappa\\), an ideal \\(\\mathfrak a\\subseteq\\mathcal O_F\\) and \\(d\\in\\mathbb R\\) write \\(Z\\preceq_{\\mathfrak a,d} Z'\\) if some \\(Y\\le Z\\) satisfies \\(\\dim_F Z\\le\\dim_F Y+d\\) and for each \\(v\\in\\mathcal L(Y)\\) there exists \\(v'\\in\\mathcal L(Z')\\) with</p><div class=\"formula\">\\(v_k-v'_k\\in\\mathfrak a\\qquad(k\\in\\kappa).\\)</div><p>The dimension here is the finite rank, taken as zero for infinite rank. Only the first space may be shrunk before comparing <a href=\"#X003745N00010\">lattices</a>. The reverse comparison is a separate condition.</p>",
     "proof": ""
   },
   {
@@ -135,8 +135,8 @@
     "end": 65,
     "name": "PCurvatureTheory.Hull.lucas",
     "kind": "Definition",
-    "title": "Spreading a jet over residue classes",
-    "body": "<p>Given a subspace Z of width W, a natural number p, a ℚ-automorphism φ of F and a target width W′, take the span of the following width-W′ jets. Choose a residue vector i with all coordinates in the range 0,…,p−1 and a jet z in Z. At (μ,k) sum φ(z(μ,l)) over the source indices l satisfying kₛ = iₛ + p lₛ for every s. An empty sum gives zero. This defines the operation called Lucas in the source.</p>",
+    "title": "The Lucas operation on jets",
+    "body": "<p>Let \\(\\sigma\\) be finite, \\(Z\\le J_W(F)\\), \\(p,W'\\in\\mathbb N\\) and \\(\\phi\\in\\operatorname{Aut}_{\\mathbb Q}(F)\\). Define \\(\\operatorname{Lucas}_{p,\\phi,W'}(Z)\\le J_{W'}(F)\\) as the span of the jets obtained by choosing \\(i\\in D_p\\) and \\(z\\in Z\\) and putting</p><div class=\"formula\">\\(v(\\mu,k)=\\sum_{\\substack{l\\in D_W\\\\ k_s=i_s+p l_s\\ \\forall s}}\\phi(z(\\mu,l)).\\)</div><p>This places the conjugated input coefficients at exponent vectors in a prescribed residue class. An empty sum contributes zero.</p>",
     "proof": ""
   },
   {
@@ -145,8 +145,8 @@
     "end": 77,
     "name": "PCurvatureTheory.Hull.PartOne",
     "kind": "Definition",
-    "title": "Theorem K, first part. Separating summands",
-    "body": "<p>Fix an ultrafilter 𝒰 tending to infinity and an <a href=\"#X003745N00008\">orthogonal</a> family c indexed by a finite set Λ. For each ε &gt; 0 there must exist δ &gt; 0 working for all the following data. Put d = |σ|. Take two boxes with output indices m and Λ × m, the same variables σ, and matrices A(N) and A′(N) with <a href=\"#X003745N00007\">small</a> entries. Fix w,L and real a &lt; a′, R′ &lt; R.</p><p>For each jet b of the second <a href=\"#X003745N00003\">body</a> at width wN, let Tₗ(b) be its l-th block times cₗ(N). Suppose that eventually along 𝒰 the set of sums ∑ₗ Tₗ(b) is <a href=\"#X003745N00009\">near</a> the first <a href=\"#X003745N00006\">hull</a> Z(A(N),a,N) with errors exp(−RN), δN<sup>d</sup>. Then eventually the set of individual terms Tₗ(b), for all b and l together, must be near Z(A(N),a′,N) with errors exp(−R′N), εN<sup>d</sup>.</p>",
+    "title": "Theorem K on separation of summands",
+    "body": "<p>Fix \\(F,\\iota\\) and finite \\(m,\\sigma\\) as in <a href=\"#X003745N00006\">the box hull</a>, and write \\(d=\\#\\sigma\\). The first assertion of Theorem K has the following quantifiers. Given any ultrafilter \\(\\mathcal U\\) tending to infinity, finite \\(\\Lambda\\), <a href=\"#X003745N00008\">orthogonal family</a> \\(c_\\ell(N)\\) and \\(\\varepsilon&gt;0\\), there exists \\(\\delta&gt;0\\) working for all the data below.</p><p>Take boxes \\(B,B'\\) with variables \\(\\sigma\\) and outputs \\(m,\\Lambda\\times m\\) respectively. Let their matrices \\(A(N),A'(N)\\) have <a href=\"#X003745N00007\">small entries</a> along \\(\\mathcal U\\). Choose \\(w\\in\\mathbb N\\) and real \\(L,a,a',R,R'\\) with \\(a&lt;a'\\) and \\(R'&lt;R\\). For \\(b\\) in the <a href=\"#X003745N00003\">body</a> \\(\\mathcal B_{B'}(\\iota(A'(N)),wN,N)\\) put</p><div class=\"formula\">\\(T_\\ell(b)(\\mu,k)=c_\\ell(N)b((\\ell,\\mu),k).\\)</div><p>Suppose that eventually along \\(\\mathcal U\\) the set of sums \\(\\sum_\\ell T_\\ell(b)\\) is <a href=\"#X003745N00009\">near</a> \\(Z_B(A(N),w,L,a,N)\\) with errors \\((e^{-RN},\\delta N^d)\\). Then eventually along \\(\\mathcal U\\) the set of individual terms \\(T_\\ell(b)\\) for all \\(b,\\ell\\) together is near \\(Z_B(A(N),w,L,a',N)\\) with errors \\((e^{-R'N},\\varepsilon N^d)\\).</p>",
     "proof": ""
   },
   {
@@ -155,8 +155,8 @@
     "end": 87,
     "name": "PCurvatureTheory.Hull.PartTwo",
     "kind": "Definition",
-    "title": "Theorem K, second part. Conjugating the coefficients",
-    "body": "<p>For fixed box data, A,w,L and a &lt; a′, write Z for the <a href=\"#X003745N00006\">hull</a> at A,a and Z′ for the hull at τ(A),a′, where τ is a ℚ-automorphism of F. Take any integral matrix f with columns indexed by m and finitely many rows, and set f′ = τ(f). Let d = |σ| and ε &gt; 0.</p><p>For all large N, the rank of the image of Z under the <a href=\"#X003745N00012\">jet matrix of f</a> must be at most the corresponding rank for Z′ and f′ plus εN<sup>d</sup>. For each nonzero ideal 𝔞 and real h, the <a href=\"#X003745N00011\">length</a> of the first image modulo 𝔞 raised to the natural floor of hN must eventually be at most the second length plus εN<sup>d+1</sup>. The threshold for this second bound may depend on 𝔞 and h.</p>",
+    "title": "Theorem K on conjugating the coefficients",
+    "body": "<p>For a number field \\(F\\), embedding \\(\\iota\\), finite \\(m,\\sigma\\), fixed box \\(B\\), matrix \\(A\\) over \\(F\\), \\(w\\in\\mathbb N\\) and \\(L,a,a'\\in\\mathbb R\\) with \\(a&lt;a'\\), choose any \\(\\tau\\in\\operatorname{Aut}_{\\mathbb Q}(F)\\) and any integral matrix \\(f\\) with columns indexed by \\(m\\) and finitely many rows. Put \\(d=\\#\\sigma\\), \\(W=wN\\), \\(f'=\\tau(f)\\) and use the <a href=\"#X003745N00006\">hulls</a></p><div class=\"formula\">\\(Z_N=Z_B(A,w,L,a,N),\\qquad Z'_N=Z_B(\\tau(A),w,L,a',N).\\)</div><p>The second assertion requires that for every \\(\\varepsilon&gt;0\\) and all sufficiently large \\(N\\) the <a href=\"#X003745N00012\">induced jet matrices</a> satisfy</p><div class=\"formula\">\\(\\dim_F f_W(Z_N)\\le\\dim_F f'_W(Z'_N)+\\varepsilon N^d.\\)</div><p>In addition, for every nonzero ideal \\(\\mathfrak a\\subseteq\\mathcal O_F\\) and \\(h\\in\\mathbb R\\), put \\(q_N=\\max(0,\\lfloor hN\\rfloor)\\). For all sufficiently large \\(N\\), now allowing the threshold to depend on \\(\\mathfrak a,h\\), the <a href=\"#X003745N00011\">lengths</a> must satisfy</p><div class=\"formula\">\\(\\ell_{\\mathfrak a^{q_N}}(f_W,Z_N)\\le\\ell_{\\mathfrak a^{q_N}}(f'_W,Z'_N)+\\varepsilon N^{d+1}.\\)</div>",
     "proof": ""
   },
   {
@@ -165,8 +165,8 @@
     "end": 96,
     "name": "PCurvatureTheory.Hull.PartThree",
     "kind": "Definition",
-    "title": "Theorem K, third part. Congruences for a Frobenius lift",
-    "body": "<p>Fix an ultrafilter 𝒰 tending to infinity, box data, A,w,L, a &lt; a′ and ε &gt; 0. There must exist h &gt; 0 such that the following holds for every sufficiently large prime p, every prime ideal 𝔭 above p, and every ℚ-automorphism φ of F with φ(x) ≡ x<sup>p</sup> modulo 𝔭 for all integral x.</p><p>Take any t &gt; 0 and set n = ⌊tN⌋. For a parameter b let D(b) be the <a href=\"#X003745N00014\">Lucas image</a> of the hull Z(A,b,n) in width wpn, and put U(b) = Z(φ(A),b,pn). Eventually along 𝒰 the <a href=\"#X003745N00013\">directed congruences</a> from D(a) to U(a′) and from U(a) to D(a′) must both hold modulo 𝔭<sup>⌊hn⌋</sup>, with loss ε(pn)<sup>|σ|</sup>. Notice the increase from a to a′ in each direction.</p>",
+    "title": "Theorem K on congruences for Frobenius lifts",
+    "body": "<p>Fix a number field \\(F\\) and embedding \\(\\iota\\), finite \\(m,\\sigma\\), an ultrafilter \\(\\mathcal U\\) tending to infinity, a box \\(B\\), matrix \\(A\\) over \\(F\\), \\(w\\in\\mathbb N\\), real \\(L,a,a'\\) with \\(a&lt;a'\\) and \\(\\varepsilon&gt;0\\). The third assertion requires some \\(h&gt;0\\) with the following property for every sufficiently large prime \\(p\\), every prime ideal \\(\\mathfrak p\\subseteq\\mathcal O_F\\) above \\(p\\) and every \\(\\phi\\in\\operatorname{Aut}_{\\mathbb Q}(F)\\) satisfying \\(\\phi(x)\\equiv x^p\\pmod{\\mathfrak p}\\) for every \\(x\\in\\mathcal O_F\\).</p><p>For each \\(t&gt;0\\) put \\(n=\\lfloor tN\\rfloor\\). Form the <a href=\"#X003745N00014\">Lucas image</a> and the conjugated hull</p><div class=\"formula\">\\(D(b)=\\operatorname{Lucas}_{p,\\phi,wpn}(Z_B(A,w,L,b,n)),\\qquad U(b)=Z_B(\\phi(A),w,L,b,pn).\\)</div><p>With \\(\\mathfrak b=\\mathfrak p^{\\lfloor hn\\rfloor}\\) and \\(e=\\varepsilon(pn)^{\\#\\sigma}\\), the two <a href=\"#X003745N00013\">directed congruences</a></p><div class=\"formula\">\\(D(a)\\preceq_{\\mathfrak b,e} U(a'),\\qquad U(a)\\preceq_{\\mathfrak b,e} D(a')\\)</div><p>must hold eventually along \\(\\mathcal U\\). The allowance increases from \\(a\\) to \\(a'\\) in each direction.</p>",
     "proof": ""
   },
   {
@@ -176,7 +176,7 @@
     "name": "PCurvatureTheory.Hull.TheoremK",
     "kind": "Definition",
     "title": "The three assertions of Theorem K",
-    "body": "<p>For every number field F Galois over ℚ, every nonreal embedding ι of F into ℂ, every finite output set m and every nonempty finite variable set σ with decidable equality, Theorem K requires <a href=\"#X003745N00015\">separation of summands</a>, <a href=\"#X003745N00016\">comparison under conjugation</a> and <a href=\"#X003745N00017\">the two congruences at a Frobenius lift</a>.</p>",
+    "body": "<p>Theorem K denotes the following proposition. For every number field \\(F\\) Galois over \\(\\mathbb Q\\), every nonreal embedding \\(\\iota\\colon F\\to\\mathbb C\\), every finite output set \\(m\\) and every nonempty finite variable set \\(\\sigma\\) with decidable equality, one has <a href=\"#X003745N00015\">separation of summands</a>, <a href=\"#X003745N00016\">comparison under conjugation</a> and <a href=\"#X003745N00017\">both congruences at a Frobenius lift</a>. This formulation fixes the common hypotheses for all three assertions.</p>",
     "proof": ""
   }
 ]

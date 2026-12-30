@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X003792N00001",
+    "start": 9,
+    "end": 12,
+    "name": "PeriodRingTheory.TriSplit",
+    "kind": "Definition",
+    "title": "A common block triangular splitting",
+    "body": "<p>Let \\(B\\) be a commutative ring, \\(d\\geq0\\) and \\(a:\\{0,\\ldots,d-1\\}\\to\\mathbb N\\) a system of block labels. A matrix \\(U\\) is block upper triangular for \\(a\\) if \\(U_{ij}=0\\) whenever \\(a(i)&gt;a(j)\\). We say that \\(W\\in M_d(B)\\) admits a block triangular splitting if there is a block upper triangular \\(P\\in M_d(B)\\) with \\(\\det P\\in B^\\times\\) such that</p><div class=\"formula\">\\(U g(W)=W\\quad\\Longrightarrow\\quad U g(P)=P\\)</div><p>for every ring endomorphism \\(g\\) of \\(B\\) acting entrywise and every block upper triangular \\(U\\). The same \\(P\\) must work for all such pairs \\((g,U)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003792N00002",
+    "start": 16,
+    "end": 30,
+    "name": "PeriodRingTheory.TriSplit.of_lower",
+    "kind": "Lemma",
+    "title": "Splitting a matrix with identity upper blocks",
+    "body": "<p>Let \\(W\\in M_d(B)\\) satisfy \\(W_{ij}=\\delta_{ij}\\) whenever \\(a(i)\\leq a(j)\\). Then \\(W\\) admits a <a href=\"#X003792N00001\">block triangular splitting</a>, with \\(P=1\\).</p>",
+    "proof": "<p>Let \\(U\\) be block upper triangular and \\(Ug(W)=W\\). We prove \\(U_{ij}=\\delta_{ij}\\) for every fixed row \\(i\\) by descending induction on the label \\(a(j)\\). If \\(a(j)&lt;a(i)\\), both entries are zero. Otherwise we have</p><div class=\"formula\">\\(\\delta_{ij}=W_{ij}=\\sum_{\\ell}U_{i\\ell}g(W_{\\ell j}).\\)</div><p>For \\(a(\\ell)\\leq a(j)\\) the entry \\(W_{\\ell j}\\) is \\(\\delta_{\\ell j}\\). For \\(a(\\ell)&gt;a(j)\\) induction gives \\(U_{i\\ell}=\\delta_{i\\ell}=0\\) since \\(a(i)\\leq a(j)&lt;a(\\ell)\\). The sum therefore equals \\(U_{ij}\\). This proves \\(U=1\\), so \\(Ug(1)=1\\) for every allowed pair. The identity matrix is block upper triangular with unit determinant.</p>"
+  },
+  {
+    "id": "X003792N00003",
+    "start": 32,
+    "end": 37,
+    "name": "PeriodRingTheory.TriSplit.of_perm",
+    "kind": "Lemma",
+    "title": "Permuting the columns of the input",
+    "body": "<p>For a permutation \\(\\sigma\\) of the index set put \\(W^\\sigma_{ij}=W_{i,\\sigma(j)}\\). If \\(W^\\sigma\\) admits a <a href=\"#X003792N00001\">block triangular splitting</a>, then so does \\(W\\).</p>",
+    "proof": "<p>Let \\(P\\) witness the property for \\(W^\\sigma\\). If \\(Ug(W)=W\\), reading the \\((i,\\sigma(j))\\) entry shows \\((Ug(W^\\sigma))_{ij}=W^\\sigma_{ij}\\) for every \\(i,j\\). Thus for every allowed \\(g,U\\) the property of \\(P\\) yields \\(Ug(P)=P\\). Its triangularity and determinant are unchanged.</p>"
+  },
+  {
+    "id": "X003792N00004",
+    "start": 39,
+    "end": 49,
+    "name": "PeriodRingTheory.TriSplit.of_mul",
+    "kind": "Lemma",
+    "title": "Undoing a block triangular row operation",
+    "body": "<p>Let \\(E\\in M_d(B)\\) be block upper triangular for \\(a\\) with unit determinant. If \\(EW\\) admits a <a href=\"#X003792N00001\">block triangular splitting</a>, then so does \\(W\\).</p>",
+    "proof": "<p>Take a witness \\(P\\) for \\(EW\\). Since \\(E\\) is invertible, \\(E^{-1}\\) is again block upper triangular by the inverse theorem for block triangular matrices. Thus \\(E^{-1}P\\) has the required shape and its determinant \\((\\det E)^{-1}\\det P\\) is a unit. If \\(Ug(W)=W\\) with \\(U\\) block upper triangular, set \\(U'=EUg(E^{-1})\\). The entrywise endomorphism preserves the imposed zeros, so \\(U'\\) is block upper triangular. Moreover</p><div class=\"formula\">\\(U'g(EW)=EUg(E^{-1}EW)=EUg(W)=EW.\\)</div><p>The property of \\(P\\) gives \\(EUg(E^{-1})g(P)=P\\). Multiplying by \\(E^{-1}\\) on the left yields \\(Ug(E^{-1}P)=E^{-1}P\\), as required.</p>"
+  },
+  {
+    "id": "X003792N00005",
+    "start": 51,
+    "end": 97,
+    "name": "PeriodRingTheory.triSplit_of_cleared",
+    "kind": "Theorem",
+    "title": "Clearing columns over a local ring",
+    "body": "<p>Assume that \\(B\\) is local and \\(\\det W\\) is a unit. Let \\(T\\) be a subset of the column indices such that \\(a(i)\\leq a(j)\\) for every \\(i\\in T\\), \\(j\\notin T\\). Suppose also that for each \\(j\\notin T\\) one has \\(W_{ij}=\\delta_{ij}\\) whenever \\(a(i)\\leq a(j)\\). Then \\(W\\) admits a <a href=\"#X003792N00001\">block triangular splitting</a>.</p>",
+    "proof": "<p>Induct on the remaining set \\(T\\), removing an index of maximal label. If \\(T\\) is empty use the <a href=\"#X003792N00002\">identity upper blocks lemma</a>. Otherwise write \\(T=T'\\cup\\{k\\}\\) with \\(a(k)\\) maximal in \\(T\\) and \\(k\\notin T'\\). For every \\(j\\notin T\\) we have \\(W_{kj}=0\\) by the two hypotheses. The identity</p><div class=\"formula\">\\(1=(WW^{-1})_{kk}=\\sum_\\ell W_{k\\ell}(W^{-1})_{\\ell k}\\)</div><p>implies that some summand is a unit, since the nonunits of a local ring form an ideal. Thus \\(u=W_{k\\ell}\\) is a unit for some \\(\\ell\\in T\\). Swap columns \\(k,\\ell\\) by a permutation \\(\\sigma\\), which fixes each \\(j\\notin T\\).</p><p>Define a column \\(w\\) and a matrix \\(E\\) by</p><div class=\"formula\">\\(w_i=\\begin{cases}(\\delta_{ik}-W_{i\\ell})u^{-1}&amp;a(i)\\leq a(k),\\\\0&amp;a(i)&gt;a(k),\\end{cases}\\qquad E_{ij}=\\delta_{ij}+\\delta_{jk}w_i.\\)</div><p>The support of \\(w\\) makes \\(E\\) block upper triangular. Only column \\(k\\) differs from the identity, so expansion of its determinant gives \\(1+w_k=u^{-1}\\). Consequently \\(W'=EW^\\sigma\\) still has unit determinant, since column permutation changes the determinant by a sign. Its entries are</p><div class=\"formula\">\\(W'_{ij}=W_{i,\\sigma(j)}+w_i W_{k,\\sigma(j)}.\\)</div><p>If \\(j=k\\) and \\(a(i)\\leq a(k)\\) this is \\(W_{i\\ell}+w_i u=\\delta_{ik}\\). For \\(j\\notin T\\) the second term vanishes and the original entries are unchanged. Thus \\(W'\\) has the required identity entries outside \\(T'\\). The label condition for \\(T'\\) holds for the newly removed column by maximality of \\(a(k)\\) and for the other columns by hypothesis. Induction gives a splitting of \\(W'\\). Undo the <a href=\"#X003792N00004\">row operation</a> and then the <a href=\"#X003792N00003\">column permutation</a> to obtain a splitting of \\(W\\).</p>"
+  },
+  {
+    "id": "X003792N00006",
+    "start": 99,
+    "end": 104,
+    "name": "PeriodRingTheory.exists_blockTriangular",
+    "kind": "Theorem",
+    "title": "A simultaneous triangular period matrix",
+    "body": "<p>For a commutative local ring \\(B\\), block labels \\(a:\\{0,\\ldots,d-1\\}\\to\\mathbb N\\), and a matrix \\(W\\in M_d(B)\\) with unit determinant, there exists a block upper triangular \\(P\\) with unit determinant such that \\(Ug(P)=P\\) whenever \\(U\\) is block upper triangular, \\(g:B\\to B\\) is a ring endomorphism and \\(Ug(W)=W\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X003792N00005\">column clearing theorem</a> with \\(T\\) the entire index set. Both conditions on columns outside \\(T\\) are vacuous. The resulting <a href=\"#X003792N00001\">splitting</a> is precisely the required common matrix.</p>"
+  }
+]

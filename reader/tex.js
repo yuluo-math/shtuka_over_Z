@@ -363,8 +363,19 @@ const MathText=(()=>{
     }
     return tex;
   }
-  // Soft line breaks only affect layout. Leave explicit TeX untouched.
+  // Give long displays a line break between clauses, including in authored
+  // mathematics. Preserve groups, alignment, delimiters and the copy source.
   function visual(part){
+    if(part.display&&part.tex.length>32&&/\\(?:qquad|quad)\b/.test(part.tex)
+        &&!/\\(?:begin|end|left|right|nobreak|allowbreak)\b|\\\\/.test(part.tex)){
+      let depth=0;
+      return part.tex.replace(/\\[{}]|[{}]|\\(?:qquad|quad)\b/g,token=>{
+        if(token==='{')depth++;
+        else if(token==='}')depth--;
+        else if(!depth&&token.startsWith('\\q'))return token+'\\allowbreak ';
+        return token;
+      });
+    }
     if(!part.display&&part.tex.length<=45||/^(\\\(|\\\[|\$)/.test(part.raw))return part.tex;
     return part.tex.replace(/(,|\\quad\b|\\enspace\b) +/g,'$1 \\allowbreak ');
   }

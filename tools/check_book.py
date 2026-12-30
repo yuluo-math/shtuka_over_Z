@@ -22,10 +22,10 @@ def main():
     assert len(where)==n
     extra = edition['mentions']['extras']
     expected, imports, keys = [], [], {}
-    # Volume XI has an individual text for every source entry. Require the
-    # actual texts, including anonymous examples, independently of the ledger.
+    # Check fully written volumes, including anonymous examples, against the
+    # source inventory independently of the progress ledger.
     examples={v:k for k,v in edition['exampleNotes'].items()}
-    written=Counter()
+    individual={vol:Counter() for vol in ('11','3')}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
     for key,record in independent.items():
@@ -56,7 +56,9 @@ def main():
                     proof_targets[sid]+=1
                     if key in quality and quality[key][1]==3 and quality[key][2]:
                         proof_texts[sid]+=1
-            if sid.startswith('11.') and event:
+            volume=sid.split('.')[0]
+            if volume in individual and event:
+                written=individual[volume]
                 entries=read(LIB/'notes'/f'{i:06d}.json')
                 by_id={metadata['aliases'].get(e['id'],examples.get(e['id'],e['id'])):e for e in entries}
                 assert len(by_id)==len(entries),('Duplicate entry',i)
@@ -87,6 +89,8 @@ def main():
     checked=set()
     digests=set()
     bysection=report['bySection']
+    previous=read(ROOT/'content'/'previous-steps.json')
+    assert directory['redirects'].keys()==previous.keys()
     for file in sorted((LIB/'notes').glob('*.json')):
         for e in read(file):
             k=metadata['aliases'].get(e['id'],examples.get(e['id'],e['id']))
@@ -109,7 +113,7 @@ def main():
         assert ids==list(data['sections'])
         for sid,section in data['sections'].items():
             head=directory['heads'][sid]
-            if sid.startswith('11.'):
+            if vol in individual:
                 assert sid in captions and all(head.get(f) for f in (
                     'opening', 'objective', 'exposition', 'remark', 'landmarks')), sid
             count=bysection[sid]
@@ -158,17 +162,23 @@ def main():
             assert count['untouched']+count['notes']==pos
             assert count['outstanding']+count['reviewed']==pos
             assert count['reviewed']<=count['statements']<=count['notes']
+        for old,(sid,k,i,start) in previous.items():
+            if sid.split('.')[0]!=vol:continue
+            assert 1<=k<=len(data['sections'][sid]['steps'])
+            assert data['sections'][sid]['steps'][k-1][3][0][:2]==[i,start],old
+            assert directory['redirects'][old]=='s-'+sid+(f'-{k}' if k>1 else ''),old
         for field,v in report['byVolume'][vol].items():
             assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
     assert checked==quality.keys()==digests
     assert all(x==1 for x in file_count)
     assert expected==cursor
-    xi=report['byVolume']['11']
-    assert written['text']==xi['notes']==xi['entries']
-    assert written['theorem']+written['lemma']==xi['theorems']
-    assert xi['reviewed']==xi['entries']==xi['statements']
-    assert xi['proofTexts']==xi['proofTargets']==xi['theorems']+written['example']
-    print('Individual texts in Volume XI and nonempty argument fields',dict(written))
+    for vol,written in individual.items():
+        counts=report['byVolume'][vol]
+        assert written['text']==counts['notes']==counts['entries'],vol
+        assert written['theorem']+written['lemma']==counts['theorems'],vol
+        assert counts['reviewed']==counts['entries']==counts['statements'],vol
+        assert counts['proofTexts']==counts['proofTargets']==counts['theorems']+written['example'],vol
+        print(f'Volume {vol} individual texts and nonempty argument fields',dict(written))
     for field,v in report['total'].items():
         assert v==sum(row[field] for row in report['byVolume'].values())
     print(f'{sum(cursor):,} entries across {n:,} files. All ranges contiguous, all reverse addresses exact, no duplicate or missing owner.')

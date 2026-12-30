@@ -231,7 +231,11 @@ async function route() {
   const stamp=++viewEpoch;
   Book.detach();
   if(modal.open)modal.close();
-  const hash=location.hash.slice(1)||'home';
+  let hash=location.hash.slice(1)||'home';
+  if(Object.hasOwn(monograph.redirects||{},hash)){
+    hash=monograph.redirects[hash];
+    history.replaceState(history.state,'','#'+hash);
+  }
   const id=/^([a-z]\d{3}|x\d{6}n\d{5}(f\d+)?)$/i.test(hash)?hash.toUpperCase():hash;
   if(id==='main' && main.querySelector('h1')){main.focus();return}
   let view='volumes',title='Volumes',body,bind,focus='';

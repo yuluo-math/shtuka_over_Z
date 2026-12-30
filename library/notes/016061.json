@@ -1,0 +1,502 @@
+[
+  {
+    "id": "X016061N00001",
+    "start": 9,
+    "end": 9,
+    "name": "PCurvatureTheory.Cusp.Linked",
+    "kind": "Definition",
+    "title": "Overlap along a list of chart pairs",
+    "body": "<p>Fix a finite set \\(P\\subset\\mathbb C\\) and write \\(U_i\\) for the <a href=\"#X009081N00002\">domain of a chart</a> \\(i\\). We call a finite list \\(\\gamma\\) of ordered chart pairs linked if \\(U_i\\cap U_j\\ne\\varnothing\\) for each \\((i,j)\\) occurring in \\(\\gamma\\). Each transition can then be tested on an overlap. The test is separate for each pair, with no adjacency condition between pairs.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00002",
+    "start": 11,
+    "end": 11,
+    "name": "PCurvatureTheory.Cusp.back",
+    "kind": "Definition",
+    "title": "Reversing the transitions",
+    "body": "<p>To undo a sequence of chart changes we reverse both their order and their directions. For \\(\\gamma=[(i_1,j_1),\\ldots,(i_m,j_m)]\\) put \\(\\bar\\gamma=[(j_m,i_m),\\ldots,(j_1,i_1)]\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00003",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.Cusp.length_back",
+    "kind": "Theorem",
+    "title": "Length under reversal",
+    "body": "<p>For every list \\(\\gamma\\) of chart pairs the <a href=\"#X016061N00002\">reverse list</a> has length \\(\\ell(\\bar\\gamma)=\\ell(\\gamma)\\).</p>",
+    "proof": "<p>Swapping the entries of each pair preserves the number of pairs, as does reversing their order.</p>"
+  },
+  {
+    "id": "X016061N00004",
+    "start": 14,
+    "end": 14,
+    "name": "PCurvatureTheory.Cusp.back_back",
+    "kind": "Theorem",
+    "title": "Double reversal",
+    "body": "<p>For every list \\(\\gamma\\) of chart pairs one has \\(\\overline{\\bar\\gamma}=\\gamma\\).</p>",
+    "proof": "<p>The <a href=\"#X016061N00002\">second reversal</a> puts each pair back in its initial position and interchanges its two entries a second time, restoring their original order.</p>"
+  },
+  {
+    "id": "X016061N00005",
+    "start": 15,
+    "end": 15,
+    "name": "PCurvatureTheory.Cusp.Linked.nil",
+    "kind": "Theorem",
+    "title": "The empty list is linked",
+    "body": "<p>The empty list of pairs of charts for \\(P\\) is <a href=\"#X016061N00001\">linked</a>.</p>",
+    "proof": "<p>There are no pairs for which an overlap must be exhibited.</p>"
+  },
+  {
+    "id": "X016061N00006",
+    "start": 16,
+    "end": 16,
+    "name": "PCurvatureTheory.Cusp.Linked.cons",
+    "kind": "Theorem",
+    "title": "Prepending a transition on an overlap",
+    "body": "<p>If \\(\\gamma\\) is <a href=\"#X016061N00001\">linked</a> and \\(U_i\\cap U_j\\ne\\varnothing\\), then \\((i,j)::\\gamma\\), the list obtained by placing \\((i,j)\\) first, is linked.</p>",
+    "proof": "<p>The given intersection handles the first pair. Every remaining pair belongs to \\(\\gamma\\) and so has an overlap.</p>"
+  },
+  {
+    "id": "X016061N00007",
+    "start": 17,
+    "end": 17,
+    "name": "PCurvatureTheory.Cusp.Linked.append",
+    "kind": "Theorem",
+    "title": "Concatenation preserves the overlap condition",
+    "body": "<p>If \\(\\gamma\\) and \\(\\delta\\) are <a href=\"#X016061N00001\">linked</a>, then their concatenation \\(\\gamma\\delta\\) is linked.</p>",
+    "proof": "<p>Each pair in the concatenation belongs to at least one of the two lists. Use the corresponding overlap condition.</p>"
+  },
+  {
+    "id": "X016061N00008",
+    "start": 19,
+    "end": 21,
+    "name": "PCurvatureTheory.Cusp.Linked.back",
+    "kind": "Theorem",
+    "title": "Reversal preserves the overlap condition",
+    "body": "<p>If \\(\\gamma\\) is <a href=\"#X016061N00001\">linked</a>, so is \\(\\bar\\gamma\\).</p>",
+    "proof": "<p>Every pair of the <a href=\"#X016061N00002\">reverse list</a> has the form \\((j,i)\\) with \\((i,j)\\) in \\(\\gamma\\). A point of \\(U_i\\cap U_j\\) also lies in \\(U_j\\cap U_i\\).</p>"
+  },
+  {
+    "id": "X016061N00009",
+    "start": 23,
+    "end": 29,
+    "name": "PCurvatureTheory.Cusp.Linked.mul_back",
+    "kind": "Theorem",
+    "title": "Cancellation with the reversed holonomy on the right",
+    "body": "<p>Let \\(M\\) be a <a href=\"#X009081N00007\">cocycle</a> with values in a monoid \\(G\\). For every <a href=\"#X016061N00001\">linked</a> list \\(\\gamma\\), its <a href=\"#X009081N00008\">holonomy</a> satisfies \\(H_M(\\gamma)H_M(\\bar\\gamma)=1\\).</p>",
+    "proof": "<p>Induct on the list. For the empty list both products are <a href=\"#X011379N00023\">the identity</a>. If \\(\\gamma=(i,j)::\\delta\\), its reverse is \\(\\bar\\delta\\) followed by \\((j,i)\\). The tail is linked, and the first pair has a point of overlap. By <a href=\"#X011379N00025\">concatenation</a> and the <a href=\"#X011379N00024\">first factor formula</a>,</p><div class=\"formula\">\\(H_M(\\gamma)H_M(\\bar\\gamma)=M_{ij}\\bigl(H_M(\\delta)H_M(\\bar\\delta)\\bigr)M_{ji}=M_{ij}M_{ji}=1.\\)</div><p>Here the middle factors cancel by induction and the final equality is the <a href=\"#X011379N00027\">inverse relation on an overlap</a>.</p>"
+  },
+  {
+    "id": "X016061N00010",
+    "start": 31,
+    "end": 31,
+    "name": "PCurvatureTheory.Cusp.Linked.back_mul",
+    "kind": "Theorem",
+    "title": "Cancellation with the reversed holonomy on the left",
+    "body": "<p>For a monoid-valued <a href=\"#X009081N00007\">cocycle</a> \\(M\\) and a <a href=\"#X016061N00001\">linked</a> list \\(\\gamma\\) one has \\(H_M(\\bar\\gamma)H_M(\\gamma)=1\\).</p>",
+    "proof": "<p>The <a href=\"#X016061N00008\">reverse list is linked</a>. Apply <a href=\"#X016061N00009\">right cancellation with its reverse</a> to \\(\\bar\\gamma\\) and use <a href=\"#X016061N00004\">double reversal</a>.</p>"
+  },
+  {
+    "id": "X016061N00011",
+    "start": 33,
+    "end": 33,
+    "name": "PCurvatureTheory.Cusp.Linked.unit",
+    "kind": "Definition",
+    "title": "Holonomy as a unit",
+    "body": "<p>For a <a href=\"#X016061N00001\">linked</a> list \\(\\gamma\\) and a <a href=\"#X009081N00007\">cocycle</a> \\(M\\) in a monoid \\(G\\), the holonomy defines an element of \\(G^\\times\\). Its value is \\(H_M(\\gamma)\\) and its inverse has value \\(H_M(\\bar\\gamma)\\). The <a href=\"#X016061N00009\">right</a> and <a href=\"#X016061N00010\">left</a> inverse identities give both required products.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00012",
+    "start": 35,
+    "end": 41,
+    "name": "PCurvatureTheory.Cusp.norm_holonomy_smul_le",
+    "kind": "Theorem",
+    "title": "Growth under a sequence of transitions",
+    "body": "<p>Let a monoid \\(G\\) act on a seminormed abelian group \\(V\\), and let \\(M\\) be a \\(G\\)-valued cochain satisfying the <a href=\"#X009081N00014\">transition bound</a> \\(\\Vert M_{ij}\\cdot v\\Vert\\le\\Lambda\\Vert v\\Vert\\) for all \\(i,j,v\\), where \\(\\Lambda\\ge1\\). If \\(\\ell(\\gamma)\\le n\\) for \\(n\\in\\mathbb N\\), then every \\(v\\in V\\) satisfies</p><div class=\"formula\">\\(\\Vert H_M(\\gamma)\\cdot v\\Vert\\le\\Lambda^n\\Vert v\\Vert.\\)</div>",
+    "proof": "<p>First take \\(n=\\ell(\\gamma)\\). The identity acts trivially for the empty list. For \\(\\gamma=(i,j)::\\delta\\), the <a href=\"#X011379N00024\">holonomy product</a> acts by first applying \\(H_M(\\delta)\\), then \\(M_{ij}\\). The assumed bound and induction give</p><div class=\"formula\">\\(\\Vert H_M(\\gamma)\\cdot v\\Vert\\le\\Lambda\\Vert H_M(\\delta)\\cdot v\\Vert\\le\\Lambda^{1+\\ell(\\delta)}\\Vert v\\Vert.\\)</div><p>Since \\(\\Lambda\\ge1\\) and the norm is nonnegative, increasing the exponent to \\(n\\) preserves the bound.</p>"
+  },
+  {
+    "id": "X016061N00013",
+    "start": 43,
+    "end": 49,
+    "name": "PCurvatureTheory.Cusp.norm_holonomy_le",
+    "kind": "Theorem",
+    "title": "A norm estimate for holonomy in a ring",
+    "body": "<p>Let \\(M\\) be a cochain in a seminormed ring \\(A\\). Suppose \\(\\Lambda\\ge1\\), \\(\\Vert1_A\\Vert\\le\\Lambda\\) and \\(\\Vert M_{ij}\\Vert\\le\\Lambda\\) for all charts \\(i,j\\). For a list \\(\\gamma\\) with \\(\\ell(\\gamma)&lt;n\\), \\(n\\in\\mathbb N\\), one has \\(\\Vert H_M(\\gamma)\\Vert\\le\\Lambda^n\\).</p>",
+    "proof": "<p>We prove the bound with exponent \\(\\ell(\\gamma)+1\\). For an empty list this is exactly the estimate on \\(\\Vert1_A\\Vert\\). For \\(\\gamma=(i,j)::\\delta\\), <a href=\"#X011379N00024\">separate the first factor</a> and use submultiplicativity and induction to obtain</p><div class=\"formula\">\\(\\Vert H_M(\\gamma)\\Vert\\le\\Vert M_{ij}\\Vert\\,\\Vert H_M(\\delta)\\Vert\\le\\Lambda\\,\\Lambda^{\\ell(\\delta)+1}=\\Lambda^{\\ell(\\gamma)+1}.\\)</div><p>Now \\(\\ell(\\gamma)+1\\le n\\) and \\(\\Lambda\\ge1\\).</p>"
+  },
+  {
+    "id": "X016061N00014",
+    "start": 51,
+    "end": 51,
+    "name": "PCurvatureTheory.Cusp.quarter",
+    "kind": "Definition",
+    "title": "Numbering the quarter turns",
+    "body": "<p>For \\(k\\in\\mathbb Z\\) let \\(q(k)\\) be the remainder of \\(k\\) modulo \\(4\\), viewed as an index in \\(\\{0,1,2,3\\}\\). Thus the direction \\(\\mathrm i^{q(k)}\\) is available even for negative \\(k\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00015",
+    "start": 53,
+    "end": 55,
+    "name": "PCurvatureTheory.Cusp.side",
+    "kind": "Definition",
+    "title": "Choosing the chart for a quarter turn",
+    "body": "<p>For a cusp \\(c\\in P\\cup\\{\\infty\\}\\) and \\(k\\in\\mathbb Z\\), use the <a href=\"#X009081N00005\">loop charts</a> \\(L_{c,a}\\) to set</p><div class=\"formula\">\\(S_{\\infty,k}=L_{\\infty,q(-k)},\\qquad S_{s,k}=L_{s,q(k)}\\quad(s\\in P).\\)</div><p>The change of sign reflects the use of <a href=\"#X013660N00017\">the reciprocal exponential</a> at infinity.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00016",
+    "start": 57,
+    "end": 58,
+    "name": "PCurvatureTheory.Cusp.side_add_four",
+    "kind": "Theorem",
+    "title": "Periodicity of the side charts",
+    "body": "<p>For every cusp \\(c\\) and integer \\(k\\), \\(S_{c,k+4}=S_{c,k}\\).</p>",
+    "proof": "<p>The two possible <a href=\"#X016061N00015\">indices</a> are unchanged since \\(q(k+4)=q(k)\\) and \\(q(-k-4)=q(-k)\\).</p>"
+  },
+  {
+    "id": "X016061N00017",
+    "start": 60,
+    "end": 70,
+    "name": "PCurvatureTheory.Cusp.le_re_exp",
+    "kind": "Theorem",
+    "title": "A lower bound for the rotated real part",
+    "body": "<p>For \\(u\\in\\mathbb C\\) put \\(t(u)=\\operatorname{Im}u/(\\pi/2)\\). If \\(k\\in\\mathbb Z\\) and \\(\\lvert t(u)-k\\rvert\\le2/3\\), then</p><div class=\"formula\">\\(\\tfrac12\\lvert e^u\\rvert\\le\\operatorname{Re}\\bigl(e^u/\\mathrm i^{q(k)}\\bigr).\\)</div>",
+    "proof": "<p>Since \\(\\exp(\\pi\\mathrm i/2)=\\mathrm i\\) and \\(\\mathrm i^4=1\\), <a href=\"#X016061N00014\">reduction modulo four</a> gives \\(\\mathrm i^{q(k)}=\\exp(k\\pi\\mathrm i/2)\\) for every integer \\(k\\). Multiplying the hypothesis by \\(\\pi/2\\) bounds \\(\\lvert\\operatorname{Im}u-k\\pi/2\\rvert\\) by \\(\\pi/3\\). Cosine is even and decreasing on \\([0,\\pi]\\), whence</p><div class=\"formula\">\\(\\operatorname{Re}\\bigl(e^u/\\mathrm i^{q(k)}\\bigr)=e^{\\operatorname{Re}u}\\cos(\\operatorname{Im}u-k\\pi/2)\\ge e^{\\operatorname{Re}u}\\cos(\\pi/3)=\\tfrac12\\lvert e^u\\rvert.\\)</div>"
+  },
+  {
+    "id": "X016061N00018",
+    "start": 72,
+    "end": 89,
+    "name": "PCurvatureTheory.Cusp.mem_side",
+    "kind": "Theorem",
+    "title": "Finding the image of a sector in a single chart",
+    "body": "<p>Let \\(c\\) be a cusp, \\(u\\) belong to the <a href=\"#X013660N00009\">half-plane</a> \\(\\mathcal H_P\\), and \\(k\\in\\mathbb Z\\). If \\(\\lvert t(u)-k\\rvert\\le2/3\\), where \\(t(u)=\\operatorname{Im}u/(\\pi/2)\\), then the <a href=\"#X013660N00003\">covering point</a> \\(p_c(u)\\) lies in \\(U_{S_{c,k}}\\).</p>",
+    "proof": "<p>The point \\(z=p_c(u)\\) belongs to <a href=\"#X013660N00050\">the cusp disc</a> \\(D_c(r_P)\\). First observe that if \\(\\operatorname{Re}(a/\\mathrm i^j)\\ge\\lvert a\\rvert/2\\) and \\(\\lvert b-a\\rvert&lt;\\lvert a\\rvert/2\\), then</p><div class=\"formula\">\\(\\operatorname{Re}(b/\\mathrm i^j)\\ge\\operatorname{Re}(a/\\mathrm i^j)-\\lvert(b-a)/\\mathrm i^j\\rvert&gt;0.\\)</div><p>We apply this to \\(b=z-x\\) for each \\(x\\in P\\), as required by the <a href=\"#X009081N00002\">chart inequalities</a>.</p><p>At infinity, \\(a=z=e^{-u}\\) satisfies the first inequality with \\(j=q(-k)\\) by the <a href=\"#X016061N00017\">rotation estimate</a> applied to \\(-u,-k\\). Also \\(2\\lvert x\\rvert&lt;r_P^{-1}&lt;\\lvert z\\rvert\\) by <a href=\"#X013660N00012\">the radius bound</a> and the <a href=\"#X013660N00036\">description at infinity</a>, giving the second inequality.</p><p>For \\(c=s\\in P\\) and \\(x=s\\), take \\(a=b=e^u\\) and \\(j=q(k)\\), using <a href=\"#X016061N00017\">the same estimate</a> and \\(e^u\\ne0\\). For \\(x\\ne s\\) the <a href=\"#X009081N00005\">loop chart</a> uses the index <a href=\"#X009081N00004\">chosen at \\(s\\)</a> for \\(a=s-x\\), so the <a href=\"#X009081N00003\">choice of direction</a> gives the first inequality. For the second, \\(\\lvert b-a\\rvert=\\lvert z-s\\rvert&lt;r_P&lt;\\lvert s-x\\rvert/2\\) by <a href=\"#X013660N00013\">separation of the punctures</a>.</p>"
+  },
+  {
+    "id": "X016061N00019",
+    "start": 91,
+    "end": 95,
+    "name": "PCurvatureTheory.Cusp.side_meet",
+    "kind": "Theorem",
+    "title": "Intersection of neighboring side charts",
+    "body": "<p>For every cusp \\(c\\) and \\(k,l\\in\\mathbb Z\\) with \\(\\lvert k-l\\rvert\\le1\\), the intersection \\(U_{S_{c,k}}\\cap U_{S_{c,l}}\\) is nonempty.</p>",
+    "proof": "<p>Choose \\(u=\\log r_P-1+\\mathrm i\\,\\frac{k+l}{2}\\frac{\\pi}{2}\\). Its real part places it in \\(\\mathcal H_P\\) and \\(t(u)=(k+l)/2\\) lies within \\(1/2\\) of both indices. Applying <a href=\"#X016061N00018\">sector membership</a> twice gives the common point \\(p_c(u)\\).</p>"
+  },
+  {
+    "id": "X016061N00020",
+    "start": 97,
+    "end": 99,
+    "name": "PCurvatureTheory.Cusp.windingChain",
+    "kind": "Definition",
+    "title": "A sequence of quarter turns returning to index zero",
+    "body": "<p>Fix a cusp \\(c\\) and write \\(S_j=S_{c,j}\\). Define a list \\(\\gamma_{c,k}\\) for each \\(k\\in\\mathbb Z\\) by \\(\\gamma_{c,0}=[]\\) and</p><div class=\"formula\">\\(\\gamma_{c,k}=\\begin{cases}(S_k,S_{k-1})::\\gamma_{c,k-1}&amp;k&gt;0,\\\\ (S_k,S_{k+1})::\\gamma_{c,k+1}&amp;k&lt;0.\\end{cases}\\)</div><p>At every step the absolute value of the index decreases by one. This keeps track of full turns even though the <a href=\"#X016061N00016\">side charts are periodic</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00021",
+    "start": 101,
+    "end": 103,
+    "name": "PCurvatureTheory.Cusp.linked_winding",
+    "kind": "Theorem",
+    "title": "Overlaps along the winding sequence",
+    "body": "<p>For every cusp \\(c\\) and \\(k\\in\\mathbb Z\\) the <a href=\"#X016061N00020\">list</a> \\(\\gamma_{c,k}\\) is <a href=\"#X016061N00001\">linked</a>.</p>",
+    "proof": "<p>Induct on \\(\\lvert k\\rvert\\). At zero use the <a href=\"#X016061N00005\">empty list</a>. Otherwise the next index is \\(k-1\\) or \\(k+1\\) according to the sign of \\(k\\). Its chart <a href=\"#X016061N00019\">meets the first chart</a>, and the shorter list is linked by induction. <a href=\"#X016061N00006\">Prepend this pair</a>.</p>"
+  },
+  {
+    "id": "X016061N00022",
+    "start": 105,
+    "end": 106,
+    "name": "PCurvatureTheory.Cusp.length_winding",
+    "kind": "Theorem",
+    "title": "Number of steps back to index zero",
+    "body": "<p>For every cusp \\(c\\) and integer \\(k\\), the <a href=\"#X016061N00020\">winding sequence</a> satisfies \\(\\ell(\\gamma_{c,k})=\\lvert k\\rvert\\).</p>",
+    "proof": "<p>At zero the sequence is empty. Otherwise its length is one plus the length for the next index, whose absolute value is \\(\\lvert k\\rvert-1\\). Induction on \\(\\lvert k\\rvert\\) proves the equality.</p>"
+  },
+  {
+    "id": "X016061N00023",
+    "start": 108,
+    "end": 118,
+    "name": "PCurvatureTheory.Cusp.holonomy_winding",
+    "kind": "Theorem",
+    "title": "Comparing holonomies in adjacent sectors",
+    "body": "<p>Let \\(M\\) be a monoid-valued <a href=\"#X009081N00007\">cocycle</a>. For a fixed cusp \\(c\\) put \\(S_j=S_{c,j}\\) and \\(W_j=H_M(\\gamma_{c,j})\\). For \\(k,l\\in\\mathbb Z\\) with \\(\\lvert k-l\\rvert\\le1\\) we have</p><div class=\"formula\">\\(W_k=M_{S_k S_l}W_l.\\)</div>",
+    "proof": "<p>For \\(k=l\\) the first factor is the identity. If \\(\\lvert l\\rvert&lt;\\lvert k\\rvert\\), adjacency forces \\(l\\) to be exactly the next index in <a href=\"#X016061N00020\">the recursion</a>. The identity follows from <a href=\"#X011379N00024\">the first factor of the product</a>. Otherwise the two distinct adjacent integers satisfy \\(\\lvert k\\rvert&lt;\\lvert l\\rvert\\). Reversing the roles gives \\(W_l=M_{S_l S_k}W_k\\). The two charts <a href=\"#X016061N00019\">meet</a>, hence <a href=\"#X011379N00027\">cocycle inversion</a> yields \\(M_{S_k S_l}W_l=M_{S_k S_l}M_{S_l S_k}W_k=W_k\\).</p>"
+  },
+  {
+    "id": "X016061N00024",
+    "start": 120,
+    "end": 120,
+    "name": "PCurvatureTheory.Cusp.sector",
+    "kind": "Definition",
+    "title": "Choosing a sector on the logarithmic cover",
+    "body": "<p>For \\(u\\in\\mathbb C\\) let \\(\\sigma(u)=\\operatorname{round}(\\operatorname{Im}u/(\\pi/2))\\), the nearest integer to the number of quarter turns, with half-integers rounded up. This records the lift of the angle before <a href=\"#X016061N00014\">reduction modulo four</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00025",
+    "start": 122,
+    "end": 122,
+    "name": "PCurvatureTheory.Cusp.sector_lt",
+    "kind": "Theorem",
+    "title": "Room to vary the choice of angle",
+    "body": "<p>For every \\(u\\in\\mathbb C\\), \\(\\lvert\\operatorname{Im}u/(\\pi/2)-\\sigma(u)\\rvert&lt;2/3\\).</p>",
+    "proof": "<p>The error of <a href=\"#X016061N00024\">nearest integer rounding</a> is at most \\(1/2\\), strictly less than \\(2/3\\).</p>"
+  },
+  {
+    "id": "X016061N00026",
+    "start": 124,
+    "end": 124,
+    "name": "PCurvatureTheory.Cusp.word",
+    "kind": "Definition",
+    "title": "Joining a given chart to the winding sequence",
+    "body": "<p>For a cusp \\(c\\), chart \\(i\\) and \\(u\\in\\mathbb C\\), set</p><div class=\"formula\">\\(\\omega_{c,i}(u)=(i,S_{c,\\sigma(u)})::\\gamma_{c,\\sigma(u)}.\\)</div><p>Thus a single initial change of chart precedes the <a href=\"#X016061N00020\">winding sequence</a> for the <a href=\"#X016061N00024\">chosen sector</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00027",
+    "start": 126,
+    "end": 127,
+    "name": "PCurvatureTheory.Cusp.linked_word",
+    "kind": "Theorem",
+    "title": "Overlaps along the sequence starting in a given chart",
+    "body": "<p>For a cusp \\(c\\), \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\), the <a href=\"#X016061N00026\">list</a> \\(\\omega_{c,i}(u)\\) is <a href=\"#X016061N00001\">linked</a>.</p>",
+    "proof": "<p>The <a href=\"#X016061N00025\">rounding bound</a> and <a href=\"#X016061N00018\">sector membership</a> put \\(p_c(u)\\) in \\(U_{S_{c,\\sigma(u)}}\\). Thus it witnesses the initial overlap with \\(U_i\\). <a href=\"#X016061N00006\">Prepend the pair</a> to the <a href=\"#X016061N00021\">linked winding sequence</a>.</p>"
+  },
+  {
+    "id": "X016061N00028",
+    "start": 129,
+    "end": 136,
+    "name": "PCurvatureTheory.Cusp.length_word",
+    "kind": "Theorem",
+    "title": "Bounding the number of transitions by the height",
+    "body": "<p>Suppose \\(u\\in\\mathbb C\\) satisfies \\(\\lvert\\operatorname{Im}u\\rvert\\le n\\) with \\(n\\in\\mathbb N\\). For any cusp \\(c\\) and chart \\(i\\), \\(\\ell(\\omega_{c,i}(u))\\le n+1\\).</p>",
+    "proof": "<p>Since \\(\\pi/2\\ge1\\), \\(\\lvert t(u)\\rvert=\\lvert\\operatorname{Im}u\\rvert/(\\pi/2)\\le n\\). The triangle inequality and the <a href=\"#X016061N00025\">rounding bound</a> imply \\(\\lvert\\sigma(u)\\rvert&lt;n+1\\). Integrality gives \\(\\lvert\\sigma(u)\\rvert\\le n\\). By <a href=\"#X016061N00026\">the construction</a> and <a href=\"#X016061N00022\">the exact winding length</a>, the length in question is \\(1+\\lvert\\sigma(u)\\rvert\\).</p>"
+  },
+  {
+    "id": "X016061N00029",
+    "start": 138,
+    "end": 138,
+    "name": "PCurvatureTheory.Cusp.frame",
+    "kind": "Definition",
+    "title": "Transport from the reference sector to a chart",
+    "body": "<p>For a monoid-valued cochain \\(M\\), a cusp \\(c\\), a chart \\(i\\) and \\(u\\in\\mathbb C\\), define the frame by</p><div class=\"formula\">\\(A_{c,i}(u)=H_M(\\omega_{c,i}(u))=M_{i S_{c,\\sigma(u)}}H_M(\\gamma_{c,\\sigma(u)}).\\)</div><p>The second formula separates the <a href=\"#X016061N00026\">initial chart change</a> from the product of quarter turns.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00030",
+    "start": 140,
+    "end": 140,
+    "name": "PCurvatureTheory.Cusp.coframe",
+    "kind": "Definition",
+    "title": "Transport back to the reference sector",
+    "body": "<p>For a monoid-valued cochain \\(M\\) put \\(B_{c,i}(u)=H_M(\\overline{\\omega_{c,i}(u)})\\) for every cusp \\(c\\), chart \\(i\\) and \\(u\\in\\mathbb C\\). This coframe uses the <a href=\"#X016061N00002\">reversed sequence</a> and is defined even before proving that <a href=\"#X016061N00029\">the frame</a> is invertible.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00031",
+    "start": 142,
+    "end": 142,
+    "name": "PCurvatureTheory.Cusp.mono",
+    "kind": "Definition",
+    "title": "Monodromy on the logarithmic cover",
+    "body": "<p>For a monoid-valued cochain \\(M\\) and a cusp \\(c\\), set \\(\\mu_c=H_M(\\gamma_{c,4})\\). The <a href=\"#X016061N00020\">four steps</a> record a full change of \\(2\\pi\\) in the lifted angle while returning to the same <a href=\"#X016061N00016\">side chart</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00032",
+    "start": 144,
+    "end": 145,
+    "name": "PCurvatureTheory.Cusp.eventually_mem",
+    "kind": "Theorem",
+    "title": "Keeping the chart fixed near a lift",
+    "body": "<p>Let \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\). For all \\(w\\) sufficiently near \\(u\\) one has \\(w\\in\\mathcal H_P\\) and \\(p_c(w)\\in U_i\\).</p>",
+    "proof": "<p>The <a href=\"#X013660N00046\">half-plane is open</a>. The inverse image of the <a href=\"#X011379N00001\">open chart</a> under the <a href=\"#X013660N00024\">continuous covering map</a> is open as well. Their intersection contains \\(u\\).</p>"
+  },
+  {
+    "id": "X016061N00033",
+    "start": 147,
+    "end": 148,
+    "name": "PCurvatureTheory.Cusp.unroll",
+    "kind": "Definition",
+    "title": "Expressing local values in the reference sector",
+    "body": "<p>Let \\(M\\) be a cochain in a monoid \\(G\\) with a scalar operation on \\(V\\), and let \\(f_i:\\mathbb C\\to V\\) be a family indexed by charts. For any cusp \\(c\\) and \\(u\\in\\mathbb C\\) set \\(z=p_c(u)\\) and define</p><div class=\"formula\">\\(\\widetilde f_c(u)=B_{c,i_z}(u)\\cdot f_{i_z}(z),\\)</div><p>using the <a href=\"#X009081N00004\">chosen chart</a> at \\(z\\). Applying the <a href=\"#X016061N00030\">coframe</a> lets us compare values over different charts on the logarithmic cover.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016061N00034",
+    "start": 154,
+    "end": 154,
+    "name": "PCurvatureTheory.Cusp.isUnit_mono",
+    "kind": "Theorem",
+    "title": "Invertibility of the monodromy",
+    "body": "<p>For any monoid-valued <a href=\"#X009081N00007\">cocycle</a> \\(M\\) and cusp \\(c\\), the <a href=\"#X016061N00031\">monodromy</a> \\(\\mu_c\\) is a unit.</p>",
+    "proof": "<p>The <a href=\"#X016061N00021\">winding sequence is linked</a> at index \\(4\\). Its holonomy therefore defines <a href=\"#X016061N00011\">a unit</a>.</p>"
+  },
+  {
+    "id": "X016061N00035",
+    "start": 156,
+    "end": 163,
+    "name": "PCurvatureTheory.Cusp.mono_pow_eq_one",
+    "kind": "Theorem",
+    "title": "The exponent condition in the two orientations",
+    "body": "<p>For a <a href=\"#X009081N00007\">cocycle</a> \\(M\\) in a monoid, a cusp \\(c\\) and \\(e\\in\\mathbb N\\), let \\(\\tau_c\\) be the <a href=\"#X009081N00009\">turn through the four loop charts</a>. Then</p><div class=\"formula\">\\(\\mu_c^e=1\\quad\\Longleftrightarrow\\quad H_M(\\tau_c)^e=1.\\)</div>",
+    "proof": "<p>Write \\(S_k=S_{c,k}\\). By <a href=\"#X016061N00020\">the recursion</a>, \\(\\gamma_{c,4}\\) has the consecutive pairs \\((S_4,S_3),(S_3,S_2),(S_2,S_1),(S_1,S_0)\\). At infinity the <a href=\"#X016061N00015\">reversed sign of the side index</a> makes this exactly \\(\\tau_\\infty\\). At a finite cusp \\(s\\), \\(\\tau_s=\\overline{\\gamma_{s,4}}\\). By <a href=\"#X016061N00011\">the unit construction</a> for the <a href=\"#X016061N00021\">linked winding sequence</a>, the two holonomies in this case are the values of a unit \\(g\\) and its inverse. The equality \\((g^{-1})^e=(g^e)^{-1}\\) proves the equivalence.</p>"
+  },
+  {
+    "id": "X016061N00036",
+    "start": 165,
+    "end": 176,
+    "name": "PCurvatureTheory.Cusp.frame_add",
+    "kind": "Theorem",
+    "title": "Change of frame under a full turn",
+    "body": "<p>Let \\(M\\) be a monoid-valued <a href=\"#X009081N00007\">cocycle</a> and put \\(T=2\\pi\\mathrm i\\). For every cusp \\(c\\), chart \\(i\\) and \\(u\\in\\mathbb C\\),</p><div class=\"formula\">\\(A_{c,i}(u+T)=A_{c,i}(u)\\mu_c.\\)</div>",
+    "proof": "<p>The scaled imaginary part increases by \\(4\\), so <a href=\"#X016061N00024\">rounding</a> gives \\(\\sigma(u+T)=\\sigma(u)+4\\). Write \\(S_k=S_{c,k}\\) and \\(W_k=H_M(\\gamma_{c,k})\\). We claim \\(W_{k+4}=W_k\\mu_c\\) for all \\(k\\in\\mathbb Z\\). This holds at zero since \\(W_0=1\\) and \\(W_4=\\mu_c\\). If it holds at \\(l\\) and \\(\\lvert k-l\\rvert\\le1\\), the <a href=\"#X016061N00023\">adjacent sector relation</a> and <a href=\"#X016061N00016\">periodicity</a> yield</p><div class=\"formula\">\\(W_{k+4}=M_{S_{k+4}S_{l+4}}W_{l+4}=M_{S_k S_l}(W_l\\mu_c)=W_k\\mu_c.\\)</div><p>Induction in both directions gives the claim. In the <a href=\"#X016061N00029\">frame product</a> the initial chart factor is unchanged by the shift of four, so the claim gives the desired right multiplication.</p>"
+  },
+  {
+    "id": "X016061N00037",
+    "start": 181,
+    "end": 181,
+    "name": "PCurvatureTheory.Cusp.frame_mul_coframe",
+    "kind": "Theorem",
+    "title": "The coframe is a right inverse",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle, \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\). Then \\(A_{c,i}(u)B_{c,i}(u)=1\\).</p>",
+    "proof": "<p>The <a href=\"#X016061N00027\">chart sequence is linked</a>, so the holonomies of the sequence and its reverse <a href=\"#X016061N00009\">cancel in this order</a>.</p>"
+  },
+  {
+    "id": "X016061N00038",
+    "start": 182,
+    "end": 182,
+    "name": "PCurvatureTheory.Cusp.coframe_mul_frame",
+    "kind": "Theorem",
+    "title": "The coframe is a left inverse",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle, \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\). Then \\(B_{c,i}(u)A_{c,i}(u)=1\\).</p>",
+    "proof": "<p>For the <a href=\"#X016061N00027\">linked chart sequence</a>, the <a href=\"#X016061N00010\">left cancellation identity</a> applies to its reversed holonomy followed by its forward holonomy.</p>"
+  },
+  {
+    "id": "X016061N00039",
+    "start": 183,
+    "end": 183,
+    "name": "PCurvatureTheory.Cusp.isUnit_frame",
+    "kind": "Theorem",
+    "title": "The frame is a unit",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle. For \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\), the <a href=\"#X016061N00029\">frame</a> \\(A_{c,i}(u)\\) is invertible.</p>",
+    "proof": "<p>Apply the <a href=\"#X016061N00011\">holonomy unit construction</a> to the <a href=\"#X016061N00027\">linked sequence</a> starting in chart \\(i\\). Its inverse is the coframe.</p>"
+  },
+  {
+    "id": "X016061N00040",
+    "start": 184,
+    "end": 184,
+    "name": "PCurvatureTheory.Cusp.isUnit_coframe",
+    "kind": "Theorem",
+    "title": "The coframe is a unit",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle. For \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\), the <a href=\"#X016061N00030\">coframe</a> \\(B_{c,i}(u)\\) is invertible.</p>",
+    "proof": "<p>The <a href=\"#X016061N00027\">linked sequence</a> stays linked <a href=\"#X016061N00008\">after reversal</a>. Its reversed holonomy thus defines <a href=\"#X016061N00011\">a unit</a> with inverse the frame.</p>"
+  },
+  {
+    "id": "X016061N00041",
+    "start": 186,
+    "end": 187,
+    "name": "PCurvatureTheory.Cusp.frame_glued",
+    "kind": "Theorem",
+    "title": "Transition law for frames",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle. For \\(u\\in\\mathcal H_P\\) with \\(p_c(u)\\in U_i\\cap U_j\\),</p><div class=\"formula\">\\(A_{c,i}(u)=M_{ij}A_{c,j}(u).\\)</div>",
+    "proof": "<p>Write \\(S=S_{c,\\sigma(u)}\\). The <a href=\"#X016061N00025\">rounding estimate</a> and <a href=\"#X016061N00018\">sector membership</a> show that \\(p_c(u)\\) lies in \\(U_S\\) as well. Thus \\(M_{ij}M_{jS}=M_{iS}\\) by <a href=\"#X009081N00007\">the cocycle identity</a>. Multiply on the right by the common winding holonomy in the <a href=\"#X016061N00029\">frame formula</a>.</p>"
+  },
+  {
+    "id": "X016061N00042",
+    "start": 189,
+    "end": 190,
+    "name": "PCurvatureTheory.Cusp.coframe_glued",
+    "kind": "Theorem",
+    "title": "Transition law for coframes",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle. For \\(u\\in\\mathcal H_P\\) with \\(p_c(u)\\in U_i\\cap U_j\\),</p><div class=\"formula\">\\(B_{c,i}(u)M_{ij}=B_{c,j}(u).\\)</div>",
+    "proof": "<p>Suppress \\(c,u\\) in the notation. By <a href=\"#X016061N00041\">the frame transition law</a> and <a href=\"#X016061N00038\">left inversion</a>, \\((B_iM_{ij})A_j=B_iA_i=1\\). Since \\(A_jB_j=1\\) by <a href=\"#X016061N00037\">right inversion</a>, we have \\(B_iM_{ij}=(B_iM_{ij})A_jB_j=B_j\\).</p>"
+  },
+  {
+    "id": "X016061N00043",
+    "start": 192,
+    "end": 193,
+    "name": "PCurvatureTheory.Cusp.coframe_add",
+    "kind": "Theorem",
+    "title": "Change of coframe under a full turn",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle, \\(u\\in\\mathcal H_P\\), \\(p_c(u)\\in U_i\\) and \\(T=2\\pi\\mathrm i\\). Then</p><div class=\"formula\">\\(\\mu_c B_{c,i}(u+T)=B_{c,i}(u).\\)</div>",
+    "proof": "<p>The <a href=\"#X013660N00048\">half-plane is invariant</a> under translation by \\(T\\) and <a href=\"#X013660N00019\">the covering point is unchanged</a>. The <a href=\"#X016061N00036\">frame translation formula</a> and <a href=\"#X016061N00037\">right inverse identity</a> give</p><div class=\"formula\">\\(A_{c,i}(u)\\mu_c B_{c,i}(u+T)=A_{c,i}(u+T)B_{c,i}(u+T)=1.\\)</div><p>Multiply on the left by the <a href=\"#X016061N00038\">left inverse</a> \\(B_{c,i}(u)\\).</p>"
+  },
+  {
+    "id": "X016061N00044",
+    "start": 195,
+    "end": 201,
+    "name": "PCurvatureTheory.Cusp.eventually_frame",
+    "kind": "Theorem",
+    "title": "Local constancy of the frame across sector boundaries",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle and suppose \\(u\\in\\mathcal H_P\\), \\(p_c(u)\\in U_i\\). For all \\(w\\) sufficiently near \\(u\\), \\(A_{c,i}(w)=A_{c,i}(u)\\).</p>",
+    "proof": "<p>Set \\(l=\\sigma(u)\\) and \\(t(w)=\\operatorname{Im}w/(\\pi/2)\\). By <a href=\"#X016061N00032\">openness</a>, \\(w\\in\\mathcal H_P\\) and \\(p_c(w)\\in U_i\\) near \\(u\\). Continuity and the <a href=\"#X016061N00025\">strict rounding bound</a> also give \\(\\lvert t(w)-l\\rvert\\le2/3\\) nearby. If \\(k=\\sigma(w)\\) then</p><div class=\"formula\">\\(\\lvert k-l\\rvert\\le\\lvert k-t(w)\\rvert+\\lvert t(w)-l\\rvert&lt;2,\\)</div><p>so the integer indices differ by at most one. Write \\(S_j=S_{c,j}\\) and \\(W_j=H_M(\\gamma_{c,j})\\). The point \\(p_c(w)\\) lies in both \\(U_{S_k}\\) and \\(U_{S_l}\\) by <a href=\"#X016061N00018\">sector membership</a>. Thus <a href=\"#X016061N00023\">adjacent holonomies</a> and the cocycle relation on this triple intersection give</p><div class=\"formula\">\\(A_{c,i}(w)=M_{iS_k}M_{S_k S_l}W_l=M_{iS_l}W_l=A_{c,i}(u).\\)</div>"
+  },
+  {
+    "id": "X016061N00045",
+    "start": 203,
+    "end": 205,
+    "name": "PCurvatureTheory.Cusp.eventually_coframe",
+    "kind": "Theorem",
+    "title": "Local constancy of the coframe",
+    "body": "<p>Let \\(M\\) be a monoid-valued cocycle. If \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\), then \\(B_{c,i}(w)=B_{c,i}(u)\\) for all \\(w\\) sufficiently near \\(u\\).</p>",
+    "proof": "<p>Near \\(u\\) we have <a href=\"#X016061N00032\">the same domain conditions</a> and <a href=\"#X016061N00044\">the same frame</a>. Hence \\(B_{c,i}(w)\\) is a <a href=\"#X016061N00038\">left inverse</a> of \\(A_{c,i}(u)\\) while \\(B_{c,i}(u)\\) is a <a href=\"#X016061N00037\">right inverse</a> of it. Associativity forces the two to agree.</p>"
+  },
+  {
+    "id": "X016061N00046",
+    "start": 210,
+    "end": 212,
+    "name": "PCurvatureTheory.Cusp.unroll_eq",
+    "kind": "Theorem",
+    "title": "Computing a lifted section in any chart",
+    "body": "<p>Let \\(M\\) be a cocycle in a monoid \\(G\\) acting on \\(V\\), and let \\(f\\) be a <a href=\"#X009081N00011\">glued family</a> of \\(V\\)-valued functions. If \\(u\\in\\mathcal H_P\\) and \\(z=p_c(u)\\in U_i\\), then</p><div class=\"formula\">\\(\\widetilde f_c(u)=B_{c,i}(u)\\cdot f_i(z).\\)</div>",
+    "proof": "<p>The covering point <a href=\"#X013660N00051\">avoids the punctures</a>, so <a href=\"#X011379N00005\">the chosen chart</a> \\(j=i_z\\) contains \\(z\\). Gluing gives \\(f_j(z)=M_{ji}\\cdot f_i(z)\\). In <a href=\"#X016061N00033\">the lifted function</a> combine the two actions and use <a href=\"#X016061N00042\">the coframe transition law</a> to replace \\(B_{c,j}(u)M_{ji}\\) by \\(B_{c,i}(u)\\).</p>"
+  },
+  {
+    "id": "X016061N00047",
+    "start": 214,
+    "end": 215,
+    "name": "PCurvatureTheory.Cusp.frame_smul_unroll",
+    "kind": "Theorem",
+    "title": "Recovering the chart value from the lift",
+    "body": "<p>Let \\(M\\) be a cocycle in a monoid acting on \\(V\\) and \\(f\\) a <a href=\"#X009081N00011\">glued family</a> with values in \\(V\\). For \\(u\\in\\mathcal H_P\\) with \\(p_c(u)\\in U_i\\),</p><div class=\"formula\">\\(A_{c,i}(u)\\cdot\\widetilde f_c(u)=f_i(p_c(u)).\\)</div>",
+    "proof": "<p>Substitute <a href=\"#X016061N00046\">the formula in chart \\(i\\)</a> for the lift. By the action law the combined element is \\(A_{c,i}(u)B_{c,i}(u)\\), which is <a href=\"#X016061N00037\">the identity</a>.</p>"
+  },
+  {
+    "id": "X016061N00048",
+    "start": 217,
+    "end": 219,
+    "name": "PCurvatureTheory.Cusp.eventually_unroll",
+    "kind": "Theorem",
+    "title": "A local formula with constant transport",
+    "body": "<p>Let \\(M\\) be a cocycle in a monoid acting on \\(V\\) and \\(f\\) a <a href=\"#X009081N00011\">glued family</a>. If \\(u\\in\\mathcal H_P\\) and \\(p_c(u)\\in U_i\\), then for all \\(w\\) sufficiently near \\(u\\),</p><div class=\"formula\">\\(\\widetilde f_c(w)=B_{c,i}(u)\\cdot f_i(p_c(w)).\\)</div>",
+    "proof": "<p>Near \\(u\\) the <a href=\"#X016061N00032\">domain conditions persist</a>, so <a href=\"#X016061N00046\">evaluation in the same chart</a> gives the formula with \\(B_{c,i}(w)\\). By <a href=\"#X016061N00045\">local constancy</a> this factor equals \\(B_{c,i}(u)\\) after shrinking the neighborhood.</p>"
+  },
+  {
+    "id": "X016061N00049",
+    "start": 222,
+    "end": 223,
+    "name": "PCurvatureTheory.Cusp.unroll_add",
+    "kind": "Theorem",
+    "title": "Equivariance of the lift under a period",
+    "body": "<p>Let \\(M\\) be a cocycle in a monoid acting on \\(V\\), and take any family \\(f_i:\\mathbb C\\to V\\). For each cusp \\(c\\) and \\(u\\in\\mathcal H_P\\),</p><div class=\"formula\">\\(\\mu_c\\cdot\\widetilde f_c(u+2\\pi\\mathrm i)=\\widetilde f_c(u).\\)</div>",
+    "proof": "<p>The <a href=\"#X013660N00019\">covering point</a> \\(z=p_c(u)\\) is unchanged by the shift. It <a href=\"#X013660N00051\">avoids \\(P\\)</a> and therefore belongs to the <a href=\"#X011379N00005\">chosen chart</a> \\(i_z\\). In <a href=\"#X016061N00033\">the defining formula</a> both values use this same chart and \\(f_{i_z}(z)\\). Combine the two actions on the left and apply <a href=\"#X016061N00043\">translation of the coframe</a>.</p>"
+  },
+  {
+    "id": "X016061N00050",
+    "start": 227,
+    "end": 227,
+    "name": "PCurvatureTheory.Cusp.mono_pow",
+    "kind": "Theorem",
+    "title": "The prescribed exponent kills the monodromy",
+    "body": "<p>Suppose the monoid-valued cochain \\(M\\) is a <a href=\"#X009081N00010\">representation of exponent \\(e\\)</a>, where \\(e\\in\\mathbb N\\). Then \\(\\mu_c^e=1\\) for every cusp \\(c\\).</p>",
+    "proof": "<p>The representation provides the cocycle identity and \\(H_M(\\tau_c)^e=1\\) for each turn \\(\\tau_c\\). Apply <a href=\"#X016061N00035\">the equivalence of the two orientations</a>.</p>"
+  }
+]

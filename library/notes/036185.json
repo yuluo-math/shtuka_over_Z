@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X036185N00001",
+    "start": 15,
+    "end": 15,
+    "name": "DeRhamLocal.IdentityAux.conv",
+    "kind": "Definition",
+    "title": "Multiplying a row series by a matrix series",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(D\\) finite, and \\(h_i\\in A^D\\), \\(C_j\\in M_D(A)\\) for \\(i,j\\geq0\\), with \\(h_i\\) viewed as rows. To track the coefficient of degree \\(k\\) in the product of the two series, define their convolution by</p><div class=\"formula\">\\((h*C)_k=\\sum_{i+j=k}h_i C_j\\qquad(k\\geq0).\\)</div><p>The sum runs over nonnegative indices, so no convergence assumption is needed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X036185N00002",
+    "start": 18,
+    "end": 20,
+    "name": "DeRhamLocal.IdentityAux.conv_eq",
+    "kind": "Theorem",
+    "title": "Isolating the last unknown row",
+    "body": "<p>Over a commutative ring \\(A\\) let \\(h\\) be a sequence of rows and \\(C\\) a sequence of square matrices on a finite index set. For each \\(k\\geq0\\) their <a href=\"#X036185N00001\">convolution</a> satisfies</p><div class=\"formula\">\\((h*C)_k=\\sum_{i&lt;k}h_i C_{k-i}+h_k C_0.\\)</div>",
+    "proof": "<p>Index the pairs of nonnegative integers summing to \\(k\\) by \\(i=0,\\ldots,k\\) and set the second index to \\(k-i\\). Separating the term \\(i=k\\) gives the stated formula, with an empty first sum for \\(k=0\\).</p>"
+  },
+  {
+    "id": "X036185N00003",
+    "start": 22,
+    "end": 25,
+    "name": "DeRhamLocal.IdentityAux.solve",
+    "kind": "Construction",
+    "title": "Recursively recovering the row coefficients",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(D\\) finite and \\(Q\\in M_D(A)\\). Given matrices \\(C_i\\in M_D(A)\\) and rows \\(Z_i\\in A^D\\) for \\(i\\geq0\\), define a sequence \\(h\\) recursively by</p><div class=\"formula\">\\(h_k=\\left(Z_k-\\sum_{i&lt;k}h_i C_{k-i}\\right)Q.\\)</div><p>The initial value is \\(Z_0Q\\), and only earlier rows occur in each sum. The <a href=\"#X036185N00002\">last-term formula</a> explains the choice of this recurrence when \\(Q\\) is a left inverse of \\(C_0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X036185N00004",
+    "start": 27,
+    "end": 32,
+    "name": "DeRhamLocal.IdentityAux.exists_conv",
+    "kind": "Theorem",
+    "title": "Solving the convolution equation",
+    "body": "<p>Let \\(A\\) be a commutative ring and \\(D\\) finite. Given \\(C_i\\in M_D(A)\\) for \\(i\\geq0\\) and \\(Q\\in M_D(A)\\) with \\(QC_0=I\\), for every sequence of rows \\(Z_k\\in A^D\\) there are rows \\(h_k\\) with \\((h*C)_k=Z_k\\) for all \\(k\\geq0\\).</p>",
+    "proof": "<p>Use the <a href=\"#X036185N00003\">recursive construction</a>. Write \\(L_k=\\sum_{i&lt;k}h_iC_{k-i}\\). By <a href=\"#X036185N00002\">separating the last term</a>,</p><div class=\"formula\">\\((h*C)_k=L_k+(Z_k-L_k)QC_0=L_k+(Z_k-L_k)=Z_k.\\)</div><p>This holds at every degree.</p>"
+  },
+  {
+    "id": "X036185N00005",
+    "start": 35,
+    "end": 37,
+    "name": "DeRhamLocal.IdentityAux.vecMul_mem",
+    "kind": "Theorem",
+    "title": "Preserving an additive subgroup under row multiplication",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(D\\) finite, \\(I\\subseteq A\\) an additive subgroup and \\(M\\in M_D(A)\\). Suppose \\(aM_{ij}\\in I\\) for every \\(a\\in I\\) and \\(i,j\\in D\\). If every entry of a row \\(v\\) belongs to \\(I\\), then \\((vM)_j\\in I\\) for every \\(j\\in D\\).</p>",
+    "proof": "<p>For each \\(i\\) the hypothesis with \\(a=v_i\\) gives \\(v_iM_{ij}\\in I\\). The subgroup is closed under the finite sum of these terms, which is \\((vM)_j\\).</p>"
+  },
+  {
+    "id": "X036185N00006",
+    "start": 39,
+    "end": 51,
+    "name": "DeRhamLocal.IdentityAux.mem_of_conv",
+    "kind": "Theorem",
+    "title": "Recovering subgroup membership from a convolution",
+    "body": "<p>Over a commutative ring \\(A\\) let \\(D\\) be finite and \\(Q,C_0,C_1,\\ldots\\) be square matrices indexed by \\(D\\), with \\(QC_0=I_D\\). Suppose the additive subgroup \\(H\\subseteq A\\) is stable under multiplication by each entry of \\(Q\\) and of every \\(C_k\\). For a row sequence \\(h\\) and \\(P\\in\\mathbb N\\), if each entry of \\((h*C)_k\\) lies in \\(H\\) for \\(k\\leq P\\), then every entry of \\(h_k\\) lies in \\(H\\) for \\(k\\leq P\\).</p>",
+    "proof": "<p>Since the matrices are square over a commutative ring, \\(QC_0=I_D\\) also gives \\(C_0Q=I_D\\). Indeed the determinants multiply to one, so both matrices are invertible. The <a href=\"#X036185N00002\">last-term identity</a> gives</p><div class=\"formula\">\\(h_k=\\left((h*C)_k-\\sum_{i&lt;k}h_i C_{k-i}\\right)Q.\\)</div><p>Proceed by strong induction for \\(k\\leq P\\). Each earlier row has entries in \\(H\\), hence so does each product in the sum by <a href=\"#X036185N00005\">stability under row multiplication</a>. The sum, empty when \\(k=0\\), has entries in \\(H\\). Subtracting it from the prescribed convolution row and then applying the same stability result to \\(Q\\) proves the induction step.</p>"
+  },
+  {
+    "id": "X036185N00007",
+    "start": 53,
+    "end": 64,
+    "name": "DeRhamLocal.IdentityAux.sum_ad_assoc",
+    "kind": "Theorem",
+    "title": "Regrouping a sum over three indices",
+    "body": "<p>Let \\(M\\) be a commutative additive monoid and \\(F\\colon\\mathbb N^3\\to M\\). For every \\(k\\in\\mathbb N\\),</p><div class=\"formula\">\\(\\sum_{a+r=k}\\ \\sum_{b+c=r}F(a,b,c)=\\sum_{s+c=k}\\ \\sum_{a+b=s}F(a,b,c),\\)</div><p>where all indices are nonnegative integers.</p>",
+    "proof": "<p>Send \\(((a,r),(b,c))\\) to \\(((a+b,c),(a,b))\\). Since \\(r=b+c\\), we have \\((a+b)+c=k\\). The inverse sends \\(((s,c),(a,b))\\) to \\(((a,b+c),(b,c))\\), using \\(s=a+b\\). This is a bijection carrying each summand to the identical value of \\(F\\).</p>"
+  },
+  {
+    "id": "X036185N00008",
+    "start": 66,
+    "end": 89,
+    "name": "DeRhamLocal.IdentityAux.pow_dvd_of_conv",
+    "kind": "Theorem",
+    "title": "Divisibility of coefficients after a change of series",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(D\\) finite, \\(t,\\alpha\\in A\\), and \\(C,c,E\\) sequences of square matrices over \\(A\\) indexed by \\(D\\). Assume \\(QC_0=I_D\\) for a matrix \\(Q\\). Let \\(S,u,h\\) be sequences of rows over \\(A\\). Suppose for every \\(k\\in\\mathbb N\\) that</p><div class=\"formula\">\\(c_k=\\sum_{i+j=k}t^i E_i C_j,\\qquad S_k=\\sum_{i+j=k}t^i u_i c_j.\\)</div><p>Fix \\(P\\in\\mathbb N\\). If \\((h*C)_k\\equiv\\alpha S_k\\pmod{t^P}\\) entrywise for every \\(k\\leq P\\), then \\(t^k\\) divides every entry of \\(h_k\\) for all \\(k\\leq P\\).</p>",
+    "proof": "<p>Expand \\(c_j\\) in the second sum. Group terms by the sum of the indices on \\(u\\) and \\(E\\), using <a href=\"#X036185N00007\">the three-index identity</a> and associativity of row multiplication. We obtain</p><div class=\"formula\">\\(S_k=\\sum_{a+b+c=k}t^{a+b}(u_aE_b)C_c=\\sum_{s+c=k}t^s(u*E)_s C_c.\\)</div><p>Define \\(v_s=h_s-\\alpha t^s(u*E)_s\\). By distributivity \\((v*C)_k=(h*C)_k-\\alpha S_k\\), whose entries lie in \\((t^P)\\) for \\(k\\leq P\\). This ideal is stable under multiplication by all entries of \\(Q\\) and \\(C_j\\). The <a href=\"#X036185N00006\">subgroup criterion</a> therefore puts the entries of \\(v_k\\) in \\((t^P)\\) for \\(k\\leq P\\). Since \\(t^k\\mid t^P\\), both summands in \\(h_k=v_k+\\alpha t^k(u*E)_k\\) are divisible by \\(t^k\\).</p>"
+  },
+  {
+    "id": "X036185N00009",
+    "start": 92,
+    "end": 99,
+    "name": "DeRhamLocal.IdentityAux.sum_conv",
+    "kind": "Theorem",
+    "title": "Truncating the product of two series",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(x\\in A\\) and \\(D\\) finite. For any row sequence \\(h\\) and square matrix sequence \\(C\\) on \\(D\\) over \\(A\\), and any \\(n\\geq0\\),</p><div class=\"formula\">\\(\\sum_{k&lt;n}x^k(h*C)_k=\\sum_{i&lt;n}x^i h_i\\left(\\sum_{j&lt;n-i}x^j C_j\\right).\\)</div>",
+    "proof": "<p>Expand the <a href=\"#X036185N00001\">convolution</a>. At degree \\(k\\), the pairs are \\((i,k-i)\\) with \\(0\\leq i\\leq k\\). Writing \\(j=k-i\\) and using \\(x^k=x^i x^j\\), the total sum runs over \\(i,j\\geq0\\) with \\(i+j&lt;n\\). Sum first over \\(0\\leq j&lt;n-i\\) and distribute the fixed row factor \\(x^i h_i\\) to obtain the equality.</p>"
+  },
+  {
+    "id": "X036185N00010",
+    "start": 101,
+    "end": 101,
+    "name": "DeRhamLocal.IdentityAux.shift",
+    "kind": "Definition",
+    "title": "Coefficients after translating the variable",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(t\\in A\\), \\(N\\in\\mathbb N\\) and \\(h\\colon\\mathbb N\\to A\\). To express the truncated polynomial in powers of \\(s\\) after substituting \\(s-t\\), define the coefficient of degree \\(a\\geq0\\) by</p><div class=\"formula\">\\(H_a(t,N,h)=\\sum_{a\\leq k&lt;N}(-t)^{k-a}\\binom{k}{a}h_k.\\)</div><p>Equivalently one may include all \\(0\\leq k&lt;N\\) with the terms for \\(k&lt;a\\) understood as zero, since the corresponding binomial coefficients vanish.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X036185N00011",
+    "start": 103,
+    "end": 104,
+    "name": "DeRhamLocal.IdentityAux.shift_eq_zero",
+    "kind": "Theorem",
+    "title": "Vanishing above the truncation",
+    "body": "<p>For a commutative ring \\(A\\), \\(t\\in A\\), \\(h\\colon\\mathbb N\\to A\\) and \\(N\\leq a\\) in \\(\\mathbb N\\), the <a href=\"#X036185N00010\">translated coefficient</a> \\(H_a(t,N,h)\\) is zero.</p>",
+    "proof": "<p>Every summation index \\(k&lt;N\\) satisfies \\(k&lt;a\\), whence \\(\\binom{k}{a}=0\\). Thus every term is zero.</p>"
+  },
+  {
+    "id": "X036185N00012",
+    "start": 106,
+    "end": 115,
+    "name": "DeRhamLocal.IdentityAux.sum_shift",
+    "kind": "Theorem",
+    "title": "The translation identity for a truncated polynomial",
+    "body": "<p>For any commutative ring \\(A\\), elements \\(s,t\\in A\\), integers \\(0\\leq N\\leq n\\) and sequence \\(h\\colon\\mathbb N\\to A\\), the <a href=\"#X036185N00010\">translated coefficients</a> satisfy</p><div class=\"formula\">\\(\\sum_{a&lt;n}s^a H_a(t,N,h)=\\sum_{k&lt;N}(s-t)^k h_k.\\)</div>",
+    "proof": "<p>Expand the left side and exchange the two finite sums. For fixed \\(k&lt;N\\) the terms with \\(a&gt;k\\) vanish, while \\(n\\geq N\\) ensures that all indices \\(0\\leq a\\leq k\\) occur. The remaining coefficient of \\(h_k\\) is \\(\\sum_{a=0}^k\\binom{k}{a}s^a(-t)^{k-a}=(s-t)^k\\) by the binomial theorem.</p>"
+  },
+  {
+    "id": "X036185N00013",
+    "start": 121,
+    "end": 132,
+    "name": "DeRhamLocal.IdentityAux.norm_tail_le",
+    "kind": "Theorem",
+    "title": "An ultrametric bound for the tail of a series",
+    "body": "<p>Let \\(p\\) be prime, \\(W\\) an ultrametric normed vector space over \\(\\mathbf Q_p\\), \\(x\\in\\mathbf Q_p\\) and \\(c_k\\in W\\) for \\(k\\geq0\\). Suppose \\(\\sum_{k\\geq0}x^k c_k\\) converges to \\(s\\). Let \\(A,B\\geq0\\) be real numbers with \\(\\lVert c_k\\rVert\\leq AB^k\\) for every \\(k\\) and \\(\\lVert x\\rVert B\\leq1\\). Then for all \\(n\\geq0\\),</p><div class=\"formula\">\\(\\left\\lVert s-\\sum_{k&lt;n}x^k c_k\\right\\rVert\\leq\\lVert x\\rVert^n AB^n.\\)</div>",
+    "proof": "<p>The difference is the sum of the convergent tail. Each term of this tail satisfies</p><div class=\"formula\">\\(\\lVert x^{k+n}c_{k+n}\\rVert\\leq\\lVert x\\rVert^{k+n} AB^{k+n}=(\\lVert x\\rVert B)^k\\lVert x\\rVert^n AB^n\\leq\\lVert x\\rVert^n AB^n.\\)</div><p>The ultrametric inequality gives this same bound for each finite partial sum of the tail and hence for its limit.</p>"
+  }
+]

@@ -307,7 +307,16 @@ def build(options):
     for sid, head in heads.items():
         v = int(sid.split('.')[0])
         ledger = stats[sid]
-        seq = ordered(files[sid],deps,users,depth)
+        if head.pop('inOrder',False):
+            # In an authored sequence each path denotes one specific file.
+            # Keep the progression through independent branches of the proof.
+            selected = {paths[i]:i for i in files[sid]}
+            seq = [selected[p] for p,s in prefixes.items() if s==sid]
+            assert set(seq)==set(files[sid]), (sid,'incomplete sequence')
+            order = {i:j for j,i in enumerate(seq)}
+            assert all(order[d]<order[i] for i in seq for d in deps[i] if d in order),sid
+        else:
+            seq = ordered(files[sid],deps,users,depth)
         steps = []
         position = 0
         prev = None
@@ -381,7 +390,13 @@ def build(options):
         search = read(LIB/'words/index.json')
         assert search['entries']==total['entries'] and search['revision']==meta['revision']
         hashes['words']=digest(LIB/'words/index.json')
-    directory = dict(revision=meta['revision'],volumes=volumes,heads=heads,legacy=legacy,
+    redirects = {}
+    for old,(sid,step,i,start) in read(ROOT/'content'/'previous-steps.json').items():
+        source,_,number = old[2:].rpartition('-')
+        assert old.startswith('s-') and int(number)>heads[source]['steps'],old
+        assert step>=1 and parts[int(sid.split('.')[0])][sid]['steps'][step-1][3][0][:2]==[i,start],old
+        redirects[old] = 's-'+sid+(f'-{step}' if step>1 else '')
+    directory = dict(revision=meta['revision'],volumes=volumes,heads=heads,legacy=legacy,redirects=redirects,
                      counts=counts,total=total,hashes=hashes)
     (ROOT/'monograph.js').write_bytes(b'const monograph = '+encode(directory)+b';\n')
     REVIEW.write_text(json.dumps(quality, sort_keys=True,ensure_ascii=False,indent=2)+'\n')

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "X011442N00001",
+    "start": 12,
+    "end": 13,
+    "name": "PeriodRingTheory.logSum",
+    "kind": "Definition",
+    "title": "The truncated logarithm polynomial",
+    "body": "<p>Let \\(p\\) be prime and \\(q:\\mathbb Q_p\\to A\\) a ring homomorphism to a commutative ring. For \\(m\\in\\mathbb N\\) and \\(x\\in A\\) put</p><div class=\"formula\">\\(L_m^q(x)=\\sum_{n=0}^{m-1}q\\!\\left(\\frac{(-1)^n}{n+1}\\right)x^{n+1}.\\)</div><p>This is the truncation through degree \\(m\\) of the logarithm of \\(1+x\\). The empty sum \\(L_0^q(x)\\) is zero. We suppress \\(q\\) when the coefficient map is clear.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011442N00002",
+    "start": 15,
+    "end": 17,
+    "name": "PeriodRingTheory.map_logSum",
+    "kind": "Lemma",
+    "title": "Transporting a truncated logarithm by a homomorphism",
+    "body": "<p>For commutative rings \\(A,B\\) and homomorphisms \\(q:\\mathbb Q_p\\to A\\), \\(f:A\\to B\\), the <a href=\"#X011442N00001\">truncated logarithms</a> satisfy \\(f(L_m^q(x))=L_m^{f\\circ q}(f(x))\\) for every \\(m\\ge0\\) and \\(x\\in A\\).</p>",
+    "proof": "<p>Apply \\(f\\) to the finite sum. It carries each coefficient to its image under \\(f\\circ q\\) and each \\(x^{n+1}\\) to \\(f(x)^{n+1}\\), preserving products and the sum. This gives the stated formula term by term.</p>"
+  },
+  {
+    "id": "X011442N00003",
+    "start": 19,
+    "end": 29,
+    "name": "PeriodRingTheory.derivative_logSum",
+    "kind": "Lemma",
+    "title": "Differentiating the truncated logarithm",
+    "body": "<p>For a homomorphism \\(q:\\mathbb Q_p\\to A\\) to a commutative ring, \\(f\\in A[X]\\) and \\(m\\ge0\\), take the <a href=\"#X011442N00001\">truncated logarithm</a> in \\(A[X]\\) using the constant polynomials as coefficients. Its formal derivative satisfies</p><div class=\"formula\">\\((1+f)\\big(L_m(f)\\big)'=(1-(-f)^m)f'.\\)</div>",
+    "proof": "<p>For \\(m=0\\) both sides are zero. In passing from \\(m\\) to \\(m+1\\) the term added is \\(q((-1)^m/(m+1))f^{m+1}\\). Its derivative is \\((-1)^mf^mf'\\) since the coefficient times \\(m+1\\) is \\((-1)^m\\) in \\(A\\). Multiplying by \\(1+f\\) and using the induction hypothesis gives</p><div class=\"formula\">\\(\\big(1-(-f)^m+(1+f)(-f)^m\\big)f'=\\big(1-(-f)^{m+1}\\big)f'.\\)</div><p>This proves the formula without dividing by \\(1+f\\).</p>"
+  },
+  {
+    "id": "X011442N00004",
+    "start": 31,
+    "end": 62,
+    "name": "PeriodRingTheory.logSum_mul",
+    "kind": "Lemma",
+    "title": "The logarithm of a product modulo a nilpotent ideal",
+    "body": "<p>Let \\(q:\\mathbb Q_p\\to A\\) be a homomorphism to a commutative ring, \\(I\\subseteq A\\) an ideal, \\(m\\ge0\\) and \\(I^{m+1}=0\\). Then for all \\(a,b\\in I\\) the <a href=\"#X011442N00001\">truncated logarithm</a> satisfies</p><div class=\"formula\">\\(L_m((1+a)(1+b)-1)=L_m(a)+L_m(b).\\)</div>",
+    "proof": "<p>In \\(A[X]\\) put \\(f=bX\\) and \\(g=a+(1+a)bX\\). Both belong to \\(IA[X]\\), whose \\((m+1)\\)st power is zero. For \\(z\\) in this ideal, \\(1+z\\) is a unit by the finite geometric series and \\(bz^m=0\\). Apply the <a href=\"#X011442N00003\">derivative formula</a> to \\(f\\) and \\(g\\). As \\(1+g=(1+a)(1+f)\\), \\(f'=b\\) and \\(g'=(1+a)b\\), the result is</p><div class=\"formula\">\\((1+g)\\big(L_m(g)-L_m(f)\\big)'=(1+a)b\\big((-f)^m-(-g)^m\\big)=0.\\)</div><p>Cancel \\(1+g\\). The coefficient ring is a \\(\\mathbb Q\\)-algebra through \\(\\mathbb Q\\to\\mathbb Q_p\\to A\\), so multiplication by every positive integer is injective. A polynomial with zero derivative is therefore constant. Evaluate this constant difference at \\(1\\) and at \\(0\\), using <a href=\"#X011442N00002\">compatibility with evaluation</a>. It gives</p><div class=\"formula\">\\(L_m(a+(1+a)b)-L_m(b)=L_m(a)-L_m(0)=L_m(a),\\)</div><p>which is the required identity.</p>"
+  },
+  {
+    "id": "X011442N00005",
+    "start": 64,
+    "end": 83,
+    "name": "PeriodRingTheory.norm_one_sub_pow",
+    "kind": "Lemma",
+    "title": "Distance from one to a primitive prime power root",
+    "body": "<p>Let \\(C\\) be a nonarchimedean normed field of characteristic zero, \\(p\\) prime and \\(k\\ge0\\). If \\(z\\in C\\) is a root of unity of exact order \\(p^{k+1}\\), then</p><div class=\"formula\">\\(\\lVert1-z\\rVert^{p^k(p-1)}=\\lVert p\\rVert_C.\\)</div>",
+    "proof": "<p>Write \\(N=p^{k+1}\\). Any two primitive \\(N\\)th roots \\(x,y\\) satisfy \\(y=x^i\\) for some \\(i\\). Since \\(\\lVert x\\rVert^N=1\\), we have \\(\\lVert x\\rVert=1\\). The ultrametric inequality gives \\(\\lVert\\sum_{j&lt;i}x^j\\rVert\\le1\\), and the geometric sum identity implies \\(\\lVert1-y\\rVert\\le\\lVert1-x\\rVert\\). Interchange \\(x,y\\) to see that all these norms coincide.</p><p>The existence of \\(z\\) gives all \\(N\\)th roots in \\(C\\). Evaluate the factorization of the cyclotomic polynomial at one. Since \\(\\Phi_{p^{k+1}}(X)=\\sum_{i=0}^{p-1}X^{ip^k}\\), this yields</p><div class=\"formula\">\\(p=\\Phi_N(1)=\\prod_{y\\ \\mathrm{primitive\\ of\\ order}\\ N}(1-y).\\)</div><p>There are \\(\\varphi(N)=p^k(p-1)\\) factors. Taking norms gives the formula.</p>"
+  },
+  {
+    "id": "X011442N00006",
+    "start": 87,
+    "end": 100,
+    "name": "PeriodRingTheory.exists_roots",
+    "kind": "Lemma",
+    "title": "A compatible sequence of primitive roots of unity",
+    "body": "<p>For any algebraically closed field \\(C\\) of characteristic zero and prime \\(p\\), there exist \\(c_n\\in C\\) for \\(n\\ge0\\) with \\(c_{n+1}^p=c_n\\) and \\(c_n\\) of exact order \\(p^n\\).</p>",
+    "proof": "<p>Choose a primitive \\(p\\)th root \\(z\\) and a function \\(r\\) selecting one \\(p\\)th root of every element of \\(C\\). Iteration gives \\(u_n=r^n(z)\\) with \\(u_n^{p^n}=z\\), by induction on \\(n\\). Thus \\(u_n^{p^{n+1}}=1\\) but \\(u_n^{p^n}\\ne1\\), so its order is exactly \\(p^{n+1}\\). Put \\(c_n=u_n^p\\). Its order is \\(p^n\\) and \\(u_{n+1}^p=u_n\\) gives \\(c_{n+1}^p=c_n\\).</p>"
+  },
+  {
+    "id": "X011442N00007",
+    "start": 104,
+    "end": 105,
+    "name": "PeriodRingTheory.isLog_iff",
+    "kind": "Lemma",
+    "title": "The logarithm relation in terms of truncations",
+    "body": "<p>Let \\(p\\) be a prime which is a nonunit in the commutative ring \\(R\\), and put \\(B^+=B_{\\mathrm{dR}}^+(R)\\). For \\(y,\\ell\\in B^+\\) the <a href=\"#X003793N00014\">filtered logarithm relation</a> is equivalent to</p><div class=\"formula\">\\(\\ell-L_m^{q_p}(y-1)\\in\\mathrm{Fil}^{m+1}\\qquad(m\\ge0),\\)</div><p>where \\(q_p\\) is the <a href=\"#X003793N00011\">scalar map</a>.</p>",
+    "proof": "<p>Expand the <a href=\"#X011442N00001\">truncated sum</a> at \\(y-1\\). It has exactly the coefficients, exponents and summation range used in the filtered relation, giving the two implications directly.</p>"
+  },
+  {
+    "id": "X011442N00008",
+    "start": 107,
+    "end": 109,
+    "name": "PeriodRingTheory.IsLog.unique",
+    "kind": "Lemma",
+    "title": "Uniqueness of a filtered logarithm",
+    "body": "<p>For \\(y,\\ell,\\ell'\\in B^+\\) as in the <a href=\"#X011442N00007\">logarithm relation</a>, if \\(\\operatorname{Log}(y,\\ell)\\) and \\(\\operatorname{Log}(y,\\ell')\\), then \\(\\ell=\\ell'\\).</p>",
+    "proof": "<p>At every \\(m\\) subtract the two congruences with the same truncated sum. This gives \\(\\ell-\\ell'\\in\\mathrm{Fil}^{m+1}\\subseteq\\mathrm{Fil}^m\\) by the <a href=\"#X009115N00019\">decreasing filtration</a>. Its <a href=\"#X009115N00018\">separation</a> gives \\(\\ell-\\ell'=0\\).</p>"
+  },
+  {
+    "id": "X011442N00009",
+    "start": 111,
+    "end": 112,
+    "name": "PeriodRingTheory.IsLog.mem_fil",
+    "kind": "Lemma",
+    "title": "A logarithm requires residue one",
+    "body": "<p>If \\(y,\\ell\\in B^+\\) satisfy the <a href=\"#X011442N00007\">filtered logarithm relation</a>, then \\(y-1\\in\\mathrm{Fil}^1\\).</p>",
+    "proof": "<p>At \\(m=0\\) the relation gives \\(\\ell\\in\\mathrm{Fil}^1\\). At \\(m=1\\) it gives \\(\\ell-(y-1)\\in\\mathrm{Fil}^2\\subseteq\\mathrm{Fil}^1\\). Subtract the latter from the former to obtain \\(y-1\\in\\mathrm{Fil}^1\\).</p>"
+  },
+  {
+    "id": "X011442N00010",
+    "start": 114,
+    "end": 115,
+    "name": "PeriodRingTheory.iota_mem_pdEnv",
+    "kind": "Lemma",
+    "title": "Integral Witt vectors lie in the divided-power subring",
+    "body": "<p>Write \\(A=A_{\\mathrm{inf}}(R)\\) and \\(D\\) for the <a href=\"#X003793N00012\">divided-power subring</a> of \\(B^+\\). Then \\(\\iota(a)\\in D\\) for every \\(a\\in A\\).</p>",
+    "proof": "<p>The generating set for \\(D\\) contains the full range \\(\\iota(A)\\). Each \\(\\iota(a)\\) is therefore a generator of the subring.</p>"
+  },
+  {
+    "id": "X011442N00011",
+    "start": 117,
+    "end": 119,
+    "name": "PeriodRingTheory.pdEnv_le_Acris",
+    "kind": "Lemma",
+    "title": "Divided powers give integral crystalline periods",
+    "body": "<p>Every element \\(x\\) of the <a href=\"#X003793N00012\">divided-power subring</a> \\(D\\) belongs to the <a href=\"#X003793N00013\">integral crystalline subset</a> \\(A_{\\mathrm{cris}}(R)\\).</p>",
+    "proof": "<p>Take the constant sequence \\(d_k=x\\). Each term is in \\(D\\) and \\(d_{k+1}-d_k=p^k\\cdot0\\) with \\(0\\in D\\). For every \\(m,N\\) and every \\(k\\), the error \\(x-d_k-p^N\\iota(0)\\) is zero, hence in \\(\\mathrm{Fil}^m\\). This verifies both approximation conditions.</p>"
+  },
+  {
+    "id": "X011442N00012",
+    "start": 121,
+    "end": 121,
+    "name": "PeriodRingTheory.padicInt_mem_range_iota",
+    "kind": "Lemma",
+    "title": "Representing integral scalars by Witt vectors",
+    "body": "<p>For every \\(x\\in\\mathbb Z_p\\) there exists \\(a\\in A_{\\mathrm{inf}}(R)\\) with \\(\\iota(a)=q_p(x)\\) in \\(B^+\\).</p>",
+    "proof": "<p>By <a href=\"#X009115N00016\">agreement of scalar maps</a>, \\(q_p(x)=z_p(x)\\). The <a href=\"#X003793N00010\">integral map</a> factors through \\(W_p(\\mathbb F_p)\\to A_{\\mathrm{inf}}(R)\\) and then \\(\\iota\\). Take \\(a\\) to be the Witt vector obtained in this factorization.</p>"
+  },
+  {
+    "id": "X011442N00013",
+    "start": 128,
+    "end": 131,
+    "name": "PeriodRingTheory.mul_mem_fil",
+    "kind": "Lemma",
+    "title": "Products add filtration orders",
+    "body": "<p>Let \\(p\\) be prime and a nonunit in \\(R\\). Assume \\(C\\) is an algebraically closed complete nonarchimedean normed field of characteristic zero with \\(j:R\\to C\\) satisfying the <a href=\"#X006710N00001\">integral subring hypotheses</a>. If \\(x\\in\\mathrm{Fil}^m\\) and \\(y\\in\\mathrm{Fil}^n\\) in \\(B^+\\), then \\(xy\\in\\mathrm{Fil}^{m+n}\\).</p>",
+    "proof": "<p>By the <a href=\"#X009115N00025\">power description of the filtration</a>, the product belongs to \\((\\mathrm{Fil}^1)^m(\\mathrm{Fil}^1)^n=(\\mathrm{Fil}^1)^{m+n}\\). The same description identifies this ideal with \\(\\mathrm{Fil}^{m+n}\\).</p>"
+  },
+  {
+    "id": "X011442N00014",
+    "start": 133,
+    "end": 135,
+    "name": "PeriodRingTheory.pow_mem_fil",
+    "kind": "Lemma",
+    "title": "Powers of elements in the first filtration ideal",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(x\\in\\mathrm{Fil}^1\\) then \\(x^n\\in\\mathrm{Fil}^n\\) for every \\(n\\ge0\\).</p>",
+    "proof": "<p>The power \\(x^n\\) is in \\((\\mathrm{Fil}^1)^n\\) by the definition of ideal powers. This is \\(\\mathrm{Fil}^n\\) by the <a href=\"#X009115N00025\">power formula</a>, including \\(n=0\\).</p>"
+  },
+  {
+    "id": "X011442N00015",
+    "start": 137,
+    "end": 146,
+    "name": "PeriodRingTheory.exists_isLog",
+    "kind": "Theorem",
+    "title": "Constructing the logarithm as a unit times the increment",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, let \\(y\\in B^+\\) with \\(x=y-1\\in\\mathrm{Fil}^1\\). There exists \\(w\\in(B^+)^\\times\\) with \\(\\operatorname{Log}(y,wx)\\).</p>",
+    "proof": "<p>Put \\(c_n=q_p((-1)^n/(n+1))\\) and \\(w_m=\\sum_{n&lt;m}c_nx^n\\). By the <a href=\"#X011442N00014\">power bound</a>, \\(w_{m+1}-w_m=c_mx^m\\in\\mathrm{Fil}^m\\). The <a href=\"#X009115N00020\">filtered limit construction</a> gives \\(w\\) with \\(w-w_m\\in\\mathrm{Fil}^m\\) for all \\(m\\). At \\(m=1\\), \\(w_1=1\\), so \\(\\Theta(w)=1\\) by the <a href=\"#X009115N00014\">residue criterion</a>. Hence \\(w\\) is a <a href=\"#X009115N00029\">unit</a>. Multiplying the congruences by \\(x\\) and using the <a href=\"#X011442N00013\">product bound</a> yields</p><div class=\"formula\">\\(wx-L_m^{q_p}(x)=(w-w_m)x\\in\\mathrm{Fil}^{m+1},\\)</div><p>which is precisely the <a href=\"#X011442N00007\">logarithm relation</a>.</p>"
+  },
+  {
+    "id": "X011442N00016",
+    "start": 148,
+    "end": 150,
+    "name": "PeriodRingTheory.existsUnique_isLog",
+    "kind": "Theorem",
+    "title": "The precise domain of the filtered logarithm",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, an element \\(y\\in B^+\\) satisfies \\(y-1\\in\\mathrm{Fil}^1\\) if and only if there exists a unique \\(\\ell\\in B^+\\) with \\(\\operatorname{Log}(y,\\ell)\\).</p>",
+    "proof": "<p>If the increment belongs to \\(\\mathrm{Fil}^1\\), the <a href=\"#X011442N00015\">unit construction</a> provides a logarithm and <a href=\"#X011442N00008\">uniqueness</a> identifies any other one with it. Conversely the existence of any logarithm forces the <a href=\"#X011442N00009\">first filtration condition</a>.</p>"
+  },
+  {
+    "id": "X011442N00017",
+    "start": 152,
+    "end": 163,
+    "name": "PeriodRingTheory.IsLog.mul",
+    "kind": "Theorem",
+    "title": "The logarithm takes products to sums",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, suppose \\(\\operatorname{Log}(y,\\ell)\\) and \\(\\operatorname{Log}(y',\\ell')\\) in \\(B^+\\). Then \\(\\operatorname{Log}(yy',\\ell+\\ell')\\).</p>",
+    "proof": "<p>Fix \\(m\\ge0\\) and write \\(\\pi:B^+\\to B^+/\\mathrm{Fil}^{m+1}\\). The image ideal \\(J=\\pi(\\mathrm{Fil}^1)\\) satisfies \\(J^{m+1}=0\\) by the <a href=\"#X009115N00025\">power formula</a>. The images of \\(y-1,y'-1\\) are in \\(J\\) by the <a href=\"#X011442N00009\">necessary condition</a>. Apply the <a href=\"#X011442N00004\">nilpotent product identity</a> with coefficient map \\(\\pi\\circ q_p\\). By <a href=\"#X011442N00002\">transport of truncations</a> this gives</p><div class=\"formula\">\\(\\pi(L_m(yy'-1))=\\pi(L_m(y-1))+\\pi(L_m(y'-1))=\\pi(\\ell+\\ell').\\)</div><p>The final equality uses the two logarithm hypotheses. Since this holds for all \\(m\\), the <a href=\"#X011442N00007\">filtered congruence criterion</a> proves the result.</p>"
+  },
+  {
+    "id": "X011442N00018",
+    "start": 165,
+    "end": 169,
+    "name": "PeriodRingTheory.IsLog.pow",
+    "kind": "Lemma",
+    "title": "The logarithm of a natural power",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(\\operatorname{Log}(y,\\ell)\\) in \\(B^+\\) then \\(\\operatorname{Log}(y^n,n\\ell)\\) for every \\(n\\ge0\\).</p>",
+    "proof": "<p>For \\(n=0\\) the argument is \\(1\\) and all <a href=\"#X011442N00007\">truncations</a> vanish, giving logarithm zero. If \\(y^n\\) has logarithm \\(n\\ell\\), apply the <a href=\"#X011442N00017\">product identity</a> to \\(y^n\\) and \\(y\\). Their product has logarithm \\(n\\ell+\\ell=(n+1)\\ell\\), proving the induction step.</p>"
+  },
+  {
+    "id": "X011442N00019",
+    "start": 171,
+    "end": 174,
+    "name": "PeriodRingTheory.IsLog.associated",
+    "kind": "Lemma",
+    "title": "The logarithm and the increment are associates",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(\\operatorname{Log}(y,\\ell)\\) in \\(B^+\\) then \\(\\ell\\) and \\(y-1\\) differ by a unit factor.</p>",
+    "proof": "<p>By the <a href=\"#X011442N00009\">necessary condition</a>, \\(y-1\\in\\mathrm{Fil}^1\\). The <a href=\"#X011442N00015\">unit construction</a> gives a unit \\(w\\) for which \\(w(y-1)\\) is another logarithm of \\(y\\). By <a href=\"#X011442N00008\">uniqueness</a>, \\(\\ell=w(y-1)\\), proving association.</p>"
+  },
+  {
+    "id": "X011442N00020",
+    "start": 176,
+    "end": 210,
+    "name": "PeriodRingTheory.IsLog.mem_Acris",
+    "kind": "Theorem",
+    "title": "The logarithm of an integral Witt vector is crystalline",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, suppose \\(a\\in A=A_{\\mathrm{inf}}(R)\\) and \\(\\ell\\in B^+\\) satisfy \\(\\operatorname{Log}(\\iota(a),\\ell)\\). Then \\(\\ell\\in A_{\\mathrm{cris}}(R)\\).</p>",
+    "proof": "<p>Put \\(x=\\iota(a)-1\\). By the <a href=\"#X011442N00009\">necessary condition</a> and <a href=\"#X009115N00026\">pullback of the filtration</a>, \\(a-1\\) belongs to the Fontaine ideal \\(I\\). For every \\(n\\ge0\\) the <a href=\"#X003793N00012\">divided-power subring</a> \\(D\\) contains</p><div class=\"formula\">\\(e_n=(-1)^n q_p\\big(1/(n+1)!\\big)x^{n+1},\\)</div><p>since without the sign this element times \\((n+1)!\\) is \\(\\iota(a-1)^{n+1}\\). Using \\((n+1)!=(n+1)n!\\) in the coefficient field gives</p><div class=\"formula\">\\(q_p\\!\\left(\\frac{(-1)^n}{n+1}\\right)x^{n+1}=n!\\,e_n.\\)</div><p>Set \\(d_k=L_{p^k}^{q_p}(x)\\). The preceding identity gives \\(d_k\\in D\\). For \\(p^k\\le n&lt;p^{k+1}\\) the positive integer \\(p^k\\) divides \\(n!\\), so</p><div class=\"formula\">\\(d_{k+1}-d_k=p^k\\sum_{p^k\\le n&lt;p^{k+1}}\\frac{n!}{p^k}e_n\\in p^kD.\\)</div><p>Finally for fixed \\(m,N\\) take \\(k\\) large enough that \\(p^k+1\\ge m\\). Then \\(\\ell-d_k\\in\\mathrm{Fil}^{p^k+1}\\subseteq\\mathrm{Fil}^m\\) by the <a href=\"#X011442N00007\">logarithm congruence</a>. The representative of the \\(p^N\\iota(A)\\) term in the <a href=\"#X003793N00013\">crystalline approximation condition</a> can thus be chosen zero. These \\(d_k\\) verify both conditions for \\(\\ell\\).</p>"
+  },
+  {
+    "id": "X011442N00021",
+    "start": 212,
+    "end": 215,
+    "name": "PeriodRingTheory.teichmuller_mem_fil",
+    "kind": "Lemma",
+    "title": "The residue test for a Teichmüller logarithm",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, for \\(\\eta\\in R^\\flat\\) one has</p><div class=\"formula\">\\(\\iota([\\eta])-1\\in\\mathrm{Fil}^1\\quad\\Longleftrightarrow\\quad\\eta^\\sharp=1.\\)</div>",
+    "proof": "<p>By the <a href=\"#X009115N00014\">residue criterion</a> this membership is equivalent to \\(\\Theta(\\iota([\\eta]))-1=0\\). The <a href=\"#X009115N00013\">Witt residue formula</a> identifies \\(\\Theta(\\iota([\\eta]))\\) with \\(\\theta([\\eta])=\\eta^\\sharp\\).</p>"
+  },
+  {
+    "id": "X011442N00022",
+    "start": 217,
+    "end": 219,
+    "name": "PeriodRingTheory.exists_log_teichmuller",
+    "kind": "Lemma",
+    "title": "Crystalline logarithms of Teichmüller representatives",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(\\eta\\in R^\\flat\\) satisfies \\(\\eta^\\sharp=1\\), then there exists \\(\\ell\\in A_{\\mathrm{cris}}(R)\\) with \\(\\operatorname{Log}(\\iota([\\eta]),\\ell)\\).</p>",
+    "proof": "<p>By the <a href=\"#X011442N00021\">Teichmüller residue test</a>, \\(\\iota([\\eta])-1\\) belongs to \\(\\mathrm{Fil}^1\\). The <a href=\"#X011442N00015\">logarithm construction</a> gives \\(\\ell\\), which is <a href=\"#X011442N00020\">integral crystalline</a> because the argument comes from a Witt vector.</p>"
+  },
+  {
+    "id": "X011442N00023",
+    "start": 221,
+    "end": 224,
+    "name": "PeriodRingTheory.exists_mul_of_sharp_eq",
+    "kind": "Lemma",
+    "title": "Comparing two sharp preimages of the same nonzero value",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(x,y\\in R^\\flat\\) satisfy \\(x^\\sharp=y^\\sharp\\ne0\\), then there exists \\(\\eta\\in R^\\flat\\) with \\(\\eta^\\sharp=1\\) and \\(x=y\\eta\\).</p>",
+    "proof": "<p>Equality of the sharp norms implies \\(y\\mid x\\) by <a href=\"#X006710N00036\">divisibility in the pretilt</a>. Write \\(x=y\\eta\\). Multiplicativity gives \\(y^\\sharp\\eta^\\sharp=y^\\sharp\\), and cancellation of the common nonzero value gives \\(\\eta^\\sharp=1\\).</p>"
+  },
+  {
+    "id": "X011442N00024",
+    "start": 226,
+    "end": 259,
+    "name": "PeriodRingTheory.kerTheta_eq_span_geom",
+    "kind": "Theorem",
+    "title": "A cyclotomic generator of the Fontaine ideal",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, let \\(\\varepsilon\\in R^\\flat\\) be such that \\(\\varepsilon^\\sharp\\) has exact order \\(p^2\\). Then the Fontaine ideal \\(I\\) of \\(A\\) is generated by</p><div class=\"formula\">\\(\\xi=\\sum_{i=0}^{p-1}[\\varepsilon^p]^i.\\)</div>",
+    "proof": "<p>Write \\(z=\\varepsilon^\\sharp\\), \\(\\alpha=\\lVert p\\rVert_C\\) and \\(d=\\lVert1-z\\rVert\\). The <a href=\"#X011442N00005\">primitive root estimate</a> gives \\(d^{p(p-1)}=\\alpha\\). Since \\(0&lt;\\alpha&lt;1\\) and \\(p(p-1)&gt;1\\), we have \\(d&gt;\\alpha\\). Apply the <a href=\"#X006710N00023\">constant Witt coordinate estimate</a> to \\(1-[\\varepsilon]\\). Its image under \\(\\theta\\) is \\(1-z\\), and its constant coordinate is \\(1-\\varepsilon\\). The error is at most \\(\\alpha&lt;d\\), so the ultrametric inequality gives \\(\\lVert(1-\\varepsilon)^\\sharp\\rVert=d\\).</p><p>As \\(z^p\\) is primitive of order \\(p\\), the geometric sum \\(\\theta(\\xi)=\\sum_{i&lt;p}(z^p)^i\\) vanishes. Let \\(\\xi_0\\) be the constant coordinate. Taking constant coordinates of the geometric sum identity gives</p><div class=\"formula\">\\(\\xi_0(1-\\varepsilon^p)=1-(\\varepsilon^p)^p.\\)</div><p>In characteristic \\(p\\) the two differences here are \\((1-\\varepsilon)^p\\) and \\((1-\\varepsilon)^{p^2}\\). Hence \\(\\lVert(\\xi_0)^\\sharp\\rVert d^p=d^{p^2}\\). Cancelling \\(d^p&gt;0\\) yields \\(\\lVert(\\xi_0)^\\sharp\\rVert=d^{p(p-1)}=\\alpha\\). Apply the <a href=\"#X006710N00044\">Fontaine generator criterion</a>.</p>"
+  },
+  {
+    "id": "X011442N00025",
+    "start": 261,
+    "end": 289,
+    "name": "PeriodRingTheory.exists_eps",
+    "kind": "Theorem",
+    "title": "Constructing a cyclotomic period that generates the first filtration ideal",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, there are elements \\(\\varepsilon_n\\in R^\\flat\\) and \\(t\\in B^+\\) such that \\(\\varepsilon_{n+1}^p=\\varepsilon_n\\) and \\(\\varepsilon_n^\\sharp\\) has exact order \\(p^n\\) for every \\(n\\). Moreover \\(\\varepsilon_0\\ne1\\) and</p><div class=\"formula\">\\(\\operatorname{Log}(\\iota([\\varepsilon_0]),t),\\qquad \\mathrm{Fil}^1=(t).\\)</div>",
+    "proof": "<p>Choose a <a href=\"#X011442N00006\">compatible sequence of primitive roots</a> \\(c_n\\) in \\(C\\), with \\(c_0=1\\). By <a href=\"#X006710N00030\">lifting the sequence through sharp</a>, choose compatible \\(\\varepsilon_n\\) with \\(\\varepsilon_n^\\sharp=c_n\\). If \\(\\varepsilon_0=1\\), injectivity of Frobenius on \\(R^\\flat\\) would imply \\(\\varepsilon_1=1\\). This contradicts the exact order \\(p\\) of \\(c_1\\). By the <a href=\"#X011442N00022\">Teichmüller logarithm result</a> choose \\(t\\) with the prescribed logarithm relation.</p><p>Since \\(c_2\\) has order \\(p^2\\) and \\(\\varepsilon_2^p=\\varepsilon_1\\), the <a href=\"#X011442N00024\">cyclotomic generator formula</a> gives \\(I=(\\xi)\\) with \\(\\xi=\\sum_{i&lt;p}[\\varepsilon_1]^i\\). The geometric sum identity yields</p><div class=\"formula\">\\(\\xi(1-[\\varepsilon_1])=1-[\\varepsilon_0].\\)</div><p>The image of \\(1-[\\varepsilon_1]\\) in \\(B^+\\) has nonzero residue \\(1-c_1\\), so it is a <a href=\"#X009115N00029\">unit</a>. Consequently \\(\\iota(\\xi)\\) is associated to \\(\\iota([\\varepsilon_0])-1\\), allowing for the unit \\(-1\\). By <a href=\"#X011442N00019\">association of the logarithm with its increment</a> it is therefore associated to \\(t\\). The <a href=\"#X009115N00023\">principal filtration formula</a> now gives \\(\\mathrm{Fil}^1=(\\iota(\\xi))=(t)\\).</p>"
+  },
+  {
+    "id": "X011442N00026",
+    "start": 291,
+    "end": 292,
+    "name": "PeriodRingTheory.teichmuller_eq_one",
+    "kind": "Lemma",
+    "title": "A Teichmüller representative equal to one",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(\\varepsilon\\in R^\\flat\\) and \\(\\iota([\\varepsilon])=1\\), then \\(\\varepsilon=1\\).</p>",
+    "proof": "<p>Since \\(\\iota(1)=1\\), <a href=\"#X009115N00027\">injectivity of the Witt vector map</a> gives \\([\\varepsilon]=1\\) in \\(A\\). Comparing the constant Witt coordinates yields \\(\\varepsilon=1\\).</p>"
+  },
+  {
+    "id": "X011442N00027",
+    "start": 294,
+    "end": 297,
+    "name": "PeriodRingTheory.IsCyclotomicPeriod₃.ne_zero",
+    "kind": "Lemma",
+    "title": "Every cyclotomic period is nonzero",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, each <a href=\"#X003793N00015\">cyclotomic period</a> \\(t\\in B^+\\) is nonzero.</p>",
+    "proof": "<p>Write \\(\\operatorname{Log}(\\iota([\\varepsilon]),t)\\) with \\(\\varepsilon\\ne1\\). If \\(t=0\\), <a href=\"#X011442N00019\">association with the increment</a> gives \\(\\iota([\\varepsilon])-1=0\\). By the <a href=\"#X011442N00026\">preceding criterion</a> this forces \\(\\varepsilon=1\\), a contradiction.</p>"
+  },
+  {
+    "id": "X011442N00028",
+    "start": 299,
+    "end": 307,
+    "name": "PeriodRingTheory.inv_mul_mem_fil",
+    "kind": "Lemma",
+    "title": "The residue test for a normalized Teichmüller lift",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, let \\(\\varpi\\in R^\\flat\\). Then</p><div class=\"formula\">\\(q_p(p^{-1})\\iota([\\varpi])-1\\in\\mathrm{Fil}^1\\quad\\Longleftrightarrow\\quad\\varpi^\\sharp=p.\\)</div>",
+    "proof": "<p>The <a href=\"#X009115N00012\">scalar homomorphism</a> \\(q_C=\\Theta\\circ q_p\\) fixes the integer \\(p\\), hence takes \\(p^{-1}\\) to the inverse of \\(p\\) in \\(C\\). By the <a href=\"#X009115N00013\">Witt residue formula</a> the displayed increment has residue \\(p^{-1}\\varpi^\\sharp-1\\). By the <a href=\"#X009115N00014\">residue criterion</a> the increment lies in \\(\\mathrm{Fil}^1\\) exactly when this vanishes, equivalent to \\(\\varpi^\\sharp=p\\) since \\(p\\ne0\\) in \\(C\\).</p>"
+  },
+  {
+    "id": "X011442N00029",
+    "start": 309,
+    "end": 312,
+    "name": "PeriodRingTheory.exists_isLogTeichmullerDivP",
+    "kind": "Lemma",
+    "title": "Existence of a logarithm of a normalized Teichmüller lift",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, there exists \\(u\\in B^+\\) which is a <a href=\"#X003793N00016\">logarithm of a normalized Teichmüller lift</a>.</p>",
+    "proof": "<p>Since \\(\\lVert p\\rVert_C&lt;1\\), use <a href=\"#X006710N00031\">surjectivity of sharp</a> to choose \\(\\varpi\\in R^\\flat\\) with \\(\\varpi^\\sharp=p\\). By the <a href=\"#X011442N00028\">normalized residue test</a> the increment \\(q_p(p^{-1})\\iota([\\varpi])-1\\) lies in \\(\\mathrm{Fil}^1\\). The <a href=\"#X011442N00015\">logarithm construction</a> therefore supplies the desired \\(u\\).</p>"
+  },
+  {
+    "id": "X011442N00030",
+    "start": 314,
+    "end": 323,
+    "name": "PeriodRingTheory.IsLogTeichmullerDivP.sub_mem",
+    "kind": "Theorem",
+    "title": "The ambiguity of the normalized logarithm is integral crystalline",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, suppose \\(u,u'\\in B^+\\) are <a href=\"#X003793N00016\">logarithms of normalized Teichmüller lifts</a>. Then \\(u-u'\\in A_{\\mathrm{cris}}(R)\\).</p>",
+    "proof": "<p>Let their witnesses be \\(\\varpi,\\varpi'\\). The <a href=\"#X011442N00009\">necessary condition</a> and <a href=\"#X011442N00028\">normalized residue test</a> show that \\(\\varpi^\\sharp=(\\varpi')^\\sharp=p\\ne0\\). By <a href=\"#X011442N00023\">comparison of preimages</a> write \\(\\varpi=\\varpi'\\eta\\) with \\(\\eta^\\sharp=1\\). Choose an <a href=\"#X011442N00022\">integral crystalline logarithm</a> \\(\\ell\\) of \\(\\iota([\\eta])\\). Multiplicativity of Teichmüller lifts gives</p><div class=\"formula\">\\(q_p(p^{-1})\\iota([\\varpi])=\\big(q_p(p^{-1})\\iota([\\varpi'])\\big)\\iota([\\eta]).\\)</div><p>By the <a href=\"#X011442N00017\">product identity</a>, \\(u'+\\ell\\) is a logarithm of the left side. <a href=\"#X011442N00008\">Uniqueness</a> gives \\(u=u'+\\ell\\), proving the assertion.</p>"
+  },
+  {
+    "id": "X011442N00031",
+    "start": 325,
+    "end": 348,
+    "name": "PeriodRingTheory.exists_poly_of_mem_pdEnv",
+    "kind": "Lemma",
+    "title": "Expressing divided powers by a single polynomial variable",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, let \\(\\xi\\) generate the Fontaine ideal \\(I\\) in \\(A\\). Every \\(x\\) in the <a href=\"#X003793N00012\">divided-power subring</a> \\(D\\) has the form \\(P(q_p(p^{-1})\\iota(\\xi))\\) for a polynomial \\(P\\in A[X]\\), with coefficients evaluated via \\(\\iota\\).</p>",
+    "proof": "<p>The image of polynomial evaluation is a subring containing \\(\\iota(A)\\) by constant polynomials. Consider another generator \\(y\\) of \\(D\\), given by \\(n!y=\\iota(z)^n\\) with \\(z\\in I\\). Write \\(z=\\xi b\\). In \\(\\mathbb Q_p\\) we have</p><div class=\"formula\">\\(v_p(p^n/n!)=n-v_p(n!)\\ge0,\\)</div><p>since \\(v_p(n!)=\\sum_{j\\ge1}\\lfloor n/p^j\\rfloor\\le n/(p-1)\\le n\\). Thus \\(p^n/n!\\) is integral. By the <a href=\"#X011442N00012\">integral scalar representation</a> choose \\(a\\in A\\) with \\(\\iota(a)=q_p(p^n/n!)\\). Put \\(u=q_p(p^{-1})\\iota(\\xi)\\). The monomial \\(ab^nX^n\\) evaluates to</p><div class=\"formula\">\\(\\iota(a)\\iota(b)^n u^n=q_p(1/n!)\\,\\iota(z)^n=y,\\)</div><p>using invertibility of \\(n!\\) via the scalar map. All generators lie in the evaluation image, so the same holds for \\(D\\).</p>"
+  },
+  {
+    "id": "X011442N00032",
+    "start": 350,
+    "end": 378,
+    "name": "PeriodRingTheory.exists_of_mem_pdEnv",
+    "kind": "Lemma",
+    "title": "A denominator bound for divided powers modulo the filtration",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, for \\(x\\in D\\) and every \\(m\\ge0\\) there is \\(a\\in A\\) with</p><div class=\"formula\">\\(p^m x-\\iota(a)\\in\\mathrm{Fil}^{m+1}.\\)</div>",
+    "proof": "<p>Choose \\(\\varpi\\) with \\(\\varpi^\\sharp=p\\) by <a href=\"#X006710N00031\">surjectivity of sharp</a>, so \\(\\xi=[\\varpi]-p\\) <a href=\"#X006710N00045\">generates the Fontaine ideal</a>. By the <a href=\"#X011442N00031\">polynomial description</a>, write \\(x\\) as a polynomial in \\(u=q_p(p^{-1})\\iota(\\xi)\\) over \\(\\iota(A)\\). The desired congruence is preserved by addition, using sums of representatives, so consider \\(x=\\iota(b)u^n\\).</p><p>If \\(n\\le m\\), the identity \\(p q_p(p^{-1})=1\\) gives \\(p^mx=\\iota(p^{m-n}b\\xi^n)\\) exactly. If \\(n&gt;m\\), the factor \\(\\iota(\\xi)^n\\) lies in \\(\\mathrm{Fil}^n\\subseteq\\mathrm{Fil}^{m+1}\\) by the <a href=\"#X009115N00023\">filtration formula</a> and <a href=\"#X009115N00019\">monotonicity</a>. Multiplication by the remaining factors preserves this ideal, so take \\(a=0\\).</p>"
+  },
+  {
+    "id": "X011442N00033",
+    "start": 380,
+    "end": 388,
+    "name": "PeriodRingTheory.exists_of_mem_Acris",
+    "kind": "Lemma",
+    "title": "A denominator bound for integral crystalline periods",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, every \\(x\\in A_{\\mathrm{cris}}(R)\\) and \\(m\\ge0\\) admit \\(a\\in A\\) such that \\(p^m x-\\iota(a)\\in\\mathrm{Fil}^{m+1}\\).</p>",
+    "proof": "<p>Use the <a href=\"#X003793N00013\">defining approximation</a> for \\(x\\) at filtration level \\(m+1\\) and exponent \\(N=0\\). It gives a term \\(d_k\\in D\\) and \\(b\\in A\\) with \\(x-d_k-\\iota(b)\\in\\mathrm{Fil}^{m+1}\\). By the <a href=\"#X011442N00032\">divided-power bound</a> choose \\(c\\in A\\) with \\(p^m d_k-\\iota(c)\\in\\mathrm{Fil}^{m+1}\\). Multiply the first difference by \\(p^m\\) and add the second. The resulting difference is \\(p^mx-\\iota(p^m b+c)\\), giving the required \\(a\\).</p>"
+  },
+  {
+    "id": "X011442N00034",
+    "start": 390,
+    "end": 430,
+    "name": "PeriodRingTheory.closure_Acris",
+    "kind": "Theorem",
+    "title": "Integral crystalline periods form a subring",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, the subring of \\(B^+\\) generated by the <a href=\"#X003793N00013\">integral crystalline subset</a> \\(A_{\\mathrm{cris}}(R)\\) has this same set of elements. In particular \\(A_{\\mathrm{cris}}(R)\\) is a subring of \\(B^+\\).</p>",
+    "proof": "<p>Zero and one belong by the <a href=\"#X011442N00011\">inclusion of divided powers</a>. Let \\(x,y\\) have witnessing sequences \\(d_k,d'_k\\) in \\(D\\) with successive differences \\(p^k e_k,p^ke'_k\\). Addition and negation are witnessed by \\(d_k+d'_k\\) and \\(-d_k\\). Their successive corrections are \\(e_k+e'_k\\) and \\(-e_k\\), and for each \\(m,N\\) the eventual approximation congruences may likewise be added or negated using \\(a+a'\\) or \\(-a\\) in \\(A\\).</p><p>For the product take \\(d_kd'_k\\in D\\). Its successive difference is</p><div class=\"formula\">\\(d_{k+1}d'_{k+1}-d_kd'_k=p^k(e_kd'_{k+1}+d_ke'_k)\\in p^kD.\\)</div><p>Fix \\(m,N\\). For all sufficiently large \\(k\\) choose \\(a,a'\\in A\\) with \\(x-d_k\\equiv p^{N+m}\\iota(a)\\) and \\(y-d'_k\\equiv p^{N+m}\\iota(a')\\) modulo \\(\\mathrm{Fil}^m\\). By the <a href=\"#X011442N00033\">crystalline bound</a> for \\(y\\) and <a href=\"#X011442N00032\">divided-power bound</a> for \\(d_k\\), choose \\(b,b'\\in A\\) with \\(p^my\\equiv\\iota(b)\\) and \\(p^md_k\\equiv\\iota(b')\\) modulo \\(\\mathrm{Fil}^{m+1}\\), hence modulo \\(\\mathrm{Fil}^m\\). Consequently, modulo \\(\\mathrm{Fil}^m\\),</p><div class=\"formula\">\\(\\begin{aligned}xy-d_kd'_k&amp;=y(x-d_k)+d_k(y-d'_k)\\\\&amp;\\equiv p^{N+m}\\big(y\\iota(a)+d_k\\iota(a')\\big)\\\\&amp;\\equiv p^N\\iota(ab+a'b').\\end{aligned}\\)</div><p>This verifies the last approximation condition for the product. The set is closed under all ring operations and thus equals the subring it generates.</p>"
+  },
+  {
+    "id": "X011442N00035",
+    "start": 432,
+    "end": 433,
+    "name": "PeriodRingTheory.iota_mem_Acris",
+    "kind": "Lemma",
+    "title": "The Witt image consists of integral crystalline periods",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, \\(\\iota(a)\\in A_{\\mathrm{cris}}(R)\\) for every \\(a\\in A\\).</p>",
+    "proof": "<p>The <a href=\"#X011442N00010\">Witt image</a> lies in \\(D\\), and every element of \\(D\\) is an <a href=\"#X011442N00011\">integral crystalline period</a>. Combining the inclusions gives the claim.</p>"
+  },
+  {
+    "id": "X011442N00036",
+    "start": 435,
+    "end": 444,
+    "name": "PeriodRingTheory.inv_not_mem_Acris",
+    "kind": "Lemma",
+    "title": "The inverse prime is not integral crystalline",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, \\(q_p(p^{-1})\\notin A_{\\mathrm{cris}}(R)\\).</p>",
+    "proof": "<p>Otherwise the <a href=\"#X011442N00033\">denominator bound</a> at \\(m=0\\) would give \\(a\\in A\\) with \\(q_p(p^{-1})-\\iota(a)\\in\\mathrm{Fil}^1\\). By the <a href=\"#X009115N00014\">residue criterion</a> and the <a href=\"#X009115N00012\">scalar map</a> this means \\(\\theta(a)=p^{-1}\\) in \\(C\\). The <a href=\"#X006710N00021\">unit bound for Fontaine’s map</a> gives \\(\\lVert p\\rVert_C^{-1}\\le1\\), contradicting \\(0&lt;\\lVert p\\rVert_C&lt;1\\).</p>"
+  },
+  {
+    "id": "X011442N00037",
+    "start": 447,
+    "end": 448,
+    "name": "PeriodRingTheory.toB_mem_Bcris",
+    "kind": "Lemma",
+    "title": "Passage from integral to crystalline periods",
+    "body": "<p>For a prime \\(p\\) which is a nonunit in \\(R\\), let \\(b:B^+\\to B_{\\mathrm{dR}}(R)\\) be the <a href=\"#X003793N00009\">fraction map</a>. If \\(x\\in A_{\\mathrm{cris}}(R)\\) then \\(b(x)\\in B_{\\mathrm{cris}}(R)\\).</p>",
+    "proof": "<p>The <a href=\"#X003793N00017\">crystalline period ring</a> is generated in part by the images of all integral crystalline periods. Thus \\(b(x)\\) is one of its generators.</p>"
+  },
+  {
+    "id": "X011442N00038",
+    "start": 450,
+    "end": 476,
+    "name": "PeriodRingTheory.toB_qp_mem_Bcris",
+    "kind": "Theorem",
+    "title": "The crystalline period ring contains the p-adic scalars",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, \\(b(q_p(x))\\in B_{\\mathrm{cris}}(R)\\) for every \\(x\\in\\mathbb Q_p\\).</p>",
+    "proof": "<p>Take a <a href=\"#X011442N00025\">cyclotomic period</a> \\(t\\) with witness \\(\\varepsilon_0\\ne1\\). The element \\(pt\\) is also cyclotomic. Indeed \\(\\varepsilon_0^p\\ne1\\) by injectivity of Frobenius, and the <a href=\"#X011442N00018\">power law</a> applied to \\(t\\) gives the logarithm for its Teichmüller lift. Thus \\(pt\\) is <a href=\"#X011442N00027\">nonzero</a>. The <a href=\"#X009115N00031\">positive ring is a domain</a>, so in its fraction field \\(b(pt)^{-1}\\) exists and belongs to \\(B_{\\mathrm{cris}}\\) by <a href=\"#X003793N00017\">definition</a>. Also \\(t\\) is <a href=\"#X011442N00020\">integral crystalline</a>, hence \\(b(t)\\) is <a href=\"#X011442N00037\">crystalline</a>. Multiplying gives</p><div class=\"formula\">\\(b(pt)^{-1}b(t)=b(q_p(p^{-1}))\\in B_{\\mathrm{cris}}.\\)</div><p>For \\(x\\in\\mathbb Q_p\\), choose \\(n\\) with \\(\\lVert p\\rVert_p^n&lt;(\\lVert x\\rVert_p+1)^{-1}\\). Then \\(z=xp^n\\in\\mathbb Z_p\\). By the <a href=\"#X011442N00012\">integral scalar representation</a>, \\(q_p(z)=\\iota(a)\\) for some \\(a\\in A\\), whose image is <a href=\"#X011442N00035\">integral crystalline</a>. Since \\(x=z(p^{-1})^n\\), applying \\(b\\circ q_p\\) expresses its value as a product of crystalline elements.</p>"
+  },
+  {
+    "id": "X011442N00039",
+    "start": 478,
+    "end": 505,
+    "name": "PeriodRingTheory.exists_frac_of_mem_Bcris",
+    "kind": "Lemma",
+    "title": "Every crystalline period is a fraction of integral crystalline periods",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, for each \\(x\\in B_{\\mathrm{cris}}(R)\\) there are \\(a,d\\in A_{\\mathrm{cris}}(R)\\) with \\(d\\ne0\\) and \\(x\\,b(d)=b(a)\\).</p>",
+    "proof": "<p>Work in the fraction field of the <a href=\"#X009115N00031\">positive domain</a>. The <a href=\"#X011442N00034\">integral crystalline periods form a subring</a>. Each generator \\(b(a)\\) of the first kind in the <a href=\"#X003793N00017\">definition of the crystalline ring</a> has denominator one. A generator \\(s\\) of the second kind satisfies \\(s\\,b(t)=1\\) for some cyclotomic period \\(t\\). This \\(t\\) is <a href=\"#X011442N00020\">integral crystalline</a> and <a href=\"#X011442N00027\">nonzero</a>, so \\(s\\) has numerator one and denominator \\(t\\).</p><p>Zero and one have denominator one. For fractions with pairs \\((a,d)\\) and \\((a',d')\\), addition uses \\((ad'+a'd,dd')\\), negation uses \\((-a,d)\\) and multiplication uses \\((aa',dd')\\). All entries remain integral crystalline, all denominators remain nonzero by the domain property, and the fraction identities follow by multiplying out. The assertion is therefore closed under the operations generating the ring.</p>"
+  },
+  {
+    "id": "X011442N00040",
+    "start": 510,
+    "end": 512,
+    "name": "PeriodRingTheory.deRhamPlusAction_teichmuller",
+    "kind": "Lemma",
+    "title": "The action on Teichmüller representatives",
+    "body": "<p>Let \\(G\\) act by ring automorphisms on \\(R\\) and let \\(p\\) be a prime which is a nonunit in \\(R\\). For \\(g\\in G\\) and \\(x\\in R^\\flat\\) one has \\(g_+(\\iota([x]))=\\iota([g^\\flat x])\\), with \\(g_+\\) the <a href=\"#X009115N00040\">positive de Rham action</a>.</p>",
+    "proof": "<p>By the <a href=\"#X009115N00042\">Witt action formula</a>, the left side is \\(\\iota(g_A([x]))\\). Since \\(g_A\\) is <a href=\"#X006710N00015\">induced by the pretilt map</a>, functoriality of the Teichmüller representative gives \\(g_A([x])=[g^\\flat x]\\).</p>"
+  },
+  {
+    "id": "X011442N00041",
+    "start": 514,
+    "end": 516,
+    "name": "PeriodRingTheory.IsLog.act",
+    "kind": "Lemma",
+    "title": "Transporting the logarithm by the group action",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, let \\(G\\) act on \\(R\\) by ring automorphisms. For \\(g\\in G\\), if \\(\\operatorname{Log}(y,\\ell)\\) then \\(\\operatorname{Log}(g_+y,g_+\\ell)\\).</p>",
+    "proof": "<p>Apply \\(g_+\\) to the <a href=\"#X011442N00007\">truncation congruence</a> for each \\(m\\). The action <a href=\"#X009115N00043\">preserves every filtration ideal</a> and <a href=\"#X009115N00045\">fixes the scalar coefficients</a>, so by <a href=\"#X011442N00002\">transport of the finite sum</a> we obtain \\(g_+\\ell-L_m^{q_p}(g_+y-1)\\in\\mathrm{Fil}^{m+1}\\). These are the desired congruences.</p>"
+  },
+  {
+    "id": "X011442N00042",
+    "start": 518,
+    "end": 525,
+    "name": "PeriodRingTheory.deRhamPlusAction_mem_pdEnv",
+    "kind": "Lemma",
+    "title": "Stability of the divided-power subring under the action",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a>, if \\(G\\) acts on \\(R\\) by automorphisms then \\(g_+(x)\\in D\\) for every \\(g\\in G\\) and \\(x\\) in the <a href=\"#X003793N00012\">divided-power subring</a> \\(D\\).</p>",
+    "proof": "<p>It suffices to test the generators. By the <a href=\"#X009115N00042\">Witt action formula</a>, \\(g_+\\iota(a)=\\iota(g_Aa)\\), again a generator. For a divided-power generator \\(y\\) with \\(n!y=\\iota(a)^n\\) and \\(a\\in I\\), we have \\(\\iota(a)\\in\\mathrm{Fil}^1\\) by <a href=\"#X009115N00026\">pullback</a>. Its image \\(\\iota(g_Aa)\\) is also there by <a href=\"#X009115N00043\">filtration preservation</a>, so \\(g_Aa\\in I\\). Applying \\(g_+\\) to the defining equation now gives \\(n!g_+(y)=\\iota(g_Aa)^n\\), as required.</p>"
+  },
+  {
+    "id": "X011442N00043",
+    "start": 527,
+    "end": 532,
+    "name": "PeriodRingTheory.deRhamPlusAction_mem_Acris",
+    "kind": "Lemma",
+    "title": "Stability of integral crystalline periods under the action",
+    "body": "<p>In the setting of <a href=\"#X011442N00042\">the action on divided powers</a>, \\(x\\in A_{\\mathrm{cris}}(R)\\) implies \\(g_+(x)\\in A_{\\mathrm{cris}}(R)\\) for every \\(g\\in G\\).</p>",
+    "proof": "<p>Take an <a href=\"#X003793N00013\">approximating sequence</a> \\(d_k\\in D\\) for \\(x\\). The sequence \\(g_+(d_k)\\) lies in \\(D\\) by <a href=\"#X011442N00042\">stability</a>, and \\(d_{k+1}-d_k=p^ke_k\\) becomes \\(g_+(d_{k+1})-g_+(d_k)=p^kg_+(e_k)\\) with \\(g_+(e_k)\\in D\\). For fixed \\(m,N\\), applying \\(g_+\\) to each eventual congruence gives</p><div class=\"formula\">\\(g_+(x)-g_+(d_k)-p^N\\iota(g_Aa)\\in\\mathrm{Fil}^m\\)</div><p>by the <a href=\"#X009115N00042\">Witt action</a> and <a href=\"#X009115N00043\">filtration preservation</a>. This supplies both defining conditions.</p>"
+  },
+  {
+    "id": "X011442N00044",
+    "start": 534,
+    "end": 541,
+    "name": "PeriodRingTheory.act_mem_Bcris",
+    "kind": "Lemma",
+    "title": "Stability of the crystalline period ring",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a> and an action of \\(G\\) on \\(R\\) by ring automorphisms, if \\(x\\in B_{\\mathrm{cris}}(R)\\) then \\(g_B(x)\\in B_{\\mathrm{cris}}(R)\\) for every \\(g\\in G\\).</p>",
+    "proof": "<p>For <a href=\"#X003793N00017\">generators</a> of the form \\(b(a)\\) with \\(a\\in A_{\\mathrm{cris}}\\), <a href=\"#X009115N00044\">compatibility with fractions</a> gives \\(g_B b(a)=b(g_+a)\\), which belongs by <a href=\"#X011442N00043\">integral stability</a>. If \\(s\\,b(t)=1\\) with \\(t\\) cyclotomic, then \\(g_B(s)b(g_+t)=1\\). To see that \\(g_+t\\) is cyclotomic, take the witness \\(\\varepsilon\\ne1\\) for \\(t\\). By <a href=\"#X011442N00041\">transport of the logarithm</a> and the <a href=\"#X011442N00040\">Teichmüller action</a>, \\(g_+t\\) has witness \\(g^\\flat\\varepsilon\\). If this were one then \\(g_+(\\iota([\\varepsilon]))=1\\). Injectivity of the automorphism would give \\(\\iota([\\varepsilon])=1\\) and hence \\(\\varepsilon=1\\) by the <a href=\"#X011442N00026\">Teichmüller criterion</a>. Thus the inverse generator also maps into the subring. Closure under the ring operations proves the claim.</p>"
+  },
+  {
+    "id": "X011442N00045",
+    "start": 543,
+    "end": 549,
+    "name": "PeriodRingTheory.act_mem_Bst",
+    "kind": "Lemma",
+    "title": "Stability of the semistable period ring",
+    "body": "<p>Under the <a href=\"#X011442N00013\">field assumptions</a> and an action of \\(G\\) on \\(R\\) by ring automorphisms, if \\(x\\in B_{\\mathrm{st}}(R)\\) then \\(g_B(x)\\in B_{\\mathrm{st}}(R)\\) for every \\(g\\in G\\).</p>",
+    "proof": "<p>The <a href=\"#X003793N00018\">semistable ring</a> is generated by the crystalline ring and images of normalized logarithms. The first part is <a href=\"#X011442N00044\">stable</a>. If \\(u\\) is a logarithm of \\(q_p(p^{-1})\\iota([\\varpi])\\), then <a href=\"#X011442N00041\">transport of the logarithm</a>, <a href=\"#X009115N00045\">invariance of scalars</a> and the <a href=\"#X011442N00040\">Teichmüller action</a> identify \\(g_+u\\) as a logarithm of \\(q_p(p^{-1})\\iota([g^\\flat\\varpi])\\). Thus \\(g_B b(u)=b(g_+u)\\) by <a href=\"#X009115N00044\">compatibility with fractions</a>, another generator of the same form. This proves the inclusion for all elements.</p>"
+  },
+  {
+    "id": "X011442N00046",
+    "start": 551,
+    "end": 594,
+    "name": "PeriodRingTheory.deRhamPlusAction_cyclotomicPeriod",
+    "kind": "Theorem",
+    "title": "The action on a logarithmic cyclotomic period",
+    "body": "<p>Assume the <a href=\"#X011442N00013\">field hypotheses</a> and <a href=\"#X006710N00002\">compatible isometric actions</a> of \\(G\\) on \\(R,C\\). Let \\(\\varepsilon_n\\in R^\\flat\\) satisfy \\(\\varepsilon_{n+1}^p=\\varepsilon_n\\) and suppose \\(\\operatorname{Log}(\\iota([\\varepsilon_0]),t)\\). Fix \\(g\\in G\\) and \\(\\chi\\in\\mathbb Z_p\\). For \\(n\\ge0\\) let \\(a_n\\) denote the least nonnegative representative of \\(\\chi\\bmod p^n\\). If \\(g(\\varepsilon_n^\\sharp)=(\\varepsilon_n^\\sharp)^{a_n}\\) for all \\(n\\), then</p><div class=\"formula\">\\(g_+(t)=q_p(\\chi)t.\\)</div>",
+    "proof": "<p>The root relations give \\(\\varepsilon_n^{p^n}=\\varepsilon_0\\) by induction. By the <a href=\"#X011442N00009\">necessary condition</a> and <a href=\"#X011442N00021\">Teichmüller residue test</a>, \\(\\varepsilon_0^\\sharp=1\\), hence \\(\\varepsilon_n^\\sharp\\ne0\\) for every \\(n\\). By <a href=\"#X006710N00050\">equivariance of sharp</a> the two elements \\(g^\\flat\\varepsilon_n\\) and \\(\\varepsilon_n^{a_n}\\) have the same nonzero sharp value. The <a href=\"#X011442N00023\">comparison lemma</a> therefore gives</p><div class=\"formula\">\\(g^\\flat\\varepsilon_n=\\varepsilon_n^{a_n}\\eta,\\qquad\\eta^\\sharp=1.\\)</div><p>Choose an <a href=\"#X011442N00022\">integral crystalline logarithm</a> \\(\\ell\\) of \\(\\iota([\\eta])\\). Raise the displayed factorization to \\(p^n\\). It gives \\(g^\\flat\\varepsilon_0=\\varepsilon_0^{a_n}\\eta^{p^n}\\). By <a href=\"#X011442N00041\">transport of logarithms</a> and the <a href=\"#X011442N00040\">Teichmüller formula</a>, \\(g_+t\\) is a logarithm of the lift of this product. The <a href=\"#X011442N00018\">power</a> and <a href=\"#X011442N00017\">product</a> identities give the same logarithm as \\(a_nt+p^n\\ell\\), so <a href=\"#X011442N00008\">uniqueness</a> gives equality.</p><p>Write \\(\\chi-a_n=p^n c\\) with \\(c\\in\\mathbb Z_p\\), using the kernel of reduction modulo \\(p^n\\). By <a href=\"#X011442N00012\">integral scalar representation</a>, \\(q_p(c)=\\iota(a)\\) for some \\(a\\in A\\). Thus the fixed difference \\(z=g_+t-q_p(\\chi)t\\) satisfies</p><div class=\"formula\">\\(z=p^n(\\ell-\\iota(a)t)\\in p^n A_{\\mathrm{cris}}(R)\\)</div><p>for every \\(n\\). Indeed \\(t\\) is <a href=\"#X011442N00020\">integral crystalline</a>, as is <a href=\"#X011442N00035\">the Witt image</a>, and these elements form a <a href=\"#X011442N00034\">subring</a>.</p><p>For arbitrary \\(m,k\\ge0\\), take \\(n=k+m\\) and write \\(z=p^{k+m}w\\) with \\(w\\in A_{\\mathrm{cris}}\\). By the <a href=\"#X011442N00033\">denominator bound</a> choose \\(b\\in A\\) with \\(p^m w-\\iota(b)\\in\\mathrm{Fil}^{m+1}\\). Multiplying by \\(p^k\\) gives \\(z-p^k\\iota(b)\\in\\mathrm{Fil}^m\\). The <a href=\"#X009115N00033\">criterion using arbitrarily divisible approximations</a> implies \\(z\\in\\mathrm{Fil}^m\\). This holds for every \\(m\\), hence <a href=\"#X009115N00018\">separation</a> gives \\(z=0\\).</p>"
+  }
+]

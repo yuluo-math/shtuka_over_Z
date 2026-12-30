@@ -5,8 +5,8 @@
     "end": 15,
     "name": "PeriodRingTheory.avK",
     "kind": "Definition",
-    "title": "A base-two absolute value on the fraction field",
-    "body": "<p>For a discrete valuation ring O with fraction field K the chosen absolute value is the adic absolute value attached to the maximal ideal 𝔪 with base 2. The threshold for 𝔪ⁿ is thus 2<sup>−n</sup>.</p>",
+    "title": "Normalizing the discrete absolute value",
+    "body": "<p>Let \\(\\mathcal O\\) be a discrete valuation ring with maximal ideal \\(\\mathfrak m\\) and fraction field \\(K\\). Equip \\(K\\) with the \\(\\mathfrak m\\)-adic absolute value of base \\(2\\). With \\(\\operatorname{ord}_{\\mathfrak m}\\) the additive valuation normalized to be one on a uniformizer, this means</p><div class=\"formula\">\\(\\lvert0\\rvert_K=0,\\qquad \\lvert x\\rvert_K=2^{-\\operatorname{ord}_{\\mathfrak m}(x)}\\quad(x\\ne0).\\)</div><p>This normalization gives a uniformizer absolute value \\(1/2\\).</p>",
     "proof": "",
     "sources": [
       [
@@ -19,14 +19,34 @@
     ]
   },
   {
+    "id": "X009114N00002",
+    "start": 18,
+    "end": 22,
+    "name": "PeriodRingTheory.discreteAbsoluteValue_le_two_zpow_iff",
+    "kind": "Theorem",
+    "title": "Comparing real and multiplicative valuation bounds",
+    "body": "<p>For \\(\\mathcal O,K\\) as in <a href=\"#X009114N00001\">the normalization</a>, write \\(v\\) for the multiplicative \\(\\mathfrak m\\)-adic valuation with values in \\(\\{0\\}\\cup\\{\\exp(n):n\\in\\mathbb Z\\}\\), where \\(\\exp(n)\\) denotes the multiplicative symbol with exponent \\(n\\). For \\(x\\in K\\) and \\(n\\in\\mathbb Z\\),</p><div class=\"formula\">\\(\\lvert x\\rvert_K\\le2^n\\quad\\Longleftrightarrow\\quad v(x)\\le\\exp(n).\\)</div>",
+    "proof": "<p>The map on the value group with zero sending \\(0\\) to \\(0\\) and \\(\\exp(j)\\) to \\(2^j\\) is strictly increasing because \\(2&gt;1\\). It carries \\(v(x)\\) to \\(\\lvert x\\rvert_K\\) and \\(\\exp(n)\\) to \\(2^n\\), so it both preserves and reflects the inequality.</p>"
+  },
+  {
+    "id": "X009114N00003",
+    "start": 25,
+    "end": 29,
+    "name": "PeriodRingTheory.discreteAbsoluteValue_le_one_iff",
+    "kind": "Theorem",
+    "title": "The closed unit ball is the valuation ring",
+    "body": "<p>For <a href=\"#X009114N00001\">a discrete valuation ring and its fraction field</a>, an element \\(x\\in K\\) satisfies \\(\\lvert x\\rvert_K\\le1\\) if and only if \\(x\\) is the image of some \\(a\\in\\mathcal O\\).</p>",
+    "proof": "<p>By <a href=\"#X009114N00002\">the comparison of bounds</a> with \\(n=0\\), the inequality says \\(v(x)\\le1\\). Such an element of the fraction field of a discrete valuation ring lifts to the ring. Conversely the multiplicative valuation of each element coming from \\(\\mathcal O\\) is at most one, so the comparison gives the converse.</p>"
+  },
+  {
     "id": "X009114N00004",
     "start": 32,
     "end": 37,
     "name": "PeriodRingTheory.discreteAbsoluteValue_le_pow_iff",
     "kind": "Theorem",
-    "title": "Ideal powers are exactly the closed balls on O",
-    "body": "<p>Let O be a discrete valuation ring with maximal ideal 𝔪 and fraction field K. For a ∈ O and n ∈ ℕ, the <a href=\"#X009114N00001\">specified absolute value</a> of the image of a is at most (1/2)ⁿ if and only if a ∈ 𝔪ⁿ.</p>",
-    "proof": "<p>Rewrite (1/2)ⁿ as 2<sup>−n</sup> and use the comparison between the absolute value and the multiplicative discrete valuation. On the image of O the latter is the integral valuation. Its bound by the exponent −n is exactly membership in the n-th power of 𝔪.</p>",
+    "title": "Powers of the maximal ideal are closed balls",
+    "body": "<p>For \\(a\\in\\mathcal O\\) and \\(n\\in\\mathbb N\\), <a href=\"#X009114N00001\">the normalized absolute value</a> satisfies</p><div class=\"formula\">\\(\\lvert a\\rvert_K\\le(1/2)^n\\quad\\Longleftrightarrow\\quad a\\in\\mathfrak m^n,\\)</div><p>where \\(a\\) on the left denotes its image in \\(K\\).</p>",
+    "proof": "<p>Rewrite \\((1/2)^n=2^{-n}\\) and use <a href=\"#X009114N00002\">the valuation comparison</a>. The valuation on the image of \\(\\mathcal O\\) agrees with its integral valuation, for which the bound \\(v(a)\\le\\exp(-n)\\) means precisely membership in \\(\\mathfrak m^n\\). This includes \\(a=0\\) and \\(n=0\\).</p>",
     "sources": [
       [
         "PeriodRingTheory.avK",
@@ -45,14 +65,24 @@
     ]
   },
   {
+    "id": "X009114N00005",
+    "start": 40,
+    "end": 41,
+    "name": "PeriodRingTheory.exists_discreteAbsoluteValue_eq_zpow",
+    "kind": "Theorem",
+    "title": "Nonzero values are integral powers of two",
+    "body": "<p>For \\(x\\ne0\\) in <a href=\"#X009114N00001\">the fraction field</a>, there is \\(n\\in\\mathbb Z\\) such that \\(\\lvert x\\rvert_K=2^n\\).</p>",
+    "proof": "<p>The multiplicative valuation of \\(x\\) is nonzero, so it is \\(\\exp(n)\\) for some integer \\(n\\). The <a href=\"#X009114N00002\">real realization of the value group</a> sends this symbol to \\(2^n\\).</p>"
+  },
+  {
     "id": "X009114N00006",
     "start": 44,
     "end": 49,
     "name": "PeriodRingTheory.discreteNormedField",
     "kind": "Definition",
-    "title": "The discrete absolute value is nontrivial",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. The <a href=\"#X009114N00001\">absolute value</a> on K with base 2 makes K a nontrivially normed field.</p>",
-    "proof": "<p>The maximal ideal of O is nonzero since O is a discrete valuation ring. Choose a nonzero element in it. Its image in K is nonzero, and <a href=\"#X009114N00004\">membership in the first ideal power</a> bounds its norm by ½. This exhibits a nonzero element of norm different from one.</p>"
+    "title": "The fraction field as a nontrivially normed field",
+    "body": "<p>Let \\(\\mathcal O\\) be a complete discrete valuation ring with perfect residue field and fraction field \\(K\\) of characteristic zero. Use <a href=\"#X009114N00001\">the absolute value</a> as the norm \\(\\lVert x\\rVert_K=\\lvert x\\rvert_K\\). This gives a nontrivially normed field.</p>",
+    "proof": "<p>The maximal ideal of a discrete valuation ring is nonzero. Take \\(0\\ne a\\in\\mathfrak m\\). Its image in \\(K\\) is nonzero by injectivity of the fraction field map. By <a href=\"#X009114N00004\">the ideal power criterion</a> at \\(n=1\\), its norm is at most \\(1/2&lt;1\\). Thus the norm is nontrivial on \\(K^\\times\\).</p>"
   },
   {
     "id": "X009114N00007",
@@ -60,9 +90,9 @@
     "end": 54,
     "name": "PeriodRingTheory.ultraK",
     "kind": "Theorem",
-    "title": "Ultrametricity of the chosen norm on K",
-    "body": "<p>For the fraction field K of the complete discrete valuation ring O in the characteristic-zero setup, the normed field structure defined by the <a href=\"#X009114N00001\">adic absolute value</a> gives an ultrametric distance.</p>",
-    "proof": "<p>That adic absolute value is nonarchimedean. The criterion taking a nonarchimedean norm to the ultrametric inequality for the induced distance applies directly.</p>",
+    "title": "The metric on the fraction field is ultrametric",
+    "body": "<p>For <a href=\"#X009114N00006\">the normed field</a>, the distance induced by <a href=\"#X009114N00001\">the adic absolute value</a> is ultrametric.</p>",
+    "proof": "<p>The absolute value attached to the maximal ideal is nonarchimedean. Applying its sum inequality to \\((x-y)+(y-z)\\) gives \\(d(x,z)\\le\\max(d(x,y),d(y,z))\\) for all \\(x,y,z\\in K\\).</p>",
     "sources": [
       [
         "PeriodRingTheory.discreteNormedField",
@@ -86,9 +116,9 @@
     "end": 73,
     "name": "PeriodRingTheory.completeK",
     "kind": "Theorem",
-    "title": "Completeness of K in the base-two norm",
-    "body": "<p>Let O be a discrete valuation ring complete for its maximal ideal 𝔪, with fraction field K of characteristic zero. Then K is complete for the norm from the <a href=\"#X009114N00001\">chosen absolute value</a>.</p>",
-    "proof": "<p>Use the completeness criterion for sequences whose tails from index n have pairwise distances less than 2<sup>−n</sup>. For such a sequence u, the bound at n = 0 puts every uₙ − u₀ in the image of O. Choose aₙ ∈ O representing that difference.</p><p>For n ≥ m the tail bound and <a href=\"#X009114N00004\">the ideal-power criterion</a> imply aₘ ≡ aₙ mod 𝔪ᵐ. Adic completeness supplies l ∈ O with l ≡ aₙ mod 𝔪ⁿ for all n. Then the distance from uₙ to u₀ + l in K is at most 2<sup>−n</sup>. This tends to zero.</p>",
+    "title": "Adic completeness gives metric completeness of the fraction field",
+    "body": "<p>Let \\(\\mathcal O\\) be a complete discrete valuation ring with perfect residue field and characteristic-zero fraction field \\(K\\). Then \\(K\\) is complete for <a href=\"#X009114N00001\">the chosen absolute value</a>.</p>",
+    "proof": "<p>By the controlled sequence criterion for metric completeness it suffices to prove convergence of every sequence \\((u_n)\\) with \\(\\lvert u_i-u_j\\rvert_K&lt;2^{-m}\\) whenever \\(i,j\\ge m\\). Indeed one may always extract such a subsequence from a Cauchy sequence. At \\(m=0\\) the bound and <a href=\"#X009114N00003\">the unit ball criterion</a> supply \\(a_n\\in\\mathcal O\\) representing \\(u_n-u_0\\).</p><p>For \\(n\\ge m\\), the difference \\(a_m-a_n\\) represents \\(u_m-u_n\\), so <a href=\"#X009114N00004\">the ideal power criterion</a> gives \\(a_m\\equiv a_n\\bmod\\mathfrak m^m\\). By adic completeness there is \\(l\\in\\mathcal O\\) with \\(a_n-l\\in\\mathfrak m^n\\) for each \\(n\\). Applying the criterion again gives</p><div class=\"formula\">\\(\\lvert u_n-(u_0+l)\\rvert_K=\\lvert a_n-l\\rvert_K\\le2^{-n}\\longrightarrow0.\\)</div><p>Thus the controlled sequence converges in \\(K\\).</p>",
     "sources": [
       [
         "PeriodRingTheory.discreteNormedField",
@@ -127,8 +157,38 @@
     "name": "PeriodRingTheory.av",
     "kind": "Definition",
     "title": "The spectral absolute value on the algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Equip the algebraic closure Ω of K with the absolute value induced by the spectral norm over K.</p>",
-    "proof": "<p>Use the <a href=\"#X009114N00006\">nontrivial discrete norm</a> on K, its <a href=\"#X009114N00007\">ultrametric inequality</a> and <a href=\"#X009114N00008\">completeness</a>. They give the spectral normed field structure on Ω, and the corresponding absolute value is the one chosen here.</p>"
+    "body": "<p>Let \\(\\Omega=\\overline K\\) for <a href=\"#X009114N00006\">the nontrivially normed field</a>. Define \\(\\lvert\\cdot\\rvert_\\Omega\\) as the absolute value on \\(\\Omega\\) furnished by the spectral norm over \\(K\\).</p>",
+    "proof": "<p>The base field is <a href=\"#X009114N00007\">ultrametric</a> and <a href=\"#X009114N00008\">complete</a>. These hypotheses give the spectral normed field structure on the algebraic extension \\(\\Omega/K\\). Its norm defines the indicated absolute value.</p>"
+  },
+  {
+    "id": "X009114N00010",
+    "start": 82,
+    "end": 82,
+    "name": "PeriodRingTheory.absoluteValue_algebraicClosure_eq",
+    "kind": "Theorem",
+    "title": "Computing the absolute value by the spectral norm",
+    "body": "<p>For every \\(x\\in\\Omega\\) under <a href=\"#X009114N00009\">the preceding construction</a>, \\(\\lvert x\\rvert_\\Omega=\\lVert x\\rVert_{\\mathrm{sp},K}\\).</p>",
+    "proof": "<p>The absolute value was taken from the normed field structure whose norm is the spectral norm over \\(K\\). Its value at \\(x\\) is therefore the stated quantity.</p>"
+  },
+  {
+    "id": "X009114N00011",
+    "start": 84,
+    "end": 97,
+    "name": "PeriodRingTheory.absValue_le_one_iff_isIntegral",
+    "kind": "Theorem",
+    "title": "The spectral unit ball detects integrality",
+    "body": "<p>In <a href=\"#X009114N00009\">the algebraic closure</a>, an element \\(x\\in\\Omega\\) satisfies \\(\\lvert x\\rvert_\\Omega\\le1\\) if and only if it is integral over \\(\\mathcal O\\).</p>",
+    "proof": "<p>Let \\(P\\) be the minimal polynomial of \\(x\\) over \\(K\\). The element is algebraic over \\(K\\), so \\(P\\) is monic. By <a href=\"#X009114N00010\">the spectral formula</a> and the unit bound criterion for the spectral value of a monic polynomial, \\(\\lvert x\\rvert_\\Omega\\le1\\) is equivalent to every coefficient of \\(P\\) having absolute value at most one.</p><p>If this holds, <a href=\"#X009114N00003\">the unit ball criterion</a> lifts the coefficients to \\(\\mathcal O\\). Choose the leading coefficient to be one to obtain a monic lift of the same degree. Its evaluation at \\(x\\) equals \\(P(x)=0\\), proving integrality. Conversely, if \\(x\\) is integral over \\(\\mathcal O\\), the latter is integrally closed with fraction field \\(K\\), so the minimal polynomial over \\(\\mathcal O\\) maps to \\(P\\). Each coefficient of \\(P\\) is therefore the image of an element of \\(\\mathcal O\\) and has absolute value at most one by the same criterion.</p>"
+  },
+  {
+    "id": "X009114N00012",
+    "start": 99,
+    "end": 101,
+    "name": "PeriodRingTheory.absValue_galois_apply",
+    "kind": "Theorem",
+    "title": "Galois invariance of the spectral absolute value",
+    "body": "<p>For \\(g\\in G_K=\\operatorname{Aut}_K(\\Omega)\\) and \\(x\\in\\Omega\\) in <a href=\"#X009114N00009\">the spectral construction</a>, \\(\\lvert g(x)\\rvert_\\Omega=\\lvert x\\rvert_\\Omega\\).</p>",
+    "proof": "<p>The spectral norm over \\(K\\) is invariant under \\(K\\)-algebra equivalences. Apply this to \\(g\\) and identify both norms by <a href=\"#X009114N00010\">the spectral formula</a>.</p>"
   },
   {
     "id": "X009114N00013",
@@ -136,8 +196,8 @@
     "end": 103,
     "name": "PeriodRingTheory.CompletedAlgebraicClosure",
     "kind": "Definition",
-    "title": "The completed algebraic closure in the general construction",
-    "body": "<p>For a complete discrete valuation ring O with characteristic-zero fraction field K, extend the chosen absolute value to Ω = K̄ by the spectral norm. Denote the resulting completion of Ω by C. The construction uses <a href=\"#X009114N00007\">ultrametricity</a> and <a href=\"#X009114N00008\">completeness</a> of K.</p>",
+    "title": "Completing the algebraic closure",
+    "body": "<p>For \\(\\mathcal O,K\\) as in <a href=\"#X009114N00006\">the normed field construction</a>, let \\(C=\\widehat\\Omega\\) be the metric completion of \\(\\Omega=\\overline K\\) with respect to <a href=\"#X009114N00009\">the spectral absolute value</a>. Its construction uses <a href=\"#X009114N00007\">ultrametricity</a> and <a href=\"#X009114N00008\">completeness</a> of \\(K\\) to equip \\(\\Omega\\) with the chosen norm.</p>",
     "proof": "",
     "sources": [
       [
@@ -169,19 +229,19 @@
     "end": 105,
     "name": "Instance at 105",
     "kind": "Instance",
-    "title": "A normed field on the completed algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Its <a href=\"#X009114N00013\">completed algebraic closure</a> C has a normed field structure.</p>",
-    "proof": "<p>Use the normed field structure on the completion for the <a href=\"#X009114N00009\">spectral absolute value</a>.</p>"
+    "title": "The normed field structure on the completion",
+    "body": "<p>The <a href=\"#X009114N00013\">completed algebraic closure</a> \\(C\\) carries the normed field structure obtained by completing \\(\\Omega\\) for <a href=\"#X009114N00009\">its spectral absolute value</a>.</p>",
+    "proof": "<p>The completion of a normed field is a normed field with the extended norm. Applying this construction to the normed field defined by \\(\\lvert\\cdot\\rvert_\\Omega\\) gives the stated operations and norm on \\(C\\).</p>"
   },
   {
     "id": "X009114N00015",
     "start": 106,
     "end": 106,
-    "name": "instance : CompleteSpace (CompletedAlgebraicClosure O K)",
+    "name": "Instance at 106",
     "kind": "Construction",
-    "title": "Completeness of the completed algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Let C be the <a href=\"#X009114N00013\">completion</a> of an algebraic closure of K for the <a href=\"#X009114N00009\">spectral absolute value</a>. Then C is complete in its norm metric.</p>",
-    "proof": "<p>By construction C is the uniform completion for the chosen absolute value. The completeness theorem for the uniform completion gives the required metric completeness.</p>"
+    "title": "Metric completeness of the completed algebraic closure",
+    "body": "<p>For <a href=\"#X009114N00013\">the completion</a> formed using <a href=\"#X009114N00009\">the spectral absolute value</a>, every Cauchy sequence in \\(C\\) converges in \\(C\\).</p>",
+    "proof": "<p>The metric completion of the normed field \\(\\Omega\\) is complete by construction. The norm on \\(C\\) induces precisely this completion metric.</p>"
   },
   {
     "id": "X009114N00016",
@@ -189,9 +249,29 @@
     "end": 110,
     "name": "PeriodRingTheory.toC",
     "kind": "Definition",
-    "title": "The map from the algebraic closure into its completion",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Send an element of Ω first to the copy of Ω carrying the <a href=\"#X009114N00009\">chosen absolute value</a>. Then apply the canonical ring map from that normed field into its <a href=\"#X009114N00013\">completion</a>.</p>",
+    "title": "The natural map from the algebraic closure",
+    "body": "<p>Write \\(\\iota\\colon\\Omega\\to C\\) for the canonical ring homomorphism into <a href=\"#X009114N00013\">the completion</a>. It identifies \\(\\Omega\\) with the same field endowed with <a href=\"#X009114N00009\">the chosen absolute value</a>, then takes its canonical image in the metric completion. Since \\(\\Omega\\) is a field, this homomorphism is injective.</p>",
     "proof": ""
+  },
+  {
+    "id": "X009114N00017",
+    "start": 112,
+    "end": 113,
+    "name": "PeriodRingTheory.norm_toC",
+    "kind": "Theorem",
+    "title": "The embedding into the completion preserves the norm",
+    "body": "<p>For \\(x\\in\\Omega\\), <a href=\"#X009114N00016\">the canonical map</a> satisfies \\(\\lVert\\iota(x)\\rVert_C=\\lvert x\\rvert_\\Omega\\).</p>",
+    "proof": "<p>The canonical embedding of a normed field into its completion preserves the norm. On the normed copy of \\(\\Omega\\) this norm is exactly <a href=\"#X009114N00009\">the specified absolute value</a>.</p>"
+  },
+  {
+    "id": "X009114N00018",
+    "start": 115,
+    "end": 117,
+    "name": "PeriodRingTheory.denseRange_toCompletion",
+    "kind": "Theorem",
+    "title": "The algebraic closure is dense in its completion",
+    "body": "<p>The image of <a href=\"#X009114N00016\">the canonical map</a> \\(\\iota\\colon\\Omega\\to C\\) is dense in \\(C\\).</p>",
+    "proof": "<p>The identification of \\(\\Omega\\) with its normed copy is surjective, so its image is dense. Composing with the continuous canonical embedding of that copy into its completion, which itself has dense range, gives density of \\(\\iota(\\Omega)\\).</p>"
   },
   {
     "id": "X009114N00019",
@@ -199,39 +279,49 @@
     "end": 119,
     "name": "Instance at 119",
     "kind": "Instance",
-    "title": "The completed closure as an algebra over integral elements",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. The completed algebraic closure C is an algebra over the <a href=\"#X003793N00024\">integral closure R of O in Ω</a>.</p>",
-    "proof": "<p>Compose the inclusion R → Ω with the <a href=\"#X009114N00016\">completion map</a> and take the resulting algebra structure.</p>"
+    "title": "The integral closure acts by scalars on the completion",
+    "body": "<p>Write \\(R\\) for <a href=\"#X003793N00024\">the integral closure</a> of \\(\\mathcal O\\) in \\(\\Omega\\). Give \\(C\\) its \\(R\\)-algebra structure by the composite \\(R\\hookrightarrow\\Omega\\xrightarrow{\\iota}C\\) using <a href=\"#X009114N00016\">the canonical embedding</a>.</p>",
+    "proof": "<p>The inclusion of the integral closure and \\(\\iota\\) are unital ring homomorphisms. Their composite into the commutative field \\(C\\) defines scalar multiplication by \\(r c=\\iota(r)c\\) for \\(r\\in R\\).</p>"
   },
   {
     "id": "X009114N00020",
     "start": 120,
     "end": 120,
-    "name": "instance : CharZero (CompletedAlgebraicClosure O K)",
+    "name": "Instance at 120",
     "kind": "Construction",
-    "title": "Characteristic zero in the completed algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Let C be the <a href=\"#X009114N00013\">completion</a> of an algebraic closure of K for the <a href=\"#X009114N00009\">spectral absolute value</a>. Then C has characteristic zero.</p>",
-    "proof": "<p>The <a href=\"#X009114N00016\">canonical ring map</a> from the algebraic closure into C is injective, since its source is a field and its target is nontrivial. The algebraic closure has characteristic zero, so no positive multiple of 1 can vanish in C.</p>"
+    "title": "The completion has characteristic zero",
+    "body": "<p>The <a href=\"#X009114N00013\">completed algebraic closure</a> \\(C\\) constructed using <a href=\"#X009114N00009\">the spectral absolute value</a> has characteristic zero.</p>",
+    "proof": "<p>Since \\(K\\) has characteristic zero, so does its algebraic closure \\(\\Omega\\). The <a href=\"#X009114N00016\">canonical embedding</a> is an injective ring homomorphism. If two natural numbers have equal images in \\(C\\), injectivity gives equal images in \\(\\Omega\\), so the numbers agree.</p>"
   },
   {
     "id": "X009114N00021",
     "start": 122,
     "end": 129,
-    "name": "instance : IsUltrametricDist (CompletedAlgebraicClosure O K)",
+    "name": "Instance at 122",
     "kind": "Construction",
-    "title": "The completed norm is ultrametric",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Let C be the <a href=\"#X009114N00013\">completion</a> of an algebraic closure of K for the <a href=\"#X009114N00009\">spectral absolute value</a>. The metric on C satisfies the strong triangle inequality.</p>",
-    "proof": "<p>It suffices to prove ‖x + y‖ ≤ max(‖x‖,‖y‖). The set of pairs satisfying this inequality is closed by continuity. By <a href=\"#X009114N00018\">density of the algebraic closure</a> it is enough to take both x and y in its image. By <a href=\"#X009114N00017\">the norm formula</a> and <a href=\"#X009114N00010\">identification with the spectral norm</a>, the inequality there is the nonarchimedean inequality for the spectral norm over <a href=\"#X009114N00007\">the ultrametric base field</a>.</p>"
+    "title": "The ultrametric inequality extends to the completion",
+    "body": "<p>The <a href=\"#X009114N00013\">completed algebraic closure</a> with <a href=\"#X009114N00009\">its spectral norm</a> has an ultrametric distance.</p>",
+    "proof": "<p>Consider the subset of \\(C^2\\) defined by \\(\\lVert x+y\\rVert_C\\le\\max(\\lVert x\\rVert_C,\\lVert y\\rVert_C)\\). Both sides are continuous functions, so it is closed. By <a href=\"#X009114N00018\">density</a> it suffices to check this inequality on pairs \\((\\iota(a),\\iota(b))\\) with \\(a,b\\in\\Omega\\). By <a href=\"#X009114N00017\">norm preservation</a> and <a href=\"#X009114N00010\">the spectral formula</a> it is then the nonarchimedean inequality for the spectral norm over <a href=\"#X009114N00007\">the ultrametric field \\(K\\)</a>. This proves the norm inequality on \\(C\\) and hence the assertion about its metric.</p>"
+  },
+  {
+    "id": "X009114N00022",
+    "start": 131,
+    "end": 134,
+    "name": "PeriodRingTheory.norm_toCompletion_algebraMap",
+    "kind": "Theorem",
+    "title": "The completion preserves the base field normalization",
+    "body": "<p>For \\(x\\in K\\) in <a href=\"#X009114N00006\">the complete discrete valuation setting</a>, viewed in \\(\\Omega\\), we have \\(\\lVert\\iota(x)\\rVert_C=\\lvert x\\rvert_K\\).</p>",
+    "proof": "<p>By <a href=\"#X009114N00017\">norm preservation</a> and <a href=\"#X009114N00010\">the spectral formula</a>, the left side is the spectral norm of the image of \\(x\\) in \\(\\Omega\\). The spectral norm extends the original norm on \\(K\\), giving the equality.</p>"
   },
   {
     "id": "X009114N00023",
     "start": 136,
     "end": 140,
-    "name": "instance : IsAlgClosed (CompletedAlgebraicClosure O K)",
+    "name": "Instance at 136",
     "kind": "Construction",
-    "title": "Algebraic closedness after completion",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Let C be the <a href=\"#X009114N00013\">completion</a> of an algebraic closure of K for the <a href=\"#X009114N00009\">spectral absolute value</a>. Then C is algebraically closed.</p>",
-    "proof": "<p>The <a href=\"#X009114N00006\">nontrivial norm on K</a> gives an element of norm greater than one. By <a href=\"#X009114N00022\">the norm identity on the base field</a> its image has the same norm in C. Thus C is nontrivially normed. It is <a href=\"#X009114N00015\">complete</a>, and the <a href=\"#X009114N00016\">canonical embedding</a> of the algebraic closure has <a href=\"#X009114N00018\">dense image</a>. Since C also has <a href=\"#X009114N00020\">characteristic zero</a> and an <a href=\"#X009114N00021\">ultrametric norm</a>, the dense-subfield theorem for complete nonarchimedean fields gives algebraic closedness of C.</p>"
+    "title": "The completed algebraic closure is algebraically closed",
+    "body": "<p>For <a href=\"#X009114N00006\">the nontrivially normed field</a>, the <a href=\"#X009114N00013\">completion</a> of its algebraic closure with respect to <a href=\"#X009114N00009\">the spectral absolute value</a> is algebraically closed.</p>",
+    "proof": "<p>Choose a base field element of norm greater than one, possible by nontriviality of the norm. By <a href=\"#X009114N00022\">preservation of the base norm</a> its image witnesses that \\(C\\) is nontrivially normed. The field \\(C\\) is <a href=\"#X009114N00015\">complete</a>, <a href=\"#X009114N00020\">of characteristic zero</a> and <a href=\"#X009114N00021\">ultrametric</a>. Give it the \\(\\Omega\\)-algebra structure defined by <a href=\"#X009114N00016\">the canonical embedding</a>. The theorem on a complete nontrivially normed field containing a dense algebraically closed subfield now applies, since \\(\\Omega\\) is algebraically closed and <a href=\"#X009114N00018\">its image is dense</a>. It follows that \\(C\\) is algebraically closed.</p>"
   },
   {
     "id": "X009114N00024",
@@ -239,9 +329,9 @@
     "end": 157,
     "name": "PeriodRingTheory.exists_galoisAction_completion",
     "kind": "Theorem",
-    "title": "Extending the Galois action to the completed algebraic closure",
-    "body": "<p>For K and C in the <a href=\"#X009114N00013\">completion construction</a>, write j ∶ K̄ → C. There is a group homomorphism a from Gal(K̄/K) to the ring automorphisms of C such that a(g)j(x) = j(gx) for every x ∈ K̄ and ‖a(g)c‖ = ‖c‖ for all c ∈ C.</p>",
-    "proof": "<p>The spectral absolute value on K̄ is invariant under each g. Thus g and g⁻¹ are isometries, and completion gives mutually inverse continuous ring maps. Their evaluation formula on K̄ is the first identity.</p><p>For multiplication in the group, the two proposed composites are continuous maps and agree on the dense image of K̄ by that formula and the original action law. Equality is closed, so they agree everywhere. Apply the same density argument to the two continuous norm functions, using the norm of j(x) and its invariance on K̄.</p>",
+    "title": "Extending the absolute Galois action by isometries",
+    "body": "<p>For <a href=\"#X009114N00013\">the completed algebraic closure</a>, there exists a homomorphism \\(G_K\\to\\operatorname{Aut}_{\\mathrm{ring}}(C)\\), \\(g\\mapsto\\alpha_g\\), such that for every \\(g\\in G_K\\), \\(x\\in\\Omega\\) and \\(c\\in C\\),</p><div class=\"formula\">\\(\\alpha_g(\\iota(x))=\\iota(gx),\\qquad\\lVert\\alpha_g(c)\\rVert_C=\\lVert c\\rVert_C.\\)</div>",
+    "proof": "<p>Each \\(g\\) acts isometrically on \\(\\Omega\\) by <a href=\"#X009114N00012\">Galois invariance</a> applied to differences. Hence \\(g\\) and \\(g^{-1}\\) are continuous, and completing this ring equivalence gives a continuous ring automorphism \\(\\alpha_g\\) satisfying the first identity.</p><p>The equality \\(\\alpha_{gh}(c)=\\alpha_g(\\alpha_h(c))\\) defines a closed condition on \\(c\\) by continuity. It holds on \\(\\iota(\\Omega)\\) by the first identity, hence everywhere by <a href=\"#X009114N00018\">density</a>. Likewise the identity element acts trivially. Finally the equality of the two norms is a closed condition and holds on \\(\\iota(\\Omega)\\) by <a href=\"#X009114N00017\">norm preservation</a> and Galois invariance. Density gives it for every \\(c\\).</p>",
     "sources": [
       [
         "PeriodRingTheory.GalK",
@@ -293,9 +383,99 @@
     "end": 160,
     "name": "Instance at 159",
     "kind": "Instance",
-    "title": "The Galois action on the completed algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. The <a href=\"#X003793N00025\">absolute Galois group</a> acts by ring automorphisms on the completed algebraic closure C.</p>",
-    "proof": "<p>Choose the homomorphism into the ring automorphisms of C given by the <a href=\"#X009114N00024\">extension theorem</a>. Its action on Ω agrees with the original one under the <a href=\"#X009114N00016\">completion map</a>, and each automorphism preserves the norm. Pull back the natural action along this homomorphism.</p>"
+    "title": "The absolute Galois group acts on the completion",
+    "body": "<p>Let <a href=\"#X003793N00025\">the absolute Galois group</a> \\(G_K\\) act on \\(C\\) by \\(gc=\\alpha_g(c)\\) for <a href=\"#X009114N00024\">the extended automorphisms</a>. The action agrees on <a href=\"#X009114N00016\">the canonical image</a> of \\(\\Omega\\) with its original action.</p>",
+    "proof": "<p>The homomorphism into ring automorphisms gives the action law and preserves addition, multiplication and the identity. Its defining property on \\(\\iota(\\Omega)\\) gives the compatibility.</p>"
+  },
+  {
+    "id": "X009114N00026",
+    "start": 164,
+    "end": 165,
+    "name": "PeriodRingTheory.smul_toCompletion",
+    "kind": "Theorem",
+    "title": "Equivariance of the canonical embedding",
+    "body": "<p>For \\(g\\in G_K\\) and \\(x\\in\\Omega\\), <a href=\"#X009114N00025\">the extended action</a> satisfies \\(g\\iota(x)=\\iota(gx)\\).</p>",
+    "proof": "<p>Substitute \\(g,x\\) into the first identity of <a href=\"#X009114N00024\">the extension theorem</a> defining the chosen action.</p>"
+  },
+  {
+    "id": "X009114N00027",
+    "start": 167,
+    "end": 167,
+    "name": "PeriodRingTheory.norm_gal",
+    "kind": "Theorem",
+    "title": "Every Galois automorphism preserves the completed norm",
+    "body": "<p>For \\(g\\in G_K\\) and \\(c\\in C\\), <a href=\"#X009114N00025\">the extended action</a> satisfies \\(\\lVert gc\\rVert_C=\\lVert c\\rVert_C\\).</p>",
+    "proof": "<p>This is the second property of <a href=\"#X009114N00024\">the chosen extension</a> evaluated at \\(g\\) and \\(c\\).</p>"
+  },
+  {
+    "id": "X009114N00028",
+    "start": 169,
+    "end": 170,
+    "name": "PeriodRingTheory.norm_toCompletion_le_one_iff",
+    "kind": "Theorem",
+    "title": "Detecting integrality after completion",
+    "body": "<p>For \\(x\\in\\Omega\\), one has \\(\\lVert\\iota(x)\\rVert_C\\le1\\) if and only if \\(x\\) is integral over \\(\\mathcal O\\).</p>",
+    "proof": "<p>By <a href=\"#X009114N00017\">norm preservation</a> the inequality is \\(\\lvert x\\rvert_\\Omega\\le1\\), which is <a href=\"#X009114N00011\">equivalent to integrality</a>.</p>"
+  },
+  {
+    "id": "X009114N00029",
+    "start": 172,
+    "end": 174,
+    "name": "PeriodRingTheory.norm_sub_le_max",
+    "kind": "Theorem",
+    "title": "Differences in an ultrametric seminormed group",
+    "body": "<p>Let \\(V\\) be a seminormed abelian group with ultrametric distance. For any \\(x,y\\in V\\), \\(\\lVert x-y\\rVert\\le\\max(\\lVert x\\rVert,\\lVert y\\rVert)\\).</p>",
+    "proof": "<p>Apply the ultrametric bound for a sum to \\(x\\) and \\(-y\\). The identity \\(\\lVert-y\\rVert=\\lVert y\\rVert\\) gives the result.</p>"
+  },
+  {
+    "id": "X009114N00030",
+    "start": 176,
+    "end": 177,
+    "name": "PeriodRingTheory.exists_toCompletion_near",
+    "kind": "Theorem",
+    "title": "Approximating a completed element by an algebraic one",
+    "body": "<p>For any \\(c\\in C\\) as in <a href=\"#X009114N00013\">the completion</a> and real \\(\\varepsilon&gt;0\\), there exists \\(x\\in\\Omega\\) with \\(\\lVert c-\\iota(x)\\rVert_C&lt;\\varepsilon\\).</p>",
+    "proof": "<p>By <a href=\"#X009114N00018\">density of the algebraic image</a>, the open ball of radius \\(\\varepsilon\\) about \\(c\\) contains some \\(\\iota(x)\\). Its distance to \\(c\\) is the norm of the indicated difference.</p>"
+  },
+  {
+    "id": "X009114N00031",
+    "start": 179,
+    "end": 185,
+    "name": "PeriodRingTheory.exists_algClosureIntegers_near",
+    "kind": "Theorem",
+    "title": "Integral algebraic elements are dense in the closed unit ball",
+    "body": "<p>Let \\(R\\) be <a href=\"#X009114N00019\">the integral closure</a>. For every \\(c\\in C\\) of norm at most one and every real \\(\\varepsilon&gt;0\\), there exists \\(x\\in R\\) with \\(\\lVert c-\\iota(x)\\rVert_C&lt;\\varepsilon\\).</p>",
+    "proof": "<p>Use <a href=\"#X009114N00030\">algebraic approximation</a> with radius \\(\\min(\\varepsilon,1)\\) to obtain \\(x\\in\\Omega\\). Writing \\(\\iota(x)=c-(c-\\iota(x))\\), <a href=\"#X009114N00029\">the difference estimate</a> gives \\(\\lVert\\iota(x)\\rVert_C\\le1\\). Thus \\(x\\) is integral by <a href=\"#X009114N00028\">the norm criterion</a>, and its error is strictly less than \\(\\varepsilon\\).</p>"
+  },
+  {
+    "id": "X009114N00032",
+    "start": 187,
+    "end": 193,
+    "name": "PeriodRingTheory.algClosureIntegers_dvd",
+    "kind": "Theorem",
+    "title": "Norm comparison implies divisibility in the integral closure",
+    "body": "<p>For \\(x,y\\in R\\) in <a href=\"#X009114N00019\">the integral closure</a>, if \\(\\lVert\\iota(x)\\rVert_C\\le\\lVert\\iota(y)\\rVert_C\\), then \\(y\\mid x\\) in \\(R\\).</p>",
+    "proof": "<p>If \\(y=0\\), then \\(\\lVert\\iota(x)\\rVert_C=0\\) and injectivity gives \\(x=0\\), so the claim holds. Otherwise \\(x/y\\in\\Omega\\) has</p><div class=\"formula\">\\(\\lVert\\iota(x/y)\\rVert_C=\\frac{\\lVert\\iota(x)\\rVert_C}{\\lVert\\iota(y)\\rVert_C}\\le1.\\)</div><p>Thus \\(x/y\\in R\\) by <a href=\"#X009114N00028\">the norm criterion</a>, and \\(x=y(x/y)\\) in \\(R\\).</p>"
+  },
+  {
+    "id": "X009114N00033",
+    "start": 195,
+    "end": 202,
+    "name": "PeriodRingTheory.isUnit_algClosureIntegers",
+    "kind": "Theorem",
+    "title": "Units of the integral closure have norm one",
+    "body": "<p>For \\(x\\) in <a href=\"#X009114N00019\">the integral closure</a> \\(R\\), one has \\(x\\in R^\\times\\) if and only if \\(\\lVert\\iota(x)\\rVert_C=1\\).</p>",
+    "proof": "<p>If \\(xy=1\\) for \\(y\\in R\\), multiplicativity gives \\(\\lVert\\iota(x)\\rVert_C\\lVert\\iota(y)\\rVert_C=1\\). Each nonnegative factor is at most one by <a href=\"#X009114N00028\">integrality</a>, so both equal one. Conversely, if \\(\\lVert\\iota(x)\\rVert_C=1\\), then \\(\\lVert\\iota(1)\\rVert_C\\le\\lVert\\iota(x)\\rVert_C\\). Hence \\(x\\mid1\\) by <a href=\"#X009114N00032\">norm comparison</a>, and \\(x\\) is a unit.</p>"
+  },
+  {
+    "id": "X009114N00034",
+    "start": 204,
+    "end": 205,
+    "name": "PeriodRingTheory.not_isUnit_algClosureIntegers",
+    "kind": "Theorem",
+    "title": "Nonunits are the elements of norm less than one",
+    "body": "<p>For \\(x\\) in <a href=\"#X009114N00019\">the integral closure</a> \\(R\\), one has \\(x\\notin R^\\times\\) if and only if \\(\\lVert\\iota(x)\\rVert_C&lt;1\\).</p>",
+    "proof": "<p>The norm is at most one by <a href=\"#X009114N00028\">integrality</a>. Hence it differs from one exactly when it is strictly smaller. Apply <a href=\"#X009114N00033\">the unit criterion</a>.</p>"
   },
   {
     "id": "X009114N00035",
@@ -303,9 +483,9 @@
     "end": 211,
     "name": "PeriodRingTheory.isC",
     "kind": "Theorem",
-    "title": "The integral closure and C satisfy the four norm conditions",
-    "body": "<p>Let O be a complete discrete valuation ring with characteristic-zero fraction field K and perfect residue field of prime characteristic p. Let R be the integral closure of O in K̄ and C the <a href=\"#X009114N00013\">completed algebraic closure</a>. Then R → C satisfies <a href=\"#X006710N00001\">IsC</a>.</p>",
-    "proof": "<p>The nonunit p in R has norm strictly less than one by the nonunit criterion. Each integral element maps to an element of norm at most one by the integral closure criterion. Apply the divisibility lemma in R to the norm comparison of two such elements. Finally the approximation lemma for integral elements gives, for each element of the closed unit ball and each positive tolerance, an element of R within that tolerance.</p>",
+    "title": "The completed algebraic closure satisfies the period-ring hypotheses",
+    "body": "<p>Let \\(\\mathcal O\\) be a complete discrete valuation ring with perfect residue field of prime characteristic \\(p\\) and fraction field \\(K\\) of characteristic zero. For <a href=\"#X009114N00019\">the integral closure</a> \\(R\\) and <a href=\"#X009114N00013\">the completion</a> \\(C\\), the map \\(R\\to C\\) satisfies <a href=\"#X006710N00001\">the period-ring field conditions</a>. Thus \\(\\lVert p\\rVert_C&lt;1\\), the image lies densely in the closed unit ball and \\(\\lVert\\iota(x)\\rVert_C\\le\\lVert\\iota(y)\\rVert_C\\) implies \\(y\\mid x\\) for \\(x,y\\in R\\).</p>",
+    "proof": "<p>The residue characteristic makes <a href=\"#X003793N00026\">the prime a nonunit in \\(R\\)</a>, so <a href=\"#X009114N00034\">the nonunit criterion</a> gives \\(\\lVert p\\rVert_C&lt;1\\). All integral elements have <a href=\"#X009114N00028\">norm at most one</a>. The remaining assertions are <a href=\"#X009114N00032\">divisibility by norm comparison</a> and <a href=\"#X009114N00031\">density of integral elements</a>.</p>",
     "sources": [
       [
         "PeriodRingTheory.IsC",
@@ -364,18 +544,68 @@
     "end": 213,
     "name": "Instance at 213",
     "kind": "Instance",
-    "title": "Integral approximation in the completed algebraic closure",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Assume the residue characteristic is the prime p. For the <a href=\"#X003793N00024\">integral closure</a> R and <a href=\"#X009114N00013\">completed algebraic closure</a> C, the <a href=\"#X006710N00001\">integral approximation conditions</a> hold.</p>",
-    "proof": "<p>Use the <a href=\"#X009114N00035\">preceding verification</a> of the bound ‖p‖ &lt; 1, the unit-ball bound for elements of R, divisibility from comparison of norms, and density in the closed unit ball.</p>"
+    "title": "The standard field and integral ring for period rings",
+    "body": "<p>When the perfect residue field of \\(\\mathcal O\\) has characteristic \\(p\\), take <a href=\"#X003793N00024\">the algebraic integral closure</a> \\(R\\) and <a href=\"#X009114N00013\">the completed algebraic closure</a> \\(C\\) with <a href=\"#X006710N00001\">the period-ring field conditions</a> for this prime.</p>",
+    "proof": "<p>Use <a href=\"#X009114N00035\">the preceding verification</a> for the given \\(p\\). It supplies the norm bound on the prime, the unit ball bound, the divisibility implication and density for this pair.</p>"
   },
   {
     "id": "X009114N00037",
     "start": 215,
     "end": 215,
-    "name": "instance : IsAct (GalK K) (AlgClosureIntegers O K) (CompletedAlgebraicClosure O K)",
+    "name": "Instance at 215",
     "kind": "Construction",
-    "title": "Galois compatibility on integral elements and the completion",
-    "body": "<p>Let O be a complete discrete valuation ring with perfect residue field and fraction field K of characteristic zero. Let C be the <a href=\"#X009114N00013\">completion</a> of an algebraic closure of K for the <a href=\"#X009114N00009\">spectral absolute value</a>. Write B for the integral closure of O in K̄ and j ∶ B → C for the canonical map. The Galois actions satisfy <a href=\"#X006710N00002\">both compatibility conditions</a>. For g ∈ Gal(K̄/K), x ∈ B and c ∈ C one has g j(x) = j(gx) and ‖gc‖ = ‖c‖.</p>",
-    "proof": "<p>The <a href=\"#X009114N00026\">extension identity</a> holds on all of K̄, so restrict it to B. The action on C <a href=\"#X009114N00027\">preserves the norm</a>. These two equations provide the entire assertion.</p>"
+    "title": "Compatibility of the Galois action with the period-ring data",
+    "body": "<p>For <a href=\"#X009114N00013\">the completion</a> with <a href=\"#X009114N00009\">the spectral absolute value</a>, the actions of \\(G_K\\) on \\(R\\) and \\(C\\) satisfy <a href=\"#X006710N00002\">the action conditions</a>. Thus the scalar map \\(R\\to C\\) is equivariant and the norm on \\(C\\) is invariant.</p>",
+    "proof": "<p>Apply <a href=\"#X009114N00026\">equivariance of the embedding</a> to each integral element, and use <a href=\"#X009114N00027\">invariance of the norm</a> on every element of \\(C\\). These are precisely the two required properties.</p>"
+  },
+  {
+    "id": "X009114N00038",
+    "start": 217,
+    "end": 221,
+    "name": "PeriodRingTheory.isLocalRing_algClosureIntegers",
+    "kind": "Theorem",
+    "title": "The integral closure is a local ring",
+    "body": "<p>The <a href=\"#X009114N00019\">integral closure</a> \\(R\\) of \\(\\mathcal O\\) in \\(\\Omega\\) is local.</p>",
+    "proof": "<p>It suffices to show that the sum of two nonunits is a nonunit. If \\(a,b\\) are nonunits, <a href=\"#X009114N00034\">the strict norm criterion</a> gives \\(\\lVert\\iota(a)\\rVert_C,\\lVert\\iota(b)\\rVert_C&lt;1\\). Then \\(\\lVert\\iota(a+b)\\rVert_C\\le\\max(\\lVert\\iota(a)\\rVert_C,\\lVert\\iota(b)\\rVert_C)&lt;1\\) by <a href=\"#X009114N00021\">ultrametricity</a>. The same criterion shows \\(a+b\\) is a nonunit.</p>"
+  },
+  {
+    "id": "X009114N00039",
+    "start": 223,
+    "end": 235,
+    "name": "PeriodRingTheory.exists_eq_of_near",
+    "kind": "Theorem",
+    "title": "A finite intermediate field is closed in the completion",
+    "body": "<p>Let \\(K\\subseteq L\\subseteq\\Omega\\) be finite over \\(K\\), and let \\(c\\in C\\) as in <a href=\"#X009114N00013\">the completion</a>. If for every \\(\\varepsilon&gt;0\\) there exists \\(y\\in L\\) with \\(\\lVert c-\\iota(y)\\rVert_C&lt;\\varepsilon\\), then \\(c=\\iota(y)\\) for some \\(y\\in L\\).</p>",
+    "proof": "<p>Equip \\(C\\) with the \\(K\\)-algebra structure through \\(K\\hookrightarrow\\Omega\\xrightarrow{\\iota}C\\). By <a href=\"#X009114N00022\">the base norm formula</a>, \\(\\lVert ax\\rVert_C=\\lvert a\\rvert_K\\lVert x\\rVert_C\\), making \\(C\\) a normed \\(K\\)-space. The image of the \\(K\\)-linear map \\(L\\hookrightarrow\\Omega\\to C\\) is finite-dimensional and hence closed over <a href=\"#X009114N00008\">the complete base field</a>. The approximation hypothesis places \\(c\\) in its closure, so it is already in the image.</p>"
+  },
+  {
+    "id": "X009114N00040",
+    "start": 237,
+    "end": 261,
+    "name": "PeriodRingTheory.exists_norm_zpow",
+    "kind": "Theorem",
+    "title": "A common discrete norm bound for a finite extension",
+    "body": "<p>Let \\(K\\subseteq L\\subseteq\\Omega\\) be a finite extension in <a href=\"#X009114N00009\">the spectral setting</a>. There is a real \\(r\\) with \\(0&lt;r&lt;1\\) such that every \\(x\\in L^\\times\\) satisfies \\(\\lVert\\iota(x)\\rVert_C=r^n\\) for some \\(n\\in\\mathbb Z\\).</p>",
+    "proof": "<p>Put \\(d=[L:K]\\) and take \\(r=2^{-1/d!}\\). This lies strictly between zero and one. For \\(x\\ne0\\) let \\(P\\) be its minimal polynomial over \\(K\\), of degree \\(e\\). Its constant coefficient is nonzero and \\(1\\le e\\le d\\) since \\(x\\in L\\). By <a href=\"#X009114N00005\">discreteness over \\(K\\)</a>, \\(\\lvert P(0)\\rvert_K=2^j\\) for some \\(j\\in\\mathbb Z\\). Write \\(d!=em\\) with \\(m\\in\\mathbb N\\), possible because \\(1\\le e\\le d\\). By <a href=\"#X009114N00017\">norm preservation</a>, <a href=\"#X009114N00010\">the spectral formula</a> and the minimal polynomial constant term formula for the spectral norm,</p><div class=\"formula\">\\(\\lVert\\iota(x)\\rVert_C=\\lvert P(0)\\rvert_K^{1/e}=2^{j/e}=(2^{-1/d!})^{-jm}.\\)</div><p>Thus \\(n=-jm\\) works for this common \\(r\\).</p>"
+  },
+  {
+    "id": "X009114N00041",
+    "start": 264,
+    "end": 273,
+    "name": "PeriodRingTheory.inertia",
+    "kind": "Definition",
+    "title": "Inertia as trivial action modulo the open unit ball",
+    "body": "<p>For <a href=\"#X009114N00025\">the Galois action</a>, define the inertia subgroup by</p><div class=\"formula\">\\(I_K=\\{g\\in G_K:\\lVert gc-c\\rVert_C&lt;1\\text{ whenever }c\\in C,\\ \\lVert c\\rVert_C\\le1\\}.\\)</div><p>Thus its elements act trivially on the quotient of the closed unit ball by the open unit ball.</p>",
+    "proof": "<p>The identity has zero displacement. Let \\(g,h\\) satisfy the condition and \\(\\lVert c\\rVert_C\\le1\\). By <a href=\"#X009114N00027\">norm invariance</a>, \\(\\lVert hc\\rVert_C\\le1\\), so both terms of \\(ghc-c=(ghc-hc)+(hc-c)\\) have norm less than one. Their sum does too by <a href=\"#X009114N00021\">the ultrametric inequality</a>. Finally \\(\\lVert g^{-1}c-c\\rVert_C=\\lVert c-gc\\rVert_C=\\lVert gc-c\\rVert_C&lt;1\\) by norm invariance and symmetry. Thus the set is a subgroup.</p>"
+  },
+  {
+    "id": "X009114N00042",
+    "start": 275,
+    "end": 288,
+    "name": "PeriodRingTheory.mem_inertia",
+    "kind": "Theorem",
+    "title": "Testing inertia on algebraic integers",
+    "body": "<p>For \\(g\\in G_K\\), membership in <a href=\"#X009114N00041\">the inertia subgroup</a> is equivalent to \\(gx-x\\) being a nonunit of <a href=\"#X009114N00019\">the integral closure</a> \\(R\\) for every \\(x\\in R\\).</p>",
+    "proof": "<p>By <a href=\"#X009114N00034\">the nonunit criterion</a> and <a href=\"#X009114N00026\">equivariance</a>, the test at \\(x\\) says \\(\\lVert g\\iota(x)-\\iota(x)\\rVert_C&lt;1\\). Inertia implies this because \\(\\lVert\\iota(x)\\rVert_C\\le1\\) by <a href=\"#X009114N00028\">integrality</a>.</p><p>Conversely suppose the test holds on \\(R\\). For \\(c\\) in the closed unit ball, <a href=\"#X009114N00031\">choose</a> \\(x\\in R\\) with \\(\\lVert c-\\iota(x)\\rVert_C&lt;1\\) and put \\(d=c-\\iota(x)\\). Then</p><div class=\"formula\">\\(gc-c=(gd-d)+(g\\iota(x)-\\iota(x)).\\)</div><p>The first term has norm less than one by <a href=\"#X009114N00027\">isometry</a> and <a href=\"#X009114N00029\">the difference bound</a>. The second has norm less than one by assumption. The ultrametric inequality gives the required bound on \\(gc-c\\).</p>"
   }
 ]

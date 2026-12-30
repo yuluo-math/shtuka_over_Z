@@ -5,9 +5,9 @@
     "end": 11,
     "name": "PCurvatureTheory.Abel.summable_iff_normLe",
     "kind": "Theorem",
-    "title": "The convergence test by finite sums",
-    "body": "<p>Let f be a formal power series in a family of variables over a number field. For r ≥ 0 weight the house of the coefficient of each multi-index α by r<sup>|α|</sup>, where |α| is total degree. These terms are summable exactly when there is one real B bounding the sum over every finite set of indices.</p>",
-    "proof": "<p>Each weighted house is nonnegative. If the family is summable its total sum bounds every finite sum. Conversely the criterion for summability of nonnegative families applies to the assumed common bound.</p>"
+    "title": "Convergence tested by finite sums",
+    "body": "<p>Let \\(f\\) be a formal series in variables indexed by a set \\(\\sigma\\) over a number field \\(K\\), and \\(r\\ge0\\). The family \\(\\bigl(H(f_\\alpha)r^{\\lvert\\alpha\\rvert}\\bigr)_\\alpha\\) is summable if and only if some \\(B\\in\\mathbb R\\) satisfies the <a href=\"#X003726N00001\">finite sum bound</a> \\(\\mathcal N_r(f)\\le B\\). Here \\(H\\) is the house and \\(\\lvert\\alpha\\rvert\\) the total degree.</p>",
+    "proof": "<p>All terms are <a href=\"#X003726N00002\">nonnegative</a>. If the family is summable, its sum bounds every finite subsum. Conversely the finite subsums increase under inclusion of index sets. A common real upper bound gives them a finite supremum, to which they converge by the defining property of the supremum. This gives summability.</p>"
   },
   {
     "id": "X006668N00002",
@@ -16,7 +16,117 @@
     "name": "PCurvatureTheory.Abel.conv",
     "kind": "Definition",
     "title": "The algebra of series converging in the house norm",
-    "body": "<p>For a number field K and r ≥ 0 define conv(r) to consist of the multivariable series f with</p><div class=\"formula\">∑<sub>α</sub> house(f<sub>α</sub>) r<sup>|α|</sup> &lt; ∞.</div><p>Here the house is the maximum of the absolute values over the embeddings into ℂ. These series form a K-subalgebra.</p>",
-    "proof": "<p>Use the <a href=\"#X006668N00001\">finite-sum criterion</a> for each series. Bounds for products and sums of the two series follow from the corresponding multiplication and addition bounds on their weighted finite sums. A constant has a bound given by its house. These are exactly the three closure requirements.</p>"
+    "body": "<p>For a number field \\(K\\), a set of variables \\(\\sigma\\) and \\(r\\ge0\\), let \\(\\mathcal C_r\\subseteq K[[X_i:i\\in\\sigma]]\\) consist of the series \\(f\\) satisfying</p><div class=\"formula\">\\(\\sum_\\alpha H(f_\\alpha)r^{\\lvert\\alpha\\rvert}&lt;\\infty.\\)</div><p>Here \\(H\\) is the maximum absolute value over all complex embeddings of \\(K\\). This gives a \\(K\\)-subalgebra of the formal series ring.</p>",
+    "proof": "<p>By the <a href=\"#X006668N00001\">finite sum criterion</a>, each \\(f,g\\in\\mathcal C_r\\) admits a bound, say \\(A,B\\) respectively. Their <a href=\"#X003726N00010\">sum</a> and <a href=\"#X003726N00011\">product</a> have bounds \\(A+B\\) and \\(AB\\), hence belong to \\(\\mathcal C_r\\). Every scalar \\(c\\) belongs by the <a href=\"#X003726N00008\">constant series estimate</a> with bound \\(H(c)\\).</p>"
+  },
+  {
+    "id": "X006668N00003",
+    "start": 23,
+    "end": 31,
+    "name": "PCurvatureTheory.Abel.mero",
+    "kind": "Definition",
+    "title": "Series with a convergent denominator",
+    "body": "<p>For a number field \\(K\\), a variable set \\(\\sigma\\) and a radius \\(r\\ge0\\), define \\(\\mathcal M_r\\) inside \\(K[[X_i:i\\in\\sigma]]\\) to consist of all formal series \\(f\\) admitting a nonzero \\(d\\) in the <a href=\"#X006668N00002\">convergent algebra</a> \\(\\mathcal C_r\\) with \\(df\\in\\mathcal C_r\\). This condition allows a denominator with zero constant term and defines a \\(K\\)-subalgebra.</p>",
+    "proof": "<p>If \\(d,e\\) serve for \\(f,g\\) respectively, then \\(de\\in\\mathcal C_r\\) is nonzero since the formal series ring is a domain. The identities</p><div class=\"formula\">\\(de(fg)=(df)(eg),\\qquad de(f+g)=e(df)+d(eg)\\)</div><p>put both products on the left in \\(\\mathcal C_r\\). Scalars use the denominator \\(1\\).</p>"
+  },
+  {
+    "id": "X006668N00004",
+    "start": 35,
+    "end": 35,
+    "name": "PCurvatureTheory.Abel.mem_conv_iff_normLe",
+    "kind": "Theorem",
+    "title": "A bound characterizes membership in the convergent algebra",
+    "body": "<p>Let \\(K\\) be a number field, \\(f\\) a formal series over \\(K\\) in any variables and \\(r\\ge0\\). Then \\(f\\in\\mathcal C_r\\) if and only if \\(\\mathcal N_r(f)\\le B\\) for some real \\(B\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X006668N00001\">finite sum criterion</a> to the summability condition defining <a href=\"#X006668N00002\">the algebra</a>.</p>"
+  },
+  {
+    "id": "X006668N00005",
+    "start": 37,
+    "end": 37,
+    "name": "PCurvatureTheory.Abel.conv_le_mero",
+    "kind": "Theorem",
+    "title": "Convergent series admit a denominator",
+    "body": "<p>For a number field \\(K\\), any set of variables and \\(r\\ge0\\), we have \\(\\mathcal C_r\\subseteq\\mathcal M_r\\).</p>",
+    "proof": "<p>For \\(f\\in\\mathcal C_r\\) take \\(d=1\\). This nonzero constant belongs to \\(\\mathcal C_r\\) and satisfies \\(df=f\\), as required in the <a href=\"#X006668N00003\">denominator condition</a>.</p>"
+  },
+  {
+    "id": "X006668N00006",
+    "start": 39,
+    "end": 40,
+    "name": "PCurvatureTheory.Abel.conv_anti",
+    "kind": "Theorem",
+    "title": "Restriction to a smaller radius",
+    "body": "<p>For a number field \\(K\\), any set of variables and \\(0\\le s\\le r\\), we have \\(\\mathcal C_r\\subseteq\\mathcal C_s\\).</p>",
+    "proof": "<p>For each multi-index \\(\\alpha\\),</p><div class=\"formula\">\\(0\\le H(f_\\alpha)s^{\\lvert\\alpha\\rvert}\\le H(f_\\alpha)r^{\\lvert\\alpha\\rvert}\\)</div><p>by <a href=\"#X003726N00002\">nonnegativity</a> and monotonicity of natural powers. Comparison with the summable family at \\(r\\) proves convergence at \\(s\\) for every \\(f\\in\\mathcal C_r\\).</p>"
+  },
+  {
+    "id": "X006668N00007",
+    "start": 42,
+    "end": 42,
+    "name": "PCurvatureTheory.Abel.X_mem_conv",
+    "kind": "Theorem",
+    "title": "Coordinate variables are convergent",
+    "body": "<p>For a number field \\(K\\), variable set \\(\\sigma\\), \\(i\\in\\sigma\\) and \\(r\\ge0\\), we have \\(X_i\\in\\mathcal C_r\\).</p>",
+    "proof": "<p>The variable is a monomial with coefficient \\(1\\) and multi-index supported at \\(i\\) with value one. Its <a href=\"#X003726N00007\">monomial estimate</a> supplies a finite bound, hence <a href=\"#X006668N00004\">membership</a>.</p>"
+  },
+  {
+    "id": "X006668N00008",
+    "start": 44,
+    "end": 47,
+    "name": "PCurvatureTheory.Abel.mem_mero_of_mul",
+    "kind": "Theorem",
+    "title": "Cancelling a series with a convergent denominator",
+    "body": "<p>Let \\(f,d\\) be formal series over a number field in the same variables, and \\(r\\ge0\\). If \\(d\\in\\mathcal M_r\\), \\(d\\ne0\\) and \\(df\\in\\mathcal M_r\\), then \\(f\\in\\mathcal M_r\\).</p>",
+    "proof": "<p>Choose nonzero \\(a,b\\in\\mathcal C_r\\) with \\(ad,bdf\\in\\mathcal C_r\\) by <a href=\"#X006668N00003\">definition</a>. Then \\(b(ad)\\in\\mathcal C_r\\) is nonzero since the formal series ring is a domain. Moreover \\((b(ad))f=a(bdf)\\in\\mathcal C_r\\), so \\(b(ad)\\) is a denominator for \\(f\\).</p>"
+  },
+  {
+    "id": "X006668N00009",
+    "start": 49,
+    "end": 50,
+    "name": "PCurvatureTheory.Abel.exists_house_le",
+    "kind": "Theorem",
+    "title": "A uniform bound on all weighted houses",
+    "body": "<p>For any number field, any variables and \\(r\\ge0\\), if \\(f\\in\\mathcal C_r\\), some real \\(C\\) satisfies \\(H(f_\\alpha)r^{\\lvert\\alpha\\rvert}\\le C\\) for every multi-index \\(\\alpha\\).</p>",
+    "proof": "<p>Choose a common bound \\(C\\) on finite sums using the <a href=\"#X006668N00004\">membership criterion</a>, and apply its <a href=\"#X003726N00005\">one-term consequence</a> to every \\(\\alpha\\).</p>"
+  },
+  {
+    "id": "X006668N00010",
+    "start": 53,
+    "end": 61,
+    "name": "PCurvatureTheory.Abel.sum_half_pow_degree_le",
+    "kind": "Theorem",
+    "title": "A geometric sum over multi-indices",
+    "body": "<p>Suppose the variable set \\(\\sigma\\) is finite, of cardinality \\(d\\). For any finite set \\(s\\) of multi-indices on \\(\\sigma\\),</p><div class=\"formula\">\\(\\sum_{\\alpha\\in s}2^{-\\lvert\\alpha\\rvert}\\le2^d.\\)</div>",
+    "proof": "<p>View a multi-index as its tuple of coordinates, an injective change of index. Let \\(N\\) be the largest total degree in \\(s\\), taking \\(N=0\\) for the empty set. Each coordinate is bounded by the total degree, so all these tuples belong to \\(\\{0,\\ldots,N\\}^{\\sigma}\\). As the terms are nonnegative,</p><div class=\"formula\">\\(\\sum_{\\alpha\\in s}\\prod_{i\\in\\sigma}2^{-\\alpha_i}\\le\\prod_{i\\in\\sigma}\\left(\\sum_{n=0}^N2^{-n}\\right)\\le2^d.\\)</div><p>The product in the original summand is \\(2^{-\\lvert\\alpha\\rvert}\\) by additivity of the exponent.</p>"
+  },
+  {
+    "id": "X006668N00011",
+    "start": 63,
+    "end": 72,
+    "name": "PCurvatureTheory.Abel.exists_mem_conv",
+    "kind": "Theorem",
+    "title": "Exponential coefficient growth gives a positive radius",
+    "body": "<p>Let \\(f\\) be a series in finitely many variables over a number field. Suppose a real \\(C\\) satisfies \\(H(f_\\alpha)\\le C^{\\lvert\\alpha\\rvert+1}\\) for every \\(\\alpha\\). Then there is an \\(r&gt;0\\) with \\(f\\in\\mathcal C_r\\).</p>",
+    "proof": "<p>The estimate at the zero multi-index gives \\(C\\ge H(f_0)\\ge0\\). Choose \\(r&gt;0\\) so small that \\(Cr&lt;1/2\\). If the number of variables is \\(d\\), then every finite sum satisfies</p><div class=\"formula\">\\(\\sum_{\\alpha\\in s}H(f_\\alpha)r^{\\lvert\\alpha\\rvert}\\le C\\sum_{\\alpha\\in s}(Cr)^{\\lvert\\alpha\\rvert}\\le C\\sum_{\\alpha\\in s}2^{-\\lvert\\alpha\\rvert}\\le C2^d\\)</div><p>by the <a href=\"#X006668N00010\">geometric sum bound</a>. Apply the <a href=\"#X006668N00004\">membership criterion</a>.</p>"
+  },
+  {
+    "id": "X006668N00012",
+    "start": 74,
+    "end": 94,
+    "name": "PCurvatureTheory.Abel.exists_inv_mem_conv",
+    "kind": "Theorem",
+    "title": "A convergent inverse of a linear denominator",
+    "body": "<p>For a number field \\(K\\) and a finite variable set \\(\\sigma\\) there exists \\(r&gt;0\\) such that</p><div class=\"formula\">\\(\\left(1-\\sum_{i\\in\\sigma}X_i\\right)^{-1}\\in\\mathcal C_r.\\)</div>",
+    "proof": "<p>Let \\(d=\\lvert\\sigma\\rvert\\) and denote the inverse by \\(f\\). It exists formally since the denominator has constant term one. Multiplication by the denominator gives \\(f=1+\\sum_i X_i f\\). We prove by induction on \\(n\\) that \\(\\lvert\\alpha\\rvert&lt;n\\) implies \\(H(f_\\alpha)\\le(1+d)^n\\). The case \\(n=0\\) is vacuous. At the next step suppose \\(\\lvert\\alpha\\rvert&lt;n+1\\). The contribution of the constant series has house at most \\(1\\le(1+d)^n\\). The coefficient of \\(X_i f\\) at \\(\\alpha\\) is zero if \\(\\alpha_i=0\\), and otherwise is \\(f_{\\alpha-e_i}\\), whose index has degree less than \\(n\\). Induction bounds its house by \\((1+d)^n\\). Subadditivity of the house therefore gives</p><div class=\"formula\">\\(H(f_\\alpha)\\le(1+d)^n+d(1+d)^n=(1+d)^{n+1}.\\)</div><p>Taking \\(n=\\lvert\\alpha\\rvert+1\\) in the proved assertion gives <a href=\"#X006668N00011\">positive radius</a> with \\(C=1+d\\).</p>"
+  },
+  {
+    "id": "X006668N00013",
+    "start": 96,
+    "end": 102,
+    "name": "PCurvatureTheory.Abel.exists_common_den",
+    "kind": "Theorem",
+    "title": "One denominator for finitely many series",
+    "body": "<p>Let \\(K\\) be a number field, \\(r\\ge0\\) and \\(v_i\\in\\mathcal M_r\\) a family of series in the same variables indexed by a finite set \\(I\\). There exists \\(d\\in\\mathcal C_r\\), \\(d\\ne0\\), such that \\(dv_i\\in\\mathcal C_r\\) for every \\(i\\in I\\).</p>",
+    "proof": "<p>For each \\(i\\) choose a nonzero denominator \\(d_i\\in\\mathcal C_r\\) with \\(d_iv_i\\in\\mathcal C_r\\) using the <a href=\"#X006668N00003\">definition</a>. Their product \\(d=\\prod_i d_i\\) is convergent by the <a href=\"#X006668N00002\">algebra property</a> and nonzero since the series ring is a domain. For each \\(i\\) factor \\(dv_i=(\\prod_{j\\ne i}d_j)(d_iv_i)\\), again convergent.</p>"
   }
 ]
