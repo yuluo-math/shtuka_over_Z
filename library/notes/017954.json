@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X017954N00001",
+    "start": 7,
+    "end": 12,
+    "name": "Science.Perron.pi_div_two_sub_arctan_le",
+    "kind": "Lemma",
+    "title": "A bound for the arctangent tail",
+    "body": "<p>For every \\(T&gt;0\\) one has \\(\\pi/2-\\arctan T\\le 1/T\\).</p>",
+    "proof": "<p>The complementary angle is \\(\\theta=\\arctan(1/T)\\). Since \\(0\\le\\theta&lt;\\pi/2\\), we have \\(\\theta\\le\\tan\\theta=1/T\\).</p>"
+  },
+  {
+    "id": "X017954N00002",
+    "start": 14,
+    "end": 30,
+    "name": "Science.Perron.norm_integral_sub_le",
+    "kind": "Lemma",
+    "title": "Truncating an integral with quadratic decay",
+    "body": "<p>Let \\(T&gt;0\\), \\(C\\ge0\\) and \\(f\\colon\\mathbb R\\to\\mathbb C\\) be integrable with \\(\\lvert f(t)\\rvert\\le C/(1+t^2)\\) throughout the real line. Then</p><div class=\"formula\">\\(\\left\\lvert\\int_{\\mathbb R}f(t)\\,dt-\\int_{-T}^T f(t)\\,dt\\right\\rvert\\le\\frac{2C}{T}.\\)</div>",
+    "proof": "<p>The difference is the sum of the integrals on \\((-\\infty,-T]\\) and \\((T,\\infty)\\). The positive majorant has the same integral on the two tails by evenness. On the positive tail its integral is \\(C(\\pi/2-\\arctan T)\\le C/T\\) by the <a href=\"#X017954N00001\">arctangent bound</a>. Apply the triangle inequality.</p>"
+  },
+  {
+    "id": "X017954N00003",
+    "start": 32,
+    "end": 37,
+    "name": "Science.Perron.norm_integrand_le",
+    "kind": "Lemma",
+    "title": "Bounding the weighted Perron kernel",
+    "body": "<p>For \\(x&gt;0\\), \\(u\\ge1/2\\), \\(t\\in\\mathbb R\\) and \\(z\\in\\mathbb C\\) with \\(\\lvert z\\rvert\\le M\\), put \\(s=u+it\\) and \\(K(s)=1/(s(s+1))\\). Then \\(\\lvert x^szK(s)\\rvert\\le4Mx^u/(1+t^2)\\).</p>",
+    "proof": "<p>Multiply the <a href=\"#X015613N00002\">constant modulus</a> \\(x^u\\) by the bound \\(M\\) for \\(\\lvert z\\rvert\\) and the <a href=\"#X013216N00001\">decay estimate</a> for \\(\\lvert K(s)\\rvert\\).</p>"
+  },
+  {
+    "id": "X017954N00004",
+    "start": 39,
+    "end": 96,
+    "name": "Science.Perron.norm_segment_le",
+    "kind": "Lemma",
+    "title": "Moving the truncated integral to the left edge",
+    "body": "<p>Let \\(1/2\\le a\\le\\sigma\\le2\\), \\(T,x\\ge1\\), and let \\(G\\) be complex differentiable on the closed rectangle \\(R=[a,\\sigma]+i[-T,T]\\) with \\(\\lvert G\\rvert\\le B\\) there. For \\(f(s)=x^sG(s)/(s(s+1))\\) we have</p><div class=\"formula\">\\(\\left\\lvert\\int_{-T}^T f(\\sigma+it)\\,dt\\right\\rvert\\le16Bx^a+\\frac{16Bx^\\sigma}{T}.\\)</div>",
+    "proof": "<p>The denominator <a href=\"#X013216N00002\">does not vanish</a> on \\(R\\), and \\(s\\mapsto x^s\\) is entire. Write \\(I_u=\\int_{-T}^T f(u+it)\\,dt\\) and \\(J_t=\\int_a^\\sigma f(u+it)\\,du\\). Cauchy's theorem on the rectangle gives</p><div class=\"formula\">\\(iI_\\sigma=iI_a+J_T-J_{-T}.\\)</div><p>On the left edge the <a href=\"#X017954N00003\">weighted kernel estimate</a> yields \\(\\lvert I_a\\rvert\\le4Bx^a\\int_{\\mathbb R}(1+t^2)^{-1}dt=4\\pi Bx^a\\le16Bx^a\\). On either horizontal edge \\(x^u\\le x^\\sigma\\) and \\(1+t^2=1+T^2\\ge T\\), so the same estimate bounds the integrand by \\(4Bx^\\sigma/T\\). Each edge has length at most \\(2\\), giving \\(\\lvert J_{\\pm T}\\rvert\\le8Bx^\\sigma/T\\). Adding the three bounds proves the assertion.</p>"
+  },
+  {
+    "id": "X017954N00005",
+    "start": 98,
+    "end": 114,
+    "name": "Science.Perron.norm_integral_le_of_rect",
+    "kind": "Lemma",
+    "title": "A contour shift with separate bounds on the line and rectangle",
+    "body": "<p>Suppose \\(1/2\\le a\\le\\sigma\\le2\\), \\(T,x\\ge1\\). On \\(R=[a,\\sigma]+i[-T,T]\\) let \\(G\\) be complex differentiable with \\(\\lvert G\\rvert\\le B\\). Suppose \\(H\\colon\\mathbb R\\to\\mathbb C\\) is continuous with \\(\\lvert H\\rvert\\le M\\) and \\(H(t)=G(\\sigma+it)\\) for \\(\\lvert t\\rvert\\le T\\). Writing \\(s=\\sigma+it\\), one has</p><div class=\"formula\">\\(\\left\\lvert\\int_{\\mathbb R}\\frac{x^sH(t)}{s(s+1)}\\,dt\\right\\rvert\\le16Bx^a+(16B+8M)\\frac{x^\\sigma}{T}.\\)</div>",
+    "proof": "<p>The <a href=\"#X015613N00007\">integrability criterion</a> applies to the product, whose modulus is <a href=\"#X017954N00003\">bounded</a> by \\(4Mx^\\sigma/(1+t^2)\\). Thus <a href=\"#X017954N00002\">truncation</a> at height \\(T\\) costs at most \\(8Mx^\\sigma/T\\). On the remaining interval replace \\(H(t)\\) by \\(G(s)\\) and apply the <a href=\"#X017954N00004\">rectangular estimate</a>. The triangle inequality adds the two errors.</p>"
+  }
+]

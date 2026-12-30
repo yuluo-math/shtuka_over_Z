@@ -2,7 +2,8 @@
 """Arrange the frozen declaration inventory into a book and check its partition.
 
 Run after build_notes.py. Source ordinals never depend on the arrangement.
-Ranges are zero-based, half-open intervals in the file's *source line* order.
+Ranges are zero-based, half-open intervals in the editorial order when
+one is supplied, and in source line order otherwise.
 A numeric name is the volume, chapter and section; the old division is an alias.
 """
 import argparse
@@ -212,6 +213,7 @@ def build(options):
     assert set(captions) <= set(heads), 'Subsection captions for an unknown section'
     aliases = meta['aliases']
     examples = {v:k for k,v in edition['exampleNotes'].items()}
+    definitions = {k for uid,k in examples.items() if edition['notes'][uid][2]=='Definition'}
     titles = {key_for(id,aliases,examples):v[1] for id,v in edition['notes'].items()}
     quality = safe_review(options.authors,meta,edition)
     independent = read(ROOT/'content'/'independent-reviews.json')
@@ -275,7 +277,7 @@ def build(options):
                 ledger['theorems'] += int(kind in ('theorem','lemma'))
                 ledger['axioms'] += int(kind=='axiom')
                 ledger['placeholders'] += int(key in placeholders)
-                needs_proof = kind in ('theorem','lemma','example') and key not in placeholders
+                needs_proof = kind in ('theorem','lemma','example') and key not in placeholders and key not in definitions
                 ledger['proofTargets'] += needs_proof
                 if key in titles:
                     ledger['notes'] += 1
@@ -288,7 +290,7 @@ def build(options):
                     ledger['statements'] += complete
                     ledger['proofs'] += proof
                     ledger['proofTexts'] += int(needs_proof and complete and proof and bool(review))
-                    if complete and review and (proof or kind not in ('theorem','lemma','example') or key in placeholders):
+                    if complete and review and (proof or not needs_proof):
                         ledger['reviewed'] += 1
                         ledger['independent'] += int(key in independent)
             lengths.append(len(rows))

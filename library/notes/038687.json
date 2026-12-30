@@ -1,0 +1,222 @@
+[
+  {
+    "id": "X038687N00001",
+    "start": 12,
+    "end": 22,
+    "name": "Matrix.PosSemidef.dotProduct_mulVec_sum_smul_le",
+    "kind": "Theorem",
+    "title": "Bounding a combination of short vectors",
+    "body": "<p>Let \\(Q\\) be positive semidefinite on \\(\\mathbb R^I\\) with \\(I\\) finite. Write \\(Q[v]=v^{\\mathsf T}Qv\\). If \\(Q[v_k]\\le b\\) and \\(\\lvert t_k\\rvert\\le T\\) for \\(m\\) real vectors \\(v_k\\) and real coefficients \\(t_k\\), then</p><div class=\"formula\">\\(Q\\bigg[\\sum_{k=1}^m t_kv_k\\bigg]\\le(mT)^2 b.\\)</div>",
+    "proof": "<p>Let \\(V\\) have columns \\(v_k\\). Its Gram matrix \\(G=V^{\\mathsf T}QV\\) is positive semidefinite and \\(G_{kk}=Q[v_k]\\le b\\). The <a href=\"#X013191N00007\">semidefinite entry bound</a> gives \\(\\lvert G_{kl}\\rvert\\le b\\). Since the combination is \\(Vt\\), its value is \\(t^{\\mathsf T}Gt\\), bounded by \\((mT)^2 b\\) by the <a href=\"#X017929N00007\">quadratic entry estimate</a>.</p>"
+  },
+  {
+    "id": "X038687N00002",
+    "start": 24,
+    "end": 25,
+    "name": "Matrix.cell",
+    "kind": "Definition",
+    "title": "A cell defined by integral test vectors",
+    "body": "<p>For a finite index set \\(I\\), \\(Q\\in M_I(\\mathbb R)\\) and \\(c\\in\\mathbb R\\), define</p><div class=\"formula\">\\(\\mathcal C_Q(c)=\\{v\\in\\mathbb R^I:v^{\\mathsf T}Qm\\le c\\,Q[m]\\text{ for all }m\\in\\mathbb Z^I\\},\\qquad Q[m]=m^{\\mathsf T}Qm.\\)</div><p>Testing every lattice vector allows both \\(m\\) and \\(-m\\) in this inequality.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X038687N00003",
+    "start": 27,
+    "end": 34,
+    "name": "Matrix.mulVec_mem_cell",
+    "kind": "Theorem",
+    "title": "Transporting cells by an integral adjoint",
+    "body": "<p>Let \\(I,J\\) be finite, \\(Q,R\\) real square matrices on \\(I,J\\) respectively, \\(A\\) a real \\(I\\times J\\) matrix and \\(B\\) an integral \\(J\\times I\\) matrix. Suppose \\(A^{\\mathsf T}Q=RB\\) over \\(\\mathbb R\\) and \\(R[Bv]\\le TQ[v]\\) for every \\(v\\in\\mathbb R^I\\). If \\(C\\ge0\\) and \\(w\\in\\mathcal C_R(C)\\), then \\(Aw\\in\\mathcal C_Q(CT)\\).</p>",
+    "proof": "<p>For each \\(m\\in\\mathbb Z^I\\) the vector \\(Bm\\) is integral. The adjoint identity, the <a href=\"#X038687N00002\">cell condition</a> at \\(Bm\\) and the assumed bound give</p><div class=\"formula\">\\((Aw)^{\\mathsf T}Qm=w^{\\mathsf T}R(Bm)\\le C R[Bm]\\le CT Q[m].\\)</div><p>The last multiplication is legitimate because \\(C\\ge0\\).</p>"
+  },
+  {
+    "id": "X038687N00004",
+    "start": 36,
+    "end": 44,
+    "name": "Matrix.PosSemidef.dotProduct_mulVec_le_mul_self",
+    "kind": "Theorem",
+    "title": "Pairing a short vector with a long one",
+    "body": "<p>For \\(Q\\) positive semidefinite on finite-dimensional \\(\\mathbb R^I\\), let \\(p,v\\in\\mathbb R^I\\) and \\(r,C\\in\\mathbb R\\) satisfy \\(1\\le rQ[p]\\), \\(rQ[v]\\le C^2\\) and \\(C\\ge0\\). Then \\(v^{\\mathsf T}Qp\\le C Q[p]\\).</p>",
+    "proof": "<p>Write \\(M=Q[p]\\ge0\\). By <a href=\"#X013191N00005\">Cauchy–Schwarz</a> and nonnegativity,</p><div class=\"formula\">\\((v^{\\mathsf T}Qp)^2\\le Q[v]M\\le Q[v]M(rM)\\le C^2M^2.\\)</div><p>Since \\(CM\\ge0\\), the desired one-sided inequality follows.</p>"
+  },
+  {
+    "id": "X038687N00005",
+    "start": 46,
+    "end": 51,
+    "name": "Matrix.PosSemidef.mem_cell",
+    "kind": "Theorem",
+    "title": "An ellipsoid contained in the cell",
+    "body": "<p>Suppose \\(Q\\) is positive semidefinite on finite-dimensional \\(\\mathbb R^I\\) and \\(r\\in\\mathbb R\\) satisfies \\(1\\le rQ[m]\\) for every nonzero \\(m\\in\\mathbb Z^I\\). If \\(C\\ge0\\) and \\(rQ[v]\\le C^2\\), then \\(v\\in\\mathcal C_Q(C)\\).</p>",
+    "proof": "<p>For the zero test vector both sides of the <a href=\"#X038687N00002\">cell inequality</a> vanish. For a nonzero \\(m\\) the hypothesis gives \\(1\\le rQ[m]\\). The <a href=\"#X038687N00004\">pairing estimate</a> with \\(p=m\\) then gives \\(v^{\\mathsf T}Qm\\le C Q[m]\\).</p>"
+  },
+  {
+    "id": "X038687N00006",
+    "start": 53,
+    "end": 57,
+    "name": "Matrix.mem_cell_gramCols",
+    "kind": "Theorem",
+    "title": "Cells in a unimodular basis",
+    "body": "<p>Let \\(Q\\) be a real matrix on finite \\(I\\), \\(P\\in\\mathrm{GL}_I(\\mathbb Z)\\) and \\(C\\in\\mathbb R\\). For \\(v\\in\\mathbb R^I\\) one has</p><div class=\"formula\">\\(v\\in\\mathcal C_{G_Q(P)}(C)\\quad\\Longleftrightarrow\\quad Pv\\in\\mathcal C_Q(C).\\)</div>",
+    "proof": "<p>Expanding the <a href=\"#X020161N00006\">Gram matrix</a> turns the test at \\(m\\) on the left into \\((Pv)^{\\mathsf T}Q(Pm)\\le C Q[Pm]\\). As \\(P\\) is unimodular, \\(Pm\\) runs through all integral vectors, so these are exactly the <a href=\"#X038687N00002\">tests</a> on the right.</p>"
+  },
+  {
+    "id": "X038687N00007",
+    "start": 59,
+    "end": 61,
+    "name": "Matrix.IsWeaklyReduced",
+    "kind": "Definition",
+    "title": "Weak reduction of a semidefinite form",
+    "body": "<p>For a finite index set \\(I\\) and \\(C\\in\\mathbb R\\), a real matrix \\(Q\\) on \\(I\\) is weakly reduced with constant \\(C\\) if it is positive semidefinite and</p><div class=\"formula\">\\(\\lvert(Qm)_i\\rvert\\le C Q[m]\\qquad(m\\in\\mathbb Z^I,\\ i\\in I).\\)</div><p>This controls each coordinate pairing by one multiple of the quadratic value on the entire lattice.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X038687N00008",
+    "start": 63,
+    "end": 66,
+    "name": "Matrix.PosSemidef.isWeaklyReduced",
+    "kind": "Theorem",
+    "title": "A cell criterion for weak reduction",
+    "body": "<p>Let \\(Q\\) be positive semidefinite on finite-dimensional \\(\\mathbb R^I\\). If every standard basis vector \\(e_i\\) belongs to \\(\\mathcal C_Q(C)\\), then \\(Q\\) is weakly reduced with constant \\(C\\).</p>",
+    "proof": "<p>For arbitrary integral \\(m\\), the <a href=\"#X038687N00002\">cell condition</a> for \\(e_i\\) gives \\((Qm)_i\\le C Q[m]\\). Testing \\(-m\\) gives \\(-(Qm)_i\\le C Q[m]\\) because \\(Q[-m]=Q[m]\\). Together these are the <a href=\"#X038687N00007\">absolute coordinate bounds</a>.</p>"
+  },
+  {
+    "id": "X038687N00009",
+    "start": 70,
+    "end": 73,
+    "name": "Matrix.IsWeaklyReduced.mono",
+    "kind": "Theorem",
+    "title": "Increasing the reduction constant",
+    "body": "<p>If \\(Q\\) on a finite index set is weakly reduced with constant \\(C\\) and \\(C\\le C'\\), then it is weakly reduced with constant \\(C'\\).</p>",
+    "proof": "<p>Keep the same positive semidefinite form. Since \\(Q[m]\\ge0\\) for every integral \\(m\\), the <a href=\"#X038687N00007\">defining bound</a> increases from \\(C Q[m]\\) to \\(C' Q[m]\\).</p>"
+  },
+  {
+    "id": "X038687N00010",
+    "start": 75,
+    "end": 79,
+    "name": "Matrix.IsWeaklyReduced.add",
+    "kind": "Theorem",
+    "title": "Adding weakly reduced forms",
+    "body": "<p>Let \\(Q,Q'\\) on the same finite index set be weakly reduced with constant \\(C\\). Then \\(Q+Q'\\) is weakly reduced with constant \\(C\\).</p>",
+    "proof": "<p>Their sum is positive semidefinite. For each integral \\(m\\) and coordinate \\(i\\),</p><div class=\"formula\">\\(\\lvert((Q+Q')m)_i\\rvert\\le\\lvert(Qm)_i\\rvert+\\lvert(Q'm)_i\\rvert\\le C Q[m]+C Q'[m]=C(Q+Q')[m].\\)</div>"
+  },
+  {
+    "id": "X038687N00011",
+    "start": 81,
+    "end": 85,
+    "name": "Matrix.IsWeaklyReduced.smul",
+    "kind": "Theorem",
+    "title": "Nonnegative scaling preserves reduction",
+    "body": "<p>If \\(Q\\) on a finite index set is weakly reduced with constant \\(C\\) and \\(c\\ge0\\), then \\(cQ\\) is weakly reduced with the same constant.</p>",
+    "proof": "<p>The scaled form remains positive semidefinite. Since \\(\\lvert c\\rvert=c\\), the coordinate bound becomes \\(\\lvert(cQm)_i\\rvert=c\\lvert(Qm)_i\\rvert\\le cC Q[m]=C(cQ)[m]\\) for each integral \\(m\\).</p>"
+  },
+  {
+    "id": "X038687N00012",
+    "start": 87,
+    "end": 94,
+    "name": "Matrix.IsWeaklyReduced.abs_dotProduct_le",
+    "kind": "Theorem",
+    "title": "Pairings controlled by the sum of absolute coordinates",
+    "body": "<p>Let \\(Q\\) on finite \\(I\\) be weakly reduced with constant \\(C\\) and \\(v\\in\\mathbb R^I\\) satisfy \\(\\sum_i\\lvert v_i\\rvert\\le a\\). For each \\(m\\in\\mathbb Z^I\\),</p><div class=\"formula\">\\(\\lvert v^{\\mathsf T}Qm\\rvert\\le a C Q[m].\\)</div>",
+    "proof": "<p>If \\(I\\) is empty both sides vanish. Otherwise any coordinate in the <a href=\"#X038687N00007\">reduction bound</a> gives \\(0\\le C Q[m]\\). The absolute value of the sum is at most \\(\\sum_i\\lvert v_i\\rvert\\lvert(Qm)_i\\rvert\\le(\\sum_i\\lvert v_i\\rvert)C Q[m]\\), which is bounded by \\(a C Q[m]\\).</p>"
+  },
+  {
+    "id": "X038687N00013",
+    "start": 96,
+    "end": 102,
+    "name": "Matrix.IsWeaklyReduced.gramCols",
+    "kind": "Theorem",
+    "title": "Weak reduction under an integral column map",
+    "body": "<p>Let \\(I,J\\) be finite, \\(Q\\) on \\(I\\) weakly reduced with constant \\(C\\), and \\(A\\) an integral \\(I\\times J\\) matrix satisfying \\(\\sum_i\\lvert A_{ij}\\rvert\\le a\\) for each \\(j\\). Then \\(G_Q(A)\\) is weakly reduced with constant \\(aC\\).</p>",
+    "proof": "<p>The <a href=\"#X020161N00006\">Gram pullback</a> is positive semidefinite. For \\(m\\in\\mathbb Z^J\\), the \\(j\\)th coordinate of \\(G_Q(A)m\\) is \\(A_{\\cdot j}^{\\mathsf T}Q(Am)\\). Since \\(Am\\) is integral, the <a href=\"#X038687N00012\">pairing estimate</a> bounds its absolute value by \\(aC Q[Am]=aC G_Q(A)[m]\\).</p>"
+  },
+  {
+    "id": "X038687N00014",
+    "start": 104,
+    "end": 109,
+    "name": "Matrix.IsWeaklyReduced.submatrix",
+    "kind": "Theorem",
+    "title": "Restricting a form to selected coordinates",
+    "body": "<p>Let \\(I,J\\) be finite, \\(Q\\) on \\(I\\) weakly reduced with constant \\(C\\), and \\(e:J\\to I\\) any map. Then \\((Q_{e(i),e(j)})_{i,j\\in J}\\) is weakly reduced with constant \\(C\\).</p>",
+    "proof": "<p>Let \\(A\\) have column \\(j\\) equal to the coordinate vector at \\(e(j)\\). The selected matrix is \\(G_Q(A)\\) by <a href=\"#X020161N00007\">column evaluation</a>. Each column has sum of absolute entries one, so the <a href=\"#X038687N00013\">pullback bound</a> gives constant \\(1\\cdot C=C\\).</p>"
+  },
+  {
+    "id": "X038687N00015",
+    "start": 111,
+    "end": 117,
+    "name": "Matrix.IsWeaklyReduced.fromBlocks_zero",
+    "kind": "Theorem",
+    "title": "Orthogonal sums with a common reduction bound",
+    "body": "<p>Let \\(Q\\) on finite \\(I\\) and \\(R\\) on finite \\(J\\) be weakly reduced with constant \\(C\\). Then \\(\\operatorname{diag}(Q,R)\\) on \\(I\\sqcup J\\) is weakly reduced with constant \\(C\\).</p>",
+    "proof": "<p>The two integral projection matrices \\(A=(1\\ \\ 0)\\) and \\(B=(0\\ \\ 1)\\) have columns of absolute sum at most one. Thus \\(G_Q(A)\\) and \\(G_R(B)\\) both have reduction constant \\(C\\) by the <a href=\"#X038687N00013\">column bound</a>. They have \\(Q\\) and \\(R\\) respectively in their own diagonal blocks and zero elsewhere. Their <a href=\"#X038687N00010\">sum</a> gives the claim.</p>"
+  },
+  {
+    "id": "X038687N00016",
+    "start": 119,
+    "end": 125,
+    "name": "Matrix.IsWeaklyReduced.diagonal",
+    "kind": "Theorem",
+    "title": "Diagonal forms have reduction constant one",
+    "body": "<p>Let \\(I\\) be finite and \\(d_i\\ge0\\) real. Then \\(\\operatorname{diag}(d_i)\\) is weakly reduced with constant one.</p>",
+    "proof": "<p>The diagonal form is positive semidefinite. For integral \\(m\\), <a href=\"#X020161N00001\">the integer square bound</a> gives</p><div class=\"formula\">\\(\\lvert d_i m_i\\rvert=d_i\\lvert m_i\\rvert\\le d_i m_i^2\\le\\sum_j d_jm_j^2,\\)</div><p>since each term is nonnegative. This is the required coordinate inequality.</p>"
+  },
+  {
+    "id": "X038687N00017",
+    "start": 129,
+    "end": 179,
+    "name": "Matrix.IsWeaklyReduced.transpose_mul_mul",
+    "kind": "Theorem",
+    "title": "Triangular changes across separated blocks",
+    "body": "<p>Let \\(I\\) be finite of size \\(n\\), \\(Q\\) positive definite and weakly reduced with constant \\(C\\ge1\\). Suppose \\(r:I\\to\\mathbb N\\) gives blocks with \\(Q_{ij}=0\\) if \\(r_i\\ne r_j\\) and</p><div class=\"formula\">\\(Q_{ii}(Q^{-1})_{jj}\\le1\\qquad(r_j&lt;r_i).\\)</div><p>Let \\(g\\in M_I(\\mathbb R)\\) satisfy \\(g_{ij}=\\delta_{ij}\\) when \\(r_i\\le r_j\\) and \\(\\lvert g_{ij}\\rvert\\le a\\) for all \\(i,j\\). Then \\(g^{\\mathsf T}Qg\\) is weakly reduced with constant \\(naC\\).</p>",
+    "proof": "<p>The transformed form is positive semidefinite. The coordinate inequality is immediate for \\(m=0\\). For a nonzero integral \\(m\\), put \\(v=gm\\), \\(N=Q[v]\\ge0\\), and choose \\(k\\) of least level \\(r_k\\) among the nonzero coordinates of \\(m\\). For \\(r_i\\le r_k\\), every nonzero \\(m_l\\) has \\(r_i\\le r_l\\), so the triangular condition gives \\(v_i=m_i\\). We prove \\(\\lvert(Qv)_i\\rvert\\le CN\\) for all \\(i\\).</p><p>First take \\(r_i\\le r_k\\). Let \\(u\\) agree with \\(m\\) up through level \\(r_k\\) and vanish thereafter. The block condition gives \\((Qv)_i=(Qu)_i\\) on those levels. Consequently \\(u^{\\mathsf T}Qv=Q[u]=M\\), say. By <a href=\"#X013191N00005\">Cauchy–Schwarz</a>, \\(M^2\\le MN\\), hence \\(M\\le N\\) since \\(M,N\\ge0\\). Weak reduction applied to the integral \\(u\\) gives the bound.</p><p>For \\(r_i&gt;r_k\\), the <a href=\"#X013191N00011\">inverse diagonal estimate</a> gives \\(1\\le m_k^2=v_k^2\\le(Q^{-1})_{kk}N\\). Thus</p><div class=\"formula\">\\(Q_{ii}\\le Q_{ii}(Q^{-1})_{kk}N\\le N.\\)</div><p>Cauchy–Schwarz applied to \\(e_i,v\\) yields \\((Qv)_i^2\\le Q_{ii}N\\le N^2\\le(CN)^2\\). This proves the bound also on the later levels.</p><p>Finally, each coordinate of \\(g^{\\mathsf T}Qv\\) pairs a column of \\(g\\) with \\(Qv\\). The <a href=\"#X017929N00003\">dot product bound</a> gives absolute value at most \\(naCN\\). Since \\(N=m^{\\mathsf T}g^{\\mathsf T}Qgm\\), this proves weak reduction.</p>"
+  },
+  {
+    "id": "X038687N00018",
+    "start": 181,
+    "end": 192,
+    "name": "Matrix.IsWeaklyReduced.eventually",
+    "kind": "Theorem",
+    "title": "Stability of weak reduction near a positive definite form",
+    "body": "<p>Let \\(Q\\) on finite \\(I\\) be positive definite and weakly reduced with constant \\(C\\ge0\\). In some neighborhood of \\(Q\\), every positive semidefinite \\(Q'\\) is weakly reduced with constant \\(4C\\).</p>",
+    "proof": "<p>At \\(Q'=Q\\) each row of \\(Q'Q^{-1}=1\\) has sum of absolute entries one. By continuity and finiteness of the rows, all these sums are at most two in a common neighborhood. Shrink it so that \\(Q[v]\\le2Q'[v]\\) simultaneously for all real \\(v\\), using <a href=\"#X013191N00016\">comparison under perturbation</a>. For a positive semidefinite \\(Q'\\) there and integral \\(m\\), apply the <a href=\"#X038687N00012\">pairing estimate</a> to row \\(i\\) of \\(Q'Q^{-1}\\). This gives</p><div class=\"formula\">\\(\\lvert(Q'm)_i\\rvert=\\lvert((Q'Q^{-1})Qm)_i\\rvert\\le2C Q[m]\\le4C Q'[m].\\)</div>"
+  },
+  {
+    "id": "X038687N00019",
+    "start": 201,
+    "end": 225,
+    "name": "Matrix.IsWeaklyReduced.norm_le_of_mem_cell",
+    "kind": "Theorem",
+    "title": "Bounding a cell by simultaneous approximation",
+    "body": "<p>Let \\(Q\\) be positive definite on \\(\\mathbb R^I\\), \\(n=\\#I&lt;\\infty\\), and weakly reduced with constant \\(C\\). Take a positive integer \\(N\\ge2nC\\). For \\(c\\ge0\\) and \\(v\\in\\mathcal C_Q(c)\\),</p><div class=\"formula\">\\(\\Vert v\\Vert _\\infty\\le 2N^n c.\\)</div>",
+    "proof": "<p>Suppose \\(L=\\Vert v\\Vert _\\infty&gt;2N^n c\\), so \\(L&gt;0\\), and put \\(u=v/L\\). By <a href=\"#X037761N00001\">simultaneous approximation</a>, choose \\(1\\le q\\le N^n\\) with \\(m_i\\) the nearest integer to \\(qu_i\\) and \\(\\lvert qu_i-m_i\\rvert\\le1/N\\) for every \\(i\\). Put \\(w=qu-m\\). Rounding also gives \\(\\Vert w\\Vert _\\infty\\le1/2&lt;1\\), so \\(m\\ne0\\) since \\(\\Vert qu\\Vert _\\infty=q\\ge1\\). Thus \\(M=Q[m]&gt;0\\).</p><p>By <a href=\"#X038687N00007\">weak reduction</a> and the <a href=\"#X017929N00003\">dot product bound</a>,</p><div class=\"formula\">\\(\\lvert w^{\\mathsf T}Qm\\rvert\\le n(CM)/N\\le M/2.\\)</div><p>The <a href=\"#X038687N00002\">cell condition</a> gives</p><div class=\"formula\">\\(\\frac qL v^{\\mathsf T}Qm\\le\\frac{N^n c}{L} M&lt;M/2.\\)</div><p>But \\(m=(q/L)v-w\\), so \\(M=(q/L)v^{\\mathsf T}Qm-w^{\\mathsf T}Qm&lt;M\\), a contradiction.</p>"
+  },
+  {
+    "id": "X038687N00020",
+    "start": 227,
+    "end": 233,
+    "name": "Matrix.IsWeaklyReduced.norm_sq_le_of_no_short_int_vector",
+    "kind": "Theorem",
+    "title": "A real norm bound from a shortest lattice vector bound",
+    "body": "<p>Let \\(Q\\) on finite \\(I\\) be positive definite and weakly reduced with constant \\(C\\), \\(n=\\#I\\) and \\(N\\) a positive integer with \\(N\\ge2nC\\). Suppose \\(r\\ge0\\) and \\(rQ[m]\\ge1\\) for every nonzero integral \\(m\\). Then for all \\(v\\in\\mathbb R^I\\),</p><div class=\"formula\">\\(\\Vert v\\Vert _\\infty^2\\le(2N^n)^2 r Q[v].\\)</div>",
+    "proof": "<p>Set \\(c=\\sqrt{rQ[v]}\\). Both factors under the root are nonnegative, so \\(c\\ge0\\) and \\(c^2=rQ[v]\\). The <a href=\"#X038687N00005\">ellipsoid inclusion</a> puts \\(v\\) in \\(\\mathcal C_Q(c)\\). Squaring the <a href=\"#X038687N00019\">cell estimate</a>, whose right side is nonnegative, yields the assertion.</p>"
+  },
+  {
+    "id": "X038687N00021",
+    "start": 239,
+    "end": 242,
+    "name": "Matrix.IsWeaklyReduced.norm_le_mul",
+    "kind": "Theorem",
+    "title": "A cell bound on a growth scale",
+    "body": "<p>Let a <a href=\"#X013178N00006\">growth scale</a> have dimensions \\(d_s\\) and sizes \\(S_s\\). Suppose \\(Q\\) on \\(I\\) is positive definite and weakly reduced with constant \\(S_s\\) and \\(n=\\#I\\le d_s\\). If \\(C\\ge0\\) and \\(v\\in\\mathcal C_Q(C)\\), then \\(\\Vert v\\Vert _\\infty\\le S_{s+4} C\\).</p>",
+    "proof": "<p>Take \\(N=S_{s+2}\\). Since \\(n\\le d_s\\le S_s\\), the <a href=\"#X013178N00027\">product bound</a> gives \\(nS_s\\le S_{s+1}\\) and \\(2nS_s\\le S_{s+2}\\), using \\(2\\le S_{s+1}\\). Thus the <a href=\"#X038687N00019\">cell estimate</a> applies. As \\(n\\le d_{s+2}\\), the <a href=\"#X013178N00013\">power bound</a> yields \\(N^n\\le S_{s+3}\\), and another product bound gives \\(2N^n\\le S_{s+4}\\). Multiply by \\(C\\ge0\\).</p>"
+  },
+  {
+    "id": "X038687N00022",
+    "start": 244,
+    "end": 254,
+    "name": "Matrix.IsWeaklyReduced.abs_le_of_adjoint",
+    "kind": "Theorem",
+    "title": "Bounding the entries of a real adjoint",
+    "body": "<p>Let \\(I,J\\) be finite and \\((d_s,S_s)\\) a <a href=\"#X013178N00006\">growth scale</a> with \\(\\#I\\le d_s\\). Suppose \\(Q\\) on \\(I\\) and \\(R\\) on \\(J\\) are weakly reduced with constant \\(S_s\\), with \\(Q\\) positive definite. Let \\(A\\) be a real \\(I\\times J\\) matrix, \\(B\\) an integral \\(J\\times I\\) matrix and \\(T\\ge0\\). If \\(A^{\\mathsf T}Q=RB\\) over \\(\\mathbb R\\) and \\(R[Bv]\\le TQ[v]\\) for every real \\(v\\), then</p><div class=\"formula\">\\(\\lvert A_{ij}\\rvert\\le S_{s+5} T\\qquad(i\\in I,\\ j\\in J).\\)</div>",
+    "proof": "<p>Weak reduction of \\(R\\) puts each \\(e_j\\) in \\(\\mathcal C_R(S_s)\\), since \\(e_j^{\\mathsf T}Rm=(Rm)_j\\) is bounded above by its absolute value. By <a href=\"#X038687N00003\">transport of cells</a>, \\(Ae_j\\in\\mathcal C_Q(S_s T)\\). The <a href=\"#X038687N00021\">scaled norm bound</a> therefore gives</p><div class=\"formula\">\\(\\lvert A_{ij}\\rvert\\le\\Vert Ae_j\\Vert _\\infty\\le S_{s+4}S_sT\\le S_{s+5}T,\\)</div><p>using monotonicity of sizes and the <a href=\"#X013178N00027\">product bound</a>.</p>"
+  }
+]

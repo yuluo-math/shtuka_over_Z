@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X015564N00001",
+    "start": 10,
+    "end": 12,
+    "name": "Filter.IsGeneralizedLimit",
+    "kind": "Definition",
+    "title": "A generalized limit relative to a filter",
+    "body": "<p>Let \\(\\mathcal F\\) be a filter on \\(I\\). A generalized limit for \\(\\mathcal F\\) is a real-linear functional \\(\\mu:\\mathbb R^I\\to\\mathbb R\\) such that \\(\\mu(\\mathbf a)=a\\) for every constant function \\(\\mathbf a\\), and</p><div class=\"formula\">\\(f\\le g\\ \\text{eventually along }\\mathcal F,\\quad g-f\\ \\text{eventually bounded}\\quad\\Longrightarrow\\quad \\mu(f)\\le\\mu(g).\\)</div><p>Here eventual boundedness means that the absolute value is bounded by a fixed real constant on a set belonging to \\(\\mathcal F\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015564N00002",
+    "start": 14,
+    "end": 17,
+    "name": "Filter.Eventually.boundedAtFilter",
+    "kind": "Theorem",
+    "title": "A bound from eventual interval membership",
+    "body": "<p>Let \\(\\mathcal F\\) be a filter on \\(I\\) and \\(f:I\\to\\mathbb R\\). If \\(f(i)\\in[a,b]\\) eventually along \\(\\mathcal F\\), then \\(f\\) is eventually bounded along \\(\\mathcal F\\).</p>",
+    "proof": "<p>Wherever \\(a\\le f(i)\\le b\\) we have \\(\\lvert f(i)\\rvert\\le\\max(\\lvert a\\rvert,\\lvert b\\rvert)\\). The right side is constant, so the same inequality holds eventually and gives the bound.</p>"
+  },
+  {
+    "id": "X015564N00003",
+    "start": 19,
+    "end": 23,
+    "name": "Filter.IsGeneralizedLimit.mem_Icc",
+    "kind": "Theorem",
+    "title": "Generalized limits respect eventual closed intervals",
+    "body": "<p>Let \\(\\mu\\) be a <a href=\"#X015564N00001\">generalized limit</a> for \\(\\mathcal F\\) on \\(I\\). If \\(f:I\\to\\mathbb R\\) belongs eventually to \\([a,b]\\), then \\(\\mu(f)\\in[a,b]\\).</p>",
+    "proof": "<p>The function \\(f\\) is <a href=\"#X015564N00002\">eventually bounded</a>, as are both constant functions \\(\\mathbf a,\\mathbf b\\). Thus \\(f-\\mathbf a\\) and \\(\\mathbf b-f\\) are eventually bounded. Monotonicity gives \\(\\mu(\\mathbf a)\\le\\mu(f)\\le\\mu(\\mathbf b)\\), with endpoints \\(a,b\\) by constant preservation.</p>"
+  },
+  {
+    "id": "X015564N00004",
+    "start": 25,
+    "end": 29,
+    "name": "Filter.IsGeneralizedLimit.apply_eq_of_tendsto_sub_zero",
+    "kind": "Theorem",
+    "title": "Equality modulo a function tending to zero",
+    "body": "<p>Let \\(\\mu\\) be a <a href=\"#X015564N00001\">generalized limit</a> for a filter \\(\\mathcal F\\) on \\(I\\). If \\(f-g\\) tends to zero along \\(\\mathcal F\\), then \\(\\mu(f)=\\mu(g)\\).</p>",
+    "proof": "<p>For each \\(\\varepsilon&gt;0\\) we eventually have \\((f-g)(i)\\in[-\\varepsilon,\\varepsilon]\\). By <a href=\"#X015564N00003\">interval preservation</a> and linearity, \\(\\lvert\\mu(f)-\\mu(g)\\rvert=\\lvert\\mu(f-g)\\rvert\\le\\varepsilon\\). Since this holds for every positive \\(\\varepsilon\\), the difference vanishes.</p>"
+  },
+  {
+    "id": "X015564N00005",
+    "start": 31,
+    "end": 84,
+    "name": "Filter.exists_isGeneralizedLimit_nonneg_invariant",
+    "kind": "Theorem",
+    "title": "An invariant generalized limit with prescribed positivity",
+    "body": "<p>Let \\(\\mathcal F\\) be a filter on \\(I\\) and \\((T_a:I\\to I)_{a\\in A}\\) pairwise commuting maps, each tending from \\(\\mathcal F\\) to \\(\\mathcal F\\). Suppose \\(C\\) is an additive submonoid of \\(\\mathbb R^I\\) stable under every pullback \\(c\\mapsto c\\circ T_a\\). Assume that for every \\(c\\in C\\), the inequality \\(-1&lt;c(i)\\) holds frequently along \\(\\mathcal F\\), meaning that it holds at some point of every member of \\(\\mathcal F\\). Then there exists a <a href=\"#X015564N00001\">generalized limit</a> \\(\\mu\\) for \\(\\mathcal F\\) such that</p><div class=\"formula\">\\(\\mu(c)\\ge0\\quad(c\\in C\\ \\text{eventually bounded}),\\qquad \\mu(f\\circ T_a)=\\mu(f)\\quad(f\\ \\text{eventually bounded},\\ a\\in A).\\)</div>",
+    "proof": "<p>Let \\(E\\) be the vector space of eventually bounded real functions. Define \\(R(g,f,x)\\) for \\(f,g\\in E\\) by the existence of \\(c\\in C\\) with \\(g+c\\le f+x\\) eventually. Taking \\(c=0\\) shows that any eventual inequality \\(g\\le f+x\\) suffices. These are <a href=\"#X013142N00003\">increment bounds</a>. Indeed composition adds the two witnesses in \\(C\\), and adding the same function on both sides preserves the relation. The zero bounds for reordering sums and adding zero follow from the function space identities. Every \\(g\\in E\\) has an eventual bound \\(\\lvert g\\rvert\\le B\\), giving both \\(R(g,0,B)\\) and \\(R(0,g,B)\\). Finally, \\(R(0,0,x)\\) gives some \\(c\\in C\\) with \\(c\\le x\\) eventually. By frequency one can find \\(i\\) there with \\(-1&lt;c(i)\\), so \\(-1\\) is a lower bound on all these \\(x\\).</p><p>Each pullback \\(P_a f=f\\circ T_a\\) preserves \\(E\\) because \\(T_a\\) preserves the filter. It preserves \\(R\\) by pulling back both the eventual inequality and its witness in \\(C\\). The operators \\(S_a\\nu=\\nu\\circ P_a\\) on \\(\\mathbb R^E\\) are continuous linear maps in the product topology, since each component is an evaluation. They preserve the <a href=\"#X013142N00005\">additive feasible set</a> by preservation of the relation and additivity of \\(P_a\\). They commute since the \\(T_a\\) commute. This feasible set is <a href=\"#X013142N00009\">compact</a>, <a href=\"#X013142N00007\">convex</a> and <a href=\"#X013142N00011\">nonempty</a>. The <a href=\"#X013142N00002\">common fixed point theorem</a> gives an invariant additive function \\(\\nu:E\\to\\mathbb R\\) respecting \\(R\\).</p><p>To prove real linearity, fix \\(f\\in E\\) with \\(\\lvert f\\rvert\\le B\\) eventually. The additive function \\(L(t)=\\nu(tf)\\) satisfies</p><div class=\"formula\">\\(L(s)\\le L(t)+B\\lvert s-t\\rvert\\)</div><p>because \\(sf\\le tf+B\\lvert s-t\\rvert\\) eventually. Interchanging \\(s,t\\) gives a Lipschitz estimate. A continuous additive function on \\(\\mathbb R\\) is real-linear, so \\(\\nu(tf)=t\\nu(f)\\). Extend \\(\\nu\\) linearly from \\(E\\) to \\(\\mathbb R^I\\), obtaining \\(\\mu\\).</p><p>For \\(f\\in E\\), the condition \\(R(0,f,x)\\) implies \\(0\\le\\mu(f)+x\\). Taking \\(f=\\mathbf a\\) and \\(x=-a\\) gives \\(\\mu(\\mathbf a)\\ge a\\), and applying this to \\(-a\\) gives equality. If \\(g-f\\in E\\) and \\(f\\le g\\) eventually, use \\(R(0,g-f,0)\\) to obtain \\(\\mu(g)-\\mu(f)\\ge0\\). Thus \\(\\mu\\) is a generalized limit. For \\(c\\in C\\cap E\\) the function \\(c\\) itself witnesses \\(R(0,c,0)\\), giving positivity. The fixed point equations give invariance on \\(E\\) and are unchanged by the extension.</p>"
+  }
+]

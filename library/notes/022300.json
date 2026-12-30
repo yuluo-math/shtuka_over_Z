@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X022300N00001",
+    "start": 13,
+    "end": 15,
+    "name": "Matrix.maximalMinor_map",
+    "kind": "Theorem",
+    "title": "Transporting all maximal minors",
+    "body": "<p>For \\(A\\in R^{I\\times J}\\) with \\(I\\) finite over a commutative ring, write \\(\\Delta(A)\\) for the function on choices \\(p:I\\to J\\) assigning the <a href=\"#X020160N00002\">maximal minor</a> \\(\\Delta_p(A)\\). For any homomorphism \\(\\varphi:R\\to S\\) of commutative rings, \\(\\Delta(\\varphi(A))=\\varphi\\circ\\Delta(A)\\).</p>",
+    "proof": "<p>At each \\(p\\), selecting the columns commutes with applying \\(\\varphi\\). The determinant of the selected matrix is carried to its determinant after applying \\(\\varphi\\) since a ring homomorphism preserves its finite signed expansion.</p>"
+  },
+  {
+    "id": "X022300N00002",
+    "start": 17,
+    "end": 19,
+    "name": "Matrix.maximalMinor_mul",
+    "kind": "Theorem",
+    "title": "The effect of row operations on maximal minors",
+    "body": "<p>Let \\(I\\) be finite, \\(A\\in R^{I\\times J}\\) and \\(C\\in R^{I\\times I}\\) over a commutative ring. Then \\(\\Delta(CA)=(\\det C)\\Delta(A)\\) as <a href=\"#X022300N00001\">functions of the selected columns</a>.</p>",
+    "proof": "<p>For a choice \\(p\\) the selected square matrix in \\(CA\\) is \\(CA_p\\). Multiplicativity gives \\(\\det(CA_p)=\\det(C)\\det(A_p)\\) at every \\(p\\).</p>"
+  },
+  {
+    "id": "X022300N00003",
+    "start": 21,
+    "end": 23,
+    "name": "Matrix.maximalMinor_ne_zero_iff",
+    "kind": "Theorem",
+    "title": "Detecting row independence by maximal minors",
+    "body": "<p>For a matrix \\(A\\in K^{I\\times J}\\) over a field with \\(I\\) finite, the <a href=\"#X022300N00001\">minor function</a> \\(\\Delta(A)\\) is nonzero if and only if the rows of \\(A\\) are linearly independent.</p>",
+    "proof": "<p>A nonzero function has some nonzero value, so the condition means \\(\\det(A_{i,p(j)})\\ne0\\) for some \\(p:I\\to J\\). This is precisely <a href=\"#X013192N00008\">the evaluation criterion for independence</a> applied to the rows as functions on \\(J\\).</p>"
+  },
+  {
+    "id": "X022300N00004",
+    "start": 31,
+    "end": 34,
+    "name": "Matrix.exists_maximalMinor_eq_smul",
+    "kind": "Theorem",
+    "title": "Row span containment makes maximal minors proportional",
+    "body": "<p>Let \\(A,A'\\in K^{I\\times J}\\) over a field with \\(I\\) finite. If the row span of \\(A'\\) is contained in the row span of \\(A\\), some \\(c\\in K\\) satisfies \\(\\Delta(A')=c\\Delta(A)\\).</p>",
+    "proof": "<p>Express each row of \\(A'\\) as a linear combination of the rows of \\(A\\). The coefficients form a square matrix \\(C\\) with \\(A'=CA\\). By <a href=\"#X022300N00002\">the product formula</a> the scalar \\(c=\\det C\\) works for every selection of columns.</p>"
+  },
+  {
+    "id": "X022300N00005",
+    "start": 42,
+    "end": 43,
+    "name": "Matrix.wedge",
+    "kind": "Definition",
+    "title": "The alternating coordinate map of a fixed vector",
+    "body": "<p>For \\(y\\in R^J\\) over a commutative ring, let \\(y\\wedge-:R^J\\to R^{J\\times J}\\) have \\((i,j)\\) component \\(y_i\\operatorname{pr}_j-y_j\\operatorname{pr}_i\\), where \\(\\operatorname{pr}_i\\) is projection to coordinate \\(i\\). This is a linear map since each component is a linear combination of projections.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022300N00006",
+    "start": 45,
+    "end": 46,
+    "name": "Matrix.wedge_apply",
+    "kind": "Theorem",
+    "title": "Entries of the alternating coordinate map",
+    "body": "<p>For \\(y,v\\in R^J\\) over a commutative ring and \\((i,j)\\in J\\times J\\), \\((y\\wedge v)_{ij}=y_iv_j-y_jv_i\\).</p>",
+    "proof": "<p>Apply <a href=\"#X022300N00005\">the component map</a> \\(y_i\\operatorname{pr}_j-y_j\\operatorname{pr}_i\\) to \\(v\\) and evaluate the projections.</p>"
+  },
+  {
+    "id": "X022300N00007",
+    "start": 48,
+    "end": 52,
+    "name": "Matrix.wedge_smul_add",
+    "kind": "Theorem",
+    "title": "Rescaling and shearing an alternating pair",
+    "body": "<p>For \\(c,a\\in R\\) and \\(y,v\\in R^J\\) over a commutative ring, \\((cy)\\wedge(cv+ay)=c^2(y\\wedge v)\\).</p>",
+    "proof": "<p>At \\((i,j)\\) the <a href=\"#X022300N00006\">entry formula</a> gives \\(cy_i(cv_j+ay_j)-cy_j(cv_i+ay_i)\\). The two terms containing \\(a\\) cancel by commutativity, leaving \\(c^2(y_iv_j-y_jv_i)\\).</p>"
+  },
+  {
+    "id": "X022300N00008",
+    "start": 54,
+    "end": 55,
+    "name": "frameMinor",
+    "kind": "Definition",
+    "title": "Maximal minors of an alternating frame",
+    "body": "<p>Let \\(S\\) be finite, \\(R\\) a commutative ring, \\(y\\in R^J\\) and \\((v_s)_{s\\in S}\\) a family in \\(R^J\\). Form the matrix with row \\(s\\) equal to <a href=\"#X022300N00005\">the alternating coordinates</a> \\(y\\wedge v_s\\). Its <a href=\"#X022300N00001\">maximal minor function</a> is denoted by \\(\\Delta(y;v)\\) and is indexed by maps \\(S\\to J\\times J\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022300N00009",
+    "start": 57,
+    "end": 62,
+    "name": "frameMinor_map",
+    "kind": "Theorem",
+    "title": "Changing scalars in alternating frame minors",
+    "body": "<p>For <a href=\"#X022300N00008\">a frame</a> over a commutative ring \\(R\\) and a homomorphism \\(\\varphi:R\\to S\\) of commutative rings, one has \\(\\Delta(\\varphi\\circ y;(\\varphi\\circ v_s)_s)=\\varphi\\circ\\Delta(y;v)\\).</p>",
+    "proof": "<p>By <a href=\"#X022300N00006\">the alternating entry formula</a>, preservation of multiplication and subtraction identifies the new frame matrix with the entrywise image of the old one. Apply <a href=\"#X022300N00001\">transport of maximal minors</a>.</p>"
+  },
+  {
+    "id": "X022300N00010",
+    "start": 64,
+    "end": 72,
+    "name": "LinearIndependent.exists_det_ne_zero_of_mem_span",
+    "kind": "Theorem",
+    "title": "An invertible coefficient matrix for an independent family",
+    "body": "<p>Let \\(v_i,w_i\\) be two families in a vector space over \\(K\\) indexed by the same finite set \\(I\\). If \\((w_i)\\) is independent and each \\(w_i\\) lies in the span of the \\(v_j\\), there exists \\(G\\in K^{I\\times I}\\) with \\(\\det G\\ne0\\) and \\(w_i=\\sum_jG_{ij}v_j\\) for every \\(i\\).</p>",
+    "proof": "<p>Choose coefficients for each \\(w_i\\) to form the rows of \\(G\\). The linear combination map \\(K^I\\to V\\), \\(c\\mapsto\\sum_j c_jv_j\\), sends these rows to the \\(w_i\\). A linear relation on the rows would give the same relation on this independent family. Thus the rows are independent and the square matrix is invertible, so its determinant is nonzero.</p>"
+  }
+]

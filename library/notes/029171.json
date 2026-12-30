@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X029171N00001",
+    "start": 12,
+    "end": 15,
+    "name": "Science.SphericalFunctions.exists_of_coeff_mul",
+    "kind": "Theorem",
+    "title": "Splitting an exponent in the support of a product",
+    "body": "<p>Let \\(f,g\\) be polynomials in \\(n\\) variables over a commutative ring. If \\([X^e](fg)\\ne0\\), then \\(e=a+b\\) for exponents \\(a,b\\) with \\([X^a]f\\ne0\\) and \\([X^b]g\\ne0\\).</p>",
+    "proof": "<p>The coefficient of the product is a finite convolution over \\(a+b=e\\). If all products of the two coefficients vanished, their sum would vanish. Choose a nonzero product. Both its factors must be nonzero.</p>"
+  },
+  {
+    "id": "X029171N00002",
+    "start": 17,
+    "end": 18,
+    "name": "Science.SphericalFunctions.Above",
+    "kind": "Definition",
+    "title": "An increase among the first \\(k\\) coordinates",
+    "body": "<p>For \\(\\mu,e\\in\\mathbb N^n\\) and \\(k\\in\\mathbb N\\) write \\(\\mu\\prec_k e\\) if some \\(p\\in[n]\\) with \\(p&lt;k\\) satisfies \\(\\mu_i\\le e_i\\) for all \\(i&lt;p\\) and \\(\\mu_p&lt;e_p\\). This condition persists upon increasing any entries of \\(e\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X029171N00003",
+    "start": 20,
+    "end": 24,
+    "name": "Science.SphericalFunctions.Above.toLex_lt",
+    "kind": "Theorem",
+    "title": "From a coordinate increase to lexicographic increase",
+    "body": "<p>For \\(\\mu,e\\in\\mathbb N^n\\) and \\(k\\in\\mathbb N\\), the <a href=\"#X029171N00002\">condition</a> \\(\\mu\\prec_k e\\) implies \\(\\mu&lt;_{\\mathrm{lex}}e\\).</p>",
+    "proof": "<p>Let \\(p\\) witness the hypothesis. Among all indices with \\(\\mu_i&lt;e_i\\) take the least, \\(q\\). Then \\(q\\le p\\). At \\(i&lt;q\\) we have \\(\\mu_i\\le e_i\\) by the condition at \\(p\\), and \\(\\mu_i\\ge e_i\\) by minimality of \\(q\\). Thus the first difference is a strict increase at \\(q\\).</p>"
+  },
+  {
+    "id": "X029171N00004",
+    "start": 26,
+    "end": 26,
+    "name": "Science.SphericalFunctions.trunc",
+    "kind": "Definition",
+    "title": "Truncating an exponent tuple",
+    "body": "<p>For \\(\\mu\\in\\mathbb N^n\\) and \\(k\\in\\mathbb N\\) let \\(\\mu^{[k]}\\) agree with \\(\\mu\\) at indices \\(i&lt;k\\) and be zero elsewhere. Thus \\(\\mu^{[0]}=0\\) and \\(\\mu^{[n]}=\\mu\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X029171N00005",
+    "start": 28,
+    "end": 37,
+    "name": "Science.SphericalFunctions.prod_trunc_succ",
+    "kind": "Theorem",
+    "title": "Adding the next coordinate to a product",
+    "body": "<p>Let \\(M\\) be a commutative monoid, \\(f\\colon[n]\\times\\mathbb N\\to M\\), \\(\\mu\\in\\mathbb N^n\\) and \\(k\\in[n]\\) with \\(f(k,0)=1\\). For the <a href=\"#X029171N00004\">truncated tuples</a>,</p><div class=\"formula\">\\(\\prod_i f(i,\\mu_i^{[k+1]})=f(k,\\mu_k)\\prod_i f(i,\\mu_i^{[k]}).\\)</div>",
+    "proof": "<p>Separate the index \\(k\\) in both products. Its old factor is one and its new factor is \\(f(k,\\mu_k)\\). All other coordinates are unchanged because \\(i&lt;k+1\\) is equivalent to \\(i&lt;k\\) for \\(i\\ne k\\).</p>"
+  },
+  {
+    "id": "X029171N00006",
+    "start": 39,
+    "end": 123,
+    "name": "Science.SphericalFunctions.exists_prod_qPoly",
+    "kind": "Theorem",
+    "title": "A triangular expansion for a partial product of \\(q\\) polynomials",
+    "body": "<p>Suppose \\(A\\) is an integral domain of characteristic zero, \\(t\\in A\\), \\(\\mu\\in\\mathbb N^n\\) and \\(0\\le k\\le n\\). Put</p><div class=\"formula\">\\(d_k=\\sum_{i&lt;k}\\mu_i,\\qquad M_k=X^{\\mu^{[k]}},\\qquad c_k=\\prod_{\\substack{i&lt;k\\\\\\mu_i&gt;0}}(1-t^{n-i}).\\)</div><p>There exists a homogeneous polynomial \\(h_k\\) of degree \\(d_k\\) whose support consists of exponents \\(e\\) with <a href=\"#X029171N00002\">the increase condition</a> \\(\\mu\\prec_k e\\) and such that</p><div class=\"formula\">\\(\\mathcal S_t\\left(\\prod_{i&lt;k}q_{\\mu_i}(X;t)\\right)=\\mathcal S_t(c_k M_k+h_k).\\)</div>",
+    "proof": "<p>Induct on \\(k\\), starting with \\(h_0=0\\). The empty product is one, and zero coordinates contribute <a href=\"#X020180N00009\">the unit</a>. Suppose \\(k&lt;n\\). By the <a href=\"#X029171N00005\">product rule for truncations</a> the new factors are determined by \\(s=\\mu_k\\). If \\(s=0\\), the products and degree are unchanged and each old witness remains valid, so take \\(h_{k+1}=h_k\\).</p><p>For \\(s&gt;0\\) write \\(q=q_s(X;t)\\) and let \\(q'\\) be the same polynomial in the last \\(n-k\\) variables \\(X_k,\\ldots,X_{n-1}\\) only. Define</p><div class=\"formula\">\\(h_{k+1}=q h_k+c_k M_k(q-q').\\)</div><p>Both summands are homogeneous of degree \\(d_k+s\\) by <a href=\"#X027590N00004\">homogeneity</a>. For any exponent occurring in \\(q h_k\\), the <a href=\"#X029171N00001\">product support rule</a> supplies an exponent of \\(h_k\\) plus a nonnegative tuple. Its earlier witness still works. In the other summand the exponent is \\(\\mu^{[k]}+b\\) with \\(b\\) in the support of \\(q-q'\\). On setting the first \\(k\\) variables to zero, \\(q\\) becomes \\(q'\\) by <a href=\"#X027590N00006\">deletion of variables</a>. Hence some \\(p&lt;k\\) has \\(b_p&gt;0\\), giving the required witness. Every exponent of the sum occurs in at least one summand.</p><p>Since \\(q\\) is <a href=\"#X027590N00005\">symmetric</a>, it <a href=\"#X025971N00004\">passes through symmetrization</a>. The induction hypothesis therefore gives the new left side as \\(\\mathcal S_t(q(c_kM_k+h_k))=\\mathcal S_t(c_kM_kq'+h_{k+1})\\). The coefficient times monomial \\(c_kM_k\\) is invariant under all permutations of the last \\(n-k\\) variables. The <a href=\"#X025971N00011\">block replacement rule</a> and <a href=\"#X027590N00007\">single power identity</a> let us replace \\(q'\\) here by \\((1-t^{n-k})X_k^s\\). This makes the first term \\(c_{k+1}M_{k+1}\\) and finishes the induction.</p>"
+  },
+  {
+    "id": "X029171N00007",
+    "start": 125,
+    "end": 147,
+    "name": "Science.SphericalFunctions.prod_qPoly_sub_mem",
+    "kind": "Theorem",
+    "title": "The leading term in the expansion of a product of \\(q\\) polynomials",
+    "body": "<p>Let \\(A\\) be an integral domain of characteristic zero, \\(t\\in A\\) and \\(\\mu\\in\\mathbb N^n\\). Put \\(d=\\sum_i\\mu_i\\) and \\(c_\\mu=\\prod_{\\mu_i&gt;0}(1-t^{n-i})\\). Then</p><div class=\"formula\">\\([n]_t!\\prod_i q_{\\mu_i}(X;t)-c_\\mu\\mathcal S_t(X^\\mu)\\)</div><p>lies in the \\(A\\)-span of \\(\\mathcal S_t(X^\\kappa)\\) for weakly decreasing \\(\\kappa\\) of size \\(d\\) with \\(\\mu&lt;_{\\mathrm{lex}}\\kappa\\).</p>",
+    "proof": "<p>Use the <a href=\"#X029171N00006\">partial expansion</a> at \\(k=n\\). The product is <a href=\"#X027590N00005\">symmetric</a>, so <a href=\"#X025971N00004\">pulling it through</a> and using the <a href=\"#X025971N00016\">value on one</a> identifies the first term with its symmetrization. By linearity the displayed difference is \\(\\mathcal S_t(h_n)\\). Expand the homogeneous error \\(h_n\\) in monomials. Each exponent \\(e\\) in its support has total degree \\(d\\) and <a href=\"#X029171N00003\">satisfies</a> \\(\\mu&lt;_{\\mathrm{lex}}e\\). By <a href=\"#X027590N00010\">straightening</a>, \\(\\mathcal S_t(X^e)\\) lies in the span for partitions \\(\\kappa\\ge_{\\mathrm{lex}}e\\) of size \\(d\\). All these satisfy the required strict inequality. Multiplication by the coefficients of \\(h_n\\) and addition preserve the span.</p>"
+  }
+]

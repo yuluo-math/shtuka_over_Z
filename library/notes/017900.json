@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X017900N00001",
+    "start": 9,
+    "end": 9,
+    "name": "Circuit.IsBefore",
+    "kind": "Definition",
+    "title": "Order of two optional entries",
+    "body": "<p>For a linear order \\(T\\) and optional entries \\(u,v\\), write \\(u\\prec v\\) if for every \\(b\\) present in \\(v\\) there is an \\(a\\) present in \\(u\\) with \\(a&lt;b\\). A blank right entry imposes no restriction. A present right entry forces a strictly smaller present left entry.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017900N00002",
+    "start": 11,
+    "end": 11,
+    "name": "Instance at 11",
+    "kind": "Instance",
+    "title": "Transitivity with blank entries",
+    "body": "<p>The <a href=\"#X017900N00001\">relation</a> \\(\\prec\\) on optional values in a linear order is transitive.</p>",
+    "proof": "<p>Suppose \\(u\\prec v\\prec w\\). For any \\(c\\) present in \\(w\\), obtain \\(b\\) in \\(v\\) with \\(b&lt;c\\), then \\(a\\) in \\(u\\) with \\(a&lt;b\\). Transitivity gives \\(a&lt;c\\). This argument proves the universal condition also when \\(w\\) is blank.</p>"
+  },
+  {
+    "id": "X017900N00003",
+    "start": 13,
+    "end": 30,
+    "name": "Circuit.forall_isBefore_iff",
+    "kind": "Theorem",
+    "title": "Characterizing increasing records",
+    "body": "<p>For an array \\(y\\) of \\(n\\) optional entries in a linear order \\(T\\), the condition \\(y_p\\prec y_q\\) for all \\(p&lt;q\\) holds exactly when \\(y=p_n(\\operatorname{sort}M)\\) for a finite subset \\(M\\subseteq T\\) with \\(\\#M\\le n\\), using <a href=\"#X013151N00011\">the position record</a>.</p>",
+    "proof": "<p>A present value at \\(q\\) forces presence at every earlier position by <a href=\"#X017900N00001\">the relation</a>. The <a href=\"#X015571N00009\">record criterion</a> therefore gives a list \\(L\\) of length at most \\(n\\) with \\(y=p_n(L)\\). For any two positions in \\(L\\) the condition gives strict increase. Thus there are no repetitions, and sorting the finite set of entries of \\(L\\) recovers \\(L\\). This set has size at most \\(n\\). Conversely, in the record of a sorted finite set, a present position \\(q\\) belongs to the sorted list. Every \\(p&lt;q\\) belongs too and has strictly smaller value, giving the required condition.</p>"
+  },
+  {
+    "id": "X017900N00004",
+    "start": 32,
+    "end": 36,
+    "name": "Circuit.PassesNeighbourTest",
+    "kind": "Definition",
+    "title": "The neighboring-entry test",
+    "body": "<p>Let \\(T\\) be linearly ordered and let \\(D(t)\\) be a multiset of required values for each \\(t\\in T\\). A pair of optional entries \\(u,v\\) passes the test with end flag \\(E\\) if \\(E\\) implies \\(u\\) is blank, \\(\\neg E\\) implies <a href=\"#X017900N00001\">\\(u\\prec v\\)</a>, and for every \\(t\\) present in either position and \\(w\\in D(t)\\),</p><div class=\"formula\">\\((\\exists a\\in u,\\ w\\le a)\\quad\\lor\\quad(\\exists b\\in v,\\ b\\le w).\\)</div><p>Here membership in an optional value means presence with that value. The last condition excludes a required value strictly inside a gap and also controls the ends.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017900N00005",
+    "start": 38,
+    "end": 94,
+    "name": "Circuit.forall_passesNeighbourTest_iff",
+    "kind": "Theorem",
+    "title": "Testing closure by neighboring positions",
+    "body": "<p>Let \\(n&gt;0\\), \\(y\\) an array of \\(n\\) optional entries in a linear order \\(T\\), and \\(D(t)\\) multisets such that \\(w\\in D(t)\\) implies \\(w\\in D(u)\\) for every \\(u\\) between \\(t\\) and \\(w\\), inclusive and in either order. Use indices modulo \\(n\\). Every pair \\((y_p,y_{p+1})\\) passes <a href=\"#X017900N00004\">the test</a> with end flag \\(p+1=0\\) if and only if</p><div class=\"formula\">\\(y=p_n(\\operatorname{sort}M),\\quad\\#M&lt;n,\\quad\\forall t\\in M,\\ D(t)\\subseteq M\\)</div><p>for some finite \\(M\\subseteq T\\), where inclusion refers to all occurring values.</p>",
+    "proof": "<p>The end flag holds exactly at \\(p=n-1\\). On the other pairs the test gives \\(\\prec\\), hence by <a href=\"#X017900N00002\">transitivity</a> it holds at every increasing pair of positions. By <a href=\"#X017900N00003\">the increasing record criterion</a> the array records a sorted set \\(M\\) of size at most \\(n\\). The last position must be blank, so \\(\\#M&lt;n\\). Also, \\(t\\in M\\) precisely when it occurs in the array, by <a href=\"#X015571N00008\">recovery of entries</a>.</p><p>Let \\(t\\) occur at \\(q\\) and \\(w\\in D(t)\\). Suppose \\(w\\) is absent from the array. Take the first position \\(r\\) which does not contain a value strictly below \\(w\\). It exists since the last position is blank. Put \\(p=r-1\\) cyclically. If \\(r=0\\) then \\(y_p\\) is blank, and otherwise \\(y_p\\) contains \\(a&lt;w\\). The entry \\(y_r\\) is blank or contains \\(b&gt;w\\). If \\(r\\le q\\), the increasing record forces \\(y_r\\) to contain \\(b\\le t\\), so \\(w&lt;b\\le t\\). If \\(q&lt;r\\), then \\(q\\le p\\) and \\(t\\le a&lt;w\\). Thus in either case one of these two positions contains a value \\(u\\) between \\(t\\) and \\(w\\). The hypothesis gives \\(w\\in D(u)\\), contradicting the outside condition at \\(p\\), since neither endpoint can satisfy its inequality.</p><p>Conversely a sorted record with \\(\\#M&lt;n\\) has blank last entry and satisfies all required forward comparisons. For a required \\(w\\) of a value in either neighboring position, closure places \\(w\\) at an index \\(q\\). If the cyclic successor \\(r=p+1\\) satisfies \\(r\\le q\\), then \\(y_r\\) contains a value at most \\(w\\). Otherwise \\(q\\le p\\) and the pair does not wrap. Since at least one of its entries is present, \\(y_p\\) is present and its value is at least \\(w\\). These alternatives give exactly the outside test.</p>"
+  },
+  {
+    "id": "X017900N00006",
+    "start": 96,
+    "end": 99,
+    "name": "Circuit.IsBlock",
+    "kind": "Definition",
+    "title": "Local tests on a block",
+    "body": "<p>For \\(n&gt;0\\) consider block \\(j\\) in a cyclic array of \\(n\\) blocks over a linear order \\(T\\). Let \\(m_0,\\ldots,m_a\\) be its optional entries and \\(v\\) the first entry of the next block. With required multisets \\(D\\), the block condition asks for <a href=\"#X017900N00004\">the neighboring test</a> on \\((m_i,m_{i+1})\\) for every \\(i&lt;a\\) with end flag false, and on \\((m_a,v)\\) with end flag \\(j+1=0\\) modulo \\(n\\). This includes every adjacent pair starting in the block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017900N00007",
+    "start": 102,
+    "end": 141,
+    "name": "Circuit.sum_isBlock",
+    "kind": "Theorem",
+    "title": "Summing over closed sets by block tests",
+    "body": "<p>Let \\(T\\) be a finite linear order, \\(n&gt;0\\), \\(a\\in\\mathbb N\\), and \\(D(t)\\) multisets such that \\(w\\in D(t)\\) implies \\(w\\in D(u)\\) for every \\(u\\) between \\(t\\) and \\(w\\) inclusive. For any map \\(f\\) from multisets on \\(T\\) to an additive commutative monoid,</p><div class=\"formula\">\\(\\sum_{\\omega\\ \\mathrm{passing}} f\\!\\left(\\sum_j M(\\omega_j)\\right)=\\sum_{\\substack{S\\subseteq T,\\ \\#S&lt;n(a+1)\\\\ \\forall t\\in S,\\ D(t)\\subseteq S}} f([S]).\\)</div><p>Here \\(\\omega\\) ranges over arrays of \\(n\\) blocks of \\(a+1\\) optional entries satisfying <a href=\"#X017900N00006\">the block condition</a> at each \\(j\\) with next entry \\(\\omega_{j+1,0}\\) cyclically. \\(M\\) lists present entries with multiplicities, \\([S]\\) counts each member once and inclusion for \\(D\\) refers to occurring values.</p>",
+    "proof": "<p>Put \\(N=n(a+1)\\) and enumerate the block positions by \\(e(j,i)=i+(a+1)j\\). This bijection joins the blocks into one array \\(y\\) with \\(y_{e(j,i)}=\\omega_{ji}\\). For \\(i&lt;a\\) the next flat index is \\(e(j,i+1)\\). At \\(i=a\\) it is \\(e(j+1,0)\\) since</p><div class=\"formula\">\\((a+1)(j+1)\\bmod N=(a+1)((j+1)\\bmod n).\\)</div><p>Only the position \\((0,0)\\) maps to zero. Therefore the block tests coincide with the cyclic <a href=\"#X017900N00004\">neighboring tests</a> on the joined array. Reindexing <a href=\"#X015571N00005\">the singleton sum</a> gives \\(M(y)=\\sum_j M(\\omega_j)\\), so the left sum runs over precisely the passing joined arrays with weight \\(f(M(y))\\).</p><p>By <a href=\"#X017900N00005\">the closure criterion</a>, these arrays are exactly \\(p_N(\\operatorname{sort}S)\\) for the subsets in the right sum. Since \\(\\#S&lt;N\\), <a href=\"#X015571N00008\">entry recovery</a> gives \\(M(p_N(\\operatorname{sort}S))=[S]\\). This proves injectivity of the parametrization and identifies each weight. Reindex the finite sum along the resulting bijection.</p>"
+  }
+]

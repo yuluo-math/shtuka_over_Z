@@ -5,9 +5,9 @@
     "end": 17,
     "name": "NumberField.absLogHeight_le_of_range_subset",
     "kind": "Theorem",
-    "title": "Discarding coordinates in the absolute logarithmic height",
-    "body": "<p>Let x and y be finite tuples over a field algebraic over ℚ. Suppose every coordinate of x is zero or occurs in y. Then the absolute logarithmic height of x is at most that of y.</p>",
-    "proof": "<p>Descend both tuples to one number field F. Adjoin a zero coordinate to y. The range condition now gives a map of index sets along which this enlarged tuple pulls back to x.</p><p>Over F each absolute logarithmic height is the logarithmic height divided by the same positive degree [F ∶ ℚ]. Pulling back coordinates cannot increase logarithmic height, and adjoining a zero leaves it unchanged. Divide the resulting inequality by the common degree.</p>"
+    "title": "Discarding coordinates and inserting zeros",
+    "body": "<p>Let \\(K\\) be algebraic over \\(\\mathbb Q\\), and let \\(x\\in K^I\\) and \\(y\\in K^J\\) be finite tuples. If each \\(x_i\\) is either zero or equal to some \\(y_j\\), then \\(h(x)\\le h(y)\\).</p>",
+    "proof": "<p>By the <a href=\"#X024105N00070\">common number field theorem</a> both tuples come from one number field \\(F\\subseteq K\\). The condition on entries holds there by injectivity. In \\(F\\) append a zero coordinate to \\(y\\). The range of \\(x\\) is contained in that of \\((y,0)\\), so selecting for each \\(i\\) a matching index writes \\(x\\) as a reindexing of \\((y,0)\\). Relative projective height cannot increase under this selection, since it can only decrease the local maxima if the selected tuple is nonzero, and is zero otherwise. Appending zero leaves the relative height unchanged. Divide by \\([F:\\mathbb Q]\\) and apply <a href=\"#X024105N00009\">normalization</a> and <a href=\"#X024105N00027\">invariance under inclusion</a>.</p>"
   },
   {
     "id": "X025960N00002",
@@ -15,8 +15,248 @@
     "end": 21,
     "name": "NumberField.absLogHeight_comp_le",
     "kind": "Theorem",
-    "title": "Reindexing a tuple cannot increase its height",
-    "body": "<p>Let x be indexed by a finite set I, with entries in a field algebraic over ℚ. For any map f from a finite set J to I, the absolute logarithmic height of x ∘ f is at most that of x.</p>",
-    "proof": "<p>For each j in J, the coordinate of x ∘ f is the coordinate of x indexed by f(j). Apply the <a href=\"#X025960N00001\">range criterion</a>.</p>"
+    "title": "Selecting coordinates of a projective tuple",
+    "body": "<p>Let \\(K/\\mathbb Q\\) be algebraic, \\(f:J\\to I\\) a map of finite sets and \\(x\\in K^I\\). Then \\(h(x\\circ f)\\le h(x)\\).</p>",
+    "proof": "<p>Each coordinate of \\(x\\circ f\\) equals the coordinate of \\(x\\) indexed by \\(f(j)\\). Apply the <a href=\"#X025960N00001\">range criterion</a>.</p>"
+  },
+  {
+    "id": "X025960N00003",
+    "start": 23,
+    "end": 24,
+    "name": "NumberField.absLogHeight_le_affineLogHeight",
+    "kind": "Theorem",
+    "title": "Projective versus affine height",
+    "body": "<p>For a finite tuple \\(x\\) in a field algebraic over \\(\\mathbb Q\\), \\(h(x)\\le h_{\\rm aff}(x)\\).</p>",
+    "proof": "<p>Select the original coordinates of \\((1,x)\\) by <a href=\"#X025960N00002\">coordinate selection</a>. The height of the augmented tuple is <a href=\"#X024105N00005\">the affine height</a>.</p>"
+  },
+  {
+    "id": "X025960N00004",
+    "start": 26,
+    "end": 31,
+    "name": "NumberField.affineLogHeight_le_of_range_subset",
+    "kind": "Theorem",
+    "title": "Comparing affine heights by the ranges",
+    "body": "<p>For finite tuples \\(x,y\\) in a field algebraic over \\(\\mathbb Q\\), suppose every coordinate of \\(x\\) is zero or occurs in \\(y\\). Then \\(h_{\\rm aff}(x)\\le h_{\\rm aff}(y)\\).</p>",
+    "proof": "<p>The same condition holds for \\((1,x)\\) and \\((1,y)\\) since the distinguished unit occurs in both. Apply the <a href=\"#X025960N00001\">projective comparison</a> to these tuples and use <a href=\"#X024105N00005\">the affine definition</a>.</p>"
+  },
+  {
+    "id": "X025960N00005",
+    "start": 33,
+    "end": 35,
+    "name": "NumberField.affineLogHeight_comp_le",
+    "kind": "Theorem",
+    "title": "Selecting affine coordinates",
+    "body": "<p>Let \\(K/\\mathbb Q\\) be algebraic, \\(x\\in K^I\\) and \\(f:J\\to I\\) a map of finite sets. Then \\(h_{\\rm aff}(x\\circ f)\\le h_{\\rm aff}(x)\\).</p>",
+    "proof": "<p>For each \\(j\\) choose \\(f(j)\\) for the matching index in the <a href=\"#X025960N00004\">affine range criterion</a>.</p>"
+  },
+  {
+    "id": "X025960N00006",
+    "start": 37,
+    "end": 40,
+    "name": "NumberField.absLogHeight₁_le_affineLogHeight",
+    "kind": "Theorem",
+    "title": "The height of a coordinate",
+    "body": "<p>For a finite tuple \\(x\\) in a field algebraic over \\(\\mathbb Q\\) and \\(i\\) in its index set, \\(h(x_i)\\le h_{\\rm aff}(x)\\).</p>",
+    "proof": "<p>The <a href=\"#X024105N00024\">affine height of a singleton</a> gives the left side. Select just the coordinate \\(i\\) by the <a href=\"#X025960N00005\">affine reindexing inequality</a>.</p>"
+  },
+  {
+    "id": "X025960N00007",
+    "start": 42,
+    "end": 45,
+    "name": "NumberField.affineLogHeight_zero",
+    "kind": "Theorem",
+    "title": "The zero affine tuple",
+    "body": "<p>The affine height of every finite zero tuple in a field algebraic over \\(\\mathbb Q\\) equals zero.</p>",
+    "proof": "<p>By <a href=\"#X025960N00004\">the affine range criterion</a> its height is bounded by that of the singleton zero tuple, which is <a href=\"#X024105N00024\">the scalar height</a> of <a href=\"#X024105N00045\">zero</a>. The reverse bound is <a href=\"#X024105N00030\">nonnegativity</a>.</p>"
+  },
+  {
+    "id": "X025960N00008",
+    "start": 47,
+    "end": 52,
+    "name": "NumberField.affineLogHeight_div_le_absLogHeight",
+    "kind": "Theorem",
+    "title": "Affine height of selected ratios",
+    "body": "<p>For \\(x\\in K^I\\) over an algebraic extension of \\(\\mathbb Q\\), finite \\(I,J\\), \\(f:J\\to I\\) and \\(j\\in I\\),</p><div class=\"formula\">\\(h_{\\rm aff}\\big((x_{f(k)}/x_j)_{k\\in J}\\big)\\le h(x).\\)</div><p>Division by zero is interpreted as zero.</p>",
+    "proof": "<p>If \\(x_j=0\\), the tuple on the left is zero and the result follows from <a href=\"#X025960N00007\">its height</a> and <a href=\"#X024105N00011\">nonnegativity</a>. Otherwise the <a href=\"#X024105N00022\">affine coordinate formula</a> identifies \\(h(x)\\) with \\(h_{\\rm aff}((x_i/x_j)_i)\\). Apply <a href=\"#X025960N00005\">selection of affine coordinates</a>.</p>"
+  },
+  {
+    "id": "X025960N00009",
+    "start": 54,
+    "end": 57,
+    "name": "NumberField.absLogHeight₁_div_le_absLogHeight",
+    "kind": "Theorem",
+    "title": "The height of one ratio",
+    "body": "<p>For \\(x\\) a finite tuple in a field algebraic over \\(\\mathbb Q\\) and \\(i,j\\) in its index set, \\(h(x_i/x_j)\\le h(x)\\), with a zero denominator giving zero.</p>",
+    "proof": "<p>Apply the <a href=\"#X025960N00008\">ratio estimate</a> to the singleton index set selecting \\(i\\), then use <a href=\"#X024105N00024\">the singleton formula</a>.</p>"
+  },
+  {
+    "id": "X025960N00010",
+    "start": 59,
+    "end": 65,
+    "name": "NumberField.exists_affineLogHeight_mul_le_absLogHeight",
+    "kind": "Theorem",
+    "title": "Choosing a representative of small affine height",
+    "body": "<p>For every finite tuple \\(x\\) over a field \\(K\\) algebraic over \\(\\mathbb Q\\), there exists \\(c\\in K^\\times\\) with \\(h_{\\rm aff}(cx)\\le h(x)\\).</p>",
+    "proof": "<p>If \\(x=0\\), take \\(c=1\\) and use the <a href=\"#X025960N00007\">affine</a> and <a href=\"#X024105N00035\">projective</a> zero values. Otherwise choose \\(j\\) with \\(x_j\\ne0\\) and set \\(c=x_j^{-1}\\). Then \\(cx=(x_i/x_j)_i\\), so the <a href=\"#X024105N00022\">affine coordinate identity</a> gives equality.</p>"
+  },
+  {
+    "id": "X025960N00011",
+    "start": 67,
+    "end": 73,
+    "name": "NumberField.absLogHeight_mul_le",
+    "kind": "Theorem",
+    "title": "Height of a coordinatewise product",
+    "body": "<p>For two finite tuples \\(x,y\\in K^I\\) over an algebraic extension of \\(\\mathbb Q\\), \\(h((x_i y_i)_i)\\le h(x)+h(y)\\).</p>",
+    "proof": "<p>Descend both tuples to <a href=\"#X024105N00070\">one number field</a> \\(F\\). There the relative projective height of the product is at most the sum of the relative heights. Indeed a nonzero product tuple has local maxima bounded by the products of the two maxima, and a zero product tuple has height zero. Divide by \\([F:\\mathbb Q]\\) using <a href=\"#X024105N00009\">normalization</a> and then use <a href=\"#X024105N00027\">invariance under inclusion</a>, which respects each coordinate product.</p>"
+  },
+  {
+    "id": "X025960N00012",
+    "start": 75,
+    "end": 78,
+    "name": "NumberField.affineLogHeight_mul_le",
+    "kind": "Theorem",
+    "title": "Affine height of a coordinatewise product",
+    "body": "<p>For finite tuples \\(x,y\\in K^I\\) with \\(K\\) algebraic over \\(\\mathbb Q\\), \\(h_{\\rm aff}((x_i y_i)_i)\\le h_{\\rm aff}(x)+h_{\\rm aff}(y)\\).</p>",
+    "proof": "<p>The coordinatewise product of \\((1,x)\\) and \\((1,y)\\) has first coordinate one and other entries \\(x_i y_i\\). Apply the <a href=\"#X025960N00011\">projective product estimate</a> to these two augmented tuples.</p>"
+  },
+  {
+    "id": "X025960N00013",
+    "start": 80,
+    "end": 83,
+    "name": "NumberField.absLogHeight₁_mul_le",
+    "kind": "Theorem",
+    "title": "Multiplication of numbers",
+    "body": "<p>For \\(x,y\\) in a field algebraic over \\(\\mathbb Q\\), \\(h(xy)\\le h(x)+h(y)\\).</p>",
+    "proof": "<p>Use the <a href=\"#X024105N00024\">singleton formula</a> for each scalar and apply the <a href=\"#X025960N00012\">affine product bound</a> to the two singletons.</p>"
+  },
+  {
+    "id": "X025960N00014",
+    "start": 85,
+    "end": 87,
+    "name": "NumberField.absLogHeight₁_div_le",
+    "kind": "Theorem",
+    "title": "Division of numbers",
+    "body": "<p>For \\(x,y\\) in a field algebraic over \\(\\mathbb Q\\), \\(h(x/y)\\le h(x)+h(y)\\), with \\(x/0=0\\).</p>",
+    "proof": "<p>Write \\(x/y=xy^{-1}\\). By <a href=\"#X025960N00013\">the product inequality</a>, \\(h(x/y)\\le h(x)+h(y^{-1})\\). Apply <a href=\"#X024105N00041\">invariance under inversion</a>, which also holds at zero.</p>"
+  },
+  {
+    "id": "X025960N00015",
+    "start": 89,
+    "end": 92,
+    "name": "NumberField.absLogHeight_prod_le_sum",
+    "kind": "Theorem",
+    "title": "A finite product of tuples",
+    "body": "<p>For finite \\(S\\) and finite tuples \\(x_a\\in K^I\\) indexed by \\(a\\in S\\), where \\(K/\\mathbb Q\\) is algebraic,</p><div class=\"formula\">\\(h\\left(\\left(\\prod_{a\\in S}x_{a,i}\\right)_{i\\in I}\\right)\\le\\sum_{a\\in S}h(x_a).\\)</div>",
+    "proof": "<p>For the empty product the tuple is <a href=\"#X024105N00036\">the constant unit tuple</a> of height zero. On adjoining a new index use the <a href=\"#X025960N00011\">product inequality</a> on its tuple and the previous product. Induction gives the result.</p>"
+  },
+  {
+    "id": "X025960N00016",
+    "start": 94,
+    "end": 105,
+    "name": "NumberField.affineLogHeight_sigma_le",
+    "kind": "Theorem",
+    "title": "Joining blocks of affine coordinates",
+    "body": "<p>Let \\(A\\) be finite and \\(x_a\\in K^{I_a}\\) finite tuples in a field algebraic over \\(\\mathbb Q\\). Denote their concatenation, indexed by \\(\\coprod_a I_a\\), by \\(x\\). Then \\(h_{\\rm aff}(x)\\le\\sum_a h_{\\rm aff}(x_a)\\).</p>",
+    "proof": "<p>For each \\(a\\), construct a tuple \\(y_a\\) on the indices of \\((1,x)\\) by using the entries of \\(x_a\\) on its own block and one elsewhere, including the distinguished coordinate. This selects coordinates from \\((1,x_a)\\), so \\(h(y_a)\\le h_{\\rm aff}(x_a)\\) by <a href=\"#X025960N00002\">the selection inequality</a>. The coordinatewise product of the \\(y_a\\) is \\((1,x)\\), because at an index in block \\(a\\) all the other factors are one. Apply the <a href=\"#X025960N00015\">finite product estimate</a> and sum the component bounds.</p>"
+  },
+  {
+    "id": "X025960N00017",
+    "start": 108,
+    "end": 112,
+    "name": "NumberField.affineLogHeight_le_sum",
+    "kind": "Theorem",
+    "title": "Bounding affine height by a sum of scalar heights",
+    "body": "<p>For a finite tuple \\(x\\) in a field algebraic over \\(\\mathbb Q\\),</p><div class=\"formula\">\\(h_{\\rm aff}(x)\\le\\sum_i h(x_i).\\)</div>",
+    "proof": "<p>Apply the <a href=\"#X025960N00016\">block estimate</a> to the single-coordinate tuples with entries \\(x_i\\). Select the unique coordinate of each block by <a href=\"#X025960N00005\">affine reindexing</a> to get \\(x\\). Each block has <a href=\"#X024105N00024\">affine height equal to the scalar height</a>.</p>"
+  },
+  {
+    "id": "X025960N00018",
+    "start": 118,
+    "end": 131,
+    "name": "MvPolynomial.affineLogHeight_monomial_le",
+    "kind": "Theorem",
+    "title": "Affine height of a family of monomials",
+    "body": "<p>Let \\(I,J\\) be finite, \\(K/\\mathbb Q\\) algebraic, \\(x\\in K^I\\), and let \\(a_j:I\\to\\mathbb N\\) have total degrees \\(\\sum_i a_j(i)\\le D\\) for \\(j\\in J\\). Then</p><div class=\"formula\">\\(h_{\\rm aff}\\left(\\left(\\prod_i x_i^{a_j(i)}\\right)_{j\\in J}\\right)\\le D h_{\\rm aff}(x).\\)</div>",
+    "proof": "<p>Put \\(x\\) in <a href=\"#X024105N00069\">one number field</a> \\(F\\), using <a href=\"#X024105N00028\">invariance</a> for the tuple and its monomials. At a place \\(w\\) let \\(M\\ge1\\) bound all \\(\\lvert x_i\\rvert_w\\). Multiplicativity gives \\(\\lvert\\prod_i x_i^{a_j(i)}\\rvert_w\\le M^{\\sum_i a_j(i)}\\le M^D\\). Apply <a href=\"#X024105N00062\">the local growth criterion</a> with \\(C=1\\), whose positive logarithm is zero.</p>"
+  },
+  {
+    "id": "X025960N00019",
+    "start": 133,
+    "end": 136,
+    "name": "NumberField.affineLogHeight_powers_le",
+    "kind": "Theorem",
+    "title": "A tuple of powers of one number",
+    "body": "<p>For \\(x\\) in a field algebraic over \\(\\mathbb Q\\) and a finite family of integers \\(0\\le n_i\\le D\\), \\(h_{\\rm aff}((x^{n_i})_i)\\le D h(x)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X025960N00018\">monomial estimate</a> in one variable with exponent \\(n_i\\) for the \\(i\\)th output. The input singleton has affine height \\(h(x)\\) by the <a href=\"#X024105N00024\">scalar formula</a>.</p>"
+  },
+  {
+    "id": "X025960N00020",
+    "start": 138,
+    "end": 142,
+    "name": "NumberField.absLogHeight_prod_pow_le",
+    "kind": "Theorem",
+    "title": "Projective height with separate exponent bounds",
+    "body": "<p>Let \\(x_a\\) be finitely many elements of a field algebraic over \\(\\mathbb Q\\) and \\(n_{ia}\\in\\mathbb N\\) a finite array with \\(n_{ia}\\le D\\) for every \\(i,a\\). Then</p><div class=\"formula\">\\(h\\left(\\left(\\prod_a x_a^{n_{ia}}\\right)_i\\right)\\le D\\sum_a h(x_a).\\)</div>",
+    "proof": "<p>By <a href=\"#X025960N00015\">the product estimate</a> the left side is at most \\(\\sum_a h((x_a^{n_{ia}})_i)\\). Each term is at most the <a href=\"#X025960N00003\">affine height</a> of the same tuple, which by the <a href=\"#X025960N00019\">power family estimate</a> is at most \\(D h(x_a)\\). Factor \\(D\\) out of the sum.</p>"
+  },
+  {
+    "id": "X025960N00021",
+    "start": 150,
+    "end": 158,
+    "name": "NumberField.affineLogHeight_sum_le",
+    "kind": "Theorem",
+    "title": "Affine height of parallel sums",
+    "body": "<p>For a finite array \\(z=(z_{ja})_{j\\in J,a\\in A}\\) over a field algebraic over \\(\\mathbb Q\\), write \\(m=\\#A\\). Then</p><div class=\"formula\">\\(h_{\\rm aff}\\left(\\left(\\sum_{a\\in A}z_{ja}\\right)_{j\\in J}\\right)\\le h_{\\rm aff}(z)+\\log m,\\)</div><p>where \\(\\log0=0\\).</p>",
+    "proof": "<p>Place the array in a <a href=\"#X024105N00069\">number field</a> and use <a href=\"#X024105N00028\">affine invariance</a> for the entries and sums. If \\(M\\ge1\\) bounds all entries at \\(w\\), the <a href=\"#X020164N00056\">local sum bound</a> gives \\(\\lvert\\sum_a z_{ja}\\rvert_w\\le m^{\\epsilon_w}M\\). Apply the <a href=\"#X024105N00062\">local growth criterion</a> with \\(D=1\\) and \\(C=m\\). For natural \\(m\\), \\(\\log^+m=\\log m\\) with the stated convention.</p>"
+  },
+  {
+    "id": "X025960N00022",
+    "start": 160,
+    "end": 166,
+    "name": "NumberField.absLogHeight_sum_le",
+    "kind": "Theorem",
+    "title": "Projective height of parallel sums",
+    "body": "<p>For a finite array \\(z=(z_{ja})\\) over a field algebraic over \\(\\mathbb Q\\) with \\(m\\) columns,</p><div class=\"formula\">\\(h\\left(\\left(\\sum_a z_{ja}\\right)_j\\right)\\le h(z)+\\log m.\\)</div>",
+    "proof": "<p>Choose \\(c\\ne0\\) with \\(h_{\\rm aff}(cz)\\le h(z)\\) by <a href=\"#X025960N00010\">choice of representative</a>. By <a href=\"#X024105N00021\">projective invariance</a>, the left side equals \\(h((\\sum_a cz_{ja})_j)\\). Bound this by the <a href=\"#X025960N00003\">affine height</a> and use the <a href=\"#X025960N00021\">affine sum estimate</a> to get \\(h_{\\rm aff}(cz)+\\log m\\le h(z)+\\log m\\).</p>"
+  },
+  {
+    "id": "X025960N00023",
+    "start": 168,
+    "end": 173,
+    "name": "NumberField.absLogHeight_mulVec_le",
+    "kind": "Theorem",
+    "title": "Height of a matrix applied to a vector",
+    "body": "<p>Let \\(A\\) be a finite matrix with \\(m\\) columns over a field algebraic over \\(\\mathbb Q\\) and \\(x\\) a vector of length \\(m\\). Regard \\(A\\) as the tuple of all its entries. Then</p><div class=\"formula\">\\(h(Ax)\\le\\log m+h(A)+h(x).\\)</div>",
+    "proof": "<p>Use the <a href=\"#X025960N00022\">parallel sum bound</a> on the array \\(z_{ja}=A_{ja}x_a\\). Its height is at most \\(h(A)+h((x_a)_{j,a})\\) by the <a href=\"#X025960N00011\">product inequality</a>. By <a href=\"#X025960N00002\">selection of coordinates</a> along the second projection the repeated tuple has height at most \\(h(x)\\). Adding \\(\\log m\\) gives the result.</p>"
+  },
+  {
+    "id": "X025960N00024",
+    "start": 175,
+    "end": 178,
+    "name": "NumberField.absLogHeight₁_sum_le_affineLogHeight",
+    "kind": "Theorem",
+    "title": "Height of a scalar sum",
+    "body": "<p>For \\(x=(x_a)_{a\\in A}\\) over a field algebraic over \\(\\mathbb Q\\) with \\(m=\\#A\\) finite, \\(h(\\sum_a x_a)\\le h_{\\rm aff}(x)+\\log m\\).</p>",
+    "proof": "<p>Write the scalar height as <a href=\"#X024105N00024\">the affine height of a singleton</a>. Apply the <a href=\"#X025960N00021\">affine sum estimate</a> to the array with a single row and entries \\(x_a\\). Its affine height is at most \\(h_{\\rm aff}(x)\\) by <a href=\"#X025960N00005\">reindexing</a> along the second projection.</p>"
+  },
+  {
+    "id": "X025960N00025",
+    "start": 182,
+    "end": 185,
+    "name": "NumberField.absLogHeight₁_add_le",
+    "kind": "Theorem",
+    "title": "Addition of two numbers",
+    "body": "<p>For \\(x,y\\) in a field algebraic over \\(\\mathbb Q\\), \\(h(x+y)\\le h(x)+h(y)+\\log2\\).</p>",
+    "proof": "<p>By the <a href=\"#X025960N00024\">scalar sum estimate</a> on the pair \\((x,y)\\), \\(h(x+y)\\le h_{\\rm aff}((x,y))+\\log2\\). Bound the affine height by the <a href=\"#X025960N00017\">sum of scalar heights</a>.</p>"
+  },
+  {
+    "id": "X025960N00026",
+    "start": 187,
+    "end": 189,
+    "name": "NumberField.absLogHeight₁_sub_le",
+    "kind": "Theorem",
+    "title": "Subtraction of two numbers",
+    "body": "<p>For \\(x,y\\) in a field algebraic over \\(\\mathbb Q\\), \\(h(x-y)\\le h(x)+h(y)+\\log2\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X025960N00025\">addition inequality</a> to \\(x\\) and \\(-y\\). Then \\(x+(-y)=x-y\\) and <a href=\"#X024105N00040\">sign invariance</a> gives \\(h(-y)=h(y)\\).</p>"
   }
 ]

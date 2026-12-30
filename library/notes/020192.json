@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X020192N00001",
+    "start": 7,
+    "end": 15,
+    "name": "isIntegral_iff_forall_mem_valuationSubring",
+    "kind": "Theorem",
+    "title": "A valuative criterion for integrality",
+    "body": "<p>Let \\(L\\) be a field with a structure map from a commutative ring \\(A\\). An element \\(x\\in L\\) is integral over \\(A\\) if and only if it belongs to every valuation subring of \\(L\\) <a href=\"#X017970N00002\">lying over \\(A\\)</a>.</p>",
+    "proof": "<p>If \\(x\\) is integral and \\(V\\) contains the image of \\(A\\), <a href=\"#X015633N00006\">integral elements map into \\(V\\)</a> under the identity of \\(L\\). Conversely, suppose \\(x\\) is not integral and let \\(B\\) be the integral closure of \\(A\\) in \\(L\\). Then \\(B\\) is integrally closed in \\(L\\) and \\(x\\notin B\\). The separation theorem for relatively integrally closed subrings of a field gives a valuation subring \\(V\\) of \\(L\\) containing \\(B\\) and excluding \\(x\\). This ring contains the scalar image of \\(A\\), contradicting the stated universal membership.</p>"
+  },
+  {
+    "id": "X020192N00002",
+    "start": 17,
+    "end": 24,
+    "name": "isIntegral_adjoin_iff_forall_valuationSubring",
+    "kind": "Theorem",
+    "title": "Integrality over a generated algebra",
+    "body": "<p>Let \\(L\\) be a field over a commutative ring \\(A\\) and \\(s\\subseteq L\\). An element \\(x\\in L\\) is integral over \\(A[s]\\) exactly when every valuation ring \\(V\\subseteq L\\) containing both the image of \\(A\\) and \\(s\\) also contains \\(x\\).</p>",
+    "proof": "<p>Use <a href=\"#X020192N00001\">the valuative criterion</a> over \\(A[s]\\). If \\(V\\) contains the \\(A\\)-scalars and \\(s\\), it is an \\(A\\)-subalgebra containing \\(s\\), hence contains \\(A[s]\\). Conversely a valuation ring containing \\(A[s]\\) contains all the scalars and generators by construction. Thus the two tests use precisely the same valuation rings.</p>"
+  },
+  {
+    "id": "X020192N00003",
+    "start": 26,
+    "end": 33,
+    "name": "IsIntegral.of_mul_of_mem_adjoin",
+    "kind": "Theorem",
+    "title": "Removing a factor from an integral product",
+    "body": "<p>Let \\(L\\) be a field over a commutative ring \\(A\\), and \\(x,q\\in L\\) with \\(q\\in A[x]\\). If \\(qx\\) is integral over \\(A\\), then \\(q\\) is integral over \\(A\\).</p>",
+    "proof": "<p>Test \\(q\\) in every valuation ring \\(V\\) containing the image of \\(A\\) by <a href=\"#X020192N00001\">the valuative criterion</a>. If \\(x\\in V\\) then \\(A[x]\\subseteq V\\), hence \\(q\\in V\\). Otherwise \\(x\\ne0\\) and \\(x^{-1}\\in V\\) by the defining property of a valuation ring. The hypothesis gives \\(qx\\in V\\), so \\(q=(qx)x^{-1}\\in V\\) as well. This proves the test for every \\(V\\).</p>"
+  },
+  {
+    "id": "X020192N00004",
+    "start": 37,
+    "end": 57,
+    "name": "ValuationSubring.exists_isIntegral_mul_of_aeval_lt_one",
+    "kind": "Theorem",
+    "title": "An integral multiplier from a polynomial with small value",
+    "body": "<p>Let \\(L\\) be a field over a commutative ring \\(A\\) and \\(\\mathcal O\\) a valuation ring <a href=\"#X017970N00002\">over \\(A\\)</a> with valuation \\(v\\). Suppose \\(x\\in\\mathcal O\\) and \\(P\\in A[X]\\) satisfy \\(v(P_j)=1\\) for some coefficient, \\(P(x)\\) is integral over \\(A\\) and \\(v(P(x))&lt;1\\), evaluating coefficients in \\(L\\). Then there is \\(b\\in L\\) with \\(v(b)=1\\) such that both \\(b\\) and \\(bx\\) are integral over \\(A\\).</p>",
+    "proof": "<p>Induct on \\(j\\), allowing \\(P\\) to vary. Write \\(P=P_0+XQ\\) and \\(q=Q(x)\\). Then \\(qx=P(x)-P_0\\) is integral by closure of integral elements under subtraction. Since \\(q\\in A[x]\\), <a href=\"#X020192N00003\">removing the factor</a> shows \\(q\\) is integral as well. Thus \\(q\\in\\mathcal O\\) by <a href=\"#X020192N00001\">the valuative criterion</a>, so \\(v(q)\\leq1\\). If equality holds, choose \\(b=q\\).</p><p>Suppose \\(v(q)&lt;1\\). As \\(v(x)\\leq1\\), \\(v(qx)&lt;1\\). If \\(j=0\\), then \\(P_0=P(x)-qx\\) has value less than one, contrary to the unit coefficient. For \\(j&gt;0\\) the coefficient \\(Q_{j-1}=P_j\\) has value one. The polynomial \\(Q\\) satisfies the same integral and small-value hypotheses at \\(x\\) by the preceding calculation, so induction at \\(j-1\\) gives the multiplier.</p>"
+  },
+  {
+    "id": "X020192N00005",
+    "start": 61,
+    "end": 64,
+    "name": "instIsPrincipalIdealRingSubtypeMemSubalgebraAdjoinSingletonSet",
+    "kind": "Instance",
+    "title": "A singly generated algebra is a principal ideal ring",
+    "body": "<p>Let \\(K\\) be a field and \\(B\\) a commutative \\(K\\)-algebra. For \\(b\\in B\\), the algebra \\(K[b]\\) is a principal ideal ring.</p>",
+    "proof": "<p>The image of evaluation at \\(b\\) on \\(K[X]\\) equals \\(K[b]\\). Restriction to this image gives a surjection. The polynomial ring over a field is a principal ideal ring, and any ideal of the target is the image of its inverse image under a surjection. A generator upstairs therefore maps to a generator downstairs.</p>"
+  },
+  {
+    "id": "X020192N00006",
+    "start": 71,
+    "end": 81,
+    "name": "IsAlgebraic.exists_coeff_notMem",
+    "kind": "Theorem",
+    "title": "An algebraic relation with a coefficient outside a prescribed ideal",
+    "body": "<p>Let \\(A\\) be a Bézout domain embedded in a field \\(L\\) and \\(x\\in L\\) algebraic over \\(A\\). For every proper ideal \\(\\mathfrak p\\) of \\(A\\), there exist \\(Q\\in A[X]\\) and \\(m\\in\\mathbb N\\) with \\(Q(x)=0\\) and \\(Q_m\\notin\\mathfrak p\\).</p>",
+    "proof": "<p>Choose a nonzero polynomial \\(P\\) over \\(A\\) with \\(P(x)=0\\). Take its primitive part \\(Q\\) by dividing out the content in the Bézout domain. The nonzero content remains nonzero in \\(L\\) by injectivity, so \\(Q(x)=0\\). The content ideal of a primitive polynomial over a Bézout domain is the unit ideal. If all coefficients of \\(Q\\) belonged to \\(\\mathfrak p\\), their span would force \\(\\mathfrak p=A\\). Choose a coefficient outside it.</p>"
+  },
+  {
+    "id": "X020192N00007",
+    "start": 83,
+    "end": 90,
+    "name": "IsAlgebraic.exists_isIntegral_mul",
+    "kind": "Theorem",
+    "title": "Clearing an algebraic element by a valuation unit",
+    "body": "<p>Let \\(A\\) be a Bézout domain embedded in a field \\(L\\) and let \\(\\mathcal O\\subseteq L\\) be a valuation ring containing \\(A\\), with valuation \\(v\\). If \\(x\\in\\mathcal O\\) is algebraic over \\(A\\), there is \\(b\\in L\\) such that \\(v(b)=1\\) and both \\(b\\) and \\(xb\\) are integral over \\(A\\).</p>",
+    "proof": "<p>Contract the maximal ideal of \\(\\mathcal O\\) to a proper ideal \\(\\mathfrak p\\) of \\(A\\). By <a href=\"#X020192N00006\">primitive relation selection</a> choose \\(Q(x)=0\\) with some \\(Q_m\\notin\\mathfrak p\\). Its image in \\(\\mathcal O\\) is outside the maximal ideal, hence has value one. The evaluation \\(Q(x)=0\\) is integral and has value strictly below one. Apply <a href=\"#X020192N00004\">the integral multiplier lemma</a>, then use commutativity to write the product as \\(xb\\).</p>"
+  },
+  {
+    "id": "X020192N00008",
+    "start": 94,
+    "end": 100,
+    "name": "ValuationSubring.exists_isIntegral_mul_of_isAlgebraic",
+    "kind": "Theorem",
+    "title": "A common integral denominator over the restricted valuation ring",
+    "body": "<p>Let \\(\\Omega/K\\) be algebraic and let \\(\\mathcal O\\) be a valuation subring of \\(\\Omega\\) with valuation \\(v\\). Write \\(V\\) for its inverse image in \\(K\\). For every \\(x\\in\\mathcal O\\) there is \\(b\\in\\Omega\\) with \\(v(b)=1\\) such that \\(b\\) and \\(xb\\) are integral over \\(V\\).</p>",
+    "proof": "<p>The valuation ring \\(V\\) is a Bézout domain and has fraction field \\(K\\). Algebraicity of \\(x\\) over \\(K\\) therefore implies algebraicity over \\(V\\) by clearing denominators of a nonzero polynomial relation. The image of \\(V\\) is contained in \\(\\mathcal O\\) by construction. Apply <a href=\"#X020192N00007\">the unit multiplier theorem</a> to \\(V\\hookrightarrow\\Omega\\).</p>"
+  }
+]

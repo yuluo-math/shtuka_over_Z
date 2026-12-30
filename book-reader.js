@@ -126,8 +126,10 @@ const Book=(()=>{
     const m=parsed.model,raw=m.headers[j][3]||entryId(m.i,j+1);
     const here=entries.filter(e=>canon(e.id)===raw||canon(e.id).startsWith(raw+'F'));
     const note=here.find(e=>canon(e.id)===raw),q=pack.reviews[raw];
-    const kind=manifest.kinds[m.headers[j][1]];
-    const auto=(!note||(!(q?.[0]&2)&&!note.placeholder))?parsed.get(j):null;
+    const sourceKind=manifest.kinds[m.headers[j][1]];
+    const kind=sourceKind==='example'&&note?.kind==='Definition'?'def':sourceKind;
+    const completeDefinition=note&&(q?.[0]&1)&&!['theorem','lemma','example'].includes(kind);
+    const auto=(!note||(!completeDefinition&&!(q?.[0]&2)&&!note.placeholder))?parsed.get(j):null;
     const e=note||auto;
     const authored=!!note||!!e.shared;
     const answer=m.i===2911?m.parallel?.[j+1]:null;
@@ -495,7 +497,7 @@ const Book=(()=>{
     const all=volumes.map(v=>row(entryRef('vol-'+v.number,roman[v.number]),counts[v.number])).join('')+row(entryRef('s-0.1.1','Appendix'),counts[0])+row('Total',t);
     const desc=`<div class="edition-notes"><p><strong>In text</strong> counts declarations assigned to exactly one subsection, including anonymous instances and examples. The appendix keeps specifications separate from their solutions.</p>
       <p><strong>English notes</strong> include first drafts and shared explanations of identical statements. <strong>Automatic only</strong> counts entries still awaiting an individual note. Unreviewed drafts may misstate hypotheses, notation or proof steps.</p>
-      <p><strong>Statements checked</strong> counts comparisons of the current English statement with the pinned source. <strong>Proofs checked</strong> gives the number of theorem, lemma and example entries with a checked statement and proof, out of all such entries excluding placeholders. The edition also records ${number(t.proofs-t.proofTexts)} argument checks for other entries, including constructions.</p>
+      <p><strong>Statements checked</strong> counts comparisons of the current English statement with the pinned source. <strong>Proofs checked</strong> gives the number of theorem, lemma and example entries with a checked statement and proof, out of all such entries excluding placeholders and anonymous definitions of propositions. The edition also records ${number(t.proofs-t.proofTexts)} argument checks for other entries, including constructions.</p>
       <p><strong>Source checks</strong> counts internal, AI-assisted comparisons of statements and, where required, proofs. <strong>To check</strong> counts entries still awaiting this comparison. These checks do not compile the Lean development. <strong>Independent reviews</strong> counts separately documented mathematical reviews of the current wording.</p>
       <p>The specification contains ${number(t.placeholders)} placeholders. Each remains marked and paired with its submitted solution. The inventory counts ${units(t.axioms,'explicit axiom')} in these files. This count says nothing about axioms inherited from imported libraries.</p></div>`;
     const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'written entry','written entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+

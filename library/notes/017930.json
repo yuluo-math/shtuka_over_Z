@@ -1,0 +1,332 @@
+[
+  {
+    "id": "X017930N00001",
+    "start": 7,
+    "end": 18,
+    "name": "Module.End.ker_aeval_prod_X_sub_C",
+    "kind": "Theorem",
+    "title": "The kernel of a product of distinct linear factors",
+    "body": "<p>Let \\(V\\) be a vector space over a field \\(K\\), \\(F\\) an endomorphism, \\(\\mu:J\\to K\\) injective and \\(S\\subseteq J\\) finite. Write \\(E_a(F)=\\ker(F-a1)\\). Then</p><div class=\"formula\">\\(\\ker\\left(\\prod_{t\\in S}(F-\\mu_t1)\\right)=\\sum_{t\\in S}E_{\\mu_t}(F).\\)</div>",
+    "proof": "<p>For the empty product the kernel of the identity is zero. When adjoining a new index, its linear factor \\(P\\) is coprime to the previous product \\(Q\\) by distinctness. Take \\(uP+vQ=1\\). For \\(x\\) killed by \\(P(F)Q(F)\\), the two terms of \\(x=u(F)P(F)x+v(F)Q(F)x\\) are killed by \\(Q(F)\\) and \\(P(F)\\) respectively, since polynomials in \\(F\\) commute. Conversely both kernels are killed by the product. The kernels therefore add, and induction gives the assertion.</p>"
+  },
+  {
+    "id": "X017930N00002",
+    "start": 25,
+    "end": 26,
+    "name": "Matrix.IsDiagonalizable",
+    "kind": "Definition",
+    "title": "Diagonalizability with specified eigenvalues",
+    "body": "<p>Let \\(T\\) be a finite square matrix over \\(K\\) acting on \\(K^I\\), and \\(S\\subseteq K\\). Say that \\(T\\) is diagonalizable with eigenvalues in \\(S\\) if</p><div class=\"formula\">\\(\\sum_{a\\in S} E_a(T)=K^I,\\qquad E_a(T)=\\ker(T-a1).\\)</div><p>For diagonalizability without a specified set take \\(S=K\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017930N00003",
+    "start": 29,
+    "end": 31,
+    "name": "Matrix.IsDiagonalizable.iSup_eigenspace_eq_top",
+    "kind": "Theorem",
+    "title": "All eigenspaces span a diagonalizable matrix's domain",
+    "body": "<p>If a finite square matrix \\(T\\) over \\(K\\) is <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a>, then \\(\\sum_{a\\in K}E_a(T)=K^I\\).</p>",
+    "proof": "<p>The sum over the whole field contains the sum over \\(S\\). By hypothesis the latter already equals \\(K^I\\).</p>"
+  },
+  {
+    "id": "X017930N00004",
+    "start": 33,
+    "end": 38,
+    "name": "Matrix.IsDiagonalizable.spectrum_subset",
+    "kind": "Theorem",
+    "title": "The spectrum lies in the specified set",
+    "body": "<p>If \\(T\\) is <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a> over \\(K\\), then \\(\\operatorname{Spec}_K(T)\\subseteq S\\).</p>",
+    "proof": "<p>Take \\(a\\) in the spectrum and choose \\(0\\ne v\\in E_a(T)\\) by <a href=\"#X013190N00012\">the spectral criterion</a>. If \\(a\\notin S\\), independence of eigenspaces for distinct eigenvalues gives \\(E_a(T)\\cap\\sum_{b\\in S}E_b(T)=0\\). But the sum is all of \\(K^I\\), so \\(v=0\\), a contradiction.</p>"
+  },
+  {
+    "id": "X017930N00005",
+    "start": 42,
+    "end": 49,
+    "name": "Matrix.IsDiagonalizable.induction",
+    "kind": "Theorem",
+    "title": "Proving a property by addition of eigenvectors",
+    "body": "<p>Suppose a finite square matrix \\(T\\) over \\(K\\) is <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a>. If a property of vectors holds at zero and on every nonzero vector satisfying \\(Tv=av\\) for any \\(a\\in K\\), and is preserved under addition, then it holds on every vector.</p>",
+    "proof": "<p>By <a href=\"#X017930N00003\">spanning by all eigenspaces</a>, every vector is a finite sum of elements of eigenspaces. Each summand has the property by the zero case or the nonzero eigenvector case. Induction on the sum gives the result.</p>"
+  },
+  {
+    "id": "X017930N00006",
+    "start": 51,
+    "end": 57,
+    "name": "Matrix.IsDiagonalizable.ext",
+    "kind": "Theorem",
+    "title": "Comparing matrices on eigenspaces",
+    "body": "<p>Let \\(T,M,M'\\) be square matrices of the same finite size over \\(K\\) and let \\(T\\) be <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a>. If \\(Mv=M'v\\) whenever \\(Tv=av\\) and \\(a\\in\\operatorname{Spec}_K(T)\\), then \\(M=M'\\).</p>",
+    "proof": "<p>Apply <a href=\"#X017930N00005\">eigenvector induction</a> to equality of the two actions. Equality holds at zero and is additive by linearity. For any nonzero eigenvector its eigenvalue belongs to the spectrum by <a href=\"#X013190N00012\">the spectral criterion</a>, so the hypothesis applies. Agreement on all vectors, in particular the coordinate vectors, implies equality of matrices.</p>"
+  },
+  {
+    "id": "X017930N00007",
+    "start": 60,
+    "end": 62,
+    "name": "Module.End.IsSemisimple.isDiagonalizable",
+    "kind": "Theorem",
+    "title": "Semisimplicity gives diagonalizability over an algebraically closed field",
+    "body": "<p>Let \\(K\\) be algebraically closed. If the endomorphism defined by a finite square matrix \\(T\\) is semisimple, then \\(T\\) is <a href=\"#X017930N00002\">diagonalizable</a> over \\(K\\).</p>",
+    "proof": "<p>The eigenspace decomposition theorem for semisimple endomorphisms over an algebraically closed field gives \\(\\sum_{a\\in K}E_a(T)=K^I\\). This is the required spanning condition with \\(S=K\\).</p>"
+  },
+  {
+    "id": "X017930N00008",
+    "start": 64,
+    "end": 70,
+    "name": "Matrix.IsDiagonalizable.isSemisimple",
+    "kind": "Theorem",
+    "title": "Diagonalizable operators are semisimple",
+    "body": "<p>Let \\(T\\) be a finite square matrix over any field \\(K\\), <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a>. Its associated endomorphism is semisimple.</p>",
+    "proof": "<p>Form \\(p(X)=\\prod_{a\\in\\operatorname{Spec}_K(T)}(X-a)\\) using the finite set of distinct spectral values. For \\(Tv=av\\) with \\(a\\) spectral, <a href=\"#X013190N00011\">polynomial evaluation</a> gives \\(p(T)v=p(a)v=0\\). By <a href=\"#X017930N00006\">comparison on eigenspaces</a>, \\(p(T)=0\\). The product of distinct monic linear factors is separable, hence squarefree. Its action on the endomorphism is zero by <a href=\"#X013190N00003\">compatibility of actions</a>, so the squarefree annihilator criterion gives semisimplicity.</p>"
+  },
+  {
+    "id": "X017930N00009",
+    "start": 72,
+    "end": 80,
+    "name": "Matrix.isDiagonalizable_iff_aeval_eq_zero",
+    "kind": "Theorem",
+    "title": "An annihilating polynomial for an interval of integer eigenvalues",
+    "body": "<p>Let \\(K\\) have characteristic zero, \\(T\\) a finite square matrix over \\(K\\) and \\(a,b\\in\\mathbb Z\\). Then \\(T\\) is diagonalizable with eigenvalues among the images of the integers \\(a\\le j\\le b\\) exactly when</p><div class=\"formula\">\\(\\prod_{a\\le j\\le b}(T-j1)=0.\\)</div>",
+    "proof": "<p>The integer inclusion is injective, so <a href=\"#X017930N00001\">the kernel formula</a> identifies the kernel of this product with the sum of the indicated eigenspaces. Here evaluation of the corresponding integer polynomial on matrices agrees with evaluation on their <a href=\"#X013190N00003\">associated endomorphisms</a> after extension of coefficients. By <a href=\"#X017930N00002\">definition</a> the sum is the full space precisely when the product acts as zero, equivalently when the product matrix is zero.</p>"
+  },
+  {
+    "id": "X017930N00010",
+    "start": 82,
+    "end": 88,
+    "name": "Matrix.isDiagonalizable_iff_pow_three",
+    "kind": "Theorem",
+    "title": "The cubic equation for eigenvalues zero and plus or minus one",
+    "body": "<p>For \\(T\\) over a field of characteristic zero, diagonalizability with eigenvalues in \\(\\{-1,0,1\\}\\) is equivalent to \\(T^3=T\\).</p>",
+    "proof": "<p>In <a href=\"#X017930N00009\">the integer interval criterion</a> take \\(a=-1\\) and \\(b=1\\). The polynomial \\((X+1)X(X-1)\\) equals \\(X^3-X\\), so its vanishing at \\(T\\) is the required equation.</p>"
+  },
+  {
+    "id": "X017930N00011",
+    "start": 90,
+    "end": 91,
+    "name": "Matrix.conjDiagonal",
+    "kind": "Definition",
+    "title": "A conjugated diagonal algebra",
+    "body": "<p>For a field \\(K\\), finite \\(I\\) and \\(P\\in\\mathrm{GL}_I(K)\\), define the algebra homomorphism \\(D_P:K^I\\to M_I(K)\\) by composing the diagonal inclusion with conjugation by \\(P\\). Both operations preserve sums, products and scalar identities, so this is a \\(K\\)-algebra map.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017930N00012",
+    "start": 93,
+    "end": 94,
+    "name": "Matrix.conjDiagonal_apply",
+    "kind": "Theorem",
+    "title": "The formula for conjugated diagonal matrices",
+    "body": "<p>For \\(P\\in\\mathrm{GL}_I(K)\\) and \\(d\\in K^I\\) in finite coordinates, \\(D_P(d)=P\\operatorname{diag}(d)P^{-1}\\).</p>",
+    "proof": "<p>The <a href=\"#X017930N00011\">defining composition</a> first forms the diagonal matrix and then multiplies on the left by \\(P\\) and on the right by \\(P^{-1}\\).</p>"
+  },
+  {
+    "id": "X017930N00013",
+    "start": 96,
+    "end": 97,
+    "name": "Matrix.conjDiagonal_injective",
+    "kind": "Theorem",
+    "title": "Recovering the diagonal after conjugation",
+    "body": "<p>For finite \\(I\\) and \\(P\\in\\mathrm{GL}_I(K)\\) the <a href=\"#X017930N00011\">map \\(D_P\\)</a> is injective.</p>",
+    "proof": "<p>Conjugation is invertible by conjugating back with \\(P^{-1}\\). The diagonal embedding is injective since the entries on the diagonal recover the input. Their composite is injective.</p>"
+  },
+  {
+    "id": "X017930N00014",
+    "start": 99,
+    "end": 101,
+    "name": "Matrix.trace_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Trace of a conjugated diagonal matrix",
+    "body": "<p>For \\(P\\in\\mathrm{GL}_I(K)\\) and \\(d\\in K^I\\) with \\(I\\) finite, \\(\\operatorname{tr}(D_P(d))=\\sum_i d_i\\).</p>",
+    "proof": "<p>In <a href=\"#X017930N00012\">the conjugation formula</a>, invariance of trace under similarity reduces the trace to that of \\(\\operatorname{diag}(d)\\), the sum of its diagonal entries.</p>"
+  },
+  {
+    "id": "X017930N00015",
+    "start": 103,
+    "end": 105,
+    "name": "Matrix.spectrum_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Spectrum of a conjugated diagonal matrix",
+    "body": "<p>For finite \\(I\\), \\(P\\in\\mathrm{GL}_I(K)\\) and \\(d\\in K^I\\), \\(\\operatorname{Spec}_K(D_P(d))=\\{d_i:i\\in I\\}\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00012\">the formula</a>, \\(a1-D_P(d)\\) is conjugate to the diagonal matrix of the \\(a-d_i\\). Invertibility is preserved by conjugation, and a diagonal matrix over a field is invertible exactly when every diagonal entry is nonzero. Thus precisely the listed values are spectral.</p>"
+  },
+  {
+    "id": "X017930N00016",
+    "start": 107,
+    "end": 110,
+    "name": "Matrix.conjDiagonal_mulVec_col",
+    "kind": "Theorem",
+    "title": "Eigenvectors given by columns of the conjugating matrix",
+    "body": "<p>For \\(P\\in\\mathrm{GL}_I(K)\\) with \\(I\\) finite and \\(d\\in K^I\\), let \\(p_i\\) denote column \\(i\\) of \\(P\\). Then \\(D_P(d)p_i=d_i p_i\\).</p>",
+    "proof": "<p>Multiplication on the right by \\(P\\) in <a href=\"#X017930N00012\">the conjugation formula</a> gives \\(D_P(d)P=P\\operatorname{diag}(d)\\). Comparing column \\(i\\) gives the identity.</p>"
+  },
+  {
+    "id": "X017930N00017",
+    "start": 112,
+    "end": 114,
+    "name": "Matrix.eq_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Recognizing a conjugated diagonal matrix",
+    "body": "<p>Let \\(T\\) be a square matrix over \\(K\\) and \\(P\\in\\mathrm{GL}_I(K)\\) of the same finite size, with columns \\(p_i\\). If \\(Tp_i=d_i p_i\\) for every \\(i\\), then \\(T=D_P(d)\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00016\">the column identity</a>, \\(TP\\) and \\(D_P(d)P\\) agree on every column. Multiply the resulting equality by \\(P^{-1}\\) on the right.</p>"
+  },
+  {
+    "id": "X017930N00018",
+    "start": 116,
+    "end": 122,
+    "name": "Matrix.isDiagonalizable_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Conjugated diagonal matrices are diagonalizable",
+    "body": "<p>For finite \\(I\\), \\(P\\in\\mathrm{GL}_I(K)\\) and \\(d\\in K^I\\), \\(D_P(d)\\) is <a href=\"#X017930N00002\">diagonalizable</a>.</p>",
+    "proof": "<p>The columns of \\(P\\) span the whole coordinate space because \\(P\\) is invertible. By <a href=\"#X017930N00016\">the column identity</a>, each column belongs to an eigenspace of \\(D_P(d)\\). The sum of all eigenspaces therefore contains a spanning family.</p>"
+  },
+  {
+    "id": "X017930N00019",
+    "start": 124,
+    "end": 139,
+    "name": "Matrix.exists_forall_eq_conjDiagonal_of_commute",
+    "kind": "Theorem",
+    "title": "Simultaneous diagonalization of a commuting family",
+    "body": "<p>Let \\((A_t)_{t\\in J}\\) be any family of square matrices on \\(K^I\\), with \\(I\\) finite. Suppose they commute pairwise and each is <a href=\"#X017930N00002\">diagonalizable with eigenvalues in \\(S\\)</a>. There exist a single \\(P\\in\\mathrm{GL}_I(K)\\) and tuples \\(d_t\\in K^I\\) with \\(A_t=D_P(d_t)\\) for every \\(t\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00008\">semisimplicity</a> each maximal generalized eigenspace of \\(A_t\\) is its ordinary eigenspace. For each \\(t\\) these spaces <a href=\"#X017930N00003\">span</a>. The joint generalized eigenspace decomposition for commuting endomorphisms in finite dimension therefore yields</p><div class=\"formula\">\\(\\sum_{\\chi:J\\to K}\\ \\bigcap_{t\\in J}E_{\\chi(t)}(A_t)=K^I.\\)</div><p>Indeed the hypotheses are pairwise commutation and spanning by the maximal generalized eigenspaces for each individual operator, both just verified. Thus the union of the joint eigenspaces spans. <a href=\"#X015594N00003\">Choose a basis from this union</a>, say \\(b_i\\) with \\(A_t b_i=\\chi_i(t)b_i\\). The matrix \\(P\\) of these columns is invertible. With \\((d_t)_i=\\chi_i(t)\\), <a href=\"#X017930N00017\">the eigenvector criterion</a> gives the simultaneous identities.</p>"
+  },
+  {
+    "id": "X017930N00020",
+    "start": 141,
+    "end": 145,
+    "name": "Matrix.IsDiagonalizable.exists_eq_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Diagonalizing one matrix by conjugation",
+    "body": "<p>For a finite square matrix \\(T\\) over \\(K\\) diagonalizable with eigenvalues in \\(S\\), there are \\(P\\in\\mathrm{GL}_I(K)\\) and \\(d\\in K^I\\) such that \\(T=D_P(d)\\).</p>",
+    "proof": "<p>The one-member family containing \\(T\\) commutes pairwise. Apply <a href=\"#X017930N00019\">simultaneous diagonalization</a> and take its sole diagonal tuple.</p>"
+  },
+  {
+    "id": "X017930N00021",
+    "start": 147,
+    "end": 150,
+    "name": "Matrix.IsDiagonalizable.ncard_spectrum_le",
+    "kind": "Theorem",
+    "title": "Bounding the number of distinct eigenvalues",
+    "body": "<p>If a square matrix \\(T\\) on \\(K^I\\) with \\(I\\) finite is diagonalizable with eigenvalues in \\(S\\), then \\(\\#\\operatorname{Spec}_K(T)\\le\\#I\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00020\">diagonalization</a> write \\(T=D_P(d)\\). Its <a href=\"#X017930N00015\">spectrum</a> is the image of the finite set \\(I\\) under \\(d\\), so its cardinality is at most \\(\\#I\\).</p>"
+  },
+  {
+    "id": "X017930N00022",
+    "start": 153,
+    "end": 154,
+    "name": "Matrix.applyFun",
+    "kind": "Definition",
+    "title": "A function of a matrix by spectral interpolation",
+    "body": "<p>Let \\(T\\) be a finite square matrix over a field \\(K\\) and \\(f:K\\to K\\) any function. Let \\(p_f\\) be the Lagrange interpolation polynomial at the distinct elements of \\(\\operatorname{Spec}_K(T)\\) with values \\(f(a)\\). Define \\(f[T]=p_f(T)\\). For an empty spectrum the interpolation sum is zero. This construction requires no diagonalizability assumption.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017930N00023",
+    "start": 156,
+    "end": 157,
+    "name": "Matrix.applyFun_mem_adjoin",
+    "kind": "Theorem",
+    "title": "Spectral interpolation lies in the generated algebra",
+    "body": "<p>For any finite square matrix \\(T\\) over \\(K\\) and \\(f:K\\to K\\), one has \\(f[T]\\in K[T]\\), where \\(K[T]\\) is the matrix algebra generated by \\(T\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00022\">definition</a> the matrix is a polynomial in \\(T\\), and the generated algebra contains every scalar combination of powers of \\(T\\).</p>"
+  },
+  {
+    "id": "X017930N00024",
+    "start": 159,
+    "end": 166,
+    "name": "Matrix.applyFun_mulVec_of_mulVec_eq_smul",
+    "kind": "Theorem",
+    "title": "The action of an interpolated function on an eigenvector",
+    "body": "<p>Let \\(T\\) be a finite square matrix over \\(K\\) and \\(Tv=av\\). Then for any \\(f:K\\to K\\), \\(f[T]v=f(a)v\\).</p>",
+    "proof": "<p>The claim holds for \\(v=0\\). Otherwise \\(a\\) belongs to the spectrum by <a href=\"#X013190N00012\">the eigenvector criterion</a>. By <a href=\"#X013190N00011\">polynomial evaluation on an eigenvector</a>, the left side is \\(p_f(a)v\\), where \\(p_f\\) is the <a href=\"#X017930N00022\">interpolation polynomial</a>. At the node \\(a\\) this polynomial has value \\(f(a)\\).</p>"
+  },
+  {
+    "id": "X017930N00025",
+    "start": 168,
+    "end": 170,
+    "name": "Matrix.applyFun_mulVec_mem_of_invariant",
+    "kind": "Theorem",
+    "title": "Invariance under interpolated functions",
+    "body": "<p>Let \\(T\\) act on the finite coordinate space \\(K^I\\) and \\(U\\subseteq K^I\\) be a \\(T\\)-stable subspace. Then \\(f[T]v\\in U\\) for every \\(v\\in U\\) and \\(f:K\\to K\\).</p>",
+    "proof": "<p>By <a href=\"#X017930N00023\">algebra membership</a>, \\(f[T]\\) belongs to the algebra generated by \\(T\\). The <a href=\"#X013190N00009\">stability theorem for one generator</a> therefore gives preservation of \\(U\\).</p>"
+  },
+  {
+    "id": "X017930N00026",
+    "start": 172,
+    "end": 174,
+    "name": "Matrix.applyFun_conjDiagonal",
+    "kind": "Theorem",
+    "title": "Interpolation on a conjugated diagonal matrix",
+    "body": "<p>For finite \\(I\\), \\(P\\in\\mathrm{GL}_I(K)\\), \\(d\\in K^I\\) and \\(f:K\\to K\\),</p><div class=\"formula\">\\(f[D_P(d)]=D_P(f\\circ d).\\)</div>",
+    "proof": "<p>Each column \\(p_i\\) of \\(P\\) satisfies <a href=\"#X017930N00016\">the eigenvector identity</a>. By <a href=\"#X017930N00024\">interpolation on eigenvectors</a>, \\(f[D_P(d)]p_i=f(d_i)p_i\\). The <a href=\"#X017930N00017\">column criterion</a> proves the equality.</p>"
+  },
+  {
+    "id": "X017930N00027",
+    "start": 176,
+    "end": 177,
+    "name": "Matrix.eigenProj",
+    "kind": "Definition",
+    "title": "The spectral indicator matrix",
+    "body": "<p>For a finite square matrix \\(T\\) over \\(K\\) and \\(a\\in K\\), define \\(\\Pi_a(T)=\\mathbf 1_{\\{a\\}}[T]\\) by <a href=\"#X017930N00022\">spectral interpolation</a>. This uses the function equal to one at \\(a\\) and zero elsewhere. For a diagonalizable \\(T\\) it will give the projector onto the \\(a\\)-eigenspace.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017930N00028",
+    "start": 179,
+    "end": 181,
+    "name": "Matrix.eigenProj_mulVec_of_mulVec_eq",
+    "kind": "Theorem",
+    "title": "Selecting a single eigenspace",
+    "body": "<p>For a square matrix \\(T\\) of finite size over \\(K\\) and \\(Tv=av\\), the <a href=\"#X017930N00027\">indicator matrix</a> \\(\\Pi_b(T)\\) sends \\(v\\) to \\(v\\) when \\(a=b\\) and to zero otherwise.</p>",
+    "proof": "<p>Apply <a href=\"#X017930N00024\">the interpolation identity</a> with the characteristic function of \\(\\{b\\}\\). Its value at \\(a\\) is one or zero according as \\(a=b\\) or \\(a\\ne b\\).</p>"
+  },
+  {
+    "id": "X017930N00029",
+    "start": 188,
+    "end": 197,
+    "name": "Matrix.IsDiagonalizable.adjoin_applyFun",
+    "kind": "Theorem",
+    "title": "Preserving the generated algebra by an injective spectral function",
+    "body": "<p>Suppose \\(T\\) is <a href=\"#X017930N00002\">diagonalizable</a> over \\(K\\) with eigenvalues in \\(S\\), and \\(f:K\\to K\\) is injective on \\(\\operatorname{Spec}_K(T)\\). Then \\(K[f[T]]=K[T]\\).</p>",
+    "proof": "<p>The inclusion \\(K[f[T]]\\subseteq K[T]\\) follows from <a href=\"#X017930N00023\">polynomial membership</a>. Choose \\(g:K\\to K\\) satisfying \\(g(f(a))=a\\) for \\(a\\) in the spectrum, possible by the restricted injectivity. On every \\(a\\)-eigenvector, applying <a href=\"#X017930N00024\">the interpolation identity</a> twice shows that \\(g[f[T]]\\) acts by \\(g(f(a))=a\\). Thus <a href=\"#X017930N00006\">comparison on eigenspaces</a> gives \\(T=g[f[T]]\\). This belongs to \\(K[f[T]]\\) by <a href=\"#X017930N00023\">the same membership result</a>, proving reverse inclusion.</p>"
+  },
+  {
+    "id": "X017930N00030",
+    "start": 199,
+    "end": 209,
+    "name": "Matrix.IsDiagonalizable.eq_zero_of_forall_trace_mul_applyFun",
+    "kind": "Theorem",
+    "title": "Detecting a diagonalizable matrix by trace pairings",
+    "body": "<p>Let \\(K\\) be a field of characteristic zero and \\(T\\) a finite square matrix diagonalizable over \\(K\\) with eigenvalues in \\(S\\). Suppose for every \\(\\mathbb Q\\)-linear map \\(\\phi:K\\to\\mathbb Q\\), viewed as \\(K\\)-valued by the rational inclusion, one has \\(\\operatorname{tr}(T\\phi[T])=0\\). Then \\(T=0\\).</p>",
+    "proof": "<p>Write \\(T=D_P(d)\\) by <a href=\"#X017930N00020\">diagonalization</a>. The <a href=\"#X017930N00026\">interpolation rule</a>, multiplicativity of <a href=\"#X017930N00011\">the conjugated diagonal map</a> and <a href=\"#X017930N00014\">the trace formula</a> give</p><div class=\"formula\">\\(\\sum_i\\phi(d_i)d_i=0.\\)</div><p>Apply the same rational linear functional \\(\\phi\\) to obtain \\(\\sum_i\\phi(d_i)^2=0\\) in \\(\\mathbb Q\\). Each square is nonnegative, so every \\(\\phi(d_i)=0\\). Since the rational dual separates points of \\(K\\), every \\(d_i=0\\). Therefore \\(T=0\\).</p>"
+  },
+  {
+    "id": "X017930N00031",
+    "start": 211,
+    "end": 239,
+    "name": "Matrix.IsDiagonalizable.mem_adjoin_of_commute",
+    "kind": "Theorem",
+    "title": "Recovering a diagonalizable matrix from a commuting matrix",
+    "body": "<p>Let \\(K\\) be algebraically closed, \\(T\\) diagonalizable over \\(K\\) with eigenvalues in \\(S\\), and \\(M\\) a matrix of the same finite size commuting with \\(T\\). Suppose \\(f:K\\to K\\) satisfies \\(a=f(\\mu)\\) whenever \\(v\\ne0\\) has \\(Tv=av\\) and \\(Mv=\\mu v\\). Then \\(T\\in K[M]\\).</p>",
+    "proof": "<p>For each spectral value \\(a\\) of \\(T\\), commutation makes \\(V_a=E_a(T)\\) stable under \\(M\\). Let \\(g_a\\) be the restriction and \\(q_a\\) its characteristic polynomial. Each root \\(\\mu\\) of \\(q_a\\) yields a nonzero eigenvector of \\(g_a\\) in \\(V_a\\), hence \\(a=f(\\mu)\\). Thus \\(q_a\\) and \\(q_{a'}\\) for \\(a\\ne a'\\) have no common root. Since \\(K\\) is algebraically closed they are coprime.</p><p>Cayley–Hamilton gives \\(q_a(g_a)=0\\). The inclusion \\(V_a\\to K^I\\) intertwines \\(g_a\\) with \\(M\\), so by <a href=\"#X013190N00001\">polynomial intertwining</a> and <a href=\"#X013190N00003\">the matrix action identity</a>, \\(q_a(M)\\) kills \\(V_a\\). The Chinese remainder theorem for the finitely many pairwise coprime ideals \\((q_a)\\) gives \\(p\\in K[X]\\) with \\(p-a\\in(q_a)\\) for each \\(a\\). Write \\(p=a+r_a q_a\\). Then \\(p(M)v=av=Tv\\) for \\(v\\in V_a\\). By <a href=\"#X017930N00006\">comparison on eigenspaces</a>, \\(p(M)=T\\), giving the assertion.</p>"
+  },
+  {
+    "id": "X017930N00032",
+    "start": 241,
+    "end": 244,
+    "name": "Matrix.IsDiagonalizable.sum_smul_eigenProj",
+    "kind": "Theorem",
+    "title": "Recovering the matrix from its spectral projectors",
+    "body": "<p>If \\(T\\) is diagonalizable over \\(K\\) with eigenvalues in \\(S\\), then</p><div class=\"formula\">\\(T=\\sum_{a\\in\\operatorname{Spec}_K(T)}a\\,\\Pi_a(T).\\)</div>",
+    "proof": "<p>For \\(Tv=bv\\) with \\(b\\) spectral, <a href=\"#X017930N00028\">the indicator formula</a> makes every summand vanish on \\(v\\) except that at \\(a=b\\). The surviving term is \\(bv=Tv\\). By <a href=\"#X017930N00006\">comparison on eigenspaces</a> the two matrices agree.</p>"
+  },
+  {
+    "id": "X017930N00033",
+    "start": 246,
+    "end": 249,
+    "name": "Matrix.IsDiagonalizable.isIdempotentElem_eigenProj",
+    "kind": "Theorem",
+    "title": "Idempotence of spectral projectors",
+    "body": "<p>For any finite square matrix \\(T\\) diagonalizable with eigenvalues in \\(S\\) over \\(K\\) and \\(a\\in K\\), the <a href=\"#X017930N00027\">indicator matrix</a> satisfies \\(\\Pi_a(T)^2=\\Pi_a(T)\\).</p>",
+    "proof": "<p>On any \\(b\\)-eigenvector, <a href=\"#X017930N00028\">the selection rule</a> gives the identity action for \\(a=b\\) and zero action otherwise. Either action agrees with its square. Apply <a href=\"#X017930N00006\">comparison on eigenspaces</a> to conclude on the whole space.</p>"
+  }
+]

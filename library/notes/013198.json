@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X013198N00001",
+    "start": 12,
+    "end": 12,
+    "name": "Matrix.rowNorm",
+    "kind": "Definition",
+    "title": "The sum of the houses in a row",
+    "body": "<p>For \\(A=(a_{jk})\\) over \\(\\mathcal O_K\\) with finitely many columns, define the norm of row \\(j\\) by \\(r_j(A)=\\sum_k H(a_{jk})\\), where \\(H\\) is the house in the number field \\(K\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013198N00002",
+    "start": 14,
+    "end": 14,
+    "name": "Matrix.hadamardSize",
+    "kind": "Definition",
+    "title": "Logarithmic Hadamard size",
+    "body": "<p>When \\(A\\) also has finitely many rows, put \\(\\mathcal H(A)=\\sum_j\\log(1+r_j(A))\\) using <a href=\"#X013198N00001\">the row norms</a>. The added unit gives a zero contribution for each zero row.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013198N00003",
+    "start": 17,
+    "end": 17,
+    "name": "Matrix.rowNorm_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegative row norms",
+    "body": "<p>For every row \\(j\\) of an integral matrix with finitely many columns, \\(r_j(A)\\ge0\\).</p>",
+    "proof": "<p>Every house is nonnegative, so the <a href=\"#X013198N00001\">sum along a row</a> is nonnegative.</p>"
+  },
+  {
+    "id": "X013198N00004",
+    "start": 19,
+    "end": 20,
+    "name": "Matrix.hadamardSize_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegative Hadamard size",
+    "body": "<p>For a finite matrix over \\(\\mathcal O_K\\) one has \\(\\mathcal H(A)\\ge0\\).</p>",
+    "proof": "<p>By <a href=\"#X013198N00003\">nonnegativity of each row norm</a>, \\(1+r_j(A)\\ge1\\). Its logarithm is nonnegative, as is the <a href=\"#X013198N00002\">sum</a> of these terms.</p>"
+  },
+  {
+    "id": "X013198N00005",
+    "start": 23,
+    "end": 25,
+    "name": "Matrix.hadamardSize_le",
+    "kind": "Theorem",
+    "title": "Bounding the size row by row",
+    "body": "<p>Let \\(c_j\\in\\mathbb R\\) satisfy \\(r_j(A)\\le c_j\\) for every row of a finite matrix \\(A\\) over \\(\\mathcal O_K\\). Then \\(\\mathcal H(A)\\le\\sum_j\\log(1+c_j)\\).</p>",
+    "proof": "<p>By <a href=\"#X013198N00003\">nonnegativity</a>, \\(0&lt;1+r_j(A)\\le1+c_j\\). Monotonicity of logarithm on the positive reals bounds each term of the <a href=\"#X013198N00002\">Hadamard size</a>. Sum these bounds.</p>"
+  },
+  {
+    "id": "X013198N00006",
+    "start": 29,
+    "end": 29,
+    "name": "Matrix.rowNorm_zero",
+    "kind": "Theorem",
+    "title": "Rows of the zero matrix",
+    "body": "<p>Every row of the zero matrix with finitely many columns satisfies \\(r_j(0)=0\\).</p>",
+    "proof": "<p>All its entries have house zero, so their <a href=\"#X013198N00001\">row sum</a> vanishes.</p>"
+  },
+  {
+    "id": "X013198N00007",
+    "start": 31,
+    "end": 32,
+    "name": "Matrix.rowNorm_one",
+    "kind": "Theorem",
+    "title": "Rows of the identity matrix",
+    "body": "<p>For a finite square identity matrix over \\(\\mathcal O_K\\) one has \\(r_j(1)=1\\) at every row \\(j\\).</p>",
+    "proof": "<p>The diagonal entry is one and has house one. Every other entry is zero and contributes zero to the <a href=\"#X013198N00001\">row sum</a>.</p>"
+  },
+  {
+    "id": "X013198N00008",
+    "start": 34,
+    "end": 36,
+    "name": "Matrix.rowNorm_fromCols",
+    "kind": "Theorem",
+    "title": "Joining two blocks of columns",
+    "body": "<p>Let \\(A,B\\) over \\(\\mathcal O_K\\) have the same row index set and finite column sets. Then \\(r_j([A\\ B])=r_j(A)+r_j(B)\\) for each \\(j\\).</p>",
+    "proof": "<p>The columns of the concatenated matrix are indexed by the disjoint union of the two column sets. Splitting the <a href=\"#X013198N00001\">defining sum</a> over these two subsets gives the stated addition.</p>"
+  },
+  {
+    "id": "X013198N00009",
+    "start": 38,
+    "end": 44,
+    "name": "Matrix.rowNorm_mul_le",
+    "kind": "Theorem",
+    "title": "A matrix product estimate",
+    "body": "<p>Let \\(A=(a_{jk})\\) and \\(W=(w_{ki})\\) over \\(\\mathcal O_K\\) have compatible indices and finite column sets. If \\(r_k(W)\\le c_k\\) for all \\(k\\), then</p><div class=\"formula\">\\(r_j(AW)\\le\\sum_k H(a_{jk})c_k\\quad\\text{for every }j.\\)</div>",
+    "proof": "<p>Expand the entries of \\(AW\\). By the triangle inequality and submultiplicativity of the house,</p><div class=\"formula\">\\(\\begin{aligned}r_j(AW)&amp;=\\sum_i H\\left(\\sum_k a_{jk}w_{ki}\\right)\\\\&amp;\\le\\sum_i\\sum_k H(a_{jk})H(w_{ki})=\\sum_k H(a_{jk})r_k(W).\\end{aligned}\\)</div><p>All sums are finite. Each \\(H(a_{jk})\\ge0\\), so replacing \\(r_k(W)\\) by \\(c_k\\) proves the estimate.</p>"
+  }
+]

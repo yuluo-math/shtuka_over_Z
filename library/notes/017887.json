@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X017887N00001",
+    "start": 15,
+    "end": 17,
+    "name": "Science.CampbellHausdorff.letterMatrix",
+    "kind": "Definition",
+    "title": "A matrix for a single letter",
+    "body": "<p>For a Boolean word \\(w\\) of length \\(d\\) and a letter \\(b\\in\\{0,1\\}\\), define a real matrix \\(A_b(w)\\) on positions \\(0,\\ldots,d\\) by</p><div class=\"formula\">\\(A_b(w)_{ij}=\\mathbf1_{\\{j=i+1,\\ i&lt;d,\\ w_i=b\\}}.\\)</div><p>A nonzero entry advances one position along \\(w\\) precisely when the required letter is present. This realizes letter matching by matrix multiplication.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017887N00002",
+    "start": 19,
+    "end": 47,
+    "name": "Science.CampbellHausdorff.prod_letterMatrix_apply",
+    "kind": "Theorem",
+    "title": "Matrix products detect a prescribed substring",
+    "body": "<p>For words \\(w,v\\) over \\(\\{0,1\\}\\) put \\(A_v(w)=\\prod_{b\\text{ in }v}A_b(w)\\) in word order. For \\(0\\le i,j\\le\\operatorname{length}(w)\\), its \\((i,j)\\) entry is one exactly when \\(j=i+\\operatorname{length}(v)\\) and \\(v\\) is a prefix of \\(w\\) after dropping the first \\(i\\) letters. Otherwise the entry is zero.</p>",
+    "proof": "<p>Induct on \\(v\\) for all starting positions. The empty product is the identity and the empty word is always a prefix, so the condition reduces to \\(i=j\\). For a head \\(b\\) followed by \\(v'\\), row \\(i\\) of <a href=\"#X017887N00001\">the first matrix</a> is zero if \\(i\\) is already the final position. There the available suffix is empty as well. Otherwise only the intermediate index \\(i+1\\) can contribute, and it does so only if \\(w_i=b\\). Apply induction at \\(i+1\\) to \\(v'\\). The remaining prefix condition and the head match together say precisely that \\(v\\) is a prefix at \\(i\\), with endpoint \\(i+1+\\operatorname{length}(v')=i+\\operatorname{length}(v)\\).</p>"
+  },
+  {
+    "id": "X017887N00003",
+    "start": 49,
+    "end": 52,
+    "name": "Science.CampbellHausdorff.basisFreeMonoid_apply",
+    "kind": "Theorem",
+    "title": "The word basis of a free algebra",
+    "body": "<p>In the free associative \\(\\mathbb Q\\)-algebra on Boolean generators \\(\\iota(0),\\iota(1)\\), the basis element indexed by a word \\(v\\) of the free monoid is the ordered product of its generators, one per letter of \\(v\\).</p>",
+    "proof": "<p>Under the canonical identification with the monoid algebra of the free monoid, a word basis vector is the image of the monoid element under the multiplicative extension of the generator map. Evaluating that extension on the list of letters gives their ordered product, with the empty word giving the unit.</p>"
+  },
+  {
+    "id": "X017887N00004",
+    "start": 54,
+    "end": 83,
+    "name": "Science.CampbellHausdorff.freeAlgebra_ext",
+    "kind": "Theorem",
+    "title": "Real matrices separate rational noncommutative polynomials",
+    "body": "<p>Let \\(F\\) be the free associative \\(\\mathbb Q\\)-algebra on two Boolean generators. If \\(P,Q\\in F\\) satisfy \\(g(P)=g(Q)\\) for every natural \\(n\\) and every \\(\\mathbb Q\\)-algebra map \\(g:F\\to M_n(\\mathbb R)\\), then \\(P=Q\\).</p>",
+    "proof": "<p>Fix a word \\(w\\) of length \\(d\\). By freeness define \\(g_w\\) sending generator \\(b\\) to <a href=\"#X017887N00001\">the letter matrix</a> \\(A_b(w)\\) of size \\(d+1\\). For the <a href=\"#X017887N00003\">basis element</a> of a word \\(v\\), the \\((0,d)\\) entry of its image is one exactly when \\(v\\) has length \\(d\\) and is a prefix of \\(w\\), by <a href=\"#X017887N00002\">the product formula</a>. These two conditions are equivalent to \\(v=w\\). Otherwise the entry is zero.</p><p>Thus on every basis element the rational linear functional given by taking this matrix entry agrees with extraction of the coefficient of \\(w\\) followed by \\(\\mathbb Q\\hookrightarrow\\mathbb R\\). By linearity they agree on all of \\(F\\). The hypothesis for \\(g_w\\) and injectivity of the scalar embedding identify the two rational coefficients of \\(w\\). Varying \\(w\\) gives equality in the word basis.</p>"
+  },
+  {
+    "id": "X017887N00005",
+    "start": 86,
+    "end": 90,
+    "name": "Science.CampbellHausdorff.logTerm_eq_dynkinTerm_matrix",
+    "kind": "Theorem",
+    "title": "The rational identity on real matrices",
+    "body": "<p>For real square matrices \\(x,y\\) of any common size and \\(m\\ge0\\), \\(L_m^{\\mathbb Q}(x,y)=D_m^{\\mathbb Q}(x,y)\\) with commutator bracket.</p>",
+    "proof": "<p>Equip the real matrix algebra with the operator norm from the maximum norm. It is complete by finite dimensionality over \\(\\mathbb R\\). By <a href=\"#X008609N00025\">scalar independence for the logarithm</a> and <a href=\"#X008609N00012\">for Dynkin terms</a>, the two rational expressions equal their real versions. These agree by <a href=\"#X015559N00007\">the Banach algebra identity</a>.</p>"
+  },
+  {
+    "id": "X017887N00006",
+    "start": 92,
+    "end": 99,
+    "name": "Science.CampbellHausdorff.logTerm_eq_dynkinTerm_rat",
+    "kind": "Theorem",
+    "title": "The coefficient identity over the rationals",
+    "body": "<p>For every associative \\(\\mathbb Q\\)-algebra \\(B\\) with commutator bracket, \\(x,y\\in B\\) and \\(m\\ge0\\), one has \\(L_m^{\\mathbb Q}(x,y)=D_m^{\\mathbb Q}(x,y)\\).</p>",
+    "proof": "<p>First use the two generators \\(\\iota(1),\\iota(0)\\) in the free algebra over \\(\\mathbb Q\\). Under every homomorphism to real matrices, <a href=\"#X008609N00024\">logarithmic terms</a> and <a href=\"#X008609N00021\">Dynkin terms</a> map to the same expressions on the generator images. By <a href=\"#X017887N00005\">the matrix identity</a> those agree. Thus <a href=\"#X017887N00004\">separation by matrices</a> proves equality in the free algebra. Apply the unique algebra map sending \\(\\iota(1)\\) to \\(x\\) and \\(\\iota(0)\\) to \\(y\\). The two naturality formulas give the desired identity in \\(B\\).</p>"
+  },
+  {
+    "id": "X017887N00007",
+    "start": 101,
+    "end": 104,
+    "name": "Science.CampbellHausdorff.logTerm_eq_dynkinTerm",
+    "kind": "Theorem",
+    "title": "The coefficient identity in characteristic zero",
+    "body": "<p>Let \\(K\\) be a field of characteristic zero, \\(B\\) a \\(K\\)-algebra and \\(x,y\\in B\\). For every \\(m\\ge0\\), with the commutator bracket on \\(B\\),</p><div class=\"formula\">\\(L_m^K(x,y)=D_m^K(x,y).\\)</div>",
+    "proof": "<p>The composite \\(\\mathbb Q\\hookrightarrow K\\to B\\) makes \\(B\\) a rational algebra. Apply <a href=\"#X017887N00006\">the rational identity</a> with this structure. By <a href=\"#X008609N00025\">logarithmic scalar independence</a> and <a href=\"#X008609N00012\">Dynkin scalar independence</a> its two sides agree with their \\(K\\)-versions.</p>"
+  }
+]

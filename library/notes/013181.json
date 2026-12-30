@@ -1,12 +1,292 @@
 [
   {
+    "id": "X013181N00001",
+    "start": 14,
+    "end": 15,
+    "name": "LaurentSeries.algebraMap_eq_hahnSeriesC",
+    "kind": "Theorem",
+    "title": "Constants in a Laurent series ring",
+    "body": "<p>For a commutative ring \\(R\\) the structure map \\(\\iota_R\\colon R\\to R((X))\\) sends \\(a\\) to the constant Hahn series \\(C(a)\\), with coefficient \\(a\\) at zero and all other coefficients zero.</p>",
+    "proof": "<p>The algebra structure uses the coefficient structure map \\(R\\to R\\) followed by the Hahn series constant inclusion. The first map is the identity, giving \\(C(a)\\).</p>"
+  },
+  {
+    "id": "X013181N00002",
+    "start": 17,
+    "end": 18,
+    "name": "LaurentSeries.smul_eq_algebraMap_mul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication by a constant series",
+    "body": "<p>For a commutative ring \\(R\\), \\(a\\in R\\) and \\(f\\in R((X))\\) one has \\(af=\\iota_R(a)f\\), where the left action multiplies coefficients by \\(a\\).</p>",
+    "proof": "<p>By <a href=\"#X013181N00001\">the structure map formula</a> the right side is \\(C(a)f\\). In the convolution at degree \\(n\\) the only possibly nonzero contribution is \\(a[X^n]f\\), the coefficient of the scalar multiple.</p>"
+  },
+  {
+    "id": "X013181N00003",
+    "start": 20,
+    "end": 23,
+    "name": "LaurentSeries.isScalarTower_algebra_self",
+    "kind": "Instance",
+    "title": "Successive scalar and Laurent series multiplication",
+    "body": "<p>Let \\(R\\) be commutative and \\(L=R((X))\\). The algebra action of \\(R\\) on \\(L\\), the multiplication action of \\(L\\) on itself and the coefficient action of \\(R\\) on \\(L\\) form a scalar tower. Thus for \\(a\\in R\\), \\(f,g\\in L\\) one has \\((\\iota_R(a)f)g=a(fg)\\) with coefficient action on the right.</p>",
+    "proof": "<p>By <a href=\"#X013181N00002\">compatibility with constants</a>, the right side equals \\(\\iota_R(a)(fg)\\). The equality is associativity in \\(L\\).</p>"
+  },
+  {
+    "id": "X013181N00004",
+    "start": 25,
+    "end": 29,
+    "name": "LaurentSeries.isScalarTower_algebra_of_tower",
+    "kind": "Instance",
+    "title": "Extending a scalar tower to Laurent series",
+    "body": "<p>Let \\(R,S,T\\) be commutative rings with compatible algebra structures \\(R\\to S\\to T\\) and \\(R\\to T\\). Then \\(R\\to S\\to T((X))\\) is a scalar tower for the induced algebra structures.</p>",
+    "proof": "<p>The two images of \\(a\\in R\\) in \\(T((X))\\) are constant series with coefficients its direct image in \\(T\\) and its image through \\(S\\). Those coefficients agree by the given tower, so the structure maps agree and the actions are compatible.</p>"
+  },
+  {
+    "id": "X013181N00005",
+    "start": 31,
+    "end": 32,
+    "name": "LaurentSeries.isUnit_single_one",
+    "kind": "Theorem",
+    "title": "Every integral power of the variable is a unit",
+    "body": "<p>For any commutative ring \\(R\\) and integer \\(m\\), the Laurent monomial \\(X^m\\) with coefficient one is a unit of \\(R((X))\\).</p>",
+    "proof": "<p>Multiplication of single terms adds their exponents and multiplies their coefficients. Hence \\(X^m X^{-m}=X^0=1\\).</p>"
+  },
+  {
+    "id": "X013181N00006",
+    "start": 34,
+    "end": 42,
+    "name": "LaurentSeries.coeff_mul_eq_sum_Icc",
+    "kind": "Theorem",
+    "title": "A finite convolution interval",
+    "body": "<p>Let \\(f,g\\in R((X))\\) over a commutative ring. Write \\(f_k=[X^k]f\\) and \\(g_k=[X^k]g\\). Suppose \\(f_k=0\\) for \\(k&lt;a\\) and \\(g_k=0\\) for \\(k&lt;b\\), where \\(a,b\\in\\mathbf Z\\). Then for every integer \\(m\\),</p><div class=\"formula\">\\([X^m](fg)=\\sum_{k=a}^{m-b}f_k g_{m-k},\\)</div><p>with an empty sum when \\(a&gt;m-b\\).</p>",
+    "proof": "<p>In the Hahn series convolution, each nonzero summand indexed by a pair \\((k,j)\\) has \\(k+j=m\\), \\(k\\ge a\\) and \\(j\\ge b\\). Projection to \\(k\\) is injective and gives an index in the displayed interval. Conversely a nonzero product there comes from the support pair \\((k,m-k)\\). The remaining zero terms do not affect the sum.</p>"
+  },
+  {
+    "id": "X013181N00007",
+    "start": 44,
+    "end": 50,
+    "name": "LaurentSeries.exists_eq_single_mul_coe",
+    "kind": "Theorem",
+    "title": "Factoring off a lower exponent bound",
+    "body": "<p>Let \\(R\\) be commutative and \\(f\\in R((X))\\). If \\([X^n]f=0\\) for every \\(n&lt;m\\) with \\(m\\in\\mathbf Z\\), some \\(g\\in R[[X]]\\) satisfies \\(f=X^mg\\) in \\(R((X))\\).</p>",
+    "proof": "<p>Define \\([X^j]g=[X^{j+m}]f\\) for \\(j\\ge0\\). Multiplication by \\(X^m\\) shifts the coefficients to degree \\(j+m\\), recovering all coefficients at and above \\(m\\). Both series vanish in smaller degrees by construction and hypothesis.</p>"
+  },
+  {
+    "id": "X013181N00008",
+    "start": 52,
+    "end": 55,
+    "name": "LaurentSeries.order_eq_of_coeff",
+    "kind": "Theorem",
+    "title": "Reading the order from the first nonzero term",
+    "body": "<p>Suppose \\(f\\in R((X))\\) over a commutative ring has \\([X^n]f=0\\) for \\(n&lt;m\\) and \\([X^m]f\\ne0\\). Then \\(\\operatorname{ord}f=m\\).</p>",
+    "proof": "<p>The coefficient at \\(m\\) is nonzero, so \\(f\\ne0\\) and the least exponent in its support is at most \\(m\\). Vanishing below \\(m\\) gives the reverse inequality.</p>"
+  },
+  {
     "id": "X013181N00009",
     "start": 57,
     "end": 63,
     "name": "LaurentSeries.valuation_eq_exp_neg_order",
     "kind": "Theorem",
     "title": "The valuation of a nonzero Laurent series",
-    "body": "<p>Let f be a nonzero Laurent series over a field F. In the multiplicative value group convention of this file,</p><div class=\"formula\">v(f) = exp(−ord(f)).</div>",
-    "proof": "<p>Since v(f) is nonzero, write v(f) = exp(−D) for an integer D by taking the negative of its value-group logarithm. For an integer m, the inequality m ≤ ord(f) is equivalent to vanishing of all coefficients below m. The valuation criterion for these same coefficients makes this equivalent to m ≤ D. The two integers have the same lower bounds, so D = ord(f).</p>"
+    "body": "<p>For a field \\(F\\) and nonzero \\(f\\in F((X))\\), the multiplicative valuation satisfies \\(v(f)=\\exp(-\\operatorname{ord} f)\\). Here \\(\\exp\\) writes the ordered additive group \\(\\mathbf Z\\) multiplicatively in the value group with zero adjoined.</p>",
+    "proof": "<p>Since \\(v(f)\\ne0\\), write it as \\(\\exp(-D)\\) with \\(D=-\\log v(f)\\in\\mathbf Z\\). For any \\(m\\in\\mathbf Z\\), the lower bound \\(m\\le\\operatorname{ord}f\\) is equivalent to the vanishing of all coefficients below \\(m\\). By the coefficient description of the valuation this is equivalent to \\(v(f)\\le\\exp(-m)\\), or \\(m\\le D\\). The two integers have the same lower bounds, so \\(\\operatorname{ord}f=D\\).</p>"
+  },
+  {
+    "id": "X013181N00010",
+    "start": 65,
+    "end": 66,
+    "name": "LaurentSeries.ringHom_ext",
+    "kind": "Theorem",
+    "title": "Determining homomorphisms from a Laurent series ring",
+    "body": "<p>Let \\(R,S\\) be commutative rings and \\(\\sigma,\\tau\\colon R((X))\\to S\\) ring homomorphisms. If they agree on the embedded \\(R[[X]]\\), then \\(\\sigma=\\tau\\).</p>",
+    "proof": "<p>The Laurent series ring is the localization of \\(R[[X]]\\) at powers of \\(X\\). Equivalently, by <a href=\"#X013181N00007\">shifting exponents</a>, each Laurent series is \\(X^{-n}g\\) with \\(n\\ge0\\) and \\(g\\in R[[X]]\\). The maps agree on \\(g\\) and on \\(X^n\\), hence also on its inverse by uniqueness. They agree on every such fraction.</p>"
+  },
+  {
+    "id": "X013181N00011",
+    "start": 68,
+    "end": 73,
+    "name": "LaurentSeries.mapRingHom",
+    "kind": "Definition",
+    "title": "The induced map on Laurent series",
+    "body": "<p>For a homomorphism \\(e\\colon R\\to S\\) of commutative rings, define \\(e_*\\colon R((X))\\to S((X))\\) by sending \\(\\sum_n a_nX^n\\) to \\(\\sum_n e(a_n)X^n\\).</p>",
+    "proof": "<p>The support can only shrink since \\(e(0)=0\\). The coefficient formula preserves zero, one and sums. In a product the <a href=\"#X013181N00006\">convolution interval</a> may be taken the same before and after mapping because the same lower bounds hold. Preservation of finite sums and products by \\(e\\) then gives multiplicativity.</p>"
+  },
+  {
+    "id": "X013181N00012",
+    "start": 76,
+    "end": 77,
+    "name": "LaurentSeries.coeff_mapRingHom",
+    "kind": "Theorem",
+    "title": "Coefficients after changing rings",
+    "body": "<p>For \\(e\\colon R\\to S\\) a homomorphism of commutative rings, \\(f\\in R((X))\\) and \\(n\\in\\mathbf Z\\), \\([X^n](e_*f)=e([X^n]f)\\).</p>",
+    "proof": "<p>This is the value in degree \\(n\\) of the <a href=\"#X013181N00011\">coefficientwise construction</a>.</p>"
+  },
+  {
+    "id": "X013181N00013",
+    "start": 80,
+    "end": 80,
+    "name": "LaurentSeries.mapRingHom_id",
+    "kind": "Theorem",
+    "title": "Identity on coefficients",
+    "body": "<p>For any commutative ring \\(R\\) and \\(f\\in R((X))\\), the map induced by the identity of \\(R\\) fixes \\(f\\).</p>",
+    "proof": "<p>By the <a href=\"#X013181N00012\">coefficient formula</a> every coefficient is unchanged. Equality of Laurent series follows.</p>"
+  },
+  {
+    "id": "X013181N00014",
+    "start": 83,
+    "end": 86,
+    "name": "LaurentSeries.mapRingHom_single",
+    "kind": "Theorem",
+    "title": "Image of a single Laurent term",
+    "body": "<p>For a homomorphism \\(e\\colon R\\to S\\) of commutative rings, \\(n\\in\\mathbf Z\\) and \\(a\\in R\\), one has \\(e_*(aX^n)=e(a)X^n\\).</p>",
+    "proof": "<p>At degree \\(n\\) the <a href=\"#X013181N00012\">mapped coefficient</a> is \\(e(a)\\). Every other coefficient is \\(e(0)=0\\).</p>"
+  },
+  {
+    "id": "X013181N00015",
+    "start": 88,
+    "end": 91,
+    "name": "LaurentSeries.mapRingHom_algebraMap",
+    "kind": "Theorem",
+    "title": "Compatibility with the structure map",
+    "body": "<p>For a homomorphism \\(e\\colon R\\to S\\) of commutative rings and \\(a\\in R\\) one has \\(e_*(\\iota_R(a))=\\iota_S(e(a))\\).</p>",
+    "proof": "<p>Both structure maps are <a href=\"#X013181N00001\">constant inclusions</a>. Apply <a href=\"#X013181N00014\">the single term formula</a> at exponent zero.</p>"
+  },
+  {
+    "id": "X013181N00016",
+    "start": 93,
+    "end": 95,
+    "name": "LaurentSeries.mapRingHom_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of coefficient extension",
+    "body": "<p>If a ring homomorphism \\(e\\colon R\\to S\\) of commutative rings is injective, the induced map \\(e_*\\colon R((X))\\to S((X))\\) is injective.</p>",
+    "proof": "<p>An equality \\(e_*f=e_*g\\) implies equality of the images of each pair of corresponding coefficients by <a href=\"#X013181N00012\">coefficient extraction</a>. Injectivity of \\(e\\) gives equality of the original coefficients and therefore of the series.</p>"
+  },
+  {
+    "id": "X013181N00017",
+    "start": 97,
+    "end": 103,
+    "name": "LaurentSeries.order_mapRingHom",
+    "kind": "Theorem",
+    "title": "Order under injective coefficient extension",
+    "body": "<p>For an injective homomorphism \\(e\\colon R\\to S\\) of commutative rings and every \\(f\\in R((X))\\), \\(\\operatorname{ord}(e_*f)=\\operatorname{ord}f\\).</p>",
+    "proof": "<p>For \\(f=0\\) both series are zero and the two orders agree. Otherwise let \\(m=\\operatorname{ord}f\\). The <a href=\"#X013181N00012\">coefficient formula</a> gives vanishing below \\(m\\), and injectivity makes the coefficient at \\(m\\) nonzero. Apply the <a href=\"#X013181N00008\">first term criterion</a>.</p>"
+  },
+  {
+    "id": "X013181N00018",
+    "start": 105,
+    "end": 124,
+    "name": "LaurentSeries.twist",
+    "kind": "Definition",
+    "title": "Twisting by a coefficient map and a unit",
+    "body": "<p>Let \\(\\sigma\\colon R\\to S\\) be a homomorphism of commutative rings and \\(\\mu\\in S^\\times\\). Define a ring homomorphism \\(T_{\\sigma,\\mu}\\colon R((X))\\to S((X))\\) by</p><div class=\"formula\">\\(T_{\\sigma,\\mu}\\left(\\sum_{n\\in\\mathbf Z}a_n X^n\\right)=\\sum_{n\\in\\mathbf Z}\\mu^n\\sigma(a_n)X^n.\\)</div><p>The unit condition permits the negative powers involved in rescaling the variable.</p>",
+    "proof": "<p>The new support is contained in the original support. Coefficientwise additivity and preservation of zero are immediate, and one is preserved since \\(\\mu^0=1\\). For a product take lower bounds \\(a,b\\) on the original supports. These also bound the twisted supports, so use the same <a href=\"#X013181N00006\">convolution interval</a> at degree \\(n\\). Each term in the product of the twists equals</p><div class=\"formula\">\\(\\mu^k\\sigma(f_k)\\mu^{n-k}\\sigma(g_{n-k})=\\mu^n\\sigma(f_k g_{n-k}).\\)</div><p>Summing gives the degree \\(n\\) coefficient of the twist of the product.</p>"
+  },
+  {
+    "id": "X013181N00019",
+    "start": 127,
+    "end": 128,
+    "name": "LaurentSeries.coeff_twist",
+    "kind": "Theorem",
+    "title": "Coefficients of a twist",
+    "body": "<p>For a ring map \\(\\sigma\\colon R\\to S\\) between commutative rings, \\(\\mu\\in S^\\times\\), \\(f\\in R((X))\\) and \\(n\\in\\mathbf Z\\),</p><div class=\"formula\">\\([X^n]T_{\\sigma,\\mu}(f)=\\mu^n\\sigma([X^n]f).\\)</div>",
+    "proof": "<p>The <a href=\"#X013181N00018\">definition of the twist</a> gives this coefficient at each degree.</p>"
+  },
+  {
+    "id": "X013181N00020",
+    "start": 131,
+    "end": 134,
+    "name": "LaurentSeries.twist_single",
+    "kind": "Theorem",
+    "title": "Twist of a Laurent monomial",
+    "body": "<p>For a homomorphism \\(\\sigma\\colon R\\to S\\) of commutative rings, \\(\\mu\\in S^\\times\\), \\(n\\in\\mathbf Z\\) and \\(c\\in R\\), \\(T_{\\sigma,\\mu}(cX^n)=\\mu^n\\sigma(c)X^n\\).</p>",
+    "proof": "<p>By <a href=\"#X013181N00019\">coefficient extraction</a> the coefficient at degree \\(n\\) is \\(\\mu^n\\sigma(c)\\) and all other coefficients vanish since \\(\\sigma(0)=0\\).</p>"
+  },
+  {
+    "id": "X013181N00021",
+    "start": 136,
+    "end": 136,
+    "name": "LaurentSeries.rescale",
+    "kind": "Notation",
+    "title": "Rescaling the Laurent variable",
+    "body": "<p>For a commutative ring \\(R\\) and \\(\\mu\\in R^\\times\\), define the rescaling endomorphism of \\(R((X))\\) by \\(f(X)\\mapsto f(\\mu X)\\). It is the <a href=\"#X013181N00018\">twist</a> \\(T_{\\mathrm{id},\\mu}\\), which leaves constants fixed and multiplies the coefficient in degree \\(n\\) by \\(\\mu^n\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013181N00022",
+    "start": 138,
+    "end": 143,
+    "name": "LaurentSeries.exists_mapRingHom_eq",
+    "kind": "Theorem",
+    "title": "Descending a Laurent series to a coefficient ring",
+    "body": "<p>Let \\(e\\colon R\\to S\\) be an injective homomorphism of commutative rings and \\(f\\in S((X))\\). If every coefficient of \\(f\\) belongs to \\(e(R)\\), there is \\(g\\in R((X))\\) with \\(e_*g=f\\).</p>",
+    "proof": "<p>For each \\(n\\) choose \\(c_n\\) with \\(e(c_n)=[X^n]f\\). By injectivity, \\(c_n=0\\) wherever \\([X^n]f=0\\). Thus the sequence \\((c_n)\\) has support bounded below and defines a Laurent series \\(g\\). The <a href=\"#X013181N00012\">coefficient formula</a> gives the desired equality.</p>"
+  },
+  {
+    "id": "X013181N00023",
+    "start": 145,
+    "end": 147,
+    "name": "LaurentSeries.exists_mapRingHom_subtype_eq",
+    "kind": "Theorem",
+    "title": "Laurent series over a valuation subring",
+    "body": "<p>Let \\(O\\) be a valuation subring of a field \\(F\\). If \\(f\\in F((X))\\) has every coefficient in \\(O\\), then \\(f\\) is the image of some \\(g\\in O((X))\\) under coefficient inclusion.</p>",
+    "proof": "<p>Apply <a href=\"#X013181N00022\">coefficient descent</a> to the injective inclusion \\(O\\hookrightarrow F\\). Each given coefficient is the image of itself regarded as an element of \\(O\\).</p>"
+  },
+  {
+    "id": "X013181N00024",
+    "start": 149,
+    "end": 152,
+    "name": "LaurentSeries.derivative_mapRingHom",
+    "kind": "Theorem",
+    "title": "Differentiation commutes with coefficient maps",
+    "body": "<p>For a homomorphism \\(e\\colon R\\to S\\) of commutative rings and \\(f\\in R((X))\\), \\((e_*f)'=e_*(f')\\).</p>",
+    "proof": "<p>In degree \\(n\\in\\mathbf Z\\) the left side has coefficient \\((n+1)e([X^{n+1}]f)\\) by <a href=\"#X013181N00012\">the coefficient formula</a>. The right side has coefficient \\(e((n+1)[X^{n+1}]f)\\), equal to it because \\(e\\) preserves integer multiples.</p>"
+  },
+  {
+    "id": "X013181N00025",
+    "start": 154,
+    "end": 163,
+    "name": "LaurentSeries.derivative_coe",
+    "kind": "Theorem",
+    "title": "Restriction of Laurent differentiation to power series",
+    "body": "<p>Let \\(R\\) be commutative and \\(g\\in R[[X]]\\). Its derivative after inclusion into \\(R((X))\\) is the inclusion of its formal power series derivative.</p>",
+    "proof": "<p>For \\(n\\ge0\\) both derivatives have coefficient \\((n+1)[X^{n+1}]g\\) in degree \\(n\\). At \\(n=-1\\) the multiplier is zero. For \\(n&lt;-1\\) the coefficient at \\(n+1\\) already vanishes. Thus no negative term is introduced, and all degrees agree.</p>"
+  },
+  {
+    "id": "X013181N00026",
+    "start": 166,
+    "end": 182,
+    "name": "LaurentSeries.hasseDeriv_mul",
+    "kind": "Theorem",
+    "title": "Hasse derivatives of a product",
+    "body": "<p>Let \\(R\\) be commutative, \\(f,g\\in R((X))\\) and \\(n\\in\\mathbf N\\). Define \\(D^{[i]}(X^k)=\\binom{k}{i}X^{k-i}\\) for all integers \\(k\\), using generalized integer binomial coefficients, and extend termwise. Then</p><div class=\"formula\">\\(D^{[n]}(fg)=\\sum_{i+j=n}D^{[i]}f\\,D^{[j]}g.\\)</div>",
+    "proof": "<p>Take lower bounds \\(a,b\\) for the supports of \\(f,g\\). The derivatives of orders \\(i,j\\) have lower bounds \\(a-i,b-j\\). For \\(i+j=n\\) use the <a href=\"#X013181N00006\">finite convolution formula</a> at degree \\(\\ell\\) and shift the summation index by \\(i\\). Writing \\(f_k=[X^k]f\\) and similarly for \\(g\\), the coefficient of this product is</p><div class=\"formula\">\\(\\sum_{k=a}^{\\ell+n-b}\\binom{k}{i}\\binom{\\ell+n-k}{j}f_k g_{\\ell+n-k}.\\)</div><p>Interchange the finite sums in \\(k\\) and \\((i,j)\\). The integer Vandermonde identity gives \\(\\sum_{i+j=n}\\binom{k}{i}\\binom{\\ell+n-k}{j}=\\binom{\\ell+n}{n}\\), also for negative upper indices. Factoring out this common multiplier leaves \\([X^{\\ell+n}](fg)\\). This is exactly the coefficient of the left side at \\(\\ell\\).</p>"
+  },
+  {
+    "id": "X013181N00027",
+    "start": 184,
+    "end": 186,
+    "name": "LaurentSeries.derivative_mul",
+    "kind": "Theorem",
+    "title": "Leibniz rule for Laurent differentiation",
+    "body": "<p>For any commutative ring \\(R\\) and \\(f,g\\in R((X))\\) one has \\((fg)'=fg'+gf'\\).</p>",
+    "proof": "<p>Take \\(n=1\\) in the <a href=\"#X013181N00026\">Hasse product formula</a>. The two splittings are \\((0,1)\\) and \\((1,0)\\), and the corresponding operators are the identity and ordinary derivative. Commute the factors in \\(f'g\\).</p>"
+  },
+  {
+    "id": "X013181N00028",
+    "start": 188,
+    "end": 196,
+    "name": "LaurentSeries.derivation",
+    "kind": "Definition",
+    "title": "The Laurent series derivation",
+    "body": "<p>On \\(R((X))\\) for a commutative ring \\(R\\), let \\(\\delta\\) be the \\(R\\)-derivation given by ordinary formal differentiation, \\(\\delta(\\sum_n a_nX^n)=\\sum_n na_nX^{n-1}\\).</p>",
+    "proof": "<p>The formula is additive and commutes with multiplication of every coefficient by a scalar. This is \\(R\\)-linearity for the algebra structure by <a href=\"#X013181N00002\">the scalar action formula</a>. The derivative of the unit monomial is zero and <a href=\"#X013181N00027\">the Leibniz rule</a> gives the derivation law.</p>"
+  },
+  {
+    "id": "X013181N00029",
+    "start": 199,
+    "end": 199,
+    "name": "LaurentSeries.derivation_apply",
+    "kind": "Theorem",
+    "title": "Applying the Laurent derivation",
+    "body": "<p>For a commutative ring \\(R\\) and \\(f\\in R((X))\\) the <a href=\"#X013181N00028\">Laurent derivation</a> satisfies \\(\\delta(f)=f'\\).</p>",
+    "proof": "<p>Its underlying map is the formal derivative by construction.</p>"
   }
 ]

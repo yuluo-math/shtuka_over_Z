@@ -164,7 +164,14 @@ def run(options):
                             assert row['proof'],('Missing argument for',k)
                             written_proofs+=1
                 assert line==row['start'] or (parts[3] and line<=row['start']), (k,line,row['start'])
-            elif key.startswith('U'):assert int(key[1:7])==i
+            elif key.startswith('U'):
+                assert int(key[1:7])==i
+                if re.fullmatch(r'U\d{6}L\d{6}',key) and row['kind']=='Definition':
+                    # An expression of type Prop defines a proposition. It
+                    # supplies no inhabitant of that proposition.
+                    assert not row['proof'] and int(key[8:])==row['start']
+                    if options.source:
+                        assert re.match(r'\s*example\s*:\s*Prop\s*:=',text.splitlines()[row['start']-1]),k
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
             # A reference label containing a TeX interval can survive the
@@ -247,7 +254,8 @@ def run(options):
         extra_notes={}
         for i,rows in bank.items():
             for row in rows:
-                if row['id'].startswith('U') and row['kind']=='Example':
+                if (row['id'].startswith('U') and row['kind']=='Example') or (
+                    re.fullmatch(r'U\d{6}L\d{6}',row['id']) and row['kind']=='Definition'):
                     assert any(row['start']==ln for ln,*_ in more.get(str(i),[0])[1:])
                     extra_notes[f"E{i:06d}L{row['start']:06d}"]=row['id']
         register['exampleNotes']=extra_notes

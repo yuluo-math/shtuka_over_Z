@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X041912N00001",
+    "start": 13,
+    "end": 14,
+    "name": "NumberField.Place.proximity",
+    "kind": "Definition",
+    "title": "Local proximity of two numbers",
+    "body": "<p>For \\(a,b\\) in a number field \\(K\\) and \\(w\\in M_K\\), define</p><div class=\"formula\">\\(m_w(a,b)=\\epsilon_w\\log2+\\log^+\\lvert a\\rvert_w+\\log^+\\lvert b\\rvert_w-\\log\\lvert a-b\\rvert_w.\\)</div><p>Here \\(\\epsilon_w\\) is the <a href=\"#X020164N00004\">archimedean indicator</a> and \\(\\log0=0\\). The correction at infinity allows a uniform estimate for the difference of two distinct elements.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X041912N00002",
+    "start": 16,
+    "end": 18,
+    "name": "NumberField.Place.exp_neg_proximity",
+    "kind": "Theorem",
+    "title": "Proximity as a normalized difference",
+    "body": "<p>For \\(a\\ne b\\) and any place \\(w\\) one has</p><div class=\"formula\">\\(e^{-m_w(a,b)}=\\frac{\\lvert a-b\\rvert_w}{2^{\\epsilon_w}\\max(1,\\lvert a\\rvert_w)\\max(1,\\lvert b\\rvert_w)}.\\)</div>",
+    "proof": "<p>The numerator in this formula is positive because \\(a\\ne b\\). Exponentiate the negative of the <a href=\"#X041912N00001\">definition</a>, using \\(e^{\\log^+t}=\\max(1,t)\\) for \\(t\\ge0\\) and \\(e^{\\epsilon_w\\log2}=2^{\\epsilon_w}\\).</p>"
+  },
+  {
+    "id": "X041912N00003",
+    "start": 20,
+    "end": 25,
+    "name": "NumberField.Place.proximity_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegative proximity",
+    "body": "<p>If \\(a\\ne b\\), then \\(m_w(a,b)\\ge0\\) for each place \\(w\\).</p>",
+    "proof": "<p>By the <a href=\"#X020164N00054\">local addition bound</a>, \\(\\lvert a-b\\rvert_w\\le2^{\\epsilon_w}\\max(\\lvert a\\rvert_w,\\lvert b\\rvert_w)\\). The maximum is at most \\(\\max(1,\\lvert a\\rvert_w)\\max(1,\\lvert b\\rvert_w)\\) because each factor is at least one. Thus the <a href=\"#X041912N00002\">exponential formula</a> gives \\(e^{-m_w(a,b)}\\le1\\), as claimed.</p>"
+  },
+  {
+    "id": "X041912N00004",
+    "start": 27,
+    "end": 59,
+    "name": "NumberField.differentSize_le_sum_proximity",
+    "kind": "Theorem",
+    "title": "Bounding the different by proximities of conjugates",
+    "body": "<p>Let \\(K,L,N\\) be number fields with \\(K\\subseteq L\\subseteq N\\), and let \\(\\iota:L\\to N\\) be the inclusion as a \\(K\\)-embedding. Assume \\(\\operatorname{Tr}_{L/K}(x)=\\sum_{\\tau:L\\hookrightarrow_K N}\\tau(x)\\) in \\(N\\) for every \\(x\\in L\\). Let \\(E\\) be a finite set of these embeddings containing all \\(\\sigma\\ne\\iota\\). Choose \\(t_\\sigma\\in L\\) with \\(\\iota(t_\\sigma)\\ne\\sigma(t_\\sigma)\\) for \\(\\sigma\\in E\\). For every place \\(u\\) of \\(N\\) one has</p><div class=\"formula\">\\(\\delta_{L/K}(u\\vert_L)\\le\\sum_{\\sigma\\in E}m_u(\\iota(t_\\sigma),\\sigma(t_\\sigma)),\\)</div><p>where \\(\\delta_{L/K}\\) is the <a href=\"#X036833N00014\">local size of the different</a>.</p>",
+    "proof": "<p>At infinity the left side vanishes and every summand is <a href=\"#X041912N00003\">nonnegative</a>. Suppose \\(u\\) finite and write \\(w=u\\vert_L\\). For each \\(\\sigma\\) set \\(t=t_\\sigma\\) and choose \\(x_\\sigma=t\\) when \\(\\lvert\\iota(t)\\rvert_u\\le1\\), and \\(x_\\sigma=t^{-1}\\) otherwise. Thus \\(\\lvert\\iota(x_\\sigma)\\rvert_u\\le1\\). For \\(\\sigma\\in E\\) the <a href=\"#X041912N00002\">exponential identity</a> gives</p><div class=\"formula\">\\(e^{-m_u(\\iota(t),\\sigma(t))}\\le\\lvert\\iota(x_\\sigma)-\\sigma(x_\\sigma)\\rvert_u.\\)</div><p>Indeed, in the first case the denominator is at least one. In the second case \\(t\\ne0\\) and the denominator is at least \\(\\lvert\\iota(t)\\rvert_u\\lvert\\sigma(t)\\rvert_u\\), so use the difference of reciprocals.</p><p>The valuation ring at \\(u\\) <a href=\"#X041203N00021\">contracts to that at \\(w\\)</a>. Use the <a href=\"#X036833N00010\">product estimate for the different</a> with the given trace identity and \\(y_\\sigma=\\sigma(x_\\sigma)\\). Every required other embedding can be indexed by itself in \\(E\\). We get \\(S\\subseteq E\\) and \\(c\\in L\\) of order \\(d_{w/K}\\) at \\(w\\) with</p><div class=\"formula\">\\(\\prod_{\\sigma\\in S}\\lvert\\iota(x_\\sigma)-\\sigma(x_\\sigma)\\rvert_u\\le\\lvert\\iota(c)\\rvert_u.\\)</div><p>Write \\(m_\\sigma=m_u(\\iota(t_\\sigma),\\sigma(t_\\sigma))\\). By nonnegativity and the preceding bounds, \\(e^{-\\sum_E m_\\sigma}\\le e^{-\\sum_S m_\\sigma}\\le\\lvert\\iota(c)\\rvert_u\\). The <a href=\"#X020164N00027\">finite logarithm formula</a> and restriction give \\(\\log\\lvert\\iota(c)\\rvert_u=-\\delta_{L/K}(w)\\). Comparing exponentials proves the claim.</p>"
+  },
+  {
+    "id": "X041912N00005",
+    "start": 61,
+    "end": 98,
+    "name": "NumberField.logRootDiscr_le_of_generators_height_le",
+    "kind": "Theorem",
+    "title": "A relative discriminant bound from generators",
+    "body": "<p>Let \\(L/K\\) be an extension of number fields of degree \\(n\\). Suppose \\(T\\subseteq L\\) generates \\(L\\) over \\(K\\) and \\(h(t)\\le H\\) for all \\(t\\in T\\). Then</p><div class=\"formula\">\\(\\rho_L\\le\\rho_K+2(n-1)(H+1).\\)</div>",
+    "proof": "<p>Take the normal closure \\(N\\) of \\(L/K\\) inside an algebraic closure of \\(L\\). It is a number field and contains the images of all \\(n\\) embeddings of \\(L\\) over \\(K\\), so their sum gives the trace in \\(N\\). Write \\(\\iota\\) for inclusion and \\(E\\) for the embeddings other than \\(\\iota\\). Each \\(\\sigma\\in E\\) differs from \\(\\iota\\) on some \\(t_\\sigma\\in T\\), since agreement on all generators would force equality. Set \\(f_\\sigma(u)=m_u(\\iota(t_\\sigma),\\sigma(t_\\sigma))\\). Its support is finite by <a href=\"#X041912N00001\">the definition</a> and finite support of <a href=\"#X022301N00007\">the indicator</a>, <a href=\"#X022301N00004\">the positive logarithms</a> and <a href=\"#X022301N00003\">the logarithm of the difference</a>.</p><p>Using the <a href=\"#X022301N00031\">product formula</a>, <a href=\"#X024105N00053\">scalar height formula</a>, <a href=\"#X024105N00026\">embedding invariance</a> and <a href=\"#X022301N00030\">archimedean average</a>,</p><div class=\"formula\">\\(\\mathcal A_N(f_\\sigma)=\\log2+2h(t_\\sigma)\\le2(H+1).\\)</div><p>The <a href=\"#X036833N00015\">average of the different</a> and <a href=\"#X022301N00033\">invariance by pullback</a> identify \\(\\rho_L-\\rho_K\\) with the average of \\(u\\mapsto\\delta_{L/K}(u\\vert_L)\\). By the <a href=\"#X041912N00004\">proximity bound</a>, this is at most \\(\\sum_{\\sigma\\in E}\\mathcal A_N(f_\\sigma)\\), using <a href=\"#X022301N00015\">linearity for finite sums</a>. There are \\(n-1\\) terms, yielding the result.</p>"
+  },
+  {
+    "id": "X041912N00006",
+    "start": 100,
+    "end": 105,
+    "name": "NumberField.log_abs_discr_le_of_generators_height_le",
+    "kind": "Theorem",
+    "title": "Absolute discriminant of a field generated by small elements",
+    "body": "<p>Suppose a number field \\(L\\) of degree \\(d\\) is generated over \\(\\mathbb Q\\) by a set \\(T\\) with \\(h(t)\\le H\\) for every \\(t\\in T\\), where \\(H\\ge0\\). Then</p><div class=\"formula\">\\(\\log\\lvert\\operatorname{disc}L\\rvert\\le2d^2(H+1).\\)</div>",
+    "proof": "<p>Use the <a href=\"#X041912N00005\">relative estimate</a> with \\(K=\\mathbb Q\\) and <a href=\"#X020162N00008\">\\(\\rho_{\\mathbb Q}=0\\)</a>. By <a href=\"#X020162N00003\">degree normalization</a>, \\(\\log\\lvert\\operatorname{disc}L\\rvert=d\\rho_L\\le2d(d-1)(H+1)\\le2d^2(H+1)\\), the last step using \\(H+1\\ge0\\).</p>"
+  },
+  {
+    "id": "X041912N00007",
+    "start": 107,
+    "end": 115,
+    "name": "NumberField.degreeDiscrError_le_of_generators_height_le",
+    "kind": "Theorem",
+    "title": "The degree and discriminant error for bounded generators",
+    "body": "<p>Suppose \\(L=\\mathbb Q(T)\\) has degree \\(d\\) and \\(h(t)\\le H\\) for all \\(t\\in T\\), where \\(H\\ge0\\). For each integer \\(B\\ge3\\) the <a href=\"#X020162N00013\">degree and discriminant error</a> satisfies \\(E_L(B)\\le3d^B(H+1)\\).</p>",
+    "proof": "<p>By <a href=\"#X020162N00019\">the elementary degree estimate</a>, \\(E_L(B)\\le d^B+\\rho_L\\). The <a href=\"#X041912N00005\">relative bound</a> over \\(\\mathbb Q\\) and <a href=\"#X020162N00008\">the zero base term</a> give \\(\\rho_L\\le2d(H+1)\\). Since \\(d\\ge1\\) and \\(B\\ge3\\), \\(d\\le d^B\\). Since \\(H\\ge0\\), the sum is at most \\(d^B(H+1)+2d^B(H+1)\\), as claimed.</p>"
+  }
+]

@@ -4,10 +4,10 @@
     "start": 5,
     "end": 12,
     "name": "Real.le_mul_of_forall_two_mul_le_sq_add_sq",
-    "kind": "Lemma",
-    "title": "A quadratic test for a product bound",
-    "body": "<p>Let a,b,c be real, with a,b ≥ 0. Suppose that for every t ≥ 0 one has</p><div class=\"formula\">2tc ≤ (ta)² + b².</div><p>Then c ≤ ab.</p>",
-    "proof": "<p>Assume c &gt; ab. In particular c &gt; 0. The polynomial q(t) = a²t² − 2ct + b² is nonnegative for t ≥ 0 by hypothesis and for t ≤ 0 because each term is then nonnegative. Its discriminant is nonpositive, so 4c² ≤ 4a²b². Indeed, if a ≠ 0 evaluate at t = c/a², while a = 0 would make q(t) eventually negative since c &gt; 0. As ab ≥ 0 this contradicts c &gt; ab.</p>"
+    "kind": "Theorem",
+    "title": "A quadratic criterion for a product estimate",
+    "body": "<p>Let \\(a,b,c\\in\\mathbf R\\), \\(a,b\\ge0\\). If \\(2tc\\le(ta)^2+b^2\\) for every real \\(t\\ge0\\), then \\(c\\le ab\\).</p>",
+    "proof": "<p>Suppose \\(c&gt;ab\\), so \\(c&gt;0\\). The polynomial \\(q(t)=a^2t^2-2ct+b^2\\) is nonnegative on \\([0,\\infty)\\) by assumption and on \\((-\\infty,0]\\) because each term is nonnegative there. If \\(a=0\\), the linear expression \\(b^2-2ct\\) becomes negative for large \\(t\\). Otherwise nonnegativity on the whole line forces a nonpositive discriminant, giving \\(4c^2\\le4a^2b^2\\). Since \\(c&gt;ab\\ge0\\), this too is impossible.</p>"
   },
   {
     "id": "X013150N00002",
@@ -15,8 +15,8 @@
     "end": 15,
     "name": "ConeAdd",
     "kind": "Definition",
-    "title": "Cone addition",
-    "body": "<p>A cone addition on a set X is a binary operation X × X → X. Write x ∔ y for its value at (x,y). The operation alone imposes no algebraic laws.</p>",
+    "title": "A binary operation on a cone",
+    "body": "<p>On a set \\(X\\) a cone addition is a specified operation \\(X\\times X\\to X\\), denoted by \\((x,y)\\mapsto x\\dotplus y\\). The notation distinguishes this operation from vector addition. No associativity or commutativity is part of this datum.</p>",
     "proof": ""
   },
   {
@@ -26,7 +26,7 @@
     "name": "CatZeroCone",
     "kind": "Definition",
     "title": "A complete CAT(0) cone",
-    "body": "<p>A CAT(0) cone here has a complete metric space (X,d), a distinguished point 0, an action of the multiplicative monoid of nonnegative real numbers, a real pairing ⟨x,y⟩ and a <a href=\"#X013150N00002\">cone addition</a>. For every x,y,z ∈ X and a ≥ 0 the required identities and inequality are</p><div class=\"formula\">⟨x,y⟩ = (d(x,0)² + d(y,0)² − d(x,y)²)/2,</div><div class=\"formula\">⟨ax,y⟩ = a⟨x,y⟩,</div><div class=\"formula\">d(z,(x ∔ y)/2)² ≤ (d(z,x)² + d(z,y)²)/2 − d(x,y)²/4.</div><p>Here (x ∔ y)/2 means dilation of the sum by 1/2.</p>",
+    "body": "<p>A CAT\\((0)\\) cone consists of a complete metric space \\((X,d)\\) with a distinguished point \\(0\\), an action \\((a,x)\\mapsto ax\\) of the multiplicative monoid \\(\\mathbf R_{\\ge0}\\), a real pairing and a <a href=\"#X013150N00002\">cone addition</a>. For every \\(x,y,w\\in X\\) and \\(a\\ge0\\) the following conditions hold.</p><div class=\"formula\">\\(\\langle x,y\\rangle=\\frac{d(x,0)^2+d(y,0)^2-d(x,y)^2}{2},\\qquad \\langle ax,y\\rangle=a\\langle x,y\\rangle.\\)</div><p>The midpoint given by half the cone sum satisfies</p><div class=\"formula\">\\(d\\!\\left(w,\\tfrac12(x\\dotplus y)\\right)^2\\le\\frac{d(w,x)^2+d(w,y)^2}{2}-\\frac{d(x,y)^2}{4}.\\)</div><p>This inequality controls addition through squared distances. The pairing is specified by the metric, with homogeneity initially imposed in the first variable.</p>",
     "proof": ""
   },
   {
@@ -35,8 +35,8 @@
     "end": 36,
     "name": "EuclideanCone.toNorm",
     "kind": "Construction",
-    "title": "Norm measured from the apex",
-    "body": "<p>On a <a href=\"#X013150N00003\">CAT(0) cone</a> assign to x the norm ‖x‖ given by its distance from 0.</p>",
+    "title": "The radial norm",
+    "body": "<p>On a <a href=\"#X013150N00003\">CAT\\((0)\\) cone</a> define the norm of a point \\(x\\) to be its distance from the apex \\(0\\). This supplies the radial coordinate used in the metric formula for the pairing.</p>",
     "proof": ""
   },
   {
@@ -44,210 +44,210 @@
     "start": 38,
     "end": 38,
     "name": "EuclideanCone.norm_def",
-    "kind": "Lemma",
-    "title": "The radial norm formula",
-    "body": "<p>For x in the cone, ‖x‖ = d(x,0).</p>",
-    "proof": "<p>This is <a href=\"#X013150N00004\">the definition of the norm</a>.</p>"
+    "kind": "Theorem",
+    "title": "Computing the radial norm",
+    "body": "<p>For every \\(x\\) in a CAT\\((0)\\) cone, \\(\\lVert x\\rVert=d(x,0)\\).</p>",
+    "proof": "<p>The <a href=\"#X013150N00004\">radial norm</a> assigns exactly the distance of the point from the apex. Applying this assignment to \\(x\\) gives the formula.</p>"
   },
   {
     "id": "X013150N00006",
     "start": 40,
     "end": 40,
     "name": "EuclideanCone.norm_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegativity of the radial norm",
-    "body": "<p>Every x satisfies 0 ≤ ‖x‖.</p>",
-    "proof": "<p>By <a href=\"#X013150N00005\">the radial formula</a> this is nonnegativity of distance.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of the norm",
+    "body": "<p>Every point \\(x\\) in a CAT\\((0)\\) cone satisfies \\(\\lVert x\\rVert\\ge0\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00005\">the radial formula</a>, \\(\\lVert x\\rVert=d(x,0)\\). Nonnegativity of the metric gives the inequality.</p>"
   },
   {
     "id": "X013150N00007",
     "start": 42,
     "end": 42,
     "name": "EuclideanCone.norm_zero",
-    "kind": "Lemma",
-    "title": "Norm of the apex",
-    "body": "<p>One has ‖0‖ = 0.</p>",
-    "proof": "<p>Use <a href=\"#X013150N00005\">the radial formula</a> and d(0,0) = 0.</p>"
+    "kind": "Theorem",
+    "title": "The norm at the apex",
+    "body": "<p>In every CAT\\((0)\\) cone, \\(\\lVert0\\rVert=0\\).</p>",
+    "proof": "<p>At the apex the <a href=\"#X013150N00005\">radial formula</a> gives \\(d(0,0)\\), which is zero by the metric axiom for identical points.</p>"
   },
   {
     "id": "X013150N00008",
     "start": 44,
     "end": 44,
     "name": "EuclideanCone.norm_eq_zero",
-    "kind": "Lemma",
-    "title": "Recognizing the apex",
-    "body": "<p>One has ‖x‖ = 0 if and only if x = 0.</p>",
-    "proof": "<p>By <a href=\"#X013150N00005\">the radial formula</a> the left side says d(x,0) = 0, equivalent to x = 0 by separation.</p>"
+    "kind": "Theorem",
+    "title": "The zero set of the norm",
+    "body": "<p>A point \\(x\\) of a CAT\\((0)\\) cone satisfies \\(\\lVert x\\rVert=0\\) if and only if \\(x=0\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00005\">the radial formula</a> the left condition is \\(d(x,0)=0\\). Separation of points by a metric gives precisely \\(x=0\\).</p>"
   },
   {
     "id": "X013150N00009",
     "start": 46,
     "end": 46,
     "name": "EuclideanCone.inner_def",
-    "kind": "Lemma",
-    "title": "The pairing in norm notation",
-    "body": "<p>For x,y ∈ X,</p><div class=\"formula\">⟨x,y⟩ = (‖x‖² + ‖y‖² − d(x,y)²)/2.</div>",
-    "proof": "<p>This is the pairing axiom of <a href=\"#X013150N00003\">the cone</a> with <a href=\"#X013150N00005\">the radial norm formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Polarization by radial norms",
+    "body": "<p>For any two points \\(x,y\\) of a CAT\\((0)\\) cone,</p><div class=\"formula\">\\(\\langle x,y\\rangle=\\frac{\\lVert x\\rVert^2+\\lVert y\\rVert^2-d(x,y)^2}{2}.\\)</div>",
+    "proof": "<p>In the <a href=\"#X013150N00003\">pairing axiom</a> replace \\(d(x,0)\\) and \\(d(y,0)\\) by the respective <a href=\"#X013150N00005\">radial norms</a>.</p>"
   },
   {
     "id": "X013150N00010",
     "start": 48,
     "end": 49,
     "name": "EuclideanCone.inner_comm",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Symmetry of the cone pairing",
-    "body": "<p>One has ⟨x,y⟩ = ⟨y,x⟩.</p>",
-    "proof": "<p>In <a href=\"#X013150N00009\">the norm expression</a> interchange the two squared norms and use d(x,y) = d(y,x).</p>"
+    "body": "<p>For \\(x,y\\) in a CAT\\((0)\\) cone, \\(\\langle x,y\\rangle=\\langle y,x\\rangle\\).</p>",
+    "proof": "<p>In the <a href=\"#X013150N00009\">polarization formula</a> exchanging \\(x\\) and \\(y\\) reverses the order of the two squares and replaces \\(d(x,y)\\) by \\(d(y,x)\\). Commutativity of real addition and symmetry of distance preserve the value.</p>"
   },
   {
     "id": "X013150N00011",
     "start": 51,
     "end": 52,
     "name": "EuclideanCone.inner_zero_left",
-    "kind": "Lemma",
-    "title": "Pairing the apex with a point",
-    "body": "<p>One has ⟨0,x⟩ = 0.</p>",
-    "proof": "<p>Use <a href=\"#X013150N00009\">the pairing formula</a>, <a href=\"#X013150N00007\">the norm of the apex</a> and d(0,x) = d(x,0) = ‖x‖ by <a href=\"#X013150N00005\">the norm formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Pairing the apex on the left",
+    "body": "<p>For any point \\(x\\) in a CAT\\((0)\\) cone one has \\(\\langle0,x\\rangle=0\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00009\">polarization</a> the numerator is \\(\\lVert0\\rVert^2+\\lVert x\\rVert^2-d(0,x)^2\\). The <a href=\"#X013150N00007\">first norm vanishes</a> and \\(d(0,x)=d(x,0)=\\lVert x\\rVert\\) by <a href=\"#X013150N00005\">the radial formula</a>, so the remaining terms cancel.</p>"
   },
   {
     "id": "X013150N00012",
     "start": 54,
     "end": 55,
     "name": "EuclideanCone.inner_zero_right",
-    "kind": "Lemma",
-    "title": "Pairing a point with the apex",
-    "body": "<p>One has ⟨x,0⟩ = 0.</p>",
-    "proof": "<p>Apply <a href=\"#X013150N00010\">symmetry</a> followed by <a href=\"#X013150N00011\">the pairing at the apex</a>.</p>"
+    "kind": "Theorem",
+    "title": "Pairing the apex on the right",
+    "body": "<p>For any \\(x\\) in a CAT\\((0)\\) cone one has \\(\\langle x,0\\rangle=0\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00010\">symmetry</a> this equals \\(\\langle0,x\\rangle\\), which <a href=\"#X013150N00011\">vanishes</a>.</p>"
   },
   {
     "id": "X013150N00013",
     "start": 57,
     "end": 58,
     "name": "EuclideanCone.inner_self",
-    "kind": "Lemma",
-    "title": "Self-pairing",
-    "body": "<p>For every x, ⟨x,x⟩ = ‖x‖².</p>",
-    "proof": "<p>Put y = x in <a href=\"#X013150N00009\">the pairing formula</a> and use d(x,x) = 0.</p>"
+    "kind": "Theorem",
+    "title": "The diagonal value of the pairing",
+    "body": "<p>For any \\(x\\) in a CAT\\((0)\\) cone one has \\(\\langle x,x\\rangle=\\lVert x\\rVert^2\\).</p>",
+    "proof": "<p>Substitute \\(y=x\\) in <a href=\"#X013150N00009\">polarization</a>. The distance term vanishes and the two remaining squares coincide, giving \\(\\lVert x\\rVert^2\\).</p>"
   },
   {
     "id": "X013150N00014",
     "start": 60,
     "end": 61,
     "name": "EuclideanCone.zero_smul",
-    "kind": "Lemma",
-    "title": "Dilation by zero",
-    "body": "<p>The scalar 0 sends every cone point x to the apex.</p>",
-    "proof": "<p>By left homogeneity in <a href=\"#X013150N00003\">the cone axioms</a>, the pairing of 0x with itself is zero. By <a href=\"#X013150N00013\">self-pairing</a> its norm has square zero. Apply <a href=\"#X013150N00008\">the apex criterion</a>.</p>"
+    "kind": "Theorem",
+    "title": "The zero dilation",
+    "body": "<p>For any point \\(x\\) of a CAT\\((0)\\) cone, \\(0x=0\\), where the first zero denotes the real scalar and the last the apex.</p>",
+    "proof": "<p>Let \\(u=0x\\). The <a href=\"#X013150N00003\">homogeneity axiom</a> gives \\(\\langle u,u\\rangle=0\\langle x,u\\rangle=0\\). By <a href=\"#X013150N00013\">the diagonal identity</a> this gives \\(\\lVert u\\rVert^2=0\\), hence \\(\\lVert u\\rVert=0\\). The <a href=\"#X013150N00008\">zero set of the norm</a> consists of the apex alone.</p>"
   },
   {
     "id": "X013150N00015",
     "start": 63,
     "end": 65,
     "name": "EuclideanCone.dist_sq_eq",
-    "kind": "Lemma",
-    "title": "The squared distance identity",
-    "body": "<p>For every x,y one has</p><div class=\"formula\">d(x,y)² = ‖x‖² + ‖y‖² − 2⟨x,y⟩.</div>",
-    "proof": "<p>Multiply <a href=\"#X013150N00009\">the pairing formula</a> by two and solve for the squared distance.</p>"
+    "kind": "Theorem",
+    "title": "Squared distance in terms of the cone pairing",
+    "body": "<p>For \\(x,y\\) in a CAT\\((0)\\) cone,</p><div class=\"formula\">\\(d(x,y)^2=\\lVert x\\rVert^2+\\lVert y\\rVert^2-2\\langle x,y\\rangle.\\)</div>",
+    "proof": "<p>Multiply <a href=\"#X013150N00009\">the polarization identity</a> by two and solve for the squared distance.</p>"
   },
   {
     "id": "X013150N00016",
     "start": 67,
     "end": 70,
     "name": "EuclideanCone.eq_of_norm_sq_add_norm_sq_le_two_mul_inner",
-    "kind": "Lemma",
-    "title": "An equality test by the pairing",
-    "body": "<p>If ‖x‖² + ‖y‖² ≤ 2⟨x,y⟩, then x = y.</p>",
-    "proof": "<p>By <a href=\"#X013150N00015\">the squared distance identity</a> the nonnegative square d(x,y)² is at most zero. Hence the distance vanishes and x = y.</p>"
+    "kind": "Theorem",
+    "title": "A pairing criterion for equality of two points",
+    "body": "<p>Let \\(x,y\\) be points of a CAT\\((0)\\) cone. If \\(\\lVert x\\rVert^2+\\lVert y\\rVert^2\\le2\\langle x,y\\rangle\\), then \\(x=y\\).</p>",
+    "proof": "<p>The <a href=\"#X013150N00015\">squared distance formula</a> shows \\(d(x,y)^2\\le0\\). A square is nonnegative, so \\(d(x,y)=0\\) and the metric separates the points.</p>"
   },
   {
     "id": "X013150N00017",
     "start": 72,
     "end": 73,
     "name": "EuclideanCone.inner_smul_right",
-    "kind": "Lemma",
-    "title": "Homogeneity in the second entry",
-    "body": "<p>For a ≥ 0, ⟨x,ay⟩ = a⟨x,y⟩.</p>",
-    "proof": "<p>Use <a href=\"#X013150N00010\">symmetry</a> to put the scalar in the first entry, apply <a href=\"#X013150N00003\">left homogeneity</a>, and use symmetry once more.</p>"
+    "kind": "Theorem",
+    "title": "Homogeneity in the second variable",
+    "body": "<p>For \\(a\\ge0\\) and points \\(x,y\\) of a CAT\\((0)\\) cone, \\(\\langle x,ay\\rangle=a\\langle x,y\\rangle\\).</p>",
+    "proof": "<p>Apply <a href=\"#X013150N00010\">symmetry</a> to obtain \\(\\langle ay,x\\rangle\\), then use <a href=\"#X013150N00003\">homogeneity on the left</a> to get \\(a\\langle y,x\\rangle\\). Symmetry again gives the formula.</p>"
   },
   {
     "id": "X013150N00018",
     "start": 75,
     "end": 76,
     "name": "EuclideanCone.inner_smul_smul",
-    "kind": "Lemma",
-    "title": "Homogeneity in two entries",
-    "body": "<p>For a,b ≥ 0, ⟨ax,by⟩ = ab⟨x,y⟩.</p>",
-    "proof": "<p>Apply <a href=\"#X013150N00003\">left homogeneity</a> and then <a href=\"#X013150N00017\">right homogeneity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Independent dilations in the two variables",
+    "body": "<p>For \\(a,b\\ge0\\) and points \\(x,y\\) of a CAT\\((0)\\) cone,</p><div class=\"formula\">\\(\\langle ax,by\\rangle=ab\\langle x,y\\rangle.\\)</div>",
+    "proof": "<p>First apply <a href=\"#X013150N00003\">left homogeneity</a> to extract \\(a\\). Then <a href=\"#X013150N00017\">right homogeneity</a> extracts \\(b\\), giving \\(a(b\\langle x,y\\rangle)=ab\\langle x,y\\rangle\\).</p>"
   },
   {
     "id": "X013150N00019",
     "start": 78,
     "end": 81,
     "name": "EuclideanCone.dist_smul_smul",
-    "kind": "Lemma",
-    "title": "Dilation multiplies distances",
-    "body": "<p>For a ≥ 0, d(ax,ay) = a d(x,y).</p>",
-    "proof": "<p>In <a href=\"#X013150N00015\">the squared distance identity</a> replace each squared norm by <a href=\"#X013150N00013\">a self-pairing</a>. By <a href=\"#X013150N00018\">homogeneity</a> the squared distance becomes a²d(x,y)². Both quantities whose squares agree are nonnegative, proving the equality.</p>"
+    "kind": "Theorem",
+    "title": "A common dilation scales distances",
+    "body": "<p>For \\(a\\ge0\\) and \\(x,y\\) in a CAT\\((0)\\) cone, \\(d(ax,ay)=a\\,d(x,y)\\).</p>",
+    "proof": "<p>Expand the <a href=\"#X013150N00015\">squared distance</a> and express both norm squares as <a href=\"#X013150N00013\">diagonal pairings</a>. By <a href=\"#X013150N00018\">two-variable homogeneity</a>,</p><div class=\"formula\">\\(d(ax,ay)^2=a^2\\bigl(\\langle x,x\\rangle+\\langle y,y\\rangle-2\\langle x,y\\rangle\\bigr)=a^2d(x,y)^2.\\)</div><p>Both \\(d(ax,ay)\\) and \\(a\\,d(x,y)\\) are nonnegative, so equality of the squares suffices.</p>"
   },
   {
     "id": "X013150N00020",
     "start": 83,
     "end": 84,
     "name": "EuclideanCone.lipschitzWith_smul",
-    "kind": "Lemma",
-    "title": "The Lipschitz constant of a dilation",
-    "body": "<p>For fixed a ≥ 0 the map x ↦ ax is Lipschitz with constant a.</p>",
-    "proof": "<p>The bound holds with equality by <a href=\"#X013150N00019\">the distance scaling formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "The Lipschitz bound for dilation",
+    "body": "<p>On a CAT\\((0)\\) cone the map \\(x\\mapsto ax\\) is \\(a\\)-Lipschitz for each \\(a\\ge0\\).</p>",
+    "proof": "<p>The <a href=\"#X013150N00019\">distance scaling identity</a> gives \\(d(ax,ay)=a\\,d(x,y)\\), hence the required upper bound for each pair of points.</p>"
   },
   {
     "id": "X013150N00021",
     "start": 86,
     "end": 87,
     "name": "EuclideanCone.smul_zero",
-    "kind": "Lemma",
-    "title": "Every dilation fixes the apex",
-    "body": "<p>For a ≥ 0 one has a0 = 0.</p>",
-    "proof": "<p>By <a href=\"#X013150N00014\">dilation by zero</a> write the apex as 0·0. The monoid action gives a(0·0) = (a·0)·0 = 0·0 = 0.</p>"
+    "kind": "Theorem",
+    "title": "Dilations fix the apex",
+    "body": "<p>For \\(a\\ge0\\) in a CAT\\((0)\\) cone, \\(a0=0\\).</p>",
+    "proof": "<p>By <a href=\"#X013150N00014\">zero dilation</a>, the apex equals \\(0\\cdot0\\). Associativity of the scalar action gives \\(a(0\\cdot0)=(a\\cdot0)\\cdot0=0\\cdot0=0\\), using zero for the scalar product in the middle.</p>"
   },
   {
     "id": "X013150N00022",
     "start": 89,
     "end": 90,
     "name": "EuclideanCone.norm_smul",
-    "kind": "Lemma",
-    "title": "Dilation multiplies the norm",
-    "body": "<p>For a ≥ 0, ‖ax‖ = a‖x‖.</p>",
-    "proof": "<p>Use <a href=\"#X013150N00019\">the distance scaling formula</a> for x and the apex. Then use <a href=\"#X013150N00021\">invariance of the apex</a> and <a href=\"#X013150N00005\">the radial formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Homogeneity of the radial norm",
+    "body": "<p>For a point \\(x\\) in a CAT\\((0)\\) cone and \\(a\\ge0\\), \\(\\lVert ax\\rVert=a\\lVert x\\rVert\\).</p>",
+    "proof": "<p>Use <a href=\"#X013150N00019\">distance scaling</a> at \\(x\\) and the apex. Since <a href=\"#X013150N00021\">the apex is fixed</a>, the <a href=\"#X013150N00005\">radial formula</a> gives \\(\\lVert ax\\rVert=d(ax,a0)=a\\,d(x,0)=a\\lVert x\\rVert\\).</p>"
   },
   {
     "id": "X013150N00023",
     "start": 92,
     "end": 99,
     "name": "EuclideanCone.instContinuousSMulNNReal_forMathlib",
-    "kind": "Proposition",
-    "title": "Joint continuity of dilation",
-    "body": "<p>The map (a,x) ↦ ax from the nonnegative reals times X to X is continuous.</p>",
-    "proof": "<p>By <a href=\"#X013150N00015\">the distance formula</a>, <a href=\"#X013150N00022\">norm homogeneity</a> and <a href=\"#X013150N00018\">pairing homogeneity</a>,</p><div class=\"formula\">d(ax,by) = √((a‖x‖)² + (b‖y‖)² − 2ab⟨x,y⟩).</div><p>This expression is continuous in (a,x,b,y), since <a href=\"#X013150N00009\">the pairing formula</a> and <a href=\"#X013150N00005\">the norm formula</a> use only continuous real operations on distances. Fixing (b,y) at any base point proves continuity there, because the displayed distance tends to zero.</p>"
+    "kind": "Lemma",
+    "title": "Joint continuity of dilations",
+    "body": "<p>For every CAT\\((0)\\) cone \\(X\\) the map \\(\\mathbf R_{\\ge0}\\times X\\to X\\) sending \\((a,x)\\) to \\(ax\\) is continuous.</p>",
+    "proof": "<p>By <a href=\"#X013150N00015\">squared distance</a>, <a href=\"#X013150N00022\">norm homogeneity</a> and <a href=\"#X013150N00018\">pairing homogeneity</a>,</p><div class=\"formula\">\\(d(ax,by)=\\sqrt{(a\\lVert x\\rVert)^2+(b\\lVert y\\rVert)^2-2ab\\langle x,y\\rangle}.\\)</div><p>The square root recovers the distance by nonnegativity. Express the pairing by <a href=\"#X013150N00009\">polarization</a> and the norms by <a href=\"#X013150N00005\">distance to the apex</a>. For fixed \\((b,y)\\) the right side is continuous in \\((a,x)\\) by continuity of distance and the real operations. Continuity of all these distance functions gives continuity of the map.</p>"
   },
   {
     "id": "X013150N00024",
     "start": 101,
     "end": 104,
     "name": "Continuous.coneInner",
-    "kind": "Lemma",
-    "title": "Pairing continuous functions",
-    "body": "<p>Let u,v be continuous maps from a topological space to X. Then t ↦ ⟨u(t),v(t)⟩ is continuous.</p>",
-    "proof": "<p>Write the pairing by <a href=\"#X013150N00009\">the norm expression</a> and the norms by <a href=\"#X013150N00005\">distances from the apex</a>. Distances of continuous functions and the displayed real operations are continuous.</p>"
+    "kind": "Theorem",
+    "title": "Pairings of continuous cone-valued maps",
+    "body": "<p>Let \\(A\\) be a topological space, \\(X\\) a CAT\\((0)\\) cone, and \\(u,v:A\\to X\\) continuous. Then \\(p\\mapsto\\langle u(p),v(p)\\rangle\\) is continuous.</p>",
+    "proof": "<p>Expand by <a href=\"#X013150N00009\">polarization</a>, replacing the <a href=\"#X013150N00005\">radial norms</a> by distances to the fixed apex. The three distance functions are continuous, hence so is the resulting linear combination of their squares.</p>"
   },
   {
     "id": "X013150N00025",
     "start": 106,
     "end": 109,
     "name": "Filter.Tendsto.coneInner",
-    "kind": "Lemma",
-    "title": "Limits of pairings",
-    "body": "<p>If u tends to x and v tends to y along the same filter, then ⟨u,v⟩ tends to ⟨x,y⟩ along that filter.</p>",
-    "proof": "<p>The pair (u,v) tends to (x,y). Apply <a href=\"#X013150N00024\">continuity of the pairing</a> to the two coordinate projections and compose with this limit.</p>"
+    "kind": "Theorem",
+    "title": "Pairings commute with limits",
+    "body": "<p>Let \\(X\\) be a CAT\\((0)\\) cone and let \\(u_i,v_i\\) be \\(X\\)-valued families on a common index set. Along any filter on this set, \\(u_i\\to x\\) and \\(v_i\\to y\\) imply \\(\\langle u_i,v_i\\rangle\\to\\langle x,y\\rangle\\).</p>",
+    "proof": "<p>The two families together tend to \\((x,y)\\) in the product. By <a href=\"#X013150N00024\">continuity of pairings</a> applied to the two projections, the pairing is continuous on \\(X\\times X\\). Composing with the product limit gives the conclusion.</p>"
   },
   {
     "id": "X013150N00026",

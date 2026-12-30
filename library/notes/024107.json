@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X024107N00001",
+    "start": 12,
+    "end": 13,
+    "name": "Matrix.tensorPower",
+    "kind": "Definition",
+    "title": "Tensor powers indexed by a finite set",
+    "body": "<p>Let \\(S\\) be finite and \\(V\\in R^{I\\times J}\\) over a commutative ring. Define \\(V^{\\otimes S}\\) with row labels \\(a:S\\to I\\) and column labels \\(b:S\\to J\\) by</p><div class=\"formula\">\\((V^{\\otimes S})_{a,b}=\\prod_{s\\in S} V_{a(s),b(s)}.\\)</div><p>For \\(S\\) of size \\(r\\) with its standard numbering, write \\(V^{\\otimes r}\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024107N00002",
+    "start": 18,
+    "end": 21,
+    "name": "Matrix.tensorPower_mul",
+    "kind": "Theorem",
+    "title": "Tensor powers preserve products",
+    "body": "<p>For finite \\(S,J\\), \\(V\\in R^{I\\times J}\\) and \\(W\\in R^{J\\times H}\\) over a commutative ring,</p><div class=\"formula\">\\((VW)^{\\otimes S}=V^{\\otimes S}W^{\\otimes S}.\\)</div>",
+    "proof": "<p>The <a href=\"#X024107N00001\">entry definition</a> gives \\(\\prod_s\\sum_{j\\in J}V_{a(s),j}W_{j,c(s)}\\). Distribute the product of finite sums over choices \\(b:S\\to J\\) and separate the two products by commutativity. The sum of their products is exactly the entry of the right side.</p>"
+  },
+  {
+    "id": "X024107N00003",
+    "start": 24,
+    "end": 26,
+    "name": "Matrix.tensorPower_one",
+    "kind": "Theorem",
+    "title": "The tensor power of the identity",
+    "body": "<p>For a commutative ring \\(R\\), index set \\(I\\) and finite \\(S\\), \\((1_I)^{\\otimes S}\\) is the identity on tuples \\(S\\to I\\).</p>",
+    "proof": "<p>Each <a href=\"#X024107N00001\">entry</a> is \\(\\prod_s\\delta_{a(s),b(s)}\\). This is one when all values agree and zero when some pair differs. Equality of the functions is precisely equality at every \\(s\\), giving the identity matrix.</p>"
+  },
+  {
+    "id": "X024107N00004",
+    "start": 28,
+    "end": 29,
+    "name": "Matrix.tensorPower_zero",
+    "kind": "Theorem",
+    "title": "The zeroth tensor power",
+    "body": "<p>For every square matrix \\(g\\) over a commutative ring, \\(g^{\\otimes 0}=1\\) on the singleton of empty tuples.</p>",
+    "proof": "<p>There is a unique function from the empty set to the original index set. Its unique matrix entry in <a href=\"#X024107N00001\">the tensor power</a> is the empty product one, as asserted.</p>"
+  },
+  {
+    "id": "X024107N00005",
+    "start": 35,
+    "end": 42,
+    "name": "Matrix.exists_tensorPower_succ_eq_conj_kronecker",
+    "kind": "Theorem",
+    "title": "Separating the first tensor factor by a permutation",
+    "body": "<p>Let \\(I\\) be finite and \\(R\\) a commutative ring. For each \\(r\\ge0\\) there exists a matrix \\(A\\) with rows indexed by \\(I\\times I^r\\) and columns by \\(I^{r+1}\\), satisfying \\(AA^{\\mathsf T}=1\\) and acting injectively on columns, such that for every \\(g\\in R^{I\\times I}\\),</p><div class=\"formula\">\\(g^{\\otimes(r+1)}=A^{\\mathsf T}(g\\otimes g^{\\otimes r})A,\\)</div><p>where the middle product is the Kronecker product.</p>",
+    "proof": "<p>Let \\(e:I^{r+1}\\to I\\times I^r\\) split off the first coordinate. It is bijective by concatenation. Set \\(A_{u,a}=\\delta_{u,e(a)}\\). This reindexes functions by a bijection, hence acts injectively, and its transpose gives the inverse, in particular \\(AA^{\\mathsf T}=1\\). Conjugation takes the entry at \\((a,b)\\) from \\((e(a),e(b))\\). The Kronecker entry is the first factor \\(g_{a_0,b_0}\\) times the product over the remaining \\(r\\) indices, which is exactly <a href=\"#X024107N00001\">the tensor power entry</a>.</p>"
+  },
+  {
+    "id": "X024107N00006",
+    "start": 44,
+    "end": 49,
+    "name": "Matrix.tensorPower_mulVec_maximalMinor",
+    "kind": "Theorem",
+    "title": "Tensor powers acting on maximal minors",
+    "body": "<p>Let \\(I,S\\) be finite, \\(A\\in R^{S\\times I}\\) and \\(g\\in R^{J\\times I}\\) over a commutative ring. With <a href=\"#X020160N00002\">the maximal minors</a> as a column indexed by choices \\(S\\to I\\),</p><div class=\"formula\">\\(g^{\\otimes S}\\Delta(A)=\\Delta(Ag^{\\mathsf T}).\\)</div>",
+    "proof": "<p>At \\(a:S\\to J\\) expand the determinant on the right as</p><div class=\"formula\">\\(\\sum_{\\sigma\\in\\operatorname{Sym}(S)}\\operatorname{sgn}(\\sigma)\\prod_{s\\in S}\\sum_{i\\in I}A_{\\sigma(s),i}g_{a(s),i}.\\)</div><p>Expand the product by functions \\(b:S\\to I\\) and interchange the two finite sums. For fixed \\(b\\), the factors involving \\(g\\) give \\(\\prod_sg_{a(s),b(s)}\\), the <a href=\"#X024107N00001\">tensor power entry</a>. The remaining signed sum is \\(\\Delta_b(A)\\). Summing over \\(b\\) gives the claimed action.</p>"
+  }
+]

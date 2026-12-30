@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X015633N00001",
+    "start": 9,
+    "end": 21,
+    "name": "Valuation.map_leadingCoeff_mul_root_le",
+    "kind": "Theorem",
+    "title": "Controlling a root by the leading coefficient",
+    "body": "<p>Let \\(A\\) be a commutative ring with valuation \\(v\\colon A\\to\\Gamma_0\\) in a linearly ordered abelian group with zero. Let \\(\\varphi\\colon R\\to A\\) be a homomorphism from a semiring, and \\(p=\\sum_i p_i X^i\\in R[X]\\). If \\(v(\\varphi(p_i))\\leq M\\) for all \\(i\\) and \\(\\sum_i\\varphi(p_i)x^i=0\\) for \\(x\\in A\\), then</p><div class=\"formula\">\\(v(\\varphi(\\operatorname{lc}p))v(x)\\leq M.\\)</div>",
+    "proof": "<p>If \\(v(x)\\leq1\\) the coefficient bound suffices. Otherwise let \\(d\\) be the natural degree of \\(p\\), with degree zero assigned to the zero polynomial. Isolate the top term of the root equation and multiply by \\(x\\). Valuations of negatives agree, giving</p><div class=\"formula\">\\(v(\\varphi(p_d))v(x)v(x)^d=v\\left(\\sum_{i&lt;d}\\varphi(p_i)x^{i+1}\\right)\\leq Mv(x)^d.\\)</div><p>Indeed \\(i+1\\leq d\\) and \\(v(x)&gt;1\\), so each summand has this bound. Cancel the strictly positive factor \\(v(x)^d\\).</p>"
+  },
+  {
+    "id": "X015633N00002",
+    "start": 23,
+    "end": 29,
+    "name": "Valuation.map_eval_le_pow",
+    "kind": "Theorem",
+    "title": "A one-variable evaluation bound",
+    "body": "<p>Let \\(A\\) be a commutative ring with valuation \\(v\\colon A\\to\\Gamma_0\\) in a linearly ordered abelian group with zero. Suppose \\(p\\in A[X]\\) has degree at most \\(n\\in\\mathbb N\\) and every coefficient has value at most one. Then for \\(y\\in A\\),</p><div class=\"formula\">\\(v(p(y))\\leq\\max(1,v(y))^n.\\)</div>",
+    "proof": "<p>Expand the evaluation through degree \\(n\\), filling higher absent coefficients with zero. Put \\(\\gamma=\\max(1,v(y))\\). The \\(j\\)th term has value \\(v(p_j)v(y)^j\\leq\\gamma^j\\leq\\gamma^n\\) for \\(j\\leq n\\), since \\(\\gamma\\geq1\\). The ultrametric inequality bounds the finite sum by the same quantity.</p>"
+  },
+  {
+    "id": "X015633N00003",
+    "start": 33,
+    "end": 40,
+    "name": "Valuation.map_aeval_le_mul_pow",
+    "kind": "Theorem",
+    "title": "A total-degree bound in several variables",
+    "body": "<p>Let \\(A\\) be a commutative \\(R\\)-algebra over a commutative ring with structure map \\(\\iota\\) and valuation \\(v\\colon A\\to\\Gamma_0\\) in a linearly ordered abelian group with zero. Let \\(P=\\sum_\\nu a_\\nu X^\\nu\\) have total degree at most \\(d\\in\\mathbb N\\) and \\(v(\\iota(a_\\nu))\\leq M\\) for all \\(\\nu\\). If \\(x=(x_i)_{i\\in I}\\) in \\(A\\) has \\(v(x_i)\\leq\\gamma\\) for every \\(i\\), with \\(\\gamma\\geq1\\), then</p><div class=\"formula\">\\(v(P(x))\\leq M\\gamma^d.\\)</div>",
+    "proof": "<p>For every exponent \\(\\nu\\) in the support, multiplicativity and the bounds give</p><div class=\"formula\">\\(v(\\iota(a_\\nu)x^\\nu)\\leq M\\prod_i\\gamma^{\\nu_i}=M\\gamma^{\\sum_i\\nu_i}\\leq M\\gamma^d.\\)</div><p>Here the product uses the finite support of \\(\\nu\\) and \\(\\sum_i\\nu_i\\) is at most the total degree. Apply the ultrametric sum bound to the finite monomial expansion.</p>"
+  },
+  {
+    "id": "X015633N00004",
+    "start": 42,
+    "end": 45,
+    "name": "Valuation.map_aeval_le",
+    "kind": "Theorem",
+    "title": "The coefficient bound on the unit polydisc",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\) with structure map \\(\\iota\\) and valuation \\(v\\colon A\\to\\Gamma_0\\) in a linearly ordered abelian group with zero. For a polynomial \\(P=\\sum_\\nu a_\\nu X^\\nu\\) with \\(v(\\iota(a_\\nu))\\leq M\\) for every coefficient, if all coordinates of \\(x\\) in \\(A\\) have value at most one, then \\(v(P(x))\\leq M\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015633N00003\">the total-degree estimate</a> with \\(\\gamma=1\\) and \\(d\\) equal to the actual total degree of \\(P\\). Its right side is \\(M1^d=M\\).</p>"
+  },
+  {
+    "id": "X015633N00005",
+    "start": 53,
+    "end": 58,
+    "name": "ValuationSubring.mem_of_root_of_valuation_leadingCoeff_eq_one",
+    "kind": "Theorem",
+    "title": "A root in the valuation ring",
+    "body": "<p>Let \\(\\mathcal O\\) be a valuation subring of a field \\(K\\), with valuation \\(v\\), and \\(\\varphi\\colon R\\to K\\) a homomorphism from a semiring. Suppose \\(p\\in R[X]\\) has every coefficient mapping into \\(\\mathcal O\\) and \\(v(\\varphi(\\operatorname{lc}p))=1\\). If \\(x\\in K\\) is a root after mapping coefficients by \\(\\varphi\\), then \\(x\\in\\mathcal O\\).</p>",
+    "proof": "<p>Membership of the coefficient images gives the bound one on their valuations. Apply <a href=\"#X015633N00001\">the leading coefficient estimate</a> with \\(M=1\\). The leading coefficient has value one, so \\(v(x)\\leq1\\), precisely membership in \\(\\mathcal O\\).</p>"
+  },
+  {
+    "id": "X015633N00006",
+    "start": 60,
+    "end": 65,
+    "name": "ValuationSubring.map_mem_of_isIntegral",
+    "kind": "Theorem",
+    "title": "Images of integral elements in a valuation ring",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\), \\(L\\) a field and \\(\\mathcal O\\subseteq L\\) a valuation ring. Let \\(f\\colon A\\to L\\) be a ring homomorphism taking all \\(R\\)-scalars into \\(\\mathcal O\\). For every \\(x\\in A\\) integral over \\(R\\) one has \\(f(x)\\in\\mathcal O\\).</p>",
+    "proof": "<p>Restrict the composite \\(R\\to A\\to L\\) to a map \\(\\varphi\\colon R\\to\\mathcal O\\) using the scalar assumption. Mapping the coefficients of a monic relation for \\(x\\) by \\(\\varphi\\) makes \\(f(x)\\) integral over \\(\\mathcal O\\). The valuation ring is integrally closed in its fraction field \\(L\\), so the element belongs to \\(\\mathcal O\\).</p>"
+  },
+  {
+    "id": "X015633N00007",
+    "start": 67,
+    "end": 69,
+    "name": "ValuationSubring.mem_of_isIntegral_comap",
+    "kind": "Theorem",
+    "title": "Integrality over the restricted valuation ring",
+    "body": "<p>Let \\(K/F\\) be a field extension and \\(\\mathcal O\\) a valuation subring of \\(K\\). If \\(x\\in K\\) is integral over the inverse image of \\(\\mathcal O\\) in \\(F\\), then \\(x\\in\\mathcal O\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015633N00006\">the image criterion</a> with the identity map of \\(K\\) and the inverse image ring as coefficients. Its elements map into \\(\\mathcal O\\) by definition, so the conclusion gives \\(x\\in\\mathcal O\\).</p>"
+  },
+  {
+    "id": "X015633N00008",
+    "start": 71,
+    "end": 73,
+    "name": "ValuationSubring.mem_of_isAlgebraic",
+    "kind": "Theorem",
+    "title": "Algebraic elements over a subfield of the valuation ring",
+    "body": "<p>Let \\(K/E\\) be an extension of fields and \\(\\mathcal O\\) a valuation subring of \\(K\\) containing the image of \\(E\\). If \\(a\\in K\\) is algebraic over \\(E\\), then \\(a\\in\\mathcal O\\).</p>",
+    "proof": "<p>Algebraicity over a field implies integrality, by dividing a nonzero polynomial relation by its leading coefficient. Use <a href=\"#X015633N00006\">the image criterion</a> for the identity of \\(K\\), since all \\(E\\)-scalars belong to \\(\\mathcal O\\).</p>"
+  }
+]

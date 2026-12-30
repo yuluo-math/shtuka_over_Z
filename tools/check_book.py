@@ -26,6 +26,14 @@ def main():
     # Check fully written volumes, including anonymous examples, against the
     # source inventory independently of the progress ledger.
     examples={v:k for k,v in edition['exampleNotes'].items()}
+    definitions=set()
+    for uid,key in examples.items():
+        if edition['notes'][uid][2]!='Definition':continue
+        i=int(key[1:7])
+        row,=[e for e in read(LIB/'notes'/f'{i:06d}.json') if e['id']==uid]
+        assert row['kind']=='Definition' and not row['proof'] and row['start']==int(key[8:])
+        assert row['start'] in {ln for ln,_,kind in extra[str(i)][1:] if kind=='example'}
+        definitions.add(key)
     individual={vol:Counter() for vol in ('11','3','12')}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
@@ -51,7 +59,7 @@ def main():
             event.extend((ln,f'E{i:06d}L{ln:06d}') for ln,name,kind in extras[1:])
             event.sort(key=lambda r:r[0])
             for _,key in event:
-                if key in holes:continue
+                if key in holes or key in definitions:continue
                 kind=metadata['kinds'][h[int(key[8:])-1][1]] if key.startswith('X') else next(k for ln,_,k in extras[1:] if ln==int(key[8:]))
                 if kind in ('theorem','lemma','example'):
                     proof_targets[sid]+=1
@@ -71,7 +79,7 @@ def main():
                         kind=next(k for ln,_,k in extras[1:] if ln==line)
                     else:
                         kind=metadata['kinds'][h[int(key[8:])-1][1]]
-                    if kind in ('theorem','lemma','example'):
+                    if kind in ('theorem','lemma','example') and key not in definitions:
                         assert e['proof'].strip() and not e.get('placeholder'),('Missing argument',key)
                         written[kind]+=1
             if len(extras)>1:

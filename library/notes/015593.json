@@ -1,0 +1,502 @@
+[
+  {
+    "id": "X015593N00001",
+    "start": 12,
+    "end": 14,
+    "name": "LaurentSeries.algHom_smul",
+    "kind": "Theorem",
+    "title": "Scalars under a Laurent series realization",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(A\\) a semiring with an \\(R\\)-algebra structure, and \\(\\iota\\colon A\\to R((X))\\) an \\(R\\)-algebra homomorphism. For \\(c\\in R\\), \\(a\\in A\\) one has \\(\\iota(ca)=c\\,\\iota(a)\\) with coefficientwise action on the right.</p>",
+    "proof": "<p>Express \\(ca\\) as multiplication by the image of \\(c\\) in \\(A\\). Multiplicativity of \\(\\iota\\) and compatibility with the two structure maps turn this into multiplication by the constant series of \\(c\\). Apply <a href=\"#X013181N00002\">the scalar identity</a>.</p>"
+  },
+  {
+    "id": "X015593N00002",
+    "start": 16,
+    "end": 16,
+    "name": "LaurentSeries.PoleOrderLE",
+    "kind": "Definition",
+    "title": "An integral bound on pole order",
+    "body": "<p>For a commutative ring \\(R\\), a Laurent series \\(y\\in R((X))\\) and \\(j\\in\\mathbf Z\\), write \\(P_j(y)\\) if \\([X^m]y=0\\) for all \\(m&lt;-j\\). We say the pole order is at most \\(j\\). A negative bound requires positive order of vanishing, and the coefficient at \\(-j\\) may itself vanish.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015593N00003",
+    "start": 18,
+    "end": 19,
+    "name": "LaurentSeries.exists_poleOrderLE",
+    "kind": "Theorem",
+    "title": "Existence of a nonnegative pole bound",
+    "body": "<p>Every \\(y\\in R((X))\\) over a commutative ring admits \\(d\\in\\mathbf N\\) such that <a href=\"#X015593N00002\">the bound</a> \\(P_d(y)\\) holds.</p>",
+    "proof": "<p>Take \\(d=\\max(0,-\\operatorname{ord}y)\\), with order zero used for the zero Laurent series. Then \\(m&lt;-d\\) implies \\(m&lt;\\operatorname{ord}y\\), so its coefficient vanishes. The zero series satisfies the claim directly.</p>"
+  },
+  {
+    "id": "X015593N00004",
+    "start": 21,
+    "end": 23,
+    "name": "LaurentSeries.PoleOrderLE.neg_le_of_coeff_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonzero coefficients respect the pole bound",
+    "body": "<p>Suppose \\(y\\in R((X))\\) satisfies \\(P_j(y)\\) and \\([X^m]y\\ne0\\). Then \\(-j\\le m\\).</p>",
+    "proof": "<p>The strict reverse inequality would force this coefficient to vanish by <a href=\"#X015593N00002\">the definition</a>.</p>"
+  },
+  {
+    "id": "X015593N00005",
+    "start": 25,
+    "end": 28,
+    "name": "LaurentSeries.poleOrderLE_iff_order",
+    "kind": "Theorem",
+    "title": "Comparing a pole bound with Laurent order",
+    "body": "<p>For \\(j\\in\\mathbf Z\\) and \\(y\\in R((X))\\) over a commutative ring, \\(P_j(y)\\) holds exactly when \\(y=0\\) or \\(-j\\le\\operatorname{ord}y\\).</p>",
+    "proof": "<p>The zero series satisfies <a href=\"#X015593N00002\">every bound</a>. For \\(y\\ne0\\), its order is the least exponent in the support, so all coefficients below \\(-j\\) vanish exactly when this least exponent is at least \\(-j\\).</p>"
+  },
+  {
+    "id": "X015593N00006",
+    "start": 30,
+    "end": 31,
+    "name": "LaurentSeries.poleOrderLE_coe",
+    "kind": "Theorem",
+    "title": "Embedded power series have no pole",
+    "body": "<p>If \\(g\\in R[[X]]\\) for a commutative ring \\(R\\), its image in \\(R((X))\\) satisfies \\(P_0(g)\\).</p>",
+    "proof": "<p>The embedding into Laurent series assigns coefficient zero to every negative exponent, exactly the <a href=\"#X015593N00002\">bound at zero</a>.</p>"
+  },
+  {
+    "id": "X015593N00007",
+    "start": 33,
+    "end": 33,
+    "name": "LaurentSeries.PoleOrderLE.zero",
+    "kind": "Theorem",
+    "title": "Every pole bound holds for zero",
+    "body": "<p>For any \\(j\\in\\mathbf Z\\) and commutative ring \\(R\\), the zero series in \\(R((X))\\) satisfies \\(P_j(0)\\).</p>",
+    "proof": "<p>All coefficients are zero, in particular those with index less than \\(-j\\) as required by <a href=\"#X015593N00002\">the definition</a>.</p>"
+  },
+  {
+    "id": "X015593N00008",
+    "start": 35,
+    "end": 37,
+    "name": "LaurentSeries.PoleOrderLE.mono",
+    "kind": "Theorem",
+    "title": "Weakening a pole bound",
+    "body": "<p>For integers \\(i\\le j\\) and \\(y\\in R((X))\\), \\(P_i(y)\\) implies \\(P_j(y)\\).</p>",
+    "proof": "<p>If \\(m&lt;-j\\) then \\(m&lt;-i\\), so \\([X^m]y=0\\) by <a href=\"#X015593N00002\">the original bound</a>.</p>"
+  },
+  {
+    "id": "X015593N00009",
+    "start": 43,
+    "end": 45,
+    "name": "LaurentSeries.StartsWith",
+    "kind": "Definition",
+    "title": "Specifying a first possible term",
+    "body": "<p>Let \\(R\\) be a commutative ring. We say \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) if \\([X^m]\\varphi=0\\) for \\(m&lt;n\\) and \\([X^n]\\varphi=c\\), where \\(n\\in\\mathbf Z\\) and \\(c\\in R\\). The coefficient \\(c\\) may be zero. This permits formulas for sums and derivatives even when the first possible coefficient cancels.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015593N00010",
+    "start": 47,
+    "end": 48,
+    "name": "LaurentSeries.PoleOrderLE.startsWith",
+    "kind": "Theorem",
+    "title": "First possible term from a pole bound",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) satisfies \\(P_A(\\varphi)\\), then it starts with \\(([X^{-A}]\\varphi)X^{-A}\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00002\">pole bound</a> gives vanishing below \\(-A\\), and the coefficient at \\(-A\\) is exactly the one specified in the <a href=\"#X015593N00009\">first term condition</a>.</p>"
+  },
+  {
+    "id": "X015593N00011",
+    "start": 50,
+    "end": 51,
+    "name": "LaurentSeries.startsWith_order",
+    "kind": "Theorem",
+    "title": "First term at the Laurent order",
+    "body": "<p>Every \\(\\varphi\\in R((X))\\) starts with \\(([X^n]\\varphi)X^n\\) for \\(n=\\operatorname{ord}\\varphi\\), using \\(\\operatorname{ord}0=0\\) for Laurent series.</p>",
+    "proof": "<p>The coefficients below the Laurent order vanish, also for the zero series. At the order itself we have prescribed the actual coefficient, giving <a href=\"#X015593N00009\">the assertion</a>.</p>"
+  },
+  {
+    "id": "X015593N00012",
+    "start": 53,
+    "end": 54,
+    "name": "LaurentSeries.startsWith_single",
+    "kind": "Theorem",
+    "title": "First term of a monomial",
+    "body": "<p>For \\(n\\in\\mathbf Z\\) and \\(c\\in R\\), the single Laurent term \\(cX^n\\) starts with \\(cX^n\\) in the <a href=\"#X015593N00009\">specified sense</a>.</p>",
+    "proof": "<p>The monomial has coefficient \\(c\\) at \\(n\\) and coefficient zero at every other integer, in particular below \\(n\\).</p>"
+  },
+  {
+    "id": "X015593N00013",
+    "start": 56,
+    "end": 58,
+    "name": "LaurentSeries.startsWith_ofPowerSeries",
+    "kind": "Theorem",
+    "title": "First possible term of an embedded power series",
+    "body": "<p>For a formal power series \\(P\\) over a commutative ring \\(R\\), its Laurent series image starts with the constant term \\(([X^0]P)X^0\\).</p>",
+    "proof": "<p>The image satisfies <a href=\"#X015593N00006\">the zero pole bound</a>, and its coefficient at zero equals the original constant coefficient. Apply <a href=\"#X015593N00010\">the first term description</a>.</p>"
+  },
+  {
+    "id": "X015593N00014",
+    "start": 64,
+    "end": 65,
+    "name": "LaurentSeries.StartsWith.poleOrderLE",
+    "kind": "Theorem",
+    "title": "A pole bound from a specified first term",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) and \\(-A\\le n\\), then \\(P_A(\\varphi)\\) holds.</p>",
+    "proof": "<p>Every \\(m&lt;-A\\) also satisfies \\(m&lt;n\\), so its coefficient vanishes by <a href=\"#X015593N00009\">the first term condition</a>.</p>"
+  },
+  {
+    "id": "X015593N00015",
+    "start": 67,
+    "end": 71,
+    "name": "LaurentSeries.StartsWith.mul",
+    "kind": "Theorem",
+    "title": "First possible term of a product",
+    "body": "<p>Suppose \\(\\varphi,\\psi\\in R((X))\\) over a commutative ring start with \\(cX^n,dX^k\\) respectively. Then \\(\\varphi\\psi\\) starts with \\(cdX^{n+k}\\).</p>",
+    "proof": "<p>Use <a href=\"#X013181N00006\">the convolution interval</a> with lower bounds \\(n,k\\). At degree \\(m&lt;n+k\\) the interval from \\(n\\) to \\(m-k\\) is empty. At degree \\(n+k\\) it consists of the single index \\(n\\), so the coefficient is \\([X^n]\\varphi\\,[X^k]\\psi=cd\\). These are the <a href=\"#X015593N00009\">two conditions</a>.</p>"
+  },
+  {
+    "id": "X015593N00016",
+    "start": 73,
+    "end": 74,
+    "name": "LaurentSeries.StartsWith.add",
+    "kind": "Theorem",
+    "title": "Addition at the same initial exponent",
+    "body": "<p>If \\(\\varphi,\\psi\\in R((X))\\) start with \\(cX^n,dX^n\\), then \\(\\varphi+\\psi\\) starts with \\((c+d)X^n\\).</p>",
+    "proof": "<p>The coefficients at every earlier exponent are sums of two zeros. At \\(n\\) their sum is \\(c+d\\), which may vanish under the <a href=\"#X015593N00009\">first term convention</a>.</p>"
+  },
+  {
+    "id": "X015593N00017",
+    "start": 76,
+    "end": 77,
+    "name": "LaurentSeries.StartsWith.smul",
+    "kind": "Theorem",
+    "title": "First term after scalar multiplication",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) and \\(d\\in R\\), then \\(d\\varphi\\) starts with \\(dcX^n\\).</p>",
+    "proof": "<p>Scalar multiplication multiplies every coefficient by \\(d\\). The zeros below \\(n\\) remain zero and the coefficient at \\(n\\) becomes \\(dc\\), proving the <a href=\"#X015593N00009\">specified term condition</a>.</p>"
+  },
+  {
+    "id": "X015593N00018",
+    "start": 79,
+    "end": 86,
+    "name": "LaurentSeries.StartsWith.poleOrderLE_sub_iff",
+    "kind": "Theorem",
+    "title": "Matching a term by improving the difference bound",
+    "body": "<p>Let \\(\\psi\\in R((X))\\) start with \\(cX^{-A}\\). For any \\(\\varphi\\in R((X))\\),</p><div class=\"formula\">\\(P_{A-1}(\\varphi-\\psi)\\quad\\Longleftrightarrow\\quad\\varphi\\text{ starts with }cX^{-A}.\\)</div>",
+    "proof": "<p>The <a href=\"#X015593N00002\">bound on the difference</a> forces its coefficients to vanish for \\(m&lt;-A+1\\), that is, for all \\(m\\le -A\\). Thus \\(\\varphi-\\psi\\) starts with \\(0X^{-A}\\). Adding \\(\\psi\\) and using <a href=\"#X015593N00016\">addition at the same exponent</a> gives the desired term of \\(\\varphi\\). Conversely the two series then agree at \\(-A\\) and vanish below it. Their difference satisfies the required bound.</p>"
+  },
+  {
+    "id": "X015593N00019",
+    "start": 88,
+    "end": 90,
+    "name": "LaurentSeries.StartsWith.poleOrderLE_sub",
+    "kind": "Theorem",
+    "title": "Cancellation of equal first terms",
+    "body": "<p>If \\(\\varphi,\\psi\\in R((X))\\) both start with \\(cX^{-A}\\), then \\(P_{A-1}(\\varphi-\\psi)\\).</p>",
+    "proof": "<p>Apply the reverse implication of <a href=\"#X015593N00018\">the matching criterion</a> to the given terms of \\(\\psi\\) and \\(\\varphi\\).</p>"
+  },
+  {
+    "id": "X015593N00020",
+    "start": 92,
+    "end": 93,
+    "name": "LaurentSeries.StartsWith.map",
+    "kind": "Theorem",
+    "title": "Transporting the first term between coefficient rings",
+    "body": "<p>Let \\(e\\colon R\\to R'\\) be a homomorphism of commutative rings. If \\(\\varphi\\) starts with \\(cX^n\\) in \\(R((X))\\), its image \\(e_*\\varphi\\) starts with \\(e(c)X^n\\).</p>",
+    "proof": "<p>By <a href=\"#X013181N00012\">the mapped coefficient formula</a>, the coefficients below \\(n\\) are images of zero and the one at \\(n\\) is the image of \\(c\\). This proves <a href=\"#X015593N00009\">the condition</a> even if \\(e(c)=0\\).</p>"
+  },
+  {
+    "id": "X015593N00021",
+    "start": 95,
+    "end": 96,
+    "name": "LaurentSeries.StartsWith.derivative",
+    "kind": "Theorem",
+    "title": "First possible term of the derivative",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) for \\(n\\in\\mathbf Z\\), then \\(\\varphi'\\) starts with \\(ncX^{n-1}\\).</p>",
+    "proof": "<p>For \\(m&lt;n-1\\) we have \\(m+1&lt;n\\), so \\([X^m]\\varphi'=(m+1)[X^{m+1}]\\varphi=0\\). At \\(m=n-1\\) this equals \\(nc\\). The <a href=\"#X015593N00009\">first term condition</a> includes the possibility that this multiple vanishes.</p>"
+  },
+  {
+    "id": "X015593N00022",
+    "start": 98,
+    "end": 105,
+    "name": "LaurentSeries.StartsWith.prod",
+    "kind": "Theorem",
+    "title": "First possible term of a finite product",
+    "body": "<p>For a finite set \\(I\\) let \\(\\varphi_i\\in R((X))\\) start with \\(c_iX^{n_i}\\) for every \\(i\\in I\\). Then \\(\\prod_{i\\in I}\\varphi_i\\) starts with \\((\\prod_{i\\in I}c_i)X^{\\sum_{i\\in I} n_i}\\).</p>",
+    "proof": "<p>For the empty set the product is one, with <a href=\"#X015593N00012\">single term</a> \\(1X^0\\). On inserting one new index, <a href=\"#X015593N00015\">the product rule</a> multiplies the coefficient by the new coefficient and adds its exponent. Induction proves the assertion.</p>"
+  },
+  {
+    "id": "X015593N00023",
+    "start": 107,
+    "end": 108,
+    "name": "LaurentSeries.StartsWith.pow",
+    "kind": "Theorem",
+    "title": "First term of a natural power",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) and \\(e\\in\\mathbf N\\), then \\(\\varphi^e\\) starts with \\(c^eX^{en}\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X015593N00022\">finite product formula</a> to \\(e\\) copies of \\(\\varphi\\). The sum of the exponents is \\(en\\) and the product of the coefficients is \\(c^e\\).</p>"
+  },
+  {
+    "id": "X015593N00024",
+    "start": 110,
+    "end": 111,
+    "name": "LaurentSeries.StartsWith.ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing from the specified coefficient",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) and \\(c\\ne0\\), then \\(\\varphi\\ne0\\).</p>",
+    "proof": "<p>By <a href=\"#X015593N00009\">the specified first term</a>, \\([X^n]\\varphi=c\\ne0\\), whereas the zero series has every coefficient zero.</p>"
+  },
+  {
+    "id": "X015593N00025",
+    "start": 113,
+    "end": 114,
+    "name": "LaurentSeries.StartsWith.order_eq",
+    "kind": "Theorem",
+    "title": "Exact order from a nonzero first term",
+    "body": "<p>If \\(\\varphi\\in R((X))\\) starts with \\(cX^n\\) and \\(c\\ne0\\), then \\(\\operatorname{ord}\\varphi=n\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00009\">term condition</a> gives vanishing below \\(n\\) and a nonzero coefficient at \\(n\\). Apply <a href=\"#X013181N00008\">the order criterion</a>.</p>"
+  },
+  {
+    "id": "X015593N00026",
+    "start": 118,
+    "end": 125,
+    "name": "LaurentSeries.StartsWith.inv",
+    "kind": "Theorem",
+    "title": "First term of a reciprocal",
+    "body": "<p>Let \\(K\\) be a field. If \\(\\varphi\\in K((X))\\) starts with \\(cX^n\\) and \\(c\\ne0\\), then \\(\\varphi^{-1}\\) starts with \\(c^{-1}X^{-n}\\).</p>",
+    "proof": "<p>The series is <a href=\"#X015593N00024\">nonzero</a> of <a href=\"#X015593N00025\">order \\(n\\)</a>. Orders of nonzero Laurent series over a field add under multiplication. Since \\(\\varphi^{-1}\\varphi=1\\) has order zero, \\(\\varphi^{-1}\\) has order \\(-n\\). Let \\(d\\) be its coefficient there, so it <a href=\"#X015593N00011\">starts</a> with \\(dX^{-n}\\). By <a href=\"#X015593N00015\">the product formula</a> the coefficient at zero of \\(\\varphi\\varphi^{-1}\\) is \\(cd=1\\), yielding \\(d=c^{-1}\\).</p>"
+  },
+  {
+    "id": "X015593N00027",
+    "start": 127,
+    "end": 130,
+    "name": "LaurentSeries.StartsWith.zpow",
+    "kind": "Theorem",
+    "title": "Integral powers with initial coefficient one",
+    "body": "<p>Over a field \\(K\\), if \\(\\varphi\\in K((X))\\) starts with \\(X^n\\), then \\(\\varphi^k\\) starts with \\(X^{kn}\\) for every \\(k\\in\\mathbf Z\\).</p>",
+    "proof": "<p>For \\(k=e\\ge0\\) apply <a href=\"#X015593N00023\">the natural power rule</a> with coefficient one. For \\(k=-e\\) apply <a href=\"#X015593N00026\">the reciprocal formula</a> to \\(\\varphi^e\\), whose first coefficient is \\(1^e=1\\ne0\\). Its reciprocal has first coefficient one and exponent \\(-en=kn\\).</p>"
+  },
+  {
+    "id": "X015593N00028",
+    "start": 140,
+    "end": 141,
+    "name": "LaurentSeries.PoleOrderLE.add",
+    "kind": "Theorem",
+    "title": "A common pole bound survives addition",
+    "body": "<p>Let \\(y,z\\in R((X))\\) over a commutative ring satisfy \\(P_j(y)\\) and \\(P_j(z)\\) for an integer \\(j\\). Then \\(P_j(y+z)\\).</p>",
+    "proof": "<p>The two bounds give <a href=\"#X015593N00010\">first possible terms</a> at \\(-j\\). By <a href=\"#X015593N00016\">addition</a>, the sum still starts at this prescribed exponent, giving the <a href=\"#X015593N00014\">same bound</a>.</p>"
+  },
+  {
+    "id": "X015593N00029",
+    "start": 143,
+    "end": 144,
+    "name": "LaurentSeries.PoleOrderLE.sub",
+    "kind": "Theorem",
+    "title": "A common pole bound survives subtraction",
+    "body": "<p>For \\(y,z\\in R((X))\\) with \\(P_j(y)\\) and \\(P_j(z)\\) one has \\(P_j(y-z)\\).</p>",
+    "proof": "<p>For \\(m&lt;-j\\) both coefficients vanish by <a href=\"#X015593N00002\">the pole bounds</a>. Their difference is the coefficient of \\(y-z\\) there and is zero.</p>"
+  },
+  {
+    "id": "X015593N00030",
+    "start": 146,
+    "end": 148,
+    "name": "LaurentSeries.PoleOrderLE.sub_of_coeff_eq",
+    "kind": "Theorem",
+    "title": "Improved pole bound from one coefficient equality",
+    "body": "<p>Suppose \\(y,z\\in R((X))\\) satisfy \\(P_j(y)\\) and \\(P_j(z)\\) and have equal coefficients at \\(-j\\). Then \\(P_{j-1}(y-z)\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00010\">terms supplied by the bounds</a> have the same exponent and coefficient. Apply <a href=\"#X015593N00019\">cancellation</a> to gain one in the bound.</p>"
+  },
+  {
+    "id": "X015593N00031",
+    "start": 150,
+    "end": 151,
+    "name": "LaurentSeries.PoleOrderLE.map",
+    "kind": "Theorem",
+    "title": "Pole bounds after changing coefficients",
+    "body": "<p>If \\(e\\colon R\\to R'\\) is a homomorphism of commutative rings and \\(P_j(y)\\) holds in \\(R((X))\\), then \\(P_j(e_*y)\\) holds in \\(R'((X))\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00010\">first term at \\(-j\\)</a> maps to a <a href=\"#X015593N00020\">term at the same exponent</a>. This yields the <a href=\"#X015593N00014\">pole bound</a> over \\(R'\\).</p>"
+  },
+  {
+    "id": "X015593N00032",
+    "start": 153,
+    "end": 154,
+    "name": "LaurentSeries.PoleOrderLE.algebraMap_mul",
+    "kind": "Theorem",
+    "title": "Multiplying by a constant preserves a pole bound",
+    "body": "<p>For \\(c\\in R\\) and \\(y\\in R((X))\\) satisfying \\(P_j(y)\\), one has \\(P_j(\\iota_R(c)y)\\), where \\(\\iota_R\\) is the structure map.</p>",
+    "proof": "<p>Multiplication by \\(\\iota_R(c)\\) is <a href=\"#X013181N00002\">coefficientwise scalar multiplication</a>. It preserves every vanishing coefficient in degrees \\(m&lt;-j\\), giving <a href=\"#X015593N00002\">the bound</a>.</p>"
+  },
+  {
+    "id": "X015593N00033",
+    "start": 156,
+    "end": 157,
+    "name": "LaurentSeries.PoleOrderLE.mul",
+    "kind": "Theorem",
+    "title": "Adding pole bounds under multiplication",
+    "body": "<p>For \\(y,z\\in R((X))\\) satisfying \\(P_i(y)\\) and \\(P_j(z)\\) with \\(i,j\\in\\mathbf Z\\), one has \\(P_{i+j}(yz)\\).</p>",
+    "proof": "<p>Use <a href=\"#X015593N00010\">the specified terms</a> at \\(-i\\) and \\(-j\\). Their <a href=\"#X015593N00015\">product</a> starts at \\(-i-j=-(i+j)\\) in the sense allowing zero coefficient. Apply <a href=\"#X015593N00014\">the pole criterion</a>.</p>"
+  },
+  {
+    "id": "X015593N00034",
+    "start": 159,
+    "end": 160,
+    "name": "LaurentSeries.PoleOrderLE.pow",
+    "kind": "Theorem",
+    "title": "Pole bounds for natural powers",
+    "body": "<p>For \\(y\\in R((X))\\), \\(j\\in\\mathbf Z\\) and \\(m\\in\\mathbf N\\), \\(P_j(y)\\) implies \\(P_{jm}(y^m)\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00010\">term supplied by the bound</a> has exponent \\(-j\\). Its <a href=\"#X015593N00023\">natural power</a> has prescribed exponent \\(m(-j)=-(jm)\\), which yields <a href=\"#X015593N00014\">the required bound</a>.</p>"
+  },
+  {
+    "id": "X015593N00035",
+    "start": 164,
+    "end": 177,
+    "name": "LaurentSeries.PoleOrderLE.prod_sub_mul",
+    "kind": "Theorem",
+    "title": "Eliminating regular terms from moment sums",
+    "body": "<p>Let \\(I\\) be finite, \\(R\\) a commutative ring and \\(v,w,x_i,f_i\\in R((X))\\). Suppose \\(P_0(x_i)\\) for all \\(i\\in I\\) and there is an integer \\(j\\) such that</p><div class=\"formula\">\\(P_j(S_k),\\qquad S_k=v^k w+\\sum_{i\\in I}x_i^k f_i\\quad(0\\le k\\le\\#I).\\)</div><p>Then \\(P_j((\\prod_{i\\in I}(v-x_i))w)\\) holds.</p>",
+    "proof": "<p>Induct on the size of \\(I\\) with \\(w,f_i\\) arbitrary. For \\(I\\) empty use \\(k=0\\). Otherwise write \\(I=\\{a\\}\\sqcup J\\). For \\(0\\le k\\le\\#J\\), <a href=\"#X015593N00033\">multiplication by a regular series</a> and <a href=\"#X015593N00029\">subtraction</a> give \\(P_j(S_{k+1}-x_a S_k)\\). Expanding and cancelling the \\(a\\) term gives</p><div class=\"formula\">\\(S_{k+1}-x_a S_k=v^k(v-x_a)w+\\sum_{i\\in J}x_i^k(x_i-x_a)f_i.\\)</div><p>Apply induction on \\(J\\) with \\(w\\) replaced by \\((v-x_a)w\\) and \\(f_i\\) by \\((x_i-x_a)f_i\\). The resulting product is exactly the one claimed.</p>"
+  },
+  {
+    "id": "X015593N00036",
+    "start": 179,
+    "end": 179,
+    "name": "LaurentSeries.IsMonicPole",
+    "kind": "Notation",
+    "title": "A monic pole of prescribed order",
+    "body": "<p>For \\(j\\in\\mathbf N\\) say that \\(y\\in R((X))\\) has a monic pole of order \\(j\\) if it <a href=\"#X015593N00009\">starts with</a> \\(X^{-j}\\), that is, all coefficients below \\(-j\\) vanish and the coefficient at \\(-j\\) equals one. The convention includes \\(j=0\\), where the series has constant term one and no negative powers.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X015593N00037",
+    "start": 181,
+    "end": 182,
+    "name": "LaurentSeries.IsMonicPole.poleOrderLE",
+    "kind": "Theorem",
+    "title": "The bound for a monic pole",
+    "body": "<p>If \\(y\\in R((X))\\) has a monic pole of order \\(j\\), then \\(P_j(y)\\).</p>",
+    "proof": "<p>The vanishing of coefficients below \\(-j\\) in the <a href=\"#X015593N00036\">monic pole condition</a> is exactly <a href=\"#X015593N00002\">the bound</a>.</p>"
+  },
+  {
+    "id": "X015593N00038",
+    "start": 184,
+    "end": 185,
+    "name": "LaurentSeries.isMonicPole_single",
+    "kind": "Theorem",
+    "title": "The standard monic pole",
+    "body": "<p>For each \\(j\\in\\mathbf N\\) the Laurent monomial \\(X^{-j}\\) over any commutative ring has a monic pole of order \\(j\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00012\">single term formula</a> gives the initial term \\(1X^{-j}\\) required in <a href=\"#X015593N00036\">the definition</a>.</p>"
+  },
+  {
+    "id": "X015593N00039",
+    "start": 187,
+    "end": 189,
+    "name": "LaurentSeries.IsMonicPole.map",
+    "kind": "Theorem",
+    "title": "Monic poles and coefficient change",
+    "body": "<p>If \\(y\\in R((X))\\) has a monic pole of order \\(j\\) and \\(e\\colon R\\to R'\\) is a homomorphism of commutative rings, then \\(e_*y\\) has a monic pole of order \\(j\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00020\">mapped first term</a> is \\(e(1)X^{-j}=X^{-j}\\) since the map is unital. This gives <a href=\"#X015593N00036\">monicity</a>.</p>"
+  },
+  {
+    "id": "X015593N00040",
+    "start": 191,
+    "end": 193,
+    "name": "LaurentSeries.IsMonicPole.order_eq",
+    "kind": "Theorem",
+    "title": "Exact order of a monic pole",
+    "body": "<p>Over a nontrivial commutative ring, a Laurent series \\(y\\) with a monic pole of order \\(j\\) satisfies \\(\\operatorname{ord}y=-j\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00036\">initial coefficient</a> is one, nonzero in the given ring. Apply <a href=\"#X015593N00025\">the exact order criterion</a> at \\(-j\\).</p>"
+  },
+  {
+    "id": "X015593N00041",
+    "start": 195,
+    "end": 197,
+    "name": "LaurentSeries.IsMonicPole.leadingCoeff_eq",
+    "kind": "Theorem",
+    "title": "Leading coefficient of a monic pole",
+    "body": "<p>If \\(R\\) is a nontrivial commutative ring and \\(y\\in R((X))\\) has a monic pole of order \\(j\\), then its leading coefficient is one.</p>",
+    "proof": "<p>By <a href=\"#X015593N00040\">the exact order formula</a>, the leading coefficient occurs at \\(-j\\). The <a href=\"#X015593N00036\">monic pole condition</a> gives its value there.</p>"
+  },
+  {
+    "id": "X015593N00042",
+    "start": 199,
+    "end": 202,
+    "name": "LaurentSeries.isMonicPole_of_order_eq",
+    "kind": "Theorem",
+    "title": "Recognizing a monic pole by order and leading coefficient",
+    "body": "<p>Suppose \\(y\\in R((X))\\) over a commutative ring has \\(\\operatorname{ord}y=-j\\) for \\(j\\in\\mathbf N\\) and leading coefficient one. Then \\(y\\) has a monic pole of order \\(j\\).</p>",
+    "proof": "<p>At the Laurent order a series <a href=\"#X015593N00011\">starts with its leading coefficient</a> times the corresponding monomial. Substitution gives \\(X^{-j}\\), which is <a href=\"#X015593N00036\">the desired condition</a>.</p>"
+  },
+  {
+    "id": "X015593N00043",
+    "start": 204,
+    "end": 206,
+    "name": "LaurentSeries.IsMonicPole.mul",
+    "kind": "Theorem",
+    "title": "Multiplying monic poles",
+    "body": "<p>If \\(y,z\\in R((X))\\) have monic poles of orders \\(i,j\\) respectively, then \\(yz\\) has a monic pole of order \\(i+j\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00015\">first term product</a> gives coefficient \\(1\\cdot1=1\\) and exponent \\(-i-j=-(i+j)\\). This is <a href=\"#X015593N00036\">monicity of the asserted order</a>.</p>"
+  },
+  {
+    "id": "X015593N00044",
+    "start": 208,
+    "end": 210,
+    "name": "LaurentSeries.IsMonicPole.pow",
+    "kind": "Theorem",
+    "title": "Natural powers of a monic pole",
+    "body": "<p>If \\(y\\in R((X))\\) has a monic pole of order \\(j\\) and \\(m\\in\\mathbf N\\), then \\(y^m\\) has a monic pole of order \\(jm\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015593N00023\">the first term rule for powers</a> to \\(X^{-j}\\). The coefficient is \\(1^m=1\\) and the exponent is \\(-jm\\), giving <a href=\"#X015593N00036\">the assertion</a>.</p>"
+  },
+  {
+    "id": "X015593N00045",
+    "start": 212,
+    "end": 214,
+    "name": "LaurentSeries.IsMonicPole.of_poleOrderLE_sub",
+    "kind": "Theorem",
+    "title": "Perturbation by terms of lower pole order",
+    "body": "<p>Suppose \\(y\\in R((X))\\) has a monic pole of order \\(j\\) and \\(z\\in R((X))\\) satisfies \\(P_d(z-y)\\) for an integer \\(d&lt;j\\). Then \\(z\\) has a monic pole of order \\(j\\).</p>",
+    "proof": "<p>Since \\(d\\le j-1\\), <a href=\"#X015593N00008\">weakening the bound</a> gives \\(P_{j-1}(z-y)\\). Apply <a href=\"#X015593N00018\">the matching criterion</a> with the initial term \\(X^{-j}\\) of \\(y\\). Thus \\(z\\) starts with that same term.</p>"
+  },
+  {
+    "id": "X015593N00046",
+    "start": 216,
+    "end": 219,
+    "name": "LaurentSeries.IsMonicPole.isUnit",
+    "kind": "Theorem",
+    "title": "A monic pole is invertible",
+    "body": "<p>Over any commutative ring \\(R\\), a Laurent series \\(y\\) with a monic pole of order \\(j\\) is a unit in \\(R((X))\\).</p>",
+    "proof": "<p>In the zero ring the assertion is automatic. Otherwise the <a href=\"#X015593N00041\">leading coefficient</a> is one and hence a unit, and the order \\(-j\\) is invertible under addition in \\(\\mathbf Z\\). The Hahn series unit criterion applies. Explicitly, <a href=\"#X013181N00007\">factor</a> \\(y=X^{-j}g\\) with \\(g\\in R[[X]]\\) of constant coefficient one. The power series unit criterion makes \\(g\\) invertible, and <a href=\"#X013181N00005\">the monomial is a unit</a>.</p>"
+  },
+  {
+    "id": "X015593N00047",
+    "start": 221,
+    "end": 223,
+    "name": "LaurentSeries.IsMonicPole.startsWith_div",
+    "kind": "Theorem",
+    "title": "Dividing consecutive monic poles",
+    "body": "<p>Let \\(F\\) be a field and \\(y,z\\in F((X))\\) have monic poles of orders \\(j\\) and \\(j+1\\) respectively. Then \\(y/z\\) starts with \\(X\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00026\">reciprocal formula</a> gives first term \\(X^{j+1}\\) for \\(z^{-1}\\). Multiplying by the initial term \\(X^{-j}\\) of \\(y\\) using <a href=\"#X015593N00015\">the product rule</a> gives coefficient one and exponent one.</p>"
+  },
+  {
+    "id": "X015593N00048",
+    "start": 225,
+    "end": 227,
+    "name": "LaurentSeries.PoleOrderLE.derivative",
+    "kind": "Theorem",
+    "title": "A bound on the pole of a derivative",
+    "body": "<p>If \\(y\\in R((X))\\) satisfies \\(P_j(y)\\) with \\(j\\in\\mathbf Z\\), then \\(P_{j+1}(y')\\).</p>",
+    "proof": "<p>The <a href=\"#X015593N00010\">term supplied by the pole bound</a> is at \\(-j\\). By <a href=\"#X015593N00021\">the derivative formula</a> the derivative has prescribed exponent \\(-j-1\\), so it satisfies <a href=\"#X015593N00014\">the desired bound</a> even if the coefficient there vanishes.</p>"
+  },
+  {
+    "id": "X015593N00049",
+    "start": 229,
+    "end": 240,
+    "name": "LaurentSeries.coeff_neg_one_pow_mul_derivative_eq_zero",
+    "kind": "Theorem",
+    "title": "The residue of a nonnegative power times a derivative",
+    "body": "<p>For every commutative ring \\(R\\), \\(y\\in R((X))\\) and \\(m\\in\\mathbf N\\), \\([X^{-1}](y^m y')=0\\).</p>",
+    "proof": "<p>One cannot in general cancel \\(m+1\\) in \\(R\\). Instead form \\(S=\\mathbf Z[T_c:c\\in R]\\) and let \\(e\\colon S\\to R\\) evaluate \\(T_c\\) at \\(c\\). Lift a coefficient \\(c\\) to \\(T_c-T_0\\). This choice sends zero to zero, so the lifted coefficients of \\(y\\) give a Laurent series \\(z\\in S((X))\\) with \\(e_*z=y\\).</p><p>By <a href=\"#X013181N00028\">the Laurent derivation</a>, \\((z^{m+1})'=(m+1)z^m z'\\). The coefficient at \\(-1\\) of any derivative is zero, being the constant coefficient multiplied by zero. Thus \\((m+1)[X^{-1}](z^m z')=0\\). The additive group of \\(S\\) is torsion free, so this coefficient vanishes. Apply \\(e\\) and use <a href=\"#X013181N00024\">compatibility with derivatives</a> and products to obtain the result for \\(y\\).</p>"
+  },
+  {
+    "id": "X015593N00050",
+    "start": 242,
+    "end": 248,
+    "name": "LaurentSeries.coeff_neg_one_inv_mul_derivative_eq_order",
+    "kind": "Theorem",
+    "title": "The formal residue of a logarithmic derivative",
+    "body": "<p>Let \\(F\\) be a field. For every \\(y\\in F((X))\\) one has</p><div class=\"formula\">\\([X^{-1}](y^{-1}y')=\\operatorname{ord}y\\quad\\text{in }F,\\)</div><p>where the integer on the right is mapped into \\(F\\). For \\(y=0\\) both the inverse and the Laurent order are taken to be zero.</p>",
+    "proof": "<p>For zero the assertion follows from the conventions. Otherwise let \\(n=\\operatorname{ord}y\\) and \\(c\\) be its nonzero leading coefficient. The series <a href=\"#X015593N00011\">starts with</a> \\(cX^n\\), so its <a href=\"#X015593N00026\">reciprocal</a> starts with \\(c^{-1}X^{-n}\\) and its <a href=\"#X015593N00021\">derivative</a> with \\(ncX^{n-1}\\). By <a href=\"#X015593N00015\">multiplication</a> the coefficient at \\(-1\\) is \\(c^{-1}nc=n\\) in \\(F\\). This argument also applies when \\(n\\) maps to zero in the field.</p>"
+  }
+]

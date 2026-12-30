@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X013153N00001",
+    "start": 10,
+    "end": 10,
+    "name": "Shellsort.extend",
+    "kind": "Definition",
+    "title": "Extending an array by extreme values",
+    "body": "<p>Let \\(V\\) be linearly ordered with least and greatest elements \\(\\bot,\\top\\). For \\(y:\\{0,\\ldots,N-1\\}\\to V\\) define \\(x=\\bar y:\\mathbb Z\\to V\\) by</p><div class=\"formula\">\\(x(u)=\\begin{cases}\\bot&amp;u&lt;0,\\\\y_u&amp;0\\le u&lt;N,\\\\\\top&amp;N\\le u.\\end{cases}\\)</div><p>This allows comparisons across the ends of the array without introducing new valid indices.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013153N00002",
+    "start": 12,
+    "end": 12,
+    "name": "Shellsort.extend_val",
+    "kind": "Theorem",
+    "title": "Agreement on the array",
+    "body": "<p>For every array \\(y\\) in a bounded linear order and \\(0\\le u&lt;N\\), its <a href=\"#X013153N00001\">extension</a> satisfies \\(\\bar y(u)=y_u\\).</p>",
+    "proof": "<p>The index is nonnegative and strictly below the length, so the middle clause of the extension applies.</p>"
+  },
+  {
+    "id": "X013153N00003",
+    "start": 14,
+    "end": 14,
+    "name": "Shellsort.extend_of_neg",
+    "kind": "Theorem",
+    "title": "Values before the array",
+    "body": "<p>For any array \\(y\\) in a bounded linear order and integer \\(u&lt;0\\), \\(\\bar y(u)=\\bot\\).</p>",
+    "proof": "<p>The negative index satisfies the first condition of <a href=\"#X013153N00001\">the extension</a>, giving the least value.</p>"
+  },
+  {
+    "id": "X013153N00004",
+    "start": 16,
+    "end": 16,
+    "name": "Shellsort.extend_of_le",
+    "kind": "Theorem",
+    "title": "Values after the array",
+    "body": "<p>For an array \\(y\\) of length \\(N\\) in a bounded linear order and integer \\(u\\ge N\\), \\(\\bar y(u)=\\top\\).</p>",
+    "proof": "<p>Since \\(N\\ge0\\), the index cannot be negative. It fails the strict upper bound in <a href=\"#X013153N00001\">the definition</a>, hence the last clause gives the greatest value.</p>"
+  },
+  {
+    "id": "X013153N00005",
+    "start": 19,
+    "end": 19,
+    "name": "Shellsort.Ordered",
+    "kind": "Definition",
+    "title": "Order at a fixed gap",
+    "body": "<p>For a natural gap \\(g\\) and an array \\(y\\) in a bounded linear order, say \\(y\\) is \\(g\\)-ordered if \\(\\bar y(u)\\le\\bar y(u+g)\\) for every integer \\(u\\). This compares successive entries in each progression with step \\(g\\) using <a href=\"#X013153N00001\">the extended array</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013153N00006",
+    "start": 21,
+    "end": 24,
+    "name": "Shellsort.ordered_of_le",
+    "kind": "Theorem",
+    "title": "Automatic order for large gaps",
+    "body": "<p>Every array \\(y\\) of length \\(N\\) in a bounded linear order is <a href=\"#X013153N00005\">ordered at gap</a> \\(g\\) if \\(N\\le g\\).</p>",
+    "proof": "<p>For \\(u&lt;0\\) the left side is <a href=\"#X013153N00003\">the least element</a>. For \\(u\\ge0\\) one has \\(u+g\\ge N\\) and the right side is <a href=\"#X013153N00004\">the greatest element</a>. Either case gives the inequality.</p>"
+  },
+  {
+    "id": "X013153N00007",
+    "start": 27,
+    "end": 27,
+    "name": "Shellsort.pass",
+    "kind": "Definition",
+    "title": "One simultaneous comparison pass",
+    "body": "<p>For a natural gap \\(h\\), array \\(y\\) and <a href=\"#X013153N00001\">extension</a> \\(x=\\bar y\\), define the new array on the same positions by</p><div class=\"formula\">\\((P_h y)_u=\\max\\bigl(x(u-h),\\min(y_u,x(u+h))\\bigr).\\)</div><p>All positions use the same original array when taking their two neighbors.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013153N00008",
+    "start": 29,
+    "end": 36,
+    "name": "Shellsort.extend_pass",
+    "kind": "Theorem",
+    "title": "The comparison formula at every integer",
+    "body": "<p>For a bounded linearly ordered array \\(y\\), \\(x=\\bar y\\), natural \\(h\\) and \\(u\\in\\mathbb Z\\),</p><div class=\"formula\">\\(\\overline{P_h y}(u)=\\max\\bigl(x(u-h),\\min(x(u),x(u+h))\\bigr).\\)</div>",
+    "proof": "<p>If \\(u&lt;0\\), both \\(x(u-h)\\) and \\(x(u)\\) are <a href=\"#X013153N00003\">least</a>, giving the least element on both sides. If \\(u\\ge N\\), \\(x(u)\\) and \\(x(u+h)\\) are <a href=\"#X013153N00004\">greatest</a>, giving the greatest element. Inside the array use <a href=\"#X013153N00002\">agreement</a> and <a href=\"#X013153N00007\">the pass formula</a>.</p>"
+  },
+  {
+    "id": "X013153N00009",
+    "start": 38,
+    "end": 40,
+    "name": "Shellsort.Ordered.pass",
+    "kind": "Theorem",
+    "title": "A pass preserves earlier gap orders",
+    "body": "<p>For any natural \\(g,h\\) and bounded linearly ordered array \\(y\\), if \\(y\\) is \\(g\\)-ordered, then \\(P_h y\\) is \\(g\\)-ordered.</p>",
+    "proof": "<p>Use <a href=\"#X013153N00008\">the extended formula</a> at \\(u\\) and \\(u+g\\). The three arguments at the second position are obtained by adding \\(g\\) to \\(u-h,u,u+h\\). By <a href=\"#X013153N00005\">gap order</a> none decreases. Monotonicity of minimum and maximum proves the comparison for all \\(u\\).</p>"
+  },
+  {
+    "id": "X013153N00010",
+    "start": 42,
+    "end": 47,
+    "name": "Shellsort.ordered_pass_self",
+    "kind": "Theorem",
+    "title": "Creating order at a smaller gap",
+    "body": "<p>If \\(y\\) is \\(2h\\)-ordered and \\(3h\\)-ordered, then \\(P_h y\\) is \\(h\\)-ordered.</p>",
+    "proof": "<p>Write \\(a=x(u-h), b=x(u), c=x(u+h), d=x(u+2h)\\) in the <a href=\"#X013153N00001\">extended array</a>. The two hypotheses give \\(a\\le c\\) and \\(a\\le d\\). Then</p><div class=\"formula\">\\(\\max(a,\\min(b,c))\\le\\max(\\min(c,d),b)\\)</div><p>because \\(a\\le\\min(c,d)\\) and \\(\\min(b,c)\\le b\\). By <a href=\"#X013153N00008\">the formula at integer indices</a> these are the two outputs at \\(u\\) and \\(u+h\\).</p>"
+  },
+  {
+    "id": "X013153N00011",
+    "start": 49,
+    "end": 72,
+    "name": "Shellsort.map_pass",
+    "kind": "Theorem",
+    "title": "A pass permutes the entries",
+    "body": "<p>If an array \\(y\\) of length \\(N\\) in a bounded linear order is \\(2h\\)-ordered, the multiset of entries of \\(P_h y\\) equals that of \\(y\\).</p>",
+    "proof": "<p>Write \\(x=\\bar y\\). We have \\(x(u-h)\\le x(u+h)\\) for every integer \\(u\\). Choose a partner</p><div class=\"formula\">\\(p(u)=\\begin{cases}u-h&amp;x(u)&lt;x(u-h),\\\\u+h&amp;x(u+h)&lt;x(u),\\\\u&amp;\\text{otherwise}.\\end{cases}\\)</div><p>The two strict comparisons cannot hold together. If \\(p(u)=u-h\\) by the first comparison, then \\(x(u-2h)\\le x(u)&lt;x(u-h)\\), so the partner there is \\(u\\). If \\(p(u)=u+h\\) by the second comparison, the first comparison at \\(u+h\\) returns \\(u\\). Otherwise \\(p\\) fixes \\(u\\). Thus \\(p\\) is an involution.</p><p>In the first case <a href=\"#X013153N00008\">the pass formula</a> gives \\(x(u-h)\\), in the second it gives \\(x(u+h)\\) because \\(x(u-h)\\le x(u+h)\\), and otherwise it gives \\(x(u)\\). Each equals \\(x(p(u))\\). For \\(0\\le u&lt;N\\) the first comparison cannot choose a negative index since its value would be \\(\\bot\\), and the second cannot choose an index at least \\(N\\) since its value would be \\(\\top\\). Thus \\(p\\) restricts to a permutation of the array indices. Reindexing by it preserves every multiplicity.</p>"
+  },
+  {
+    "id": "X013153N00012",
+    "start": 74,
+    "end": 90,
+    "name": "Shellsort.exists_passes_of_closed",
+    "kind": "Theorem",
+    "title": "Scheduling a closed set of gaps",
+    "body": "<p>Let \\(S\\) be a finite set of positive integers such that for \\(h\\in S\\), both \\(2h\\) and \\(3h\\) belong to \\(S\\) whenever respectively below \\(N\\). For a fixed bounded linear order \\(V\\) there is a list of \\(\\#S\\) gaps such that applying their <a href=\"#X013153N00007\">passes</a> from right to left to any \\(V\\)-array of length \\(N\\) preserves its multiset and gives order at every gap \\(g\\) with \\(g&lt;N\\Rightarrow g\\in S\\).</p>",
+    "proof": "<p>Induct by removing the smallest member. For the empty set the empty schedule works by <a href=\"#X013153N00006\">automatic order</a> at every required gap. Otherwise let \\(h=\\min S\\). The set \\(S'=S\\setminus\\{h\\}\\) is still closed in the stated sense since the relevant multiples exceed their positive original member. Use the inductive list for \\(S'\\) and prepend \\(h\\), making its pass the last to act and the length \\(\\#S\\).</p><p>The intermediate array is ordered at \\(2h\\) and \\(3h\\), since each is either in \\(S'\\) or at least \\(N\\). Hence the final pass <a href=\"#X013153N00011\">preserves the multiset</a> and <a href=\"#X013153N00010\">creates order at \\(h\\)</a>. Every other required gap already has order by induction and <a href=\"#X013153N00009\">retains it</a>.</p>"
+  },
+  {
+    "id": "X013153N00013",
+    "start": 93,
+    "end": 110,
+    "name": "Shellsort.exists_passes_eq_sort",
+    "kind": "Theorem",
+    "title": "A sorting schedule of at most a squared logarithmic bound",
+    "body": "<p>Let \\(V\\) be a bounded linear order. For natural \\(N,t\\) with \\(N\\le2^t\\) there exists a fixed list of at most \\(t^2\\) gaps whose passes applied from right to left to every \\(V\\)-array of length \\(N\\) give its multiset sorted in nondecreasing order.</p>",
+    "proof": "<p>Take \\(S=\\{2^a3^e:0\\le a,e&lt;t\\}\\). If \\(2^a3^e&lt;N\\) for any natural \\(a,e\\), then</p><div class=\"formula\">\\(2^{a+e}\\le2^a3^e&lt;N\\le2^t,\\)</div><p>so \\(a+e&lt;t\\) and the gap lies in \\(S\\). Thus doubling or tripling a member gives another member whenever the result is below \\(N\\). All gaps are positive. The <a href=\"#X013153N00012\">closed-gap schedule</a> has length \\(\\#S\\le t^2\\) and preserves the multiset. It gives gap-one order, since \\(1=2^03^0\\) lies in \\(S\\) whenever \\(1&lt;N\\). The extension is therefore nondecreasing by iteration of successive comparisons. Restricting to the array gives a nondecreasing list with the original multiset, necessarily its sorted list.</p>"
+  }
+]

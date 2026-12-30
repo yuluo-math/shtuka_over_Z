@@ -1,0 +1,232 @@
+[
+  {
+    "id": "X017973N00001",
+    "start": 5,
+    "end": 10,
+    "name": "IsAlgHomOn.specializesOver",
+    "kind": "Theorem",
+    "title": "Polynomial specialization by a partially defined algebra map",
+    "body": "<p>Let \\(K,F\\) be commutative algebras over a commutative ring \\(R\\), let \\(A\\subseteq K\\) be a subring and \\(z\\colon K\\to F\\) an <a href=\"#X013161N00002\">\\(R\\)-algebra homomorphism on \\(A\\)</a>. If all entries of a tuple \\(x=(x_i)_{i\\in I}\\) lie in \\(A\\), then \\(x\\) <a href=\"#X015576N00001\">specializes</a> over \\(R\\) to \\((z(x_i))_i\\).</p>",
+    "proof": "<p>For every polynomial \\(q\\) over \\(R\\), <a href=\"#X013161N00029\">compatibility with evaluation</a> gives \\(q(z(x))=z(q(x))\\). If \\(q(x)=0\\), the latter equals zero because the restriction of \\(z\\) to \\(A\\) <a href=\"#X013161N00006\">preserves zero</a>. This is exactly the specialization condition.</p>"
+  },
+  {
+    "id": "X017973N00002",
+    "start": 14,
+    "end": 16,
+    "name": "FunctionField.PartialMap",
+    "kind": "Definition",
+    "title": "A partial map on a field",
+    "body": "<p>Let \\(K\\) be a field and \\(F\\) a set. A partial map from \\(K\\) to \\(F\\) consists of a subring \\(A\\subseteq K\\) serving as domain and a function \\(z\\colon K\\to F\\). Values are supplied on the entire field, with the domain specifying where the map is to be used. No compatibility with ring operations is imposed yet.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017973N00003",
+    "start": 18,
+    "end": 19,
+    "name": "FunctionField.Specialization",
+    "kind": "Definition",
+    "title": "Specialization between fields",
+    "body": "<p>For fields \\(K,F\\), a specialization from \\(K\\) to \\(F\\) is a <a href=\"#X017973N00002\">partial map</a> \\((A,z)\\) for which \\(z\\) is a <a href=\"#X013161N00001\">ring homomorphism on \\(A\\)</a>. Thus it takes \\(1\\) to \\(1\\) and preserves sums and products of pairs of elements in \\(A\\). The values outside \\(A\\) are unrestricted.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017973N00004",
+    "start": 25,
+    "end": 25,
+    "name": "Instance at 25",
+    "kind": "Instance",
+    "title": "Evaluating a specialization",
+    "body": "<p>For fields \\(K,F\\) and a <a href=\"#X017973N00003\">specialization</a> from \\(K\\) to \\(F\\), use \\(z(a)\\) for evaluation of its underlying function on \\(a\\in K\\). This notation is defined even when \\(a\\) is outside its distinguished subring, where the ring laws are not assumed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017973N00005",
+    "start": 27,
+    "end": 28,
+    "name": "FunctionField.Specialization.toFun_one",
+    "kind": "Theorem",
+    "title": "Specialization preserves one",
+    "body": "<p>For a specialization \\(z\\) between fields, one has \\(z(1)=1\\).</p>",
+    "proof": "<p>Preservation of one is part of the <a href=\"#X013161N00001\">ring homomorphism condition on the domain</a> in <a href=\"#X017973N00003\">the definition of specialization</a>.</p>"
+  },
+  {
+    "id": "X017973N00006",
+    "start": 30,
+    "end": 31,
+    "name": "FunctionField.Specialization.map_zero",
+    "kind": "Theorem",
+    "title": "Specialization preserves zero",
+    "body": "<p>For a specialization \\(z\\) between fields one has \\(z(0)=0\\).</p>",
+    "proof": "<p>The <a href=\"#X017973N00003\">ring homomorphism on the domain</a> preserves zero by <a href=\"#X013161N00006\">the zero formula</a>. Equivalently, since zero belongs to the subring, \\(z(0)=z(0+0)=z(0)+z(0)\\) gives the result by cancellation.</p>"
+  },
+  {
+    "id": "X017973N00007",
+    "start": 33,
+    "end": 35,
+    "name": "FunctionField.Specialization.map_aeval",
+    "kind": "Theorem",
+    "title": "Specialization of integer polynomials",
+    "body": "<p>Let \\(z\\colon K\\to F\\) be a <a href=\"#X017973N00003\">specialization</a> between fields and suppose each coordinate of \\(x=(x_i)_{i\\in I}\\) belongs to its domain. Then for \\(P\\in\\mathbb Z[X_i:i\\in I]\\),</p><div class=\"formula\">\\(z(P(x))=P((z(x_i))_i).\\)</div>",
+    "proof": "<p>A ring homomorphism on a subring automatically <a href=\"#X013161N00014\">respects the integer scalars</a>. Apply <a href=\"#X013161N00029\">compatibility with polynomial evaluation</a> over \\(\\mathbb Z\\) using the domain membership of every coordinate.</p>"
+  },
+  {
+    "id": "X017973N00008",
+    "start": 39,
+    "end": 45,
+    "name": "FunctionField.PlaceOver",
+    "kind": "Definition",
+    "title": "A place over a coefficient ring",
+    "body": "<p>Let \\(k\\) be a commutative ring and \\(K,S\\) fields over \\(k\\) with structure maps \\(\\iota_K,\\iota_S\\). A place from \\(K\\) to \\(S\\) over \\(k\\) consists of a valuation subring \\(\\mathcal O\\subseteq K\\) with valuation \\(v\\) and a ring map \\(\\varphi\\colon\\mathcal O\\to S\\) satisfying</p><div class=\"formula\">\\(\\varphi(a)=0\\quad\\Longleftrightarrow\\quad v(a)&lt;1\\qquad(a\\in\\mathcal O),\\)</div><p>together with \\(\\iota_K(k)\\subseteq\\mathcal O\\) and \\(\\varphi(\\iota_K(c))=\\iota_S(c)\\) for all \\(c\\in k\\). Thus the kernel is precisely the maximal ideal and the coefficients have prescribed values.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X017973N00009",
+    "start": 55,
+    "end": 58,
+    "name": "FunctionField.PlaceOver.toSpecialization",
+    "kind": "Definition",
+    "title": "The specialization associated to a place",
+    "body": "<p>For a <a href=\"#X017973N00008\">place</a> \\((\\mathcal O,\\varphi)\\) from \\(K\\) to \\(S\\) over \\(k\\), take the underlying subring of \\(\\mathcal O\\) as domain and set</p><div class=\"formula\">\\(z(a)=\\begin{cases}\\varphi(a)&amp;a\\in\\mathcal O,\\\\0&amp;a\\notin\\mathcal O.\\end{cases}\\)</div><p>This defines a <a href=\"#X017973N00003\">specialization</a>. The outside value zero is a convention and does not express reduction at a pole.</p>",
+    "proof": "<p>On the chosen subring \\(z\\) agrees with the ring homomorphism \\(\\varphi\\). Thus it <a href=\"#X013161N00003\">preserves the ring operations there</a>, the required condition for the partial map to be a specialization.</p>"
+  },
+  {
+    "id": "X017973N00010",
+    "start": 60,
+    "end": 60,
+    "name": "FunctionField.PlaceOver.mem_domain_toSpecialization",
+    "kind": "Theorem",
+    "title": "Domain of the specialization of a place",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). For \\(a\\in K\\) one has \\(a\\in\\operatorname{dom}z\\) if and only if \\(a\\in\\mathcal O\\).</p>",
+    "proof": "<p>The <a href=\"#X017973N00009\">construction</a> takes the underlying subring of \\(\\mathcal O\\) for the distinguished domain, retaining exactly its underlying set.</p>"
+  },
+  {
+    "id": "X017973N00011",
+    "start": 62,
+    "end": 63,
+    "name": "FunctionField.PlaceOver.toSpecialization_of_mem",
+    "kind": "Theorem",
+    "title": "Computing a place at a regular element",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in K\\) belongs to \\(\\mathcal O\\), then \\(z(a)=\\varphi(a)\\), with \\(a\\) on the right regarded as a member of \\(\\mathcal O\\).</p>",
+    "proof": "<p>The membership assumption selects the first case of <a href=\"#X017973N00009\">the specialization formula</a>.</p>"
+  },
+  {
+    "id": "X017973N00012",
+    "start": 65,
+    "end": 66,
+    "name": "FunctionField.PlaceOver.toSpecialization_coe",
+    "kind": "Theorem",
+    "title": "Agreement on the valuation ring",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). For every \\(a\\in\\mathcal O\\), one has \\(z(\\iota(a))=\\varphi(a)\\), where \\(\\iota\\colon\\mathcal O\\hookrightarrow K\\) is inclusion.</p>",
+    "proof": "<p>The image \\(\\iota(a)\\) belongs to \\(\\mathcal O\\) by construction. Apply <a href=\"#X017973N00011\">the regular element formula</a> to this image.</p>"
+  },
+  {
+    "id": "X017973N00013",
+    "start": 68,
+    "end": 70,
+    "name": "FunctionField.PlaceOver.toSpecialization_algebraMap",
+    "kind": "Theorem",
+    "title": "Specialization of coefficients",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). For every \\(c\\in k\\), one has \\(z(\\iota_K(c))=\\iota_S(c)\\) for the structure maps of \\(K\\) and \\(S\\).</p>",
+    "proof": "<p>The scalar \\(\\iota_K(c)\\) lies in \\(\\mathcal O\\) by the <a href=\"#X017973N00008\">place axioms</a>. Use <a href=\"#X017973N00011\">the regular element formula</a> and then the scalar compatibility of \\(\\varphi\\).</p>"
+  },
+  {
+    "id": "X017973N00014",
+    "start": 72,
+    "end": 73,
+    "name": "FunctionField.PlaceOver.isAlgHomOn",
+    "kind": "Theorem",
+    "title": "Algebra homomorphism on the valuation ring",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). The function \\(z\\) is a <a href=\"#X013161N00002\">\\(k\\)-algebra homomorphism on \\(\\mathcal O\\)</a>.</p>",
+    "proof": "<p>By <a href=\"#X017973N00012\">agreement on the valuation ring</a>, \\(z\\) there agrees with the ring homomorphism \\(\\varphi\\), so <a href=\"#X013161N00003\">the ring-map criterion</a> applies. The place contains the \\(k\\)-scalars and <a href=\"#X017973N00013\">specializes them correctly</a>, proving the extra algebra conditions.</p>"
+  },
+  {
+    "id": "X017973N00015",
+    "start": 75,
+    "end": 77,
+    "name": "FunctionField.PlaceOver.toSpecialization_eq_zero_iff",
+    "kind": "Theorem",
+    "title": "Vanishing and the maximal ideal",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). For \\(a\\in\\mathcal O\\), one has \\(z(a)=0\\) exactly when \\(v(a)&lt;1\\).</p>",
+    "proof": "<p>By <a href=\"#X017973N00011\">evaluation on the domain</a> the left side says \\(\\varphi(a)=0\\). This is the <a href=\"#X017973N00008\">kernel condition for a place</a>, equivalent to the strict valuation inequality.</p>"
+  },
+  {
+    "id": "X017973N00016",
+    "start": 79,
+    "end": 82,
+    "name": "FunctionField.PlaceOver.valuation_eq_one_iff_toSpecialization_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing and unit value",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in\\mathcal O\\), then \\(v(a)=1\\) if and only if \\(z(a)\\ne0\\).</p>",
+    "proof": "<p>By <a href=\"#X017973N00015\">the vanishing criterion</a>, nonvanishing means \\(v(a)\\geq1\\). Since \\(a\\in\\mathcal O\\) gives \\(v(a)\\leq1\\), this is equivalent to equality.</p>"
+  },
+  {
+    "id": "X017973N00017",
+    "start": 86,
+    "end": 87,
+    "name": "FunctionField.PlaceOver.mem_of_toSpecialization_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonzero specialization implies regularity",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in K\\) satisfies \\(z(a)\\ne0\\), then \\(a\\in\\mathcal O\\).</p>",
+    "proof": "<p>By <a href=\"#X017973N00009\">the defining formula</a>, every element outside \\(\\mathcal O\\) receives value zero. Thus the nonzero hypothesis excludes that case.</p>"
+  },
+  {
+    "id": "X017973N00018",
+    "start": 89,
+    "end": 92,
+    "name": "FunctionField.PlaceOver.inv_mem",
+    "kind": "Theorem",
+    "title": "Inverting an element with nonzero image",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in K\\) satisfies \\(z(a)\\ne0\\), then \\(a^{-1}\\in\\mathcal O\\).</p>",
+    "proof": "<p>First \\(a\\) <a href=\"#X017973N00017\">belongs to the valuation ring</a>, so <a href=\"#X017973N00016\">the unit test</a> gives \\(v(a)=1\\). Hence \\(v(a^{-1})=v(a)^{-1}=1\\), placing the inverse in \\(\\mathcal O\\).</p>"
+  },
+  {
+    "id": "X017973N00019",
+    "start": 94,
+    "end": 96,
+    "name": "FunctionField.PlaceOver.div_mem",
+    "kind": "Theorem",
+    "title": "Regularity of a quotient",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in\\mathcal O\\) and \\(b\\in K\\) satisfies \\(z(b)\\ne0\\), then \\(a/b\\in\\mathcal O\\).</p>",
+    "proof": "<p>By <a href=\"#X017973N00018\">regularity of the inverse</a>, \\(b^{-1}\\in\\mathcal O\\). Multiplication in the subring gives \\(ab^{-1}\\in\\mathcal O\\).</p>"
+  },
+  {
+    "id": "X017973N00020",
+    "start": 98,
+    "end": 100,
+    "name": "FunctionField.PlaceOver.toSpecialization_div",
+    "kind": "Theorem",
+    "title": "Specialization of a quotient",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If \\(a\\in\\mathcal O\\) and \\(b\\in K\\) satisfies \\(z(b)\\ne0\\), then</p><div class=\"formula\">\\(z(a/b)=z(a)/z(b).\\)</div>",
+    "proof": "<p>The denominator <a href=\"#X017973N00017\">belongs to \\(\\mathcal O\\)</a> and its <a href=\"#X017973N00018\">inverse also does</a>. Therefore the <a href=\"#X013161N00018\">division rule for a ring homomorphism on a subring</a> applies to \\(a,b\\), giving the formula.</p>"
+  },
+  {
+    "id": "X017973N00021",
+    "start": 104,
+    "end": 105,
+    "name": "FunctionField.PlaceOver.aeval_mem",
+    "kind": "Theorem",
+    "title": "Regularity of polynomial evaluation",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). Let \\(R\\to k\\to K\\) be a scalar tower of commutative rings. If every coordinate of \\(x=(x_i)_{i\\in I}\\) belongs to \\(\\mathcal O\\) and \\(P\\in R[X_i:i\\in I]\\), then \\(P(x)\\in\\mathcal O\\).</p>",
+    "proof": "<p>Map the coefficients of \\(P\\) into \\(k\\). This preserves the evaluation in \\(K\\) by compatibility of the scalar tower. By <a href=\"#X017973N00014\">the algebra condition</a> the domain contains the \\(k\\)-scalars, so <a href=\"#X013161N00028\">closure under evaluation</a> gives the result.</p>"
+  },
+  {
+    "id": "X017973N00022",
+    "start": 107,
+    "end": 109,
+    "name": "FunctionField.PlaceOver.toSpecialization_aeval",
+    "kind": "Theorem",
+    "title": "Specialization after restriction of scalars",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). Let \\(R\\) be a commutative ring with compatible scalar towers \\(R\\to k\\to K\\) and \\(R\\to k\\to S\\). For \\(x=(x_i)_{i\\in I}\\) in \\(\\mathcal O\\) and \\(P\\in R[X_i:i\\in I]\\),</p><div class=\"formula\">\\(z(P(x))=P((z(x_i))_i).\\)</div>",
+    "proof": "<p>By <a href=\"#X017973N00014\">the algebra condition</a> the specialization is a \\(k\\)-algebra map on \\(\\mathcal O\\). Using both towers, <a href=\"#X013161N00024\">restrict its scalars</a> to \\(R\\). The <a href=\"#X013161N00029\">evaluation formula</a> over \\(R\\) then applies to the tuple in the domain.</p>"
+  },
+  {
+    "id": "X017973N00023",
+    "start": 111,
+    "end": 112,
+    "name": "FunctionField.PlaceOver.specializesOver",
+    "kind": "Theorem",
+    "title": "A tuple specializes to its image under a place",
+    "body": "<p>Let \\((\\mathcal O,\\varphi)\\) be a <a href=\"#X017973N00008\">place</a> from \\(K\\) to \\(S\\) over a commutative ring \\(k\\), with valuation \\(v\\) and associated <a href=\"#X017973N00009\">specialization</a> \\(z\\). If each coordinate of \\(x=(x_i)_{i\\in I}\\) in \\(K\\) belongs to \\(\\mathcal O\\), then \\(x\\) <a href=\"#X015576N00001\">specializes over \\(k\\)</a> to \\((z(x_i))_i\\).</p>",
+    "proof": "<p>The specialization \\(z\\) satisfies <a href=\"#X017973N00014\">the algebra homomorphism condition on \\(\\mathcal O\\)</a>. Apply <a href=\"#X017973N00001\">the polynomial specialization criterion</a> using membership of all the coordinates in that subring.</p>"
+  }
+]

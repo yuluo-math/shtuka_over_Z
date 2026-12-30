@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X022302N00001",
+    "start": 8,
+    "end": 12,
+    "name": "PadicInt.castHom_toZModPow",
+    "kind": "Theorem",
+    "title": "Reduction of a \\(p\\)-adic integer in two stages",
+    "body": "<p>Let \\(p\\) be prime, \\(n&gt;0\\) an integer and \\(x\\in\\mathbb Z_p\\). Reducing \\(x\\) modulo \\(p^n\\) and then by \\(\\mathbb Z/p^n\\mathbb Z\\to\\mathbb F_p\\) gives its reduction modulo \\(p\\).</p>",
+    "proof": "<p>Choose the integral approximation \\(a\\) to \\(x\\) modulo \\(p^n\\), so \\(x=a+p^n c\\) with \\(c\\in\\mathbb Z_p\\). The first reduction is represented by \\(a\\). Since \\(p\\mid p^n\\), its image modulo \\(p\\) is also the direct reduction of \\(x\\).</p>"
+  },
+  {
+    "id": "X022302N00002",
+    "start": 14,
+    "end": 17,
+    "name": "NumberField.absNorm_ker",
+    "kind": "Theorem",
+    "title": "Norm of a kernel with cyclic target",
+    "body": "<p>For a number field \\(F\\), \\(m\\in\\mathbb N\\) and a unital ring map \\(f:\\mathcal O_F\\to\\mathbb Z/m\\mathbb Z\\), one has \\(\\operatorname{Nm}(\\ker f)=m\\) for the absolute ideal norm. Here the target for \\(m=0\\) is \\(\\mathbb Z\\).</p>",
+    "proof": "<p>The map is surjective because every residue is represented by an integer. The first isomorphism theorem identifies \\(\\mathcal O_F/\\ker f\\) with \\(\\mathbb Z/m\\mathbb Z\\). The absolute norm is the natural number cardinality of this quotient, equal to \\(m\\) also with the convention of cardinality zero for an infinite quotient.</p>"
+  },
+  {
+    "id": "X022302N00003",
+    "start": 19,
+    "end": 27,
+    "name": "PadicInt.ker_toZModPow_comp",
+    "kind": "Theorem",
+    "title": "Kernels at successive precisions",
+    "body": "<p>For a prime \\(p\\) and \\(f:\\mathcal O_F\\to\\mathbb Z_p\\), put \\(I_n=\\ker(f\\bmod p^n)\\) and \\(I=\\ker(f\\bmod p)\\). Then \\(I_n=I^n\\) for every \\(n\\in\\mathbb N\\).</p>",
+    "proof": "<p>The two kernels are inverse images of \\((p^n)\\) and \\((p)\\), respectively. Thus \\(I^n\\subseteq I_n\\), since products of \\(n\\) members map into \\((p)^n\\). Ideal divisibility in the Dedekind domain \\(\\mathcal O_F\\) gives \\(I^n=I_nJ\\) for an ideal \\(J\\). By <a href=\"#X022302N00002\">the cyclic kernel norm</a> and norm multiplicativity, \\(p^n=p^n\\operatorname{Nm}(J)\\). Since \\(p^n\\ne0\\), \\(\\operatorname{Nm}(J)=1\\) and \\(J=\\mathcal O_F\\), proving equality.</p>"
+  },
+  {
+    "id": "X022302N00004",
+    "start": 29,
+    "end": 32,
+    "name": "PadicInt.ringHom_eq_of_ker_eq",
+    "kind": "Theorem",
+    "title": "A \\(p\\)-adic map determined by its residue kernel",
+    "body": "<p>Let \\(f,g:\\mathcal O_F\\to\\mathbb Z_p\\) with \\(p\\) prime satisfy \\(\\ker(f\\bmod p)=\\ker(g\\bmod p)\\). Then \\(f=g\\).</p>",
+    "proof": "<p>By the <a href=\"#X022302N00003\">kernel power identity</a>, the reductions modulo \\(p^n\\) have the same kernel for each \\(n\\). Two maps to \\(\\mathbb Z/p^n\\mathbb Z\\) with the same kernel agree. Indeed each is surjective, and the induced automorphism of this cyclic ring fixes the image of every integer. The reductions therefore coincide for all \\(n\\), which determines a \\(p\\)-adic integer uniquely at every input.</p>"
+  },
+  {
+    "id": "X022302N00005",
+    "start": 34,
+    "end": 46,
+    "name": "PadicInt.surjective_toZModPow_of_injective",
+    "kind": "Theorem",
+    "title": "Simultaneous reduction for distinct \\(p\\)-adic maps",
+    "body": "<p>Let \\((f_i)_{i\\in I}\\) be a finite family of pairwise distinct maps \\(\\mathcal O_F\\to\\mathbb Z_p\\) at the same prime \\(p\\). For arbitrary \\(n_i\\in\\mathbb N\\) the map</p><div class=\"formula\">\\(\\mathcal O_F\\longrightarrow\\prod_{i\\in I}\\mathbb Z/p^{n_i}\\mathbb Z,\\qquad x\\longmapsto(f_i(x)\\bmod p^{n_i})_i\\)</div><p>is surjective.</p>",
+    "proof": "<p>The kernels \\(I_i\\) modulo \\(p\\) are maximal since the reductions onto \\(\\mathbb F_p\\) are surjective. They are distinct by <a href=\"#X022302N00004\">determination from the residue kernel</a>, so they are pairwise comaximal. Their powers \\(I_i^{n_i}\\) remain pairwise comaximal and are exactly the required kernels by the <a href=\"#X022302N00003\">power formula</a>. For given target residues, choose separate lifts \\(y_i\\in\\mathcal O_F\\) by surjectivity of maps onto a cyclic residue ring. The Chinese remainder theorem gives \\(x\\) with \\(x-y_i\\in I_i^{n_i}\\) for all \\(i\\), and this \\(x\\) maps to the prescribed tuple.</p>"
+  },
+  {
+    "id": "X022302N00006",
+    "start": 48,
+    "end": 51,
+    "name": "PadicPoint",
+    "kind": "Definition",
+    "title": "A \\(p\\)-adic point of a ring",
+    "body": "<p>A \\(p\\)-adic point \\(v\\) of a commutative ring \\(A\\) consists of a rational prime \\(p=p_v\\) and a unital homomorphism \\(f_v:A\\to\\mathbb Z_p\\). The prime is part of the point.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022302N00007",
+    "start": 59,
+    "end": 60,
+    "name": "PadicPoint.toZModPow",
+    "kind": "Definition",
+    "title": "A point at finite precision",
+    "body": "<p>For a <a href=\"#X022302N00006\">\\(p\\)-adic point</a> \\(v\\) of \\(A\\) and \\(n\\in\\mathbb N\\), write \\(v_n:A\\to\\mathbb Z/p^n\\mathbb Z\\) for the composition of \\(f_v\\) with reduction modulo \\(p^n\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022302N00008",
+    "start": 62,
+    "end": 63,
+    "name": "PadicPoint.toWittVector",
+    "kind": "Definition",
+    "title": "The associated Witt vector point",
+    "body": "<p>A <a href=\"#X022302N00006\">\\(p\\)-adic point</a> \\(v\\) of \\(A\\) gives a map \\(A\\to W(\\overline{\\mathbb F}_p)\\) by composing \\(f_v\\) with the <a href=\"#X015637N00006\">canonical map from \\(p\\)-adic integers</a> into the \\(p\\)-typical Witt vectors of the algebraic closure of \\(\\mathbb F_p\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022302N00009",
+    "start": 67,
+    "end": 70,
+    "name": "PadicPoint.toPadicInt_injective",
+    "kind": "Theorem",
+    "title": "Injectivity on a ring of integers",
+    "body": "<p>Every <a href=\"#X022302N00006\">\\(p\\)-adic point</a> of \\(\\mathcal O_F\\) has injective map \\(f_v:\\mathcal O_F\\to\\mathbb Z_p\\).</p>",
+    "proof": "<p>Let \\(I=\\ker f_v\\). The integer \\(\\operatorname{Nm}(I)\\) belongs to \\(I\\), so its image in \\(\\mathbb Z_p\\) is zero. Characteristic zero implies \\(\\operatorname{Nm}(I)=0\\). In a ring of integers only the zero ideal has absolute norm zero, whence \\(I=0\\).</p>"
+  },
+  {
+    "id": "X022302N00010",
+    "start": 72,
+    "end": 80,
+    "name": "PadicPoint.surjective_toZModPow_smul",
+    "kind": "Theorem",
+    "title": "Simultaneous reduction of conjugates",
+    "body": "<p>Let \\(v\\) be a \\(p\\)-adic point of \\(\\mathcal O_F\\) and \\(G=\\operatorname{Aut}(F/\\mathbb Q)\\). Given \\(n:G\\to\\mathbb N\\), the map \\(x\\mapsto(v_{n(\\tau)}(\\tau x))_{\\tau\\in G}\\) from \\(\\mathcal O_F\\) onto \\(\\prod_{\\tau\\in G}\\mathbb Z/p^{n(\\tau)}\\mathbb Z\\) is surjective.</p>",
+    "proof": "<p>The maps \\(f_v\\circ\\tau\\) on \\(\\mathcal O_F\\) are pairwise distinct. Indeed, equality for \\(\\sigma,\\tau\\) implies \\(\\sigma x=\\tau x\\) on \\(\\mathcal O_F\\) by <a href=\"#X022302N00009\">injectivity</a>. This extends to equality on its fraction field \\(F\\), so \\(\\sigma=\\tau\\). The group \\(G\\) is finite, and <a href=\"#X022302N00005\">simultaneous reduction</a> applied to this family gives the result.</p>"
+  },
+  {
+    "id": "X022302N00011",
+    "start": 82,
+    "end": 96,
+    "name": "PadicPoint.exists_specialisation",
+    "kind": "Theorem",
+    "title": "Specialization of a family with unit denominators",
+    "body": "<p>Let \\(v\\) be a \\(p\\)-adic point of \\(\\mathcal O_F\\) and \\(x:I\\to F\\) a family. Suppose for each \\(l\\) there exist \\(y_l,d_l\\in\\mathcal O_F\\) with \\(y_l=d_lx_l\\) and \\(f_v(d_l)\\) a unit of \\(\\mathbb Z_p\\). Then some \\(z:I\\to\\mathbb Z_p\\) satisfies</p><div class=\"formula\">\\(P(x)=0\\quad\\Longrightarrow\\quad P^{f_v}(z)=0\\)</div><p>for every polynomial in these variables over \\(\\mathcal O_F\\), where \\(P^{f_v}\\) applies \\(f_v\\) to coefficients.</p>",
+    "proof": "<p>Choose witnesses for all \\(l\\) and set \\(z_l=f_v(y_l)/f_v(d_l)\\) in \\(\\mathbb Z_p\\). By <a href=\"#X022302N00009\">injectivity</a> the map extends on fraction fields to \\(\\phi:F\\to\\mathbb Q_p\\). Since \\(\\phi(y_l)=\\phi(d_l)\\phi(x_l)\\) and \\(f_v(d_l)\\ne0\\), the image of \\(z_l\\) in \\(\\mathbb Q_p\\) is \\(\\phi(x_l)\\). Thus in \\(\\mathbb Q_p\\) one has \\(P^{f_v}(z)=\\phi(P(x))\\). The identity holds on constants and variables and is preserved by addition and multiplication, hence holds for every polynomial. If \\(P(x)=0\\), injectivity of \\(\\mathbb Z_p\\hookrightarrow\\mathbb Q_p\\) gives the desired equality in \\(\\mathbb Z_p\\).</p>"
+  }
+]

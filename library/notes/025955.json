@@ -1,0 +1,162 @@
+[
+  {
+    "id": "X025955N00001",
+    "start": 14,
+    "end": 14,
+    "name": "Circuit.place",
+    "kind": "Definition",
+    "title": "Interleaving node positions",
+    "body": "<p>Put \\(D=2^k\\), and write \\(V_k=\\{0,\\ldots,D-1\\}\\) for the <a href=\"#X022288N00001\">nodes</a>. Give each node \\(b\\) positions. Define a bijection \\(p:V_k\\times\\{0,\\ldots,b-1\\}\\to\\{0,\\ldots,bD-1\\}\\) by interchanging the two factors and using the enumeration of a product with second coordinate varying fastest. The inverse separates the index into its residue and quotient modulo \\(D\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025955N00002",
+    "start": 16,
+    "end": 16,
+    "name": "Circuit.val_place",
+    "kind": "Theorem",
+    "title": "The numerical position formula",
+    "body": "<p>With \\(D=2^k\\), every node \\(j\\) and \\(0\\le i&lt;b\\) satisfy \\(p(j,i)=j+Di\\) as natural numbers.</p>",
+    "proof": "<p>In <a href=\"#X025955N00001\">the chosen enumeration</a> the pair after interchange is \\((i,j)\\). There are \\(i\\) preceding blocks of length \\(D\\) and \\(j\\) positions before this one in its block.</p>"
+  },
+  {
+    "id": "X025955N00003",
+    "start": 18,
+    "end": 19,
+    "name": "Circuit.flatten",
+    "kind": "Definition",
+    "title": "Flattening an array",
+    "body": "<p>For any set \\(V\\), a node array \\(x=(x_{ji})\\) with \\(b\\) entries per node is equivalently a single array \\(\\Phi x\\) of length \\(b2^k\\). Regard \\(x\\) as a function of the pair \\((j,i)\\) and transport it along <a href=\"#X025955N00001\">the position bijection</a>. The inverse reads the resulting array at \\(p(j,i)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025955N00004",
+    "start": 21,
+    "end": 22,
+    "name": "Circuit.flatten_place",
+    "kind": "Theorem",
+    "title": "Reading a flattened array",
+    "body": "<p>For every node array \\(x\\) and valid \\(j,i\\), \\((\\Phi x)_{p(j,i)}=x_{ji}\\).</p>",
+    "proof": "<p>By <a href=\"#X025955N00003\">flattening</a>, the entry at any position uses the inverse image under \\(p\\). The inverse image of \\(p(j,i)\\) is \\((j,i)\\) since \\(p\\) is bijective.</p>"
+  },
+  {
+    "id": "X025955N00005",
+    "start": 24,
+    "end": 24,
+    "name": "Circuit.entries",
+    "kind": "Notation",
+    "title": "The multiset of array entries",
+    "body": "<p>For \\(x\\) with \\(b\\) entries at each node of \\(V_k\\), let \\(E(x)\\) be the multiset image of all pairs \\((j,i)\\), \\(j\\in V_k\\), \\(i&lt;b\\), under \\((j,i)\\mapsto x_{ji}\\). Each position contributes separately, even when two positions have equal values.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025955N00006",
+    "start": 26,
+    "end": 28,
+    "name": "Circuit.map_flatten",
+    "kind": "Theorem",
+    "title": "Flattening preserves multiplicities",
+    "body": "<p>The multiset image of all indices under \\(\\Phi x\\) is \\(E(x)\\) for every node array \\(x\\).</p>",
+    "proof": "<p>Reindex the multiset of all flat positions along <a href=\"#X025955N00001\">the bijection</a> \\(p\\). The value at each new pair is <a href=\"#X025955N00004\">the original entry</a> \\(x_{ji}\\), giving <a href=\"#X025955N00005\">the entry multiset</a>.</p>"
+  },
+  {
+    "id": "X025955N00007",
+    "start": 33,
+    "end": 41,
+    "name": "Circuit.extend_flatten",
+    "kind": "Theorem",
+    "title": "Extending one row or the entire array",
+    "body": "<p>Let \\(V\\) be a bounded linear order, \\(x\\) a node array over \\(V\\), and \\(D=2^k\\). For each node \\(j\\) and integer \\(i\\),</p><div class=\"formula\">\\(\\overline{\\Phi x}(j+Di)=\\overline{x_j}(i),\\)</div><p>using <a href=\"#X013153N00001\">the extreme-value extension</a>.</p>",
+    "proof": "<p>Since \\(0\\le j&lt;D\\), a negative \\(i\\) gives \\(j+Di&lt;0\\), while \\(i\\ge b\\) gives \\(j+Di\\ge bD\\). The two sides then agree at the corresponding lower or upper extreme. For \\(0\\le i&lt;b\\) use <a href=\"#X025955N00002\">the position formula</a> and <a href=\"#X025955N00004\">entry recovery</a>.</p>"
+  },
+  {
+    "id": "X025955N00008",
+    "start": 43,
+    "end": 45,
+    "name": "Circuit.fetch",
+    "kind": "Definition",
+    "title": "Fetching a shifted entry",
+    "body": "<p>Let \\(D=2^k\\) and \\(\\delta\\in\\mathbb Z\\). Write \\(\\delta=Dq+r\\) with \\(0\\le r&lt;D\\). For a valid local position \\(i\\), a node \\(j\\) and a row \\(y\\) of length \\(b\\) in a bounded linear order, put</p><div class=\"formula\">\\(F_{\\delta,i}(j,y)=\\begin{cases}\\bar y(i+q)&amp;j&lt;D-r,\\\\\\bar y(i+q+1)&amp;j\\ge D-r.\\end{cases}\\)</div><p>The extra unit accounts for crossing a multiple of \\(D\\) when shifting the node by \\(r\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025955N00009",
+    "start": 47,
+    "end": 62,
+    "name": "Circuit.fetch_eq",
+    "kind": "Theorem",
+    "title": "The fetch formula in flat coordinates",
+    "body": "<p>For every node array \\(x\\) over a bounded linear order, integer \\(\\delta\\) and valid \\(j,i\\),</p><div class=\"formula\">\\(F_{\\delta,i}(j,x_{j+\\delta})=\\overline{\\Phi x}(p(j,i)+\\delta),\\)</div><p>where the node sum is modulo \\(D=2^k\\).</p>",
+    "proof": "<p>Write \\(\\delta=Dq+r\\), \\(0\\le r&lt;D\\). If \\(j&lt;D-r\\), the new node is \\(j+r\\) and <a href=\"#X025955N00008\">the fetch</a> reads at \\(i+q\\). By <a href=\"#X025955N00007\">row extension</a> its flat index is \\((j+r)+D(i+q)=p(j,i)+\\delta\\). Otherwise the new node is \\(j+r-D\\) and the read is at \\(i+q+1\\). These changes cancel in \\((j+r-D)+D(i+q+1)\\), giving the same index. The calculation includes negative offsets.</p>"
+  },
+  {
+    "id": "X025955N00010",
+    "start": 64,
+    "end": 66,
+    "name": "Circuit.nodePass",
+    "kind": "Definition",
+    "title": "A comparison pass at the nodes",
+    "body": "<p>For a natural gap \\(d\\) and node array \\(x\\) over a bounded linear order, let \\(R_\\delta=F_{\\delta,i}(j,x_{j+\\delta})\\) at position \\((j,i)\\), with node addresses reduced modulo \\(2^k\\). Define</p><div class=\"formula\">\\((U_d x)_{ji}=\\max(R_{-d},\\min(x_{ji},R_d)).\\)</div><p>Only the original row and the two shifted rows enter this calculation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X025955N00011",
+    "start": 68,
+    "end": 70,
+    "name": "Circuit.pass_flatten",
+    "kind": "Theorem",
+    "title": "Intertwining the two comparison passes",
+    "body": "<p>For an array \\(x\\) in a bounded linear order and a natural gap \\(d\\), the <a href=\"#X013153N00007\">flat pass</a> and <a href=\"#X025955N00010\">node pass</a> satisfy \\(P_d(\\Phi x)=\\Phi(U_d x)\\).</p>",
+    "proof": "<p>Every flat index equals some \\(p(j,i)\\). At this index <a href=\"#X025955N00004\">the entry formula</a> identifies the middle term with \\(x_{ji}\\), while <a href=\"#X025955N00009\">the two fetch identities</a> at \\(-d,d\\) give exactly the two neighbors of the flat pass. The same maximum and minimum are taken in each formula.</p>"
+  },
+  {
+    "id": "X025955N00012",
+    "start": 73,
+    "end": 83,
+    "name": "Circuit.exists_foldr_nodePass_eq_iff",
+    "kind": "Theorem",
+    "title": "Deciding equality of multisets by a fixed schedule",
+    "body": "<p>Suppose \\(V\\) is a bounded linear order and \\(b\\le2^k\\). Some list \\(L\\) of at most \\(4k^2\\) gaps gives, for every pair of node arrays \\(x,y\\) over \\(V\\),</p><div class=\"formula\">\\(U_L(x)=U_L(y)\\quad\\Longleftrightarrow\\quad E(x)=E(y),\\)</div><p>where \\(U_L\\) applies the node passes from right to left.</p>",
+    "proof": "<p>The flattened length satisfies \\(b2^k\\le2^{k+k}\\). Apply <a href=\"#X013153N00013\">the sorting schedule</a> with \\(t=2k\\) to obtain at most \\(4k^2\\) passes. By <a href=\"#X025955N00011\">intertwining</a> at every step, the list of entries of \\(\\Phi(U_L x)\\) is the sorted list of the original flat multiset, which <a href=\"#X025955N00006\">equals \\(E(x)\\)</a>. Both flattening and reading the full array as a list are injective. Sorting a multiset is injective as well, since forgetting the order of its sorted list recovers it. Comparing the two sorted outputs proves both implications.</p>"
+  },
+  {
+    "id": "X025955N00013",
+    "start": 85,
+    "end": 91,
+    "name": "Circuit.hasCircuitOfLevel_fetch",
+    "kind": "Theorem",
+    "title": "Circuit cost of a fixed fetch",
+    "body": "<p>Let \\(V\\) be coded and bounded linearly ordered, and assume \\(k,s(V)\\le\\sigma(s)\\). For any fixed integer \\(\\delta\\) and position \\(i&lt;b\\), the map \\((j,y)\\mapsto F_{\\delta,i}(j,y)\\) has <a href=\"#X017899N00005\">circuit level</a> \\(s+50\\).</p>",
+    "proof": "<p>Reading \\(\\bar y(u)\\) at a fixed integer \\(u\\) is a constant outside the row and <a href=\"#X017899N00016\">a coordinate projection</a> inside, so each possible read in <a href=\"#X025955N00008\">the fetch definition</a> is available at every level. With \\(r=\\delta\\bmod2^k\\) the condition \\(j&lt;2^k-r\\) uses <a href=\"#X022287N00005\">the fixed-threshold test</a> on the projected node at level \\(s+7\\). The <a href=\"#X020144N00014\">conditional circuit</a> for \\(V\\) gives level \\(s+11\\) since \\(s(V)\\le\\sigma(s)\\). <a href=\"#X017899N00007\">Raise</a> to \\(s+50\\).</p>"
+  },
+  {
+    "id": "X025955N00014",
+    "start": 95,
+    "end": 106,
+    "name": "Circuit.entries_map_eq_iff",
+    "kind": "Theorem",
+    "title": "Removing blank positions from a multiset identity",
+    "body": "<p>Let \\(x\\) be a node array of optional elements of \\(V\\) and let \\(f:V\\to V\\) act on present entries, fixing absence. Put \\(M=\\sum_j M(x_j)\\), using <a href=\"#X015571N00002\">the multiset of present entries</a>. Then</p><div class=\"formula\">\\(E((f_*x_{ji})_{ji})=E(x)\\quad\\Longleftrightarrow\\quad f_*M=M,\\)</div><p>where the left action maps each optional value and the right action maps a multiset.</p>",
+    "proof": "<p>Let \\(B\\) contain a blank for each absent position and let \\(\\iota\\) insert present values into the optional set. By <a href=\"#X015571N00005\">singleton expansion</a> and <a href=\"#X015571N00001\">distribution of mapping over sums</a>, the mapped array has multiset \\(\\iota_*(f_*M)+B\\). Each blank contributes to \\(B\\) alone and each occupied position to the first term alone. Taking the identity in place of \\(f\\) gives \\(E(x)=\\iota_*M+B\\). Cancel \\(B\\) and use injectivity of mapping by \\(\\iota\\) to obtain the equivalence.</p>"
+  },
+  {
+    "id": "X025955N00015",
+    "start": 108,
+    "end": 116,
+    "name": "Circuit.forall_eq_foldr_drop_iff",
+    "kind": "Theorem",
+    "title": "Recognizing all suffix computations",
+    "body": "<p>Let \\(L=(d_0,\\ldots,d_{n-1})\\) be a list in \\(D\\), \\(f:D\\times X\\to X\\), \\(x\\in X\\) and \\(y_0,\\ldots,y_n\\in X\\). Each \\(y_c\\) is the right fold of \\(f\\) over the suffix of \\(L\\) starting at \\(c\\), with initial value \\(x\\), if and only if</p><div class=\"formula\">\\(y_n=x,\\qquad y_c=f(d_c,y_{c+1})\\quad(0\\le c&lt;n).\\)</div>",
+    "proof": "<p>The final suffix is empty and each earlier suffix consists of \\(d_c\\) followed by the next suffix. The fold recurrence therefore gives the displayed identities. Conversely start at \\(n\\) and use backward induction, substituting the already identified fold for \\(y_{c+1}\\) to obtain the fold for \\(y_c\\).</p>"
+  },
+  {
+    "id": "X025955N00016",
+    "start": 118,
+    "end": 174,
+    "name": "Circuit.exists_isLocal_map_sum_eq",
+    "kind": "Theorem",
+    "title": "A local test with a unique record for multiset invariance",
+    "body": "<p>Let \\(A,V\\) be coded, \\(m\\) a multiset family on \\(V_k\\times A\\) with values in multisets of \\(V\\), satisfying <a href=\"#X024094N00001\">the listing condition</a> \\(L_{s,b}(m)\\). Suppose \\(f:V\\to V\\) has level \\(s\\), \\(k\\le\\sigma(s)\\) and \\(b\\le2^k\\). For \\(x\\in A^{V_k}\\) put \\(M_x=\\sum_j m(j,x_j)\\). There exist a coded set \\(\\Omega\\), a function \\(\\rho:A^{V_k}\\to\\Omega^{V_k}\\) and a <a href=\"#X022288N00002\">local test</a> \\(T\\) on \\(A\\times\\Omega\\) at level \\(s+400\\), with message width \\(s(\\Omega)\\) and at most \\(8k^2\\) channels, such that</p><div class=\"formula\">\\(s(\\Omega)\\le2(4k^2+1)b(1+s(V)),\\)</div><p>and for every \\(x,\\omega\\) one has</p><div class=\"formula\">\\((\\forall j,\\ T((x,\\omega),j))\\quad\\Longleftrightarrow\\quad f_*M_x=M_x\\ \\land\\ \\omega=\\rho(x).\\)</div>",
+    "proof": "<p>Let \\(g(j,a)\\) be a witnessing table of \\(b\\) optional values. Form two arrays \\(X^1_j=g(j,x_j)\\) and \\(X^0_j\\) obtained by applying \\(f\\) to each present entry of \\(X^1_j\\). Order the finite nonempty optional set by <a href=\"#X015571N00028\">its code</a>, giving a bounded linear order. Choose the <a href=\"#X025955N00012\">sorting schedule</a> \\(L=(d_0,\\ldots,d_{n-1})\\) with \\(n\\le4k^2\\). Use the record set</p><div class=\"formula\">\\(\\Omega=\\left((V\\sqcup\\{\\bot\\})^b\\right)^{\\{0,1\\}\\times\\{0,\\ldots,n\\}}.\\)</div><p>Here \\(\\bot\\) denotes absence. At node \\(j\\), let \\(\\rho(x)_j(e,c)\\) be the row at \\(j\\) after applying the suffix of \\(L\\) starting at \\(c\\) to \\(X^e\\). The <a href=\"#X015571N00021\">family</a> and <a href=\"#X015571N00029\">optional</a> size formulas give \\(s(\\Omega)=2(n+1)b(1+s(V))\\). At stage zero the two completed arrays agree exactly when their original entry multisets agree by <a href=\"#X025955N00012\">the schedule criterion</a>, equivalently \\(f_*M_x=M_x\\) by <a href=\"#X025955N00014\">removal of blanks</a>.</p><p>Send the entire proposed record at each node. Use two channels per stage, at offsets \\(-d_c,d_c\\), at most \\(8k^2\\) channels. Test at \\(j\\) that the two stage-zero rows coincide, that each row at stage \\(n\\) equals \\(X^e_j\\), and that every entry at stage \\(c&lt;n\\) is obtained from stage \\(c+1\\) by <a href=\"#X025955N00010\">the node pass</a>. For the latter test the two shifted rows come from the channels and the central row comes from the local record. The offsets are reduced modulo \\(2^k\\) for addressing, while the <a href=\"#X025955N00008\">fetch</a> uses their signed values.</p><p>We verify the circuit bounds. A sender is a projection. Optional entries have width at most \\(\\sigma(s+1)\\), rows have width at most \\(\\sigma(s+2)\\) and \\(n\\le4k^2\\le\\sigma(s+10)\\) by <a href=\"#X013178N00027\">scale multiplication</a>. At fixed indices all record reads copy input bits. A shifted read therefore uses <a href=\"#X025955N00013\">the fetch circuit</a> with starting level \\(s+1\\) and pairing and composition, within \\(s+55\\). For either minimum or maximum, pair the two entries and compare by <a href=\"#X020144N00015\">code order</a> at starting level \\(s+1\\), then <a href=\"#X020144N00014\">select</a> one. For inputs already at level \\(t\\ge s+55\\), this costs at most six further levels. Thus each step equality has level at most \\(s+81\\) by <a href=\"#X020144N00013\">equality testing</a>. The initial rows use \\(g\\) and optional mapping of \\(f\\) by flag, extraction, composition and selection. These operations cost at most ten levels per position, with one more for <a href=\"#X017899N00017\">parallel assembly</a> over \\(b\\le\\sigma(s)\\) positions. Row equality at stages \\(n\\) and zero therefore also fits within \\(s+81\\). Universal tests over the \\(b\\) entries, \\(n\\) stages and two choices of \\(e\\) follow by <a href=\"#X020144N00008\">negation</a> and <a href=\"#X020144N00011\">existence</a>, costing at most fourteen levels each. The remaining conjunctions and <a href=\"#X017899N00007\">level increase</a> give the claimed \\(s+400\\).</p><p>If all nodes pass, the final rows and every recurrence hold as equalities of whole arrays. By <a href=\"#X025955N00015\">the suffix criterion</a> they force \\(\\omega=\\rho(x)\\) for both branches. The stage-zero test then gives the multiset identity. Conversely the prescribed record satisfies the initial and recurrence checks by construction, and the identity ensures agreement at stage zero. Thus all tests pass exactly under the stated two conditions.</p>"
+  }
+]

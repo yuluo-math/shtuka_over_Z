@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X032115N00001",
+    "start": 16,
+    "end": 19,
+    "name": "LaurentSeries.hasSum_coeff_single_mul_zpow",
+    "kind": "Theorem",
+    "title": "Summation for a single Laurent term",
+    "body": "<p>For \\(k\\in\\mathbf Z\\) and \\(c,s\\in\\mathbf C\\), the family \\(([X^n](cX^k)s^n)_{n\\in\\mathbf Z}\\) has sum \\(cs^k\\). At \\(s=0\\) we use \\(0^0=1\\) and \\(0^n=0\\) for every nonzero integer \\(n\\), including negative ones.</p>",
+    "proof": "<p>Every term away from \\(n=k\\) has zero coefficient. The sum is the value of the remaining term, namely \\(cs^k\\).</p>"
+  },
+  {
+    "id": "X032115N00002",
+    "start": 21,
+    "end": 26,
+    "name": "LaurentSeries.hasSum_coeff_mul_zpow_iff_nat",
+    "kind": "Theorem",
+    "title": "Removing a vanishing tail of negative indices",
+    "body": "<p>Let \\(f\\in\\mathbf C((X))\\), \\(f_n=[X^n]f\\), and suppose \\(f_n=0\\) for \\(n&lt;m\\) with \\(m\\in\\mathbf Z\\). For \\(s,a\\in\\mathbf C\\) the family \\((f_ns^n)_{n\\in\\mathbf Z}\\) has sum \\(a\\) if and only if \\((f_{m+j}s^{m+j})_{j\\in\\mathbf N}\\) has sum \\(a\\). Sums are understood as limits over finite subsets.</p>",
+    "proof": "<p>The index map \\(j\\mapsto m+j\\) is injective and has image the integers at least \\(m\\). Terms outside its image vanish, hence reindexing along it preserves and reflects the sum.</p>"
+  },
+  {
+    "id": "X032115N00003",
+    "start": 28,
+    "end": 41,
+    "name": "LaurentSeries.hasSum_coeff_mul_mul_zpow",
+    "kind": "Theorem",
+    "title": "Summing a Laurent product",
+    "body": "<p>Let \\(f,g\\in\\mathbf C((X))\\), \\(s\\in\\mathbf C^\\times\\), and write \\(f_n,g_n\\) for the coefficients. If the integer indexed families \\((f_n s^n)\\) and \\((g_n s^n)\\) have sums \\(a,b\\), then \\((([X^n](fg))s^n)\\) has sum \\(ab\\).</p>",
+    "proof": "<p>Summability over finite subsets in \\(\\mathbf C\\) implies absolute summability. Hence the family of products \\(f_k s^k g_j s^j\\) on \\(\\mathbf Z^2\\) is summable with sum \\(ab\\). Reindex by \\((n,k)=(k+j,k)\\) and sum first over \\(k\\). For fixed \\(n\\) the terms vanish outside a finite interval by the lower bounds on the supports. Since \\(s\\ne0\\), \\(s^ks^{n-k}=s^n\\), so the inner sum is</p><div class=\"formula\">\\(s^n\\sum_k f_k g_{n-k}=s^n[X^n](fg)\\)</div><p>by <a href=\"#X013181N00006\">finite convolution</a>. Summing these fiber sums proves the assertion.</p>"
+  },
+  {
+    "id": "X032115N00004",
+    "start": 43,
+    "end": 49,
+    "name": "LaurentSeries.convergent",
+    "kind": "Definition",
+    "title": "The algebra of convergent Laurent series",
+    "body": "<p>For \\(r\\in\\mathbf R\\), let \\(\\mathcal L_r\\) be the complex subalgebra of \\(\\mathbf C((X))\\) consisting of the series \\(f=\\sum_n f_nX^n\\) such that \\((f_ns^n)_{n\\in\\mathbf Z}\\) is summable for every \\(s\\) with \\(0&lt;\\lvert s\\rvert&lt;r\\). This imposes no boundary condition at radius \\(r\\).</p>",
+    "proof": "<p>At each such \\(s\\) the sum of two summable families is summable, and <a href=\"#X032115N00003\">the product theorem</a> gives closure under multiplication. Constants lie in the set by <a href=\"#X032115N00001\">single term summation</a> with exponent zero. This proves the subalgebra conditions.</p>"
+  },
+  {
+    "id": "X032115N00005",
+    "start": 51,
+    "end": 53,
+    "name": "LaurentSeries.summable_norm_coeff_mul_zpow",
+    "kind": "Theorem",
+    "title": "Absolute summability at an interior radius",
+    "body": "<p>If \\(f\\in\\mathcal L_r\\) and \\(0&lt;\\rho&lt;r\\), then \\(\\sum_{n\\in\\mathbf Z}\\lvert f_n\\rvert\\rho^n\\) is summable.</p>",
+    "proof": "<p>Apply <a href=\"#X032115N00004\">convergence</a> to the positive real argument \\(\\rho\\) viewed in \\(\\mathbf C\\). Summability of a complex family implies summability of its norms, here \\(\\lvert f_n\\rvert\\rho^n\\) since \\(\\rho&gt;0\\).</p>"
+  },
+  {
+    "id": "X032115N00006",
+    "start": 55,
+    "end": 55,
+    "name": "LaurentSeries.eval",
+    "kind": "Definition",
+    "title": "Evaluation of a complex Laurent series",
+    "body": "<p>For \\(f\\in\\mathbf C((X))\\) and \\(s\\in\\mathbf C\\) define \\(\\operatorname{ev}_s f=\\sum_{n\\in\\mathbf Z}f_n s^n\\), using the sum over finite subsets when it exists and the value zero for a nonsummable family. The <a href=\"#X032115N00001\">integer power convention</a> at zero makes this a total function. Its analytic interpretation will be used on the region of convergence.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032115N00007",
+    "start": 57,
+    "end": 59,
+    "name": "LaurentSeries.hasSum_eval",
+    "kind": "Theorem",
+    "title": "The sum on the punctured disk",
+    "body": "<p>Let \\(f\\in\\mathcal L_r\\) and \\(0&lt;\\lvert s\\rvert&lt;r\\). Then \\((f_ns^n)_{n\\in\\mathbf Z}\\) has sum \\(\\operatorname{ev}_s f\\).</p>",
+    "proof": "<p>By <a href=\"#X032115N00004\">membership in the algebra</a> the family is summable at this point. Its sum is precisely <a href=\"#X032115N00006\">the evaluation</a>.</p>"
+  },
+  {
+    "id": "X032115N00008",
+    "start": 62,
+    "end": 63,
+    "name": "LaurentSeries.eval_single",
+    "kind": "Theorem",
+    "title": "Evaluation of a monomial",
+    "body": "<p>For \\(c,s\\in\\mathbf C\\) and \\(k\\in\\mathbf Z\\), \\(\\operatorname{ev}_s(cX^k)=cs^k\\).</p>",
+    "proof": "<p>Use <a href=\"#X032115N00001\">single term summation</a> in the <a href=\"#X032115N00006\">evaluation formula</a>.</p>"
+  },
+  {
+    "id": "X032115N00009",
+    "start": 66,
+    "end": 67,
+    "name": "LaurentSeries.eval_zero_right",
+    "kind": "Theorem",
+    "title": "Evaluation at the origin",
+    "body": "<p>For every formal Laurent series \\(f\\in\\mathbf C((X))\\), \\(\\operatorname{ev}_0 f=f_0\\). This convention extracts the constant term even in the presence of a pole.</p>",
+    "proof": "<p>In <a href=\"#X032115N00006\">the sum</a>, \\(0^n=0\\) for \\(n\\ne0\\) under the <a href=\"#X032115N00001\">integer power convention</a>, while \\(0^0=1\\). Only the constant coefficient remains.</p>"
+  },
+  {
+    "id": "X032115N00010",
+    "start": 69,
+    "end": 71,
+    "name": "LaurentSeries.eval_mul",
+    "kind": "Theorem",
+    "title": "Multiplicative evaluation on the punctured disk",
+    "body": "<p>If \\(f,g\\in\\mathcal L_r\\) and \\(0&lt;\\lvert s\\rvert&lt;r\\), then \\(\\operatorname{ev}_s(fg)=(\\operatorname{ev}_s f)(\\operatorname{ev}_s g)\\).</p>",
+    "proof": "<p>By <a href=\"#X032115N00007\">summation at \\(s\\)</a> both input families have their indicated sums. The <a href=\"#X032115N00003\">product theorem</a> shows that their product is the sum defining the left side.</p>"
+  },
+  {
+    "id": "X032115N00011",
+    "start": 73,
+    "end": 79,
+    "name": "LaurentSeries.evalHom",
+    "kind": "Definition",
+    "title": "Evaluation as an algebra homomorphism",
+    "body": "<p>For \\(0&lt;\\lvert s\\rvert&lt;r\\), evaluation defines a complex algebra homomorphism \\(\\mathcal L_r\\to\\mathbf C\\), \\(f\\mapsto\\operatorname{ev}_s f\\).</p>",
+    "proof": "<p>The zero series evaluates to zero. Constants, including one, evaluate to themselves by <a href=\"#X032115N00008\">the monomial formula</a> at exponent zero. Additivity follows by adding the two <a href=\"#X032115N00007\">summable families</a> termwise, and <a href=\"#X032115N00010\">multiplicativity</a> gives the remaining ring law.</p>"
+  },
+  {
+    "id": "X032115N00012",
+    "start": 82,
+    "end": 102,
+    "name": "LaurentSeries.norm_coeff_mul_le",
+    "kind": "Theorem",
+    "title": "Coefficient bounds from summation on a circle",
+    "body": "<p>Let \\(f\\in\\mathbf C((X))\\), \\(s\\in\\mathbf C\\) and \\(M\\in\\mathbf R\\). Suppose for each \\(w\\) with \\(\\lvert w\\rvert=\\lvert s\\rvert\\) the family \\((f_m w^m)_{m\\in\\mathbf Z}\\) has a sum of modulus at most \\(M\\). Then \\(\\lvert f_ns^n\\rvert\\le M\\) for every \\(n\\in\\mathbf Z\\).</p>",
+    "proof": "<p>On \\(\\mathbf T=\\mathbf R/\\mathbf Z\\) write \\(e_m(u)=e^{2\\pi imu}\\) and put \\(a_m=f_m s^m\\). Let \\(G(u)\\) be the given sum at \\(w=s e_1(u)\\). Multiplying its terms by \\(e_{-n}(u)\\) gives the series \\(\\sum_m a_m e_{m-n}(u)\\). Each summand is continuous with integral of its modulus equal to \\(\\lvert a_m\\rvert\\) for normalized Haar measure. The latter numbers are summable by the hypothesis at \\(w=s\\). Termwise integration is therefore valid. Character orthogonality gives</p><div class=\"formula\">\\(a_n=\\int_{\\mathbf T}e_{-n}(u)G(u)\\,du.\\)</div><p>Taking absolute values and using \\(\\lvert G(u)\\rvert\\le M\\) gives the claim since the measure has mass one.</p>"
+  },
+  {
+    "id": "X032115N00013",
+    "start": 104,
+    "end": 129,
+    "name": "LaurentSeries.differentiableAt_eval_and_hasSum_deriv",
+    "kind": "Theorem",
+    "title": "Termwise differentiation on a punctured disk",
+    "body": "<p>Let \\(f\\in\\mathcal L_r\\) and \\(0&lt;\\lvert s\\rvert&lt;r\\). The function \\(F(t)=\\operatorname{ev}_t f\\) is complex differentiable at \\(s\\) and the family \\((([X^n]f')s^n)_{n\\in\\mathbf Z}\\) formed with the formal derivative has sum \\(F'(s)\\).</p>",
+    "proof": "<p>Choose \\(0&lt;\\rho&lt;\\lvert s\\rvert&lt;\\sigma&lt;r\\) and use the open annulus \\(\\rho&lt;\\lvert t\\rvert&lt;\\sigma\\). Every \\(f_nt^n\\) is holomorphic there. For all integer exponents,</p><div class=\"formula\">\\(\\lvert f_nt^n\\rvert\\le\\lvert f_n\\rvert(\\rho^n+\\sigma^n),\\)</div><p>since the maximum of the real power on the interval occurs at an endpoint. The right hand family is summable by <a href=\"#X032115N00005\">absolute convergence</a> at both radii. The theorem on normally convergent holomorphic series gives differentiability and summation of the termwise derivatives at \\(s\\) to \\(F'(s)\\). Reindex the derivative of the term of degree \\(n+1\\) by \\(n\\). It equals \\((n+1)f_{n+1}s^n=([X^n]f')s^n\\), as required.</p>"
+  },
+  {
+    "id": "X032115N00014",
+    "start": 131,
+    "end": 132,
+    "name": "LaurentSeries.derivative_mem_convergent",
+    "kind": "Theorem",
+    "title": "Formal differentiation preserves convergence",
+    "body": "<p>For every \\(f\\in\\mathcal L_r\\) the formal derivative \\(f'\\) also lies in \\(\\mathcal L_r\\).</p>",
+    "proof": "<p>At each \\(s\\) with \\(0&lt;\\lvert s\\rvert&lt;r\\), <a href=\"#X032115N00013\">termwise differentiation</a> gives a sum for the coefficient family of \\(f'\\) evaluated at \\(s\\). This is precisely <a href=\"#X032115N00004\">the defining condition</a>.</p>"
+  },
+  {
+    "id": "X032115N00015",
+    "start": 134,
+    "end": 137,
+    "name": "LaurentSeries.hasDerivAt_eval",
+    "kind": "Theorem",
+    "title": "Evaluating the formal derivative",
+    "body": "<p>If \\(f\\in\\mathcal L_r\\) and \\(0&lt;\\lvert s\\rvert&lt;r\\), then \\(t\\mapsto\\operatorname{ev}_t f\\) has complex derivative \\(\\operatorname{ev}_s(f')\\) at \\(s\\).</p>",
+    "proof": "<p>The <a href=\"#X032115N00013\">termwise theorem</a> gives differentiability and identifies the derivative as the sum of the evaluated formal derivative. By <a href=\"#X032115N00006\">definition</a> that sum is \\(\\operatorname{ev}_s(f')\\).</p>"
+  },
+  {
+    "id": "X032115N00016",
+    "start": 139,
+    "end": 142,
+    "name": "LaurentSeries.analyticOnNhd_eval",
+    "kind": "Theorem",
+    "title": "Analyticity on the punctured disk",
+    "body": "<p>If \\(f\\in\\mathcal L_r\\), then \\(s\\mapsto\\operatorname{ev}_s f\\) is analytic at each point with \\(0&lt;\\lvert s\\rvert&lt;r\\).</p>",
+    "proof": "<p>This set is open, being the open ball minus a closed singleton. By <a href=\"#X032115N00013\">termwise differentiation</a> the function is complex differentiable throughout it, hence analytic by the one variable analyticity theorem.</p>"
+  },
+  {
+    "id": "X032115N00017",
+    "start": 144,
+    "end": 155,
+    "name": "LaurentSeries.differentiableOn_eval_of_coeff_neg_eq_zero",
+    "kind": "Theorem",
+    "title": "Holomorphy at zero without negative powers",
+    "body": "<p>Suppose \\(f\\in\\mathcal L_r\\) and \\(f_n=0\\) for every \\(n&lt;0\\). Then \\(s\\mapsto\\operatorname{ev}_s f\\) is complex differentiable throughout \\(B(0,r)\\).</p>",
+    "proof": "<p>At nonzero points use <a href=\"#X032115N00013\">termwise differentiation</a>. If zero belongs to the ball, the <a href=\"#X032115N00002\">tail reindexing</a> with \\(m=0\\) turns the <a href=\"#X032115N00007\">sum at nonzero points</a> into \\(\\sum_{n\\ge0}f_n s^n\\). The same series at zero reduces to \\(f_0\\), which equals <a href=\"#X032115N00009\">the value there</a>. The evaluation therefore agrees throughout a neighborhood of zero with a convergent power series centered there and is differentiable at zero as well.</p>"
+  }
+]

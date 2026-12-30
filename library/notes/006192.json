@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X006192N00001",
+    "start": 10,
+    "end": 10,
+    "name": "AnalyticNumberTheory.expMonomial",
+    "kind": "Definition",
+    "title": "Monomials in a family of local parameters",
+    "body": "<p>Let \\((a_i)_{i\\in S}\\) be a complex family on an arbitrary set. For a finitely supported function \\(f:S\\to\\mathbb N\\) define \\(a^f=\\prod_{i\\in\\operatorname{supp}f}a_i^{f(i)}\\). Restricting to the support makes the product finite even for an infinite index set.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006192N00002",
+    "start": 12,
+    "end": 13,
+    "name": "AnalyticNumberTheory.expMonomial_add",
+    "kind": "Theorem",
+    "title": "Addition of exponent vectors",
+    "body": "<p>For complex parameters \\(a_i\\) and finitely supported nonnegative integral exponent vectors \\(f,g\\), one has \\(a^{f+g}=a^fa^g\\).</p>",
+    "proof": "<p>Compute all <a href=\"#X006192N00001\">monomials</a> over the union of the two supports, using \\(a_i^0=1\\) at missing indices. Apply \\(a_i^{f(i)+g(i)}=a_i^{f(i)}a_i^{g(i)}\\) at each index and split the product.</p>"
+  },
+  {
+    "id": "X006192N00003",
+    "start": 15,
+    "end": 16,
+    "name": "AnalyticNumberTheory.expMonomial_single",
+    "kind": "Theorem",
+    "title": "A single exponent",
+    "body": "<p>For \\(i\\in S\\) and \\(n\\in\\mathbb N\\), let \\(e_i\\) have value one at \\(i\\) and zero elsewhere. Then \\(a^{ne_i}=a_i^n\\).</p>",
+    "proof": "<p>The <a href=\"#X006192N00001\">product</a> has only the factor indexed by \\(i\\) when \\(n&gt;0\\). When \\(n=0\\) it is empty and equals \\(1=a_i^0\\).</p>"
+  },
+  {
+    "id": "X006192N00004",
+    "start": 18,
+    "end": 21,
+    "name": "AnalyticNumberTheory.summable_norm_of_summable_expMonomial",
+    "kind": "Theorem",
+    "title": "Absolute summability of the local parameters",
+    "body": "<p>If \\(\\sum_f\\lvert a^f\\rvert\\) converges over all finitely supported natural exponent vectors on \\(S\\), then \\(\\sum_{i\\in S}\\lvert a_i\\rvert\\) converges.</p>",
+    "proof": "<p>The map \\(i\\mapsto e_i\\) is injective because the exponent one is nonzero. Restrict the summable family to this subfamily. By the <a href=\"#X006192N00003\">single exponent identity</a> its terms are \\(\\lvert a_i\\rvert\\).</p>"
+  },
+  {
+    "id": "X006192N00005",
+    "start": 23,
+    "end": 26,
+    "name": "AnalyticNumberTheory.norm_lt_one_of_summable_expMonomial",
+    "kind": "Theorem",
+    "title": "The local geometric ratios",
+    "body": "<p>Assume \\(\\sum_f\\lvert a^f\\rvert&lt;\\infty\\). For each \\(i\\in S\\), \\(\\lvert a_i\\rvert&lt;1\\).</p>",
+    "proof": "<p>For fixed \\(i\\), the map \\(n\\mapsto ne_i\\) is injective by evaluation at \\(i\\). Thus <a href=\"#X006192N00003\">single exponents</a> give convergence of \\(\\sum_{n\\ge0}\\lvert a_i\\rvert^n\\). The geometric series criterion implies the strict bound.</p>"
+  },
+  {
+    "id": "X006192N00006",
+    "start": 28,
+    "end": 65,
+    "name": "AnalyticNumberTheory.hasSum_expMonomial_support_subset",
+    "kind": "Theorem",
+    "title": "Summing monomials with restricted support",
+    "body": "<p>Suppose \\(\\sum_f\\lvert a^f\\rvert&lt;\\infty\\). For each finite \\(E\\subset S\\) the sum over all finitely supported natural exponent vectors with support in \\(E\\) converges absolutely and</p><div class=\"formula\">\\(\\sum_{\\operatorname{supp} f\\subseteq E}a^f=\\prod_{i\\in E}(1-a_i)^{-1}.\\)</div>",
+    "proof": "<p>For \\(E=\\varnothing\\) only the zero vector occurs, and both sides are one. Assume the identity for \\(E\\) and take \\(i\\notin E\\). The vectors supported in \\(E\\cup\\{i\\}\\) are uniquely \\(ne_i+f\\) with \\(n\\in\\mathbb N\\) and \\(f\\) supported in \\(E\\). Indeed one recovers \\(n\\) by evaluation at \\(i\\) and \\(f\\) by setting that coordinate to zero. Conversely these operations recover the original pair because \\(f(i)=0\\).</p><p>By <a href=\"#X006192N00002\">addition</a> and <a href=\"#X006192N00003\">single exponents</a> the monomial becomes \\(a_i^na^f\\). This double series converges absolutely as a reindexing of a subfamily of the given series. Its sum is the product of the old sum and the geometric sum \\((1-a_i)^{-1}\\), which converges by the <a href=\"#X006192N00005\">strict local bound</a>. This proves the induction step.</p>"
+  },
+  {
+    "id": "X006192N00007",
+    "start": 67,
+    "end": 75,
+    "name": "AnalyticNumberTheory.hasProd_exp_tsum_neg_log",
+    "kind": "Theorem",
+    "title": "The Euler product as an exponential",
+    "body": "<p>For complex \\(a_i\\) with \\(\\sum_f\\lvert a^f\\rvert&lt;\\infty\\), the finite products directed by inclusion converge to</p><div class=\"formula\">\\(\\prod_{i\\in S}(1-a_i)^{-1}=\\exp\\left(\\sum_{i\\in S}-\\log(1-a_i)\\right),\\)</div><p>using the principal complex logarithm.</p>",
+    "proof": "<p>By <a href=\"#X006192N00004\">local summability</a> the series of \\(a_i\\) is absolutely convergent. The logarithmic summability theorem for \\(\\log(1-a_i)\\) therefore gives convergence of the series of negatives. Each \\(1-a_i\\) is nonzero by the <a href=\"#X006192N00005\">strict bound</a>. The exponential of a finite partial sum is the corresponding product because \\(\\exp(-\\log(1-a_i))=(1-a_i)^{-1}\\). Pass to the limit by continuity of the exponential.</p>"
+  },
+  {
+    "id": "X006192N00008",
+    "start": 77,
+    "end": 87,
+    "name": "AnalyticNumberTheory.exp_tsum_neg_log_eq_tsum_expMonomial",
+    "kind": "Theorem",
+    "title": "Removing the support restriction",
+    "body": "<p>For any complex family with \\(\\sum_f\\lvert a^f\\rvert&lt;\\infty\\),</p><div class=\"formula\">\\(\\exp\\left(\\sum_i-\\log(1-a_i)\\right)=\\sum_f a^f.\\)</div>",
+    "proof": "<p>For finite \\(E\\subset S\\) set \\(h_E(f)=a^f\\) when \\(\\operatorname{supp} f\\subseteq E\\) and zero otherwise. As \\(E\\) increases by inclusion, \\(h_E(f)\\) is eventually \\(a^f\\) for each \\(f\\) because the support is finite. Its modulus is bounded by the summable family \\(\\lvert a^f\\rvert\\). Dominated convergence for sums yields \\(\\sum_f h_E(f)\\to\\sum_fa^f\\). But each truncated sum is the <a href=\"#X006192N00006\">finite Euler product</a>, whose <a href=\"#X006192N00007\">limit</a> is the exponential on the left. Uniqueness of limits gives the result.</p>"
+  },
+  {
+    "id": "X006192N00009",
+    "start": 89,
+    "end": 101,
+    "name": "AnalyticNumberTheory.hasProd_tsum_expMonomial",
+    "kind": "Theorem",
+    "title": "Nonvanishing and a bound for the reciprocal",
+    "body": "<p>Let \\(\\sum_f\\lvert a^f\\rvert&lt;\\infty\\) and put \\(Z=\\sum_f a^f\\). Then the product converges and</p><div class=\"formula\">\\(\\prod_i(1-a_i)^{-1}=Z,\\qquad Z\\ne0,\\qquad \\lvert Z^{-1}\\rvert\\le\\exp\\left(\\sum_i\\lvert a_i\\rvert\\right).\\)</div>",
+    "proof": "<p>The <a href=\"#X006192N00007\">exponential product formula</a> and <a href=\"#X006192N00008\">removal of the support restriction</a> give the equality and nonvanishing, since an exponential never vanishes. Inversion and modulus are continuous at the limit in this computation. For each finite \\(E\\),</p><div class=\"formula\">\\(\\left\\lvert\\prod_{i\\in E}(1-a_i)\\right\\rvert\\le\\prod_{i\\in E}(1+\\lvert a_i\\rvert)\\le\\exp\\left(\\sum_{i\\in E}\\lvert a_i\\rvert\\right).\\)</div><p>The first inequality is the triangle inequality and the second uses \\(1+t\\le e^t\\). By <a href=\"#X006192N00004\">summability</a> the nonnegative partial sums are bounded by the total. Pass to the limit in the reciprocal products to obtain the bound.</p>"
+  }
+]

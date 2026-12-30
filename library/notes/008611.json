@@ -5,9 +5,9 @@
     "end": 16,
     "name": "Science.QuantumEntropy.piKronecker_mul",
     "kind": "Theorem",
-    "title": "Multiplying finite Kronecker products",
-    "body": "<p>Let I be a finite index type with decidable equality, and R a commutative semiring. For i ∈ I let Aᵢ have rows Kᵢ and columns Mᵢ, and Bᵢ have rows Mᵢ and columns Nᵢ, with each Mᵢ finite. Then</p><div class=\"formula\">(⊗ᵢ Aᵢ)(⊗ᵢ Bᵢ) = ⊗ᵢ (AᵢBᵢ).</div>",
-    "proof": "<p>Compare the entries at a row tuple x and a column tuple y. The left side sums over tuples z ∈ ∏ᵢ Mᵢ. Commutativity combines the factors in each summand into ∏ᵢ Aᵢ(xᵢ,zᵢ)Bᵢ(zᵢ,yᵢ).</p><p>Distribute the finite sums over the independent choices of zᵢ. The result is ∏ᵢ ∑<sub>zᵢ</sub> Aᵢ(xᵢ,zᵢ)Bᵢ(zᵢ,yᵢ), exactly the corresponding entry on the right.</p>"
+    "title": "Multiplication of Kronecker products",
+    "body": "<p>Let \\(I\\) be finite with decidable equality, \\(R\\) a commutative semiring and \\(M_i\\) finite for every \\(i\\). Given matrices \\(A_i\\) on \\(K_i\\times M_i\\) and \\(B_i\\) on \\(M_i\\times N_i\\) over \\(R\\), their <a href=\"#X002916N00001\">Kronecker products</a> satisfy</p><div class=\"formula\">\\(\\left(\\bigotimes_i A_i\\right)\\left(\\bigotimes_i B_i\\right)=\\bigotimes_i(A_iB_i).\\)</div>",
+    "proof": "<p>At row tuple \\(x\\) and column tuple \\(y\\), multiply the two entries in each summand and use commutativity to group factors with common \\(i\\). The result is</p><div class=\"formula\">\\(\\sum_{z\\in\\prod_i M_i}\\prod_i A_i(x_i,z_i)B_i(z_i,y_i)=\\prod_i\\sum_{z_i\\in M_i} A_i(x_i,z_i)B_i(z_i,y_i).\\)</div><p>This is finite distributivity over independent choices of the \\(z_i\\). Each inner sum is \\((A_iB_i)(x_i,y_i)\\), as required.</p>"
   },
   {
     "id": "X008611N00002",
@@ -16,8 +16,8 @@
     "name": "Science.QuantumEntropy.piKronecker_diagonal",
     "kind": "Theorem",
     "title": "Kronecker products of diagonal matrices",
-    "body": "<p>Let I be finite and R a commutative semiring. For each i choose an index type Mᵢ with decidable equality and dᵢ ∶ Mᵢ → R. The Kronecker product of the diagonal matrices with diagonals dᵢ is diagonal, with value ∏ᵢ dᵢ(xᵢ) at x.</p>",
-    "proof": "<p>Compare entries at x and y. When x = y the product of the diagonal entries gives the formula. Otherwise there is an i with xᵢ ≠ yᵢ. The i-th diagonal matrix gives zero in that position, so the entire product vanishes, as does the claimed diagonal matrix there.</p>"
+    "body": "<p>Let \\(I\\) be finite and \\(R\\) a commutative semiring. For each \\(i\\) take a set \\(M_i\\) with decidable equality and \\(d_i:M_i\\to R\\). Then</p><div class=\"formula\">\\(\\bigotimes_i\\operatorname{diag}(d_i)=\\operatorname{diag}\\!\\left(x\\mapsto\\prod_i d_i(x_i)\\right).\\)</div>",
+    "proof": "<p>At \\((x,x)\\) the <a href=\"#X002916N00001\">entry formula</a> is the product of the \\(d_i(x_i)\\). If \\(x\\ne y\\), choose \\(i\\) with \\(x_i\\ne y_i\\). The \\(i\\)-th diagonal matrix contributes zero at this pair, so the whole product vanishes, exactly as on the right.</p>"
   },
   {
     "id": "X008611N00003",
@@ -25,9 +25,9 @@
     "end": 28,
     "name": "Science.QuantumEntropy.piKronecker_one",
     "kind": "Theorem",
-    "title": "The Kronecker product of identity matrices",
-    "body": "<p>For a finite family of index types with decidable equality and entries in a commutative semiring, the Kronecker product of the corresponding identity matrices is the identity on the product index type.</p>",
-    "proof": "<p>Apply the <a href=\"#X008611N00002\">diagonal formula</a> to the constant functions dᵢ = 1. The product of their values is again one at every index tuple.</p>"
+    "title": "The Kronecker product of identities",
+    "body": "<p>For a finite family of sets \\(M_i\\) with decidable equality and a commutative semiring \\(R\\), the Kronecker product of the identity matrices on \\(M_i\\) is the identity on \\(\\prod_i M_i\\).</p>",
+    "proof": "<p>Use <a href=\"#X008611N00002\">the diagonal formula</a> with every \\(d_i\\) constantly one. The product of these diagonal values is one at each tuple, yielding the identity matrix.</p>"
   },
   {
     "id": "X008611N00004",
@@ -35,8 +35,8 @@
     "end": 32,
     "name": "Science.QuantumEntropy.piKronecker_conjTranspose",
     "kind": "Theorem",
-    "title": "Conjugate transpose and the Kronecker product",
-    "body": "<p>Let I be finite, R a commutative semiring with a star-ring structure, and Aᵢ a family of rectangular matrices over R with arbitrary row and column types. The conjugate transpose of their Kronecker product is the Kronecker product of the conjugate transposes.</p>",
-    "proof": "<p>At a fixed entry, transpose interchanges the two index tuples. Applying the star to the resulting finite product gives the product of the starred entries, since the coefficient semiring is commutative. These are the entries of the individual conjugate transposes.</p>"
+    "title": "Conjugate transposition of a Kronecker product",
+    "body": "<p>Let \\(I\\) be finite and \\(R\\) a commutative semiring with a star-ring structure. For rectangular matrices \\(A_i\\) on \\(M_i\\times N_i\\) over \\(R\\),</p><div class=\"formula\">\\(\\left(\\bigotimes_i A_i\\right)^{\\!*}=\\bigotimes_i A_i^{\\!*},\\)</div><p>where the superscript denotes conjugate transpose.</p>",
+    "proof": "<p>At a row \\(y\\in\\prod_i N_i\\) and column \\(x\\in\\prod_i M_i\\), the left entry is the star of \\(\\prod_i A_i(x_i,y_i)\\) by <a href=\"#X002916N00001\">the entry formula</a>. The star reverses multiplication, and commutativity gives \\(\\prod_i A_i(x_i,y_i)^*\\). These are precisely the factors of the right entry.</p>"
   }
 ]

@@ -6,7 +6,47 @@
     "name": "Int.exists_eq_smul_dotProduct_eq_one",
     "kind": "Theorem",
     "title": "Factoring an integral vector into a scalar and a primitive vector",
-    "body": "<p>Given a finite index set with a distinguished element j and an integer vector a, there are an integer d and integer vectors m, u such that a = dm and m · u = 1.</p>",
-    "proof": "<p>The index j ensures that the full set of indices is nonempty. Apply the gcd extraction lemma to the entries of a. It supplies an integer factor d and a vector m of gcd 1, with aᵢ = dmᵢ for each i. Bézout’s identity expresses this gcd as a sum ∑ᵢ mᵢuᵢ, which is the desired dot product.</p>"
+    "body": "<p>For a nonempty finite index set \\(I\\) and \\(a\\in\\mathbb Z^I\\), there exist \\(d\\in\\mathbb Z\\) and \\(m,u\\in\\mathbb Z^I\\) with \\(a=dm\\) and \\(m\\cdot u=1\\).</p>",
+    "proof": "<p>If \\(a\\ne0\\), extract the greatest common divisor \\(d\\) of the entries and write \\(a=dm\\) with the entries of \\(m\\) having greatest common divisor one. For \\(a=0\\) take \\(d=0\\) and \\(m\\) any standard basis vector, available since \\(I\\) is nonempty. In either case the integer Bézout identity for the finite family \\((m_i)\\) gives coefficients \\(u_i\\) with \\(\\sum_i m_i u_i=1\\).</p>"
+  },
+  {
+    "id": "X020156N00002",
+    "start": 15,
+    "end": 34,
+    "name": "Matrix.exists_ne_zero_norm_mulVec_lt",
+    "kind": "Theorem",
+    "title": "A small integral vector for an invertible real matrix",
+    "body": "<p>Let \\(A\\) be a real square matrix of size \\(d\\) with \\(\\det A\\ne0\\). For \\(R&gt;0\\) with \\(\\lvert\\det A\\rvert&lt;R^d\\) there exists \\(0\\ne x\\in\\mathbb Z^d\\) with \\(\\lVert Ax\\rVert_\\infty&lt;R\\).</p>",
+    "proof": "<p>The columns of \\(A\\) are a real basis and their integer span is the lattice \\(A\\mathbb Z^d\\). Its fundamental parallelepiped has volume \\(\\lvert\\det A\\rvert\\) since transposing the basis matrix leaves its determinant unchanged. The open supremum ball of radius \\(R\\) is convex and centrally symmetric with volume \\((2R)^d&gt;2^d\\lvert\\det A\\rvert\\). Minkowski's convex body theorem gives a nonzero lattice point \\(y\\) in this ball. Writing it as the integral combination \\(Ax\\) of the columns gives \\(x\\ne0\\) and the strict norm bound.</p>"
+  },
+  {
+    "id": "X020156N00003",
+    "start": 44,
+    "end": 66,
+    "name": "Matrix.PosSemidef.pow_le_det",
+    "kind": "Theorem",
+    "title": "A determinant bound from a quadratic minimum",
+    "body": "<p>Let \\(A\\) be a real positive semidefinite matrix of size \\(d\\) and \\(R&gt;0\\). If \\(x^{\\mathsf T}Ax\\ge dR\\) for every nonzero \\(x\\in\\mathbb Z^d\\), then \\(\\det A\\ge R^d\\).</p>",
+    "proof": "<p>Suppose \\(\\det A&lt;R^d\\). By continuity of the determinant choose \\(\\varepsilon&gt;0\\) with \\(\\det(A+\\varepsilon I)&lt;R^d\\). This positive definite matrix is \\(M^{\\mathsf T}M\\) for a real matrix \\(M\\). Thus \\(0&lt;(\\det M)^2&lt;R^d\\), so \\(\\lvert\\det M\\rvert&lt;(\\sqrt R)^d\\). By the <a href=\"#X020156N00002\">small vector theorem</a> there is a nonzero integral \\(x\\) with \\(\\lVert Mx\\rVert_\\infty&lt;\\sqrt R\\). Writing \\(y=Mx\\) gives</p><div class=\"formula\">\\(x^{\\mathsf T}Ax&lt;x^{\\mathsf T}(A+\\varepsilon I)x=y\\cdot y\\le dR.\\)</div><p>Indeed the perturbation adds \\(\\varepsilon\\sum_i x_i^2&gt;0\\), while each \\(y_i^2\\le R\\). This contradicts the minimum hypothesis.</p>"
+  },
+  {
+    "id": "X020156N00004",
+    "start": 68,
+    "end": 88,
+    "name": "Matrix.PosDef.exists_dotProduct_eq_one_inv_lt",
+    "kind": "Theorem",
+    "title": "A primitive short vector for the inverse form",
+    "body": "<p>Let \\(A\\) be a real positive definite matrix of size \\(d&gt;0\\), and \\(R&gt;0\\). If \\(y^{\\mathsf T}Ay\\ge2dR\\) for all \\(0\\ne y\\in\\mathbb Z^d\\), then some \\(x,u\\in\\mathbb Z^d\\) satisfy</p><div class=\"formula\">\\(x\\cdot u=1,\\qquad x^{\\mathsf T}A^{-1}x&lt;d/R.\\)</div>",
+    "proof": "<p>Suppose first that \\(y^{\\mathsf T}A^{-1}y\\ge d/R\\) for all nonzero integral \\(y\\). Apply the <a href=\"#X020156N00003\">determinant bound</a> to both positive forms, with parameters \\(R^{-1}\\) and \\(2R\\). This gives</p><div class=\"formula\">\\(R^{-d}\\le\\det(A^{-1})=(\\det A)^{-1}\\le(2R)^{-d}&lt;R^{-d},\\)</div><p>where strictness uses \\(d&gt;0\\). Thus some \\(y\\ne0\\) has inverse value below \\(d/R\\). By <a href=\"#X020156N00001\">primitive factorization</a>, \\(y=bx\\) with \\(x\\cdot u=1\\) for integral \\(x,u\\) and \\(0\\ne b\\in\\mathbb Z\\). Since \\(b^2\\ge1\\) and the inverse form is nonnegative, \\(x^{\\mathsf T}A^{-1}x\\le b^2x^{\\mathsf T}A^{-1}x=y^{\\mathsf T}A^{-1}y\\), proving the claim.</p>"
+  },
+  {
+    "id": "X020156N00005",
+    "start": 90,
+    "end": 130,
+    "name": "Matrix.PosSemidef.exists_zsmul_mem_span",
+    "kind": "Theorem",
+    "title": "Short integral vectors span a subgroup of finite index",
+    "body": "<p>Let \\(A\\) be a positive semidefinite real matrix of size \\(d\\) and \\(Q(x)=x^{\\mathsf T}Ax\\). Assume \\(Q(x)\\ge d\\) for every nonzero \\(x\\in\\mathbb Z^d\\). For \\(S=\\{x\\in\\mathbb Z^d:Q(x)\\le2d\\det A\\}\\) there exists \\(0\\ne b\\in\\mathbb Z\\) with \\(b\\mathbb Z^d\\subseteq\\operatorname{span}_{\\mathbb Z}S\\).</p>",
+    "proof": "<p>By the <a href=\"#X020156N00003\">determinant bound</a> with \\(R=1\\), \\(\\det A\\ge1\\). Thus \\(A\\) is positive definite. We first show \\(S\\) spans \\(\\mathbb R^d\\). Otherwise a nonzero linear form vanishes on \\(S\\). Write it as \\(y\\mapsto y^{\\mathsf T}Av\\) using invertibility of \\(A\\), so \\(Q(v)&gt;0\\). Put</p><div class=\"formula\">\\(t=\\frac1{2\\det A},\\qquad c=\\frac{t-1}{Q(v)},\\qquad B=A+c(Av)(Av)^{\\mathsf T}.\\)</div><p>Since \\(0&lt;t\\le1\\), we have \\(c\\le0\\). By <a href=\"#X013191N00005\">Cauchy–Schwarz for \\(A\\)</a>, \\((y^{\\mathsf T}Av)^2\\le Q(y)Q(v)\\), hence \\(y^{\\mathsf T}By=Q(y)+c(y^{\\mathsf T}Av)^2\\ge tQ(y)\\). Thus \\(B\\) is positive semidefinite. The rank-one determinant identity applied after factoring out \\(A\\) gives</p><div class=\"formula\">\\(\\det B=\\det A\\det(I+cv(Av)^{\\mathsf T})=\\det A(1+cQ(v))=\\tfrac12.\\)</div><p>For nonzero integral \\(x\\in S\\), the correction vanishes, giving \\(x^{\\mathsf T}Bx=Q(x)\\ge d\\). Outside \\(S\\) we have \\(x^{\\mathsf T}Bx\\ge tQ(x)\\ge d\\). The <a href=\"#X020156N00003\">determinant bound</a> would now give \\(\\det B\\ge1\\), a contradiction.</p><p>Select a real basis from \\(S\\) and place its vectors in the columns of an integer matrix \\(X\\). Then \\(b=\\det X\\ne0\\). For every integral \\(z\\), Cramer's identity \\(X\\operatorname{adj}(X)z=bz\\) expresses \\(bz\\) as an integral combination of these columns, proving the inclusion.</p>"
   }
 ]

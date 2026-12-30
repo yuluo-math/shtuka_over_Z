@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X020160N00001",
+    "start": 6,
+    "end": 10,
+    "name": "Submodule.exists_apply_ne_zero_of_mem_span",
+    "kind": "Theorem",
+    "title": "Detecting nonvanishing on a generator",
+    "body": "<p>Let \\(M,N\\) be modules over a semiring \\(R\\), \\(S\\subseteq M\\), \\(x\\in\\operatorname{span}_R S\\) and \\(f:M\\to N\\) linear. If \\(f(x)\\ne0\\), some \\(y\\in S\\) satisfies \\(f(y)\\ne0\\).</p>",
+    "proof": "<p>If \\(f\\) vanished on every generator then \\(S\\subseteq\\ker f\\). The kernel is a submodule and would contain the span of \\(S\\), forcing \\(f(x)=0\\).</p>"
+  },
+  {
+    "id": "X020160N00002",
+    "start": 22,
+    "end": 22,
+    "name": "Matrix.maximalMinor",
+    "kind": "Definition",
+    "title": "Maximal minors indexed by column choices",
+    "body": "<p>For a commutative ring \\(R\\), \\(A\\in R^{I\\times J}\\) with \\(I\\) finite and a map \\(p:I\\to J\\), define the maximal minor \\(\\Delta_p(A)=\\det A_p\\) where \\((A_p)_{ij}=A_{i,p(j)}\\). Choices with repetitions are allowed and give zero by <a href=\"#X013192N00005\">the distinct column criterion</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020160N00003",
+    "start": 24,
+    "end": 30,
+    "name": "Matrix.adjugate_submatrix_mul_apply_eq_maximalMinor",
+    "kind": "Theorem",
+    "title": "Replacing a column by an adjugate product",
+    "body": "<p>For <a href=\"#X020160N00002\">a column choice</a> \\(p:I\\to J\\), \\(j\\in I\\) and \\(c\\in J\\) one has</p><div class=\"formula\">\\((\\operatorname{adj}(A_p)A)_{jc}=\\Delta_{p[j\\gets c]}(A).\\)</div>",
+    "proof": "<p>Updating \\(p\\) replaces column \\(j\\) of \\(A_p\\) by column \\(c\\) of \\(A\\). By Cramer's cofactor formula the determinant of this replacement is the \\(j\\)th component of \\(\\operatorname{adj}(A_p)A_{*,c}\\). That is the indicated entry of the product.</p>"
+  },
+  {
+    "id": "X020160N00004",
+    "start": 36,
+    "end": 36,
+    "name": "Matrix.completion",
+    "kind": "Definition",
+    "title": "Completing a matrix by coordinate rows",
+    "body": "<p>Let \\(A\\in R^{I\\times J}\\) over a commutative ring and form \\(H=\\begin{pmatrix}A\\\\1_J\\end{pmatrix}\\) with row set \\(I\\sqcup J\\). Given \\(p:J\\to I\\sqcup J\\), define the square completion \\(G_p\\) by taking row \\(j\\) to be row \\(p(j)\\) of \\(H\\). The second summand supplies individual coordinate rows.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X020160N00005",
+    "start": 38,
+    "end": 41,
+    "name": "Matrix.completion_apply_mem",
+    "kind": "Theorem",
+    "title": "Entry conditions inherited by a completion",
+    "body": "<p>Let \\(T\\subseteq R\\) contain zero, one and every entry of \\(A\\) in <a href=\"#X020160N00004\">the completion construction</a>. Then each entry of \\(G_p\\) belongs to \\(T\\).</p>",
+    "proof": "<p>For each row, \\(p(j)\\) either selects a row of \\(A\\) or a row of the identity. In the first case use the entry hypothesis on \\(A\\), and in the second all entries are zero or one.</p>"
+  },
+  {
+    "id": "X020160N00006",
+    "start": 45,
+    "end": 47,
+    "name": "Matrix.completion_map",
+    "kind": "Theorem",
+    "title": "Changing coefficients in a completion",
+    "body": "<p>For \\(A\\in R^{I\\times J}\\) over a commutative ring, \\(J\\) finite, \\(\\varphi:R\\to S\\) a homomorphism of commutative rings and \\(p:J\\to I\\sqcup J\\), the <a href=\"#X020160N00004\">completion</a> of \\(\\varphi(A)\\) at \\(p\\) equals \\(\\varphi(G_p)\\).</p>",
+    "proof": "<p>Entrywise coefficient change commutes with stacking rows and selecting by \\(p\\). It sends the identity to the identity because \\(\\varphi\\) preserves zero and one. Thus both constructions have the same rows.</p>"
+  },
+  {
+    "id": "X020160N00007",
+    "start": 49,
+    "end": 53,
+    "name": "Matrix.fromRows_mul_adjugate_apply",
+    "kind": "Theorem",
+    "title": "Replacing one row of a completion",
+    "body": "<p>Use <a href=\"#X020160N00004\">the stacked matrix \\(H\\) and completion \\(G_p\\)</a> with \\(J\\) finite. For \\(i\\in I\\sqcup J\\) and \\(j\\in J\\),</p><div class=\"formula\">\\((H\\operatorname{adj}(G_p))_{ij}=\\det G_{p[j\\gets i]}.\\)</div>",
+    "proof": "<p>Apply <a href=\"#X020160N00003\">the column replacement formula</a> to \\(H^{\\mathsf T}\\) and selection \\(p\\). Its selected matrix is \\(G_p^{\\mathsf T}\\). Transposition commutes with the adjugate and preserves determinants, so transposing the product yields the stated row replacement identity.</p>"
+  },
+  {
+    "id": "X020160N00008",
+    "start": 55,
+    "end": 65,
+    "name": "Matrix.det_completion_smul",
+    "kind": "Theorem",
+    "title": "An adjugate expansion for a kernel vector",
+    "body": "<p>Let \\(A\\in R^{I\\times J}\\) with \\(J\\) finite over a commutative ring and \\(Ax=0\\). For any <a href=\"#X020160N00004\">completion</a> \\(G_p\\) let \\(E(p)=\\{j:p(j)\\text{ selects an identity row}\\}\\). Then</p><div class=\"formula\">\\((\\det G_p)x=\\sum_{j\\in E(p)}(G_px)_j\\operatorname{adj}(G_p)_{*,j}.\\)</div>",
+    "proof": "<p>The adjugate identity gives \\((\\det G_p)x=\\operatorname{adj}(G_p)(G_px)\\). Expand the right side as a sum of columns weighted by entries of \\(G_px\\). If \\(p(j)\\) selects a row of \\(A\\), its dot product with \\(x\\) is zero by the kernel hypothesis. Dropping those terms gives the stated sum.</p>"
+  },
+  {
+    "id": "X020160N00009",
+    "start": 67,
+    "end": 76,
+    "name": "Matrix.exists_mulVec_adjugate_eq_zero",
+    "kind": "Theorem",
+    "title": "Choosing a completion whose adjugate gives kernel vectors",
+    "body": "<p>Let \\(R\\) be a nontrivial commutative ring and \\(A\\in R^{I\\times J}\\) with \\(J\\) finite. Some <a href=\"#X020160N00004\">completion</a> \\(G_p\\) has nonzero determinant and satisfies \\(A\\operatorname{adj}(G_p)_{*,j}=0\\) for every \\(j\\) selecting an identity row.</p>",
+    "proof": "<p>Choosing every row from the corresponding identity position gives determinant one, so there is at least one completion with nonzero determinant. Among them choose \\(p\\) with the set of identity positions minimal for inclusion, possible since \\(J\\) is finite. If \\(j\\) is such a position and some entry \\(i\\) of \\(A\\operatorname{adj}(G_p)_{*,j}\\) is nonzero, <a href=\"#X020160N00007\">the row replacement identity</a> shows that replacing row \\(j\\) by row \\(i\\) of \\(A\\) gives another completion of nonzero determinant. Its identity positions form a strictly smaller set, contradicting minimality.</p>"
+  }
+]
