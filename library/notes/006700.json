@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X006700N00001",
+    "start": 10,
+    "end": 12,
+    "name": "PCurvatureTheory.Diag.Gauss.read",
+    "kind": "Definition",
+    "title": "Reading ordinary and complementary digits",
+    "body": "<p>Let \\(p\\) be prime. For a one-coordinate digit \\(d\\in\\{0,\\ldots,p-1\\}\\) put \\(\\delta_0(d)=d\\) and \\(\\delta_1(d)=p-1-d\\). For \\(b\\in\\{0,1\\}\\) define \\(r_b\\) on words recursively by</p><div class=\"formula\">\\(r_b(\\varnothing)=0,\\qquad r_b(dw)=p\\,r_b(w)+\\delta_b(d).\\)</div><p>This permits the same transition formula to use either the original digits or their complements.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006700N00002",
+    "start": 14,
+    "end": 17,
+    "name": "PCurvatureTheory.Diag.Gauss.read_false",
+    "kind": "Theorem",
+    "title": "Reading without complementation",
+    "body": "<p>For every one-coordinate word \\(w\\), the <a href=\"#X006700N00001\">ordinary reading</a> \\(r_0(w)\\) equals its <a href=\"#X003765N00003\">base-\\(p\\) value</a> \\(\\nu(w)\\).</p>",
+    "proof": "<p>Both readings are zero at the empty word. If they agree on \\(w\\), then \\(r_0(dw)=p\\nu(w)+d=\\nu(dw)\\) by <a href=\"#X006696N00002\">the prefixed digit identity</a>. This proves equality by induction.</p>"
+  },
+  {
+    "id": "X006700N00003",
+    "start": 19,
+    "end": 25,
+    "name": "PCurvatureTheory.Diag.Gauss.read_add",
+    "kind": "Theorem",
+    "title": "The complement identity",
+    "body": "<p>For a one-coordinate word \\(w\\) of length \\(n\\) one has \\(r_1(w)+\\nu(w)+1=p^n\\).</p>",
+    "proof": "<p>Replace \\(\\nu(w)\\) by <a href=\"#X006700N00002\">\\(r_0(w)\\)</a>. For the empty word both sides are one. When a digit \\(d\\) is prefixed, <a href=\"#X006700N00001\">the two readings</a> receive increments \\(p-1-d\\) and \\(d\\), whose sum is \\(p-1\\). Thus the new left side is \\(p(r_1(w)+r_0(w)+1)\\) and induction gives \\(p^{n+1}\\).</p>"
+  },
+  {
+    "id": "X006700N00004",
+    "start": 29,
+    "end": 38,
+    "name": "PCurvatureTheory.Diag.Gauss.dwork",
+    "kind": "Definition",
+    "title": "The Dwork digit machine",
+    "body": "<p>Let \\(p\\) be prime, \\(\\rho\\in\\mathbb C_p^\\times\\) satisfy \\(\\lVert\\rho\\rVert&lt;1\\), and \\(\\theta\\in\\mathbb C_p[[X]]\\) have <a href=\"#X003767N00001\">decay bound</a> \\(\\lVert\\rho\\rVert\\). Choose \\(b\\in\\{0,1\\}\\) and \\(\\kappa\\in\\mathbb C_p\\). Define a <a href=\"#X003765N00001\">machine</a> with states \\(\\mathbb N\\), one digit coordinate, and transitions</p><div class=\"formula\">\\(\\psi_d(i,j)=\\kappa\\frac{\\rho^i}{\\rho^j}[X^{pj+\\delta_b(d)}](X^i\\theta),\\)</div><p>where \\(\\delta_b\\) is the <a href=\"#X006700N00001\">digit choice</a>. Its column bound is \\(\\lVert\\kappa\\rVert\\lVert\\rho\\rVert^j\\).</p>",
+    "proof": "<p>Put \\(s=\\lVert\\rho\\rVert\\). The series \\(\\rho X\\) has decay bound \\(s\\), so by <a href=\"#X003767N00018\">powers</a> and <a href=\"#X003767N00017\">multiplication</a> the same holds for \\((\\rho X)^i\\theta\\). Since \\(pj+\\delta_b(d)\\geq2j\\) and \\(0&lt;s&lt;1\\), its coefficient at that degree has norm at most \\(s^{2j}\\). Dividing by \\(s^j\\) and multiplying by \\(\\lVert\\kappa\\rVert\\) gives the asserted estimate. This bound tends to zero geometrically.</p>"
+  },
+  {
+    "id": "X006700N00005",
+    "start": 40,
+    "end": 48,
+    "name": "PCurvatureTheory.Diag.Gauss.dwork_word",
+    "kind": "Theorem",
+    "title": "Entries of a Dwork word matrix",
+    "body": "<p>For <a href=\"#X006700N00004\">the Dwork machine</a> and every word \\(w\\) of length \\(n\\), write \\(P_n=P_n(\\theta)\\) for <a href=\"#X003767N00014\">the tower</a> with \\(q=p\\). For all \\(i,j\\geq0\\),</p><div class=\"formula\">\\(\\Psi_w(i,j)=\\kappa^n\\frac{\\rho^i}{\\rho^j}[X^{p^n j+r_b(w)}](X^iP_n).\\)</div>",
+    "proof": "<p>At \\(n=0\\) the tower is \\(1\\) and the reading is zero. The coefficient of \\(X^j\\) in \\(X^i\\) gives the <a href=\"#X006696N00013\">identity matrix</a>, since the scalar ratio is one on the diagonal. Suppose the formula holds on \\(w\\). In <a href=\"#X006696N00014\">the recursion for \\(dw\\)</a>, the intermediate factors \\(\\rho^{-m}\\rho^m\\) cancel and \\(\\kappa\\) acquires one further power. With \\(N=p^nj+r_b(w)\\), the remaining sum is</p><div class=\"formula\">\\(\\sum_m[X^{pm+\\delta_b(d)}](X^i\\theta)\\,[X^N](X^mP_n).\\)</div><p>By <a href=\"#X003767N00012\">digit extraction</a> it equals \\([X^{pN+\\delta_b(d)}](X^i\\theta P_n(X^p))\\). The tower recursion gives \\(P_{n+1}\\) and <a href=\"#X006700N00001\">the reading recursion</a> gives \\(pN+\\delta_b(d)=p^{n+1}j+r_b(dw)\\). This proves the next case.</p>"
+  },
+  {
+    "id": "X006700N00006",
+    "start": 53,
+    "end": 79,
+    "name": "PCurvatureTheory.Diag.Gauss.dwork_integral",
+    "kind": "Theorem",
+    "title": "Integrality of the normalized Dwork machine",
+    "body": "<p>Retain <a href=\"#X006700N00004\">the Dwork machine hypotheses</a>. Suppose \\(\\theta(0)=1\\) and, for each \\(n\\geq0\\) and each \\(\\tau\\in\\mathbb C_p\\) with \\(\\lVert\\tau\\rVert\\leq1\\) and \\(\\tau^{p^n}=\\tau\\),</p><div class=\"formula\">\\(V_{P_n(\\theta)}(\\tau)^p=1.\\)</div><p>For every natural \\(c\\leq p\\) and either digit choice, the machine with \\(\\kappa=c/p\\) is <a href=\"#X003765N00005\">integral</a> with exponents \\(1,3\\).</p>",
+    "proof": "<p>Fix \\(n&gt;0\\), put \\(Q=p^n\\), \\(q=Q-1&gt;0\\), and take a primitive \\(q\\)-th root \\(\\omega\\) in \\(\\mathbb C_p\\). For a word \\(w\\) of length \\(n\\) let \\(a=r_b(w)\\) and \\(a'=r_{1-b}(w)\\). Then \\(a+a'=q\\) by <a href=\"#X006700N00003\">the complement identity</a> and <a href=\"#X006700N00002\">ordinary reading</a>. Put \\(P=P_n(\\theta)\\) with expansion base \\(p\\). By <a href=\"#X006700N00005\">the word formula</a>, cancelling the monomial \\(X^i\\) on the diagonal gives</p><div class=\"formula\">\\(Q(Q-1)\\sum_i\\Psi_w(i,i)=c^n q\\sum_{i\\geq0}[X^{qi+a}]P.\\)</div><p>The tower has constant coefficient one by induction and is <a href=\"#X003767N00022\">overconvergent</a> since \\(\\theta\\) has decay bound \\(\\lVert\\rho\\rVert&lt;1\\). The <a href=\"#X003767N00025\">progression formula</a> changes the right side to</p><div class=\"formula\">\\(c^n\\sum_{t=0}^{q-1}\\left(V_P(\\omega^t)(\\omega^t)^{a'}-0^{a'}\\right).\\)</div><p>To give <a href=\"#X003765N00004\">a character sum representation</a>, take \\(c^n\\) copies of two terms for every \\(t\\). The first uses base \\(\\omega^t\\) and coefficient \\(V_P(\\omega^t)\\), the second base \\(0\\) and coefficient \\(-1\\). For \\(b=1\\) put this base in the factor with exponent \\(\\nu(w)\\), and for \\(b=0\\) put it in the factor with exponent \\(Q-1-\\nu(w)\\). Use \\(1\\) in the unused factor. In both cases the chosen exponent is \\(a'\\). All bases are fixed by raising to \\(Q\\), and \\(\\omega^t\\) has norm one. Thus the assumed value identity and \\((-1)^{2p}=1\\) give the required \\(2p\\)-th power condition on both coefficients. There are \\(2c^n q\\leq Q^3\\) terms since \\(c\\leq p\\) and \\(Q\\geq2\\). This proves integrality.</p>"
+  },
+  {
+    "id": "X006700N00007",
+    "start": 81,
+    "end": 88,
+    "name": "PCurvatureTheory.Diag.Gauss.geo_dwork",
+    "kind": "Theorem",
+    "title": "A coefficient criterion for a geometric sequence",
+    "body": "<p>Assume the hypotheses of <a href=\"#X006700N00006\">Dwork integrality</a> with the same \\(p,\\rho,\\theta,b,c\\). Let \\(v_i,\\ell_j\\in\\mathbb C_p\\) satisfy \\(v_i/\\rho^i\\to0\\) and \\(\\sup_j\\lVert\\rho^j\\ell_j\\rVert&lt;\\infty\\). For \\(N,a\\geq0\\) write \\(s_0(a,N)=N\\) and \\(s_1(a,N)=a\\). Suppose \\(f:\\mathbb N\\to\\mathbb C_p\\) satisfies, whenever \\(a+N+1=p^n\\),</p><div class=\"formula\">\\(f(N)=\\sum_i v_i\\left((c/p)^n\\sum_j [X^{p^nj+s_b(a,N)}](X^iP_n(\\theta))\\,\\ell_j\\right).\\)</div><p>Then \\(f\\) is <a href=\"#X003765N00013\">geometric</a>.</p>",
+    "proof": "<p>Use the integral machine with \\(\\kappa=c/p\\), row \\(v_i/\\rho^i\\) and column \\(\\rho^j\\ell_j\\). The row tends to zero outside finite sets on \\(\\mathbb N\\) and the column is bounded. For a word \\(w\\) of length \\(n\\), take \\(N=\\nu(w)\\) and \\(a=r_1(w)\\). The <a href=\"#X006700N00003\">complement identity</a> gives the required relation and <a href=\"#X006700N00002\">ordinary reading</a> gives \\(s_b(a,N)=r_b(w)\\). By <a href=\"#X006700N00005\">the word formula</a>, the matrix entry contributes a factor \\(\\rho^i/\\rho^j\\), which cancels the two boundary scalings since \\(\\rho\\ne0\\). Thus the state pairing is exactly \\(f(\\nu(w))\\). This proves <a href=\"#X003765N00006\">automaticity</a> in the <a href=\"#X003765N00008\">single natural coordinate</a>.</p>"
+  }
+]

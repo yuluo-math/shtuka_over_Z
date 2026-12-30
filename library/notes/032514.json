@@ -1,0 +1,282 @@
+[
+  {
+    "id": "X032514N00001",
+    "start": 14,
+    "end": 15,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diffOp",
+    "kind": "Definition",
+    "title": "A differential operator reproducing a finite jet",
+    "body": "<p>Let \\(K\\) be a field and \\(A\\) a \\(K\\)-linear endomorphism of \\(K[X]\\). For \\(M\\in\\mathbb N\\) write \\(P_{&lt;M}\\) for <a href=\"#X024544N00023\">projection onto degrees below \\(M\\)</a>, \\(D_j\\) for the \\(j\\)th Hasse derivative and \\(L_q\\) for multiplication by \\(q\\). Define</p><div class=\"formula\">\\(\\mathcal D_M(A)=\\sum_{\\ell&lt;M}\\sum_{j&lt;M}L_{P_{&lt;M}(A(X^\\ell)(-X)^j)}\\circ D_j\\circ D_\\ell.\\)</div><p>The expression is a finite sum of linear maps. Its coefficients are chosen so that the inner Taylor sum can recover the constant coefficient of \\(D_\\ell p\\) modulo \\(X^M\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032514N00002",
+    "start": 17,
+    "end": 18,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diffOp_apply",
+    "kind": "Theorem",
+    "title": "Evaluating the differential operator",
+    "body": "<p>For every \\(p\\in K[X]\\),</p><div class=\"formula\">\\(\\mathcal D_M(A)p=\\sum_{\\ell&lt;M}\\sum_{j&lt;M}P_{&lt;M}(A(X^\\ell)(-X)^j)\\,D_j(D_\\ell p).\\)</div>",
+    "proof": "<p>Evaluate both finite sums in <a href=\"#X032514N00001\">the definition</a> at \\(p\\). Each composite first takes the two indicated Hasse derivatives and then multiplies by the projected polynomial. This gives the formula term by term.</p>"
+  },
+  {
+    "id": "X032514N00003",
+    "start": 20,
+    "end": 20,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.dvd_part",
+    "kind": "Theorem",
+    "title": "Truncation preserves a jet at zero",
+    "body": "<p>For \\(M\\ge0\\) and \\(p\\in K[X]\\), \\(X^M\\mid P_{&lt;M}(p)-p\\).</p>",
+    "proof": "<p>By <a href=\"#X024544N00024\">the projection coefficient formula</a> each coefficient of degree \\(i&lt;M\\) agrees in the two polynomials. Their difference thus has zero coefficients below \\(M\\), precisely the divisibility criterion for \\(X^M\\).</p>"
+  },
+  {
+    "id": "X032514N00004",
+    "start": 22,
+    "end": 29,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.dvd_taylor",
+    "kind": "Theorem",
+    "title": "A Taylor sum that extracts the constant term",
+    "body": "<p>For every \\(M\\in\\mathbb N\\) and \\(p\\in K[X]\\),</p><div class=\"formula\">\\(X^M\\ \\bigg\\vert\\ \\sum_{j&lt;M}(-X)^jD_jp-[X^0]p,\\)</div><p>where the last scalar is viewed as a constant polynomial.</p>",
+    "proof": "<p>For \\(i&lt;M\\) the coefficient of degree \\(i\\) in \\((-X)^jD_jp\\) is \\((-1)^j\\binom ij[X^i]p\\). Indeed for \\(j\\le i\\) extract degree \\(i-j\\) from the Hasse derivative, and for \\(j&gt;i\\) the factor \\(X^j\\) and the binomial coefficient both give zero. Hence the sum has coefficient</p><div class=\"formula\">\\(\\left(\\sum_{j=0}^i(-1)^j\\binom ij\\right)[X^i]p.\\)</div><p>The alternating integer sum equals one if \\(i=0\\) and zero otherwise by the binomial theorem, and the same equality holds in \\(K\\). The coefficients below \\(M\\) thus match those of the constant term. Subtraction proves divisibility.</p>"
+  },
+  {
+    "id": "X032514N00005",
+    "start": 31,
+    "end": 40,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.dvd_diffOp_sub",
+    "kind": "Theorem",
+    "title": "Agreement with an operator preserving orders of vanishing",
+    "body": "<p>Suppose the linear map \\(A\\) preserves every ideal \\((X^\\ell)\\) of \\(K[X]\\). For every \\(M\\) and \\(p\\), one has \\(X^M\\mid\\mathcal D_M(A)p-A(p)\\).</p>",
+    "proof": "<p>Work modulo \\(X^M\\). By <a href=\"#X032514N00003\">truncation</a> and the preservation assumption, \\(A(p)\\equiv A(P_{&lt;M}p)\\). In <a href=\"#X032514N00002\">the differential formula</a> replace each truncated multiplier by the original polynomial, again by <a href=\"#X032514N00003\">truncation</a>. Factor out \\(A(X^\\ell)\\) from each inner sum. Applying <a href=\"#X032514N00004\">constant term extraction</a> to \\(D_\\ell p\\) now gives</p><div class=\"formula\">\\(\\begin{aligned}\\mathcal D_M(A)p&amp;\\equiv\\sum_{\\ell&lt;M}A(X^\\ell)[X^0]D_\\ell p\\\\&amp;=\\sum_{\\ell&lt;M}([X^\\ell]p)A(X^\\ell)=A(P_{&lt;M}p).\\end{aligned}\\)</div><p>The middle equality uses the constant coefficient of a Hasse derivative, and the final one uses linearity of \\(A\\). Combining the congruences proves the claim.</p>"
+  },
+  {
+    "id": "X032514N00006",
+    "start": 42,
+    "end": 44,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.dvd_hasseDeriv",
+    "kind": "Theorem",
+    "title": "Loss of multiplicity under a Hasse derivative",
+    "body": "<p>Let \\(K\\) have characteristic zero. If \\(G^m\\mid p\\) in \\(K[X]\\), then \\(G^{\\max(m-j,0)}\\mid D_jp\\) for every \\(j\\ge0\\).</p>",
+    "proof": "<p>The iterated ordinary derivative of order \\(j\\) is divisible by \\(G^{\\max(m-j,0)}\\) by the power divisibility rule for differentiation. That derivative equals \\(j!D_jp\\). In characteristic zero \\(j!\\) is nonzero in \\(K\\), hence its constant polynomial is a unit. Cancel it in the divisibility relation.</p>"
+  },
+  {
+    "id": "X032514N00007",
+    "start": 46,
+    "end": 51,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.dvd_diffOp",
+    "kind": "Theorem",
+    "title": "Loss of multiplicity under the differential approximation",
+    "body": "<p>Let \\(K\\) have characteristic zero and suppose \\(A\\) preserves \\((X^\\ell)\\) for every \\(\\ell\\). If \\(G^m\\mid p\\), then for every \\(M\\) one has \\(G^{\\max(m-M,0)}\\mid\\mathcal D_M(A)p\\).</p>",
+    "proof": "<p>Use <a href=\"#X032514N00002\">the double sum</a>. If \\(\\ell+j\\le M\\), apply <a href=\"#X032514N00006\">the Hasse derivative bound</a> first at \\(\\ell\\) and then at \\(j\\). The resulting exponent \\(\\max(m-\\ell-j,0)\\) is at least \\(\\max(m-M,0)\\), and multiplication by the coefficient preserves divisibility. If \\(\\ell+j&gt;M\\), then \\(X^\\ell\\mid A(X^\\ell)\\) by hypothesis, so \\(X^{\\ell+j}\\mid A(X^\\ell)(-X)^j\\). All coefficients below \\(M\\) vanish and <a href=\"#X024544N00024\">the projected multiplier</a> is zero. Every summand is therefore divisible by the claimed power, as is their sum.</p>"
+  },
+  {
+    "id": "X032514N00008",
+    "start": 53,
+    "end": 57,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.natDegree_diffOp",
+    "kind": "Theorem",
+    "title": "A degree bound for the differential approximation",
+    "body": "<p>For any field \\(K\\), linear map \\(A\\), polynomial \\(p\\) and natural \\(M\\),</p><div class=\"formula\">\\(\\deg_{\\mathbb N}\\mathcal D_M(A)p\\le M+\\deg_{\\mathbb N}p.\\)</div>",
+    "proof": "<p>In <a href=\"#X032514N00002\">each summand</a> all coefficients of the projected multiplier above \\(M\\) vanish by <a href=\"#X024544N00024\">the projection formula</a>. Thus its natural degree is at most \\(M\\). Each Hasse derivative has natural degree at most that of its input, so \\(D_j(D_\\ell p)\\) has degree at most \\(\\deg_{\\mathbb N}p\\). Add the two bounds for the product and apply the common degree bound to both finite sums.</p>"
+  },
+  {
+    "id": "X032514N00009",
+    "start": 63,
+    "end": 63,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Triangular",
+    "kind": "Definition",
+    "title": "Operators triangular with respect to two points",
+    "body": "<p>Let \\(K\\) now be a number field. A <a href=\"#X024544N00054\">tame operator</a> \\(A\\) is triangular from \\(a\\) to \\(b\\) in \\(K\\) if for every level \\(n\\), order \\(\\ell\\in\\mathbb N\\) and polynomial \\(p\\),</p><div class=\"formula\">\\((X-a)^\\ell\\mid p\\quad\\Longrightarrow\\quad (X-b)^\\ell\\mid A_n(p).\\)</div><p>Thus the output at \\(b\\) vanishes to at least the order imposed on the input at \\(a\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032514N00010",
+    "start": 65,
+    "end": 65,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Triangular.trans",
+    "kind": "Theorem",
+    "title": "Composition of triangular operators",
+    "body": "<p>If \\(A\\) is triangular from \\(a\\) to \\(b\\) and \\(B\\) from \\(b\\) to \\(c\\), then \\(BA\\) is triangular from \\(a\\) to \\(c\\).</p>",
+    "proof": "<p>For every \\(n,\\ell,p\\) with \\((X-a)^\\ell\\mid p\\), <a href=\"#X032514N00009\">triangularity</a> gives \\((X-b)^\\ell\\mid A_n(p)\\) and then \\((X-c)^\\ell\\mid B_n(A_n(p))\\). The latter polynomial is \\((BA)_n(p)\\) by <a href=\"#X024544N00060\">composition</a>.</p>"
+  },
+  {
+    "id": "X032514N00011",
+    "start": 66,
+    "end": 66,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.triangular_times",
+    "kind": "Theorem",
+    "title": "Multiplication is triangular at every point",
+    "body": "<p>For every \\(Q\\in\\mathcal P_K\\) the <a href=\"#X024544N00062\">multiplication operator</a> \\(T(Q)\\) is triangular from \\(a\\) to \\(a\\) at any \\(a\\in K\\).</p>",
+    "proof": "<p>If \\((X-a)^\\ell\\mid p\\), the same power divides \\(Q_np\\) at every level. This equals \\(T(Q)_n(p)\\) by <a href=\"#X024544N00065\">evaluation</a>.</p>"
+  },
+  {
+    "id": "X032514N00012",
+    "start": 68,
+    "end": 71,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.triangular_aff",
+    "kind": "Theorem",
+    "title": "Affine substitution transports orders of vanishing",
+    "body": "<p>If \\(a+cb=z\\), the <a href=\"#X024544N00063\">affine substitution</a> \\(U_{a,c}\\) is triangular from \\(z\\) to \\(b\\).</p>",
+    "proof": "<p>Write \\(p=(X-z)^\\ell q\\). Then \\(p(a+cX)=(a+cX-z)^\\ell q(a+cX)\\). The linear factor is \\(c(X-b)\\) by the hypothesis, so its \\(\\ell\\)th power is divisible by \\((X-b)^\\ell\\). This proves <a href=\"#X032514N00009\">triangularity</a> even for \\(c=0\\).</p>"
+  },
+  {
+    "id": "X032514N00013",
+    "start": 73,
+    "end": 73,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.triangular_proj",
+    "kind": "Theorem",
+    "title": "Block projections preserve the order at zero",
+    "body": "<p>For every \\(j\\in\\mathbb N\\), the <a href=\"#X024544N00064\">projection</a> \\(P_j\\) is triangular from zero to zero.</p>",
+    "proof": "<p>Divisibility by \\(X^\\ell\\) means all coefficients of degree below \\(\\ell\\) vanish. At every level <a href=\"#X024544N00024\">the projection formula</a> either keeps a coefficient or sets it to zero, so this vanishing persists.</p>"
+  },
+  {
+    "id": "X032514N00014",
+    "start": 75,
+    "end": 78,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.smul_mult",
+    "kind": "Theorem",
+    "title": "Polynomial divisibility gives a multiple in the coefficient module",
+    "body": "<p>Fix a <a href=\"#X018405N00008\">large matrix system</a> \\(\\mathcal M\\). If a tame operator \\(A\\) satisfies \\((X-b)^{mN_n}\\mid A_n(p)\\) for every level \\(n\\) and every polynomial \\(p\\), then \\(A\\cdot f\\in\\mathcal I(T_b^m)\\) for every \\(f\\in\\mathscr J_{\\mathcal M}\\). Here \\(\\mathcal I\\) is the <a href=\"#X031092N00018\">submodule of multiples</a>.</p>",
+    "proof": "<p>Use <a href=\"#X031092N00026\">the vanishing jet criterion</a> with slope one. The affine operator \\(U_{b,1}\\) is <a href=\"#X032514N00012\">triangular from \\(b\\) to zero</a>, so every output of \\((U_{b,1}A)_n\\) is divisible by \\(X^{mN_n}\\). For \\(k&lt;m\\) and \\(q&lt;N_n\\), <a href=\"#X029582N00004\">the index estimate</a> gives \\(kN_n+q&lt;mN_n\\). All such coefficients vanish, hence <a href=\"#X029582N00032\">the zero block criterion</a> gives \\((U_{b,1}\\cdot(A\\cdot f))_k=0\\) by the module product law. This proves the assertion.</p>"
+  },
+  {
+    "id": "X032514N00015",
+    "start": 80,
+    "end": 83,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diff",
+    "kind": "Definition",
+    "title": "Differential approximation at a fixed number of blocks",
+    "body": "<p>For \\(A\\in\\mathcal A_K\\) and \\(k\\in\\mathbb N\\) define the operator sequence \\(\\mathcal D^{(k)}A\\) by taking <a href=\"#X032514N00001\">the differential approximation</a> of \\(A_n\\) at \\(M=kN_n\\) at each level. This is a tame operator.</p>",
+    "proof": "<p>Take any <a href=\"#X024544N00022\">tame polynomial family</a> relative to an arbitrary level map. The two summation lengths in <a href=\"#X032514N00002\">the formula</a> are <a href=\"#X024544N00004\">short</a>. Under successive reindexings and choices of short \\(\\ell,j\\), <a href=\"#X024544N00036\">tameness of powers</a> and <a href=\"#X024544N00061\">operator preservation</a> give tame \\(A_n(X^\\ell)\\) and \\((-X)^j\\). Their <a href=\"#X024544N00032\">product</a> remains tame after <a href=\"#X024544N00040\">projection</a> below \\(kN_n\\). The input family remains tame after the two <a href=\"#X024544N00039\">Hasse derivatives</a>, with the first family <a href=\"#X024544N00025\">reindexed</a> for the second derivative. Multiply these families and apply <a href=\"#X024544N00034\">short polynomial summation</a> twice. This proves the preservation property for the new sequence.</p>"
+  },
+  {
+    "id": "X032514N00016",
+    "start": 85,
+    "end": 85,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diff_val",
+    "kind": "Theorem",
+    "title": "The component of the differential approximation",
+    "body": "<p>At every \\(n\\), \\((\\mathcal D^{(k)}A)_n=\\mathcal D_{kN_n}(A_n)\\).</p>",
+    "proof": "<p>Evaluate the <a href=\"#X032514N00015\">operator sequence</a> at \\(n\\). Its order parameter is by definition the product \\(kN_n\\).</p>"
+  },
+  {
+    "id": "X032514N00017",
+    "start": 87,
+    "end": 88,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diff_below",
+    "kind": "Theorem",
+    "title": "Differential approximation increases the cutoff by at most its order in blocks",
+    "body": "<p>If \\(f\\in\\mathscr J_{&lt;D}\\), then \\((\\mathcal D^{(k)}A)\\cdot f\\in\\mathscr J_{&lt;D+k}\\).</p>",
+    "proof": "<p>For every \\(i&lt;DN_n\\), <a href=\"#X032514N00016\">the component formula</a> and <a href=\"#X032514N00008\">the degree estimate</a> give</p><div class=\"formula\">\\(\\deg_{\\mathbb N}(\\mathcal D^{(k)}A)_n(X^i)\\le kN_n+i&lt;(D+k)N_n.\\)</div><p>Apply <a href=\"#X029582N00033\">the cutoff criterion</a> to the given input.</p>"
+  },
+  {
+    "id": "X032514N00018",
+    "start": 90,
+    "end": 92,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diff_sub",
+    "kind": "Theorem",
+    "title": "Agreement of the first blocks at zero",
+    "body": "<p>If \\(A\\) is <a href=\"#X032514N00009\">triangular</a> from zero to zero, then for all \\(k\\) and \\(f\\),</p><div class=\"formula\">\\((\\mathcal D^{(k)}A)\\cdot f-A\\cdot f\\in\\mathcal I(T_0^k).\\)</div>",
+    "proof": "<p>Write the difference as the action of \\(\\mathcal D^{(k)}A-A\\). At each level \\(A_n\\) preserves all ideals \\((X^\\ell)\\), so <a href=\"#X032514N00005\">agreement of the differential approximation</a> makes each output of this difference divisible by \\(X^{kN_n}\\). The <a href=\"#X032514N00014\">transfer of divisibility</a> at \\(b=0\\) proves the result.</p>"
+  },
+  {
+    "id": "X032514N00019",
+    "start": 94,
+    "end": 97,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.diff_mult",
+    "kind": "Theorem",
+    "title": "A bound on the loss of vanishing blocks at any point",
+    "body": "<p>Let \\(A\\) be triangular from zero to zero. If \\(f\\in\\mathcal I(T_b^m)\\), then for any \\(k\\ge0\\),</p><div class=\"formula\">\\((\\mathcal D^{(k)}A)\\cdot f\\in\\mathcal I(T_b^{\\max(m-k,0)}).\\)</div>",
+    "proof": "<p>Write \\(f=T_b^m\\cdot g\\) by <a href=\"#X031092N00019\">the multiple criterion</a> and compose the differential approximation with the corresponding <a href=\"#X029582N00029\">multiplication operator</a>. At level \\(n\\) this operator feeds \\((X-b)^{mN_n}p\\) to \\(\\mathcal D_{kN_n}(A_n)\\) by <a href=\"#X031092N00003\">the power formula</a>. Since \\(K\\) has characteristic zero, <a href=\"#X032514N00007\">the multiplicity bound</a> gives divisibility by \\((X-b)^{\\max(mN_n-kN_n,0)}\\). Its exponent is \\(\\max(m-k,0)N_n\\). Apply <a href=\"#X032514N00014\">the transfer criterion</a> to the composite acting on \\(g\\).</p>"
+  },
+  {
+    "id": "X032514N00020",
+    "start": 99,
+    "end": 99,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach",
+    "kind": "Definition",
+    "title": "Reaching a coefficient sequence by a triangular operator",
+    "body": "<p>For \\(a,b\\in K\\) and \\(f,g\\in\\mathscr J_{\\mathcal M}\\) write \\((a,f)\\leadsto(b,g)\\) if some tame operator \\(A\\) is <a href=\"#X032514N00009\">triangular</a> from \\(a\\) to \\(b\\) and satisfies \\(A\\cdot f=g\\). This relation keeps track of the two jet centers together with the transformation of the input.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032514N00021",
+    "start": 101,
+    "end": 101,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach.refl",
+    "kind": "Theorem",
+    "title": "The identity gives reflexivity",
+    "body": "<p>For every \\(a\\) and \\(f\\), \\((a,f)\\leadsto(a,f)\\).</p>",
+    "proof": "<p>The unit operator preserves every divisibility condition at \\(a\\) because it is the identity on each polynomial. Its <a href=\"#X029582N00027\">action</a> fixes \\(f\\), giving the witness in <a href=\"#X032514N00020\">the relation</a>.</p>"
+  },
+  {
+    "id": "X032514N00022",
+    "start": 102,
+    "end": 103,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach.op",
+    "kind": "Theorem",
+    "title": "Continuing a triangular transformation",
+    "body": "<p>If \\((a,f)\\leadsto(b,g)\\) and \\(A\\) is triangular from \\(b\\) to \\(c\\), then \\((a,f)\\leadsto(c,A\\cdot g)\\).</p>",
+    "proof": "<p>Choose a witness \\(B\\) for <a href=\"#X032514N00020\">the given relation</a>. By <a href=\"#X032514N00010\">composition</a>, \\(AB\\) is triangular from \\(a\\) to \\(c\\), and \\((AB)\\cdot f=A\\cdot(B\\cdot f)=A\\cdot g\\).</p>"
+  },
+  {
+    "id": "X032514N00023",
+    "start": 104,
+    "end": 104,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach.smul",
+    "kind": "Theorem",
+    "title": "Multiplying the output by a tame polynomial",
+    "body": "<p>If \\((a,f)\\leadsto(b,g)\\), then for every \\(Q\\in\\mathcal P_K\\), \\((a,f)\\leadsto(b,Q\\cdot g)\\).</p>",
+    "proof": "<p>By <a href=\"#X032514N00011\">triangularity of multiplication</a>, \\(T(Q)\\) is triangular at \\(b\\). Use <a href=\"#X032514N00022\">continuation</a> and identify its action with <a href=\"#X029582N00029\">polynomial multiplication</a>.</p>"
+  },
+  {
+    "id": "X032514N00024",
+    "start": 105,
+    "end": 105,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach.aff",
+    "kind": "Theorem",
+    "title": "Moving the output center to zero",
+    "body": "<p>If \\((a,f)\\leadsto(b,g)\\), then \\((a,f)\\leadsto(0,U_{b,c}\\cdot g)\\) for every \\(c\\in K\\).</p>",
+    "proof": "<p>Since \\(b+c\\cdot0=b\\), <a href=\"#X032514N00012\">affine triangularity</a> gives a transformation from \\(b\\) to zero. Apply <a href=\"#X032514N00022\">continuation</a> with this operator.</p>"
+  },
+  {
+    "id": "X032514N00025",
+    "start": 106,
+    "end": 106,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.Reach.back",
+    "kind": "Theorem",
+    "title": "Moving the output center away from zero",
+    "body": "<p>If \\((a,f)\\leadsto(0,g)\\), then \\((a,f)\\leadsto(b,U^{\\leftarrow}_{b,c}\\cdot g)\\) for all \\(b,c\\in K\\).</p>",
+    "proof": "<p>The <a href=\"#X031092N00010\">reverse substitution</a> satisfies \\(-b/c+c^{-1}b=0\\) by the field convention for division, including \\(c=0\\). It is therefore <a href=\"#X032514N00012\">triangular</a> from zero to \\(b\\). Apply <a href=\"#X032514N00022\">continuation</a>.</p>"
+  },
+  {
+    "id": "X032514N00026",
+    "start": 108,
+    "end": 108,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.sols",
+    "kind": "Definition",
+    "title": "The submodule satisfying every mark",
+    "body": "<p>For a <a href=\"#X027995N00001\">marked line</a> \\(X\\) and \\(m\\in\\mathbb N\\), put</p><div class=\"formula\">\\(\\mathscr S_X(m)=\\bigcap_{b\\in K}\\mathscr O(M_X(b),b,m)\\subseteq\\mathscr J_{\\mathcal M}.\\)</div><p>Each <a href=\"#X031092N00042\">local mark condition</a> is a submodule, hence so is the intersection. Points outside \\(P_X\\) impose no additional condition by <a href=\"#X031092N00043\">the full mark property</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X032514N00027",
+    "start": 110,
+    "end": 110,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.mem_sols",
+    "kind": "Theorem",
+    "title": "Testing membership in the solution submodule",
+    "body": "<p>For every \\(f\\in\\mathscr J_{\\mathcal M}\\) one has \\(f\\in\\mathscr S_X(m)\\) if and only if \\(f\\in\\mathscr O(M_X(b),b,m)\\) for all \\(b\\in K\\).</p>",
+    "proof": "<p>Membership in <a href=\"#X032514N00026\">the intersection</a> is precisely simultaneous membership in its constituent submodules.</p>"
+  },
+  {
+    "id": "X032514N00028",
+    "start": 112,
+    "end": 131,
+    "name": "PCurvatureTheory.Hull.AnyWorld.Theta.Jet.exists_section",
+    "kind": "Theorem",
+    "title": "Prescribing a reachable jet at one reader while vanishing at the other points",
+    "body": "<p>Let \\(a\\) be a <a href=\"#X027995N00005\">reader</a> of \\(X\\) and suppose \\(f\\in\\mathscr S_X(m)\\cap\\mathscr J_{&lt;D}\\). If \\((a,f)\\leadsto(a,g)\\), then for each \\(k\\in\\mathbb N\\) there is an \\(s\\in\\mathscr S_X(m)\\) such that</p><div class=\"formula\">\\(s\\in\\mathscr J_{&lt;D+k\\#P_X},\\qquad s-g\\in\\mathcal I(T_a^k),\\qquad s\\in\\mathcal I(T_b^k)\\quad(b\\in P_X\\setminus\\{a\\}).\\)</div>",
+    "proof": "<p>Choose \\(A\\) triangular at \\(a\\) with \\(A\\cdot f=g\\) by <a href=\"#X032514N00020\">reachability</a>. Write \\(S=P_X\\setminus\\{a\\}\\) and \\(V=V_{S,k}\\). By <a href=\"#X031092N00004\">coprimality</a> and <a href=\"#X031092N00006\">modular inversion</a> choose \\(U\\) with \\(T_a^k\\mid UV-1\\). Let \\(F=U_{a,1}\\) and \\(F^{-1}=U^{\\leftarrow}_{a,1}\\). Form</p><div class=\"formula\">\\(B=F\\,T(U)\\,A\\,F^{-1},\\qquad w=F^{-1}\\cdot\\bigl((\\mathcal D^{(k)}B)\\cdot(F\\cdot f)\\bigr),\\qquad s=V\\cdot w,\\)</div><p>where \\(T(U)\\) denotes multiplication by \\(U\\). By <a href=\"#X032514N00012\">affine triangularity</a>, \\(F^{-1}\\) takes the center zero to \\(a\\) and \\(F\\) takes \\(a\\) to zero. As multiplication is <a href=\"#X032514N00011\">triangular</a> at \\(a\\), <a href=\"#X032514N00010\">composition</a> shows \\(B\\) is triangular at zero.</p><p>To prove the mark conditions, every point outside \\(S\\) has full mark, since \\(a\\) is a reader. Fix \\(b\\in S\\). Consider the whole operator sending \\(f\\) to \\(s\\) on any input in \\(\\mathcal I(T_b^m)\\). By <a href=\"#X031092N00025\">affine transport</a>, \\(F\\) changes the vanishing point to \\(b-a\\). The <a href=\"#X032514N00019\">loss bound</a> leaves at least \\(\\max(m-k,0)\\) blocks there, and \\(F^{-1}\\) moves this vanishing back to \\(b\\). Multiplication by \\(V\\) restores \\(k\\) more blocks because <a href=\"#X031092N00005\">it contains the factor</a> \\(T_b^k\\). Since \\(k+\\max(m-k,0)\\ge m\\), the entire operator preserves \\(\\mathcal I(T_b^m)\\). By <a href=\"#X031092N00045\">transport of marks</a> it preserves the mark at \\(b\\). Thus \\(s\\) meets <a href=\"#X032514N00027\">all marks</a>.</p><p>The affine maps <a href=\"#X031092N00014\">preserve the cutoff</a>, and <a href=\"#X032514N00017\">differential approximation</a> increases it by at most \\(k\\). Hence \\(w\\) lies below \\(D+k\\), and <a href=\"#X031092N00017\">multiplication by \\(V\\)</a> places \\(s\\) below \\(D+k+k\\#S=D+k\\#P_X\\). The factor \\(V\\) also gives <a href=\"#X031092N00021\">the claimed vanishing</a> at every \\(b\\in S\\).</p><p>Finally <a href=\"#X032514N00018\">agreement at zero</a> shows that \\((\\mathcal D^{(k)}B)\\cdot(F\\cdot f)-B\\cdot(F\\cdot f)\\) is a multiple of \\(T_0^k\\). Transport by \\(F^{-1}\\) and <a href=\"#X031092N00011\">cancel the inverse substitutions</a> to get \\(w-U\\cdot g\\in\\mathcal I(T_a^k)\\). Since \\(T_a^k\\mid UV-1\\), the <a href=\"#X031092N00024\">congruence solution</a> gives \\(V\\cdot w-g\\in\\mathcal I(T_a^k)\\), proving the prescribed jet condition.</p>"
+  }
+]

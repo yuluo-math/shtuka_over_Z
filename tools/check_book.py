@@ -125,10 +125,16 @@ def main():
                 assert all(positions[j]<positions[i] for j in imports[i] if j in positions),(i,sid)
             assert len(section['steps'])==count['subsections']==head['steps']
             if sid in captions:
-                assert captions[sid] == [[*segments[0][:2], title] for title, _, _, segments in section['steps']],sid
+                assert [row[:3] for row in captions[sid]] == [[*segments[0][:2], title] for title, _, _, segments in section['steps']],sid
+                assert head.get('transitions',{})=={str(j):row[2:] for j,row in enumerate(captions[sid],1) if len(row)>3},sid
             for key, label in head.get('landmarks', []):
                 assert label and where[int(key[1:7])][0] == sid, (sid,key)
             text = ' '.join([head.get('opening',''), head.get('objective',''), head.get('remark',''), head.get('background',''), *head.get('exposition', [])])
+            for j,(_, *paragraphs) in head.get('transitions',{}).items():
+                passage=' '.join(paragraphs)
+                step=section['steps'][int(j)-1]
+                assert any(f'](#{tag(i,n+1)})' in passage for i,a,b in step[3] for n in range(a,b)),(sid,j,'no local reference')
+                text+=' '+passage
             targets = [k for k, _ in head.get('landmarks', [])]
             targets.extend(re.findall(r'\]\(#([^)]+)\)',text))
             assert not re.search(r'\]\((?!#)',text), (sid,'unresolved citation')

@@ -344,9 +344,12 @@ def build(options):
             # Pin the opening passage as well as the number. If the partition
             # changes, an editor must check the mathematical scope of each title.
             assert len(captions[sid]) == len(steps), (sid, 'subsection count changed')
-            for (file, start, title), step in zip(captions[sid], steps):
+            for number, ((file, start, title, *passage), step) in enumerate(zip(captions[sid], steps), 1):
                 assert step[3][0][:2] == [file, start] and title.strip(), (sid, file, start)
                 step[0] = title
+                if passage:
+                    assert all(isinstance(p,str) and p.strip() for p in passage), (sid,number)
+                    head.setdefault('transitions',{})[str(number)] = [title,*passage]
         ledger['integrated']=position
         ledger['subsections']=len(steps)
         ledger['untouched']=position-ledger['notes']

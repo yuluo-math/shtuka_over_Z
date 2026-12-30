@@ -128,7 +128,10 @@ async function run(){
       for(const [,label] of h.landmarks||[])passage(id,label);
     }
     for(const [id,rows] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'content/subsections.json'))))){
-      for(const [,,title] of rows)passage(id,title);
+      for(const [,,title,...lines] of rows){
+        passage(id,title);
+        if(lines.length)passage(id,api.paragraphs(lines));
+      }
     }
     for(const [id,[digest,flags,report]] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'content/reviews.json')))))passage(id,report);
     const {chapters,fields}=vm.runInContext('({chapters,fields})',api);

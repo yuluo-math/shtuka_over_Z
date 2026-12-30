@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X013703N00001",
+    "start": 12,
+    "end": 14,
+    "name": "PCurvatureTheory.Chart.Chain",
+    "kind": "Definition",
+    "title": "Chains of overlapping charts",
+    "body": "<p>For a finite set \\(P\\subset\\mathbb C\\), a chain from chart \\(i\\) to chart \\(j\\) records an ordered list of changes of <a href=\"#X009081N00002\">charts</a>. The empty list is a chain from \\(i\\) to \\(i\\). If \\(U_i\\cap U_j\\ne\\varnothing\\) and \\(\\gamma\\) is a chain from \\(j\\) to \\(k\\), then \\((i,j)::\\gamma\\) is a chain from \\(i\\) to \\(k\\). These rules generate all chains. Thus consecutive pairs share their intermediate chart.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013703N00002",
+    "start": 18,
+    "end": 18,
+    "name": "PCurvatureTheory.Chart.Chain.single",
+    "kind": "Theorem",
+    "title": "A single change of chart",
+    "body": "<p>If \\(U_i\\cap U_j\\ne\\varnothing\\), the list \\([(i,j)]\\) is a <a href=\"#X013703N00001\">chain</a> from \\(i\\) to \\(j\\).</p>",
+    "proof": "<p>Start with the empty chain at \\(j\\) and prepend the overlapping pair \\((i,j)\\).</p>"
+  },
+  {
+    "id": "X013703N00003",
+    "start": 20,
+    "end": 23,
+    "name": "PCurvatureTheory.Chart.Chain.append",
+    "kind": "Theorem",
+    "title": "Joining chains at a common chart",
+    "body": "<p>If \\(\\gamma\\) is a <a href=\"#X013703N00001\">chain</a> from \\(i\\) to \\(j\\) and \\(\\delta\\) one from \\(j\\) to \\(k\\), the concatenation \\(\\gamma\\delta\\) is a chain from \\(i\\) to \\(k\\).</p>",
+    "proof": "<p>Induct on \\(\\gamma\\). If it is empty then \\(i=j\\) and the result is \\(\\delta\\). If it starts with \\((i,l)\\), join the remaining chain to \\(\\delta\\) by induction, then prepend \\((i,l)\\) using the original overlap.</p>"
+  },
+  {
+    "id": "X013703N00004",
+    "start": 25,
+    "end": 30,
+    "name": "PCurvatureTheory.Chart.Chain.holonomy_conj",
+    "kind": "Theorem",
+    "title": "Intertwining transition products along a chain",
+    "body": "<p>Let \\(M,M'\\) be cochains in a monoid \\(G\\), and choose elements \\(g_i\\in G\\) for the charts such that \\(M'_{ij}g_j=g_iM_{ij}\\) whenever \\(U_i\\cap U_j\\ne\\varnothing\\). For every <a href=\"#X013703N00001\">chain</a> \\(\\gamma\\) from \\(i\\) to \\(j\\),</p><div class=\"formula\">\\(H_{M'}(\\gamma)g_j=g_iH_M(\\gamma).\\)</div>",
+    "proof": "<p>For the empty chain, \\(i=j\\) and both <a href=\"#X011379N00023\">holonomies are one</a>. For \\(\\gamma=(i,l)::\\delta\\), use <a href=\"#X011379N00024\">the first factor formula</a>, induction on the tail and the assumed intertwining relation on the first overlap to obtain</p><div class=\"formula\">\\(H_{M'}(\\gamma)g_j=M'_{il}g_lH_M(\\delta)=g_iM_{il}H_M(\\delta)=g_iH_M(\\gamma).\\)</div>"
+  },
+  {
+    "id": "X013703N00005",
+    "start": 32,
+    "end": 41,
+    "name": "PCurvatureTheory.Chart.Chain.exists_reverse",
+    "kind": "Theorem",
+    "title": "A return chain with inverse holonomy",
+    "body": "<p>If \\(\\gamma\\) is a <a href=\"#X013703N00001\">chain</a> from \\(i\\) to \\(j\\) and \\(M\\) a monoid-valued <a href=\"#X009081N00007\">cocycle</a>, there is a chain \\(\\delta\\) from \\(j\\) to \\(i\\) satisfying</p><div class=\"formula\">\\(H_M(\\gamma)H_M(\\delta)=H_M(\\delta)H_M(\\gamma)=1.\\)</div>",
+    "proof": "<p>Induct on \\(\\gamma\\). Use the empty chain for its own return. For \\(\\gamma=(i,l)::\\eta\\), take a return chain \\(\\eta'\\) for the tail by induction and <a href=\"#X013703N00003\">append</a> the <a href=\"#X013703N00002\">single change</a> \\((l,i)\\), using the same point of overlap. Write \\(H=H_M\\). By <a href=\"#X011379N00025\">concatenation</a> the two products become</p><div class=\"formula\">\\(M_{il}H(\\eta)H(\\eta')M_{li},\\qquad H(\\eta')M_{li}M_{il}H(\\eta).\\)</div><p>Both equal one by the induction identities and <a href=\"#X011379N00027\">inversion on the overlap</a>.</p>"
+  },
+  {
+    "id": "X013703N00006",
+    "start": 43,
+    "end": 52,
+    "name": "PCurvatureTheory.Chart.exists_chain",
+    "kind": "Theorem",
+    "title": "Connecting any two nonempty chart domains",
+    "body": "<p>For charts \\(i,j\\) with nonempty domains there is a <a href=\"#X013703N00001\">chain</a> from \\(i\\) to \\(j\\).</p>",
+    "proof": "<p>Choose \\(a\\in U_i\\) and \\(b\\in U_j\\), both <a href=\"#X011379N00003\">outside \\(P\\)</a>. The space \\(X=\\mathbb C\\setminus P\\) is connected since the removed set is countable and the real dimension of \\(\\mathbb C\\) is greater than one. Relate \\(x,y\\in X\\) when every chart containing \\(x\\) can be joined by a chain to every chart containing \\(y\\).</p><p>Each \\(x\\) lies in <a href=\"#X011379N00005\">its chosen chart</a> \\(i_x\\), which <a href=\"#X011379N00006\">contains a neighborhood</a> of \\(x\\). For \\(y\\) there, the intermediate chart \\(i_x\\) gives two overlapping steps in either direction, using \\(x\\) for one intersection and \\(y\\) for the other. The relation is transitive because at an intermediate point one may choose its own chart and <a href=\"#X013703N00003\">concatenate the two chains</a>. Thus for fixed \\(a\\) the set of related points is open, and its complement is open by the local relation in the reverse direction and transitivity. It contains \\(a\\), so connectedness gives the relation with \\(b\\), hence the desired chain.</p>"
+  },
+  {
+    "id": "X013703N00007",
+    "start": 54,
+    "end": 57,
+    "name": "PCurvatureTheory.Chart.monodromy",
+    "kind": "Definition",
+    "title": "The monodromy monoid based at a chart",
+    "body": "<p>For a cochain \\(M\\) with values in a monoid \\(G\\) and a chart \\(i\\), define the submonoid</p><div class=\"formula\">\\(\\mathcal M_i(M)=\\{H_M(\\gamma):\\gamma\\text{ is a chain from }i\\text{ to }i\\}\\subseteq G.\\)</div><p>The empty <a href=\"#X013703N00001\">chain</a> gives the identity. Joining two chains at \\(i\\) <a href=\"#X013703N00003\">gives another loop</a> and <a href=\"#X011379N00025\">multiplies their holonomies</a>, proving closure.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013703N00008",
+    "start": 59,
+    "end": 74,
+    "name": "PCurvatureTheory.Chart.exists_gauge",
+    "kind": "Theorem",
+    "title": "A gauge with all transitions in the based monodromy monoid",
+    "body": "<p>Let \\(M\\) be a cocycle in a monoid \\(G\\) and let \\(U_k\\ne\\varnothing\\). There are units \\(g_i\\in G^\\times\\), with \\(g_k=1\\), such that on every nonempty overlap</p><div class=\"formula\">\\(g_iM_{ij}g_j^{-1}\\in\\mathcal M_k(M).\\)</div>",
+    "proof": "<p>For each nonempty chart choose <a href=\"#X013703N00006\">a chain</a> \\(\\gamma_i\\) from \\(k\\) to \\(i\\) and <a href=\"#X013703N00005\">a return chain</a> \\(\\delta_i\\) with inverse holonomy. At \\(k\\) choose both chains empty. Put \\(g_i=H_M(\\gamma_i)\\), a unit with inverse \\(H_M(\\delta_i)\\), and set \\(g_i=1\\) for empty charts.</p><p>If \\(U_i\\cap U_j\\ne\\varnothing\\) both chosen chains exist. <a href=\"#X013703N00003\">Join</a> \\(\\gamma_i\\) to \\((i,j)\\) followed by \\(\\delta_j\\). This chain starts and ends at \\(k\\) and <a href=\"#X011379N00025\">has holonomy</a> \\(g_iM_{ij}g_j^{-1}\\), giving membership in <a href=\"#X013703N00007\">the based monoid</a>.</p>"
+  },
+  {
+    "id": "X013703N00009",
+    "start": 80,
+    "end": 80,
+    "name": "PCurvatureTheory.Spans",
+    "kind": "Definition",
+    "title": "Spanning the matrix algebra by based holonomies",
+    "body": "<p>Let \\(\\iota\\) be finite, \\(A=\\operatorname{Mat}_{\\iota}(\\mathbb C)\\), and \\(M\\) an \\(A\\)-valued cochain. Write \\(o=i_0\\) for <a href=\"#X009081N00004\">the chart chosen at zero</a>. We say that \\(M\\) spans if</p><div class=\"formula\">\\(\\operatorname{span}_{\\mathbb C}\\mathcal M_o(M)=A,\\)</div><p>where \\(\\mathcal M_o(M)\\) consists of the <a href=\"#X013703N00007\">holonomies of chains based at \\(o\\)</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013703N00010",
+    "start": 82,
+    "end": 89,
+    "name": "PCurvatureTheory.Spans.map",
+    "kind": "Theorem",
+    "title": "Spanning is preserved by a field automorphism",
+    "body": "<p>Suppose the complex matrix cochain \\(M\\) <a href=\"#X013703N00009\">spans</a>. For every field automorphism \\(\\sigma\\) of \\(\\mathbb C\\), the cochain \\(M^\\sigma\\) obtained by applying \\(\\sigma\\) entrywise also spans.</p>",
+    "proof": "<p>Given any matrix, write it as \\(\\sigma(X)\\) entrywise using surjectivity. Express \\(X\\) in the complex span of the based holonomies for \\(M\\). By <a href=\"#X011379N00026\">functoriality of holonomy</a> each generator becomes the holonomy of the same chain for \\(M^\\sigma\\). Entrywise application carries zero to zero and respects addition, and \\(\\sigma(aY)=\\sigma(a)\\sigma(Y)\\). Hence the entire expression maps into the complex span for \\(M^\\sigma\\).</p>"
+  },
+  {
+    "id": "X013703N00011",
+    "start": 91,
+    "end": 103,
+    "name": "PCurvatureTheory.Spans.conj",
+    "kind": "Theorem",
+    "title": "Spanning is preserved by changes of frame",
+    "body": "<p>Let \\(M,M'\\) be complex matrix cochains and let \\(g_i\\) be invertible complex matrices. Suppose \\(M\\) <a href=\"#X013703N00009\">spans</a> and \\(M'_{ij}=g_iM_{ij}g_j^{-1}\\) for all nonempty overlaps. Then \\(M'\\) spans.</p>",
+    "proof": "<p>Write \\(o=i_0\\). Conjugation \\(X\\mapsto g_oXg_o^{-1}\\) is surjective, since \\(g_o^{-1}Yg_o\\) maps to \\(Y\\). Multiplying the overlap identity by \\(g_j\\) on the right gives the hypothesis of <a href=\"#X013703N00004\">chain intertwining</a>. For a loop at \\(o\\) it gives</p><div class=\"formula\">\\(H_{M'}(\\gamma)=g_oH_M(\\gamma)g_o^{-1}.\\)</div><p>Conjugation preserves zero, sums and complex scalar multiples by distributivity and centrality of scalars. Thus it maps the span for \\(M\\) into that for \\(M'\\). The source is the whole matrix space and the map is onto.</p>"
+  },
+  {
+    "id": "X013703N00012",
+    "start": 105,
+    "end": 111,
+    "name": "PCurvatureTheory.Spans.eq_top",
+    "kind": "Theorem",
+    "title": "A transported subspace containing the identity is full at the base",
+    "body": "<p>Let \\(M\\) be a <a href=\"#X013703N00009\">spanning</a> cochain in \\(A=\\operatorname{Mat}_{\\iota}(\\mathbb C)\\) and write \\(o=i_0\\). For each chart choose a complex subspace \\(W_i\\subseteq A\\). Suppose \\(1\\in W_o\\) and \\(XM_{ij}\\in W_j\\) for every \\(X\\in W_i\\) whenever \\(U_i\\cap U_j\\ne\\varnothing\\). Then \\(W_o=A\\).</p>",
+    "proof": "<p>For a chain \\(\\gamma\\) from \\(i\\) to \\(j\\), we claim \\(XH_M(\\gamma)\\in W_j\\) whenever \\(X\\in W_i\\). This is immediate for the empty chain. For \\(\\gamma=(i,l)::\\delta\\), first apply the assumption to get \\(XM_{il}\\in W_l\\), then apply induction to the tail and use <a href=\"#X011379N00024\">the product formula</a>. For a loop based at \\(o\\) take \\(X=1\\). All based holonomies thus lie in \\(W_o\\), so it contains their full complex span.</p>"
+  },
+  {
+    "id": "X013703N00013",
+    "start": 113,
+    "end": 122,
+    "name": "PCurvatureTheory.spans_iff",
+    "kind": "Theorem",
+    "title": "Detecting spanning by the trace pairing",
+    "body": "<p>For a complex matrix cochain \\(M\\) with finite index set \\(\\iota\\) and base chart \\(o=i_0\\), <a href=\"#X013703N00009\">spanning</a> is equivalent to the following criterion. For every \\(U\\in A=\\operatorname{Mat}_{\\iota}(\\mathbb C)\\),</p><div class=\"formula\">\\(\\bigl(\\operatorname{tr}(gU)=0\\ \\text{for every }g\\in\\mathcal M_o(M)\\bigr)\\ \\Longrightarrow\\ U=0.\\)</div>",
+    "proof": "<p>If the holonomies span, the linear functional \\(X\\mapsto\\operatorname{tr}(XU)\\) vanishing on them is zero on all matrices. Nondegeneracy of the trace pairing gives \\(U=0\\), since evaluation on \\(E_{ba}\\) reads \\(U_{ab}\\).</p><p>Conversely, if the span were proper, choose a nonzero linear functional \\(f\\) whose kernel contains it. Put \\(U_{ab}=f(E_{ba})\\). Then \\(\\operatorname{tr}(E_{ab}U)=U_{ba}=f(E_{ab})\\), so by the matrix unit basis \\(f(X)=\\operatorname{tr}(XU)\\) on all matrices. It vanishes on <a href=\"#X013703N00007\">the based monoid</a>, forcing \\(U=0\\) by the criterion and contradicting \\(f\\ne0\\).</p>"
+  }
+]

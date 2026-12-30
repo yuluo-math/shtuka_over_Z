@@ -79,7 +79,7 @@ const Book=(()=>{
       const all=new Map();
       // Keep narrative entry points visible even for results cited thousands of times.
       if(back)for(const k of guideLinks.get(key)||[])all.set(k,{k,role:'Shtukas over ℤ',label:notes.get(k).title});
-      if(back)for(const sid of sectionLinks.get(key)||[])all.set(loc(sid),{k:loc(sid),role:'Introduction',label:vTitle(vOf(sid))+' · '+heading(sid)});
+      if(back)for(const [k,row] of sectionLinks.get(key)||[])all.set(k,row);
       for(const k of citationKeys(note?.id||key,back))if(!all.has(k))all.set(k,{k,role:'Text'});
       if(!back)for(const [label,,,,id] of note?.sources||[])if(id&&isTagKey(canon(id)))all.set(canon(id),{k:canon(id),role:'Source',label});
       const items=back?ins.map(n=>({id:Concordant.address(n),n})):refs.values();
@@ -340,7 +340,9 @@ const Book=(()=>{
       })();
     });
     const groups=await Promise.all(tasks);
-    return `<section class="book-step" id="sub-${sid}-${k}" data-step="${k}" tabindex="-1"><h2><span>${short(sid)}.${k}</span> ${esc(title)}${anchor(loc(sid,k),title)}</h2>${groups.join('')}</section>`;
+    const lines=heads[sid].transitions?.[k]?.slice(1);
+    const lead=lines?'<div class="step-intro">'+paragraphs(lines)+'</div>':'';
+    return `<section class="book-step" id="sub-${sid}-${k}" data-step="${k}" tabindex="-1"><h2><span>${short(sid)}.${k}</span> ${esc(title)}${anchor(loc(sid,k),title)}</h2>${lead}${groups.join('')}</section>`;
   }
   function bindReading(sid,pack,k){
     const box=main.querySelector('.book-reading');
@@ -524,16 +526,26 @@ const Book=(()=>{
     },true);
   }
   function register(directory){
+    const addReferences=(text,link,targets=[])=>{
+      for(const [,,href] of text.matchAll(citePattern))if(href.startsWith('#'))targets.push(href.slice(1));
+      for(const key of targets.map(canon).filter(isTagKey)){
+        if(!sectionLinks.has(key))sectionLinks.set(key,new Map());
+        sectionLinks.get(key).set(link.k,link);
+      }
+    };
     for(const c of byChapter.values())directory.push({id:'ch-'+c.id,title:c.title,info:vTitle(vOf(c.id))+' · Chapter '+short(c.id),keywords:c.objective});
     for(const [id,h] of Object.entries(heads)){
       const text=[h.opening,h.objective,h.background,...h.exposition||[],h.remark].join(' ');
       const links=h.landmarks||edition.divisions[h.division]?.links||[];
-      directory.push({id:loc(id),title:h.title,info:vTitle(vOf(id))+' · §'+short(id),keywords:plain(text)+' '+links.map(([,label])=>label).join(' ')});
-      const targets=links.map(([key])=>key);
-      for(const [,,href] of text.matchAll(citePattern))if(href.startsWith('#'))targets.push(href.slice(1));
-      for(const key of targets.map(canon).filter(isTagKey)){
-        if(!sectionLinks.has(key))sectionLinks.set(key,new Set());
-        sectionLinks.get(key).add(id);
+      const info=vTitle(vOf(id))+' · §'+short(id);
+      const section={id:loc(id),title:h.title,info,keywords:plain(text)+' '+links.map(([,label])=>label).join(' ')};
+      directory.push(section);
+      addReferences(text,{k:loc(id),role:'Introduction',label:vTitle(vOf(id))+' · '+heading(id)},links.map(([key])=>key));
+      for(const [number,[title,...lines]] of Object.entries(h.transitions||{})){
+        const k=loc(id,+number),passage=lines.join(' '),label=info+'.'+number;
+        if(+number===1)section.keywords+=' '+title+' '+plain(passage);
+        else directory.push({id:k,title,info:label,keywords:plain(passage)});
+        addReferences(passage,{k,role:'Subsection',label:label+' · '+title});
       }
     }
     directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});

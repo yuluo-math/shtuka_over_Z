@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X013690N00001",
+    "start": 11,
+    "end": 14,
+    "name": "PCurvatureTheory.Hull.Discs.tensor",
+    "kind": "Definition",
+    "title": "The tensor product of a finite family of matrices",
+    "body": "<p>Let \\(\\sigma,\\kappa\\) be finite and \\(R\\) a commutative ring. For matrices \\(A_s\\in M_\\kappa(R)\\), define \\(\\bigotimes_s A_s\\) on rows and columns \\(\\kappa^\\sigma\\) by</p><div class=\"formula\">\\(\\left(\\bigotimes_s A_s\\right)_{qp}=\\prod_s(A_s)_{q_s p_s}.\\)</div><p>This defines a multiplicative map from families of matrices to matrices on the product index set.</p>",
+    "proof": "<p>For the identity family the product of Kronecker deltas is one exactly when \\(q_s=p_s\\) for every \\(s\\), that is, \\(q=p\\). For two families, expand the product of sums</p><div class=\"formula\">\\(\\prod_s\\sum_{l\\in\\kappa}(A_s)_{q_sl}(B_s)_{lp_s}=\\sum_{u\\in\\kappa^\\sigma}\\left(\\prod_s(A_s)_{q_su_s}\\right)\\left(\\prod_s(B_s)_{u_sp_s}\\right).\\)</div><p>This is the matrix product of the tensors, proving multiplicativity.</p>"
+  },
+  {
+    "id": "X013690N00002",
+    "start": 16,
+    "end": 16,
+    "name": "PCurvatureTheory.Hull.Discs.tensor_apply",
+    "kind": "Lemma",
+    "title": "Entries of a tensor matrix",
+    "body": "<p>For a family \\(A_s\\in M_\\kappa(F)\\) over a field \\(F\\) and indices \\(q,p\\in\\kappa^\\sigma\\) one has \\((\\bigotimes_s A_s)_{qp}=\\prod_s(A_s)_{q_sp_s}\\).</p>",
+    "proof": "<p>The <a href=\"#X013690N00001\">tensor definition</a> assigns this product to row \\(q\\) and column \\(p\\) over every commutative ring, in particular over \\(F\\).</p>"
+  },
+  {
+    "id": "X013690N00003",
+    "start": 18,
+    "end": 19,
+    "name": "PCurvatureTheory.Hull.Discs.tensor_smul",
+    "kind": "Lemma",
+    "title": "A common scalar in the tensor factors",
+    "body": "<p>For \\(x\\in F\\) and matrices \\(A_s\\) over \\(F\\),</p><div class=\"formula\">\\(\\bigotimes_s(x A_s)=x^{\\#\\sigma}\\bigotimes_s A_s.\\)</div>",
+    "proof": "<p>In each <a href=\"#X013690N00002\">entry product</a> split off the factor \\(x\\) at each \\(s\\). Their product is \\(x^{\\#\\sigma}\\) and the remaining factors form the original tensor entry.</p>"
+  },
+  {
+    "id": "X013690N00004",
+    "start": 23,
+    "end": 23,
+    "name": "PCurvatureTheory.Hull.Discs.onLeg_eq",
+    "kind": "Lemma",
+    "title": "A single-coordinate operation as a tensor",
+    "body": "<p>For \\(s\\in\\sigma\\) and \\(A\\in M_M(F)\\), the <a href=\"#X006685N00003\">operation on one variable</a> satisfies \\(A^{(s)}=\\bigotimes_l B_l\\) where \\(B_s=A\\) and \\(B_l=I\\) for \\(l\\ne s\\).</p>",
+    "proof": "<p>Both matrices have entries obtained by multiplying the selected entry of \\(A\\) with the corresponding identity entries at all other variables, by <a href=\"#X013690N00002\">the tensor formula</a>.</p>"
+  },
+  {
+    "id": "X013690N00005",
+    "start": 25,
+    "end": 27,
+    "name": "PCurvatureTheory.Hull.Discs.onLeg_mul",
+    "kind": "Lemma",
+    "title": "Products on one variable",
+    "body": "<p>For \\(A,B\\in M_M(F)\\) and \\(s\\in\\sigma\\) one has \\((AB)^{(s)}=A^{(s)}B^{(s)}\\).</p>",
+    "proof": "<p>Express the two factors by <a href=\"#X013690N00004\">single-coordinate tensors</a>. Their product is the tensor of the products by <a href=\"#X013690N00001\">multiplicativity</a>. At \\(s\\) the product is \\(AB\\), and at every other coordinate it is \\(I\\).</p>"
+  },
+  {
+    "id": "X013690N00006",
+    "start": 29,
+    "end": 33,
+    "name": "PCurvatureTheory.Hull.Discs.onLeg_sub",
+    "kind": "Lemma",
+    "title": "Differences on one variable",
+    "body": "<p>For \\(A,B\\in M_M(F)\\) and \\(s\\in\\sigma\\), \\((A-B)^{(s)}=A^{(s)}-B^{(s)}\\).</p>",
+    "proof": "<p>By <a href=\"#X013690N00004\">the tensor description</a> the \\((q,p)\\) entry of \\(A^{(s)}\\) is \\(A_{q_sp_s}\\prod_{l\\ne s}\\delta_{q_l p_l}\\). The same identity factor occurs for \\(B\\). Factoring it from the difference gives the desired entry of \\((A-B)^{(s)}\\).</p>"
+  },
+  {
+    "id": "X013690N00007",
+    "start": 35,
+    "end": 44,
+    "name": "PCurvatureTheory.Hull.Discs.prod_onLeg",
+    "kind": "Lemma",
+    "title": "Factoring a tensor into coordinate operations",
+    "body": "<p>For matrices \\(A_s\\in M_M(F)\\) on the finite set of variables \\(\\sigma\\), the ordered product of \\((A_s)^{(s)}\\) over an enumeration of \\(\\sigma\\) without repetitions equals \\(\\bigotimes_s A_s\\).</p>",
+    "proof": "<p>More generally, for any list of distinct variables the product is the tensor having \\(A_s\\) at the listed variables and \\(I\\) elsewhere. The empty list gives the identity by <a href=\"#X013690N00001\">the tensor law</a>. Prepend a variable absent from the remaining list. By <a href=\"#X013690N00004\">the single-coordinate formula</a> and multiplicativity of tensors this replaces precisely the identity at that variable by \\(A_s\\). Induction proves the assertion, and the complete enumeration leaves no unused variable.</p>"
+  },
+  {
+    "id": "X013690N00008",
+    "start": 50,
+    "end": 59,
+    "name": "PCurvatureTheory.Hull.Digits.tensor",
+    "kind": "Lemma",
+    "title": "Tensor products of matrices with row bounds",
+    "body": "<p>Suppose \\(F\\) is a number field and for every \\(s\\in\\sigma\\) one has <a href=\"#X009087N00001\">the bounds</a> \\(\\operatorname{Digits}(D_s,r_s,A_s)\\) for \\(A_s\\in M_\\kappa(F)\\). Then</p><div class=\"formula\">\\(\\operatorname{Digits}\\left(\\prod_s D_s,\\prod_s r_s,\\bigotimes_s A_s\\right).\\)</div>",
+    "proof": "<p>The product of the bounds is nonnegative. By <a href=\"#X013690N00002\">the entry formula</a>, multiplying the tensor entry by the product of the denominators gives the product of the integral elements \\(D_s(A_s)_{q_sp_s}\\), hence an integral element. For the house \\(H\\), the supremum over embeddings of a product is bounded by the product of the suprema. Thus</p><div class=\"formula\">\\(\\sum_{p\\in\\kappa^\\sigma}H\\!\\left(\\prod_s(A_s)_{q_sp_s}\\right)\\le\\sum_p\\prod_s H((A_s)_{q_sp_s})=\\prod_s\\sum_{l\\in\\kappa} H((A_s)_{q_sl})\\le\\prod_s r_s.\\)</div><p>The last step uses the nonnegative row bounds separately in each variable.</p>"
+  },
+  {
+    "id": "X013690N00009",
+    "start": 61,
+    "end": 63,
+    "name": "PCurvatureTheory.Hull.Digits.onLeg",
+    "kind": "Lemma",
+    "title": "Row bounds on a single variable",
+    "body": "<p>For a number field \\(F\\), \\(A\\in M_M(F)\\) and \\(s\\in\\sigma\\), \\(\\operatorname{Digits}(D,r,A)\\) implies \\(\\operatorname{Digits}(D,r,A^{(s)})\\).</p>",
+    "proof": "<p>Use <a href=\"#X013690N00004\">the tensor description</a> and apply <a href=\"#X013690N00008\">the tensor estimate</a>. At the chosen variable take \\(D,r\\). At every other variable use the <a href=\"#X011405N00015\">identity estimate</a> with both parameters one. The products of the parameters are therefore exactly \\(D,r\\).</p>"
+  },
+  {
+    "id": "X013690N00010",
+    "start": 65,
+    "end": 69,
+    "name": "PCurvatureTheory.Hull.Alike.tensor",
+    "kind": "Lemma",
+    "title": "Tensoring controlled changes of rows",
+    "body": "<p>Let \\(F\\) be a number field. If \\(A_s\\sim_{D,r}B_s\\) for every \\(s\\in\\sigma\\) with common <a href=\"#X009087N00002\">comparison parameters</a>, then</p><div class=\"formula\">\\(\\bigotimes_s A_s\\sim_{D^{\\#\\sigma},\\,r^{\\#\\sigma}}\\bigotimes_s B_s.\\)</div>",
+    "proof": "<p>Choose \\(d_s\\) with \\(A_s=d_sB_s\\) and the prescribed bounds for \\(d_s,d_s^{-1}\\). By <a href=\"#X013690N00001\">tensor multiplicativity</a>, \\(\\bigotimes_s d_s^{-1}\\) is a left inverse to \\(\\bigotimes_s d_s\\). Both satisfy <a href=\"#X013690N00008\">the tensor bounds</a> with the stated powers. Apply <a href=\"#X011405N00023\">the inverse criterion</a> and <a href=\"#X011405N00028\">multiply on the right</a> by \\(\\bigotimes_s B_s\\). Multiplicativity identifies the resulting first matrix with \\(\\bigotimes_s A_s\\).</p>"
+  }
+]

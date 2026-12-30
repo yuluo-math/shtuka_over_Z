@@ -1,0 +1,302 @@
+[
+  {
+    "id": "X003747N00001",
+    "start": 9,
+    "end": 10,
+    "name": "PCurvatureTheory.Katz.euler",
+    "kind": "Definition",
+    "title": "The Euler derivation on Laurent series",
+    "body": "<p>Let \\(R\\) be a commutative ring. On the additive group of the Laurent series ring \\(R((X))\\) define the Euler operator by</p><div class=\"formula\">\\(\\mathcal D\\left(\\sum_{k\\in\\mathbf Z}a_k X^k\\right)=\\sum_{k\\in\\mathbf Z}k a_k X^k.\\)</div><p>This is the logarithmic derivative operator \\(X\\,d/dX\\) on series, using the image of each integer in \\(R\\).</p>",
+    "proof": "<p>The support of the output is contained in the support of the input, since \\(ka_k\\ne0\\) implies \\(a_k\\ne0\\). Thus the resulting series still has support bounded below. Distributivity \\(k(a_k+b_k)=ka_k+kb_k\\) gives additivity coefficient by coefficient.</p>"
+  },
+  {
+    "id": "X003747N00002",
+    "start": 12,
+    "end": 12,
+    "name": "PCurvatureTheory.Katz.coeff_euler",
+    "kind": "Theorem",
+    "title": "Coefficients of the Euler derivative",
+    "body": "<p>For a commutative ring \\(R\\), \\(f\\in R((X))\\) and \\(k\\in\\mathbf Z\\), one has \\([X^k]\\mathcal D f=k[X^k]f\\).</p>",
+    "proof": "<p>The <a href=\"#X003747N00001\">Euler operator</a> is defined by multiplying the coefficient at index \\(k\\) by \\(k\\) and keeping its index unchanged.</p>"
+  },
+  {
+    "id": "X003747N00003",
+    "start": 14,
+    "end": 21,
+    "name": "PCurvatureTheory.Katz.euler_mul",
+    "kind": "Theorem",
+    "title": "The product rule",
+    "body": "<p>For any commutative ring \\(R\\) and \\(f,g\\in R((X))\\),</p><div class=\"formula\">\\(\\mathcal D(fg)=(\\mathcal D f)g+f(\\mathcal D g).\\)</div>",
+    "proof": "<p>Write \\(f_i=[X^i]f\\) and \\(g_j=[X^j]g\\). In degree \\(k\\), only finitely many pairs in the two supports satisfy \\(i+j=k\\). Since the <a href=\"#X003747N00001\">Euler derivative</a> does not enlarge either support, use this same set of pairs in all convolutions. The <a href=\"#X003747N00002\">coefficient formula</a> gives</p><div class=\"formula\">\\(k\\sum_{i+j=k}f_i g_j=\\sum_{i+j=k}\\bigl((if_i)g_j+f_i(jg_j)\\bigr),\\)</div><p>which is the equality of the required coefficients.</p>"
+  },
+  {
+    "id": "X003747N00004",
+    "start": 23,
+    "end": 26,
+    "name": "PCurvatureTheory.Katz.euler_single",
+    "kind": "Theorem",
+    "title": "The action on a single monomial",
+    "body": "<p>Let \\(a\\in R\\) for a commutative ring \\(R\\) and \\(k\\in\\mathbf Z\\). Then \\(\\mathcal D(aX^k)=k(aX^k)\\) in \\(R((X))\\).</p>",
+    "proof": "<p>Multiplication by the constant series \\(k\\) acts on each coefficient by \\(k\\). By <a href=\"#X003747N00002\">the Euler coefficient formula</a>, both sides vanish away from index \\(k\\) and have coefficient \\(ka\\) there.</p>"
+  },
+  {
+    "id": "X003747N00005",
+    "start": 28,
+    "end": 28,
+    "name": "PCurvatureTheory.Katz.euler_one",
+    "kind": "Theorem",
+    "title": "The derivative of the unit",
+    "body": "<p>For any commutative ring \\(R\\), \\(\\mathcal D(1)=0\\) in \\(R((X))\\).</p>",
+    "proof": "<p>Apply <a href=\"#X003747N00004\">the monomial formula</a> at \\(k=0\\) and \\(a=1\\).</p>"
+  },
+  {
+    "id": "X003747N00006",
+    "start": 30,
+    "end": 31,
+    "name": "PCurvatureTheory.Katz.smul_row",
+    "kind": "Theorem",
+    "title": "Scalar multiplication of rows",
+    "body": "<p>For a commutative ring \\(R\\), an index set \\(I\\), a row \\(w\\in R((X))^I\\) and \\(a\\in R\\), scalar multiplication by \\(a\\) equals scalar multiplication by the constant series \\(aX^0\\).</p>",
+    "proof": "<p>At each component \\(j\\) and degree \\(k\\), the two operations give \\(a[X^k]w_j\\), since convolution with a constant series uses only degree zero. Equality follows for every row entry.</p>"
+  },
+  {
+    "id": "X003747N00007",
+    "start": 33,
+    "end": 38,
+    "name": "PCurvatureTheory.Katz.nabla",
+    "kind": "Definition",
+    "title": "The connection along the Euler derivation",
+    "body": "<p>Let \\(R\\) be commutative and \\(I\\) finite. For \\(C\\in\\operatorname{Mat}_I(R((X)))\\) define the \\(R\\)-linear endomorphism \\(\\nabla_C\\) of Laurent series rows by</p><div class=\"formula\">\\(\\nabla_C(w)=\\mathcal D w+wC,\\qquad (\\nabla_C w)_j=\\mathcal D(w_j)+\\sum_{i\\in I} w_i C_{ij}.\\)</div><p>The convention places the connection matrix on the right.</p>",
+    "proof": "<p>Additivity follows from that of <a href=\"#X003747N00001\">the Euler operator</a> and distributivity in every finite sum. For \\(a\\in R\\) use <a href=\"#X003747N00006\">the constant series action</a>. The <a href=\"#X003747N00003\">product rule</a> gives \\(\\mathcal D(aw_j)=\\mathcal D(aX^0)w_j+a\\mathcal D(w_j)=a\\mathcal D(w_j)\\) by <a href=\"#X003747N00004\">the monomial formula</a>. Extracting \\(a\\) from the finite matrix sum proves \\(R\\)-linearity.</p>"
+  },
+  {
+    "id": "X003747N00008",
+    "start": 42,
+    "end": 42,
+    "name": "PCurvatureTheory.Katz.instAlgebraIntEndForallLaurentSeries",
+    "kind": "Definition",
+    "title": "The integer algebra of row endomorphisms",
+    "body": "<p>For a commutative ring \\(R\\) and finite \\(I\\) use the canonical \\(\\mathbf Z\\)-algebra structure on \\(\\operatorname{End}_R(R((X))^I)\\). It sends an integer \\(n\\) to \\(n\\) times the identity and so allows integer polynomials to be evaluated directly at the <a href=\"#X003747N00007\">connection</a>.</p>",
+    "proof": "<p>Every ring has a canonical integer homomorphism with central image, since each integer is an additive multiple of the identity. In the endomorphism ring this acts by the corresponding multiple on each row.</p>"
+  },
+  {
+    "id": "X003747N00009",
+    "start": 44,
+    "end": 45,
+    "name": "PCurvatureTheory.Katz.aeval_int",
+    "kind": "Theorem",
+    "title": "Evaluating integer polynomials by either scalar map",
+    "body": "<p>Let \\(R\\) be commutative, \\(I\\) finite and \\(C\\) a square Laurent series matrix indexed by \\(I\\). For \\(P\\in\\mathbf Z[T]\\) write \\(P_R\\) for its image in \\(R[T]\\). Then \\(P_R(\\nabla_C)=P(\\nabla_C)\\) as \\(R\\)-linear endomorphisms.</p>",
+    "proof": "<p>The composite \\(\\mathbf Z\\to R\\to\\operatorname{End}_R(R((X))^I)\\) is the <a href=\"#X003747N00008\">canonical integer map</a> by uniqueness of the unital homomorphism from \\(\\mathbf Z\\). Therefore both evaluations send the coefficients and the indeterminate to the same elements.</p>"
+  },
+  {
+    "id": "X003747N00010",
+    "start": 47,
+    "end": 47,
+    "name": "PCurvatureTheory.Katz.nabla_apply",
+    "kind": "Theorem",
+    "title": "A component of the connection",
+    "body": "<p>For \\(R\\) commutative, \\(I\\) finite, \\(C\\in\\operatorname{Mat}_I(R((X)))\\), \\(w\\in R((X))^I\\) and \\(j\\in I\\),</p><div class=\"formula\">\\((\\nabla_Cw)_j=\\mathcal D(w_j)+\\sum_{i\\in I}w_i C_{ij}.\\)</div>",
+    "proof": "<p>Take the \\(j\\)-th component in <a href=\"#X003747N00007\">the definition</a>. The matrix product is the pairing of the row with column \\(j\\) of \\(C\\).</p>"
+  },
+  {
+    "id": "X003747N00011",
+    "start": 49,
+    "end": 50,
+    "name": "PCurvatureTheory.Katz.nabla_smul",
+    "kind": "Theorem",
+    "title": "The scalar rule for a connection",
+    "body": "<p>For a commutative ring \\(R\\), finite \\(I\\), matrix \\(C\\) as in <a href=\"#X003747N00007\">the definition</a>, row \\(w\\) and \\(f\\in R((X))\\),</p><div class=\"formula\">\\(\\nabla_C(fw)=(\\mathcal D f)w+f\\nabla_Cw.\\)</div>",
+    "proof": "<p>Use <a href=\"#X003747N00010\">the component formula</a> on \\(fw\\). The <a href=\"#X003747N00003\">product rule</a> splits \\(\\mathcal D(fw_j)\\) into \\((\\mathcal D f)w_j+f\\mathcal D(w_j)\\). The remaining sum is \\(\\sum_i(fw_i)C_{ij}=f\\sum_iw_iC_{ij}\\). Combining terms proves the identity for each \\(j\\).</p>"
+  },
+  {
+    "id": "X003747N00012",
+    "start": 52,
+    "end": 57,
+    "name": "PCurvatureTheory.Katz.lmap",
+    "kind": "Definition",
+    "title": "Changing the coefficient ring of Laurent series",
+    "body": "<p>For commutative rings \\(R,R'\\) and a ring homomorphism \\(\\phi:R\\to R'\\), define \\(\\phi_*:R((X))\\to R'((X))\\) by applying \\(\\phi\\) to every coefficient. This gives a ring homomorphism with the variable unchanged.</p>",
+    "proof": "<p>Since \\(\\phi(0)=0\\), the support can only decrease. Coefficientwise additivity and preservation of zero are immediate. The unit series maps to the unit series since \\(\\phi(1)=1\\). In each coefficient of a product the finite convolution sum maps to the corresponding sum of products in \\(R'\\), proving multiplicativity.</p>"
+  },
+  {
+    "id": "X003747N00013",
+    "start": 59,
+    "end": 59,
+    "name": "PCurvatureTheory.Katz.coeff_lmap",
+    "kind": "Theorem",
+    "title": "Coefficients after change of ring",
+    "body": "<p>For a ring homomorphism \\(\\phi:R\\to R'\\) of commutative rings, \\(f\\in R((X))\\) and \\(k\\in\\mathbf Z\\), \\([X^k]\\phi_* f=\\phi([X^k]f)\\).</p>",
+    "proof": "<p>This is the coefficient at degree \\(k\\) in the <a href=\"#X003747N00012\">coefficientwise construction</a>.</p>"
+  },
+  {
+    "id": "X003747N00014",
+    "start": 61,
+    "end": 67,
+    "name": "PCurvatureTheory.Katz.pow_nabla_map",
+    "kind": "Theorem",
+    "title": "Iteration commutes with coefficient change",
+    "body": "<p>Let \\(R,R'\\) be commutative rings, \\(\\phi:R\\to R'\\) a ring homomorphism, \\(I\\) finite, \\(C\\) a square matrix over \\(R((X))\\) indexed by \\(I\\) and \\(w\\) a row. Put \\(C'=\\phi_* C\\) entrywise. For every \\(n\\ge0\\) and \\(j\\in I\\),</p><div class=\"formula\">\\(\\bigl(\\nabla_{C'}^n(\\phi_*w)\\bigr)_j=\\phi_*\\bigl((\\nabla_C^n w)_j\\bigr).\\)</div>",
+    "proof": "<p>Induct on \\(n\\) simultaneously for all \\(j\\). At zero both sides equal \\(\\phi_* w_j\\). For the next step use <a href=\"#X003747N00010\">the component formula</a> and substitute the induction hypothesis for each component. The matrix sum is the image of the original sum by <a href=\"#X003747N00012\">multiplicativity and additivity</a>. The Euler term commutes with \\(\\phi_*\\) since its coefficient in degree \\(k\\) is \\(k\\phi(a_k)=\\phi(ka_k)\\) by <a href=\"#X003747N00013\">the coefficient formula</a>. This proves the next iterate.</p>"
+  },
+  {
+    "id": "X003747N00015",
+    "start": 69,
+    "end": 73,
+    "name": "PCurvatureTheory.Katz.aeval_nabla_map",
+    "kind": "Theorem",
+    "title": "Polynomial operators commute with coefficient change",
+    "body": "<p>In the <a href=\"#X003747N00014\">coefficient change setting</a>, for every \\(P\\in\\mathbf Z[T]\\) and \\(j\\in I\\),</p><div class=\"formula\">\\(\\bigl(P(\\nabla_{C'})(\\phi_*w)\\bigr)_j=\\phi_*\\bigl((P(\\nabla_C)w)_j\\bigr).\\)</div>",
+    "proof": "<p>The identity is preserved by sums of polynomials because both evaluation and \\(\\phi_*\\) are additive. For a monomial \\(aT^n\\) it follows from <a href=\"#X003747N00014\">the iterate formula</a> and preservation of the image of \\(a\\in\\mathbf Z\\). Finite addition of the monomials gives the general identity.</p>"
+  },
+  {
+    "id": "X003747N00016",
+    "start": 75,
+    "end": 75,
+    "name": "PCurvatureTheory.Katz.Deep",
+    "kind": "Definition",
+    "title": "A lower bound on Laurent exponents",
+    "body": "<p>For a commutative ring \\(R\\), integer \\(m\\) and \\(f\\in R((X))\\), say \\(f\\) has depth at least \\(m\\) if \\([X^k]f=0\\) for every integer \\(k&lt;m\\). This describes the filtration by the powers \\(X^mR[[X]]\\), including negative \\(m\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X003747N00017",
+    "start": 79,
+    "end": 79,
+    "name": "PCurvatureTheory.Katz.Deep.mono",
+    "kind": "Theorem",
+    "title": "Weakening the depth bound",
+    "body": "<p>If \\(f\\in R((X))\\) has <a href=\"#X003747N00016\">depth</a> at least \\(m\\) and \\(a\\le m\\) are integers, then \\(f\\) has depth at least \\(a\\).</p>",
+    "proof": "<p>For \\(k&lt;a\\) we have \\(k&lt;m\\), so the coefficient of \\(f\\) at \\(k\\) is zero.</p>"
+  },
+  {
+    "id": "X003747N00018",
+    "start": 81,
+    "end": 84,
+    "name": "PCurvatureTheory.Katz.Deep.mul",
+    "kind": "Theorem",
+    "title": "Depth of a product",
+    "body": "<p>For a commutative ring \\(R\\), if \\(f,g\\in R((X))\\) have <a href=\"#X003747N00016\">depths</a> at least \\(a,m\\) respectively, then \\(fg\\) has depth at least \\(a+m\\).</p>",
+    "proof": "<p>A nonzero coefficient of \\(fg\\) at \\(k\\) requires a pair \\(i,j\\) in the supports of \\(f,g\\) with \\(i+j=k\\), by the convolution formula. The depth hypotheses imply \\(i\\ge a\\) and \\(j\\ge m\\), forcing \\(k\\ge a+m\\).</p>"
+  },
+  {
+    "id": "X003747N00019",
+    "start": 86,
+    "end": 86,
+    "name": "PCurvatureTheory.Katz.Deep.euler",
+    "kind": "Theorem",
+    "title": "The Euler derivative preserves depth",
+    "body": "<p>If \\(f\\in R((X))\\) has <a href=\"#X003747N00016\">depth</a> at least \\(m\\), then \\(\\mathcal D f\\) has depth at least \\(m\\) for every commutative ring \\(R\\).</p>",
+    "proof": "<p>For \\(k&lt;m\\) the <a href=\"#X003747N00002\">coefficient formula</a> gives \\([X^k]\\mathcal D f=k\\cdot0=0\\).</p>"
+  },
+  {
+    "id": "X003747N00020",
+    "start": 88,
+    "end": 89,
+    "name": "PCurvatureTheory.Katz.Deep.sum",
+    "kind": "Theorem",
+    "title": "Finite sums with a common depth",
+    "body": "<p>Let \\(s\\) be a finite subset of an index set and \\(f_i\\in R((X))\\) a family over a commutative ring. If all \\(f_i\\) have <a href=\"#X003747N00016\">depth</a> at least \\(m\\), then \\(\\sum_{i\\in s}f_i\\) has depth at least \\(m\\).</p>",
+    "proof": "<p>For each \\(k&lt;m\\) the coefficient in the sum is \\(\\sum_{i\\in s}[X^k]f_i\\), whose terms all vanish.</p>"
+  },
+  {
+    "id": "X003747N00021",
+    "start": 91,
+    "end": 91,
+    "name": "PCurvatureTheory.Katz.deep_order",
+    "kind": "Theorem",
+    "title": "Order gives a depth bound",
+    "body": "<p>Every Laurent series \\(f\\in R((X))\\) over a commutative ring has <a href=\"#X003747N00016\">depth</a> at least its order, using order zero for the zero series.</p>",
+    "proof": "<p>If \\(f\\ne0\\), its order is the least exponent in its support, so every coefficient below it vanishes. For \\(f=0\\) all coefficients vanish.</p>"
+  },
+  {
+    "id": "X003747N00022",
+    "start": 93,
+    "end": 93,
+    "name": "PCurvatureTheory.Katz.deep_single",
+    "kind": "Theorem",
+    "title": "Depth of a monomial",
+    "body": "<p>For a commutative ring \\(R\\), \\(a\\in R\\) and \\(m\\in\\mathbf Z\\), the series \\(aX^m\\) has <a href=\"#X003747N00016\">depth</a> at least \\(m\\).</p>",
+    "proof": "<p>Every index \\(k&lt;m\\) is distinct from \\(m\\), and a single monomial has zero coefficient at every other index.</p>"
+  },
+  {
+    "id": "X003747N00023",
+    "start": 95,
+    "end": 97,
+    "name": "PCurvatureTheory.Katz.exists_deep",
+    "kind": "Theorem",
+    "title": "A common lower bound for finitely many series",
+    "body": "<p>Let \\(J\\) be finite and let \\(f_j\\in R((X))\\) be a family of Laurent series over a commutative ring. There is an integer \\(m\\le0\\) such that every \\(f_j\\) has <a href=\"#X003747N00016\">depth</a> at least \\(m\\).</p>",
+    "proof": "<p>Choose \\(m\\) at most zero and at most each of the finitely many orders of the \\(f_j\\), for example the minimum of these orders together with zero. Apply <a href=\"#X003747N00021\">the order bound</a> and <a href=\"#X003747N00017\">monotonicity</a> to each member.</p>"
+  },
+  {
+    "id": "X003747N00024",
+    "start": 99,
+    "end": 100,
+    "name": "PCurvatureTheory.Katz.eq_zero_of_deep",
+    "kind": "Theorem",
+    "title": "Vanishing at arbitrarily large depths",
+    "body": "<p>Fix \\(a\\in\\mathbf Z\\). If a Laurent series \\(f\\) over a commutative ring has <a href=\"#X003747N00016\">depth</a> at least \\(m+a\\) for every integer \\(m\\), then \\(f=0\\).</p>",
+    "proof": "<p>For any \\(k\\in\\mathbf Z\\) take \\(m=k+1-a\\). Then \\(k&lt;m+a\\), so \\([X^k]f=0\\). All coefficients vanish.</p>"
+  },
+  {
+    "id": "X003747N00025",
+    "start": 102,
+    "end": 106,
+    "name": "PCurvatureTheory.Katz.deep",
+    "kind": "Definition",
+    "title": "The depth filtration of rows",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(I\\) any index set. For \\(m\\in\\mathbf Z\\) define \\(F^m_R(I)\\subseteq R((X))^I\\) by requiring every component to have <a href=\"#X003747N00016\">depth</a> at least \\(m\\). It is an \\(R\\)-submodule.</p>",
+    "proof": "<p>The zero row satisfies all coefficient conditions. At degrees below \\(m\\), adding rows adds zero coefficients and multiplying a row by a scalar of \\(R\\) multiplies each zero coefficient by that scalar. Thus the conditions are closed under addition and scalar multiplication.</p>"
+  },
+  {
+    "id": "X003747N00026",
+    "start": 108,
+    "end": 109,
+    "name": "PCurvatureTheory.Katz.stable",
+    "kind": "Definition",
+    "title": "Rows with a uniform bound on iterated poles",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(I\\) finite and \\(C\\) a square matrix over \\(R((X))\\) on \\(I\\). For integer \\(m\\) define</p><div class=\"formula\">\\(S_C^m=\\{w:\\nabla_C^nw\\in F_R^m(I)\\text{ for every }n\\ge0\\}.\\)</div><p>This requires a common depth bound on the whole orbit of the row, beginning with \\(w\\) itself.</p>",
+    "proof": "<p>The <a href=\"#X003747N00007\">connection</a> is \\(R\\)-linear and so are all its powers. Thus \\(S_C^m\\) is the intersection over \\(n\\ge0\\) of the inverse images of <a href=\"#X003747N00025\">the depth submodule</a> under these powers, which makes it an \\(R\\)-submodule.</p>"
+  },
+  {
+    "id": "X003747N00027",
+    "start": 111,
+    "end": 111,
+    "name": "PCurvatureTheory.Katz.stable_mono",
+    "kind": "Theorem",
+    "title": "Weakening a uniform bound on iterates",
+    "body": "<p>For integers \\(a\\le m\\) and a connection <a href=\"#X003747N00026\">as above</a>, \\(S_C^m\\subseteq S_C^a\\).</p>",
+    "proof": "<p>If \\(w\\in S_C^m\\), each entry of each iterate has depth at least \\(m\\). Apply <a href=\"#X003747N00017\">the depth inclusion</a> to every such entry.</p>"
+  },
+  {
+    "id": "X003747N00028",
+    "start": 113,
+    "end": 114,
+    "name": "PCurvatureTheory.Katz.pow_mem_stable",
+    "kind": "Theorem",
+    "title": "Iterates remain in the stable submodule",
+    "body": "<p>For the <a href=\"#X003747N00026\">stable submodule</a>, \\(w\\in S_C^m\\) and every integer \\(k\\ge0\\) imply \\(\\nabla_C^k w\\in S_C^m\\).</p>",
+    "proof": "<p>For any \\(n\\ge0\\), \\(\\nabla_C^n(\\nabla_C^k w)=\\nabla_C^{n+k}w\\) belongs to \\(F_R^m(I)\\) by hypothesis.</p>"
+  },
+  {
+    "id": "X003747N00029",
+    "start": 116,
+    "end": 118,
+    "name": "PCurvatureTheory.Katz.aeval_mem_stable",
+    "kind": "Theorem",
+    "title": "Polynomial stability",
+    "body": "<p>For the <a href=\"#X003747N00026\">connection and stable submodule</a>, if \\(w\\in S_C^m\\) and \\(P\\in R[T]\\), then \\(P(\\nabla_C)w\\in S_C^m\\).</p>",
+    "proof": "<p>Expand \\(P(\\nabla_C)w\\) into a finite sum of scalar multiples of \\(\\nabla_C^n w\\). Every such iterate belongs to \\(S_C^m\\) by <a href=\"#X003747N00028\">stability under powers</a>, and this is an \\(R\\)-submodule.</p>"
+  },
+  {
+    "id": "X003747N00030",
+    "start": 120,
+    "end": 125,
+    "name": "PCurvatureTheory.Katz.smul_mem_stable",
+    "kind": "Theorem",
+    "title": "Multiplication by a Laurent series shifts the stable bound",
+    "body": "<p>Let \\(a,m\\) be integers. For the <a href=\"#X003747N00026\">connection and stable submodule</a>, suppose \\(f\\in R((X))\\) has <a href=\"#X003747N00016\">depth</a> at least \\(a\\) and \\(w\\in S_C^m\\). Then \\(fw\\in S_C^{a+m}\\).</p>",
+    "proof": "<p>Prove \\(\\nabla_C^n(fw)\\in F_R^{a+m}(I)\\) by induction on \\(n\\), allowing both \\(f\\) and \\(w\\) to vary. At \\(n=0\\) use <a href=\"#X003747N00018\">depth of a product</a> with \\(w\\in F_R^m(I)\\). For the successor use <a href=\"#X003747N00011\">the scalar rule</a> to obtain</p><div class=\"formula\">\\(\\nabla_C^{n+1}(fw)=\\nabla_C^n((\\mathcal D f)w)+\\nabla_C^n(f\\nabla_Cw).\\)</div><p>The first term satisfies the bound by <a href=\"#X003747N00019\">preservation of depth</a> and the induction hypothesis. For the second use <a href=\"#X003747N00028\">stability of the first iterate</a> and the same hypothesis. Their sum remains in the depth submodule.</p>"
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "X011406N00001",
+    "start": 10,
+    "end": 10,
+    "name": "PCurvatureTheory.Hull.Discs.cols",
+    "kind": "Definition",
+    "title": "A matrix of polynomial columns",
+    "body": "<p>For a commutative ring \\(R\\), a sequence \\(f_p\\in R[X]\\) and \\(m,n\\ge0\\) define the \\(m\\) by \\(n\\) matrix \\(C_{m,n}(f)\\) by \\((C_{m,n}(f))_{qp}=[X^q]f_p\\). All matrix indices start at zero. Thus each column records only the first \\(m\\) coefficients.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011406N00002",
+    "start": 12,
+    "end": 12,
+    "name": "PCurvatureTheory.Hull.Discs.aff",
+    "kind": "Definition",
+    "title": "The affine substitution matrix",
+    "body": "<p>For \\(a,\\rho\\in R\\) and \\(n\\ge0\\) write \\(A_n(a,\\rho)=C_{n,n}(((a+\\rho X)^p)_p)\\) using <a href=\"#X011406N00001\">polynomial columns</a>. Its \\(p\\)th column records the effect of the substitution \\(X\\mapsto a+\\rho X\\) on \\(X^p\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011406N00003",
+    "start": 14,
+    "end": 14,
+    "name": "PCurvatureTheory.Hull.Discs.shift",
+    "kind": "Definition",
+    "title": "Shifting a block of coefficients",
+    "body": "<p>Over a field \\(F\\), for \\(m,n,k\\ge0\\) let \\(S_{m,n}(k)=C_{m,n}((X^{k+p})_p)\\). Column \\(p\\) has its only possible unit in row \\(k+p\\), and is zero when that row exceeds the available range.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011406N00004",
+    "start": 16,
+    "end": 16,
+    "name": "PCurvatureTheory.Hull.Discs.power",
+    "kind": "Definition",
+    "title": "Truncated binomial powers about one",
+    "body": "<p>Over a field \\(F\\), for \\(n\\in\\mathbb N\\) and \\(j\\in\\mathbb Z\\) define</p><div class=\"formula\">\\(P_n(j)=\\sum_{e=0}^{n-1}\\binom{j}{e}(X-1)^e\\in F[X].\\)</div><p>The generalized binomial coefficients are formed in \\(\\mathbb Z\\) before mapping to \\(F\\). This formula also makes sense for negative \\(j\\) and in positive characteristic.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011406N00005",
+    "start": 18,
+    "end": 18,
+    "name": "PCurvatureTheory.Hull.Discs.turn",
+    "kind": "Definition",
+    "title": "The matrix of consecutive truncated powers",
+    "body": "<p>For \\(j\\in\\mathbb Z\\) and \\(n\\in\\mathbb N\\), define \\(T_n(j)=C_{n,n}((P_n(j+p))_p)\\). Its columns are <a href=\"#X011406N00004\">truncated binomial powers</a> with consecutive integer arguments beginning at \\(j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011406N00006",
+    "start": 20,
+    "end": 20,
+    "name": "PCurvatureTheory.Hull.Discs.cols_congr",
+    "kind": "Lemma",
+    "title": "Equality of polynomial columns",
+    "body": "<p>If \\(f_p=g_p\\) for \\(p&lt;n\\) in \\(R[X]\\), then \\(C_{m,n}(f)=C_{m,n}(g)\\) for every \\(m\\).</p>",
+    "proof": "<p>Each column index of the <a href=\"#X011406N00001\">matrix</a> is below \\(n\\), and equal polynomials have equal coefficients at every row index.</p>"
+  },
+  {
+    "id": "X011406N00007",
+    "start": 22,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.Discs.cols_X_pow",
+    "kind": "Lemma",
+    "title": "The monomial columns form the identity",
+    "body": "<p>Over a commutative ring \\(R\\) one has \\(C_{n,n}((X^p)_p)=I_n\\).</p>",
+    "proof": "<p>The coefficient \\([X^q]X^p\\) equals one for \\(q=p\\) and zero otherwise. These are exactly the identity entries.</p>"
+  },
+  {
+    "id": "X011406N00008",
+    "start": 24,
+    "end": 26,
+    "name": "PCurvatureTheory.Hull.Discs.sum_coeff_smul",
+    "kind": "Lemma",
+    "title": "Reconstructing a polynomial of bounded degree",
+    "body": "<p>If \\(f\\in R[X]\\) and \\(\\deg f&lt;m\\), then \\(f=\\sum_{i=0}^{m-1}([X^i]f)X^i\\). Here the degree of zero is \\(-\\infty\\).</p>",
+    "proof": "<p>All coefficients with index at least \\(m\\) vanish by the degree bound. Restrict the monomial expansion of \\(f\\) to the first \\(m\\) exponents and write each monomial as its scalar coefficient times \\(X^i\\).</p>"
+  },
+  {
+    "id": "X011406N00009",
+    "start": 28,
+    "end": 33,
+    "name": "PCurvatureTheory.Hull.Discs.cols_mul",
+    "kind": "Lemma",
+    "title": "Matrix multiplication as a polynomial operation",
+    "body": "<p>Let \\(L\\colon R[X]\\to R[X]\\) be \\(R\\)-linear and suppose \\(f_p=L(X^p)\\) for all \\(p\\) and \\(\\deg g_p&lt;m\\) whenever \\(p&lt;n\\). Then</p><div class=\"formula\">\\(C_{l,m}(f)C_{m,n}(g)=C_{l,n}((L(g_p))_p).\\)</div>",
+    "proof": "<p>For \\(p&lt;n\\) expand \\(g_p\\) by <a href=\"#X011406N00008\">bounded reconstruction</a>. Linearity gives \\(L(g_p)=\\sum_{i&lt;m}([X^i]g_p)f_i\\). Taking the coefficient of \\(X^q\\) gives \\(\\sum_{i&lt;m}([X^q]f_i)([X^i]g_p)\\) by commutativity. This is the \\((q,p)\\) entry of the matrix product for each \\(q&lt;l\\).</p>"
+  },
+  {
+    "id": "X011406N00010",
+    "start": 35,
+    "end": 41,
+    "name": "PCurvatureTheory.Hull.Discs.degree_comp_lt",
+    "kind": "Lemma",
+    "title": "Affine substitution preserves a strict degree bound",
+    "body": "<p>For \\(f\\in R[X]\\) with \\(\\deg f&lt;n\\) and \\(a,\\rho\\in R\\), one has \\(\\deg f(a+\\rho X)&lt;n\\).</p>",
+    "proof": "<p>When \\(f=0\\) the result is immediate. Otherwise its natural degree is below \\(n\\). The natural degree of \\(a+\\rho X\\) is at most one, so the composition has natural degree at most that of \\(f\\) by the composition bound. Its degree is no larger, proving the claim.</p>"
+  },
+  {
+    "id": "X011406N00011",
+    "start": 43,
+    "end": 43,
+    "name": "PCurvatureTheory.Hull.Discs.degree_X_pow_lt",
+    "kind": "Lemma",
+    "title": "Degree of a monomial below the cutoff",
+    "body": "<p>For \\(k&lt;n\\), the polynomial \\(X^k\\in R[X]\\) has degree less than \\(n\\).</p>",
+    "proof": "<p>The degree of \\(X^k\\) is at most \\(k\\), so the strict inequality follows by transitivity.</p>"
+  },
+  {
+    "id": "X011406N00012",
+    "start": 45,
+    "end": 46,
+    "name": "PCurvatureTheory.Hull.Discs.degree_aff_lt",
+    "kind": "Lemma",
+    "title": "Degree of an affine power",
+    "body": "<p>If \\(k&lt;n\\) and \\(a,\\rho\\in R\\), then \\(\\deg(a+\\rho X)^k&lt;n\\).</p>",
+    "proof": "<p>Apply <a href=\"#X011406N00010\">affine substitution</a> to <a href=\"#X011406N00011\">the monomial degree bound</a>. The composition of \\(X^k\\) with \\(a+\\rho X\\) is its \\(k\\)th power.</p>"
+  },
+  {
+    "id": "X011406N00013",
+    "start": 48,
+    "end": 49,
+    "name": "PCurvatureTheory.Hull.Discs.degree_mod_lt",
+    "kind": "Lemma",
+    "title": "Degree of the remainder at a point",
+    "body": "<p>For \\(f\\in F[X]\\), \\(b\\in F\\) and \\(n\\in\\mathbb N\\) write \\([f]_{b,n}=f\\bmod (X-b)^n\\). Then \\(\\deg [f]_{b,n}&lt;n\\).</p>",
+    "proof": "<p>The divisor is monic of degree \\(n\\). The degree bound for division by a monic polynomial gives the assertion, including \\(n=0\\) when the remainder is zero.</p>"
+  },
+  {
+    "id": "X011406N00014",
+    "start": 51,
+    "end": 54,
+    "name": "PCurvatureTheory.Hull.Discs.mod_eq",
+    "kind": "Lemma",
+    "title": "Identifying a remainder by congruence",
+    "body": "<p>If \\(f,g\\in F[X]\\), \\(\\deg g&lt;n\\) and \\((X-b)^n\\mid f-g\\), then \\([f]_{b,n}=g\\).</p>",
+    "proof": "<p>The divisibility gives equal remainders upon division by \\((X-b)^n\\). Since \\(g\\) has degree strictly below the degree of this monic divisor, its remainder is itself.</p>"
+  },
+  {
+    "id": "X011406N00015",
+    "start": 58,
+    "end": 59,
+    "name": "PCurvatureTheory.Hull.Discs.aff_mul_cols",
+    "kind": "Lemma",
+    "title": "Affine substitution by left multiplication",
+    "body": "<p>Let \\(f_p\\in F[X]\\) satisfy \\(\\deg f_p&lt;m\\) for \\(p&lt;n\\). For \\(a,\\rho\\in F\\),</p><div class=\"formula\">\\(A_m(a,\\rho)C_{m,n}(f)=C_{m,n}((f_p(a+\\rho X))_p).\\)</div>",
+    "proof": "<p>Take \\(L\\) in <a href=\"#X011406N00009\">the multiplication formula</a> to be substitution at \\(a+\\rho X\\). This is linear and sends \\(X^p\\) to \\((a+\\rho X)^p\\), the <a href=\"#X011406N00002\">affine columns</a>.</p>"
+  },
+  {
+    "id": "X011406N00016",
+    "start": 61,
+    "end": 61,
+    "name": "PCurvatureTheory.Hull.Discs.rem_eq_cols",
+    "kind": "Lemma",
+    "title": "Polynomial columns of the remainder matrix",
+    "body": "<p>The <a href=\"#X006685N00001\">remainder matrix</a> has the form \\(R_M(b,n)=C_{M,M}(([X^p]_{b,n})_p)\\), where \\([\\,\\cdot\\,]_{b,n}\\) denotes <a href=\"#X011406N00013\">polynomial remainder</a>.</p>",
+    "proof": "<p>The \\((q,p)\\) entry on either side is the coefficient of \\(X^q\\) in the remainder of \\(X^p\\) modulo \\((X-b)^n\\), by <a href=\"#X011406N00001\">the column definition</a>.</p>"
+  },
+  {
+    "id": "X011406N00017",
+    "start": 63,
+    "end": 64,
+    "name": "PCurvatureTheory.Hull.Discs.rem_mul_cols",
+    "kind": "Lemma",
+    "title": "Taking remainders by left multiplication",
+    "body": "<p>If \\(f_p\\in F[X]\\) satisfy \\(\\deg f_p&lt;m\\) for \\(p&lt;n\\), then</p><div class=\"formula\">\\(R_m(b,k)C_{m,n}(f)=C_{m,n}(([f_p]_{b,k})_p).\\)</div>",
+    "proof": "<p>Remainder by a fixed monic polynomial is linear over \\(F\\). Use this operator in <a href=\"#X011406N00009\">the multiplication formula</a>, with its monomial images given by <a href=\"#X011406N00016\">the remainder columns</a>.</p>"
+  },
+  {
+    "id": "X011406N00018",
+    "start": 66,
+    "end": 67,
+    "name": "PCurvatureTheory.Hull.Discs.shift_mul_cols",
+    "kind": "Lemma",
+    "title": "Multiplying columns by a monomial",
+    "body": "<p>If \\(f_p\\in F[X]\\) satisfy \\(\\deg f_p&lt;m\\) for \\(p&lt;n\\), then</p><div class=\"formula\">\\(S_{l,m}(k)C_{m,n}(f)=C_{l,n}((X^k f_p)_p).\\)</div>",
+    "proof": "<p>Multiplication by \\(X^k\\) is linear and sends \\(X^p\\) to \\(X^{k+p}\\). Apply <a href=\"#X011406N00009\">the multiplication formula</a> with these <a href=\"#X011406N00003\">shift columns</a>.</p>"
+  },
+  {
+    "id": "X011406N00019",
+    "start": 69,
+    "end": 71,
+    "name": "PCurvatureTheory.Hull.Discs.cols_mul_shift",
+    "kind": "Lemma",
+    "title": "Selecting a consecutive set of columns",
+    "body": "<p>For any family \\(f_p\\in F[X]\\) and \\(k+n\\le m\\),</p><div class=\"formula\">\\(C_{l,m}(f)S_{m,n}(k)=C_{l,n}((f_{k+p})_p).\\)</div>",
+    "proof": "<p>For \\(p&lt;n\\), the index \\(k+p\\) lies below \\(m\\). In column \\(p\\) of <a href=\"#X011406N00003\">the shift</a>, all entries vanish except a one at this index. Thus the matrix product selects column \\(k+p\\) of the first factor.</p>"
+  },
+  {
+    "id": "X011406N00020",
+    "start": 73,
+    "end": 73,
+    "name": "PCurvatureTheory.Hull.Discs.aff_zero_one",
+    "kind": "Lemma",
+    "title": "The identity substitution",
+    "body": "<p>For every commutative ring \\(R\\), \\(A_n(0,1)=I_n\\).</p>",
+    "proof": "<p>By <a href=\"#X011406N00002\">definition</a> its columns are those of \\(X^p\\). Apply <a href=\"#X011406N00007\">the monomial identity</a>.</p>"
+  },
+  {
+    "id": "X011406N00021",
+    "start": 75,
+    "end": 79,
+    "name": "PCurvatureTheory.Hull.Discs.aff_inv_mul",
+    "kind": "Lemma",
+    "title": "Inverting affine substitution",
+    "body": "<p>For \\(a,\\rho\\in F\\) with \\(\\rho\\ne0\\),</p><div class=\"formula\">\\(A_n(-a/\\rho,\\rho^{-1})A_n(a,\\rho)=I_n.\\)</div>",
+    "proof": "<p>The columns of the second factor have degree below \\(n\\) by <a href=\"#X011406N00012\">the affine power bound</a>, so <a href=\"#X011406N00015\">left multiplication</a> applies. Column \\(p\\) becomes the coefficients of \\((a+\\rho(-a/\\rho+\\rho^{-1}X))^p=X^p\\). The result is the identity by <a href=\"#X011406N00007\">the monomial formula</a>.</p>"
+  },
+  {
+    "id": "X011406N00022",
+    "start": 81,
+    "end": 85,
+    "name": "PCurvatureTheory.Hull.Discs.aff_mul_rem",
+    "kind": "Lemma",
+    "title": "Transport of a remainder under affine substitution",
+    "body": "<p>For all \\(M,n\\ge0\\) and \\(a,b,\\rho\\in F\\) one has</p><div class=\"formula\">\\(A_M(a,\\rho)R_M(a+\\rho b,n)=R_M(b,n)A_M(a,\\rho).\\)</div>",
+    "proof": "<p>Fix \\(p&lt;M\\) and put \\(g=[X^p]_{a+\\rho b,n}\\). Taking the remainder cannot raise the degree, so \\(\\deg g&lt;M\\). By <a href=\"#X011406N00015\">affine multiplication</a> the left column is given by \\(g(a+\\rho X)\\). By <a href=\"#X011406N00012\">the affine power bound</a> and <a href=\"#X011406N00017\">the remainder formula</a> the right column is given by \\([(a+\\rho X)^p]_{b,n}\\). Now \\(\\deg g&lt;n\\) by <a href=\"#X011406N00013\">division</a>, so <a href=\"#X011406N00010\">substitution</a> keeps the degree below \\(n\\). Substituting \\(a+\\rho X\\) into \\(X^p-g\\) gives a multiple of \\((a+\\rho X-a-\\rho b)^n=\\rho^n(X-b)^n\\). By <a href=\"#X011406N00014\">uniqueness of the remainder</a> the two column polynomials agree, including when \\(\\rho=0\\).</p>"
+  },
+  {
+    "id": "X011406N00023",
+    "start": 87,
+    "end": 88,
+    "name": "PCurvatureTheory.Hull.Discs.rem_eq",
+    "kind": "Lemma",
+    "title": "Recovering the translated remainder matrix",
+    "body": "<p>For \\(\\rho\\ne0\\) and arbitrary \\(a,b\\in F\\),</p><div class=\"formula\">\\(R_M(a+\\rho b,n)=A_M(-a/\\rho,\\rho^{-1})\\big(R_M(b,n)A_M(a,\\rho)\\big).\\)</div>",
+    "proof": "<p>Substitute <a href=\"#X011406N00022\">the transport identity</a> into the right side and associate the affine factors. They cancel by <a href=\"#X011406N00021\">the inverse formula</a>.</p>"
+  },
+  {
+    "id": "X011406N00024",
+    "start": 90,
+    "end": 92,
+    "name": "PCurvatureTheory.Hull.Discs.aff_mul_shift_zero",
+    "kind": "Lemma",
+    "title": "Affine substitution on a shorter initial block",
+    "body": "<p>If \\(n\\le M\\), then \\(A_M(a,\\rho)S_{M,n}(0)=S_{M,n}(0)A_n(a,\\rho)\\).</p>",
+    "proof": "<p>By <a href=\"#X011406N00019\">column selection</a> the left side consists of the first \\(n\\) affine columns recorded at width \\(M\\). On the right these same columns have degree below \\(n\\) by <a href=\"#X011406N00012\">the affine bound</a>. Applying <a href=\"#X011406N00018\">the shift formula</a> with \\(k=0\\) records them at width \\(M\\) without changing the polynomials.</p>"
+  },
+  {
+    "id": "X011406N00025",
+    "start": 94,
+    "end": 98,
+    "name": "PCurvatureTheory.Hull.Discs.aff_zero_mul_shift",
+    "kind": "Lemma",
+    "title": "Dilation on a shifted block",
+    "body": "<p>For \\(k+n\\le M\\) and \\(\\rho\\in F\\),</p><div class=\"formula\">\\(A_M(0,\\rho)S_{M,n}(k)=S_{M,n}(k)\\big(\\rho^k A_n(0,\\rho)\\big).\\)</div>",
+    "proof": "<p>By <a href=\"#X011406N00019\">column selection</a>, column \\(p\\) of the left side is given by \\((\\rho X)^{k+p}\\). The shorter affine column \\((\\rho X)^p\\) has degree below \\(n\\) by <a href=\"#X011406N00012\">the affine bound</a>. Hence <a href=\"#X011406N00018\">multiplication by a monomial</a> gives the right column as \\(\\rho^k X^k(\\rho X)^p\\), the same polynomial.</p>"
+  },
+  {
+    "id": "X011406N00026",
+    "start": 100,
+    "end": 106,
+    "name": "PCurvatureTheory.Hull.Discs.rem_zero",
+    "kind": "Lemma",
+    "title": "The remainder projection at zero",
+    "body": "<p>For all \\(M,n\\in\\mathbb N\\), \\(R_M(0,n)=\\operatorname{diag}(\\mathbf1_{p&lt;n})_{p&lt;M}\\).</p>",
+    "proof": "<p>For \\(p&lt;n\\) the <a href=\"#X011406N00011\">degree bound</a> gives \\([X^p]_{0,n}=X^p\\) by <a href=\"#X011406N00014\">uniqueness</a>. For \\(p\\ge n\\) the monomial is divisible by \\(X^n\\), so its remainder is zero. The <a href=\"#X011406N00016\">column formula</a> now yields the diagonal matrix.</p>"
+  },
+  {
+    "id": "X011406N00027",
+    "start": 108,
+    "end": 113,
+    "name": "PCurvatureTheory.Hull.Discs.shift_mul_transpose",
+    "kind": "Lemma",
+    "title": "Projection onto a shifted interval",
+    "body": "<p>For arbitrary \\(M,n,k\\in\\mathbb N\\) one has</p><div class=\"formula\">\\(S_{M,n}(k)S_{M,n}(k)^{\\mathsf T}=R_M(0,k+n)-R_M(0,k).\\)</div>",
+    "proof": "<p>The \\((q,p)\\) entry of the product is the sum over \\(i&lt;n\\) of \\(\\delta_{q,k+i}\\delta_{p,k+i}\\). If \\(k\\le q&lt;k+n\\), only \\(i=q-k\\) contributes and gives \\(\\delta_{qp}\\). Outside that interval every term vanishes. By <a href=\"#X011406N00026\">the zero remainder formula</a> this is precisely the difference of the two projections.</p>"
+  },
+  {
+    "id": "X011406N00028",
+    "start": 115,
+    "end": 117,
+    "name": "PCurvatureTheory.Hull.Discs.transpose_mul_shift",
+    "kind": "Lemma",
+    "title": "Overlap of two shifted blocks",
+    "body": "<p>Suppose \\(l+m\\le M\\). For \\(q&lt;n\\), \\(p&lt;m\\) and any shift \\(k\\) one has</p><div class=\"formula\">\\(\\big(S_{M,n}(k)^{\\mathsf T}S_{M,m}(l)\\big)_{qp}=\\mathbf1_{l+p=k+q}.\\)</div>",
+    "proof": "<p>The right <a href=\"#X011406N00003\">shift</a> places the sole one in column \\(p\\) at row \\(l+p&lt;M\\). Thus the product reads the entry in row \\(l+p\\) of column \\(q\\) of the first shift, which is one exactly when \\(l+p=k+q\\).</p>"
+  },
+  {
+    "id": "X011406N00029",
+    "start": 119,
+    "end": 122,
+    "name": "PCurvatureTheory.Hull.Discs.degree_power_lt",
+    "kind": "Lemma",
+    "title": "Degree of a truncated binomial power",
+    "body": "<p>For every \\(j\\in\\mathbb Z\\) and \\(n\\in\\mathbb N\\), \\(\\deg P_n(j)&lt;n\\).</p>",
+    "proof": "<p>In <a href=\"#X011406N00004\">the truncated sum</a> the term with index \\(e&lt;n\\) is a scalar multiple of \\((X-1)^e\\), of degree at most \\(e\\). The polynomials of degree less than \\(n\\) form a subspace, so the entire sum belongs to it, including the empty sum.</p>"
+  },
+  {
+    "id": "X011406N00030",
+    "start": 124,
+    "end": 130,
+    "name": "PCurvatureTheory.Hull.Discs.X_mul_power",
+    "kind": "Lemma",
+    "title": "The Pascal recurrence with its last term",
+    "body": "<p>For \\(j\\in\\mathbb Z\\) and \\(n\\ge0\\),</p><div class=\"formula\">\\(XP_{n+1}(j)-P_{n+1}(j+1)=(X-1)^{n+1}\\binom{j}{n}.\\)</div>",
+    "proof": "<p>For \\(n=0\\) both truncated powers are one, giving \\(X-1\\). Pass from \\(n\\) to \\(n+1\\) by appending the last terms of <a href=\"#X011406N00004\">the two sums</a>. The left side increases by</p><div class=\"formula\">\\(\\left(X\\binom{j}{n+1}-\\binom{j+1}{n+1}\\right)(X-1)^{n+1}.\\)</div><p>Use \\(\\binom{j+1}{n+1}=\\binom{j}{n+1}+\\binom{j}{n}\\) for integer \\(j\\). The last summand cancels the previous error by the induction hypothesis, leaving \\((X-1)^{n+2}\\binom{j}{n+1}\\).</p>"
+  },
+  {
+    "id": "X011406N00031",
+    "start": 132,
+    "end": 141,
+    "name": "PCurvatureTheory.Hull.Discs.X_pow_mul_power",
+    "kind": "Lemma",
+    "title": "Shifting the argument of a truncated power",
+    "body": "<p>For \\(j\\in\\mathbb Z\\) and \\(n,k\\in\\mathbb N\\) one has</p><div class=\"formula\">\\([X^k P_n(j)]_{1,n}=P_n(k+j).\\)</div>",
+    "proof": "<p>By <a href=\"#X011406N00029\">the degree bound</a> and <a href=\"#X011406N00014\">the criterion for remainders</a> it suffices to show that \\(X^kP_n(j)-P_n(k+j)\\) is divisible by \\((X-1)^n\\). For \\(n=0\\) this is automatic. Otherwise the case \\(k=0\\) is immediate. To pass to \\(k+1\\), multiply the previous difference by \\(X\\) and add \\(XP_n(k+j)-P_n(k+j+1)\\). The added difference is divisible by \\((X-1)^n\\) by <a href=\"#X011406N00030\">the Pascal recurrence</a>.</p>"
+  },
+  {
+    "id": "X011406N00032",
+    "start": 143,
+    "end": 147,
+    "name": "PCurvatureTheory.Hull.Discs.X_pow_mod",
+    "kind": "Lemma",
+    "title": "The remainder of a monomial at one",
+    "body": "<p>For \\(k,n\\in\\mathbb N\\), \\([X^k]_{1,n}=P_n(k)\\).</p>",
+    "proof": "<p>When \\(n=0\\) both polynomials are zero. For \\(n&gt;0\\) the constant term of the binomial sum \\(P_n(0)\\) is one and all terms of positive index vanish. Apply <a href=\"#X011406N00031\">the argument shift</a> with \\(j=0\\).</p>"
+  },
+  {
+    "id": "X011406N00033",
+    "start": 149,
+    "end": 154,
+    "name": "PCurvatureTheory.Hull.Discs.turn_mul_neg",
+    "kind": "Lemma",
+    "title": "Inverting a matrix of truncated powers",
+    "body": "<p>For \\(n,k\\in\\mathbb N\\) one has \\(T_n(k)T_n(-k)=I_n\\).</p>",
+    "proof": "<p>Consider the linear operator \\(L(f)=[X^k f]_{1,n}\\). By <a href=\"#X011406N00032\">the monomial formula</a> its values on powers of \\(X\\) give the columns of \\(T_n(k)\\). Each \\(P_n(-k+p)\\) has <a href=\"#X011406N00029\">degree less than \\(n\\)</a>, so <a href=\"#X011406N00009\">matrix multiplication</a> gives the product columns as</p><div class=\"formula\">\\(L(P_n(-k+p))=P_n(p)=[X^p]_{1,n}=X^p\\qquad(p&lt;n).\\)</div><p>The first equality uses <a href=\"#X011406N00031\">the shift identity</a> and the last uses <a href=\"#X011406N00014\">remainder uniqueness</a>. These are the <a href=\"#X011406N00007\">identity columns</a>.</p>"
+  },
+  {
+    "id": "X011406N00034",
+    "start": 156,
+    "end": 161,
+    "name": "PCurvatureTheory.Hull.Discs.band_eq",
+    "kind": "Lemma",
+    "title": "Polynomial form of a band matrix",
+    "body": "<p>For \\(M,k,l\\ge0\\) let \\(u=\\max(0,\\min(l,M)-k)\\). After mapping the <a href=\"#X006685N00002\">integer band matrix</a> to \\(F\\) one has</p><div class=\"formula\">\\(B_M(k,l)=C_{M,M}\\big((X^k P_u(p-k))_p\\big).\\)</div>",
+    "proof": "<p>Mapping coefficients from \\(\\mathbb Z\\) to \\(F\\) commutes with extracting the \\(q\\)th coefficient and with finite sums, products and powers. Thus column \\(p\\) becomes the truncation of \\(X^k\\) times <a href=\"#X011406N00004\">the binomial sum</a> at the integer argument \\(p-k\\) with precisely \\(u\\) terms.</p>"
+  },
+  {
+    "id": "X011406N00035",
+    "start": 163,
+    "end": 166,
+    "name": "PCurvatureTheory.Hull.Discs.discs_lemma1",
+    "kind": "Lemma",
+    "title": "A band acting on an initial block",
+    "body": "<p>For \\(k+n\\le M\\) and a matrix \\(Z\\) over \\(F\\) with \\(n\\) rows and arbitrary columns,</p><div class=\"formula\">\\(B_M(k,k+n)\\big(S_{M,n}(0)Z\\big)=S_{M,n}(k)\\big(T_n(-k)Z\\big).\\)</div>",
+    "proof": "<p>By associativity compare the factors preceding \\(Z\\). The <a href=\"#X011406N00034\">band formula</a> has length \\(n\\) and <a href=\"#X011406N00019\">column selection</a> keeps its first \\(n\\) columns. Column \\(p\\) is given by \\(X^kP_n(p-k)\\). On the right <a href=\"#X011406N00018\">the shift formula</a> applies because of <a href=\"#X011406N00029\">the degree estimate</a>, and gives the same polynomial \\(X^kP_n(-k+p)\\).</p>"
+  },
+  {
+    "id": "X011406N00036",
+    "start": 168,
+    "end": 175,
+    "name": "PCurvatureTheory.Hull.Discs.rem_mul_strip",
+    "kind": "Lemma",
+    "title": "Recovering a block by a translated remainder",
+    "body": "<p>Suppose \\(\\rho\\ne0\\), \\(k+n\\le M\\), and \\(Y,Z\\) have the same column set and respectively \\(M,n\\) rows over \\(F\\). If \\(A_M(a,\\rho)Y=S_{M,n}(k)Z\\), then</p><div class=\"formula\">\\(R_M(a+\\rho,n)Y=S_{M,n}(0)\\big(A_n(-a/\\rho,\\rho^{-1})(T_n(k)Z)\\big).\\)</div>",
+    "proof": "<p>First observe</p><div class=\"formula\">\\(R_M(1,n)S_{M,n}(k)=S_{M,n}(0)T_n(k).\\)</div><p>Indeed, by <a href=\"#X011406N00019\">column selection</a> and <a href=\"#X011406N00032\">the monomial remainder</a> the left side records \\(P_n(k+p)\\) in column \\(p\\). By <a href=\"#X011406N00029\">the degree bound</a> and <a href=\"#X011406N00018\">shifting by zero</a> the right side records the same polynomial. Now apply <a href=\"#X011406N00023\">the translated remainder formula</a> at \\(b=1\\). Substitute the hypothesis for \\(A_M(a,\\rho)Y\\) and the preceding identity for the remainder times the shift. The inverse affine matrix moves past the zero shift by <a href=\"#X011406N00024\">the initial block formula</a>, since \\(n\\le M\\). This leaves the claimed product.</p>"
+  }
+]

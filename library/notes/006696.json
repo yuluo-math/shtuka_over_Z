@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X006696N00001",
+    "start": 9,
+    "end": 9,
+    "name": "PCurvatureTheory.Diag.val_nil",
+    "kind": "Theorem",
+    "title": "The empty word encodes zero",
+    "body": "<p>For any base \\(p\\in\\mathbb N\\) and coordinate set \\(\\sigma\\), the <a href=\"#X003765N00003\">value</a> of the empty simultaneous digit word is the zero vector in \\(\\mathbb N^\\sigma\\).</p>",
+    "proof": "<p>Each coordinate is given by a base expansion with no digits, hence by the empty sum zero.</p>"
+  },
+  {
+    "id": "X006696N00002",
+    "start": 11,
+    "end": 11,
+    "name": "PCurvatureTheory.Diag.val_cons",
+    "kind": "Theorem",
+    "title": "Prepending a digit",
+    "body": "<p>For a word \\(w\\) in base \\(p\\) and a digit vector \\(d\\) with entries in \\(\\{0,\\ldots,p-1\\}\\), the <a href=\"#X003765N00003\">value</a> satisfies \\(\\nu(dw)_s=d(s)+p\\nu(w)_s\\) at every coordinate \\(s\\).</p>",
+    "proof": "<p>The first digit contributes \\(d(s)\\) at exponent zero. Each digit of \\(w\\) moves one position higher, so the remaining sum is multiplied by \\(p\\).</p>"
+  },
+  {
+    "id": "X006696N00003",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.Diag.val_append",
+    "kind": "Theorem",
+    "title": "The value of concatenated words",
+    "body": "<p>For words \\(w,w'\\) in the same base \\(p\\) with \\(\\operatorname{len}(w)=n\\), one has \\(\\nu(ww')_s=\\nu(w)_s+p^n\\nu(w')_s\\) for all \\(s\\).</p>",
+    "proof": "<p>Project both words onto coordinate \\(s\\). In the <a href=\"#X003765N00003\">digit expansion</a> of the concatenation, the initial \\(n\\) contributions sum to \\(\\nu(w)_s\\). Each remaining contribution has acquired an additional factor \\(p^n\\), giving the other summand.</p>"
+  },
+  {
+    "id": "X006696N00004",
+    "start": 15,
+    "end": 15,
+    "name": "PCurvatureTheory.Diag.val_map",
+    "kind": "Theorem",
+    "title": "Changing digit coordinates",
+    "body": "<p>Let \\(e:\\tau\\to\\sigma\\) be any map and \\(w\\) a word of digits on \\(\\sigma\\). Write \\(e^*w\\) for the word obtained by replacing every digit \\(d\\) by \\(d\\circ e\\). Then \\(\\nu(e^*w)=\\nu(w)\\circ e\\).</p>",
+    "proof": "<p>At \\(t\\in\\tau\\) the ordered list of digits of \\(e^*w\\) is exactly the list at \\(e(t)\\) in \\(w\\). The two <a href=\"#X003765N00003\">base expansions</a> therefore agree at \\(t\\).</p>"
+  },
+  {
+    "id": "X006696N00005",
+    "start": 19,
+    "end": 20,
+    "name": "PCurvatureTheory.Diag.val_lt",
+    "kind": "Theorem",
+    "title": "The size of a word value",
+    "body": "<p>For prime \\(p\\) and a simultaneous digit word \\(w\\) of length \\(n\\), every coordinate satisfies \\(\\nu(w)_s&lt;p^n\\).</p>",
+    "proof": "<p>Every digit is less than \\(p\\) and \\(p&gt;1\\). The <a href=\"#X003765N00003\">base expansion</a> is therefore at most \\(\\sum_{j&lt;n}(p-1)p^j=p^n-1\\), as required.</p>"
+  },
+  {
+    "id": "X006696N00006",
+    "start": 22,
+    "end": 22,
+    "name": "PCurvatureTheory.Diag.val_replicate",
+    "kind": "Theorem",
+    "title": "A string of zero digits",
+    "body": "<p>For a prime \\(p\\), the word of \\(n\\) copies of the zero digit on \\(\\sigma\\) has value zero for every \\(n\\geq0\\).</p>",
+    "proof": "<p>At every coordinate all \\(n\\) entries in the <a href=\"#X003765N00003\">digit expansion</a> are zero, hence so is their sum.</p>"
+  },
+  {
+    "id": "X006696N00007",
+    "start": 25,
+    "end": 27,
+    "name": "PCurvatureTheory.Diag.digits",
+    "kind": "Definition",
+    "title": "A fixed-length expansion",
+    "body": "<p>For prime \\(p\\), \\(N\\in\\mathbb N^\\sigma\\) and \\(n\\geq0\\), define the word \\(D_n(N)\\) of the lowest \\(n\\) digits recursively by</p><div class=\"formula\">\\(D_0(N)=\\varnothing,\\qquad D_{n+1}(N)=(N\\bmod p)\\,D_n(\\lfloor N/p\\rfloor).\\)</div><p>Both remainder and quotient are taken coordinatewise. The first digit thus contains all the remainders upon division by \\(p\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006696N00008",
+    "start": 29,
+    "end": 29,
+    "name": "PCurvatureTheory.Diag.length_digits",
+    "kind": "Theorem",
+    "title": "Length of the digit expansion",
+    "body": "<p>For all \\(N\\in\\mathbb N^\\sigma\\) and \\(n\\geq0\\), the <a href=\"#X006696N00007\">word \\(D_n(N)\\)</a> has length \\(n\\).</p>",
+    "proof": "<p>Induct on \\(n\\) for all \\(N\\) simultaneously. At zero the word is empty. In the next step a single digit precedes the expansion of \\(\\lfloor N/p\\rfloor\\), which has length \\(n\\) by induction.</p>"
+  },
+  {
+    "id": "X006696N00009",
+    "start": 31,
+    "end": 36,
+    "name": "PCurvatureTheory.Diag.val_digits",
+    "kind": "Theorem",
+    "title": "Recovering a vector from its digits",
+    "body": "<p>If \\(p\\) is prime and \\(N_s&lt;p^n\\) for every coordinate, then \\(\\nu(D_n(N))=N\\).</p>",
+    "proof": "<p>At \\(n=0\\) all coordinates are less than one, so the claim follows from <a href=\"#X006696N00001\">the empty word</a>. Suppose \\(N_s&lt;p^{n+1}\\). Then \\(\\lfloor N_s/p\\rfloor&lt;p^n\\) and induction applies to the quotient vector. By <a href=\"#X006696N00007\">the recursive definition</a> and <a href=\"#X006696N00002\">the value of a prefixed word</a>,</p><div class=\"formula\">\\(\\nu(D_{n+1}(N))_s=(N_s\\bmod p)+p\\lfloor N_s/p\\rfloor=N_s.\\)</div><p>This holds at every coordinate.</p>"
+  },
+  {
+    "id": "X006696N00010",
+    "start": 38,
+    "end": 43,
+    "name": "PCurvatureTheory.Diag.digits_val",
+    "kind": "Theorem",
+    "title": "Recovering a word of prescribed length",
+    "body": "<p>For any base-\\(p\\) word \\(w\\) of length \\(n\\) with \\(p\\) prime, \\(D_n(\\nu(w))=w\\).</p>",
+    "proof": "<p>Induct on the word. Both sides are empty in the initial case. For \\(dw\\) the <a href=\"#X006696N00002\">value formula</a> gives \\(d(s)+p\\nu(w)_s\\). Since \\(0\\leq d(s)&lt;p\\), the remainder is \\(d(s)\\) and the quotient is \\(\\nu(w)_s\\). The <a href=\"#X006696N00007\">expansion recursion</a> recovers \\(d\\) as the first digit, and the induction hypothesis recovers the whole remaining word, including any final zero digits.</p>"
+  },
+  {
+    "id": "X006696N00011",
+    "start": 45,
+    "end": 46,
+    "name": "PCurvatureTheory.Diag.exists_word",
+    "kind": "Theorem",
+    "title": "Encoding every finite coordinate vector",
+    "body": "<p>For finite \\(\\sigma\\) and prime \\(p\\), every \\(N\\in\\mathbb N^\\sigma\\) equals \\(\\nu(w)\\) for some word \\(w\\).</p>",
+    "proof": "<p>Take \\(n=\\sup_{s\\in\\sigma}N_s\\) in the natural numbers, with empty supremum zero. Since \\(p\\geq2\\), \\(n&lt;p^n\\) for every \\(n\\) by induction. Thus \\(N_s\\leq n&lt;p^n\\) at every coordinate, and <a href=\"#X006696N00009\">digit recovery</a> shows that \\(D_n(N)\\) works.</p>"
+  },
+  {
+    "id": "X006696N00012",
+    "start": 51,
+    "end": 51,
+    "name": "PCurvatureTheory.Diag.Machine.rows",
+    "kind": "Theorem",
+    "title": "Boundedness and row decay for a digit matrix",
+    "body": "<p>For a <a href=\"#X003765N00001\">machine</a> \\(M\\) with state set \\(I\\) and digit \\(d\\), the transition matrix \\(\\psi_d\\) belongs to <a href=\"#X003761N00003\">\\(\\mathcal R(I,I;\\mathbb C_p)\\)</a>.</p>",
+    "proof": "<p>The defining estimate \\(\\lVert\\psi_d(i,j)\\rVert_p\\leq b(j)\\) has a bound tending to zero outside finite sets. Apply <a href=\"#X003761N00007\">the column bound criterion</a>.</p>"
+  },
+  {
+    "id": "X006696N00013",
+    "start": 53,
+    "end": 53,
+    "name": "PCurvatureTheory.Diag.Machine.word_nil",
+    "kind": "Theorem",
+    "title": "Entries of the empty word matrix",
+    "body": "<p>For a machine \\(M\\) and states \\(i,j\\), the matrix \\(\\Psi_\\varnothing(i,j)\\) equals \\(1\\) if \\(i=j\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>This is the initial case of <a href=\"#X003765N00002\">the word matrix recursion</a>, with the two values determined by equality of the states.</p>"
+  },
+  {
+    "id": "X006696N00014",
+    "start": 55,
+    "end": 55,
+    "name": "PCurvatureTheory.Diag.Machine.word_cons",
+    "kind": "Theorem",
+    "title": "Entries after prepending a digit",
+    "body": "<p>For a machine \\(M\\) with states \\(I\\), a digit \\(d\\), a word \\(w\\) and states \\(i,j\\),</p><div class=\"formula\">\\(\\Psi_{dw}(i,j)=\\sum_{m\\in I}\\psi_d(i,m)\\Psi_w(m,j).\\)</div>",
+    "proof": "<p>The <a href=\"#X003765N00002\">word matrix recursion</a> multiplies the first digit matrix by the matrix of the remaining word. Expanding its \\((i,j)\\) entry gives exactly the displayed sum.</p>"
+  },
+  {
+    "id": "X006696N00015",
+    "start": 57,
+    "end": 61,
+    "name": "PCurvatureTheory.Diag.Machine.rows_word",
+    "kind": "Theorem",
+    "title": "Decay of every word matrix along its rows",
+    "body": "<p>For a <a href=\"#X003765N00001\">machine</a> with state set \\(I\\) and every word \\(w\\), the matrix \\(\\Psi_w\\) belongs to <a href=\"#X003761N00003\">\\(\\mathcal R(I,I;\\mathbb C_p)\\)</a>.</p>",
+    "proof": "<p>The <a href=\"#X006696N00013\">empty word matrix</a> satisfies this by <a href=\"#X003761N00008\">the identity matrix estimate</a>. If it holds for \\(w\\), then <a href=\"#X006696N00014\">prepending \\(d\\)</a> gives the product of \\(\\psi_d\\) with \\(\\Psi_w\\). The <a href=\"#X006696N00012\">digit estimate</a> and <a href=\"#X003761N00019\">closure under products</a> prove the induction step.</p>"
+  },
+  {
+    "id": "X006696N00016",
+    "start": 63,
+    "end": 63,
+    "name": "PCurvatureTheory.Diag.Machine.word_singleton",
+    "kind": "Theorem",
+    "title": "A one-letter word",
+    "body": "<p>For a machine \\(M\\) and digit \\(d\\), the word consisting only of \\(d\\) has matrix \\(\\Psi_{(d)}=\\psi_d\\).</p>",
+    "proof": "<p>By <a href=\"#X006696N00014\">prepending a digit</a> to the <a href=\"#X006696N00013\">empty word</a>, the \\((i,j)\\) entry is \\(\\sum_m\\psi_d(i,m)\\delta_{mj}\\). Its sole possible nonzero term occurs at \\(m=j\\) and equals \\(\\psi_d(i,j)\\).</p>"
+  },
+  {
+    "id": "X006696N00017",
+    "start": 65,
+    "end": 65,
+    "name": "PCurvatureTheory.Diag.Machine.run",
+    "kind": "Definition",
+    "title": "The column produced by a word",
+    "body": "<p>For a machine \\(M\\) with state set \\(I\\) and a column \\(\\ell:I\\to\\mathbb C_p\\), define the run at a word \\(w\\) by</p><div class=\"formula\">\\(R_\\ell(w)(i)=\\sum_{j\\in I}\\Psi_w(i,j)\\ell(j).\\)</div><p>When \\(\\ell\\) is bounded the sum converges by <a href=\"#X006696N00015\">word row decay</a> and <a href=\"#X003761N00015\">the summability criterion</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X006696N00018",
+    "start": 67,
+    "end": 67,
+    "name": "PCurvatureTheory.Diag.Machine.run_nil",
+    "kind": "Theorem",
+    "title": "The initial column",
+    "body": "<p>For every column \\(\\ell\\) on the state set of a machine, the <a href=\"#X006696N00017\">run</a> on the empty word equals \\(\\ell\\).</p>",
+    "proof": "<p>By <a href=\"#X006696N00013\">the empty word formula</a>, \\(R_\\ell(\\varnothing)(i)=\\sum_j\\delta_{ij}\\ell(j)=\\ell(i)\\). Only the term at \\(i\\) contributes, so no boundedness assumption is necessary.</p>"
+  },
+  {
+    "id": "X006696N00019",
+    "start": 69,
+    "end": 69,
+    "name": "PCurvatureTheory.Diag.Machine.run_cons",
+    "kind": "Theorem",
+    "title": "Recursion for a run",
+    "body": "<p>For bounded \\(\\ell\\), every digit \\(d\\), word \\(w\\) and state \\(i\\) satisfy</p><div class=\"formula\">\\(R_\\ell(dw)(i)=\\sum_j\\psi_d(i,j)R_\\ell(w)(j).\\)</div>",
+    "proof": "<p>Use <a href=\"#X006696N00014\">the matrix recursion</a> in <a href=\"#X006696N00017\">the definition of a run</a>. The row \\(\\psi_d(i,-)\\) is <a href=\"#X006696N00012\">null</a>, \\(\\Psi_w\\) satisfies <a href=\"#X006696N00015\">the row condition</a>, and \\(\\ell\\) is bounded. <a href=\"#X003761N00018\">Associativity of the pairing</a> therefore gives</p><div class=\"formula\">\\(\\sum_k\\left(\\sum_j\\psi_d(i,j)\\Psi_w(j,k)\\right)\\ell(k)=\\sum_j\\psi_d(i,j)\\sum_k\\Psi_w(j,k)\\ell(k).\\)</div><p>The inner sum on the right is the claimed run.</p>"
+  },
+  {
+    "id": "X006696N00020",
+    "start": 71,
+    "end": 71,
+    "name": "PCurvatureTheory.Diag.Machine.bdd_run",
+    "kind": "Theorem",
+    "title": "Every run on a bounded column is bounded",
+    "body": "<p>If \\(\\ell\\) is bounded, then \\(R_\\ell(w)\\) is bounded for every word \\(w\\).</p>",
+    "proof": "<p>By <a href=\"#X006696N00015\">the word matrix estimate</a>, \\(\\Psi_w\\) has a common bound on its entries and each row is null. Apply <a href=\"#X003761N00013\">preservation of bounded columns</a> to <a href=\"#X006696N00017\">the run</a>.</p>"
+  },
+  {
+    "id": "X006696N00021",
+    "start": 73,
+    "end": 77,
+    "name": "PCurvatureTheory.Diag.Machine.eq_run",
+    "kind": "Theorem",
+    "title": "Uniqueness of a run from its recursion",
+    "body": "<p>Suppose \\(F\\) attaches a column on the state set of a machine to every word. Assume \\(F(\\varnothing)\\) is bounded and</p><div class=\"formula\">\\(F(dw)(i)=\\sum_j\\psi_d(i,j)F(w)(j)\\)</div><p>for all \\(d,w,i\\). Then \\(F(w)=R_{F(\\varnothing)}(w)\\) for every \\(w\\).</p>",
+    "proof": "<p>Set \\(\\ell=F(\\varnothing)\\). At the empty word the claim is <a href=\"#X006696N00018\">the initial value</a>. If it holds for \\(w\\), substituting \\(F(w)=R_\\ell(w)\\) into the recurrence gives <a href=\"#X006696N00019\">the run recursion</a> at each \\(i\\), hence \\(F(dw)=R_\\ell(dw)\\).</p>"
+  },
+  {
+    "id": "X006696N00022",
+    "start": 79,
+    "end": 80,
+    "name": "PCurvatureTheory.Diag.Machine.word_append",
+    "kind": "Theorem",
+    "title": "Word matrices respect concatenation",
+    "body": "<p>For every machine and words \\(w,w'\\) one has</p><div class=\"formula\">\\(\\Psi_{ww'}(i,j)=\\sum_m\\Psi_w(i,m)\\Psi_{w'}(m,j)\\)</div><p>for all states \\(i,j\\).</p>",
+    "proof": "<p>Fix \\(w'\\) and \\(j\\), and set \\(F(u)(i)=\\Psi_{uw'}(i,j)\\). The initial column \\(\\Psi_{w'}(-,j)\\) is <a href=\"#X003761N00020\">bounded</a> by <a href=\"#X006696N00015\">the word matrix estimate</a>. The <a href=\"#X006696N00014\">digit recursion</a> gives the required recursion for \\(F\\). By <a href=\"#X006696N00021\">uniqueness</a>, \\(F(w)\\) is the run starting from that column. Expanding the run yields the identity.</p>"
+  },
+  {
+    "id": "X006696N00023",
+    "start": 82,
+    "end": 83,
+    "name": "PCurvatureTheory.Diag.Machine.run_append",
+    "kind": "Theorem",
+    "title": "Running two successive words",
+    "body": "<p>For any bounded initial column \\(\\ell\\), \\(R_\\ell(ww')=R_{R_\\ell(w')}(w)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X006696N00021\">uniqueness of runs</a> to \\(F(u)=R_\\ell(uw')\\). Its initial value \\(R_\\ell(w')\\) is <a href=\"#X006696N00020\">bounded</a> and it satisfies <a href=\"#X006696N00019\">the prefixed-word recursion</a>. Hence \\(F(w)\\) equals the run on \\(w\\) with that initial column.</p>"
+  },
+  {
+    "id": "X006696N00024",
+    "start": 87,
+    "end": 92,
+    "name": "PCurvatureTheory.Diag.Machine.exists_bound",
+    "kind": "Theorem",
+    "title": "A decaying column bound for nonempty words",
+    "body": "<p>For every nonempty word \\(w\\) of a <a href=\"#X003765N00001\">machine</a>, there exists \\(c:I\\to\\mathbb R\\) tending to zero outside finite subsets such that \\(\\lVert\\Psi_w(i,j)\\rVert_p\\leq c(j)\\) for all states \\(i,j\\).</p>",
+    "proof": "<p>Write \\(w=u(d)\\) with \\(d\\) its final digit. By <a href=\"#X006696N00015\">the word estimate</a> choose \\(C\\geq0\\) bounding all entries of \\(\\Psi_u\\). Let \\(b(j)\\) be the column bound of the machine. By <a href=\"#X006696N00022\">concatenation</a> and <a href=\"#X006696N00016\">the singleton identity</a>,</p><div class=\"formula\">\\(\\Psi_w(i,j)=\\sum_m\\Psi_u(i,m)\\psi_d(m,j).\\)</div><p>For each \\(i,j\\) we have \\(b(j)\\geq0\\) from the norm bound on \\(\\psi_d(i,j)\\). The <a href=\"#X003761N00012\">pairing estimate</a> gives \\(\\lVert\\Psi_w(i,j)\\rVert_p\\leq Cb(j)\\). This defines a bound tending to zero as required.</p>"
+  },
+  {
+    "id": "X006696N00025",
+    "start": 94,
+    "end": 95,
+    "name": "PCurvatureTheory.Diag.Machine.null_diag",
+    "kind": "Theorem",
+    "title": "Diagonal decay for nonempty words",
+    "body": "<p>For any nonempty word \\(w\\), the family \\(i\\mapsto\\Psi_w(i,i)\\) is <a href=\"#X003761N00002\">null</a>.</p>",
+    "proof": "<p>By <a href=\"#X006696N00024\">the nonempty word bound</a>, its norms are at most \\(c(i)\\) for a real family tending to zero outside finite sets. Comparison proves the claim. In particular <a href=\"#X003761N00014\">the trace sum converges</a>.</p>"
+  },
+  {
+    "id": "X006696N00026",
+    "start": 99,
+    "end": 101,
+    "name": "PCurvatureTheory.Diag.Machine.Integral.automatic",
+    "kind": "Theorem",
+    "title": "An automatic array from recursive columns",
+    "body": "<p>Let \\(\\sigma\\) be finite and \\(M\\) an <a href=\"#X003765N00005\">integral machine</a>. Suppose \\(F\\) assigns a column to each word with \\(F(\\varnothing)\\) bounded and \\(F(dw)(i)=\\sum_j\\psi_d(i,j)F(w)(j)\\) for every \\(d,w,i\\). Suppose \\(v\\) is a null row and \\(f:\\mathbb N^\\sigma\\to\\mathbb C_p\\) satisfies</p><div class=\"formula\">\\(f(\\nu(w))=\\sum_i v(i)F(w)(i)\\)</div><p>for every word \\(w\\). Then \\(f\\) is <a href=\"#X003765N00006\">automatic</a>.</p>",
+    "proof": "<p>Use the given machine and row \\(v\\), taking initial column \\(\\ell=F(\\varnothing)\\). By <a href=\"#X006696N00021\">uniqueness of the run</a> the column \\(F(w)\\) equals \\(R_\\ell(w)\\). Expanding <a href=\"#X006696N00017\">this run</a> in the displayed identity gives the two state sums in the definition. The required bounds and integrality hold by hypothesis.</p>"
+  },
+  {
+    "id": "X006696N00027",
+    "start": 103,
+    "end": 106,
+    "name": "PCurvatureTheory.Diag.Machine.Integral.states",
+    "kind": "Theorem",
+    "title": "Automaticity of individual states",
+    "body": "<p>Let \\(\\sigma\\) be finite and let \\(M\\) be an <a href=\"#X003765N00005\">integral machine</a> with state set \\(I\\). Suppose functions \\(F_i:\\mathbb N^\\sigma\\to\\mathbb C_p\\) satisfy a uniform bound on \\(\\lVert F_i(0)\\rVert_p\\) and</p><div class=\"formula\">\\(F_i(d+pN)=\\sum_{j\\in I}\\psi_d(i,j)F_j(N)\\)</div><p>for all states \\(i\\), digit vectors \\(d\\) and \\(N\\in\\mathbb N^\\sigma\\). Then each \\(F_i\\) is <a href=\"#X003765N00006\">automatic</a>.</p>",
+    "proof": "<p>Attach to a word \\(w\\) the column \\(F_j(\\nu(w))\\) indexed by \\(j\\). The <a href=\"#X006696N00001\">initial value</a> gives boundedness at the empty word and <a href=\"#X006696N00002\">the prefixed digit identity</a> turns the given relation into the recursion on words. Fix \\(i\\). The row \\(v(j)=\\delta_{ij}\\) is <a href=\"#X003761N00008\">null</a> and its pairing with the column extracts \\(F_i(\\nu(w))\\). Apply <a href=\"#X006696N00026\">the recursive criterion</a>.</p>"
+  }
+]

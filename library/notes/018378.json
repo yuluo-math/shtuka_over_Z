@@ -1,0 +1,262 @@
+[
+  {
+    "id": "X018378N00001",
+    "start": 13,
+    "end": 13,
+    "name": "PCurvatureTheory.thin",
+    "kind": "Definition",
+    "title": "A weight for the higher prime powers in a factorial",
+    "body": "<p>For \\(n\\in\\mathbf N\\) define</p><div class=\"formula\">\\(t(n)=\\prod_{\\substack{p\\le n\\\\p\\ \\mathrm{prime}}}p^{\\lfloor n/(p(p-1))\\rfloor}.\\)</div><p>The exponent is chosen to control the contribution of powers \\(p^2,p^3,\\ldots\\) to \\(n!\\) after removing the first contribution \\(\\lfloor n/p\\rfloor\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018378N00002",
+    "start": 15,
+    "end": 15,
+    "name": "PCurvatureTheory.thin_pos",
+    "kind": "Theorem",
+    "title": "Positivity of the weight",
+    "body": "<p>For every \\(n\\in\\mathbf N\\) the <a href=\"#X018378N00001\">weight</a> satisfies \\(t(n)&gt;0\\).</p>",
+    "proof": "<p>Every prime is positive, hence so is each power in the product. An empty product equals one.</p>"
+  },
+  {
+    "id": "X018378N00003",
+    "start": 17,
+    "end": 25,
+    "name": "PCurvatureTheory.factorization_thin",
+    "kind": "Theorem",
+    "title": "Prime exponents of the weight",
+    "body": "<p>For each prime \\(p\\) and \\(n\\in\\mathbf N\\), the exponent of \\(p\\) in the <a href=\"#X018378N00001\">weight</a> is</p><div class=\"formula\">\\(v_p(t(n))=\\left\\lfloor\\frac{n}{p(p-1)}\\right\\rfloor.\\)</div>",
+    "proof": "<p>All factors are nonzero, so the exponent is the sum of their exponents at \\(p\\). The factor for every prime \\(q\\ne p\\) contributes zero, and for \\(p\\le n\\) the factor at \\(p\\) gives the indicated exponent. If \\(p&gt;n\\), then \\(p(p-1)\\ge p&gt;n\\) and the formula gives zero, as required for an absent factor.</p>"
+  },
+  {
+    "id": "X018378N00004",
+    "start": 27,
+    "end": 30,
+    "name": "PCurvatureTheory.thin_mul_dvd",
+    "kind": "Theorem",
+    "title": "Multiplicative divisibility of the weights",
+    "body": "<p>For all \\(m,n\\in\\mathbf N\\), the <a href=\"#X018378N00001\">weight</a> satisfies \\(t(m)t(n)\\mid t(m+n)\\).</p>",
+    "proof": "<p>By <a href=\"#X018378N00002\">positivity</a> it suffices to compare exponents at all primes. For \\(d=p(p-1)\\) the <a href=\"#X018378N00003\">exponent formula</a> gives</p><div class=\"formula\">\\(v_p(t(m)t(n))=\\lfloor m/d\\rfloor+\\lfloor n/d\\rfloor\\le\\lfloor(m+n)/d\\rfloor=v_p(t(m+n)),\\)</div><p>as desired.</p>"
+  },
+  {
+    "id": "X018378N00005",
+    "start": 32,
+    "end": 34,
+    "name": "PCurvatureTheory.thin_dvd_thin",
+    "kind": "Theorem",
+    "title": "Increasing the index of a weight",
+    "body": "<p>For \\(m,n\\in\\mathbf N\\) with \\(m\\le n\\) one has \\(t(m)\\mid t(n)\\) for the <a href=\"#X018378N00001\">weight</a>.</p>",
+    "proof": "<p>Write \\(n=m+k\\). First \\(t(m)\\mid t(m)t(k)\\), then use <a href=\"#X018378N00004\">multiplicative divisibility</a>.</p>"
+  },
+  {
+    "id": "X018378N00006",
+    "start": 36,
+    "end": 53,
+    "name": "PCurvatureTheory.exists_thin_le",
+    "kind": "Theorem",
+    "title": "An exponential bound for the weights",
+    "body": "<p>There is a natural number \\(C\\) such that the <a href=\"#X018378N00001\">weight</a> satisfies \\(t(n)\\le C^n\\) for every \\(n\\ge 0\\).</p>",
+    "proof": "<p>The series \\(L=\\sum_{r\\ge 1}4r^{-3/2}\\) converges by the \\(p\\)-series test. Choose a natural number \\(C\\ge\\exp L\\). For \\(p\\ge 2\\) we have \\(p-1\\ge p/2\\) and \\(\\log p\\le p^{1/2}/(1/2)\\). Therefore</p><div class=\"formula\">\\(\\log\\!\\left(p^{\\lfloor n/(p(p-1))\\rfloor}\\right)\\le\\frac{n}{p(p/2)}\\,2\\sqrt p=4np^{-3/2}.\\)</div><p>Exponentiate, multiply over primes \\(p\\le n\\) and use nonnegativity of the summands to bound the finite sum by \\(L\\). This gives \\(t(n)\\le\\exp(nL)\\le C^n\\).</p>"
+  },
+  {
+    "id": "X018378N00007",
+    "start": 55,
+    "end": 59,
+    "name": "PCurvatureTheory.Den.factorization_factorial_le",
+    "kind": "Theorem",
+    "title": "The factorial exponent beyond the first multiple count",
+    "body": "<p>For every prime \\(p\\) and every \\(n\\ge 0\\),</p><div class=\"formula\">\\(v_p(n!)\\le v_p(t(n))+\\lfloor n/p\\rfloor,\\)</div><p>where \\(t\\) is the <a href=\"#X018378N00001\">weight</a>.</p>",
+    "proof": "<p>Set \\(m=\\lfloor n/p\\rfloor\\). Only the multiples \\(p,2p,\\ldots,mp\\) contribute to \\(v_p(n!)\\), so \\(v_p(n!)=m+v_p(m!)\\). By the factorial valuation bound \\(v_p(m!)\\le\\lfloor m/(p-1)\\rfloor\\), obtained by bounding the sum \\(\\sum_{r\\ge 1}\\lfloor m/p^r\\rfloor\\) by \\(m/(p-1)\\). The last floor is \\(\\lfloor n/(p(p-1))\\rfloor\\), the <a href=\"#X018378N00003\">exponent</a> of \\(p\\) in \\(t(n)\\).</p>"
+  },
+  {
+    "id": "X018378N00008",
+    "start": 61,
+    "end": 61,
+    "name": "PCurvatureTheory.AlmostIntegral",
+    "kind": "Definition",
+    "title": "Almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. A series \\(y\\in K[[X]]\\) is called almost integral here if there is a positive integer \\(M\\) such that</p><div class=\"formula\">\\(M^{n+1}t(n)[X^n]y\\quad\\text{is integral over }\\mathbf Z\\quad(n\\ge 0),\\)</div><p>with \\(t\\) the <a href=\"#X018378N00001\">weight</a>. The extra power of \\(M\\) permits a denominator also at \\(n=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018378N00009",
+    "start": 66,
+    "end": 71,
+    "name": "PCurvatureTheory.AlmostIntegral.add",
+    "kind": "Theorem",
+    "title": "Sums of almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. If \\(y,z\\in K[[X]]\\) are <a href=\"#X018378N00008\">almost integral</a>, then so is \\(y+z\\).</p>",
+    "proof": "<p>Take witnesses \\(M,N\\) for \\(y,z\\). The denominator \\((MN)^{n+1}t(n)\\) is divisible by each of \\(M^{n+1}t(n)\\) and \\(N^{n+1}t(n)\\). By <a href=\"#X016050N00002\">increasing denominators</a> the two coefficients become integral with this common factor, so their sum does too.</p>"
+  },
+  {
+    "id": "X018378N00010",
+    "start": 73,
+    "end": 75,
+    "name": "PCurvatureTheory.AlmostIntegral.neg",
+    "kind": "Theorem",
+    "title": "Negatives of almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. If \\(y\\in K[[X]]\\) is <a href=\"#X018378N00008\">almost integral</a>, then so is \\(-y\\).</p>",
+    "proof": "<p>Use the same positive integer \\(M\\). Each scaled coefficient of \\(-y\\) is the negative of an integral element and hence integral.</p>"
+  },
+  {
+    "id": "X018378N00011",
+    "start": 77,
+    "end": 85,
+    "name": "PCurvatureTheory.AlmostIntegral.mul",
+    "kind": "Theorem",
+    "title": "Products of almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. If \\(y,z\\in K[[X]]\\) are <a href=\"#X018378N00008\">almost integral</a>, then so is \\(yz\\).</p>",
+    "proof": "<p>Take witnesses \\(M,N\\) for \\(y,z\\). For each \\(a+b=n\\), <a href=\"#X018378N00004\">multiplicative divisibility</a> gives \\(t(n)=c\\,t(a)t(b)\\) with \\(c\\in\\mathbf N\\). Thus</p><div class=\"formula\">\\((MN)^{n+1}t(n)=M^{a+1}t(a)N^{b+1}t(b)\\,cM^bN^a.\\)</div><p>By the <a href=\"#X016050N00003\">denominator product rule</a> this clears the product \\(([X^a]y)([X^b]z)\\). The <a href=\"#X016050N00004\">finite sum rule</a> applies to all terms of the convolution at \\(n\\), proving that \\(MN\\) works.</p>"
+  },
+  {
+    "id": "X018378N00012",
+    "start": 87,
+    "end": 89,
+    "name": "PCurvatureTheory.AlmostIntegral.coe",
+    "kind": "Theorem",
+    "title": "Polynomials as almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. A polynomial \\(f\\in K[X]\\) with all coefficients algebraic over \\(\\mathbf Z\\) is <a href=\"#X018378N00008\">almost integral</a> as a power series.</p>",
+    "proof": "<p>By the <a href=\"#X016050N00010\">polynomial denominator lemma</a> choose \\(M&gt;0\\) clearing all coefficients. The integer \\(M^{n+1}t(n)\\) is a multiple of \\(M\\) by \\(M^nt(n)\\), so <a href=\"#X016050N00002\">divisibility</a> proves integrality after the required scaling in every degree.</p>"
+  },
+  {
+    "id": "X018378N00013",
+    "start": 91,
+    "end": 91,
+    "name": "PCurvatureTheory.AlmostIntegral.inv",
+    "kind": "Theorem",
+    "title": "Inverting an almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. For an <a href=\"#X018378N00008\">almost integral</a> series \\(y\\in K[[X]]\\), its inverse series \\(y^{-1}\\) is almost integral, using zero as the inverse when \\(y(0)=0\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X016050N00021\">weighted inversion lemma</a> with \\(t\\) as in <a href=\"#X018378N00001\">the weight definition</a>. Its two hypotheses follow from <a href=\"#X018378N00002\">positivity at zero</a> and <a href=\"#X018378N00004\">multiplicative divisibility</a>.</p>"
+  },
+  {
+    "id": "X018378N00014",
+    "start": 93,
+    "end": 97,
+    "name": "PCurvatureTheory.AlmostIntegral.smallDenominators",
+    "kind": "Theorem",
+    "title": "Almost integral series have small denominators",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. Every <a href=\"#X018378N00008\">almost integral</a> series \\(y\\in K[[X]]\\) has <a href=\"#X006672N00002\">small denominators</a>.</p>",
+    "proof": "<p>Choose the witness \\(M\\) and the <a href=\"#X018378N00006\">exponential bound</a> \\(t(n)\\le C^n\\). Take \\(D_n=M^nt(n)\\), <a href=\"#X018378N00002\">positive</a> and at most \\((MC)^n\\). For \\(k&lt;n\\), \\(M^{k+1}\\mid M^n\\) and \\(t(k)\\mid t(n)\\) by <a href=\"#X018378N00005\">monotonicity for divisibility</a>. Thus <a href=\"#X016050N00002\">increasing the denominator</a> shows that \\(D_n[X^k]y\\) is integral over \\(\\mathbf Z\\) for every such \\(k\\).</p>"
+  },
+  {
+    "id": "X018378N00015",
+    "start": 100,
+    "end": 106,
+    "name": "PCurvatureTheory.AlmostIntegral.subring",
+    "kind": "Definition",
+    "title": "The subring of almost integral series",
+    "body": "<p>Let \\(K\\) be a characteristic zero field. Write \\(\\mathcal B_K\\) for the subring of \\(K[[X]]\\) consisting of <a href=\"#X018378N00008\">almost integral</a> series. It contains zero and one by the <a href=\"#X018378N00012\">polynomial case</a>, and closure follows from the results on <a href=\"#X018378N00009\">sums</a>, <a href=\"#X018378N00010\">negation</a> and <a href=\"#X018378N00011\">products</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018378N00016",
+    "start": 113,
+    "end": 148,
+    "name": "PCurvatureTheory.Sys.Flat.exists_higher",
+    "kind": "Theorem",
+    "title": "A weighted integral bound for the divided higher matrices",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). There is a positive integer \\(C\\) such that for every \\(n,k\\ge 0\\) and \\(i,j\\in I\\),</p><div class=\"formula\">\\(\\frac{C^n t(n)}{n!}[X^k](H_n(q,A))_{ij}\\quad\\text{is integral over }\\mathbf Z,\\)</div><p>with \\(t\\) the <a href=\"#X018378N00001\">weight</a>.</p>",
+    "proof": "<p>Choose \\(M&gt;0\\) by <a href=\"#X013655N00016\">arithmeticity</a>, clearing the coefficients of \\(q,A\\) and \\(q(0)^{-1}\\) and making \\(M^nH_n\\) integral in every degree. Let \\(N&gt;0\\) be a flatness witness, so for every prime \\(p\\), each coefficient of \\(N^pH_p\\) is \\(p\\) times an integral element. We use \\(C=MNM\\).</p><p>Fix \\(x=[X^k](H_n)_{ij}\\). By the <a href=\"#X016050N00006\">valuation criterion</a> it suffices to show \\(C^nt(n)x/n!\\in V\\) for every valuation subring \\(V\\) of \\(K\\). Take the <a href=\"#X016050N00007\">prime</a> \\(p\\) for which natural factors prime to \\(p\\) can be cancelled in \\(V\\). Write \\(n!=p^v b\\) with \\(v=v_p(n!)\\) and \\(p\\nmid b\\). It is enough to prove</p><div class=\"formula\">\\(C^nt(n)x\\in p^v V,\\)</div><p>since this says that \\(b\\) times the required quotient belongs to \\(V\\).</p><p>If \\(p\\mid MN\\), the factorial bound \\(v\\le\\lfloor n/(p-1)\\rfloor\\le n\\) gives \\(p^v\\mid (MN)^n\\). Since \\(M^nx\\) is integral, it belongs to \\(V\\), proving the inclusion.</p><p>Suppose next that \\(p\\nmid MN\\). Every element made integral by \\(M\\) is in \\(V\\) by cancellation. Thus \\(q,A\\) lift coefficientwise to polynomials over \\(V\\), and \\(q(0)^{-1}\\) lies there too. The lifts give a system over \\(V\\), whose higher matrices map to \\(H_n\\) by <a href=\"#X009080N00011\">coefficient change</a>. For a coefficient \\(a\\) of \\(H_p\\), write \\(N^pa=p c\\) with \\(c\\) integral. Then \\(c/N^p\\in V\\) by cancellation, so \\(a=p(c/N^p)\\) in \\(V\\). This is <a href=\"#X003755N00002\">zero curvature</a> at \\(p\\) for the lifted system. The <a href=\"#X011374N00004\">prime power divisibility theorem</a> gives \\(x=p^{\\lfloor n/p\\rfloor}z\\) for some \\(z\\in V\\). By the <a href=\"#X018378N00007\">factorial estimate</a>,</p><div class=\"formula\">\\(p^v\\mid t(n)p^{\\lfloor n/p\\rfloor}.\\)</div><p>Multiplying by \\(C^n z\\) proves the inclusion in the second case as well. The choice of \\(C\\) was independent of \\(V\\) and of all indices.</p>"
+  },
+  {
+    "id": "X018378N00017",
+    "start": 150,
+    "end": 156,
+    "name": "PCurvatureTheory.Sys.Flat.exists_fund",
+    "kind": "Theorem",
+    "title": "A common weighted bound for the fundamental matrix",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). Some positive integer \\(C\\) makes \\(C^n t(n)[X^n](F_S)_{ij}\\) integral over \\(\\mathbf Z\\) for all \\(n\\ge 0\\) and \\(i,j\\in I\\), where \\(t\\) is the <a href=\"#X018378N00001\">weight</a>.</p>",
+    "proof": "<p>Choose \\(M\\) making \\(Mq(0)^{-1}\\) integral by <a href=\"#X013655N00016\">the denominator theorem</a>, and let \\(N\\) give the <a href=\"#X018378N00016\">divided higher matrix bound</a>. By the <a href=\"#X016050N00022\">coefficient formula</a>,</p><div class=\"formula\">\\((MN)^nt(n)[X^n](F_S)_{ij}=(Mq(0)^{-1})^n\\frac{N^nt(n)}{n!}[X^0](H_n)_{ij}.\\)</div><p>Both factors are integral, so \\(C=MN\\) works simultaneously for all entries.</p>"
+  },
+  {
+    "id": "X018378N00018",
+    "start": 158,
+    "end": 211,
+    "name": "PCurvatureTheory.Sys.flat_of_X_pow_mul",
+    "kind": "Theorem",
+    "title": "Recovering flatness after a common power of the variable",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00001\">system</a> over a characteristic zero field \\(K\\) with finite index set \\(I\\). Suppose \\(S\\) is <a href=\"#X006672N00006\">arithmetic</a> and there is an integer \\(e\\ge 0\\) such that \\(X^e(F_S)_{ij}\\) is <a href=\"#X018378N00008\">almost integral</a> for every \\(i,j\\). Then \\(S\\) is <a href=\"#X006672N00007\">flat</a>.</p>",
+    "proof": "<p>Write \\(d=d_S\\), \\(F=F_S\\). Choose the <a href=\"#X013655N00016\">arithmetic denominator</a> \\(M&gt;0\\) and a positive witness \\(N_{ij}\\) for each \\(X^eF_{ij}\\). Put</p><div class=\"formula\">\\(B=M\\left(\\prod_{i,j}N_{ij}\\right)(d+e+2)!.\\)</div><p>We will use \\(BM\\) as flatness witness. Fix a prime \\(p\\) and a coefficient \\(x=[X^k](H_p)_{ij}\\). If \\(p\\mid B\\), write \\(B^p=p c\\) with \\(c\\in\\mathbf N\\). Then \\((BM)^px=p(c M^px)\\) and \\(cM^px\\) is integral.</p><p>Assume \\(p\\nmid B\\). It suffices to prove \\(M^p x/p\\) integral, since we can then multiply by \\(B^p\\). Use the <a href=\"#X016050N00006\">valuation criterion</a> and take any valuation subring \\(V\\) with its <a href=\"#X016050N00007\">cancellation prime</a> \\(\\ell\\). If \\(\\ell\\nmid p\\), cancel \\(p\\) using \\(M^p x\\in V\\). Otherwise \\(\\ell=p\\), and we will prove \\(x/p\\in V\\) directly.</p><p>Since \\(p\\nmid B\\) we have \\(d+e+2&lt;p\\) by the factorial factor. For \\(n\\le pd+p\\) we have \\(n+e\\le p(d+1+e)&lt;p(p-1)\\). Hence the <a href=\"#X018378N00003\">exponent formula</a> shows \\(p\\nmid t(n+e)\\). Also \\(p\\nmid N_{ij}\\). The almost integral bound at \\(n+e\\) gives</p><div class=\"formula\">\\(N_{ij}^{n+e+1}t(n+e)[X^n]F_{ij}\\in V.\\)</div><p>Cancelling the integer shows that all coefficients of \\(F\\) through degree \\(pd+p\\) belong to \\(V\\). As \\(p\\nmid M\\), cancellation also places all coefficients of \\(q\\) in \\(V\\), and the convolution formula inductively gives the same for every \\(q^m\\).</p><p>Now let \\(H=(p-1)!B_p(S)\\), with \\(B_p(S)\\) the <a href=\"#X011374N00005\">divided matrix</a>. Thus \\(H=H_p/p\\) as a series matrix. By the <a href=\"#X016050N00020\">degree bound</a>, its coefficients above \\(pd\\) vanish. The <a href=\"#X011374N00006\">divided derivative identity</a> gives</p><div class=\"formula\">\\(H=(p-1)!q^pD^{[p]}F-H(F-1).\\)</div><p>Fix a row \\(i\\). By strong induction on \\(k\\le pd\\) we prove membership in \\(V\\) of \\([X^k]H_{ij}\\) for all \\(j\\). In the first term each required <a href=\"#X011374N00001\">Hasse coefficient</a> has the form \\(\\binom{a+p}p[X^{a+p}]F_{ij}\\) with \\(a\\le k\\), hence is in \\(V\\) by the preceding bound. All coefficients of \\(q^p\\) lie in \\(V\\) as well. In the convolution for \\(H(F-1)\\), a term of degree zero from \\(F-1\\) vanishes by <a href=\"#X009080N00029\">normalization</a>. Each other term uses an entry of \\(H\\) of degree strictly less than \\(k\\), covered by induction, and a coefficient of \\(F-1\\) of degree at most \\(k\\), already in \\(V\\). This proves the induction including \\(k=0\\). We have obtained \\(x/p\\in V\\), finishing the valuation test and the proof of flatness.</p>"
+  },
+  {
+    "id": "X018378N00019",
+    "start": 213,
+    "end": 216,
+    "name": "PCurvatureTheory.Sys.flat_iff",
+    "kind": "Theorem",
+    "title": "A series criterion for flatness",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00001\">system</a> over a characteristic zero field \\(K\\) with finite index set \\(I\\). The system \\(S\\) is <a href=\"#X006672N00007\">flat</a> exactly when it is <a href=\"#X006672N00006\">arithmetic</a> and all entries of \\(F_S\\) are <a href=\"#X018378N00008\">almost integral</a>.</p>",
+    "proof": "<p>Flatness gives arithmeticity and <a href=\"#X018378N00017\">a uniform bound</a> with scaling \\(M^nt(n)\\). Multiplication by the additional integer \\(M\\) gives the required \\(M^{n+1}t(n)\\) by <a href=\"#X016050N00002\">divisibility</a>. Conversely apply <a href=\"#X018378N00018\">the shifted series criterion</a> with \\(e=0\\) to the assumed almost integral entries.</p>"
+  },
+  {
+    "id": "X018378N00020",
+    "start": 218,
+    "end": 218,
+    "name": "PCurvatureTheory.Sys.Flat.isG",
+    "kind": "Theorem",
+    "title": "Flat systems are \\(G\\)-systems",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). Then \\(S\\) is a <a href=\"#X006672N00008\">\\(G\\)-system</a>.</p>",
+    "proof": "<p>By the <a href=\"#X018378N00019\">series criterion</a>, \\(S\\) is arithmetic and all its fundamental entries are almost integral. Each therefore has <a href=\"#X018378N00014\">small denominators</a>, as required.</p>"
+  },
+  {
+    "id": "X018378N00021",
+    "start": 220,
+    "end": 230,
+    "name": "PCurvatureTheory.Sys.Flat.within",
+    "kind": "Theorem",
+    "title": "Flatness inherited from a polynomial span",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). Suppose \\(T\\) is an <a href=\"#X006672N00006\">arithmetic system</a> over \\(K\\) indexed by a finite set \\(J\\) and lies <a href=\"#X009080N00033\">within</a> \\(S\\). Then \\(T\\) is flat.</p>",
+    "proof": "<p>By the <a href=\"#X018378N00019\">series criterion</a> all entries of \\(F_S\\) lie in the <a href=\"#X018378N00015\">subring</a> \\(\\mathcal B_K\\) of almost integral series. This subring <a href=\"#X018378N00012\">contains polynomials</a> with algebraic coefficients. Apply the <a href=\"#X016050N00023\">algebraic multiplier theorem</a> to get a nonzero polynomial \\(d\\) with algebraic coefficients and \\(d(F_T)_{ij}\\in\\mathcal B_K\\) for all \\(i,j\\).</p><p>Factor \\(d=X^m f\\) using the multiplicity of the root zero, so \\(f(0)\\ne 0\\). As \\([X^k]f=[X^{k+m}]d\\) all coefficients of \\(f\\) are algebraic, whence \\(f\\) and <a href=\"#X018378N00013\">its inverse</a> lie in \\(\\mathcal B_K\\). The inverse is genuine since \\(f(0)\\ne 0\\). By <a href=\"#X018378N00011\">multiplicative closure</a>,</p><div class=\"formula\">\\(X^m(F_T)_{ij}=f^{-1}d(F_T)_{ij}\\in\\mathcal B_K.\\)</div><p>Use <a href=\"#X018378N00018\">the shifted series criterion</a> with this common \\(m\\).</p>"
+  },
+  {
+    "id": "X018378N00022",
+    "start": 232,
+    "end": 237,
+    "name": "PCurvatureTheory.Sys.Flat.sum",
+    "kind": "Theorem",
+    "title": "Flatness of a direct sum",
+    "body": "<p>Let \\(S,T\\) be <a href=\"#X006672N00007\">flat systems</a> over a characteristic zero field \\(K\\) on finite sets \\(I,J\\). Their <a href=\"#X011376N00003\">direct sum</a> is flat.</p>",
+    "proof": "<p>Both inputs are arithmetic with almost integral fundamental entries by the <a href=\"#X018378N00019\">series criterion</a>, and the sum is <a href=\"#X016050N00014\">arithmetic</a>. Its <a href=\"#X011376N00012\">fundamental matrix</a> has the two input matrices as diagonal blocks and zero off the diagonal. The latter entries belong to the <a href=\"#X018378N00015\">subring</a> of almost integral series as well. Apply the criterion again.</p>"
+  },
+  {
+    "id": "X018378N00023",
+    "start": 239,
+    "end": 245,
+    "name": "PCurvatureTheory.Sys.Flat.dual",
+    "kind": "Theorem",
+    "title": "Flatness of the dual system",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). Its <a href=\"#X011376N00004\">dual system</a> is flat.</p>",
+    "proof": "<p>The dual is <a href=\"#X016050N00015\">arithmetic</a>. By the <a href=\"#X018378N00019\">series criterion</a>, \\(F=F_S\\) has entries in the <a href=\"#X018378N00015\">subring</a> of almost integral series, so <a href=\"#X016050N00019\">the determinant and adjugate</a> do as well. Since \\(F\\) is <a href=\"#X009080N00030\">invertible</a>, its determinant is a unit and its constant term is nonzero. Its ring inverse thus agrees with its series inverse and is <a href=\"#X018378N00013\">almost integral</a>. The <a href=\"#X011376N00013\">dual fundamental matrix</a> satisfies</p><div class=\"formula\">\\((F_{S^\\vee})_{ij}=(\\det F)^{-1}\\operatorname{adj}(F)_{ji}.\\)</div><p>Each entry belongs to the same subring, proving flatness by the criterion.</p>"
+  },
+  {
+    "id": "X018378N00024",
+    "start": 247,
+    "end": 249,
+    "name": "PCurvatureTheory.Sys.Flat.tensor",
+    "kind": "Theorem",
+    "title": "Flatness of a tensor product",
+    "body": "<p>Let \\(S,T\\) be <a href=\"#X006672N00007\">flat systems</a> over a characteristic zero field \\(K\\) on finite sets \\(I,J\\). Their <a href=\"#X011376N00005\">tensor product</a> is flat.</p>",
+    "proof": "<p>The <a href=\"#X018378N00019\">series criterion</a> supplies arithmeticity and almost integrality for each input. The tensor product is <a href=\"#X016050N00018\">arithmetic</a>, and its <a href=\"#X011376N00014\">fundamental matrix</a> has entries \\((F_S)_{ij}(F_T)_{ab}\\). These are almost integral by <a href=\"#X018378N00011\">closure under products</a>, so the criterion applies to the tensor product.</p>"
+  },
+  {
+    "id": "X018378N00025",
+    "start": 251,
+    "end": 260,
+    "name": "PCurvatureTheory.Sys.Flat.shift",
+    "kind": "Theorem",
+    "title": "Flatness after algebraic translation",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). If \\(a\\in K\\) is algebraic over \\(\\mathbf Z\\) and \\(q(a)\\) a unit, then the <a href=\"#X011376N00006\">translated system</a> \\(S_a\\) is flat.</p>",
+    "proof": "<p>Choose \\(N&gt;0\\) with \\(Na\\) integral by <a href=\"#X016050N00005\">the single denominator lemma</a>, and let \\(M\\) witness flatness of \\(S\\). The translated system is <a href=\"#X016050N00016\">arithmetic</a>. Fix a prime \\(p\\) and an entry \\(P=(H_p(q,A))_{ij}\\). Since \\(p\\ne 0\\) in \\(K\\), flatness says that \\((M^p/p)[X^k]P\\) is integral for all \\(k\\). The <a href=\"#X016050N00020\">degree bound</a> is \\(pd_S\\), so the <a href=\"#X016050N00008\">Taylor coefficient estimate</a> gives</p><div class=\"formula\">\\(N^{pd_S}(M^p/p)[X^k]P(X+a)\\quad\\text{integral over }\\mathbf Z.\\)</div><p>The <a href=\"#X009080N00013\">higher matrices commute with translation</a>. Multiplying the displayed expression by \\(p\\) therefore shows that \\(N^{d_S}M\\) witnesses flatness at every prime for \\(S_a\\).</p>"
+  },
+  {
+    "id": "X018378N00026",
+    "start": 262,
+    "end": 271,
+    "name": "PCurvatureTheory.Sys.Flat.expand",
+    "kind": "Theorem",
+    "title": "Flatness under a power substitution",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00007\">flat system</a> over a characteristic zero field \\(K\\) on a finite set \\(I\\). For each positive integer \\(n\\), the <a href=\"#X011376N00007\">expanded system</a> \\(S^{(n)}\\) is flat.</p>",
+    "proof": "<p>The expanded system is <a href=\"#X016050N00017\">arithmetic</a>. Fix an entry \\(y\\) of \\(F_S\\) and its almost integrality witness \\(M\\) from the <a href=\"#X018378N00019\">series criterion</a>. The corresponding <a href=\"#X011376N00015\">expanded entry</a> is \\(y(X^n)\\). At index \\(k\\) its coefficient is zero if \\(n\\nmid k\\). Otherwise it equals \\([X^{k/n}]y\\), and \\(k/n\\le k\\). By <a href=\"#X018378N00005\">weight divisibility</a> we obtain</p><div class=\"formula\">\\(M^{k/n+1}t(k/n)\\mid M^{k+1}t(k).\\)</div><p>Hence <a href=\"#X016050N00002\">increasing the denominator</a> proves the same witness works for the expanded entry. The series criterion finishes the proof.</p>"
+  }
+]

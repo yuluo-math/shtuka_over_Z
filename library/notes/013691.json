@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X013691N00001",
+    "start": 10,
+    "end": 10,
+    "name": "PCurvatureTheory.Hull.Discs.le_exp",
+    "kind": "Lemma",
+    "title": "A linear factor absorbed by an exponential",
+    "body": "<p>For every \\(x\\in\\mathbb R\\), \\(x\\le e^x\\).</p>",
+    "proof": "<p>Use the tangent-line estimate \\(1+x\\le e^x\\) and \\(x\\le1+x\\).</p>"
+  },
+  {
+    "id": "X013691N00002",
+    "start": 12,
+    "end": 13,
+    "name": "PCurvatureTheory.Hull.Discs.pow_le_exp",
+    "kind": "Lemma",
+    "title": "A uniform exponential bound for powers",
+    "body": "<p>If \\(x\\ge0\\) and \\(k\\le n\\) are natural exponents, then \\(x^k\\le e^{xn}\\).</p>",
+    "proof": "<p>By <a href=\"#X013691N00001\">the linear estimate</a>, \\(0\\le x\\le e^x\\), so \\(x^k\\le(e^x)^k=e^{xk}\\). Since \\(x\\ge0\\) and \\(k\\le n\\), monotonicity gives the result.</p>"
+  },
+  {
+    "id": "X013691N00003",
+    "start": 15,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.Discs.exists_denominator",
+    "kind": "Lemma",
+    "title": "An integer denominator for a finite set",
+    "body": "<p>For any finite set \\(S\\) in a number field \\(F\\) there is a positive integer \\(D\\) such that \\(Dx\\) is integral over \\(\\mathbb Z\\) for every \\(x\\in S\\).</p>",
+    "proof": "<p>Every element of \\(F\\) is algebraic over \\(\\mathbb Q\\), hence satisfies a nonzero polynomial over \\(\\mathbb Z\\) by clearing rational denominators. Multiplying the element by the leading coefficient gives an algebraic integer, as follows by multiplying a degree \\(n\\) equation with leading coefficient \\(a\\) by \\(a^{n-1}\\). Taking a common nonzero integer multiple \\(y\\) of these finitely many leading coefficients gives integral \\(yx\\) for all \\(x\\in S\\). Take \\(D=\\lvert y\\rvert\\). A change of sign preserves integrality.</p>"
+  },
+  {
+    "id": "X013691N00004",
+    "start": 24,
+    "end": 38,
+    "name": "PCurvatureTheory.Hull.Discs.coeff_aff",
+    "kind": "Lemma",
+    "title": "Coefficients of an affine power",
+    "body": "<p>Let \\(D,a,\\rho\\in F\\) with \\(Da,D\\rho\\) integral. For \\(p,q\\in\\mathbb N\\) put \\(c_{pq}=[X^q](a+\\rho X)^p\\). Then \\(D^p c_{pq}\\) is integral and</p><div class=\"formula\">\\(H(c_{pq})\\le(H(a)+H(\\rho))^p,\\)</div><p>where \\(H\\) denotes the house.</p>",
+    "proof": "<p>For \\(p=0\\) the coefficients are one or zero, so both conclusions hold. With the convention \\(c_{p,-1}=0\\), multiplication by \\(a+\\rho X\\) gives \\(c_{p+1,q}=a c_{pq}+\\rho c_{p,q-1}\\). Multiplication by \\(D^{p+1}\\) expresses this as a sum of the integral products \\((Da)(D^p c_{pq})\\) and \\((D\\rho)(D^p c_{p,q-1})\\) by induction. For the house, the triangle inequality and submultiplicativity bound the next coefficient by \\((H(a)+H(\\rho))(H(a)+H(\\rho))^p\\). This also covers \\(q=0\\) since the omitted coefficient is zero.</p>"
+  },
+  {
+    "id": "X013691N00005",
+    "start": 40,
+    "end": 46,
+    "name": "PCurvatureTheory.Hull.Discs.digits_aff",
+    "kind": "Lemma",
+    "title": "Bounds for affine substitution matrices",
+    "body": "<p>Suppose \\(D,Da,D\\rho\\) are integral in the number field \\(F\\). For every \\(n\\ge0\\) the <a href=\"#X011406N00002\">affine matrix</a> satisfies</p><div class=\"formula\">\\(\\operatorname{Digits}\\big(D^n,e^{(1+H(a)+H(\\rho))n},A_n(a,\\rho)\\big).\\)</div>",
+    "proof": "<p>For a column \\(p&lt;n\\) the <a href=\"#X013691N00004\">coefficient estimate</a> clears entries by \\(D^p\\). The extra factor \\(D^{n-p}\\) is integral. By <a href=\"#X013691N00002\">the power bound</a> each entry has house at most \\(e^{(H(a)+H(\\rho))n}\\). The <a href=\"#X011405N00009\">entrywise criterion</a> multiplies this bound by \\(n\\) for a row. Since <a href=\"#X013691N00001\">the linear factor</a> is at most \\(e^n\\), the displayed estimate follows.</p>"
+  },
+  {
+    "id": "X013691N00006",
+    "start": 48,
+    "end": 54,
+    "name": "PCurvatureTheory.Hull.Discs.digits_rem",
+    "kind": "Lemma",
+    "title": "Bounds for a remainder matrix",
+    "body": "<p>If \\(D,Da\\) are integral in \\(F\\), then for all \\(M,n\\in\\mathbb N\\),</p><div class=\"formula\">\\(\\operatorname{Digits}\\big((D^2)^M,e^{(2H(a)+4)M},R_M(a,n)\\big).\\)</div>",
+    "proof": "<p>By <a href=\"#X011406N00026\">the zero remainder formula</a> and <a href=\"#X011405N00014\">the diagonal criterion</a>, \\(R_M(0,n)\\) has denominator and row bound one. By <a href=\"#X011406N00023\">affine transport</a> with unit dilation,</p><div class=\"formula\">\\(R_M(a,n)=A_M(-a,1)R_M(0,n)A_M(a,1).\\)</div><p>Each affine factor satisfies <a href=\"#X013691N00005\">the affine estimate</a> with denominator \\(D^M\\) and row bound \\(e^{(H(a)+2)M}\\) since \\(H(-a)=H(a)\\) and \\(H(1)=1\\). Multiplying the three <a href=\"#X011405N00020\">bounds</a> proves the claim.</p>"
+  },
+  {
+    "id": "X013691N00007",
+    "start": 56,
+    "end": 59,
+    "name": "PCurvatureTheory.Hull.Discs.digits_boole",
+    "kind": "Lemma",
+    "title": "A matrix with at most one unit per row",
+    "body": "<p>For a relation \\(P(q,p)\\) with finitely many possible columns, assume \\(P(q,p)\\) and \\(P(q,p')\\) imply \\(p=p'\\). The matrix \\(A_{qp}=\\mathbf1_{P(q,p)}\\) over \\(F\\) satisfies \\(\\operatorname{Digits}(1,1,A)\\).</p>",
+    "proof": "<p>All entries are zero or one, hence integral. In each row the sum of houses counts the columns satisfying \\(P\\) by <a href=\"#X011405N00003\">the zero</a> and <a href=\"#X011405N00004\">unit</a> formulas. This count is at most one by uniqueness.</p>"
+  },
+  {
+    "id": "X013691N00008",
+    "start": 61,
+    "end": 62,
+    "name": "PCurvatureTheory.Hull.Discs.digits_shift",
+    "kind": "Lemma",
+    "title": "The bound for a shift",
+    "body": "<p>For every \\(M,n,k\\ge0\\), \\(\\operatorname{Digits}(1,1,S_{M,n}(k))\\) over \\(F\\).</p>",
+    "proof": "<p>By <a href=\"#X011406N00003\">the shift formula</a>, the entry in row \\(q\\) and column \\(p\\) is one if \\(q=k+p\\) and zero otherwise. For fixed \\(q\\) this determines at most one \\(p\\), so <a href=\"#X013691N00007\">the sparse matrix estimate</a> applies.</p>"
+  },
+  {
+    "id": "X013691N00009",
+    "start": 64,
+    "end": 66,
+    "name": "PCurvatureTheory.Hull.Discs.digits_transpose",
+    "kind": "Lemma",
+    "title": "The bound for the transpose of a shift",
+    "body": "<p>For every \\(M,n,k\\ge0\\), \\(\\operatorname{Digits}(1,1,S_{M,n}(k)^{\\mathsf T})\\) over \\(F\\).</p>",
+    "proof": "<p>The transpose has row \\(p\\) and column \\(q\\) entry equal to one exactly when \\(q=k+p\\), by <a href=\"#X011406N00003\">the shift definition</a>. This determines at most one column per row. Apply <a href=\"#X013691N00007\">the sparse matrix estimate</a>.</p>"
+  },
+  {
+    "id": "X013691N00010",
+    "start": 68,
+    "end": 84,
+    "name": "PCurvatureTheory.Hull.Discs.abs_choose_le",
+    "kind": "Lemma",
+    "title": "A bound for binomial coefficients with integer upper index",
+    "body": "<p>Let \\(t,u\\in\\mathbb R\\) satisfy \\(t\\ge1\\), \\(u\\ge0\\) and \\(t+u\\le tu\\). For every \\(e\\ge0\\) integral and every \\(j\\in\\mathbb Z\\),</p><div class=\"formula\">\\(\\left\\lvert\\binom je\\right\\rvert\\le t^{\\lvert j\\rvert}u^e.\\)</div>",
+    "proof": "<p>Induct on \\(e\\). At \\(e=0\\) use \\(1\\le t^{\\lvert j\\rvert}\\). At \\(e+1\\) the coefficient with upper index zero vanishes. Starting there, induct separately along the positive and negative integers. For \\(j\\ge0\\), Pascal's formula and both induction bounds give</p><div class=\"formula\">\\(\\left\\lvert\\binom{j+1}{e+1}\\right\\rvert\\le t^j u^e+t^j u^{e+1}\\le t^{j+1}u^{e+1},\\)</div><p>since \\(1+u\\le t+u\\le tu\\). In the other direction solve Pascal's formula for \\(\\binom{-j-1}{e+1}=\\binom{-j}{e+1}-\\binom{-j-1}e\\). Thus</p><div class=\"formula\">\\(\\left\\lvert\\binom{-j-1}{e+1}\\right\\rvert\\le t^j u^{e+1}+t^{j+1}u^e\\le t^{j+1}u^{e+1}\\)</div><p>by \\(t+u\\le tu\\). This proves the induction for every integer index.</p>"
+  },
+  {
+    "id": "X013691N00011",
+    "start": 86,
+    "end": 101,
+    "name": "PCurvatureTheory.Hull.Discs.coeff_power",
+    "kind": "Lemma",
+    "title": "Coefficient bounds for truncated binomial powers",
+    "body": "<p>For each \\(\\varepsilon&gt;0\\) there exists \\(c\\ge0\\) such that for all \\(n,q\\in\\mathbb N\\), \\(j\\in\\mathbb Z\\) the coefficient \\(b=[X^q]P_n(j)\\) of <a href=\"#X011406N00004\">the truncated power</a> is integral over \\(\\mathbb Z\\) in \\(F\\) and satisfies</p><div class=\"formula\">\\(H(b)\\le e^{\\varepsilon\\lvert j\\rvert+cn}.\\)</div>",
+    "proof": "<p>Take \\(t=e^\\varepsilon&gt;1\\) and \\(u=t/(t-1)&gt;0\\), so \\(t+u=tu\\). By <a href=\"#X013691N00004\">the affine coefficient estimate</a> with \\(D=1\\), \\(a=-1\\), \\(\\rho=1\\), every coefficient of \\((X-1)^e\\) is integral of house at most \\(2^e\\). The integer factor \\(\\binom je\\) has house its absolute value. Thus the coefficient of each summand of \\(P_n(j)\\) is integral and by <a href=\"#X013691N00010\">the binomial bound</a> has house at most</p><div class=\"formula\">\\(t^{\\lvert j\\rvert}(2u)^e\\le e^{\\varepsilon\\lvert j\\rvert+2un}\\qquad(e&lt;n),\\)</div><p>using <a href=\"#X013691N00002\">the power estimate</a>. Add the \\(n\\) integral contributions, use the triangle inequality for their houses and <a href=\"#X013691N00001\">bound \\(n\\) by \\(e^n\\)</a>. This gives \\(c=1+2u\\).</p>"
+  },
+  {
+    "id": "X013691N00012",
+    "start": 103,
+    "end": 108,
+    "name": "PCurvatureTheory.Hull.Discs.digits_turn",
+    "kind": "Lemma",
+    "title": "Row bounds for consecutive truncated powers",
+    "body": "<p>For every \\(\\varepsilon&gt;0\\) there is \\(c\\ge0\\) such that for every \\(n\\in\\mathbb N\\), \\(j\\in\\mathbb Z\\),</p><div class=\"formula\">\\(\\operatorname{Digits}\\big(1,e^{\\varepsilon\\lvert j\\rvert+cn},T_n(j)\\big).\\)</div>",
+    "proof": "<p>Take \\(c_0\\) from <a href=\"#X013691N00011\">the coefficient estimate</a>. In column \\(p&lt;n\\) of <a href=\"#X011406N00005\">the matrix</a> the argument is \\(j+p\\), of absolute value at most \\(\\lvert j\\rvert+n\\). Thus all entries are integral with house at most \\(e^{\\varepsilon(\\lvert j\\rvert+n)+c_0n}\\). Passing to <a href=\"#X011405N00009\">the row bound</a> costs a factor \\(n\\le e^n\\). Take \\(c=1+\\varepsilon+c_0\\).</p>"
+  },
+  {
+    "id": "X013691N00013",
+    "start": 110,
+    "end": 118,
+    "name": "PCurvatureTheory.Hull.Discs.digits_band",
+    "kind": "Lemma",
+    "title": "A uniform bound for all band matrices",
+    "body": "<p>There is \\(c\\in\\mathbb R\\) such that for all \\(M,k,l\\in\\mathbb N\\) the <a href=\"#X006685N00002\">band matrix</a> mapped to \\(F\\) satisfies \\(\\operatorname{Digits}(1,e^{cM},B_M(k,l))\\).</p>",
+    "proof": "<p>Use <a href=\"#X013691N00011\">the coefficient estimate</a> at \\(\\varepsilon=1\\) with constant \\(c_0\\). By <a href=\"#X011406N00034\">the band formula</a>, the entry in row \\(q\\) and column \\(p\\) is zero for \\(q&lt;k\\). Otherwise it is a coefficient of \\(P_u(p-k)\\) with \\(u=\\max(0,\\min(l,M)-k)\\le M\\). Since \\(k\\le q&lt;M\\) and \\(p&lt;M\\), \\(\\lvert p-k\\rvert\\le M\\). The entry is therefore integral with house at most \\(e^{M+c_0M}\\), and the bound holds also in the zero case. The <a href=\"#X011405N00009\">row estimate</a> contributes a factor \\(M\\le e^M\\). Hence \\(c=2+c_0\\) works.</p>"
+  }
+]

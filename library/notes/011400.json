@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X011400N00001",
+    "start": 11,
+    "end": 11,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.value",
+    "kind": "Definition",
+    "title": "Evaluation of a coefficient array",
+    "body": "<p>Let \\(\\sigma\\) be finite and \\(M\\in\\mathbb N\\). With <a href=\"#X003745N00001\">exponents</a> \\(k\\in D_M\\) put \\(z^k=\\prod_{s\\in\\sigma}z_s^{k_s}\\) for \\(z\\in\\mathbb C^\\sigma\\). For \\(x\\in\\mathbb C^{D_M}\\) define</p><div class=\"formula\">\\(V_z(x)=\\sum_{k\\in D_M}x_k z^k.\\)</div><p>This evaluates the finite array as the coefficients of a polynomial with separate bounds on the exponents.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011400N00002",
+    "start": 13,
+    "end": 15,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.discNorm",
+    "kind": "Definition",
+    "title": "The seminorm on a closed polydisc",
+    "body": "<p>Given \\(c\\in\\mathbb C^\\sigma\\) and \\(r\\in\\mathbb R^\\sigma\\), write \\(P(c,r)=\\prod_s\\overline B(c_s,r_s)\\). Define \\(\\lVert x\\rVert_{c,r}\\) on \\(\\mathbb C^{D_M}\\) by pulling back the supremum norm on \\(C(P(c,r),\\mathbb C)\\) under \\(x\\mapsto(z\\mapsto V_z(x))\\).</p>",
+    "proof": "<p>Each monomial is continuous on the product of closed balls. Their finite linear combination defines a continuous function by <a href=\"#X011400N00001\">the evaluation formula</a>, and the dependence on \\(x\\) is linear. The product is compact, so the supremum norm of this continuous function is finite. Pulling the norm back by the linear map gives a seminorm.</p>"
+  },
+  {
+    "id": "X011400N00003",
+    "start": 19,
+    "end": 22,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.discNorm_le",
+    "kind": "Lemma",
+    "title": "Testing the polydisc seminorm pointwise",
+    "body": "<p>For \\(u\\ge0\\) and \\(x\\in\\mathbb C^{D_M}\\),</p><div class=\"formula\">\\(\\lVert x\\rVert_{c,r}\\le u\\quad\\Longleftrightarrow\\quad \\lvert V_z(x)\\rvert\\le u\\quad\\text{for every }z\\text{ with }\\lvert z_s-c_s\\rvert\\le r_s\\text{ for all }s.\\)</div>",
+    "proof": "<p>By <a href=\"#X011400N00002\">the definition</a>, a nonnegative upper bound on the supremum norm is equivalent to that bound at every point of the product of closed balls. Giving a point of that product is equivalent to giving a complex vector satisfying the displayed coordinate conditions. The function at that point is \\(V_z(x)\\) by expansion of the linear combination.</p>"
+  },
+  {
+    "id": "X011400N00004",
+    "start": 24,
+    "end": 24,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.le_discNorm",
+    "kind": "Lemma",
+    "title": "Point evaluation is bounded by the seminorm",
+    "body": "<p>For \\(z\\in P(c,r)\\) and every coefficient array \\(x\\) of width \\(M\\), \\(\\lvert V_z(x)\\rvert\\le\\lVert x\\rVert_{c,r}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X011400N00003\">the pointwise criterion</a> with the nonnegative bound \\(u=\\lVert x\\rVert_{c,r}\\) and the tautological seminorm inequality. Evaluate at \\(z\\).</p>"
+  },
+  {
+    "id": "X011400N00005",
+    "start": 26,
+    "end": 48,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.norm_le_of_value",
+    "kind": "Lemma",
+    "title": "Recovering coefficients on the unit torus",
+    "body": "<p>If \\(M&gt;0\\), \\(x\\in\\mathbb C^{D_M}\\) and \\(u\\in\\mathbb R\\) satisfy \\(\\lvert V_z(x)\\rvert\\le u\\) whenever \\(\\lvert z_s\\rvert=1\\) for every \\(s\\), then \\(\\lVert x\\rVert_\\infty\\le u\\).</p>",
+    "proof": "<p>Choose a primitive \\(M\\)th root of unity \\(\\zeta\\) in \\(\\mathbb C\\). It is nonzero and has modulus one. For \\(0\\le a,b&lt;M\\) the geometric series gives</p><div class=\"formula\">\\(\\sum_{l=0}^{M-1}(\\zeta^a/\\zeta^b)^l=M\\delta_{ab}.\\)</div><p>Indeed, the ratio equals one when \\(a=b\\), and otherwise it is a nontrivial \\(M\\)th root by primitivity, so the sum vanishes. For \\(l\\in D_M\\) write \\(z(l)_s=\\zeta^{l_s}\\), and put \\(d=\\#\\sigma\\). For each \\(q\\in D_M\\), expanding and factoring finite sums gives</p><div class=\"formula\">\\(\\sum_{l\\in D_M}\\frac{V_{z(l)}(x)}{z(l)^q}=\\sum_{p\\in D_M}x_p\\prod_{s\\in\\sigma}\\sum_{a=0}^{M-1}(\\zeta^{p_s}/\\zeta^{q_s})^a=M^d x_q.\\)</div><p>Every denominator has modulus one, so the left side has modulus at most \\(M^d u\\). Cancel \\(M^d&gt;0\\) and take the supremum over the nonempty exponent set.</p>"
+  },
+  {
+    "id": "X011400N00006",
+    "start": 50,
+    "end": 57,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.norm_value_le",
+    "kind": "Lemma",
+    "title": "Bounding evaluation by the coefficient norm",
+    "body": "<p>Let \\(u\\ge0\\) and \\(\\lvert z_s\\rvert\\le e^u\\) for every \\(s\\). For \\(d=\\#\\sigma\\) and \\(x\\in\\mathbb C^{D_M}\\) one has</p><div class=\"formula\">\\(\\lvert V_z(x)\\rvert\\le M^d e^{duM}\\lVert x\\rVert_\\infty.\\)</div>",
+    "proof": "<p>In <a href=\"#X011400N00001\">the finite sum</a> each coefficient has modulus at most \\(\\lVert x\\rVert_\\infty\\). Also \\(\\lvert z_s\\rvert^{k_s}\\le(e^u)^M\\) because \\(k_s&lt;M\\) and \\(e^u\\ge1\\). Taking the product over \\(d\\) variables and applying the triangle inequality to the \\(M^d\\) terms gives the estimate.</p>"
+  },
+  {
+    "id": "X011400N00007",
+    "start": 59,
+    "end": 59,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.expo",
+    "kind": "Definition",
+    "title": "Exponent vectors as monomial indices",
+    "body": "<p>For \\(k\\in D_M\\) let \\(\\nu(k)\\) be the finitely supported map \\(\\sigma\\to\\mathbb N\\) with \\(\\nu(k)(s)=k_s\\). Every function on the finite set \\(\\sigma\\) has finite support, so these vectors can index monomials in the multivariable polynomial ring.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011400N00008",
+    "start": 61,
+    "end": 61,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.poly",
+    "kind": "Definition",
+    "title": "The polynomial represented by an array",
+    "body": "<p>To a complex coefficient array \\(x\\in\\mathbb C^{D_M}\\) associate the polynomial</p><div class=\"formula\">\\(P_x=\\sum_{k\\in D_M} x_k X^{\\nu(k)}\\in\\mathbb C[X_s:s\\in\\sigma],\\)</div><p>using <a href=\"#X011400N00007\">the monomial indices</a>. This makes degree and coefficient constraints accessible directly from the array.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011400N00009",
+    "start": 63,
+    "end": 65,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.coeff_poly",
+    "kind": "Lemma",
+    "title": "Coefficients at recorded exponents",
+    "body": "<p>For \\(x\\in\\mathbb C^{D_M}\\) and \\(k\\in D_M\\) one has \\([X^{\\nu(k)}]P_x=x_k\\).</p>",
+    "proof": "<p>The equality \\(\\nu(l)=\\nu(k)\\) is equivalent to equality of the natural exponent at every coordinate, hence to \\(l=k\\). In <a href=\"#X011400N00008\">the defining sum</a> the coefficient at \\(\\nu(k)\\) therefore receives only the contribution \\(x_k\\).</p>"
+  },
+  {
+    "id": "X011400N00010",
+    "start": 67,
+    "end": 69,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.exists_expo",
+    "kind": "Lemma",
+    "title": "All nonzero coefficients are recorded",
+    "body": "<p>If \\([X^\\mu]P_x\\ne0\\), then \\(\\mu=\\nu(l)\\) for some \\(l\\in D_M\\).</p>",
+    "proof": "<p>If no such \\(l\\) existed, every monomial in <a href=\"#X011400N00008\">the sum for \\(P_x\\)</a> would contribute zero to the coefficient at \\(\\mu\\). Adding the contributions contradicts the hypothesis.</p>"
+  },
+  {
+    "id": "X011400N00011",
+    "start": 71,
+    "end": 71,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.eval_poly",
+    "kind": "Lemma",
+    "title": "Evaluation agrees with the array formula",
+    "body": "<p>For \\(z\\in\\mathbb C^\\sigma\\) and \\(x\\in\\mathbb C^{D_M}\\) one has \\(P_x(z)=V_z(x)\\).</p>",
+    "proof": "<p>Evaluation carries each monomial \\(x_k X^{\\nu(k)}\\) to \\(x_k\\prod_s z_s^{k_s}\\) by <a href=\"#X011400N00007\">the exponent definition</a>. Summing <a href=\"#X011400N00008\">the polynomial expansion</a> gives <a href=\"#X011400N00001\">the array value</a>.</p>"
+  },
+  {
+    "id": "X011400N00012",
+    "start": 73,
+    "end": 79,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.exists_poly",
+    "kind": "Lemma",
+    "title": "Representing a polynomial by a finite array",
+    "body": "<p>Let \\(f\\in\\mathbb C[X_s:s\\in\\sigma]\\) satisfy \\(\\deg_{X_s}f&lt;M\\) for every \\(s\\). Then \\(f=P_x\\) for some \\(x\\in\\mathbb C^{D_M}\\).</p>",
+    "proof": "<p>Take \\(x_k=[X^{\\nu(k)}]f\\). If \\([X^\\mu]f\\ne0\\), each \\(\\mu_s\\) is at most the degree of \\(f\\) in \\(X_s\\) and hence less than \\(M\\). Thus \\(\\mu=\\nu(k)\\) for a bounded index. If \\([X^\\mu]P_x\\ne0\\) the same conclusion follows from <a href=\"#X011400N00010\">support containment</a>. At every such exponent <a href=\"#X011400N00009\">coefficient recovery</a> gives equal coefficients for \\(f\\) and \\(P_x\\). At the other exponents both are zero, so the polynomials agree.</p>"
+  },
+  {
+    "id": "X011400N00013",
+    "start": 81,
+    "end": 107,
+    "name": "PCurvatureTheory.Hull.Boxes.Body.mem_body",
+    "kind": "Lemma",
+    "title": "A finite coefficient description of the body",
+    "body": "<p>Take a <a href=\"#X003745N00002\">box</a> \\(B\\) with finite variable set \\(\\sigma\\), a complex test matrix \\(A\\) and integers \\(N,W,M\\ge0\\) with \\(W\\le M\\) and \\(d_{js}N&lt;M\\) for every \\(j,s\\). A jet \\(x\\in J_W(\\mathbb C)\\) belongs to <a href=\"#X003745N00003\">the body</a> \\(\\mathcal B_B(A,W,N)\\) precisely when there are arrays \\(f_j\\in\\mathbb C^{D_M}\\) satisfying</p><div class=\"formula\">\\(f_j(k)\\ne0\\ \\Longrightarrow\\ k_s\\le d_{js}N\\ \\text{for every }s,\\qquad \\lVert f_j\\rVert_\\infty\\le S^N,\\)</div><div class=\"formula\">\\(\\left\\lVert\\sum_j A_{ij}f_j\\right\\rVert_{c_i,r_i}\\le M_i^N\\quad(i\\in I),\\qquad x=\\rho_{W,M}\\big((\\mu,k)\\mapsto f_{o(\\mu)}(k)\\big),\\)</div><p>where \\(c_i,r_i,M_i\\) are the centers, radii and bounds of the tests.</p>",
+    "proof": "<p>For any family of arrays, <a href=\"#X011400N00011\">evaluation</a> and interchange of finite sums give \\(V_z(\\sum_j A_{ij}f_j)=\\sum_j A_{ij}P_{f_j}(z)\\). Also, \\(W\\le M\\) implies <a href=\"#X009086N00002\">restriction</a> reads exactly the coefficients \\([X^{\\nu(k)}]P_{f_{o(\\mu)}}\\) for \\(k\\in D_W\\), by <a href=\"#X011400N00009\">coefficient recovery</a> at the same integer exponents.</p><p>Given polynomial witnesses, their degrees are strictly below \\(M\\), so <a href=\"#X011400N00012\">represent them</a> as \\(P_{f_j}\\). Every nonzero coefficient has its exponents bounded by the separate degrees. Reading the coefficient bounds at the recorded monomials gives \\(\\lVert f_j\\rVert_\\infty\\le S^N\\). The test bounds imply the seminorm inequalities by <a href=\"#X011400N00003\">the pointwise criterion</a>, and the selected coefficients give the required restriction.</p><p>Conversely take \\(P_{f_j}\\) as witnesses. Every nonzero coefficient is recorded by <a href=\"#X011400N00010\">support containment</a>, so its exponent in each variable is at most \\(\\lfloor d_{js}N\\rfloor\\). Taking the maximum over the support gives the required degree bound. The same coefficient has modulus at most \\(\\lVert f_j\\rVert_\\infty\\), and the bound holds also at zero coefficients. By <a href=\"#X011400N00004\">pointwise control</a> the seminorm inequalities imply every test bound. The restriction identity verifies the output entries.</p>"
+  }
+]

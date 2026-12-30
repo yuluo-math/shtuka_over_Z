@@ -5,8 +5,8 @@
     "end": 18,
     "name": "PCurvatureTheory.Trace.stretch",
     "kind": "Definition",
-    "title": "Stretching the exponents of a series",
-    "body": "<p>For natural Q the coefficient of Xᵏ in the stretched series is the coefficient of X<sup>k/Q</sup> in f if Q divides k, and zero otherwise. For Q &gt; 0 this is f(X<sup>Q</sup>).</p>",
+    "title": "Stretching exponents",
+    "body": "<p>Let \\(R\\) be a commutative ring, \\(Q\\ge0\\) and \\(f=\\sum_{k\\ge0}f_kX^k\\in R[[X]]\\). Define the stretched series \\(E_Qf\\) by</p><div class=\"formula\">\\([X^k]E_Q f=\\begin{cases}f_{k/Q}&amp;Q\\mid k,\\\\0&amp;Q\\nmid k.\\end{cases}\\)</div><p>When \\(Q&gt;0\\) this inserts \\(Q-1\\) zeros between successive coefficients and gives \\(f(X^Q)\\). For \\(Q=0\\) the convention \\(0/0=0\\) for natural number division leaves just \\(f_0\\).</p>",
     "proof": ""
   },
   {
@@ -15,9 +15,9 @@
     "end": 23,
     "name": "PCurvatureTheory.Trace.cartier",
     "kind": "Definition",
-    "title": "The Cartier operator on one progression",
-    "body": "<p>For a commutative coefficient ring R and natural Q,a, define an R-linear endomorphism C<sub>Q,a</sub> of R[[X]] by taking from f the coefficients with indices Qk + a as k ranges over the natural numbers.</p>",
-    "proof": "<p>At a fixed index k the required identities for addition and scalar multiplication are exactly the corresponding coefficient identities of the input series at Qk + a. Equality at every coefficient proves linearity.</p>"
+    "title": "Cartier extraction along a progression",
+    "body": "<p>For \\(Q,a\\ge0\\) and a commutative ring \\(R\\), let \\(C_{Q,a}\\) be the \\(R\\)-linear endomorphism of \\(R[[X]]\\) defined by</p><div class=\"formula\">\\(C_{Q,a}\\left(\\sum_{m\\ge0}f_mX^m\\right)=\\sum_{k\\ge0}f_{Qk+a}X^k.\\)</div><p>This selects a progression of coefficients. The offset \\(a\\) is unrestricted.</p>",
+    "proof": "<p>The coefficient of index \\(Qk+a\\) of \\(f+g\\) is \\(f_{Qk+a}+g_{Qk+a}\\), and that of \\(cf\\) is \\(cf_{Qk+a}\\). These are the required linearity identities at every output index \\(k\\).</p>"
   },
   {
     "id": "X009100N00003",
@@ -25,9 +25,59 @@
     "end": 26,
     "name": "PCurvatureTheory.Trace.coeff_cartier",
     "kind": "Theorem",
-    "title": "Reading a coefficient after applying Cartier",
-    "body": "<p>For natural Q,a,k and a series f, the coefficient of Xᵏ in <a href=\"#X009100N00002\">C<sub>Q,a</sub>f</a> is the coefficient of X<sup>Qk+a</sup> in f.</p>",
-    "proof": "<p>Evaluate the defining series at the index k.</p>"
+    "title": "Coefficients after Cartier extraction",
+    "body": "<p>For \\(Q,a,k\\ge0\\) and any series \\(f\\in R[[X]]\\) over a commutative ring, \\([X^k]C_{Q,a}f=[X^{Qk+a}]f\\).</p>",
+    "proof": "<p>Read the coefficient of index \\(k\\) in the <a href=\"#X009100N00002\">defining power series</a>, where its value is prescribed at index \\(Qk+a\\) of the original series.</p>"
+  },
+  {
+    "id": "X009100N00004",
+    "start": 28,
+    "end": 29,
+    "name": "PCurvatureTheory.Trace.dwork",
+    "kind": "Definition",
+    "title": "The Dwork operator on rows",
+    "body": "<p>For a finite set \\(\\iota\\), a commutative ring \\(R\\), a matrix \\(g\\in M_\\iota(R[[X]])\\) and \\(Q,a\\ge0\\), define \\(D_{Q,a}(g)\\) on rows over \\(R[[X]]\\) by first multiplying on the right by \\(g\\) and then applying <a href=\"#X009100N00002\">Cartier extraction</a> in each coordinate. Right multiplication is linear over the series ring, hence over \\(R\\), and Cartier extraction is \\(R\\)-linear. Their composite is therefore an \\(R\\)-linear endomorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00005",
+    "start": 31,
+    "end": 32,
+    "name": "PCurvatureTheory.Trace.dwork_apply",
+    "kind": "Theorem",
+    "title": "Coordinates of the Dwork operator",
+    "body": "<p>With <a href=\"#X009100N00004\">the preceding data</a>, for every row \\(h\\) and \\(j\\in\\iota\\) one has</p><div class=\"formula\">\\(\\bigl(D_{Q,a}(g)h\\bigr)_j=C_{Q,a}((hg)_j)=C_{Q,a}\\left(\\sum_i h_i g_{ij}\\right).\\)</div>",
+    "proof": "<p>The \\(j\\)th coordinate after right multiplication is the product of \\(h\\) with column \\(j\\). Applying the coordinatewise operator gives the displayed formula.</p>"
+  },
+  {
+    "id": "X009100N00006",
+    "start": 34,
+    "end": 34,
+    "name": "PCurvatureTheory.Trace.tensor",
+    "kind": "Definition",
+    "title": "A finite tensor product of matrices",
+    "body": "<p>For a finite set \\(J\\), a commutative ring \\(R\\) and matrices \\(M_j\\) with rows indexed by \\(\\iota\\) and columns by \\(\\kappa\\), define the tensor matrix by</p><div class=\"formula\">\\(\\left(\\bigotimes_{j\\in J}M_j\\right)_{a,b}=\\prod_{j\\in J}(M_j)_{a(j),b(j)},\\qquad a:J\\to\\iota,\\quad b:J\\to\\kappa.\\)</div><p>Function indices record one choice in each factor. Commutativity makes the product independent of any ordering of \\(J\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00007",
+    "start": 36,
+    "end": 40,
+    "name": "PCurvatureTheory.Trace.Represents",
+    "kind": "Definition",
+    "title": "Representing an endomorphism modulo a submodule",
+    "body": "<p>Let \\(E\\) be a module over a commutative ring \\(R\\), \\(u\\) an \\(R\\)-linear endomorphism, \\(N,M\\) submodules and \\(\\kappa\\) a finite set. A family \\((v_a)_{a\\in\\kappa}\\) in \\(E\\) and a matrix \\(B\\) over \\(R\\) represent \\(u\\) modulo \\(N\\) on \\(M\\) if</p><div class=\"formula\">\\(\\langle v_a:a\\in\\kappa\\rangle+N=M,\\qquad\\sum_a c_av_a\\in N\\ \\Longrightarrow\\ c=0\\quad(c\\in R^\\kappa),\\)</div><div class=\"formula\">\\(u(v_a)-\\sum_bB_{ab}v_b\\in N\\qquad(a\\in\\kappa).\\)</div><p>The first two conditions give a basis of \\(M/N\\). The third specifies the images of these representatives in the row convention. To obtain an induced endomorphism on the quotient one must also know that \\(u\\) preserves \\(N\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00008",
+    "start": 47,
+    "end": 51,
+    "name": "PCurvatureTheory.Trace.poles",
+    "kind": "Definition",
+    "title": "The pole filtration",
+    "body": "<p>Let \\(K\\) be a field and \\(q\\in K[X]\\). Put \\(d_q=\\deg q+1\\), using natural degree with \\(\\deg0=0\\). For \\(n\\ge0\\) let \\(\\mathcal P_n(q)\\subseteq K[[X]]\\) consist of the series \\(f\\) satisfying</p><div class=\"formula\">\\([X^k](q^nf)=0\\qquad(k\\ge d_qn).\\)</div><p>Each condition is the kernel of a \\(K\\)-linear functional, so their intersection is a subspace. When \\(q(0)\\ne0\\), these series are exactly the expansions of fractions \\(P/q^n\\) with all coefficients of \\(P\\) in degrees below \\(d_qn\\). In particular \\(\\mathcal P_0(q)=0\\).</p>",
+    "proof": ""
   },
   {
     "id": "X009100N00009",
@@ -35,8 +85,8 @@
     "end": 55,
     "name": "PCurvatureTheory.Trace.nabla",
     "kind": "Definition",
-    "title": "The row-vector connection on formal series",
-    "body": "<p>For a <a href=\"#X006672N00001\">system</a> over a field K with finite index set and row h of series in K[[X]], let ∇h be the sum of the entrywise derivative and right multiplication by q⁻¹A. It is K-linear.</p>",
+    "title": "The connection on row vectors",
+    "body": "<p>Let \\(S=(q,A)\\) be a <a href=\"#X006672N00001\">system</a> over a field \\(K\\) with finite index set \\(\\iota\\). On rows \\(h\\in K[[X]]^\\iota\\) put</p><div class=\"formula\">\\(\\nabla h=h'+h(q^{-1}A).\\)</div><p>Here \\(q^{-1}\\) exists in the series ring because \\(q(0)\\) is a unit. Both entrywise differentiation and right multiplication are \\(K\\)-linear, so their sum is a \\(K\\)-linear endomorphism. The plus sign is the one obtained on differentiating \\(hY\\) for a matrix with \\(qY'=AY\\).</p>",
     "proof": ""
   },
   {
@@ -45,9 +95,9 @@
     "end": 58,
     "name": "PCurvatureTheory.Trace.nabla_apply",
     "kind": "Theorem",
-    "title": "The component formula for the row-vector connection",
-    "body": "<p>For a <a href=\"#X006672N00001\">system</a> over K, a row of series h and each index j, one has</p><div class=\"formula\">(∇h)ⱼ = hⱼ′ + ∑ᵢ hᵢ(q⁻¹Aᵢⱼ).</div>",
-    "proof": "<p>Expand the <a href=\"#X009100N00009\">definition of ∇</a> in coordinate j. Right multiplication pairs the row h with the jth column of q⁻¹A.</p>"
+    "title": "Coordinates of the connection",
+    "body": "<p>For a <a href=\"#X006672N00001\">system</a> \\(S=(q,A)\\) over \\(K\\), a row \\(h\\) and every index \\(j\\) in its finite index set,</p><div class=\"formula\">\\((\\nabla h)_j=h_j'+\\sum_i h_i(q^{-1}A_{ij}).\\)</div>",
+    "proof": "<p>Take coordinate \\(j\\) of <a href=\"#X009100N00009\">the row connection</a>. The derivative acts in that coordinate and the right product uses the \\(j\\)th column of \\(q^{-1}A\\).</p>"
   },
   {
     "id": "X009100N00011",
@@ -55,8 +105,8 @@
     "end": 66,
     "name": "PCurvatureTheory.Trace.Unital",
     "kind": "Definition",
-    "title": "Coefficient bounds and a unit constant term",
-    "body": "<p>For a polynomial q over a normed field, every coefficient must have norm at most 1 and its constant coefficient must have norm exactly 1.</p>",
+    "title": "A denominator with unit constant term",
+    "body": "<p>Let \\(K\\) be a normed field. We call \\(q\\in K[X]\\) unital if \\(\\lVert[X^k]q\\rVert\\le1\\) for all \\(k\\ge0\\) and \\(\\lVert q(0)\\rVert=1\\). The second requirement ensures formal invertibility, while the first controls its coefficients.</p>",
     "proof": ""
   },
   {
@@ -66,7 +116,7 @@
     "name": "PCurvatureTheory.Trace.Stable",
     "kind": "Definition",
     "title": "Stability under a power substitution",
-    "body": "<p>A polynomial q over a normed field must satisfy the <a href=\"#X009100N00011\">unit and coefficient bounds</a>. Require the natural number Q to exceed one and have norm less than one in the field. Each coefficient of q(X)<sup>Q</sup> − q(X<sup>Q</sup>) must have norm strictly less than one.</p>",
+    "body": "<p>For a normed field \\(K\\) and \\(Q\\ge0\\), call \\(q\\in K[X]\\) stable at \\(Q\\) if it is <a href=\"#X009100N00011\">unital</a>, \\(Q&gt;1\\), \\(\\lVert Q\\cdot1_K\\rVert&lt;1\\) and</p><div class=\"formula\">\\(\\lVert[X^k](q(X)^Q-q(X^Q))\\rVert&lt;1\\qquad(k\\ge0).\\)</div><p>This measures the discrepancy between taking a power and substituting a power, coefficient by coefficient.</p>",
     "proof": ""
   },
   {
@@ -75,8 +125,8 @@
     "end": 75,
     "name": "PCurvatureTheory.Trace.Apart",
     "kind": "Definition",
-    "title": "A polynomial with separated roots",
-    "body": "<p>The leading coefficient of q must have norm 1. For every two distinct roots s,t in the normed coefficient field, the distance ‖s − t‖ must equal 1.</p>",
+    "title": "Separation of roots",
+    "body": "<p>For a normed field \\(K\\), the separation condition on \\(q\\in K[X]\\) requires its leading coefficient to have norm \\(1\\) and any distinct roots \\(s,t\\) in \\(K\\) to satisfy \\(\\lVert s-t\\rVert=1\\). It controls distances between distinct root values and allows multiplicities.</p>",
     "proof": ""
   },
   {
@@ -85,8 +135,8 @@
     "end": 78,
     "name": "PCurvatureTheory.Trace.Within",
     "kind": "Definition",
-    "title": "A coefficient estimate above a moving cutoff",
-    "body": "<p>Given q, a series f and real ε,b, require that for every pair of natural numbers n,k with k ≥ (deg q + 1)n, the coefficient of Xᵏ in qⁿf has norm at most b exp(−εn). Here deg is the natural polynomial degree.</p>",
+    "title": "Exponential estimates beyond the pole cutoff",
+    "body": "<p>Given \\(q\\in K[X]\\) over a normed field and \\(\\varepsilon,b\\in\\mathbf R\\), write \\(f\\in\\mathcal W_q(\\varepsilon,b)\\) for \\(f\\in K[[X]]\\) satisfying</p><div class=\"formula\">\\(\\lVert[X^k](q^nf)\\rVert\\le b\\exp(-\\varepsilon n)\\qquad(n,k\\ge0,\\ k\\ge d_q n),\\)</div><p>where \\(d_q=\\deg q+1\\). The estimate starts at the same index as the vanishing in the <a href=\"#X009100N00008\">pole filtration</a>. At \\(n=0\\) it bounds every coefficient by \\(b\\).</p>",
     "proof": ""
   },
   {
@@ -95,8 +145,58 @@
     "end": 80,
     "name": "PCurvatureTheory.Trace.Over",
     "kind": "Definition",
-    "title": "Exponential decay relative to q",
-    "body": "<p>A series f satisfies this overconvergence condition if the <a href=\"#X009100N00014\">coefficient estimate</a> holds for some positive ε and some constant b, uniformly in n and k.</p>",
+    "title": "Overconvergence relative to the denominator",
+    "body": "<p>A series \\(f\\) over a normed field \\(K\\) is overconvergent relative to \\(q\\in K[X]\\), written \\(f\\in\\mathcal O_q^\\dagger\\), if \\(f\\in\\mathcal W_q(\\varepsilon,b)\\) for some \\(\\varepsilon&gt;0\\) and some real \\(b\\). The <a href=\"#X009100N00014\">same estimate</a> must hold for all orders \\(n\\) and all indices beyond the corresponding cutoff.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00016",
+    "start": 82,
+    "end": 83,
+    "name": "PCurvatureTheory.Trace.value",
+    "kind": "Definition",
+    "title": "Evaluation by rational approximants",
+    "body": "<p>For a normed field \\(K\\), \\(q\\in K[X]\\), \\(\\alpha\\in K\\) and \\(f\\in K[[X]]\\), form the truncation \\(T_mh=\\sum_{k&lt;m}([X^k]h)X^k\\). The value functional is defined by the limit operation</p><div class=\"formula\">\\(\\operatorname{ev}_{q,\\alpha}(f)=\\lim_{n\\to\\infty}\\frac{(T_{d_q n}(q^nf))(\\alpha)}{q(\\alpha)^n},\\qquad d_q=\\deg q+1.\\)</div><p>These approximants retain the polynomial part below the <a href=\"#X009100N00008\">pole cutoff</a>. The definition uses a total limit operation. Its interpretation as an actual limit requires a convergence proof and ordinary division here requires \\(q(\\alpha)\\ne0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00017",
+    "start": 85,
+    "end": 85,
+    "name": "PCurvatureTheory.Trace.rows",
+    "kind": "Definition",
+    "title": "The subspace of overconvergent rows",
+    "body": "<p>For a normed field \\(K\\), a polynomial \\(q\\) and an index set \\(\\iota\\), define</p><div class=\"formula\">\\(\\mathcal R_q(\\iota)=\\operatorname{span}_K\\{h\\in K[[X]]^\\iota:\\ \\forall i,\\ h_i\\in\\mathcal O_q^\\dagger\\}.\\)</div><p>Taking the span gives a subspace directly, even before proving closure properties for <a href=\"#X009100N00015\">overconvergent series</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00018",
+    "start": 87,
+    "end": 90,
+    "name": "PCurvatureTheory.Trace.Banded",
+    "kind": "Definition",
+    "title": "Operators with bounded pole increase",
+    "body": "<p>For a normed field \\(K\\), a polynomial \\(q\\) and an index set \\(\\iota\\), call a \\(K\\)-linear endomorphism \\(u\\) of \\(K[[X]]^\\iota\\) banded relative to \\(q\\) if the following two estimates hold. First, for some natural \\(c\\) and all \\(n\\),</p><div class=\"formula\">\\(f\\in\\mathcal P_n(q)^\\iota\\ \\Longrightarrow\\ uf\\in\\mathcal P_{n+c}(q)^\\iota.\\)</div><p>Second, for every \\(\\varepsilon&gt;0\\) there exists \\(C\\in\\mathbf R\\) such that whenever \\(n\\ge0\\), \\(f\\in\\mathcal P_n(q)^\\iota\\) and \\(b\\ge0\\) bounds every coefficient of every \\(f_i\\),</p><div class=\"formula\">\\(\\lVert[X^k](uf)_i\\rVert\\le C\\exp(\\varepsilon n)b\\qquad(i\\in\\iota,\\ k\\ge0).\\)</div><p>The increase in <a href=\"#X009100N00008\">pole order</a> is fixed, while the growth estimate is required for arbitrarily small positive exponents.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00019",
+    "start": 93,
+    "end": 93,
+    "name": "PCurvatureTheory.Trace.points",
+    "kind": "Definition",
+    "title": "Fixed points away from the denominator",
+    "body": "<p>Let \\(q\\in K[X]\\) over a normed field and \\(Q\\ge0\\). Define \\(\\mathcal T_q(Q)\\) by taking the finite set of roots in \\(K\\) of \\(X^Q-X\\), forgetting multiplicities and keeping the \\(\\alpha\\) with \\(\\lVert q(\\alpha)\\rVert=1\\). For \\(Q&gt;1\\) this is precisely the set of fixed points of the power map satisfying the unit condition. For \\(Q=1\\) the polynomial is zero and the finite root list is empty by convention.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009100N00020",
+    "start": 97,
+    "end": 98,
+    "name": "PCurvatureTheory.Trace.frobAt",
+    "kind": "Definition",
+    "title": "Frobenius products along a power orbit",
+    "body": "<p>For a series matrix \\(g\\) on a finite index set over a normed field \\(K\\), \\(q\\in K[X]\\), \\(Q,n\\ge0\\) and \\(\\alpha\\in K\\), define</p><div class=\"formula\">\\(F_n(g,\\alpha)=\\prod_{i=0}^{n-1}\\operatorname{ev}_{q,\\alpha^{Q^i}}(g),\\)</div><p>where <a href=\"#X009100N00016\">evaluation</a> is entrywise. The product is ordered from left to right by increasing \\(i\\) because the matrices need not commute. The empty product is the identity.</p>",
     "proof": ""
   },
   {
@@ -105,8 +205,8 @@
     "end": 101,
     "name": "PCurvatureTheory.Trace.Solvable",
     "kind": "Definition",
-    "title": "A solvability bound on all higher matrices",
-    "body": "<p>For a <a href=\"#X006672N00001\">system</a> over a normed field and every ε &gt; 0, there must be a constant C such that the norm of each coefficient of every entry of the <a href=\"#X003755N00001\">nth higher matrix</a> is at most C exp(εn) ‖n!‖. The same C works for every n, entry and coefficient.</p>",
+    "title": "Solvability via divided higher matrices",
+    "body": "<p>For a <a href=\"#X006672N00001\">system</a> \\(S=(q,A)\\) over a normed field \\(K\\) with finite index set, require that for every \\(\\varepsilon&gt;0\\) there is a real \\(C\\) such that for all \\(n,i,j,k\\) the <a href=\"#X003755N00001\">higher matrices</a> satisfy</p><div class=\"formula\">\\(\\lVert[X^k](A_n)_{ij}\\rVert\\le C\\exp(\\varepsilon n)\\lVert n!\\cdot1_K\\rVert.\\)</div><p>This is the solvability condition. In characteristic zero it controls the divided matrices \\(A_n/n!\\) at every positive exponential rate.</p>",
     "proof": ""
   },
   {
@@ -115,8 +215,8 @@
     "end": 106,
     "name": "PCurvatureTheory.Trace.IsFrobenius",
     "kind": "Definition",
-    "title": "A Frobenius matrix for the differential system",
-    "body": "<p>Over a normed field of characteristic zero, let Y be the <a href=\"#X006672N00005\">fundamental matrix</a> of S. Require <a href=\"#X009100N00012\">stability</a> of q under Q and <a href=\"#X009100N00015\">overconvergence</a> relative to q of every entry of the candidate matrix g. Its defining identity is</p><div class=\"formula\">Y(X) g(0) = g(X) Y(X<sup>Q</sup>).</div><p>The constant matrix comes from g on the left, and the <a href=\"#X009100N00001\">power substitution</a> acts on Y on the right.</p>",
+    "title": "Frobenius matrices",
+    "body": "<p>Let \\(S=(q,A)\\) be a system over a normed field \\(K\\) of characteristic zero, \\(Y\\) its <a href=\"#X006672N00005\">fundamental matrix</a>, \\(Q\\ge0\\) and \\(g\\) a square series matrix of the same finite size. The Frobenius condition requires <a href=\"#X009100N00012\">stability</a> at \\(Q\\), <a href=\"#X009100N00015\">overconvergence</a> of every entry of \\(g\\) relative to \\(q\\), and</p><div class=\"formula\">\\(Y(X)g(0)=g(X)Y(X^Q).\\)</div><p>Here \\(g(0)\\) is viewed as a constant matrix of series and the <a href=\"#X009100N00001\">power substitution</a> acts entrywise. The condition imposes no separate invertibility requirement on \\(g\\).</p>",
     "proof": ""
   },
   {
@@ -126,7 +226,7 @@
     "name": "PCurvatureTheory.Trace.IsCrystal",
     "kind": "Definition",
     "title": "The crystal condition",
-    "body": "<p>Over a normed field of characteristic zero, a <a href=\"#X009100N00022\">Frobenius matrix</a> g for the system at Q satisfies the crystal condition when q has <a href=\"#X009100N00013\">separated roots</a>, the system is <a href=\"#X006672N00012\">tame</a>, and its higher matrices satisfy the <a href=\"#X009100N00021\">solvability bound</a>.</p>",
+    "body": "<p>Let \\(S=(q,A)\\) be a system over a normed field of characteristic zero with a <a href=\"#X009100N00022\">Frobenius matrix</a> \\(g\\) at \\(Q\\). The triple \\((S,Q,g)\\) satisfies the crystal condition if \\(q\\) satisfies <a href=\"#X009100N00013\">root separation</a>, \\(S\\) is <a href=\"#X006672N00012\">tame</a> and \\(S\\) satisfies the <a href=\"#X009100N00021\">solvability estimate</a>. The separation and solvability conditions supply the additional local bounds used in pole reduction.</p>",
     "proof": ""
   }
 ]

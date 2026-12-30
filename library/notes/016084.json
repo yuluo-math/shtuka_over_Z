@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X016084N00001",
+    "start": 10,
+    "end": 11,
+    "name": "PCurvatureTheory.Hull.Discs.strip",
+    "kind": "Definition",
+    "title": "Isolating a strip of coefficients by word operations",
+    "body": "<p>Over a field \\(F\\) abbreviate \\(R(b,u)=R_M(b,u)\\) for <a href=\"#X006685N00001\">remainder matrices</a> and \\(B_i=B_M(i,i+n)\\) for <a href=\"#X006685N00002\">band matrices</a> mapped to \\(F\\). For \\(a,\\rho,\\beta\\in F\\) and \\(M,j,k,n\\in\\mathbb N\\) define</p><div class=\"formula\">\\(U_M(a,\\rho,\\beta;j,k,n)=B_k R(\\beta,n)B_j R(a+\\rho,n)\\big(R(a,k+n)-R(a,k)\\big).\\)</div><p>The difference on the right isolates the orders from \\(k\\) through \\(k+n-1\\) in the expansion at \\(a\\). The subsequent remainders and bands express the operation using the permitted letters.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016084N00002",
+    "start": 13,
+    "end": 14,
+    "name": "PCurvatureTheory.Hull.Discs.block",
+    "kind": "Definition",
+    "title": "The change of basis within a strip",
+    "body": "<p>Using <a href=\"#X011406N00002\">affine matrices</a> \\(A=A_n\\) and <a href=\"#X011406N00005\">truncated powers</a> \\(T=T_n\\), put</p><div class=\"formula\">\\(Q(a,\\rho,\\beta;j,k,n)=T(-k)A(0,\\beta^{-1})T(j)A(0,\\beta)T(-j)A(-a/\\rho,\\rho^{-1})T(k).\\)</div><p>This is an \\(n\\) by \\(n\\) matrix over \\(F\\). The parameters \\(j,k\\) may be large even when the strip length \\(n\\) is small. Inverses of zero are interpreted as zero in this definition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016084N00003",
+    "start": 16,
+    "end": 16,
+    "name": "PCurvatureTheory.Hull.Discs.place",
+    "kind": "Definition",
+    "title": "Placing a block in a larger matrix",
+    "body": "<p>For an \\(n\\) by \\(n\\) matrix \\(d\\) over \\(F\\) define</p><div class=\"formula\">\\(\\mathcal P_{M,k}(d)=S_{M,n}(k)\\,d\\,S_{M,n}(k)^{\\mathsf T}.\\)</div><p>The <a href=\"#X011406N00003\">shift</a> places the block at row and column offset \\(k\\), discarding entries outside the ambient width \\(M\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016084N00004",
+    "start": 18,
+    "end": 26,
+    "name": "PCurvatureTheory.Hull.Discs.strip_eq",
+    "kind": "Lemma",
+    "title": "Factoring a strip through affine substitution",
+    "body": "<p>Suppose \\(\\rho,\\beta\\ne0\\), \\(j+n\\le M\\) and \\(k+n\\le M\\). With \\(U=U_M(a,\\rho,\\beta;j,k,n)\\) and \\(Q=Q(a,\\rho,\\beta;j,k,n)\\),</p><div class=\"formula\">\\(U=\\mathcal P_{M,k}(Q)\\big(\\beta^j A_M(a,\\rho)\\big).\\)</div>",
+    "proof": "<p>Write \\(S_i=S_{M,n}(i)\\), \\(A=A_M(a,\\rho)\\), \\(L=R_M(a,k+n)-R_M(a,k)\\) and \\(Z=S_k^{\\mathsf T}A\\). By <a href=\"#X011406N00022\">affine transport</a> with \\(b=0\\) and <a href=\"#X011406N00027\">the interval projection</a>, \\(AL=S_kS_k^{\\mathsf T}A=S_kZ\\). Thus <a href=\"#X011406N00036\">recovery at the translated point</a> gives</p><div class=\"formula\">\\(R_M(a+\\rho,n)L=S_0 A_n(-a/\\rho,\\rho^{-1})T_n(k)Z.\\)</div><p>Multiplication by \\(B_j\\) and <a href=\"#X011406N00035\">the band identity</a> give \\(S_j Z'\\) with \\(Z'=T_n(-j)A_n(-a/\\rho,\\rho^{-1})T_n(k)Z\\).</p><p>By <a href=\"#X011406N00025\">dilation of a shifted block</a>, \\(A_M(0,\\beta)S_jZ'=S_j(\\beta^j A_n(0,\\beta)Z')\\). Apply <a href=\"#X011406N00036\">recovery</a> again with center zero. This yields</p><div class=\"formula\">\\(R_M(\\beta,n)S_jZ'=S_0A_n(0,\\beta^{-1})T_n(j)\\big(\\beta^j A_n(0,\\beta)Z'\\big).\\)</div><p>The last band \\(B_k\\) converts \\(S_0\\) to \\(S_k T_n(-k)\\) by <a href=\"#X011406N00035\">the same band identity</a>. Substitute \\(Z'\\) and \\(Z\\), and commute the scalar \\(\\beta^j\\) through the factors. The result is \\(S_kQS_k^{\\mathsf T}(\\beta^j A)\\), as claimed.</p>"
+  },
+  {
+    "id": "X016084N00005",
+    "start": 28,
+    "end": 31,
+    "name": "PCurvatureTheory.Hull.Discs.Clears",
+    "kind": "Definition",
+    "title": "A common denominator for both affine substitutions",
+    "body": "<p>For \\(D,a,\\rho\\in F\\), say that \\(D\\) clears \\((a,\\rho)\\) if \\(\\rho\\ne0\\), \\(D\\) is integral over \\(\\mathbb Z\\) and \\(Dx\\) is integral over \\(\\mathbb Z\\) for each</p><div class=\"formula\">\\(x\\in\\{a,\\rho,-a/\\rho,\\rho^{-1}\\}.\\)</div><p>This includes the parameters of the substitution and of its inverse.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016084N00006",
+    "start": 35,
+    "end": 41,
+    "name": "PCurvatureTheory.Hull.Discs.Clears.alike",
+    "kind": "Lemma",
+    "title": "Uniform comparison of affine matrices with the identity",
+    "body": "<p>Let \\(F\\) be a number field and suppose \\(D\\) <a href=\"#X016084N00005\">clears</a> \\((a,\\rho)\\). There exists \\(c\\ge0\\) such that for every \\(n\\in\\mathbb N\\) both \\(A_n(a,\\rho)\\) and \\(A_n(-a/\\rho,\\rho^{-1})\\) are <a href=\"#X009087N00002\">alike</a> to the identity with parameters \\(D^n,e^{cn}\\).</p>",
+    "proof": "<p>Choose \\(c\\) at least zero and at least both \\(1+H(a)+H(\\rho)\\) and \\(1+H(-a/\\rho)+H(\\rho^{-1})\\). Apply <a href=\"#X013691N00005\">the affine row estimate</a> and <a href=\"#X011405N00010\">increase the bound</a> to \\(e^{cn}\\) for each matrix. Their product in inverse order is the identity by <a href=\"#X011406N00021\">affine inversion</a>, and for square matrices so is the other product. Apply <a href=\"#X011405N00023\">comparison from a left inverse</a> in both orders.</p>"
+  },
+  {
+    "id": "X016084N00007",
+    "start": 43,
+    "end": 57,
+    "name": "PCurvatureTheory.Hull.Discs.alike_block",
+    "kind": "Lemma",
+    "title": "The cost of changing basis on a strip",
+    "body": "<p>Let \\(F\\) be a number field. Suppose \\(D\\) <a href=\"#X016084N00005\">clears</a> both \\((a,\\rho)\\) and \\((0,\\beta)\\) and \\(\\varepsilon&gt;0\\). Some \\(c\\ge0\\) works for all \\(M,n,j,k\\in\\mathbb N\\) with \\(j,k\\le M\\), giving</p><div class=\"formula\">\\(Q(a,\\rho,\\beta;j,k,n)\\sim_{D^{3n},\\,e^{\\varepsilon M+cn}} I_n.\\)</div>",
+    "proof": "<p>Take constants \\(c_1,c_2\\) from <a href=\"#X016084N00006\">the affine comparisons</a> for the two substitutions. By <a href=\"#X013691N00012\">the truncated power estimate</a> at \\(\\varepsilon/4\\) choose \\(u\\ge0\\) so each \\(T_n(l)\\) with \\(\\lvert l\\rvert\\le M\\) has denominator one and row bound \\(e^{\\varepsilon M/4+un}\\). The <a href=\"#X011406N00033\">inverse formula</a> and <a href=\"#X011405N00023\">comparison by inverse matrices</a> give comparisons with the identity at these same bounds for \\(T_n(\\pm j),T_n(\\pm k)\\).</p><p>For two matrices compared with the identity, their product is compared with the identity by <a href=\"#X011405N00028\">right multiplication</a> followed by <a href=\"#X011405N00025\">composition</a>, multiplying the parameters. In <a href=\"#X016084N00002\">the block product</a> three affine factors give denominator \\(D^{3n}\\) and exponent \\((c_1+2c_2)n\\). The four truncated-power factors contribute exponent \\(\\varepsilon M+4un\\) and no denominator. Hence \\(c=c_1+2c_2+4u\\) suffices.</p>"
+  },
+  {
+    "id": "X016084N00008",
+    "start": 59,
+    "end": 85,
+    "name": "PCurvatureTheory.Hull.Discs.alike_place",
+    "kind": "Lemma",
+    "title": "Assembling controlled changes on consecutive blocks",
+    "body": "<p>Let \\(F\\) be a number field, \\(\\sum_{l&lt;K}n_l=M\\) with natural \\(n_l\\), and put \\(b_l=\\sum_{i&lt;l}n_i\\). For each \\(l&lt;K\\) suppose the square matrix \\(d_l\\) of size \\(n_l\\) satisfies \\(d_l\\sim_{D,r} I_{n_l}\\). Then</p><div class=\"formula\">\\(\\sum_{l&lt;K}\\mathcal P_{M,b_l}(d_l)\\sim_{D,Kr}I_M.\\)</div>",
+    "proof": "<p>The comparison hypothesis gives \\(d_l\\) invertible and supplies the bounds \\(\\operatorname{Digits}(D,r,\\cdot)\\) on both \\(d_l\\) and \\(d_l^{-1}\\). Write \\(S_l=S_{M,n_l}(b_l)\\). For either family, multiplying by \\(S_l\\) and its transpose preserves the parameters by <a href=\"#X013691N00008\">the shift estimates</a>, <a href=\"#X013691N00009\">their transpose analogue</a> and <a href=\"#X011405N00020\">the product bound</a>. Thus the two sums of placed blocks satisfy the common bounds \\(D,Kr\\) by <a href=\"#X011405N00018\">the finite sum estimate</a>.</p><p>Use the sum with inverse blocks as a left inverse to the sum with the original blocks. In the expanded product \\(S_l^{\\mathsf T}S_{l'}\\) is zero for \\(l\\ne l'\\) by <a href=\"#X011406N00028\">the overlap formula</a>, since \\(l&lt;l'\\) implies \\(b_l+n_l\\le b_{l'}\\) and each block ends at most at \\(M\\). For \\(l=l'\\) the same formula gives the identity. Thus the product reduces to</p><div class=\"formula\">\\(\\sum_{l&lt;K} S_l S_l^{\\mathsf T}=\\sum_{l&lt;K}\\big(R_M(0,b_{l+1})-R_M(0,b_l)\\big)=I_M\\)</div><p>by <a href=\"#X011406N00027\">the interval projections</a>, \\(b_K=M\\), \\(b_0=0\\) and <a href=\"#X011406N00026\">the diagonal description</a>. Apply <a href=\"#X011405N00023\">the inverse criterion</a>.</p>"
+  }
+]
