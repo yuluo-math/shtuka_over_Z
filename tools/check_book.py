@@ -34,7 +34,7 @@ def main():
         assert row['kind']=='Definition' and not row['proof'] and row['start']==int(key[8:])
         assert row['start'] in {ln for ln,_,kind in extra[str(i)][1:] if kind=='example'}
         definitions.add(key)
-    individual={vol:Counter() for vol in ('11','3','12')}
+    individual={vol:Counter() for vol in ('1','3','11','12')}
     quality=read(REVIEW)
     independent=read(ROOT/'content'/'independent-reviews.json')
     for key,record in independent.items():

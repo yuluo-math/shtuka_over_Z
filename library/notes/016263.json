@@ -1,0 +1,52 @@
+[
+  {
+    "id": "X016263N00001",
+    "start": 9,
+    "end": 10,
+    "name": "SiegelZilberPink.lagrangeBasis",
+    "kind": "Definition",
+    "title": "The interpolation polynomial at one node",
+    "body": "<p>For \\(L\\in\\mathbb N\\) and \\(\\omega,z\\in\\mathbb C\\) put</p><div class=\"formula\">\\(P_{L,\\omega}(z)=\\frac1L\\sum_{j=0}^{L-1}(z/\\omega)^j.\\)</div><p>The sum runs over \\(0\\le j&lt;L\\), with zero inverse interpreted as zero. For \\(L&gt;0\\) and a nonzero node \\(\\omega\\) on a scaled set of roots of unity, this average selects the value at that node.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016263N00002",
+    "start": 12,
+    "end": 29,
+    "name": "SiegelZilberPink.lagrangeBasis_apply",
+    "kind": "Lemma",
+    "title": "Interpolation at a scaled regular polygon",
+    "body": "<p>Let \\(\\zeta\\) be a primitive \\(L\\)-th root of unity and \\(\\rho\\in\\mathbb C^\\times\\). For \\(0\\le k,l&lt;L\\) the <a href=\"#X016263N00001\">polynomial</a> satisfies \\(P_{L,\\rho\\zeta^l}(\\rho\\zeta^k)=1\\) if \\(k=l\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>The indices imply \\(L&gt;0\\), so \\(\\zeta\\ne0\\). The ratio of the two nodes is \\(q=\\zeta^k/\\zeta^l\\). If \\(k=l\\) every summand is one and division by \\(L\\) gives one. Otherwise primitivity gives \\(q\\ne1\\) while \\(q^L=1\\). Hence \\(\\sum_{j&lt;L}q^j=(q^L-1)/(q-1)=0\\).</p>"
+  },
+  {
+    "id": "X016263N00003",
+    "start": 31,
+    "end": 43,
+    "name": "SiegelZilberPink.norm_lagrangeBasis_le",
+    "kind": "Lemma",
+    "title": "Bounding the interpolation polynomial",
+    "body": "<p>Let \\(L&gt;0\\) be an integer, \\(\\omega,z\\in\\mathbb C\\) and \\(B\\in\\mathbb R\\). If \\(\\lvert z/\\omega\\rvert^j\\le B\\) for \\(0\\le j&lt;L\\), then \\(\\lvert P_{L,\\omega}(z)\\rvert\\le B\\).</p>",
+    "proof": "<p>The triangle inequality bounds the absolute value of the sum in the <a href=\"#X016263N00001\">definition</a> by \\(\\sum_{j&lt;L}\\lvert z/\\omega\\rvert^j\\le LB\\). The normalization has norm \\(1/L\\), which proves the assertion.</p>"
+  },
+  {
+    "id": "X016263N00004",
+    "start": 45,
+    "end": 68,
+    "name": "SiegelZilberPink.exists_eq_prod_mul",
+    "kind": "Lemma",
+    "title": "Factoring out finitely many simple linear factors",
+    "body": "<p>Let \\(U\\subset\\mathbb C\\) be open and let \\(w_0,\\ldots,w_{n-1}\\) be distinct points of \\(U\\). Suppose \\(h:\\mathbb C\\to\\mathbb C\\) is holomorphic on \\(U\\) and vanishes at all these points. There is a function \\(g:\\mathbb C\\to\\mathbb C\\) holomorphic on \\(U\\) with \\(h(z)=\\prod_{j&lt;n}(z-w_j)\\,g(z)\\) for all \\(z\\).</p>",
+    "proof": "<p>For \\(n=0\\) take \\(g=h\\). Suppose the first \\(n\\) factors have been extracted and there is one further zero \\(w_n\\). The product of the first factors is nonzero at \\(w_n\\) by distinctness, so the current quotient \\(g\\) vanishes there. Form the divided difference \\((g(z)-g(w_n))/(z-w_n)\\), giving it the value \\(g'(w_n)\\) at the center. It is holomorphic there by the removable singularity theorem, and elsewhere in \\(U\\) by division. Multiplying it by \\(z-w_n\\) recovers \\(g(z)\\) everywhere, including at the center. This extracts the next factor and completes the induction.</p>"
+  },
+  {
+    "id": "X016263N00005",
+    "start": 70,
+    "end": 167,
+    "name": "SiegelZilberPink.small_on_disc_of_small_at_rootsOfUnity",
+    "kind": "Theorem",
+    "title": "Small values at roots of unity control a disc",
+    "body": "<p>Let \\(f\\) be holomorphic on \\(\\lvert z\\rvert&lt;2\\) with \\(\\lvert f\\rvert\\le s\\) there. For an integer \\(L&gt;0\\) and \\(0&lt;\\rho\\le1/2\\), suppose \\(\\lvert f(\\rho e^{2\\pi il/L})\\rvert\\le\\varepsilon\\) for \\(0\\le l&lt;L\\). Then the <a href=\"#X013877N00017\">interpolation estimate</a> holds</p><div class=\"formula\">\\(\\lvert f(z)\\rvert\\le 5L\\varepsilon+4\\rho^Ls\\qquad(\\lvert z\\rvert\\le\\rho).\\)</div>",
+    "proof": "<p>Put \\(\\zeta=e^{2\\pi i/L}\\) and \\(\\omega_l=\\rho\\zeta^l\\). These nodes are distinct by primitivity and have modulus \\(\\rho\\). In particular \\(\\varepsilon\\ge0\\). The polynomial</p><div class=\"formula\">\\(p(z)=\\sum_{l&lt;L}f(\\omega_l)P_{L,\\omega_l}(z)\\)</div><p>agrees with \\(f\\) at the nodes by <a href=\"#X016263N00002\">interpolation</a>. Whenever all the basis polynomials have norm at most \\(B\\ge0\\), the triangle inequality gives \\(\\lvert p(z)\\rvert\\le L\\varepsilon B\\). By <a href=\"#X016263N00004\">factoring the zeros</a> of \\(f-p\\) and using \\(\\prod_{l&lt;L}(z-\\rho\\zeta^l)=z^L-\\rho^L\\), we have \\(f-p=(z^L-\\rho^L)g\\) with \\(g\\) holomorphic on the disc of radius two.</p><p>On \\(\\lvert t\\rvert=1\\) the powers of \\(t/\\omega_l\\) through degree \\(L-1\\) have modulus at most \\(\\rho^{-(L-1)}\\). By the <a href=\"#X016263N00003\">basis bound</a> this gives \\(\\lvert p(t)\\rvert\\le L\\varepsilon/\\rho^{L-1}\\). Also \\(\\lvert t^L-\\rho^L\\rvert\\ge1-\\rho^L\\ge1/2\\). Hence \\(\\lvert g(t)\\rvert\\le2(s+L\\varepsilon/\\rho^{L-1})\\). The maximum modulus principle extends this bound to the closed unit disc since \\(g\\) is holomorphic on a larger disc.</p><p>For \\(\\lvert z\\rvert\\le\\rho\\) the basis bound now holds with \\(B=1\\), and \\(\\lvert z^L-\\rho^L\\rvert\\le2\\rho^L\\). Consequently</p><div class=\"formula\">\\(\\lvert f(z)\\rvert\\le L\\varepsilon+4\\rho^L(s+L\\varepsilon/\\rho^{L-1})=4\\rho^Ls+(1+4\\rho)L\\varepsilon.\\)</div><p>Since \\(\\rho\\le1\\), the asserted bound follows.</p>"
+  }
+]

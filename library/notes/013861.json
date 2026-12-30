@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X013861N00001",
+    "start": 12,
+    "end": 13,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.halfConj",
+    "kind": "Definition",
+    "title": "A linear operator associated with a complex structure",
+    "body": "<p>For a real \\(2g\\) by \\(2g\\) matrix \\(J\\), let \\(L_J\\) and \\(R_J\\) be left and right multiplication by \\(J\\). Define the real linear operator</p><div class=\"formula\">\\(P_J=\\tfrac12(\\operatorname{id}+L_J\\circ R_J)\\)</div><p>on the matrix space. The expression makes sense for every \\(J\\) and will project to the anticommuting part when \\(J^2=-I\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X013861N00002",
+    "start": 15,
+    "end": 17,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.halfConj_apply",
+    "kind": "Lemma",
+    "title": "The formula for the operator",
+    "body": "<p>For any \\(J,A\\in M_{2g}(\\mathbf R)\\), \\(P_J(A)=\\tfrac12(A+JAJ)\\).</p>",
+    "proof": "<p>In the <a href=\"#X013861N00001\">definition</a>, right multiplication sends \\(A\\) to \\(AJ\\), then left multiplication gives \\(J(AJ)=(JA)J\\). Adding \\(A\\) and scaling gives the formula.</p>"
+  },
+  {
+    "id": "X013861N00003",
+    "start": 19,
+    "end": 29,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.halfConj_mem",
+    "kind": "Lemma",
+    "title": "Preservation of a normalised subspace",
+    "body": "<p>Suppose \\(J^2=-I\\) and \\(J\\) <a href=\"#X006842N00016\">normalises</a> a real subspace \\(L\\subseteq M_{2g}(\\mathbf R)\\). For \\(A\\in L\\) one has \\(P_J(A)\\in L\\).</p>",
+    "proof": "<p>Normalisation applied twice gives \\([J,[J,A]]\\in L\\). Expand it using \\(J^2=-I\\) to obtain</p><div class=\"formula\">\\([J,[J,A]]=J^2A-2JAJ+AJ^2=-2A-2JAJ.\\)</div><p>By the <a href=\"#X013861N00002\">operator formula</a>, \\(P_J(A)=-\\tfrac14[J,[J,A]]\\), hence lies in \\(L\\).</p>"
+  },
+  {
+    "id": "X013861N00004",
+    "start": 31,
+    "end": 39,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.halfConj_mem_anticommuting",
+    "kind": "Lemma",
+    "title": "The image anticommutes",
+    "body": "<p>If \\(J\\in M_{2g}(\\mathbf R)\\) satisfies \\(J^2=-I\\), then \\(P_J(A)\\in\\mathfrak p(J)\\) for every real matrix \\(A\\) of the same size.</p>",
+    "proof": "<p>The <a href=\"#X013861N00002\">formula</a> gives \\(2(P_J(A)J+JP_J(A))=AJ+JAJ^2+JA+J^2AJ\\). The second term is \\(-JA\\) and the last is \\(-AJ\\). Vanishing of the sum gives <a href=\"#X006842N00013\">anticommutation</a>.</p>"
+  },
+  {
+    "id": "X013861N00005",
+    "start": 41,
+    "end": 47,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.halfConj_of_mem_anticommuting",
+    "kind": "Lemma",
+    "title": "The operator fixes anticommuting matrices",
+    "body": "<p>If \\(J^2=-I\\) and \\(A\\in\\mathfrak p(J)\\), then \\(P_J(A)=A\\).</p>",
+    "proof": "<p>The <a href=\"#X006842N00013\">kernel condition</a> gives \\(AJ=-JA\\). Hence \\(JAJ=-J^2A=A\\). Insert this in the <a href=\"#X013861N00002\">operator formula</a> to obtain \\(\\tfrac12(A+A)=A\\).</p>"
+  },
+  {
+    "id": "X013861N00006",
+    "start": 49,
+    "end": 57,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.finrank_eq_trace",
+    "kind": "Lemma",
+    "title": "The intersection dimension as a trace",
+    "body": "<p>Let \\(L\\subseteq M_{2g}(\\mathbf R)\\) be a real subspace normalised by \\(J\\) with \\(J^2=-I\\). Then</p><div class=\"formula\">\\(\\dim_{\\mathbf R}(L\\cap\\mathfrak p(J))=\\operatorname{tr}_L(P_J\\vert_L).\\)</div>",
+    "proof": "<p>By <a href=\"#X013861N00003\">preservation</a> the restriction is an endomorphism of \\(L\\). Its image lies in the intersection by <a href=\"#X013861N00004\">anticommutation</a>, and it acts as the identity there by the <a href=\"#X013861N00005\">fixed point formula</a>. Thus it is a projection onto the subspace of \\(L\\) corresponding to \\(L\\cap\\mathfrak p(J)\\). The trace of a projection equals the dimension of its image, which is unchanged by viewing this intersection inside \\(L\\).</p>"
+  },
+  {
+    "id": "X013861N00007",
+    "start": 59,
+    "end": 66,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.trace_eq_sum",
+    "kind": "Lemma",
+    "title": "Computing the trace using a fixed projection",
+    "body": "<p>Let \\(L\\subseteq M_{2g}(\\mathbf R)\\) be a real subspace, \\(\\pi\\colon M_{2g}(\\mathbf R)\\to L\\) linear and the identity on \\(L\\), and assume \\(P_J(L)\\subseteq L\\). For a fixed finite basis \\((b_i)\\) of \\(L\\) with coordinate forms \\(b_i^*\\),</p><div class=\"formula\">\\(\\operatorname{tr}_L(P_J\\vert_L)=\\sum_i b_i^*(\\pi(P_J(b_i))).\\)</div>",
+    "proof": "<p>The trace in the basis \\((b_i)\\) is the sum of the \\(i\\)th coordinates of \\(P_J(b_i)\\) in \\(L\\). Each such image lies in \\(L\\), so applying \\(\\pi\\) does not change it. This gives the asserted sum.</p>"
+  },
+  {
+    "id": "X013861N00008",
+    "start": 68,
+    "end": 87,
+    "name": "SiegelZilberPink.AxSchanuelOnArc.projectionTraceContinuousIntegral_holds",
+    "kind": "Theorem",
+    "title": "Constancy of the anticommuting dimension",
+    "body": "<p>Let \\(s\\) be a preconnected subset of any topological space \\(X\\), let \\(J\\colon X\\to M_{2g}(\\mathbf R)\\) be continuous on \\(s\\) and let \\(L\\) be a fixed real subspace. Suppose \\(J(z)^2=-I\\) and \\(J(z)\\) normalises \\(L\\) for every \\(z\\in s\\). Then \\(\\dim_{\\mathbf R}(L\\cap\\mathfrak p(J(z)))\\) has the same value at any two points of \\(s\\).</p>",
+    "proof": "<p>Choose a complement to \\(L\\) and let \\(\\pi\\) be projection onto \\(L\\) along it. Fix a finite basis \\(b_i\\) of \\(L\\) with coordinates \\(b_i^*\\). Consider</p><div class=\"formula\">\\(f(z)=\\sum_i(b_i^*\\circ\\pi)\\bigl(P_{J(z)}(b_i)\\bigr).\\)</div><p>Each summand is continuous on \\(s\\) because \\(P_{J(z)}(b_i)=\\tfrac12(b_i+J(z)b_iJ(z))\\) varies continuously and the linear forms on the finite dimensional ambient space are continuous. Hence \\(f\\) is continuous on \\(s\\).</p><p>By the <a href=\"#X013861N00006\">trace dimension formula</a> and <a href=\"#X013861N00007\">fixed projection formula</a>, \\(f(z)\\) is the real image of the indicated natural number at each \\(z\\in s\\). Since the inclusion of the natural numbers in \\(\\mathbf R\\) is a topological embedding with discrete image, the dimension function itself is continuous with discrete target. Preconnectedness forces it to be constant.</p>"
+  }
+]
