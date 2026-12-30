@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X009267N00001",
+    "start": 11,
+    "end": 12,
+    "name": "MumfordTateComplexity.towerStep",
+    "kind": "Definition",
+    "title": "Growing a set by frequent returns",
+    "body": "<p>Let a group \\(G\\) act by automorphisms on an abelian group \\(T\\). For \\(w\\in T\\), \\(\\nu\\in\\mathbb N\\) and \\(X\\subseteq T\\), put</p><div class=\"formula\">\\(\\begin{aligned}R_X(p)&amp;=\\{\\gamma\\in G\\mid\\gamma p-jw\\in X\\text{ for some }j\\in\\mathbb Z\\},\\\\ F_{\\nu,w}(X)&amp;=\\{p\\in T\\mid\\#G\\le\\nu\\,\\#R_X(p)\\}.\\end{aligned}\\)</div><p>Here \\(\\#\\) gives the cardinality on finite sets and zero on infinite sets. In the finite case the inequality counts group elements allowing a return to \\(X\\) after a translation, with only one count per group element regardless of the number of choices of \\(j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009267N00002",
+    "start": 14,
+    "end": 16,
+    "name": "MumfordTateComplexity.tower",
+    "kind": "Definition",
+    "title": "Iterating the return condition",
+    "body": "<p>For a group \\(G\\) acting on an abelian group \\(T\\) by automorphisms, an additive subgroup \\(S_0\\subseteq T\\), \\(w\\in T\\) and \\(\\nu\\in\\mathbb N\\), define a sequence of subsets by</p><div class=\"formula\">\\(X_0=S_0,\\qquad X_{t+1}=F_{\\nu,w}(X_t)\\quad(t\\ge0).\\)</div><p>The <a href=\"#X009267N00001\">return condition</a> at time \\(t+1\\) refers only to membership at time \\(t\\). The sets after the first step are allowed to be arbitrary subsets.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009267N00003",
+    "start": 20,
+    "end": 26,
+    "name": "MumfordTateComplexity.towerStep_smul_mem",
+    "kind": "Theorem",
+    "title": "Invariance of the return condition",
+    "body": "<p>In the <a href=\"#X009267N00001\">return construction</a>, if \\(p\\in F_{\\nu,w}(X)\\) then \\(\\gamma_0p\\in F_{\\nu,w}(X)\\) for every \\(\\gamma_0\\in G\\).</p>",
+    "proof": "<p>The condition \\(\\gamma(\\gamma_0p)-jw\\in X\\) is equivalent to \\((\\gamma\\gamma_0)p-jw\\in X\\). Right multiplication by \\(\\gamma_0\\) therefore gives a bijection \\(R_X(\\gamma_0p)\\simeq R_X(p)\\). Their cardinalities agree, proving the inequality for \\(\\gamma_0p\\).</p>"
+  },
+  {
+    "id": "X009267N00004",
+    "start": 28,
+    "end": 35,
+    "name": "MumfordTateComplexity.subset_towerStep",
+    "kind": "Theorem",
+    "title": "An invariant set survives one step",
+    "body": "<p>Suppose \\(X\\subseteq T\\) is stable under the action of \\(G\\) and \\(\\nu\\ge1\\). Then \\(X\\subseteq F_{\\nu,w}(X)\\) for any \\(w\\in T\\), in the notation of <a href=\"#X009267N00001\">frequent returns</a>.</p>",
+    "proof": "<p>If \\(p\\in X\\) then \\(\\gamma p\\in X\\) for all \\(\\gamma\\). Choosing \\(j=0\\) gives \\(R_X(p)=G\\). Hence \\(\\#G\\le\\nu\\#R_X(p)\\).</p>"
+  },
+  {
+    "id": "X009267N00005",
+    "start": 37,
+    "end": 45,
+    "name": "MumfordTateComplexity.towerStep_add_mem",
+    "kind": "Theorem",
+    "title": "Translations preserving the return step",
+    "body": "<p>In the <a href=\"#X009267N00001\">return construction</a> suppose \\(G\\) is finite and \\(S_0\\subseteq T\\) is a \\(G\\)-stable additive subgroup. If \\(X+S_0\\subseteq X\\), then \\(F_{\\nu,w}(X)+S_0\\subseteq F_{\\nu,w}(X)\\).</p>",
+    "proof": "<p>Let \\(p\\) satisfy the return condition and \\(s\\in S_0\\). For each \\(\\gamma\\in R_X(p)\\) choose \\(j\\) witnessing the return. Then \\(\\gamma(p+s)-jw=(\\gamma p-jw)+\\gamma s\\in X\\) by stability of \\(S_0\\) and the translation hypothesis. Thus \\(R_X(p)\\subseteq R_X(p+s)\\), so the cardinality inequality persists since \\(G\\) is finite.</p>"
+  },
+  {
+    "id": "X009267N00006",
+    "start": 47,
+    "end": 69,
+    "name": "MumfordTateComplexity.classStabilizer",
+    "kind": "Definition",
+    "title": "The stabilizer of a class modulo a subgroup",
+    "body": "<p>Let \\(A\\) be a \\(G\\)-stable subgroup of the abelian group \\(T\\) and let \\(v\\in T\\). Define</p><div class=\"formula\">\\(H_A(v)=\\{\\gamma\\in G\\mid \\gamma v-v\\in A\\}.\\)</div><p>This subgroup fixes the image of \\(v\\) in \\(T/A\\), which may have strictly smaller orbit than \\(v\\) itself.</p>",
+    "proof": "<p>The identity fixes \\(v\\). For \\(a,b\\in H_A(v)\\) the difference \\(abv-v=a(bv-v)+(av-v)\\) belongs to \\(A\\) by stability and additivity. For \\(a\\in H_A(v)\\) we have \\(a^{-1}v-v=-a^{-1}(av-v)\\in A\\). These give the subgroup laws.</p>"
+  },
+  {
+    "id": "X009267N00007",
+    "start": 71,
+    "end": 123,
+    "name": "MumfordTateComplexity.card_le_mul_card_stabilizer",
+    "kind": "Theorem",
+    "title": "Two-torsion bounds the index of a class stabilizer",
+    "body": "<p>Let a finite group \\(G\\) act by automorphisms on a finite abelian group \\(T\\). Suppose \\(\\#T[2]\\le\\nu\\) for \\(T[2]=\\{x\\mid2x=0\\}\\), and \\(A\\subseteq T\\) is a \\(G\\)-stable subgroup. If \\(2v\\in A\\), then the <a href=\"#X009267N00006\">stabilizer</a> satisfies</p><div class=\"formula\">\\(\\#G\\le\\nu\\,\\#H_A(v).\\)</div>",
+    "proof": "<p>Let \\(H=H_A(v)\\) and \\(B=\\{x\\in T\\mid2x\\in A\\}\\). For each coset \\(q\\in G/H\\) choose a representative \\(\\gamma_q\\). Map \\((q,a)\\) to \\(\\gamma_q v+a\\) in \\(B\\). Indeed, its double is \\(\\gamma_q(2v)+2a\\in A\\). If two such sums coincide then \\(\\gamma_q^{-1}\\gamma_{q'}v-v=\\gamma_q^{-1}(a-a')\\in A\\). Thus the cosets are equal, and using the same representative gives \\(a=a'\\). Therefore \\([G:H]\\#A\\le\\#B\\).</p><p>Doubling maps \\(B\\) to \\(A\\) with kernel contained in \\(T[2]\\), giving \\(\\#B\\le\\#T[2]\\#A\\le\\nu\\#A\\). Cancel \\(\\#A&gt;0\\) and multiply the index inequality by \\(\\#H\\).</p>"
+  },
+  {
+    "id": "X009267N00008",
+    "start": 125,
+    "end": 142,
+    "name": "MumfordTateComplexity.translations",
+    "kind": "Definition",
+    "title": "The translation subgroup of a finite set",
+    "body": "<p>For a subset \\(X\\) of a finite abelian group \\(T\\) put</p><div class=\"formula\">\\(P(X)=\\{x\\in T\\mid p+x\\in X\\text{ for every }p\\in X\\}.\\)</div><p>This is an additive subgroup. It records which translations can be iterated without leaving \\(X\\).</p>",
+    "proof": "<p>Translation by zero preserves \\(X\\), and successive translations by \\(a\\) and \\(b\\) give translation by \\(a+b\\). Hence every nonnegative integral multiple of an allowed \\(x\\) is allowed. If \\(x\\) has additive order \\(m&gt;0\\), then \\(-x=(m-1)x\\) is allowed too. Finiteness guarantees such an \\(m\\).</p>"
+  },
+  {
+    "id": "X009267N00009",
+    "start": 144,
+    "end": 154,
+    "name": "MumfordTateComplexity.closure_smul_mem",
+    "kind": "Theorem",
+    "title": "Adjoining an entire orbit preserves invariance",
+    "body": "<p>Let \\(G\\) act by automorphisms on an abelian group \\(T\\), let \\(A\\subseteq T\\) be a \\(G\\)-stable subgroup and \\(v\\in T\\). Then the subgroup \\(\\langle A\\cup Gv\\rangle\\) is \\(G\\)-stable.</p>",
+    "proof": "<p>For each \\(\\gamma\\in G\\), the inverse image of this subgroup under \\(x\\mapsto\\gamma x\\) is a subgroup containing \\(A\\) by stability. It contains every \\(\\delta v\\) because \\(\\gamma\\delta v\\) remains in the orbit. Thus it contains the subgroup generated by the union, as required.</p>"
+  },
+  {
+    "id": "X009267N00010",
+    "start": 156,
+    "end": 172,
+    "name": "MumfordTateComplexity.mem_translations_closure",
+    "kind": "Theorem",
+    "title": "Adjoining a half of an allowed translation",
+    "body": "<p>Let \\(G,T\\) be finite as in the <a href=\"#X009267N00007\">stabilizer estimate</a>, with \\(\\#T[2]\\le\\nu\\). Let \\(w\\in T\\) and \\(X\\subseteq T\\) be \\(G\\)-stable and satisfy \\(F_{\\nu,w}(X)\\subseteq X\\). Let \\(A\\) be a \\(G\\)-stable subgroup of the <a href=\"#X009267N00008\">translation subgroup</a> \\(P(X)\\). If \\(j\\in\\mathbb Z\\) and \\(2(jw)\\in A\\), then</p><div class=\"formula\">\\(\\langle A\\cup G(jw)\\rangle\\subseteq P(X).\\)</div>",
+    "proof": "<p>Put \\(v=jw\\). It suffices to show that every \\(\\gamma_0 v\\) belongs to \\(P(X)\\). Fix \\(p\\in X\\). For each \\(\\gamma\\in H_A(v)\\) put \\(\\delta=\\gamma\\gamma_0^{-1}\\). Then</p><div class=\"formula\">\\(\\delta(p+\\gamma_0v)-jw=\\delta p+(\\gamma v-v)\\in X,\\)</div><p>since \\(\\delta p\\in X\\) and \\(\\gamma v-v\\in A\\subseteq P(X)\\). Distinct \\(\\gamma\\) give distinct \\(\\delta\\). Thus the <a href=\"#X009267N00001\">return set</a> of \\(p+\\gamma_0v\\) has at least \\(\\#H_A(v)\\) elements. By the <a href=\"#X009267N00007\">stabilizer estimate</a> this meets the threshold. It follows that \\(p+\\gamma_0v\\in F_{\\nu,w}(X)\\subseteq X\\), which proves the assertion on generators and hence on their subgroup.</p>"
+  },
+  {
+    "id": "X009267N00011",
+    "start": 176,
+    "end": 216,
+    "name": "MumfordTateComplexity.B1_holds",
+    "kind": "Theorem",
+    "title": "Reaching all dyadic translates by frequent returns",
+    "body": "<p>Let a finite group \\(G\\) act by automorphisms on a finite abelian group \\(T\\). Let \\(S_0\\subseteq T\\) be a \\(G\\)-stable subgroup, \\(w\\in T\\) and \\(n,\\nu\\in\\mathbb N\\) with \\(2^n w\\in S_0\\) and \\(\\#T[2]\\le\\nu\\). There exists an increasing sequence of \\(G\\)-stable sets \\(S_t\\), starting at \\(S_0\\) and stable under addition of \\(S_0\\), such that for each \\(t\\) and each \\(p\\in S_{t+1}\\),</p><div class=\"formula\">\\(\\#G\\le\\nu\\,\\#\\{\\gamma\\in G\\mid\\gamma p-jw\\in S_t\\text{ for some }j\\in\\mathbb Z\\}.\\)</div><p>For every \\(s\\in S_0\\) and \\(j\\in\\mathbb Z\\) there is \\(t\\) with \\(s+jw\\in S_t\\). This proves the <a href=\"#X006835N00007\">growth assertion</a>.</p>",
+    "proof": "<p>Take the <a href=\"#X009267N00002\">iterated return sets</a>. They are \\(G\\)-stable by the initial assumption and <a href=\"#X009267N00003\">invariance of the return step</a>. Since \\(0\\in T[2]\\), we have \\(\\nu\\ge1\\). Hence <a href=\"#X009267N00004\">each step contains the preceding set</a>. Stability under addition of \\(S_0\\) follows by induction from the subgroup law and <a href=\"#X009267N00005\">preservation of translations</a>. The required frequency inequality is built into the construction.</p><p>Since \\(T\\) is finite the increasing sequence reaches a set \\(X=S_{t_0}\\) with \\(F_{\\nu,w}(X)\\subseteq X\\). We show by induction on \\(m\\le n\\) that a \\(G\\)-stable subgroup of \\(P(X)\\) contains \\(2^{n-m}w\\). At \\(m=0\\) use \\(S_0\\), which acts by translations on \\(X\\). At a later step, the target vector \\(v=2^{n-m-1}w\\) has double in the preceding subgroup. <a href=\"#X009267N00010\">Adjoining its orbit</a> gives a subgroup still in \\(P(X)\\) and <a href=\"#X009267N00009\">still \\(G\\)-stable</a>. This subgroup contains \\(v\\) by taking the identity in its orbit.</p><p>At \\(m=n\\) we have \\(w\\in P(X)\\). Since \\(P(X)\\) is a <a href=\"#X009267N00008\">subgroup</a>, every \\(jw\\) preserves \\(X\\). As \\(S_0\\subseteq X\\), all \\(s+jw\\) belong to \\(S_{t_0}\\), proving the last assertion.</p>"
+  }
+]

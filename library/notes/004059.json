@@ -1,0 +1,532 @@
+[
+  {
+    "id": "X004059N00001",
+    "start": 9,
+    "end": 9,
+    "name": "ShimuraEffective.SizeClosure.pw",
+    "kind": "Definition",
+    "title": "A bound for repeated arithmetic operations",
+    "body": "<p>For \\(x\\in\\mathbb N\\) put \\(p(x)=(x+2)^{x+2}\\). We shall iterate this function to keep track of degrees and coefficient sizes at the same time. The added two allows estimates for powers even when \\(x=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00002",
+    "start": 10,
+    "end": 11,
+    "name": "ShimuraEffective.SizeClosure.pow_le",
+    "kind": "Theorem",
+    "title": "Bounding a power by one step",
+    "body": "<p>If \\(a,b,x\\in\\mathbb N\\) satisfy \\(a,b\\le x+2\\), then \\(a^b\\le p(x)\\) for the <a href=\"#X004059N00001\">preceding function</a>.</p>",
+    "proof": "<p>Increase the base to \\(x+2\\) at fixed exponent. Since \\(x+2\\) is positive, increasing the exponent to \\(x+2\\) gives \\(a^b\\le(x+2)^b\\le(x+2)^{x+2}\\).</p>"
+  },
+  {
+    "id": "X004059N00003",
+    "start": 12,
+    "end": 12,
+    "name": "ShimuraEffective.SizeClosure.pw_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of the power bound",
+    "body": "<p>The function <a href=\"#X004059N00001\">defined above</a> is nondecreasing.</p>",
+    "proof": "<p>If \\(x\\le y\\), apply the <a href=\"#X004059N00002\">power estimate</a> with both arguments equal to \\(x+2\\le y+2\\). It gives \\(p(x)\\le p(y)\\).</p>"
+  },
+  {
+    "id": "X004059N00004",
+    "start": 13,
+    "end": 13,
+    "name": "ShimuraEffective.SizeClosure.sq_le",
+    "kind": "Theorem",
+    "title": "The shifted square",
+    "body": "<p>For each \\(x\\in\\mathbb N\\) one has \\((x+2)(x+2)\\le p(x)\\).</p>",
+    "proof": "<p>Use <a href=\"#X004059N00002\">the power estimate</a> on \\((x+2)^2\\) with \\(2\\le x+2\\).</p>"
+  },
+  {
+    "id": "X004059N00005",
+    "start": 14,
+    "end": 14,
+    "name": "ShimuraEffective.SizeClosure.mul_le",
+    "kind": "Theorem",
+    "title": "A bound for a product",
+    "body": "<p>For natural numbers \\(a,b\\le x\\), one has \\(ab\\le p(x)\\).</p>",
+    "proof": "<p>Each factor is at most \\(x+2\\), so \\(ab\\le(x+2)^2\\). Now apply the <a href=\"#X004059N00004\">shifted square estimate</a>.</p>"
+  },
+  {
+    "id": "X004059N00006",
+    "start": 15,
+    "end": 15,
+    "name": "ShimuraEffective.SizeClosure.self_le_pw",
+    "kind": "Theorem",
+    "title": "Each step enlarges the bound",
+    "body": "<p>For every natural number \\(x\\), \\(x\\le p(x)\\).</p>",
+    "proof": "<p>We have \\(x\\le x^2+4x+4=(x+2)^2\\). This square is <a href=\"#X004059N00004\">at most \\(p(x)\\)</a>.</p>"
+  },
+  {
+    "id": "X004059N00007",
+    "start": 16,
+    "end": 16,
+    "name": "ShimuraEffective.SizeClosure.fac_le",
+    "kind": "Theorem",
+    "title": "The factorial estimate",
+    "body": "<p>For \\(x\\in\\mathbb N\\) one has \\(x!\\le p(x)\\).</p>",
+    "proof": "<p>Each of the \\(x\\) factors in \\(x!\\) is at most \\(x\\), so \\(x!\\le x^x\\), including the empty product when \\(x=0\\). Apply <a href=\"#X004059N00002\">the power estimate</a> to \\(x^x\\).</p>"
+  },
+  {
+    "id": "X004059N00008",
+    "start": 17,
+    "end": 17,
+    "name": "ShimuraEffective.SizeClosure.self_le_iterate_pw",
+    "kind": "Theorem",
+    "title": "A lower bound for every iterate",
+    "body": "<p>Write \\(p^{[k]}\\) for \\(k\\) successive applications of <a href=\"#X004059N00001\">the power bound</a>, with \\(p^{[0]}\\) the identity. Then \\(x\\le p^{[k]}(x)\\) for all \\(k,x\\in\\mathbb N\\).</p>",
+    "proof": "<p>Start with equality at \\(k=0\\). From any iterate to the next the value <a href=\"#X004059N00006\">can only increase</a>, proving the claim by induction.</p>"
+  },
+  {
+    "id": "X004059N00009",
+    "start": 18,
+    "end": 18,
+    "name": "ShimuraEffective.SizeClosure.iterate_pw_mono",
+    "kind": "Theorem",
+    "title": "Increasing the number of iterations",
+    "body": "<p>If \\(k\\le l\\) in \\(\\mathbb N\\), then \\(p^{[k]}(x)\\le p^{[l]}(x)\\) for every \\(x\\in\\mathbb N\\).</p>",
+    "proof": "<p>Apply <a href=\"#X004059N00008\">the lower bound</a> for \\(l-k\\) iterations starting at \\(p^{[k]}(x)\\). The resulting number of iterations is \\(k+(l-k)=l\\).</p>"
+  },
+  {
+    "id": "X004059N00010",
+    "start": 19,
+    "end": 28,
+    "name": "ShimuraEffective.SizeClosure.pw_le_ackermann_three",
+    "kind": "Theorem",
+    "title": "Comparison with two applications of the third Ackermann function",
+    "body": "<p>Write \\(a_m(n)=\\operatorname{Ack}(m,n)\\), with \\(a_0(n)=n+1\\), \\(a_{m+1}(0)=a_m(1)\\) and \\(a_{m+1}(n+1)=a_m(a_{m+1}(n))\\). For every natural number \\(x\\) one has</p><div class=\"formula\">\\(p(x)\\le a_3(a_3(x)).\\)</div>",
+    "proof": "<p>Put \\(d=(x+2)^2\\). We claim \\(d+2\\le2^{x+3}\\). For \\(x=0\\) this reads \\(6\\le8\\). Doubling the bound yields the next case since \\(2((x+2)^2+2)-((x+3)^2+2)=(x+1)^2\\ge0\\). Also \\(x+2\\le2^{x+2}\\), so \\(p(x)\\le2^d\\).</p><p>The recurrence gives \\(a_1(n)=n+2\\), \\(a_2(n)=2n+3\\) and \\(a_3(n)=2^{n+3}-3\\) by induction. Thus</p><div class=\"formula\">\\(a_3(a_3(x))=2^{2^{x+3}}-3\\ge 2^{d+2}-3\\ge2^d,\\)</div><p>the final comparison following from \\(2^d\\ge1\\).</p>"
+  },
+  {
+    "id": "X004059N00011",
+    "start": 29,
+    "end": 32,
+    "name": "ShimuraEffective.SizeClosure.ack_succ_add_eq_iterate",
+    "kind": "Theorem",
+    "title": "An increment of the argument as iteration",
+    "body": "<p>For \\(m,n,k\\in\\mathbb N\\) the <a href=\"#X004059N00010\">Ackermann functions</a> satisfy</p><div class=\"formula\">\\(a_{m+1}(n+k)=a_m^{[k]}(a_{m+1}(n)).\\)</div>",
+    "proof": "<p>At \\(k=0\\) the right side uses the identity. At the successor of \\(k\\), the recursion applies \\(a_m\\) once to the value at \\(n+k\\), giving exactly the next iterate.</p>"
+  },
+  {
+    "id": "X004059N00012",
+    "start": 33,
+    "end": 37,
+    "name": "ShimuraEffective.SizeClosure.iterate_ack_le_ack_succ",
+    "kind": "Theorem",
+    "title": "Absorbing iterations at the next index",
+    "body": "<p>If \\(m,k,R\\in\\mathbb N\\) and \\(2k\\le R\\), then \\(a_{m+1}^{[k]}(R)\\le a_{m+2}(R)\\).</p>",
+    "proof": "<p>The Ackermann function increases in each argument. In particular</p><div class=\"formula\">\\(a_{m+2}(R-k)\\ge a_2(R-k)=2(R-k)+3\\ge R.\\)</div><p>Apply the nondecreasing map \\(a_{m+1}^{[k]}\\) to this comparison. By <a href=\"#X004059N00011\">the increment formula</a> the upper value becomes \\(a_{m+2}(R-k+k)=a_{m+2}(R)\\).</p>"
+  },
+  {
+    "id": "X004059N00013",
+    "start": 38,
+    "end": 39,
+    "name": "ShimuraEffective.SizeClosure.iterate_pw_le_iterate_ack_three",
+    "kind": "Theorem",
+    "title": "Comparison of the iterated power bounds",
+    "body": "<p>For \\(k,R\\in\\mathbb N\\), \\(p^{[k]}(R)\\le a_3^{[2k]}(R)\\).</p>",
+    "proof": "<p>By <a href=\"#X004059N00003\">monotonicity</a> and the <a href=\"#X004059N00010\">two-step comparison</a>, a bound \\(u\\le v\\) implies \\(p(u)\\le p(v)\\le a_3^{[2]}(v)\\). Start with \\(u=v=R\\) and repeat \\(k\\) times. The right side then has \\(2k\\) iterations.</p>"
+  },
+  {
+    "id": "X004059N00014",
+    "start": 40,
+    "end": 40,
+    "name": "ShimuraEffective.SizeClosure.iterate_pw_le_ack_four",
+    "kind": "Theorem",
+    "title": "The fourth Ackermann function for short iterations",
+    "body": "<p>When \\(4k\\le R\\) in \\(\\mathbb N\\), \\(p^{[k]}(R)\\le a_4(R)\\).</p>",
+    "proof": "<p>By <a href=\"#X004059N00013\">the preceding comparison</a> it suffices to bound \\(2k\\) iterations of \\(a_3\\). The <a href=\"#X004059N00012\">next-index estimate</a> applies with \\(m=2\\) since \\(2(2k)\\le R\\).</p>"
+  },
+  {
+    "id": "X004059N00015",
+    "start": 41,
+    "end": 42,
+    "name": "ShimuraEffective.SizeClosure.loop_le",
+    "kind": "Theorem",
+    "title": "An estimate allowing an arbitrary number of iterations",
+    "body": "<p>For all \\(m,k,R\\in\\mathbb N\\), \\(a_m^{[k]}(R)\\le a_{m+1}(R+k)\\).</p>",
+    "proof": "<p>Since \\(R&lt;a_{m+1}(R)\\), monotonicity of \\(a_m\\) bounds the left side by \\(a_m^{[k]}(a_{m+1}(R))\\). Evaluate this expression by the <a href=\"#X004059N00011\">increment formula</a>.</p>"
+  },
+  {
+    "id": "X004059N00016",
+    "start": 43,
+    "end": 43,
+    "name": "ShimuraEffective.SizeClosure.iterate_pw_le_ack_four_add",
+    "kind": "Theorem",
+    "title": "A fourth-level bound with increased argument",
+    "body": "<p>For all \\(k,R\\in\\mathbb N\\),</p><div class=\"formula\">\\(p^{[k]}(R)\\le a_4(R+2k).\\)</div>",
+    "proof": "<p>First use <a href=\"#X004059N00013\">the comparison with \\(2k\\) iterations</a> of \\(a_3\\). Apply <a href=\"#X004059N00015\">the arbitrary iteration estimate</a> to those iterations, increasing \\(R\\) by \\(2k\\).</p>"
+  },
+  {
+    "id": "X004059N00017",
+    "start": 45,
+    "end": 46,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition",
+    "kind": "Definition",
+    "title": "A small element of a commutative ring",
+    "body": "<p>For a commutative ring \\(K\\) and \\(R\\in\\mathbb N\\), call \\(z\\in K\\) small at \\(R\\) if there is a nonzero \\(P\\in\\mathbb Z[X]\\) such that</p><div class=\"formula\">\\(P(z)=0,\\qquad \\deg P\\le R,\\qquad \\lvert P_i\\rvert\\le R\\quad(i\\ge0).\\)</div><p>This is the <a href=\"#X004058N00006\">arithmetic size condition</a> expressed in a form suited to ring operations. The leading coefficient may differ from one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00018",
+    "start": 47,
+    "end": 47,
+    "name": "ShimuraEffective.SizeClosure.SmallMvPolynomialCondition",
+    "kind": "Definition",
+    "title": "Small polynomials in any variable set",
+    "body": "<p>For any variable set \\(I\\) and commutative ring \\(K\\), a polynomial in \\(K[X_i:i\\in I]\\) is small at \\(R\\) when its total degree is at most \\(R\\) and every coefficient satisfies <a href=\"#X004059N00017\">the element condition</a> at \\(R\\). This includes zero coefficients outside its support.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00019",
+    "start": 52,
+    "end": 53,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition.mono",
+    "kind": "Theorem",
+    "title": "Increasing the size allowance",
+    "body": "<p>Let \\(K\\) be a commutative ring. If \\(z\\in K\\) is <a href=\"#X004059N00017\">small</a> at \\(R\\) and \\(R\\le R'\\), then \\(z\\) is small at \\(R'\\).</p>",
+    "proof": "<p>Keep the same nonzero annihilator. Its degree and every absolute coefficient are at most \\(R\\) and hence at most \\(R'\\). Evaluation at \\(z\\) is unchanged.</p>"
+  },
+  {
+    "id": "X004059N00020",
+    "start": 54,
+    "end": 56,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_intCast",
+    "kind": "Theorem",
+    "title": "The size of an integer in a ring",
+    "body": "<p>Let \\(K\\) be a commutative ring, \\(R\\ge1\\) a natural number and \\(c\\in\\mathbb Z\\) with \\(\\lvert c\\rvert\\le R\\). Its image in \\(K\\) is <a href=\"#X004059N00017\">small</a> at \\(R\\).</p>",
+    "proof": "<p>The annihilator \\(X-c\\) is nonzero over \\(\\mathbb Z\\) and has degree one. Its coefficients in degrees zero and one are \\(-c\\) and \\(1\\), and all higher ones vanish. They have the required bound, and substitution gives zero in \\(K\\).</p>"
+  },
+  {
+    "id": "X004059N00021",
+    "start": 57,
+    "end": 57,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_zero",
+    "kind": "Theorem",
+    "title": "Zero as a small element",
+    "body": "<p>In every commutative ring \\(K\\), zero is <a href=\"#X004059N00017\">small</a> at each natural number \\(R\\ge1\\).</p>",
+    "proof": "<p>In the <a href=\"#X004059N00020\">integer estimate</a> take \\(c=0\\). Its image in \\(K\\) is zero, and \\(\\lvert c\\rvert=0\\le R\\).</p>"
+  },
+  {
+    "id": "X004059N00022",
+    "start": 58,
+    "end": 60,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition.pos",
+    "kind": "Theorem",
+    "title": "A size allowance must be positive",
+    "body": "<p>If some element of a commutative ring is <a href=\"#X004059N00017\">small</a> at \\(R\\in\\mathbb N\\), then \\(1\\le R\\).</p>",
+    "proof": "<p>The leading coefficient of a nonzero annihilating polynomial over \\(\\mathbb Z\\) is a nonzero integer. Its absolute value lies between \\(1\\) and \\(R\\).</p>"
+  },
+  {
+    "id": "X004059N00023",
+    "start": 63,
+    "end": 63,
+    "name": "ShimuraEffective.SizeClosure.L",
+    "kind": "Definition",
+    "title": "Integral combinations with bounded coefficients",
+    "body": "<p>Let \\(v=(v_i)_{i\\in I}\\) be a finite family in a commutative ring \\(K\\). For \\(B\\in\\mathbb N\\) write \\(L_v(B,x)\\) if for some integers \\(m_i\\) one has</p><div class=\"formula\">\\(x=\\sum_{i\\in I}m_iv_i,\\qquad\\sum_{i\\in I}\\lvert m_i\\rvert\\le B.\\)</div><p>The sum of the absolute values permits us to estimate successive substitutions even when there are relations among the \\(v_i\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00024",
+    "start": 65,
+    "end": 65,
+    "name": "ShimuraEffective.SizeClosure.SmallAlgebraicClosureOps",
+    "kind": "Definition",
+    "title": "A bounded multiplication rule",
+    "body": "<p>For a finite family \\(v=(v_i)\\) in a commutative ring and \\(B\\in\\mathbb N\\), say that multiplication by \\(z\\) has bound \\(B\\) on \\(v\\) if <a href=\"#X004059N00023\">the integral combination condition</a> \\(L_v(B,zv_i)\\) holds for every \\(i\\). This gives an integer matrix for multiplication on the generators, even when they are dependent.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00025",
+    "start": 66,
+    "end": 66,
+    "name": "ShimuraEffective.SizeClosure.L.mono",
+    "kind": "Theorem",
+    "title": "Enlarging a coefficient bound",
+    "body": "<p>For a finite family \\(v\\) in a commutative ring, \\(L_v(B,x)\\) and \\(B\\le B'\\) imply \\(L_v(B',x)\\).</p>",
+    "proof": "<p>The same coefficients in <a href=\"#X004059N00023\">the expression for \\(x\\)</a> have sum of absolute values at most \\(B\\le B'\\).</p>"
+  },
+  {
+    "id": "X004059N00026",
+    "start": 67,
+    "end": 70,
+    "name": "ShimuraEffective.SizeClosure.L.add",
+    "kind": "Theorem",
+    "title": "Adding two expressions",
+    "body": "<p>For a finite family \\(v\\) in a commutative ring, \\(L_v(B,x)\\) and \\(L_v(B',y)\\) imply \\(L_v(B+B',x+y)\\).</p>",
+    "proof": "<p>Choose <a href=\"#X004059N00023\">coefficient vectors</a> \\(m\\) and \\(m'\\) for the two expressions. Their sum represents \\(x+y\\) by distributivity. The triangle inequality gives \\(\\sum_i\\lvert m_i+m_i'\\rvert\\le\\sum_i\\lvert m_i\\rvert+\\sum_i\\lvert m_i'\\rvert\\le B+B'\\).</p>"
+  },
+  {
+    "id": "X004059N00027",
+    "start": 71,
+    "end": 73,
+    "name": "ShimuraEffective.SizeClosure.L.small_bound_int_mul",
+    "kind": "Theorem",
+    "title": "Scaling an expression by an integer",
+    "body": "<p>If \\(v\\) is a finite family in a commutative ring, \\(L_v(B,x)\\) and \\(c\\in\\mathbb Z\\), then \\(L_v(\\lvert c\\rvert B,cx)\\).</p>",
+    "proof": "<p>Multiply every <a href=\"#X004059N00023\">coefficient of \\(x\\)</a> by \\(c\\). The resulting coefficients represent \\(cx\\) and satisfy \\(\\sum_i\\lvert cm_i\\rvert=\\lvert c\\rvert\\sum_i\\lvert m_i\\rvert\\le\\lvert c\\rvert B\\).</p>"
+  },
+  {
+    "id": "X004059N00028",
+    "start": 74,
+    "end": 76,
+    "name": "ShimuraEffective.SizeClosure.L.base",
+    "kind": "Theorem",
+    "title": "Each generator has cost one",
+    "body": "<p>For a finite family \\(v\\) in a commutative ring and every index \\(i\\), one has \\(L_v(1,v_i)\\).</p>",
+    "proof": "<p>Take the <a href=\"#X004059N00023\">coefficient vector</a> with entry \\(1\\) at \\(i\\) and \\(0\\) elsewhere. Its absolute sum is \\(1\\) and its integral combination is \\(v_i\\).</p>"
+  },
+  {
+    "id": "X004059N00029",
+    "start": 77,
+    "end": 80,
+    "name": "ShimuraEffective.SizeClosure.L.sum",
+    "kind": "Theorem",
+    "title": "Summing integral combinations",
+    "body": "<p>For a finite family \\(v\\) in a commutative ring and a finite set \\(s\\), suppose \\(L_v(b_a,f_a)\\) for every \\(a\\in s\\). Then</p><div class=\"formula\">\\(L_v\\left(\\sum_{a\\in s}b_a,\\sum_{a\\in s}f_a\\right).\\)</div>",
+    "proof": "<p>The empty sum has the zero coefficient vector of bound zero. When a new element \\(a\\) is adjoined, combine its representation with the representation for the old sum by <a href=\"#X004059N00026\">addition</a>. This adds \\(b_a\\) to the old bound, proving the claim by induction.</p>"
+  },
+  {
+    "id": "X004059N00030",
+    "start": 81,
+    "end": 85,
+    "name": "ShimuraEffective.SizeClosure.L.app",
+    "kind": "Theorem",
+    "title": "Substitution between two generating families",
+    "body": "<p>For finite families \\(v,w\\) in a commutative ring suppose \\(L_v(B',x)\\) and \\(L_w(B,zv_i)\\) for all \\(i\\). Then \\(L_w(B'B,zx)\\).</p>",
+    "proof": "<p>Write \\(x=\\sum_i m_iv_i\\) with \\(\\sum_i\\lvert m_i\\rvert\\le B'\\). By <a href=\"#X004059N00027\">integer scaling</a>, \\(m_i(zv_i)\\) has a representation on \\(w\\) of bound \\(\\lvert m_i\\rvert B\\). By <a href=\"#X004059N00029\">summation</a> the sum, equal to \\(zx\\), has bound \\(\\sum_i\\lvert m_i\\rvert B\\le B'B\\). Use <a href=\"#X004059N00025\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X004059N00031",
+    "start": 86,
+    "end": 92,
+    "name": "ShimuraEffective.SizeClosure.SmallAlgebraicClosureOps.prod",
+    "kind": "Theorem",
+    "title": "Multiplying several operators",
+    "body": "<p>Let \\(v\\) be a finite family in a commutative ring and let \\(s\\) be finite. If multiplication by each \\(f_a\\), \\(a\\in s\\), has <a href=\"#X004059N00024\">bound</a> \\(B\\) on \\(v\\), then multiplication by \\(\\prod_{a\\in s}f_a\\) has bound \\(B^{\\#s}\\) on \\(v\\).</p>",
+    "proof": "<p>For \\(s=\\varnothing\\) the multiplier is \\(1\\) and each generator has <a href=\"#X004059N00028\">bound one</a>. Suppose the product over \\(s\\) sends \\(v_i\\) to a combination of bound \\(B^{\\#s}\\). Multiplying this combination by \\(f_a\\) for a new \\(a\\) gives bound \\(B^{\\#s}B\\) by <a href=\"#X004059N00030\">substitution</a>. Since this works for every \\(i\\), induction gives the result.</p>"
+  },
+  {
+    "id": "X004059N00032",
+    "start": 95,
+    "end": 130,
+    "name": "ShimuraEffective.SizeClosure.SmallAlgebraicClosureOps.sm",
+    "kind": "Theorem",
+    "title": "Extracting an annihilating polynomial from a multiplication rule",
+    "body": "<p>Let \\(K\\) be a commutative ring, \\(v=(v_i)_{i\\in I}\\) a finite family containing \\(1\\), and \\(n=\\#I\\le B\\). Suppose \\(d\\in\\mathbb N\\), \\(0&lt;d\\le B\\), and multiplication by \\(dz\\) has <a href=\"#X004059N00024\">bound \\(B\\)</a> on \\(v\\). Then \\(z\\) is <a href=\"#X004059N00017\">small</a> at \\(p(p(B))\\).</p>",
+    "proof": "<p>We have \\(n\\ge1\\). Starting at the index of \\(1\\), use <a href=\"#X004059N00031\">the product rule</a> for \\(j\\) copies of \\(dz\\) to obtain</p><div class=\"formula\">\\((dz)^j=\\sum_i m_{ij}v_i,\\qquad\\sum_i\\lvert m_{ij}\\rvert\\le B^j\\qquad(0\\le j&lt;2n).\\)</div><p>Thus \\(M=(m_{ij})\\) is an integral \\(n\\times 2n\\) matrix of maximum entry norm at most \\(B^{2B}\\). The integer kernel estimate of Siegel gives a nonzero integer vector \\(t\\) with \\(Mt=0\\) and</p><div class=\"formula\">\\(\\lVert t\\rVert_\\infty\\le\\left(2n\\max(1,\\lVert M\\rVert_\\infty)\\right)^{n/(2n-n)}\\le2B\\,B^{2B}.\\)</div><p>Here the exponent is one and \\(B\\ge1\\). Form</p><div class=\"formula\">\\(P(X)=\\sum_{j=0}^{2n-1}t_jd^jX^j.\\)</div><p>Since \\(d&gt;0\\) and the degrees are distinct, some coefficient is nonzero. Its degree is below \\(2n\\le2B\\le p(B)\\le p(p(B))\\) by <a href=\"#X004059N00004\">the shifted square</a> and <a href=\"#X004059N00006\">inflation</a>. Each coefficient in absolute value is at most</p><div class=\"formula\">\\(2B\\,B^{2B}B^{2B}\\le(2B)^{4B+1}\\le p(p(B)),\\)</div><p>using \\(2B,4B+1\\le(B+2)^2\\le p(B)\\) in <a href=\"#X004059N00002\">the power estimate</a>. Finally, in \\(K\\) one has</p><div class=\"formula\">\\(P(z)=\\sum_j t_j(dz)^j=\\sum_i\\left(\\sum_j m_{ij}t_j\\right)v_i=0,\\)</div><p>as required.</p>"
+  },
+  {
+    "id": "X004059N00033",
+    "start": 133,
+    "end": 133,
+    "name": "ShimuraEffective.SizeClosure.exponentIndexedValue",
+    "kind": "Definition",
+    "title": "The family of bounded monomials",
+    "body": "<p>Given \\(R\\in\\mathbb N\\) and a finite family \\(c=(c_i)_{i\\in I}\\) in a commutative ring, use the family</p><div class=\"formula\">\\(v_e=\\prod_{i\\in I}c_i^{e_i},\\qquad e\\in\\{0,\\ldots,R\\}^I.\\)</div><p>The separate exponent bound lets us change the exponent of one coordinate without changing the others.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004059N00034",
+    "start": 134,
+    "end": 160,
+    "name": "ShimuraEffective.SizeClosure.joint",
+    "kind": "Theorem",
+    "title": "Multiplication by a factorial times one coordinate",
+    "body": "<p>Let \\(v\\) be <a href=\"#X004059N00033\">the bounded monomials</a> in a finite family \\(c\\) over a commutative ring. If \\(c_k\\) is <a href=\"#X004059N00017\">small</a> at \\(R\\), multiplication by \\(R!\\,c_k\\) has <a href=\"#X004059N00024\">bound</a> \\(p(R)\\) on \\(v\\).</p>",
+    "proof": "<p>Fix \\(e\\) and put \\(w=\\prod_{j\\ne k}c_j^{e_j}\\). For \\(0\\le i\\le R\\) the element \\(c_k^iw\\) is one of the generators and <a href=\"#X004059N00028\">has bound one</a>. When \\(e_k&lt;R\\), the desired product is \\(R!\\) times such a generator. Use <a href=\"#X004059N00027\">integer scaling</a> and \\(R!\\le p(R)\\) from <a href=\"#X004059N00007\">the factorial estimate</a>.</p><p>Let \\(e_k=R\\) and choose \\(P=\\sum_{i=0}^d a_iX^i\\) witnessing smallness, with \\(a_d\\ne0\\). Since \\(1\\le\\lvert a_d\\rvert\\le R\\), write \\(R!=a_d q\\) in \\(\\mathbb Z\\). Then \\(\\lvert q\\rvert\\le R!\\le R^R\\). Multiply \\(P(c_k)=0\\) by \\(q c_k^{R+1-d}w\\) to get</p><div class=\"formula\">\\(R!\\,c_k^{R+1}w=\\sum_{i&lt;d}(-qa_i)c_k^{i+R+1-d}w.\\)</div><p>All exponents on the right lie between \\(0\\) and \\(R\\). By <a href=\"#X004059N00027\">scaling</a> and <a href=\"#X004059N00029\">summing</a>, their combination has bound at most</p><div class=\"formula\">\\(d\\,R^R R\\le R^{R+2}\\le p(R)\\)</div><p>by <a href=\"#X004059N00002\">the power estimate</a>. This also treats a constant annihilator when the sum is empty.</p>"
+  },
+  {
+    "id": "X004059N00035",
+    "start": 161,
+    "end": 161,
+    "name": "ShimuraEffective.SizeClosure.jv0",
+    "kind": "Theorem",
+    "title": "The constant monomial",
+    "body": "<p>For every finite family \\(c\\) in a commutative ring, the <a href=\"#X004059N00033\">bounded monomial</a> with all exponents zero equals \\(1\\).</p>",
+    "proof": "<p>Each factor is \\(c_i^0=1\\), so their product is \\(1\\), including when the family is empty.</p>"
+  },
+  {
+    "id": "X004059N00036",
+    "start": 162,
+    "end": 163,
+    "name": "ShimuraEffective.SizeClosure.card_fun_fin_succ_le",
+    "kind": "Theorem",
+    "title": "Counting bounded monomials",
+    "body": "<p>If \\(\\#I\\le R\\) for a finite set \\(I\\), the number of exponent vectors indexing <a href=\"#X004059N00033\">the monomial family</a> is at most \\(p(R)\\).</p>",
+    "proof": "<p>There are \\(R+1\\) choices for each exponent, hence \\((R+1)^{\\# I}\\) choices altogether. Apply <a href=\"#X004059N00002\">the power estimate</a> since both \\(R+1\\) and \\(\\#I\\) are at most \\(R+2\\).</p>"
+  },
+  {
+    "id": "X004059N00037",
+    "start": 164,
+    "end": 169,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_sum",
+    "kind": "Theorem",
+    "title": "A finite sum of small elements",
+    "body": "<p>Let \\(s\\) be a finite set of cardinality at most \\(R\\) and \\(c_i\\) elements of a commutative ring, <a href=\"#X004059N00017\">small</a> at \\(R\\) for \\(i\\in s\\). Then \\(\\sum_{i\\in s}c_i\\) is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>Use <a href=\"#X004059N00033\">the monomial family</a> on the indices in \\(s\\). It <a href=\"#X004059N00035\">contains one</a> and has <a href=\"#X004059N00036\">at most \\(p(R)\\) indices</a>. By <a href=\"#X004059N00034\">the multiplication rule</a>, for each generator \\(v_e\\) all \\(R!\\,c_iv_e\\) are combinations of bound \\(p(R)\\). Summing by <a href=\"#X004059N00029\">the finite sum estimate</a> gives a representation of \\(R!(\\sum_i c_i)v_e\\) of bound</p><div class=\"formula\">\\(\\#s\\cdot p(R)\\le p(p(R))\\)</div><p>by <a href=\"#X004059N00005\">the product estimate</a> and <a href=\"#X004059N00006\">inflation</a>. The positive integer \\(R!\\) is <a href=\"#X004059N00007\">at most \\(p(R)\\)</a>. Thus <a href=\"#X004059N00032\">the annihilator construction</a> with \\(B=p(p(R))\\) and \\(d=R!\\) gives the asserted bound.</p>"
+  },
+  {
+    "id": "X004059N00038",
+    "start": 170,
+    "end": 177,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_prod",
+    "kind": "Theorem",
+    "title": "A finite product of small elements",
+    "body": "<p>If \\(s\\) is finite, \\(\\#s\\le R\\), and the elements \\(c_i\\) of a commutative ring are <a href=\"#X004059N00017\">small</a> at \\(R\\) for \\(i\\in s\\), then \\(\\prod_{i\\in s}c_i\\) is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>Set \\(r=\\#s\\) and use <a href=\"#X004059N00033\">the monomial family</a> on \\(s\\), which <a href=\"#X004059N00035\">contains one</a> and has <a href=\"#X004059N00036\">at most \\(p(R)\\) indices</a>. Each \\(R!\\,c_i\\) has <a href=\"#X004059N00034\">multiplication bound</a> \\(p(R)\\). By <a href=\"#X004059N00031\">composition of the rules</a>, their product \\((R!)^r\\prod_i c_i\\) has bound \\(p(R)^r\\).</p><p>Since \\(R!\\le p(R)\\) by <a href=\"#X004059N00007\">the factorial estimate</a> and \\(r\\le R\\le p(R)\\), <a href=\"#X004059N00002\">the power estimate</a> gives \\(0&lt;(R!)^r\\le p(R)^r\\le p(p(R))\\). Apply <a href=\"#X004059N00032\">the annihilator construction</a> with \\(d=(R!)^r\\) and \\(B=p(p(R))\\).</p>"
+  },
+  {
+    "id": "X004059N00039",
+    "start": 178,
+    "end": 179,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition.add",
+    "kind": "Theorem",
+    "title": "Adding two small elements",
+    "body": "<p>If \\(R\\ge2\\) and \\(x,y\\) in a commutative ring are <a href=\"#X004059N00017\">small</a> at \\(R\\), then \\(x+y\\) is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>Use the family with values \\(x,y\\) indexed by two distinct indices. It has at most \\(R\\) terms, each small at \\(R\\), so <a href=\"#X004059N00037\">the finite sum bound</a> applies and its sum is \\(x+y\\).</p>"
+  },
+  {
+    "id": "X004059N00040",
+    "start": 180,
+    "end": 181,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition.mul",
+    "kind": "Theorem",
+    "title": "Multiplying two small elements",
+    "body": "<p>If \\(R\\ge2\\) and \\(x,y\\) in a commutative ring are <a href=\"#X004059N00017\">small</a> at \\(R\\), then \\(xy\\) is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>Take the two-entry family \\((x,y)\\). Its cardinality is at most \\(R\\), so <a href=\"#X004059N00038\">the product estimate</a> yields the claimed bound for \\(xy\\), also when \\(x=y\\).</p>"
+  },
+  {
+    "id": "X004059N00041",
+    "start": 182,
+    "end": 195,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_of_monic_relation",
+    "kind": "Theorem",
+    "title": "A root of a monic equation",
+    "body": "<p>Let \\(K\\) be a commutative ring and \\(1\\le d\\le R\\). If \\(c_0,\\ldots,c_{d-1}\\) are <a href=\"#X004059N00017\">small</a> at \\(R\\) and \\(z\\in K\\) satisfies</p><div class=\"formula\">\\(z^d=-\\sum_{i&lt;d}c_iz^i,\\)</div><p>then \\(z\\) is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>Let \\(v_e\\) be <a href=\"#X004059N00033\">the bounded monomials</a> in the coefficients and put \\(w_{e,j}=z^jv_e\\) for \\(0\\le j&lt;d\\). This family contains \\(1\\) at \\((0,0)\\) by <a href=\"#X004059N00035\">the constant monomial</a>, and has at most \\(p(R)d\\le p(p(R))\\) indices by <a href=\"#X004059N00036\">the count</a> and <a href=\"#X004059N00005\">the product bound</a>.</p><p>We check the multiplication rule for \\(R!\\,z\\). If \\(j+1&lt;d\\), then \\(R!\\,zw_{e,j}=R!\\,w_{e,j+1}\\) has bound \\(R!\\) by <a href=\"#X004059N00028\">the generator rule</a> and <a href=\"#X004059N00027\">scaling</a>. At \\(j=d-1\\), the equation gives</p><div class=\"formula\">\\(R!\\,zw_{e,d-1}=-\\sum_{i&lt;d}z^i(R!\\,c_iv_e).\\)</div><p>Each parenthesis has <a href=\"#X004059N00034\">bound \\(p(R)\\)</a> on \\(v\\). Multiplication by \\(z^i\\) sends each \\(v_b\\) to \\(w_{b,i}\\), so <a href=\"#X004059N00030\">substitution</a> gives the same bound on \\(w\\). By <a href=\"#X004059N00029\">summation</a> and multiplication by \\(-1\\) the bound becomes \\(d\\,p(R)\\le p(p(R))\\). Since \\(0&lt;R!\\le p(R)\\) by <a href=\"#X004059N00007\">the factorial estimate</a>, <a href=\"#X004059N00032\">extraction of the annihilator</a> with \\(B=p(p(R))\\) now proves the claim.</p>"
+  },
+  {
+    "id": "X004059N00042",
+    "start": 201,
+    "end": 207,
+    "name": "ShimuraEffective.SizeClosure.SmallElementCondition.inv",
+    "kind": "Theorem",
+    "title": "Taking reciprocals in a field",
+    "body": "<p>For a field \\(K\\), if \\(z\\in K\\) is <a href=\"#X004059N00017\">small</a> at \\(R\\), then its reciprocal is small at \\(R\\), using \\(0^{-1}=0\\).</p>",
+    "proof": "<p>The assertion at zero is the hypothesis itself. For \\(z\\ne0\\), choose an annihilator \\(P\\) of degree \\(d\\) as in the definition. Its reciprocal polynomial \\(Q(X)=X^dP(X^{-1})\\) reverses the coefficient list, so it is nonzero of degree at most \\(d\\) and has the same absolute coefficient bound. Also \\(Q(z^{-1})=z^{-d}P(z)=0\\).</p>"
+  },
+  {
+    "id": "X004059N00043",
+    "start": 208,
+    "end": 218,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_of_root",
+    "kind": "Theorem",
+    "title": "Roots of general equations over a field",
+    "body": "<p>Let \\(K\\) be a field, \\(R\\ge2\\) and \\(P\\in K[X]\\) nonzero of degree at most \\(R\\) with every coefficient <a href=\"#X004059N00017\">small</a> at \\(R\\). If \\(P(z)=0\\) then \\(z\\) is small at \\(p^{[8]}(R)\\).</p>",
+    "proof": "<p>Set \\(d=\\deg P\\) and write \\(P=\\sum_i a_iX^i\\). Since \\(a_d\\ne0\\) and \\(P(z)=0\\), the case \\(d=0\\) is impossible. Dividing the root equation by \\(a_d\\) yields</p><div class=\"formula\">\\(z^d=-\\sum_{i&lt;d}(a_d^{-1}a_i)z^i.\\)</div><p>The inverse is <a href=\"#X004059N00042\">small at \\(R\\)</a>, so <a href=\"#X004059N00040\">the product bound</a> makes all normalized coefficients small at \\(B=p^{[4]}(R)\\). Now \\(d\\le R\\le B\\) by <a href=\"#X004059N00008\">inflation</a>. Apply <a href=\"#X004059N00041\">the monic root estimate</a> at \\(B\\) to get \\(p^{[4]}(B)=p^{[8]}(R)\\).</p>"
+  },
+  {
+    "id": "X004059N00044",
+    "start": 224,
+    "end": 224,
+    "name": "ShimuraEffective.SizeClosure.SmallMvPolynomialCondition.mono",
+    "kind": "Theorem",
+    "title": "Increasing the size allowance for a polynomial",
+    "body": "<p>Let \\(P\\) be a <a href=\"#X004059N00018\">small polynomial</a> at \\(R\\) over a commutative ring. For every \\(R'\\ge R\\) it remains small at \\(R'\\).</p>",
+    "proof": "<p>Its total degree is at most \\(R\\le R'\\). Apply <a href=\"#X004059N00019\">monotonicity for elements</a> to each coefficient, including those outside the support.</p>"
+  },
+  {
+    "id": "X004059N00045",
+    "start": 225,
+    "end": 227,
+    "name": "ShimuraEffective.SizeClosure.smallAlgebraic_coeff_monomial",
+    "kind": "Theorem",
+    "title": "All coefficients of a monomial",
+    "body": "<p>For any exponent vectors \\(m,m'\\) of finite support and any \\(c\\) in a commutative ring <a href=\"#X004059N00017\">small</a> at \\(R\\), the coefficient of \\(X^{m'}\\) in \\(cX^m\\) is small at \\(R\\).</p>",
+    "proof": "<p>If \\(m'=m\\) this coefficient is \\(c\\). Otherwise it is zero. The original smallness <a href=\"#X004059N00022\">forces \\(R\\ge1\\)</a>, so <a href=\"#X004059N00021\">zero is small</a> at \\(R\\) as well.</p>"
+  },
+  {
+    "id": "X004059N00046",
+    "start": 228,
+    "end": 228,
+    "name": "ShimuraEffective.SizeClosure.smallPolynomial_C",
+    "kind": "Theorem",
+    "title": "Constant polynomials",
+    "body": "<p>For any commutative ring \\(K\\) and variable set, if \\(c\\in K\\) is <a href=\"#X004059N00017\">small</a> at \\(R\\), the constant polynomial \\(c\\) is <a href=\"#X004059N00018\">small</a> at \\(R\\).</p>",
+    "proof": "<p>The total degree is zero. Write the constant as \\(cX^0\\) and use <a href=\"#X004059N00045\">the monomial coefficient estimate</a> for each coefficient.</p>"
+  },
+  {
+    "id": "X004059N00047",
+    "start": 229,
+    "end": 230,
+    "name": "ShimuraEffective.SizeClosure.smallPolynomial_X",
+    "kind": "Theorem",
+    "title": "Coordinate variables",
+    "body": "<p>For any commutative coefficient ring and any variable \\(X_i\\), the polynomial \\(X_i\\) is <a href=\"#X004059N00018\">small</a> at each \\(R\\ge1\\).</p>",
+    "proof": "<p>Its total degree is at most \\(1\\). Its monomial coefficient is the image of \\(1\\in\\mathbb Z\\), <a href=\"#X004059N00020\">small at \\(R\\)</a>. The <a href=\"#X004059N00045\">coefficient estimate</a> for this monomial gives the assertion for every exponent.</p>"
+  },
+  {
+    "id": "X004059N00048",
+    "start": 231,
+    "end": 233,
+    "name": "ShimuraEffective.SizeClosure.smallPolynomial_sum",
+    "kind": "Theorem",
+    "title": "Sums of small polynomials",
+    "body": "<p>Let \\(s\\) be a finite set of cardinality at most \\(R\\) and let \\(P_a\\), for \\(a\\in s\\), be polynomials in the same variables over a commutative ring, <a href=\"#X004059N00018\">small</a> at \\(R\\). Their sum is small at \\(p^{[4]}(R)\\).</p>",
+    "proof": "<p>The total degree of the sum is at most \\(R\\), hence <a href=\"#X004059N00008\">at most \\(p^{[4]}(R)\\)</a>. At each exponent the coefficient is a sum of \\(\\#s\\) elements small at \\(R\\). Apply <a href=\"#X004059N00037\">the sum estimate for elements</a>.</p>"
+  },
+  {
+    "id": "X004059N00049",
+    "start": 234,
+    "end": 235,
+    "name": "ShimuraEffective.SizeClosure.mon_le",
+    "kind": "Theorem",
+    "title": "Individual exponents in the support",
+    "body": "<p>Let \\(P\\) be a polynomial of total degree at most \\(R\\) over a commutative ring. If \\(X^m\\) occurs with nonzero coefficient, then \\(m_i\\le R\\) for every variable \\(i\\).</p>",
+    "proof": "<p>For each \\(i\\) the exponent \\(m_i\\) is at most the degree of \\(P\\) in \\(X_i\\). The latter is bounded by the total degree and hence by \\(R\\).</p>"
+  },
+  {
+    "id": "X004059N00050",
+    "start": 238,
+    "end": 242,
+    "name": "ShimuraEffective.SizeClosure.card_supp",
+    "kind": "Theorem",
+    "title": "Counting the support",
+    "body": "<p>A polynomial over a commutative ring in \\(\\#I\\le R\\) variables of total degree at most \\(R\\) has at most \\(p(R)\\) terms with nonzero coefficients.</p>",
+    "proof": "<p>Map each exponent in the support to its tuple of entries in \\(\\{0,\\ldots,R\\}^I\\). This is well defined by <a href=\"#X004059N00049\">the individual exponent bound</a> and injective because the entries determine the exponent. The target has cardinality \\((R+1)^{\\#I}\\le p(R)\\) by <a href=\"#X004059N00036\">the counting estimate</a>.</p>"
+  },
+  {
+    "id": "X004059N00051",
+    "start": 243,
+    "end": 254,
+    "name": "ShimuraEffective.SizeClosure.smallPolynomial_prod",
+    "kind": "Theorem",
+    "title": "Products of small polynomials",
+    "body": "<p>Let \\(s,I\\) be finite with \\(\\#s,\\#I\\le R\\). If \\(P_a\\), \\(a\\in s\\), in the variables \\(X_i\\), \\(i\\in I\\), over a commutative ring are <a href=\"#X004059N00018\">small</a> at \\(R\\), then \\(\\prod_{a\\in s}P_a\\) is small at \\(p^{[8]}(R)\\).</p>",
+    "proof": "<p>The total degree is at most \\(\\#s\\cdot R\\le p(R)\\) by <a href=\"#X004059N00005\">the product bound</a>, hence at most the eighth iterate by <a href=\"#X004059N00009\">monotonicity</a>. To bound coefficients, expand the product by choosing one supported monomial from each factor. The number of choices is at most</p><div class=\"formula\">\\(\\prod_{a\\in s}\\#\\operatorname{supp}P_a\\le p(R)^{\\#s}\\le p^{[2]}(R)\\le p^{[4]}(R)\\)</div><p>by <a href=\"#X004059N00050\">the support bound</a>, <a href=\"#X004059N00002\">the power estimate</a> and \\(\\#s\\le R\\le p(R)\\). Each choice gives a monomial with coefficient a product of \\(\\#s\\) elements small at \\(R\\), hence <a href=\"#X004059N00038\">small at \\(p^{[4]}(R)\\)</a>. At any fixed exponent its contribution is <a href=\"#X004059N00045\">small at the same bound</a>, even when it vanishes. Summing over the choices by <a href=\"#X004059N00037\">the sum bound</a> gives the eighth iterate as claimed.</p>"
+  },
+  {
+    "id": "X004059N00052",
+    "start": 255,
+    "end": 256,
+    "name": "ShimuraEffective.SizeClosure.SmallMvPolynomialCondition.mul",
+    "kind": "Theorem",
+    "title": "The product of two small polynomials",
+    "body": "<p>Over a commutative ring in at most \\(R\\) variables, let \\(P,Q\\) be <a href=\"#X004059N00018\">small</a> at \\(R\\ge2\\). Then \\(PQ\\) is small at \\(p^{[8]}(R)\\).</p>",
+    "proof": "<p>The family of two factors satisfies the index bound since \\(2\\le R\\). Apply <a href=\"#X004059N00051\">the finite product bound</a> to \\(P,Q\\), retaining the prescribed bound on the number of variables.</p>"
+  },
+  {
+    "id": "X004059N00053",
+    "start": 257,
+    "end": 264,
+    "name": "ShimuraEffective.SizeClosure.smallPolynomial_bind",
+    "kind": "Theorem",
+    "title": "Substitution of small polynomials",
+    "body": "<p>Let \\(K\\) be a commutative ring, \\(R\\ge2\\), and \\(\\#I,\\#J\\le R\\). If \\(T\\in K[Y_j:j\\in J]\\) and \\(f_j\\in K[X_i:i\\in I]\\) are all <a href=\"#X004059N00018\">small</a> at \\(R\\), then \\(T((f_j)_j)\\) is small at \\(p^{[28]}(R)\\).</p>",
+    "proof": "<p>Write \\(B_k=p^{[k]}(R)\\). The <a href=\"#X004059N00050\">support estimate</a> expresses \\(T\\) as a sum of at most \\(B_1\\) monomials. One monomial \\(c_mY^m\\) becomes</p><div class=\"formula\">\\(c_m\\prod_{j\\in\\operatorname{supp}m}f_j^{m_j}.\\)</div><p>Each \\(m_j\\) is <a href=\"#X004059N00049\">at most \\(R\\)</a>. Applying <a href=\"#X004059N00051\">the finite product estimate</a> to \\(m_j\\) copies of \\(f_j\\) gives bound \\(B_8\\). There are at most \\(\\#J\\le R\\) such powers, and \\(\\#I\\le R\\le B_8\\). A second application at \\(B_8\\) gives bound \\(B_{16}\\) for their product. The <a href=\"#X004059N00046\">constant polynomial</a> \\(c_m\\) also has this bound by <a href=\"#X004059N00019\">monotonicity</a>.</p><p>Use <a href=\"#X004059N00052\">binary multiplication</a> at \\(B_{16}\\ge2\\) to obtain bound \\(B_{24}\\) for the entire substituted term. Finally \\(B_1\\le B_{24}\\) by <a href=\"#X004059N00009\">iteration monotonicity</a>, so <a href=\"#X004059N00048\">summing</a> all terms gives \\(B_{28}\\).</p>"
+  }
+]

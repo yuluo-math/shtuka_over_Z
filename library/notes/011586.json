@@ -1,0 +1,672 @@
+[
+  {
+    "id": "X011586N00001",
+    "start": 9,
+    "end": 14,
+    "name": "ShimuraEffective.K.Sc",
+    "kind": "Definition",
+    "title": "A sequence of size levels",
+    "body": "<p>A scale consists of a nondecreasing map \\(F\\colon\\mathbb N\\to\\mathbb N\\) and a <a href=\"#X004058N00001\">large</a> initial number \\(R\\), with the requirement</p><div class=\"formula\">\\(p^{[99]}(x)\\le F(x)\\qquad(x\\ge65536),\\)</div><p>where \\(p\\) is <a href=\"#X004059N00001\">the power bound</a>. Iterating \\(F\\) will provide room for several arithmetic operations in a single step.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00002",
+    "start": 15,
+    "end": 15,
+    "name": "ShimuraEffective.K.sk",
+    "kind": "Definition",
+    "title": "Scales from the Ackermann hierarchy",
+    "body": "<p>For every \\(m\\in\\mathbb N\\) and <a href=\"#X004058N00001\">large</a> \\(R\\), take \\(F(x)=\\operatorname{Ack}(m+4,x)\\) with initial value \\(R\\) as a <a href=\"#X011586N00001\">scale</a>.</p>",
+    "proof": "<p>The Ackermann function is nondecreasing in its second argument. At any large \\(x\\) one has \\(4\\cdot99\\le x\\), so <a href=\"#X004059N00014\">the short iteration comparison</a> gives \\(p^{[99]}(x)\\le\\operatorname{Ack}(4,x)\\). By monotonicity in the first argument this is at most \\(F(x)\\).</p>"
+  },
+  {
+    "id": "X011586N00003",
+    "start": 16,
+    "end": 16,
+    "name": "ShimuraEffective.K.sA",
+    "kind": "Definition",
+    "title": "The scale for the standard Ackermann bounds",
+    "body": "<p>At a <a href=\"#X004058N00001\">large</a> \\(R\\) use <a href=\"#X011586N00002\">the preceding scale</a> with \\(m=2\\). Its step is \\(F(x)=\\operatorname{Ack}(6,x)\\), so its successive values are exactly <a href=\"#X004058N00002\">the numbers \\(A_j(R)\\)</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00004",
+    "start": 17,
+    "end": 17,
+    "name": "ShimuraEffective.K.sG",
+    "kind": "Definition",
+    "title": "A scale from a growth function",
+    "body": "<p>Let \\(F\\) satisfy the <a href=\"#X004058N00003\">growth scale condition</a> and let \\(R\\) be <a href=\"#X004058N00001\">large</a>. Use \\((F,R)\\) as a <a href=\"#X011586N00001\">scale</a>.</p>",
+    "proof": "<p>The growth condition gives monotonicity. For every large \\(x\\), <a href=\"#X006838N00002\">the common bound</a> with \\(k=99\\) gives \\(p^{[99]}(x)\\le A_1(x)\\). By <a href=\"#X009275N00035\">iteration growth</a>, \\(A_1(x)\\le A_8(A_1(x))=A_9(x)\\), and \\(A_9(x)\\le F(x)\\) by hypothesis.</p>"
+  },
+  {
+    "id": "X011586N00005",
+    "start": 20,
+    "end": 20,
+    "name": "ShimuraEffective.K.Sc.lv",
+    "kind": "Definition",
+    "title": "The value of a level",
+    "body": "<p>For a <a href=\"#X011586N00001\">scale</a> \\(s=(F,R)\\) define its \\(j\\)th level by \\(L_j=F^{[j]}(R)\\) for \\(j\\in\\mathbb N\\). Here brackets indicate iteration, and \\(L_0=R\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00006",
+    "start": 21,
+    "end": 21,
+    "name": "ShimuraEffective.K.Sc.succ",
+    "kind": "Theorem",
+    "title": "Passing to the next level",
+    "body": "<p>For every <a href=\"#X011586N00001\">scale</a> and each \\(j\\in\\mathbb N\\), \\(L_{j+1}=F(L_j)\\).</p>",
+    "proof": "<p>In the <a href=\"#X011586N00005\">definition of the level</a> separate the last of the \\(j+1\\) applications of \\(F\\). The remaining \\(j\\) applications give \\(L_j\\).</p>"
+  },
+  {
+    "id": "X011586N00007",
+    "start": 22,
+    "end": 22,
+    "name": "ShimuraEffective.K.Sc.bg",
+    "kind": "Theorem",
+    "title": "Largeness persists at every level",
+    "body": "<p>For every <a href=\"#X011586N00001\">scale</a> and \\(j\\in\\mathbb N\\), \\(L_j\\ge65536\\).</p>",
+    "proof": "<p>At \\(j=0\\) this is the initial assumption. If \\(L_j\\) is large, <a href=\"#X004059N00008\">inflation</a> and the scale condition give \\(L_j\\le p^{[99]}(L_j)\\le F(L_j)\\). By <a href=\"#X011586N00006\">the successor formula</a> the last value is \\(L_{j+1}\\), so induction proves the claim.</p>"
+  },
+  {
+    "id": "X011586N00008",
+    "start": 23,
+    "end": 24,
+    "name": "ShimuraEffective.K.Sc.st",
+    "kind": "Theorem",
+    "title": "Absorbing up to ninety-nine power steps",
+    "body": "<p>For a <a href=\"#X011586N00001\">scale</a>, \\(j\\in\\mathbb N\\) and \\(k\\le99\\), one has \\(p^{[k]}(L_j)\\le L_{j+1}\\).</p>",
+    "proof": "<p>Use <a href=\"#X004059N00009\">monotonicity in the number of iterations</a> to increase \\(k\\) to \\(99\\). Since \\(L_j\\) is <a href=\"#X011586N00007\">large</a>, the resulting value is at most \\(F(L_j)=L_{j+1}\\) by <a href=\"#X011586N00006\">the successor formula</a>.</p>"
+  },
+  {
+    "id": "X011586N00009",
+    "start": 25,
+    "end": 25,
+    "name": "ShimuraEffective.K.Sc.up",
+    "kind": "Theorem",
+    "title": "The levels are nondecreasing",
+    "body": "<p>For any <a href=\"#X011586N00001\">scale</a>, \\(i\\le j\\) implies \\(L_i\\le L_j\\).</p>",
+    "proof": "<p>With \\(k=0\\), <a href=\"#X011586N00008\">the step bound</a> reads \\(L_t\\le L_{t+1}\\) for each \\(t\\). Chain these inequalities from \\(t=i\\) to \\(j-1\\), taking equality when \\(i=j\\).</p>"
+  },
+  {
+    "id": "X011586N00010",
+    "start": 27,
+    "end": 29,
+    "name": "ShimuraEffective.K.A_le",
+    "kind": "Theorem",
+    "title": "Comparing Ackermann iteration with a growth function",
+    "body": "<p>For a <a href=\"#X004058N00003\">growth function</a> \\(F\\), natural numbers \\(j,n\\) with \\(j\\le9n\\) and any \\(R\\in\\mathbb N\\),</p><div class=\"formula\">\\(A_j(R)\\le F^{[n]}(R).\\)</div>",
+    "proof": "<p>Each application of \\(x\\mapsto\\operatorname{Ack}(6,x)\\) increases its input. Thus \\(A_j(R)\\le A_{9n}(R)\\). Group the \\(9n\\) steps into \\(n\\) blocks of nine. The block function \\(A_9\\) satisfies \\(A_9(x)\\le F(x)\\) for every \\(x\\). Since \\(F\\) is nondecreasing, induction gives \\(A_9^{[n]}(R)\\le F^{[n]}(R)\\), proving the claim.</p>"
+  },
+  {
+    "id": "X011586N00011",
+    "start": 31,
+    "end": 31,
+    "name": "ShimuraEffective.K.NatSizeBound",
+    "kind": "Definition",
+    "title": "A level bound for a natural number",
+    "body": "<p>For a <a href=\"#X011586N00001\">scale</a> \\(s\\), a natural number \\(n\\) has bound \\(j\\) when \\(n\\le L_j\\), where \\(L_j\\) is <a href=\"#X011586N00005\">the level value</a> of \\(s\\). One may thus record a level index instead of repeatedly displaying the iterated function.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00012",
+    "start": 33,
+    "end": 33,
+    "name": "ShimuraEffective.K.nb",
+    "kind": "Theorem",
+    "title": "Using a larger level",
+    "body": "<p>If \\(n\\) has <a href=\"#X011586N00011\">bound \\(j\\)</a> for a scale and \\(j\\le k\\), then \\(n\\le L_k\\).</p>",
+    "proof": "<p>The hypothesis is \\(n\\le L_j\\), and <a href=\"#X011586N00009\">monotonicity of levels</a> gives \\(L_j\\le L_k\\). Compose the inequalities.</p>"
+  },
+  {
+    "id": "X011586N00013",
+    "start": 35,
+    "end": 35,
+    "name": "ShimuraEffective.K.NatSizeBound.BoolIsTrue",
+    "kind": "Definition",
+    "title": "A successful Boolean comparison",
+    "body": "<p>For a Boolean value \\(b\\) the condition of success is \\(b=\\mathrm{true}\\). Applied to the comparison of a numeral with \\(65536\\), this supplies a numerical hypothesis for the <a href=\"#X011586N00011\">level bound</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00014",
+    "start": 36,
+    "end": 36,
+    "name": "Instance at 36",
+    "kind": "Instance",
+    "title": "Success of the true value",
+    "body": "<p>The Boolean constant \\(\\mathrm{true}\\) satisfies <a href=\"#X011586N00013\">the success condition</a>.</p>",
+    "proof": "<p>The required equality is \\(\\mathrm{true}=\\mathrm{true}\\), which holds by reflexivity.</p>"
+  },
+  {
+    "id": "X011586N00015",
+    "start": 37,
+    "end": 37,
+    "name": "ShimuraEffective.K.NatSizeBound.lit",
+    "kind": "Instance",
+    "title": "Small numerals start at level zero",
+    "body": "<p>For any scale, a numeral \\(n\\) for which the Boolean comparison \\(n\\le65536\\) <a href=\"#X011586N00013\">succeeds</a> has <a href=\"#X011586N00011\">bound zero</a>.</p>",
+    "proof": "<p>The successful comparison gives \\(n\\le65536\\). The initial value \\(L_0=R\\) is <a href=\"#X011586N00007\">large</a>, so \\(n\\le L_0\\).</p>"
+  },
+  {
+    "id": "X011586N00016",
+    "start": 38,
+    "end": 38,
+    "name": "ShimuraEffective.K.NatSizeBound.lv",
+    "kind": "Instance",
+    "title": "A level value bounds itself",
+    "body": "<p>For every scale and natural number \\(j\\), the number \\(L_j\\) has <a href=\"#X011586N00011\">bound \\(j\\)</a>.</p>",
+    "proof": "<p>This bound asks for \\(L_j\\le L_j\\), which holds by reflexivity.</p>"
+  },
+  {
+    "id": "X011586N00017",
+    "start": 39,
+    "end": 39,
+    "name": "ShimuraEffective.K.NatSizeBound.baseA",
+    "kind": "Instance",
+    "title": "Initial value for the standard scale",
+    "body": "<p>For <a href=\"#X004058N00001\">large</a> \\(R\\), the initial number \\(R\\) has <a href=\"#X011586N00011\">bound zero</a> in the <a href=\"#X011586N00003\">standard Ackermann scale</a>.</p>",
+    "proof": "<p>Its zeroth value is \\(A_0(R)=R\\), so the required inequality is equality.</p>"
+  },
+  {
+    "id": "X011586N00018",
+    "start": 40,
+    "end": 40,
+    "name": "ShimuraEffective.K.NatSizeBound.baseG",
+    "kind": "Instance",
+    "title": "Initial value for a general growth function",
+    "body": "<p>If \\(F\\) is a <a href=\"#X004058N00003\">growth function</a> and \\(R\\) is large, then \\(R\\) has <a href=\"#X011586N00011\">bound zero</a> in the <a href=\"#X011586N00004\">scale defined by \\(F\\)</a>.</p>",
+    "proof": "<p>The zeroth iterate \\(F^{[0]}\\) is the identity, hence \\(R=L_0\\).</p>"
+  },
+  {
+    "id": "X011586N00019",
+    "start": 41,
+    "end": 41,
+    "name": "ShimuraEffective.K.NatSizeBound.instNbSkBase",
+    "kind": "Instance",
+    "title": "Initial value in the Ackermann hierarchy",
+    "body": "<p>For every \\(k\\in\\mathbb N\\) and large \\(R\\), the number \\(R\\) has <a href=\"#X011586N00011\">bound zero</a> in the <a href=\"#X011586N00002\">scale with step \\(\\operatorname{Ack}(k+4,\\cdot)\\)</a>.</p>",
+    "proof": "<p>By <a href=\"#X011586N00005\">the level definition</a>, zero applications of the chosen step leave \\(R\\) unchanged. Thus \\(R\\le L_0\\).</p>"
+  },
+  {
+    "id": "X011586N00020",
+    "start": 44,
+    "end": 44,
+    "name": "ShimuraEffective.K.NatSizeBound.mul",
+    "kind": "Instance",
+    "title": "A level for a product",
+    "body": "<p>For a fixed scale, let \\(m,n\\) have <a href=\"#X011586N00011\">bounds</a> \\(i,j\\). Then \\(mn\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>Set \\(t=\\max(i,j)\\). By <a href=\"#X011586N00012\">enlargement</a>, \\(m,n\\le L_t\\). Hence \\(mn\\le p(L_t)\\) by <a href=\"#X004059N00005\">the product estimate</a>, and \\(p(L_t)\\le L_{t+1}\\) by <a href=\"#X011586N00008\">one power step</a>.</p>"
+  },
+  {
+    "id": "X011586N00021",
+    "start": 45,
+    "end": 45,
+    "name": "ShimuraEffective.K.NatSizeBound.add",
+    "kind": "Instance",
+    "title": "A level for a sum",
+    "body": "<p>For a fixed scale, if \\(m,n\\) have <a href=\"#X011586N00011\">bounds</a> \\(i,j\\), then \\(m+n\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>Put \\(t=\\max(i,j)\\) and use <a href=\"#X011586N00012\">enlargement</a> to put both terms below \\(L_t\\). Then \\(m+n\\le2L_t\\le(L_t+2)^2\\le p(L_t)\\) by <a href=\"#X004059N00004\">the shifted square bound</a>. Now use <a href=\"#X011586N00008\">the step estimate</a>.</p>"
+  },
+  {
+    "id": "X011586N00022",
+    "start": 46,
+    "end": 47,
+    "name": "ShimuraEffective.K.NatSizeBound.pow",
+    "kind": "Instance",
+    "title": "A level for exponentiation",
+    "body": "<p>For a fixed scale, if \\(m,n\\) have <a href=\"#X011586N00011\">bounds</a> \\(i,j\\), then \\(m^n\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>For \\(t=\\max(i,j)\\), both \\(m\\) and \\(n\\) are <a href=\"#X011586N00012\">at most \\(L_t\\)</a>, hence at most \\(L_t+2\\). By <a href=\"#X004059N00002\">the power estimate</a> and <a href=\"#X011586N00008\">the step bound</a>, \\(m^n\\le p(L_t)\\le L_{t+1}\\).</p>"
+  },
+  {
+    "id": "X011586N00023",
+    "start": 48,
+    "end": 48,
+    "name": "ShimuraEffective.K.NatSizeBound.mx",
+    "kind": "Instance",
+    "title": "The maximum costs no additional level",
+    "body": "<p>Let \\(m,n\\) have <a href=\"#X011586N00011\">bounds</a> \\(i,j\\) for a scale. Then \\(\\max(m,n)\\) has bound \\(\\max(i,j)\\).</p>",
+    "proof": "<p>Both \\(m\\) and \\(n\\) are at most \\(L_{\\max(i,j)}\\) by <a href=\"#X011586N00012\">enlargement</a>. Their maximum is bounded by the same value.</p>"
+  },
+  {
+    "id": "X011586N00024",
+    "start": 50,
+    "end": 50,
+    "name": "ShimuraEffective.K.NatSizeBound.fac",
+    "kind": "Instance",
+    "title": "A level for the factorial",
+    "body": "<p>If \\(m\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a> in a scale, then \\(m!\\) has bound \\(i+1\\).</p>",
+    "proof": "<p>Since the factorial is nondecreasing, \\(m!\\le L_i!\\). Use <a href=\"#X004059N00007\">the factorial estimate</a> and <a href=\"#X011586N00008\">the step bound</a> to get \\(L_i!\\le p(L_i)\\le L_{i+1}\\).</p>"
+  },
+  {
+    "id": "X011586N00025",
+    "start": 51,
+    "end": 51,
+    "name": "ShimuraEffective.K.NatSizeBound.sub",
+    "kind": "Instance",
+    "title": "Truncated subtraction",
+    "body": "<p>For \\(m\\) of <a href=\"#X011586N00011\">bound \\(i\\)</a> and any \\(n\\in\\mathbb N\\), the natural difference \\(m-n=\\max(0,m-n\\text{ in }\\mathbb Z)\\) has bound \\(i\\).</p>",
+    "proof": "<p>Truncating a difference of natural numbers at zero gives a result at most \\(m\\). Thus \\(m-n\\le m\\le L_i\\).</p>"
+  },
+  {
+    "id": "X011586N00026",
+    "start": 52,
+    "end": 52,
+    "name": "ShimuraEffective.K.NatSizeBound.div",
+    "kind": "Instance",
+    "title": "Natural quotients",
+    "body": "<p>For a scale, if \\(m\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a> and \\(n\\in\\mathbb N\\) is arbitrary, then the quotient in natural numbers \\(m\\mathbin{\\mathrm{div}}n\\) has bound \\(i\\), with quotient zero at \\(n=0\\).</p>",
+    "proof": "<p>For \\(n\\ge1\\) the integer quotient is at most \\(m\\), and the same is true at \\(n=0\\) by convention. Thus the quotient is at most \\(m\\le L_i\\).</p>"
+  },
+  {
+    "id": "X011586N00027",
+    "start": 53,
+    "end": 53,
+    "name": "ShimuraEffective.K.NatSizeBound.rng",
+    "kind": "Instance",
+    "title": "An initial interval",
+    "body": "<p>If \\(m\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a> for a scale, then \\(\\#\\{n\\in\\mathbb N:n&lt;m\\}\\) has bound \\(i\\).</p>",
+    "proof": "<p>The interval consists of precisely \\(m\\) integers. Its cardinality is therefore \\(m\\le L_i\\).</p>"
+  },
+  {
+    "id": "X011586N00028",
+    "start": 54,
+    "end": 54,
+    "name": "ShimuraEffective.K.NatSizeBound.val",
+    "kind": "Instance",
+    "title": "The value of a finite index",
+    "body": "<p>Suppose \\(m\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a>. For any index \\(x\\) in \\(\\{0,\\ldots,m-1\\}\\) its natural value has bound \\(i\\).</p>",
+    "proof": "<p>A valid index satisfies \\(x&lt;m\\). Hence \\(x\\le m\\le L_i\\), as required.</p>"
+  },
+  {
+    "id": "X011586N00029",
+    "start": 55,
+    "end": 56,
+    "name": "ShimuraEffective.K.NatSizeBound.cg",
+    "kind": "Theorem",
+    "title": "Transporting a cardinality bound",
+    "body": "<p>Let \\(I\\) have two choices of finite enumeration. If its cardinality computed using the second is \\(m\\) and \\(m\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a>, then the cardinality computed using the first also has bound \\(i\\).</p>",
+    "proof": "<p>Both enumerations contain exactly the elements of \\(I\\), once each. Their finite sets of entries coincide by extensionality, so their cardinalities are equal. Substitution in \\(m\\le L_i\\) gives the desired inequality.</p>"
+  },
+  {
+    "id": "X011586N00030",
+    "start": 57,
+    "end": 57,
+    "name": "ShimuraEffective.K.NatSizeBound.fin",
+    "kind": "Instance",
+    "title": "The cardinality of a finite index set",
+    "body": "<p>For \\(m\\) of <a href=\"#X011586N00011\">bound \\(i\\)</a>, the cardinality of the set of natural indices below \\(m\\) has bound \\(i\\) with any finite enumeration.</p>",
+    "proof": "<p>The canonical enumeration has \\(m\\) entries, one for each integer from \\(0\\) to \\(m-1\\). Transfer the bound along <a href=\"#X011586N00029\">independence of the enumeration</a>.</p>"
+  },
+  {
+    "id": "X011586N00031",
+    "start": 59,
+    "end": 59,
+    "name": "ShimuraEffective.K.NatSizeBound.unit",
+    "kind": "Instance",
+    "title": "The cardinality of a singleton",
+    "body": "<p>For every scale the cardinality of a singleton has <a href=\"#X011586N00011\">bound zero</a>.</p>",
+    "proof": "<p>The canonical singleton has cardinality \\(1\\le65536\\le L_0\\) by <a href=\"#X011586N00007\">largeness</a>. Use <a href=\"#X011586N00029\">invariance of cardinality</a> for any other enumeration.</p>"
+  },
+  {
+    "id": "X011586N00032",
+    "start": 60,
+    "end": 60,
+    "name": "ShimuraEffective.K.NatSizeBound.empty",
+    "kind": "Instance",
+    "title": "The cardinality of the empty set",
+    "body": "<p>The empty set has cardinality of <a href=\"#X011586N00011\">bound zero</a> for any scale.</p>",
+    "proof": "<p>Its canonical cardinality is zero, which is at most \\(L_0\\). This remains true for every enumeration by <a href=\"#X011586N00029\">invariance</a>.</p>"
+  },
+  {
+    "id": "X011586N00033",
+    "start": 61,
+    "end": 61,
+    "name": "ShimuraEffective.K.NatSizeBound.bool",
+    "kind": "Instance",
+    "title": "The cardinality of the truth values",
+    "body": "<p>The two Boolean values form a finite set whose cardinality has <a href=\"#X011586N00011\">bound zero</a> in every scale.</p>",
+    "proof": "<p>There are two values, \\(\\mathrm{false}\\) and \\(\\mathrm{true}\\). Hence their number is \\(2\\le65536\\le L_0\\) by <a href=\"#X011586N00007\">largeness</a>, independently of the <a href=\"#X011586N00029\">enumeration</a>.</p>"
+  },
+  {
+    "id": "X011586N00034",
+    "start": 64,
+    "end": 64,
+    "name": "ShimuraEffective.K.NatSizeBound.prd",
+    "kind": "Instance",
+    "title": "Counting ordered pairs",
+    "body": "<p>Let \\(I,J\\) be finite of cardinalities with <a href=\"#X011586N00011\">bounds</a> \\(i,j\\) for the same scale. Then \\(\\#(I\\times J)\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>Each first entry admits \\(\\#J\\) second entries. Thus the cardinality is \\(\\#I\\cdot\\#J\\), of the claimed bound by <a href=\"#X011586N00020\">multiplication</a>. The <a href=\"#X011586N00029\">enumeration</a> does not affect this equality.</p>"
+  },
+  {
+    "id": "X011586N00035",
+    "start": 65,
+    "end": 65,
+    "name": "ShimuraEffective.K.NatSizeBound.sm",
+    "kind": "Instance",
+    "title": "Counting a disjoint union",
+    "body": "<p>Let \\(I,J\\) be finite with cardinalities of <a href=\"#X011586N00011\">bounds</a> \\(i,j\\). The cardinality of \\(I\\sqcup J\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>The two tagged summands are disjoint and exhaust the union. Thus the cardinality is \\(\\#I+\\#J\\) for any <a href=\"#X011586N00029\">enumeration</a>, and <a href=\"#X011586N00021\">the addition rule</a> yields the bound.</p>"
+  },
+  {
+    "id": "X011586N00036",
+    "start": 66,
+    "end": 66,
+    "name": "ShimuraEffective.K.NatSizeBound.fn",
+    "kind": "Instance",
+    "title": "Counting functions",
+    "body": "<p>Let \\(I,J\\) be finite with cardinalities of <a href=\"#X011586N00011\">bounds</a> \\(i,j\\). The cardinality of the set of all maps \\(J\\to I\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>For each of the \\(\\#J\\) arguments the value has \\(\\#I\\) independent choices. The count \\((\\#I)^{\\#J}\\), independent of the <a href=\"#X011586N00029\">enumeration</a>, has the desired bound by <a href=\"#X011586N00022\">exponentiation</a>.</p>"
+  },
+  {
+    "id": "X011586N00037",
+    "start": 67,
+    "end": 67,
+    "name": "ShimuraEffective.K.NatSizeBound.opt",
+    "kind": "Instance",
+    "title": "Adjoining one extra element",
+    "body": "<p>If \\(\\#I\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a>, the finite set obtained by freely adjoining a single new element to \\(I\\) has cardinality of bound \\(\\max(i,0)+1=i+1\\).</p>",
+    "proof": "<p>The count is \\(\\#I+1\\) by <a href=\"#X011586N00029\">invariance of cardinality</a> and the disjoint decomposition. The additional <a href=\"#X011586N00031\">singleton has bound zero</a>, so <a href=\"#X011586N00021\">addition</a> gives the result.</p>"
+  },
+  {
+    "id": "X011586N00038",
+    "start": 68,
+    "end": 68,
+    "name": "ShimuraEffective.K.NatSizeBound.auxiliary_relation",
+    "kind": "Instance",
+    "title": "Restricting to a predicate",
+    "body": "<p>For finite \\(I\\) with cardinality of <a href=\"#X011586N00011\">bound \\(i\\)</a> and any predicate \\(P\\) on \\(I\\), the cardinality of \\(\\{x\\in I:P(x)\\}\\) has bound \\(i\\).</p>",
+    "proof": "<p>Forgetting the property defines an injection into \\(I\\). Hence the cardinality is at most \\(\\#I\\le L_i\\).</p>"
+  },
+  {
+    "id": "X011586N00039",
+    "start": 69,
+    "end": 69,
+    "name": "ShimuraEffective.K.NatSizeBound.fs",
+    "kind": "Instance",
+    "title": "The size of a finite selection",
+    "body": "<p>Let \\(I\\) be finite with cardinality of <a href=\"#X011586N00011\">bound \\(i\\)</a>. Every finite subset \\(t\\) of \\(I\\) has cardinality of bound \\(i\\).</p>",
+    "proof": "<p>Since \\(t\\) lies in the full finite set of elements of \\(I\\), \\(\\#t\\le\\#I\\). The latter is at most \\(L_i\\).</p>"
+  },
+  {
+    "id": "X011586N00040",
+    "start": 71,
+    "end": 71,
+    "name": "ShimuraEffective.K.NatSizeBound.cd1",
+    "kind": "Instance",
+    "title": "One scalar coordinate",
+    "body": "<p>For any set \\(K\\) with the <a href=\"#X004058N00009\">scalar coordinates</a>, \\(\\operatorname{cd}_K K\\) has <a href=\"#X011586N00011\">bound zero</a> in every scale.</p>",
+    "proof": "<p>The coordinate index is a singleton, so the count is \\(1\\), of <a href=\"#X011586N00031\">bound zero</a>.</p>"
+  },
+  {
+    "id": "X011586N00041",
+    "start": 72,
+    "end": 72,
+    "name": "ShimuraEffective.K.NatSizeBound.cd2",
+    "kind": "Instance",
+    "title": "Two real coordinates for a complex scalar",
+    "body": "<p>The <a href=\"#X004058N00015\">real coordinate count</a> \\(\\operatorname{cd}_{\\mathbb R}\\mathbb C\\) has <a href=\"#X011586N00011\">bound zero</a> in every scale.</p>",
+    "proof": "<p>There are two <a href=\"#X004058N00010\">real coordinates</a>, the real and imaginary parts. By <a href=\"#X011586N00007\">largeness</a>, \\(2\\le L_0\\).</p>"
+  },
+  {
+    "id": "X011586N00042",
+    "start": 73,
+    "end": 73,
+    "name": "ShimuraEffective.K.NatSizeBound.cd0",
+    "kind": "Instance",
+    "title": "No coordinates for a singleton",
+    "body": "<p>For any coordinate set \\(K\\), a <a href=\"#X004058N00011\">singleton</a> has \\(K\\)-coordinate count of <a href=\"#X011586N00011\">bound zero</a>.</p>",
+    "proof": "<p>Its index set is empty. Its <a href=\"#X004058N00015\">count</a> is therefore \\(0\\le L_0\\).</p>"
+  },
+  {
+    "id": "X011586N00043",
+    "start": 76,
+    "end": 76,
+    "name": "ShimuraEffective.K.NatSizeBound.cdp",
+    "kind": "Instance",
+    "title": "The coordinate count for a product",
+    "body": "<p>Let \\(A,B\\) have finite coordinates over \\(K\\), with counts of <a href=\"#X011586N00011\">bounds</a> \\(i,j\\). Then \\(\\operatorname{cd}_K(A\\times B)\\) has bound \\(\\max(i,j)+1\\).</p>",
+    "proof": "<p>The <a href=\"#X004058N00012\">product coordinates</a> use the disjoint union of the two finite index sets. Their cardinalities therefore add, and <a href=\"#X011586N00035\">the disjoint union count</a> gives the required level.</p>"
+  },
+  {
+    "id": "X011586N00044",
+    "start": 77,
+    "end": 77,
+    "name": "ShimuraEffective.K.NatSizeBound.cdf",
+    "kind": "Instance",
+    "title": "The coordinate count for a family",
+    "body": "<p>Let \\(I\\) be finite with cardinality of <a href=\"#X011586N00011\">bound \\(k\\)</a>, and let \\(A\\) have \\(K\\)-coordinate count of bound \\(i\\). Then \\(\\operatorname{cd}_K(A^I)\\) has bound \\(\\max(k,i)+1\\).</p>",
+    "proof": "<p>The <a href=\"#X004058N00013\">family coordinates</a> are indexed by pairs of an element of \\(I\\) and a coordinate of \\(A\\). Their count \\(\\#I\\cdot\\operatorname{cd}_K A\\) has the claimed bound by <a href=\"#X011586N00034\">the pair count</a>.</p>"
+  },
+  {
+    "id": "X011586N00045",
+    "start": 78,
+    "end": 78,
+    "name": "ShimuraEffective.K.NatSizeBound.cdm",
+    "kind": "Instance",
+    "title": "The coordinate count for a matrix",
+    "body": "<p>For finite row and column index sets \\(I,J\\) whose cardinalities have <a href=\"#X011586N00011\">bounds</a> \\(k,l\\) and entries in \\(A\\) with \\(K\\)-coordinate count of bound \\(i\\), the <a href=\"#X004058N00014\">matrix coordinate count</a> has bound</p><div class=\"formula\">\\(\\max(k,\\max(l,i)+1)+1.\\)</div>",
+    "proof": "<p>Each row is a \\(J\\)-indexed family in \\(A\\), of coordinate count bounded at \\(\\max(l,i)+1\\) by <a href=\"#X011586N00044\">the family estimate</a>. View the matrix as an \\(I\\)-indexed family of such rows and apply that estimate again.</p>"
+  },
+  {
+    "id": "X011586N00046",
+    "start": 82,
+    "end": 82,
+    "name": "ShimuraEffective.K.PolynomialMapSize",
+    "kind": "Definition",
+    "title": "A level for the coordinates of a point",
+    "body": "<p>For a field \\(K\\), a <a href=\"#X011586N00001\">scale</a> \\(s\\) and a set \\(B\\) with finite \\(K\\)-coordinates, a point \\(b\\in B\\) has coordinate size at level \\(j\\) if it has <a href=\"#X004058N00024\">coordinates small at \\(L_j\\)</a>. This controls each coordinate separately without imposing a bound on the number of coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00047",
+    "start": 83,
+    "end": 85,
+    "name": "ShimuraEffective.K.PolynomialMapSizeBound",
+    "kind": "Definition",
+    "title": "A level for a polynomial map",
+    "body": "<p>Let \\(K\\) be a field, \\(s\\) a <a href=\"#X011586N00001\">scale</a>, and \\(A,B\\) sets with finite \\(K\\)-coordinates. A map \\(f\\colon A\\to B\\) has size at level \\(j\\) if</p><div class=\"formula\">\\(\\operatorname{cd}_K A\\le L_j\\quad\\text{and}\\quad f\\text{ is polynomial at }L_j.\\)</div><p>The <a href=\"#X004058N00015\">input coordinate count</a> bounds the variables in each <a href=\"#X004058N00023\">representing polynomial</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00048",
+    "start": 86,
+    "end": 86,
+    "name": "ShimuraEffective.K.PolynomialMapSizeBoundExtended",
+    "kind": "Definition",
+    "title": "An alternative form of the map bound",
+    "body": "<p>Over a field \\(K\\) and scale \\(s\\), for a map \\(f\\colon A\\to B\\) between sets with finite \\(K\\)-coordinates, the extended size condition at level \\(j\\) consists of a <a href=\"#X011586N00047\">polynomial map bound</a> at the same level. Its content is exactly an input coordinate count at most \\(L_j\\) and polynomiality at \\(L_j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00049",
+    "start": 88,
+    "end": 88,
+    "name": "ShimuraEffective.K.Lin",
+    "kind": "Definition",
+    "title": "Coordinates compatible with addition",
+    "body": "<p>Let \\(K\\) be a field and let the abelian group \\(B\\) have <a href=\"#X004058N00008\">finite \\(K\\)-coordinates</a> through a bijection \\(e_B\\). Call the coordinates additive when</p><div class=\"formula\">\\(e_B(x+y)=e_B(x)+e_B(y)\\qquad(x,y\\in B).\\)</div><p>Addition on the right is pointwise. The requirement concerns the additive group alone.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00050",
+    "start": 90,
+    "end": 94,
+    "name": "ShimuraEffective.K.Rg",
+    "kind": "Definition",
+    "title": "Arithmetic compatible with coordinates",
+    "body": "<p>Let \\(K\\) be a field and \\(E\\) a commutative ring with <a href=\"#X011586N00049\">additive</a> finite \\(K\\)-coordinates. We require the following three estimates for every <a href=\"#X004058N00001\">large</a> \\(R\\). First, if \\(A\\) has at most \\(R\\) coordinates over \\(K\\), \\(\\#s\\le R\\) and each \\(f_i\\colon A\\to E\\) for \\(i\\in s\\) is <a href=\"#X004058N00023\">polynomial</a> at \\(R\\), then \\(a\\mapsto\\prod_{i\\in s}f_i(a)\\) is polynomial at \\(p^{[28]}(R)\\).</p><p>Second, an element \\(z\\in E\\) <a href=\"#X004058N00006\">small at \\(R\\)</a> must have <a href=\"#X004058N00024\">coordinates small</a> at \\(p^{[8]}(R)\\). Third, if its coordinates are small at \\(R\\), the element must be small at \\(p^{[8]}(R)\\). These last two estimates compare arithmetic in \\(E\\) with arithmetic in the field of coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X011586N00051",
+    "start": 95,
+    "end": 99,
+    "name": "Instance at 95",
+    "kind": "Instance",
+    "title": "A field in its scalar coordinates",
+    "body": "<p>For any field \\(K\\), its <a href=\"#X004058N00009\">scalar coordinate system</a> satisfies <a href=\"#X011586N00050\">the arithmetic compatibility conditions</a> over \\(K\\).</p>",
+    "proof": "<p>The single coordinate is the identity, so it preserves sums. Under the stated bounds on the input coordinates and factor count, <a href=\"#X009275N00011\">the scalar product lemma</a> gives bound \\(p^{[8]}(R)\\). By <a href=\"#X004059N00009\">monotonicity of iterates</a> and <a href=\"#X009275N00001\">map monotonicity</a> we can enlarge it to \\(p^{[28]}(R)\\). Size of an element and size of its one coordinate coincide. Both conversions follow by <a href=\"#X006838N00003\">enlarging</a> \\(R\\) to \\(p^{[8]}(R)\\) using <a href=\"#X004059N00008\">inflation</a>.</p>"
+  },
+  {
+    "id": "X011586N00052",
+    "start": 100,
+    "end": 105,
+    "name": "Instance at 100",
+    "kind": "Instance",
+    "title": "Complex arithmetic in real coordinates",
+    "body": "<p>The <a href=\"#X004058N00010\">real coordinates</a> of \\(\\mathbb C\\) satisfy <a href=\"#X011586N00050\">the arithmetic compatibility conditions</a> over \\(\\mathbb R\\).</p>",
+    "proof": "<p>Real and imaginary parts preserve addition. For products of maps use <a href=\"#X009275N00023\">the complex product estimate</a>, and for the passage from a small complex number to its coordinates use <a href=\"#X009275N00020\">the real coordinate estimate</a>.</p><p>Conversely, if both real coordinates of \\(z\\) are small at a large \\(R\\), their images in \\(\\mathbb C\\) are <a href=\"#X009275N00017\">small at \\(R\\)</a>. Since \\(\\mathrm i^4=1\\), <a href=\"#X009275N00019\">the fourth-power test</a> makes \\(\\mathrm i\\) small there too. By <a href=\"#X006838N00008\">multiplication</a>, \\(\\mathrm i\\operatorname{Im} z\\) is small at \\(B=p^{[4]}(R)\\). Enlarge the bound for \\(\\operatorname{Re}z\\) to \\(B\\) by <a href=\"#X006838N00003\">monotonicity</a>. Then <a href=\"#X006838N00007\">addition</a> gives bound \\(p^{[4]}(B)=p^{[8]}(R)\\) for \\(\\operatorname{Re}z+\\mathrm i\\operatorname{Im}z=z\\).</p>"
+  },
+  {
+    "id": "X011586N00053",
+    "start": 108,
+    "end": 108,
+    "name": "Instance at 108",
+    "kind": "Instance",
+    "title": "Additive coordinates on a product",
+    "body": "<p>If abelian groups \\(A,B\\) have <a href=\"#X011586N00049\">additive coordinates</a> over a field \\(K\\), then the <a href=\"#X004058N00012\">product coordinates</a> on \\(A\\times B\\) are additive.</p>",
+    "proof": "<p>At a coordinate from the first summand the assertion is additivity in \\(A\\) applied to the two first entries. At a coordinate from the second it is additivity in \\(B\\) on the second entries. These exhaust the coordinate indices and prove equality of tuples.</p>"
+  },
+  {
+    "id": "X011586N00054",
+    "start": 109,
+    "end": 109,
+    "name": "Instance at 109",
+    "kind": "Instance",
+    "title": "Additive coordinates on finite families",
+    "body": "<p>For an abelian group \\(A\\) with <a href=\"#X011586N00049\">additive coordinates</a> over a field \\(K\\) and a finite set \\(I\\), the <a href=\"#X004058N00013\">coordinates of \\(A^I\\)</a> are additive.</p>",
+    "proof": "<p>At \\((i,j)\\) the coordinate of \\(x+y\\) is \\(e_A(x_i+y_i)_j\\). By additivity on \\(A\\) this equals \\(e_A(x_i)_j+e_A(y_i)_j\\), the required sum at that coordinate.</p>"
+  },
+  {
+    "id": "X011586N00055",
+    "start": 110,
+    "end": 110,
+    "name": "Instance at 110",
+    "kind": "Instance",
+    "title": "Additive matrix coordinates",
+    "body": "<p>For finite \\(I,J\\) and an abelian group \\(A\\) with <a href=\"#X011586N00049\">additive coordinates</a> over a field \\(K\\), the <a href=\"#X004058N00014\">coordinates of \\(I\\times J\\) matrices</a> in \\(A\\) are additive.</p>",
+    "proof": "<p>Regard a matrix as an \\(I\\)-indexed family of \\(J\\)-indexed rows. Apply <a href=\"#X011586N00054\">the family rule</a> to \\(A^J\\) and then to \\((A^J)^I\\), whose addition agrees with matrix addition.</p>"
+  },
+  {
+    "id": "X011586N00056",
+    "start": 111,
+    "end": 111,
+    "name": "ShimuraEffective.K.PolynomialMapSize.zero",
+    "kind": "Instance",
+    "title": "Zero has small coordinates at the initial level",
+    "body": "<p>For any scale and abelian group \\(B\\) with <a href=\"#X011586N00049\">additive coordinates</a> over a field \\(K\\), the zero point has <a href=\"#X011586N00046\">coordinate size</a> at level zero.</p>",
+    "proof": "<p>Additivity makes the coordinate map a homomorphism of additive groups, so \\(e_B(0)=0\\). Every coordinate is thus <a href=\"#X006838N00006\">small at \\(L_0\\)</a>, since \\(L_0\\) is <a href=\"#X011586N00007\">large</a>.</p>"
+  },
+  {
+    "id": "X011586N00057",
+    "start": 114,
+    "end": 114,
+    "name": "ShimuraEffective.K.PolynomialMapSize.up",
+    "kind": "Theorem",
+    "title": "Increasing the level of a tuple",
+    "body": "<p>Let \\(B\\) have finite coordinates over a field \\(K\\). If \\(b\\in B\\) has <a href=\"#X011586N00046\">coordinate size</a> at level \\(i\\) and \\(i\\le j\\), then all its coordinates are <a href=\"#X004058N00024\">small at \\(L_j\\)</a>.</p>",
+    "proof": "<p>By <a href=\"#X011586N00009\">level monotonicity</a> we have \\(L_i\\le L_j\\). Apply <a href=\"#X006838N00003\">algebraic size monotonicity</a> to the bound at \\(L_i\\) for each coordinate separately.</p>"
+  },
+  {
+    "id": "X011586N00058",
+    "start": 115,
+    "end": 115,
+    "name": "ShimuraEffective.K.PolynomialMapSize.mk'",
+    "kind": "Instance",
+    "title": "The size of a pair",
+    "body": "<p>For finite coordinate sets \\(A,B\\) over a field \\(K\\), if \\(a\\in A\\) and \\(b\\in B\\) have <a href=\"#X011586N00046\">coordinate sizes</a> at levels \\(i,j\\), then \\((a,b)\\) has coordinate size at \\(\\max(i,j)\\).</p>",
+    "proof": "<p>Enlarge both bounds to \\(\\max(i,j)\\) by <a href=\"#X011586N00057\">the preceding lemma</a>. Each <a href=\"#X004058N00012\">product coordinate</a> belongs to one of the two factors and has the bound just obtained for that factor.</p>"
+  },
+  {
+    "id": "X011586N00059",
+    "start": 116,
+    "end": 116,
+    "name": "ShimuraEffective.K.PolynomialMapSize.app",
+    "kind": "Instance",
+    "title": "The size of an entry in a family",
+    "body": "<p>Let \\(B\\) have finite coordinates over a field \\(K\\), \\(I\\) be finite and \\(b\\in B^I\\) have <a href=\"#X011586N00046\">coordinate size</a> at level \\(i\\). Then \\(b_x\\) has coordinate size at \\(i\\) for every \\(x\\in I\\).</p>",
+    "proof": "<p>The \\(j\\)th coordinate of \\(b_x\\) is the <a href=\"#X004058N00013\">family coordinate</a> of \\(b\\) at \\((x,j)\\). Its smallness at \\(L_i\\) is part of the assumed bound.</p>"
+  },
+  {
+    "id": "X011586N00060",
+    "start": 117,
+    "end": 118,
+    "name": "ShimuraEffective.K.PolynomialMapSize.row",
+    "kind": "Instance",
+    "title": "The size of a row",
+    "body": "<p>For finite \\(I,J\\) and \\(B\\) with finite coordinates over a field \\(K\\), if an \\(I\\times J\\) matrix over \\(B\\) has <a href=\"#X011586N00046\">coordinate size</a> at level \\(i\\), each row as a point of \\(B^J\\) has coordinate size at level \\(i\\).</p>",
+    "proof": "<p>A row indexed by \\(x\\) is a member of the family of rows defining the <a href=\"#X004058N00014\">matrix coordinates</a>. Apply <a href=\"#X011586N00059\">the entry bound</a> with \\(B^J\\) in place of \\(B\\), selecting the coordinates whose first index is \\(x\\).</p>"
+  },
+  {
+    "id": "X011586N00061",
+    "start": 119,
+    "end": 120,
+    "name": "ShimuraEffective.K.PolynomialMapSize.inv",
+    "kind": "Instance",
+    "title": "The coordinate size of an inverse",
+    "body": "<p>Let \\(E\\) be a field with finite coordinates over a field \\(K\\) satisfying <a href=\"#X011586N00050\">arithmetic compatibility</a>. For any scale, if \\(z\\in E\\) has <a href=\"#X011586N00046\">coordinate size</a> at level \\(i\\), then \\(z^{-1}\\) has coordinate size at level \\(i+1\\), with \\(0^{-1}=0\\).</p>",
+    "proof": "<p>As \\(L_i\\) is <a href=\"#X011586N00007\">large</a>, conversion from the coordinates makes \\(z\\) small at \\(B=p^{[8]}(L_i)\\). The <a href=\"#X006838N00018\">inverse bound</a> keeps this bound for \\(z^{-1}\\). Since \\(B\\ge L_i\\) by <a href=\"#X004059N00008\">inflation</a>, convert back to coordinates at the large input \\(B\\). Their bound \\(p^{[8]}(B)=p^{[16]}(L_i)\\) lies below \\(L_{i+1}\\) by <a href=\"#X011586N00008\">the step estimate</a>. Use <a href=\"#X006838N00003\">monotonicity</a> on each coordinate.</p>"
+  },
+  {
+    "id": "X011586N00062",
+    "start": 122,
+    "end": 122,
+    "name": "ShimuraEffective.K.PolynomialMapSize.of",
+    "kind": "Theorem",
+    "title": "From algebraic size to a coordinate level",
+    "body": "<p>Let \\(E\\) be a commutative ring with <a href=\"#X011586N00050\">arithmetically compatible coordinates</a> over a field \\(K\\). If \\(z\\in E\\) is <a href=\"#X004058N00006\">small</a> at \\(L_i\\), then \\(z\\) has <a href=\"#X011586N00046\">coordinate size</a> at level \\(i+1\\).</p>",
+    "proof": "<p>By <a href=\"#X011586N00007\">largeness</a>, compatibility gives the bound \\(p^{[8]}(L_i)\\) for every coordinate. Increase it to \\(L_{i+1}\\) by <a href=\"#X011586N00008\">the step estimate</a> and <a href=\"#X006838N00003\">monotonicity</a>.</p>"
+  },
+  {
+    "id": "X011586N00063",
+    "start": 123,
+    "end": 123,
+    "name": "ShimuraEffective.K.PolynomialMapSize.int",
+    "kind": "Instance",
+    "title": "Integer constants at the next level",
+    "body": "<p>Let \\(E\\) be a commutative ring with <a href=\"#X011586N00050\">arithmetically compatible coordinates</a> over a field \\(K\\). If \\(\\lvert c\\rvert\\) for \\(c\\in\\mathbb Z\\) has <a href=\"#X011586N00011\">bound \\(i\\)</a>, then the image of \\(c\\) in \\(E\\) has <a href=\"#X011586N00046\">coordinate size</a> at level \\(i+1\\).</p>",
+    "proof": "<p>The inequality \\(\\lvert c\\rvert\\le L_i\\) and <a href=\"#X011586N00007\">largeness</a> permit use of <a href=\"#X006838N00005\">the integer size estimate</a>. It makes the image small at \\(L_i\\). Apply <a href=\"#X011586N00062\">the coordinate conversion</a>.</p>"
+  },
+  {
+    "id": "X011586N00064",
+    "start": 124,
+    "end": 124,
+    "name": "ShimuraEffective.K.PolynomialMapSize.nat",
+    "kind": "Instance",
+    "title": "Natural constants at the next level",
+    "body": "<p>For a commutative ring \\(E\\) with <a href=\"#X011586N00050\">arithmetically compatible coordinates</a> over a field \\(K\\), a natural number \\(n\\) of <a href=\"#X011586N00011\">bound \\(i\\)</a> maps to an element of <a href=\"#X011586N00046\">coordinate size</a> at level \\(i+1\\).</p>",
+    "proof": "<p>Regard \\(n\\) as an integer. Its absolute value is \\(n\\) and its image in \\(E\\) equals the image under the natural number map. Apply <a href=\"#X011586N00063\">the integer bound</a>.</p>"
+  },
+  {
+    "id": "X011586N00065",
+    "start": 125,
+    "end": 125,
+    "name": "ShimuraEffective.K.PolynomialMapSize.one",
+    "kind": "Instance",
+    "title": "The unit at level one",
+    "body": "<p>For a commutative ring \\(E\\) with <a href=\"#X011586N00050\">arithmetically compatible coordinates</a> over a field \\(K\\), the element \\(1\\) has <a href=\"#X011586N00046\">coordinate size</a> at level one for every scale.</p>",
+    "proof": "<p>By <a href=\"#X011586N00007\">largeness</a> the natural number \\(1\\) has bound zero. Apply <a href=\"#X011586N00064\">the natural constant estimate</a> and use that the image of one is one.</p>"
+  },
+  {
+    "id": "X011586N00066",
+    "start": 126,
+    "end": 126,
+    "name": "ShimuraEffective.K.PolynomialMapSize.lit",
+    "kind": "Instance",
+    "title": "Small ring numerals",
+    "body": "<p>For a commutative ring \\(E\\) with <a href=\"#X011586N00050\">arithmetically compatible coordinates</a> over a field \\(K\\), let \\(n\\ge2\\) be a numeral with <a href=\"#X011586N00013\">successful comparison</a> \\(n\\le65536\\). Its value in \\(E\\) has <a href=\"#X011586N00046\">coordinate size</a> at level one.</p>",
+    "proof": "<p>By <a href=\"#X011586N00015\">the numeral estimate</a>, \\(n\\) has bound zero as a natural number. Its image in \\(E\\) then has level one by <a href=\"#X011586N00064\">the natural constant estimate</a>.</p>"
+  },
+  {
+    "id": "X011586N00067",
+    "start": 127,
+    "end": 127,
+    "name": "ShimuraEffective.K.PolynomialMapSize.im",
+    "kind": "Instance",
+    "title": "The imaginary unit at level one",
+    "body": "<p>Suppose the finite coordinates of \\(\\mathbb C\\) over a field \\(K\\) satisfy <a href=\"#X011586N00050\">arithmetic compatibility</a>. Then \\(\\mathrm i\\) has <a href=\"#X011586N00046\">coordinate size</a> at level one in every scale.</p>",
+    "proof": "<p>The equality \\(\\mathrm i^4=1\\) gives smallness at \\(L_0\\) by <a href=\"#X009275N00019\">the fourth-power test</a> with \\(c=1\\), since \\(L_0\\) is <a href=\"#X011586N00007\">large</a>. Convert to coordinate size by <a href=\"#X011586N00062\">the one-level estimate</a>.</p>"
+  }
+]
