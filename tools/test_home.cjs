@@ -429,25 +429,30 @@ async function maps(){
   assert(doc.activeElement===root.querySelector('.result-theorem h3'));
   assert.equal(w.location.hash,before);
  }
- function layer(key,change=true){
-  if(change)click('#results-map button[data-layer="'+key+'"]');
-  const shown=all('#results-map [data-diagram]').filter(visible);
-  assert.deepEqual(shown.map(el=>el.dataset.diagram),[key]);
-  return shown[0];
+ function combined(){
+  const networks=all('#results-map .rm-network');
+  assert.equal(networks.length,1);
+  const network=networks[0];
+  assert(visible(network)&&network.querySelectorAll('.rm-band').length>1);
+  assert(!$('#results-map [data-diagram],#results-map button[data-layer]'));
+  return network;
  }
- async function chooseResult(id){
-  const before=w.location.hash;
-  const topics=layer('topics',false);
-  const button=topics.querySelector('button[data-result="'+id+'"]');
-  assert(visible(button),id);
-  button.click();
-  const detail=await until('#results-map .rm-detail[data-selection="'+id+'"]');
-  assert(visible(detail)&&visible(detail.querySelector('a[href="#map-'+id+'"]')),id);
+ async function chooseResult(key,control=vertices.get(key)){
+  const before=w.location.hash,button=vertices.get(key);
+  assert(visible(button)&&visible(control),key);
+  control.click();
+  const band=button.closest('.rm-band');
+  const detail=await until('.rm-detail[data-selection="'+key+'"]',band);
+  assert(visible(detail)&&!detail.closest('.rm-plot,button[data-vertex]'),key);
   assert.equal(w.location.hash,before);
+  if(ids.includes(key)){
+   assert(visible(detail.querySelector('.rm-actions a[href="#map-'+key+'"]')),key);
+   assert(visible(detail.querySelector('.rm-actions button[data-read-result]')),key);
+  }
   return detail;
  }
  async function followMap(id,detail){
-  await navigate('#map-'+id,()=>detail.querySelector('a[href="#map-'+id+'"]').click());
+  await navigate('#map-'+id,()=>detail.querySelector('.rm-actions a[href="#map-'+id+'"]').click());
   pane('proof-map');
   assert(visible(await until('#proof-map '+graphFor(id))));
   assert.equal($('#map-picker').value,id);
@@ -458,59 +463,138 @@ async function maps(){
   select.dispatchEvent(new w.Event('change',{bubbles:true}));
  }
 
- // The overview appears both above Main Results and on its own route.
+ // The overview and both older bookmarks open the same connected view.
  assert(!$('#proof-map .proof-graph[data-map-tag]'));
- const topics=layer('topics',false);
- const themes=topics.querySelectorAll('[data-theme]');
- assert.equal(themes.length,7);
- for(const theme of themes)assert(theme.querySelector('button[data-result]'));
- const results=Array.from(topics.querySelectorAll('button[data-result]'));
- assert.deepEqual(results.map(b=>b.dataset.result).sort(),ids);
- assert(results.every(b=>b.closest('[data-theme]')));
+ combined();
  await browse('main-results');
- layer('topics',false);
+ combined();
+ for(const hash of ['#proof-uses','#proof-shared']){
+  await navigate(hash,()=>{w.location.hash=hash});
+  pane('proof-map');
+  combined();
+ }
  await browse('proof-map');
- layer('topics',false);
-
- // Component assertions and partial implications have different meanings.
- // Only component or alias edges correspond to the catalogue's refs.
- const statements=layer('statements');
- assert.equal(w.location.hash,'#proof-uses');
- assert.deepEqual(Array.from(statements.querySelectorAll('[data-clause-from]'),el=>[el.dataset.clauseFrom,el.dataset.output]),[['G006','G013']]);
+ const network=combined();
+ const buttons=Array.from(network.querySelectorAll('button[data-vertex]'));
+ const vertices=new Map(buttons.map(b=>[b.dataset.vertex,b]));
+ const keys=[...vertices.keys()];
+ assert.equal(vertices.size,buttons.length,'Duplicate vertex in the combined map');
+ assert.deepEqual(buttons.filter(b=>b.hasAttribute('data-result')).map(b=>b.dataset.result).sort(),ids);
+ const paths=JSON.parse(vm.runInContext('JSON.stringify(resultPaths)',ctx));
+ const rows=paths.flatMap(([,columns])=>columns.flat());
+ assert.deepEqual(keys.slice().sort(),rows.map(([key])=>key).sort(),'Authored vertices');
+ const inputs=rows.flatMap(([to,from])=>from?from.split(/\s+/).map(key=>[key,to]):[]);
+ const nodes=new Map();
+ for(const [key,button] of vertices){
+  assert(visible(button)&&button.closest('.rm-band'),key);
+  let kind,refs=[];
+  if(ids.includes(key)){
+   assert.equal(button.dataset.result,key);
+   kind='result';
+  }else if(/^X\d{6}N\d{5}$/.test(key)){
+   kind='step';
+   refs=[key];
+  }else{
+   const [id,slug]=key.split('.');
+   assert.equal(key,id+'.'+slug,key);
+   const source=data[id]?.find(n=>n.id===slug);
+   kind=source?.kind;
+   assert(['step','concept'].includes(kind),'Unknown concept or step '+key);
+   if(kind==='step')refs=source.refs;
+  }
+  nodes.set(key,{kind,refs,prior:[],next:[]});
+ }
+ const argumentsShown=[],direct=[],clauseEdges=[];
+ for(const edge of network.querySelectorAll('svg g[data-from][data-to][data-kind]')){
+  const {from,to,kind}=edge.dataset;
+  const a=nodes.get(from),b=nodes.get(to);
+  assert(a&&b,'Unknown endpoint '+from+' → '+to);
+  assert(!a.next.includes(to),'Repeated edge '+from+' → '+to);
+  a.next.push(to);b.prior.push(from);
+  if(a.kind==='result'){
+   assert.equal(b.kind,'result',from+' → '+to);
+   assert(kind==='direct'||kind==='clause',kind);
+   (kind==='direct'?direct:clauseEdges).push([from,to]);
+  }else{
+   assert.equal(kind,a.kind==='concept'?'context':'argument',from+' → '+to);
+   argumentsShown.push([from,to]);
+  }
+ }
+ assert.deepEqual(argumentsShown.sort(),inputs.sort(),'Authored concept and argument edges');
  const components=ids.flatMap(output=>Array.from(references[output].refs,input=>[input,output]));
- const pairs=Array.from(statements.querySelectorAll('[data-input][data-output]'),el=>[el.dataset.input,el.dataset.output]);
  assert.equal(components.length,10);
- assert.deepEqual(pairs.sort(),components.sort());
+ assert.deepEqual(direct.sort(),components.sort());
+ assert.deepEqual(clauseEdges,[['G006','G013']]);
 
- // Count distinct results citing an entry in a step. A lone map can
- // cite the same entry in multiple nodes without sharing it with another.
- const shared=layer('shared');
- assert.equal(w.location.hash,'#proof-shared');
- const bridges=shared.querySelectorAll('[data-bridge]');
- assert.equal(bridges.length,7);
- for(const row of bridges){
-  assert.equal(row.querySelector('.rm-common a').hash,'#'+row.dataset.bridge);
-  assert(row.querySelectorAll('[data-result]').length>=2);
+ // Compute the transitive inputs from the rendered edges, independently
+ // of the trace control. A consequence may also be an input to a later one.
+ const ancestors=new Map(),visiting=new Set();
+ function upstream(key){
+  if(ancestors.has(key))return ancestors.get(key);
+  assert(!visiting.has(key),'Cycle at '+key);
+  visiting.add(key);
+  const found=new Set([key]);
+  for(const input of nodes.get(key).prior)for(const k of upstream(input))found.add(k);
+  visiting.delete(key);
+  ancestors.set(key,found);
+  return found;
  }
- const counts=new Map();
- for(const id of ids){
-  const refs=new Set(data[id].filter(node=>node.kind==='step').flatMap(node=>node.refs));
-  for(const ref of refs)counts.set(ref,(counts.get(ref)||0)+1);
+ for(const [key,node] of nodes){
+  upstream(key);
+  if(node.kind==='result')assert(node.prior.length,'No path into '+key);
+  else assert(node.next.length,'Unused input '+key);
+  if(key.includes('.'))assert(upstream(key.split('.')[0]).has(key),'Detached step '+key);
  }
- const expected=[...counts].filter(([,count])=>count>1).map(([ref])=>ref);
- const sources=Array.from(shared.querySelectorAll('[data-source-tag]'));
- assert.equal(expected.length,16);
- assert.deepEqual(sources.map(el=>el.dataset.sourceTag).sort(),expected.sort());
- for(const ref of expected)assert(shared.querySelector('a[href="#'+ref+'"]'),ref);
- layer('topics');
- assert.equal(w.location.hash,'#proof-map');
- const fold=topics.querySelector('.rm-subject');
- fold.click();
- assert.equal(fold.getAttribute('aria-expanded'),'false');
- assert(!visible(fold.nextElementSibling));
- fold.click();
- assert(visible(fold.nextElementSibling));
- for(const id of ids.slice(1))await chooseResult(id);
+ const covered=new Set(ids.flatMap(id=>[...upstream(id)]));
+ assert.deepEqual([...covered].sort(),keys.slice().sort(),'All vertices must lead to a Main Result');
+ const shared={
+  X128636N00002:['G003','G004'],X129004N00007:['G004','G011'],
+  X129024N00002:['G006','G010'],X129191N00013:['G010','G012'],
+  X128696N00002:['G014','G017','G022'],X058507N00001:['G016','G026'],
+  X041281N00002:['G028','G029']
+ };
+ for(const [ref,outputs] of Object.entries(shared)){
+  assert(nodes.has(ref),'Missing shared argument '+ref);
+  for(const id of outputs)assert(upstream(id).has(ref),ref+' must lead to '+id);
+ }
+ const trace=$('#rm-trace');
+ assert(visible(trace)&&trace.value==='all');
+ assert.deepEqual(Array.from(trace.options,o=>o.value).sort(),['all',...ids].sort());
+ for(const id of [...ids,'all']){
+  trace.value=id;
+  trace.dispatchEvent(new w.Event('change',{bubbles:true}));
+  const shown=Array.from(network.querySelectorAll('button[data-vertex]')).filter(visible).map(b=>b.dataset.vertex);
+  // G013 projects a single clause. The independent trace estimates of
+  // G006 and its assertions about zeros do not enter this projection.
+  const expected=id==='G013'?new Set(['G013','G006',...upstream('G013.periods'),...upstream('G013.trace')]):id==='all'?keys:upstream(id);
+  assert.deepEqual(shown.sort(),[...expected].sort(),id+' upstream trace');
+ }
+ await navigate('#trace-G021',()=>{w.location.hash='#trace-G021'});
+ assert.equal(trace.value,'G021');
+ await browse('proof-map');
+ assert.equal(trace.value,'all');
+ const recurring=new Set();
+ for(const [key,{prior,next,refs}] of nodes){
+  const detail=await chooseResult(key);
+  const links=Array.from(detail.querySelectorAll('.rm-links button[data-follow]'),b=>b.dataset.follow);
+  assert.deepEqual(links.sort(),[...prior,...next].sort(),key+' neighbors');
+  for(const row of detail.querySelectorAll('[data-common]')){
+   recurring.add(row.dataset.common);
+   assert(row.querySelector('a[href="#'+row.dataset.common+'"]:not([data-direct])'));
+  }
+  for(const ref of refs){
+   const source=detail.querySelector('a[href="#'+ref+'"]:not([data-direct])');
+   assert(visible(source),key+' missing source '+ref);
+  }
+  detail.querySelector('button[data-clear-map]').click();
+  assert(!visible(detail),'Close panel for '+key);
+ }
+ assert.equal(recurring.size,16,'Shared sources across the proof maps');
+ // Follow an input into its consequence and back across the panel boundary.
+ const input=await chooseResult('G006');
+ const output=await chooseResult('G013',input.querySelector('button[data-follow="G013"]'));
+ const back=await chooseResult('G006',output.querySelector('button[data-follow="G006"]'));
+ back.querySelector('button[data-clear-map]').click();
  const detail=await chooseResult('G001');
  detail.querySelector('button[data-read-result]').click();
  const setup=await until('#results-map .result-setup');
@@ -575,10 +659,10 @@ async function maps(){
  await browse('topics');
  click('#problem-shtukas');
  await inline(await until('#problem-shtukas-text .problem-reading'),'G026');
- const keys=all('[id]').map(el=>el.id);
- assert.equal(new Set(keys).size,keys.length);
+ const pageIds=all('[id]').map(el=>el.id);
+ assert.equal(new Set(pageIds).size,pageIds.length);
  assert.deepEqual(errors,[]);
- console.log('Combined map, seven themes, ten component links, sixteen shared sources, all 29 individual maps and local navigation passed');
+ console.log('Merged proof diagram, seven shared arguments, 29 upstream traces, all vertex panels, 29 individual maps and local navigation passed');
 }
 async function topics(){
  await browse('topics');

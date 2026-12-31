@@ -64,7 +64,7 @@ async function test(){
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-  const core=new Set(['proof-map','proof-uses','proof-shared','challenge-statements',...Object.keys(tags).filter(k=>k.startsWith('G')).map(k=>'map-'+k),'home','main-results','topics','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const core=new Set(['proof-map','proof-uses','proof-shared','challenge-statements',...Object.keys(tags).filter(k=>k.startsWith('G')).flatMap(k=>['map-'+k,'trace-'+k]),'home','main-results','topics','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const {survey,resultGroups}=vm.runInContext('({survey,resultGroups})',api);
   const sections=await vm.runInContext("dataFile('book/where.pack')",api);
   const names=vm.runInContext('Array.from(problemById.values())',api);
@@ -84,7 +84,22 @@ async function test(){
       }
     }
   }
-  const {bridges,sharedSteps}=vm.runInContext('ResultsMap',api);
+  const {bridges,sharedSteps,evidence,model}=vm.runInContext('ResultsMap',api);
+  const {nodes,bands}=model();
+  for(const [key,n] of nodes){
+    assert(n.name&&n.name!=='undefined',key);
+    assert(n.kind==='concept'||n.prior.length,key+' has no inputs');
+    assert(n.kind==='result'||n.next.length,key+' has no outputs');
+  }
+  for(const {edges} of bands)for(const {a,b,parts} of edges){
+    if(b.kind==='result'&&a.kind!=='result')assert(parts.length,a.key+' needs a result part');
+    for(const i of parts)assert(survey[b.key].parts[i-1],a.key+' → '+b.key+' part '+i);
+  }
+  assert.deepEqual(Array.from(nodes.values()).filter(n=>n.kind==='result').map(n=>n.key).sort(),Object.keys(tags).filter(t=>t.startsWith('G')).sort());
+  for(const [id,refs] of Object.entries(evidence)){
+    assert(nodes.get(id).kind==='shared');
+    for(const [ref,label] of refs)assert(label&&(await api.moduleData(+ref.slice(1,7))).headers[+ref.slice(8)-1],ref);
+  }
   for(const [ref,label,ids] of [...bridges,...sharedSteps()]){
     assert(label&&label!==ref&&ids.length>=2&&ids.every(id=>id[0]==='G'&&tags[id]),ref);
     assert(/^X\d{6}N\d{5}$/.test(ref)&&(await api.moduleData(+ref.slice(1,7))).headers[+ref.slice(8)-1],ref);

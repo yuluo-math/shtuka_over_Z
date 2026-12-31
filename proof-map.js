@@ -307,5 +307,5 @@ const ProofMap=(()=>{
       if(!host.hidden&&!host.firstElementChild)mount(host,tag);
     };
   }
-  return {route,pane,show,inline,layout};
+  return {route,pane,show,inline,layout,refLabels,explanation};
 })();
