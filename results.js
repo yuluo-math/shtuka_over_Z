@@ -45,7 +45,7 @@ function challengeDirectory(){
   const targets=Object.keys(tags).filter(id=>/^G\d{3}$/.test(id)).sort();
   const first=tags[targets[0]].links[0].split('#L')[1].split('-')[0];
   const last=tags[targets.at(-1)].links[0].split('L').at(-1);
-  return `<div class="challenge-index">
+  return `<div class="challenge-index" id="challenge-statements" tabindex="-1">
     <h2 id="results-title" class="visually-hidden">Main Results</h2>
     <div class="index-head">
       <h3 class="index-lead">The ${targets.length} statements of the Challenge</h3>
@@ -63,8 +63,8 @@ function mainResults(){
       <div class="group-heading"><h2 id="heading-${key}">${esc(title)}</h2><span>${i<7?'Survey '+pad(i+1):'Notes · '+key}</span></div>
       <p class="survey-intro">${esc(intro)}</p>${ids.map(id=>surveyRow(id)).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
-    ${challengeDirectory()}
     ${ProofMap.pane()}
+    ${challengeDirectory()}
     ${problemDirectory()}
     <div class="survey-pane" hidden>
     <h2 class="survey-title" id="survey" tabindex="-1">Survey and proof ideas</h2>
@@ -256,6 +256,7 @@ async function fillCitation(box,id){
 function bindResults(){
   const items=Array.from(main.querySelectorAll('.survey-pane details.result'));
   if(!items.length)return;
+  ResultsMap.bind(main.querySelector('#results-map'));
   const buttons=Array.from(main.querySelectorAll('[data-results]'));
   function sync(){
     for(const b of buttons)b.disabled=items.every(t=>t.open===(b.dataset.results==='open'));

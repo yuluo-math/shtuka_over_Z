@@ -37,6 +37,7 @@ async function until(s,root=doc){
  throw Error('missing '+s+' '+$('#main').textContent.slice(0,185)+' '+errors);
 }
 const click=s=>{const a=$(s);assert(a,s);a.click();return a};
+const visible=el=>!!el&&el.isConnected&&!el.closest('[hidden]');
 // A native anchor changes the hash before the reader handles the event.
 // Wait for the actual route so a still-mounted previous view cannot pass.
 async function navigate(hash,action){
@@ -50,8 +51,13 @@ async function navigate(hash,action){
 }
 function pane(key){
  assert.deepEqual(all('.home-links a[aria-current]').map(a=>a.hash),['#'+key]);
- const views={'main-results':'.challenge-index','proof-map':'#proof-map',topics:'.problem-index',survey:'.survey-pane',volumes:'#volumes'};
+ const views={'main-results':'.challenge-index',topics:'.problem-index',survey:'.survey-pane',volumes:'#volumes'};
  for(const [id,s] of Object.entries(views))assert.equal(!$(s).closest('[hidden]'),id===key,id);
+ const withMap=key==='main-results'||key==='proof-map';
+ const individual=key==='proof-map'&&/^#map-G\d{3}$/.test(w.location.hash);
+ assert.equal(visible($('#proof-map')),withMap,'Proof map pane');
+ assert.equal(visible($('#proof-map #results-map')),withMap&&!individual,'Combined results map');
+ assert.equal(visible($('#map-picker')),individual,'Individual map picker');
 }
 async function browse(key){
  await navigate('#'+key,()=>click('.home-links a[href="#'+key+'"]'));
@@ -360,7 +366,6 @@ async function maps(){
  const ids=homeIndexes().map(row=>row.dataset.mainTag);
  assert.deepEqual(Object.keys(data).sort(),ids);
  const graphFor=id=>'.proof-graph[data-map-tag="'+id+'"]';
- const visible=el=>el&&el.isConnected&&!el.closest('[hidden]');
  const normalize=text=>text.replace(/\\[()]|\s+/g,'');
  function canvas(graph,id){
   const nodes=data[id],box=graph.querySelector('.pm-canvas');
@@ -424,20 +429,111 @@ async function maps(){
   assert(doc.activeElement===root.querySelector('.result-theorem h3'));
   assert.equal(w.location.hash,before);
  }
+ function layer(key,change=true){
+  if(change)click('#results-map button[data-layer="'+key+'"]');
+  const shown=all('#results-map [data-diagram]').filter(visible);
+  assert.deepEqual(shown.map(el=>el.dataset.diagram),[key]);
+  return shown[0];
+ }
+ async function chooseResult(id){
+  const before=w.location.hash;
+  const topics=layer('topics',false);
+  const button=topics.querySelector('button[data-result="'+id+'"]');
+  assert(visible(button),id);
+  button.click();
+  const detail=await until('#results-map .rm-detail[data-selection="'+id+'"]');
+  assert(visible(detail)&&visible(detail.querySelector('a[href="#map-'+id+'"]')),id);
+  assert.equal(w.location.hash,before);
+  return detail;
+ }
+ async function followMap(id,detail){
+  await navigate('#map-'+id,()=>detail.querySelector('a[href="#map-'+id+'"]').click());
+  pane('proof-map');
+  assert(visible(await until('#proof-map '+graphFor(id))));
+  assert.equal($('#map-picker').value,id);
+ }
+ function pick(id){
+  const select=$('#map-picker');
+  select.value=id;
+  select.dispatchEvent(new w.Event('change',{bubbles:true}));
+ }
+
+ // The overview appears both above Main Results and on its own route.
+ assert(!$('#proof-map .proof-graph[data-map-tag]'));
+ const topics=layer('topics',false);
+ const themes=topics.querySelectorAll('[data-theme]');
+ assert.equal(themes.length,7);
+ for(const theme of themes)assert(theme.querySelector('button[data-result]'));
+ const results=Array.from(topics.querySelectorAll('button[data-result]'));
+ assert.deepEqual(results.map(b=>b.dataset.result).sort(),ids);
+ assert(results.every(b=>b.closest('[data-theme]')));
+ await browse('main-results');
+ layer('topics',false);
  await browse('proof-map');
- const initial=await until('#proof-map '+graphFor('G026'));
- assert(visible(initial));
+ layer('topics',false);
+
+ // Component assertions and partial implications have different meanings.
+ // Only component or alias edges correspond to the catalogue's refs.
+ const statements=layer('statements');
+ assert.equal(w.location.hash,'#proof-uses');
+ assert.deepEqual(Array.from(statements.querySelectorAll('[data-clause-from]'),el=>[el.dataset.clauseFrom,el.dataset.output]),[['G006','G013']]);
+ const components=ids.flatMap(output=>Array.from(references[output].refs,input=>[input,output]));
+ const pairs=Array.from(statements.querySelectorAll('[data-input][data-output]'),el=>[el.dataset.input,el.dataset.output]);
+ assert.equal(components.length,10);
+ assert.deepEqual(pairs.sort(),components.sort());
+
+ // Count distinct results citing an entry in a step. A lone map can
+ // cite the same entry in multiple nodes without sharing it with another.
+ const shared=layer('shared');
+ assert.equal(w.location.hash,'#proof-shared');
+ const bridges=shared.querySelectorAll('[data-bridge]');
+ assert.equal(bridges.length,7);
+ for(const row of bridges){
+  assert.equal(row.querySelector('.rm-common a').hash,'#'+row.dataset.bridge);
+  assert(row.querySelectorAll('[data-result]').length>=2);
+ }
+ const counts=new Map();
+ for(const id of ids){
+  const refs=new Set(data[id].filter(node=>node.kind==='step').flatMap(node=>node.refs));
+  for(const ref of refs)counts.set(ref,(counts.get(ref)||0)+1);
+ }
+ const expected=[...counts].filter(([,count])=>count>1).map(([ref])=>ref);
+ const sources=Array.from(shared.querySelectorAll('[data-source-tag]'));
+ assert.equal(expected.length,16);
+ assert.deepEqual(sources.map(el=>el.dataset.sourceTag).sort(),expected.sort());
+ for(const ref of expected)assert(shared.querySelector('a[href="#'+ref+'"]'),ref);
+ layer('topics');
+ assert.equal(w.location.hash,'#proof-map');
+ const fold=topics.querySelector('.rm-subject');
+ fold.click();
+ assert.equal(fold.getAttribute('aria-expanded'),'false');
+ assert(!visible(fold.nextElementSibling));
+ fold.click();
+ assert(visible(fold.nextElementSibling));
+ for(const id of ids.slice(1))await chooseResult(id);
+ const detail=await chooseResult('G001');
+ detail.querySelector('button[data-read-result]').click();
+ const setup=await until('#results-map .result-setup');
+ const theorem=await until('#results-map .result-theorem');
+ assert(visible(setup)&&visible(theorem));
+ assert.equal(theorem.querySelector('h3 a[data-direct]').hash,'#G001');
+ assert.equal(theorem.querySelectorAll('.theorem-part').length,survey.G001.parts.length);
+ assert.equal(w.location.hash,'#proof-map');
+ await followMap('G001',detail);
  const picker=$('#map-picker');
- assert.equal(picker.value,'G026');
+ assert(picker.querySelector(':scope>option[value="all"]'));
+ assert.equal(picker.options.length,ids.length+1);
  assert(picker.querySelectorAll('optgroup').length>1);
  assert.deepEqual(Array.from(picker.querySelectorAll('optgroup option'),o=>o.value).sort(),ids);
+ await navigate('#proof-map',()=>click('#proof-map a[href="#proof-map"]'));
+ pane('proof-map');
+ await followMap('G026',await chooseResult('G026'));
+ await navigate('#proof-map',()=>pick('all'));
+ pane('proof-map');
+ await followMap('G002',await chooseResult('G002'));
  // End on G026 to test its detailed view and its separate local copies.
  for(const id of [...ids.filter(id=>id!=='G026'),'G026']){
-  await navigate('#map-'+id,()=>{
-   const select=$('#map-picker');
-   select.value=id;
-   select.dispatchEvent(new w.Event('change',{bubbles:true}));
-  });
+  await navigate('#map-'+id,()=>pick(id));
   pane('proof-map');
   const graph=await until('#proof-map '+graphFor(id));
   assert.equal($('#map-picker').value,id);
@@ -482,7 +578,7 @@ async function maps(){
  const keys=all('[id]').map(el=>el.id);
  assert.equal(new Set(keys).size,keys.length);
  assert.deepEqual(errors,[]);
- console.log('All 29 maps, directed edges, node text, citations, theorem parts, step view, independent inline maps and result navigation passed');
+ console.log('Combined map, seven themes, ten component links, sixteen shared sources, all 29 individual maps and local navigation passed');
 }
 async function topics(){
  await browse('topics');

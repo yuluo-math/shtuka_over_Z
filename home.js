@@ -20,7 +20,7 @@ function frontPage(){
   </section>
   <nav class="home-links" aria-label="Browse the handbook" id="home-index" tabindex="-1">
     <a href="#main-results" aria-current="location">Main Results</a>
-    <a href="#proof-map">Proof map</a>
+    <a href="#proof-map" aria-label="Mind map"><span>Mind </span>Map</a>
     <a href="#topics">Topics</a>
     <a href="#volumes">Volumes</a>
     <a href="#survey">Survey <span>&amp; notes</span></a>
@@ -64,10 +64,11 @@ function selectHomePane(id){
   results.hidden=chosen==='volumes';
   results.setAttribute('aria-labelledby',['survey','topics'].includes(chosen)?chosen:'results-title');
   const map=main.querySelector('#proof-map');
-  map.hidden=chosen!=='proof-map';
+  map.hidden=chosen!=='proof-map'&&chosen!=='main-results';
   if(!map.hidden){
-    results.setAttribute('aria-labelledby','map-title');
-    ProofMap.show(ProofMap.route(id));
+    const tag=ProofMap.route(id)||'all';
+    if(chosen==='proof-map')results.setAttribute('aria-labelledby',tag==='all'?'rm-title':'map-title');
+    ProofMap.show(tag,ResultsMap.layerFor(id));
   }
   main.querySelector('.challenge-index').hidden=chosen!=='main-results';
   main.querySelector('.problem-index').hidden=chosen!=='topics';

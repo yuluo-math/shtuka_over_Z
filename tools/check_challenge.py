@@ -155,6 +155,14 @@ def check(show):
             # G020–G024 use the types of earlier results in the same namespace.
             refs = [names[k] for k in re.findall(r"type_of% @(\w+)", spec.signature)]
             require(target["refs"] == refs, f"{tag} expected catalog references {refs}")
+            # The overview draws an arrow for an actual invocation in the proof.
+            # Check the terms independently of the references in the signature.
+            direct = [names[name] for name in re.findall(r"\b\w+\b", result.proof) if name in names]
+            require(direct == (["G006"] if tag == "G013" else refs),
+                    f"{tag} has unexpected direct uses in the proof map: {direct}")
+            if tag == "G013":
+                require(result.proof.endswith("purity_and_riemann_hypothesis.2.2.2.2⟩"),
+                        "G013 no longer projects the last clause of G006")
             names[spec.name] = tag
 
             question = check_note(sid, spec, "Challenge", "Assumption")

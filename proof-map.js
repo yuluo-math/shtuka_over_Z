@@ -18,17 +18,21 @@ const ProofMap=(()=>{
   };
   const names={concept:'Concept',step:'Proof step',claim:'Conclusion'};
   function route(id){
-    if(id==='proof-map')return 'G026';
+    if(ResultsMap.layerFor(id))return 'all';
     return id.startsWith('map-')&&Object.hasOwn(proofMaps,id.slice(4))?id.slice(4):null;
   }
   function pane(){
     const groups=Object.values(resultGroups).filter(g=>g[3][0][0]==='G');
     const picker=groups.map(([label,,,ids])=>`<optgroup label="${esc(label)}">${ids.map(id=>
       `<option value="${id}">${id} · ${esc(subjects[id])}</option>`).join('')}</optgroup>`).join('');
-    return `<section id="proof-map" aria-labelledby="map-title" hidden>
-      <div class="map-head"><h2 id="map-title">Proof map</h2>
-        <select id="map-picker" aria-label="Choose a Main Result">${picker}</select></div>
-      <div class="map-view"></div></section>`;
+    return `<section id="proof-map" aria-labelledby="rm-title">
+      ${ResultsMap.html()}
+      <div class="pm-single" hidden>
+        <div class="map-head"><a href="#proof-map">← All 29 Main Results</a>
+          <select id="map-picker" aria-label="Choose a Main Result"><option value="all">Map of all 29 results</option>${picker}</select></div>
+        <h2 id="map-title" class="visually-hidden">Individual proof map</h2>
+        <div class="map-view"></div>
+      </div></section>`;
   }
 
   // Arrange a small DAG in layers. Give long edges their own empty slots in
@@ -278,10 +282,19 @@ const ProofMap=(()=>{
     return root;
   }
 
-  function show(tag){
+  function show(tag,layer){
+    const pane=document.getElementById('proof-map');
+    const overall=tag==='all';
+    pane.setAttribute('aria-labelledby',overall?'rm-title':'map-title');
+    pane.querySelector('#results-map').hidden=!overall;
+    pane.querySelector('.pm-single').hidden=overall;
     const picker=document.getElementById('map-picker');
     picker.value=tag;
-    picker.onchange=()=>{location.hash='map-'+picker.value};
+    if(overall){
+      if(layer)pane.querySelector('#results-map').showLayer(layer);
+      return;
+    }
+    picker.onchange=()=>{location.hash=picker.value==='all'?'proof-map':'map-'+picker.value};
     const host=main.querySelector('.map-view');
     if(host.firstElementChild?.dataset.mapTag!==tag)mount(host,tag,true);
   }

@@ -28,7 +28,7 @@ function contentsTree(){
       fields.map(([id,title],j)=>child(id,String(j+1),title)).join(''),'Definition'):child(s.id,'',s.title)).join(''),'Read from the beginning')).join('');
   const links=[['progress','Editorial progress'],['shtuka-files','Shtukas directory'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
   return `<ol class="rail-list"><li class="rail-title"><a href="#home">Home</a></li>
-    ${branch('results','main-results','','Main Results',child('proof-map','','Proof map')+child('topics','','Topics')+child('survey','','Survey and proof ideas')+results,'Statements of the Challenge',true)}
+    ${branch('results','main-results','','Main Results',child('proof-map','','Mind map of all 29 results')+child('challenge-statements','','Statements of the Challenge')+child('topics','','Topics')+child('survey','','Survey and proof ideas')+results,'Overview',true)}
     ${branch('guide','','','Shtukas over ℤ',guide,'')}</ol>
     <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}
     ${bookRow('ch-0.1','','Appendix',section('0.1.1'),'Sections of the appendix','appendix')}</ol>
@@ -178,7 +178,7 @@ function installContents(){
     const reading=main.querySelector('.reading');
     const aside=main.querySelector('aside[data-source-index]');
     aside?.remove();
-    tracked=home?Array.from(main.querySelectorAll('#home,#main-results,#proof-map,#topics,#survey,.result-group,#volumes,.book'),el=>[el.id,el]):[];
+    tracked=home?Array.from(main.querySelectorAll('#home,#main-results,#proof-map,#challenge-statements,#topics,#survey,.result-group,#volumes,.book'),el=>[el.id,el]):[];
     let key=id,sid=reading?.dataset.section,step=Number(reading?.dataset.start||0);
     if(aside){
       try{[sid,step]=await Book.where(+aside.dataset.sourceIndex)}catch{sid=null}

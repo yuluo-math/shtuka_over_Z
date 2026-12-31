@@ -256,14 +256,14 @@ async function route() {
   const isTag=Object.hasOwn(tags,id),group=id.startsWith('group-')&&Object.hasOwn(resultGroups,id.slice(6));
   const problem=problemById.get(id);
   const mapTag=ProofMap.route(id);
-  const isHome=!!mapTag||!!problem||['home','main','tags','main-results','topics','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
+  const isHome=!!mapTag||!!problem||['home','main','tags','main-results','challenge-statements','topics','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);
     if(!jumpTo&&id!=='volumes'){
-      title=mapTag?'Proof map · '+mapTag:isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='topics'?'Topic index':id==='survey'?'Survey and notes':'Main Results';
+      title=mapTag==='all'?'Map of the Main Results':mapTag?'Proof map · '+mapTag:isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='topics'?'Topic index':id==='survey'?'Survey and notes':'Main Results';
       view=id==='home'?'home':'tags';
     }
-    if(jumpTo||['volumes','main-results','topics','survey'].includes(id)||group||isTag||problem)focus=id;
+    if(jumpTo||['volumes','main-results','challenge-statements','topics','survey'].includes(id)||group||isTag||problem)focus=id;
     // Preserve other disclosures when following a bookmark within the contents.
     if(!main.querySelectorAll('#main-results').length)body=home();
   }
