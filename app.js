@@ -255,11 +255,12 @@ async function route() {
   const v=volumes.find(v=>'vol-'+v.number===id);
   const isTag=Object.hasOwn(tags,id),group=id.startsWith('group-')&&Object.hasOwn(resultGroups,id.slice(6));
   const problem=problemById.get(id);
-  const isHome=!!problem||['home','main','tags','main-results','topics','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
+  const mapTag=ProofMap.route(id);
+  const isHome=!!mapTag||!!problem||['home','main','tags','main-results','topics','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);
     if(!jumpTo&&id!=='volumes'){
-      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='topics'?'Topic index':id==='survey'?'Survey and notes':'Main Results';
+      title=mapTag?'Proof map · '+mapTag:isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='topics'?'Topic index':id==='survey'?'Survey and notes':'Main Results';
       view=id==='home'?'home':'tags';
     }
     if(jumpTo||['volumes','main-results','topics','survey'].includes(id)||group||isTag||problem)focus=id;
@@ -307,7 +308,7 @@ async function route() {
   }
   if(isHome)selectHomePane(id);
   updateContents(id,isHome);
-  if(['volumes','survey','topics','main-results'].includes(id))focus='home-index';
+  if(mapTag||['volumes','survey','topics','main-results'].includes(id))focus='home-index';
   let target=document.getElementById(focus)||main;
   if(jumpTo||isTag){
     target.open=true;

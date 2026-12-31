@@ -3,9 +3,9 @@
 // notes. We leave the Lean viewer, metadata, paths and search input untouched.
 const Typeset=(()=>{
   const rendered=new Map(),seen=new WeakSet(),queued=new WeakSet();
-  const ignore='.theorem-index>summary,.part-number,.book-status,.entry-kind,.book-tools,.chapter-turn span,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button:not(.rail-toggle,[data-part]),kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
-  const scopes='.citation-head>strong,.shtuka-contents a,.volume-aim,.chapter-aim p,.problem-line>a,.guide-links a,.survey-opening,.survey-intro,.rail-name,.chapter-row a,.book-sections,.chapter-turn a,article,.note-body,.argument,.formula,.overview,.preview,.step-reading,.note-hit,#hits a>span,.related-notes,.result>summary,.book h2,.rail-title>a,.rail-branch ol a,.head nav a,.brand,.subdirs a,.highlights a,.backlinks a,aside a,.standfirst,.pagehead p,.reference-label a,h1,h2,h3,h4,h5';
-  const branchSelector='button.rail-toggle,button[data-part],div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
+  const ignore='.pm-kind,.pm-choose>summary,.pm-turn,.pm-tools,.pm-note-bar,.pm-key,.theorem-index>summary,.part-number,.book-status,.entry-kind,.book-tools,.chapter-turn span,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button:not(.rail-toggle,[data-part],.pm-node,.pm-neighbor),kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
+  const scopes='.proof-graph,.citation-head>strong,.shtuka-contents a,.volume-aim,.chapter-aim p,.problem-line>a,.guide-links a,.survey-opening,.survey-intro,.rail-name,.chapter-row a,.book-sections,.chapter-turn a,article,.note-body,.argument,.formula,.overview,.preview,.step-reading,.note-hit,#hits a>span,.related-notes,.result>summary,.book h2,.rail-title>a,.rail-branch ol a,.head nav a,.brand,.subdirs a,.highlights a,.backlinks a,aside a,.standfirst,.pagehead p,.reference-label a,h1,h2,h3,h4,h5';
+  const branchSelector='button.rail-toggle,button.pm-node,button.pm-neighbor,button[data-part],div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
   const avoid='article small,.guide-links a>span:first-child,.shtuka-contents a>span:first-child,.rail-title>a>.rail-num,.rail-branch ol a>span:not(.rail-name),aside a>span,.book h2 .num,.subdirs a span,.preview .hint,.source-caption,.hint,.related,.pager,.highlights .eyebrow';
   function escape(s){
     return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -60,7 +60,7 @@ const Typeset=(()=>{
   // Stop at the innermost reading surface. A source note opened inside the
   // survey still needs the converter for its Unicode and HTML notation.
   function authoredSurvey(el){
-    return !!el.closest('article,.citation,.result>summary')?.matches('.survey-text,.result>summary');
+    return !!el.closest('article,.citation,.result>summary,.proof-graph')?.matches('.survey-text,.result>summary,.pm-note,.proof-graph');
   }
   function allowed(node,display){
     if(node.nodeType===3)return true;

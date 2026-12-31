@@ -64,7 +64,7 @@ async function test(){
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-  const core=new Set(['home','main-results','topics','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const core=new Set(['proof-map',...Object.keys(tags).filter(k=>k.startsWith('G')).map(k=>'map-'+k),'home','main-results','topics','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const {survey,resultGroups}=vm.runInContext('({survey,resultGroups})',api);
   const sections=await vm.runInContext("dataFile('book/where.pack')",api);
   const names=vm.runInContext('Array.from(problemById.values())',api);

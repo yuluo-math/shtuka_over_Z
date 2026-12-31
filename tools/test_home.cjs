@@ -13,12 +13,13 @@ Object.defineProperty(w,'crypto',{value:crypto});
 Object.assign(w,{TextDecoder,TextEncoder,DecompressionStream,Response,fetch:async name=>new Response(fs.readFileSync(name.split('?')[0]),{status:200})});
 w.HTMLCanvasElement.prototype.getContext=()=>null;
 // Without IntersectionObserver jsdom eagerly typesets even closed details.
-// For the 29-row sweep render the headings, first paragraphs and full G026.
+// For the 29-result sweeps render the headings, first paragraphs, map
+// labels and the full G026 result. Leave closed reading panels deferred.
 // The other tests keep the eager path for inline passages and full sections.
-if(process.argv[2]==='--targets')w.IntersectionObserver=class{
+if(['--targets','--maps'].includes(process.argv[2]))w.IntersectionObserver=class{
  constructor(callback){this.callback=callback}
  observe(target){
-  if(target.closest('.challenge-result>summary,[data-main-tag="G026"]')||target.matches('.result-setup>h3+p')){
+  if(target.closest('.challenge-result>summary,[data-main-tag="G026"],.pm-title,.pm-label,.pm-text')||target.matches('.result-setup>h3+p')){
    queueMicrotask(()=>this.callback([{target,isIntersecting:true}]));
   }
  }
@@ -49,7 +50,7 @@ async function navigate(hash,action){
 }
 function pane(key){
  assert.deepEqual(all('.home-links a[aria-current]').map(a=>a.hash),['#'+key]);
- const views={'main-results':'.challenge-index',topics:'.problem-index',survey:'.survey-pane',volumes:'#volumes'};
+ const views={'main-results':'.challenge-index','proof-map':'#proof-map',topics:'.problem-index',survey:'.survey-pane',volumes:'#volumes'};
  for(const [id,s] of Object.entries(views))assert.equal(!$(s).closest('[hidden]'),id===key,id);
 }
 async function browse(key){
@@ -352,6 +353,137 @@ async function targets(){
  assert.deepEqual(errors,[]);
  console.log('All 29 Main Results, setups, theorem parts and indexes, proof ideas, local jumps, nested components, G026 proof and Lean code, filters and pane state passed');
 }
+async function maps(){
+ const data=JSON.parse(vm.runInContext('JSON.stringify(proofMaps)',ctx));
+ const survey=vm.runInContext('survey',ctx);
+ const references=vm.runInContext('tags',ctx);
+ const ids=homeIndexes().map(row=>row.dataset.mainTag);
+ assert.deepEqual(Object.keys(data).sort(),ids);
+ const graphFor=id=>'.proof-graph[data-map-tag="'+id+'"]';
+ const visible=el=>el&&el.isConnected&&!el.closest('[hidden]');
+ const normalize=text=>text.replace(/\\[()]|\s+/g,'');
+ function canvas(graph,id){
+  const nodes=data[id],box=graph.querySelector('.pm-canvas');
+  assert(visible(box),id);
+  const buttons=Array.from(box.querySelectorAll('button[data-node]'));
+  assert.deepEqual(buttons.map(b=>b.dataset.node).sort(),nodes.map(n=>n.id).sort(),id+' nodes');
+  for(const button of buttons){
+   const node=nodes.find(n=>n.id===button.dataset.node);
+   assert(button.classList.contains('pm-'+node.kind),id+' '+node.id);
+   const label=button.querySelector('.pm-label').cloneNode(true);
+   for(const math of label.querySelectorAll('.tex-math'))math.replaceWith(math.dataset.tex);
+   assert.equal(normalize(label.textContent),normalize(node.label),id+' '+node.id);
+  }
+  // jsdom has no layout or ResizeObserver. Check the orientation and
+  // multiplicity of each edge independently of the SVG path coordinates.
+  const paths=box.querySelectorAll('svg path[data-source][data-target]');
+  const edges=Array.from(paths,p=>[p.dataset.source,p.dataset.target,p.classList.contains('pm-context')]);
+  const expected=nodes.flatMap(n=>n.from.map(src=>[src,n.id,nodes.find(m=>m.id===src).kind==='concept']));
+  assert.deepEqual(edges.sort(),expected.sort(),id+' edges');
+ }
+ function inspect(graph,node,mode='canvas'){
+  const name=graph.dataset.mapTag+' '+node.id;
+  const button=graph.querySelector((mode==='local'?'.pm-local .pm-near':'.pm-canvas')+' button[data-node="'+node.id+'"]');
+  assert(visible(button)&&!button.disabled,name);
+  button.click();
+  const box=graph.querySelector(mode==='local'?'.pm-local .pm-here':'.pm-inspector');
+  assert(visible(box),name);
+  const neighbors=graph.querySelectorAll(mode==='local'?'.pm-local .pm-near button':'.pm-inspector .pm-neighbors button');
+  const outgoing=data[graph.dataset.mapTag].filter(n=>n.from.includes(node.id)).map(n=>n.id);
+  assert.deepEqual(Array.from(neighbors,b=>b.dataset.node).sort(),[...node.from,...outgoing].sort(),name+' adjacent nodes');
+  // Read the authored inline TeX before the typesetting observer runs.
+  assert.equal(box.querySelector('.pm-text').textContent.trim(),node.text.trim(),name);
+  for(const selector of ['a:not([data-direct])','a[data-direct]']){
+   const refs=Array.from(box.querySelectorAll('.pm-refs '+selector),a=>a.hash.slice(1));
+   assert.deepEqual(refs.sort(),node.refs.slice().sort(),name+' sources');
+  }
+  const clauses=Array.from(box.querySelectorAll('details[data-clause]'));
+  assert.deepEqual(clauses.map(el=>Number(el.dataset.clause)),node.parts,name+' theorem parts');
+  for(const el of clauses){
+   const number=Number(el.dataset.clause),part=survey[graph.dataset.mapTag].parts[number-1];
+   assert.equal(el.querySelector('summary').textContent,number+'. '+part.title,name);
+   resultLines(el,part.statement,name+' part '+number);
+  }
+ }
+ async function inline(root,id){
+  const before=w.location.hash;
+  const toggle=await until('.result-nav button[data-map-toggle]',root);
+  assert(!toggle.hasAttribute('data-result-jump')&&!root.querySelector('.proof-graph'),id);
+  assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  toggle.click();
+  const graph=await until(graphFor(id),root);
+  assert.equal(toggle.getAttribute('aria-expanded'),'true');
+  canvas(graph,id);
+  inspect(graph,data[id].find(n=>n.kind==='claim'));
+  toggle.click();
+  assert(!visible(graph)&&toggle.getAttribute('aria-expanded')==='false',id);
+  toggle.click();
+  assert(visible(graph)&&root.querySelectorAll('.proof-graph').length===1,id);
+  toggle.click();
+  root.querySelector('.result-nav button[data-result-jump="theorem"]').click();
+  assert(doc.activeElement===root.querySelector('.result-theorem h3'));
+  assert.equal(w.location.hash,before);
+ }
+ await browse('proof-map');
+ const initial=await until('#proof-map '+graphFor('G026'));
+ assert(visible(initial));
+ const picker=$('#map-picker');
+ assert.equal(picker.value,'G026');
+ assert(picker.querySelectorAll('optgroup').length>1);
+ assert.deepEqual(Array.from(picker.querySelectorAll('optgroup option'),o=>o.value).sort(),ids);
+ // End on G026 to test its detailed view and its separate local copies.
+ for(const id of [...ids.filter(id=>id!=='G026'),'G026']){
+  await navigate('#map-'+id,()=>{
+   const select=$('#map-picker');
+   select.value=id;
+   select.dispatchEvent(new w.Event('change',{bubbles:true}));
+  });
+  pane('proof-map');
+  const graph=await until('#proof-map '+graphFor(id));
+  assert.equal($('#map-picker').value,id);
+  assert.equal(all('#proof-map .proof-graph').filter(visible).length,1);
+  assert.deepEqual(Array.from(graph.querySelectorAll('.pm-components a'),a=>a.hash),Array.from(references[id].refs,t=>'#map-'+t),id+' components');
+  canvas(graph,id);
+  const inspector=graph.querySelector('.pm-inspector');
+  assert(inspector&&!inspector.querySelector('.pm-text,.pm-refs a,details[data-clause]'),id);
+  for(const node of data[id])inspect(graph,node);
+  assert.equal(w.location.hash,'#map-'+id);
+ }
+ const graph=$('#proof-map '+graphFor('G026'));
+ const last=data.G026.at(-1);
+ const clause=graph.querySelector('.pm-inspector details[data-clause]');
+ clause.querySelector('summary').click();
+ assert(clause.open);
+ graph.querySelector('button[data-mode="local"]').click();
+ const local=await until('.pm-local .pm-near button[data-node]',graph);
+ assert(visible(local));
+ const next=data.G026.find(n=>last.from.includes(n.id));
+ assert(next);
+ inspect(graph,next,'local');
+ graph.querySelector('button[data-mode="all"]').click();
+ canvas(graph,'G026');
+ assert.equal(graph.querySelector('.pm-canvas button[aria-pressed="true"]').dataset.node,next.id);
+ graph.querySelector('.pm-inspector button[data-clear]').click();
+ assert(!graph.querySelector('.pm-inspector .pm-text,.pm-canvas button[aria-pressed="true"]'));
+ graph.querySelector('.pm-canvas [data-node="compare"]').click();
+ graph.querySelector('.pm-inspector .pm-refs a:not([data-direct])[href="#X051286N00002"]').click();
+ assert(visible(await until('.pm-inspector .citation .book-entry',graph)));
+ assert.equal(w.location.hash,'#map-G026');
+ await navigate('#G026',()=>click('#proof-map a[data-direct][href="#G026"]'));
+ pane('survey');
+ assert($('#G026').open);
+ await inline($('#G026>.result-content'),'G026');
+ await browse('main-results');
+ click('[data-main-tag="G026"]>summary');
+ await inline($('[data-main-tag="G026"]>.result-content'),'G026');
+ await browse('topics');
+ click('#problem-shtukas');
+ await inline(await until('#problem-shtukas-text .problem-reading'),'G026');
+ const keys=all('[id]').map(el=>el.id);
+ assert.equal(new Set(keys).size,keys.length);
+ assert.deepEqual(errors,[]);
+ console.log('All 29 maps, directed edges, node text, citations, theorem parts, step view, independent inline maps and result navigation passed');
+}
 async function topics(){
  await browse('topics');
  const links=all('.problem-index .problem-line>a[data-problem]');
@@ -546,6 +678,6 @@ async function typography(){
  }
  console.log('KaTeX p, s and ps retain the original ink and zero horizontal padding in the intro and backlinks at both breakpoints.');
 }
-const tests={'--typography':typography,'--targets':targets,'--panes':paneNavigation,'--topics':topics,'--volumes':volumeNavigation,'--chapters':chapterNavigation};
+const tests={'--typography':typography,'--maps':maps,'--targets':targets,'--panes':paneNavigation,'--topics':topics,'--volumes':volumeNavigation,'--chapters':chapterNavigation};
 const test=tests[process.argv[2]]||run;
 test().then(()=>{w.close();process.exit(0)}).catch(e=>{console.error(errors.slice(0,5),e.stack.slice(0,650));process.exit(1)});

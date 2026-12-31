@@ -20,6 +20,7 @@ function frontPage(){
   </section>
   <nav class="home-links" aria-label="Browse the handbook" id="home-index" tabindex="-1">
     <a href="#main-results" aria-current="location">Main Results</a>
+    <a href="#proof-map">Proof map</a>
     <a href="#topics">Topics</a>
     <a href="#volumes">Volumes</a>
     <a href="#survey">Survey <span>&amp; notes</span></a>
@@ -43,8 +44,9 @@ function problemDirectory(){
     ${groups}
   </div>`;
 }
-// Keep the four views mounted so that changing views preserves open proofs.
+// Keep the home views mounted so that changing views preserves open proofs.
 function homePaneFor(id){
+  if(ProofMap.route(id))return 'proof-map';
   if(id==='volumes'||id.startsWith('book-'))return 'volumes';
   if(id==='topics'||problemById.has(id))return 'topics';
   if(id==='survey'||id.startsWith('group-')||Object.hasOwn(tags,id))return 'survey';
@@ -61,6 +63,12 @@ function selectHomePane(id){
   const results=main.querySelector('#main-results');
   results.hidden=chosen==='volumes';
   results.setAttribute('aria-labelledby',['survey','topics'].includes(chosen)?chosen:'results-title');
+  const map=main.querySelector('#proof-map');
+  map.hidden=chosen!=='proof-map';
+  if(!map.hidden){
+    results.setAttribute('aria-labelledby','map-title');
+    ProofMap.show(ProofMap.route(id));
+  }
   main.querySelector('.challenge-index').hidden=chosen!=='main-results';
   main.querySelector('.problem-index').hidden=chosen!=='topics';
   main.querySelector('.survey-pane').hidden=chosen!=='survey';

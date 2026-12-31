@@ -64,6 +64,7 @@ function mainResults(){
       <p class="survey-intro">${esc(intro)}</p>${ids.map(id=>surveyRow(id)).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
     ${challengeDirectory()}
+    ${ProofMap.pane()}
     ${problemDirectory()}
     <div class="survey-pane" hidden>
     <h2 class="survey-title" id="survey" tabindex="-1">Survey and proof ideas</h2>
@@ -113,10 +114,12 @@ function surveyBody(id){
       <nav class="result-nav" aria-label="Within ${id}">
         <button type="button" data-result-jump="setup">Setup</button>
         <button type="button" data-result-jump="theorem">Theorem</button>
+        <button type="button" data-map-toggle aria-expanded="false">Proof map</button>
         <button type="button" data-result-jump="idea">Proof idea</button>
         <button type="button" data-result-jump="links">Where to read</button>
         <button type="button" data-result-jump="full">Full text</button>
       </nav>
+      <div class="pm-inline" hidden></div>
       <article class="survey-text">
         <section class="result-setup"><h3 tabindex="-1">Setup</h3>${paragraphs(item.setup)}</section>
         ${theoremText(id,item.parts)}
@@ -127,6 +130,7 @@ function surveyBody(id){
 // An entry can occur in several panes and inside another result. Keep the
 // destinations local to this particular copy, without changing the URL.
 function bindSurvey(box,id){
+  ProofMap.inline(box,id);
   const article=box.querySelector(':scope > .survey-text');
   const full=box.querySelector(':scope > .full-reading');
   const targets={
@@ -289,7 +293,7 @@ function toggleCitation(a){
   card.setAttribute('aria-label','Reference '+id);
   const heading=Object.hasOwn(tags,id)?id+' · '+resultName(id):id;
   card.innerHTML=`<div class="citation-head"><strong>${esc(heading)}</strong><button type="button" aria-label="Close ${id}">Close ×</button></div><div class="citation-body"></div>`;
-  const parent=a.closest('.challenge-row')||a.closest('.formula,p,.problem-meta,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,h5,li');
+  const parent=a.closest('.challenge-row')||a.closest('.formula,p,.problem-meta,.pm-note-bar,.backlinks,.eyebrow,.highlights,.pair,.locator,.result-foot,.reference-row,.related-notes,.hit-links,.note-tools,.reference-label,h1,h2,h3,h4,h5,li');
   const block=parent&&parent.closest('.citation')===a.closest('.citation')?parent:a;
   if(block.matches('li'))block.append(card);
   else block.after(card);

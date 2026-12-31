@@ -1,6 +1,6 @@
 # Shtukas over ℤ
 
-[Home](https://yuluo-math.github.io/shtuka_over_Z/) · [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) · [15 volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) · [Contribute](#contribute)
+[Home](https://yuluo-math.github.io/shtuka_over_Z/) · [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) · [Proof map](https://yuluo-math.github.io/shtuka_over_Z/#proof-map) · [15 volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) · [Contribute](#contribute)
 
 An English mathematical reading edition of the [pinned GLₙ development](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). The aim is a self-contained book in which every definition and proof can be read before opening the underlying Lean.
 
@@ -8,7 +8,9 @@ An English mathematical reading edition of the [pinned GLₙ development](https:
 
 [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) follows the 29 final declarations in [Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621-L37775) in source order. Filter by name, group, part title or tag. Open a result to read its **Setup** and **Theorem**. The setup introduces the objects, notation and standing assumptions. Each numbered part states the hypotheses specific to its conclusion. In longer theorems, **Browse parts** takes you directly to an assertion. The controls above the setup also lead to the proof idea, book sections and full text without leaving the page. **Compare texts** shows the specification alongside the submission. G020 repeats G003. G021 through G024 combine earlier assertions.
 
-The [topic index](https://yuluo-math.github.io/shtuka_over_Z/#topics) covers individual questions and special cases, such as the [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), and other results in the book, such as [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc). The [survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) groups the same 29 statements by theme and adds 16 notes. Switching among the four homepage views preserves your open passages.
+The [proof map](https://yuluo-math.github.io/shtuka_over_Z/#proof-map) opens with [G026](https://yuluo-math.github.io/shtuka_over_Z/#map-G026). Choose another result in the menu or open its map directly above the setup in **Main Results**. Read from top to bottom. Dashed arrows introduce concepts and hypotheses. Solid arrows mark steps used in the submitted argument. Select a node to highlight its connections, expand the corresponding theorem parts and read the cited entries in place. **Step by step** shows only the selected node, its immediate inputs and what follows from it. These editorial diagrams cover every theorem part and identify parts for which the survey supplies only context. They omit low-level Lean dependencies.
+
+The [topic index](https://yuluo-math.github.io/shtuka_over_Z/#topics) covers individual questions and special cases, such as the [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), and other results in the book, such as [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc). The [survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) groups the same 29 statements by theme and adds 16 notes. Switching among the five homepage views preserves your open passages.
 
 Choose a volume in the sidebar or [volume directory](https://yuluo-math.github.io/shtuka_over_Z/#volumes) to open its overview. Follow a chapter title to the chapter overview and a section title to the text. For example, start in [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), open [Chapter 4](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) and read [Section 4.1](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.1). Use the separate arrows and section counts to preview the outline. Mathematical citations and survey reading links open in place. **Aa** adjusts size, spacing and line width. Press **/** to search.
 
@@ -91,6 +93,7 @@ node tools/contribute.cjs stage "$PACK"
 python3 -B tools/build_notes.py --authors "$PACK" --archive
 python3 -B tools/build_book.py
 python3 -B tools/build_survey.py
+python3 -B tools/build_maps.py
 python3 -B tools/refresh.py
 python3 -B tools/check_book.py
 node tools/check_math.cjs
@@ -108,13 +111,16 @@ Staging awards no review credit. For a separate internal source comparison, a ma
 | Inspect the original Lean | `library/lean/*.pack`, `library/modules/*.pack`, [revision lock](library/source.lock.json) |
 | Write a new entry | `contributions/XnnnnnnNnnnnn.json` from `tools/contribute.cjs start` |
 | Edit the subject index and the opening guide | `problems.js`, `home.js`, `guide.js` |
+| Edit the proof maps | Edit `content/maps.json` and regenerate `maps.js` with [build_maps.py](tools/build_maps.py). The reader and layout are in `proof-map.js` and `proof-map.css`. |
 | Edit the 29 statements and 16 notes | `content/survey.json` and `content/topics.json`. Use the syntax in [build_survey.py](tools/build_survey.py) and regenerate `survey.js`. |
 | Arrange a section | `content/chapters.json`, `content/subsections.json`, `content/previous-steps.json` |
 | Check published text and editorial records | `library/notes/`, `content/reviews.json`, `content/independent-reviews.json` |
 
 For a G tag in `content/survey.json`, keep the short `title` and `lead` distinct from the mathematical text. Write the common `setup` as a list of paragraphs. In `parts`, supply one object with a descriptive `title` and a list of `statement` paragraphs for each part of the theorem. Keep existential conclusions in the theorem and place assumptions that apply to just one part in that part. Use `idea` for the argument and `links` for the reading list. The parts share the original G tag. Their numbers organize the exposition and do not count as additional Challenge results.
 
-Use `$...$` for inline formulas in the survey and `=$...$` for a separate display paragraph. Double backslashes in JSON. A citation such as `[seven conditions](47635.6)` opens the cited entry in place. The build resolves the address against the pinned archive. After editing, run `python3 -B tools/build_survey.py` followed by `python3 -B tools/refresh.py`.
+Use `$...$` for inline formulas in the survey and `=$...$` for a separate display paragraph. Double backslashes in JSON. A citation such as `[seven conditions](47635.6)` opens the cited entry in place. The build resolves the address against the pinned archive. After editing, run `python3 -B tools/build_survey.py`, `python3 -B tools/build_maps.py` and `python3 -B tools/refresh.py` in that order.
+
+In each map, list the nodes in dependency order. A `concept` introduces an object or assumption. A `step` explains an inference and needs at least one source. A `claim` connects the argument to the numbered theorem `parts` in the survey. Assign each part exactly once. Use `from` for the IDs of earlier nodes and `refs` for source addresses such as `51286.2`. Check each inference against the submission. Shared terminology or a common citation alone does not establish a dependency. When the survey gives no separate argument for a part, link its claim only to the relevant concepts. The reader labels that limitation explicitly.
 
 Run `python3 -B tools/archive.py --verify` to check all 129,497 archived files. On POSIX systems, `python3 -B tools/archive.py --all --output ../lean-texts` recreates the source tree in a separate directory. This extracts Lean texts only. To compile Lean or regenerate upstream tables from scratch, use the pinned project and external inputs described below.
 
@@ -176,6 +182,7 @@ Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
 python3 -B tools/build_notes.py
 python3 -B tools/build_book.py
 python3 -B tools/build_survey.py --check
+python3 -B tools/build_maps.py --check
 python3 -B tools/check_challenge.py
 python3 -B tools/check_book.py
 python3 -B tools/refresh.py
@@ -223,7 +230,8 @@ NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --topics
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --panes
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --targets
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --maps
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --typography
 ~~~
 
-These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. The `--targets` test opens all 29 setups and theorems, follows their local controls, checks the component statements and expands the G026 proof and source. A DOM test cannot assess visual layout or browser-specific font metrics.
+These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. The `--targets` test opens all 29 setups and theorems, follows their local controls, checks the component statements and expands the G026 proof and source. The `--maps` test follows all 29 diagrams, checks the nodes, arrows, citations and theorem parts, and exercises the step view and inline maps. A DOM test cannot assess visual layout or browser-specific font metrics.

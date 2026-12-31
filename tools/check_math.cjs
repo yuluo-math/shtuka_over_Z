@@ -128,8 +128,10 @@ async function run(){
       if(idea)passage(id,api.paragraphs([idea]));
     }
     const survey=vm.runInContext('survey',api);
+    const maps=vm.runInContext('proofMaps',api);
     for(const [id,row] of Object.entries(survey)){
       const lines=[row.title,row.lead,...api.surveyParagraphs(row),...row.links.map(link=>link[2])];
+      for(const node of maps[id]||[])lines.push(node.label,node.text);
       for(const line of lines){
         const display=line.startsWith('=');
         const raw=line.replace(/^=/,'').replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1');
