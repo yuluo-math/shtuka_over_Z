@@ -291,7 +291,7 @@ const ProofMap=(()=>{
     const picker=document.getElementById('map-picker');
     picker.value=tag;
     if(overall){
-      if(layer)pane.querySelector('#results-map').showLayer(layer);
+      pane.querySelector('#results-map').showLayer(layer);
       return;
     }
     picker.onchange=()=>{location.hash=picker.value==='all'?'proof-map':'map-'+picker.value};

@@ -466,8 +466,50 @@ async function maps(){
  // The overview and both older bookmarks open the same connected view.
  assert(!$('#proof-map .proof-graph[data-map-tag]'));
  combined();
+ const mapToggle=$('button#rm-toggle'),mapBody=$('#rm-body'),trace=$('#rm-trace');
+ function mapState(open){
+  assert(visible(mapToggle));
+  assert.equal(mapToggle.getAttribute('aria-controls'),'rm-body');
+  assert.equal(mapToggle.getAttribute('aria-expanded'),String(open));
+  assert.equal(mapToggle.textContent,open?'Collapse map':'Expand map');
+  assert.equal(mapBody.hidden,!open);
+  assert.equal(visible(trace),open);
+  assert.equal(visible($('#results-map .rm-network')),open);
+ }
+ mapState(true);
  await browse('main-results');
  combined();
+ trace.value='G021';
+ trace.dispatchEvent(new w.Event('change',{bubbles:true}));
+ click('#results-map [data-vertex="G017"]');
+ const selectedStep=await until('#results-map .rm-detail[data-selection="G017"]');
+ mapToggle.click();
+ mapState(false);
+ assert(!visible(selectedStep));
+ assert(visible($('#target-filter')));
+ assert.equal(all('#challenge-statements [data-main-tag]').filter(visible).length,29);
+ mapToggle.click();
+ mapState(true);
+ assert.equal(trace.value,'G021');
+ assert(visible(selectedStep));
+ // A saved collapse preference must never hide a direct map link.
+ mapToggle.click();
+ mapState(false);
+ await browse('proof-map');
+ mapState(true);
+ assert.equal(trace.value,'all');
+ await browse('main-results');
+ mapState(false);
+ await navigate('#trace-G021',()=>{w.location.hash='#trace-G021'});
+ mapState(true);
+ assert.equal(trace.value,'G021');
+ mapToggle.click();
+ mapState(false);
+ assert(visible($('#challenge-statements')));
+ mapToggle.click();
+ mapState(true);
+ assert.equal(trace.value,'G021');
+ assert(!visible($('#challenge-statements')));
  for(const hash of ['#proof-uses','#proof-shared']){
   await navigate(hash,()=>{w.location.hash=hash});
   pane('proof-map');
@@ -557,7 +599,6 @@ async function maps(){
   assert(nodes.has(ref),'Missing shared argument '+ref);
   for(const id of outputs)assert(upstream(id).has(ref),ref+' must lead to '+id);
  }
- const trace=$('#rm-trace');
  assert(visible(trace)&&trace.value==='all');
  assert.deepEqual(Array.from(trace.options,o=>o.value).sort(),['all',...ids].sort());
  for(const id of [...ids,'all']){

@@ -174,20 +174,23 @@ const ResultsMap=(()=>{
     const options=Object.keys(labels).map(key=>`<option value="${key}">${key} · ${esc(labels[key])}</option>`).join('');
     return `<section id="results-map" aria-labelledby="rm-title">
       <div class="rm-heading"><h2 id="rm-title">Map of the Main Results</h2>
+        <button type="button" id="rm-toggle" aria-expanded="true" aria-controls="rm-body">Collapse map</button>
         <a href="#challenge-statements">Statements ↓</a></div>
-      <div class="rm-bar"><label for="rm-trace">Trace a result</label>
-        <select id="rm-trace"><option value="all">All 29 results</option>${options}</select>
-        <a class="rm-address" href="#proof-map" title="Link to this view">Permalink</a>
-        <button type="button" data-overview hidden>Show all</button>
+      <div id="rm-body">
+        <div class="rm-bar"><label for="rm-trace">Trace a result</label>
+          <select id="rm-trace"><option value="all">All 29 results</option>${options}</select>
+          <a class="rm-address" href="#proof-map" title="Link to this view">Permalink</a>
+          <button type="button" data-overview hidden>Show all</button>
+        </div>
+        <div class="rm-legend">
+          <span class="rm-key-concept">Concept</span><span class="rm-key-step">Proof step</span>
+          <span class="rm-key-shared">Shared result</span><span class="rm-key-result">Main Result</span>
+        </div>
+        <p class="rm-guide">Select a node to see its argument and sources. Dotted lines give context. Arrows trace selected steps in the submission, sometimes through intermediate lemmas. A path can establish just one part of a result.</p>
+        <div class="rm-projection" hidden>${reuse} ${src('Results/Main.lean#L201','Source')}</div>
+        <div class="rm-network">${model().bands.map(bandHTML).join('')}</div>
+        <p class="rm-caption">The arrows between Main Results follow ${src('Results/Main.lean#L201','line 201')} and ${src('Results/Main.lean#L288-L292','lines 288–292')}. These editorial paths await independent mathematical review.</p>
       </div>
-      <div class="rm-legend">
-        <span class="rm-key-concept">Concept</span><span class="rm-key-step">Proof step</span>
-        <span class="rm-key-shared">Shared result</span><span class="rm-key-result">Main Result</span>
-      </div>
-      <p class="rm-guide">Select a node to see its argument and sources. Dotted lines give context. Arrows trace selected steps in the submission, sometimes through intermediate lemmas. A path can establish just one part of a result.</p>
-      <div class="rm-projection" hidden>${reuse} ${src('Results/Main.lean#L201','Source')}</div>
-      <div class="rm-network">${model().bands.map(bandHTML).join('')}</div>
-      <p class="rm-caption">The arrows between Main Results follow ${src('Results/Main.lean#L201','line 201')} and ${src('Results/Main.lean#L288-L292','lines 288–292')}. These editorial paths await independent mathematical review.</p>
     </section>`;
   }
   function sourceLink(ref,label){
@@ -342,6 +345,23 @@ const ResultsMap=(()=>{
   function bind(root){
     const {bands,nodes}=model();
     const trace=root.querySelector('#rm-trace'),showAll=root.querySelector('[data-overview]');
+    const toggle=root.querySelector('#rm-toggle'),body=root.querySelector('#rm-body');
+    const preference='handbook:results-map';
+    let collapsed=false;
+    try{collapsed=localStorage.getItem(preference)==='closed'}catch{}
+    function setExpanded(open){
+      body.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.textContent=open?'Collapse map':'Expand map';
+    }
+    setExpanded(!collapsed);
+    toggle.onclick=()=>{
+      collapsed=!body.hidden;
+      setExpanded(!collapsed);
+      try{localStorage.setItem(preference,collapsed?'closed':'open')}catch{}
+      // Even the map-only view should offer the statements when folded.
+      if(layerFor(location.hash.slice(1)))document.getElementById('challenge-statements').hidden=!collapsed;
+    };
     const sections=Array.from(root.querySelectorAll('.rm-band'),(el,i)=>({
       el,panel:el.querySelector('.rm-detail'),...connect(el.querySelector('.rm-plot'),bands[i])
     }));
@@ -390,7 +410,11 @@ const ResultsMap=(()=>{
       if(bounds.height>window.innerHeight*.63)panel.scrollIntoView({block:'start'});
       else panel.scrollIntoView({block:'nearest'});
     }
-    root.showLayer=key=>{if(key!==trace.value)focus(key)};
+    root.showLayer=key=>{
+      // Direct map links open the diagram without changing the home preference.
+      setExpanded(!!key||!collapsed);
+      if(key&&key!==trace.value)focus(key);
+    };
     function change(key,scroll=true){
       focus(key);
       if(layerFor(location.hash.slice(1)))history.replaceState(history.state,'',key==='all'?'#proof-map':'#trace-'+key);
