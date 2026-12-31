@@ -116,9 +116,10 @@ async function parallelReadings(){
   for(const i of [66,...Array.from({length:29},(_,n)=>5203+n)]){
     const html=(await api.declarationPage('X002911N'+String(i).padStart(5,'0'))).body;
     const status=html.indexOf(i===66?'Construction status':'Proof status');
-    const proof=html.indexOf('class="argument parallel-argument"');
-    const heading=html.indexOf(i===66?'Submitted construction':'Proof outline in the submitted solution');
-    assert(status>0 && status<proof && proof<heading && heading<html.indexOf('class="source-box"'),'Argument order at '+i);
+    const heading=html.indexOf('<summary>'+(i===66?'Submitted construction':'Proof outline in the submitted solution')+'</summary>');
+    const proof=html.indexOf('class="argument"',heading);
+    const submitted=html.indexOf(entries[i].proof,proof);
+    assert(status>0 && status<heading && heading<proof && proof<submitted && submitted<html.indexOf('class="source-box"'),'Argument order at '+i);
   }
 }
 async function challengeIndex(){

@@ -99,8 +99,9 @@ async function notePreview(node){
     const [i]=edition.notes[id];
     const [entries,solutions]=await Promise.all([noteData(i),i===2911?dataFile('parallel-notes.pack'):null]);
     const e=entries.find(item=>item.id===id);
-    box.innerHTML=englishParts(e)+inlineSolution(solutions?.[Number(canonical(id).slice(8))])+
-      `<p class="related">${entryRef(canonical(id),'Open the complete entry and source →')}</p>`;
+    const proof=Book.proofPanel(e.proof,argumentHeading(e))+inlineSolution(solutions?.[Number(canonical(id).slice(8))]);
+    box.innerHTML=`<div class="note-body">${e.body}</div>`+
+      Book.entryBar(proof,'',entryRef(canonical(id),'Open the complete entry and source →'));
   }catch(error){
     delete node.dataset.fetched;
     box.textContent='Could not load this note. Reopen it to retry.';

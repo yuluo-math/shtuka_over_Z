@@ -177,13 +177,15 @@ async function resultBody(id){
   const topic=edition.topics[id],tag=tags[id];
   const share=directLink(id,'Permalink ↗');
   if(topic){
+    const files=tag.links.map((path,i)=>resultSource(path,'Lean source '+pad(i+1)+' · '+esc(path.split('#')[0].split('/').at(-1)))).join('');
+    const code=tag.links.length===1?resultSource(tag.links[0],'Lean code'):
+      `<details class="connections"><summary>Lean code (${tag.links.length})</summary><div>${files}</div></details>`;
     return `<article class="mathematical-note">
-      <div class="result-byline"><span>Thematic note · ${id}</span>${share}</div>
+      <div class="result-byline"><span>Thematic note · ${id}</span></div>
       <div class="note-body">${id==='S001'?openingDefinition():''}${topic.body}</div>
       ${readingLinks(id)}
       ${tagSuggestions(topic.links)}
-      ${tag.links.map((path,i)=>resultSource(path,'Lean source '+pad(i+1)+' · '+esc(path.split('#')[0].split('/').at(-1)))).join('')}
-      <details class="connections"><summary>Source locations on GitHub</summary>${targetLinks(id)}</details>
+      ${Book.entryBar('',code+`<details class="connections"><summary>Source locations on GitHub</summary>${targetLinks(id)}</details>`,share)}
     </article>`;
   }
   const key=id==='G026'?'X128940N00002':id;
@@ -192,18 +194,15 @@ async function resultBody(id){
   if(!e?.body||!e.proof)throw Error('Could not load the statement and proof of '+id+'.');
   await inventory();
   return `<article class="mathematical-note">
-    <div class="result-byline"><code>${printed(e.name)}</code>${share}</div>
+    <div class="result-byline"><code>${printed(e.name)}</code></div>
     <div class="note-body">${e.body}</div>
-    ${Book.proofMarkup(e,null,null,null,true)}
+    ${Book.entryBar(Book.proofMarkup(e,null,null,null,true),
+      textPanel({i},e.start,e.end,false,'Lean code')+resultSource(tag.links[0],'Specification')+
+      Book.linksBox(canonical(key),+canonical(key).slice(8)-1,false)+Book.linksBox(canonical(key),+canonical(key).slice(8)-1,true),
+      share+entryRef('c-'+Number(id.slice(1)),'Compare texts')+directLink(canonical(id),'Full entry →'))}
     <p class="hint">The specification leaves a proof placeholder. This note follows the submitted argument. Its dependencies have not been independently verified here.</p>
     ${id==='G026'?'<p class="related"><a href="#guide-G026">Read the full G026 guide →</a> &nbsp; <a href="#statement">The seven conditions on a shtuka →</a></p>':''}
     ${relatedTags(id,false)}
-    <div class="entry-tools">
-      ${textPanel({i},e.start,e.end,false,'Lean code')}
-      ${resultSource(tag.links[0],'Specification')}
-      ${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,false)}${Book.linksBox(canonical(key),+canonical(key).slice(8)-1,true)}
-    </div>
-    <div class="result-foot">${entryRef('c-'+Number(id.slice(1)),'Compare both texts')} ${directLink(canonical(id),'Full entry and references →')}</div>
   </article>`;
 }
 // Cross-references in the prose work like the short tags. Readers can inspect
@@ -226,9 +225,9 @@ async function citationBody(id){
   const solution=i===2911?(await dataFile('parallel-notes.pack'))[Number(key.slice(8))]:null;
   const caption=entry?editorialCaption:text.shared?'Shared expository note':'Automatic English rendering';
   return `<article class="mathematical-note"><div class="result-byline"><span>${esc(text.kind)} · ${caption}</span></div>
-    <h3>${esc(text.title)}</h3>${englishParts(text)}${sharedNotice(text.shared)}${inlineSolution(solution)}
-    ${textPanel({i},text.start,text.end,false,'Lean source')}
-    <div class="result-foot">${directLink(key,'Full entry and references →')}</div></article>`;
+    <h3>${esc(text.title)}</h3><div class="note-body">${text.body}</div>${sharedNotice(text.shared)}
+    ${Book.entryBar(Book.proofPanel(text.proof,argumentHeading(text))+inlineSolution(solution),
+      textPanel({i},text.start,text.end,false,'Lean source'),directLink(key,'Full entry and references →'))}</article>`;
 }
 async function fillCitation(box,id){
   if((box.classList.contains('result-content')||box.dataset.survey)&&survey[id]?.parts){

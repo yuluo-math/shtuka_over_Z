@@ -31,7 +31,7 @@ const Book=(()=>{
     openProofs=expand;
     if(expand)for(const el of main.querySelectorAll('details.result[open] .full-reading'))el.open=true;
     try{localStorage.setItem('handbook:proofs',expand?'open':'closed')}catch{}
-    for(const box of main.querySelectorAll('details.book-proof,details.preview-proof'))box.open=expand;
+    for(const box of main.querySelectorAll('details.book-proof'))box.open=expand;
   }
   function qualityMark(k,q,e,authored,kind){
     if(e.placeholder)return 'Specification · placeholder';
@@ -42,9 +42,17 @@ const Book=(()=>{
     if(q[1]&&(q[0]&1)&&((q[0]&2)||!['theorem','lemma','example'].includes(kind)))return 'Source comparison recorded';
     return 'Editorial draft · review in progress';
   }
-  function proofPanel(e,content,title='Proof',draft=false){
+  // The same bar is used in chapters, nested citations and compact previews.
+  function entryBar(proof,tools,links,located=false){
+    return `<div class="entry-bar">${proof}
+      ${tools?`<div class="entry-tools">${tools}</div>`:''}
+      ${links?`<div class="${located?'book-foot':'entry-meta'}">${links}</div>`:''}
+    </div>`;
+  }
+  function proofPanel(content,title='Proof',draft=false){
     if(!content)return '';
-    return `<details class="book-proof" ${openProofs?'open':''}><summary>${esc(title)}${draft?'<small>Draft</small>':''}</summary><div class="argument">${content}</div></details>`;
+    const short=title==='Construction and verification'?'Construction':title==='Submitted argument'?'Solution':title;
+    return `<details class="book-proof" ${openProofs?'open':''}><summary${short!==title?' title="'+esc(title)+'"':''}>${esc(short)}${draft?' <small>Draft</small>':''}</summary><div class="argument">${content}</div></details>`;
   }
   function reviewMark(label,q){
     if(!q?.[1])return `<span class="book-status">${esc(label)}</span>`;
@@ -59,8 +67,8 @@ const Book=(()=>{
     if(authored&&e.proof&&auto?.proof&&!e.placeholder&&!(q?.[0]&2)&&auto.proof!==e.proof&&!/status/i.test(auto.proofTitle||'')){
       body+=`<details class="connections step-reading"><summary>Compare the automatic draft <small>Unreviewed</small></summary>${auto.proof}</details>`;
     }
-    return proofPanel(e,body,heading,!e.placeholder&&!(q?.[0]&2))+
-      (solution?.mode==='solution'?proofPanel(e,`<p>See ${entryRef(solution.id,solution.title)} for the submitted solution.</p>${solution.proof}`,'Submitted argument',true):'');
+    return proofPanel(body,heading,!e.placeholder&&!(q?.[0]&2))+
+      (solution?.mode==='solution'?proofPanel(`<p>See ${entryRef(solution.id,solution.title)} for the submitted solution.</p>${solution.proof}`,'Submitted argument',true):'');
   }
   function citationKeys(id,back){
     const names=new Set([id,canon(id),named(canon(id))]);
@@ -147,10 +155,12 @@ const Book=(()=>{
     const pairing=parsed.pairs?.(j)||'';
     const printedTag=Object.hasOwn(tags,tag)?tag:raw[0]==='E'?raw:tag;
     const showSource=textPanel(m,e.start,e.end,false,'Lean code');
+    const sectionLabel='§ '+(vOf(sid)?short(sid):'A');
+    const sectionName=esc(heads[sid].title);
     const mention=kind==='axiom'?'<p>This assertion is assumed without proof.</p>':'';
     const conditions=raw==='X047635N00006';
     const extras=here.filter(a=>a!==note);
-    const supplements=conditions?'<ol class="axioms">'+extras.map(a=>`<li class="entry-supplement"><div class="condition">${a.body.replace('<p>',`<p><strong>${entryRef(a.id,a.title)}.</strong> `)}</div></li>`).join('')+'</ol>':extras.map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${proofPanel(a,a.proof,'Verification',true)}${textPanel(m,a.start,a.end,false,'Lean code')}</section>`).join('');
+    const supplements=conditions?'<ol class="axioms">'+extras.map(a=>`<li class="entry-supplement"><div class="condition">${a.body.replace('<p>',`<p><strong>${entryRef(a.id,a.title)}.</strong> `)}</div></li>`).join('')+'</ol>':extras.map(a=>`<section class="entry-supplement"><h5>${entryRef(a.id,a.title)}</h5><div class="note-body">${a.body}</div>${entryBar(proofPanel(a.proof,'Verification',true),textPanel(m,a.start,a.end,false,'Lean code'),directLink(a.id,'Permalink'))}</section>`).join('');
     return `<section class="mathematical-note book-entry"${key} data-address="${raw}">
       <${level} class="book-byline"><strong class="entry-kind">${esc(e.kind)} ${position}</strong>
         <a class="tag-id" href="#${printedTag}" data-direct title="Permanent link to ${printedTag}">[${printedTag}]</a>
@@ -158,10 +168,12 @@ const Book=(()=>{
       ${reviewMark(label,q)}
       <div class="note-body">${mention}${e.body}</div>${sharedNotice(e.shared)}
       ${conditions?supplements:''}
-      ${proofMarkup(e,auto,answer,q,authored)}
-      <div class="entry-tools">${showSource}${linksBox(raw,j,false)}${linksBox(raw,j,true)}</div>
-      <div class="book-foot">${directLink(raw,'Permalink')} ${entryRef(loc(sid,step),'§ '+heading(sid).replace(/^§/,'')+' · '+step)} ${pin(m,e.start,e.end,'Lean source · '+e.start+'–'+e.end)}</div>
-      ${pairing}${conditions?'':supplements}</section>`;
+      ${entryBar(proofMarkup(e,auto,answer,q,authored),
+        showSource+linksBox(raw,j,false)+linksBox(raw,j,true)+pairing,
+        `${directLink(raw,'Permalink')}
+          <a class="entry-location" href="#${loc(sid,step)}" title="${sectionLabel} · ${sectionName} · ${step}">${sectionLabel}<span> · ${sectionName}</span> · ${step}</a>
+          ${pin(m,e.start,e.end,'<span class="source-label">Lean source · </span>'+e.start+(e.end>e.start?'–'+e.end:''))}`,true)}
+      ${conditions?'':supplements}</section>`;
   }
   async function address(id){
     await inventory();
@@ -584,5 +596,5 @@ const Book=(()=>{
     }
     directory.push({id:'progress',title:'Editorial progress',info:'English edition',keywords:'coverage statistics statements proofs status review source'});
   }
-  return {proofsOpen:()=>openProofs,section,chapter,single,oldSection,toolbar,contents,mountSteps,register,install,detach,progress,proofMarkup,linksBox,where,canon,loc,heading};
+  return {proofsOpen:()=>openProofs,section,chapter,single,oldSection,toolbar,contents,mountSteps,register,install,detach,progress,entryBar,proofPanel,proofMarkup,linksBox,where,canon,loc,heading};
 })();

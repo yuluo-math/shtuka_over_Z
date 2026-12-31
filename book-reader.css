@@ -72,28 +72,27 @@
 .book-review[open]{flex-basis:100%;margin:5px 0 12px;padding:10px 16px;background:#e5ede94d;border-left:2px solid #69948c}
 .book-review p{font-size:17px;margin-bottom:2px}
 .book-entry>.note-body{margin:9px 0 14px}
-.book-proof,.entry-tools{border-top:1px solid #d7dbdfb5;padding:0;margin:0}
-.book-proof>summary{cursor:pointer;font:500 15px/1.6 var(--sans);color:var(--accent);padding:7px 2px}
+.book-proof>summary{cursor:pointer;font:600 18px/1.4 var(--sans);color:var(--accent);padding:7px 0;overflow-wrap:anywhere}
 /* Keep native disclosures and put every open panel below the row of labels. */
-.entry-tools{display:flex;flex-wrap:wrap;column-gap:clamp(10px,2vw,24px);align-items:baseline;min-width:0}
+.entry-tools{display:contents}
 .entry-tools>details{margin:0;padding:0;border:0}
 .entry-tools>details[open]{flex-basis:100%}
 @supports selector(details::details-content){
   .entry-tools>details,.entry-tools>details::details-content{display:contents}
 }
-.entry-tools>details>summary{order:-1;flex:none;padding:7px 0;white-space:nowrap;font:500 13px/1.45 var(--sans)}
+.entry-tools>details>summary{order:-1;flex:none;max-width:100%;padding:7px 0;white-space:nowrap;font:500 13px/1.45 var(--sans)}
 .entry-tools>details>summary::marker{font-size:10px}
-.entry-tools>details>summary small{display:none}
+.entry-tools>.source-box>summary small{display:none}
 .entry-tools>details[open]>summary{color:var(--copper)}
 .entry-tools>details:not([open])>:not(summary){display:none}
 .entry-tools>details>:not(summary){flex:1 0 100%;width:100%;min-width:0}
 .entry-tools>details>.links-body,.entry-tools>details>.viewer{padding:5px 0 10px}
 @media(max-width:530px){
-  .entry-tools{column-gap:10px}
   .entry-tools>details>summary{padding:9px 0;font-size:12px}
 }
-.book-proof>summary small{margin-left:10px;font:13px var(--sans);color:var(--muted)}
-.book-proof>summary::marker,.section-summary summary::marker,.section-prereqs summary::marker{color:var(--copper);font-size:13px}
+.book-proof>summary small{margin-left:2px;font:13px var(--sans);color:var(--muted)}
+.section-summary summary::marker,.section-prereqs summary::marker{color:var(--copper);font-size:13px}
+.book-proof>summary::marker{color:var(--copper);font-size:.82em}
 .book-proof>summary:hover{color:var(--copper)}
 .book-entry .book-proof>.argument,.book-proof>.argument{font:inherit;margin:8px 0 25px;padding:0 0 0 17px;border-left:2px solid #c8d2e0}
 .book-entry .book-proof .step-reading,.book-entry .book-proof .step-reading p{font:17px/1.65 var(--serif)}
@@ -102,10 +101,39 @@
 .entry-ref-list li{margin-top:7px}
 .entry-ref-list small{display:block}
 .entry-links .citation{font:18px/1.65 var(--serif)}
-.book-foot{gap:3px 14px;padding:1px 0 3px;font-size:12px}
+/* Keep the proof, technical disclosures and permanent links on one baseline.
+   Expanded text, code, references and inline sections each take a full row. */
+.entry-bar{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:clamp(10px,4cqi - 21px,20px);border-top:1px solid #d7dbdfb5}
+.entry-bar>.book-proof{border:0;min-width:0}
+.entry-bar>.book-proof[open]>summary{color:var(--copper)}
+.entry-bar>.book-proof>summary,.entry-bar>.book-foot,.entry-bar>.book-proof:not([open]),.entry-tools>details:not([open]){order:-1}
+.entry-bar>.entry-meta{order:-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;max-width:100%;padding:5px 0;font:12px/1.55 var(--sans);color:var(--muted)}
+.entry-meta:has(>code){flex:1 1 12em;min-width:0}
+.entry-meta>code wbr{display:none}
+.entry-meta>code{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-family:var(--mono)}
+.entry-meta a{overflow-wrap:anywhere}
+.entry-tools>.hint{flex-basis:100%}
+.entry-tools>.step-reading>summary{white-space:normal}
+.entry-tools>.step-reading>summary small{margin-left:5px;font-size:.95em}
+.entry-bar:has(>.book-proof~.book-proof){column-gap:9px}
+.entry-bar:has(>.book-proof~.book-proof)>.book-proof{--proof-size:16px}
+.entry-bar>.book-proof[open],.entry-bar>.book-proof>.argument,.entry-bar>.passage{flex:0 0 100%;min-width:0}
+@supports selector(details::details-content){
+  .entry-bar>.book-proof,.entry-bar>.book-proof::details-content{display:contents}
+  .entry-bar>.book-proof:not([open])>.argument{display:none}
+}
+.book-foot{flex:1 1 21em;container-type:inline-size;gap:3px clamp(8px,3cqi - 15px,15px);padding:2px 0 4px;font-size:12px}
 .book-foot a{color:#5d6a80}
 .book-foot a:hover{text-decoration:underline}
-.book-foot a:nth-child(2){flex:1}
+.entry-location{flex:1;display:flex;white-space:pre;min-width:5em}
+.entry-location>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@container (max-width:345px){
+  .entry-location>span{display:none}
+}
+@container (max-width:315px){
+  .book-foot .source-label{display:none}
+  .book-foot>a:last-child::before{content:"Lean "}
+}
 .book-entry .counterpart{margin:4px 0;font-size:13px}
 .book-files{margin:30px 0 12px}
 .book-files .list-tools{margin-top:8px}
@@ -128,7 +156,6 @@
   .book-entry>.book-byline .tag-id{font-size:11px}
   .chapter-row>a{gap:8px;font-size:17px}
   .chapter-row button{font-size:12px}
-  .book-foot a:nth-child(2){flex-basis:100%;order:1}
   .book-tools{gap:2px 10px}
   .book-step>h2{margin-top:28px}
   .book-proof>.argument,.book-entry .book-proof>.argument{padding-left:10px}
@@ -136,7 +163,7 @@
   .coverage-table th:first-child{max-width:115px}
 }
 @media print{
-  .proof-switch,.book-files,.chapter-turn,.book-foot,.book-status,.entry-tools,.continue{display:none}
+  .proof-switch,.book-files,.chapter-turn,.book-foot,.entry-bar>.entry-meta,.book-status,.entry-tools,.continue{display:none}
   .book-entry h4,.book-byline,.book-step h2{break-after:avoid}
 }
 

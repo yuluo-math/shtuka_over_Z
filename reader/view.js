@@ -33,7 +33,7 @@ async function readFile(m){
         const e=items[j];
         const text=English.render(e,resolve,{spec:m.i===2911});
         const row=Concordant.predicate(text,e,links?.(j));
-        const r={...row,mentions:(pairs?.(j)||'')+Concordant.markup(links,j,m.i),id:entryKey(model,j),name:e.qualified||e.name||(e.kind==='example'?'Example':'Anonymous instance'),start:e.ln,end:e.end};
+        const r={...row,pairing:pairs?.(j)||'',mentions:Concordant.markup(links,j,m.i),id:entryKey(model,j),name:e.qualified||e.name||(e.kind==='example'?'Example':'Anonymous instance'),start:e.ln,end:e.end};
         const paired=parallel?.[j+1];
         if(paired?.mode==='same'){
           r.body=paired.body;
@@ -74,29 +74,26 @@ function inlineSolution(note){
   if(!note||note.mode!=='solution')return '';
   const heading=isSubmittedMain(note.id)?'Proof outline in the submitted solution':
     ['Theorem','Proposition','Lemma','Corollary'].includes(note.kind)?'Submitted proof':'Submitted construction';
-  return `<div class="argument parallel-argument"><h3>${heading}</h3>
-    <p class="hint">From ${entryRef(note.id,note.title)} in the solution.</p>${note.proof}</div>`;
+  return Book.proofPanel(`<p class="hint">From ${entryRef(note.id,note.title)} in the solution.</p>${note.proof}`,heading);
 }
 function sharedNotice(id){
   return id?`<p class="hint">The English note is shared with ${entryRef(id,'the corresponding solution entry')}. The written binders, type and body match in the two files.</p>`:'';
 }
 function renderedText(entry,m,chapter=false){
-  const {id,title,name,kind,start,end}=entry;
+  const {id,title,kind}=entry;
   const heading=chapter?'h2':'h1';
   return `<section class="mathematical-note generated" id="note-${id}">
     <div class="eyebrow">${esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${entry.shared?'Shared expository note':sourceCaption+' · automatic'}</span></div>
     <${heading}>${esc(title)}${chapter?anchor(id,title):''}</${heading}>
-    ${englishParts(entry)}${sharedNotice(entry.shared)}${inlineSolution(entry.answer)}
-    ${references(id)}${entry.mentions||''}
-    <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
-    ${textPanel(m,start,end,false,'Lean source')}</section>`;
+    <div class="note-body">${entry.body}</div>${sharedNotice(entry.shared)}
+    ${sourceEntryBar(entry,m,entry.proof,{answer:inlineSolution(entry.answer),mentions:entry.mentions,parallel:entry.pairing})}</section>`;
 }
 function moreDetails(e,m,parsed){
   const k=canonical(e.id);
   const mentions=/^X\d{6}N\d{5}$/.test(k)?Concordant.markup(parsed?.links,Number(k.slice(8))-1,m.i):'';
   const parallel=/^X\d{6}N\d{5}$/.test(k)?parsed?.pairs?.(Number(k.slice(8))-1):'';
   const answer=m.i===2911?inlineSolution(parsed?.model?.parallel?.[Number(k.slice(8))]):'';
-  return answer+stepDetails(e,m,parsed)+(parallel||'')+mentions;
+  return {answer,steps:stepDetails(e,m,parsed),parallel,mentions};
 }
 function stepDetails(e,m,parsed){
   if(!parsed||!e)return '';
@@ -107,7 +104,7 @@ function stepDetails(e,m,parsed){
   if(!item)return '';
   const r=parsed.get(j);
   if(!r.proof||/status$/.test(r.proofTitle)||e.placeholder)return '';
-  if(!e.proof)return `<div class="argument generated"><h3>${esc(r.proofTitle)}</h3><div class="eyebrow">Automatic English rendering</div>${r.proof}</div>`;
+  if(!e.proof)return Book.proofPanel(`<div class="eyebrow">Automatic English rendering</div>${r.proof}`,r.proofTitle);
   return `<details class="connections step-reading"><summary>${r.proofTitle==='Proof'?'Proof steps':'Construction steps'} <small>Automatic rendering</small></summary><div class="argument">${r.proof}</div></details>`;
 }
 function readingInfo(){

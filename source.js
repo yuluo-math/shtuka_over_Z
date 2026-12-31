@@ -98,20 +98,28 @@ function sourceRefs(entry) {
     <ul class="links">${refs.map(([name,path,start,end,id])=>`<li><div>${id?entryRef(id,name):esc(name)}
       <small>${src(path+'#L'+start+(end>start?'-L'+end:''),printed(path)+' · '+start+(end>start?'–'+end:''))}</small></div></li>`).join('')}</ul></div></details>`;
 }
-function noteText(entry,m,chapter=false,steps=''){
-  const {id,title,name,kind,start,end,body,proof}=entry;
+// Source-file and comparison pages retain the declaration name and the
+// exact line range while using the same disclosure layout as the book.
+function sourceEntryBar(entry,m,proof,{answer='',steps='',mentions='',parallel=''}={}){
+  const {id,name,start,end}=entry;
+  const info=sourceRefs(entry)+mentions;
+  const cited=references(id);
+  const tools=textPanel(m,start,end)+
+    (info?`<details class="connections"><summary>References</summary><div>${info}</div></details>`:'')+
+    (cited?`<details class="connections"><summary>Used by</summary>${cited}</details>`:'');
+  const links=`<code title="${esc(name)}">${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}`;
+  return Book.entryBar(Book.proofPanel(proof,argumentHeading(entry))+answer+(proof?'':steps),
+    (proof?steps:'')+tools+parallel,links);
+}
+function noteText(entry,m,chapter=false,extra={}){
+  const {id,title,kind,body,proof}=entry;
   const main=isSubmittedMain(id);
   const top=chapter?'h2':'h1';
   return `<section class="mathematical-note" id="note-${id}">
     <div class="eyebrow">${entry.placeholder?'Challenge statement':main?'Submitted theorem':esc(kind)} <i></i> ${entryRef(id,id)} <span class="origin">${editorialCaption}</span></div>
     <${top}>${esc(title)}${chapter?anchor(id,title):''}</${top}>
     <div class="note-body">${body}</div>
-    ${entry.placeholder&&!proof?`<div class="argument"><h3>${esc(argumentHeading(entry))}</h3><p>The specification leaves this ${entry.construction?'instance':'proof'} as a placeholder. Follow the link below to read the submitted solution.</p></div>`:''}
-    ${proof?`<div class="argument"><h3>${esc(argumentHeading(entry))}</h3>${proof}</div>`:''}
-    ${steps}
-    ${references(id)}
-    <div class="pair"><code>${printed(name)}</code>${pin(m,start,end,'L'+start+(end>start?'–'+end:''))}</div>
-    ${sourceRefs(entry)}${textPanel(m,start,end)}
+    ${sourceEntryBar(entry,m,proof||(entry.placeholder?`<p>The specification leaves this ${entry.construction?'instance':'proof'} as a placeholder. Follow the link below to read the submitted solution.</p>`:''),extra)}
     ${main?`<p class="hint">This note follows the submitted Lean argument. The statement and its dependencies have not been independently certified here. ${entryRef('c-'+(id[0]==='G'?Number(id.slice(1)):26),'Compare the specification →')}</p>`:''}</section>`;
 }
 function noteRelated(id){

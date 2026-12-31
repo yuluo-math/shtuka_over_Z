@@ -28,6 +28,33 @@ for(const [,file] of read('index.html').matchAll(/<script defer src="([\w.\/-]+\
 }
 const {volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions}=
   vm.runInContext('({volumes,tags,chapters,fields,notes,directory,revision,reverse,edition,moduleNotes,allDivisions})',api);
+// Limit checks to one bar, including nested proof and source panels. A link
+// elsewhere on the page cannot stand in for a missing control in this row.
+function checkEntryBar(html,id,located){
+  const start=html.indexOf('<div class="entry-bar">');
+  assert(start>=0,id+' missing entry bar');
+  let depth=0;
+  for(const tag of html.slice(start).matchAll(/<\/?div\b[^>]*>/g)){
+    depth+=tag[0][1]==='/'?-1:1;
+    if(depth)continue;
+    const bar=html.slice(start,start+tag.index);
+    const meta=bar.indexOf(located?'class="book-foot"':'class="entry-meta"');
+    const tools=bar.indexOf('class="entry-tools"');
+    assert(tools>=0&&meta>tools,id+' missing tools or links');
+    const controls=bar.slice(tools,meta),links=bar.slice(meta);
+    assert(controls.includes('class="source-box"'),id+' missing source');
+    assert(links.includes('data-direct')&&links.includes('Permalink'),id+' missing permalink');
+    if(located)assert(links.includes('href="#s-'),id+' missing section link');
+    if(located||id.startsWith('G')){
+      for(const side of ['out','in'])assert(controls.includes('data-book-links="'+side+'"'),id+' missing '+side);
+      if(!located||html.includes('class="book-proof"')){
+        assert(bar.slice(0,tools).includes('class="book-proof"'),id+' proof outside row');
+      }
+    }
+    return;
+  }
+  assert.fail(id+' unclosed entry bar');
+}
 async function test(){
   if(linkFixture)edition.mentions=JSON.parse(fs.readFileSync(path.join(linkFixture,"mentions.json")));
   const manifest=await api.inventory();
@@ -155,6 +182,7 @@ async function test(){
     for(let j=1;j<=3858;j++)routes.add('c-'+j);
   }
   const links=new Set(),refs=new Set(),pages=new Map();
+  const uncheckedVolumes=new Set([0,...volumes.map(v=>v.number)]);
   const validate=async id=>{
     api.location.hash='#'+id;
     await api.route();
@@ -177,7 +205,11 @@ async function test(){
     }
     assert(!html.includes('Reading path'));
     assert(!/<details class="source-box"[^>]*\sopen(?:\s|>)/.test(html),'Unfolded source on '+id);
+    const volume=id.startsWith('s-')?Number(id.slice(2).split('.')[0]):null;
     for(const section of html.split('<section class="mathematical-note').slice(1)){
+      if(section.startsWith(' book-entry"')&&uncheckedVolumes.delete(volume)){
+        checkEntryBar(section.split('<section class="entry-supplement"',1)[0],id,true);
+      }
       const body=section.indexOf('class="note-body"'),proof=section.indexOf('class="argument"'),source=section.indexOf('class="source-box"');
       assert(body!==-1&&source>body,'Statement must precede source on '+id);
       if(proof!==-1)assert(proof>body&&proof<source,'Proof must follow statement and precede source on '+id);
@@ -303,6 +335,7 @@ async function test(){
     assert(start>=0&&source>start,id);
     if(proof>=0||id.startsWith('G'))assert(proof>start&&proof<source,id);
     if(Object.hasOwn(tags,id)){
+      checkEntryBar(body,id,false);
       const panels=[...body.matchAll(/data-file="(\d+)" data-start="(\d+)" data-end="(\d+)"/g)];
       const sources=tags[id].links;
       assert.equal(panels.length,sources.length,id);
@@ -323,6 +356,7 @@ async function test(){
   assert.equal(edition.coverage.matched,5231);
   assert.equal(edition.coverage.pairedProofs,516);
   for(const id of routes)await validate(id);
+  assert.deepEqual([...uncheckedVolumes],[],'Missing entry bar sample in a volume or the appendix');
   for(const id of [...refs].sort()){
     if(core.has(id)||/^imports-(47635|51286)$/.test(id)||id.startsWith('U')&&edition.notes[id])continue;
     if(/^m-\d{6}(-\d+)?$|^read-\d+(-\d+)?$/.test(id)){assert(await api.moduleData(+id.split('-')[1]),id);continue}

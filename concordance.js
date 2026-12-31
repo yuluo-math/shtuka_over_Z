@@ -28,7 +28,8 @@ async function parallelLinks(i){
     const label=i===2911?'Read the submitted solution →':'Read the specification →';
     const pos=bySpec.get(at);
     const context=at===1418||at===1419?'<p class="hint">The solution section includes an extra [Rank] variable. It is absent from this specification.</p>':'';
-    return `${context}<div class="locator counterpart">${entryRef(counterpart,label)}${pos?entryRef('c-'+pos,'Compare both texts') : ''}</div>`;
+    return `${context}<details class="connections"><summary>Compare</summary>
+      <div class="locator counterpart">${entryRef(counterpart,label)}${pos?entryRef('c-'+pos,'Compare both texts'):''}</div></details>`;
   };
 }
 async function pairedSolution([id,i,ln]){

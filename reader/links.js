@@ -333,8 +333,7 @@ const Concordant=(()=>{
     return `<div class="eyebrow">${esc(entry.kind)} <i></i> ${caption}</div>
       <h5>${esc(entry.title)}</h5>
       <div class="note-body">${entry.body}</div>
-      ${entry.proof?`<details class="preview-proof"><summary>${esc(heading)}</summary><div class="argument">${entry.proof}</div></details>`:''}
-      <p class="hint">${entryRef(id,'Open full entry →')}</p>`;
+      ${Book.entryBar(Book.proofPanel(entry.proof,heading),'',entryRef(id,'Open full entry →'))}`;
   }
   async function fillPreview(ev){
     const box=ev.target;
