@@ -10,9 +10,10 @@ const stats={notes:0,automatic:0,inline:0,display:0,linkedDisplays:0,failures:0}
 const flags=process.argv.slice(2);
 const standalone=flags.includes('--automatic'),quick=flags.includes('--display-only');
 const all=flags.includes('--dump');
-function verify(id,html,display=false){
+function verify(id,html,display=false,explicitOnly=false){
   if(!html.trim()||!display&&quick)return;
-  const plan=math.plan(html,display);
+  const plan=math.plan(html,display,explicitOnly);
+  if(explicitOnly)assert(!plan.some(p=>!p.tex&&/\\[a-zA-Z()]/.test(p.raw)),id+' unparsed LaTeX');
   if(!display)math.inProse(plan);
   assert.equal(plan.map(item=>item.raw).join(''),html,'content changed in '+id);
   if(display)assert(plan.length&&plan.every(p=>p.tex||!p.raw.trim()),id+' unparsed display');
@@ -53,6 +54,11 @@ function passage(id,s){
   }
 }
 function testBasics(){
+  const line=String.raw`The trace on \(V\) restricts to a \(\mathbb Z_\ell\)-linear form.`;
+  const authored=math.plan(line,false,true);
+  assert.deepEqual(authored.filter(p=>p.tex).map(p=>p.tex),['V','\\mathbb Z_\\ell']);
+  assert.equal(authored[2].raw,' restricts to a ');
+  assert.equal(authored.map(p=>p.raw).join(''),line);
   const flow=s=>math.inProse(math.plan(s)).filter(p=>p.tex);
   const short=String.raw`For \(x\in\operatorname{End}_{\mathbb Q_\ell}(V)\) let \(y=2x\).`;
   assert(!flow(short).some(p=>p.display));
@@ -123,8 +129,12 @@ async function run(){
     }
     const survey=vm.runInContext('survey',api);
     for(const [id,row] of Object.entries(survey)){
-      passage(id,row.title);passage(id,row.lead);
-      passage(id,row.idea?api.surveyBody(id):api.readingLinks(id));
+      const lines=[row.title,row.lead,...api.surveyParagraphs(row),...row.links.map(link=>link[2])];
+      for(const line of lines){
+        const display=line.startsWith('=');
+        const raw=line.replace(/^=/,'').replace(/\[([^\]]+)\]\(#[^)]+\)/g,'$1');
+        verify(id,raw.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),display,true);
+      }
     }
     const plan=vm.runInContext('monograph',api);
     for(const c of Object.values(plan.volumes).flat()){

@@ -80,7 +80,8 @@ function bindTargetFilter(){
   const rows=Array.from(main.querySelectorAll('[data-main-tag]'),row=>{
     const id=row.dataset.mainTag;
     const topics=Array.from(problemById.values()).filter(x=>x.tag===id).map(x=>x.name);
-    return [row,terms([id,tags[id].name,tags[id].title,survey[id].title,survey[id].lead,...topics].join(' '))];
+    const {title,lead,parts}=survey[id];
+    return [row,terms([id,tags[id].name,tags[id].title,title,lead,...parts.map(p=>p.title),...topics].join(' '))];
   });
   filter.oninput=()=>{
     const words=terms(filter.value).split(/\s+/);

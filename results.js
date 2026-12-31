@@ -67,7 +67,7 @@ function mainResults(){
     ${problemDirectory()}
     <div class="survey-pane" hidden>
     <h2 class="survey-title" id="survey" tabindex="-1">Survey and proof ideas</h2>
-    <p class="survey-intro">The following seven essays connect 29 statements. Open a title for the conclusion, the idea of the proof and the relevant sections. Sixteen further notes trace the constructions in detail.</p>
+    <p class="survey-intro">The following seven essays connect 29 statements. Open a title to read the setup, the theorem in parts, the idea of the proof and the relevant sections. Sixteen further notes trace the constructions in detail.</p>
     <div class="result-tools">
       <div class="group-shortcuts">${Object.entries(resultGroups).slice(0,7).map(([key,[label]])=>`<a href="#group-${key}">${label}</a>`).join('')}<a href="#group-S">Thematic notes</a></div>
       <div class="toggles"><button type="button" data-results="open">Expand all</button><button type="button" data-results="close" disabled>Collapse all</button></div>
@@ -84,7 +84,24 @@ function readingLinks(id){
   });
   const sid=survey[id].section;
   const section=sid?'<a class="result-section" href="#s-'+sid+'" title="'+esc(monograph.heads[sid].title)+'">Main statement in Vol. '+roman[sid.split('.')[0]]+' · §'+sid.split('.').slice(1).join('.')+' →</a>':'';
-  return `<div class="reading-links"><h3>Where to read</h3>${section}<ul>${rows.join('')}</ul></div>`;
+  return `<div class="reading-links"><h3 tabindex="-1">Where to read</h3>${section}<ul>${rows.join('')}</ul></div>`;
+}
+function surveyParagraphs(item){
+  if(!item.parts)return [];
+  return [...item.setup,...item.parts.flatMap(part=>[part.title,...part.statement]),...item.idea];
+}
+function theoremText(id,parts){
+  const headings=parts.map(({title},i)=>parts.length===1?esc(title):
+    `<span class="part-number">(${i+1})</span> ${esc(title)}`);
+  const outline=parts.length<4?'':`<details class="theorem-index"><summary>Browse ${parts.length} parts</summary>
+    ${headings.map((heading,i)=>`<button type="button" data-part="${i}">${heading}</button>`).join('')}</details>`;
+  return `<section class="result-theorem">
+    <h3 tabindex="-1">Theorem <a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a></h3>
+    <div class="theorem-status">Challenge statement · Independent review pending</div>
+    ${outline}
+    ${parts.map(({statement},i)=>`<section class="theorem-part">
+      <h4 tabindex="-1">${headings[i]}</h4>${paragraphs(statement)}</section>`).join('')}
+    </section>`;
 }
 function surveyBody(id){
   const item=survey[id];
@@ -93,9 +110,54 @@ function surveyBody(id){
   return `<div class="result-byline"><code>${esc(name)}</code>
       <div class="target-links">${src(links[0],'Specification')} ${src(links[1],'Submission')} ${entryRef('c-'+Number(id.slice(1)),'Compare texts')}</div></div>
       ${components}
-      <article class="survey-text"><h3>${id==='G026'?'Definition and existence':'Conclusion'}</h3>${paragraphs(item.conclusion)}
-      <h3>Idea of the proof</h3>${paragraphs(item.idea)}${readingLinks(id)}</article>
+      <nav class="result-nav" aria-label="Within ${id}">
+        <button type="button" data-result-jump="setup">Setup</button>
+        <button type="button" data-result-jump="theorem">Theorem</button>
+        <button type="button" data-result-jump="idea">Proof idea</button>
+        <button type="button" data-result-jump="links">Where to read</button>
+        <button type="button" data-result-jump="full">Full text</button>
+      </nav>
+      <article class="survey-text">
+        <section class="result-setup"><h3 tabindex="-1">Setup</h3>${paragraphs(item.setup)}</section>
+        ${theoremText(id,item.parts)}
+        <h3 class="result-idea" tabindex="-1">Idea of the proof</h3>${paragraphs(item.idea)}${readingLinks(id)}
+      </article>
       <details class="full-reading"><summary>Full statement and proof</summary><div class="full-content"></div></details>`;
+}
+// An entry can occur in several panes and inside another result. Keep the
+// destinations local to this particular copy, without changing the URL.
+function bindSurvey(box,id){
+  const article=box.querySelector(':scope > .survey-text');
+  const full=box.querySelector(':scope > .full-reading');
+  const targets={
+    setup:article.querySelector('.result-setup h3'),
+    theorem:article.querySelector('.result-theorem h3'),
+    idea:article.querySelector('.result-idea'),
+    links:article.querySelector('.reading-links h3'),
+    full:full.querySelector('summary')
+  };
+  function jump(target){
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+  box.querySelector('.result-nav').onclick=e=>{
+    const key=e.target.closest('button')?.dataset.resultJump;
+    if(!key)return;
+    if(key==='full')full.open=true;
+    jump(targets[key]);
+  };
+  const outline=article.querySelector('.theorem-index');
+  if(outline){
+    const headings=article.querySelectorAll('.theorem-part h4');
+    outline.onclick=e=>{
+      const button=e.target.closest('button[data-part]');
+      if(!button)return;
+      outline.open=false;
+      jump(headings[button.dataset.part]);
+    };
+  }
+  full.addEventListener('toggle',()=>{if(full.open)fillCitation(full.querySelector('.full-content'),id)});
+  full.open=Book.proofsOpen();
 }
 function resultSource(path,label){
   const [file,range]=path.split('#L'),[a,b]=range.split('-L').map(Number);
@@ -165,13 +227,11 @@ async function citationBody(id){
     <div class="result-foot">${directLink(key,'Full entry and references →')}</div></article>`;
 }
 async function fillCitation(box,id){
-  if((box.classList.contains('result-content')||box.dataset.survey)&&survey[id]?.conclusion){
+  if((box.classList.contains('result-content')||box.dataset.survey)&&survey[id]?.parts){
     // The overview is self-contained. Defer the long statement until requested.
     if(!box.querySelector('.full-reading')){
       box.innerHTML=surveyBody(id);
-      const full=box.querySelector('.full-reading');
-      full.addEventListener('toggle',()=>{if(full.open)fillCitation(full.querySelector('.full-content'),id)});
-      full.open=Book.proofsOpen();
+      bindSurvey(box,id);
     }
     return;
   }

@@ -47,8 +47,9 @@ def main():
         for sid, key, _ in item['links']:
             assert where[int(key[1:7])][0] == sid, (key, sid)
             targets.add(key)
-        for part in ('conclusion', 'idea'):
-            for para in item.get(part, []):
+        if 'parts' in item:
+            statements = [p for part in item['parts'] for p in part['statement']]
+            for para in [*item['setup'], *statements, *item['idea']]:
                 targets.update(re.findall(r'\]\(#(X\d{6}N\d{5})\)', para))
     for key in targets:
         assert key in quality and quality[key][1]&1 and quality[key][2], ('Unchecked survey reference',key)

@@ -97,7 +97,20 @@ async function test(){
       assert(text.includes(tags[id].name)&&text.includes('href="#c-'+Number(id.slice(1))+'"'),id);
       for(const path of tags[id].links)assert(text.includes(api.url(path)),id+' '+path);
       assert(text.includes('href="#s-'+r.section+'"'),id);
-      assert(r.conclusion.length && r.idea.length>=2,id);
+      assert(r.setup.length && r.parts.length && r.idea.length>=2,id);
+      assert(text.includes(api.paragraphs(r.setup)),id+' setup');
+      assert.equal((text.match(/class="theorem-part"/g)||[]).length,r.parts.length,id);
+      const order=['class="result-setup"','class="result-theorem"','class="result-idea"','class="reading-links"','class="full-reading"'].map(s=>text.indexOf(s));
+      assert(order.every((offset,i)=>offset>=0&&(!i||offset>order[i-1])),id+' reading order');
+      const body=text.slice(order[1],order[2]);
+      let pos=0;
+      for(const {title,statement} of r.parts){
+        assert(title&&statement.length,id);
+        const block=api.paragraphs(statement);
+        pos=body.indexOf(block,pos);
+        assert(pos>=0,id+' '+title);
+        pos+=block.length;
+      }
       assert(text.includes('Idea of the proof')&&text.includes('Full statement and proof'),id);
       assert(api.paragraphs(r.idea).includes('href="#X'),id);
     }

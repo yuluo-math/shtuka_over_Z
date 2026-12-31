@@ -312,9 +312,13 @@ const MathText=(()=>{
     }
     return seq.map(x=>x.tex).join(' ');
   }
-  function plan(html,display=false){
+  function plan(html,display=false,explicitOnly=false){
     const ts=tokenize(html),result=[];
-    classify(ts,display);
+    // Survey authors delimit every expression. Inferring additional symbols
+    // here would turn articles, possessives and punctuation into formulas.
+    if(explicitOnly){
+      for(const t of ts)t.math=t.type==='latex';
+    }else classify(ts,display);
     let k=0;
     while(k<ts.length){
       const start=k,math=!!ts[k].math;

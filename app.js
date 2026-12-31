@@ -44,8 +44,8 @@ for(const c of chapters) {
 for(const [id,title,,,text] of fields) record(id,title,chapters[0],[text.replaceAll('~P~',' '),'ShtukaOf '+id],'ShtukaOf · '+id);
 for(const id of reverse.keys()) if(!notes.has(id)&&!edition.notes[id]&&!tags[id]) throw Error('Unresolved reference '+id);
 for(const [id,t] of Object.entries(tags)){
-  const {title,lead,conclusion=[],idea=[],links}=survey[id];
-  const keywords=[t.title,t.name,...t.links,edition.notes[id]?.[1],edition.topics[id]?.title,lead,...conclusion,...idea,...links.map(row=>row[2])];
+  const {title,lead,links}=survey[id];
+  const keywords=[t.title,t.name,...t.links,edition.notes[id]?.[1],edition.topics[id]?.title,lead,...surveyParagraphs(survey[id]),...links.map(row=>row[2])];
   if(!notes.has(id))directory.push({id,title,info:id,keywords:plain(keywords.join(' '))});
   else {
     const old=directory.find(x=>x.id===id);

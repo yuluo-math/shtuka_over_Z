@@ -561,7 +561,7 @@ const Book=(()=>{
       }
     };
     for(const [k,row] of Object.entries(survey)){
-      const prose=[...row.conclusion||[],...row.idea||[]].join(' ');
+      const prose=surveyParagraphs(row).join(' ');
       addReferences(prose,{k,role:'Survey',label:row.title},row.links.map(([,tag])=>tag));
     }
     for(const {id,name,tag,source,idea} of problemById.values()){

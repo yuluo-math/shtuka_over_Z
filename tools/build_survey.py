@@ -2,8 +2,10 @@
 r"""Build survey.js offline from content/survey.json and the current book.
 
 Use $...$ for mathematics, doubling backslashes in JSON. A paragraph starting
-with =$...$ is displayed. Cite [the lemma](47635.6) within a conclusion or
-proof idea. Each reading link is a pair ["47635.6", "The seven conditions"].
+with =$...$ is displayed. A main result has a setup, one theorem written as
+an ordered list of parts (title and statement), and an idea of the proof.
+Cite [the lemma](47635.6) in any of the paragraph lists. Each reading link
+is a pair ["47635.6", "The seven conditions"].
 The generator resolves the module and ordinal to a permanent tag and looks
 up the section, so changes to the book never require renumbering citations.
 
@@ -20,7 +22,7 @@ from build_book import BOOK, LIB, ROOT, digest, js, read, tag, unpack
 SOURCE = ROOT / 'content' / 'survey.json'
 OUTPUT = ROOT / 'survey.js'
 HEAD = ("'use strict';\n"
-        "// Short introductions, proof ideas and exact reading locations for the permanent tags.\n"
+        "// Setups, theorem statements, proof ideas and reading locations for the permanent tags.\n"
         "const survey = ")
 
 
@@ -76,12 +78,39 @@ def build():
             text = re.sub(pattern, lambda m: f'[{m[1]}](#{location(m[2])[1]})', text)
         return text
 
+    def paragraphs(lines, field, minimum=1):
+        if not isinstance(lines, list) or len(lines) < minimum:
+            raise ValueError(f'Expected at least {minimum} paragraphs in {field}')
+        result = [prose(line, citations=True) for line in lines]
+        if not any(not line.startswith('=') for line in lines):
+            raise ValueError(f'Expected explanatory text in {field}')
+        for line in lines:
+            if line.startswith('=') and not re.fullmatch(r'=\$[^$]+\$', line):
+                raise ValueError(f'Invalid display in {field}: {line!r}')
+        return result
+
+    def theorem(parts):
+        if not isinstance(parts, list) or not parts:
+            raise ValueError('Expected at least one theorem part')
+        titles = set()
+        result = []
+        for i, part in enumerate(parts, 1):
+            if not isinstance(part, dict) or part.keys() != {'title', 'statement'}:
+                raise ValueError(f'Expected title and statement in part {i}')
+            title = prose(part['title'])
+            normalized = ' '.join(title.split()).casefold()
+            if normalized in titles:
+                raise ValueError(f'Duplicate part title {title}')
+            titles.add(normalized)
+            result.append({'title': title, 'statement': paragraphs(part['statement'], f'part {i}')})
+        return result
+
     def entry(key):
         item = source[key]
         main = key.startswith('G')
         fields = {'title', 'lead', 'links'}
         if main:
-            fields.update(('conclusion', 'idea'))
+            fields.update(('setup', 'parts', 'idea'))
         if not isinstance(item, dict) or item.keys() != fields:
             raise ValueError(f'Expected fields {sorted(fields)}')
         out = {}
@@ -93,10 +122,9 @@ def build():
         for field in ('title', 'lead'):
             out[field] = prose(item[field])
         if main:
-            for field, minimum in [('conclusion', 1), ('idea', 2)]:
-                if not isinstance(item[field], list) or len(item[field]) < minimum:
-                    raise ValueError(f'Expected at least {minimum} paragraphs in {field}')
-                out[field] = [prose(p, citations=True) for p in item[field]]
+            out['setup'] = paragraphs(item['setup'], 'setup')
+            out['parts'] = theorem(item['parts'])
+            out['idea'] = paragraphs(item['idea'], 'idea', 2)
         if not isinstance(item['links'], list) or len(item['links']) < 2:
             raise ValueError('Expected at least two reading links')
         out['links'] = [[*location(ref), prose(label)] for ref, label in item['links']]

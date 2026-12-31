@@ -3,9 +3,9 @@
 // notes. We leave the Lean viewer, metadata, paths and search input untouched.
 const Typeset=(()=>{
   const rendered=new Map(),seen=new WeakSet(),queued=new WeakSet();
-  const ignore='.book-status,.entry-kind,.book-tools,.chapter-turn span,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button:not(.rail-toggle),kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
+  const ignore='.theorem-index>summary,.part-number,.book-status,.entry-kind,.book-tools,.chapter-turn span,.book-foot,.step-links a>span:not(.tex-math),.book-step h2>span:first-child,.chapter-row a>span:first-child,pre,code,script,style,textarea,input,select,button:not(.rail-toggle,[data-part]),kbd,svg,math,noscript,.tex-math,.tex-copy,.eyebrow,.origin,.out,.lineno,.section-anchor,.viewer,.source-box,.num,.tag-id,.arrow,.type,.statistics,.pagination,.list-tools,.list-status,.code-tools,.result-byline,.result-foot,.module-row .right,.hit-part,.reference-label small,.pair,.locator,.breadcrumbs,.source-list,.links small,.book-count,.reader-pages';
   const scopes='.citation-head>strong,.shtuka-contents a,.volume-aim,.chapter-aim p,.problem-line>a,.guide-links a,.survey-opening,.survey-intro,.rail-name,.chapter-row a,.book-sections,.chapter-turn a,article,.note-body,.argument,.formula,.overview,.preview,.step-reading,.note-hit,#hits a>span,.related-notes,.result>summary,.book h2,.rail-title>a,.rail-branch ol a,.head nav a,.brand,.subdirs a,.highlights a,.backlinks a,aside a,.standfirst,.pagehead p,.reference-label a,h1,h2,h3,h4,h5';
-  const branchSelector='button.rail-toggle,div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
+  const branchSelector='button.rail-toggle,button[data-part],div,p,li,article,section,blockquote,ol,ul,details,summary,aside,nav,mark,a,span,b,strong,em,h1,h2,h3,h4,h5';
   const avoid='article small,.guide-links a>span:first-child,.shtuka-contents a>span:first-child,.rail-title>a>.rail-num,.rail-branch ol a>span:not(.rail-name),aside a>span,.book h2 .num,.subdirs a span,.preview .hint,.source-caption,.hint,.related,.pager,.highlights .eyebrow';
   function escape(s){
     return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -57,12 +57,17 @@ const Typeset=(()=>{
     }
     return wrap;
   }
+  // Stop at the innermost reading surface. A source note opened inside the
+  // survey still needs the converter for its Unicode and HTML notation.
+  function authoredSurvey(el){
+    return !!el.closest('article,.citation,.result>summary')?.matches('.survey-text,.result>summary');
+  }
   function allowed(node,display){
     if(node.nodeType===3)return true;
     if(node.nodeType!==1||node.matches(ignore)||node.matches(avoid))return false;
     if(node.matches('.math-implicit,.math-coercion,.math-explicit'))return true;
     if(node.matches('sup,sub,i'))return !node.querySelector('code,.tex-math');
-    if(node.tagName!=='A'||node.hasAttribute('class')||node.querySelector('span,div,small,code,svg'))return false;
+    if(node.tagName!=='A'||node.hasAttribute('class')||node.querySelector('span,div,small,code,svg')||authoredSurvey(node))return false;
     const label=node.textContent;
     return display||(!/\s/.test(label)&&(MathText.opNames.has(label)||/^[A-Za-z]$/.test(label)||/[^A-Za-z0-9 ._:,!?'-]/u.test(label)||!!node.querySelector('i,sub,sup')));
   }
@@ -71,14 +76,27 @@ const Typeset=(()=>{
     const raw=run.map(n=>n.nodeType===3?escape(n.data):n.outerHTML).join('')
       .replace(/<span class="math-(?:coercion|implicit|explicit)"[^>]*>([^<>]*)<\/span>/g,'$1');
     if(!raw.trim())return;
-    const parts=MathText.plan(raw,display);
+    const explicit=authoredSurvey(parent);
+    const parts=MathText.plan(raw,display,explicit);
     if(!parts.some(p=>p.tex))return;
     const fragment=document.createDocumentFragment();
     const proseBlock=!display&&parent.matches('p')&&!parent.closest('.hint,.pair,.locator,.book-review,.backlinks');
     if(proseBlock)MathText.inProse(parts);
-    for(const item of parts){
+    for(const [i,item] of parts.entries()){
       if(item.tex){
-        if(!proseBlock||!item.display){fragment.append(equation(item));continue}
+        if(!proseBlock||!item.display){
+          const math=equation(item),next=parts[i+1];
+          // Keep a following comma or full stop with a short formula. The
+          // punctuation stays outside the LaTeX and its MathML annotation.
+          if(explicit&&proseBlock&&!math.classList.contains('tex-long')&&next&&!next.tex&&/^[,.;:!?]/.test(next.raw)){
+            const phrase=document.createElement('span');
+            phrase.className='tex-punctuated';
+            phrase.append(math,next.raw[0]);
+            next.raw=next.raw.slice(1);
+            fragment.append(phrase);
+          }else fragment.append(math);
+          continue;
+        }
         const block=document.createElement('span');
         block.className='formula separate-line';
         block.append(equation(item));

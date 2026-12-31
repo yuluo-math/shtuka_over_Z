@@ -6,7 +6,7 @@ An English mathematical reading edition of the [pinned GLₙ development](https:
 
 **Mathematical status.** The index reports the formulations and arguments in this particular submission. A familiar name can refer to a restricted case. Specification placeholders, conditional implications, submitted proofs and independent mathematical reviews carry different meanings. Many entries still have only an automatic draft. No completeness count or automated site check certifies a proof.
 
-[Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) follows the 29 final declarations in [Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621-L37775) in source order. Filter by name, group or tag. Open a title to read the precise formulation, proof idea and reading links. **Compare texts** shows the specification alongside the submission. G020 repeats G003. G021 through G024 combine earlier assertions.
+[Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) follows the 29 final declarations in [Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621-L37775) in source order. Filter by name, group, part title or tag. Open a result to read its **Setup** and **Theorem**. The setup introduces the objects, notation and standing assumptions. Each numbered part states the hypotheses specific to its conclusion. In longer theorems, **Browse parts** takes you directly to an assertion. The controls above the setup also lead to the proof idea, book sections and full text without leaving the page. **Compare texts** shows the specification alongside the submission. G020 repeats G003. G021 through G024 combine earlier assertions.
 
 The [topic index](https://yuluo-math.github.io/shtuka_over_Z/#topics) covers individual questions and special cases, such as the [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), and other results in the book, such as [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc). The [survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) groups the same 29 statements by theme and adds 16 notes. Switching among the four homepage views preserves your open passages.
 
@@ -111,6 +111,10 @@ Staging awards no review credit. For a separate internal source comparison, a ma
 | Edit the 29 statements and 16 notes | `content/survey.json` and `content/topics.json`. Use the syntax in [build_survey.py](tools/build_survey.py) and regenerate `survey.js`. |
 | Arrange a section | `content/chapters.json`, `content/subsections.json`, `content/previous-steps.json` |
 | Check published text and editorial records | `library/notes/`, `content/reviews.json`, `content/independent-reviews.json` |
+
+For a G tag in `content/survey.json`, keep the short `title` and `lead` distinct from the mathematical text. Write the common `setup` as a list of paragraphs. In `parts`, supply one object with a descriptive `title` and a list of `statement` paragraphs for each part of the theorem. Keep existential conclusions in the theorem and place assumptions that apply to just one part in that part. Use `idea` for the argument and `links` for the reading list. The parts share the original G tag. Their numbers organize the exposition and do not count as additional Challenge results.
+
+Use `$...$` for inline formulas in the survey and `=$...$` for a separate display paragraph. Double backslashes in JSON. A citation such as `[seven conditions](47635.6)` opens the cited entry in place. The build resolves the address against the pinned archive. After editing, run `python3 -B tools/build_survey.py` followed by `python3 -B tools/refresh.py`.
 
 Run `python3 -B tools/archive.py --verify` to check all 129,497 archived files. On POSIX systems, `python3 -B tools/archive.py --all --output ../lean-texts` recreates the source tree in a separate directory. This extracts Lean texts only. To compile Lean or regenerate upstream tables from scratch, use the pinned project and external inputs described below.
 
@@ -222,4 +226,4 @@ NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --targets
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --typography
 ~~~
 
-These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. A DOM test cannot assess visual layout or browser-specific font metrics.
+These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. The `--targets` test opens all 29 setups and theorems, follows their local controls, checks the component statements and expands the G026 proof and source. A DOM test cannot assess visual layout or browser-specific font metrics.
