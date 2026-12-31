@@ -12,9 +12,29 @@ w.HTMLElement.prototype.scrollIntoView=()=>{};w.scrollTo=()=>{};
 Object.defineProperty(w,'crypto',{value:crypto});
 Object.assign(w,{TextDecoder,TextEncoder,DecompressionStream,Response,fetch:async name=>new Response(fs.readFileSync(name.split('?')[0]),{status:200})});
 w.HTMLCanvasElement.prototype.getContext=()=>null;
+// Without IntersectionObserver jsdom eagerly typesets even closed details.
+// For the 29-row sweep render the headings, first paragraphs and full G026.
+// The other tests keep the eager path for inline passages and full sections.
+if(process.argv[2]==='--targets')w.IntersectionObserver=class{
+ constructor(callback){this.callback=callback}
+ observe(target){
+  if(target.closest('.challenge-result>summary,[data-main-tag="G026"]')||target.matches('.survey-text>h3:first-child+p')){
+   queueMicrotask(()=>this.callback([{target,isIntersecting:true}]));
+  }
+ }
+ unobserve(){}
+ disconnect(){}
+};
 const vm=require('node:vm'),ctx=d.getInternalVMContext();
 for(const el of all('script[defer]')){const file=el.getAttribute('src').split('?')[0];vm.runInContext(read(file),ctx,{filename:file})}
-async function until(s){for(let i=0;i<130;i++){if($(s))return $(s);await wait(60)}throw Error('missing '+s+' '+$('#main').textContent.slice(0,185)+' '+errors)}
+async function until(s,root=doc){
+ for(let i=0;i<130;i++){
+  const el=root.querySelector(s);
+  if(el)return el;
+  await wait(60);
+ }
+ throw Error('missing '+s+' '+$('#main').textContent.slice(0,185)+' '+errors);
+}
 const click=s=>{const a=$(s);assert(a,s);a.click();return a};
 // A native anchor changes the hash before the reader handles the event.
 // Wait for the actual route so a still-mounted previous view cannot pass.
@@ -27,16 +47,62 @@ async function navigate(hash,action){
  });
  assert.equal(w.location.hash,hash);
 }
-async function browseVolumes(){
- await navigate('#volumes',()=>click('.home-links a[href="#volumes"]'));
- assert(!$('#volumes').closest('[hidden]'));
+function pane(key){
+ assert.deepEqual(all('.home-links a[aria-current]').map(a=>a.hash),['#'+key]);
+ const views={'main-results':'.challenge-index',topics:'.problem-index',survey:'.survey-pane',volumes:'#volumes'};
+ for(const [id,s] of Object.entries(views))assert.equal(!$(s).closest('[hidden]'),id===key,id);
+}
+async function browse(key){
+ await navigate('#'+key,()=>click('.home-links a[href="#'+key+'"]'));
+ pane(key);
+}
+const rail=key=>'#rail-index .rail-title>a[href="#'+key+'"]';
+function disclosure(title,open){
+ const a=$(title),button=a?.nextElementSibling;
+ assert(button?.matches('.rail-toggle,[data-sections]'),title);
+ assert(!a.hasAttribute('aria-controls')&&!a.hasAttribute('aria-expanded'));
+ const panel=doc.getElementById(button.getAttribute('aria-controls'));
+ const before=w.location.hash,content=$('#main').firstElementChild;
+ assert.equal(button.getAttribute('aria-expanded'),String(!panel.hidden));
+ if(button.getAttribute('aria-expanded')!==String(open))button.click();
+ assert.equal(button.getAttribute('aria-expanded'),String(open));
+ assert.equal(panel.hidden,!open);
+ assert.equal(w.location.hash,before);
+ assert.equal($('#main').firstElementChild,content);
+ return panel;
+}
+async function chapter(cid,selector){
+ const hash='#ch-'+cid;
+ await navigate(hash,()=>click(selector+'[href="'+hash+'"]'));
+ await until('.reading .book-sections>li>a[href="#s-'+cid+'.1"]');
+ assert($('.reading .pagehead h1')&&!$('#main .passage'));
+ assert($(rail('ch-'+cid)+'[aria-current]'));
+ assert(!$(rail('s-'+cid+'.1')).closest('#rail-index [hidden]'));
+}
+async function section(sid,selector,step=1){
+ const hash='#s-'+sid+(step===1?'':'-'+step);
+ await navigate(hash,()=>click(selector+'[href="'+hash+'"]'));
+ const reader=await until('.reading.book-reading[data-section="'+sid+'"][data-start="'+step+'"]');
+ assert(reader.querySelector('.section-title h1')&&!$('#main .passage'));
+ assert(!$(rail('s-'+sid)).closest('#rail-index [hidden]'));
+ if(reader.querySelector('.formalization')){
+  assert($(rail('s-'+sid)+'[aria-current]'));
+  assert(!$(rail('s-'+sid)+' + .rail-toggle'));
+ }else{
+  assert(reader.querySelector('.book-step[data-step="'+step+'"] .book-entry'));
+  const active=await until('#rail-index [data-steps="'+sid+'"] a[data-step-link="'+step+'"][aria-current]');
+  assert(!active.closest('#rail-index [hidden]'));
+ }
+ return reader;
+}
+async function openVolumes(){
+ if($('#home'))await browse('volumes');
+ else await navigate('#volumes',()=>click('#rail-index a[href="#volumes"]'));
 }
 async function volumeNavigation(){
- if($('#home'))await browseVolumes();
- else await navigate('#volumes',()=>{w.location.hash='#volumes'});
+ await openVolumes();
  const plan=JSON.parse(vm.runInContext('JSON.stringify(catalog.volumes.map(v=>[v.number,v.title,monograph.volumes[v.number].map(c=>c.id)]))',ctx));
  assert.equal(plan.length,15);
- const rail=n=>'#rail-index .rail-title>a[href="#vol-'+n+'"]';
  const title=n=>'#book-'+n+'>summary h2>a[href="#vol-'+n+'"]';
  const jump=$('#jump-volume');
  assert.deepEqual(Array.from(jump.options,o=>o.value).filter(Boolean),plan.map(([n])=>'vol-'+n));
@@ -47,27 +113,25 @@ async function volumeNavigation(){
   heading.querySelectorAll('.katex-mathml').forEach(el=>el.remove());
   assert.equal(heading.textContent,name);
   assert.deepEqual(Array.from(view.querySelectorAll('.chapter-list>li>.chapter-row>a'),a=>a.hash),chapters.map(id=>'#ch-'+id));
-  assert.equal($(rail(n)).getAttribute('aria-current'),'location');
+  assert(!view.querySelector('.chapter-outline:not([hidden]),.chapter-row>a[aria-expanded],.chapter-row>a[aria-controls]'));
+  assert.equal($(rail('vol-'+n)).getAttribute('aria-current'),'location');
   assert.equal(all('#rail-index .rail-title>a[href^="#vol-"][aria-current]').length,1);
-  assert.equal($(rail(n)+' + .rail-toggle').getAttribute('aria-expanded'),'true');
+  assert.equal($(rail('vol-'+n)+' + .rail-toggle').getAttribute('aria-expanded'),'true');
   assert(!$('#rail-'+n).hidden);
  }
  for(const volume of plan){
-  const [n]=volume,link=$(rail(n)),button=$(rail(n)+' + .rail-toggle');
-  assert(link&&button,'Separate volume link and disclosure for '+n);
-  assert.equal(button.getAttribute('aria-controls'),'rail-'+n);
-  const before=w.location.hash,content=$('#main').firstElementChild;
-  if(!$('#rail-'+n).hidden)button.click();
-  button.click();assert(!$('#rail-'+n).hidden);
-  button.click();assert($('#rail-'+n).hidden);
-  assert.equal(button.getAttribute('aria-expanded'),'false');
-  assert.equal(w.location.hash,before);assert.equal($('#main').firstElementChild,content);
-  await navigate('#vol-'+n,()=>link.click());
+  const [n]=volume,link=rail('vol-'+n);
+  assert.equal(disclosure(link,true).id,'rail-'+n);
+  disclosure(link,false);
+  await navigate('#vol-'+n,()=>click(link));
   checkVolume(volume);
   if(n===1){
-   click('#main .chapter-row>a[href="#ch-1.1"]');
-   await until('#main .volume-overview .passage[data-key="s-1.1.2"] .book-entry');
-   assert.equal(w.location.hash,'#vol-1');
+   const first='.chapter-row>a[href="#ch-1.1"]';
+   disclosure(first,true);disclosure(first,false);
+   await chapter('1.1','.volume-overview .chapter-row>a');
+   await section('1.1.2','.book-sections>li>a');
+   $('.book-reading .source-box').open=true;
+   await until('.book-reading .viewer pre');
   }
  }
  await navigate('#book-15',()=>click('#main .back[href="#book-15"]'));
@@ -78,8 +142,7 @@ async function volumeNavigation(){
   const before=w.location.hash,open=book.open;
   book.querySelector('summary').click();
   assert.equal(book.open,!open);assert.equal(w.location.hash,before);
-  if(!$('#rail-'+n).hidden)$(rail(n)+' + .rail-toggle').click();
-  assert($('#rail-'+n).hidden);
+  disclosure(rail('vol-'+n),false);
   await navigate('#vol-'+n,()=>link.click());
   assert.equal(book.open,!open,'The title must not toggle the disclosure');
   checkVolume(volume);
@@ -91,19 +154,142 @@ async function volumeNavigation(){
   select.value='vol-11';select.dispatchEvent(new w.Event('change'));
  });
  checkVolume(plan[10]);
+ disclosure('.chapter-row>a[href="#ch-11.4"]',true);
+ const reader=await section('11.4.1','.volume-overview .subdirs>li>a');
+ assert(reader.querySelector('.opening-definition'));
  narrow.matches=true;narrow.dispatchEvent(new w.Event('change'));
  assert($('#book-rail').hidden);
  click('#panel-toggle');
  assert(!$('#book-rail').hidden&&$('#main').inert);
- await navigate('#vol-2',()=>click(rail(2)));
+ await navigate('#vol-2',()=>click(rail('vol-2')));
  checkVolume(plan[1]);
  assert($('#book-rail').hidden&&!$('#main').inert);
  assert.equal($('#panel-toggle').getAttribute('aria-expanded'),'false');
+ click('#panel-toggle');
+ disclosure(rail('ch-2.1'),true);
+ assert(!$('#book-rail').hidden&&$('#main').inert);
+ await chapter('2.1','#rail-index .rail-title>a');
+ assert($('#book-rail').hidden&&!$('#main').inert);
+ narrow.matches=false;narrow.dispatchEvent(new w.Event('change'));
  assert.deepEqual(errors,[]);
  console.log('All 15 rail and homepage volume titles, disclosures, return links, chapter, selector and narrow drawer passed');
 }
+function homeIndexes(){
+ pane('main-results');
+ const rows=all('#main-results details.challenge-result.result[data-main-tag]');
+ assert.deepEqual(rows.map(a=>a.dataset.mainTag),Array.from({length:29},(_,i)=>'G'+String(i+1).padStart(3,'0')));
+ const ids=all('[id]').map(el=>el.id);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const row of rows){
+  const tag=row.dataset.mainTag;
+  assert(!row.id&&row.querySelector('summary a[data-direct]').hash==='#'+tag);
+  assert($('.survey-pane .result#'+tag));
+ }
+ assert.equal(all('.problem-index .problem-line>a[data-problem]').length,76);
+ return rows;
+}
+const filterBy=(s,query)=>{const el=$(s);el.value=query;el.dispatchEvent(new w.Event('input'))};
+async function targets(){
+ const rows=homeIndexes();
+ const {tags,upstream,revision}=vm.runInContext('catalog',ctx);
+ const survey=vm.runInContext('survey',ctx);
+ const sources=id=>Array.from(tags[id].links,path=>upstream+'/blob/'+revision+'/'+path);
+ const selected=rows.find(row=>row.dataset.mainTag==='G026');
+ const toggle=row=>row.querySelector('summary').click();
+ const openTags=()=>rows.filter(row=>row.open).map(row=>row.dataset.mainTag);
+ await browse('main-results');
+ assert.deepEqual(openTags(),[]);
+ toggle(selected);
+ await until('.survey-text',selected);
+ for(const row of rows){
+  const id=row.dataset.mainTag,{name,refs}=tags[id],item=survey[id];
+  if(row!==selected)toggle(row);
+  const body=await until('.survey-text',row);
+  assert.deepEqual(openTags().sort(),row===selected?[id]:[id,'G026'].sort());
+  assert.equal(row.querySelector('.result-byline code').textContent,name,id);
+  const [spec,submission,compare]=row.querySelectorAll('.target-links a');
+  assert.deepEqual([spec.href,submission.href],sources(id),id);
+  assert.equal(compare.hash,'#c-'+Number(id.slice(1)),id);
+  const [heading,idea]=body.querySelectorAll(':scope>h3');
+  assert.equal(heading.textContent,id==='G026'?'Definition and existence':'Conclusion',id);
+  assert(heading.nextElementSibling!==idea&&heading.nextElementSibling.textContent.trim(),id);
+  assert.equal(idea.textContent,'Idea of the proof',id);
+  let p=idea.nextElementSibling;
+  for(const line of item.idea){
+   assert(p.matches(line.startsWith('=')?'.formula':'p')&&p.textContent.trim(),id);
+   for(const [,href] of line.matchAll(/\]\((#[^)]+)\)/g))assert(p.querySelector('a[href="'+href+'"]'),id+' '+href);
+   p=p.nextElementSibling;
+  }
+  assert(p.matches('.reading-links')&&p.querySelector('h3').textContent==='Where to read',id);
+  assert.equal(p.querySelector('.result-section').hash,'#s-'+item.section,id);
+  assert.deepEqual(Array.from(p.querySelectorAll('li a'),a=>a.hash),
+    Array.from(item.links,([sid,tag])=>['#s-'+sid,'#'+tag]).flat(),id);
+  const components=Array.from(row.querySelectorAll('.survey-reference a'));
+  assert.deepEqual(components.map(a=>a.hash.slice(1)),Array.from(refs),id);
+  if(refs.length)assert.equal(row.querySelector('.survey-reference span').textContent,id==='G020'?'Same statement as':'Conjunction of',id);
+  for(const a of components){
+   a.click();
+   const card=doc.getElementById(a.getAttribute('aria-controls'));
+   assert.equal((await until('.result-byline code',card)).textContent,tags[a.hash.slice(1)].name,id);
+   a.click();assert(card.hidden,id);
+  }
+  assert(!row.querySelector('.katex-error,.tex-fallback,[role="alert"]'),id);
+  assert(!doc.getElementById(id).open,id);
+  assert.equal(w.location.hash,'#main-results');
+  if(row!==selected){
+   toggle(row);
+   assert.deepEqual(openTags(),['G026']);
+  }
+ }
+ const full=selected.querySelector('.full-reading');
+ assert(!full.open);
+ full.querySelector('summary').click();
+ const proof=await until('.book-proof',full);
+ assert.equal(full.querySelector('.result-byline code').textContent,tags.G026.name);
+ proof.querySelector('summary').click();
+ assert(proof.open);
+ const note=JSON.parse(read('library/notes/128940.json')).find(e=>e.id==='X128940N00002');
+ assert.equal(note.name,tags.G026.name);
+ for(const [s,html] of [['.note-body',note.body],['.book-proof>.argument',note.proof]]){
+  const block=full.querySelector(s);
+  assert(block.textContent.trim());
+  const refs=Array.from(html.matchAll(/href="(#[^"]+)"/g),m=>m[1]);
+  assert(refs.length&&refs.every(href=>block.querySelector('a[href="'+href+'"]')),s);
+ }
+ const source=full.querySelector('.source-box[data-file="128940"]');
+ source.querySelector('summary').click();
+ const code=await until('.viewer pre',source);
+ assert.equal(source.querySelector('.code-tools a').href,sources('G026')[1]);
+ const text=await vm.runInContext('moduleData(128940).then(textOf)',ctx);
+ const lines=Array.from(code.querySelectorAll('.source-line'),el=>el.textContent.slice(el.querySelector('.lineno').textContent.length));
+ assert.deepEqual(lines,text.split(/\r?\n/).slice(note.start-1,note.end));
+ assert.match(lines[0],/^theorem shtukas_definition /);
+ assert(!selected.querySelector('.katex-error,.tex-fallback,[role="alert"]'));
+ const filter=query=>{
+  filterBy('#target-filter',query);
+  return rows.filter(row=>!row.hidden).map(row=>row.dataset.mainTag);
+ };
+ assert.deepEqual(filter('G020'),['G020']);
+ assert.deepEqual(filter('S001'),[]);
+ assert.deepEqual(filter('no matching theorem'),[]);
+ assert(!$('.target-message').hidden&&/No matching statements/.test($('.target-message').textContent));
+ assert.deepEqual(filter(tags.G026.name),['G026']);
+ await browse('topics');
+ filterBy('#problem-filter','Mumford Tate');
+ await browse('survey');
+ assert(!$('#G026').open);
+ await browse('main-results');
+ assert.equal($('#target-filter').value,tags.G026.name);
+ assert(selected.isConnected&&!selected.hidden&&selected.open&&full.open&&proof.open&&source.open&&code.isConnected);
+ assert.equal(filter('').length,29);assert($('.target-message').hidden);
+ toggle(selected);assert.deepEqual(openTags(),[]);
+ assert.deepEqual(errors,[]);
+ console.log('All 29 Main Results, proof ideas, sources, component links, G026 full proof and Lean code, filters and pane state passed');
+}
 async function topics(){
- const links=all('.problem-links a');
+ await browse('topics');
+ const links=all('.problem-index .problem-line>a[data-problem]');
+ assert.equal(links.length,vm.runInContext('problemById.size',ctx));
  for(const a of links){
   const key='#'+a.id+'-text';
   a.click();
@@ -112,43 +298,101 @@ async function topics(){
   const scope=$(key+' .problem-scope');
   if($(key+' .problem-reading .book-entry'))assert(scope.querySelector('a[href^="#X"]'),a.id);
   assert(!$(key+' .katex-error,'+key+' .tex-fallback'),a.id);
-  assert.equal(w.location.hash,'');
+  assert.equal(w.location.hash,'#topics');
   a.click();
   assert($(key).hidden,a.id);
  }
+ assert.deepEqual(errors,[]);
  console.log(links.length,'subjects opened and closed, with source tags and section locations');
 }
 async function paneNavigation(){
- const results=$('.problem-index'),survey=$('.survey-pane'),volumes=$('#volumes');
- const filter=$('#problem-filter');
- const filterBy=query=>{filter.value=query;filter.dispatchEvent(new w.Event('input'))};
- assert(!results.hidden&&survey.hidden&&volumes.hidden);
- filterBy('Mumford Tate');
+ homeIndexes();
+ filterBy('#target-filter','G026');
+ assert.deepEqual(all('.challenge-result:not([hidden])').map(row=>row.dataset.mainTag),['G026']);
+ filterBy('#target-filter','');
+ await browse('topics');
+ filterBy('#problem-filter','Mumford Tate');
  assert.deepEqual(all('.problem-line>a:not([hidden])').map(a=>a.id),['problem-mumford-tate']);
- filterBy('G004');assert(!$('#problem-rh').hidden);
- filterBy('no such entry');assert.equal(all('.problem-group:not([hidden])').length,0);
+ filterBy('#problem-filter','G004');assert(!$('#problem-rh').hidden);
+ filterBy('#problem-filter','no such entry');assert.equal(all('.problem-group:not([hidden])').length,0);
+ await browse('main-results');
  await navigate('#problem-abc',()=>{w.location.hash='#problem-abc'});
- assert.equal(filter.value,'');
+ pane('topics');
+ assert($('#rail-index a[href="#topics"][aria-current]'));
+ assert.equal($('#problem-filter').value,'');
  const proof=await until('#problem-abc-text .book-proof');
  proof.open=true;
- await navigate('#survey',()=>click('.home-links a[href="#survey"]'));
- assert(results.hidden&&!survey.hidden&&volumes.hidden);
- await navigate('#G026',()=>{w.location.hash='#G026'});
+ await browse('survey');
+ await browse('main-results');
+ assert(proof.isConnected&&proof.open);
+ await navigate('#G026',()=>click('[data-main-tag="G026"]>summary a[data-direct]'));
+ pane('survey');
+ assert($('#G026').open);
  assert(!doc.title.includes('\\('));
- click('#rail-index a[href="#s-11.4.1"]');
- await until('#volumes .inset-reader .book-entry');
- assert.equal(w.location.hash,'#volumes');
- assert(results.hidden&&survey.hidden&&!volumes.hidden);
+ disclosure(rail('vol-11'),true);
+ disclosure(rail('ch-11.4'),true);
+ await section('11.4.1','#rail-index .rail-title>a');
  await navigate('#G026',()=>w.history.back());
- assert(!survey.hidden&&$('#G026').open);
- await navigate('#main-results',()=>click('.home-links a[href="#main-results"]'));
- assert(!results.hidden&&survey.hidden&&volumes.hidden&&proof.isConnected&&proof.open);
+ pane('survey');
+ assert($('#G026').open);
  assert.deepEqual(errors,[]);
  console.log('Subject filters, direct URLs, rail history and proof state passed');
 }
+async function chapterNavigation(){
+ await openVolumes();
+ const plan=JSON.parse(vm.runInContext('JSON.stringify(Object.values(monograph.volumes).flat().flatMap(ch=>["#ch-"+ch.id,...ch.sections.map(sid=>"#s-"+sid)]))',ctx));
+ const links=all('#rail-index .rail-title>a').map(a=>a.hash).filter(id=>/^#(ch|s)-/.test(id));
+ assert.deepEqual(links.sort(),plan.sort());
+ await chapter('1.1','#book-1 .chapter-row>a');
+ await chapter('1.2','.chapter-turn>a');
+ await chapter('1.1','.chapter-turn>a');
+ await navigate('#vol-1',()=>click('.chapter-turn>a[href="#vol-1"]'));
+ await navigate('#book-1',()=>click('.volume-overview .back[href="#book-1"]'));
+ const list=disclosure('#book-1 .chapter-row>a[href="#ch-1.1"]',true);
+ assert(list.querySelector('.subdirs>li>a[href="#s-1.1.4"]'));
+ const first=await section('1.1.4','#book-1 .subdirs>li>a');
+ click('.book-reading .continue');
+ await until('.book-reading .book-step[data-step="2"]');
+ const third=first.querySelector('[data-step-link="3"]');
+ third.closest('details').open=true;
+ third.click();
+ await until('.book-reading .book-step[data-step="3"]:focus');
+ assert(first.isConnected);
+ const plain=await section('1.1.1','#rail-index .rail-title>a');
+ assert(plain.querySelector('.formalization'));
+
+ // A chapter or section button reveals the next level without opening a page.
+ await openVolumes();
+ for(const key of ['ch-1.1','s-1.1.4']){
+  disclosure(rail(key),false);disclosure(rail(key),true);
+ }
+ const menu='#rail-index [data-steps="1.1.4"] [data-step-link]';
+ await until(menu);
+ const reader=await section('1.1.4',menu,2);
+ click(menu+'[data-step-link="3"]');
+ await until('.book-reading .book-step[data-step="3"]:focus');
+ assert(reader.isConnected,'Jumping inside a section keeps the text mounted');
+ await section('1.1.4','#rail-index .rail-title>a');
+ await section('1.1.4','.section-turn a',2);
+ await section('1.1.4','.section-turn a');
+ await chapter('1.1','.section-turn a');
+ await openVolumes();
+ disclosure(rail('ch-1.1'),false);
+ await chapter('1.1','#rail-index .rail-title>a');
+ assert(!$('.tex-fallback,.katex-error'));
+ assert.deepEqual(errors,[]);
+ console.log('Home and rail chapter, section and subsection routes, local jumps, formalization and reading order passed');
+}
 async function run(){
  await until('#home h1');
- assert.equal(all('[data-problem]').length,vm.runInContext('problemById.size',ctx));
+ homeIndexes();
+ click('[data-main-tag="G020"]>summary');
+ const ref=await until('[data-main-tag="G020"] .survey-reference a[href="#G003"]');
+ ref.click();
+ await until('[data-main-tag="G020"] .citation .survey-text');
+ const heading=await until('[data-main-tag="G020"] .citation-head strong .tex-math[data-tex*="GL"]');
+ assert(heading.querySelector('.katex-html'));
+ assert.equal(w.location.hash,'');
  assert.equal(all('#home .guide-links a').length,4);
  for(const a of all('.guide-links>a')){
   a.click();
@@ -164,6 +408,7 @@ async function run(){
  search.value='Mumford Tate';
  search.dispatchEvent(new w.Event('input'));
  assert($('#hits a[href="#problem-mumford-tate"]'));
+ await browse('topics');
  click('#problem-rh');
  await until('#problem-rh-text .survey-text');
  click('#problem-abc');
@@ -173,64 +418,68 @@ async function run(){
  click('#problem-abc');assert($('#problem-abc-text .book-proof').open);
  click('#problem-rh-text .reading-links a.section-location');
  await until('#problem-rh-text .inset-reader .book-entry');
- assert.equal(w.location.hash,'');
+ assert.equal(w.location.hash,'#topics');
  console.log('Front matter, subject index, retained proofs and survey section links passed');
  click('#problem-abc-text .book-entry [data-book-links="in"] summary');
  const reverse=await until('#problem-abc-text .book-entry .reference-label [data-problem]');
  reverse.click();
  await until('#problem-abc-text .reference-label+section.problem-text .book-entry');
- assert.equal(w.location.hash,'');
- await browseVolumes();
- const top='.chapter-row a[href="#ch-1.1"]';
- const chapter=click(top),selector='.passage[data-key="s-1.1.2"]';
- const opened=await until(selector+' .book-entry');
- assert.equal(chapter.getAttribute('aria-expanded'),'true');
- const firstBox=opened.closest('.passage');
- const source=firstBox.querySelector('.source-box');
- source.open=true;
- await until(selector+' .viewer pre');
- const link=firstBox.previousElementSibling;
- assert(link.hash==='#s-1.1.2');
- const old=firstBox.querySelector('.book-proof');
- if(old)old.open=true;
- chapter.click();assert(firstBox.closest('.chapter-outline').hidden);
- chapter.click();assert(!firstBox.closest('.chapter-outline').hidden);
- if(old)assert(old.open);
- click('.chapter-row a[href="#ch-11.4"]');
- const second=await until('.passage[data-key="s-11.4.1"] .book-entry');
- assert(second.closest('.passage').querySelector('.opening-definition'));
- const cursor=click('.subdirs>li>a[href="#s-1.1.4"]');
- await until('.passage[data-key="s-1.1.4"] .book-entry');
- const readBox=doc.getElementById(cursor.getAttribute('aria-controls'));
- const more=readBox.querySelector('.continue');
- if(more){more.click();await until('.passage[data-key="s-1.1.4"] [data-step="2"]')}
- const moreLink=readBox.querySelector('[data-step-link="3"]');
- if(moreLink){moreLink.click();await until('.passage[data-key="s-1.1.4"] [data-step="3"]')}
- link.click();assert(firstBox.hidden);assert(!second.closest('.passage').hidden);
- click('#rail-index a[href="#s-1.1.2"]');
- assert(!firstBox.hidden);assert(firstBox.contains(opened));
- assert.equal(w.location.hash,'#volumes');
- assert.deepEqual(all('[id]').map(el=>el.id).filter((x,i,list)=>list.indexOf(x)!==i),[]);
- console.log('Two inline readers, chapter fold, subsection cursor and rail links passed');
- const noSteps=vm.runInContext('Object.keys(monograph.heads).find(s=>!monograph.heads[s].steps)',ctx);
- if(noSteps){
-  click('#rail-index a[href="#s-'+noSteps+'"]');
-  await until('.passage[data-key="s-'+noSteps+'"] .formalization');
- }
- assert.equal(w.location.hash,'#volumes');
- assert(!$('.tex-fallback,.katex-error'));
- click(selector+' .passage-bar a[data-direct]');
- await until('.book-reading[data-section="1.1.2"]');
- assert.equal(w.location.hash,'#s-1.1.2');
- w.location.hash='#problem-zilber-pink';await until('#problem-zilber-pink-text .book-entry');
- const toc=$('#problem-zilber-pink-text .book-entry .book-foot a[href^="#s-"]');
- assert(toc);
- w.location.hash='#ch-11.4';await until('.book-sections');
- click('.book-sections a[href="#s-11.4.1"]');
- await until('.book-sections .inset-reader .book-entry');
- assert.equal(w.location.hash,'#ch-11.4');
- assert.deepEqual(errors,[]);
- console.log('Formalization details, direct addresses and stand-alone chapter reading passed');
+ assert.equal(w.location.hash,'#topics');
+ const ids=all('[id]').map(el=>el.id);
+ assert.equal(new Set(ids).size,ids.length);
+ const direct=$('#problem-rh-text .passage-bar a[data-direct]');
+ await navigate(direct.hash,()=>direct.click());
+ await until('.reading.book-reading[data-section="'+direct.hash.slice(3)+'"]');
+ await navigate('#problem-zilber-pink',()=>{w.location.hash='#problem-zilber-pink'});
+ await until('#problem-zilber-pink-text .book-entry .book-foot a[href^="#s-"]');
+ pane('topics');
+ await chapterNavigation();
  await volumeNavigation();
 }
-(process.argv.includes('--panes')?paneNavigation():process.argv.includes('--topics')?topics():process.argv.includes('--volumes')?volumeNavigation():run()).then(()=>{w.close();process.exit(0)}).catch(e=>{console.error(errors.slice(0,5),e.stack.slice(0,650));process.exit(1)});
+async function typography(){
+ await until('.hero .survey-opening .tex-inline .katex-html');
+ const sample=$('.hero .survey-opening');
+ const expressions=[...sample.querySelectorAll('.tex-inline')];
+ assert.deepEqual(expressions.map(el=>el.dataset.tex),['p','s','ps']);
+ // Apply the actual styles to a small copy. Include the narrow-screen rules
+ // explicitly since jsdom does not evaluate responsive media queries.
+ for(const width of [1200,375]){
+  const preview=new JSDOM('<main id="main">'+$('.home-intro').outerHTML+
+   '<div class="backlinks"><span>Cited by</span><a href="#G026">'+expressions[2].outerHTML+'</a></div></main>');
+  const win=preview.window,page=win.document;
+  const add=css=>{
+   const style=page.createElement('style');
+   style.textContent=css;
+   page.head.append(style);
+   return style.sheet;
+  };
+  for(const link of all('link[rel="stylesheet"]')){
+   const file=link.getAttribute('href').split('?')[0];
+   const sheet=add(read(file));
+   assert(sheet,file);
+   for(const rule of sheet.cssRules){
+    const max=rule.media?.mediaText.match(/max-width:\s*(\d+)px/);
+    if(max&&width<=Number(max[1]))add(Array.from(rule.cssRules,r=>r.cssText).join('\n'));
+   }
+  }
+  // A fixed height inherited from the top bar clips a wrapped guide.
+  assert(['','auto'].includes(win.getComputedStyle(page.querySelector('.guide-links')).height));
+  const glyphs=page.querySelectorAll('.survey-opening .katex-html .mathnormal');
+  assert.equal(Array.from(glyphs,el=>el.textContent).join(''),'psps');
+  for(const parent of page.querySelectorAll('.survey-opening,.backlinks a')){
+   const ink=win.getComputedStyle(parent).color;
+   for(const span of parent.querySelectorAll('.tex-math,.tex-math span')){
+    const computed=win.getComputedStyle(span);
+    for(const prop of ['paddingInline','paddingLeft','paddingRight']){
+     assert.equal(parseFloat(computed[prop]||'0'),0,width+'px '+span.className+' '+prop);
+    }
+    assert.equal(computed.color,ink,width+'px '+span.className+' must inherit the surrounding ink');
+   }
+  }
+  preview.window.close();
+ }
+ console.log('KaTeX p, s and ps retain the original ink and zero horizontal padding in the intro and backlinks at both breakpoints.');
+}
+const tests={'--typography':typography,'--targets':targets,'--panes':paneNavigation,'--topics':topics,'--volumes':volumeNavigation,'--chapters':chapterNavigation};
+const test=tests[process.argv[2]]||run;
+test().then(()=>{w.close();process.exit(0)}).catch(e=>{console.error(errors.slice(0,5),e.stack.slice(0,650));process.exit(1)});

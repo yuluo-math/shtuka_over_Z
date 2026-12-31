@@ -5,13 +5,13 @@ const problems = {
     "rh": [
       "Riemann hypothesis",
       "G004",
-      "Every nontrivial zero of the Riemann zeta function lies on \\(\\Re s=1/2\\).",
+      "Every nontrivial zero of the Riemann zeta function \\(\\zeta(s)\\) lies on \\(\\Re s=\\tfrac12\\).",
       "X046562N00001"
     ],
     "grh": [
       "Generalized Riemann hypothesis for Dirichlet characters",
       "G004",
-      "For primitive Dirichlet characters viewed as finite-order Hecke characters over \\(\\mathbf Q\\), the nontrivial zeros lie on \\(\\Re s=1/2\\).",
+      "For a primitive Dirichlet character \\(\\chi\\), regarded as a finite-order Hecke character over \\(\\mathbb Q\\), every nontrivial zero of \\(L(s,\\chi)\\) lies on \\(\\Re s=\\tfrac12\\).",
       "X046562N00004"
     ],
     "dedekind-grh": [
@@ -31,20 +31,20 @@ const problems = {
     "grand-rh": [
       "Grand Riemann hypothesis",
       "G004",
-      "For nonempty isobaric sums of unitary cusp forms over number fields, all zeros of the completed standard \\(L\\)-function after removal of its poles lie on \\(\\Re s=1/2\\).",
-      "X128465N00011"
+      "Let \\(\\Pi\\) be a nonempty isobaric sum of unitary cuspidal representations of general linear groups over a number field. After clearing its poles, the completed standard \\(L\\)-function of \\(\\Pi\\) has all its zeros on \\(\\Re s=\\tfrac12\\).",
+      "Challenge.lean#L23629-L23639"
     ],
     "rankin-selberg": [
       "Rankin–Selberg products",
       "G004",
-      "For two nonempty isobaric sums of unitary cusp forms, the completed Rankin–Selberg \\(L\\)-function has all its zeros on \\(\\Re s=1/2\\) after its poles are removed.",
-      "X128465N00014"
+      "For nonempty isobaric sums \\(\\Pi,\\Pi'\\) of unitary cuspidal representations over the same number field, every zero of the completed Rankin–Selberg \\(L(s,\\Pi\\times\\Pi')\\) lies on \\(\\Re s=\\tfrac12\\) after the poles are cleared.",
+      "Challenge.lean#L23629-L23639"
     ],
     "galois-rh": [
       "Galois \\(L\\)-functions",
       "G006",
-      "For a pure geometric \\(\\ell\\)-adic representation of weight \\(w\\), every zero of its completed \\(L\\)-function after removal of poles lies on \\(\\Re s=(w+1)/2\\).",
-      "X128572N00012"
+      "Fix \\(\\iota\\colon\\overline{\\mathbb Q}_\\ell\\simeq\\mathbb C\\). Let \\(\\rho\\) be a geometric \\(\\ell\\)-adic Galois representation over a number field, pure of weight \\(w\\) with respect to \\(\\iota\\). After clearing its poles, the completed \\(L\\)-function of \\(\\rho\\) has all its zeros on \\(\\Re s=(w+1)/2\\).",
+      "Challenge.lean#L24158-L24167"
     ],
     "lindelof": [
       "Generalized Lindelöf hypothesis",
@@ -56,13 +56,13 @@ const problems = {
     "sato-tate": [
       "Sato–Tate conjecture",
       "G011",
-      "For geometric Galois representations over number fields, including smooth projective cohomology, normalized Frobenius eigenvalues are equidistributed according to Haar measure on the associated compact group.",
-      "Challenge.lean#L24297-L24302"
+      "For a geometric \\(\\ell\\)-adic Galois representation over a number field, the normalized geometric Frobenius classes at unramified places away from \\(\\ell\\) are equidistributed for Haar probability measure on the associated maximal compact group. This includes smooth projective cohomology.",
+      "Challenge.lean#L24297-L24301"
     ],
     "joint": [
       "Joint Sato–Tate equidistribution",
       "G023",
-      "For joint unitary Langlands parameters, logarithmic Frobenius averages give Haar measure, and natural averages do so exactly when no character of the closed image pulls back to a nontrivial imaginary norm power.",
+      "For a finite family of unitary Langlands parameters over a number field, logarithmic Frobenius averages of continuous class functions give their Haar integrals on the closed joint image. Natural averages do so exactly when no continuous character of that image pulls back to a nontrivial imaginary power of the norm.",
       "Challenge.lean#L25411-L25425"
     ]
   },
@@ -142,8 +142,8 @@ const problems = {
     "abelian": [
       "Modularity of abelian varieties",
       "G016",
-      "The first étale cohomology of a \\(g\\)-dimensional abelian variety over a number field matches an isobaric family of rank \\(2g\\).",
-      "Challenge.lean#L33844-L33871"
+      "For a \\(g\\)-dimensional abelian variety \\(A\\) over a number field \\(F\\), the dual of the rational Tate module gives \\(H^1_{\\mathrm{\\acute et}}(A_{\\overline F},\\mathbb Q_\\ell)\\). At each good place \\(v\\nmid\\ell\\), its geometric Frobenius polynomial matches that of a single isobaric family of rank \\(2g\\) independent of \\(\\ell\\).",
+      "Challenge.lean#L33842-L33866"
     ],
     "serre": [
       "Serre’s uniformity conjecture",
@@ -201,38 +201,38 @@ const problems = {
     "local": [
       "Local Langlands",
       "G001",
-      "Over each finite completion of a number field, irreducible smooth representations of \\(\\mathrm{GL}_n\\) correspond to Frobenius-semisimple Weil–Deligne representations of dimension \\(n\\).",
-      "X009186N00075"
+      "For a finite place \\(v\\) of a number field \\(F\\), irreducible smooth complex representations of \\(\\mathrm{GL}_n(F_v)\\) correspond bijectively, up to isomorphism, to \\(n\\)-dimensional Frobenius-semisimple complex Weil–Deligne representations of \\(F_v\\).",
+      "Challenge.lean#L8244-L8257"
     ],
     "global": [
       "Global Langlands reciprocity",
       "G010",
-      "With local Langlands data and a coefficient comparison fixed, each geometric \\(\\ell\\)-adic representation over a number field matches an algebraic isobaric family, unique up to isomorphism, by geometric Frobenius almost everywhere.",
-      "X128632N00006"
+      "Fix local Langlands data and \\(\\iota\\colon\\overline{\\mathbb Q}_\\ell\\simeq\\mathbb C\\). For a geometric \\(\\ell\\)-adic representation of the absolute Galois group of a number field, the geometric Frobenius eigenvalues at almost all places determine a unique algebraic isobaric family up to isomorphism.",
+      "Challenge.lean#L24287-L24288"
     ],
     "langlands-group": [
       "Langlands group",
       "G008",
-      "The field subgroups of a global Langlands datum with compact modulus kernel realize isobaric sums as continuous semisimple complex representations, with cuspidal representations corresponding to irreducible ones.",
-      "X128588N00006"
+      "Fix a global Langlands datum with compact modulus kernel. For a number field \\(F\\), isobaric sums of rank \\(n\\) correspond to conjugacy classes of continuous semisimple \\(n\\)-dimensional complex representations of the subgroup over \\(F\\). Cuspidality corresponds to irreducibility.",
+      "Challenge.lean#L32586-L32597"
     ],
     "strong-artin": [
       "Strong Artin conjecture",
       "G005",
-      "Every irreducible continuous complex representation of the absolute Galois group of a number field corresponds to a unitary cuspidal representation of \\(\\mathrm{GL}_n\\) with matching local parameters.",
-      "X128465N00016"
+      "For a number field \\(F\\), each continuous irreducible representation \\(G_F\\to\\mathrm{GL}_n(\\mathbb C)\\) corresponds to a unitary cuspidal representation of \\(\\mathrm{GL}_n(\\mathbb A_F)\\) with matching parameters at every place.",
+      "Challenge.lean#L23645-L23649"
     ],
     "artin": [
       "Artin’s holomorphy conjecture",
       "G005",
-      "The completed Artin \\(L\\)-function of a complex representation with no invariant vectors is entire, in particular for every nontrivial irreducible representation.",
-      "X128465N00016"
+      "For a continuous complex representation of the absolute Galois group of a number field, the completed Artin \\(L\\)-function is entire if the representation has no nonzero invariant vector. This includes every nontrivial irreducible representation.",
+      "Challenge.lean#L23645-L23649"
     ],
     "maass": [
       "Maass forms and Artin representations",
       "G007",
-      "Weight-zero Maass cusp newforms on \\(\\Gamma_0(N)\\) with nebentypus and Laplace eigenvalue \\(1/4\\) correspond after normalization to even irreducible two-dimensional Artin representations of conductor \\(N\\).",
-      "X010904N00030"
+      "Normalized weight-zero Maass cusp newforms on \\(\\Gamma_0(N)\\) with nebentypus \\(\\chi\\) and Laplace eigenvalue \\(1/4\\) correspond to even irreducible two-dimensional complex Artin representations of \\(G_{\\mathbb Q}\\) of conductor \\(N\\). Their determinants are the Galois characters attached to \\(\\chi\\).",
+      "Challenge.lean#L24977-L25015"
     ],
     "serre-modularity": [
       "Serre modularity over totally real fields",
@@ -253,82 +253,82 @@ const problems = {
     "functoriality": [
       "Langlands functoriality",
       "G009",
-      "For products of restrictions of scalars of general linear groups over number fields, continuous \\(L\\)-homomorphisms that respect the Galois projection and are holomorphic on the dual groups transfer isobaric families compatibly at every place.",
-      "X129015N00015"
+      "For products of restrictions of scalars of general linear groups over a number field, a continuous \\(L\\)-homomorphism preserving the Galois projection and holomorphic on the dual groups transfers isobaric families compatibly with local parameters at every place.",
+      "Challenge.lean#L34867-L34873"
     ],
     "base-change": [
       "Base change",
       "G005",
-      "Across every finite extension of number fields, restricting local parameters at every place takes isobaric families to isobaric families of the same rank.",
-      "X128465N00015"
+      "For any finite extension \\(K/F\\) of number fields, restriction of local parameters at every place carries an isobaric family for \\(\\mathrm{GL}_n\\) over \\(F\\) to one of the same rank over \\(K\\).",
+      "Challenge.lean#L23641-L23643"
     ],
     "induction": [
       "Automorphic induction",
       "G005",
-      "For every finite extension \\(K/F\\) of number fields, induction of local parameters gives an isobaric transfer from \\(\\mathrm{GL}_n/K\\) to \\(\\mathrm{GL}_{n[K:F]}/F\\).",
-      "X128465N00015"
+      "For a finite extension \\(K/F\\) of number fields, a rank-\\(n\\) isobaric family over \\(K\\) induces one of rank \\(n[K:F]\\) over \\(F\\). At each place \\(v\\) its parameter is the direct sum of the inductions from the places \\(w\\mid v\\).",
+      "Challenge.lean#L23641-L23643"
     ],
     "tensor": [
       "Tensor products",
       "G009",
-      "The tensor product of parameters gives an isobaric lift from \\(\\mathrm{GL}_m\\times\\mathrm{GL}_n\\) to \\(\\mathrm{GL}_{mn}\\) over any number field, including at ramified places.",
+      "Two isobaric families of ranks \\(m,n\\) over a number field have a tensor product lift of rank \\(mn\\), unique up to isomorphism. Its local parameters are their tensor products at every place, including the ramified ones.",
       "Challenge.lean#L32760-L32762"
     ],
     "symmetric": [
       "Symmetric powers",
       "G009",
-      "Every symmetric power of the standard representation of \\(\\mathrm{GL}_n(\\mathbf C)\\) gives an isobaric lift over number fields matching local parameters at every place.",
-      "Challenge.lean#L34504-L34514"
+      "For \\(n\\ge1\\) and \\(d\\ge0\\), the \\(d\\)-th symmetric power of the standard representation of \\(\\mathrm{GL}_n(\\mathbb C)\\) gives an isobaric lift of rank \\(\\binom{n+d-1}{d}\\) over any number field, matching local parameters at every place.",
+      "Challenge.lean#L34504-L34513"
     ],
     "exterior": [
       "Exterior powers",
       "G009",
-      "For \\(1\\le d\\le n\\), the exterior power \\(\\bigwedge^d\\) gives an isobaric lift from \\(\\mathrm{GL}_n\\) to \\(\\mathrm{GL}_{\\binom nd}\\) matching all local parameters.",
-      "Challenge.lean#L34504-L34514"
+      "For \\(1\\le d\\le n\\), the \\(d\\)-th exterior power gives an isobaric lift from \\(\\mathrm{GL}_n\\) to \\(\\mathrm{GL}_{\\binom nd}\\) over any number field, matching local parameters at every place.",
+      "Challenge.lean#L34504-L34513"
     ],
     "buzzard-gee": [
       "Buzzard–Gee for general linear groups",
       "G009",
-      "For products of restrictions of scalars of general linear groups, \\(L\\)-algebraic isobaric families correspond to geometric semisimple \\(\\ell\\)-adic \\(L\\)-group parameters up to dual-group conjugacy.",
-      "X128776N00011"
+      "For products of restrictions of scalars of general linear groups over a number field, fix \\(\\overline{\\mathbb Q}_\\ell\\simeq\\mathbb C\\). Then \\(L\\)-algebraic isobaric families up to isomorphism correspond to geometric semisimple \\(\\ell\\)-adic \\(L\\)-group parameters up to dual-group conjugacy.",
+      "Challenge.lean#L32845-L32854"
     ],
     "clozel": [
       "Clozel’s rationality conjecture",
       "G012",
-      "The finite part of a nonzero \\(C\\)-algebraic isobaric sum is defined over its field of rationality, a totally real or CM number field.",
-      "Challenge.lean#L33670-L33681"
+      "The finite part of a nonzero \\(C\\)-algebraic isobaric sum over a number field is defined over its field of rationality. This field is totally real or CM and equals the Hecke field of the corresponding \\(L\\)-algebraic twist.",
+      "Challenge.lean#L33671-L33704"
     ]
   },
   "The spectrum": {
     "ramanujan": [
       "Generalized Ramanujan conjecture",
       "G003",
-      "Every unitary cuspidal representation of \\(\\mathrm{GL}_n\\) over a number field is tempered at all places, with Satake parameters of modulus one at unramified places.",
-      "X128465N00012"
+      "Every unitary cuspidal representation of \\(\\mathrm{GL}_n(\\mathbb A_F)\\) over a number field \\(F\\) is tempered at every place. At each unramified finite place its Satake parameters have modulus one.",
+      "Challenge.lean#L23632"
     ],
     "petersson": [
       "Ramanujan–Petersson bounds",
       "G020",
-      "For spherical cuspidal Hecke eigenvectors on \\(\\mathrm{GL}_n\\), the block operator of index \\(i\\) has eigenvalue bounded in absolute value by \\(\\binom ni q_v^{i(n-i)/2}\\).",
+      "Let \\(v\\) be a finite place of a number field \\(F\\) with residue field of size \\(q_v\\). For a cuspidal Hecke eigenvector on \\(\\mathrm{GL}_n(\\mathbb A_F)\\) spherical at \\(v\\), the block Hecke eigenvalue of index \\(0\\le i\\le n\\) has absolute value at most \\(\\binom ni q_v^{i(n-i)/2}\\).",
       "Challenge.lean#L22867-L22868"
     ],
     "selberg": [
       "Selberg’s eigenvalue conjecture",
       "G003",
-      "Nonzero weight-zero cuspidal Laplace eigenforms of congruence level have eigenvalue at least \\(1/4\\) at real places and at least \\(1\\) at complex places.",
-      "X128654N00015"
+      "For a nonzero weight-zero Maass cusp form of congruence level over a number field, the Laplace eigenvalue is at least \\(1/4\\) at every real place and at least \\(1\\) at every complex place.",
+      "Challenge.lean#L30999-L31006"
     ],
     "arthur": [
       "Arthur–Ramanujan conjecture",
       "G028",
-      "For the split and Chevalley models at a finite place, spherical automorphic parameters have simple coroot absolute values \\(q_v^{d_i/2}\\) with the \\(d_i\\) coming from one dual \\(\\mathfrak{sl}_2\\)-triple.",
-      "Challenge.lean#L37369-L37376"
+      "At a finite place \\(v\\) of a number field, a spherical automorphic parameter in either the split or Chevalley model has absolute values \\(q_v^{d_i/2}\\) along the simple coroots. A single \\(\\mathfrak{sl}_2\\)-triple in the dual Lie algebra gives the weights \\(d_i\\).",
+      "Challenge.lean#L37369-L37383"
     ],
     "iwahori": [
       "Generic temperedness at Iwahori level",
       "G029",
-      "For the split and Chevalley models at a finite place, every irreducible unitary generic representation weakly contained in the adelic quotient and admitting a nonzero Iwahori fixed vector is tempered.",
-      "X062248N00001"
+      "Fix a finite place \\(v\\) of a number field \\(F\\). An irreducible unitary generic representation of \\(G(F_v)\\) with a nonzero Iwahori fixed vector is tempered if it is weakly contained in the action on the adelic quotient. The invariant measure is a probability measure in the Chevalley model and may be \\(\\sigma\\)-finite in the split model.",
+      "Challenge.lean#L37556-L37571"
     ],
     "orthogonality": [
       "Selberg orthogonality",
@@ -349,13 +349,13 @@ const problems = {
     "fontaine-mazur": [
       "Fontaine–Mazur conjecture",
       "G013",
-      "For continuous semisimple \\(\\ell\\)-adic representations over number fields, geometricity is equivalent both to matching an algebraic isobaric family and to membership in a compatible system as defined here.",
+      "For a continuous semisimple \\(\\ell\\)-adic Galois representation over a number field, geometricity means finite ramification and the de Rham condition at every place above \\(\\ell\\). It is equivalent both to matching an algebraic isobaric family and to membership in a compatible system as defined here.",
       "Challenge.lean#L31282-L31295"
     ],
     "unramified": [
       "Unramified Fontaine–Mazur",
       "G015",
-      "A continuous \\(\\ell\\)-adic representation over a number field unramified outside finitely many places has finite image if inertia has finite image at every place above \\(\\ell\\).",
+      "Let \\(F\\) be a number field and \\(\\rho\\colon G_F\\to\\mathrm{GL}_n(\\overline{\\mathbb Q}_\\ell)\\) a continuous representation unramified outside finitely many places. If inertia has finite image at every place above \\(\\ell\\), then \\(\\rho\\) has finite image.",
       "Challenge.lean#L6536-L6544"
     ],
     "even": [
@@ -368,34 +368,34 @@ const problems = {
     "weight-one": [
       "Weight one and abelian varieties",
       "G016",
-      "An irreducible geometric representation over a number field of pure weight one with Hodge–Tate weights in \\(\\{0,1\\}\\) occurs as a subquotient of \\(H^1\\) of a simple abelian variety.",
-      "Challenge.lean#L33872-L33878"
+      "An irreducible \\(\\ell\\)-adic representation of \\(G_F\\) for a number field \\(F\\) occurs as a subquotient of \\(H^1_{\\mathrm{\\acute et}}\\) of a simple abelian variety over \\(F\\) exactly when it is geometric, pure of weight one and has Hodge–Tate weights in \\(\\{0,1\\}\\) at every embedding.",
+      "Challenge.lean#L33872-L33875"
     ],
     "algebraic": [
       "Galois representations of algebraic forms",
       "G012",
-      "After coefficient comparison, \\(L\\)-algebraic isobaric sums on \\(\\mathrm{GL}_n\\) over number fields correspond to semisimple geometric \\(\\ell\\)-adic representations, with cuspidality equivalent to irreducibility.",
-      "X128634N00007"
+      "Fix local Langlands data and \\(\\overline{\\mathbb Q}_\\ell\\simeq\\mathbb C\\). Over a number field \\(F\\), \\(L\\)-algebraic isobaric sums on \\(\\mathrm{GL}_n\\) correspond up to isomorphism to semisimple geometric \\(\\ell\\)-adic representations of \\(G_F\\) of dimension \\(n\\). Cuspidality is equivalent to irreducibility.",
+      "Challenge.lean#L23721-L23730"
     ],
     "monodromy": [
       "The \\(p\\)-adic monodromy theorem",
       "G027",
-      "Over a finite extension of \\(\\mathbb Q_p\\), a continuous \\(p\\)-adic Galois representation is de Rham exactly when it is potentially semistable.",
-      "Challenge.lean#L27210-L27215"
+      "For a finite extension \\(K/\\mathbb Q_p\\), a continuous \\(p\\)-adic representation of \\(G_K\\) is de Rham exactly when it becomes semistable over a finite Galois extension of \\(K\\).",
+      "Challenge.lean#L27207-L27214"
     ]
   },
   "Weights and motives": {
     "weight-monodromy": [
       "Weight–monodromy conjecture",
       "G014",
-      "For smooth proper schemes of pure dimension over a \\(p\\)-adic field and \\(\\ell\\ne p\\), monodromy on \\(H^i_{\\mathrm{\\acute et}}\\) induces isomorphisms \\(N^j:V_{i+j}\\simeq V_{i-j}\\) between Frobenius weight spaces for all \\(j\\ge0\\).",
-      "Challenge.lean#L26088-L26093"
+      "Let \\(X\\) be smooth and proper of pure dimension over a finite extension \\(K/\\mathbb Q_p\\), with \\(\\ell\\ne p\\). On \\(H^i_{\\mathrm{\\acute et}}(X_{\\overline K},\\overline{\\mathbb Q}_\\ell)\\), monodromy induces isomorphisms \\(N^j\\colon V_{i+j}\\simeq V_{i-j}\\) between Frobenius weight spaces for every \\(j\\ge0\\).",
+      "Challenge.lean#L26086-L26092"
     ],
     "jannsen": [
       "Jannsen’s \\(p\\)-adic version",
       "G014",
-      "For smooth proper schemes of pure dimension over finite extensions of \\(\\mathbb Q_p\\), the \\(p\\)-adic cohomology in degree \\(i\\) is potentially semistable with Weil–Deligne parameter pure of weight \\(i\\).",
-      "Challenge.lean#L26094-L26102"
+      "For a smooth proper scheme \\(X\\) of pure dimension over a finite extension \\(K/\\mathbb Q_p\\), the representation on \\(H^i_{\\mathrm{\\acute et}}(X_{\\overline K},\\overline{\\mathbb Q}_p)\\) is potentially semistable and its Weil–Deligne parameter is pure of weight \\(i\\).",
+      "Challenge.lean#L26094-L26101"
     ],
     "weil": [
       "Weil conjectures at good reduction",
@@ -407,20 +407,20 @@ const problems = {
     "hasse-weil": [
       "Hasse–Weil conjecture",
       "G017",
-      "For smooth proper schemes of pure dimension over number fields, the completed degree-\\(i\\) cohomological \\(L\\)-function continues meromorphically and satisfies a functional equation relating \\(s\\) and \\(i+1-s\\).",
+      "For smooth proper schemes of pure dimension over number fields, the degree-\\(i\\) cohomological \\(L\\)-function continues meromorphically. After clearing the poles, its completion satisfies \\(\\Lambda_i(s)=\\varepsilon_i\\Lambda_i(i+1-s)\\) with \\(\\varepsilon_i\\in\\{1,-1\\}\\).",
       "Challenge.lean#L26724-L26734"
     ],
     "motivic-rh": [
       "Riemann hypothesis for motives",
       "G021",
-      "For a pure geometric \\(\\ell\\)-adic representation of weight \\(w\\) over a number field, all zeros of the completed \\(L\\)-function after clearing poles lie on \\(\\operatorname{Re}s=(w+1)/2\\).",
+      "For a pure geometric \\(\\ell\\)-adic representation of weight \\(w\\) over a number field, all zeros of the completed \\(L\\)-function after clearing poles lie on \\(\\Re s=(w+1)/2\\). For degree-\\(i\\) cohomology of a smooth projective variety, \\(w=i\\).",
       "Challenge.lean#L24158-L24167"
     ],
     "motives": [
       "Automorphy of cohomology",
       "G022",
-      "For a smooth projective variety over a number field, Frobenius on each cohomology group determines a unique algebraic isobaric family up to isomorphism in the stated local correspondence.",
-      "Challenge.lean#L24258-L24274"
+      "For a smooth projective variety over a number field, the geometric Frobenius polynomials at almost all finite places in each cohomological degree \\(i\\) determine a unique algebraic isobaric family up to isomorphism. Its rank is the \\(i\\)-th Betti number.",
+      "Challenge.lean#L24258-L24291"
     ]
   },
   "Curves and connections": {
@@ -428,13 +428,13 @@ const problems = {
       "Grothendieck’s section conjecture",
       "G018",
       "For a smooth proper geometrically connected curve of genus at least two over a number field, rational points correspond bijectively to continuous sections of the étale fundamental group sequence up to geometric conjugacy.",
-      "Challenge.lean#L29491-L29501"
+      "Challenge.lean#L29493-L29501"
     ],
     "birational": [
       "Birational sections",
       "G018",
-      "For a smooth proper geometrically connected curve \\(C/K\\) of any genus over a number field, each continuous section of \\(G_{K(C)}\\to G_K\\) has a unique rational centre, and every rational point occurs.",
-      "Challenge.lean#L35088-L35104"
+      "Let \\(C/K\\) be a smooth proper geometrically connected curve of any genus over a number field. Each continuous section of \\(G_{K(C)}\\to G_K\\) fixes a unique valuation ring centred at a closed point of \\(C\\). The centre is \\(K\\)-rational, and every \\(K\\)-point occurs.",
+      "Challenge.lean#L35089-L35104"
     ],
     "padic-sections": [
       "Sections at good reduction",
@@ -453,58 +453,58 @@ const problems = {
     "gt": [
       "Grothendieck–Teichmüller conjecture",
       "G018",
-      "The Ihara action on the thrice-punctured projective line gives a topological isomorphism \\(G_{\\mathbf Q}\\simeq\\widehat{\\mathrm{GT}}\\) for the profinite group defined by Drinfeld pairs.",
-      "Challenge.lean#L30478-L30485"
+      "The Ihara action on the geometric fundamental group of \\(\\mathbb P^1\\setminus\\{0,1,\\infty\\}\\) identifies \\(G_{\\mathbb Q}\\) topologically with \\(\\widehat{\\mathrm{GT}}\\), the subgroup of outer automorphisms defined by Drinfeld pairs.",
+      "Challenge.lean#L30478-L30482"
     ],
     "p-curvature": [
       "Grothendieck–Katz \\(p\\)-curvature conjecture",
       "G019",
-      "An integrable connection on a vector bundle over a smooth integral scheme in characteristic zero becomes trivial on a finite étale cover exactly when its \\(p\\)-curvatures vanish on a model of some nonempty affine open for all sufficiently large primes.",
+      "Let \\(X\\) be smooth and integral over a field of characteristic zero. An integrable connection on a vector bundle on \\(X\\) becomes trivial on a finite étale cover exactly when its \\(p\\)-curvatures vanish on a model of some nonempty affine open for all sufficiently large primes.",
       "Challenge.lean#L35887-L35892"
     ],
     "katz": [
       "Katz’s differential Galois conjecture",
       "G019",
-      "Over a characteristic-zero function field, the generic differential Galois group of an integrable connection has the smallest algebraic Lie algebra containing the \\(p\\)-curvatures modulo almost all primes.",
-      "Challenge.lean#L35946-L35966"
+      "For a finite-dimensional integrable connection over a finitely generated extension \\(L/k\\) of fields of characteristic zero, the Lie algebra of its generic differential Galois group is the smallest algebraic Lie algebra containing the \\(p\\)-curvatures modulo almost all primes.",
+      "Challenge.lean#L35962-L35966"
     ]
   },
   "Shtukas and covers": {
     "shtukas": [
       "Shtukas over \\(\\mathbb Z\\)",
       "G026",
-      "One system of places supports shtukas for all nonzero finite-dimensional continuous semisimple \\(\\mathbf Q_\\ell\\)-representations of number field Galois groups with finite ramification and integral Frobenius traces bounded by \\(Cq_v^\\theta\\) outside finitely many places, \\(\\theta\\ge0\\).",
+      "One system of places supports shtukas for all nonzero finite-dimensional continuous semisimple \\(\\mathbb Q_\\ell\\)-representations of number field Galois groups unramified outside finitely many places, provided the arithmetic Frobenius traces are integers of absolute value at most \\(Cq_v^\\theta\\) at almost every \\(v\\), with \\(\\theta\\ge0\\).",
       "Challenge.lean#L28684-L28689"
     ],
     "lang": [
       "Lang’s theorem over the integers",
       "G026",
-      "For small families at good places, surjections whose kernels commute with Frobenius admit a single finite filtered basis for the kernel in the completed fibre, valid at every radius, under the stated closedness and scale invariance hypotheses.",
+      "Consider a small family at good places with maps to a fixed finite free module. Suppose that almost everywhere in the ultrafilter the maps are surjective and their kernels commute with Frobenius. Under the stated closedness and scale invariance hypotheses, a single finite filtered basis spans the kernel in the completed fibre at every radius.",
       "Challenge.lean#L28702-L28710"
     ],
     "covers": [
       "Frobenius on labelled covers",
       "G002",
-      "Each cuspidal Hecke eigenform of positive rank over a number field gives an irreducible unitary representation of each labelled subgroup of an absolute cover in the prescribed model, matching Satake parameters almost everywhere.",
-      "X043224N00003"
+      "Let \\(f\\) be a cuspidal Hecke eigenform of rank \\(n\\ge1\\) over a number field. Every absolute cover in the prescribed model admits labels, and each labelled subgroup has an irreducible continuous unitary representation of dimension \\(n\\) whose Frobenius eigenvalues agree with the Satake parameters of \\(f\\) almost everywhere.",
+      "Challenge.lean#L15347-L15351"
     ],
     "theta": [
       "Point classes and orders of vanishing",
       "G025",
-      "For a Lie flow cover in the theta model of \\(y^2=x^3-x\\), irreducible multiplicities satisfy \\(m_H(\\pi)\\le\\operatorname{ord}_{1/2-it}L(s,\\pi_0)\\), with equality in characteristic zero under the hard flag condition.",
+      "For a Lie flow cover in the theta model of \\(y^2=x^3-x\\), an irreducible unitary parameter \\(\\pi\\) of frequency \\(t\\) has multiplicity \\(m_H(\\pi)\\le\\operatorname{ord}_{s=1/2-it} L(s,\\pi_0)\\) in the space of point classes. Equality holds in characteristic zero under the hard flag condition.",
       "Challenge.lean#L18992-L19026"
     ],
     "spectral": [
       "A spectral interpretation of zeta zeros",
       "G025",
-      "In the characteristic-zero theta model under the hard flag condition, scaled Lie flow eigenspaces have dimensions equal to the corresponding zero multiplicities of the completed Riemann zeta function.",
-      "Challenge.lean#L18992-L19026"
+      "For a Lie flow cover in the characteristic-zero theta model satisfying the hard flag condition, the dimension of the scaled flow eigenspace with exponent \\(s\\) equals the order of vanishing of the completed Riemann zeta function at \\(s\\).",
+      "Challenge.lean#L19008-L19026"
     ],
     "finite": [
       "The eigenvalue \\(1/4\\) and finite image",
       "G024",
-      "As level and nebentypus vary, the Hecke systems away from the level of weight-zero Maass cusp forms of eigenvalue \\(1/4\\) correspond to even irreducible two-dimensional complex Artin representations of \\(G_{\\mathbb Q}\\).",
-      "Challenge.lean#L24977-L25013"
+      "For a weight-zero Maass cusp eigenform on \\(\\Gamma_0(N)\\) with Laplace eigenvalue \\(1/4\\), the Hecke eigenvalues at primes \\(p\\nmid N\\) are Frobenius traces of an even irreducible two-dimensional complex Artin representation of \\(G_{\\mathbb Q}\\). Every such representation occurs as the level and nebentypus vary.",
+      "Challenge.lean#L24977-L25015"
     ]
   }
 };

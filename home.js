@@ -20,6 +20,7 @@ function frontPage(){
   </section>
   <nav class="home-links" aria-label="Browse the handbook" id="home-index" tabindex="-1">
     <a href="#main-results" aria-current="location">Main Results</a>
+    <a href="#topics">Topics</a>
     <a href="#volumes">Volumes</a>
     <a href="#survey">Survey <span>&amp; notes</span></a>
   </nav>`;
@@ -32,20 +33,20 @@ function problemDirectory(){
     for(let n=0;n<links.length;n+=2)rows.push(`<div class="problem-line">${links.slice(n,n+2).join('')}</div>`);
     return `<section class="problem-group"><div class="problem-links"><h3>${esc(group)}</h3>${rows.join('')}</div></section>`;
   }).join('');
-  return `<div class="problem-index">
-    <h2 id="results-title" class="visually-hidden">Main Results</h2>
+  return `<div class="problem-index" hidden>
     <div class="index-head">
-      <p class="index-lead">Conjectures and theorems</p>
+      <h2 class="index-lead" id="topics">Conjectures and theorems</h2>
       <input id="problem-filter" type="search" aria-label="Filter results by name, subject or tag" placeholder="Filter by name, subject or tag" autocomplete="off">
     </div>
-    <p class="survey-status">These formulations follow the submitted development. The specifications contain proof placeholders. <a href="#progress">Independent review is pending.</a></p>
+    <p class="survey-status">Browse individual questions, special cases and related results across the book. A G tag refers to a broader <a href="#main-results">Challenge statement</a>. An X tag points to a separate entry. <a href="#progress">Independent review is pending.</a></p>
     <p class="filter-message" role="status" hidden></p>
     ${groups}
   </div>`;
 }
-// All three panes stay mounted. Changing panes preserves the reader's open proofs.
+// Keep the four views mounted so that changing views preserves open proofs.
 function homePaneFor(id){
   if(id==='volumes'||id.startsWith('book-'))return 'volumes';
+  if(id==='topics'||problemById.has(id))return 'topics';
   if(id==='survey'||id.startsWith('group-')||Object.hasOwn(tags,id))return 'survey';
   return 'main-results';
 }
@@ -59,8 +60,9 @@ function selectHomePane(id){
   }
   const results=main.querySelector('#main-results');
   results.hidden=chosen==='volumes';
-  results.setAttribute('aria-labelledby',chosen==='survey'?'survey':'results-title');
-  main.querySelector('.problem-index').hidden=chosen!=='main-results';
+  results.setAttribute('aria-labelledby',['survey','topics'].includes(chosen)?chosen:'results-title');
+  main.querySelector('.challenge-index').hidden=chosen!=='main-results';
+  main.querySelector('.problem-index').hidden=chosen!=='topics';
   main.querySelector('.survey-pane').hidden=chosen!=='survey';
   main.querySelector('#volumes').hidden=chosen!=='volumes';
   if(problemById.has(id)&&document.getElementById(id)?.hidden){
@@ -69,11 +71,33 @@ function selectHomePane(id){
     filter.oninput();
   }
 }
+function bindTargetFilter(){
+  if(!document.createElement)return;
+  const filter=main.querySelector('#target-filter');
+  if(!filter)return;
+  const message=main.querySelector('.target-message');
+  const terms=s=>norm(s.replace(/[\\(){}]/g,''));
+  const rows=Array.from(main.querySelectorAll('[data-main-tag]'),row=>{
+    const id=row.dataset.mainTag;
+    const topics=Array.from(problemById.values()).filter(x=>x.tag===id).map(x=>x.name);
+    return [row,terms([id,tags[id].name,tags[id].title,survey[id].title,survey[id].lead,...topics].join(' '))];
+  });
+  filter.oninput=()=>{
+    const words=terms(filter.value).split(/\s+/);
+    let count=0;
+    for(const [row,text] of rows){
+      row.hidden=!words.every(word=>text.includes(word));
+      if(!row.hidden)count++;
+    }
+    message.hidden=!filter.value.trim();
+    message.textContent=count?units(count,'matching statement'):'No matching statements. Try a group, a name or a tag such as G026.';
+  };
+}
 function bindProblemFilter(){
   if(!document.createElement)return;
   const filter=main.querySelector('#problem-filter');
   if(!filter)return;
-  const message=main.querySelector('.filter-message');
+  const message=main.querySelector('.problem-index .filter-message');
   const entries=Array.from(main.querySelectorAll('.problem-links a[data-problem]'),link=>{
     const {subject,name,tag}=problemById.get(link.id);
     return [link,norm([name,subject,tag,link.id.slice(8)].join(' ').replace(/[\\(){}]/g,''))];
@@ -111,7 +135,7 @@ function openProblem(a,force=false){
       <article class="problem-scope"><p>${esc(scope)}</p>
       ${idea?'<h4>Idea of the argument</h4>'+paragraphs([idea]):''}</article>
       <div class="problem-meta">${directLink(id,'Permalink')}${passage}${directLink(tag,(overview?'Survey':'Entry')+' · '+tag)}</div>
-      ${overview?`<h4>${esc(resultName(tag))}</h4>`:''}<div class="problem-reading"></div>`;
+      ${overview?`<h4>Related Challenge statement · ${esc(resultName(tag))}</h4>`:''}<div class="problem-reading"></div>`;
     if(group)a.after(box);
     else a.closest('li').append(box);
     a.setAttribute('aria-controls',box.id);

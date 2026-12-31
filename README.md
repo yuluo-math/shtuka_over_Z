@@ -6,9 +6,11 @@ An English mathematical reading edition of the [pinned GLₙ development](https:
 
 **Mathematical status.** The index reports the formulations and arguments in this particular submission. A familiar name can refer to a restricted case. Specification placeholders, conditional implications, submitted proofs and independent mathematical reviews carry different meanings. Many entries still have only an automatic draft. No completeness count or automated site check certifies a proof.
 
-The [homepage](https://yuluo-math.github.io/shtuka_over_Z/) has three views. Switch between **Main Results**, **Volumes** and **Survey & notes** without closing open passages. Filter Main Results by name, subject or tag. Select a name such as [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc) or [Mumford–Tate](https://yuluo-math.github.io/shtuka_over_Z/#problem-mumford-tate). Each opens in place with its scope and sources. The [extended survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) connects 29 main statements in seven themes and includes 16 further notes.
+[Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) follows the 29 final declarations in [Challenge.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621-L37775) in source order. Filter by name, group or tag. Open a title to read the precise formulation, proof idea and reading links. **Compare texts** shows the specification alongside the submission. G020 repeats G003. G021 through G024 combine earlier assertions.
 
-Select a volume title in the sidebar or the [volume directory](https://yuluo-math.github.io/shtuka_over_Z/#volumes) to show its overview in the reading pane. For example, [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11) opens directly to *Motives and shtukas*. Use the adjacent arrow to expand or collapse the chapter list in place. Choose a chapter title to begin reading. The section count toggles the outline alone. Select any section to unfold its introduction, statements, proofs and source files. **Continue reading** adds passages without closing earlier proofs. Use **Permalink** for a separate address. **Aa** adjusts size, spacing and line width. Press **/** to search.
+The [topic index](https://yuluo-math.github.io/shtuka_over_Z/#topics) covers individual questions and special cases, such as the [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), and other results in the book, such as [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc). The [survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) groups the same 29 statements by theme and adds 16 notes. Switching among the four homepage views preserves your open passages.
+
+Choose a volume in the sidebar or [volume directory](https://yuluo-math.github.io/shtuka_over_Z/#volumes) to open its overview. Follow a chapter title to the chapter overview and a section title to the text. For example, start in [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), open [Chapter 4](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) and read [Section 4.1](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.1). Use the separate arrows and section counts to preview the outline. Mathematical citations and survey reading links open in place. **Aa** adjusts size, spacing and line width. Press **/** to search.
 
 ## Contribute
 
@@ -170,6 +172,7 @@ Use Node.js 22+ and Python 3.11+. Only the standard libraries are required.
 python3 -B tools/build_notes.py
 python3 -B tools/build_book.py
 python3 -B tools/build_survey.py --check
+python3 -B tools/check_challenge.py
 python3 -B tools/check_book.py
 python3 -B tools/refresh.py
 python3 -B tools/check_inventory.py
@@ -182,7 +185,7 @@ node check.cjs --comparisons
 node tools/audit_reader.cjs --linked
 ```
 
-The checks above use the committed archive. The last command renders all declarations and can take several minutes. Its broad technical-notation scan flags words such as `rw` that also occur as ordinary mathematical variable names. For a smaller sample, append `--from=47635 --until=47636`.
+The checks above use the committed archive. Run `python3 -B tools/check_challenge.py --list` to print the correspondence between the 29 tags, theorem names and source ranges. This checks the written signatures and links without elaborating Lean. The last command renders all declarations and can take several minutes. Its broad technical-notation scan flags words such as `rw` that also occur as ordinary mathematical variable names. For a smaller sample, append `--from=47635 --until=47636`.
 
 To refresh the automatic full-text index after changes to the English renderer or its source archive, run the following before generating the book. The engine fingerprint changes with the parser, formula, proof, English or word-tokenization code. Adding an individual note only requires rebuilding the notes and book.
 
@@ -215,6 +218,8 @@ npm install --prefix "$DEPS" --ignore-scripts --no-audit --no-fund jsdom@27.4.0
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --topics
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --panes
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --targets
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --typography
 ~~~
 
 These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. A DOM test cannot assess visual layout or browser-specific font metrics.

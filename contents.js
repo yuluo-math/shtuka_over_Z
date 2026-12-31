@@ -1,35 +1,37 @@
 'use strict';
-// Each volume has a real overview link and a separate disclosure button.
+// Book titles navigate independently of the buttons that reveal their contents.
 function contentsTree(){
   const child=(href,key,title)=>`<li><a href="#${href}">${key?`<span>${esc(key)}</span>`:''}${esc(title)}</a></li>`;
   const branch=(key,href,prefix,title,items,overview,open=false)=>`<li class="rail-branch">
     <div class="rail-title"><button type="button" class="rail-toggle" aria-controls="rail-${key}" aria-expanded="${open}">
     ${prefix?`<span class="rail-num">${prefix}</span>`:''}<span class="rail-name">${esc(title)}</span>${resultChevron}</button></div>
     <ol id="rail-${key}" ${open?'':'hidden'}>${overview?`<li class="rail-overview"><a href="#${href}">${overview}</a></li>`:''}${items}</ol></li>`;
+  const bookRow=(href,prefix,title,items,label,key=href)=>`<li${items?' class="rail-branch"':''}>
+    <div class="rail-title${href.startsWith('vol-')?' rail-volume':''}">
+      <a href="#${href}"${href.startsWith('vol-')?` title="Volume ${prefix} overview"`:''}>${prefix?`<span class="rail-num">${prefix}</span>`:''}<span class="rail-name">${esc(title)}</span></a>
+      ${items?`<button type="button" class="rail-toggle" aria-label="${esc(label)}" aria-controls="rail-${key}" aria-expanded="false">${resultChevron}</button>`:''}
+    </div>
+    ${items?`<ol id="rail-${key}" hidden>${items}</ol>`:''}</li>`;
   const section=sid=>{
     const h=monograph.heads[sid],n=sid.slice(sid.indexOf('.')+1);
-    return h.steps?branch('s-'+sid,'s-'+sid,n,h.title,`<li class="step-index" id="steps-${sid}" data-steps="${sid}"></li>`,'Introduction'):child('s-'+sid,n,h.title);
+    const steps=h.steps?`<li class="step-index" id="steps-${sid}" data-steps="${sid}"></li>`:'';
+    return bookRow('s-'+sid,n,h.title,steps,'Subsections of '+h.title);
   };
   const results=Object.entries(resultGroups).map(([k,[label]],i)=>child('group-'+k,i<7?pad(i+1):k,label)).join('');
   const books=volumes.map(({number:n,title})=>{
-    const items=monograph.volumes[n].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
-      ch.sections.map(section).join(''),'Chapter overview')).join('');
-    return `<li class="rail-branch">
-      <div class="rail-title rail-volume">
-        <a href="#vol-${n}" title="Volume ${roman[n]} overview"><span class="rail-num">${roman[n]}</span><span class="rail-name">${esc(title)}</span></a>
-        <button type="button" class="rail-toggle" aria-label="Chapters of Volume ${roman[n]}" aria-controls="rail-${n}" aria-expanded="false">${resultChevron}</button>
-      </div>
-      <ol id="rail-${n}" hidden>${items}</ol></li>`;
+    const items=monograph.volumes[n].map(ch=>bookRow('ch-'+ch.id,ch.id.split('.')[1],ch.title,
+      ch.sections.map(section).join(''),'Sections of '+ch.title)).join('');
+    return bookRow('vol-'+n,roman[n],title,items,'Chapters of Volume '+roman[n],n);
   }).join('');
   const guide=chapters.map((c,i)=>branch('guide-'+i,chapterId(c),pad(i+1),c.title,
     c.sections.map(s=>s.fields?branch('conditions',s.id,'',s.title,
       fields.map(([id,title],j)=>child(id,String(j+1),title)).join(''),'Definition'):child(s.id,'',s.title)).join(''),'Read from the beginning')).join('');
   const links=[['progress','Editorial progress'],['shtuka-files','Shtukas directory'],['full-text','Search the full text'],['find-notes','Search individual notes'],['notes','Mathematical notes'],['challenge','Challenge statements'],['concordance','Challenge concordance']];
   return `<ol class="rail-list"><li class="rail-title"><a href="#home">Home</a></li>
-    ${branch('results','main-results','','Main Results',child('survey','','Survey and proof ideas')+results,'Conjectures and theorems',true)}
+    ${branch('results','main-results','','Main Results',child('topics','','Topics')+child('survey','','Survey and proof ideas')+results,'Statements of the Challenge',true)}
     ${branch('guide','','','Shtukas over ℤ',guide,'')}</ol>
     <a class="rail-label" href="#volumes">Volumes</a><ol class="rail-list">${books}
-    ${branch('appendix','ch-0.1','','Appendix',section('0.1.1'),'Appendix overview')}</ol>
+    ${bookRow('ch-0.1','','Appendix',section('0.1.1'),'Sections of the appendix','appendix')}</ol>
     <div class="rail-label">Indexes</div>
     <ol class="rail-list">${links.map(([id,title])=>`<li class="rail-title"><a href="#${id}">${title}</a></li>`).join('')}</ol>`;
 }
@@ -100,16 +102,16 @@ function installContents(){
     if(e.defaultPrevented)return;
     const key=a.hash.slice(1),reading=main.querySelector('.reading');
     let target;
-    if((homeView||main.querySelector('.volume-overview'))&&InlineBook.fromRail(key,a.hasAttribute('data-step-link'))){
+    if(homeView&&InlineBook.fromRail(key)){
       e.preventDefault();
-      active(key.replace(/^(s-[\d.]+)-\d+$/,'$1'));
+      active(key);
       return;
     }
     if(a.closest('[data-source-index]'))target=document.getElementById('note-'+key);
     else if(reading?.dataset.guide){
       target=key===reading.dataset.guide?reading:document.getElementById(key);
       if(target&&!reading.contains(target))target=null;
-    }else if(reading?.matches('.book-reading')&&key==='s-'+reading.dataset.section){
+    }else if(reading?.matches('.book-reading')&&a.hash===location.hash&&key==='s-'+reading.dataset.section){
       const details=reading.querySelector('.section-intro')?.closest('details');
       if(details)details.open=true;
       target=reading;
@@ -176,7 +178,7 @@ function installContents(){
     const reading=main.querySelector('.reading');
     const aside=main.querySelector('aside[data-source-index]');
     aside?.remove();
-    tracked=home?Array.from(main.querySelectorAll('#home,#main-results,#survey,.result-group,#volumes,.book'),el=>[el.id,el]):[];
+    tracked=home?Array.from(main.querySelectorAll('#home,#main-results,#topics,#survey,.result-group,#volumes,.book'),el=>[el.id,el]):[];
     let key=id,sid=reading?.dataset.section,step=Number(reading?.dataset.start||0);
     if(aside){
       try{[sid,step]=await Book.where(+aside.dataset.sourceIndex)}catch{sid=null}
@@ -189,7 +191,7 @@ function installContents(){
     }
     if(home){
       if(Object.hasOwn(tags,id))key='group-'+resultGroup(id);
-      else if(!/^(home$|survey$|group-|book-|volumes$)/.test(id))key='main-results';
+      else if(!links.has(id)&&!id.startsWith('book-'))key=homePaneFor(id);
     }else if(sid){
       key='s-'+sid;
       host=document.getElementById('steps-'+sid);

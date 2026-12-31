@@ -2,7 +2,7 @@
 // Keep the ordinary link for copy, a new tab, and the stand-alone reader.
 // Each opening has its own DOM and its own subsection cursor.
 const InlineBook=(()=>{
-  let serial=0,selection=0;
+  let serial=0;
   const panes=new WeakMap();
   const section=/^s-(\d+\.\d+\.\d+)(?:-(\d+))?$/;
   const guide=id=>id==='guide-G026'||(!Object.hasOwn(tags,id)&&notes.has(id));
@@ -25,7 +25,7 @@ const InlineBook=(()=>{
     box.setAttribute('aria-label',a.textContent.trim());
     box.innerHTML=`<div class="passage-bar">${directLink(key,'Permalink')}<button type="button">Close ×</button></div><div class="passage-body"></div>`;
     a.setAttribute('aria-controls',box.id);
-    const pos=a.closest('p,.problem-meta,.book-foot,.pager,.chapter-aim,.home-links,.section-prereqs li,.section-links li,.reading-links li,.book-sections>li,.shtuka-contents,.guide-links,.backlinks');
+    const pos=a.closest('p,.problem-meta,.book-foot,.pager,.section-prereqs li,.section-links li,.reading-links li,.shtuka-contents,.guide-links,.backlinks');
     if(pos&&pos.closest('.passage')===a.closest('.passage')){
       if(pos.matches('li'))pos.append(box);
       else pos.after(box);
@@ -65,7 +65,7 @@ const InlineBook=(()=>{
       }
     }catch(err){
       body.innerHTML=`<p role="alert">${esc(err.message)} <button type="button">Try again</button></p>`;
-      body.querySelector('button').onclick=()=>{box.loaded=mount(box,key)};
+      body.querySelector('button').onclick=()=>mount(box,key);
     }
   }
   function open(a,force=false){
@@ -76,31 +76,22 @@ const InlineBook=(()=>{
     }else{
       box=create(a,key);
       show(a,box,true);
-      box.loaded=mount(box,key);
+      mount(box,key);
     }
     return box;
-  }
-  function chapter(a,mode){
-    const btn=a.nextElementSibling,panel=document.getElementById(btn.getAttribute('aria-controls'));
-    const links=Array.from(panel.querySelectorAll('.subdirs>li>a'));
-    const first=links.find(link=>monograph.heads[link.hash.slice(3)]?.steps)||links[0];
-    const fold=mode==='toggle'&&!panel.hidden&&first&&panes.get(first)?.hidden===false;
-    if(panel.hidden||fold)btn.click();
-    if(!fold&&first&&mode!=='list')open(first,true);
-    return panel;
   }
   function choose(a){
     const key=a.hash.slice(1);
     if(a.matches('.mast [data-nav="guide"]')&&main.querySelector('#home'))return fromRail(key);
     if(!a.closest('#main')||direct(a))return false;
-    if(key.startsWith('ch-')&&!a.matches('.chapter-row>a')&&main.querySelector('#home'))return fromRail(key);
-    if(a.matches('.chapter-row>a')){chapter(a,'toggle');return true}
+    // The table of contents uses real routes. Only references in the
+    // surrounding text and the introductory guides open a passage.
+    if(a.matches('.chapter-row>a,.subdirs>li>a,.book-sections>li>a,.shtuka-contents>a,.book-body>a,[data-step-link]'))return false;
     if(a.closest('.inset-guide')&&guide(key)){
       const local=a.closest('.inset-guide').querySelector('[data-guide-target="'+key+'"]');
       if(local){reveal(local);return true}
     }
-    if(!a.closest('#main-results,#volumes,.book-sections,.edition,.chapter-list,.shtuka-contents,.home-intro,.passage,.problem-text,.reading-links,.opening-definition'))return false;
-    if(a.matches('[data-step-link]'))return false;
+    if(!a.closest('#main-results,#topics,#survey,.book-body,.shtuka-contents,.home-intro,.passage,.problem-text,.reading-links,.opening-definition'))return false;
     if(!section.test(key)&&!guide(key))return false;
     const reader=a.closest('.inset-reader');
     const m=key.match(section);
@@ -115,51 +106,13 @@ const InlineBook=(()=>{
     }
     return true;
   }
-  function fromRail(key,step){
-    const ticket=++selection;
-    const part=key.match(section);
-    if(guide(key)){
-      const c=notes.get(key==='guide-G026'?'G026':key).chapter;
-      const a=main.querySelector('.guide-links a[href="#'+chapterId(c)+'"]');
-      if(!a)return false;
-      const box=open(a,true);
-      reveal(box.querySelector('[data-guide-target="'+key+'"]')||box);
-      return true;
-    }
-    if(!part&&!key.startsWith('ch-'))return false;
-    const cid=part?part[1].split('.').slice(0,2).join('.'):key.slice(3);
-    if(cid==='0.1'){
-      const appendix=main.querySelector('.edition a[href="#s-0.1.1"]');
-      if(!appendix)return false;
-      appendix.closest('details').open=true;
-      const box=open(appendix,true);
-      reveal(box);
-      if(part?.[2])box.loaded.then(()=>{
-        if(selection===ticket&&box.isConnected&&!box.hidden)box.querySelector('.inset-reader')?.goToStep?.(+part[2]);
-      });
-      return true;
-    }
-    const a=main.querySelector('.chapter-row>a[href="#ch-'+cid+'"]');
+  function fromRail(key){
+    if(!guide(key))return false;
+    const c=notes.get(key==='guide-G026'?'G026':key).chapter;
+    const a=main.querySelector('.guide-links a[href="#'+chapterId(c)+'"]');
     if(!a)return false;
-    // Crossing from a different home pane is a history step. Within the
-    // volume catalogue keep the existing location and every open passage.
-    if(main.querySelector('#volumes')?.hidden){
-      history.pushState(null,'','#volumes');
-      route();
-    }
-    const book=a.closest('details.book');
-    if(book)book.open=true;
-    const panel=chapter(a,part?'list':'open');
-    if(!part){reveal(a);return true}
-    const link=panel.querySelector('a[href="#s-'+part[1]+'"]');
-    if(!link)return false;
-    const box=open(link,true);
-    reveal(link);
-    if(part[2]||step){
-      box.loaded.then(()=>{
-        if(selection===ticket&&box.isConnected&&!box.hidden)box.querySelector('.inset-reader')?.goToStep?.(+(part[2]||1));
-      });
-    }
+    const box=open(a,true);
+    reveal(box.querySelector('[data-guide-target="'+key+'"]')||box);
     return true;
   }
   return {choose,fromRail};

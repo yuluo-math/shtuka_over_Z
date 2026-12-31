@@ -98,7 +98,7 @@ const Book=(()=>{
         const current=++stamp;
         const body=await Promise.all(rows.slice((page-1)*size,page*size).map(async r=>{
           if(r.role==='Topic'){
-            return `<li><div class="reference-label"><a data-problem href="#${r.k}" aria-expanded="false">${esc(r.label)}</a> <small>Main Results</small></div></li>`;
+            return `<li><div class="reference-label"><a data-problem href="#${r.k}" aria-expanded="false">${esc(r.label)}</a> <small>Topic index</small></div></li>`;
           }
           if(r.role==='Survey'){
             return `<li><div class="reference-label survey-reference">${entryRef(r.k,r.label)} <small>${esc(r.k)} · Main Results</small></div></li>`;
@@ -200,10 +200,10 @@ const Book=(()=>{
   }
   function contents(v,expand=false){
     return `<ol class="chapter-list">${plan[v].map(ch=>`<li>
-      <div class="chapter-row"><a href="#ch-${ch.id}" aria-controls="list-${ch.id}" aria-expanded="${expand}"><span>${pad(short(ch.id))}</span>${esc(ch.title)}</a>
+      <div class="chapter-row"><a href="#ch-${ch.id}"><span>${pad(short(ch.id))}</span>${esc(ch.title)}</a>
       <button type="button" aria-expanded="${expand}" aria-controls="list-${ch.id}" aria-label="Sections of ${esc(ch.title)}" data-sections>${units(ch.sections.length,'section')} ${resultChevron}</button></div>
       <div class="chapter-outline" id="list-${ch.id}" ${expand?'':'hidden'}>
-      <div class="chapter-aim"><p>${esc(ch.objective)}</p><a data-direct href="#ch-${ch.id}">Chapter permalink</a></div>
+      <div class="chapter-aim"><p>${esc(ch.objective)}</p></div>
       <ol class="subdirs">${ch.sections.map(sid=>`<li><a href="#${loc(sid)}"><span>${short(sid)}</span>${esc(heads[sid].title)}</a></li>`).join('')}</ol></div>
     </li>`).join('')}</ol>`;
   }
@@ -545,7 +545,6 @@ const Book=(()=>{
         const box=document.getElementById(b.getAttribute('aria-controls'));
         box.hidden=!box.hidden;
         b.setAttribute('aria-expanded',String(!box.hidden));
-        b.previousElementSibling.setAttribute('aria-expanded',String(!box.hidden));
       }
     });
     main.addEventListener('toggle',ev=>{

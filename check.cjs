@@ -64,7 +64,7 @@ async function test(){
   assert.equal(Object.keys(tags).length,45);
   assert.equal(Object.keys(tags).filter(k=>k.startsWith('G')).length,29);
   assert.equal(directory.length,new Set(directory.map(d=>d.id)).size);
-  const core=new Set(['home','main-results','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
+  const core=new Set(['home','main-results','topics','survey','tags','guide-G026','volumes','group-G','group-S','group-W','group-A',...volumes.map(v=>'book-'+v.number),...directory.map(x=>x.id)]);
   const {survey,resultGroups}=vm.runInContext('({survey,resultGroups})',api);
   const sections=await vm.runInContext("dataFile('book/where.pack')",api);
   const names=vm.runInContext('Array.from(problemById.values())',api);
@@ -94,6 +94,8 @@ async function test(){
     const text=id[0]==='G'?api.surveyBody(id):api.readingLinks(id);
     if(id[0]==='G'){
       assert.equal(r.section,sections[+manifest.aliases[id].slice(1,7)][0],id);
+      assert(text.includes(tags[id].name)&&text.includes('href="#c-'+Number(id.slice(1))+'"'),id);
+      for(const path of tags[id].links)assert(text.includes(api.url(path)),id+' '+path);
       assert(text.includes('href="#s-'+r.section+'"'),id);
       assert(r.conclusion.length && r.idea.length>=2,id);
       assert(text.includes('Idea of the proof')&&text.includes('Full statement and proof'),id);
@@ -232,9 +234,11 @@ async function test(){
     }
     if(chapters.some(c=>api.chapterId(c)===id))assert(html.includes('Lean source for this chapter'),id);
     if(id==='notes'&&edition.mentions?.entries)assert(html.includes('Coverage of the English edition'));
-    if(['home','volumes','tags','main-results'].includes(id)||Object.hasOwn(tags,id)){
+    if(['home','volumes','topics','tags','main-results'].includes(id)||Object.hasOwn(tags,id)){
       assert(html.includes('>Main Results</h2>')&&html.includes('id="home"')&&!/tag index/i.test(html));
       assert(html.indexOf('id="main-results"')<html.indexOf('id="volumes"'));
+      assert.deepEqual(Array.from(html.matchAll(/data-main-tag="(G\d{3})"/g),m=>m[1]),Object.keys(tags).filter(t=>t.startsWith('G')).sort());
+      assert(html.includes('href="#topics"')&&html.includes('id="topics"'));
       assert.deepEqual([...html.matchAll(/<details class="result" id="([GSAW]\d{3})">/g)].map(m=>m[1]),sequence);
     }
     if(id==='home'||id==='volumes'){

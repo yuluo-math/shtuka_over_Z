@@ -154,7 +154,6 @@ function bindContents(){
     for(const b of books)b.open=expand;
     for(const b of main.querySelectorAll('[data-sections]')){
       b.setAttribute('aria-expanded',String(expand));
-      b.previousElementSibling.setAttribute('aria-expanded',String(expand));
       document.getElementById(b.getAttribute('aria-controls')).hidden=!expand;
     }
     sync();
@@ -227,7 +226,7 @@ function pageHead(kicker,title,subtitle){
 function volume(v) {
   return `<div class="volume-overview" data-volume="${v.number}"><a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number]+' · Overview',esc(v.title),esc(v.scope))+
     `<div class="locator">${src(v.root,v.root)}<span>${units(monograph.volumes[v.number].length,'chapter')}</span><span>${units(monograph.counts[v.number].entries,'entry','entries')}</span>${entryRef('progress','Editorial progress')}</div>`+
-    (v.number===11?shtukaContents():'')+Book.contents(v.number,true)+'</div>';
+    (v.number===11?shtukaContents():'')+Book.contents(v.number)+'</div>';
 }
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');
@@ -256,14 +255,14 @@ async function route() {
   const v=volumes.find(v=>'vol-'+v.number===id);
   const isTag=Object.hasOwn(tags,id),group=id.startsWith('group-')&&Object.hasOwn(resultGroups,id.slice(6));
   const problem=problemById.get(id);
-  const isHome=!!problem||['home','main','tags','main-results','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
+  const isHome=!!problem||['home','main','tags','main-results','topics','survey','volumes'].includes(id)||!!jumpTo||group||isTag;
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);
     if(!jumpTo&&id!=='volumes'){
-      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='survey'?'Survey and notes':'Main Results';
+      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='topics'?'Topic index':id==='survey'?'Survey and notes':'Main Results';
       view=id==='home'?'home':'tags';
     }
-    if(jumpTo||['volumes','main-results','survey'].includes(id)||group||isTag||problem)focus=id;
+    if(jumpTo||['volumes','main-results','topics','survey'].includes(id)||group||isTag||problem)focus=id;
     // Preserve other disclosures when following a bookmark within the contents.
     if(!main.querySelectorAll('#main-results').length)body=home();
   }
@@ -290,7 +289,11 @@ async function route() {
     }finally{clearTimeout(timer)}
   }
   main.removeAttribute('aria-busy');
-  const caption=title.replace(/\\\((.*?)\\\)/g,(_,tex)=>tex.replace(/\\mathbb\s*Z/g,'ℤ'));
+  const caption=title.replace(/\\\((.*?)\\\)/g,(_,tex)=>tex
+    .replace(/\\mathbb\s*([AZQ])/g,(_,letter)=>({A:'𝔸',Z:'ℤ',Q:'ℚ'})[letter])
+    .replace(/\\mathrm\{(\w+)\}/g,'$1').replace(/\\ell/g,'ℓ').replace(/\\Gamma/g,'Γ')
+    .replace(/_([012nr])/g,(_,i)=>({0:'₀',1:'₁',2:'₂',n:'ₙ',r:'ᵣ'})[i])
+    .replace(/\^2/g,'²').replace(/\^3/g,'³'));
   document.title=caption+' · The GLₙ Handbook';
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(body!==undefined){
@@ -298,12 +301,13 @@ async function route() {
     if($('canvas'))drawKnot($('canvas'));
     bindContents();
     bindProblemFilter();
+    bindTargetFilter();
     bindResults();
     if(bind)bind();
   }
   if(isHome)selectHomePane(id);
   updateContents(id,isHome);
-  if(['volumes','survey','main-results'].includes(id))focus='home-index';
+  if(['volumes','survey','topics','main-results'].includes(id))focus='home-index';
   let target=document.getElementById(focus)||main;
   if(jumpTo||isTag){
     target.open=true;
@@ -320,7 +324,7 @@ function search(){
   const q=norm(input.value), words=q.split(/\s+/);
   const list=q?directory.map(rec=>{
     const [id,title,all]=[norm(rec.id),norm(rec.title),norm([rec.id,rec.title,rec.info,rec.keywords].join(' '))];
-    return [rec,id===q||id==='div '+q?5:title===q?4:id.startsWith(q)||title.startsWith(q)?3:title.includes(q)?2:words.every(w=>all.includes(w))?1:0];
+    return [rec,(tags[rec.id]?.name&&norm(tags[rec.id].name)===q)||id===q||id==='div '+q?5:title===q?4:id.startsWith(q)||title.startsWith(q)?3:title.includes(q)?2:words.every(w=>all.includes(w))?1:0];
   }).filter(([,score])=>score).sort((a,b)=>b[1]-a[1]).map(([rec])=>rec):directory.filter(r=>r.id.startsWith('vol-'));
   $('.search-info').textContent=q?(list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try G026, Frobenius or a volume title.'):'Volumes';
   $('#hits').innerHTML=list.map(searchResultHTML).join('')+searchActions(input.value.trim(),list);

@@ -35,16 +35,35 @@ const resultGroups={
 const resultGroup=id=>Object.keys(resultGroups).find(key=>resultGroups[key][3].includes(id));
 const resultName=id=>survey[id].title;
 const resultChevron='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>';
-function surveyRow(id){
-  return `<details class="result" id="${id}"><summary><span class="result-label"><strong>${esc(resultName(id))}</strong><span class="result-lead">${esc(survey[id].lead)}</span></span><a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a>${resultChevron}</summary>
+function surveyRow(id,primary=false){
+  const attrs=primary?`class="challenge-result result" data-main-tag="${id}"`:`class="result" id="${id}"`;
+  return `<details ${attrs}><summary><span class="result-label"><strong>${esc(resultName(id))}</strong><span class="result-lead">${esc(survey[id].lead)}</span></span><a class="tag-id" href="#${id}" data-direct title="Permanent link to ${id}">[${id}]</a>${resultChevron}</summary>
     <div class="result-content"></div></details>`;
+}
+function challengeDirectory(){
+  // Source order is independent of the seven thematic essays and of the topic index.
+  const targets=Object.keys(tags).filter(id=>/^G\d{3}$/.test(id)).sort();
+  const first=tags[targets[0]].links[0].split('#L')[1].split('-')[0];
+  const last=tags[targets.at(-1)].links[0].split('L').at(-1);
+  return `<div class="challenge-index">
+    <h2 id="results-title" class="visually-hidden">Main Results</h2>
+    <div class="index-head">
+      <h3 class="index-lead">The ${targets.length} statements of the Challenge</h3>
+      <input id="target-filter" type="search" aria-label="Filter Challenge statements by name, group or tag" placeholder="Filter by name, group or tag" autocomplete="off">
+    </div>
+    <p class="survey-status">In the order of ${src('Challenge.lean#L'+first+'-L'+last,'Challenge.lean')}. The specifications leave proofs as placeholders. The English accounts follow the submitted solutions and <a href="#progress">await independent review</a>.</p>
+    <div class="challenge-tools"><a href="#topics">Browse individual conjectures →</a>${Book.toolbar()}</div>
+    <p class="filter-message target-message" role="status" hidden></p>
+    ${targets.map(id=>surveyRow(id,true)).join('')}
+  </div>`;
 }
 function mainResults(){
   const groups=Object.entries(resultGroups).map(([key,[short,title,intro,ids]],i)=>
     `<section class="result-group" id="group-${key}" aria-labelledby="heading-${key}" tabindex="-1">
       <div class="group-heading"><h2 id="heading-${key}">${esc(title)}</h2><span>${i<7?'Survey '+pad(i+1):'Notes · '+key}</span></div>
-      <p class="survey-intro">${esc(intro)}</p>${ids.map(surveyRow).join('')}</section>`);
+      <p class="survey-intro">${esc(intro)}</p>${ids.map(id=>surveyRow(id)).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
+    ${challengeDirectory()}
     ${problemDirectory()}
     <div class="survey-pane" hidden>
     <h2 class="survey-title" id="survey" tabindex="-1">Survey and proof ideas</h2>
@@ -69,7 +88,12 @@ function readingLinks(id){
 }
 function surveyBody(id){
   const item=survey[id];
-  return `<article class="survey-text"><h3>${id==='G026'?'Definition and existence':'Conclusion'}</h3>${paragraphs(item.conclusion)}
+  const {name,links,refs}=tags[id];
+  const components=refs.length?`<div class="backlinks survey-reference"><span>${id==='G020'?'Same statement as':'Conjunction of'}</span>${refs.map(x=>entryRef(x,x)).join('')}</div>`:'';
+  return `<div class="result-byline"><code>${esc(name)}</code>
+      <div class="target-links">${src(links[0],'Specification')} ${src(links[1],'Submission')} ${entryRef('c-'+Number(id.slice(1)),'Compare texts')}</div></div>
+      ${components}
+      <article class="survey-text"><h3>${id==='G026'?'Definition and existence':'Conclusion'}</h3>${paragraphs(item.conclusion)}
       <h3>Idea of the proof</h3>${paragraphs(item.idea)}${readingLinks(id)}</article>
       <details class="full-reading"><summary>Full statement and proof</summary><div class="full-content"></div></details>`;
 }
@@ -166,16 +190,16 @@ async function fillCitation(box,id){
   }
 }
 function bindResults(){
-  const items=Array.from(main.querySelectorAll('details.result'));
+  const items=Array.from(main.querySelectorAll('.survey-pane details.result'));
   if(!items.length)return;
   const buttons=Array.from(main.querySelectorAll('[data-results]'));
   function sync(){
     for(const b of buttons)b.disabled=items.every(t=>t.open===(b.dataset.results==='open'));
   }
-  for(const row of items){
+  for(const row of main.querySelectorAll('details.result')){
     row.addEventListener('toggle',()=>{
       if(!row.isConnected)return;
-      if(row.open)fillCitation(row.querySelector('.result-content'),row.id);
+      if(row.open)fillCitation(row.querySelector('.result-content'),row.dataset.mainTag||row.id);
       sync();
     });
   }
