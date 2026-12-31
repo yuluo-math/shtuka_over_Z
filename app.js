@@ -97,7 +97,7 @@ function book(v) {
   const related=n===11?chapters.slice(0,3):n===15?chapters.slice(3):[];
   return `<details id="book-${n}" class="book" ${collapsed.has(n)?'':'open'}>
     <summary>
-      <h2><span class="num">${roman[n]}</span><span>${esc(v.title)}</span></h2>
+      <h2><a href="#vol-${n}" title="Volume ${roman[n]} overview"><span class="num">${roman[n]}</span><span>${esc(v.title)}</span></a></h2>
       <span class="book-count">${units(monograph.volumes[n].length,'chapter')}</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
     </summary>
@@ -106,7 +106,6 @@ function book(v) {
       ${n===11?shtukaContents():''}
       ${Book.contents(n)}
       ${n===15?related.map(c=>`<a href="#${chapterId(c)}">${c.title} ${arrow}</a>`).join(''):''}
-      <a class="volume-link" href="#vol-${n}">Volume ${roman[n]} permalink ${arrow}</a>
     </div>
   </details>`;
 }
@@ -114,21 +113,22 @@ function shtukaContents(){
   return `<nav class="shtuka-contents" aria-label="Shtukas over ℤ">${chapters.map((c,i)=>`<a href="#${chapterId(c)}"><span>${i+1}</span>${c.title}</a>`).join('')}<a href="#shtuka-files">Lean source files</a></nav>`;
 }
 function home(){
-  return frontPage()+mainResults()+`<section class="contents" id="volumes" aria-label="Volumes" tabindex="-1">
+  return frontPage()+mainResults()+`<section class="contents" id="volumes" hidden aria-label="Volumes" tabindex="-1">
     <div class="vol-heading"><h2>Volumes</h2>
       <p>${volumes.length} volumes · ${Object.values(monograph.volumes).flat().length-1} chapters · ${number(monograph.total.entries)} entries including the appendix · <a href="#progress">Editorial progress</a></p>
     </div>
     <div class="catalog-list">
       <div class="catalog-tools">
         <div class="eyebrow">Chapters</div>
-        <select aria-label="Jump to volume" id="jump-volume"><option value="">Jump to volume</option>${volumes.map(v=>`<option value="book-${v.number}">${roman[v.number]} · ${esc(v.title)}</option>`).join('')}</select>
+        <select aria-label="Jump to volume" id="jump-volume"><option value="">Jump to volume</option>${volumes.map(v=>`<option value="vol-${v.number}">${roman[v.number]} · ${esc(v.title)}</option>`).join('')}</select>
         <div class="toggles"><button type="button" data-fold="open">Expand all</button><button type="button" data-fold="close">Collapse all</button></div>
       </div>
       ${volumes.map(book).join('')}
     </div>
   </section>
-  <section class="edition"><h2>About the English edition</h2><p>Each entry opens with its statement. Proofs, constructions, Lean code and references unfold independently. The <a href="#progress">editorial register</a> distinguishes automatic drafts, individual notes and entries compared against the source. Unreviewed text may misread notation or omit implicit hypotheses.</p>
-  <p>The <a href="#s-0.1.1">appendix</a> pairs all 5,231 specifications with the submitted solutions. The <a href="#concordance">concordance</a> and <a href="#notes">English notes</a> index the source material at <a href="${project}">constantterm/gln · 9924a353</a>.</p></section>`;
+  <details class="edition"><summary>About the English edition</summary><p>Each entry opens with its statement. Proofs, constructions, Lean code and references unfold independently. The <a href="#progress">editorial register</a> distinguishes automatic drafts, individual notes and entries compared against the source. Unreviewed text may misread notation or omit implicit hypotheses.</p>
+  <p>The <a href="#s-0.1.1">appendix</a> pairs all 5,231 specifications with the submitted solutions. The <a href="#concordance">concordance</a> and <a href="#notes">English notes</a> index the source material at <a href="${project}">constantterm/gln · 9924a353</a>.</p>
+  <p><a href="https://github.com/yuluo-math/shtuka_over_Z#contribute">Contribute to the English edition ↗</a></p></details>`;
 }
 function bindContents(){
   const books=Array.from(document.querySelectorAll('.catalog-list details.book'));
@@ -225,9 +225,9 @@ function pageHead(kicker,title,subtitle){
   return `<div class="pagehead"><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${subtitle}</p></div>`;
 }
 function volume(v) {
-  return `<a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number],esc(v.title),esc(v.scope))+
+  return `<div class="volume-overview" data-volume="${v.number}"><a class="back" href="#book-${v.number}">← Volume ${roman[v.number]} in contents</a>`+pageHead('Volume '+roman[v.number]+' · Overview',esc(v.title),esc(v.scope))+
     `<div class="locator">${src(v.root,v.root)}<span>${units(monograph.volumes[v.number].length,'chapter')}</span><span>${units(monograph.counts[v.number].entries,'entry','entries')}</span>${entryRef('progress','Editorial progress')}</div>`+
-    (v.number===11?shtukaContents():'')+Book.contents(v.number,true);
+    (v.number===11?shtukaContents():'')+Book.contents(v.number,true)+'</div>';
 }
 function targetLinks(id) {
   const t=tags[id], isMain=id.startsWith('G');
@@ -260,7 +260,7 @@ async function route() {
   if(isHome){
     if(jumpTo)collapsed.delete(jumpTo.number);
     if(!jumpTo&&id!=='volumes'){
-      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':'Main Results';
+      title=isTag?id+' · '+resultName(id):problem?problem.name:id==='home'?'Shtukas over ℤ':id==='survey'?'Survey and notes':'Main Results';
       view=id==='home'?'home':'tags';
     }
     if(jumpTo||['volumes','main-results','survey'].includes(id)||group||isTag||problem)focus=id;
@@ -290,16 +290,20 @@ async function route() {
     }finally{clearTimeout(timer)}
   }
   main.removeAttribute('aria-busy');
-  document.title=title+' · The GLₙ Handbook';
+  const caption=title.replace(/\\\((.*?)\\\)/g,(_,tex)=>tex.replace(/\\mathbb\s*Z/g,'ℤ'));
+  document.title=caption+' · The GLₙ Handbook';
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(body!==undefined){
     main.innerHTML=body;
     if($('canvas'))drawKnot($('canvas'));
     bindContents();
+    bindProblemFilter();
     bindResults();
     if(bind)bind();
   }
+  if(isHome)selectHomePane(id);
   updateContents(id,isHome);
+  if(['volumes','survey','main-results'].includes(id))focus='home-index';
   let target=document.getElementById(focus)||main;
   if(jumpTo||isTag){
     target.open=true;

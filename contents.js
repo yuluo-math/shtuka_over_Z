@@ -1,5 +1,5 @@
 'use strict';
-// Branches only disclose their children. The first child opens the overview.
+// Each volume has a real overview link and a separate disclosure button.
 function contentsTree(){
   const child=(href,key,title)=>`<li><a href="#${href}">${key?`<span>${esc(key)}</span>`:''}${esc(title)}</a></li>`;
   const branch=(key,href,prefix,title,items,overview,open=false)=>`<li class="rail-branch">
@@ -11,9 +11,16 @@ function contentsTree(){
     return h.steps?branch('s-'+sid,'s-'+sid,n,h.title,`<li class="step-index" id="steps-${sid}" data-steps="${sid}"></li>`,'Introduction'):child('s-'+sid,n,h.title);
   };
   const results=Object.entries(resultGroups).map(([k,[label]],i)=>child('group-'+k,i<7?pad(i+1):k,label)).join('');
-  const books=volumes.map(v=>branch(v.number,'book-'+v.number,roman[v.number],v.title,
-    monograph.volumes[v.number].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
-      ch.sections.map(section).join(''),'Chapter overview')).join(''),'Volume overview')).join('');
+  const books=volumes.map(({number:n,title})=>{
+    const items=monograph.volumes[n].map(ch=>branch('ch-'+ch.id,'ch-'+ch.id,ch.id.split('.')[1],ch.title,
+      ch.sections.map(section).join(''),'Chapter overview')).join('');
+    return `<li class="rail-branch">
+      <div class="rail-title rail-volume">
+        <a href="#vol-${n}" title="Volume ${roman[n]} overview"><span class="rail-num">${roman[n]}</span><span class="rail-name">${esc(title)}</span></a>
+        <button type="button" class="rail-toggle" aria-label="Chapters of Volume ${roman[n]}" aria-controls="rail-${n}" aria-expanded="false">${resultChevron}</button>
+      </div>
+      <ol id="rail-${n}" hidden>${items}</ol></li>`;
+  }).join('');
   const guide=chapters.map((c,i)=>branch('guide-'+i,chapterId(c),pad(i+1),c.title,
     c.sections.map(s=>s.fields?branch('conditions',s.id,'',s.title,
       fields.map(([id,title],j)=>child(id,String(j+1),title)).join(''),'Definition'):child(s.id,'',s.title)).join(''),'Read from the beginning')).join('');
@@ -93,7 +100,7 @@ function installContents(){
     if(e.defaultPrevented)return;
     const key=a.hash.slice(1),reading=main.querySelector('.reading');
     let target;
-    if(homeView&&InlineBook.fromRail(key,a.hasAttribute('data-step-link'))){
+    if((homeView||main.querySelector('.volume-overview'))&&InlineBook.fromRail(key,a.hasAttribute('data-step-link'))){
       e.preventDefault();
       active(key.replace(/^(s-[\d.]+)-\d+$/,'$1'));
       return;
@@ -106,9 +113,6 @@ function installContents(){
       const details=reading.querySelector('.section-intro')?.closest('details');
       if(details)details.open=true;
       target=reading;
-    }else if(homeView&&/^(group-|book-|main-results|volumes|home|survey)/.test(key)){
-      target=document.getElementById(key);
-      if(target?.matches('details'))target.open=true;
     }
     if(target){e.preventDefault();go(target);active(key)}
   });
@@ -120,6 +124,7 @@ function installContents(){
     if(item.top<box.top||item.bottom>box.bottom)index.scrollTop+=item.top-box.top-95;
   }
   function active(key,intoView=false){
+    if(key.startsWith('book-'))key='vol-'+key.slice(5);
     if(lastActive===key&&!intoView)return;
     lastActive=key;
     for(const a of index.querySelectorAll('a[aria-current]:not([data-step-link])'))a.removeAttribute('aria-current');
@@ -142,6 +147,7 @@ function installContents(){
     const margin=$('.mast').offsetHeight+92;
     let key=tracked[0][0];
     for(const [id,section] of tracked){
+      if(section.closest('[hidden]'))continue;
       if(section.getBoundingClientRect().top>margin)break;
       key=id;
     }
@@ -192,8 +198,7 @@ function installContents(){
       const guide=reading.dataset.guide;
       tracked=[[guide,reading],...Array.from(reading.querySelectorAll('article>section[id],.field[id]'),el=>[el.id,el])];
       if(!links.has(key))key=guide;
-    }else if(id.startsWith('vol-'))key='book-'+id.slice(4);
-    else if(id.startsWith('c-'))key='concordance';
+    }else if(id.startsWith('c-'))key='concordance';
     else if(id.startsWith('imports-'))key='shtuka-files';
     else if(!links.has(key)&&main.querySelector('.breadcrumbs a[href="#challenge"]'))key='challenge';
     active(key,true);

@@ -242,6 +242,7 @@ async function test(){
       assert.equal(sections.length,volumes.length);
       for(const [i,[,bookNum,body]] of sections.entries()){
         assert.equal(+bookNum,volumes[i].number);
+        assert(body.includes('<h2><a href="#vol-'+bookNum+'"'),bookNum);
         const targets=Array.from(body.matchAll(/href="#ch-([\d.]+)"/g),m=>m[1]);
         assert.equal([...new Set(targets)].join(','),book.volumes[i+1].map(c=>c.id).join(','));
         for(const c of book.volumes[i+1])for(const sid of c.sections)assert(body.includes('href="#s-'+sid+'"'));
@@ -258,7 +259,7 @@ async function test(){
   for(const chapter of chapters)for(const s of chapter.sections)assert(tree.includes('href="#'+s.id+'"'));
   for(const [id] of fields)assert(tree.includes('href="#'+id+'"'));
   for(const sid of Object.keys(book.heads))if(sid[0]!=='0')assert(tree.includes('href="#s-'+sid+'"'));
-  for(const id of ['main-results',...volumes.map(v=>'book-'+v.number)])assert(tree.includes('href="#'+id+'"'));
+  for(const id of ['main-results',...volumes.map(v=>'vol-'+v.number)])assert(tree.includes('href="#'+id+'"'));
   for(const id of [...Object.keys(tags),...Object.keys(manifest.aliases).filter(k=>!Object.hasOwn(tags,k))]){
     const body=await api.citationBody(id);
     const start=body.indexOf('class="note-body"'),source=body.indexOf('class="source-box"'),proof=body.indexOf('class="argument"');

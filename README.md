@@ -6,9 +6,9 @@ An English mathematical reading edition of the [pinned GLₙ development](https:
 
 **Mathematical status.** The index reports the formulations and arguments in this particular submission. A familiar name can refer to a restricted case. Specification placeholders, conditional implications, submitted proofs and independent mathematical reviews carry different meanings. Many entries still have only an automatic draft. No completeness count or automated site check certifies a proof.
 
-On the [homepage](https://yuluo-math.github.io/shtuka_over_Z/), select a name such as [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc) or [Mumford–Tate](https://yuluo-math.github.io/shtuka_over_Z/#problem-mumford-tate). Each opens in place with its scope and sources. The [extended survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) connects 29 main statements in seven themes and includes 16 further notes.
+The [homepage](https://yuluo-math.github.io/shtuka_over_Z/) has three views. Switch between **Main Results**, **Volumes** and **Survey & notes** without closing open passages. Filter Main Results by name, subject or tag. Select a name such as [Riemann hypothesis](https://yuluo-math.github.io/shtuka_over_Z/#problem-rh), [effective abc](https://yuluo-math.github.io/shtuka_over_Z/#problem-effective-abc) or [Mumford–Tate](https://yuluo-math.github.io/shtuka_over_Z/#problem-mumford-tate). Each opens in place with its scope and sources. The [extended survey](https://yuluo-math.github.io/shtuka_over_Z/#survey) connects 29 main statements in seven themes and includes 16 further notes.
 
-Choose a chapter title to begin reading. The section count toggles the outline alone. Select any section to unfold its introduction, statements, proofs and source files. **Continue reading** adds passages without closing earlier proofs. Use **Permalink** for a separate address. **Aa** adjusts size, spacing and line width. Press **/** to search.
+Select a volume title in the sidebar or the [volume directory](https://yuluo-math.github.io/shtuka_over_Z/#volumes) to show its overview in the reading pane. For example, [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11) opens directly to *Motives and shtukas*. Use the adjacent arrow to expand or collapse the chapter list in place. Choose a chapter title to begin reading. The section count toggles the outline alone. Select any section to unfold its introduction, statements, proofs and source files. **Continue reading** adds passages without closing earlier proofs. Use **Permalink** for a separate address. **Aa** adjusts size, spacing and line width. Press **/** to search.
 
 ## Contribute
 
@@ -214,6 +214,7 @@ DEPS=$(mktemp -d)
 npm install --prefix "$DEPS" --ignore-scripts --no-audit --no-fund jsdom@27.4.0
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --topics
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --panes
 ~~~
 
 These tests load the actual HTML, scripts and local archive with no live site requests. They check in-place reading, section references, independent disclosures, permanent links and every named subject. A DOM test cannot assess visual layout or browser-specific font metrics.

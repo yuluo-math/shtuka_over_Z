@@ -131,6 +131,7 @@ const InlineBook=(()=>{
     if(cid==='0.1'){
       const appendix=main.querySelector('.edition a[href="#s-0.1.1"]');
       if(!appendix)return false;
+      appendix.closest('details').open=true;
       const box=open(appendix,true);
       reveal(box);
       if(part?.[2])box.loaded.then(()=>{
@@ -140,6 +141,12 @@ const InlineBook=(()=>{
     }
     const a=main.querySelector('.chapter-row>a[href="#ch-'+cid+'"]');
     if(!a)return false;
+    // Crossing from a different home pane is a history step. Within the
+    // volume catalogue keep the existing location and every open passage.
+    if(main.querySelector('#volumes')?.hidden){
+      history.pushState(null,'','#volumes');
+      route();
+    }
     const book=a.closest('details.book');
     if(book)book.open=true;
     const panel=chapter(a,part?'list':'open');

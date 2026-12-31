@@ -46,7 +46,8 @@ function mainResults(){
       <p class="survey-intro">${esc(intro)}</p>${ids.map(surveyRow).join('')}</section>`);
   return `<section id="main-results" aria-labelledby="results-title" tabindex="-1">
     ${problemDirectory()}
-    <h2 class="survey-title" id="survey" tabindex="-1">Survey of the main results</h2>
+    <div class="survey-pane" hidden>
+    <h2 class="survey-title" id="survey" tabindex="-1">Survey and proof ideas</h2>
     <p class="survey-intro">The following seven essays connect 29 statements. Open a title for the conclusion, the idea of the proof and the relevant sections. Sixteen further notes trace the constructions in detail.</p>
     <div class="result-tools">
       <div class="group-shortcuts">${Object.entries(resultGroups).slice(0,7).map(([key,[label]])=>`<a href="#group-${key}">${label}</a>`).join('')}<a href="#group-S">Thematic notes</a></div>
@@ -54,6 +55,7 @@ function mainResults(){
       ${Book.toolbar()}
     </div>
     ${groups.join('')}
+    </div>
   </section>`;
 }
 function readingLinks(id){
