@@ -1,0 +1,152 @@
+[
+  {
+    "id": "X004448N00001",
+    "start": 14,
+    "end": 14,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.binom",
+    "kind": "Definition",
+    "title": "Binomial polynomials",
+    "body": "<p>Over any field \\(R\\), for \\(k\\ge0\\) define</p><div class=\"formula\">\\[B_k(X)=(k!)^{-1}\\prod_{j=0}^{k-1}(X-j)\\in R[X].\\]</div><p>Integers are mapped to \\(R\\), the empty product is \\(1\\), and the inverse of zero in this formula is taken as zero. In characteristic zero these polynomials interpolate the binomial coefficients.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004448N00002",
+    "start": 16,
+    "end": 21,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.binom_eval_natCast",
+    "kind": "Theorem",
+    "title": "Binomial values on natural numbers",
+    "body": "<p>For a characteristic zero field \\(R\\) and \\(n,k\\in\\mathbb N\\), the <a href=\"#X004448N00001\">binomial polynomial</a> satisfies \\(B_k(n)=\\binom nk\\) in \\(R\\).</p>",
+    "proof": "<p>Its falling factorial factor evaluates to \\(n(n-1)\\cdots(n-k+1)=k!\\binom nk\\) for \\(k\\le n\\). For \\(k&gt;n\\) a factor vanishes and the binomial coefficient is zero, so the same identity holds. Since \\(k!\\) is nonzero in \\(R\\), cancellation proves the formula.</p>"
+  },
+  {
+    "id": "X004448N00003",
+    "start": 23,
+    "end": 26,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.natDegree_binom_le",
+    "kind": "Theorem",
+    "title": "Degree of a binomial polynomial",
+    "body": "<p>Over any field \\(R\\), the <a href=\"#X004448N00001\">binomial polynomial</a> \\(B_k\\) has natural degree at most \\(k\\), with the zero polynomial assigned natural degree zero.</p>",
+    "proof": "<p>The product of the \\(k\\) monic linear factors has degree \\(k\\), including degree zero for the empty product. Multiplying by the constant \\((k!)^{-1}\\) cannot increase natural degree, even when this scalar vanishes.</p>"
+  },
+  {
+    "id": "X004448N00004",
+    "start": 28,
+    "end": 29,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.newton",
+    "kind": "Definition",
+    "title": "Newton polynomial based at an integer",
+    "body": "<p>Let \\(R\\) be a field, \\(f:\\mathbb Z\\to R\\), and \\(\\Delta f(x)=f(x+1)-f(x)\\). For \\(d\\in\\mathbb N,\\ y\\in\\mathbb Z\\), define the Newton polynomial by</p><div class=\"formula\">\\[P_{d,y}(X)=\\sum_{k=0}^d(\\Delta^k f)(y) B_k(X-y),\\]</div><p>where \\(B_k\\) are the <a href=\"#X004448N00001\">binomial polynomials</a>. The coefficients record successive unit differences at the base point \\(y\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004448N00005",
+    "start": 31,
+    "end": 37,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.natDegree_newton_le",
+    "kind": "Theorem",
+    "title": "Degree bound for the Newton polynomial",
+    "body": "<p>For a field \\(R\\), \\(f:\\mathbb Z\\to R\\), \\(d\\in\\mathbb N\\) and \\(y\\in\\mathbb Z\\), the <a href=\"#X004448N00004\">Newton polynomial</a> \\(P_{d,y}\\) has natural degree at most \\(d\\).</p>",
+    "proof": "<p>The <a href=\"#X004448N00003\">binomial degree bound</a> gives natural degree at most \\(k\\) for \\(B_k\\). Composing with the linear polynomial \\(X-y\\) and multiplying by the difference coefficient does not increase this bound. Every term has natural degree at most \\(d\\), hence so does their sum.</p>"
+  },
+  {
+    "id": "X004448N00006",
+    "start": 39,
+    "end": 46,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.newton_eval",
+    "kind": "Theorem",
+    "title": "Evaluation at a nonnegative shift",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). For \\(y\\in\\mathbb Z\\) and \\(n\\in\\mathbb N\\), the <a href=\"#X004448N00004\">Newton polynomial</a> satisfies</p><div class=\"formula\">\\[P_{d,y}(y+n)=\\sum_{k=0}^d\\binom nk(\\Delta^kf)(y).\\]</div>",
+    "proof": "<p>Evaluate the finite sum at \\(y+n\\) in \\(R\\). The translated variable becomes \\(n\\), so <a href=\"#X004448N00002\">evaluation of the binomial polynomial</a> gives the coefficient \\(\\binom nk\\) in each summand. Reordering the two scalar factors gives the displayed expression.</p>"
+  },
+  {
+    "id": "X004448N00007",
+    "start": 48,
+    "end": 56,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.iter_zero",
+    "kind": "Theorem",
+    "title": "Iterated differences of zero",
+    "body": "<p>For a field \\(R\\) let \\(\\Delta f(x)=f(x+1)-f(x)\\) on functions \\(\\mathbb Z\\to R\\). Then \\(\\Delta^i0=0\\) for every \\(i\\in\\mathbb N\\).</p>",
+    "proof": "<p>The zeroth iterate fixes the function. Since \\(\\Delta0(x)=0-0=0\\) at every \\(x\\), applying one more difference to a zero iterate again gives zero. Induction proves the assertion.</p>"
+  },
+  {
+    "id": "X004448N00008",
+    "start": 58,
+    "end": 64,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.iter_eq_zero_of_le",
+    "kind": "Theorem",
+    "title": "All higher differences vanish",
+    "body": "<p>Let \\(R\\) be a field and \\(f:\\mathbb Z\\to R\\), with \\(\\Delta f(x)=f(x+1)-f(x)\\). If \\(\\Delta^{d+1}f\\) vanishes everywhere, then \\((\\Delta^j f)(n)=0\\) for every \\(j\\ge d+1\\) and \\(n\\in\\mathbb Z\\).</p>",
+    "proof": "<p>Write \\(j=d+1+i\\). The assumed pointwise vanishing means \\(\\Delta^{d+1}f\\) is the zero function. Thus \\(\\Delta^jf=\\Delta^i0=0\\) by <a href=\"#X004448N00007\">iteration on zero</a>, giving the desired value.</p>"
+  },
+  {
+    "id": "X004448N00009",
+    "start": 66,
+    "end": 90,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.eq_newton_eval",
+    "kind": "Theorem",
+    "title": "Newton interpolation to the right",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). Assume \\(\\Delta^{d+1}f=0\\) on all integers. Then \\(f(y+n)=P_{d,y}(y+n)\\) for every \\(y\\in\\mathbb Z,\\ n\\in\\mathbb N\\), with \\(P_{d,y}\\) the <a href=\"#X004448N00004\">Newton polynomial</a>.</p>",
+    "proof": "<p>For the unit shift \\(T\\) one has \\(T=1+\\Delta\\). Expanding \\(T^n\\) by the binomial theorem and evaluating at \\(y\\) gives</p><div class=\"formula\">\\[f(y+n)=\\sum_{k=0}^n\\binom nk(\\Delta^k f)(y).\\]</div><p>Extend this sum through \\(n+d\\) using \\(\\binom nk=0\\) for \\(k&gt;n\\). The <a href=\"#X004448N00006\">Newton evaluation</a> is the same sum through \\(d\\), which also extends through \\(n+d\\) since <a href=\"#X004448N00008\">higher differences vanish</a>. Thus the two values coincide.</p>"
+  },
+  {
+    "id": "X004448N00010",
+    "start": 92,
+    "end": 107,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.newton_eq_newton",
+    "kind": "Theorem",
+    "title": "Independence of the Newton base point",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). Assume \\(\\Delta^{d+1}f=0\\) on all integers. For all integers \\(y,y'\\) the <a href=\"#X004448N00004\">Newton polynomials</a> satisfy \\(P_{d,y}=P_{d,y'}\\).</p>",
+    "proof": "<p>By symmetry take \\(y\\le y'\\). For every natural \\(n\\), the integer \\(y'+n\\) is also \\(y+(y'-y+n)\\), a nonnegative shift from \\(y\\). By <a href=\"#X004448N00009\">interpolation to the right</a>, both polynomials evaluate there to \\(f(y'+n)\\). These arguments give infinitely many distinct field elements since the characteristic is zero. Their difference has infinitely many roots and must be the zero polynomial.</p>"
+  },
+  {
+    "id": "X004448N00011",
+    "start": 109,
+    "end": 116,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.exists_polynomial",
+    "kind": "Theorem",
+    "title": "A single polynomial on all integers",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). Assume \\(\\Delta^{d+1}f=0\\) on all integers. There exists \\(P\\in R[X]\\) of natural degree at most \\(d\\) with \\(f(n)=P(n)\\) for every \\(n\\in\\mathbb Z\\).</p>",
+    "proof": "<p>Choose \\(P=P_{d,0}\\), with the required <a href=\"#X004448N00005\">degree bound</a>. For every integer \\(n\\), <a href=\"#X004448N00010\">base point independence</a> gives \\(P=P_{d,n}\\). Now <a href=\"#X004448N00009\">interpolate</a> at base point \\(n\\) with shift zero to obtain \\(P(n)=f(n)\\), including for negative \\(n\\).</p>"
+  },
+  {
+    "id": "X004448N00012",
+    "start": 118,
+    "end": 129,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.iter_eq_zero_of_polynomial",
+    "kind": "Theorem",
+    "title": "Polynomial values have vanishing higher difference",
+    "body": "<p>Let \\(R\\) be any field and \\(P\\in R[X]\\) have natural degree at most \\(d\\in\\mathbb N\\). Suppose \\(f:\\mathbb Z\\to R\\) satisfies \\(f(n)=P(n)\\) for every integer \\(n\\), viewed in \\(R\\). Then \\((\\Delta^{d+1}f)(n)=0\\) everywhere, where \\(\\Delta f(x)=f(x+1)-f(x)\\).</p>",
+    "proof": "<p>The polynomial operation \\(Q(X)\\mapsto Q(X+1)-Q(X)\\) kills constants and lowers positive degree by at least one, since the leading terms cancel. Thus its \\((d+1)\\)-fold iterate on \\(P\\) is zero. Evaluating each step at the image of an integer commutes with the unit shift because the image of \\(n+1\\) equals the image of \\(n\\) plus \\(1\\). By induction the resulting evaluations are exactly the iterated differences of \\(f\\).</p>"
+  },
+  {
+    "id": "X004448N00013",
+    "start": 131,
+    "end": 134,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.NewtonForwardDifference.main",
+    "kind": "Theorem",
+    "title": "Characterization by a vanishing difference",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). The difference \\(\\Delta^{d+1}f\\) vanishes on all integers if and only if \\(f\\) agrees there with a polynomial over \\(R\\) of natural degree at most \\(d\\).</p>",
+    "proof": "<p>Vanishing gives a polynomial by <a href=\"#X004448N00011\">global Newton interpolation</a>. Conversely, apply the <a href=\"#X004448N00012\">difference calculation for polynomials</a> to any representing polynomial satisfying the degree bound.</p>"
+  },
+  {
+    "id": "X004448N00014",
+    "start": 138,
+    "end": 142,
+    "name": "FermatProofs.S_fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le.solution",
+    "kind": "Theorem",
+    "title": "A degree test for integer indexed functions",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). There exists \\(P\\in R[X]\\) with natural degree at most \\(d\\) and \\(f(n)=P(n)\\) for every integer \\(n\\) if and only if \\(\\Delta^{d+1}f\\) is identically zero.</p>",
+    "proof": "<p>Read the <a href=\"#X004448N00013\">characterization by differences</a> in reverse order. It gives existence from vanishing and vanishing from each such polynomial.</p>"
+  },
+  {
+    "id": "X004448N00015",
+    "start": 150,
+    "end": 153,
+    "name": "fwdDiff_iter_succ_eq_zero_iff_exists_polynomial_natDegree_le",
+    "kind": "Theorem",
+    "title": "The forward difference criterion for polynomial functions",
+    "body": "<p>Let \\(R\\) be a field of characteristic zero and \\(f:\\mathbb Z\\to R\\). Write \\(\\Delta f(x)=f(x+1)-f(x)\\), and fix \\(d\\in\\mathbb N\\). Then \\((\\Delta^{d+1} f)(n)=0\\) for all \\(n\\in\\mathbb Z\\) if and only if there is \\(P\\in R[X]\\) of natural degree at most \\(d\\) with \\(f(n)=P(n)\\) on all of \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X004448N00014\">degree test</a> with this field, function and degree bound. Reversing its equivalence gives the stated order of implications.</p>"
+  }
+]

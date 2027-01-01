@@ -1,0 +1,542 @@
+[
+  {
+    "id": "X007064N00001",
+    "start": 17,
+    "end": 18,
+    "name": "PresheafOfModules.ringCatHom",
+    "kind": "Notation",
+    "title": "Forgetting commutativity in the scalar map",
+    "body": "<p>Let \\(\\phi:S\\to R\\) be a morphism of presheaves of commutative rings on a category \\(C\\). To form restriction of scalars for module presheaves, take the underlying morphism of ring presheaves. This is the natural transformation obtained by composing \\(\\phi\\) on the right with the forgetful functor from commutative rings to rings. Its components are the same ring maps \\(\\phi_U\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00002",
+    "start": 20,
+    "end": 21,
+    "name": "PresheafOfModules.restrictScalarsAt",
+    "kind": "Notation",
+    "title": "Restriction of scalars at an object",
+    "body": "<p>Let \\(\\phi:S\\to R\\) be a morphism of presheaves of commutative rings on a category \\(C\\). For \\(U\\in C\\) write \\(T_U:\\operatorname{Mod}_{R(U)}\\to\\operatorname{Mod}_{S(U)}\\) for restriction of scalars along \\(\\phi_U\\). It keeps the underlying abelian group and lets \\(s\\in S(U)\\) act by \\(\\phi_U(s)\\). This describes the change in the section modules object by object.</p>",
+    "proof": ""
+  },
+  {
+    "id": "U007064L000023",
+    "name": "example",
+    "start": 23,
+    "end": 24,
+    "kind": "Example",
+    "title": "Evaluating a restriction of scalars",
+    "body": "<p>Let \\(\\mathcal C\\) be a category and \\(\\varphi\\colon S\\to R\\) a morphism of presheaves of commutative rings on \\(\\mathcal C\\). For an \\(R\\)-module presheaf \\(M\\) and \\(U\\in\\mathcal C^{\\mathrm{op}}\\), the value of the restricted \\(S\\)-module presheaf at \\(U\\) is precisely the <a href=\"#X007064N00002\">restriction of scalars</a> of \\(M(U)\\) along \\(\\varphi_U\\colon S(U)\\to R(U)\\).</p>",
+    "proof": "<p>The <a href=\"#X007064N00001\">underlying morphism of ring presheaves</a> has component \\(\\varphi_U\\) at \\(U\\). Restricting scalars leaves the additive group \\(M(U)\\) unchanged and gives \\(s\\in S(U)\\) the action \\(x\\mapsto\\varphi_U(s)x\\). This is exactly the module obtained by first evaluating and then restricting scalars.</p>"
+  },
+  {
+    "id": "X007064N00003",
+    "start": 26,
+    "end": 34,
+    "name": "PresheafOfModules.restrictScalarsε",
+    "kind": "Definition",
+    "title": "The unit map for restriction of scalars",
+    "body": "<p>Let \\(\\phi:S\\to R\\) be a morphism of presheaves of commutative rings on a category \\(C\\). Let \\(T\\) restrict scalars via the <a href=\"#X007064N00001\">underlying ring map</a>. Define \\(\\varepsilon:S\\to T(R)\\) between the tensor unit of \\(S\\)-modules and the restricted tensor unit of \\(R\\)-modules by \\(\\varepsilon_U=\\phi_U\\).</p>",
+    "proof": "<p>By <a href=\"#X007064N00002\">the restricted action</a>, \\(\\phi_U(as)=\\phi_U(a)\\phi_U(s)\\) is \\(S(U)\\)-linearity. For every \\(b:V\\to U\\), naturality of \\(\\phi\\) gives \\(\\phi_V S(b)=R(b)\\phi_U\\), which is precisely compatibility with restrictions.</p>"
+  },
+  {
+    "id": "X007064N00004",
+    "start": 36,
+    "end": 47,
+    "name": "PresheafOfModules.restrictScalarsμ",
+    "kind": "Definition",
+    "title": "The tensor map for restriction of scalars",
+    "body": "<p>Let \\(\\phi:S\\to R\\) be a morphism of presheaves of commutative rings on a category \\(C\\). Let \\(T\\) restrict scalars, and let \\(M,N\\) be \\(R\\)-module presheaves. Use the map \\(\\mu_{M,N}:TM\\otimes_S TN\\to T(M\\otimes_R N)\\) given at \\(U\\) by \\(m\\otimes_{S(U)}n\\mapsto m\\otimes_{R(U)}n\\).</p>",
+    "proof": "<p>By <a href=\"#X007064N00002\">restriction of scalars at an object</a>, the relation for \\(s\\in S(U)\\) is sent to the balancing relation for \\(\\phi_U(s)\\). This gives the required linear map. Along \\(b:V\\to U\\), both ways around the restriction square send \\(m\\otimes n\\) to \\(M(b)m\\otimes N(b)n\\). Pure tensors generate, proving naturality.</p>"
+  },
+  {
+    "id": "X007064N00005",
+    "start": 49,
+    "end": 73,
+    "name": "PresheafOfModules.restrictScalars_laxMonoidal",
+    "kind": "Instance",
+    "title": "Restriction of scalars is lax monoidal",
+    "body": "<p>Let \\(\\phi:S\\to R\\) be a morphism of presheaves of commutative rings on a category \\(C\\). The restriction of scalars functor on module presheaves is lax monoidal with <a href=\"#X007064N00003\">unit map</a> and <a href=\"#X007064N00004\">tensor map</a> as above.</p>",
+    "proof": "<p>Check the diagrams at every object \\(U\\). On pure tensors each naturality square in a module variable simply applies that variable's linear map to the corresponding component. For associativity, both composites take a triple of sections to their tensor over \\(R(U)\\) with the prescribed reassociation. For left and right unitality, a factor \\(s\\in S(U)\\) acts as \\(\\phi_U(s)\\) under either composite by the restricted action. The generating tensors suffice to check equality in each case. These objectwise equalities prove the presheaf diagrams.</p>"
+  },
+  {
+    "id": "X007064N00006",
+    "start": 82,
+    "end": 85,
+    "name": "PresheafOfModules.pushforward_laxMonoidal",
+    "kind": "Instance",
+    "title": "The lax monoidal pushforward",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). The pushforward \\(P\\) from \\(R\\)-module presheaves to \\(S\\)-module presheaves is lax monoidal.</p>",
+    "proof": "<p>First precompose with \\(F^{\\mathrm{op}}\\). This preserves the pointwise unit and tensor with identity comparisons, as evaluation at \\(U\\) just uses \\(FU\\). Then restrict scalars along \\(\\phi\\), a <a href=\"#X007064N00005\">lax monoidal operation</a>. Their composite is the pushforward, and composing their comparison maps gives the required lax structure.</p>"
+  },
+  {
+    "id": "X007064N00007",
+    "start": 87,
+    "end": 90,
+    "name": "PresheafOfModules.pullback_oplaxMonoidal",
+    "kind": "Instance",
+    "title": "The oplax structure on a left adjoint",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Suppose the <a href=\"#X007064N00006\">pushforward</a> \\(P\\) is a right adjoint and let \\(L\\dashv P\\) be the pullback adjunction. Then \\(L\\) is oplax monoidal.</p>",
+    "proof": "<p>Write \\(v\\) for the adjunction unit. The oplax unit \\(L S\\to R\\) is adjoint to the lax unit \\(S\\to PR\\), and the tensor map \\(L(M\\otimes N)\\to LM\\otimes LN\\) is adjoint to \\(\\mu(v_M\\otimes v_N)\\), where \\(\\mu\\) is the lax tensor map of \\(P\\). These are the comparisons of the left adjoint oplax monoidal construction. Under adjunction, naturality follows from that of \\(v,\\mu\\), the two triple tensor composites agree by lax associativity, and each unit composite reduces by the triangle identity to the corresponding lax unit law. The adjunction bijections reflect these equalities.</p>"
+  },
+  {
+    "id": "X007064N00008",
+    "start": 98,
+    "end": 122,
+    "name": "CategoryTheory.Limits.isIso_app_of_isColimit",
+    "kind": "Lemma",
+    "title": "Isomorphisms at a preserved colimit",
+    "body": "<p>Let \\(H_1,H_2:\\mathcal A\\to\\mathcal B\\) be functors and \\(\\tau:H_1\\to H_2\\) natural. Suppose \\((X,\\iota_j)\\) is a colimit of \\(K:J\\to\\mathcal A\\) preserved by both functors. If every \\(\\tau_{Kj}\\) is an isomorphism, then \\(\\tau_X\\) is an isomorphism.</p>",
+    "proof": "<p>The arrows \\(H_1(\\iota_j)\\tau_{Kj}^{-1}\\) form a cocone on \\(H_2 K\\) by naturality of \\(\\tau\\) and the cocone identities. Preservation gives a unique \\(b:H_2X\\to H_1X\\) with \\(bH_2(\\iota_j)=H_1(\\iota_j)\\tau_{Kj}^{-1}\\). Then \\(b\\tau_X H_1(\\iota_j)=H_1(\\iota_j)\\) by naturality. Similarly \\(\\tau_X bH_2(\\iota_j)=H_2(\\iota_j)\\). The two preserved colimit properties imply \\(b\\tau_X=1\\) and \\(\\tau_X b=1\\).</p>"
+  },
+  {
+    "id": "X007064N00009",
+    "start": 132,
+    "end": 134,
+    "name": "PresheafOfModules.freeObj_map_freeMk",
+    "kind": "Lemma",
+    "title": "Restrictions of free generators",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). For \\(b:V\\to U\\) and \\(t\\in T(U)\\), restriction along \\(b\\) sends \\([t]\\) to \\([T(b)t]\\).</p>",
+    "proof": "<p>The restriction map of the free presheaf is the semilinear extension of the function on basis elements induced by \\(T(b)\\), using \\(R(b)\\) on coefficients. Applying it to a single basis element gives the formula.</p>"
+  },
+  {
+    "id": "X007064N00010",
+    "start": 136,
+    "end": 151,
+    "name": "PresheafOfModules.freeεIso",
+    "kind": "Definition",
+    "title": "The free module on the singleton presheaf",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). For the terminal set presheaf \\(1\\) use the unit isomorphism \\(R\\xrightarrow{\\sim}R[1]\\) with components \\(r\\mapsto r[*]\\).</p>",
+    "proof": "<p>At each object the inverse reads the coefficient of the unique basis element. Along \\(b:V\\to U\\), the <a href=\"#X007064N00009\">free restriction rule</a> sends \\(r[*]\\) to \\(R(b)(r)[*]\\), giving naturality. The componentwise inverses thus define the inverse presheaf map.</p>"
+  },
+  {
+    "id": "X007064N00011",
+    "start": 153,
+    "end": 169,
+    "name": "PresheafOfModules.freeμIso",
+    "kind": "Definition",
+    "title": "Tensor products of free presheaves",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). For set presheaves \\(T,Q\\) define \\(R[T]\\otimes_R R[Q]\\xrightarrow{\\sim}R[T\\times Q]\\) by \\([t]\\otimes[q]\\mapsto[(t,q)]\\) objectwise.</p>",
+    "proof": "<p>At every object this pairing extends bilinearly, and the inverse extends \\([(t,q)]\\mapsto[t]\\otimes[q]\\) by linearity. The composites fix the pair basis and the generating tensors respectively. By <a href=\"#X007064N00009\">restriction on free generators</a>, along \\(b:V\\to U\\) both routes on a basis tensor give \\([(T(b)t,Q(b)q)]\\). Thus the objectwise isomorphisms are natural.</p>"
+  },
+  {
+    "id": "X007064N00012",
+    "start": 171,
+    "end": 173,
+    "name": "PresheafOfModules.freeμIso_hom_app",
+    "kind": "Lemma",
+    "title": "Components of the free tensor comparison",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). For set presheaves \\(T,Q\\) and object \\(U\\), the forward map of the <a href=\"#X007064N00011\">free tensor isomorphism</a> at \\(U\\) is the canonical free module tensor comparison over \\(R(U)\\) for \\(T(U),Q(U)\\).</p>",
+    "proof": "<p>By construction the component takes \\([t]\\otimes[q]\\) to \\([(t,q)]\\). This is the defining formula for the canonical comparison on the generating tensors.</p>"
+  },
+  {
+    "id": "X007064N00013",
+    "start": 174,
+    "end": 175,
+    "name": "PresheafOfModules.freeεIso_hom_app",
+    "kind": "Lemma",
+    "title": "Components of the free unit comparison",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). The forward map of the <a href=\"#X007064N00010\">free unit isomorphism</a> at any \\(U\\) is the canonical map \\(R(U)\\to R(U)[\\{*\\}]\\) for the free module on one generator.</p>",
+    "proof": "<p>The component is defined by \\(r\\mapsto r[*]\\), the same linear map as the canonical unit comparison since both take \\(1\\) to the sole basis element.</p>"
+  },
+  {
+    "id": "X007064N00014",
+    "start": 177,
+    "end": 205,
+    "name": "PresheafOfModules.free_monoidal",
+    "kind": "Instance",
+    "title": "The free presheaf functor is strong monoidal",
+    "body": "<p>Let \\(R\\) be a presheaf of commutative rings on \\(C\\). For a set presheaf \\(T\\), write \\(R[T]\\) for the pointwise free module presheaf, with basis vectors \\([t]\\). The functor \\(T\\mapsto R[T]\\) is strong monoidal for the pointwise cartesian product and tensor product over \\(R\\).</p>",
+    "proof": "<p>Use the <a href=\"#X007064N00011\">free tensor</a> and <a href=\"#X007064N00010\">free unit</a> isomorphisms. Their components are the <a href=\"#X007064N00012\">tensor</a> and <a href=\"#X007064N00013\">unit</a> comparisons for ordinary free modules. Naturality in either variable sends a generating pair to the pair obtained by applying the corresponding function. Associativity identifies both parenthesizations of a triple of basis vectors with the same ordered triple under reassociation. Each unit diagram deletes the singleton entry, sending the remaining generator to itself. These checks on generators suffice at each object, hence establish the presheaf identities.</p>"
+  },
+  {
+    "id": "X007064N00015",
+    "start": 223,
+    "end": 224,
+    "name": "PresheafOfModules.PullbackMonoidal.pf",
+    "kind": "Notation",
+    "title": "Pushforward along a functor of small categories",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(P\\) for the <a href=\"#X007064N00006\">pushforward</a> on module presheaves. Thus \\(P M(U)=M(FU)\\) with the action of \\(S(U)\\) via \\(\\phi_U\\). This notation keeps track of which scalar ring acts in the adjunction.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00016",
+    "start": 226,
+    "end": 227,
+    "name": "PresheafOfModules.PullbackMonoidal.pb",
+    "kind": "Notation",
+    "title": "Pullback on module presheaves",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Denote by \\(L\\) the pullback from \\(S\\)-module presheaves to \\(R\\)-module presheaves along this data. It is the left adjoint of the <a href=\"#X007064N00015\">pushforward</a>, so maps from \\(L M\\) can be described using \\(M\\) on \\(C\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00017",
+    "start": 229,
+    "end": 229,
+    "name": "PresheafOfModules.PullbackMonoidal.adj",
+    "kind": "Notation",
+    "title": "The pullback and pushforward adjunction",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Use the adjunction \\(L\\dashv P\\), with natural bijections \\(\\operatorname{Hom}_R(LM,N)\\simeq\\operatorname{Hom}_S(M,PN)\\). In particular the identity on \\(LM\\) gives the unit \\(v_M:M\\to PLM\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00018",
+    "start": 231,
+    "end": 231,
+    "name": "PresheafOfModules.PullbackMonoidal.gS",
+    "kind": "Notation",
+    "title": "Free representables on the source",
+    "body": "<p>Let \\(C\\) be a small category with commutative ring presheaf \\(S\\). For \\(U\\in C\\) put \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), the <a href=\"#X007064N00014\">free module presheaf</a> on the representable. Its generators at \\(W\\) are the arrows \\(W\\to U\\), allowing evaluation at \\(U\\) by the identity generator.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00019",
+    "start": 232,
+    "end": 232,
+    "name": "PresheafOfModules.PullbackMonoidal.gR",
+    "kind": "Notation",
+    "title": "Free representables on the target",
+    "body": "<p>Let \\(D\\) be a small category with commutative ring presheaf \\(R\\). For \\(V\\in D\\) write \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\). This <a href=\"#X007064N00014\">free module presheaf</a> uses the arrows \\(W\\to V\\) as generators at \\(W\\), so the coefficient ring there is \\(R(W)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00020",
+    "start": 234,
+    "end": 236,
+    "name": "PresheafOfModules.PullbackMonoidal.h₂",
+    "kind": "Notation",
+    "title": "Corepresenting sections of a pushforward",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. For \\(U\\in C\\), use \\(B_{FU}\\) to corepresent the functor \\(N\\mapsto\\operatorname{Hom}_S(A_U,PN)\\) on \\(R\\)-module presheaves, where \\(P\\) is <a href=\"#X007064N00015\">pushforward</a>.</p>",
+    "proof": "<p>A morphism from a <a href=\"#X007064N00018\">free representable</a> is determined by the image of the identity generator. Conversely a chosen section gives a morphism by restricting it along each arrow and extending linearly. Thus \\(\\operatorname{Hom}_S(A_U,PN)\\simeq PN(U)=N(FU)\\). Applying the same argument to <a href=\"#X007064N00019\">the target free representable</a> identifies this set with \\(\\operatorname{Hom}_R(B_{FU},N)\\). Both identifications commute with maps in \\(N\\), proving corepresentability.</p>"
+  },
+  {
+    "id": "X007064N00021",
+    "start": 238,
+    "end": 239,
+    "name": "PresheafOfModules.PullbackMonoidal.u₂",
+    "kind": "Definition",
+    "title": "The universal arrow for a free representable",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>. Define \\(u_U:A_U\\to P B_{FU}\\) for \\(U\\in C\\) as the image of \\(1_{B_{FU}}\\) under the <a href=\"#X007064N00020\">corepresenting bijection</a>. This arrow realizes the correspondence for any map \\(h:B_{FU}\\to N\\) by postcomposition with \\(P h\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00022",
+    "start": 242,
+    "end": 243,
+    "name": "PresheafOfModules.PullbackMonoidal.freeYonedaEquiv_apply'",
+    "kind": "Lemma",
+    "title": "Evaluation at the identity generator",
+    "body": "<p>For a small category \\(C\\), commutative ring presheaf \\(S\\), object \\(X\\in C\\) and \\(S\\)-module presheaf \\(M\\), the free Yoneda bijection sends \\(f:A_X\\to M\\) from the <a href=\"#X007064N00018\">free representable</a> to \\(f_X([1_X])\\in M(X)\\).</p>",
+    "proof": "<p>Under the free module adjunction the underlying natural transformation sends \\(a:W\\to X\\) to \\(f_W([a])\\). The Yoneda evaluation at the identity gives the displayed value.</p>"
+  },
+  {
+    "id": "X007064N00023",
+    "start": 246,
+    "end": 248,
+    "name": "PresheafOfModules.PullbackMonoidal.gS_map_freeMk_eq",
+    "kind": "Lemma",
+    "title": "Restriction of a source arrow generator",
+    "body": "<p>Let \\(S\\) be a commutative ring presheaf on a small category \\(C\\). For \\(a:W\\to U\\), \\(b:W'\\to W\\), restriction in the <a href=\"#X007064N00018\">source free representable</a> satisfies \\(A_U(b)[a]=[a b]\\).</p>",
+    "proof": "<p>The <a href=\"#X007064N00009\">free generator formula</a> applies the representable restriction to the indexing arrow. That restriction precomposes \\(a\\) by \\(b\\), giving the formula.</p>"
+  },
+  {
+    "id": "X007064N00024",
+    "start": 251,
+    "end": 253,
+    "name": "PresheafOfModules.PullbackMonoidal.gR_map_freeMk",
+    "kind": "Lemma",
+    "title": "Restriction of a target arrow generator",
+    "body": "<p>Let \\(R\\) be a commutative ring presheaf on a small category \\(D\\). Given \\(a:W\\to V\\) and \\(b:W'\\to W\\), the <a href=\"#X007064N00019\">target free representable</a> satisfies \\(B_V(b)[a]=[a b]\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X007064N00009\">restriction formula for free modules</a> to \\(\\operatorname{Hom}_D(-,V)\\). The image of \\(a\\) under its restriction is \\(a b\\), hence the image of the generator is \\([a b]\\).</p>"
+  },
+  {
+    "id": "X007064N00025",
+    "start": 257,
+    "end": 262,
+    "name": "PresheafOfModules.PullbackMonoidal.free_map_app_freeMk",
+    "kind": "Lemma",
+    "title": "Maps of free presheaves on generators",
+    "body": "<p>Let \\(T\\) be a commutative ring presheaf on a small category \\(E\\) and \\(\\psi:P\\to Q\\) a map of set presheaves. For \\(X\\in E\\) and \\(x\\in P(X)\\), the <a href=\"#X007064N00014\">free presheaf functor</a> gives \\(T[\\psi]_X([x])=[\\psi_X(x)]\\).</p>",
+    "proof": "<p>The component is the map of free \\(T(X)\\)-modules induced by the function \\(\\psi_X\\). Its defining linear extension sends the generator of \\(x\\) to the generator of its image.</p>"
+  },
+  {
+    "id": "X007064N00026",
+    "start": 266,
+    "end": 272,
+    "name": "PresheafOfModules.PullbackMonoidal.freeμIso_inv_app_freeMk",
+    "kind": "Lemma",
+    "title": "Splitting a pair generator",
+    "body": "<p>For a small category \\(E\\), commutative ring presheaf \\(T\\) and set presheaves \\(P,Q\\), the inverse <a href=\"#X007064N00011\">free tensor comparison</a> at \\(X\\) takes \\([(x,y)]\\), for \\((x,y)\\in P(X)\\times Q(X)\\), to \\([x]\\otimes_{T(X)}[y]\\).</p>",
+    "proof": "<p>By the <a href=\"#X007064N00012\">forward component formula</a>, this tensor maps to the given generator of the pair. Applying the inverse gives the claim.</p>"
+  },
+  {
+    "id": "X007064N00027",
+    "start": 276,
+    "end": 281,
+    "name": "PresheafOfModules.PullbackMonoidal.tensorHom_app_tmul",
+    "kind": "Lemma",
+    "title": "Tensoring morphisms on sections",
+    "body": "<p>Let \\(T\\) be a commutative ring presheaf on a small category \\(E\\), \\(f:M_1\\to M_2\\), \\(g:M_3\\to M_4\\) maps of \\(T\\)-module presheaves. At \\(X\\) and for \\(m\\in M_1(X)\\), \\(n\\in M_3(X)\\) one has \\((f\\otimes g)_X(m\\otimes n)=f_X(m)\\otimes g_X(n)\\), over \\(T(X)\\).</p>",
+    "proof": "<p>The tensor of presheaf maps is pointwise. Its component at \\(X\\) is induced by the balanced pairing \\((m,n)\\mapsto f_X(m)\\otimes g_X(n)\\), so evaluation at the pure tensor gives the formula.</p>"
+  },
+  {
+    "id": "X007064N00028",
+    "start": 285,
+    "end": 296,
+    "name": "PresheafOfModules.PullbackMonoidal.u₂_app_freeMk",
+    "kind": "Lemma",
+    "title": "The universal arrow on every basis vector",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Use the <a href=\"#X007064N00021\">universal maps</a> \\(u_U:A_U\\to P B_{FU}\\). For \\(a:W\\to U\\), one has \\((u_U)_W([a])=[F(a)]\\) in \\(B_{FU}(FW)\\).</p>",
+    "proof": "<p>By <a href=\"#X007064N00022\">evaluation at the identity</a> and the definition of \\(u_U\\), the image of \\([1_U]\\) is \\([1_{FU}]\\). The <a href=\"#X007064N00023\">source restriction</a> along \\(a\\) gives \\([a]\\). Naturality of \\(u_U\\) identifies its image with the <a href=\"#X007064N00024\">target restriction</a> of \\([1_{FU}]\\) along \\(F(a)\\), namely \\([F(a)]\\).</p>"
+  },
+  {
+    "id": "X007064N00029",
+    "start": 298,
+    "end": 313,
+    "name": "PresheafOfModules.PullbackMonoidal.e",
+    "kind": "Definition",
+    "title": "Pullback of a free representable",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Use the <a href=\"#X007064N00021\">universal maps</a> \\(u_U:A_U\\to P B_{FU}\\). Define \\(e_U:L A_U\\xrightarrow{\\sim}B_{FU}\\) by transposing \\(u_U\\) under the <a href=\"#X007064N00017\">adjunction</a>.</p>",
+    "proof": "<p>Let \\(v\\) be the adjunction unit. The <a href=\"#X007064N00020\">corepresenting bijection</a> gives a unique \\(b:B_{FU}\\to L A_U\\) with \\(P(b)u_U=v_{A_U}\\). Then \\(b e_U\\) has adjoint \\(P(b)u_U=v_{A_U}\\), as does \\(1_{L A_U}\\), so \\(b e_U=1\\). Conversely \\(P(e_U b)u_U=P(e_U)v_{A_U}=u_U\\) by transposition. By the same corepresenting bijection, \\(e_U b=1\\). This proves invertibility with the specified inverse.</p>"
+  },
+  {
+    "id": "X007064N00030",
+    "start": 315,
+    "end": 318,
+    "name": "PresheafOfModules.PullbackMonoidal.unit_comp_map_e_hom",
+    "kind": "Lemma",
+    "title": "The adjoint of the free representable comparison",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. With \\(v\\) the <a href=\"#X007064N00017\">adjunction unit</a> and \\(e_U\\) the <a href=\"#X007064N00029\">pullback comparison</a>, one has \\(P(e_U)v_{A_U}=u_U\\), the <a href=\"#X007064N00021\">universal arrow</a>.</p>",
+    "proof": "<p>The adjoint of \\(e_U\\) is the composite \\(P(e_U)v_{A_U}\\). Since \\(e_U\\) was obtained by inverse transposition of \\(u_U\\), this composite is \\(u_U\\).</p>"
+  },
+  {
+    "id": "X007064N00031",
+    "start": 320,
+    "end": 332,
+    "name": "PresheafOfModules.PullbackMonoidal.yonedaTensorIso",
+    "kind": "Definition",
+    "title": "Products of representable presheaves",
+    "body": "<p>Let \\(E\\) be a small category with finite products and \\(y\\) its Yoneda embedding. For \\(U,V\\in E\\), use the isomorphism \\(yU\\times yV\\simeq y(U\\times V)\\) sending \\((a:W\\to U,b:W\\to V)\\) to the paired arrow \\(\\langle a,b\\rangle\\).</p>",
+    "proof": "<p>Composing with the two projections recovers \\(a,b\\). Conversely an arrow to the product is uniquely determined by these composites. Thus the assignment is bijective at \\(W\\). Pairing commutes with precomposition by uniqueness, proving naturality.</p>"
+  },
+  {
+    "id": "X007064N00032",
+    "start": 334,
+    "end": 336,
+    "name": "PresheafOfModules.PullbackMonoidal.yonedaTensorIso_inv_app_apply",
+    "kind": "Lemma",
+    "title": "Recovering the two components of a product arrow",
+    "body": "<p>In a small category \\(E\\) with finite products let \\(c:W\\to U\\times V\\). At \\(W\\) the inverse <a href=\"#X007064N00031\">Yoneda product isomorphism</a> takes \\(c\\) to \\((p_1 c,p_2 c)\\) for the two projections \\(p_1,p_2\\).</p>",
+    "proof": "<p>The inverse is the function taking the two projections of the given arrow. Their pairing has the projections of \\(c\\), hence equals \\(c\\) by the product property.</p>"
+  },
+  {
+    "id": "X007064N00033",
+    "start": 338,
+    "end": 345,
+    "name": "PresheafOfModules.PullbackMonoidal.tensorUnitIso",
+    "kind": "Definition",
+    "title": "The terminal representable as tensor unit",
+    "body": "<p>In a small category \\(E\\) with finite products and terminal object \\(1_E\\), identify the tensor unit of set presheaves with \\(y(1_E)\\), where \\(y\\) denotes Yoneda.</p>",
+    "proof": "<p>The tensor unit is the singleton presheaf for the pointwise cartesian product. At any \\(W\\) send its sole element to the unique \\(W\\to1_E\\). The map back to the singleton is inverse by uniqueness. Precomposition preserves this unique arrow, giving naturality.</p>"
+  },
+  {
+    "id": "X007064N00034",
+    "start": 347,
+    "end": 348,
+    "name": "PresheafOfModules.PullbackMonoidal.j",
+    "kind": "Definition",
+    "title": "Pairing free source representables",
+    "body": "<p>Let \\(S\\) be a commutative ring presheaf on a small category \\(C\\) with finite products. For <a href=\"#X007064N00018\">free representables</a> \\(A_U,A_V\\) define \\(j_{U,V}:A_U\\otimes_S A_V\\xrightarrow{\\sim}A_{U\\times V}\\) by first using the <a href=\"#X007064N00011\">free tensor isomorphism</a> and then applying the free functor to the <a href=\"#X007064N00031\">Yoneda product isomorphism</a>. This sends \\([a]\\otimes[b]\\) to \\([\\langle a,b\\rangle]\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00035",
+    "start": 350,
+    "end": 351,
+    "name": "PresheafOfModules.PullbackMonoidal.j₀",
+    "kind": "Definition",
+    "title": "The source unit as a free representable",
+    "body": "<p>For a commutative ring presheaf \\(S\\) on a small category \\(C\\) with finite products, write \\(1_C\\) for its terminal object. Identify \\(S\\) with the <a href=\"#X007064N00018\">free representable</a> \\(A_{1_C}\\) by \\(j_0:S\\xrightarrow{\\sim}A_{1_C}\\). Compose the <a href=\"#X007064N00010\">free unit isomorphism</a> with the free image of the <a href=\"#X007064N00033\">terminal representable isomorphism</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00036",
+    "start": 353,
+    "end": 356,
+    "name": "PresheafOfModules.PullbackMonoidal.r",
+    "kind": "Definition",
+    "title": "Splitting a target representable over a product",
+    "body": "<p>Let \\(F:C\\to D\\) preserve finite products between small categories having them, and let \\(R\\) be a commutative ring presheaf on \\(D\\). For the <a href=\"#X007064N00019\">free representables</a> define \\(r_{U,V}:B_{F(U\\times V)}\\xrightarrow{\\sim}B_{FU}\\otimes_R B_{FV}\\). Apply free Yoneda to \\(F(U\\times V)\\simeq FU\\times FV\\), then use the free image of the inverse <a href=\"#X007064N00031\">Yoneda product identification</a> and the inverse <a href=\"#X007064N00011\">free tensor comparison</a>. This separates the two projected arrows.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00037",
+    "start": 358,
+    "end": 360,
+    "name": "PresheafOfModules.PullbackMonoidal.r₀",
+    "kind": "Definition",
+    "title": "The target unit from the image terminal object",
+    "body": "<p>Let \\(F:C\\to D\\) preserve finite products between small categories having them, and let \\(R\\) be a commutative ring presheaf on \\(D\\). Use \\(r_0:B_{F1_C}\\xrightarrow{\\sim} R\\) for the <a href=\"#X007064N00019\">target free representable</a> at the image of the terminal object. Apply free Yoneda to \\(F1_C\\simeq1_D\\), then use the inverse free image of the <a href=\"#X007064N00033\">terminal comparison</a> and the inverse <a href=\"#X007064N00010\">free unit comparison</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007064N00038",
+    "start": 364,
+    "end": 377,
+    "name": "PresheafOfModules.PullbackMonoidal.μ_app_tmul",
+    "kind": "Lemma",
+    "title": "The pushforward comparison on a pure tensor",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a>. For \\(R\\)-module presheaves \\(M,N\\), an object \\(W\\in C\\) and \\(m\\in M(FW)\\), \\(n\\in N(FW)\\), the lax tensor map at \\(W\\) sends \\(m\\otimes_{S(W)}n\\) to \\(m\\otimes_{R(FW)}n\\).</p>",
+    "proof": "<p>The <a href=\"#X007064N00006\">lax structure</a> comes from precomposition followed by restriction of scalars. The tensor comparison for precomposition is the identity. Thus the claimed component is precisely the <a href=\"#X007064N00004\">restriction of scalars tensor map</a> along \\(\\phi_W\\).</p>"
+  },
+  {
+    "id": "X007064N00039",
+    "start": 379,
+    "end": 395,
+    "name": "PresheafOfModules.PullbackMonoidal.keyL",
+    "kind": "Lemma",
+    "title": "Pairing the two universal arrows",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>, with lax tensor map \\(\\mu\\). Use the <a href=\"#X007064N00021\">universal maps</a> \\(u_U:A_U\\to P B_{FU}\\). For \\(U,V\\in C\\) put \\(W=U\\times V\\) with projections \\(p_1,p_2\\). Using the <a href=\"#X007064N00034\">source comparison</a> \\(j=j_{U,V}\\), the map \\(\\mu(u_U\\otimes u_V)j^{-1}\\) takes \\([1_W]\\) at \\(W\\) to \\([F p_1]\\otimes_{R(FW)}[F p_2]\\).</p>",
+    "proof": "<p>By <a href=\"#X007064N00032\">the projections formula</a>, <a href=\"#X007064N00025\">functoriality on generators</a> and <a href=\"#X007064N00026\">splitting the pair</a>, \\(j^{-1}\\) gives \\([p_1]\\otimes[p_2]\\). Now <a href=\"#X007064N00027\">tensor the two maps</a> and use their <a href=\"#X007064N00028\">generator formula</a>. The result is the indicated tensor over \\(S(W)\\), which the <a href=\"#X007064N00038\">lax tensor comparison</a> takes to the same tensor over \\(R(FW)\\).</p>"
+  },
+  {
+    "id": "X007064N00040",
+    "start": 397,
+    "end": 418,
+    "name": "PresheafOfModules.PullbackMonoidal.keyR",
+    "kind": "Lemma",
+    "title": "Projecting after the universal arrow",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>, with lax tensor map \\(\\mu\\). Use the <a href=\"#X007064N00021\">universal maps</a> \\(u_U:A_U\\to P B_{FU}\\). For \\(U,V\\in C\\) put \\(W=U\\times V\\) with projections \\(p_1,p_2\\). Using the <a href=\"#X007064N00036\">target comparison</a> \\(r=r_{U,V}\\), the composite \\(P(r)u_W\\) takes \\([1_W]\\) at \\(W\\) to \\([F p_1]\\otimes_{R(FW)}[F p_2]\\).</p>",
+    "proof": "<p>By the <a href=\"#X007064N00028\">generator formula</a>, \\(u_W\\) gives \\([1_{FW}]\\). The map \\(P(r)\\) evaluates \\(r\\) at \\(FW\\). Applying the product comparison to this generator gives the basis vector of \\(FW\\to FU\\times FV\\) by <a href=\"#X007064N00025\">free functoriality</a>. Its <a href=\"#X007064N00032\">two projections</a> are \\(F p_1,F p_2\\) by definition of the comparison. The <a href=\"#X007064N00026\">inverse free tensor map</a> gives the stated tensor.</p>"
+  },
+  {
+    "id": "X007064N00041",
+    "start": 420,
+    "end": 425,
+    "name": "PresheafOfModules.PullbackMonoidal.key_δ",
+    "kind": "Lemma",
+    "title": "Agreement of the two tensor comparisons",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>, with lax tensor map \\(\\mu\\). Use the <a href=\"#X007064N00021\">universal maps</a> \\(u_U:A_U\\to P B_{FU}\\). For \\(U,V\\in C\\) put \\(W=U\\times V\\) with projections \\(p_1,p_2\\). For the <a href=\"#X007064N00034\">source</a> and <a href=\"#X007064N00036\">target</a> isomorphisms \\(j,r\\), the following maps from \\(A_W\\) to \\(P(B_{FU}\\otimes_R B_{FV})\\) coincide</p><div class=\"formula\">\\[\\mu(u_U\\otimes u_V)j^{-1}=P(r)u_W.\\]</div>",
+    "proof": "<p>By <a href=\"#X007064N00022\">free Yoneda evaluation</a> it suffices to compare the images of the identity generator at \\(W\\). The <a href=\"#X007064N00039\">first computation</a> and <a href=\"#X007064N00040\">second computation</a> give exactly the same tensor of the two projected arrows. The bijection therefore gives equality of the morphisms.</p>"
+  },
+  {
+    "id": "X007064N00042",
+    "start": 427,
+    "end": 438,
+    "name": "PresheafOfModules.PullbackMonoidal.pullback_oplax_tensorator_comp",
+    "kind": "Lemma",
+    "title": "The oplax tensor map on free representables",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. For \\(U,V\\in C\\), let \\(j,r\\) be the <a href=\"#X007064N00034\">source</a> and <a href=\"#X007064N00036\">target</a> product comparisons and \\(e\\) the <a href=\"#X007064N00029\">free pullback isomorphisms</a>. The <a href=\"#X007064N00007\">oplax tensor map</a> satisfies</p><div class=\"formula\">\\[(e_U\\otimes e_V)\\delta_{A_U,A_V}=r e_{U\\times V}L(j).\\]</div>",
+    "proof": "<p>Transpose both sides under the <a href=\"#X007064N00017\">adjunction</a>. By construction of \\(\\delta\\), naturality of the lax tensor map \\(\\mu\\) and the <a href=\"#X007064N00030\">adjoints of the comparisons</a>, the left side transposes to \\(\\mu(u_U\\otimes u_V)\\). Naturality in both variables makes the right transpose \\(P(r)u_{U\\times V}j\\). They agree by the <a href=\"#X007064N00041\">comparison identity</a> composed with \\(j\\). Injectivity of transposition gives the formula.</p>"
+  },
+  {
+    "id": "X007064N00043",
+    "start": 440,
+    "end": 446,
+    "name": "PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator",
+    "kind": "Instance",
+    "title": "Invertibility for two free representables",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. For \\(U,V\\in C\\), the <a href=\"#X007064N00007\">oplax comparison</a> \\(\\delta_{A_U,A_V}:L(A_U\\otimes A_V)\\to LA_U\\otimes LA_V\\) is an isomorphism.</p>",
+    "proof": "<p>In the <a href=\"#X007064N00042\">comparison formula</a>, the right hand side is a composite of isomorphisms, since \\(L\\) preserves isomorphisms. The map \\(e_U\\otimes e_V\\) is invertible with inverse \\(e_U^{-1}\\otimes e_V^{-1}\\). Composing on the left by that inverse expresses \\(\\delta_{A_U,A_V}\\) as a composite of isomorphisms.</p>"
+  },
+  {
+    "id": "X007064N00044",
+    "start": 450,
+    "end": 460,
+    "name": "PresheafOfModules.PullbackMonoidal.isIso_app_of_freeYoneda",
+    "kind": "Lemma",
+    "title": "Detecting isomorphisms on free representables",
+    "body": "<p>Let \\(C\\) be a small category with a commutative ring presheaf \\(S\\). Suppose \\(H_1,H_2\\) from \\(S\\)-module presheaves to a category \\(\\mathcal B\\) preserve small colimits. If \\(\\tau:H_1\\to H_2\\) is natural and \\(\\tau_{A_U}\\) is invertible for every <a href=\"#X007064N00018\">free representable</a>, then \\(\\tau_M\\) is invertible for every \\(M\\).</p>",
+    "proof": "<p>For each \\(N\\), let \\(Q(N)\\) be the coproduct of \\(A_U\\) over all objects \\(U\\) and sections \\(x\\in N(U)\\). By the <a href=\"#X007064N00008\">preserved colimit criterion</a>, \\(\\tau\\) is invertible at \\(Q(N)\\). Map \\(Q(N)\\to N\\) by sending each identity generator to the corresponding section, using <a href=\"#X007064N00022\">free Yoneda</a>. This is surjective at each object since every section has its own summand. For \\(K=\\ker(Q(M)\\to M)\\) the analogous map \\(Q(K)\\to K\\) is also sectionwise surjective. Thus \\(M\\) is the cokernel of \\(Q(K)\\to K\\hookrightarrow Q(M)\\), computed sectionwise. This is the coequalizer of that composite and zero. Apply the same colimit criterion to this pair to conclude.</p>"
+  },
+  {
+    "id": "X007064N00045",
+    "start": 462,
+    "end": 462,
+    "name": "PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb",
+    "kind": "Instance",
+    "title": "Preservation of colimits by pullback",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. The functor \\(L\\) preserves all small colimits.</p>",
+    "proof": "<p>By the <a href=\"#X007064N00017\">adjunction</a>, maps from \\(L(\\operatorname{colim}M_j)\\) to any \\(N\\) correspond to maps from \\(\\operatorname{colim}M_j\\) to \\(PN\\). These are compatible families \\(M_j\\to PN\\), equivalently compatible families \\(LM_j\\to N\\). Naturality identifies the maps from the proposed colimit with the given cocone, proving the universal property.</p>"
+  },
+  {
+    "id": "X007064N00046",
+    "start": 464,
+    "end": 475,
+    "name": "PresheafOfModules.PullbackMonoidal.isIso_δ",
+    "kind": "Instance",
+    "title": "Invertibility of the tensor comparison for all modules",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Given \\(S\\)-module presheaves \\(M,N\\), the <a href=\"#X007064N00007\">oplax tensor map</a> \\(\\delta_{M,N}:L(M\\otimes_S N)\\to LM\\otimes_R LN\\) is invertible.</p>",
+    "proof": "<p>Tensoring with a fixed module presheaf on either side preserves small colimits. Indeed colimits and tensor products are computed objectwise, and the module tensor functors preserve colimits by tensor and Hom adjunction. Also <a href=\"#X007064N00045\">pullback preserves colimits</a>.</p><p>Fix \\(M=A_U\\) a free representable. Naturality of \\(\\delta\\) in \\(N\\) gives a transformation between colimit preserving functors. It is invertible on free representables by <a href=\"#X007064N00043\">the two generator case</a>, hence everywhere by <a href=\"#X007064N00044\">detection on free representables</a>. Now fix arbitrary \\(N\\) and regard \\(\\delta\\) as a transformation in \\(M\\). Its two functors again preserve colimits, and the first step gives invertibility on all \\(A_U\\). A second application of the detection result proves the assertion.</p>"
+  },
+  {
+    "id": "X007064N00047",
+    "start": 478,
+    "end": 491,
+    "name": "PresheafOfModules.PullbackMonoidal.keyL₀",
+    "kind": "Lemma",
+    "title": "The lax unit on the terminal generator",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume \\(C\\) has finite products and let \\(T\\) be terminal in \\(C\\). For the <a href=\"#X007064N00035\">source unit isomorphism</a> \\(j_0:S\\to A_T\\) and <a href=\"#X007064N00006\">lax pushforward unit</a> \\(\\varepsilon:S\\to PR\\), the map \\(\\varepsilon j_0^{-1}\\) takes \\([1_T]\\) at \\(T\\) to \\(1\\in R(FT)\\).</p>",
+    "proof": "<p>The inverse terminal representable identification sends \\(1_T\\) to the singleton. The inverse <a href=\"#X007064N00010\">free unit</a> then takes the corresponding generator to \\(1\\in S(T)\\). Precomposition has identity unit comparison, so \\(\\varepsilon_T=\\phi_T\\) by <a href=\"#X007064N00003\">restriction of scalars</a>, which preserves one.</p>"
+  },
+  {
+    "id": "X007064N00048",
+    "start": 493,
+    "end": 504,
+    "name": "PresheafOfModules.PullbackMonoidal.keyR₀",
+    "kind": "Lemma",
+    "title": "The target unit on the terminal generator",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>, and \\(T\\) terminal in \\(C\\). For \\(u_T\\) the <a href=\"#X007064N00021\">universal map</a> and \\(r_0\\) the <a href=\"#X007064N00037\">target unit comparison</a>, \\(P(r_0)u_T\\) sends \\([1_T]\\) at \\(T\\) to \\(1\\in R(FT)\\).</p>",
+    "proof": "<p>The <a href=\"#X007064N00028\">universal generator formula</a> first gives \\([1_{FT}]\\). The comparison \\(FT\\simeq1_D\\) carries the indexing arrow to the unique arrow \\(FT\\to1_D\\). The inverse <a href=\"#X007064N00033\">terminal representable identification</a> gives the singleton, whose basis vector the inverse <a href=\"#X007064N00010\">free unit map</a> sends to one.</p>"
+  },
+  {
+    "id": "X007064N00049",
+    "start": 506,
+    "end": 508,
+    "name": "PresheafOfModules.PullbackMonoidal.key_η",
+    "kind": "Lemma",
+    "title": "Agreement of the unit comparisons",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(A_U=S[\\operatorname{Hom}_C(-,U)]\\), \\(B_V=R[\\operatorname{Hom}_D(-,V)]\\) for the free representables. Let \\(P\\) be <a href=\"#X007064N00015\">pushforward</a>, and \\(T\\) terminal in \\(C\\). For the <a href=\"#X007064N00035\">source</a> and <a href=\"#X007064N00037\">target</a> unit comparisons \\(j_0,r_0\\), the universal map \\(u_T\\) and the lax unit \\(\\varepsilon:S\\to PR\\), one has \\(\\varepsilon j_0^{-1}=P(r_0)u_T\\).</p>",
+    "proof": "<p>Both maps have domain \\(A_T\\). Under <a href=\"#X007064N00022\">free Yoneda evaluation</a> each maps to one in \\(R(FT)\\) by the <a href=\"#X007064N00047\">source computation</a> and the <a href=\"#X007064N00048\">target computation</a>. The evaluation is injective, proving the identity.</p>"
+  },
+  {
+    "id": "X007064N00050",
+    "start": 510,
+    "end": 516,
+    "name": "PresheafOfModules.PullbackMonoidal.η_eq",
+    "kind": "Lemma",
+    "title": "Factoring the oplax unit",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. Let \\(T\\) be terminal in \\(C\\), and let \\(j_0,r_0\\) be the <a href=\"#X007064N00035\">source</a> and <a href=\"#X007064N00037\">target</a> unit comparisons. With \\(e_T\\) the <a href=\"#X007064N00029\">free representable comparison</a>, the oplax unit satisfies \\(\\eta:L S\\to R,\\quad\\eta=r_0e_T L(j_0)\\).</p>",
+    "proof": "<p>Under the <a href=\"#X007064N00017\">adjunction</a>, the oplax unit corresponds to the lax unit \\(\\varepsilon\\) by <a href=\"#X007064N00007\">construction</a>. Naturality and the <a href=\"#X007064N00030\">adjoint of the representable comparison</a> identify the transpose of \\(r_0 e_T L(j_0)\\) with \\(P(r_0)u_T j_0\\). This equals \\(\\varepsilon\\) by <a href=\"#X007064N00049\">agreement of unit comparisons</a>. The transposition bijection gives the equality.</p>"
+  },
+  {
+    "id": "X007064N00051",
+    "start": 518,
+    "end": 518,
+    "name": "PresheafOfModules.PullbackMonoidal.isIso_η",
+    "kind": "Instance",
+    "title": "Invertibility of the oplax unit",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. The <a href=\"#X007064N00007\">oplax unit</a> \\(\\eta:L S\\to R\\) is an isomorphism.</p>",
+    "proof": "<p>By the <a href=\"#X007064N00050\">unit factorization</a> it is the composite of the image under \\(L\\) of an isomorphism, a free representable comparison isomorphism and the target unit isomorphism. The first is invertible by functoriality and hence the composite is invertible.</p>"
+  },
+  {
+    "id": "X007064N00052",
+    "start": 520,
+    "end": 520,
+    "name": "PresheafOfModules.PullbackMonoidal.pullback_monoidal",
+    "kind": "Instance",
+    "title": "Strong monoidality from the oplax structure",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Write \\(P\\) for <a href=\"#X007064N00015\">pushforward</a> and \\(L\\) for <a href=\"#X007064N00016\">pullback</a>. The functor \\(L\\) carries a strong monoidal structure.</p>",
+    "proof": "<p>The <a href=\"#X007064N00007\">oplax structure</a> has invertible <a href=\"#X007064N00046\">tensor</a> and <a href=\"#X007064N00051\">unit</a> comparisons. Use their inverses for the lax comparisons. Inverting the oplax coherence diagrams gives the corresponding lax associativity and unit diagrams, and naturality is preserved by taking inverse isomorphisms. This gives the strong monoidal structure.</p>"
+  },
+  {
+    "id": "X007064N00053",
+    "start": 524,
+    "end": 528,
+    "name": "PresheafOfModules.pullback_monoidal'",
+    "kind": "Instance",
+    "title": "Monoidality of presheaf pullback",
+    "body": "<p>Let \\(F:C\\to D\\) be a functor of small categories and \\(\\phi:S\\to R\\circ F^{\\mathrm{op}}\\) a morphism of commutative ring presheaves on \\(C\\), with \\(R\\) on \\(D\\). Assume both categories have finite products and \\(F\\) preserves them. Pullback along the <a href=\"#X007064N00001\">underlying ring transformation</a> is strong monoidal on module presheaves.</p>",
+    "proof": "<p>This pullback is exactly the functor \\(L\\) of the <a href=\"#X007064N00017\">pullback adjunction</a>. The <a href=\"#X007064N00052\">strong monoidal construction</a> applies since the two small categories have finite products and \\(F\\) preserves them. It supplies the required structure on this functor.</p>"
+  }
+]
