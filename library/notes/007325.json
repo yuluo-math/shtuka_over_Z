@@ -1,0 +1,222 @@
+[
+  {
+    "id": "X007325N00001",
+    "start": 14,
+    "end": 17,
+    "name": "Hironaka.moveToFront",
+    "kind": "Definition",
+    "title": "Moving an entry to the front of a list",
+    "body": "<p>For a finite list \\(E\\) in any set and \\(j\\in\\mathbb N\\), index positions from zero. If \\(j&lt;|E|\\), form \\(M_j(E)\\) by deleting the occurrence at position \\(j\\) and prepending that entry to the remaining list. If \\(j\\geq |E|\\), set \\(M_j(E)=E\\). This singles out the chosen occurrence while keeping all other occurrences in their relative order.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007325N00002",
+    "start": 19,
+    "end": 21,
+    "name": "Hironaka.moveToFront_eq_cons",
+    "kind": "Theorem",
+    "title": "Head and tail after moving an entry",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. Write \\(E\\smallsetminus j\\) for deletion of position \\(j\\). Then the <a href=\"#X007325N00001\">reordered list</a> satisfies \\(M_j(E)=E_j::(E\\smallsetminus j)\\), where \\(::\\) prepends an entry.</p>",
+    "proof": "<p>The bound on \\(j\\) ensures that looking up the chosen position returns \\(E_j\\). The defining clause for an existing position prepends this value to the list obtained by erasing that position.</p>"
+  },
+  {
+    "id": "X007325N00003",
+    "start": 23,
+    "end": 26,
+    "name": "Hironaka.length_moveToFront",
+    "kind": "Theorem",
+    "title": "Moving an entry preserves length",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. Then the <a href=\"#X007325N00001\">reordered list</a> satisfies \\(|M_j(E)|=|E|\\).</p>",
+    "proof": "<p>In the <a href=\"#X007325N00002\">head and tail description</a>, deleting an existing position decreases the length by one. Prepending the chosen value adds exactly one, giving the original length.</p>"
+  },
+  {
+    "id": "X007325N00004",
+    "start": 28,
+    "end": 30,
+    "name": "Hironaka.divisorReductionDef3",
+    "kind": "Definition",
+    "title": "Original positions of the reordered entries",
+    "body": "<p>For each \\(j\\in\\mathbb N\\) define \\(f_j\\colon\\mathbb N\\to\\mathbb N\\) by</p><div class=\"formula\">\\[f_j(0)=j,\\qquad f_j(i+1)=\\begin{cases}i&amp;i&lt;j,\\\\ i+1&amp;i\\geq j.\\end{cases}\\]</div><p>When position \\(j\\) is <a href=\"#X007325N00001\">moved to the front</a>, this map recovers the original position of each entry from its new one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007325N00005",
+    "start": 32,
+    "end": 32,
+    "name": "Hironaka.frontIdx_zero",
+    "kind": "Theorem",
+    "title": "Original position of the new head",
+    "body": "<p>For every \\(j\\in\\mathbb N\\) the <a href=\"#X007325N00004\">index map</a> satisfies \\(f_j(0)=j\\).</p>",
+    "proof": "<p>Zero denotes the newly inserted first position. The defining clause at zero returns the selected index \\(j\\).</p>"
+  },
+  {
+    "id": "X007325N00006",
+    "start": 34,
+    "end": 34,
+    "name": "Hironaka.frontIdx_succ",
+    "kind": "Theorem",
+    "title": "Original positions along the new tail",
+    "body": "<p>For all \\(j,i\\in\\mathbb N\\) the <a href=\"#X007325N00004\">index map</a> satisfies \\(f_j(i+1)=i\\) if \\(i&lt;j\\) and \\(f_j(i+1)=i+1\\) otherwise.</p>",
+    "proof": "<p>The successor clause tests \\(i&lt;j\\) on the predecessor. Its two branches give \\(i\\) and \\(i+1\\) respectively, with equality \\(i=j\\) in the second branch.</p>"
+  },
+  {
+    "id": "X007325N00007",
+    "start": 36,
+    "end": 54,
+    "name": "Hironaka.frontIdx_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of the map to original positions",
+    "body": "<p>For every \\(j\\in\\mathbb N\\) the <a href=\"#X007325N00004\">index map</a> \\(f_j\\) is injective.</p>",
+    "proof": "<p>The <a href=\"#X007325N00005\">head</a> maps to \\(j\\). By the <a href=\"#X007325N00006\">tail formula</a> the inputs \\(1,\\ldots,j\\) map in order to \\(0,\\ldots,j-1\\) and inputs above \\(j\\) stay fixed. Each part is injective and the three images are pairwise disjoint, even when the middle interval is empty.</p>"
+  },
+  {
+    "id": "X007325N00008",
+    "start": 56,
+    "end": 62,
+    "name": "Hironaka.frontIdx_lt",
+    "kind": "Theorem",
+    "title": "Bounds on original positions",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. For \\(0\\leq i&lt;|E|\\) the <a href=\"#X007325N00004\">index map</a> satisfies \\(f_j(i)&lt;|E|\\).</p>",
+    "proof": "<p>If \\(i=0\\) the result is the bound on \\(j\\). Otherwise the <a href=\"#X007325N00006\">successor formula</a> gives either \\(i-1\\) or \\(i\\), both strictly below \\(|E|\\).</p>"
+  },
+  {
+    "id": "X007325N00009",
+    "start": 64,
+    "end": 85,
+    "name": "Hironaka.getElem_moveToFront",
+    "kind": "Theorem",
+    "title": "Reading the reordered list by original position",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. For every \\(i&lt;|M_j(E)|\\) the <a href=\"#X007325N00001\">reordered list</a> satisfies \\(M_j(E)_i=E_{f_j(i)}\\), where \\(f_j\\) is the <a href=\"#X007325N00004\">map to original positions</a>.</p>",
+    "proof": "<p>The <a href=\"#X007325N00003\">length equality</a> and <a href=\"#X007325N00008\">index bound</a> make the original lookup valid. At zero the <a href=\"#X007325N00002\">head formula</a> gives \\(E_j\\). At \\(i=h+1\\) the entry is position \\(h\\) in the list with position \\(j\\) deleted. This is \\(E_h\\) if \\(h&lt;j\\) and \\(E_{h+1}\\) if \\(h\\geq j\\). These are exactly the <a href=\"#X007325N00006\">tail values</a> prescribed by \\(f_j\\).</p>"
+  },
+  {
+    "id": "X007325N00010",
+    "start": 87,
+    "end": 87,
+    "name": "Hironaka.backIdx",
+    "kind": "Definition",
+    "title": "New positions of the original entries",
+    "body": "<p>To locate original positions after <a href=\"#X007325N00001\">moving position</a> \\(j\\in\\mathbb N\\) to the front, define \\(b_j\\colon\\mathbb N\\to\\mathbb N\\) by</p><div class=\"formula\">\\[b_j(i)=\\begin{cases}0&amp;i=j,\\\\ i+1&amp;i&lt;j,\\\\ i&amp;i&gt;j.\\end{cases}\\]</div><p>The selected entry goes first and the block preceding it moves one place to the right.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007325N00011",
+    "start": 89,
+    "end": 90,
+    "name": "Hironaka.backIdx_self",
+    "kind": "Theorem",
+    "title": "New position of the selected entry",
+    "body": "<p>For every \\(j\\in\\mathbb N\\) the <a href=\"#X007325N00010\">map to new positions</a> satisfies \\(b_j(j)=0\\).</p>",
+    "proof": "<p>The argument equals the chosen position, so the equality clause in the definition returns zero.</p>"
+  },
+  {
+    "id": "X007325N00012",
+    "start": 92,
+    "end": 95,
+    "name": "Hironaka.backIdx_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of the map to new positions",
+    "body": "<p>For every \\(j\\in\\mathbb N\\) the <a href=\"#X007325N00010\">map to new positions</a> \\(b_j\\) is injective.</p>",
+    "proof": "<p>The selected position alone maps to zero. Inputs below \\(j\\) increase by one and therefore have distinct images between one and \\(j\\). Inputs above \\(j\\) are unchanged. The ranges of the three cases are disjoint, proving injectivity.</p>"
+  },
+  {
+    "id": "X007325N00013",
+    "start": 97,
+    "end": 101,
+    "name": "Hironaka.backIdx_lt",
+    "kind": "Theorem",
+    "title": "Bounds on new positions",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. If \\(i&lt;|E|\\) then \\(b_j(i)&lt;|M_j(E)|\\) for the <a href=\"#X007325N00010\">map to new positions</a>.</p>",
+    "proof": "<p>The <a href=\"#X007325N00003\">length is unchanged</a>. If \\(i=j\\) the image is zero, strictly below the length since \\(j\\) exists. If \\(i&lt;j\\) then \\(i+1\\leq j&lt;|E|\\). If \\(i&gt;j\\) then \\(b_j(i)=i&lt;|E|\\).</p>"
+  },
+  {
+    "id": "X007325N00014",
+    "start": 103,
+    "end": 118,
+    "name": "Hironaka.getElem_eq_getElem_moveToFront",
+    "kind": "Theorem",
+    "title": "Reading the original list by new position",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. For each \\(i&lt;|E|\\) one has \\(E_i=M_j(E)_{b_j(i)}\\) with \\(b_j\\) the <a href=\"#X007325N00010\">map to new positions</a>.</p>",
+    "proof": "<p>The <a href=\"#X007325N00013\">new position is in range</a>. For \\(i&lt;j\\) it is \\(i+1\\), whose original position under \\(f_j\\) is \\(i\\). For \\(i=j\\) it is zero, with original position \\(j\\). For \\(i&gt;j\\) it is \\(i\\), with predecessor at least \\(j\\), so \\(f_j(i)=i\\). Thus the <a href=\"#X007325N00009\">lookup formula</a> gives \\(M_j(E)_{b_j(i)}=E_i\\) in each case.</p>"
+  },
+  {
+    "id": "X007325N00015",
+    "start": 120,
+    "end": 126,
+    "name": "Hironaka.mem_of_mem_moveToFront",
+    "kind": "Theorem",
+    "title": "Reordering introduces no new entries",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. If \\(D\\) occurs in the <a href=\"#X007325N00001\">reordered list</a> \\(M_j(E)\\), it occurs in \\(E\\).</p>",
+    "proof": "<p>Choose a position \\(i\\) of this occurrence. The <a href=\"#X007325N00009\">lookup formula</a> exhibits \\(D\\) as the entry of \\(E\\) at position \\(f_j(i)\\).</p>"
+  },
+  {
+    "id": "X007325N00016",
+    "start": 128,
+    "end": 132,
+    "name": "Hironaka.getElem?_eq_some_or_mem_eraseIdx",
+    "kind": "Theorem",
+    "title": "An occurrence after deleting one position",
+    "body": "<p>Let \\(a\\) occur in a finite list \\(L\\) and let \\(j\\in\\mathbb N\\). Either position \\(j\\) exists with value \\(a\\), or \\(a\\) occurs in the list obtained by deleting position \\(j\\), with deletion outside the list understood to do nothing.</p>",
+    "proof": "<p>Choose a position \\(i\\) carrying \\(a\\). If \\(i=j\\) we have the first alternative. Otherwise this occurrence survives deletion, at \\(i\\) when \\(i&lt;j\\) and at \\(i-1\\) when \\(i&gt;j\\). This gives the second alternative.</p>"
+  },
+  {
+    "id": "X007325N00017",
+    "start": 134,
+    "end": 142,
+    "name": "Hironaka.mem_moveToFront_of_mem",
+    "kind": "Theorem",
+    "title": "Every original entry occurs after reordering",
+    "body": "<p>Let \\(E\\) be a list with \\(0\\leq j&lt;|E|\\), indexed from zero. If \\(D\\) occurs in \\(E\\), it occurs in the <a href=\"#X007325N00001\">reordered list</a> \\(M_j(E)\\).</p>",
+    "proof": "<p>By the <a href=\"#X007325N00016\">deletion alternative</a>, either \\(D=E_j\\) or \\(D\\) remains after deletion of position \\(j\\). In the <a href=\"#X007325N00002\">head and tail description</a> these cases give membership in the head or the tail respectively.</p>"
+  },
+  {
+    "id": "X007325N00018",
+    "start": 144,
+    "end": 171,
+    "name": "Hironaka.chartData_reindex",
+    "kind": "Theorem",
+    "title": "Reindexing the labels of an étale chart",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\) and \\(U\\to\\mathbb A^m_k\\) an étale chart over \\(k\\) on an open \\(U\\subseteq X\\), with coordinates \\(t_h\\). Let \\(E,E^\\prime\\) be lists of ideals on \\(X\\) and \\(\\sigma\\colon\\mathbb N\\to\\mathbb N\\) injective with \\(\\sigma(i)&lt;|E|\\) and \\(E^\\prime_i=E_{\\sigma(i)}\\) for \\(i&lt;|E^\\prime|\\).</p><p>Suppose \\(a\\) assigns each natural number either a coordinate index or no label. Among positions of \\(E\\) no coordinate label occurs twice. An unlabeled position restricts to the unit ideal on \\(U\\), while label \\(h\\) means the restricted ideal is \\((t_h)\\). Then \\(a\\circ\\sigma\\) satisfies all three conditions for \\(E^\\prime\\) on the same chart.</p>",
+    "proof": "<p>If positions \\(i,j\\) of \\(E^\\prime\\) have the same coordinate label, then \\(\\sigma(i),\\sigma(j)\\) are valid positions of \\(E\\) carrying that label. Thus \\(\\sigma(i)=\\sigma(j)\\) and injectivity gives \\(i=j\\). For each \\(i\\) the equality \\(E^\\prime_i=E_{\\sigma(i)}\\) identifies the restricted ideals. Applying the original rule at \\(\\sigma(i)\\) gives the unit ideal for an unlabeled position and \\((t_h)\\) for label \\(h\\).</p>"
+  },
+  {
+    "id": "X007325N00019",
+    "start": 173,
+    "end": 193,
+    "name": "Hironaka.divisorReduction_lemma16",
+    "kind": "Theorem",
+    "title": "Putting one boundary divisor first",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(E\\) a list of ideals on \\(X\\) and \\(j&lt;|E|\\) a nonnegative index. Write \\(M_j(E)\\) for <a href=\"#X007325N00001\">moving that entry first</a>. If \\(E\\) satisfies the <a href=\"#X004661N00025\">global boundary coordinate condition</a>, then so does \\(M_j(E)\\).</p>",
+    "proof": "<p>Each member of the new list <a href=\"#X007325N00015\">occurs in the original</a>, so defines a smooth divisor. At any point take the chart for \\(E\\). The <a href=\"#X007325N00009\">lookup formula</a> gives the equality of entries along \\(f_j\\), with valid indices by <a href=\"#X007325N00003\">length preservation</a> and the <a href=\"#X007325N00008\">index bound</a>. Since \\(f_j\\) is <a href=\"#X007325N00007\">injective</a>, <a href=\"#X007325N00018\">reindexing the chart</a> replaces its labels \\(a\\) by \\(a\\circ f_j\\) and preserves all boundary equations.</p>"
+  },
+  {
+    "id": "X007325N00020",
+    "start": 195,
+    "end": 215,
+    "name": "Hironaka.divisorReduction_lemma17",
+    "kind": "Theorem",
+    "title": "Restoring the original boundary order",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(E\\) a list of ideals on \\(X\\) and \\(j&lt;|E|\\) a nonnegative index. Write \\(M_j(E)\\) for <a href=\"#X007325N00001\">moving that entry first</a>. If \\(M_j(E)\\) satisfies the <a href=\"#X004661N00025\">global boundary coordinate condition</a>, then so does \\(E\\).</p>",
+    "proof": "<p>Every member of \\(E\\) <a href=\"#X007325N00017\">occurs after reordering</a>, hence gives a smooth divisor. At any point take the chart for the reordered list. The <a href=\"#X007325N00014\">reverse lookup formula</a> identifies each original entry with its entry at <a href=\"#X007325N00013\">the valid new position</a> \\(b_j(i)\\). By <a href=\"#X007325N00012\">injectivity</a>, <a href=\"#X007325N00018\">chart reindexing</a> gives labels \\(a\\circ b_j\\) with the required equations and distinct coordinate labels.</p>"
+  },
+  {
+    "id": "X007325N00021",
+    "start": 217,
+    "end": 235,
+    "name": "Hironaka.divisorReduction_lemma11",
+    "kind": "Theorem",
+    "title": "Adapted center coordinates after reordering",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(E\\) a list of ideals on \\(X\\) and \\(j&lt;|E|\\) a nonnegative index. Write \\(M_j(E)\\) for <a href=\"#X007325N00001\">moving that entry first</a>. For an ideal \\(Z\\) on \\(X\\), the <a href=\"#X004661N00027\">adapted coordinate condition</a> for \\(Z,E\\) implies that for \\(Z,M_j(E)\\).</p>",
+    "proof": "<p>Fix \\(x\\in V(Z)\\) and a chart adapted to \\(Z,E\\) there. The <a href=\"#X007325N00009\">lookup formula</a> gives the equality of entries along \\(f_j\\), with valid indices by <a href=\"#X007325N00003\">length preservation</a> and the <a href=\"#X007325N00008\">index bound</a>. Since \\(f_j\\) is <a href=\"#X007325N00007\">injective</a>, <a href=\"#X007325N00018\">reindexing the chart</a> replaces its labels \\(a\\) by \\(a\\circ f_j\\) and preserves all boundary equations. The coordinate subset generating \\(Z\\) is unchanged, so this chart is adapted to the new list at \\(x\\).</p>"
+  },
+  {
+    "id": "X007325N00022",
+    "start": 237,
+    "end": 251,
+    "name": "Hironaka.divisorReduction_lemma12",
+    "kind": "Theorem",
+    "title": "Adapted center coordinates in the original order",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(E\\) a list of ideals on \\(X\\) and \\(j&lt;|E|\\) a nonnegative index. Write \\(M_j(E)\\) for <a href=\"#X007325N00001\">moving that entry first</a>. For an ideal \\(Z\\) on \\(X\\), the <a href=\"#X004661N00027\">adapted coordinate condition</a> for \\(Z,M_j(E)\\) implies that for \\(Z,E\\).</p>",
+    "proof": "<p>At each \\(x\\in V(Z)\\) choose the given chart adapted to \\(Z,M_j(E)\\). The <a href=\"#X007325N00014\">reverse lookup formula</a> identifies each original entry with its entry at <a href=\"#X007325N00013\">the valid new position</a> \\(b_j(i)\\). By <a href=\"#X007325N00012\">injectivity</a>, <a href=\"#X007325N00018\">chart reindexing</a> gives labels \\(a\\circ b_j\\) with the required equations and distinct coordinate labels. The same subset of coordinates still cuts out \\(Z\\), proving the required condition for \\(Z,E\\).</p>"
+  }
+]

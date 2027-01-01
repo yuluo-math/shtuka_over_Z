@@ -1,0 +1,162 @@
+[
+  {
+    "id": "X016568N00001",
+    "start": 15,
+    "end": 15,
+    "name": "Hironaka.shiftIdx",
+    "kind": "Definition",
+    "title": "Indices after deletion",
+    "body": "<p>For \\(j,i\\in\\mathbb N\\) define \\(s_j(i)=i\\) for \\(i&lt;j\\) and \\(s_j(i)=i+1\\) for \\(i\\ge j\\). This recovers the old position of an entry in a list after deletion of the entry at position \\(j\\), numbering from zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016568N00002",
+    "start": 17,
+    "end": 19,
+    "name": "Hironaka.shiftIdx_ne",
+    "kind": "Theorem",
+    "title": "The index shift avoids the deleted position",
+    "body": "<p>For all \\(j,i\\in\\mathbb N\\), the <a href=\"#X016568N00001\">shift</a> satisfies \\(s_j(i)\\ne j\\).</p>",
+    "proof": "<p>If \\(i&lt;j\\), the shifted value is \\(i&lt;j\\). Otherwise it is \\(i+1&gt;j\\).</p>"
+  },
+  {
+    "id": "X016568N00003",
+    "start": 21,
+    "end": 23,
+    "name": "Hironaka.shiftIdx_inj",
+    "kind": "Theorem",
+    "title": "Injectivity of the index shift",
+    "body": "<p>For \\(j,i,i'\\in\\mathbb N\\), \\(s_j(i)=s_j(i')\\) implies \\(i=i'\\) for the <a href=\"#X016568N00001\">shift</a>.</p>",
+    "proof": "<p>The images of the two branches lie strictly below and strictly above \\(j\\), respectively. Equal values must come from the same branch. On the first the map is the identity, and on the second equality of successors implies equality of the inputs.</p>"
+  },
+  {
+    "id": "X016568N00004",
+    "start": 25,
+    "end": 30,
+    "name": "Hironaka.getElem_eraseIdx_shiftIdx",
+    "kind": "Theorem",
+    "title": "Reading an entry after deletion",
+    "body": "<p>Let \\(L\\) be a list in any set and \\(L^{\\widehat j}\\) the result of deleting position \\(j\\in\\mathbb N\\), with no change if \\(j\\) is out of range. For \\(i&lt;|L^{\\widehat j}|\\) with \\(s_j(i)&lt;|L|\\), one has \\((L^{\\widehat j})_i=L_{s_j(i)}\\).</p>",
+    "proof": "<p>The first \\(j\\) positions, when present, retain their entries. All remaining entries in the shortened list have moved forward by one place, so for \\(i\\ge j\\) the old position is \\(i+1\\). These are the two cases of the <a href=\"#X016568N00001\">index shift</a>.</p>"
+  },
+  {
+    "id": "X016568N00005",
+    "start": 32,
+    "end": 33,
+    "name": "Hironaka.complInv",
+    "kind": "Definition",
+    "title": "Partial inverse for surviving coordinates",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. To index coordinates after setting those in \\(S\\) to zero, define \\(b_S(s)\\) for \\(s\\in[m]\\) to be absent if \\(s\\in S\\), and otherwise to be a choice of \\(u\\) with \\(e_S(u)=s\\). The latter exists by <a href=\"#X012027N00005\">coverage of the complement</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016568N00006",
+    "start": 35,
+    "end": 40,
+    "name": "Hironaka.mem_of_complInv_eq_none",
+    "kind": "Theorem",
+    "title": "Missing inverse indices belong to the deleted set",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. If the <a href=\"#X016568N00005\">partial inverse</a> has no value at \\(s\\in[m]\\), then \\(s\\in S\\).</p>",
+    "proof": "<p>If \\(s\\notin S\\), the complement enumeration has a preimage of \\(s\\). The definition returns such an index, contradicting absence.</p>"
+  },
+  {
+    "id": "X016568N00007",
+    "start": 42,
+    "end": 53,
+    "name": "Hironaka.complEmb_of_complInv_eq_some",
+    "kind": "Theorem",
+    "title": "Recovering a surviving coordinate",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. If the <a href=\"#X016568N00005\">partial inverse</a> takes value \\(u\\) at \\(s\\in[m]\\), then \\(e_S(u)=s\\).</p>",
+    "proof": "<p>A value cannot occur for \\(s\\in S\\). Outside \\(S\\), the value was chosen with image \\(s\\), and by the hypothesis this value is \\(u\\).</p>"
+  },
+  {
+    "id": "X016568N00008",
+    "start": 55,
+    "end": 57,
+    "name": "Hironaka.transportIdx",
+    "kind": "Definition",
+    "title": "Transporting a partial coordinate assignment",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. Let \\(j\\in\\mathbb N\\) and let \\(a\\) assign to each natural number either an index in \\([m]\\) or no value. To account for deleting position \\(j\\) and the coordinates in \\(S\\), define \\(a'(i)\\) by first reading \\(a(s_j(i))\\) with the <a href=\"#X016568N00001\">position shift</a>. If there is no value, leave \\(a'(i)\\) unassigned. If the value is \\(s\\), use the <a href=\"#X016568N00005\">partial inverse</a> \\(b_S(s)\\), including the possibility of no value.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016568N00009",
+    "start": 59,
+    "end": 71,
+    "name": "Hironaka.transportIdx_some",
+    "kind": "Theorem",
+    "title": "Reading a transported coordinate",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. Let \\(j\\in\\mathbb N\\) and let \\(a\\) assign to each natural number either an index in \\([m]\\) or no value. If the <a href=\"#X016568N00008\">transported assignment</a> takes value \\(u\\) at \\(i\\), then \\(a(s_j(i))=e_S(u)\\).</p>",
+    "proof": "<p>The shifted assignment must take some value \\(s\\), since otherwise the transport has none. Now \\(b_S(s)=u\\), so <a href=\"#X016568N00007\">recovery of a surviving coordinate</a> gives \\(s=e_S(u)\\).</p>"
+  },
+  {
+    "id": "X016568N00010",
+    "start": 73,
+    "end": 83,
+    "name": "Hironaka.transportIdx_none",
+    "kind": "Theorem",
+    "title": "Two causes of an unassigned transported position",
+    "body": "<p>For \\(m\\in\\mathbb N\\) write \\([m]=\\{0,\\ldots,m-1\\}\\). Let \\(S\\subseteq[m]\\), and let \\(e_S:[m-|S|]\\to[m]\\) be the <a href=\"#X012027N00003\">enumeration of the complement</a>. Let \\(j\\in\\mathbb N\\) and let \\(a\\) assign to each natural number either an index in \\([m]\\) or no value. If the <a href=\"#X016568N00008\">transported assignment</a> has no value at \\(i\\), then \\(a(s_j(i))\\) is unassigned or is some \\(s\\in S\\).</p>",
+    "proof": "<p>Inspect \\(a(s_j(i))\\). Absence gives the first possibility. For a value \\(s\\), its partial inverse must be absent, so \\(s\\in S\\) by the <a href=\"#X016568N00006\">missing inverse criterion</a>.</p>"
+  },
+  {
+    "id": "X016568N00011",
+    "start": 85,
+    "end": 103,
+    "name": "Hironaka.charts_lemma7",
+    "kind": "Theorem",
+    "title": "A chart criterion for simple normal crossings",
+    "body": "<p>Let \\(q:Y\\to\\operatorname{Spec}k\\) for a field \\(k\\), and \\(L\\) a list of ideal sheaves. Suppose each point admits an open neighborhood with an étale chart over \\(k\\) and an assignment of coordinates to some list positions, distinct on assigned positions. Assume every unassigned entry restricts to the unit ideal and every assigned one to the ideal of its coordinate. Then \\(L\\) satisfies the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(q\\).</p>",
+    "proof": "<p>These data give the <a href=\"#X004661N00032\">pointwise chart condition</a>. For each member of \\(L\\), fix one of its positions. On every supplied chart this ideal is either unit or defined by a single chart coordinate. Thus the <a href=\"#X014218N00024\">smooth divisor criterion</a> shows it is an effective Cartier divisor smooth over \\(k\\). These two assertions together give the <a href=\"#X004661N00026\">full condition</a>.</p>"
+  },
+  {
+    "id": "X016568N00012",
+    "start": 105,
+    "end": 183,
+    "name": "Hironaka.exists_chart_comap_subschemeι_eraseIdx",
+    "kind": "Theorem",
+    "title": "An adapted chart on a boundary member",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) for a field \\(k\\), and let \\(E\\) be an ordered list of ideal sheaves satisfying the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(p\\). For \\(j&lt;|E|\\), put \\(i:D=V(E_j)\\hookrightarrow X\\) and let \\(F\\) be the ordered list obtained by erasing position \\(j\\) and extending the remaining ideals along \\(i\\). For any \\(z\\in D\\) there is an étale chart over \\(k\\) on a neighborhood of \\(z\\) with distinct coordinates assigned to some positions of \\(F\\). Each unassigned entry restricts to the unit ideal and each assigned one to the corresponding coordinate ideal.</p>",
+    "proof": "<p>Choose a <a href=\"#X004661N00033\">simultaneous chart</a> around \\(x=i(z)\\) with dimension \\(m\\) and partial assignment \\(a\\). Because \\(x\\in\\operatorname{Supp} E_j\\), the position \\(j\\) cannot be unassigned, as that would make \\(E_j\\) unit on this neighborhood. Write \\(a(j)=t\\). Shrink to an affine open \\(V\\) about \\(x\\) in the chart. Both <a href=\"#X014218N00003\">unit</a> and <a href=\"#X014218N00002\">coordinate ideal restrictions</a> persist. In particular \\(E_j|_V\\) is cut out by coordinate \\(t\\).</p><p>Use the <a href=\"#X012027N00043\">chart restricted to the subscheme</a> on \\(i^{-1}V\\) of dimension \\(m-1\\), enumerating the coordinates other than \\(t\\) by \\(e_{\\{t\\}}\\). Use the <a href=\"#X016568N00008\">transported assignment</a> for \\(S=\\{t\\}\\). Since \\(F\\) has length \\(|E|-1\\), every position \\(r\\) in it has \\(s_j(r)&lt;|E|\\), and its entry is the extension of \\(E_{s_j(r)}\\) by the <a href=\"#X016568N00004\">deletion formula</a>. If two positions receive the same new coordinate, their old positions had the <a href=\"#X016568N00009\">same original coordinate</a>. They coincide by the old chart condition and <a href=\"#X016568N00003\">injectivity of the shift</a>.</p><p>If a position is unassigned, its old position was <a href=\"#X016568N00010\">unassigned or assigned the deleted coordinate</a>. The latter would force that old position to be \\(j\\), <a href=\"#X016568N00002\">excluded by the shift</a>. Thus <a href=\"#X012027N00050\">extension preserves the unit restriction</a>. Finally if a position receives \\(u\\), the original coordinate was \\(e_{\\{t\\}}(u)\\). The <a href=\"#X012027N00049\">coordinate restriction formula</a> therefore gives the ideal of \\(u\\) in the restricted chart.</p>"
+  },
+  {
+    "id": "X016568N00013",
+    "start": 185,
+    "end": 192,
+    "name": "Hironaka.charts_lemma5",
+    "kind": "Theorem",
+    "title": "Restriction of the remaining boundary to one member",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) for a field \\(k\\), and let \\(E\\) be an ordered list of ideal sheaves satisfying the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(p\\). For \\(j&lt;|E|\\), put \\(i:D=V(E_j)\\hookrightarrow X\\) and let \\(F\\) be the ordered list obtained by erasing position \\(j\\) and extending the remaining ideals along \\(i\\). Then \\(F\\) satisfies the simple normal crossings condition over \\(k\\) via \\(pi\\).</p>",
+    "proof": "<p>The <a href=\"#X016568N00012\">restricted chart construction</a> provides a simultaneous chart with the required coordinate and unit ideal formulas at every point of \\(D\\). Apply the <a href=\"#X016568N00011\">chart criterion</a> to \\(F\\) and \\(pi\\).</p>"
+  },
+  {
+    "id": "X016568N00014",
+    "start": 194,
+    "end": 210,
+    "name": "Hironaka.charts_lemma10",
+    "kind": "Theorem",
+    "title": "Initial segments of a normal crossings boundary",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) for a field \\(k\\), and let \\(E\\) be an ordered list of ideal sheaves satisfying the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(p\\). For every \\(n\\in\\mathbb N\\), the first \\(\\min(n,|E|)\\) entries of \\(E\\) satisfy the same condition.</p>",
+    "proof": "<p>Each retained member is still a smooth divisor since it already occurs in \\(E\\). At each point take the <a href=\"#X004661N00033\">chart for the full list</a>. Restrict its assignment to positions in the initial segment. Their entries have the same indices in \\(E\\), so the distinctness, unit and coordinate conditions remain true. Apply the <a href=\"#X004661N00026\">two-part criterion</a>.</p>"
+  },
+  {
+    "id": "X016568N00015",
+    "start": 212,
+    "end": 218,
+    "name": "Hironaka.charts_lemma6",
+    "kind": "Theorem",
+    "title": "Restriction to a specified member ideal",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) for a field \\(k\\), and let \\(E\\) be an ordered list of ideal sheaves satisfying the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(p\\). Let \\(j&lt;|E|\\) and let \\(H\\) be an ideal sheaf with \\(E_j=H\\). On \\(V(H)\\), the list obtained by deleting position \\(j\\) and extending the other ideals along \\(V(H)\\hookrightarrow X\\) has simple normal crossings over \\(k\\).</p>",
+    "proof": "<p>Use \\(H=E_j\\) to identify both closed subschemes, their inclusions and the extensions along them. The result is <a href=\"#X016568N00013\">restriction to the indexed member</a>.</p>"
+  },
+  {
+    "id": "X016568N00016",
+    "start": 220,
+    "end": 225,
+    "name": "Hironaka.charts_lemma11",
+    "kind": "Theorem",
+    "title": "Initial segments after restriction to a member",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) for a field \\(k\\), and let \\(E\\) be an ordered list of ideal sheaves satisfying the <a href=\"#X004661N00025\">simple normal crossings condition</a> for \\(p\\). For \\(j&lt;|E|\\), put \\(i:D=V(E_j)\\hookrightarrow X\\) and let \\(F\\) be the ordered list obtained by erasing position \\(j\\) and extending the remaining ideals along \\(i\\). For every \\(n\\in\\mathbb N\\) the first \\(\\min(n,|F|)\\) entries of \\(F\\) have simple normal crossings over \\(k\\) via \\(pi\\).</p>",
+    "proof": "<p>By <a href=\"#X016568N00013\">restriction to a boundary member</a>, \\(F\\) has simple normal crossings on \\(D\\). Apply <a href=\"#X016568N00014\">preservation under taking an initial segment</a> to this list and \\(n\\).</p>"
+  }
+]

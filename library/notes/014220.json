@@ -1,0 +1,362 @@
+[
+  {
+    "id": "X014220N00001",
+    "start": 23,
+    "end": 23,
+    "name": "Hironaka.shiftIndex",
+    "kind": "Definition",
+    "title": "Extending a reindexing past a new first entry",
+    "body": "<p>For \\(f:\\mathbb N\\to\\mathbb N\\), define \\(f^+(0)=0\\) and \\(f^+(i+1)=f(i)+1\\) for each \\(i\\in\\mathbb N\\). This keeps the first position fixed when a reindexed list acquires a new initial entry.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X014220N00002",
+    "start": 25,
+    "end": 25,
+    "name": "Hironaka.swapIndex",
+    "kind": "Definition",
+    "title": "Interchanging the first two positions",
+    "body": "<p>Define \\(s:\\mathbb N\\to\\mathbb N\\) by \\(s(0)=1\\), \\(s(1)=0\\) and \\(s(i)=i\\) for \\(i\\ge2\\). It reindexes a list when its first two entries are interchanged.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X014220N00003",
+    "start": 27,
+    "end": 42,
+    "name": "Hironaka.shiftIndex_injective",
+    "kind": "Theorem",
+    "title": "Injectivity after adjoining a first position",
+    "body": "<p>For an injective \\(f:\\mathbb N\\to\\mathbb N\\), its <a href=\"#X014220N00001\">shifted reindexing</a> \\(f^+\\) is injective.</p>",
+    "proof": "<p>The only index with image zero is zero. If \\(f^+(i+1)=f^+(j+1)\\), cancellation of one gives \\(f(i)=f(j)\\), hence \\(i=j\\) by injectivity.</p>"
+  },
+  {
+    "id": "X014220N00004",
+    "start": 44,
+    "end": 47,
+    "name": "Hironaka.swapIndex_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of the first transposition",
+    "body": "<p>The <a href=\"#X014220N00002\">interchange</a> \\(s\\) of positions zero and one is injective on \\(\\mathbb N\\).</p>",
+    "proof": "<p>One has \\(s(s(0))=0\\), \\(s(s(1))=1\\), and \\(s(s(i))=i\\) for \\(i\\ge2\\) since those indices are fixed. Applying \\(s\\) to equal images therefore yields equal inputs.</p>"
+  },
+  {
+    "id": "X014220N00005",
+    "start": 49,
+    "end": 85,
+    "name": "Hironaka.exists_injective_reindex_of_perm",
+    "kind": "Theorem",
+    "title": "An injective reindexing for a permutation of lists",
+    "body": "<p>Let \\(L'\\) be a permutation of a finite list \\(L\\) in a set \\(A\\). Use zero-based indices and give out-of-range entries a common extra value \\(\\bot\\notin A\\). There is an injection \\(f:\\mathbb N\\to\\mathbb N\\) such that \\(L'_i=L_{f(i)}\\) for all \\(i\\in\\mathbb N\\).</p>",
+    "proof": "<p>Induct on the generation of permutations by the empty permutation, adjoining a common first entry, swapping the first two entries and composing. For empty lists take the identity. When adjoining the same entry, use the <a href=\"#X014220N00003\">shifted injection</a>. It matches the new initial entries, and at each successor the desired equality reduces to the old one. For the swap take the <a href=\"#X014220N00004\">first transposition</a>, which leaves all later positions unchanged. For \\(L\\) permuted to \\(M\\) and then to \\(L'\\) with injections \\(f_1,f_2\\), take \\(f_1\\circ f_2\\). This is injective and \\(L'_i=M_{f_2(i)}=L_{f_1(f_2(i))}\\), also at missing entries.</p>"
+  },
+  {
+    "id": "X014220N00006",
+    "start": 87,
+    "end": 112,
+    "name": "Hironaka.coordinates_lemma23",
+    "kind": "Theorem",
+    "title": "The local boundary condition is invariant under permutation",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be a scheme over a field and let \\(E'\\) be a permutation of a list \\(E\\) of ideal sheaves on \\(X\\). For \\(x\\in X\\), if \\(E\\) satisfies the <a href=\"#X004661N00024\">local boundary coordinate condition</a> at \\(x\\), so does \\(E'\\).</p>",
+    "proof": "<p>Choose an <a href=\"#X014220N00005\">injective reindexing</a> \\(f\\). For each valid position \\(i\\) in \\(E'\\), \\(f(i)\\) is valid in \\(E\\), since otherwise a present entry would equal a missing entry. Thus \\(E'_i=E_{f(i)}\\). Keep the chart witnessing the condition for \\(E\\) and replace its partial labeling \\(a\\) by \\(a\\circ f\\). If two positions receive the same coordinate, injectivity of the old labeling on assigned values gives equality of their images under \\(f\\), hence equality of the positions. Unassigned entries restrict to the unit ideal and assigned ones to their coordinate ideals by the entry equalities. This gives the required chart.</p>"
+  },
+  {
+    "id": "X014220N00007",
+    "start": 114,
+    "end": 119,
+    "name": "Hironaka.coordinates_lemma31",
+    "kind": "Theorem",
+    "title": "Normal crossings under boundary permutation",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be a scheme over a field and let \\(E'\\) be a permutation of a list \\(E\\) of ideal sheaves on \\(X\\). If \\(E\\) satisfies the <a href=\"#X004661N00025\">simple normal crossings condition</a> over \\(k\\), then \\(E'\\) does also.</p>",
+    "proof": "<p>By the <a href=\"#X004661N00026\">normal crossings criterion</a>, each member of \\(E\\) is a smooth divisor and the local boundary coordinate condition holds at every point. Permutation preserves membership, so every member of \\(E'\\) is still a smooth divisor. Apply <a href=\"#X014220N00006\">local permutation invariance</a> at each point and use the criterion for \\(E'\\).</p>"
+  },
+  {
+    "id": "X014220N00008",
+    "start": 121,
+    "end": 219,
+    "name": "Hironaka.exists_index_map_of_perm",
+    "kind": "Theorem",
+    "title": "Reindexing the valid positions of a list",
+    "body": "<p>If a list \\(L'\\) is a permutation of \\(L\\), there exists \\(g:\\mathbb N\\to\\mathbb N\\) mapping every \\(i&lt;|L'|\\) to \\(g(i)&lt;|L|\\) with \\(L_{g(i)}=L'_i\\), and injective on the range \\(0\\le i&lt;|L'|\\).</p>",
+    "proof": "<p>Take the <a href=\"#X014220N00005\">injection matching entries</a> on all natural numbers. For \\(i&lt;|L'|\\) its matching entry in \\(L\\) cannot be the extra missing value, hence \\(g(i)&lt;|L|\\) and the actual entries agree. Global injectivity implies injectivity on the indicated range.</p>"
+  },
+  {
+    "id": "X014220N00009",
+    "start": 221,
+    "end": 241,
+    "name": "Hironaka.coordinates_lemma16",
+    "kind": "Theorem",
+    "title": "Center coordinates under boundary permutation",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be a scheme over a field and let \\(E'\\) be a permutation of a list \\(E\\) of ideal sheaves on \\(X\\). Let \\(Z\\) be an ideal sheaf on \\(X\\). If \\(Z\\) satisfies the <a href=\"#X004661N00027\">center coordinate condition</a> with \\(E\\), then it satisfies it with \\(E'\\).</p>",
+    "proof": "<p>Take a <a href=\"#X014220N00008\">map of valid positions</a> \\(g\\) from \\(E'\\) to \\(E\\). At any point in the zero set of \\(Z\\), use the given chart with label function \\(a\\) and center index set \\(S\\). Give the permuted list labels \\(a(g(i))\\). Equality of two assigned coordinates implies equality of the corresponding old positions and hence of the new ones by injectivity. The unit and coordinate ideal identities hold because \\(E'_i=E_{g(i)}\\). The center still has its original coordinate ideal indexed by \\(S\\). This works at each required point.</p>"
+  },
+  {
+    "id": "X014220N00010",
+    "start": 249,
+    "end": 253,
+    "name": "Hironaka.ker_ideal_eq_ker_appLE",
+    "kind": "Theorem",
+    "title": "Kernel ideals on affine opens",
+    "body": "<p>Let \\(f:A\\to B\\) be a quasi-compact morphism of schemes. For every affine open \\(U\\subseteq B\\), the ideal of the kernel sheaf of \\(f\\) on \\(U\\) is the kernel of \\(\\Gamma(U,\\mathcal O_B)\\to\\Gamma(f^{-1}U,\\mathcal O_A)\\).</p>",
+    "proof": "<p>For a quasi-compact morphism its kernel ideal sheaf is computed on affine opens by the kernels of pullback on sections. Taking the entire inverse image as target open involves only identity restriction, giving the indicated homomorphism.</p>"
+  },
+  {
+    "id": "X014220N00011",
+    "start": 255,
+    "end": 259,
+    "name": "Hironaka.ker_appLE_congr",
+    "kind": "Theorem",
+    "title": "Kernels for equal source opens",
+    "body": "<p>For a map \\(f:A\\to B\\) of schemes and opens \\(U\\subseteq B\\), \\(V\\subseteq f^{-1}U\\), write \\(f^*_{U,V}\\) for pullback of sections on \\(U\\) followed by restriction to \\(V\\). If \\(V_1,V_2\\subseteq f^{-1}U\\) are equal, then \\(\\ker f^*_{U,V_1}=\\ker f^*_{U,V_2}\\).</p>",
+    "proof": "<p>Replace \\(V_2\\) by \\(V_1\\). The two restrictions from \\(f^{-1}U\\) are now the same map, so their composites with pullback have the same kernel.</p>"
+  },
+  {
+    "id": "X014220N00012",
+    "start": 261,
+    "end": 294,
+    "name": "Hironaka.ker_ideal_eq_comap",
+    "kind": "Theorem",
+    "title": "The ideal of a composite closed immersion",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). For affine \\(U\\subseteq P\\) let \\(\\pi:\\Gamma(U,\\mathcal O_P)\\to\\Gamma(i^{-1}U,\\mathcal O_Y)\\) denote pullback. Then \\(K(U)=\\pi^{-1}(Z(i^{-1}U))\\).</p>",
+    "proof": "<p>The open \\(i^{-1}U\\) is <a href=\"#X012027N00001\">affine</a>. Closed immersions are quasi-compact, so apply the <a href=\"#X014220N00010\">affine kernel formula</a> to \\(i\\circ j\\) and \\(j\\), using <a href=\"#X014220N00011\">equality of the inverse image opens</a> \\((i\\circ j)^{-1}U=j^{-1}(i^{-1}U)\\). The first map on sections is \\(j^*\\circ\\pi\\) and the kernel of \\(j^*\\) is \\(Z(i^{-1}U)\\). Taking the kernel of the composite gives exactly its inverse image by \\(\\pi\\).</p>"
+  },
+  {
+    "id": "X014220N00013",
+    "start": 296,
+    "end": 298,
+    "name": "Hironaka.comp_app_apply",
+    "kind": "Theorem",
+    "title": "Section pullback through a composite",
+    "body": "<p>For morphisms \\(f:A\\to B\\), \\(g:B\\to C\\) of schemes, an open \\(U\\subseteq C\\) and \\(a\\in\\Gamma(U,\\mathcal O_C)\\), one has \\((g\\circ f)^*a=f^*(g^*a)\\) on \\(f^{-1}(g^{-1}U)\\).</p>",
+    "proof": "<p>The map on sections for a composite scheme morphism is defined by first pulling back over \\(U\\) along \\(g\\), then over \\(g^{-1}U\\) along \\(f\\). Evaluate this composite at \\(a\\).</p>"
+  },
+  {
+    "id": "X014220N00014",
+    "start": 300,
+    "end": 306,
+    "name": "Hironaka.subschemeι_app_apply_eq_zero",
+    "kind": "Theorem",
+    "title": "Sections killed by a closed immersion",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\) and \\(i:Y\\hookrightarrow P\\) its closed subscheme. If \\(U\\subseteq P\\) is affine open and \\(a\\in H(U)\\), then \\(i^*a=0\\) on \\(i^{-1}U\\).</p>",
+    "proof": "<p>The section map on this affine open is the quotient map by \\(H(U)\\) followed by the canonical identification with sections on \\(i^{-1}U\\). The class of \\(a\\) is zero by the assumed membership, and the identification preserves zero.</p>"
+  },
+  {
+    "id": "X014220N00015",
+    "start": 308,
+    "end": 316,
+    "name": "Hironaka.le_ker_pushforward",
+    "kind": "Theorem",
+    "title": "Containment of the ambient defining ideal",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). Then \\(H\\subseteq K\\).</p>",
+    "proof": "<p>For each affine open \\(U\\subseteq P\\), take \\(a\\in H(U)\\). By <a href=\"#X014220N00014\">vanishing on the closed subscheme</a>, \\(i^*a=0\\), so <a href=\"#X014220N00013\">composite pullback</a> gives \\(j^*(i^*a)=0\\). Thus \\(a\\in K(U)\\). Containment on an affine basis proves the assertion.</p>"
+  },
+  {
+    "id": "X014220N00016",
+    "start": 320,
+    "end": 358,
+    "name": "Hironaka.ker_ideal_eq_span_coord",
+    "kind": "Theorem",
+    "title": "Coordinates defining a composite closed immersion",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). Suppose \\(p:P\\to\\operatorname{Spec}k\\) is a structure map over a field. Let \\(U\\subseteq P\\) be affine open with étale chart coordinates \\(z_a\\) indexed by \\(0\\le a&lt;n\\). Suppose \\(H|_U\\) is the coordinate ideal for \\(a_0\\). Let \\(\\pi\\) be restriction to \\(i^{-1}U\\). If \\(Z(i^{-1}U)=(\\pi z_a:a\\in S)\\) for \\(S\\subseteq\\{0,\\ldots,n-1\\}\\), then \\(K(U)=(z_a:a\\in S\\cup\\{a_0\\})\\).</p>",
+    "proof": "<p>The map \\(\\pi\\) is surjective with kernel \\(H(U)=(z_{a_0})\\) by the affine quotient description and <a href=\"#X009745N00024\">coordinate formula</a>. Put \\(J=(z_a:a\\in S)\\). Its image under \\(\\pi\\) is the prescribed ideal of \\(Z\\), by surjectivity. By the <a href=\"#X014220N00012\">composite kernel identity</a>, \\(K(U)=\\pi^{-1}(\\pi J)\\). An element is in this inverse image exactly when it differs from some element of \\(J\\) by a member of \\(\\ker\\pi\\). Thus \\(K(U)=J+(z_{a_0})\\), the required span.</p>"
+  },
+  {
+    "id": "X014220N00017",
+    "start": 366,
+    "end": 390,
+    "name": "Hironaka.etaleChart_coords_unique",
+    "kind": "Theorem",
+    "title": "Uniqueness of the rank of an étale chart",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be locally of finite type over a field. Suppose \\(x\\in U\\subseteq X\\) with \\(U\\) affine open and two étale charts on \\(U\\) over \\(k\\) have ranks \\(m,m'\\). Then \\(m=m'\\).</p>",
+    "proof": "<p>Let \\(A=\\Gamma(U,\\mathcal O_X)\\). Both charts give <a href=\"#X009745N00020\">formally étale</a> polynomial structures compatible with the <a href=\"#X009745N00021\">same base scalars</a>. Their <a href=\"#X000350N00004\">coordinate differentials</a> therefore give bases of \\(\\Omega^1_{A/k}\\) of sizes \\(m,m'\\). The point \\(x\\) yields a map \\(A\\to\\kappa(x)\\) to a field. Tensor both bases with this field and compare dimensions of the same vector space to obtain equality.</p>"
+  },
+  {
+    "id": "X014220N00018",
+    "start": 398,
+    "end": 417,
+    "name": "Hironaka.etaleChart_coords_succ_of_hypersurface",
+    "kind": "Theorem",
+    "title": "Chart rank on a coordinate hypersurface",
+    "body": "<p>Let \\(P\\) be a scheme over a field \\(k\\), \\(H\\) an ideal sheaf and \\(i:Y\\hookrightarrow P\\) the corresponding closed subscheme. Assume \\(Y\\to\\operatorname{Spec}k\\) is locally of finite type. Let \\(U\\subseteq P\\) be affine open with an étale chart of rank \\(n\\) such that \\(H|_U\\) is the ideal of one coordinate. If \\(V\\subseteq Y\\) is affine open with an étale chart of rank \\(m'\\) and \\(y\\in i^{-1}U\\cap V\\), then \\(m'+1=n\\).</p>",
+    "proof": "<p>The chart on \\(U\\) <a href=\"#X012027N00043\">restricts to the coordinate subscheme</a> on \\(i^{-1}U\\), with rank \\(n-1\\) because one coordinate is removed. Choose an affine neighborhood of \\(y\\) inside \\(i^{-1}U\\cap V\\). Restrict the two charts on \\(Y\\) to this neighborhood. By <a href=\"#X014220N00017\">rank uniqueness</a>, \\(m'=n-1\\). The selected coordinate exists, hence \\(n\\ge1\\) and \\(m'+1=n\\).</p>"
+  },
+  {
+    "id": "X014220N00019",
+    "start": 419,
+    "end": 434,
+    "name": "Hironaka.LocalCoordCondition",
+    "kind": "Definition",
+    "title": "Local coordinate data for an embedded center",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). Suppose \\(p:P\\to\\operatorname{Spec}k\\) is a structure map over a field. For a list \\(N\\) of ideal sheaves on \\(P\\), define the local coordinate condition on \\((H,N,Z)\\) as follows. At each \\(x\\in V(K)\\), require an affine neighborhood \\(U\\) and an <a href=\"#X004661N00019\">étale chart</a> of rank \\(n\\) on \\(U\\), with coordinates \\(z_a\\), a chosen index \\(a_0&lt;n\\), partial labels for the positions of \\(N\\), and a subset \\(S\\) of the coordinate indices satisfying the following conditions.</p><p>The restriction \\(H|_U\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> of \\(z_{a_0}\\). An unlabeled entry of \\(N\\) restricts to the unit ideal and an entry labeled \\(a\\) restricts to the coordinate ideal of \\(z_a\\). Distinct labeled positions have distinct labels. On the <a href=\"#X012027N00001\">affine inverse image</a> one requires</p><div class=\"formula\">\\[Z(i^{-1}U)=(i^*z_a:a\\in S).\\]</div><p>These data describe the center on the hypersurface by images of ambient coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X014220N00020",
+    "start": 436,
+    "end": 439,
+    "name": "Hironaka.presheaf_map_assoc",
+    "kind": "Theorem",
+    "title": "Restriction in two steps after a ring map",
+    "body": "<p>Let \\(C\\subseteq B\\subseteq A\\) be opens in a scheme \\(X\\), write \\(\\rho_{AB},\\rho_{BC},\\rho_{AC}\\) for restriction, and take a map \\(u:R\\to\\Gamma(X,A)\\) of commutative rings. Then \\(\\rho_{BC}\\circ(\\rho_{AB}\\circ u)=\\rho_{AC}\\circ u\\).</p>",
+    "proof": "<p>Associativity rewrites the left side as \\((\\rho_{BC}\\circ\\rho_{AB})\\circ u\\). The composite restriction equals the direct one by functoriality of the structure presheaf and uniqueness of the inclusion \\(C\\subseteq A\\).</p>"
+  },
+  {
+    "id": "X014220N00021",
+    "start": 441,
+    "end": 447,
+    "name": "Hironaka.appLE_eq_appLE_presheaf_map",
+    "kind": "Theorem",
+    "title": "Pulling sections back to nested opens",
+    "body": "<p>For a map \\(f:A\\to B\\) of schemes and opens \\(U\\subseteq B\\), \\(V\\subseteq f^{-1}U\\), write \\(f^*_{U,V}\\) for pullback of sections on \\(U\\) followed by restriction to \\(V\\). For \\(V\\subseteq W\\subseteq f^{-1}U\\), we have \\(f^*_{U,V}=\\rho_{WV}\\circ f^*_{U,W}\\), where \\(\\rho_{WV}\\) restricts from \\(W\\) to \\(V\\).</p>",
+    "proof": "<p>Both maps first pull back to \\(f^{-1}U\\). The left side then restricts directly to \\(V\\), while the right side restricts through \\(W\\). Equality follows by <a href=\"#X014220N00020\">two-step restriction</a>.</p>"
+  },
+  {
+    "id": "X014220N00022",
+    "start": 449,
+    "end": 453,
+    "name": "Hironaka.ι_appLE_top_eq_topIso_inv",
+    "kind": "Theorem",
+    "title": "Pulling sections back to their open subscheme",
+    "body": "<p>Let \\(V\\subseteq X\\) be open in a scheme, \\(V'\\) the associated open subscheme, \\(i:V'\\hookrightarrow X\\) the inclusion and \\(\\tau:\\Gamma(V',\\mathcal O)\\simeq\\Gamma(X,V)\\) the canonical identification. The pullback \\(\\Gamma(X,V)\\to\\Gamma(V',\\mathcal O)\\) induced by \\(i\\) on all of \\(i^{-1}V=V'\\) is \\(\\tau^{-1}\\).</p>",
+    "proof": "<p>The structure sheaf of \\(V'\\) is obtained by restriction from \\(X\\). In the definition of \\(\\tau\\), identifying global sections on \\(V'\\) with sections on \\(V\\) precisely reverses pullback along the inclusion, since both use the same full preimage \\(i^{-1}V\\).</p>"
+  },
+  {
+    "id": "X014220N00023",
+    "start": 455,
+    "end": 474,
+    "name": "Hironaka.ι_appLE_apply_topIso_hom",
+    "kind": "Theorem",
+    "title": "Restriction of a global pullback through an open subscheme",
+    "body": "<p>Let \\(V\\subseteq X\\) be open in a scheme, \\(V'\\) the associated open subscheme, \\(i:V'\\hookrightarrow X\\) the inclusion and \\(\\tau:\\Gamma(V',\\mathcal O)\\simeq\\Gamma(X,V)\\) the canonical identification. Given a scheme morphism \\(g:V'\\to Y\\), \\(W\\subseteq V'\\) open and \\(a\\in\\Gamma(Y,\\mathcal O)\\), pulling \\(\\tau(g^*a)\\) back along \\(i\\) to \\(W\\) gives \\(g^*a|_W\\), the pullback of the global section along \\(g\\) to \\(W\\).</p>",
+    "proof": "<p>By <a href=\"#X014220N00021\">restriction through nested opens</a>, one may first pull back along \\(i\\) to all of \\(V'\\), then restrict to \\(W\\). The first operation is <a href=\"#X014220N00022\">the inverse identification</a> \\(\\tau^{-1}\\), which cancels \\(\\tau\\). The remaining restriction is precisely the asserted one.</p>"
+  },
+  {
+    "id": "X014220N00024",
+    "start": 476,
+    "end": 478,
+    "name": "Hironaka.ofIdealTop_ideal_top",
+    "kind": "Theorem",
+    "title": "Global sections of the ideal sheaf of an affine ideal",
+    "body": "<p>For an affine scheme \\(Y\\) and ideal \\(J\\subseteq\\Gamma(Y,\\mathcal O_Y)\\), the ideal sheaf associated to \\(J\\) has ideal of global sections equal to \\(J\\).</p>",
+    "proof": "<p>The associated ideal sheaf on an affine scheme is obtained by extending \\(J\\) along restriction maps on affine opens. On the whole scheme the restriction is the identity, so the extended ideal equals \\(J\\).</p>"
+  },
+  {
+    "id": "X014220N00025",
+    "start": 480,
+    "end": 488,
+    "name": "Hironaka.ι_appLE_coord",
+    "kind": "Theorem",
+    "title": "The section of a chart coordinate on a smaller open",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(U\\subseteq X\\) open and \\(c:U'\\to\\mathbb A^m_k\\) an étale chart on the open subscheme \\(U'\\) associated to \\(U\\). Write \\(z_j\\in\\Gamma(X,U)\\) for its coordinates. For any open \\(W\\subseteq U'\\), the pullback of \\(z_j\\) to \\(W\\) under the inclusion \\(U'\\hookrightarrow X\\) equals \\((c^*T_j)|_W\\), where \\(T_j\\) is the global affine space coordinate.</p>",
+    "proof": "<p>By the <a href=\"#X009745N00006\">chart coordinate definition</a>, \\(z_j\\) is \\(c^*T_j\\) transported from global sections on \\(U'\\) to sections over \\(U\\). The <a href=\"#X014220N00023\">restriction identity</a> applied to \\(g=c\\) and \\(a=T_j\\) gives the result.</p>"
+  },
+  {
+    "id": "X014220N00026",
+    "start": 490,
+    "end": 516,
+    "name": "Hironaka.restrictIdeal_eq_coordIdeal_of_ideal_eq_span",
+    "kind": "Theorem",
+    "title": "Recognizing a coordinate ideal from affine sections",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(U\\subseteq X\\) open and \\(c:U'\\to\\mathbb A^m_k\\) an étale chart on the open subscheme \\(U'\\) associated to \\(U\\). Write \\(z_j\\in\\Gamma(X,U)\\) for its coordinates. Assume \\(U\\) is affine. If an ideal sheaf \\(I\\) on \\(X\\) has \\(I(U)=(z_j:j\\in S)\\) for a set \\(S\\) of coordinate indices, then \\(I|_U\\) equals the <a href=\"#X004661N00022\">coordinate ideal</a> of \\(c\\) indexed by \\(S\\).</p>",
+    "proof": "<p>The coordinate ideal is the pullback along \\(c\\) of the <a href=\"#X004661N00020\">coordinate subspace ideal</a> on affine space. Its generators on affine space are precisely the \\(T_j\\) for \\(j\\in S\\) by <a href=\"#X014220N00024\">the affine ideal formula</a>. On any affine open \\(W\\subseteq U'\\), the two ideals in question are obtained by extending \\(I(U)\\) and this polynomial ideal, respectively. Extension carries a generated ideal to the span of the images of its generators. By <a href=\"#X014220N00025\">restriction of chart coordinates</a>, the two sets of images agree. Equality on every affine \\(W\\) gives equality of ideal sheaves.</p>"
+  },
+  {
+    "id": "X014220N00027",
+    "start": 518,
+    "end": 529,
+    "name": "Hironaka.coordinates_lemma12",
+    "kind": "Theorem",
+    "title": "Lifting a center with its original boundary",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). Suppose \\(p:P\\to\\operatorname{Spec}k\\) is a structure map over a field. Given a list \\(N\\) of ideal sheaves on \\(P\\), assume the <a href=\"#X014220N00019\">local coordinate condition</a> for \\((H,N,Z)\\). Then \\(K\\) satisfies the <a href=\"#X004661N00027\">center coordinate condition</a> with respect to \\(N\\).</p>",
+    "proof": "<p>At a point in \\(V(K)\\), take the given affine neighborhood, étale chart, hypersurface index \\(a_0\\), boundary labels and index set \\(S\\) defining \\(Z\\) on the hypersurface. The <a href=\"#X014220N00016\">affine kernel formula</a> gives the span of the coordinates indexed by \\(S\\cup\\{a_0\\}\\) for the ideal of \\(K\\) on that neighborhood. By <a href=\"#X014220N00026\">recognition of coordinate ideals</a>, its restriction is the corresponding coordinate ideal sheaf. The same labels still describe the entries of \\(N\\) and are injective on assigned coordinates. These data suffice at each point.</p>"
+  },
+  {
+    "id": "X014220N00028",
+    "start": 531,
+    "end": 553,
+    "name": "Hironaka.ideal_ne_top_of_mem_support",
+    "kind": "Theorem",
+    "title": "Properness of the ideal on a neighborhood of a zero",
+    "body": "<p>Let \\(I\\) be an ideal sheaf on a scheme \\(Y\\), \\(V\\subseteq Y\\) an affine open and \\(x\\in V\\) a point of the zero set of \\(I\\). Then \\(I(V)\\) is a proper ideal of \\(\\Gamma(V,\\mathcal O_Y)\\).</p>",
+    "proof": "<p>Let \\(i:W\\hookrightarrow Y\\) denote the closed subscheme defined by \\(I\\). There is a point of \\(W\\) over \\(x\\), so \\(i^{-1}V\\) has a point and its section ring maps to the nonzero stalk there. This section ring is thus nonzero. The map into it from sections on \\(V\\) preserves one, so its kernel \\(I(V)\\) cannot contain one.</p>"
+  },
+  {
+    "id": "X014220N00029",
+    "start": 555,
+    "end": 580,
+    "name": "Hironaka.ideal_eq_top_of_restrictIdeal_eq_top",
+    "kind": "Theorem",
+    "title": "The affine ideal of a unit restriction",
+    "body": "<p>Let \\(I\\) be an ideal sheaf on a scheme \\(Y\\), \\(V\\subseteq Y\\) affine open. If \\(I|_V=\\mathcal O_V\\), then \\(I(V)=\\Gamma(V,\\mathcal O_Y)\\).</p>",
+    "proof": "<p>On the whole affine open subscheme, the ideal of the restriction is the extension of \\(I(V)\\) by the <a href=\"#X014220N00022\">canonical section isomorphism</a>. It contains one by hypothesis. Under a ring isomorphism the extended ideal is the image of the original ideal, so pulling one back gives \\(1\\in I(V)\\).</p>"
+  },
+  {
+    "id": "X014220N00030",
+    "start": 582,
+    "end": 589,
+    "name": "Hironaka.restrictIdeal_eq_top_of_le",
+    "kind": "Theorem",
+    "title": "Unit restrictions persist on smaller opens",
+    "body": "<p>For an ideal sheaf \\(I\\) on a scheme \\(Y\\) and opens \\(V\\subseteq U\\), if \\(I|_U=\\mathcal O_U\\) then \\(I|_V=\\mathcal O_V\\).</p>",
+    "proof": "<p>Factor the inclusion of \\(V\\) in \\(Y\\) through \\(U\\). By functoriality, \\(I|_V=(I|_U)|_V\\). The extension of a unit ideal is the unit ideal, giving the claim.</p>"
+  },
+  {
+    "id": "X014220N00031",
+    "start": 591,
+    "end": 600,
+    "name": "Hironaka.restrictIdeal_eq_coordIdeal_restrict",
+    "kind": "Theorem",
+    "title": "Coordinate ideals restrict with the chart",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(U\\subseteq X\\) open and \\(c:U'\\to\\mathbb A^m_k\\) an étale chart on the open subscheme \\(U'\\) associated to \\(U\\). Write \\(z_j\\in\\Gamma(X,U)\\) for its coordinates. Suppose \\(I|_U\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> of \\(c\\) for \\(S\\subseteq\\{0,\\ldots,m-1\\}\\), where \\(I\\) is an ideal sheaf on \\(X\\). Then for any open \\(V\\subseteq U\\), \\(I|_V\\) is the coordinate ideal for the same \\(S\\) in \\(c|_V\\).</p>",
+    "proof": "<p>Both sides are pullbacks from \\(U'\\) to the open subscheme for \\(V\\). Indeed, \\(I|_V=(I|_U)|_V\\) and the map of the restricted chart is the inclusion followed by \\(c\\). Pullback of the coordinate subspace ideal along this composite equals restriction of its pullback along \\(c\\).</p>"
+  },
+  {
+    "id": "X014220N00032",
+    "start": 602,
+    "end": 643,
+    "name": "Hironaka.mem_span_X_of_mul_X_mem",
+    "kind": "Theorem",
+    "title": "Cancellation modulo another polynomial variable",
+    "body": "<p>Let \\(k\\) be a field and \\(R=k[T_i\\mid i\\in L]\\) for a set \\(L\\). If \\(j\\ne s\\) in \\(L\\) and \\(T_s r\\in(T_j)\\) for \\(r\\in R\\), then \\(r\\in(T_j)\\).</p>",
+    "proof": "<p>Use the endomorphism \\(\\psi\\) setting \\(T_j=0\\) and fixing all other variables and constants. It kills \\((T_j)\\), so \\(T_s\\psi(r)=0\\). Since \\(T_s\\ne0\\) in the polynomial domain, \\(\\psi(r)=0\\). For the quotient map \\(\\pi:R\\to R/(T_j)\\), the maps \\(\\pi\\circ\\psi\\) and \\(\\pi\\) agree on every variable and constant. Hence \\(\\pi(r)=\\pi(\\psi(r))=0\\), as desired.</p>"
+  },
+  {
+    "id": "X014220N00033",
+    "start": 645,
+    "end": 654,
+    "name": "Hironaka.quotient_X_mul_cancel",
+    "kind": "Theorem",
+    "title": "Injectivity of multiplication by a surviving variable",
+    "body": "<p>For a field \\(k\\), an index set \\(L\\) and \\(j\\ne s\\) in \\(L\\), multiplication by \\(\\overline T_s\\) is injective on \\(k[T_i\\mid i\\in L]/(T_j)\\).</p>",
+    "proof": "<p>Lift two elements with the same product by \\(\\overline T_s\\) to polynomials \\(a,b\\). Then \\(T_s(a-b)\\in(T_j)\\), so <a href=\"#X014220N00032\">polynomial cancellation</a> gives \\(a-b\\in(T_j)\\). The original elements agree.</p>"
+  },
+  {
+    "id": "X014220N00034",
+    "start": 656,
+    "end": 677,
+    "name": "Hironaka.mem_map_of_mul_mem",
+    "kind": "Theorem",
+    "title": "Cancellation modulo an extended ideal under an étale map",
+    "body": "<p>Let \\(f:R\\to A\\) be an étale homomorphism of commutative rings, \\(I\\subseteq R\\) an ideal, and \\(w\\in R\\) such that multiplication by \\(\\bar w\\) on \\(R/I\\) is injective. For \\(x\\in A\\), if \\(f(w)x\\in IA\\), then \\(x\\in IA\\).</p>",
+    "proof": "<p>The <a href=\"#X012027N00018\">induced map on quotients</a> \\(R/I\\to A/IA\\) is étale, hence flat. Tensoring the injection given by multiplication by \\(\\bar w\\) with \\(A/IA\\) preserves injectivity. The resulting map is multiplication by the class of \\(f(w)\\) on \\(A/IA\\). It kills the class of \\(x\\) by hypothesis, so this class is zero.</p>"
+  },
+  {
+    "id": "X014220N00035",
+    "start": 679,
+    "end": 710,
+    "name": "Hironaka.span_coord_eq_top_of_mem_span",
+    "kind": "Theorem",
+    "title": "Containment between distinct chart coordinate ideals",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), \\(U\\subseteq X\\) open and \\(c:U'\\to\\mathbb A^m_k\\) an étale chart on the open subscheme \\(U'\\) associated to \\(U\\). Write \\(z_j\\in\\Gamma(X,U)\\) for its coordinates. Suppose \\(U\\) is affine, \\(j\\ne s\\) and \\(z_s\\in(z_j)\\) in \\(A=\\Gamma(X,U)\\). Then \\((z_j)=A\\).</p>",
+    "proof": "<p>The chart gives an <a href=\"#X009745N00016\">étale map</a> from \\(R=k[T_i:0\\le i&lt;m]\\) to \\(A\\) <a href=\"#X009745N00012\">sending variables to coordinates</a>. Thus \\((T_j)A=(z_j)\\). Multiplication by \\(\\overline T_s\\) on \\(R/(T_j)\\) is <a href=\"#X014220N00033\">injective</a>. Since \\(z_s\\cdot1\\in(z_j)\\), <a href=\"#X014220N00034\">cancellation under the étale map</a> gives \\(1\\in(z_j)\\).</p>"
+  },
+  {
+    "id": "X014220N00036",
+    "start": 712,
+    "end": 835,
+    "name": "Hironaka.coordinates_lemma11",
+    "kind": "Theorem",
+    "title": "Lifting the center with the hypersurface in the boundary",
+    "body": "<p>Let \\(H\\) be an ideal sheaf on a scheme \\(P\\), \\(i:Y\\hookrightarrow P\\) its closed subscheme, and \\(Z\\) an ideal sheaf on \\(Y\\) defining \\(j:W\\hookrightarrow Y\\). Write \\(K\\) for the ideal sheaf of the composite \\(i\\circ j\\). Suppose \\(p:P\\to\\operatorname{Spec}k\\) is a structure map over a field. Assume \\(k\\) has characteristic zero and \\(p\\) is smooth. Let \\(N\\) be a boundary list on \\(P\\) such that \\((H,N)\\), with \\(H\\) prepended, has <a href=\"#X004661N00025\">simple normal crossings</a>. Assume \\(Z\\) satisfies the <a href=\"#X004661N00027\">center coordinate condition</a> on \\(Y\\) for the list \\((i^*D)_{D\\in N}\\), and assume the <a href=\"#X014220N00019\">local coordinate data</a> for \\((H,N,Z)\\). Then \\(K\\) satisfies the center coordinate condition on \\(P\\) for \\((H,N)\\).</p>",
+    "proof": "<p>Fix \\(x\\in V(K)\\) and choose local data with affine neighborhood \\(U\\), chart \\(c\\), index \\(a_0\\) defining \\(H\\), labels for \\(N\\), and subset \\(S\\) for \\(Z\\). We claim no entry \\(N_i\\) is labeled \\(a_0\\). Otherwise \\(N_i|_U=H|_U\\). Choose a second chart around \\(x\\) from the <a href=\"#X004661N00026\">normal crossings condition</a> for \\((H,N)\\) and an affine neighborhood \\(V\\) of \\(x\\) inside the overlap.</p><p>The ideal \\(K(V)\\) is <a href=\"#X014220N00028\">proper</a>, hence so is \\(H(V)\\) by <a href=\"#X014220N00015\">containment</a>. As \\(N_i|_V=H|_V\\), neither \\(H\\) nor \\(N_i\\) can be unlabeled in the second chart. Indeed a unit restriction <a href=\"#X014220N00030\">persists on shrinking</a> and <a href=\"#X014220N00029\">gives the unit ideal of sections</a>. Thus these two positions have distinct coordinate labels \\(t,s\\) in the second chart. <a href=\"#X014220N00031\">Restrict that chart</a> to \\(V\\). Its <a href=\"#X009745N00024\">coordinate generators</a> give equal principal ideals \\((y_t)=(y_s)=H(V)\\). By <a href=\"#X014220N00035\">cancellation for distinct coordinates</a>, this forces \\(H(V)\\) to be the unit ideal, a contradiction.</p><p>Prepend label \\(a_0\\) to the original labels for \\(N\\). The claim gives injectivity across the new position, and the local data give all remaining label conditions. By <a href=\"#X014220N00016\">the composite kernel formula</a> and <a href=\"#X014220N00026\">recognition on affine sections</a>, \\(K|_U\\) is the coordinate ideal indexed by \\(S\\cup\\{a_0\\}\\). This provides the required chart at \\(x\\).</p>"
+  }
+]

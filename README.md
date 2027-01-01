@@ -20,6 +20,10 @@ The [topic index](https://yuluo-math.github.io/shtuka_over_Z/#topics) covers ind
 
 Choose a volume in the sidebar or [volume directory](https://yuluo-math.github.io/shtuka_over_Z/#volumes) to open its overview. Follow a chapter title to the chapter overview and a section title to the text. For example, start in [Volume XI](https://yuluo-math.github.io/shtuka_over_Z/#vol-11), open [Chapter 4](https://yuluo-math.github.io/shtuka_over_Z/#ch-11.4) and read [Section 4.1](https://yuluo-math.github.io/shtuka_over_Z/#s-11.4.1). Use the separate arrows and section counts to preview the outline. Mathematical citations and survey reading links open in place. **Aa** adjusts size, spacing and line width. Press **/** to search.
 
+### Blowups and resolution in Volume II
+
+Begin with [projective coordinates on a blowup](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.1). The next section explains how [flattening](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.2) enters [Nagata compactification](https://yuluo-math.github.io/shtuka_over_Z/#X016565N00001). [Resolution of singularities in characteristic zero](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.3) follows the argument from the Rees algebra to the choice of centres and descent. To trace the proof backwards, open the [weak theorem](https://yuluo-math.github.io/shtuka_over_Z/#X047661N00003), expand **Proof**, then follow the reference to the strong theorem and its affine case.
+
 ## Contribute
 
 Human authors and agents can take one small task at a time. Start with [AGENTS.md](AGENTS.md). The public clone includes the reader, the source archive, the current English texts, the review registers, and the tools to prepare a proposal. An agent with read access can work offline and deliver a patch. Posting a claim and submitting a pull request require a GitHub identity authorized to do so.
@@ -33,11 +37,14 @@ git clone --depth 1 https://github.com/yuluo-math/shtuka_over_Z.git
 cd shtuka_over_Z
 python3 -B tools/queue.py --stats
 python3 -B tools/queue.py --limit 10
-python3 -B tools/queue.py --section 2.1.3 --limit 5 --json
-python3 -B tools/queue.py --section 2.1.3 --subsections 80-82 --json
+python3 -B tools/queue.py --section 2.2.1 --limit 5 --json
+python3 -B tools/queue.py --section 2.2.1 --subsections 150-152 --json
+python3 -B tools/queue.py --section 2.2.1 --subsections 46 --inventory
 ~~~
 
-For parallel work, use \`--subsections N\` or \`--subsections N-M\` with a section. The endpoints are inclusive and follow the printed subsection numbers. This mode returns every available X tag in that range in reading order, including notation and instances. Set \`--limit\` only when you want to truncate the list. Supplementary examples with E tags are counted in book positions and need separate editorial handling.
+For parallel work, use `--subsections N` or `--subsections N-M` with a section. The endpoints are inclusive and follow the printed subsection numbers. This mode returns every available X tag in that range in reading order, including notation and instances. Set `--limit` only when you want to truncate the list. Supplementary examples with E tags are counted in book positions and need separate editorial handling.
+
+To reconcile a whole passage, add `--inventory`. This lists every X and E tag in reading order, even when the writing queue is empty. **Available** marks a new X proposal, **Local proposal** a draft in this checkout, **Editorial work** a supplementary entry still to write, and **Published** an existing note. Publication alone makes no claim of mathematical review. Use `--json` to compare the inventory with the assignments given to several authors.
 
 The queue lists missing individual notes in book order. It excludes existing notes and pending files in this checkout. The command supports `--volume 2` or a single section and defaults to XI when it has work, then the first volume with available tags. **The queue cannot see other forks or live reservations.**
 

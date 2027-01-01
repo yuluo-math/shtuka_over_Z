@@ -77,6 +77,10 @@ try {
   const before = snapshot();
   assert.deepEqual(queue().map(row => row.tag), [tag]);
   const range = selection => queue('--section','11.1.1','--subsections',selection);
+  const inventory = selection =>
+    queue('--section','11.1.1','--subsections',selection,'--inventory')
+      .map(row => [row.tag, row.subsection, row.task]);
+  assert.deepEqual(inventory('1-2'), [[published, 1, 'Published'], [tag, 2, 'Available']]);
   assert.deepEqual(range('1'), []);
   assert.deepEqual(range('1-2').map(row => [row.tag,row.subsection]), [[tag,2]]);
   assert.deepEqual(range('2'), range('1-2'));
@@ -84,6 +88,7 @@ try {
   assert.match(ok('show', tag), /import Mathlib[\s\S]*theorem twice_zero : twice 0 = 0 := by\n  rfl -- by definition/);
   reject('start', published);
   ok('start', tag);
+  assert.deepEqual(inventory('2'), [[tag, 2, 'Local proposal']]);
   reject('start', tag);
   assert.deepEqual(queue('--section', '11.1.1'), []);
   assert.deepEqual(range('1-2'), []);
@@ -120,6 +125,23 @@ try {
   assert.deepEqual(snapshot(), before);
   write('library/lean/0.pack', [source + '-- changed after indexing\n']);
   reject('show', tag);
+  // Interleave an anonymous example before the first named declaration and
+  // another at the end. The first example already has an editorial note.
+  const edition = JSON.parse(fs.readFileSync(path.join(root, 'edition.js'), 'utf8')
+    .split(' = ')[1].slice(0, -1));
+  edition.mentions.extras = {0: [2, [2, '', 'example'], [6, '', 'example']]};
+  edition.exampleNotes = {E000000L000002: 'U000000L000002'};
+  write('edition.js', 'const edition = ' + JSON.stringify(edition) + ';');
+  write('library/book/11.pack', {sections: {'11.1.1': {files: [0], steps: [
+    ['First',published,0,[[0,0,2]]],['Second',tag,2,[[0,2,4]]]
+  ]}}});
+  assert.deepEqual(inventory('1-2'), [
+    ['E000000L000002', 1, 'Published'], [published, 1, 'Published'],
+    [tag, 2, 'Local proposal'], ['E000000L000006', 2, 'Editorial work']
+  ]);
+  assert.deepEqual(range('1-2'), []);
+  fs.unlinkSync(path.join(root, draft));
+  assert.deepEqual(range('2').map(row => row.tag), [tag]);
   console.log('Contribution and queue regression tests passed.');
 } finally {
   fs.rmSync(temp, {recursive: true, force: true});

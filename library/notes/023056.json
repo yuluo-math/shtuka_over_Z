@@ -1,0 +1,212 @@
+[
+  {
+    "id": "X023056N00001",
+    "start": 20,
+    "end": 23,
+    "name": "Hironaka.support_comap_subset_preimage",
+    "kind": "Theorem",
+    "title": "Support of an extended ideal",
+    "body": "<p>Let \\(\\pi:X_1\\to X\\) be a scheme morphism and \\(D\\) an ideal sheaf on \\(X\\). Writing \\(V(D)\\) for its vanishing set, one has \\(V(\\pi^*D)\\subseteq\\pi^{-1}V(D)\\), where the star denotes extension.</p>",
+    "proof": "<p>If \\(\\pi(x)\\notin V(D)\\), then \\(D_{\\pi(x)}\\) contains \\(1\\). Its extension to the local ring at \\(x\\) contains \\(1\\) as well, so \\(x\\notin V(\\pi^*D)\\).</p>"
+  },
+  {
+    "id": "X023056N00002",
+    "start": 25,
+    "end": 38,
+    "name": "Hironaka.support_strictTransform_subset_preimage",
+    "kind": "Theorem",
+    "title": "Support of a strict transform",
+    "body": "<p>For any morphism \\(\\pi:X_1\\to X\\) and ideals \\(Z,D\\) on \\(X\\), write \\(D'\\) for the strict transform of \\(D\\) relative to \\(Z\\). Then \\(V(D')\\subseteq\\pi^{-1}V(D)\\).</p>",
+    "proof": "<p>The <a href=\"#X016567N00021\">total transform is contained in the strict transform</a> as an ideal. At \\(x\\in V(D')\\) the stalk of \\(D'\\) is proper by the <a href=\"#X004664N00019\">stalk criterion</a>, hence so is the stalk of \\(\\pi^*D\\). Apply the <a href=\"#X023056N00001\">support inclusion</a> for extended ideals.</p>"
+  },
+  {
+    "id": "X023056N00003",
+    "start": 45,
+    "end": 48,
+    "name": "Hironaka.EtaleChart.map_restrict",
+    "kind": "Theorem",
+    "title": "Restricting an étale chart",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\), and \\(c\\) an <a href=\"#X004661N00019\">étale chart</a> of dimension \\(n\\) on \\(U\\subseteq X\\). For an open \\(V\\subseteq U\\) with inclusion \\(j\\), the map of \\(c|_V\\) is \\(c\\circ j\\), writing \\(c\\) also for its chart map.</p>",
+    "proof": "<p>By the <a href=\"#X007306N00010\">restriction construction</a> the restricted chart uses the composite of the inclusion into \\(U\\) with the original map to affine space.</p>"
+  },
+  {
+    "id": "X023056N00004",
+    "start": 50,
+    "end": 54,
+    "name": "Hironaka.EtaleChart.coordIdeal_restrict",
+    "kind": "Theorem",
+    "title": "Restricting coordinate ideals",
+    "body": "<p>Let \\(c\\) be an étale chart of dimension \\(n\\) on an open \\(U\\) of a scheme over a field, and let \\(j:V\\hookrightarrow U\\) be an open inclusion. For a finite subset \\(S\\) of the \\(n\\) coordinate indices, the coordinate ideals satisfy \\(I_{c|_V}(S)=j^*I_c(S)\\).</p>",
+    "proof": "<p>Each <a href=\"#X004661N00023\">coordinate ideal</a> extends the ideal of the corresponding affine coordinate subspace. The <a href=\"#X023056N00003\">restricted map</a> is \\(c\\circ j\\). Extension along this composite is extension along \\(c\\) followed by extension along \\(j\\).</p>"
+  },
+  {
+    "id": "X023056N00005",
+    "start": 56,
+    "end": 66,
+    "name": "Hironaka.getElem?_append_length_add",
+    "kind": "Theorem",
+    "title": "Lookup after a list prefix",
+    "body": "<p>For lists \\(L,M\\) in the same set, write \\(L+M\\) for concatenation, \\(|L|\\) for length, and \\(L[i]_{?}\\) for lookup from index zero, with a missing value outside the list. For every \\(i\\in\\mathbb N\\), \\((L+M)[|L|+i]_{?}=M[i]_{?}\\).</p>",
+    "proof": "<p>Induct on \\(L\\). The empty prefix does nothing. For a prefix with head \\(b\\) and tail \\(K\\), the index is \\(1+(|K|+i)\\). Skipping \\(b\\) reduces lookup to that in \\(K+M\\) at \\(|K|+i\\), so the induction hypothesis applies.</p>"
+  },
+  {
+    "id": "X023056N00006",
+    "start": 68,
+    "end": 73,
+    "name": "Hironaka.getElem_append_length_add",
+    "kind": "Theorem",
+    "title": "Entries after a list prefix",
+    "body": "<p>For lists \\(L,M\\) in a common set and \\(i&lt;|M|\\), the entry of their concatenation at zero based index \\(|L|+i&lt;|L+M|\\) equals \\(M[i]\\).</p>",
+    "proof": "<p>The <a href=\"#X023056N00005\">lookup identity</a> equates the two optional values. Both indices are valid by the length bounds, so equality of the present values yields equality of the entries.</p>"
+  },
+  {
+    "id": "X023056N00007",
+    "start": 75,
+    "end": 97,
+    "name": "Hironaka.CoordinatesDef1.of_append",
+    "kind": "Theorem",
+    "title": "Discarding an initial part of the boundary",
+    "body": "<p>Let \\(Z\\) be a center ideal on a scheme \\(X\\) over a field, and \\(L,M\\) lists of boundary ideals. If \\(Z\\) satisfies the <a href=\"#X004661N00027\">coordinate condition</a> for the concatenation \\(L+M\\), it satisfies it for \\(M\\).</p>",
+    "proof": "<p>At each \\(x\\in V(Z)\\), retain the given chart and the coordinate subset cutting out \\(Z\\). Assign to entry \\(i\\) of \\(M\\) the label of \\(|L|+i\\) in the original list. These are valid indices, and two equal present labels force \\(|L|+i=|L|+j\\), hence \\(i=j\\). By the <a href=\"#X023056N00006\">entry formula</a> the restrictions of the corresponding ideals are unchanged. An absent label still gives the unit ideal and a present label still gives its coordinate ideal. Thus all the chart conditions persist.</p>"
+  },
+  {
+    "id": "X023056N00008",
+    "start": 99,
+    "end": 164,
+    "name": "Hironaka.orderReduction_lemma5",
+    "kind": "Theorem",
+    "title": "Adding one boundary ideal away from the center",
+    "body": "<p>Suppose the center ideal \\(Z\\) on a scheme over a field satisfies the <a href=\"#X004661N00027\">coordinate condition</a> for a boundary list \\(M\\). If \\(V(D)\\cap V(Z)=\\varnothing\\), the same condition holds with \\(D\\) prepended to \\(M\\).</p>",
+    "proof": "<p>At \\(x\\in V(Z)\\) choose a chart on \\(U\\) for \\(M\\). Restrict to \\(U\\setminus V(D)\\), which still contains \\(x\\). Give the new first entry no coordinate and shift all original labels by one position. Only old entries have coordinates, so their injectivity is preserved. The new ideal is a unit on this open, and old unit ideals stay units. By <a href=\"#X023056N00004\">restriction of coordinate ideals</a>, the old assigned entries retain their coordinate descriptions, as does \\(Z\\) for its original coordinate subset. This proves the condition at \\(x\\).</p>"
+  },
+  {
+    "id": "X023056N00009",
+    "start": 166,
+    "end": 179,
+    "name": "Hironaka.CoordinatesDef1.append_disjoint",
+    "kind": "Theorem",
+    "title": "Adding a boundary list away from the center",
+    "body": "<p>Let \\(Z\\) satisfy the <a href=\"#X004661N00027\">coordinate condition</a> for a list \\(N\\) on a scheme over a field. Let \\(L\\) be another list whose every member \\(D\\) satisfies \\(V(D)\\cap V(Z)=\\varnothing\\). Then \\(Z\\) satisfies the condition for \\(L+N\\), with \\(L\\) first.</p>",
+    "proof": "<p>Induct on \\(L\\), the empty case being the hypothesis. If \\(L\\) has head \\(D\\) and tail \\(M\\), the disjointness applies to every member of \\(M\\), so induction gives the condition for \\(M+N\\). <a href=\"#X023056N00008\">Prepend the single ideal</a> \\(D\\) using its own disjointness.</p>"
+  },
+  {
+    "id": "X023056N00010",
+    "start": 188,
+    "end": 200,
+    "name": "Hironaka.MarkedBlowupData.boundary_length",
+    "kind": "Theorem",
+    "title": "Length of the marked boundary",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). For \\(t\\le l\\), the boundary \\(B_t\\) has length \\(|E|+t\\).</p>",
+    "proof": "<p>At zero each entry of \\(E\\) is extended along the initial isomorphism, preserving length. If \\(t+1\\le l\\), the boundary rule applies at \\(t\\). Taking strict transforms preserves the number of entries and adjoining the exceptional ideal adds one. By induction this gives \\(|E|+t+1\\).</p>"
+  },
+  {
+    "id": "X023056N00011",
+    "start": 202,
+    "end": 205,
+    "name": "Hironaka.MarkedBlowupData.index_lt_boundary_length",
+    "kind": "Theorem",
+    "title": "Original boundary positions persist",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). If \\(t\\le l\\) and \\(i&lt;|E|\\), then \\(i&lt;|B_t|\\) for the level \\(t\\) boundary \\(B_t\\).</p>",
+    "proof": "<p>By the <a href=\"#X023056N00010\">boundary length formula</a>, \\(|B_t|=|E|+t\\ge |E|&gt;i\\).</p>"
+  },
+  {
+    "id": "X023056N00012",
+    "start": 207,
+    "end": 215,
+    "name": "Hironaka.MarkedBlowupData.boundary_succ_drop",
+    "kind": "Theorem",
+    "title": "Dropping a prefix after one blowup",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). Write \\(B_t\\) for the boundary. For \\(t&lt;l\\) and \\(n\\le |B_t|\\), deleting the first \\(n\\) terms of \\(B_{t+1}\\) gives the strict transforms under step \\(t\\) of the terms left after deleting the first \\(n\\) of \\(B_t\\), followed by the exceptional ideal of this step.</p>",
+    "proof": "<p>The boundary rule first maps \\(B_t\\) by strict transform, preserving its length, then appends one exceptional ideal. Since \\(n\\) does not exceed that first length, deleting the prefix affects only the mapped part. Termwise transformation commutes with deleting the same prefix, giving the claimed list.</p>"
+  },
+  {
+    "id": "X023056N00013",
+    "start": 217,
+    "end": 245,
+    "name": "Hironaka.MarkedBlowupData.preimage_iUnion_support_subset",
+    "kind": "Theorem",
+    "title": "Inverse image of the boundary support",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). Assume each level \\(X_i\\) with \\(i\\le l\\) is locally Noetherian. For \\(t&lt;l\\) let \\(\\pi:X_{t+1}\\to X_t\\) be the step map, and \\(B_i\\) the boundaries. Then</p><div class=\"formula\">\\[\\pi^{-1}\\Bigl(\\bigcup_{D\\in B_t} V(D)\\Bigr)\\subseteq\\bigcup_{A\\in B_{t+1}} V(A).\\]</div>",
+    "proof": "<p>Choose \\(D\\in B_t\\) with \\(\\pi(x)\\in V(D)\\), and write \\(Z\\) for the center. If \\(\\pi(x)\\in V(Z)\\), then \\(x\\) lies in \\(V(\\pi^* Z)\\), the vanishing set of the exceptional ideal appended to \\(B_{t+1}\\). Otherwise \\(x\\in\\pi^{-1}(V(D)\\setminus V(Z))\\). The <a href=\"#X016567N00014\">support formula for strict transforms</a> identifies the closure of this set with the vanishing set of the strict transform of \\(D\\), another entry of \\(B_{t+1}\\). Here local Noetherianity of \\(X_{t+1}\\) ensures quasi compactness of the locally closed immersion used for that formula, since over each affine open its source is a locally closed subspace of a Noetherian space.</p>"
+  },
+  {
+    "id": "X023056N00014",
+    "start": 247,
+    "end": 251,
+    "name": "Hironaka.MarkedBlowupData.eq_of_exceptionalIdeal_pow_mul_eq_mul",
+    "kind": "Theorem",
+    "title": "Cancellation of exceptional powers",
+    "body": "<p>If \\(\\pi:Y'\\to Y\\) is a blowup of \\(Z\\) with exceptional ideal \\(F\\), then for \\(n\\in\\mathbb N\\) and ideals \\(A,B\\) on \\(Y'\\), the equality \\(F^n A=F^n B\\) implies \\(A=B\\).</p>",
+    "proof": "<p>The exceptional ideal is \\(\\pi^*Z\\), an effective Cartier ideal by the blowup property. Apply <a href=\"#X021095N00027\">cancellation of Cartier powers</a> to this ideal and exponent \\(n\\).</p>"
+  },
+  {
+    "id": "X023056N00015",
+    "start": 253,
+    "end": 257,
+    "name": "Hironaka.MarkedBlowupData.proj_eq_blowupData_proj",
+    "kind": "Theorem",
+    "title": "Agreement of projections",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). At every \\(i\\in\\mathbb N\\), the specified projection to \\(X\\) equals the projection computed from the underlying blowup data.</p>",
+    "proof": "<p>At zero both projections are the initial identification. At \\(i+1\\) each is the projection at \\(i\\) composed with the same step \\(X_{i+1}\\to X_i\\). Induction proves the equality.</p>"
+  },
+  {
+    "id": "X023056N00016",
+    "start": 259,
+    "end": 269,
+    "name": "Hironaka.MarkedBlowupData.toBlowupData_bdry_eq_boundary",
+    "kind": "Theorem",
+    "title": "Reconstructing the marked boundary",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). At every \\(i\\le l\\), the <a href=\"#X021095N00005\">recursive boundary</a> computed on the underlying data starting from \\(E\\) equals the specified boundary \\(B_i\\).</p>",
+    "proof": "<p>Both lists at zero extend each entry of \\(E\\) along the initial isomorphism. If \\(j+1\\le l\\), then \\(j&lt;l\\), so the marked boundary rule applies. By induction the lists at \\(j\\) coincide. Both successor rules take their strict transforms and append the same exceptional ideal, proving equality.</p>"
+  },
+  {
+    "id": "X023056N00017",
+    "start": 271,
+    "end": 291,
+    "name": "Hironaka.MarkedBlowupData.toBlowupData_ctrlIdeal_eq_ideal",
+    "kind": "Theorem",
+    "title": "Reconstructing the controlled ideals",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). The <a href=\"#X021095N00001\">controlled ideal</a> \\(J_i\\) computed from the underlying data with input \\(I,m\\) equals the specified ideal \\(I_i\\) for \\(i\\le l\\).</p>",
+    "proof": "<p>At zero both ideals are the extension of \\(I\\) along the initial isomorphism. Suppose \\(j+1\\le l\\) and \\(J_j=I_j\\). With step map \\(\\pi\\) and exceptional ideal \\(F\\), the marked ideal rule gives \\(F^m I_{j+1}=\\pi^*I_j=\\pi^*J_j\\). Thus a quotient exists, so the <a href=\"#X021095N00004\">controlled transform identity</a> gives \\(F^mJ_{j+1}=\\pi^*J_j\\). Since this step is a blowup, <a href=\"#X023056N00014\">cancel</a> \\(F^m\\) to conclude.</p>"
+  },
+  {
+    "id": "X023056N00018",
+    "start": 293,
+    "end": 307,
+    "name": "Hironaka.MarkedBlowupData.isMarked",
+    "kind": "Theorem",
+    "title": "Markedness of the underlying blowup data",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). Its underlying blowup data satisfy the <a href=\"#X021095N00009\">markedness conditions</a> for \\(I,m,E\\) over \\(k\\).</p>",
+    "proof": "<p>Fix \\(i&lt;l\\). By <a href=\"#X023056N00017\">reconstruction</a> the controlled ideal equals the specified one. The next specified ideal witnesses divisibility of its total transform by the exceptional ideal to power \\(m\\). The marked center condition gives containment of the center in the cosupport at mark \\(m\\). The <a href=\"#X023056N00015\">projection equality</a> transfers smoothness of the center over \\(k\\), and this same equality together with <a href=\"#X023056N00016\">boundary reconstruction</a> transfers the coordinate condition. These are all four requirements.</p>"
+  },
+  {
+    "id": "X023056N00019",
+    "start": 309,
+    "end": 325,
+    "name": "Hironaka.MarkedBlowupData.getElem?_map_append",
+    "kind": "Theorem",
+    "title": "Lookup in a mapped prefix",
+    "body": "<p>For \\(f:A\\to B\\), a list \\(L\\) in \\(A\\), a list \\(T\\) in \\(B\\) and \\(i&lt;|L|\\), lookup at index \\(i\\) in \\(f(L)+T\\) equals the optional lookup in \\(L\\) with \\(f\\) applied to its value. Here \\(f(L)\\) means termwise application and \\(+\\) means concatenation.</p>",
+    "proof": "<p>Induct on \\(L\\). The empty list admits no such index. For a head \\(a\\) and tail \\(K\\), lookup at zero gives \\(f(a)\\) on both sides. At \\(i=j+1\\) the bound gives \\(j&lt;|K|\\), and skipping the respective heads reduces the assertion to that for \\(K,j\\).</p>"
+  },
+  {
+    "id": "X023056N00020",
+    "start": 327,
+    "end": 333,
+    "name": "Hironaka.MarkedBlowupData.getElem_map_append",
+    "kind": "Theorem",
+    "title": "Entries in a mapped prefix",
+    "body": "<p>Let \\(f:A\\to B\\) and let \\(L,T\\) be lists in \\(A,B\\) respectively. For \\(i&lt;|L|\\) with \\(i&lt;|f(L)+T|\\), the entry at \\(i\\) of the termwise image \\(f(L)\\) followed by \\(T\\) equals \\(f(L[i])\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X023056N00019\">optional lookup formula</a>. Both lookup indices are valid, so the two resulting present values agree, giving equality of entries.</p>"
+  },
+  {
+    "id": "X023056N00021",
+    "start": 335,
+    "end": 379,
+    "name": "Hironaka.MarkedBlowupData.disjoint_coSupport_boundary",
+    "kind": "Theorem",
+    "title": "Separation from an original boundary component persists",
+    "body": "<p>Let \\(u\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(l\\) for an ideal \\(I\\), mark \\(m\\in\\mathbb N\\) and boundary list \\(E\\) on a scheme \\(X\\) over a field \\(k\\). Write \\(C_t\\) for the cosupport of its level \\(t\\) ideal at mark \\(m\\), \\(B_t\\) for its boundary and \\(\\pi_t\\) for its step map. Suppose \\(C_{t+1}\\subseteq\\pi_t^{-1}C_t\\) for every \\(t&lt;l\\). For \\(i&lt;|E|\\) and \\(r\\le l\\), if \\(C_r\\cap V(B_r[i])=\\varnothing\\), then \\(C_t\\cap V(B_t[i])=\\varnothing\\) for every \\(r\\le t\\le l\\).</p>",
+    "proof": "<p>Induct from \\(r\\), using the hypothesis there. If \\(t+1\\le l\\), the <a href=\"#X023056N00011\">original index</a> is still in range for \\(B_t\\). By the boundary rule and the <a href=\"#X023056N00020\">mapped prefix formula</a>, the entry \\(B_{t+1}[i]\\) is the strict transform of \\(B_t[i]\\). A point of \\(C_{t+1}\\cap V(B_{t+1}[i])\\) would map into \\(C_t\\) by assumption and into \\(V(B_t[i])\\) by the <a href=\"#X023056N00002\">support inclusion</a>. This contradicts separation at \\(t\\).</p>"
+  }
+]

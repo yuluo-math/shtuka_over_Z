@@ -3,7 +3,7 @@
 
     python3 tools/queue.py --stats
     python3 tools/queue.py --volume 2 --limit 10
-    python3 tools/queue.py --section 2.1.3 --subsections 80-82 --json
+    python3 tools/queue.py --section 2.2.1 --subsections 150-152 --json
 """
 
 import argparse
@@ -95,7 +95,8 @@ def selected_ranges(part, interval, extras):
             yield step, number, lo, hi, extras.get(str(number))
 
 
-def proposals(index, sections, volume, section, blocked, limit, interval=None, extras=None):
+def proposals(index, sections, volume, section, annotated, pending, limit, interval=None,
+              extras=None, inventory=False):
     result, details = [], []
     for sid, part in unpack(BOOK / f"{volume}.pack")["sections"].items():
         if section and sid != section:
@@ -111,20 +112,35 @@ def proposals(index, sections, volume, section, blocked, limit, interval=None, e
             headers = record[-1]
             order = part.get("order", {}).get(str(number), range(len(headers)))
             if supplemental:
+                # A negative ordinal identifies a supplementary row. It occupies
+                # a book position without shifting the X ordinals that follow it.
                 combined = [(line, pos) for pos, (line, _, _) in enumerate(headers)]
-                combined.extend((line, None) for line, *_ in supplemental[1:])
+                combined.extend((row[0], -i) for i, row in enumerate(supplemental[1:], 1))
                 order = [pos for _, pos in sorted(combined, key=lambda row: row[0])]
             for pos in order[lo:hi]:
-                if pos is None:
+                if pos < 0:
+                    if not inventory:
+                        continue
+                    line, name, kind = supplemental[-pos]
+                    tag = f"E{number:06d}L{line:06d}"
+                else:
+                    tag = f"X{number:06d}N{pos + 1:05d}"
+                    line, code, name = headers[pos]
+                    kind = index["kinds"][code]
+                if not inventory and (tag in annotated or tag in pending):
                     continue
-                tag = f"X{number:06d}N{pos + 1:05d}"
-                if tag in blocked:
-                    continue
-                line, code, name = headers[pos]
-                kind = index["kinds"][code]
-                item = dict(tag=tag, type=kind, name=name or "(anonymous instance)",
+                item = dict(tag=tag, type=kind, name=name or f"(anonymous {kind})",
                             section=sid, path=record[0] + ".lean", line=line,
                             url=SITE + tag, task=task_for(kind))
+                if inventory:
+                    if tag in annotated:
+                        item["task"] = "Published"
+                    elif tag in pending:
+                        item["task"] = "Local proposal"
+                    elif pos < 0:
+                        item["task"] = "Editorial work"
+                    else:
+                        item["task"] = "Available"
                 if step is not None:
                     item["subsection"] = step
                     result.append(item)
@@ -165,9 +181,13 @@ def main():
                        help="count unannotated entries and X tags without proposals in each volume")
     parser.add_argument("--subsections", metavar="N[-M]",
                         help="with --section, select whole numbered subsections in reading order")
+    parser.add_argument("--inventory", action="store_true",
+                        help="list all entries in --subsections, including published and E tags")
     parser.add_argument("--limit", type=int, help="maximum tasks (default 10, or all with --subsections)")
     parser.add_argument("--json", action="store_true", help="print a JSON array")
     args = parser.parse_args()
+    if args.inventory and (not args.subsections or args.limit is not None):
+        parser.error("--inventory requires a complete --subsections range without --limit")
     interval = None
     if args.subsections is not None:
         match = re.fullmatch(r"([1-9]\d*)(?:-([1-9]\d*))?", args.subsections)
@@ -200,8 +220,10 @@ def main():
             open_volumes = [str(r["volume"]) for r in counts if r["available"]]
             volume = "11" if "11" in open_volumes or not open_volumes else open_volumes[0]
         try:
-            rows = proposals(index, sections, volume, args.section, annotated | pending, args.limit,
-                             interval, edition["mentions"]["extras"])
+            if args.inventory:
+                annotated.update(edition["exampleNotes"])
+            rows = proposals(index, sections, volume, args.section, annotated, pending, args.limit,
+                             interval, edition["mentions"]["extras"], args.inventory)
         except ValueError as exc:
             parser.error(str(exc))
         headings = ("Section", "Tag", "Type", "Name", "Task", "Source", "Link")
