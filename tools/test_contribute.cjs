@@ -45,7 +45,7 @@ function fixture() {
   write('edition.js', 'const edition = ' + JSON.stringify(edition) + ';');
   const section = '11.1.1';
   write('library/book/coverage.json', {revision, byVolume: {11: {untouched: 1}}, bySection: {[section]: {untouched: 1}}});
-  write('library/book/11.pack', {sections: {[section]: {files: [0]}}});
+  write('library/book/11.pack', {sections: {[section]: {files: [0], steps: [["First",published,0,[[0,0,1]]],["Second",tag,1,[[0,1,2]]]]}}});
   write('library/book/where.pack', [[section]]);
   return source;
 }
@@ -76,12 +76,17 @@ try {
   const source = fixture();
   const before = snapshot();
   assert.deepEqual(queue().map(row => row.tag), [tag]);
+  const range = selection => queue('--section','11.1.1','--subsections',selection);
+  assert.deepEqual(range('1'), []);
+  assert.deepEqual(range('1-2').map(row => [row.tag,row.subsection]), [[tag,2]]);
+  assert.deepEqual(range('2'), range('1-2'));
   assert.match(ok('show', 'A001'), /Add the number to itself/);
   assert.match(ok('show', tag), /import Mathlib[\s\S]*theorem twice_zero : twice 0 = 0 := by\n  rfl -- by definition/);
   reject('start', published);
   ok('start', tag);
   reject('start', tag);
   assert.deepEqual(queue('--section', '11.1.1'), []);
+  assert.deepEqual(range('1-2'), []);
   assert.deepEqual(queue('--stats'), [{volume: 11, unannotated: 1, available: 0}]);
   reject('check', draft);
 

@@ -182,6 +182,11 @@ async function test(){
     for(let j=1;j<=3858;j++)routes.add('c-'+j);
   }
   const links=new Set(),refs=new Set(),pages=new Map();
+  // RegExp captures and slices can retain the HTML for an entire route. Keep
+  // only the distinct addresses alive during the book-wide rendering pass.
+  function remember(set, address) {
+    if (!set.has(address)) set.add(Buffer.from(address).toString());
+  }
   const uncheckedVolumes=new Set([0,...volumes.map(v=>v.number)]);
   const validate=async id=>{
     api.location.hash='#'+id;
@@ -191,7 +196,7 @@ async function test(){
     assert(!/\[[^\]]+\]\(#[a-z-]+\)/.test(html),'Unresolved citation '+id);
     if(notes.has(id)&&notes.get(id).chapter.id!==id||/^(group|div|book)-/.test(id))assert(html.includes('id="'+id+'"'),'No target '+id);
     for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
-      if(href.startsWith('#'))refs.add(href.slice(1));
+      if(href.startsWith('#'))remember(refs,href.slice(1));
       else{
         const u=new URL(href);
         if(href==='https://github.com/yuluo-math/shtuka_over_Z#contribute')continue;
@@ -200,7 +205,7 @@ async function test(){
           assert(u.pathname.startsWith('/leanprover-community/mathlib4/blob/'+edition.mentions.mathlib.revision+'/Mathlib/')&&u.hash,href);
         }else assert(u.pathname.includes('/constantterm/gln/')&&u.pathname.includes(revision),href);
         if(u.hash)assert(/^#L\d+(-L\d+)?$/.test(u.hash),href);
-        links.add(href);
+        remember(links,href);
       }
     }
     assert(!html.includes('Reading path'));

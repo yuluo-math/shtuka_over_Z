@@ -34,7 +34,10 @@ cd shtuka_over_Z
 python3 -B tools/queue.py --stats
 python3 -B tools/queue.py --limit 10
 python3 -B tools/queue.py --section 2.1.3 --limit 5 --json
+python3 -B tools/queue.py --section 2.1.3 --subsections 80-82 --json
 ~~~
+
+For parallel work, use \`--subsections N\` or \`--subsections N-M\` with a section. The endpoints are inclusive and follow the printed subsection numbers. This mode returns every available X tag in that range in reading order, including notation and instances. Set \`--limit\` only when you want to truncate the list. Supplementary examples with E tags are counted in book positions and need separate editorial handling.
 
 The queue lists missing individual notes in book order. It excludes existing notes and pending files in this checkout. The command supports `--volume 2` or a single section and defaults to XI when it has work, then the first volume with available tags. **The queue cannot see other forks or live reservations.**
 

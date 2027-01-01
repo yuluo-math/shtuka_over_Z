@@ -1,0 +1,532 @@
+[
+  {
+    "id": "X012027N00001",
+    "start": 18,
+    "end": 20,
+    "name": "Hironaka.isAffineOpen_preimage_subschemeι",
+    "kind": "Theorem",
+    "title": "Affine opens on a closed subscheme",
+    "body": "<p>Let \\(X\\) be a scheme, let \\(\\mathcal J\\subseteq\\mathcal O_X\\) be a quasi-coherent ideal sheaf and let \\(i\\colon Z\\hookrightarrow X\\) be its closed subscheme. For every affine open \\(U\\subseteq X\\), the inverse image \\(i^{-1}(U)\\) is affine.</p>",
+    "proof": "<p>Write \\(U=\\operatorname{Spec}A\\). On \\(U\\) the ideal sheaf is associated to the ideal \\(J=\\mathcal J(U)\\) of \\(A\\). The closed subscheme it defines on \\(U\\) is \\(\\operatorname{Spec}(A/J)\\), since on each principal open \\(D(f)\\) the quotient structure sheaf has ring of sections \\(A_f/JA_f=(A/J)_f\\). This closed subscheme is precisely \\(i^{-1}(U)\\) with its open subscheme structure in \\(Z\\).</p>"
+  },
+  {
+    "id": "X012027N00002",
+    "start": 22,
+    "end": 23,
+    "name": "Hironaka.card_compl_eq",
+    "kind": "Theorem",
+    "title": "Counting the complementary indices",
+    "body": "<p>For an integer \\(m\\geq 0\\), put \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) with its usual order. For every subset \\(S\\subseteq[m]\\) the complement \\(S^c=[m]\\setminus S\\) satisfies</p><div class=\"formula\">\\[|S^c|=m-|S|.\\]</div>",
+    "proof": "<p>The disjoint union \\(S\\sqcup S^c\\) is \\([m]\\), which has \\(m\\) elements. Hence \\(|S|+|S^c|=m\\). Subtracting \\(|S|\\) gives the formula, also for \\(S=[m]\\) or \\(S=\\varnothing\\).</p>"
+  },
+  {
+    "id": "X012027N00003",
+    "start": 25,
+    "end": 26,
+    "name": "Hironaka.complEmb",
+    "kind": "Definition",
+    "title": "The increasing enumeration of the complementary indices",
+    "body": "<p>Let \\(m\\geq 0\\) be an integer, \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(S\\subseteq[m]\\). To index the coordinates remaining after those in \\(S\\) are removed, set \\(d=m-|S|\\) and define the order embedding</p><div class=\"formula\">\\[e_S\\colon[d]\\hookrightarrow[m]\\]</div><p>by listing the elements of \\([m]\\setminus S\\) in increasing order, starting at index zero. Equivalently \\(e_S(i)\\) is the element of the complement with exactly \\(i\\) smaller elements there.</p>",
+    "proof": "<p>The <a href=\"#X012027N00002\">cardinality of the complement</a> is \\(d\\), so the list has exactly the required length. Its entries are strictly increasing, giving an order embedding, and this order determines the list uniquely. For \\(d=0\\) it gives the unique empty map.</p>"
+  },
+  {
+    "id": "X012027N00004",
+    "start": 28,
+    "end": 30,
+    "name": "Hironaka.complEmb_notMem",
+    "kind": "Theorem",
+    "title": "The complementary indices avoid the deleted set",
+    "body": "<p>Let \\(m\\geq 0\\) be an integer, \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(S\\subseteq[m]\\). For \\(d=m-|S|\\), the <a href=\"#X012027N00003\">increasing enumeration</a> \\(e_S\\colon[d]\\to[m]\\) of the complement satisfies \\(e_S(i)\\notin S\\) for every \\(i\\in[d]\\).</p>",
+    "proof": "<p>Each entry of the list defining \\(e_S\\) belongs to \\([m]\\setminus S\\). In particular its entry \\(e_S(i)\\) cannot belong to \\(S\\).</p>"
+  },
+  {
+    "id": "X012027N00005",
+    "start": 32,
+    "end": 37,
+    "name": "Hironaka.exists_complEmb",
+    "kind": "Theorem",
+    "title": "Every retained coordinate occurs in the enumeration",
+    "body": "<p>Let \\(m\\geq 0\\) be an integer, \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(S\\subseteq[m]\\). Put \\(d=m-|S|\\) and write \\(e_S\\colon[d]\\to[m]\\) for the <a href=\"#X012027N00003\">increasing enumeration</a> of the complement. If \\(j\\in[m]\\) and \\(j\\notin S\\), there exists \\(i\\in[d]\\) with \\(e_S(i)=j\\).</p>",
+    "proof": "<p>Count the elements of \\([m]\\setminus S\\) strictly smaller than \\(j\\), and call the count \\(i\\). As \\(j\\) itself belongs to this set of <a href=\"#X012027N00002\">cardinality</a> \\(d\\), one has \\(i&lt;d\\). In the increasing list indexed from zero, \\(j\\) therefore occupies position \\(i\\).</p>"
+  },
+  {
+    "id": "X012027N00006",
+    "start": 39,
+    "end": 41,
+    "name": "Hironaka.polyCoordIdeal",
+    "kind": "Definition",
+    "title": "The polynomial ideal of a coordinate subspace",
+    "body": "<p>Let \\(k\\) be a field and \\(m\\geq 0\\) an integer. Put \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(P=k[X_j\\mid j\\in[m]]\\). For a subset \\(S\\subseteq[m]\\), define the coordinate ideal \\(I_S\\subseteq P\\) by</p><div class=\"formula\">\\[I_S=(X_j\\mid j\\in S).\\]</div><p>This ideal encodes the equations setting the chosen coordinates equal to zero. The associated closed subscheme of \\(\\mathbb A^m_k\\) has the <a href=\"#X004661N00020\">coordinate subspace ideal sheaf</a>. When \\(S=\\varnothing\\) the ideal is zero, and for \\(S=[m]\\) it is the ideal of the origin.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012027N00007",
+    "start": 43,
+    "end": 46,
+    "name": "Hironaka.polyCoordIdeal_eq",
+    "kind": "Theorem",
+    "title": "Generators of the polynomial coordinate ideal",
+    "body": "<p>Let \\(k\\) be a field and \\(m\\geq 0\\) an integer. Put \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(P=k[X_j\\mid j\\in[m]]\\). For every \\(S\\subseteq[m]\\), the <a href=\"#X012027N00006\">coordinate ideal</a> is the ideal generated by the image of \\(S\\) under \\(j\\mapsto X_j\\). In particular,</p><div class=\"formula\">\\[I_S=\\sum_{j\\in S}P X_j.\\]</div>",
+    "proof": "<p>The indicated image is the set \\(\\{X_j\\mid j\\in S\\}\\) used to define \\(I_S\\). Its ideal consists of the finite sums of multiples of these elements, precisely the sum of the displayed principal ideals.</p>"
+  },
+  {
+    "id": "X012027N00008",
+    "start": 48,
+    "end": 51,
+    "name": "Hironaka.X_mem_polyCoordIdeal",
+    "kind": "Theorem",
+    "title": "Each selected variable belongs to the coordinate ideal",
+    "body": "<p>Let \\(k\\) be a field and \\(m\\geq 0\\) an integer. Put \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\) and \\(P=k[X_j\\mid j\\in[m]]\\). Given \\(S\\subseteq[m]\\), for every \\(j\\in S\\) the polynomial \\(X_j\\) belongs to the <a href=\"#X012027N00006\">coordinate ideal</a> \\(I_S\\).</p>",
+    "proof": "<p>The <a href=\"#X012027N00007\">sum of principal ideals</a> describing \\(I_S\\) contains \\(PX_j\\) since \\(j\\in S\\). Taking the multiple \\(1\\cdot X_j\\) gives the assertion.</p>"
+  },
+  {
+    "id": "X012027N00009",
+    "start": 53,
+    "end": 56,
+    "name": "Hironaka.polyEmb",
+    "kind": "Definition",
+    "title": "The polynomial map retaining the complementary variables",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). To regard a polynomial in the surviving variables as one in the original variables, define the \\(k\\)-algebra homomorphism</p><div class=\"formula\">\\[\\iota\\colon Q\\longrightarrow P,\\qquad Y_i\\longmapsto X_{e(i)}.\\]</div><p>The universal property of \\(Q\\) gives a unique such map by evaluation. Distinct monomials of \\(Q\\) go to distinct monomials of \\(P\\), since \\(e\\) is injective, so no nonzero polynomial maps to zero. When \\(d=0\\) this is the inclusion of constants.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012027N00010",
+    "start": 58,
+    "end": 62,
+    "name": "Hironaka.polyEmb_X",
+    "kind": "Theorem",
+    "title": "Images of the retained variables",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). For every \\(i\\in[d]\\) the <a href=\"#X012027N00009\">polynomial inclusion</a> \\(\\iota\\colon Q\\to P\\) satisfies</p><div class=\"formula\">\\[\\iota(Y_i)=X_{e(i)}.\\]</div>",
+    "proof": "<p>The inclusion evaluates polynomials at the family \\((X_{e(j)})_{j\\in[d]}\\). Evaluating the coordinate polynomial \\(Y_i\\) selects its \\(i\\)-th entry.</p>"
+  },
+  {
+    "id": "X012027N00011",
+    "start": 64,
+    "end": 69,
+    "name": "Hironaka.polyEmb_C",
+    "kind": "Theorem",
+    "title": "Constants under the inclusion of complementary variables",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(\\iota\\colon Q\\to P\\) be the <a href=\"#X012027N00009\">inclusion</a> sending the variables of \\(Q\\) to those indexed by \\([m]\\setminus S\\) in increasing order. With \\(C_Q\\) and \\(C_P\\) the structure maps from \\(k\\) into these polynomial rings, for every \\(a\\in k\\) we have</p><div class=\"formula\">\\[\\iota(C_Q(a))=C_P(a).\\]</div>",
+    "proof": "<p>Evaluation defining \\(\\iota\\) is a \\(k\\)-algebra homomorphism. Thus its composite with the structure map \\(C_Q\\) is the structure map \\(C_P\\), which gives the formula at \\(a\\).</p>"
+  },
+  {
+    "id": "X012027N00012",
+    "start": 71,
+    "end": 74,
+    "name": "Hironaka.killFun",
+    "kind": "Definition",
+    "title": "Assigning values to the original coordinates",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). To impose the coordinate equations and relabel the surviving variables, define \\(\\kappa\\colon[m]\\to Q\\) by</p><div class=\"formula\">\\[\\kappa(j)=\\begin{cases}0&amp;j\\in S,\\\\Y_i&amp;j\\notin S,\\ e(i)=j.\\end{cases}\\]</div>",
+    "proof": "<p>In the second case an index \\(i\\) exists by <a href=\"#X012027N00005\">exhaustion of the complement</a>. It is unique since \\(e\\) is an order embedding. Thus the assignment has a single value at each \\(j\\). If \\(S=[m]\\), only the first case occurs.</p>"
+  },
+  {
+    "id": "X012027N00013",
+    "start": 76,
+    "end": 78,
+    "name": "Hironaka.polyKill",
+    "kind": "Definition",
+    "title": "Evaluation on the coordinate subspace",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Use the <a href=\"#X012027N00012\">coordinate assignment</a> \\(\\kappa\\colon[m]\\to Q\\) that sets variables indexed by \\(S\\) to zero and replaces the others, in increasing order, by the variables of \\(Q\\). Define</p><div class=\"formula\">\\[\\rho\\colon P\\longrightarrow Q,\\qquad p\\longmapsto p\\bigl((\\kappa(j))_{j\\in[m]}\\bigr).\\]</div><p>This is the unique \\(k\\)-algebra homomorphism with \\(\\rho(X_j)=\\kappa(j)\\), by the universal property of the polynomial ring. It restricts polynomial functions to the coordinate subspace. If \\(S=[m]\\), it evaluates at the origin.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012027N00014",
+    "start": 80,
+    "end": 85,
+    "name": "Hironaka.polyKill_X_mem",
+    "kind": "Theorem",
+    "title": "Evaluation kills each deleted variable",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). For the <a href=\"#X012027N00013\">evaluation map</a> \\(\\rho\\colon P\\to Q\\) on the coordinate subspace defined by \\(S\\), one has \\(\\rho(X_j)=0\\) whenever \\(j\\in S\\).</p>",
+    "proof": "<p>Evaluating \\(X_j\\) returns the value assigned at \\(j\\). Since \\(j\\in S\\), the <a href=\"#X012027N00012\">coordinate assignment</a> takes this value to be zero.</p>"
+  },
+  {
+    "id": "X012027N00015",
+    "start": 87,
+    "end": 99,
+    "name": "Hironaka.polyKill_X_complEmb",
+    "kind": "Theorem",
+    "title": "Evaluation recovers each complementary variable",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). The <a href=\"#X012027N00013\">evaluation map</a> \\(\\rho\\colon P\\to Q\\) on the coordinate subspace satisfies</p><div class=\"formula\">\\[\\rho(X_{e(i)})=Y_i\\qquad(i\\in[d]).\\]</div>",
+    "proof": "<p>For \\(i\\in[d]\\) one has \\(e(i)\\notin S\\) by <a href=\"#X012027N00004\">avoidance of the deleted indices</a>. The <a href=\"#X012027N00012\">coordinate assignment</a> at \\(e(i)\\) therefore returns \\(Y_{i^\\prime}\\) with \\(e(i^\\prime)=e(i)\\). Injectivity of \\(e\\) forces \\(i^\\prime=i\\), giving the desired value.</p>"
+  },
+  {
+    "id": "X012027N00016",
+    "start": 101,
+    "end": 104,
+    "name": "Hironaka.polyKill_C",
+    "kind": "Theorem",
+    "title": "Evaluation on the coordinate subspace preserves constants",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(\\rho\\colon P\\to Q\\) be the <a href=\"#X012027N00013\">evaluation map</a> on the coordinate subspace, and write \\(C_P,C_Q\\) for the structure maps from \\(k\\) into \\(P,Q\\). For all \\(a\\in k\\),</p><div class=\"formula\">\\[\\rho(C_P(a))=C_Q(a).\\]</div>",
+    "proof": "<p>The evaluation map is a \\(k\\)-algebra homomorphism, so it commutes with the two structure maps from \\(k\\). These maps send each scalar to its constant polynomial.</p>"
+  },
+  {
+    "id": "X012027N00017",
+    "start": 106,
+    "end": 117,
+    "name": "Hironaka.polyKill_eq_zero_of_mem",
+    "kind": "Theorem",
+    "title": "Vanishing of the coordinate ideal under evaluation",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(I_S=(X_j\\mid j\\in S)\\) and let \\(\\rho\\colon P\\to Q\\) be <a href=\"#X012027N00013\">evaluation on the coordinate subspace</a>. For every \\(q\\in I_S\\) we have \\(\\rho(q)=0\\).</p>",
+    "proof": "<p>The kernel of \\(\\rho\\) is an ideal containing \\(X_j\\) for every \\(j\\in S\\) by <a href=\"#X012027N00014\">vanishing of the selected variables</a>. Since these variables <a href=\"#X012027N00007\">generate the coordinate ideal</a>, it contains all of \\(I_S\\). Thus every \\(q\\in I_S\\) has zero image.</p>"
+  },
+  {
+    "id": "X012027N00018",
+    "start": 120,
+    "end": 202,
+    "name": "Hironaka.etale_quotientMap",
+    "kind": "Theorem",
+    "title": "Étaleness after quotienting by an extended ideal",
+    "body": "<p>Let \\(f\\colon P\\to A\\) be an étale homomorphism of commutative rings. For any ideal \\(I\\subseteq P\\), write \\(IA\\) for the ideal of \\(A\\) generated by \\(f(I)\\). The induced map</p><div class=\"formula\">\\[\\bar f\\colon P/I\\longrightarrow A/IA,\\qquad \\bar x\\longmapsto\\overline{f(x)}\\]</div><p>is étale.</p>",
+    "proof": "<p>Write \\(B=P/I\\). The map \\(\\bar f\\) is well defined since \\(f(I)\\subseteq IA\\). The maps \\(\\bar f\\) and \\(A\\to A/IA\\) agree on \\(P\\) and therefore define a \\(B\\)-algebra map</p><div class=\"formula\">\\[\\theta\\colon B\\otimes_P A\\longrightarrow A/IA,\\qquad \\bar x\\otimes a\\longmapsto\\overline{f(x)a}.\\]</div><p>Conversely, \\(a\\mapsto1\\otimes a\\) sends \\(f(x)\\) for \\(x\\in I\\) to \\(1\\otimes f(x)=\\bar x\\otimes1=0\\). Its kernel contains the whole ideal \\(IA\\), giving a homomorphism \\(\\psi\\colon A/IA\\to B\\otimes_P A\\). On pure tensors we have</p><div class=\"formula\">\\[\\psi\\theta(\\bar x\\otimes a)=1\\otimes f(x)a=\\bar x\\otimes a\\]</div><p>by balancing over \\(P\\). This proves \\(\\psi\\theta=1\\) by additivity. Also \\(\\theta\\psi(\\bar a)=\\theta(1\\otimes a)=\\bar a\\), so \\(\\theta\\) is an isomorphism.</p><p>The \\(B\\)-algebra \\(B\\otimes_P A\\) is étale by base change. Indeed, a finite presentation of \\(A\\) over \\(P\\) gives one over \\(B\\) after reducing its equations modulo \\(I\\). For a \\(B\\)-algebra \\(C\\) and a square-zero ideal \\(N\\subseteq C\\), a \\(B\\)-algebra map \\(B\\otimes_P A\\to C/N\\) amounts to a \\(P\\)-algebra map \\(A\\to C/N\\). The latter lifts uniquely to \\(C\\) by formal étaleness of \\(f\\), and hence so does the former. Thus finite presentation and formal étaleness both pass to the tensor product. The isomorphism \\(\\theta\\) identifies its structure map with \\(\\bar f\\), giving the conclusion.</p>"
+  },
+  {
+    "id": "X012027N00019",
+    "start": 204,
+    "end": 211,
+    "name": "Hironaka.polyKill_polyEmb_apply",
+    "kind": "Theorem",
+    "title": "Evaluation retracts the inclusion of complementary variables",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). Let \\(\\iota\\colon Q\\to P\\) be the <a href=\"#X012027N00009\">inclusion of the complementary variables</a>, with \\(\\iota(Y_i)=X_{e(i)}\\). Write \\(\\rho\\colon P\\to Q\\) for the <a href=\"#X012027N00013\">substitution</a> sending \\(X_j\\) to zero for \\(j\\in S\\) and \\(X_{e(i)}\\) to \\(Y_i\\). Then for every \\(q\\in Q\\),</p><div class=\"formula\">\\[\\rho(\\iota(q))=q.\\]</div>",
+    "proof": "<p>The composite is a \\(k\\)-algebra endomorphism of \\(Q\\). For each \\(i\\in[d]\\), the <a href=\"#X012027N00010\">formula for the inclusion</a> and the <a href=\"#X012027N00015\">formula for evaluation</a> give \\(\\rho(\\iota(Y_i))=\\rho(X_{e(i)})=Y_i\\). Thus the composite and the identity agree on all polynomial generators and on \\(k\\), so they agree throughout \\(Q\\).</p>"
+  },
+  {
+    "id": "X012027N00020",
+    "start": 213,
+    "end": 229,
+    "name": "Hironaka.quotientMk_polyEmb_polyKill",
+    "kind": "Theorem",
+    "title": "Reinserting the surviving coordinates modulo the coordinate ideal",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). Let \\(\\iota\\colon Q\\to P\\) be the <a href=\"#X012027N00009\">inclusion of the complementary variables</a>, with \\(\\iota(Y_i)=X_{e(i)}\\). Write \\(\\rho\\colon P\\to Q\\) for the <a href=\"#X012027N00013\">substitution</a> sending \\(X_j\\) to zero for \\(j\\in S\\) and \\(X_{e(i)}\\) to \\(Y_i\\). Put \\(I_S=(X_j\\mid j\\in S)\\) and denote the quotient map by \\(\\nu\\colon P\\to P/I_S\\). Then for every \\(p\\in P\\),</p><div class=\"formula\">\\[\\nu(\\iota(\\rho(p)))=\\nu(p).\\]</div>",
+    "proof": "<p>Both sides define \\(k\\)-algebra maps \\(P\\to P/I_S\\), so it suffices to compare the images of each \\(X_j\\). If \\(j\\in S\\), then \\(\\rho(X_j)=0\\) by <a href=\"#X012027N00014\">vanishing under evaluation</a>, and \\(\\nu(X_j)=0\\) by <a href=\"#X012027N00008\">membership in the coordinate ideal</a>.</p><p>If \\(j\\notin S\\), write \\(j=e(i)\\) by <a href=\"#X012027N00005\">exhaustion of the complement</a>. Then <a href=\"#X012027N00015\">evaluation</a> sends \\(X_j\\) to \\(Y_i\\) and the <a href=\"#X012027N00010\">inclusion</a> sends \\(Y_i\\) back to \\(X_j\\). The images in the quotient agree in this case as well.</p>"
+  },
+  {
+    "id": "X012027N00021",
+    "start": 231,
+    "end": 247,
+    "name": "Hironaka.bijective_quotientMk_comp_polyEmb",
+    "kind": "Theorem",
+    "title": "A polynomial presentation of the coordinate quotient",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). Let \\(\\iota\\colon Q\\to P\\) be the <a href=\"#X012027N00009\">inclusion of the complementary variables</a>, with \\(\\iota(Y_i)=X_{e(i)}\\). Put \\(I_S=(X_j\\mid j\\in S)\\) and denote the quotient map by \\(\\nu\\colon P\\to P/I_S\\). The composite</p><div class=\"formula\">\\[\\nu\\circ\\iota\\colon Q\\longrightarrow P/I_S,\\qquad Y_i\\longmapsto [X_{e(i)}]\\]</div><p>is bijective.</p>",
+    "proof": "<p>Write \\(\\rho\\colon P\\to Q\\) for the <a href=\"#X012027N00013\">substitution</a> sending \\(X_j\\) to zero for \\(j\\in S\\) and \\(X_{e(i)}\\) to \\(Y_i\\). If \\(q\\in Q\\) maps to zero then \\(\\iota(q)\\in I_S\\), so <a href=\"#X012027N00017\">vanishing on the coordinate ideal</a> gives \\(\\rho(\\iota(q))=0\\). The <a href=\"#X012027N00019\">retraction identity</a> implies \\(q=0\\), proving injectivity.</p><p>Every element of \\(P/I_S\\) has the form \\(\\nu(p)\\) for some \\(p\\in P\\). By <a href=\"#X012027N00020\">reinsertion modulo the coordinate ideal</a>, \\(\\nu(\\iota(\\rho(p)))=\\nu(p)\\), so \\(\\rho(p)\\in Q\\) is a preimage. This proves surjectivity.</p>"
+  },
+  {
+    "id": "X012027N00022",
+    "start": 249,
+    "end": 264,
+    "name": "Hironaka.polyEmb_quotient_etale",
+    "kind": "Theorem",
+    "title": "Étale coordinates after imposing coordinate equations",
+    "body": "<p>Let \\(k\\) be a field, \\(m\\geq 0\\) an integer and \\(S\\subseteq[m]\\), where \\([m]=\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Set \\(d=m-|S|\\), \\(P=k[X_j\\mid j\\in[m]]\\) and \\(Q=k[Y_i\\mid i\\in[d]]\\). Let \\(e\\colon[d]\\to[m]\\) be the <a href=\"#X012027N00003\">increasing enumeration</a> of \\([m]\\setminus S\\). Let \\(\\iota\\colon Q\\to P\\) be the <a href=\"#X012027N00009\">inclusion of the complementary variables</a>, with \\(\\iota(Y_i)=X_{e(i)}\\).</p><p>Let \\(A\\) be a commutative ring, \\(f\\colon P\\to A\\) an étale ring homomorphism and \\(J\\subseteq A\\) the extension of the <a href=\"#X012027N00006\">coordinate ideal</a> \\(I_S=(X_j\\mid j\\in S)\\) along \\(f\\). Then the map</p><div class=\"formula\">\\[Q\\xrightarrow{\\ \\iota\\ }P\\xrightarrow{\\ f\\ }A\\longrightarrow A/J\\]</div><p>is étale. It sends \\(Y_i\\) to the class of \\(f(X_{e(i)})\\).</p>",
+    "proof": "<p>Write \\(\\nu\\colon P\\to P/I_S\\) for the quotient map. The given composite factors as</p><div class=\"formula\">\\[Q\\xrightarrow{\\ \\nu\\circ\\iota\\ }P/I_S\\xrightarrow{\\ \\bar f\\ } A/J,\\qquad \\bar f([p])=[f(p)],\\]</div><p>since the two composites send \\(q\\in Q\\) to the same class \\([f(\\iota(q))]\\). The first arrow is an isomorphism by the <a href=\"#X012027N00021\">coordinate quotient presentation</a>. The second is étale by <a href=\"#X012027N00018\">étaleness of the induced quotient map</a>, since \\(J=I_S A\\). Identifying the source of the second map with \\(Q\\) via the first transports both a finite presentation and the unique infinitesimal lifting property, giving étaleness of the composite.</p>"
+  },
+  {
+    "id": "X012027N00023",
+    "start": 266,
+    "end": 332,
+    "name": "Hironaka.map_derivation_eq_of_formallyEtale",
+    "kind": "Theorem",
+    "title": "Testing compatibility of derivations on formally étale coordinates",
+    "body": "<p>Let \\(k\\) be a field and \\(P=k[X_0,\\ldots,X_{n-1}]\\) for an integer \\(n\\geq0\\), with \\(P=k\\) if \\(n=0\\). Let \\(A,B\\) be commutative \\(k\\)-algebras with structure maps \\(i_A,i_B\\). Let \\(f\\colon P\\to A\\) and \\(\\rho\\colon A\\to B\\) be ring maps such that \\(f(a)=i_A(a)\\) and \\(\\rho(i_A(a))=i_B(a)\\) for every \\(a\\in k\\). Assume \\(A\\) is formally étale over \\(P\\) via \\(f\\).</p><p>Let \\(D\\colon A\\to A\\) and \\(D^\\prime\\colon B\\to B\\) be \\(k\\)-derivations satisfying</p><div class=\"formula\">\\[\\rho(D(f(X_j)))=D^\\prime(\\rho(f(X_j)))\\qquad(0\\leq j&lt;n).\\]</div><p>Then \\(\\rho(D(x))=D^\\prime(\\rho(x))\\) for every \\(x\\in A\\).</p>",
+    "proof": "<p>View \\(B\\) as an \\(A\\)-module via \\(\\rho\\). Define \\(\\delta(x)=\\rho(D(x))-D^\\prime(\\rho(x))\\). This map is additive and the two Leibniz rules give</p><div class=\"formula\">\\[\\delta(xy)=\\rho(x)\\delta(y)+\\rho(y)\\delta(x).\\]</div><p>Both derivations kill scalars. By the two identities on \\(k\\), \\(\\delta\\) therefore vanishes on \\(f(k)\\), and by hypothesis it vanishes on every \\(f(X_j)\\). Additivity and the product rule show that \\(\\delta\\) vanishes on \\(f(P)\\). In particular \\(\\delta(f(p)x)=\\rho(f(p))\\delta(x)\\), so \\(\\delta\\) is a \\(P\\)-derivation \\(A\\to B\\).</p><p>Formal étaleness implies formal unramifiedness, so \\(\\Omega_{A/P}=0\\). To see the vanishing directly, let \\(d\\colon A\\to\\Omega_{A/P}\\) be the universal derivation. In the square-zero extension \\(A\\oplus\\Omega_{A/P}\\) with multiplication \\((a,u)(b,v)=(ab,av+bu)\\), the two \\(P\\)-algebra maps \\(a\\mapsto(a,0)\\) and \\(a\\mapsto(a,da)\\) lift the identity of \\(A\\). Uniqueness forces \\(da=0\\) for all \\(a\\), and these elements generate the module of differentials.</p><p>By the universal property of Kähler differentials, \\(\\delta\\) factors through \\(d\\) by an \\(A\\)-linear map \\(\\Omega_{A/P}\\to B\\). Thus \\(\\delta=0\\), proving the asserted equality.</p>"
+  },
+  {
+    "id": "X012027N00024",
+    "start": 334,
+    "end": 352,
+    "name": "Hironaka.EtaleChart.coord_restrict",
+    "kind": "Theorem",
+    "title": "Coordinate sections restrict with the chart",
+    "body": "<p>Let \\(k\\) be a field, \\(p\\colon X\\to\\operatorname{Spec} k\\) a scheme over \\(k\\), \\(V\\subseteq U\\subseteq X\\) open subsets and \\(m\\geq0\\) an integer. Let \\(c\\colon U\\to\\mathbb A_k^m\\) be an <a href=\"#X004661N00019\">étale chart</a> over \\(k\\). For \\(0\\leq j&lt;m\\), denote the <a href=\"#X009745N00005\">coordinate section</a> obtained from the \\(j\\)-th affine coordinate by \\(x_j(c)\\in\\Gamma(U,\\mathcal O_X)\\). Then</p><div class=\"formula\">\\[x_j(c|_V)=x_j(c)|_V\\quad\\text{in }\\Gamma(V,\\mathcal O_X).\\]</div>",
+    "proof": "<p>For the inclusion \\(i\\colon V\\hookrightarrow U\\), the <a href=\"#X007306N00009\">restricted chart</a> is \\(c\\circ i\\). Its pullback on global sections is the pullback by \\(c\\) followed by that of \\(i\\). Under the canonical identifications of global sections on the open subschemes with sections of \\(\\mathcal O_X\\) on those opens, the latter map is restriction from \\(U\\) to \\(V\\). This follows from functoriality of restriction for nested opens. Applying the composite to the \\(j\\)-th affine coordinate gives the formula.</p>"
+  },
+  {
+    "id": "X012027N00025",
+    "start": 357,
+    "end": 365,
+    "name": "Hironaka.EtaleChart.map_polyCoordIdeal",
+    "kind": "Theorem",
+    "title": "Extension of the coordinate ideal to an affine chart",
+    "body": "<p>Let \\(k\\) be a field, \\(p\\colon X\\to\\operatorname{Spec} k\\) a scheme over \\(k\\), \\(U\\subseteq X\\) an affine open and \\(c\\colon U\\to\\mathbb A_k^m\\) an <a href=\"#X004661N00019\">étale chart</a> over \\(k\\), for an integer \\(m\\geq0\\). Write \\(P=k[X_j\\mid 0\\leq j&lt;m]\\), \\(A=\\Gamma(U,\\mathcal O_X)\\), and let \\(c^\\#\\colon P\\to A\\) be the <a href=\"#X009745N00007\">chart ring map</a>.</p><p>Let \\(\\mathcal J\\) be a quasi-coherent ideal sheaf on \\(X\\) and let \\(S\\subseteq\\{j\\in\\mathbb N\\mid j&lt;m\\}\\). Suppose the <a href=\"#X004661N00001\">restriction</a> \\(\\mathcal J|_U\\) equals the <a href=\"#X004661N00022\">ideal sheaf on the chart</a> obtained by extending the coordinate subspace ideal along \\(c\\). Then the extension of the <a href=\"#X012027N00006\">polynomial coordinate ideal</a> \\(I_S=(X_j\\mid j\\in S)\\) is</p><div class=\"formula\">\\[I_S A=\\mathcal J(U).\\]</div>",
+    "proof": "<p>Since \\(U\\) is affine and the two ideal sheaves agree there, the <a href=\"#X009745N00024\">affine description of the chart ideal</a> gives \\(\\mathcal J(U)=(x_j(c)\\mid j\\in S)\\), where \\(x_j(c)\\) denotes the \\(j\\)-th coordinate section. On the other hand, extending a generated ideal yields the ideal generated by the images of its generators. Indeed, all generators map into the extended ideal and every polynomial combination maps to a combination of their images. By the <a href=\"#X012027N00007\">generator formula</a> and the <a href=\"#X009745N00012\">images of the variables</a>,</p><div class=\"formula\">\\[I_S A=(c^\\#(X_j)\\mid j\\in S)=(x_j(c)\\mid j\\in S)=\\mathcal J(U).\\]</div>"
+  },
+  {
+    "id": "X012027N00026",
+    "start": 367,
+    "end": 371,
+    "name": "Hironaka.EtaleChart.restrictToSubschemeCoords",
+    "kind": "Definition",
+    "title": "Restricting the complementary coordinates to a closed subscheme",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an open subset, and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its <a href=\"#X009745N00005\">coordinate sections</a>. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be the closed subscheme defined by a quasi-coherent ideal sheaf and set \\(V=\\iota^{-1}(U)\\).</p><p>To retain just the coordinates outside a subset \\(S\\subseteq\\{1,\\ldots,m\\}\\), put \\(d=m-|S|\\) and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) be the <a href=\"#X012027N00003\">increasing enumeration of the complement</a>. Let \\(\\rho\\colon\\Gamma(U,\\mathcal O_X)\\to\\Gamma(V,\\mathcal O_Z)\\) be pullback and \\(\\tau_V\\colon\\Gamma(Z_V,\\mathcal O_{Z_V})\\xrightarrow{\\sim}\\Gamma(V,\\mathcal O_Z)\\) the canonical identification for the open subscheme \\(Z_V\\). Define the tuple of global sections on \\(Z_V\\) by</p><div class=\"formula\">\\[v_i=\\tau_V^{-1}\\bigl(\\rho(x_{\\nu(i)})\\bigr)\\qquad(1\\leq i\\leq d).\\]</div><p>These sections determine a morphism \\(Z_V\\to\\mathbb A^d_k\\). The tuple is empty if \\(S\\) contains all the indices. Its definition uses neither affineness of \\(U\\) nor any relation between \\(S\\) and the ideal of \\(Z\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012027N00027",
+    "start": 373,
+    "end": 374,
+    "name": "Hironaka.appTop_comp_apply",
+    "kind": "Theorem",
+    "title": "Pullback of a global section along a composite",
+    "body": "<p>Let \\(A\\xrightarrow{f}B\\xrightarrow{g}C\\) be morphisms of schemes. Write \\(\\Gamma(Y)\\) for the global sections of the structure sheaf of a scheme \\(Y\\), and \\(f^*\\) and \\(g^*\\) for pullback on such sections. For all \\(x\\in\\Gamma(C)\\),</p><div class=\"formula\">\\[(g\\circ f)^*(x)=f^*(g^*(x)).\\]</div>",
+    "proof": "<p>The structure sheaf map of \\(g\\circ f\\) first pulls a section back along \\(g\\), then along \\(f\\). Applied to the whole open \\(C\\), the successive inverse images are \\(B\\) and \\(A\\). Thus the two maps on sections in the definition of the composite are exactly \\(g^*\\) and \\(f^*\\), in that order.</p>"
+  },
+  {
+    "id": "X012027N00028",
+    "start": 376,
+    "end": 378,
+    "name": "Hironaka.commRingCatIso_inv_hom_apply",
+    "kind": "Theorem",
+    "title": "The inverse identity on the source ring",
+    "body": "<p>Let \\(e\\colon A\\xrightarrow{\\sim}B\\) be an isomorphism of commutative rings. For every \\(x\\in A\\),</p><div class=\"formula\">\\[e^{-1}(e(x))=x.\\]</div>",
+    "proof": "<p>By the inverse law on the source of an isomorphism, \\(e^{-1}\\circ e=\\operatorname{id}_A\\) as ring homomorphisms. Evaluating at \\(x\\) gives the equality.</p>"
+  },
+  {
+    "id": "X012027N00029",
+    "start": 380,
+    "end": 382,
+    "name": "Hironaka.commRingCatIso_hom_inv_apply",
+    "kind": "Theorem",
+    "title": "The inverse identity on the target ring",
+    "body": "<p>Let \\(e\\colon A\\xrightarrow{\\sim}B\\) be an isomorphism of commutative rings. For every \\(y\\in B\\),</p><div class=\"formula\">\\[e(e^{-1}(y))=y.\\]</div>",
+    "proof": "<p>The composite \\(e\\circ e^{-1}\\) is the identity homomorphism of \\(B\\) by the inverse law on the target. Its value at \\(y\\) is therefore \\(y\\).</p>"
+  },
+  {
+    "id": "X012027N00030",
+    "start": 384,
+    "end": 391,
+    "name": "Hironaka.bijective_commRingCatIso_inv",
+    "kind": "Theorem",
+    "title": "Bijectivity of the inverse ring homomorphism",
+    "body": "<p>For any isomorphism \\(e\\colon A\\xrightarrow{\\sim}B\\) of commutative rings, the underlying function \\(e^{-1}\\colon B\\to A\\) is bijective.</p>",
+    "proof": "<p>If \\(e^{-1}(y)=e^{-1}(z)\\), apply \\(e\\) to both sides. The <a href=\"#X012027N00029\">inverse law on the target</a> gives \\(y=z\\), proving injectivity. For \\(x\\in A\\), the element \\(e(x)\\in B\\) maps to \\(x\\) by the <a href=\"#X012027N00028\">inverse law on the source</a>, proving surjectivity.</p>"
+  },
+  {
+    "id": "X012027N00031",
+    "start": 393,
+    "end": 399,
+    "name": "Hironaka.schemeIso_appTop_inv_hom_apply",
+    "kind": "Theorem",
+    "title": "Cancelling inverse pullbacks on global sections",
+    "body": "<p>Let \\(e\\colon A\\xrightarrow{\\sim}B\\) be an isomorphism of schemes. For each \\(x\\in\\Gamma(A,\\mathcal O_A)\\), pullback by the inverse morphism followed by pullback by \\(e\\) gives</p><div class=\"formula\">\\[e^*\\bigl((e^{-1})^*(x)\\bigr)=x.\\]</div>",
+    "proof": "<p>By <a href=\"#X012027N00027\">composition of pullbacks</a> the left side equals \\((e^{-1}\\circ e)^*(x)\\). The scheme morphism \\(e^{-1}\\circ e\\) is the identity of \\(A\\), which acts by the identity on its structure sheaf and hence on global sections.</p>"
+  },
+  {
+    "id": "X012027N00032",
+    "start": 401,
+    "end": 406,
+    "name": "Hironaka.affineSpaceGammaHom_apply_eq",
+    "kind": "Theorem",
+    "title": "The section of affine space attached to a polynomial",
+    "body": "<p>Let \\(K\\) be a field and \\(n\\geq0\\) an integer. Put \\(P=K[T_1,\\ldots,T_n]\\), let \\(e\\colon\\mathbb A^n_K\\xrightarrow{\\sim}\\operatorname{Spec}P\\) be the canonical isomorphism, and write \\(\\sigma_P\\colon P\\xrightarrow{\\sim}\\Gamma(\\operatorname{Spec}P,\\mathcal O)\\) for the canonical map from a ring to the sections of its spectrum. The <a href=\"#X009745N00004\">polynomial section map</a> \\(\\alpha_n\\colon P\\to\\Gamma(\\mathbb A^n_K,\\mathcal O)\\) satisfies</p><div class=\"formula\">\\[\\alpha_n(F)=e^*(\\sigma_P(F))\\qquad(F\\in P).\\]</div>",
+    "proof": "<p>By definition the polynomial section map first associates to \\(F\\) its global section on the spectrum of \\(P\\) and then pulls that section back by \\(e\\). Evaluating this composite at \\(F\\) gives the formula.</p>"
+  },
+  {
+    "id": "X012027N00033",
+    "start": 408,
+    "end": 414,
+    "name": "Hironaka.affineSpaceGammaHom_X_eq",
+    "kind": "Theorem",
+    "title": "Variables give the standard coordinate functions",
+    "body": "<p>Let \\(K\\) be a field, \\(n\\geq0\\) an integer, \\(P=K[T_1,\\ldots,T_n]\\), and \\(\\alpha_n\\colon P\\to\\Gamma(\\mathbb A^n_K,\\mathcal O)\\) the <a href=\"#X009745N00004\">polynomial section map</a>. If \\(u_i\\) denotes the standard \\(i\\)-th coordinate function on affine space, then</p><div class=\"formula\">\\[\\alpha_n(T_i)=u_i\\qquad(1\\leq i\\leq n).\\]</div>",
+    "proof": "<p>Write \\(e\\colon\\mathbb A^n_K\\xrightarrow{\\sim}\\operatorname{Spec}P\\) for the canonical isomorphism and \\(\\sigma_P\\) for the canonical map from \\(P\\) to global sections on its spectrum. The <a href=\"#X009745N00010\">coordinate formula for the inverse isomorphism</a> gives \\((e^{-1})^*(u_i)=\\sigma_P(T_i)\\). Hence the <a href=\"#X012027N00032\">description of the polynomial section map</a> and <a href=\"#X012027N00031\">cancellation of inverse pullbacks</a> give</p><div class=\"formula\">\\[\\alpha_n(T_i)=e^*(\\sigma_P(T_i))=e^*((e^{-1})^*(u_i))=u_i.\\]</div>"
+  },
+  {
+    "id": "X012027N00034",
+    "start": 416,
+    "end": 441,
+    "name": "Hironaka.affineSpaceGammaHom_C_eq",
+    "kind": "Theorem",
+    "title": "Constant polynomials and the structure morphism of affine space",
+    "body": "<p>Let \\(K\\) be a field, \\(n\\geq0\\) an integer, \\(P=K[T_1,\\ldots,T_n]\\), and \\(C\\colon K\\to P\\) the inclusion of constants. Write \\(p_n\\colon\\mathbb A^n_K\\to\\operatorname{Spec}K\\) for the <a href=\"#X004661N00018\">structure morphism</a> and \\(\\alpha_n\\) for the <a href=\"#X009745N00004\">polynomial section map</a>. For any commutative ring \\(R\\) let \\(\\sigma_R\\colon R\\xrightarrow{\\sim}\\Gamma(\\operatorname{Spec}R,\\mathcal O)\\) denote the canonical isomorphism. Then</p><div class=\"formula\">\\[\\alpha_n(C(a))=p_n^*(\\sigma_K(a))\\qquad(a\\in K).\\]</div>",
+    "proof": "<p>For \\(e\\colon\\mathbb A^n_K\\xrightarrow{\\sim}\\operatorname{Spec}P\\) the canonical isomorphism, the <a href=\"#X009745N00013\">compatibility with the structure map</a> reads \\(p_n=\\operatorname{Spec}(C)\\circ e\\). By naturality of the canonical section isomorphisms, \\(\\sigma_P(C(a))=\\operatorname{Spec}(C)^*(\\sigma_K(a))\\).</p><p>Using the <a href=\"#X012027N00032\">polynomial section formula</a> and <a href=\"#X012027N00027\">composition of pullbacks</a>, we obtain</p><div class=\"formula\">\\[\\alpha_n(C(a))=e^*(\\sigma_P(C(a)))=e^*\\bigl(\\operatorname{Spec}(C)^*(\\sigma_K(a))\\bigr)=p_n^*(\\sigma_K(a)).\\]</div>"
+  },
+  {
+    "id": "X012027N00035",
+    "start": 443,
+    "end": 446,
+    "name": "Hironaka.etale_specMap_of_etale",
+    "kind": "Theorem",
+    "title": "The morphism of spectra of an étale ring map",
+    "body": "<p>Let \\(\\varphi\\colon R\\to T\\) be an étale homomorphism of commutative rings. Then</p><div class=\"formula\">\\[\\operatorname{Spec}(\\varphi)\\colon\\operatorname{Spec}T\\longrightarrow\\operatorname{Spec}R\\]</div><p>is an étale morphism of schemes.</p>",
+    "proof": "<p>The affine criterion for étaleness identifies étaleness of a morphism between affine schemes with étaleness of its map on global sections. Here the source and target are affine, and the canonical identifications of their rings of sections with \\(T\\) and \\(R\\) identify pullback with \\(\\varphi\\). The hypothesis therefore gives the criterion on the whole source and target.</p>"
+  },
+  {
+    "id": "X012027N00036",
+    "start": 448,
+    "end": 478,
+    "name": "Hironaka.etale_homOfVector_of_appTop_etale",
+    "kind": "Theorem",
+    "title": "An affine criterion for the morphism defined by a tuple of sections",
+    "body": "<p>Let \\(K\\) be a field, \\(n\\geq0\\) an integer, and \\(q\\colon W\\to\\operatorname{Spec}K\\) a morphism with \\(W\\) affine. Write \\(\\Gamma(Y)=\\Gamma(Y,\\mathcal O_Y)\\). Given \\(v_1,\\ldots,v_n\\in\\Gamma(W)\\), let \\(f\\colon W\\to\\mathbb A^n_K\\) be the \\(K\\)-morphism pulling the standard coordinates back to these sections.</p><p>Put \\(P=K[T_1,\\ldots,T_n]\\) and let \\(e\\colon\\mathbb A^n_K\\xrightarrow{\\sim}\\operatorname{Spec}P\\) and \\(\\sigma_P\\colon P\\xrightarrow{\\sim}\\Gamma(\\operatorname{Spec}P)\\) be the canonical isomorphisms. If the ring homomorphism</p><div class=\"formula\">\\[\\varphi=(e\\circ f)^*\\circ\\sigma_P\\colon P\\longrightarrow\\Gamma(W)\\]</div><p>is étale, then \\(f\\) is étale.</p>",
+    "proof": "<p>Let \\(a_W\\colon W\\to\\operatorname{Spec}\\Gamma(W)\\) be the canonical morphism. The correspondence between morphisms to \\(\\operatorname{Spec}P\\) and ring homomorphisms from \\(P\\) to \\(\\Gamma(W)\\) sends \\(e\\circ f\\) to \\(\\varphi\\). Its inverse sends \\(\\varphi\\) to \\(\\operatorname{Spec}(\\varphi)\\circ a_W\\). Thus</p><div class=\"formula\">\\[f=e^{-1}\\circ\\operatorname{Spec}(\\varphi)\\circ a_W.\\]</div><p>The map \\(a_W\\) is an isomorphism because \\(W\\) is affine. The <a href=\"#X012027N00035\">morphism of spectra</a> in the middle is étale by hypothesis. Both outer maps are isomorphisms, so composing with them preserves étaleness.</p>"
+  },
+  {
+    "id": "X012027N00037",
+    "start": 480,
+    "end": 488,
+    "name": "Hironaka.specIso_appTop_apply",
+    "kind": "Theorem",
+    "title": "Pulling a polynomial section back through a map to affine space",
+    "body": "<p>Let \\(K\\) be a field, \\(n\\geq0\\) an integer, and \\(F\\colon W\\to\\mathbb A^n_K\\) a morphism from any scheme \\(W\\). Write \\(P=K[T_1,\\ldots,T_n]\\) and let \\(e\\colon\\mathbb A^n_K\\xrightarrow{\\sim}\\operatorname{Spec}P\\) be the standard isomorphism. If \\(\\sigma_P\\) is the canonical map from \\(P\\) to the global sections of its spectrum and \\(\\alpha_n\\) is the <a href=\"#X009745N00004\">polynomial section map</a> on affine space, then</p><div class=\"formula\">\\[(e\\circ F)^*(\\sigma_P(H))=F^*(\\alpha_n(H))\\qquad(H\\in P).\\]</div>",
+    "proof": "<p>By <a href=\"#X012027N00027\">functoriality on global sections</a>, the left side is \\(F^*(e^*(\\sigma_P(H)))\\). The <a href=\"#X012027N00032\">polynomial section formula</a> identifies \\(e^*(\\sigma_P(H))\\) with \\(\\alpha_n(H)\\), proving the equality.</p>"
+  },
+  {
+    "id": "X012027N00038",
+    "start": 490,
+    "end": 503,
+    "name": "Hironaka.subschemeι_appLE_apply",
+    "kind": "Theorem",
+    "title": "Pullback to a closed subscheme on an affine open",
+    "body": "<p>Let \\(X\\) be a scheme and \\(\\iota\\colon Z\\hookrightarrow X\\) the closed immersion defined by a quasi-coherent ideal sheaf \\(\\mathcal I\\). Let \\(U\\subseteq X\\) be an affine open and \\(V=\\iota^{-1}(U)\\). Write \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(J=\\mathcal I(U)\\), \\(B=\\Gamma(V,\\mathcal O_Z)\\), and \\(\\beta\\colon B\\xrightarrow{\\sim}A/J\\) for the canonical isomorphism. The pullback \\(\\rho\\colon A\\to B\\) satisfies</p><div class=\"formula\">\\[\\rho(z)=\\beta^{-1}(z\\bmod J)\\qquad(z\\in A).\\]</div>",
+    "proof": "<p>Over \\(U=\\operatorname{Spec}A\\), the closed subscheme is <a href=\"#X012027N00001\">affine</a> and is identified with \\(\\operatorname{Spec}(A/J)\\). Its immersion corresponds to the quotient map \\(A\\to A/J\\). Thus the map on sections over \\(U\\) and its entire inverse image satisfies \\(\\beta(\\rho(z))=z\\bmod J\\). The additional restriction to \\(V\\) is the identity because \\(V\\) is the whole inverse image. Applying the <a href=\"#X012027N00028\">inverse isomorphism</a> gives the formula.</p>"
+  },
+  {
+    "id": "X012027N00039",
+    "start": 505,
+    "end": 508,
+    "name": "Hironaka.chartRingHom_apply_eq",
+    "kind": "Theorem",
+    "title": "Evaluating the ring map of an étale chart",
+    "body": "<p>Let \\(k\\) be a field and \\(X\\) a \\(k\\)-scheme. Let \\(U\\subseteq X\\) be open and let \\(c\\colon X_U\\to\\mathbb A^m_k\\), \\(m\\geq0\\), be an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme. Write \\(\\tau_U\\colon\\Gamma(X_U,\\mathcal O_{X_U})\\xrightarrow{\\sim}\\Gamma(U,\\mathcal O_X)\\) for the canonical identification and \\(\\alpha_m\\colon k[T_1,\\ldots,T_m]\\to\\Gamma(\\mathbb A^m_k,\\mathcal O)\\) for the <a href=\"#X009745N00004\">polynomial section map</a>.</p><p>For every polynomial \\(H\\in k[T_1,\\ldots,T_m]\\) the <a href=\"#X009745N00007\">chart ring map</a> \\(f_c\\) satisfies</p><div class=\"formula\">\\[f_c(H)=\\tau_U\\bigl(c^*(\\alpha_m(H))\\bigr).\\]</div>",
+    "proof": "<p>The chart ring map is the composite of the polynomial section map, pullback on global sections by \\(c\\), and the section identification for \\(U\\). Applying those maps in succession to \\(H\\) gives the claimed value.</p>"
+  },
+  {
+    "id": "X012027N00040",
+    "start": 510,
+    "end": 536,
+    "name": "Hironaka.restrict_appTop_compat",
+    "kind": "Theorem",
+    "title": "Pullback to a closed subscheme commutes with restriction to an open",
+    "body": "<p>Let \\(q\\colon W\\to Y\\) be a morphism of schemes, \\(\\iota\\colon Z\\hookrightarrow W\\) a closed subscheme, \\(U\\subseteq W\\) open and \\(V=\\iota^{-1}(U)\\). Let \\(j_U\\colon W_U\\to W\\) and \\(j_V\\colon Z_V\\to Z\\) be the open subscheme inclusions. Write \\(\\Gamma(T)\\) for the global sections of a scheme \\(T\\), and denote by</p><div class=\"formula\">\\[\\tau_U\\colon\\Gamma(W_U)\\xrightarrow{\\sim}\\Gamma(U,\\mathcal O_W),\\qquad \\tau_V\\colon\\Gamma(Z_V)\\xrightarrow{\\sim}\\Gamma(V,\\mathcal O_Z)\\]</div><p>the canonical identifications. If \\(\\rho\\colon\\Gamma(U,\\mathcal O_W)\\to\\Gamma(V,\\mathcal O_Z)\\) is pullback along \\(\\iota\\), then every \\(x\\in\\Gamma(Y)\\) satisfies</p><div class=\"formula\">\\[\\tau_V^{-1}\\bigl(\\rho(\\tau_U((q\\circ j_U)^*x))\\bigr)=(q\\circ\\iota\\circ j_V)^*x.\\]</div>",
+    "proof": "<p>By the <a href=\"#X009745N00003\">open restriction formula</a>, \\((q\\circ j_U)^*x=\\tau_U^{-1}((q^*x)|_U)\\). Applying \\(\\tau_U\\) recovers \\((q^*x)|_U\\). Pullback of sections commutes with restriction, so</p><div class=\"formula\">\\[\\rho((q^*x)|_U)=(\\iota^*(q^*x))|_V=((q\\circ\\iota)^*x)|_V,\\]</div><p>where the second equality uses <a href=\"#X012027N00027\">composition of pullbacks</a>. Applying \\(\\tau_V^{-1}\\) and using the open restriction formula for \\(q\\circ\\iota\\) on \\(V\\) gives the right side.</p>"
+  },
+  {
+    "id": "X012027N00041",
+    "start": 538,
+    "end": 568,
+    "name": "Hironaka.appTop_homOfVector_restrictToSubscheme_eq",
+    "kind": "Theorem",
+    "title": "The polynomial map of the restricted coordinate tuple",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Write \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(B=\\Gamma(V,\\mathcal O_Z)\\), and let \\(\\rho\\colon A\\to B\\) be pullback by \\(\\iota\\). Let \\(\\tau_V\\colon\\Gamma(Z_V,\\mathcal O_{Z_V})\\xrightarrow{\\sim}B\\) identify global sections of the open subscheme with sections on \\(V\\).</p><p>For \\(S\\subseteq\\{1,\\ldots,m\\}\\), put \\(d=m-|S|\\) and let \\(\\nu\\) enumerate the complement in increasing order. Write \\(P_\\ell=k[T_1,\\ldots,T_\\ell]\\), and let \\(\\lambda\\colon P_d\\to P_m\\) be the <a href=\"#X012027N00009\">polynomial embedding</a> taking \\(T_i\\) to \\(T_{\\nu(i)}\\). Let \\(f_c\\colon P_m\\to A\\) be the chart ring map. Put \\(J=\\mathcal I(U)\\), let \\(q\\colon A\\to A/J\\) be the quotient, and write \\(\\beta\\colon B\\xrightarrow{\\sim}A/J\\) for the canonical isomorphism.</p><p>Let \\(F\\colon Z_V\\to\\mathbb A^d_k\\) be the \\(k\\)-morphism defined by the <a href=\"#X012027N00026\">restricted tuple</a> \\(v_i=\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\). With \\(e_d\\colon\\mathbb A^d_k\\xrightarrow{\\sim}\\operatorname{Spec}P_d\\) standard and \\(\\sigma_d\\) the canonical map from \\(P_d\\) to global sections on its spectrum, the induced map to global sections on \\(Z_V\\) is</p><div class=\"formula\">\\[(e_d\\circ F)^*\\circ\\sigma_d=\\tau_V^{-1}\\circ\\beta^{-1}\\circ q\\circ f_c\\circ\\lambda.\\]</div><p>This identity holds for every \\(S\\), without requiring that its coordinates cut out \\(Z\\).</p>",
+    "proof": "<p>The <a href=\"#X012027N00038\">closed immersion formula</a> gives \\(\\beta^{-1}\\circ q=\\rho\\). By <a href=\"#X012027N00037\">pullback of polynomial sections</a>, the left side sends \\(H\\) to \\(F^*(\\alpha_d(H))\\), where \\(\\alpha_d\\) is the polynomial section map on \\(\\mathbb A^d_k\\). We compare the two homomorphisms on constants and variables.</p><p>For \\(a\\in k\\), the <a href=\"#X012027N00034\">constant section formula</a> and the fact that \\(F\\) is over \\(k\\) show that the left side gives the pullback of \\(a\\) along \\(Z_V\\to\\operatorname{Spec}k\\). On the right, \\(\\lambda\\) <a href=\"#X012027N00011\">fixes constants</a> and \\(f_c\\) sends \\(a\\) to its <a href=\"#X009745N00015\">section on the open</a>. By <a href=\"#X012027N00040\">compatibility with restriction</a> applied to \\(X\\to\\operatorname{Spec}k\\), pulling this section back by \\(\\rho\\) and applying \\(\\tau_V^{-1}\\) gives the same global section on \\(Z_V\\).</p><p>For a variable \\(T_i\\), the <a href=\"#X012027N00033\">coordinate formula on affine space</a> and the definition of \\(F\\) give \\(F^*(\\alpha_d(T_i))=v_i\\). On the right \\(\\lambda\\) <a href=\"#X012027N00010\">sends the variable</a> to \\(T_{\\nu(i)}\\), and the <a href=\"#X009745N00012\">chart coordinate formula</a> gives \\(f_c(T_{\\nu(i)})=x_{\\nu(i)}\\). Applying \\(\\tau_V^{-1}\\circ\\rho\\) gives precisely \\(v_i\\).</p><p>The two ring maps therefore agree on the coefficients and every indeterminate, hence on all of \\(P_d\\). When \\(d=0\\), the comparison on constants alone suffices.</p>"
+  },
+  {
+    "id": "X012027N00042",
+    "start": 570,
+    "end": 583,
+    "name": "Hironaka.EtaleChart.etale_homOfVector_restrictToSubscheme",
+    "kind": "Theorem",
+    "title": "The complementary coordinates define an étale morphism",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Write \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(B=\\Gamma(V,\\mathcal O_Z)\\), and let \\(\\rho\\colon A\\to B\\) be pullback by \\(\\iota\\). Let \\(\\tau_V\\colon\\Gamma(Z_V,\\mathcal O_{Z_V})\\xrightarrow{\\sim}B\\) identify global sections of the open subscheme with sections on \\(V\\).</p><p>Then the \\(k\\)-morphism \\(F\\colon Z_V\\to\\mathbb A^d_k\\) defined by the <a href=\"#X012027N00026\">restricted coordinates</a></p><div class=\"formula\">\\[v_i=\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\qquad(1\\leq i\\leq d)\\]</div><p>is étale.</p>",
+    "proof": "<p>The <a href=\"#X012027N00001\">inverse image of the affine open</a> under the closed immersion is affine. By the <a href=\"#X012027N00036\">affine criterion for a tuple of sections</a> it suffices to show that the ring map \\(P_d\\to\\Gamma(Z_V,\\mathcal O_{Z_V})\\) associated to \\(F\\) is étale, where \\(P_\\ell=k[T_1,\\ldots,T_\\ell]\\).</p><p>Write \\(f_c\\colon P_m\\to A\\) for the chart ring map, \\(\\lambda\\colon P_d\\to P_m\\) for the <a href=\"#X012027N00009\">inclusion of complementary variables</a>, and \\(J=\\mathcal I(U)\\). The map \\(f_c\\) is <a href=\"#X009745N00016\">étale on the affine open</a>. By the assumed equality of ideal sheaves and the <a href=\"#X012027N00025\">image of the coordinate ideal</a>, \\(J\\) is exactly the ideal extended by \\(f_c\\) from \\((T_j\\mid j\\in S)\\). Thus the <a href=\"#X012027N00022\">étale quotient theorem for complementary variables</a> applies and gives an étale composite</p><div class=\"formula\">\\[P_d\\xrightarrow{\\lambda}P_m\\xrightarrow{f_c}A\\longrightarrow A/J.\\]</div><p>By the <a href=\"#X012027N00041\">formula for the polynomial map of the tuple</a>, the map in question is this composite followed by the canonical isomorphisms \\(A/J\\xrightarrow{\\sim}B\\xrightarrow{\\sim}\\Gamma(Z_V,\\mathcal O_{Z_V})\\). These inverse maps are <a href=\"#X012027N00030\">bijective</a> and hence étale. Composition preserves étaleness, proving the claim.</p>"
+  },
+  {
+    "id": "X012027N00043",
+    "start": 585,
+    "end": 589,
+    "name": "Hironaka.EtaleChart.restrictToSubscheme",
+    "kind": "Definition",
+    "title": "The étale chart induced on a coordinate subscheme",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>The coordinates indexed by \\(S\\) vanish on \\(Z_V\\). To give \\(Z\\) a chart on \\(V\\), retain the other \\(d\\) coordinates. More precisely, take the <a href=\"#X012027N00026\">tuple of global sections</a> \\(v_i\\) of \\(Z_V\\) obtained by pulling back \\(x_{\\nu(i)}\\) and identifying sections on \\(V\\) with global sections on \\(Z_V\\).</p><p>Define \\(c_Z\\) by the <a href=\"#X007306N00012\">chart construction from coordinates</a>. Its underlying map \\(Z_V\\to\\mathbb A^d_k\\) is the unique \\(k\\)-morphism taking the standard coordinate functions back to the \\(v_i\\). Its composite with the structure morphism is \\(Z_V\\to Z\\xrightarrow{\\iota}X\\to\\operatorname{Spec}k\\). The map to affine space is <a href=\"#X012027N00042\">étale by the complementary coordinate theorem</a>. These properties give an étale chart of dimension \\(m-|S|\\) for \\(Z\\) on \\(V\\). When \\(d=0\\) the target is \\(\\operatorname{Spec}k\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012027N00044",
+    "start": 591,
+    "end": 610,
+    "name": "Hironaka.EtaleChart.restrictToSubscheme_coord",
+    "kind": "Theorem",
+    "title": "Coordinates of the induced chart on a closed subscheme",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Let \\(c_Z\\colon Z_V\\to\\mathbb A^d_k\\) be the <a href=\"#X012027N00043\">induced chart</a>, with coordinate sections \\(y_i\\in\\Gamma(V,\\mathcal O_Z)\\). For the pullback map \\(\\rho\\colon\\Gamma(U,\\mathcal O_X)\\to\\Gamma(V,\\mathcal O_Z)\\), one has</p><div class=\"formula\">\\[y_i=\\rho(x_{\\nu(i)})\\qquad(1\\leq i\\leq d).\\]</div>",
+    "proof": "<p>Let \\(\\tau_V\\colon\\Gamma(Z_V,\\mathcal O_{Z_V})\\to\\Gamma(V,\\mathcal O_Z)\\) be the canonical isomorphism. The <a href=\"#X007306N00013\">map of a chart defined by a tuple</a> pulls the standard coordinate \\(u_i\\) back to the \\(i\\)-th member of that tuple. Here the <a href=\"#X012027N00026\">chosen tuple</a> has \\(i\\)-th member \\(\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\).</p><p>By the <a href=\"#X009745N00006\">definition of the chart coordinates</a> we obtain</p><div class=\"formula\">\\[y_i=\\tau_V(c_Z^*u_i)=\\tau_V\\bigl(\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\bigr)=\\rho(x_{\\nu(i)}),\\]</div><p>using the <a href=\"#X012027N00029\">inverse law</a> in the last equality.</p>"
+  },
+  {
+    "id": "X012027N00045",
+    "start": 612,
+    "end": 627,
+    "name": "Hironaka.chartRingHom_restrictToSubscheme",
+    "kind": "Theorem",
+    "title": "Evaluating a polynomial on the induced chart",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Let \\(P_\\ell=k[T_1,\\ldots,T_\\ell]\\), let \\(\\lambda\\colon P_d\\to P_m\\) be the <a href=\"#X012027N00009\">inclusion of complementary variables</a>, and let \\(\\rho\\colon\\Gamma(U,\\mathcal O_X)\\to\\Gamma(V,\\mathcal O_Z)\\) be pullback. Write \\(f_c\\) and \\(f_{c_Z}\\) for the <a href=\"#X009745N00007\">chart ring maps</a> of \\(c\\) and the <a href=\"#X012027N00043\">induced chart</a>. Then</p><div class=\"formula\">\\[f_{c_Z}(H)=\\rho\\bigl(f_c(\\lambda(H))\\bigr)\\qquad(H\\in P_d).\\]</div>",
+    "proof": "<p>The <a href=\"#X007306N00013\">map associated to the defining tuple</a> is the underlying morphism of \\(c_Z\\). Write \\(J=\\mathcal I(U)\\), \\(q\\colon\\Gamma(U,\\mathcal O_X)\\to\\Gamma(U,\\mathcal O_X)/J\\) for the quotient, and \\(\\beta\\colon\\Gamma(V,\\mathcal O_Z)\\xrightarrow{\\sim}\\Gamma(U,\\mathcal O_X)/J\\) for the closed subscheme identification.</p><p>The <a href=\"#X012027N00039\">evaluation formula for a chart</a> first pulls the polynomial section back to \\(Z_V\\) and then applies the identification \\(\\tau_V\\) of its global sections with sections on \\(V\\). By <a href=\"#X012027N00037\">pullback through affine space</a> and the <a href=\"#X012027N00041\">polynomial formula for the tuple</a>, this gives</p><div class=\"formula\">\\[f_{c_Z}(H)=\\tau_V\\!\\left(\\tau_V^{-1}\\!\\left(\\beta^{-1}(q(f_c(\\lambda(H))))\\right)\\right).\\]</div><p>The two maps involving \\(\\tau_V\\) cancel, and \\(\\beta^{-1}\\circ q=\\rho\\) by the <a href=\"#X012027N00038\">closed immersion formula</a>.</p>"
+  },
+  {
+    "id": "X012027N00046",
+    "start": 629,
+    "end": 633,
+    "name": "Hironaka.presheaf_map_comp_eq",
+    "kind": "Theorem",
+    "title": "Restriction through an intermediate open",
+    "body": "<p>Let \\(W\\) be a scheme and \\(C\\subseteq B\\subseteq A\\) open subsets of \\(W\\). Write \\(r_{P,Q}\\colon\\Gamma(P,\\mathcal O_W)\\to\\Gamma(Q,\\mathcal O_W)\\) for restriction along an inclusion \\(Q\\subseteq P\\). Then</p><div class=\"formula\">\\[r_{B,C}\\circ r_{A,B}=r_{A,C}.\\]</div>",
+    "proof": "<p>The composite of the inclusions \\(C\\hookrightarrow B\\) and \\(B\\hookrightarrow A\\) is the inclusion \\(C\\hookrightarrow A\\), since there is only one inclusion between two given opens. The structure presheaf sends a composite of inclusions to the composite of their restrictions in reverse order. This gives the stated equality.</p>"
+  },
+  {
+    "id": "X012027N00047",
+    "start": 635,
+    "end": 639,
+    "name": "Hironaka.opens_ι_appLE_top",
+    "kind": "Theorem",
+    "title": "Pullback to an open subscheme and the section identification",
+    "body": "<p>Let \\(V\\) be an open subset of a scheme \\(W\\), \\(j_V\\colon W_V\\to W\\) the inclusion of its open subscheme, and</p><div class=\"formula\">\\[\\tau_V\\colon\\Gamma(W_V,\\mathcal O_{W_V})\\xrightarrow{\\sim}\\Gamma(V,\\mathcal O_W)\\]</div><p>the canonical identification. The pullback on sections over \\(V\\) to the whole of \\(W_V=j_V^{-1}(V)\\) equals \\(\\tau_V^{-1}\\).</p>",
+    "proof": "<p>The structure sheaf of \\(W_V\\) is \\(\\mathcal O_W|_V\\). Pullback along \\(j_V\\) reads a section on \\(V\\) as a section of this restriction on \\(j_V^{-1}(V)\\). The subsequent restriction to the whole source leaves it unchanged, by <a href=\"#X012027N00046\">transitivity of restriction</a>. Under \\(\\tau_V\\) the result is the original section on \\(V\\), which identifies the pullback with \\(\\tau_V^{-1}\\).</p>"
+  },
+  {
+    "id": "X012027N00048",
+    "start": 641,
+    "end": 650,
+    "name": "Hironaka.restrictToSubscheme_map_appTop_coord",
+    "kind": "Theorem",
+    "title": "Global coordinate pullbacks for the induced chart",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Write \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(B=\\Gamma(V,\\mathcal O_Z)\\), and let \\(\\rho\\colon A\\to B\\) be pullback by \\(\\iota\\). Let \\(\\tau_V\\colon\\Gamma(Z_V,\\mathcal O_{Z_V})\\xrightarrow{\\sim}B\\) identify global sections of the open subscheme with sections on \\(V\\).</p><p>Let \\(c_Z\\colon Z_V\\to\\mathbb A^d_k\\) be the <a href=\"#X012027N00043\">induced chart</a>. For the standard coordinate function \\(u_i\\) on \\(\\mathbb A^d_k\\), its pullback as a global section of \\(Z_V\\) satisfies</p><div class=\"formula\">\\[c_Z^*(u_i)=\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\qquad(1\\leq i\\leq d).\\]</div>",
+    "proof": "<p>The <a href=\"#X007306N00013\">underlying morphism</a> of the induced chart is the morphism to affine space defined by the <a href=\"#X012027N00026\">restricted tuple</a>. Pulling back \\(u_i\\) gives its \\(i\\)-th entry. That entry is obtained by pulling \\(x_{\\nu(i)}\\) back to \\(V\\) and then using \\(\\tau_V^{-1}\\) to view the result as a global section of \\(Z_V\\).</p>"
+  },
+  {
+    "id": "X012027N00049",
+    "start": 652,
+    "end": 691,
+    "name": "Hironaka.EtaleChart.restrictToSubscheme_coordIdeal_singleton",
+    "kind": "Theorem",
+    "title": "Restriction of a complementary coordinate hyperplane",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Let \\(c_Z\\) be the <a href=\"#X012027N00043\">induced chart</a> on \\(V\\). Fix \\(1\\leq i\\leq d\\), and let \\(\\mathcal E\\) be a quasi-coherent ideal sheaf on \\(X\\) whose restriction to \\(X_U\\) is the coordinate ideal for the single index \\(\\nu(i)\\) of \\(c\\). Denote the \\(i\\)-th coordinate hyperplane ideal on \\(\\mathbb A^d_k\\) by \\(\\mathcal H_i\\). Then on the open subscheme \\(Z_V\\) we have equality of ideal sheaves</p><div class=\"formula\">\\[(\\mathcal E\\mathcal O_Z)|_{Z_V}=\\mathcal H_i\\mathcal O_{Z_V},\\]</div><p>where the ideal on the right is pulled back along \\(c_Z\\).</p>",
+    "proof": "<p>The open \\(V\\) is <a href=\"#X012027N00001\">affine</a> since \\(U\\) is affine and \\(\\iota\\) is a closed immersion. The two quasi-coherent ideals on \\(Z_V\\) are therefore determined by their global ideals. Write \\(\\rho\\colon\\Gamma(U,\\mathcal O_X)\\to\\Gamma(V,\\mathcal O_Z)\\) for pullback, and let \\(\\tau_V\\) identify the global sections of \\(Z_V\\) with the sections on \\(V\\).</p><p>The <a href=\"#X009745N00024\">affine coordinate ideal formula</a> applied to \\(\\mathcal E\\) gives \\(\\mathcal E(U)=(x_{\\nu(i)})\\). By the <a href=\"#X007288N00004\">affine pullback formula</a>, pullback to \\(V\\) extends this ideal along \\(\\rho\\). The further <a href=\"#X004661N00001\">restriction to the open subscheme</a> extends it along \\(\\tau_V^{-1}\\) by the <a href=\"#X012027N00047\">open pullback formula</a>. Thus the left side has global ideal generated by \\(\\tau_V^{-1}(\\rho(x_{\\nu(i)}))\\).</p><p>By the <a href=\"#X004661N00020\">definition of the coordinate subspace ideal</a>, \\(\\mathcal H_i\\) corresponds on affine space to the ideal generated by the standard coordinate \\(u_i\\). The <a href=\"#X004661N00023\">coordinate ideal of the chart</a> therefore has global ideal generated by \\(c_Z^*(u_i)\\). By the <a href=\"#X012027N00048\">global coordinate pullback formula</a> this is the very same generator, which proves equality of the ideals.</p>"
+  },
+  {
+    "id": "X012027N00050",
+    "start": 693,
+    "end": 699,
+    "name": "Hironaka.restrictIdeal_comap_subschemeι_eq_top",
+    "kind": "Theorem",
+    "title": "A unit ideal remains the unit ideal on the closed subscheme",
+    "body": "<p>Let \\(X\\) be a scheme, \\(\\iota\\colon Z\\hookrightarrow X\\) a closed subscheme, \\(U\\subseteq X\\) an open subset, and \\(V=\\iota^{-1}(U)\\). Suppose a quasi-coherent ideal sheaf \\(\\mathcal E\\) on \\(X\\) has <a href=\"#X004661N00001\">restriction</a> \\(\\mathcal E|_{X_U}=\\mathcal O_{X_U}\\) to the open subscheme. Then the ideal on \\(Z\\) generated by its pullback satisfies</p><div class=\"formula\">\\[(\\mathcal E\\mathcal O_Z)|_{Z_V}=\\mathcal O_{Z_V}.\\]</div>",
+    "proof": "<p>Write \\(j_U\\colon X_U\\to X\\) and \\(j_V\\colon Z_V\\to Z\\) for the open immersions. The restricted morphism \\(\\iota_U\\colon Z_V\\to X_U\\) satisfies \\(\\iota\\circ j_V=j_U\\circ\\iota_U\\). By <a href=\"#X004661N00002\">restriction as pullback of ideals</a> and compatibility of extension of ideals with composition, the ideal on the left is the extension along \\(\\iota_U\\) of \\(\\mathcal E|_{X_U}\\). This last ideal contains \\(1\\), whose image is \\(1\\), so its extension is the whole structure sheaf.</p>"
+  },
+  {
+    "id": "X012027N00051",
+    "start": 701,
+    "end": 709,
+    "name": "Hironaka.surjective_appLE_subschemeι",
+    "kind": "Theorem",
+    "title": "Surjectivity on sections over an affine open for a closed immersion",
+    "body": "<p>Let \\(X\\) be a scheme and let \\(\\iota\\colon Z\\hookrightarrow X\\) be the closed subscheme defined by a quasi-coherent ideal \\(\\mathcal I\\). For every affine open \\(U\\subseteq X\\), the pullback map</p><div class=\"formula\">\\[\\rho\\colon\\Gamma(U,\\mathcal O_X)\\longrightarrow\\Gamma(\\iota^{-1}(U),\\mathcal O_Z)\\]</div><p>is surjective.</p>",
+    "proof": "<p>Write \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(J=\\mathcal I(U)\\), and \\(B=\\Gamma(\\iota^{-1}(U),\\mathcal O_Z)\\). The <a href=\"#X012027N00038\">closed immersion formula</a> identifies \\(\\rho\\) with the quotient map \\(A\\to A/J\\) followed by \\(\\beta^{-1}\\), where \\(\\beta\\colon B\\xrightarrow{\\sim}A/J\\) is canonical. For \\(y\\in B\\) choose \\(z\\in A\\) representing the class \\(\\beta(y)\\). Then \\(\\rho(z)=\\beta^{-1}(\\beta(y))=y\\) by the <a href=\"#X012027N00028\">inverse law</a>.</p>"
+  },
+  {
+    "id": "X012027N00052",
+    "start": 711,
+    "end": 739,
+    "name": "Hironaka.EtaleChart.exists_derivation_basis",
+    "kind": "Theorem",
+    "title": "A basis of derivations dual to the étale coordinates",
+    "body": "<p>Let \\(k\\) be a field, \\(p\\colon X\\to\\operatorname{Spec}k\\) a scheme over \\(k\\), and \\(U\\subseteq X\\) an affine open. Equip \\(A=\\Gamma(U,\\mathcal O_X)\\) with a \\(k\\)-algebra structure whose scalar map is the <a href=\"#X007310N00002\">section map</a> induced by \\(p\\). Let \\(c\\colon X_U\\to\\mathbb A^m_k\\) be an <a href=\"#X004661N00019\">étale chart</a>, \\(m\\geq0\\), and let \\(x_j\\in A\\) denote its coordinates.</p><p>There exists an \\(A\\)-basis \\(D_1,\\ldots,D_m\\) of \\(\\operatorname{Der}_k(A,A)\\) satisfying</p><div class=\"formula\">\\[D_i(x_j)=\\delta_{ij}\\qquad(1\\leq i,j\\leq m),\\]</div><p>where \\(\\delta_{ij}\\) equals \\(1\\) if \\(i=j\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>Let \\(P=k[T_1,\\ldots,T_m]\\) and make \\(A\\) a \\(P\\)-algebra by the chart ring map \\(f_c\\). Its <a href=\"#X009745N00015\">value on constants</a> is the stipulated scalar map, so \\(k\\to P\\to A\\) induces the given \\(k\\)-algebra structure. Since \\(U\\) is affine, this \\(P\\)-algebra is <a href=\"#X009745N00020\">formally étale</a>. Its <a href=\"#X009745N00025\">polynomial coordinate elements</a> are \\(f_c(T_j)=x_j\\).</p><p>The <a href=\"#X000350N00022\">basis theorem for formally étale coordinates</a> applies with the finite index set of the \\(m\\) variables. It gives a basis consisting of the <a href=\"#X000350N00024\">partial derivations</a> for those variables. Index these by \\(1,\\ldots,m\\) and denote them by \\(D_i\\). The <a href=\"#X000350N00016\">value of a partial derivation on a coordinate</a> gives the required Kronecker delta.</p><p>Concretely, evaluation on \\(x_j\\) recovers the \\(j\\)-th coefficient in any linear combination of the \\(D_i\\). For any \\(k\\)-derivation \\(D\\), the difference \\(D-\\sum_i D(x_i)D_i\\) kills the coefficients and every \\(x_j\\), hence vanishes on \\(f_c(P)\\). It is therefore a \\(P\\)-derivation and must vanish since formal étaleness implies \\(\\Omega_{A/P}=0\\). This also explains why the empty basis suffices when \\(m=0\\).</p>"
+  },
+  {
+    "id": "X012027N00053",
+    "start": 741,
+    "end": 794,
+    "name": "Hironaka.EtaleChart.restrictToSubscheme_derivation_descend",
+    "kind": "Theorem",
+    "title": "Descent of a complementary coordinate derivation",
+    "body": "<p>Let \\(k\\) be a field, \\(X\\) a \\(k\\)-scheme, \\(U\\subseteq X\\) an affine open and \\(c\\colon X_U\\to\\mathbb A^m_k\\) an <a href=\"#X004661N00019\">étale chart</a> on the open subscheme \\(X_U\\), with \\(m\\geq0\\). Write \\(x_j\\in\\Gamma(U,\\mathcal O_X)\\) for its coordinate sections. Let \\(\\iota\\colon Z\\hookrightarrow X\\) be a closed subscheme with ideal sheaf \\(\\mathcal I\\), and put \\(V=\\iota^{-1}(U)\\).</p><p>Suppose \\(\\mathcal I|_{X_U}\\) is the <a href=\"#X004661N00022\">coordinate ideal</a> generated by \\(x_j\\) for \\(j\\in S\\subseteq\\{1,\\ldots,m\\}\\). Put \\(d=m-|S|\\), and let \\(\\nu\\colon\\{1,\\ldots,d\\}\\hookrightarrow\\{1,\\ldots,m\\}\\) enumerate the complement of \\(S\\) in increasing order.</p><p>Let \\(A=\\Gamma(U,\\mathcal O_X)\\), \\(B=\\Gamma(V,\\mathcal O_Z)\\), and let \\(\\rho\\colon A\\to B\\) be the pullback on sections. Give both rings \\(k\\)-algebra structures whose scalar maps are the <a href=\"#X007310N00002\">section maps</a> induced by \\(X\\to\\operatorname{Spec}k\\) and \\(Z\\to X\\to\\operatorname{Spec}k\\), respectively. Write \\(y_1,\\ldots,y_d\\in B\\) for the coordinates of the <a href=\"#X012027N00043\">induced chart</a> \\(c_Z\\).</p><p>Fix \\(1\\leq i\\leq d\\). Suppose \\(D\\in\\operatorname{Der}_k(A,A)\\) and \\(D'\\in\\operatorname{Der}_k(B,B)\\) satisfy</p><div class=\"formula\">\\[D(x_j)=\\delta_{j,\\nu(i)}\\quad(1\\leq j\\leq m),\\qquad D'(y_\\ell)=\\delta_{\\ell,i}\\quad(1\\leq\\ell\\leq d).\\]</div><p>Then for every \\(a\\in A\\),</p><div class=\"formula\">\\[\\rho(D(a))=D'(\\rho(a)).\\]</div>",
+    "proof": "<p>We compare the two maps first on each \\(x_j\\). If \\(j\\in S\\), the <a href=\"#X009745N00024\">coordinate ideal formula</a> places \\(x_j\\) in \\(\\mathcal I(U)\\), so \\(\\rho(x_j)=0\\) by the <a href=\"#X012027N00038\">quotient description</a>. Also \\(\\nu(i)\\) <a href=\"#X012027N00004\">lies outside the chosen subset</a>, whence \\(D(x_j)=0\\). Both maps therefore vanish on \\(x_j\\).</p><p>If \\(j\\notin S\\), the <a href=\"#X012027N00005\">enumeration of the complement</a> gives \\(j=\\nu(\\ell)\\) for some \\(\\ell\\). By the <a href=\"#X012027N00044\">formula for the induced coordinates</a>, \\(\\rho(x_j)=y_\\ell\\). Since \\(\\nu\\) is injective, \\(j=\\nu(i)\\) exactly when \\(\\ell=i\\). Hence</p><div class=\"formula\">\\[\\rho(D(x_j))=\\rho(\\delta_{j,\\nu(i)})=\\delta_{\\ell,i}=D'(y_\\ell)=D'(\\rho(x_j)).\\]</div><p>To extend this equality, set \\(P=k[T_1,\\ldots,T_m]\\) and let \\(f_c\\colon P\\to A\\) be the chart ring map. It <a href=\"#X009745N00012\">sends variables to the coordinates</a>, <a href=\"#X009745N00015\">agrees with the scalar map on constants</a>, and makes \\(A\\) <a href=\"#X009745N00020\">formally étale over the polynomial ring</a>. Moreover \\(\\rho\\) preserves the given scalar maps. Indeed, applying the <a href=\"#X012027N00045\">restricted chart ring formula</a> to a constant and using that the <a href=\"#X012027N00011\">polynomial embedding fixes constants</a> shows \\(\\rho(f_c(b))=f_{c_Z}(b)\\) for \\(b\\in k\\). These two chart maps on constants are precisely the prescribed scalar maps.</p><p>The <a href=\"#X012027N00023\">comparison lemma for derivations over a formally étale algebra</a> now applies. Explicitly, regard \\(B\\) as an \\(A\\)-module via \\(\\rho\\). The difference \\(\\Delta=\\rho\\circ D-D'\\circ\\rho\\) is additive and satisfies \\(\\Delta(ab)=\\rho(a)\\Delta(b)+\\rho(b)\\Delta(a)\\). It vanishes on \\(k\\) and on all \\(x_j\\), so the product rule shows it vanishes on \\(f_c(P)\\). Thus \\(\\Delta\\) is a \\(P\\)-derivation \\(A\\to B\\). It factors through \\(\\Omega_{A/P}=0\\) by formal étaleness, proving the equality on all sections.</p>"
+  }
+]
