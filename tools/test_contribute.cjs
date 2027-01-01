@@ -102,6 +102,8 @@ try {
   note.proof = ['The equality holds by definition.'];
   for (const invalid of [
     {statement: ['\\(\\frac{1}\\)']}, {statement: ['\\[x\\)']}, {statement: ['[unknown](X000000N00003)']},
+    {statement: ['First.~Second.']}, {statement: ['Hence \\[x=0.\\]']},
+    {proof: ['\\[x=0.\\] More text.']},
     {title: '<b>Markup</b>'}, {reviewed: true}, {proof: []}
   ]) {
     write(draft, {...note, ...invalid});

@@ -40,8 +40,11 @@ def main():
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.
-    through = {'2.2.1': 240}
+    through = {'2.2.1': 370}
     required_arguments = set()
+    # Readers following a proof in the first chapter of Volume II should
+    # always reach another individually written passage, even across sections.
+    chapter_citations = Counter()
     quality=read(REVIEW)
     # Every entry opened directly from the survey must have a source comparison.
     # Check the main theorem itself, the references in the prose and the reading list.
@@ -104,6 +107,11 @@ def main():
                 for line,key in event:
                     e=by_id.get(key)
                     assert e and e['start']==line and e['body'].strip(),('Missing English text',key)
+                    if sid.startswith('2.1.'):
+                        for ref in re.findall(r'href="#([^"]+)"', e['body']+e['proof']):
+                            target = metadata['aliases'].get(ref, examples.get(ref, ref))
+                            assert target in quality and quality[target][1]&1 and quality[target][2], (key, ref)
+                            chapter_citations[target] += 1
                     written['text']+=1
                     if key[0]=='E':
                         kind=next(k for ln,_,k in extras[1:] if ln==line)
@@ -211,6 +219,16 @@ def main():
                 assert head.get('transitions',{})=={str(j):row[2:] for j,row in enumerate(captions[sid],1) if len(row)>3},sid
             for key, label in head.get('landmarks', []):
                 assert label and where[int(key[1:7])][0] == sid, (sid,key)
+            if 'subheadings' in head:
+                # A heading must begin a passage, never separate a formula
+                # from its lead-in or drop the first paragraphs.
+                groups = head['subheadings']
+                assert groups and groups[0][0] == 0, sid
+                previous_start = -1
+                for start, title in groups:
+                    assert previous_start < start < len(head['exposition']), sid
+                    assert title.strip() and not head['exposition'][start].startswith(('=', '•')), sid
+                    previous_start = start
             text = ' '.join([head.get('opening',''), head.get('objective',''), head.get('remark',''), head.get('background',''), *head.get('exposition', [])])
             assert '~P~' not in text, (sid,'unparsed paragraph or formula')
             for j,(_, *paragraphs) in head.get('transitions',{}).items():
@@ -262,6 +280,8 @@ def main():
         for field,v in report['byVolume'][vol].items():
             assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
     assert checked==quality.keys()==digests
+    print(f'Volume II, Chapter 1 links to {len(chapter_citations):,} source-compared entries '
+          f'in {sum(chapter_citations.values()):,} citations.')
     assert all(x==1 for x in file_count)
     assert expected==cursor
     for scope,written in individual.items():

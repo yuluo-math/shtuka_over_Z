@@ -185,10 +185,11 @@ function paragraph(value, field) {
     let html = '', display = false;
     // Parse only the three authoring constructs. Escape everything else,
     // including inequalities inside formulas, before generating any HTML.
-    const tokens = /\\\((.*?)\\\)|\\\[(.*?)\\\]|\[([^\[\]\\<>]+)\]\(([A-Z0-9]+)\)|[\\\[\]<>]/gu;
+    const tokens = /\\\((.*?)\\\)|\\\[(.*?)\\\]|\[([^\[\]\\<>]+)\]\(([A-Z0-9]+)\)|[\\\[\]<>~]/gu;
     let offset = 0;
     for (const token of value.matchAll(tokens)) {
       const [raw, inline, block, label, target] = token;
+      ensure(raw !== '~', 'Use a separate array element for each paragraph. Keep TeX spacing inside math.');
       html += escape(value.slice(offset, token.index));
       if (label !== undefined) {
         ensure(!title && label.trim(), 'Citations need a plain label in a statement or proof.');
@@ -203,7 +204,9 @@ function paragraph(value, field) {
         ensure(!/\\(?:[egx]?def|let|futurelet|global|newcommand|renewcommand|providecommand|href|url|includegraphics|html\w+)\b/.test(tex),
           'Use ordinary KaTeX without macros, links or HTML commands.');
         ensure(!title || block === undefined, 'Use only inline math in the title.');
-        display = block !== undefined && value.trim() === raw;
+        ensure(block === undefined || value.trim() === raw,
+          'A displayed equation must occupy a separate paragraph.');
+        display = block !== undefined;
         html += escape(raw);
       } else {
         throw new Error('Use text without HTML, \\\\(…\\\\) or \\\\[...\\\\] for math, and [label](TAG) for citations.');

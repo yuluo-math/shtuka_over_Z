@@ -332,6 +332,16 @@ const Book=(()=>{
       bindList(target,{rows:files.map((row,i)=>[row,normalized[i]]),html:([r])=>divRow(r),matches:([r,s],q)=>q.every(w=>s.includes(w)),size:25,noun:'source file'});
     }catch(e){delete container.dataset.started;target.textContent=e.message+' Close and reopen to retry.'}
   }
+  function introductionText(head,guide){
+    if(head.subheadings){
+      return head.subheadings.map(([start,title],i,groups)=>{
+        const end=groups[i+1]?.[0]??head.exposition.length;
+        return '<h3>'+esc(title)+'</h3>'+paragraphs(head.exposition.slice(start,end));
+      }).join('');
+    }
+    const body=head.exposition?paragraphs(head.exposition):guide?.body||'<p>'+prose(head.background||'')+'</p>';
+    return '<h3>Background and notation</h3>'+body;
+  }
   function intro(sid,steps,k){
     const head=heads[sid],guide=edition.divisions[head.division];
     const chapter=byChapter.get(cOf(sid));
@@ -342,10 +352,9 @@ const Book=(()=>{
     const links=head.landmarks||guide?.links||[];
     const landmarks=links.length?links:steps.length?[steps[0],steps[Math.floor(steps.length/2)],steps.at(-1)].filter((x,j,a)=>a.indexOf(x)===j).map(([title,key])=>[key,title]):[];
     const path=landmarks.length?`<div class="section-links"><h3>Results in this section</h3><ol>${landmarks.filter(([key,title])=>key&&title).map(([key,title])=>`<li>${entryRef(key,title)}</li>`).join('')}</ol></div>`:'';
-    const context=head.exposition?paragraphs(head.exposition):guide?.body||'<p>'+prose(head.background||'')+'</p>';
     const first=steps.length?`<p class="start-reading">${entryRef(loc(sid),'Read from the beginning →')}</p>`:'';
     const text=`<div class="section-intro">${head.opening?paragraphs([head.opening]):''}<p><strong>Main objective.</strong> ${goal}</p>
-      <h3>Background and notation</h3>${context}${path}${dependency}
+      ${introductionText(head,guide)}${path}${dependency}
       ${head.remark?'<p class="book-remark"><em>Remark.</em> '+prose(head.remark)+'</p>':''}
       </div>`;
     return (k>1?`<details class="section-summary"><summary>Introduction and notation</summary>${text}${first}</details>`:text)+
@@ -534,7 +543,8 @@ const Book=(()=>{
       <p><strong>Statements checked</strong> counts comparisons of the current English statement with the pinned source. <strong>Proofs checked</strong> gives the number of theorem, lemma and example entries with a checked statement and proof, out of all such entries excluding placeholders and anonymous definitions of propositions. The edition also records ${number(t.proofs-t.proofTexts)} argument checks for other entries, including constructions.</p>
       <p><strong>Source checks</strong> counts internal, AI-assisted comparisons of statements and, where required, proofs. <strong>To check</strong> counts entries still awaiting this comparison. These checks do not compile the Lean development. <strong>Independent reviews</strong> counts separately documented mathematical reviews of the current wording.</p>
       <p>The specification contains ${number(t.placeholders)} placeholders. Each remains marked and paired with its submitted solution. The inventory counts ${units(t.axioms,'explicit axiom')} in these files. This count says nothing about axioms inherited from imported libraries.</p></div>`;
-    const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'written entry','written entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+
+    const body=crumb([entryRef('volumes','Contents')])+pageHead('English edition','Editorial progress',units(t.entries,'indexed entry','indexed entries')+' in '+units(t.files,'source file')+' at revision '+monograph.revision.slice(0,8)+'.')+
+      `<p>Of the ${number(t.entries)} entries, <strong>${number(t.notes)}</strong> have English notes and <strong>${number(t.untouched)}</strong> still show only automatic drafts. The statement and proof counts record AI-assisted source comparisons. Independent mathematical reviews are counted separately.</p>`+
       table(all)+desc+`<div class="coverage-by-volume">${[11,...volumes.filter(v=>v.number!==11).map(v=>v.number),0].map(v=>`<details class="connections" data-coverage="${v}"><summary>${v?vTitle(v)+' · '+esc(volumes[v-1].title):'Appendix'} <small>${number(counts[v].reviewed)} / ${number(counts[v].entries)} checked against source</small></summary><div></div></details>`).join('')}</div>`;
     return {title:'Editorial progress',body,bind(){
       for(const d of main.querySelectorAll('[data-coverage]'))d.addEventListener('toggle',async()=>{

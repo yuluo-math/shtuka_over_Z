@@ -59,6 +59,7 @@ async function test(){
   if(linkFixture)edition.mentions=JSON.parse(fs.readFileSync(path.join(linkFixture,"mentions.json")));
   const manifest=await api.inventory();
   const book=vm.runInContext('monograph',api);
+  const escapeHeading=vm.runInContext('esc',api);
   assert.equal(manifest.revision,revision);
   assert.equal(edition.revision,revision);
   assert.equal(chapters.length,4);
@@ -226,7 +227,15 @@ async function test(){
       assert(!html.includes('<h2>Modules</h2>'),id);
       if(ids.length===1){
         const head=book.heads[ids[0]];
-        assert(html.includes('Main objective.')&&html.includes('Background and notation'),id);
+        assert(html.includes('Main objective.'),id);
+        const headings=head.subheadings?.map(([,title])=>title)??['Background and notation'];
+        assert(headings.length>0,id);
+        let previousHeading=-1;
+        for(const heading of headings){
+          const index=html.indexOf('<h3>'+escapeHeading(heading)+'</h3>',previousHeading+1);
+          assert(index>previousHeading,id+' missing or misplaced introduction heading '+heading);
+          previousHeading=index;
+        }
         assert(html.includes('Expand all proofs')&&html.includes('Collapse all proofs'),id);
         if(head.count){
           const row=html.indexOf('class="mathematical-note book-entry"');
