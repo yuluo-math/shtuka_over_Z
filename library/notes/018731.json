@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X018731N00001",
+    "start": 8,
+    "end": 9,
+    "name": "MumfordTateTateForms.LU.S.low_mono_of_le",
+    "kind": "Lemma",
+    "title": "Increasing the polynomial size parameter",
+    "body": "<p>If an integer polynomial in any variables is <a href=\"#X000213N00005\">low</a> at \\(s\\) and \\(s\\le t\\), it is low at \\(t\\).</p>",
+    "proof": "<p>The degree bound increases to \\(t\\), and every coefficient is bounded in absolute value by \\(2^s\\le2^t\\).</p>"
+  },
+  {
+    "id": "X018731N00002",
+    "start": 11,
+    "end": 17,
+    "name": "MumfordTateTateForms.LU.S.mvPolynomialLength_X_sub_C_le",
+    "kind": "Lemma",
+    "title": "Length of a translated variable",
+    "body": "<p>For any variable \\(X_v\\) and \\(c\\in\\mathbf Z\\) the <a href=\"#X006978N00001\">coefficient length</a> satisfies \\(L(X_v-c)\\le1+|c|\\).</p>",
+    "proof": "<p>Write the polynomial as the sum of \\(X_v\\) and the constant \\(-c\\). Their monomial lengths are \\(1\\) and \\(|c|\\). Apply the triangle inequality coefficientwise.</p>"
+  },
+  {
+    "id": "X018731N00003",
+    "start": 19,
+    "end": 30,
+    "name": "MumfordTateTateForms.LU.S.aeval_option_eq_eval2_optionEquivLeft",
+    "kind": "Lemma",
+    "title": "Evaluating with one distinguished variable",
+    "body": "<p>For an integer polynomial \\(Q\\) on \\(\\{*\\}\\sqcup V\\), let \\(p(T)\\in\\mathbf Z[X_v:v\\in V][T]\\) be obtained by isolating the distinguished variable. In every commutative ring \\(A\\), at \\(t\\in A,\\ x\\in A^V\\), evaluation of \\(Q\\) at \\((t,x)\\) equals evaluation of \\(p\\) at \\(t\\) with its coefficients evaluated at \\(x\\).</p>",
+    "proof": "<p>Both evaluation homomorphisms agree on integer constants. On the distinguished variable both give \\(t\\) and on each remaining generator both give \\(x_v\\). Thus they agree on all polynomials.</p>"
+  },
+  {
+    "id": "X018731N00004",
+    "start": 32,
+    "end": 32,
+    "name": "MumfordTateTateForms.LU.S.splittingWeight",
+    "kind": "Definition",
+    "title": "Weights for two binomial expansions",
+    "body": "<p>For \\(a,b,m\\in\\mathbf N\\) set \\(w_{abm}=\\binom ab\\binom bm(-1)^{b-m}\\), using truncated subtraction. This is zero unless \\(m\\le b\\le a\\) and records the coefficient from expanding first about a centre and then in powers of the variable.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018731N00005",
+    "start": 34,
+    "end": 35,
+    "name": "MumfordTateTateForms.LU.S.splittingPolynomial",
+    "kind": "Definition",
+    "title": "The splitting polynomials",
+    "body": "<p>For \\(v_0\\in V\\), \\(j,s\\in\\mathbf N\\), \\(p(T)=\\sum p_aT^a\\) with \\(p_a\\in\\mathbf Z[X_v:v\\in V]\\) and \\(m\\in\\mathbf N\\), define</p><div class=\"formula\">\\[S_m=\\sum_{a=0}^s\\sum_{b\\lt j}w_{abm}X_{v_0}^{a-m}p_a.\\]</div><p>Use <a href=\"#X018731N00004\">the binomial weights</a> and truncated subtraction. These polynomials will serve as coefficients of the powers \\(T^m\\) retained after truncation.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X018731N00006",
+    "start": 37,
+    "end": 76,
+    "name": "MumfordTateTateForms.LU.S.lussp_key",
+    "kind": "Lemma",
+    "title": "A truncated binomial identity modulo an ideal power",
+    "body": "<p>If \\(\\mathfrak m\\) is an ideal of a commutative ring \\(A\\) and \\(y-t\\in\\mathfrak m\\), then for \\(a,j\\in\\mathbf N\\), using <a href=\"#X018731N00004\">the weights</a>,</p><div class=\"formula\">\\[t^a\\equiv\\sum_{m\\lt j}\\sum_{b\\lt j}w_{abm}t^m y^{a-m}\\pmod{\\mathfrak m^j}.\\]</div>",
+    "proof": "<p>Expand \\(((t-y)+y)^a\\). Terms of order \\(b\\ge j\\) in \\(t-y\\) lie in \\(\\mathfrak m^j\\), and one may sum the others over all \\(b\\lt j\\) because \\(\\binom ab=0\\) for \\(b\\gt a\\). Expand \\((t-y)^b\\) by the binomial theorem. Only \\(m\\le b\\le a\\) contribute, so the powers of \\(y\\) combine to \\(a-m\\) and the sign is \\((-1)^{b-m}\\). Exchange the finite sums.</p>"
+  },
+  {
+    "id": "X018731N00007",
+    "start": 78,
+    "end": 198,
+    "name": "MumfordTateTateForms.LU.S.truncatedSeriesSplitting_holds",
+    "kind": "Theorem",
+    "title": "Splitting with a linear size bound",
+    "body": "<p>For every \\(j\\in\\mathbf N\\), variable set \\(V\\) and \\(v_0\\in V\\), any integer polynomial \\(F(T,X)\\) <a href=\"#X000213N00005\">low</a> at \\(s\\) admits \\(S_m(X)\\), \\(m\\lt j\\), low at \\((2j+3)(s+1)\\), such that</p><div class=\"formula\">\\[F(t,x)\\equiv\\sum_{m\\lt j}t^m S_m(x)\\pmod{\\mathfrak m^j}\\]</div><p>in any commutative ring with ideal \\(\\mathfrak m\\), whenever \\(x_{v_0}-t\\in\\mathfrak m\\). Thus <a href=\"#X016373N00004\">truncated splitting</a> holds.</p>",
+    "proof": "<p>Isolate \\(T\\) by <a href=\"#X018731N00003\">the distinguished-variable identification</a>, writing \\(F=\\sum_{a\\le s}p_a(X)T^a\\). Each supported monomial \\(X^d\\) of \\(p_a\\) has \\(a+|d|\\le s\\) and its coefficient is a coefficient of \\(F\\), since the relabeling is injective. Use <a href=\"#X018731N00005\">the splitting polynomials</a>. Each nonzero summand has total degree at most \\((a-m)+(s-a)\\le s\\). Its coefficients are bounded by \\(2^s2^j2^s\\), since the two binomial coefficients are at most \\(2^a,2^b\\) and a monomial shift preserves coefficients. The sum has at most \\((s+1)j\\) terms. Since \\(s+1\\le2^s\\) and \\(j\\le2^j\\), the bound is \\(2^{3s+2j}\\le2^{(2j+3)(s+1)}\\). Finally multiply <a href=\"#X018731N00006\">the binomial congruence</a> with \\(y=x_{v_0}\\) by \\(p_a(x)\\), sum over \\(a\\) and exchange the finite sums.</p>"
+  },
+  {
+    "id": "X018731N00008",
+    "start": 200,
+    "end": 248,
+    "name": "MumfordTateTateForms.LU.S.lowProperty_holds",
+    "kind": "Theorem",
+    "title": "Size under shifts and subtraction of products",
+    "body": "<p>For finite sets \\(V,V^\\prime,J\\) there exists \\(C\\) such that for all \\(s,t\\in\\mathbf N\\) and integer polynomials \\(F,G_i,H_i\\) in \\(V\\) <a href=\"#X000213N00005\">low</a> at \\(s\\), the following <a href=\"#X016373N00005\">size bounds</a> hold. For any map \\(\\iota:V\\to V^\\prime\\) and integers \\(|c_v|\\le2^t\\), the substitution \\(F(X_{\\iota(v)}-c_v)\\) is low at \\(C(s+1)(t+1)\\). Also \\(F-\\sum_{i\\in J}G_iH_i\\) is low at \\(C(s+1)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X006978N00015\">the fixed polynomial substitution bound</a> to \\(Z-\\sum_{i\\in J}U_iV_i\\), obtaining \\(C_0\\). By <a href=\"#X018731N00001\">monotonicity</a> all inputs are low at \\(s+1\\), giving the second estimate with \\(C=|V|+2+C_0\\). For the first each input has degree at most one and <a href=\"#X018731N00002\">length</a> at most \\(2^{t+1}\\). The result has degree at most \\(s\\) and length at most \\(L(F)2^{(t+1)s}\\) by expanding monomials and using submultiplicativity. By <a href=\"#X006978N00012\">the length bound</a> this is at most \\(2^{s(|V|+1)+(t+1)s}\\le2^{C(s+1)(t+1)}\\). Length bounds every coefficient.</p>"
+  },
+  {
+    "id": "X018731N00009",
+    "start": 250,
+    "end": 293,
+    "name": "MumfordTateTateForms.LU.S.algebraicProperty_holds",
+    "kind": "Theorem",
+    "title": "A simple algebraic relation over a transcendental coordinate",
+    "body": "<p>Let \\(E\\) be a characteristic-zero field, \\(\\mathbf Q\\subseteq L\\subseteq E\\) of transcendence degree one over \\(\\mathbf Q\\), and \\(t,g\\in L\\) with \\(t\\) transcendental over \\(\\mathbf Q\\). Then there is \\(P\\in\\mathbf Z[T][Z]\\) with \\(P(t,g)=0\\) and \\(\\partial_ZP(t,g)\\ne0\\), proving <a href=\"#X016373N00006\">the algebraic assertion</a>.</p>",
+    "proof": "<p>If no nonzero integral relation existed, clearing denominators would make \\(g,t\\) algebraically independent over \\(\\mathbf Q\\) in \\(L\\), contradicting its transcendence degree. Regard a relation as a polynomial in \\(Z\\) by <a href=\"#X018731N00003\">isolating that variable</a>, and choose a nonzero one of minimal \\(Z\\)-degree. This degree is positive by transcendence of \\(t\\). In characteristic zero the derivative is nonzero of smaller degree, so cannot vanish at \\((t,g)\\).</p>"
+  }
+]
