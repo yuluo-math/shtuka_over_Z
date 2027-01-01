@@ -32,14 +32,16 @@ def main():
         i=int(key[1:7])
         row,=[e for e in read(LIB/'notes'/f'{i:06d}.json') if e['id']==uid]
         assert row['kind']=='Definition' and not row['proof'] and row['start']==int(key[8:])
-        assert row['start'] in {ln for ln,_,kind in extra[str(i)][1:] if kind=='example'}
+        (name, kind), = [(name, kind) for ln, name, kind in extra[str(i)][1:]
+                         if ln == row['start']]
+        assert kind == 'example' or (kind == 'irreducible_def' and row['name'] == name), key
         definitions.add(key)
     individual={key:Counter() for key in (
         '1','2','3','4','11','12','13','15'
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.
-    through = {'5.1.2': 147}
+    through = {'5.1.2': 297}
     required_arguments = set()
     # Readers following a proof in Volume II should always reach another
     # individually written passage, including across subsection boundaries.

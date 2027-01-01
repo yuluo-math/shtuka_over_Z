@@ -183,11 +183,15 @@ def run(options):
             elif key.startswith('U'):
                 assert int(key[1:7])==i
                 if re.fullmatch(r'U\d{6}L\d{6}',key) and row['kind']=='Definition':
-                    # An expression of type Prop defines a proposition. It
-                    # supplies no inhabitant of that proposition.
+                    # Extra addresses cover both anonymous examples of type
+                    # Prop and named definitions introduced by a source macro.
                     assert not row['proof'] and int(key[8:])==row['start']
                     if options.source or archive_reader:
-                        assert re.match(r'\s*example\s*:\s*Prop\s*:=',text.splitlines()[row['start']-1]),k
+                        line = text.splitlines()[row['start']-1]
+                        if re.match(r'\s*irreducible_def\s+', line):
+                            assert re.match(r'\s*irreducible_def\s+'+re.escape(row['name'])+r'(?=\s|:|\(|\{|$)',line),k
+                        else:
+                            assert re.match(r'\s*example\s*:\s*Prop\s*:=',line),k
             else:raise ValueError(k)
             assert row['body'] and row['title'] and row['name']
             # A reference label containing a TeX interval can survive the
