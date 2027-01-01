@@ -1,0 +1,512 @@
+[
+  {
+    "id": "X004252N00001",
+    "start": 10,
+    "end": 10,
+    "name": "Abc.Computability.Recursive.computable_fun_id",
+    "kind": "Theorem",
+    "title": "Computability of the identity function",
+    "body": "<p>For a primitively codable set \\(A\\), the function \\(a\\mapsto a\\) on \\(A\\) is computable.</p>",
+    "proof": "<p>The procedure returning the input code unchanged computes this function on every encoded input.</p>"
+  },
+  {
+    "id": "X004252N00002",
+    "start": 12,
+    "end": 12,
+    "name": "Abc.Computability.Recursive.computable_fun_const",
+    "kind": "Theorem",
+    "title": "Constant functions are computable",
+    "body": "<p>Assume all sets carry primitive recursive codings. For any fixed \\(s\\in S\\) the function \\(A\\to S\\) with constant value \\(s\\) is computable.</p>",
+    "proof": "<p>Return the fixed natural code of \\(s\\) independently of the input. A constant code function is primitive recursive.</p>"
+  },
+  {
+    "id": "X004252N00003",
+    "start": 14,
+    "end": 16,
+    "name": "Abc.Computability.Recursive.computable_fun_comp",
+    "kind": "Theorem",
+    "title": "Computability under substitution",
+    "body": "<p>Assume all sets carry primitive recursive codings. If \\(f:B\\to S\\) and \\(g:A\\to B\\) are computable, then \\(a\\mapsto f(g(a))\\) is computable.</p>",
+    "proof": "<p>Run the procedure for \\(g\\) and feed its output to the procedure for \\(f\\). The intermediate code represents a valid element of \\(B\\), so closure under composition applies.</p>"
+  },
+  {
+    "id": "X004252N00004",
+    "start": 18,
+    "end": 20,
+    "name": "Abc.Computability.Recursive.computable_fun_fst",
+    "kind": "Theorem",
+    "title": "First coordinate of a computed pair",
+    "body": "<p>Let \\(A,B,C\\) be primitively codable and \\(f:A\\to B\\times C\\) computable. Then \\(a\\mapsto\\operatorname{pr}_1 f(a)\\) is computable.</p>",
+    "proof": "<p>The first projection of the product coding is computable. Use <a href=\"#X004252N00003\">substitution</a> after \\(f\\).</p>"
+  },
+  {
+    "id": "X004252N00005",
+    "start": 22,
+    "end": 24,
+    "name": "Abc.Computability.Recursive.computable_fun_snd",
+    "kind": "Theorem",
+    "title": "Second coordinate of a computed pair",
+    "body": "<p>Let \\(A,B,C\\) be primitively codable and \\(f:A\\to B\\times C\\) computable. Then \\(a\\mapsto\\operatorname{pr}_2 f(a)\\) is computable.</p>",
+    "proof": "<p>Apply the computable second projection of the product coding to the result of \\(f\\), using <a href=\"#X004252N00003\">composition</a>.</p>"
+  },
+  {
+    "id": "X004252N00006",
+    "start": 26,
+    "end": 28,
+    "name": "Abc.Computability.Recursive.computable_fun_primrec_binary",
+    "kind": "Theorem",
+    "title": "Applying a primitive recursive binary operation",
+    "body": "<p>Assume all sets carry primitive recursive codings. Let \\(h:B\\times C\\to S\\) be primitive recursive and \\(g:A\\to B\\), \\(k:A\\to C\\) computable. Then \\(a\\mapsto h(g(a),k(a))\\) is computable.</p>",
+    "proof": "<p>A primitive recursive operation is computable. Compute the pair of argument codes from the common input and <a href=\"#X004252N00003\">compose</a> with this operation.</p>"
+  },
+  {
+    "id": "X004252N00007",
+    "start": 34,
+    "end": 34,
+    "name": "Abc.Computability.Recursive.computable_fun_succ",
+    "kind": "Theorem",
+    "title": "Successor of a computable value",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. Then \\(a\\mapsto f(a)+1\\) is computable.</p>",
+    "proof": "<p>The successor operation is primitive recursive, and <a href=\"#X004252N00003\">composition</a> with \\(f\\) computes the stated value.</p>"
+  },
+  {
+    "id": "X004252N00008",
+    "start": 36,
+    "end": 37,
+    "name": "Abc.Computability.Recursive.computable_fun_range",
+    "kind": "Theorem",
+    "title": "An initial segment of computable length",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. The list of natural numbers \\(0\\le i&lt;f(a)\\) in increasing order is computable as a function of \\(a\\).</p>",
+    "proof": "<p>The range list is primitive recursive in its length. Start with the empty list and append the previous length at each successor step. Apply <a href=\"#X004252N00003\">composition</a> to the length \\(f(a)\\).</p>"
+  },
+  {
+    "id": "X004252N00009",
+    "start": 39,
+    "end": 45,
+    "name": "Abc.Computability.Recursive.computable_fun_factorial",
+    "kind": "Theorem",
+    "title": "Computing factorials of parameter values",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. Then \\(a\\mapsto f(a)!\\) is computable.</p>",
+    "proof": "<p>Compute by natural recursion from \\(u_0=1\\) with \\(u_{j+1}=(j+1)u_j\\). This is a computable step by <a href=\"#X004252N00007\">successor</a> and <a href=\"#X004252N00006\">binary substitution</a> for primitive recursive multiplication. Induction gives \\(u_j=j!\\). Stop at \\(j=f(a)\\).</p>"
+  },
+  {
+    "id": "X004252N00010",
+    "start": 49,
+    "end": 50,
+    "name": "Abc.Computability.Recursive.computable_fun_nat_add",
+    "kind": "Theorem",
+    "title": "Pointwise addition of natural functions",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. Then \\(a\\mapsto f(a)+g(a)\\) is computable.</p>",
+    "proof": "<p>Binary addition on naturals is primitive recursive by repeated successor. Apply the <a href=\"#X004252N00006\">binary operation rule</a> to \\(f,g\\).</p>"
+  },
+  {
+    "id": "X004252N00011",
+    "start": 52,
+    "end": 53,
+    "name": "Abc.Computability.Recursive.computable_fun_nat_sub",
+    "kind": "Theorem",
+    "title": "Truncated subtraction of natural functions",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. Then \\(a\\mapsto\\max(f(a)-g(a),0)\\) is computable as a natural number.</p>",
+    "proof": "<p>Truncated predecessor is primitive recursive. Iterating it in the second argument gives primitive recursive natural subtraction, so the <a href=\"#X004252N00006\">binary rule</a> applies.</p>"
+  },
+  {
+    "id": "X004252N00012",
+    "start": 55,
+    "end": 56,
+    "name": "Abc.Computability.Recursive.computable_fun_nat_mul",
+    "kind": "Theorem",
+    "title": "Pointwise multiplication of natural functions",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. Then \\(a\\mapsto f(a)g(a)\\) is computable.</p>",
+    "proof": "<p>Natural multiplication is primitive recursive by repeated addition starting at zero. Use <a href=\"#X004252N00006\">binary substitution</a>.</p>"
+  },
+  {
+    "id": "X004252N00013",
+    "start": 58,
+    "end": 59,
+    "name": "Abc.Computability.Recursive.computable_fun_nat_pow",
+    "kind": "Theorem",
+    "title": "Pointwise exponentiation of natural functions",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. Then \\(a\\mapsto f(a)^{g(a)}\\) is computable.</p>",
+    "proof": "<p>Natural powers are <a href=\"#X004252N00051\">primitive recursive</a> in both arguments. Apply <a href=\"#X004252N00006\">binary substitution</a>.</p>"
+  },
+  {
+    "id": "X004252N00014",
+    "start": 63,
+    "end": 70,
+    "name": "Abc.Computability.Recursive.computable_fun_iterate",
+    "kind": "Theorem",
+    "title": "Iteration with a computed stopping index",
+    "body": "<p>Assume all sets carry primitive recursive codings. Suppose \\(h:A\\times S\\to S\\), \\(n:A\\to\\mathbb N\\) and \\(g:A\\to S\\) are computable. Put \\(h_a(y)=h(a,y)\\). Then \\(a\\mapsto h_a^{\\circ n(a)}(g(a))\\) is computable.</p>",
+    "proof": "<p>Use natural recursion with \\(u_0(a)=g(a)\\) and \\(u_{i+1}(a)=h(a,u_i(a))\\). The update is computable by pairing the parameter and current state and composing with \\(h\\), ignoring the step index. Induction gives the iterate at every \\(i\\), so evaluation at \\(n(a)\\) computes the required function.</p>"
+  },
+  {
+    "id": "X004252N00015",
+    "start": 76,
+    "end": 78,
+    "name": "Abc.Computability.Recursive.computable_fun_cons",
+    "kind": "Theorem",
+    "title": "Prepending a computed element",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. If \\(x:A\\to B\\) is computable, so is \\(a\\mapsto x(a)::f(a)\\), where \\(::\\) prepends a single element.</p>",
+    "proof": "<p>The list constructor on an element and a list is computable under the list coding. Compose it with the computed pair \\((x(a),f(a))\\).</p>"
+  },
+  {
+    "id": "X004252N00016",
+    "start": 80,
+    "end": 81,
+    "name": "Abc.Computability.Recursive.computable_fun_length",
+    "kind": "Theorem",
+    "title": "Length of a computable list",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Then \\(a\\mapsto\\operatorname{length}(f(a))\\) is computable.</p>",
+    "proof": "<p>The length operation on encoded lists is computable. Apply <a href=\"#X004252N00003\">composition</a> with \\(f\\).</p>"
+  },
+  {
+    "id": "X004252N00017",
+    "start": 83,
+    "end": 84,
+    "name": "Abc.Computability.Recursive.computable_fun_reverse",
+    "kind": "Theorem",
+    "title": "Reversing a computable list",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Then \\(a\\mapsto\\operatorname{reverse}(f(a))\\) is computable.</p>",
+    "proof": "<p>Reversal is computable on encoded lists. It can be implemented by reading entries from the head and prepending each to an initially empty list. Compose with \\(f\\).</p>"
+  },
+  {
+    "id": "X004252N00018",
+    "start": 86,
+    "end": 105,
+    "name": "Abc.Computability.Recursive.computable_fun_foldl",
+    "kind": "Theorem",
+    "title": "Left folds with a parameter",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. For computable \\(h:A\\times S\\times B\\to S\\) and \\(s:A\\to S\\), folding \\(f(a)\\) from the left starting at \\(s(a)\\) with update \\((y,b)\\mapsto h(a,y,b)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Use natural recursion from \\(s(a)\\) to the <a href=\"#X004252N00016\">computed length</a>. At step \\(j\\) look up the zero-based entry of \\(f(a)\\). The optional lookup is computable, so one can retain the state if absent and apply \\(h\\) with the entry if present. By induction after \\(j\\) steps the state is the left fold of the first \\(j\\) entries. Indeed the next prefix appends precisely the optional entry. At the length this gives the whole fold.</p>"
+  },
+  {
+    "id": "X004252N00019",
+    "start": 107,
+    "end": 113,
+    "name": "Abc.Computability.Recursive.computable_fun_foldr",
+    "kind": "Theorem",
+    "title": "Right folds via reversal",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. For computable \\(h:A\\times B\\times S\\to S\\) and \\(s:A\\to S\\), folding \\(f(a)\\) from the right with initial state \\(s(a)\\) and operation \\(h(a,-,-)\\) is computable.</p>",
+    "proof": "<p>Use a <a href=\"#X004252N00018\">left fold</a> on the <a href=\"#X004252N00017\">reversed list</a>, with computable update \\((y,b)\\mapsto h(a,b,y)\\). Reversal presents the last entry first and each next entry wraps the previous state on its left, precisely the recursion defining a right fold.</p>"
+  },
+  {
+    "id": "X004252N00020",
+    "start": 115,
+    "end": 121,
+    "name": "Abc.Computability.Recursive.computable_fun_list_map",
+    "kind": "Theorem",
+    "title": "Mapping a parameterized function over a list",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Let \\(h:A\\times B\\to S\\) be computable. Applying \\(b\\mapsto h(a,b)\\) to each entry of \\(f(a)\\) in order gives a computable list as a function of \\(a\\).</p>",
+    "proof": "<p>Use the <a href=\"#X004252N00019\">right fold</a> from the empty list with step \\((b,t)\\mapsto h(a,b)::t\\), computable by <a href=\"#X004252N00015\">prepending</a>. The empty list and head recursion agree with entrywise mapping, proving equality by induction.</p>"
+  },
+  {
+    "id": "X004252N00021",
+    "start": 125,
+    "end": 129,
+    "name": "Abc.Computability.Recursive.computable_fun_nat_list_sum",
+    "kind": "Theorem",
+    "title": "Computable sums of natural lists",
+    "body": "<p>For a primitively codable \\(A\\) and computable \\(f:A\\to\\operatorname{List}(\\mathbb N)\\), summing all entries of \\(f(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Use <a href=\"#X004252N00019\">right folding</a> with <a href=\"#X004252N00010\">addition</a> and initial value zero. Its empty case and update by the head give the defining recursion of list summation.</p>"
+  },
+  {
+    "id": "X004252N00022",
+    "start": 140,
+    "end": 143,
+    "name": "Abc.Computability.PrimrecRules.encode_int_natCast",
+    "kind": "Theorem",
+    "title": "Codes of nonnegative integers",
+    "body": "<p>For the usual even and odd encoding of \\(\\mathbb Z\\) in \\(\\mathbb N\\), the image of \\(n\\in\\mathbb N\\) regarded as an integer has code \\(2n\\).</p>",
+    "proof": "<p>The encoding assigns nonnegative integers to the first copy of \\(\\mathbb N\\) and integers \\(-n-1\\) to the second. Interleaving sends index \\(n\\) in the first copy to \\(2n\\).</p>"
+  },
+  {
+    "id": "X004252N00023",
+    "start": 145,
+    "end": 147,
+    "name": "Abc.Computability.PrimrecRules.encode_int_negSucc",
+    "kind": "Theorem",
+    "title": "Codes of strictly negative integers",
+    "body": "<p>For \\(n\\in\\mathbb N\\) the integer \\(-n-1\\) has code \\(2n+1\\) under the <a href=\"#X004252N00022\">integer encoding</a>.</p>",
+    "proof": "<p>The negative branch records the predecessor \\(n\\) of the absolute value in the second copy of \\(\\mathbb N\\). Interleaving sends its index to \\(2n+1\\).</p>"
+  },
+  {
+    "id": "X004252N00024",
+    "start": 149,
+    "end": 150,
+    "name": "Abc.Computability.PrimrecRules.primrec_int_natCast",
+    "kind": "Theorem",
+    "title": "Primitive recursion for natural inclusion into the integers",
+    "body": "<p>The map \\(\\mathbb N\\to\\mathbb Z\\) sending a natural number to the same integer is primitive recursive under the standard integer coding.</p>",
+    "proof": "<p>By the <a href=\"#X004252N00022\">even code formula</a> the encoded output is twice the input. Doubling is primitive recursive by addition.</p>"
+  },
+  {
+    "id": "X004252N00025",
+    "start": 152,
+    "end": 153,
+    "name": "Abc.Computability.PrimrecRules.primrec_int_negSucc",
+    "kind": "Theorem",
+    "title": "Primitive recursion for the negative integer constructor",
+    "body": "<p>The function \\(n\\mapsto -n-1\\) from \\(\\mathbb N\\) to \\(\\mathbb Z\\) is primitive recursive under the standard integer coding.</p>",
+    "proof": "<p>By the <a href=\"#X004252N00023\">odd code formula</a> its natural code is \\(2n+1\\). This is primitive recursive by doubling followed by successor.</p>"
+  },
+  {
+    "id": "X004252N00026",
+    "start": 155,
+    "end": 163,
+    "name": "Abc.Computability.PrimrecRules.primrec_int_natCast_sub_natCast",
+    "kind": "Theorem",
+    "title": "Primitive recursive signed differences",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f,g:A\\to\\mathbb N\\) primitive recursive. Then \\(a\\mapsto f(a)-g(a)\\) as an integer is primitive recursive.</p>",
+    "proof": "<p>Compare the two natural values by a primitive recursive test. When \\(g(a)\\le f(a)\\) use <a href=\"#X004252N00024\">natural inclusion</a> on their natural difference. Otherwise apply the <a href=\"#X004252N00025\">negative constructor</a> to \\(g(a)-f(a)-1\\). Truncated subtraction and branching are primitive recursive, and the second case gives exactly the negative of \\(g(a)-f(a)\\).</p>"
+  },
+  {
+    "id": "X004252N00027",
+    "start": 165,
+    "end": 167,
+    "name": "Abc.Computability.PrimrecRules.primrec_intRange",
+    "kind": "Theorem",
+    "title": "Primitive recursion for symmetric intervals",
+    "body": "<p>The <a href=\"#X000214N00001\">integer interval list</a> \\(b\\mapsto I_b\\) is primitive recursive.</p>",
+    "proof": "<p>Generate the natural list from zero through \\(2b\\) by the primitive recursive range operation at length \\(2b+1\\). Apply the primitive recursive list map with <a href=\"#X004252N00026\">integer difference</a> \\((b,n)\\mapsto n-b\\). This gives \\(I_b\\) in order.</p>"
+  },
+  {
+    "id": "X004252N00028",
+    "start": 176,
+    "end": 176,
+    "name": "Abc.Computability.ComputableRules.computable_id",
+    "kind": "Theorem",
+    "title": "A computable input variable",
+    "body": "<p>On any primitively codable set \\(A\\), the function sending each input to itself is computable.</p>",
+    "proof": "<p>The <a href=\"#X004252N00001\">identity procedure</a> returns the supplied code, which encodes the desired output in the same set.</p>"
+  },
+  {
+    "id": "X004252N00029",
+    "start": 178,
+    "end": 178,
+    "name": "Abc.Computability.ComputableRules.computable_const",
+    "kind": "Theorem",
+    "title": "Computability of a fixed output",
+    "body": "<p>Assume all sets carry primitive recursive codings. Given \\(u\\in S\\), the map sending every \\(a\\in A\\) to \\(u\\) is computable.</p>",
+    "proof": "<p>Apply the <a href=\"#X004252N00002\">constant function rule</a> with the fixed output code of \\(u\\).</p>"
+  },
+  {
+    "id": "X004252N00030",
+    "start": 180,
+    "end": 182,
+    "name": "Abc.Computability.ComputableRules.computable_comp",
+    "kind": "Theorem",
+    "title": "Composition of two computed maps",
+    "body": "<p>Assume all sets carry primitive recursive codings. For computable \\(g:A\\to B\\) and \\(f:B\\to S\\), the composite \\(f\\circ g\\) is computable.</p>",
+    "proof": "<p>By <a href=\"#X004252N00003\">computable substitution</a> the procedure for \\(f\\) accepts the output of the procedure for \\(g\\) and returns the stated composite.</p>"
+  },
+  {
+    "id": "X004252N00031",
+    "start": 184,
+    "end": 186,
+    "name": "Abc.Computability.ComputableRules.computable_fst",
+    "kind": "Theorem",
+    "title": "Extracting the left component",
+    "body": "<p>Let \\(A,B,C\\) be primitively codable and \\(f:A\\to B\\times C\\) computable. The function \\(a\\mapsto(f(a))_1\\) is computable.</p>",
+    "proof": "<p>Use the <a href=\"#X004252N00004\">first projection rule</a> on the computed product, retaining only its \\(B\\) component.</p>"
+  },
+  {
+    "id": "X004252N00032",
+    "start": 188,
+    "end": 190,
+    "name": "Abc.Computability.ComputableRules.computable_snd",
+    "kind": "Theorem",
+    "title": "Extracting the right component",
+    "body": "<p>Let \\(A,B,C\\) be primitively codable and \\(f:A\\to B\\times C\\) computable. The function \\(a\\mapsto(f(a))_2\\) is computable.</p>",
+    "proof": "<p>By the <a href=\"#X004252N00005\">second projection rule</a>, the product coding allows retrieval of the \\(C\\) component after evaluating \\(f\\).</p>"
+  },
+  {
+    "id": "X004252N00033",
+    "start": 192,
+    "end": 194,
+    "name": "Abc.Computability.ComputableRules.computable_of_primrec₂",
+    "kind": "Theorem",
+    "title": "Computable arguments of a binary operation",
+    "body": "<p>Assume all sets carry primitive recursive codings. Suppose \\(H:B\\times C\\to S\\) is primitive recursive, \\(g:A\\to B\\) and \\(k:A\\to C\\) computable. Then \\(a\\mapsto H(g(a),k(a))\\) is computable.</p>",
+    "proof": "<p>Apply the <a href=\"#X004252N00006\">binary substitution rule</a> to \\(H\\) and the pair of computable argument functions.</p>"
+  },
+  {
+    "id": "X004252N00034",
+    "start": 200,
+    "end": 200,
+    "name": "Abc.Computability.ComputableRules.computable_succ",
+    "kind": "Theorem",
+    "title": "Incrementing a computed integer count",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. The successor function \\(a\\mapsto f(a)+1\\) is computable.</p>",
+    "proof": "<p>Compose with natural successor by the <a href=\"#X004252N00007\">successor rule</a>.</p>"
+  },
+  {
+    "id": "X004252N00035",
+    "start": 202,
+    "end": 203,
+    "name": "Abc.Computability.ComputableRules.computable_range",
+    "kind": "Theorem",
+    "title": "Computable enumeration below a bound",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. The increasing list of naturals strictly below \\(f(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>Use the <a href=\"#X004252N00008\">initial segment rule</a> with computed length \\(f(a)\\), including the empty case at zero.</p>"
+  },
+  {
+    "id": "X004252N00036",
+    "start": 205,
+    "end": 206,
+    "name": "Abc.Computability.ComputableRules.computable_integers_abs_le",
+    "kind": "Theorem",
+    "title": "Computable enumeration of bounded signed integers",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. Then the ordered list of integers \\(z\\) with \\(\\vert z\\vert\\le f(a)\\) is computable in \\(a\\).</p>",
+    "proof": "<p>The <a href=\"#X004252N00027\">symmetric interval algorithm</a> is primitive recursive, hence computable. Compose it with \\(f\\) to list the inclusive interval from \\(-f(a)\\) to \\(f(a)\\).</p>"
+  },
+  {
+    "id": "X004252N00037",
+    "start": 208,
+    "end": 214,
+    "name": "Abc.Computability.ComputableRules.computable_factorial",
+    "kind": "Theorem",
+    "title": "Computability of the factorial operation",
+    "body": "<p>Let \\(A\\) be primitively codable and \\(f:A\\to\\mathbb N\\) computable. The natural function \\(a\\mapsto f(a)!\\) is computable.</p>",
+    "proof": "<p>The <a href=\"#X004252N00009\">factorial recursion</a> multiplies an initial value one by each successive positive integer up to the computed value. Its stopping index and every update are computable.</p>"
+  },
+  {
+    "id": "X004252N00038",
+    "start": 218,
+    "end": 219,
+    "name": "Abc.Computability.ComputableRules.computable_add",
+    "kind": "Theorem",
+    "title": "Computable natural sums",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. The sum \\(f+g\\) is computable.</p>",
+    "proof": "<p>Apply the <a href=\"#X004252N00033\">binary substitution rule</a> to primitive recursive natural addition and the two given maps.</p>"
+  },
+  {
+    "id": "X004252N00039",
+    "start": 221,
+    "end": 222,
+    "name": "Abc.Computability.ComputableRules.computable_mul",
+    "kind": "Theorem",
+    "title": "Computable natural products",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. The product \\(a\\mapsto f(a)g(a)\\) is computable.</p>",
+    "proof": "<p>Apply <a href=\"#X004252N00033\">binary substitution</a> to primitive recursive multiplication, which is obtained by natural recursion on the second argument.</p>"
+  },
+  {
+    "id": "X004252N00040",
+    "start": 224,
+    "end": 225,
+    "name": "Abc.Computability.ComputableRules.computable_pow",
+    "kind": "Theorem",
+    "title": "Computable natural powers",
+    "body": "<p>For a primitively codable \\(A\\) let \\(f,g:A\\to\\mathbb N\\) be computable. The power \\(a\\mapsto f(a)^{g(a)}\\) is computable.</p>",
+    "proof": "<p>Use <a href=\"#X004252N00051\">primitive recursive exponentiation</a> in the <a href=\"#X004252N00033\">binary substitution rule</a>.</p>"
+  },
+  {
+    "id": "X004252N00041",
+    "start": 229,
+    "end": 236,
+    "name": "Abc.Computability.ComputableRules.computable_iterate",
+    "kind": "Theorem",
+    "title": "Computable finite iteration",
+    "body": "<p>Assume all sets carry primitive recursive codings. For computable \\(h:A\\times S\\to S\\), \\(n:A\\to\\mathbb N\\), \\(g:A\\to S\\), the function applying \\(h(a,-)\\) exactly \\(n(a)\\) times to \\(g(a)\\) is computable.</p>",
+    "proof": "<p>Apply the <a href=\"#X004252N00014\">iteration theorem</a>. Its state begins at \\(g(a)\\) and the update at each stage pairs \\(a\\) with the preceding state, so it produces the required result even for zero iterations.</p>"
+  },
+  {
+    "id": "X004252N00042",
+    "start": 242,
+    "end": 244,
+    "name": "Abc.Computability.ComputableRules.computable_cons",
+    "kind": "Theorem",
+    "title": "Computability of adjoining a head",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. For computable \\(x:A\\to B\\), adding \\(x(a)\\) at the beginning of \\(f(a)\\) yields a computable list.</p>",
+    "proof": "<p>The <a href=\"#X004252N00015\">prepending rule</a> applies to the computed head and tail, both taken at \\(a\\).</p>"
+  },
+  {
+    "id": "X004252N00043",
+    "start": 246,
+    "end": 247,
+    "name": "Abc.Computability.ComputableRules.computable_append",
+    "kind": "Theorem",
+    "title": "Computability of concatenation",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. For another computable \\(g:A\\to\\operatorname{List}(B)\\), concatenating \\(f(a)\\) followed by \\(g(a)\\) is computable.</p>",
+    "proof": "<p>The standard list coding admits computable concatenation. Apply it to the pair of computed lists, preserving their order.</p>"
+  },
+  {
+    "id": "X004252N00044",
+    "start": 249,
+    "end": 250,
+    "name": "Abc.Computability.ComputableRules.computable_length",
+    "kind": "Theorem",
+    "title": "Computability of the number of entries",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Counting the entries of \\(f(a)\\) gives a computable natural function of \\(a\\).</p>",
+    "proof": "<p>Use the <a href=\"#X004252N00016\">list length rule</a>, which reads the length from the encoded list supplied by \\(f\\).</p>"
+  },
+  {
+    "id": "X004252N00045",
+    "start": 252,
+    "end": 253,
+    "name": "Abc.Computability.ComputableRules.computable_reverse",
+    "kind": "Theorem",
+    "title": "Computability of reversal",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. The list with entries of \\(f(a)\\) in reverse order depends computably on \\(a\\).</p>",
+    "proof": "<p>The <a href=\"#X004252N00017\">reversal rule</a> processes the computed list and yields the entries in the opposite order.</p>"
+  },
+  {
+    "id": "X004252N00046",
+    "start": 255,
+    "end": 274,
+    "name": "Abc.Computability.ComputableRules.computable_foldl",
+    "kind": "Theorem",
+    "title": "Computability of successive left updates",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Given computable \\(h:A\\times S\\times B\\to S\\) and \\(s:A\\to S\\), the result of reading \\(f(a)\\) from left to right and replacing state \\(u\\) by \\(h(a,u,b)\\) for each entry \\(b\\), starting at \\(s(a)\\), is computable.</p>",
+    "proof": "<p>Apply the <a href=\"#X004252N00018\">left fold construction</a> to the list and these functions. Its computable indexed lookup updates the state on a present element and leaves it fixed otherwise. At the computed list length all entries have been used exactly once.</p>"
+  },
+  {
+    "id": "X004252N00047",
+    "start": 276,
+    "end": 282,
+    "name": "Abc.Computability.ComputableRules.computable_foldr",
+    "kind": "Theorem",
+    "title": "Computability of right association",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. For computable \\(h:A\\times B\\times S\\to S\\) and \\(s:A\\to S\\), the right fold of \\(f(a)\\) by \\(h(a,-,-)\\) with starting value \\(s(a)\\) is computable.</p>",
+    "proof": "<p><a href=\"#X004252N00045\">Reverse</a> the list and perform a <a href=\"#X004252N00046\">left fold</a> using the computable update \\((a,u,b)\\mapsto h(a,b,u)\\). The order of application is exactly from the last entry to the first, giving the right fold.</p>"
+  },
+  {
+    "id": "X004252N00048",
+    "start": 284,
+    "end": 289,
+    "name": "Abc.Computability.ComputableRules.computable_map",
+    "kind": "Theorem",
+    "title": "Computable entrywise transformation",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. If \\(h:A\\times B\\to S\\) is computable, replacing each entry \\(b\\) of \\(f(a)\\) by \\(h(a,b)\\) gives a computable list.</p>",
+    "proof": "<p>Use <a href=\"#X004252N00047\">right association</a> with empty initial list and <a href=\"#X004252N00042\">adjoin</a> each transformed entry at the head. Induction on the list identifies the result with the entrywise transformation in order.</p>"
+  },
+  {
+    "id": "X004252N00049",
+    "start": 291,
+    "end": 297,
+    "name": "Abc.Computability.ComputableRules.computable_flatMap",
+    "kind": "Theorem",
+    "title": "Computable concatenation of list-valued images",
+    "body": "<p>Use primitive recursive codings on the sets involved and let \\(f:A\\to\\operatorname{List}(B)\\) be computable. Let \\(h:A\\times B\\to\\operatorname{List}(S)\\) be computable. Concatenating the lists \\(h(a,b)\\) in the order of entries \\(b\\) of \\(f(a)\\) is computable.</p>",
+    "proof": "<p>Start a <a href=\"#X004252N00047\">right fold</a> with the empty list and use the <a href=\"#X004252N00043\">concatenation</a> of \\(h(a,b)\\) followed by the accumulated list. The empty case is correct, and each head contributes its image ahead of the result on the tail, proving the identity by induction.</p>"
+  },
+  {
+    "id": "X004252N00050",
+    "start": 301,
+    "end": 305,
+    "name": "Abc.Computability.ComputableRules.computable_list_sum",
+    "kind": "Theorem",
+    "title": "Summing a computable natural list",
+    "body": "<p>For primitively codable \\(A\\), if \\(f:A\\to\\operatorname{List}(\\mathbb N)\\) is computable then so is its entry sum as a function of \\(a\\).</p>",
+    "proof": "<p>Apply <a href=\"#X004252N00047\">right folding</a> with starting value zero and <a href=\"#X004252N00038\">natural addition</a>. Induction on the list gives zero on the empty list and adds the first entry to the sum on the tail.</p>"
+  },
+  {
+    "id": "X004252N00051",
+    "start": 313,
+    "end": 313,
+    "name": "Abc.Computability.PrimrecRules.primrec_nat_pow",
+    "kind": "Theorem",
+    "title": "Primitive recursion for natural powers",
+    "body": "<p>The binary operation \\((x,y)\\mapsto x^y\\) on natural numbers is primitive recursive.</p>",
+    "proof": "<p>Use recursion on \\(y\\) with initial value \\(1\\) and successor update \\((x,y,u)\\mapsto xu\\). Natural multiplication is primitive recursive and the recursion gives \\(x^{y+1}=x x^y\\).</p>"
+  }
+]

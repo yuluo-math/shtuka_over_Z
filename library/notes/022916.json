@@ -1,0 +1,112 @@
+[
+  {
+    "id": "X022916N00001",
+    "start": 14,
+    "end": 25,
+    "name": "MumfordTateTateForms.der_ev_eq_sum",
+    "kind": "Theorem",
+    "title": "Differentiating after tensor evaluation",
+    "body": "<p>Over a commutative ring take a tensor \\(w\\) of dimension \\(n\\) on a finite slot set \\(J\\) and square matrices \\(R,Y\\) of size \\(n\\). For each output tuple \\(I\\),</p><div class=\"formula\">\\[(\\operatorname{der}_Y\\operatorname{ev}(w,R))_I=\\sum_i w_i\\sum_{s\\in J}\\left(\\prod_{t\\ne s}R_{i_t,I_t}\\right)(RY)_{i_s,I_s}.\\]</div>",
+    "proof": "<p>Expand the <a href=\"#X009482N00007\">derivation</a> and <a href=\"#X009482N00006\">evaluation</a>. When slot \\(s\\) of \\(I\\) is replaced by \\(a\\), all other factors are unchanged. Isolate \\(R_{i_s,a}\\) and sum it against \\(Y_{a,I_s}\\) over \\(a\\). This gives the indicated entry of \\(RY\\). Interchanging finite sums gives the formula.</p>"
+  },
+  {
+    "id": "X022916N00002",
+    "start": 27,
+    "end": 73,
+    "name": "MumfordTateTateForms.ev_one_add_smul_mem_of_idempotent",
+    "kind": "Theorem",
+    "title": "Integrating stability under an idempotent",
+    "body": "<p>Let \\(J,T\\) be finite, and \\(Z\\) a complex subspace of \\(T\\)-indexed families of tensors with slots \\(J\\) in dimension \\(n\\). Suppose \\(E\\in M_n(\\mathbb C)\\) satisfies \\(E^2=E\\), and componentwise \\(\\operatorname{der}_E\\) preserves \\(Z\\). For every \\(t\\in\\mathbb C\\), componentwise evaluation at \\(I+tE\\) preserves \\(Z\\).</p>",
+    "proof": "<p>For \\(w\\in Z\\), set \\(R=I+XE\\) over \\(\\mathbb C[X]\\) and \\(F_c=\\operatorname{ev}(w_c,R)\\). Since \\(RE=(1+X)E=(1+X)R'\\), the <a href=\"#X022916N00001\">slot formula</a> and the product rule give \\(\\operatorname{der}_E F=(1+X)F'\\) coordinatewise. Put \\(F_k=[X^k]F\\). Then \\(F_0=w\\) and \\((k+1)F_{k+1}=\\operatorname{der}_E F_k-kF_k\\). Induction and division by \\(k+1\\) show every \\(F_k\\in Z\\). The coordinates are finite in number, so evaluation at \\(t\\) is a common finite sum of \\(t^kF_k\\). This belongs to \\(Z\\) and is exactly the stated action.</p>"
+  },
+  {
+    "id": "X022916N00003",
+    "start": 78,
+    "end": 78,
+    "name": "MumfordTateTateForms.tensorFamily",
+    "kind": "Notation",
+    "title": "The family space",
+    "body": "<p>For a coefficient set \\(S\\), let \\(D=[n+1]^\\delta\\). A tensor family is an array \\(w=(w_{ci})_{c,i\\in D}\\), regarded as a collection of order \\(\\delta\\) tensors in dimension \\(n+1\\) with the same set of labels as coordinate tuples. Denote this space by \\(W_S\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022916N00004",
+    "start": 80,
+    "end": 97,
+    "name": "MumfordTateTateForms.tensorFamilyDerivation",
+    "kind": "Definition",
+    "title": "Derivations on tensor families",
+    "body": "<p>Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. For a commutative ring \\(S\\) define the bilinear operation \\(\\mathcal D_X w\\) on \\(M_n(S)\\times W_S\\) by \\((\\mathcal D_X w)_c=\\operatorname{der}_{B(X,0)}w_c\\), where \\(B(X,0)=\\operatorname{diag}(X,0)\\).</p>",
+    "proof": "<p>The enlargement by a zero block is <a href=\"#X020942N00010\">additive</a> and <a href=\"#X020942N00011\">homogeneous</a>. In each summand of the <a href=\"#X009482N00007\">derivation</a> one tensor entry multiplies one enlarged matrix entry. Distributivity thus proves linearity separately in each argument.</p>"
+  },
+  {
+    "id": "X022916N00005",
+    "start": 99,
+    "end": 105,
+    "name": "MumfordTateTateForms.tensorFamilyFunctional",
+    "kind": "Definition",
+    "title": "Iterated derivative functionals",
+    "body": "<p>Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. Suppose \\(S\\) is a field of characteristic zero. For a list \\(l\\) of rational \\(n\\times n\\) matrices define a linear functional \\(\\lambda_l^S\\) on \\(W_S\\) by \\(\\lambda_\\varnothing^S(w)=\\sum_c w_{cc}\\) and \\(\\lambda_{X::l}^S(w)=\\lambda_l^S(\\mathcal D_{X_S}w)\\), using the <a href=\"#X022916N00004\">family derivation</a> for the image of \\(X\\). This applies the first matrix first.</p>",
+    "proof": "<p>The diagonal sum is linear, and each recursive step composes linear maps, so every functional is linear.</p>"
+  },
+  {
+    "id": "X022916N00006",
+    "start": 107,
+    "end": 118,
+    "name": "MumfordTateTateForms.tensorFamilyFunctional_ratCast",
+    "kind": "Theorem",
+    "title": "Scalar extension of the functionals",
+    "body": "<p>Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. Suppose \\(S\\) is a field of characteristic zero. For every list \\(l\\) of rational \\(n\\times n\\) matrices and rational family \\(y\\), \\(\\lambda_l^S(y_S)\\) is the image of \\(\\lambda_l^\\mathbb Q(y)\\), using the <a href=\"#X022916N00005\">iterated functionals</a>.</p>",
+    "proof": "<p>For the empty list the rational inclusion commutes with the diagonal sum. At a new head it commutes with the <a href=\"#X020942N00008\">enlarged matrix</a> and the finite products and sums defining the derivative. Hence the transformed rational family maps to the transformed family over \\(S\\). Apply induction to the tail.</p>"
+  },
+  {
+    "id": "X022916N00007",
+    "start": 120,
+    "end": 121,
+    "name": "MumfordTateTateForms.tensorFamilyCoefficient",
+    "kind": "Definition",
+    "title": "Rational coefficients of a functional",
+    "body": "<p>For a list \\(l\\) of rational \\(n\\times n\\) matrices and \\(c,i\\in D=[n+1]^\\delta\\), define \\(a_l(c,i)=\\lambda_l^\\mathbb Q(E_{ci})\\), where \\(E_{ci}\\) is the family supported at the pair \\((c,i)\\) with value one. These are the coordinates of the <a href=\"#X022916N00005\">functional</a> over \\(\\mathbb Q\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X022916N00008",
+    "start": 123,
+    "end": 137,
+    "name": "MumfordTateTateForms.sum_tensorFamilyCoefficient_mul",
+    "kind": "Theorem",
+    "title": "Coordinate expansion of the functionals",
+    "body": "<p>Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. Suppose \\(S\\) is a field of characteristic zero. For any list \\(l\\) of rational matrices and \\(w\\in W_S\\), \\(\\lambda_l^S(w)=\\sum_{c,i\\in D}a_l(c,i)w_{ci}\\), using the <a href=\"#X022916N00007\">rational coefficients</a> in \\(S\\).</p>",
+    "proof": "<p>Write \\(w=\\sum_{c,i}w_{ci}E_{ci}\\), since at each coordinate only its own summand contributes. Use linearity and <a href=\"#X022916N00006\">scalar compatibility</a> on the elementary families.</p>"
+  },
+  {
+    "id": "X022916N00009",
+    "start": 139,
+    "end": 226,
+    "name": "MumfordTateTateForms.mem_mumfordTateVanishingIdeal_of_functional_eq_zero",
+    "kind": "Theorem",
+    "title": "Rational vanishing from iterated derivatives",
+    "body": "<p>Let \\(\\xi\\in M_n(\\mathbb R)\\) satisfy \\(\\xi^2=-I\\), and let \\(M\\subseteq M_n(\\mathbb Q)\\) contain \\(I\\) with \\(\\xi\\) in its real span. Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. If \\(y\\in W_\\mathbb Q\\) satisfies \\(\\lambda_l^\\mathbb Q(y)=0\\) for every finite list of elements of \\(M\\), then its <a href=\"#X020942N00002\">tensor polynomial</a> belongs to the <a href=\"#X016368N00012\">Mumford–Tate vanishing ideal</a> of \\(\\xi\\).</p>",
+    "proof": "<p>Let \\(Z\\subseteq W_\\mathbb C\\) be the common kernel of the <a href=\"#X022916N00005\">functionals</a> for those lists. It contains \\(y_\\mathbb C\\) by <a href=\"#X022916N00006\">scalar compatibility</a>. The matrices \\(X\\) for which \\(\\mathcal D_X Z\\subseteq Z\\) form a complex subspace \\(A\\) by <a href=\"#X022916N00004\">bilinearity</a>. Prefixing \\(X\\in M\\) to a list shows \\(M\\subseteq A\\), so \\(I\\in A\\).</p><p>For idempotent \\(E\\in A\\), the enlargement \\(B(E,0)\\) is idempotent. By <a href=\"#X022916N00002\">idempotent stability</a> evaluation at \\(B(I+tE,1)=I+tB(E,0)\\) preserves \\(Z\\) for every complex \\(t\\). Matrices \\(T\\) whose actions by \\(B(T,1)\\) preserve \\(Z\\) form a monoid by <a href=\"#X020942N00007\">multiplication</a> and <a href=\"#X022938N00004\">composition</a>.</p><p>Consider a generator \\(\\sigma(aI+b\\xi)\\) of the <a href=\"#X016368N00011\">Mumford–Tate monoid</a>, with \\(a,b\\) real and not both zero and \\(\\sigma\\) a complex field automorphism. Set \\(\\eta=\\sigma(\\xi),u=\\sigma(a),v=\\sigma(b)\\). Since \\(\\xi\\) is a real combination of rational matrices in \\(M\\), applying \\(\\sigma\\) puts \\(\\eta\\) in \\(A\\), and \\(\\eta^2=-I\\). Thus \\(E_\\pm=(I\\pm i\\eta)/2\\) are orthogonal idempotents in \\(A\\). Direct multiplication gives</p><div class=\"formula\">\\[uI+v\\eta=(I+(u-iv-1)E_+)(I+(u+iv-1)E_-).\\]</div><p>Hence every generator and every product preserves \\(Z\\) under the enlarged action. For such \\(T\\), apply the empty-list functional to the transformed \\(y_\\mathbb C\\). Its value is zero, and by <a href=\"#X020942N00014\">coefficient change</a> and <a href=\"#X020942N00013\">evaluation</a> it equals \\(p_y(T)\\).</p>"
+  },
+  {
+    "id": "X022916N00010",
+    "start": 228,
+    "end": 255,
+    "name": "MumfordTateTateForms.mem_span_mumfordTateIdeal_of_functional_eq_zero",
+    "kind": "Theorem",
+    "title": "Vanishing equations over a characteristic zero field",
+    "body": "<p>Suppose \\(S\\) is a field of characteristic zero. Let \\(\\xi\\in M_n(\\mathbb R)\\) satisfy \\(\\xi^2=-I\\), and let \\(M\\subseteq M_n(\\mathbb Q)\\) contain \\(I\\) with \\(\\xi\\) in its real span. Let \\(D=[n+1]^\\delta\\), and write \\(W_S=S^{D\\times D}\\) for the <a href=\"#X022916N00003\">space of tensor families</a>. If \\(w\\in W_S\\) satisfies \\(\\lambda_l^S(w)=0\\) for every list in \\(M\\), then \\(p_w\\) belongs to the ideal generated over \\(S\\) by the coefficient images of the <a href=\"#X016368N00012\">rational vanishing ideal</a> of \\(\\xi\\).</p>",
+    "proof": "<p>By the <a href=\"#X022916N00008\">coordinate expansion</a> these equations in the finitely many entries of \\(w\\) have rational coefficients. By <a href=\"#X011818N00008\">rational kernel descent</a>, \\(w\\) belongs to the \\(S\\)-span of rational families satisfying the same equations. Indeed the coefficient rows have a finite rational basis, so ordinary elimination describes the common kernel over either field.</p><p>For each rational solution \\(y\\), the <a href=\"#X022916N00009\">rational criterion</a> gives the required vanishing. By <a href=\"#X020942N00014\">coefficient change</a> the polynomial of \\(y_S\\) is the image of \\(p_y\\). Since formation of tensor polynomials is <a href=\"#X020942N00015\">additive</a> and <a href=\"#X020942N00016\">homogeneous</a>, the same ideal contains \\(p_w\\).</p>"
+  },
+  {
+    "id": "X022916N00011",
+    "start": 257,
+    "end": 297,
+    "name": "MumfordTateTateForms.mem_span_mumfordTateIdeal_of_eval_eq_zero",
+    "kind": "Theorem",
+    "title": "The vanishing ideal detected by the line condition",
+    "body": "<p>Suppose \\(S\\) is a field of characteristic zero. Let \\(\\xi\\in M_n(\\mathbb R)\\) satisfy \\(\\xi^2=-I\\), and \\(P\\subseteq M_n(S)\\) a submonoid satisfying the <a href=\"#X016368N00010\">line condition</a> for \\(\\xi\\). If a polynomial \\(p\\) over \\(S\\) in the matrix entries vanishes on every \\(R\\in P\\), it lies in the ideal generated by the images of the <a href=\"#X016368N00012\">rational Mumford–Tate vanishing ideal</a> of \\(\\xi\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X020942N00019\">tensor polynomial presentation</a> \\(p=p_w\\) with \\(\\delta=\\deg p\\). In the corresponding family space let \\(L\\) consist of those \\(v\\) for which \\(p_v\\) vanishes on \\(P\\). This is a subspace by linearity, containing \\(w\\). The <a href=\"#X020942N00020\">translation formula</a> makes it stable under evaluation by \\(B(R,1)\\) for \\(R\\in P\\), since \\(RR'\\in P\\) for \\(R'\\in P\\).</p><p>Apply the <a href=\"#X020942N00021\">finite line construction</a> to \\(L\\) over the identity field map. Every \\(R\\in P\\) acts on all resulting tensors by a common scalar. The line condition gives a common order \\(d_0\\) for the nonzero tensors and a set \\(M\\) of rational matrices whose real span contains \\(\\xi\\), each acting infinitesimally by one scalar on all tensors. Adjoin \\(I\\) to \\(M\\). This keeps the property because <a href=\"#X011818N00005\">the identity derivation</a> acts by the tensor order, so \\(d_0\\) works on all, including zero tensors. The infinitesimal implication of the line construction gives \\(\\mathcal D_X L\\subseteq L\\) for the enlarged set.</p><p>For \\(v\\in L\\) the empty-list functional equals \\(p_v(I)=0\\) by <a href=\"#X020942N00013\">evaluation</a> and \\(I\\in P\\). Inducting on lists, each first operation preserves \\(L\\), so all <a href=\"#X022916N00005\">iterated functionals</a> vanish on \\(L\\). Apply the <a href=\"#X022916N00010\">extended ideal criterion</a> to \\(w\\).</p>"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X000175N00001",
+    "start": 7,
+    "end": 16,
+    "name": "MumfordTateTateForms.prod_div_succ_eq_pow_div_factorial",
+    "kind": "Theorem",
+    "title": "A factorial as a product of successive denominators",
+    "body": "<p>For \\(x\\in\\mathbb R,\\ a\\in\\mathbb N\\), \\(\\prod_{k=0}^{a-1} x/(k+1)=x^a/a!\\).</p>",
+    "proof": "<p>At zero both sides are one. Multiplying the expression at \\(a\\) by \\(x/(a+1)\\) gives \\(x^{a+1}/((a+1)a!)=x^{a+1}/(a+1)!\\), proving induction.</p>"
+  },
+  {
+    "id": "X000175N00002",
+    "start": 18,
+    "end": 21,
+    "name": "MumfordTateTateForms.prod_div_succ_le_exp",
+    "kind": "Theorem",
+    "title": "Exponential bound for a factorial quotient",
+    "body": "<p>For \\(L,a\\in\\mathbb N\\), \\(\\prod_{k&lt;a}L/(k+1)\\le e^L\\).</p>",
+    "proof": "<p>By <a href=\"#X000175N00001\">the product formula</a> the product equals \\(L^a/a!\\). This is a single term of the series for \\(e^L\\), all of whose terms are nonnegative.</p>"
+  },
+  {
+    "id": "X000175N00003",
+    "start": 23,
+    "end": 56,
+    "name": "MumfordTateTateForms.prod_erase_div_abs_sub_le_exp",
+    "kind": "Theorem",
+    "title": "Product of reciprocal distances from a grid index",
+    "body": "<p>For \\(i,L\\in\\mathbb N\\) with \\(i&lt;L\\),</p><div class=\"formula\">\\[\\prod_{0\\le j&lt;L,\\ j\\ne i}\\frac{L}{|i-j|}\\le e^Le^L.\\]</div>",
+    "proof": "<p>Split the indices at \\(i\\). Below \\(i\\), reversing the order by \\(k=i-1-j\\) gives denominators \\(k+1\\) for \\(0\\le k&lt;i\\). Above \\(i\\), put \\(k=j-i-1\\) to get denominators \\(k+1\\) for \\(0\\le k&lt;L-i-1\\). Each product is nonnegative and <a href=\"#X000175N00002\">bounded by</a> \\(e^L\\), so multiplication gives the estimate.</p>"
+  },
+  {
+    "id": "X000175N00004",
+    "start": 58,
+    "end": 61,
+    "name": "MumfordTateTateForms.exp_nat_le_three_pow",
+    "kind": "Theorem",
+    "title": "Replacing the natural exponential by powers of three",
+    "body": "<p>For \\(L\\in\\mathbb N\\), \\(e^L\\le3^L\\).</p>",
+    "proof": "<p>The series for \\(e\\) gives \\(e&lt;3\\), since for \\(k\\ge2\\) one has \\(k!\\ge2^{k-1}\\), strictly for \\(k\\ge3\\), and the corresponding geometric tail sums to one. Raise the positive inequality to the nonnegative power \\(L\\).</p>"
+  },
+  {
+    "id": "X000175N00005",
+    "start": 63,
+    "end": 118,
+    "name": "MumfordTateTateForms.norm_lagrange_basis_le_eighteen_pow",
+    "kind": "Theorem",
+    "title": "A uniform Lagrange basis bound on the unit disc",
+    "body": "<p>For \\(L\\ge1\\) integral and \\(0\\le i&lt;L\\), let \\(\\ell_i\\) be the Lagrange basis polynomial at the node \\(i/L\\) among \\(j/L,\\ 0\\le j&lt;L\\). Then \\(|\\ell_i(z)|\\le18^L\\) for all complex \\(|z|\\le1\\).</p>",
+    "proof": "<p>In the Lagrange product, each \\(j\\ne i\\) contributes \\((z-j/L)/(i/L-j/L)\\). Its numerator has absolute value at most \\(1+j/L\\le2\\) and its denominator has absolute value \\(|i-j|/L&gt;0\\). Hence</p><div class=\"formula\">\\[|\\ell_i(z)|\\le2^{L-1}\\prod_{j\\ne i}\\frac{L}{|i-j|}\\le2^L e^L e^L\\le18^L,\\]</div><p>by <a href=\"#X000175N00003\">the reciprocal distance bound</a> and <a href=\"#X000175N00004\">the exponential estimate</a>.</p>"
+  },
+  {
+    "id": "X000175N00006",
+    "start": 120,
+    "end": 257,
+    "name": "MumfordTateTateForms.interpolation_bound_one_variable",
+    "kind": "Theorem",
+    "title": "A one variable interpolation estimate from rational nodes",
+    "body": "<p>There exists \\(A\\ge1\\) such that the following holds for every \\(g:\\mathbb C\\to\\mathbb C\\), integer \\(L\\ge1\\) and real \\(R\\ge4,\\ M,\\eta\\). Suppose \\(g\\) is complex differentiable at each \\(|z|\\le R\\), has \\(|g(z)|\\le M\\) there, and \\(|g(i/L)|\\le\\eta\\) for all integers \\(0\\le i&lt;L\\). Then for \\(|z|\\le1\\),</p><div class=\"formula\">\\[|g(z)|\\le A^L(\\eta+M/R^L).\\]</div>",
+    "proof": "<p>Take \\(A=144\\). The hypotheses at zero imply \\(M,\\eta\\ge0\\). The Cauchy expansion at zero converges to \\(g(y)=\\sum_{n\\ge0}a_ny^n\\) for \\(|y|&lt;R\\). On the circle of radius \\(R\\) the integral of the absolute value in angle is at most \\(2\\pi M\\), so Cauchy's coefficient formula gives \\(|a_n|\\le MR^{-n}\\).</p><p>Let \\(Q(y)=\\sum_{n&lt;L}a_ny^n,\\ B=M/R^L\\). On \\(|y|\\le1\\) the remaining terms have sum in absolute value at most \\(\\sum_{n\\ge0}BR^{-n}=B/(1-R^{-1})\\le2B\\). In particular the nodes satisfy \\(|Q(i/L)|\\le\\eta+2B\\).</p><p>The \\(L\\) nodes are distinct and \\(\\deg Q&lt;L\\), so \\(Q(z)=\\sum_{i&lt;L}Q(i/L)\\ell_i(z)\\) by Lagrange interpolation. The <a href=\"#X000175N00005\">basis bound</a> yields \\(|Q(z)|\\le L18^L(\\eta+2B)\\) on the unit disc. Adding the tail gives</p><div class=\"formula\">\\[|g(z)|\\le L18^L(\\eta+2B)+2B\\le4\\cdot2^L18^L(\\eta+B)\\le144^L(\\eta+B),\\]</div><p>since \\(L\\le2^L\\) and \\(4\\le4^L\\).</p>"
+  }
+]
