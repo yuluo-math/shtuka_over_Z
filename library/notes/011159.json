@@ -25,8 +25,8 @@
     "end": 22,
     "name": "GaussianFoundations.Flag.Score",
     "kind": "Definition",
-    "title": "Admissible scores",
-    "body": "<p>A score is a function φ ∶ ℝ → ℝ satisfying three conditions. It is nondecreasing, every upper level set {x ∣ t ≤ φ(x)} is closed, and there exist real C,D with |φ(x)| ≤ C|x| + D for every x.</p>",
+    "title": "Scores for transforming flags",
+    "body": "<p>A score is a nondecreasing function \\(\\phi\\colon\\mathbb R\\to\\mathbb R\\) such that every upper level set \\(\\{x\\mid\\phi(x)\\ge t\\}\\), \\(t\\in\\mathbb R\\), is closed and there exist \\(C,D\\in\\mathbb R\\) with \\(|\\phi(x)|\\le C|x|+D\\) for all \\(x\\). Closed upper sets encode the thresholds of the transformed cuts, while the growth bound controls second moments.</p>",
     "proof": ""
   },
   {
@@ -204,10 +204,10 @@
     "start": 75,
     "end": 77,
     "name": "GaussianFoundations.Flag.comp",
-    "kind": "Construction",
+    "kind": "Definition",
     "title": "Transforming a flag by a score",
-    "body": "<p>For a <a href=\"#X011159N00003\">score</a> φ and a flag y define y<sub>φ</sub>(t) as the <a href=\"#X011159N00016\">cut assigned to</a> {x ∣ φ(x) ≥ t}.</p>",
-    "proof": "<p>Nesting of upper level sets and <a href=\"#X011159N00020\">monotonicity under inclusion</a> make these cuts antitone. Realize them by the variable φ under the law of y using <a href=\"#X011159N00001\">the realization construction</a>. The variable is <a href=\"#X011159N00015\">square integrable</a>. The tail identity follows from <a href=\"#X011159N00013\">the three possible upper level sets</a>, using the total mass, the empty set mass and <a href=\"#X006418N00014\">the ray formula</a>.</p>"
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\) and a <a href=\"#X011159N00003\">score</a> \\(\\phi\\), define \\(y_\\phi\\) by assigning to level \\(t\\) the <a href=\"#X011159N00016\">cut associated with</a> \\(U_t=\\{x\\mid\\phi(x)\\ge t\\}\\). Explicitly, the cut is \\(\\bot\\) for the empty set, \\(\\top\\) for the whole line, and \\(y(a)\\) for \\([a,\\infty)\\). This construction transports the distribution of levels by \\(\\phi\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00013\">classification of upper sets</a> for scores gives exactly the three cases. As \\(t\\) increases the sets decrease, so <a href=\"#X011159N00020\">monotonicity of the assignment</a> makes the cuts antitone.</p><p>Realize them by \\(\\phi\\) on \\((\\mathbb R,\\mu_y)\\) via the <a href=\"#X011159N00001\">construction from a variable</a>. The score is measurable by monotonicity and <a href=\"#X011159N00015\">square integrable</a> by its growth bound. The <a href=\"#X006418N00013\">total mass</a> is \\(r(\\top)\\). The event \\(U_t\\) has mass \\(0=r(\\bot)\\) in the empty case, \\(r(\\top)\\) in the full case and \\(r(y(a))\\) in the ray case by the <a href=\"#X006418N00014\">tail identity</a>. Hence every required tail is the rank of the prescribed cut, so this is a flag.</p>"
   },
   {
     "id": "X011159N00022",
@@ -224,10 +224,10 @@
     "start": 83,
     "end": 83,
     "name": "GaussianFoundations.Flag.comp_apply",
-    "kind": "Lemma",
-    "title": "Transforming a cut with a known threshold",
-    "body": "<p>If a <a href=\"#X011159N00003\">score</a> φ satisfies φ(x) ≥ t exactly when x ≥ a for every x, then y<sub>φ</sub>(t) = y(a).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00022\">the defining cut</a> and <a href=\"#X011159N00019\">the upper-ray formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "A transformed cut with a single threshold",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), write \\(y_\\phi\\) for its <a href=\"#X011159N00021\">transform</a> by a <a href=\"#X011159N00003\">score</a> \\(\\phi\\). Suppose \\(t,a\\in\\mathbb R\\) satisfy \\(t\\le\\phi(x)\\) if and only if \\(a\\le x\\) for every \\(x\\). Then \\(y_\\phi(t)=y(a)\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00022\">upper set defining the cut</a> is precisely \\([a,\\infty)\\). Its infimum is \\(a\\), so the <a href=\"#X011159N00019\">upper ray rule</a> assigns the cut \\(y(a)\\).</p>"
   },
   {
     "id": "X011159N00024",
@@ -274,20 +274,20 @@
     "start": 88,
     "end": 88,
     "name": "GaussianFoundations.Flag.comp_le_comp",
-    "kind": "Lemma",
-    "title": "Ordering the scores orders the flags",
-    "body": "<p>If <a href=\"#X011159N00003\">scores</a> satisfy φ(x) ≤ ψ(x) for every x then y<sub>φ</sub> ≤ y<sub>ψ</sub>.</p>",
-    "proof": "<p>At every threshold the upper level set of φ is contained in that of ψ. Apply <a href=\"#X011159N00020\">the comparison of assigned cuts</a> pointwise.</p>"
+    "kind": "Theorem",
+    "title": "Pointwise order of scores",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), write \\(y_\\phi\\) for its <a href=\"#X011159N00021\">transform</a> by a <a href=\"#X011159N00003\">score</a> \\(\\phi\\). If another score \\(\\psi\\) satisfies \\(\\phi(x)\\le\\psi(x)\\) for all \\(x\\), then \\(y_\\phi\\le y_\\psi\\).</p>",
+    "proof": "<p>At each \\(t\\) the condition \\(t\\le\\phi(x)\\) implies \\(t\\le\\psi(x)\\). Thus <a href=\"#X011159N00020\">monotonicity under inclusion</a> of the assigned cuts gives \\(y_\\phi(t)\\le y_\\psi(t)\\). Apply the <a href=\"#X006418N00009\">pointwise order criterion</a>.</p>"
   },
   {
     "id": "X011159N00029",
     "start": 90,
     "end": 91,
     "name": "GaussianFoundations.Flag.comp_comp",
-    "kind": "Lemma",
-    "title": "Successive transformations compose",
-    "body": "<p>For <a href=\"#X011159N00003\">scores</a> ψ,φ the result of transforming y by ψ and then φ is y<sub>φ∘ψ</sub>.</p>",
-    "proof": "<p>The composite is <a href=\"#X011159N00014\">a score</a>. At level t distinguish <a href=\"#X011159N00013\">the three upper sets</a> of φ. Empty and full sets produce the same respective endpoints on both sides. For [a,∞) the left side gives y<sub>ψ</sub>(a) and the composite level set is exactly {x ∣ ψ(x) ≥ a}. Use <a href=\"#X011159N00022\">the cut definition</a>.</p>"
+    "kind": "Theorem",
+    "title": "Successive score transformations",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), write \\(y_\\phi\\) for its <a href=\"#X011159N00021\">transform</a> by a <a href=\"#X011159N00003\">score</a> \\(\\phi\\). For any second score \\(\\psi\\) one has \\((y_\\psi)_\\phi=y_{\\phi\\circ\\psi}\\).</p>",
+    "proof": "<p>The composite is <a href=\"#X011159N00014\">again a score</a>. Fix \\(t\\) and use the <a href=\"#X011159N00013\">three cases</a> for \\(U=\\{x\\mid t\\le\\phi(x)\\}\\). If \\(U\\) is empty or full, so is \\(\\psi^{-1}(U)\\), yielding the same bottom or top cut on both sides. If \\(U=[a,\\infty)\\), the <a href=\"#X011159N00023\">threshold rule</a> gives \\(y_\\psi(a)\\) on the left. On the right \\(\\psi^{-1}(U)=\\{x\\mid a\\le\\psi(x)\\}\\), again giving \\(y_\\psi(a)\\). Now use <a href=\"#X006418N00004\">equality by cuts</a>.</p>"
   },
   {
     "id": "X011159N00030",
@@ -304,10 +304,10 @@
     "start": 96,
     "end": 98,
     "name": "GaussianFoundations.Flag.joint_comp",
-    "kind": "Lemma",
-    "title": "The joint law of two transformed flags",
-    "body": "<p>For <a href=\"#X011159N00003\">scores</a> φ,ψ the <a href=\"#X006418N00020\">joint law</a> of y<sub>φ</sub>,z<sub>ψ</sub> is the image of the joint law of y,z by (u,v) ↦ (φ(u),ψ(v)).</p>",
-    "proof": "<p>The product map is measurable by monotonicity of the two functions. For the <a href=\"#X008836N00022\">joint-law criterion</a>, classify each upper level set by <a href=\"#X011159N00013\">the three cases</a>. An empty condition gives zero. A full condition leaves a marginal tail or the total mass. Two rays give the <a href=\"#X008836N00018\">original quadrant mass</a>. In every case this is the rank of the meet of the <a href=\"#X011159N00022\">transformed cuts</a>.</p>"
+    "kind": "Theorem",
+    "title": "Coordinatewise transformation of a joint law",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For <a href=\"#X006418N00002\">flags</a> \\(y,z\\) on \\(L\\), write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint measure</a> and \\(\\mu_y,\\mu_z\\) for their <a href=\"#X006418N00010\">laws</a>. For <a href=\"#X011159N00003\">scores</a> \\(\\phi,\\psi\\), the <a href=\"#X011159N00021\">transformed flags</a> have joint law</p><div class=\"formula\">\\[\\pi_{y_\\phi,z_\\psi}=\\bigl((u,v)\\mapsto(\\phi(u),\\psi(v))\\bigr)_*\\pi_{y,z}.\\]</div>",
+    "proof": "<p>Each score is measurable by monotonicity, hence so is the displayed map. Apply the <a href=\"#X008836N00022\">joint realization criterion</a> to the finite measure \\(\\pi_{y,z}\\). Fix \\(s,t\\) and classify the two upper sets \\(\\{\\phi\\ge s\\},\\{\\psi\\ge t\\}\\) by the <a href=\"#X011159N00013\">three cases</a>.</p><p>If either is empty, the event has zero mass and one cut is bottom. If both are full the mass is <a href=\"#X008836N00023\">the top rank</a>, and both cuts are top. If just one is full and the other is a ray, the <a href=\"#X008836N00024\">first</a> or <a href=\"#X008836N00025\">second</a> tail identity gives the rank of the ray cut, unchanged by meeting the top. Finally for rays with endpoints \\(a,b\\), <a href=\"#X008836N00026\">simultaneous thresholds</a> give \\(r(y(a)\\wedge z(b))\\). In each case the mass is \\(r(y_\\phi(s)\\wedge z_\\psi(t))\\), as required.</p>"
   },
   {
     "id": "X011159N00032",
@@ -374,10 +374,10 @@
     "start": 116,
     "end": 117,
     "name": "GaussianFoundations.Flag.d2_comp_sq",
-    "kind": "Lemma",
-    "title": "Quadratic distance to the transformed flag",
-    "body": "<p>For any <a href=\"#X011159N00003\">score</a> φ, d₂(y<sub>φ</sub>,y)² = ∫ (φ(x) − x)² dμ<sub>y</sub>(x).</p>",
-    "proof": "<p>Apply <a href=\"#X011159N00034\">the common-source test formula</a> to the squared difference with <a href=\"#X011159N00006\">identity</a> second score. Use <a href=\"#X008836N00051\">the squared-distance formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Squared distance from a score transform",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), write \\(y_\\phi\\) for its <a href=\"#X011159N00021\">transform</a> by a <a href=\"#X011159N00003\">score</a> \\(\\phi\\). For the <a href=\"#X006418N00023\">quadratic distance</a>,</p><div class=\"formula\">\\[d_2(y_\\phi,y)^2=\\int_{\\mathbb R}(\\phi(x)-x)^2\\,d\\mu_y(x),\\]</div><p>where \\(\\mu_y\\) is the <a href=\"#X006418N00010\">law</a> of \\(y\\).</p>",
+    "proof": "<p>By the <a href=\"#X008836N00051\">squared distance identity</a> integrate \\((u-v)^2\\) under \\(\\pi_{y_\\phi,y}\\). Regard \\(y\\) as its own <a href=\"#X011159N00027\">identity transform</a>. The <a href=\"#X011159N00034\">integration rule for two scores of one flag</a>, applied to this measurable squared difference with scores \\(\\phi\\) and the <a href=\"#X011159N00006\">identity</a>, gives the claimed integral.</p>"
   },
   {
     "id": "X011159N00039",
@@ -394,10 +394,10 @@
     "start": 130,
     "end": 130,
     "name": "GaussianFoundations.Flag.ind_apply",
-    "kind": "Lemma",
-    "title": "Evaluating an indicator",
-    "body": "<p>At a real level t the <a href=\"#X011159N00039\">indicator flag</a> of X has value ⊤ if t ≤ 0, X if 0 &lt; t ≤ 1 and ⊥ if 1 &lt; t.</p>",
-    "proof": "<p>Read the cut map of the defining realization.</p>"
+    "kind": "Theorem",
+    "title": "The three regions of an indicator flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For \\(Y\\in L\\), the <a href=\"#X011159N00039\">indicator flag</a> \\(I_Y\\) has cut \\(\\top\\) at \\(t\\le0\\), cut \\(Y\\) at \\(0&lt;t\\le1\\), and cut \\(\\bot\\) at \\(t&gt;1\\).</p>",
+    "proof": "<p>The construction takes the cut function with first test \\(t\\le0\\) and, if this fails, second test \\(t\\le1\\). The respective values are \\(\\top\\), \\(Y\\), and finally \\(\\bot\\) if both tests fail. Realizing the cuts by a variable leaves this function unchanged.</p>"
   },
   {
     "id": "X011159N00041",
@@ -405,8 +405,8 @@
     "end": 132,
     "name": "GaussianFoundations.Flag.const",
     "kind": "Definition",
-    "title": "The constant flag at a score",
-    "body": "<p>For c ∈ ℝ define the constant flag K(c) by applying the <a href=\"#X011159N00007\">constant score</a> c to <a href=\"#X011159N00039\">ind(⊥)</a>.</p>",
+    "title": "The constant flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For \\(c\\in\\mathbb R\\) define \\(K(c)\\) as the <a href=\"#X011159N00021\">transform</a> of the <a href=\"#X011159N00039\">indicator flag</a> of \\(\\bot\\) by the <a href=\"#X011159N00007\">constant score</a> \\(x\\mapsto c\\). Thus only the threshold \\(c\\) enters the resulting cuts.</p>",
     "proof": ""
   },
   {
@@ -414,10 +414,10 @@
     "start": 134,
     "end": 134,
     "name": "GaussianFoundations.Flag.const_apply",
-    "kind": "Lemma",
-    "title": "Evaluating a constant flag",
-    "body": "<p>The <a href=\"#X011159N00041\">constant flag</a> K(c) has value ⊤ at t ≤ c and ⊥ at t &gt; c.</p>",
-    "proof": "<p>The upper level set of the constant score is all of ℝ or empty. Apply <a href=\"#X011159N00024\">the full-level</a> and <a href=\"#X011159N00025\">empty-level</a> formulas.</p>"
+    "kind": "Theorem",
+    "title": "The cuts of a constant flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For \\(c,t\\in\\mathbb R\\) the <a href=\"#X011159N00041\">constant flag</a> \\(K(c)\\) has cut \\(K(c)(t)=\\top\\) if \\(t\\le c\\) and \\(\\bot\\) if \\(t&gt;c\\).</p>",
+    "proof": "<p>In the <a href=\"#X011159N00021\">score construction</a> for \\(K(c)\\) the upper level set is \\(\\mathbb R\\) when \\(t\\le c\\), giving <a href=\"#X011159N00024\">the top cut</a>. Otherwise it is empty, giving <a href=\"#X011159N00025\">the bottom cut</a>.</p>"
   },
   {
     "id": "X011159N00043",
@@ -444,10 +444,10 @@
     "start": 139,
     "end": 139,
     "name": "GaussianFoundations.Flag.const_zero",
-    "kind": "Lemma",
-    "title": "The constant at zero",
-    "body": "<p>The <a href=\"#X011159N00041\">constant flag</a> at c = 0 equals the zero flag.</p>",
-    "proof": "<p>This is the <a href=\"#X011159N00044\">definition of zero</a>.</p>"
+    "kind": "Theorem",
+    "title": "The flag at level zero",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). The <a href=\"#X011159N00041\">constant flag</a> \\(K(0)\\) equals the zero flag on \\(L\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00044\">zero element of the flag space</a> is defined to be the constant flag at level zero. Hence its cut function is exactly that of \\(K(0)\\).</p>"
   },
   {
     "id": "X011159N00046",
@@ -465,8 +465,8 @@
     "end": 142,
     "name": "GaussianFoundations.Flag.shift",
     "kind": "Definition",
-    "title": "Shifting a flag",
-    "body": "<p>For a real c let S<sub>c</sub>y be the <a href=\"#X011159N00021\">transform</a> of y by the <a href=\"#X011159N00008\">translation score</a> x ↦ x + c.</p>",
+    "title": "Shifting the levels of a flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), define its shift \\(S_c y\\) by a real amount \\(c\\) as the <a href=\"#X011159N00021\">transform</a> by the <a href=\"#X011159N00008\">translation score</a> \\(x\\mapsto x+c\\). This translates every level by the same amount.</p>",
     "proof": ""
   },
   {
@@ -484,10 +484,10 @@
     "start": 146,
     "end": 146,
     "name": "GaussianFoundations.Flag.smul_def",
-    "kind": "Lemma",
-    "title": "The dilation score",
-    "body": "<p>For any c ∈ ℝ the <a href=\"#X011159N00048\">dilation</a> c·y is the score transformation with coefficient max(c,0).</p>",
-    "proof": "<p>Unfold the parameter in the dilation operation.</p>"
+    "kind": "Theorem",
+    "title": "The score defining a real dilation",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\) and any \\(c\\in\\mathbb R\\), \\(c\\cdot y\\) is the <a href=\"#X011159N00021\">transform</a> of \\(y\\) by \\(x\\mapsto\\max(c,0)x\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00048\">scalar operation</a> is defined by multiplication of levels by the positive part of \\(c\\). Since \\(\\max(c,0)\\ge0\\), this gives the required <a href=\"#X011159N00009\">multiplication score</a> even when \\(c&lt;0\\).</p>"
   },
   {
     "id": "X011159N00050",
@@ -504,20 +504,20 @@
     "start": 148,
     "end": 148,
     "name": "GaussianFoundations.Flag.shift_apply",
-    "kind": "Lemma",
-    "title": "Cuts after shifting",
-    "body": "<p>For every c,t ∈ ℝ the <a href=\"#X011159N00047\">shift</a> satisfies (S<sub>c</sub>y)(t) = y(t − c).</p>",
-    "proof": "<p>The test x + c ≥ t is equivalent to x ≥ t − c. Use <a href=\"#X011159N00023\">the threshold formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "The threshold of a shifted flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), its <a href=\"#X011159N00047\">shift</a> satisfies \\((S_c y)(t)=y(t-c)\\) for all real \\(c,t\\).</p>",
+    "proof": "<p>The score \\(x\\mapsto x+c\\) satisfies \\(t\\le x+c\\) exactly when \\(t-c\\le x\\). The <a href=\"#X011159N00023\">threshold formula</a> therefore selects the cut at \\(t-c\\).</p>"
   },
   {
     "id": "X011159N00052",
     "start": 149,
     "end": 149,
     "name": "GaussianFoundations.Flag.smul_apply",
-    "kind": "Lemma",
-    "title": "Cuts after positive dilation",
-    "body": "<p>For c &gt; 0 and t ∈ ℝ, the <a href=\"#X011159N00048\">dilation</a> satisfies (c·y)(t) = y(t/c).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00050\">the nonnegative score formula</a>. Positivity makes cx ≥ t equivalent to x ≥ t/c, so apply <a href=\"#X011159N00023\">the threshold formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Cuts of a positive dilation",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), one has \\((c\\cdot y)(t)=y(t/c)\\) for every \\(c&gt;0\\) and \\(t\\in\\mathbb R\\).</p>",
+    "proof": "<p>Since \\(c&gt;0\\), the <a href=\"#X011159N00049\">dilation score</a> is \\(x\\mapsto cx\\) and \\(t\\le cx\\) is equivalent to \\(t/c\\le x\\). Use the <a href=\"#X011159N00023\">threshold rule</a> at \\(t/c\\).</p>"
   },
   {
     "id": "X011159N00053",
@@ -554,20 +554,20 @@
     "start": 153,
     "end": 153,
     "name": "GaussianFoundations.Flag.one_smul",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Dilation by one",
-    "body": "<p>For every flag y the <a href=\"#X011159N00048\">dilation</a> 1·y is y.</p>",
-    "proof": "<p>The score is the identity. Apply <a href=\"#X011159N00027\">the identity transformation</a>.</p>"
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), one has \\(1\\cdot y=y\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00049\">dilation score</a> at one is \\(x\\mapsto\\max(1,0)x=x\\). The <a href=\"#X011159N00027\">identity transformation</a> preserves the flag.</p>"
   },
   {
     "id": "X011159N00057",
     "start": 154,
     "end": 154,
     "name": "GaussianFoundations.Flag.zero_smul",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Dilation by zero",
-    "body": "<p>For every flag y one has 0·y = <a href=\"#X011159N00044\">0</a>.</p>",
-    "proof": "<p>The <a href=\"#X011159N00049\">dilation score</a> at zero is constant zero. Apply <a href=\"#X011159N00043\">the constant score formula</a>.</p>"
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), one has \\(0\\cdot y=0\\), the <a href=\"#X011159N00044\">zero flag</a>.</p>",
+    "proof": "<p>At scalar zero the <a href=\"#X011159N00049\">dilation score</a> sends every \\(x\\) to zero. A <a href=\"#X011159N00043\">constant score transform</a> therefore gives \\(K(0)\\), equal to <a href=\"#X011159N00045\">the zero flag</a>.</p>"
   },
   {
     "id": "X011159N00058",
@@ -584,30 +584,30 @@
     "start": 156,
     "end": 156,
     "name": "GaussianFoundations.Flag.smul_zero",
-    "kind": "Lemma",
-    "title": "Dilation fixes zero",
-    "body": "<p>For every real c, c·<a href=\"#X011159N00044\">0</a> = 0.</p>",
-    "proof": "<p>By <a href=\"#X011159N00058\">the constant-flag transformation</a> the resulting constant has value max(c,0) times zero, which is zero.</p>"
+    "kind": "Theorem",
+    "title": "Every dilation fixes the zero flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For any real \\(c\\), \\(c\\cdot 0=0\\) in the space of <a href=\"#X006418N00002\">flags</a> on \\(L\\).</p>",
+    "proof": "<p>The zero flag is <a href=\"#X011159N00045\">the constant flag at zero</a>. Under a score the <a href=\"#X011159N00058\">constant level transforms by that score</a>. For the <a href=\"#X011159N00049\">dilation score</a> the new level is \\(\\max(c,0)\\cdot0=0\\), giving the same flag.</p>"
   },
   {
     "id": "X011159N00060",
     "start": 157,
     "end": 158,
     "name": "GaussianFoundations.Flag.smul_smul",
-    "kind": "Lemma",
-    "title": "Composing two nonnegative dilations",
-    "body": "<p>For c,d ≥ 0 one has c·(d·y) = (cd)·y.</p>",
-    "proof": "<p>Use <a href=\"#X011159N00050\">the nonnegative score formula</a> for c,d and cd. By <a href=\"#X011159N00029\">composition of scores</a>, the composite sends x to c(dx) = (cd)x.</p>"
+    "kind": "Theorem",
+    "title": "Composing nonnegative dilations",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), the <a href=\"#X011159N00049\">dilations</a> satisfy \\(c\\cdot(d\\cdot y)=(cd)\\cdot y\\) for all \\(c,d\\ge0\\).</p>",
+    "proof": "<p>The product \\(cd\\) is also nonnegative. The <a href=\"#X011159N00050\">nonnegative dilation formula</a> gives ordinary linear scores for all three dilations. By <a href=\"#X011159N00029\">composition</a> the left side uses the score \\(x\\mapsto c(dx)=(cd)x\\), exactly the score on the right.</p>"
   },
   {
     "id": "X011159N00061",
     "start": 159,
     "end": 159,
     "name": "GaussianFoundations.Flag.smul_shift",
-    "kind": "Lemma",
-    "title": "Dilation of a shift",
-    "body": "<p>For c ≥ 0 and d ∈ ℝ, the <a href=\"#X011159N00048\">dilation</a> satisfies c·(S<sub>d</sub>y) = S<sub>cd</sub>(c·y).</p>",
-    "proof": "<p>Compose <a href=\"#X011159N00047\">the shift score</a> with <a href=\"#X011159N00050\">the nonnegative linear score</a> using <a href=\"#X011159N00029\">the composition rule</a>. The resulting function is x ↦ c(x + d) = cx + cd.</p>"
+    "kind": "Theorem",
+    "title": "Scaling a translated flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), one has \\(c\\cdot(S_d y)=S_{cd}(c\\cdot y)\\) whenever \\(c\\ge0\\) and \\(d\\in\\mathbb R\\), where \\(S_d\\) is the <a href=\"#X011159N00047\">shift</a>.</p>",
+    "proof": "<p>The <a href=\"#X011159N00050\">nonnegative dilation formula</a> uses the score \\(x\\mapsto cx\\). By <a href=\"#X011159N00029\">composition of transformations</a> the left side uses \\(x\\mapsto c(x+d)\\) and the right side uses \\(x\\mapsto cx+cd\\). These functions agree by distributivity.</p>"
   },
   {
     "id": "X011159N00062",
@@ -624,10 +624,10 @@
     "start": 162,
     "end": 162,
     "name": "GaussianFoundations.Flag.mean_zero",
-    "kind": "Lemma",
+    "kind": "Theorem",
     "title": "Mean of the zero flag",
-    "body": "<p>The <a href=\"#X011159N00044\">zero flag</a> has mean zero.</p>",
-    "proof": "<p>Use <a href=\"#X011159N00062\">the constant flag mean</a> at c = 0.</p>"
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). The <a href=\"#X006418N00018\">mean</a> of the <a href=\"#X011159N00044\">zero flag</a> is zero.</p>",
+    "proof": "<p>The <a href=\"#X011159N00062\">constant mean formula</a> gives \\(m(K(c))=r(\\top)c\\). Taking \\(c=0\\) gives zero and <a href=\"#X011159N00045\">identifies the flag</a> with \\(0\\).</p>"
   },
   {
     "id": "X011159N00064",
@@ -644,20 +644,20 @@
     "start": 165,
     "end": 165,
     "name": "GaussianFoundations.Flag.mean_smul",
-    "kind": "Lemma",
-    "title": "Mean under nonnegative dilation",
-    "body": "<p>If c ≥ 0 then mean(c·y) = c mean(y).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00050\">the dilation score</a> in <a href=\"#X011159N00035\">the mean formula</a> and pull the constant c out of the integral.</p>"
+    "kind": "Theorem",
+    "title": "Mean after nonnegative dilation",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), the <a href=\"#X006418N00018\">mean</a> satisfies \\(m(c\\cdot y)=c\\,m(y)\\) whenever \\(c\\ge0\\).</p>",
+    "proof": "<p>For nonnegative \\(c\\) the <a href=\"#X011159N00050\">dilation score</a> is \\(x\\mapsto cx\\). Apply the <a href=\"#X011159N00035\">transformed mean formula</a> and pull out the constant multiplier to get \\(m(c\\cdot y)=\\int cx\\,d\\mu_y(x)=c\\int x\\,d\\mu_y(x)=c\\,m(y)\\).</p>"
   },
   {
     "id": "X011159N00066",
     "start": 167,
     "end": 167,
     "name": "GaussianFoundations.Flag.pair_const_left",
-    "kind": "Lemma",
-    "title": "Constant flag in the first pairing entry",
-    "body": "<p>The <a href=\"#X006418N00021\">pairing</a> satisfies ⟨K(c),y⟩ = c mean(y) for every real c.</p>",
-    "proof": "<p>Apply <a href=\"#X011159N00037\">the transformed pairing</a> to the constant score defining <a href=\"#X011159N00041\">K(c)</a>. Integrate the second coordinate using <a href=\"#X008836N00044\">its mean formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Pairing a constant flag with a flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), the <a href=\"#X006418N00021\">pairing</a> of the <a href=\"#X011159N00041\">constant flag</a> \\(K(c)\\) with \\(y\\) is \\(\\langle K(c),y\\rangle=c\\,m(y)\\) for all \\(c\\in\\mathbb R\\), where \\(m(y)\\) is its <a href=\"#X006418N00018\">mean</a>.</p>",
+    "proof": "<p>Write \\(K(c)\\) as the constant score transform of \\(I_\\bot\\). The <a href=\"#X011159N00037\">transformed pairing identity</a> gives \\(\\langle K(c),y\\rangle=\\int cv\\,d\\pi_{I_\\bot,y}(u,v)\\). Factor out \\(c\\) and apply the <a href=\"#X008836N00044\">second coordinate mean formula</a> to obtain \\(c\\,m(y)\\).</p>"
   },
   {
     "id": "X011159N00067",
@@ -674,20 +674,20 @@
     "start": 169,
     "end": 169,
     "name": "GaussianFoundations.Flag.pair_zero_left",
-    "kind": "Lemma",
-    "title": "Zero in the first pairing entry",
-    "body": "<p>The <a href=\"#X006418N00021\">pairing</a> satisfies ⟨0,y⟩ = 0.</p>",
-    "proof": "<p>Take c = 0 in <a href=\"#X011159N00066\">the constant formula</a> and use <a href=\"#X011159N00045\">K(0) = 0</a>.</p>"
+    "kind": "Theorem",
+    "title": "Pairing on the left with zero",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), the <a href=\"#X006418N00021\">pairing</a> satisfies \\(\\langle0,y\\rangle=0\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X011159N00066\">constant pairing formula</a> with \\(c=0\\). Its right hand side is \\(0\\cdot m(y)=0\\), and its first argument \\(K(0)\\) is <a href=\"#X011159N00045\">the zero flag</a>.</p>"
   },
   {
     "id": "X011159N00069",
     "start": 170,
     "end": 170,
     "name": "GaussianFoundations.Flag.pair_zero_right",
-    "kind": "Lemma",
-    "title": "Zero in the second pairing entry",
-    "body": "<p>The <a href=\"#X006418N00021\">pairing</a> satisfies ⟨y,0⟩ = 0.</p>",
-    "proof": "<p>Apply <a href=\"#X008836N00048\">symmetry</a> and <a href=\"#X011159N00068\">the first-entry identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Pairing on the right with zero",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with real rank \\(r\\). For a <a href=\"#X006418N00002\">flag</a> \\(y\\) on \\(L\\), the <a href=\"#X006418N00021\">pairing</a> satisfies \\(\\langle y,0\\rangle=0\\).</p>",
+    "proof": "<p>By <a href=\"#X008836N00048\">symmetry</a>, \\(\\langle y,0\\rangle=\\langle0,y\\rangle\\). The <a href=\"#X011159N00068\">left zero identity</a> evaluates the latter as zero.</p>"
   },
   {
     "id": "X011159N00070",
@@ -724,10 +724,10 @@
     "start": 175,
     "end": 175,
     "name": "GaussianFoundations.Flag.pair_shift_left",
-    "kind": "Lemma",
-    "title": "Shifting the first pairing entry",
-    "body": "<p>For every real c, ⟨S<sub>c</sub>y,z⟩ = ⟨y,z⟩ + c mean(z).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00037\">the transformed pairing formula</a> and integrate (u + c)v by <a href=\"#X008836N00047\">the polynomial identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Translation in the first variable of the flag pairing",
+    "body": "<p>Let \\(y,z\\) be flags in a bounded rank lattice, and write \\(S_c y(t)=y(t-c)\\) for \\(c\\in\\mathbb R\\). Then \\(\\langle S_c y,z\\rangle=\\langle y,z\\rangle+c\\,m(z)\\), where \\(m(z)\\) is the first moment of the law of \\(z\\).</p>",
+    "proof": "<p>By the <a href=\"#X011159N00037\">change of score formula</a> applied to \\(u\\mapsto u+c\\), the pairing on the left integrates \\((u+c)v\\) against the joint law of \\(y,z\\). Its <a href=\"#X008836N00047\">quadratic moments</a> give \\(\\int uv=\\langle y,z\\rangle\\) and \\(\\int v=m(z)\\). Both terms are integrable, so expanding gives the identity.</p>"
   },
   {
     "id": "X011159N00074",
@@ -744,40 +744,40 @@
     "start": 177,
     "end": 177,
     "name": "GaussianFoundations.Flag.pair_smul_left",
-    "kind": "Lemma",
-    "title": "Dilation in the first pairing entry",
-    "body": "<p>For c ≥ 0, ⟨c·y,z⟩ = c⟨y,z⟩.</p>",
-    "proof": "<p>Apply <a href=\"#X011159N00050\">the dilation formula</a> and <a href=\"#X011159N00037\">the transformed pairing formula</a>. The integral of cuv is c times the original pairing by <a href=\"#X008836N00047\">the polynomial identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Positive homogeneity in the first variable",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice and \\(c\\ge0\\) real, \\(\\langle c\\cdot y,z\\rangle=c\\langle y,z\\rangle\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00050\">nonnegative dilation</a> acts on the first score by \\(u\\mapsto cu\\), including when \\(c=0\\). By <a href=\"#X011159N00037\">change of score</a> the pairing is the joint integral of \\((cu)v\\). Factoring out \\(c\\) in this <a href=\"#X008836N00047\">quadratic integral</a> gives \\(c\\int uv=c\\langle y,z\\rangle\\).</p>"
   },
   {
     "id": "X011159N00076",
     "start": 178,
     "end": 178,
     "name": "GaussianFoundations.Flag.pair_smul_right",
-    "kind": "Lemma",
-    "title": "Dilation in the second pairing entry",
-    "body": "<p>For c ≥ 0, ⟨y,c·z⟩ = c⟨y,z⟩.</p>",
-    "proof": "<p>Use <a href=\"#X008836N00048\">symmetry</a> and <a href=\"#X011159N00075\">homogeneity in the first entry</a>.</p>"
+    "kind": "Theorem",
+    "title": "Positive homogeneity in the second variable",
+    "body": "<p>Let \\(y,z\\) be flags in a bounded rank lattice. Each real \\(c\\ge0\\) satisfies \\(\\langle y,c\\cdot z\\rangle=c\\langle y,z\\rangle\\).</p>",
+    "proof": "<p>By <a href=\"#X008836N00048\">symmetry</a> the left side is \\(\\langle c\\cdot z,y\\rangle\\). Apply <a href=\"#X011159N00075\">first-variable homogeneity</a> to get \\(c\\langle z,y\\rangle\\) and use symmetry again.</p>"
   },
   {
     "id": "X011159N00077",
     "start": 180,
     "end": 181,
     "name": "GaussianFoundations.Flag.norm_shift_sq",
-    "kind": "Lemma",
-    "title": "Squared norm of a shifted flag",
-    "body": "<p>For c ∈ ℝ, ‖S<sub>c</sub>y‖² = ‖y‖² + 2c mean(y) + r(⊤)c².</p>",
-    "proof": "<p>Write the squared norm as a <a href=\"#X008836N00049\">self-pairing</a>. Shift the <a href=\"#X011159N00073\">first</a> and <a href=\"#X011159N00074\">second</a> entries in succession. Substitute <a href=\"#X011159N00064\">the shifted mean</a> and collect terms.</p>"
+    "kind": "Theorem",
+    "title": "The second moment after translation",
+    "body": "<p>Let \\(y\\) be a flag in a bounded lattice of rank function \\(r\\), write \\(m(y)\\) for its first moment, and set \\(S_c y(t)=y(t-c)\\). For every \\(c\\in\\mathbb R\\),</p><div class=\"formula\">\\[\\|S_c y\\|^2=\\|y\\|^2+2c\\,m(y)+r(\\top)c^2.\\]</div>",
+    "proof": "<p>Write the left side as a <a href=\"#X008836N00049\">self-pairing</a>. Translating in the <a href=\"#X011159N00073\">first variable</a> gives \\(\\langle y,S_c y\\rangle+c\\,m(S_c y)\\). The <a href=\"#X011159N00074\">second-variable formula</a> gives \\(\\langle y,S_c y\\rangle=\\|y\\|^2+c\\,m(y)\\). Insert the <a href=\"#X011159N00064\">first moment</a> \\(m(S_c y)=m(y)+r(\\top)c\\) and collect terms.</p>"
   },
   {
     "id": "X011159N00078",
     "start": 182,
     "end": 183,
     "name": "GaussianFoundations.Flag.norm_smul",
-    "kind": "Lemma",
-    "title": "Norm of a nonnegative dilation",
-    "body": "<p>For c ≥ 0, ‖c·y‖ = c‖y‖.</p>",
-    "proof": "<p>Apply the <a href=\"#X011159N00075\">first</a> and <a href=\"#X011159N00076\">second</a> homogeneity identities to the <a href=\"#X008836N00049\">self-pairing</a>. The squares agree, and both quantities are nonnegative.</p>"
+    "kind": "Theorem",
+    "title": "Scaling the norm of a flag",
+    "body": "<p>For a flag \\(y\\) in a bounded rank lattice and a real number \\(c\\ge0\\), one has \\(\\|c\\cdot y\\|=c\\|y\\|\\).</p>",
+    "proof": "<p>Express the squared norm as a <a href=\"#X008836N00049\">self-pairing</a>. Homogeneity in the <a href=\"#X011159N00075\">first</a> and <a href=\"#X011159N00076\">second</a> variables gives \\(\\|c\\cdot y\\|^2=c\\langle y,c\\cdot y\\rangle=c^2\\|y\\|^2\\). Both \\(\\|c\\cdot y\\|\\) and \\(c\\|y\\|\\) are nonnegative, so they agree.</p>"
   },
   {
     "id": "X011159N00079",
@@ -814,40 +814,40 @@
     "start": 199,
     "end": 199,
     "name": "GaussianFoundations.Flag.inf_apply",
-    "kind": "Lemma",
-    "title": "Evaluating a flag meet",
-    "body": "<p>For every t, (y ∧ z)(t) = y(t) ∧ z(t).</p>",
-    "proof": "<p>This is the cut map in the <a href=\"#X011159N00081\">pointwise meet construction</a>.</p>"
+    "kind": "Theorem",
+    "title": "Cuts of the meet of two flags",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice, \\((y\\wedge z)(t)=y(t)\\wedge z(t)\\) at every real \\(t\\).</p>",
+    "proof": "<p>In the <a href=\"#X011159N00081\">lattice of flags</a> the meet is constructed with cut function \\(t\\mapsto y(t)\\wedge z(t)\\). Evaluating this function gives the formula.</p>"
   },
   {
     "id": "X011159N00083",
     "start": 200,
     "end": 200,
     "name": "GaussianFoundations.Flag.sup_apply",
-    "kind": "Lemma",
-    "title": "Evaluating a flag join",
-    "body": "<p>For every t, (y ∨ z)(t) = y(t) ∨ z(t).</p>",
-    "proof": "<p>This is the cut map in the <a href=\"#X011159N00081\">pointwise join construction</a>.</p>"
+    "kind": "Theorem",
+    "title": "Cuts of the join of two flags",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice and every real \\(t\\), one has \\((y\\vee z)(t)=y(t)\\vee z(t)\\).</p>",
+    "proof": "<p>The <a href=\"#X011159N00081\">join construction</a> uses the pointwise join as its cut function. Its value at \\(t\\) is therefore the asserted lattice element.</p>"
   },
   {
     "id": "X011159N00084",
     "start": 201,
     "end": 201,
     "name": "GaussianFoundations.Flag.law_inf",
-    "kind": "Lemma",
-    "title": "The law of a flag meet",
-    "body": "<p>The law of y ∧ z is the pushforward of the <a href=\"#X006418N00020\">joint law</a> of y,z by (u,v) ↦ min(u,v).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00002\">the realized law</a> for the min variable defining the <a href=\"#X011159N00081\">flag meet</a>.</p>"
+    "kind": "Theorem",
+    "title": "The minimum realizes the meet law",
+    "body": "<p>Let \\(y,z\\) be flags in a bounded rank lattice with joint law \\(\\mu\\). The law of \\(y\\wedge z\\) is the pushforward of \\(\\mu\\) by \\((u,v)\\mapsto\\min(u,v)\\).</p>",
+    "proof": "<p>In the <a href=\"#X011159N00081\">meet construction</a>, the minimum is square integrable since its absolute value is bounded by \\(|u|+|v|\\). Its closed upper tail at \\(t\\) is the event \\(u\\ge t,\\ v\\ge t\\). By the <a href=\"#X008836N00026\">quadrant formula</a> this has mass \\(r(y(t)\\wedge z(t))\\), the rank of the <a href=\"#X011159N00082\">meet cut</a>. Thus the <a href=\"#X011159N00002\">realized law</a> is the indicated pushforward.</p>"
   },
   {
     "id": "X011159N00085",
     "start": 202,
     "end": 202,
     "name": "GaussianFoundations.Flag.law_sup",
-    "kind": "Lemma",
-    "title": "The law of a flag join",
-    "body": "<p>The law of y ∨ z is the pushforward of the <a href=\"#X006418N00020\">joint law</a> of y,z by (u,v) ↦ max(u,v).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00002\">the realized law</a> for the max variable defining the <a href=\"#X011159N00081\">flag join</a>.</p>"
+    "kind": "Theorem",
+    "title": "The maximum realizes the join law",
+    "body": "<p>Let \\(y,z\\) be flags in a bounded rank lattice with joint law \\(\\mu\\). The law of \\(y\\vee z\\) is the pushforward of \\(\\mu\\) by \\((u,v)\\mapsto\\max(u,v)\\).</p>",
+    "proof": "<p>The maximum in the <a href=\"#X011159N00081\">join construction</a> is square integrable since \\(|\\max(u,v)|\\le|u|+|v|\\). Its tail at \\(t\\) is the union of the two events \\(u\\ge t\\) and \\(v\\ge t\\), of mass \\(r(y(t)\\vee z(t))\\) by the <a href=\"#X008836N00027\">union formula</a>. This equals the rank of the <a href=\"#X011159N00083\">join cut</a>, so the <a href=\"#X011159N00002\">law of the realizing variable</a> gives the claim.</p>"
   },
   {
     "id": "X011159N00086",

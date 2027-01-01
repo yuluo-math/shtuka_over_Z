@@ -6,7 +6,7 @@
     "name": "GaussianFoundations.Flag.tails",
     "kind": "Definition",
     "title": "The two tails of a family of cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. For Y ∶ ℝ → L define T(Y,t) = r(Y(t)) + r(⊤) − r(Y(−t)) for real t.</p>",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For an arbitrary family \\(Y\\colon\\mathbb R\\to L\\) set \\(T_Y(t)=r(Y(t))+(r(\\top)-r(Y(-t)))\\) for every real \\(t\\). For \\(t\\ge0\\) these summands measure the upper and lower tails whenever the cuts admit a <a href=\"#X006418N00001\">law</a>.</p>",
     "proof": ""
   },
   {
@@ -14,10 +14,10 @@
     "start": 11,
     "end": 11,
     "name": "GaussianFoundations.Flag.tails_nonneg",
-    "kind": "Lemma",
-    "title": "Nonnegativity of the two tails",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. For every Y ∶ ℝ → L and t ∈ ℝ, <a href=\"#X015801N00001\">T(Y,t)</a> ≥ 0.</p>",
-    "proof": "<p>The rank of Y(t) is <a href=\"#X003306N00003\">nonnegative</a> and the rank of Y(−t) is at most r(⊤) by <a href=\"#X003306N00002\">monotonicity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Nonnegativity of the tail sum",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For \\(Y\\colon\\mathbb R\\to L\\) write \\(T_Y(t)=r(Y(t))+r(\\top)-r(Y(-t))\\) for the <a href=\"#X015801N00001\">two tails</a>. Then \\(T_Y(t)\\ge0\\) for every real \\(t\\).</p>",
+    "proof": "<p>The first rank is <a href=\"#X003306N00003\">nonnegative</a>. Also \\(Y(-t)\\le\\top\\), so <a href=\"#X003306N00002\">rank monotonicity</a> gives \\(r(Y(-t))\\le r(\\top)\\). Add the two nonnegative quantities.</p>"
   },
   {
     "id": "X015801N00003",
@@ -35,8 +35,8 @@
     "end": 19,
     "name": "GaussianFoundations.Flag.Tame",
     "kind": "Definition",
-    "title": "Tame families of cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. A function Y ∶ ℝ → L is tame if it is nonincreasing and the real series ∑<sub>k≥0</sub> k <a href=\"#X015801N00001\">T(Y,k)</a> is summable over the natural numbers.</p>",
+    "title": "Tameness of a family of cuts",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For \\(Y\\colon\\mathbb R\\to L\\) write \\(T_Y(t)=r(Y(t))+r(\\top)-r(Y(-t))\\) for the <a href=\"#X015801N00001\">two tails</a>. Call \\(Y\\) tame when it is nonincreasing and \\(\\sum_{k=0}^{\\infty}kT_Y(k)\\) converges. The integer weights allow control of a second moment.</p>",
     "proof": ""
   },
   {
@@ -44,30 +44,30 @@
     "start": 21,
     "end": 34,
     "name": "GaussianFoundations.Flag.sum_tails_le",
-    "kind": "Lemma",
-    "title": "A uniform bound for finite weighted tail sums",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. For every <a href=\"#X006418N00002\">flag</a> y and n ∈ ℕ,</p><div class=\"formula\">∑<sub>k=0</sub><sup>n</sup> k <a href=\"#X015801N00001\">T(y,k)</a> ≤ <a href=\"#X006418N00022\">‖y‖²</a>.</div>",
-    "proof": "<p>Let gₖ be k times the indicator of [k,∞) ∪ (−∞,−k). By <a href=\"#X015801N00003\">the tail identity</a> its integral against the flag law is kT(y,k). Pointwise the partial sum through n is at most both n² and x². Indeed the claim holds at zero. On adjoining n + 1 the sum is unchanged off the new event. On it, |x| ≥ n + 1 and the sum is at most n² + n + 1 ≤ (n + 1)².</p><p>Integrate this comparison, using <a href=\"#X006418N00012\">finiteness of the law</a> for the finitely many indicators and <a href=\"#X006418N00017\">integrability of the square</a>. The right side integrates to the squared flag norm.</p>"
+    "kind": "Theorem",
+    "title": "Weighted tail sums and the second moment",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For every <a href=\"#X006418N00002\">flag</a> \\(y\\) and integer \\(n\\ge0\\), its <a href=\"#X015801N00001\">tails</a> satisfy \\(\\sum_{k=0}^n kT_y(k)\\le\\|y\\|^2\\).</p>",
+    "proof": "<p>Write \\(g_k(x)=k\\,\\mathbf1_{[k,\\infty)\\,\\cup\\,(-\\infty,-k)}(x)\\). Each is integrable for the <a href=\"#X006418N00012\">finite law</a> of \\(y\\), and the <a href=\"#X015801N00003\">tail identity</a> gives \\(\\int g_k\\,d\\mu_y=kT_y(k)\\).</p><p>Inductively \\(\\sum_{k=0}^n g_k(x)\\le\\min(n^2,x^2)\\). At zero the sum vanishes. In passing to \\(n+1\\) the bound persists wherever the new term vanishes. Elsewhere \\(|x|\\ge n+1\\) and the sum is at most \\(n^2+n+1\\le(n+1)^2\\le x^2\\). Integrate the bound by \\(x^2\\), using <a href=\"#X006418N00017\">square integrability</a> and the <a href=\"#X008836N00046\">second moment formula</a>.</p>"
   },
   {
     "id": "X015801N00006",
     "start": 38,
     "end": 39,
     "name": "GaussianFoundations.Flag.Tame.of_le",
-    "kind": "Lemma",
-    "title": "Tameness by comparison with a summable majorant",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. Let Y ∶ ℝ → L be nonincreasing. Suppose g ∶ ℕ → ℝ has ∑ k g(k) summable and <a href=\"#X015801N00001\">T(Y,k)</a> ≤ g(k) eventually. Then Y is <a href=\"#X015801N00004\">tame</a>.</p>",
-    "proof": "<p>By <a href=\"#X015801N00002\">nonnegativity</a>, |kT(Y,k)| = kT(Y,k) ≤ k g(k) eventually. Summability follows from the comparison test.</p>"
+    "kind": "Theorem",
+    "title": "A summable majorant for the tails",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For \\(Y\\colon\\mathbb R\\to L\\) write \\(T_Y(t)=r(Y(t))+r(\\top)-r(Y(-t))\\) for the <a href=\"#X015801N00001\">two tails</a>. Suppose \\(Y\\) is nonincreasing and \\(g\\colon\\mathbb N\\to\\mathbb R\\) satisfies \\(\\sum_{k=0}^{\\infty}kg(k)&lt;\\infty\\) with the series convergent in \\(\\mathbb R\\). If \\(T_Y(k)\\le g(k)\\) for all sufficiently large \\(k\\), then \\(Y\\) is <a href=\"#X015801N00004\">tame</a>.</p>",
+    "proof": "<p>By <a href=\"#X015801N00002\">nonnegativity</a> one has \\(|kT_Y(k)|=kT_Y(k)\\le kg(k)\\) eventually. Comparison on this tail proves summability, and adjoining the finitely many earlier terms preserves it.</p>"
   },
   {
     "id": "X015801N00007",
     "start": 41,
     "end": 44,
     "name": "GaussianFoundations.Flag.Tame.of_bounded",
-    "kind": "Lemma",
-    "title": "A bounded transition interval gives tameness",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. Let Y ∶ ℝ → L be nonincreasing. If Y(a) = ⊤ and Y(b) = ⊥ at some real a,b, then Y is <a href=\"#X015801N00004\">tame</a>.</p>",
-    "proof": "<p>For k ≥ max(−a,b), monotonicity gives Y(−k) = ⊤ and Y(k) = ⊥. Thus <a href=\"#X015801N00001\">T(Y,k)</a> is eventually zero. Use <a href=\"#X015801N00006\">comparison</a> with the zero majorant.</p>"
+    "kind": "Theorem",
+    "title": "Tameness from two extremal cuts",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). Suppose \\(Y\\colon\\mathbb R\\to L\\) is nonincreasing and \\(Y(a)=\\top,\\ Y(b)=\\bot\\) at some \\(a,b\\in\\mathbb R\\). Then \\(Y\\) is <a href=\"#X015801N00004\">tame</a>.</p>",
+    "proof": "<p>If \\(k\\ge\\max(-a,b)\\), then \\(Y(-k)\\ge Y(a)=\\top\\) and \\(Y(k)\\le Y(b)=\\bot\\). Thus the <a href=\"#X015801N00001\">tail sum</a> vanishes for all large integers. Apply <a href=\"#X015801N00006\">comparison</a> with \\(g=0\\).</p>"
   },
   {
     "id": "X015801N00008",
@@ -104,20 +104,20 @@
     "start": 84,
     "end": 84,
     "name": "GaussianFoundations.Flag.ofSteps",
-    "kind": "Construction",
-    "title": "Constructing a flag from tame cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. Suppose Y ∶ ℝ → L is <a href=\"#X015801N00004\">tame</a> and its ranks are left continuous at every level. Then Y defines a <a href=\"#X006418N00002\">flag</a>.</p>",
-    "proof": "<p>Use the monotonicity assertion of tameness and the <a href=\"#X015801N00010\">existence of a law</a> to fill the two requirements on its cuts.</p>"
+    "kind": "Definition",
+    "title": "A flag with prescribed tame cuts",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> with \\(\\lim_{s\\uparrow t}r(Y(s))=r(Y(t))\\) at every \\(t\\). Define \\(F(Y)\\) to be the <a href=\"#X006418N00002\">flag</a> with these cuts.</p>",
+    "proof": "<p>Tameness supplies the order condition. The <a href=\"#X015801N00010\">law existence theorem</a> for tame cuts with left-continuous ranks supplies a finite measure of mass \\(r(\\top)\\) whose closed upper tails equal the prescribed ranks and whose second moment is finite. This provides the other condition on the cuts.</p>"
   },
   {
     "id": "X015801N00012",
     "start": 86,
     "end": 86,
     "name": "GaussianFoundations.Flag.coe_ofSteps",
-    "kind": "Lemma",
-    "title": "Cuts of the flag constructed from steps",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. For a tame family Y with left-continuous ranks, the cut function of <a href=\"#X015801N00011\">the constructed flag</a> is Y.</p>",
-    "proof": "<p>The construction keeps Y as its first field.</p>"
+    "kind": "Theorem",
+    "title": "Evaluation of the flag of tame cuts",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). For <a href=\"#X015801N00004\">tame</a> \\(Y\\colon\\mathbb R\\to L\\) with left-continuous ranks, the cut function of the <a href=\"#X015801N00011\">associated flag</a> \\(F(Y)\\) equals \\(Y\\).</p>",
+    "proof": "<p>The construction equips the function \\(Y\\) itself with monotonicity and existence of a law. Taking its underlying cuts therefore returns \\(Y\\) pointwise.</p>"
   },
   {
     "id": "X015801N00013",
@@ -154,10 +154,10 @@
     "start": 100,
     "end": 100,
     "name": "GaussianFoundations.Flag.Near.eq",
-    "kind": "Lemma",
-    "title": "Uniqueness of a flag interleaved with given cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank r. If two <a href=\"#X006418N00002\">flags</a> y,z are each <a href=\"#X015801N00013\">interleaved</a> with Z ∶ ℝ → L then y = z.</p>",
-    "proof": "<p>By <a href=\"#X015801N00014\">almost everywhere equality</a> both flags agree with Z almost everywhere. Thus they agree almost everywhere with one another. A flag is determined by almost all its cuts, giving equality.</p>"
+    "kind": "Theorem",
+    "title": "Uniqueness under interleaving",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). Suppose the <a href=\"#X006418N00002\">flags</a> \\(y,z\\) are each <a href=\"#X015801N00013\">interleaved</a> with the same function \\(Z\\colon\\mathbb R\\to L\\). Then \\(y=z\\).</p>",
+    "proof": "<p>Both flags are <a href=\"#X006418N00006\">nonincreasing</a>. The <a href=\"#X015801N00014\">almost everywhere comparison</a> gives \\(y(t)=Z(t)\\) and \\(z(t)=Z(t)\\) on two sets of full Lebesgue measure. On their intersection \\(y(t)=z(t)\\), so <a href=\"#X008836N00011\">determination by almost all cuts</a> gives the result.</p>"
   },
   {
     "id": "X015801N00017",
@@ -234,59 +234,59 @@
     "start": 126,
     "end": 132,
     "name": "GaussianFoundations.Flag.reg",
-    "kind": "Construction",
-    "title": "Regularizing a tame family by left limits",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. Given <a href=\"#X015801N00004\">tame</a> Y ∶ ℝ → L, define its regularization R(Y) to be the flag with cut at t equal to Y(t−).</p>",
-    "proof": "<p>The left-limit function is <a href=\"#X015801N00023\">nonincreasing</a>. Its left continuity and <a href=\"#X003306N00035\">rank continuity</a> give the required rank limits. For the tail sum, <a href=\"#X015801N00021\">interleaving</a> gives T(R(Y),k + 1) ≤ T(Y,k) by comparing the cuts at k + 1,k and at −(k + 1),−k. For k ≥ 1 the weight k + 1 is at most 2k. Thus the shifted weighted series is bounded termwise eventually by twice the original one and is summable. The <a href=\"#X015801N00011\">flag construction</a> applies.</p>"
+    "kind": "Definition",
+    "title": "Regularization by left limits",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. For <a href=\"#X015801N00004\">tame</a> \\(Y\\colon\\mathbb R\\to L\\), define its regularization \\(RY\\) as the flag with cuts \\((RY)(t)=Y(t-)\\).</p>",
+    "proof": "<p>The <a href=\"#X015801N00019\">left limits</a> exist since \\(Y\\) is nonincreasing. Write \\(W(t)=Y(t-)\\). This function is <a href=\"#X015801N00023\">nonincreasing</a> and left continuous. Indeed, if \\(Y\\) lies within \\(\\varepsilon/2\\) of \\(W(t)\\) just to the left of \\(t\\), taking left limits inside this interval puts \\(W\\) within \\(\\varepsilon\\) there. Thus <a href=\"#X003306N00035\">rank continuity</a> gives left-continuous ranks.</p><p>By <a href=\"#X015801N00021\">interleaving</a>, \\(W(k+1)\\le Y(k)\\) and \\(Y(-k)\\le W(-k-1)\\). Hence the <a href=\"#X015801N00001\">tails</a> satisfy \\(T_W(k+1)\\le T_Y(k)\\). For \\(k\\ge1\\) we get \\(0\\le(k+1)T_W(k+1)\\le2kT_Y(k)\\). Comparison and inclusion of the initial terms give tameness of \\(W\\), so we can take its <a href=\"#X015801N00011\">associated flag</a>.</p>"
   },
   {
     "id": "X015801N00025",
     "start": 134,
     "end": 134,
     "name": "GaussianFoundations.Flag.near_reg",
-    "kind": "Lemma",
-    "title": "The regularized cuts interleave with the original cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. For a <a href=\"#X015801N00004\">tame</a> family Y write R(Y) for its <a href=\"#X015801N00024\">regularization</a>. Then R(Y) and Y are <a href=\"#X015801N00013\">interleaved</a>.</p>",
-    "proof": "<p>Use <a href=\"#X015801N00021\">interleaving of left limits</a> with the antitonicity of Y.</p>"
+    "kind": "Theorem",
+    "title": "Interleaving after regularization",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> and write \\(RY\\) for its <a href=\"#X015801N00024\">regularization</a>. Then \\(RY\\) and \\(Y\\) are <a href=\"#X015801N00013\">interleaved</a>. Thus for \\(s&lt;t\\), \\((RY)(t)\\le Y(s)\\) and \\(Y(t)\\le(RY)(s)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X015801N00021\">interleaving of left limits</a> to the nonincreasing function \\(Y\\). Indeed \\(Y(u)\\le Y(s)\\) for \\(s&lt;u&lt;t\\) and \\(Y(t)\\le Y(u)\\) for \\(u&lt;s\\). Pass to the left limits at \\(t\\) and \\(s\\), respectively.</p>"
   },
   {
     "id": "X015801N00026",
     "start": 135,
     "end": 135,
     "name": "GaussianFoundations.Flag.le_reg",
-    "kind": "Lemma",
-    "title": "Regularization bounds the original cut from above",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. For a <a href=\"#X015801N00004\">tame</a> family Y write R(Y) for its <a href=\"#X015801N00024\">regularization</a>. Then Y(t) ≤ R(Y)(t) for every real t.</p>",
-    "proof": "<p>Apply <a href=\"#X015801N00015\">the same-level comparison</a> to <a href=\"#X015801N00025\">the interleaving of R(Y) and Y</a>.</p>"
+    "kind": "Theorem",
+    "title": "Regularization enlarges each cut",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> and write \\(RY\\) for its <a href=\"#X015801N00024\">regularization</a>. For every \\(t\\in\\mathbb R\\) one has \\(Y(t)\\le(RY)(t)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X015801N00015\">same-level comparison</a> to the <a href=\"#X015801N00025\">interleaving</a>. Explicitly \\(Y(t)\\le(RY)(s)\\) for every \\(s&lt;t\\), and the flag on the right <a href=\"#X008836N00004\">converges from the left</a> to \\((RY)(t)\\). The order is closed under this limit.</p>"
   },
   {
     "id": "X015801N00027",
     "start": 136,
     "end": 136,
     "name": "GaussianFoundations.Flag.reg_le",
-    "kind": "Lemma",
-    "title": "Earlier cuts bound a regularized cut",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. For a <a href=\"#X015801N00004\">tame</a> family Y write R(Y) for its <a href=\"#X015801N00024\">regularization</a>. Whenever s &lt; t one has R(Y)(t) ≤ Y(s).</p>",
-    "proof": "<p>This is the first inequality in <a href=\"#X015801N00025\">the interleaving</a> at s,t.</p>"
+    "kind": "Theorem",
+    "title": "Bounding a regularized cut by earlier cuts",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> and write \\(RY\\) for its <a href=\"#X015801N00024\">regularization</a>. For all \\(s&lt;t\\) one has \\((RY)(t)\\le Y(s)\\).</p>",
+    "proof": "<p>The <a href=\"#X015801N00025\">interleaving of the two families</a> bounds the later cut of each by the earlier cut of the other. Use the later cut of \\(RY\\).</p>"
   },
   {
     "id": "X015801N00028",
     "start": 137,
     "end": 137,
     "name": "GaussianFoundations.Flag.reg_ae",
-    "kind": "Lemma",
-    "title": "Regularization changes only a null set of cuts",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. For a <a href=\"#X015801N00004\">tame</a> family Y write R(Y) for its <a href=\"#X015801N00024\">regularization</a>. Then R(Y)(t) = Y(t) for Lebesgue-almost every t.</p>",
-    "proof": "<p>Apply <a href=\"#X015801N00014\">almost everywhere equality</a> to <a href=\"#X015801N00025\">the interleaving</a>, using <a href=\"#X006418N00006\">antitonicity of the flag</a> R(Y).</p>"
+    "kind": "Theorem",
+    "title": "Agreement almost everywhere after regularization",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> and write \\(RY\\) for its <a href=\"#X015801N00024\">regularization</a>. Then \\((RY)(t)=Y(t)\\) for Lebesgue-almost every \\(t\\).</p>",
+    "proof": "<p>The two families are <a href=\"#X015801N00025\">interleaved</a> and the flag \\(RY\\) is <a href=\"#X006418N00006\">nonincreasing</a>. The <a href=\"#X015801N00014\">almost everywhere equality criterion</a> therefore applies to this pair.</p>"
   },
   {
     "id": "X015801N00029",
     "start": 138,
     "end": 138,
     "name": "GaussianFoundations.Flag.tendsto_reg",
-    "kind": "Lemma",
-    "title": "The original cuts tend to the regularized value",
-    "body": "<p>Let L be a bounded <a href=\"#X003306N00001\">rank lattice</a> complete for its rank metric. For a <a href=\"#X015801N00004\">tame</a> family Y write R(Y) for its <a href=\"#X015801N00024\">regularization</a>. For each t, Y(s) tends to R(Y)(t) as s approaches t strictly from the left.</p>",
-    "proof": "<p>The regularized cut is the left limit. Use <a href=\"#X015801N00019\">left convergence</a> for the antitone family Y.</p>"
+    "kind": "Theorem",
+    "title": "Left convergence to a regularized cut",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(Y\\colon\\mathbb R\\to L\\) be <a href=\"#X015801N00004\">tame</a> and write \\(RY\\) for its <a href=\"#X015801N00024\">regularization</a>. For every real \\(t\\), the cuts \\(Y(s)\\) converge in the rank metric to \\((RY)(t)\\) as \\(s\\uparrow t\\) with \\(s&lt;t\\).</p>",
+    "proof": "<p>The <a href=\"#X015801N00019\">left convergence theorem</a> applies to \\(Y\\) by the monotonicity part of tameness. Its limit \\(Y(t-)\\) is precisely the cut used at \\(t\\) in \\(RY\\).</p>"
   }
 ]

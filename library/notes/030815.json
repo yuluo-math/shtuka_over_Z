@@ -5,8 +5,8 @@
     "end": 9,
     "name": "GaussianFoundations.Graphs.excessAtDepth",
     "kind": "Definition",
-    "title": "Excess at a single depth",
-    "body": "<p>For subspaces X and Y on the same finite set of coordinates, subtract from the number of coordinates both the tail of the addition map on X × Y at place v and depth a, and the rank of Y.</p>",
+    "title": "Excess at a specified depth",
+    "body": "<p>In a world with sheaves and places take subspaces \\(X,Y\\) on the same finite coordinate set \\(I\\). For a place \\(v\\) and real \\(a\\) define</p><div class=\"formula\">\\[e_v(X,Y,a)=|I|-\\operatorname{tailOf}(+ ,X\\times Y,v,a)-\\operatorname{rk}Y.\\]</div><p>Here the <a href=\"#X029337N00033\">tail</a> uses the addition map from the two coordinate blocks. Subtracting the rank of the second input makes this a directed quantity.</p>",
     "proof": ""
   },
   {
@@ -15,8 +15,8 @@
     "end": 11,
     "name": "GaussianFoundations.Graphs.excessUpToDepth",
     "kind": "Definition",
-    "title": "Excess accumulated up to a depth",
-    "body": "<p>Integrate <a href=\"#X030815N00001\">excess at depth b</a> for X and Y at v over the set 0 &lt; b ≤ a. The interval is empty when a ≤ 0.</p>",
+    "title": "Accumulated excess at a place",
+    "body": "<p>For finite-coordinate subspaces \\(X,Y\\) of a world with sheaves and places, define \\(E_v(X,Y,a)=\\int_{(0,a]}e_v(X,Y,b)\\,db\\) at a place \\(v\\) and real \\(a\\). This accumulates <a href=\"#X030815N00001\">excess at depth</a> over the indicated set, empty when \\(a\\le0\\).</p>",
     "proof": ""
   },
   {
@@ -25,8 +25,88 @@
     "end": 13,
     "name": "GaussianFoundations.Graphs.excMod",
     "kind": "Definition",
-    "title": "Excess for a place-dependent modulus",
-    "body": "<p>Given a real cutoff J(v) at each place, integrate the <a href=\"#X030815N00002\">accumulated excess</a> up to J(v) over all places.</p>",
+    "title": "Excess with varying cutoffs",
+    "body": "<p>For subspaces \\(X,Y\\) on the same finite coordinates in a world with sheaves and places and a real function \\(J\\) on places, define \\(\\operatorname{excMod}_J(X,Y)=\\int E_v(X,Y,J(v))\\,dv\\). This combines <a href=\"#X030815N00002\">accumulated excess</a> at the local depths prescribed by \\(J\\).</p>",
     "proof": ""
+  },
+  {
+    "id": "X030815N00008",
+    "start": 29,
+    "end": 29,
+    "name": "GaussianFoundations.Graphs.excAt_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity at every depth",
+    "body": "<p>For finite-coordinate subspaces \\(X,Y\\) in a world with sheaves and places, \\(e_v(X,Y,a)\\ge0\\) for every place \\(v\\) and real depth \\(a\\).</p>",
+    "proof": "<p>The <a href=\"#X030815N00006\">specialization bound</a> gives \\(e_v(X,Y,a)\\ge\\operatorname{exc}(\\operatorname{val}_vX,\\operatorname{val}_vY)\\). The latter is the rank of the join minus that of the second term and is nonnegative by rank monotonicity.</p>"
+  },
+  {
+    "id": "X030815N00010",
+    "start": 34,
+    "end": 35,
+    "name": "GaussianFoundations.Graphs.continuousWithinAt_excessAtDepth",
+    "kind": "Theorem",
+    "title": "Right continuity of excess in depth",
+    "body": "<p>For finite-coordinate subspaces \\(X,Y\\) and any place \\(v\\) in a world with sheaves and places, \\(b\\mapsto e_v(X,Y,b)\\) is continuous at every \\(a\\in\\mathbb R\\) from within \\([a,\\infty)\\).</p>",
+    "proof": "<p>The <a href=\"#X029337N00048\">tail of the addition map is right continuous</a>. The <a href=\"#X030815N00001\">definition of excess</a> subtracts it from a constant and subtracts a further constant rank, preserving that continuity.</p>"
+  },
+  {
+    "id": "X030815N00015",
+    "start": 51,
+    "end": 54,
+    "name": "GaussianFoundations.Graphs.excessAtDepth_swap",
+    "kind": "Theorem",
+    "title": "Reversing the inputs of depth excess",
+    "body": "<p>For finite-coordinate subspaces \\(X,Y\\) in a world with sheaves and places, \\(e_v(Y,X,a)=e_v(X,Y,a)+\\operatorname{rk}Y-\\operatorname{rk}X\\) for every \\(v,a\\).</p>",
+    "proof": "<p>For bundles the <a href=\"#X030815N00004\">sheaf formula</a> uses the tail of the join of their sheaves, unchanged on interchanging the factors. Only the subtracted rank changes. Bundle pairs are dense, and both sides are continuous by <a href=\"#X030815N00014\">continuity of excess</a> and of rank. The equality extends to every pair.</p>"
+  },
+  {
+    "id": "X030815N00019",
+    "start": 67,
+    "end": 67,
+    "name": "GaussianFoundations.Graphs.excessUpToDepth_nonneg",
+    "kind": "Theorem",
+    "title": "Nonnegativity of the accumulated excess",
+    "body": "<p>For finite-coordinate \\(X,Y\\) in a world with sheaves and places, \\(E_v(X,Y,a)\\ge0\\) for every place and real cutoff.</p>",
+    "proof": "<p>The <a href=\"#X030815N00002\">accumulation integral</a> is over a set and its integrand is <a href=\"#X030815N00008\">nonnegative</a> everywhere.</p>"
+  },
+  {
+    "id": "X030815N00022",
+    "start": 71,
+    "end": 72,
+    "name": "GaussianFoundations.Graphs.monotone_excessUpToDepth",
+    "kind": "Theorem",
+    "title": "Increasing the cutoff",
+    "body": "<p>For subspaces \\(X,Y\\) on the same finite coordinates in a world with sheaves and places and a fixed \\(v\\), the function \\(a\\mapsto E_v(X,Y,a)\\) is nondecreasing on \\(\\mathbb R\\).</p>",
+    "proof": "<p>For \\(a\\le b\\) the interval \\((0,a]\\) lies in \\((0,b]\\). The integrand is <a href=\"#X030815N00008\">nonnegative</a> and <a href=\"#X030815N00017\">integrable on the larger interval</a>. Comparison of set integrals gives the claim.</p>"
+  },
+  {
+    "id": "X030815N00023",
+    "start": 74,
+    "end": 75,
+    "name": "GaussianFoundations.Graphs.excessUpToDepth_le_mul",
+    "kind": "Theorem",
+    "title": "An endpoint bound on accumulated excess",
+    "body": "<p>For finite-coordinate \\(X,Y\\) in a world with sheaves and places, every place \\(v\\) and \\(a\\ge0\\), \\(E_v(X,Y,a)\\le a\\,e_v(X,Y,a)\\).</p>",
+    "proof": "<p>By <a href=\"#X030815N00009\">monotonicity in depth</a>, every integrand on \\((0,a]\\) is at most its endpoint value. Use <a href=\"#X030815N00017\">interval integrability</a> to compare integrals and multiply the constant by the interval length \\(a\\).</p>"
+  },
+  {
+    "id": "X030815N00024",
+    "start": 77,
+    "end": 79,
+    "name": "GaussianFoundations.Graphs.excessUpToDepth_le",
+    "kind": "Theorem",
+    "title": "Comparing accumulated excesses",
+    "body": "<p>In a world with sheaves and places take \\(X,Y,X',Y'\\) on the same finite coordinates. At each place \\(v\\) and \\(a\\ge0\\),</p><div class=\"formula\">\\[E_v(X,Y,a)\\le E_v(X',Y',a)+a(\\operatorname{exc}(X,X')+\\operatorname{exc}(Y',Y)).\\]</div>",
+    "proof": "<p>Integrate the <a href=\"#X030815N00012\">pointwise comparison</a> over \\((0,a]\\). Both excess functions are <a href=\"#X030815N00017\">integrable there</a>, and the constant error integrates to \\(a\\) times its value.</p>"
+  },
+  {
+    "id": "X030815N00033",
+    "start": 123,
+    "end": 125,
+    "name": "GaussianFoundations.Graphs.excMod_eq",
+    "kind": "Theorem",
+    "title": "Excess modulo a cutoff for bundles",
+    "body": "<p>In a world with sheaves and places, let \\(X,Y\\) be bundles on the same finite coordinates and \\(J\\) an integrable real function on places, nonnegative almost everywhere. Then</p><div class=\"formula\">\\[\\operatorname{excMod}_J(X,Y)=\\operatorname{lenMod}_J(\\operatorname{sheaf}X\\vee\\operatorname{sheaf}Y)-\\operatorname{rk}Y\\int J(v)\\,dv.\\]</div>",
+    "proof": "<p>Where \\(J(v)\\ge0\\), the <a href=\"#X030815N00028\">local length formula</a> identifies the accumulated excess with length up to \\(J(v)\\) minus \\(\\operatorname{rk}Y\\,J(v)\\). <a href=\"#X020387N00035\">Length integrability</a> and integrability of \\(J\\) permit subtraction under the integral. Integrating the almost-everywhere identity gives the claim.</p>"
   }
 ]

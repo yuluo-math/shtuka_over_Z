@@ -5,25 +5,9 @@
     "end": 12,
     "name": "GaussianFoundations.Places.on_val",
     "kind": "Theorem",
-    "title": "Specialization preserves support on a set of sites",
-    "body": "<p>If X is <a href=\"#X011158N00005\">supported on S</a>, then valᵥ X is supported on S for every place v.</p>",
-    "proof": "<p>Keep the same countable T ⊆ S witnessing support. A permutation fixing T pointwise fixes X. By <a href=\"#X015814N00027\">the permutation identity</a> it fixes valᵥ X as well.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.On",
-        "GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean",
-        22,
-        28,
-        "X011158N00005"
-      ],
-      [
-        "GaussianFoundations.Places.val_perm",
-        "GaussianModel/Foundations/Places/Defs.lean",
-        149,
-        149,
-        "X015814N00027"
-      ]
-    ]
+    "title": "Specialization respects a fixed set of sites",
+    "body": "<p>In a linear world \\(L\\) with sheaves and <a href=\"#X015814N00021\">places</a>, let \\(X\\) be a subobject on a finite set \\(I\\) <a href=\"#X011158N00005\">supported on</a> a set \\(S\\) of sites. At every place \\(v\\), the specialization \\(X_v\\) is supported on \\(S\\).</p>",
+    "proof": "<p>Take a countable \\(T\\subseteq S\\) witnessing support. Any permutation \\(g\\) fixing \\(T\\) pointwise fixes \\(X\\). By <a href=\"#X015814N00027\">equivariance</a>, \\(g(X_v)=(gX)_v=X_v\\), so the original \\(T\\) witnesses the conclusion.</p>"
   },
   {
     "id": "X029337N00016",
@@ -66,6 +50,16 @@
     ]
   },
   {
+    "id": "X029337N00025",
+    "start": 67,
+    "end": 67,
+    "name": "GaussianFoundations.Places.share_map",
+    "kind": "Theorem",
+    "title": "Fibre corank of an image sheaf",
+    "body": "<p>In a linear world \\(L\\) with sheaves and <a href=\"#X015814N00021\">places</a>, let \\(f\\) be a matrix from a finite set \\(I\\) to a finite set \\(J\\). If \\(X\\) is a bundle on \\(I\\), its sheaf \\(\\mathcal F_X\\) satisfies \\(\\operatorname{share}_v(f_*\\mathcal F_X)=|J|-r(fX_v)\\) at every place \\(v\\), where \\(X_v\\) denotes specialization.</p>",
+    "proof": "<p>The <a href=\"#X015814N00026\">share</a> subtracts the rank of the fibre image from the number of target coordinates. The fibre image <a href=\"#X015814N00030\">commutes with the matrix map</a>, and on a <a href=\"#X015814N00029\">bundle sheaf</a> it gives \\(X_v\\). Thus the rank to subtract is \\(r(fX_v)\\).</p>"
+  },
+  {
     "id": "X029337N00033",
     "start": 110,
     "end": 110,
@@ -74,5 +68,35 @@
     "title": "A tail obtained by approximation by bundles",
     "body": "<p>For a matrix f on finite coordinate sets, a subobject X, a place v and threshold a, take the infimum over all bundles B on the domain index set of the <a href=\"#X015814N00013\">tail</a> of f(sheaf(B)) at (v,a) plus the <a href=\"#X003306N00007\">excess</a> exc(B,X).</p>",
     "proof": ""
+  },
+  {
+    "id": "X029337N00049",
+    "start": 167,
+    "end": 167,
+    "name": "GaussianFoundations.Places.smul_div_nonneg",
+    "kind": "Theorem",
+    "title": "Effective real multiples of divisors",
+    "body": "<p>In a linear world \\(L\\), for every real \\(t\\ge0\\) and divisor \\(V\\ge0\\), the divisor \\(tV\\) is effective.</p>",
+    "proof": "<p>At each coordinate \\(i\\) one has \\((tV)_i=tV_i\\ge0\\), since each factor is nonnegative. This is precisely the coordinatewise order on divisors.</p>"
+  },
+  {
+    "id": "X029337N00050",
+    "start": 169,
+    "end": 170,
+    "name": "GaussianFoundations.Places.lenAt_eq_lenMod",
+    "kind": "Theorem",
+    "title": "Graph length at the order of a divisor",
+    "body": "<p>In a linear world \\(L\\) with sheaves and <a href=\"#X015814N00021\">places</a>, let \\(f\\) be a matrix from a finite set \\(I\\) to a finite set \\(J\\). If \\(X\\) is a bundle on \\(I\\) and \\(V\\ge0\\) is a divisor, then \\(\\ell_V(f,X)=\\ell_{\\operatorname{ord}V}(f_*\\mathcal F_X)\\), where the right side is the <a href=\"#X015814N00016\">length modulo a cutoff</a> of the image of the bundle sheaf.</p>",
+    "proof": "<p>The <a href=\"#X015814N00021\">place axioms</a> identify length modulo the order of an effective divisor with length against its ideal power \\(\\mathfrak a_V^J\\). For the image sheaf \\(f_*\\mathcal F_X\\) this last length is the <a href=\"#X020400N00002\">graph length</a>.</p>"
+  },
+  {
+    "id": "X029337N00055",
+    "start": 192,
+    "end": 197,
+    "name": "GaussianFoundations.Places.integral_rk_le_lenAt",
+    "kind": "Theorem",
+    "title": "Integrated image rank bounded by graph length",
+    "body": "<p>In a linear world \\(L\\) with sheaves and <a href=\"#X015814N00021\">places</a>, let \\(f\\) be a matrix from a finite set \\(I\\) to a finite set \\(J\\). For any effective divisor \\(V\\) and any subobject \\(X\\) on \\(I\\), writing \\(X_v\\) for its specialization, one has</p><div class=\"formula\">\\[\\int \\operatorname{ord}_v(V)\\,r(fX_v)\\,dv\\le\\ell_V(f,X).\\]</div>",
+    "proof": "<p>Write \\(J_v=\\operatorname{ord}_v(V)\\). This is nonnegative and integrable. For a bundle \\(X\\), let \\(F=f_*\\mathcal F_X\\). The <a href=\"#X029337N00050\">order formula</a> expresses graph length as the integral of \\(\\ell_v(F,J_v)\\). By the <a href=\"#X020387N00011\">lower bound for truncated length</a>,</p><div class=\"formula\">\\[\\ell_v(F,J_v)\\ge J_v(|J|-T_v(F,0))=J_vr(fX_v)\\quad\\text{almost everywhere},\\]</div><p>where \\(T\\) denotes the order tail. Indeed, the <a href=\"#X015814N00033\">zero tail</a> agrees almost everywhere with the <a href=\"#X029337N00025\">fibre corank</a>. Both the <a href=\"#X029337N00053\">weighted rank</a> and the <a href=\"#X020387N00035\">truncated length</a> are integrable, so integration proves the inequality for bundles.</p><p>The <a href=\"#X029337N00054\">integral of the weighted rank</a> and the <a href=\"#X018172N00003\">graph length</a> are continuous in \\(X\\). Their inequality is a closed condition and holds on the dense set of bundles, hence on every subobject.</p>"
   }
 ]

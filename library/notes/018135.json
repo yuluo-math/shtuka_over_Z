@@ -14,10 +14,10 @@
     "start": 30,
     "end": 47,
     "name": "GaussianFoundations.Flag.joint_finsetSup",
-    "kind": "Lemma",
-    "title": "A finite union of upper quadrants",
-    "body": "<p>Let y,z be flags with <a href=\"#X006418N00020\">joint law</a> π, c ∈ ℝ and A ⊆ ℚ finite. Then</p><div class=\"formula\">π{(u,v) ∣ for some a ∈ A, u ≥ a and v ≥ c − a} = r(⋁<sub>a∈A</sub> (y(a) ∧ z(c − a))).</div>",
-    "proof": "<p>Induct by adjoining a largest a. The empty case has both sides zero and the singleton case is <a href=\"#X008836N00026\">the quadrant formula</a>. Let m be the maximum of the nonempty old set, T its union of quadrants and M the corresponding join. For the new quadrant E set X = y(a) ∧ z(c − a).</p><p>One has E ∩ T = {u ≥ a and v ≥ c − m}. In one direction any old witness b satisfies b ≤ m, and in the other m itself works. The matching meet X ∧ M equals y(a) ∧ z(c − m) by <a href=\"#X006418N00006\">antitonicity</a> and the fact that the join includes its m-th term. Use inclusion-exclusion and the rank valuation law to obtain π(E ∪ T) = r(X ∨ M).</p>"
+    "kind": "Theorem",
+    "title": "Finite unions of upper quadrants",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\). Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. For \\(c\\in\\mathbb R\\) and a finite \\(A\\subseteq\\mathbb Q\\), put \\(E_a=\\{(u,v)\\mid u\\ge a,\\ v\\ge c-a\\}\\). Then</p><div class=\"formula\">\\[\\pi_{y,z}\\left(\\bigcup_{a\\in A}E_a\\right)=r\\left(\\bigvee_{a\\in A}y(a)\\wedge z(c-a)\\right).\\]</div>",
+    "proof": "<p>Write \\(X_a=y(a)\\wedge z(c-a)\\). For the empty set both sides are zero. The singleton case is the <a href=\"#X008836N00026\">quadrant formula</a>. Assume the formula for a nonempty set with maximum \\(m\\), union \\(T\\) and join \\(B\\), and adjoin a new largest element \\(a\\). Then \\(E_a\\cap T=\\{u\\ge a,\\ v\\ge c-m\\}\\), since every old index is at most \\(m\\) and \\(m\\) itself witnesses the converse.</p><p>Likewise \\(X_a\\wedge B=y(a)\\wedge z(c-m)\\). Indeed \\(B\\le z(c-m)\\) by <a href=\"#X006418N00006\">antitonicity</a>, giving one inclusion. Conversely \\(z(c-m)\\le z(c-a)\\) and \\(y(a)\\le y(m)\\), so the right side lies below both \\(X_a\\) and \\(X_m\\le B\\). The quadrant formula therefore computes the intersection mass as \\(r(X_a\\wedge B)\\). Inclusion-exclusion for these measurable sets and the valuation identity for rank now give \\(\\pi_{y,z}(E_a\\cup T)=r(X_a)+r(B)-r(X_a\\wedge B)=r(X_a\\vee B)\\), completing the induction.</p>"
   },
   {
     "id": "X018135N00003",
@@ -44,30 +44,30 @@
     "start": 63,
     "end": 63,
     "name": "GaussianFoundations.Flag.add_apply",
-    "kind": "Lemma",
-    "title": "Evaluating a sum",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. For every real c, (y + z)(c) = inf<sub>a∈ℚ</sub> (y(a) ∨ z(c − a)).</p>",
-    "proof": "<p>Use the cut map of <a href=\"#X018135N00004\">the addition construction</a>.</p>"
+    "kind": "Theorem",
+    "title": "The cut defining a flag sum",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). At every \\(c\\in\\mathbb R\\), the <a href=\"#X018135N00004\">sum</a> has cut \\((y+z)(c)=\\bigwedge_{a\\in\\mathbb Q}(y(a)\\vee z(c-a))\\).</p>",
+    "proof": "<p>The sum is constructed by realizing the sum of the coordinates of the joint law using this family of infima as its step map. Evaluation of the <a href=\"#X011159N00001\">realization</a> at \\(c\\) returns that prescribed step.</p>"
   },
   {
     "id": "X018135N00006",
     "start": 65,
     "end": 65,
     "name": "GaussianFoundations.Flag.law_add",
-    "kind": "Lemma",
-    "title": "Law of a flag sum",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. The law of y + z is the pushforward of the <a href=\"#X006418N00020\">joint law</a> of y,z by (u,v) ↦ u + v.</p>",
-    "proof": "<p>Apply <a href=\"#X011159N00002\">the realized-law identity</a> to <a href=\"#X018135N00004\">the defining random variable</a>.</p>"
+    "kind": "Theorem",
+    "title": "The law of a sum by pushforward",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. The law \\(\\mu_{y+z}\\) of \\(y+z\\) is \\(s_*\\pi_{y,z}\\), where \\(s(u,v)=u+v\\).</p>",
+    "proof": "<p>The <a href=\"#X018135N00004\">construction of the sum</a> realizes the measurable function \\(s\\), which is <a href=\"#X008836N00042\">square integrable</a> for the joint law. The <a href=\"#X011159N00002\">realized law identity</a> identifies its law with the stated pushforward.</p>"
   },
   {
     "id": "X018135N00007",
     "start": 66,
     "end": 66,
     "name": "GaussianFoundations.Flag.rk_add",
-    "kind": "Lemma",
-    "title": "Rank of a sum cut",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. The rank r((y + z)(c)) equals π<sub>y,z</sub>{u + v ≥ c}.</p>",
-    "proof": "<p>Combine <a href=\"#X018135N00005\">the cut formula</a> with <a href=\"#X018135N00003\">the tail identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Rank of a sum cut as a joint tail",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. For all \\(c\\in\\mathbb R\\), \\(r((y+z)(c))=\\pi_{y,z}\\{(u,v)\\mid u+v\\ge c\\}\\).</p>",
+    "proof": "<p>Replace \\((y+z)(c)\\) by its <a href=\"#X018135N00005\">infimum of joins</a>. The <a href=\"#X018135N00003\">joint tail identity</a> gives precisely the rank of this infimum as the mass of the indicated closed half-plane.</p>"
   },
   {
     "id": "X018135N00008",
@@ -84,10 +84,10 @@
     "start": 71,
     "end": 74,
     "name": "GaussianFoundations.Flag.add_le_sup",
-    "kind": "Lemma",
-    "title": "A join above the sum",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. If a + b ≤ c then (y + z)(c) ≤ y(a) ∨ z(b).</p>",
-    "proof": "<p>Given s &lt; a choose a rational q with s &lt; q &lt; a. By <a href=\"#X018135N00005\">the cut formula</a>, (y + z)(c) ≤ y(q) ∨ z(c − q) ≤ y(s) ∨ z(b) since c − q ≥ b. Let s increase to a using <a href=\"#X008836N00004\">left continuity</a>, continuity of join and the closed order.</p>"
+    "kind": "Theorem",
+    "title": "An upper bound for a sum cut",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). For \\(a,b,c\\in\\mathbb R\\) with \\(a+b\\le c\\) one has \\((y+z)(c)\\le y(a)\\vee z(b)\\).</p>",
+    "proof": "<p>For each \\(s&lt;a\\) choose rational \\(q\\) strictly between \\(s\\) and \\(a\\). The <a href=\"#X018135N00005\">cut formula</a> gives \\((y+z)(c)\\le y(q)\\vee z(c-q)\\le y(s)\\vee z(b)\\) by <a href=\"#X006418N00006\">antitonicity</a> since \\(c-q\\ge b\\). Let \\(s\\) tend to \\(a\\) from below. Use <a href=\"#X008836N00004\">left continuity</a>, <a href=\"#X003306N00037\">continuity of joins</a> and the <a href=\"#X003306N00039\">closed order</a> to retain the inequality.</p>"
   },
   {
     "id": "X018135N00010",
@@ -104,40 +104,40 @@
     "start": 81,
     "end": 92,
     "name": "GaussianFoundations.Flag.add_le_iff",
-    "kind": "Lemma",
-    "title": "Testing whether a flag lies above a sum",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. For any w, y + z ≤ w if and only if y(a) ∧ z(b) ≤ w(a + b) for all real a,b.</p>",
-    "proof": "<p>The forward direction follows by <a href=\"#X018135N00008\">the meet bound</a>. Conversely fix t and c &lt; t. In the joint plane intersect {u + v ≥ t} with the union, over a finite A ⊆ ℚ, of the quadrants {u ≥ a, v ≥ c − a}. For u + v ≥ t choose a rational a strictly between c − v and u. Hence as A increases these intersections <a href=\"#X003289N00001\">converge in mass</a> to the full event {u + v ≥ t}.</p><p>By <a href=\"#X018135N00002\">the finite union identity</a> each mass is at most the rank of the join of y(a) ∧ z(c − a) over A. Each term lies below both (y + z)(c) by <a href=\"#X018135N00008\">the meet bound</a> and w(c) by hypothesis. The limiting mass <a href=\"#X018135N00007\">r((y + z)(t))</a> is therefore bounded by r((y + z)(c) ∧ w(c)).</p><p>Let c increase to t using <a href=\"#X008836N00004\">left continuity of the meet flag</a> and <a href=\"#X008836N00005\">rank continuity</a>. The meet at t is below (y + z)(t) with at least its rank. By <a href=\"#X003306N00004\">rank equality</a> it equals (y + z)(t), which gives the required inclusion at t.</p>"
+    "kind": "Theorem",
+    "title": "An upper bound criterion for flag sums",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). For another flag \\(w\\) on \\(L\\), \\(y+z\\le w\\) if and only if \\(y(a)\\wedge z(b)\\le w(a+b)\\) for all real \\(a,b\\).</p>",
+    "proof": "<p>Necessity follows from \\(y(a)\\wedge z(b)\\le(y+z)(a+b)\\) by the <a href=\"#X018135N00008\">meet bound</a>. For sufficiency fix \\(t\\in\\mathbb R\\) and \\(c&lt;t\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. Put \\(H=\\{u+v\\ge t\\}\\) and \\(E_A=\\bigcup_{a\\in A}\\{u\\ge a,\\ v\\ge c-a\\}\\) for finite \\(A\\subseteq\\mathbb Q\\). Every point of \\(H\\) admits a rational \\(a\\) strictly between \\(c-v\\) and \\(u\\). Thus \\(H\\cap E_A\\) increases to \\(H\\) as \\(A\\) exhausts the rationals, and their masses <a href=\"#X003289N00001\">converge</a> to \\(\\pi_{y,z}(H)\\).</p><p>The mass of each intersection is at most \\(\\pi_{y,z}(E_A)\\). By <a href=\"#X018135N00002\">the finite union formula</a> this is the rank of the join of the \\(y(a)\\wedge z(c-a)\\). Every term lies below \\((y+z)(c)\\) by the meet bound and below \\(w(c)\\) by hypothesis. Thus \\(r((y+z)(t))=\\pi_{y,z}(H)\\le r((y+z)(c)\\wedge w(c))\\) by <a href=\"#X018135N00007\">the sum tail formula</a> and monotonicity of rank.</p><p>Let \\(c\\) increase to \\(t\\). The meet flag is <a href=\"#X008836N00004\">left continuous</a> and <a href=\"#X008836N00005\">rank is continuous</a>, so the bound holds at \\(t\\). The meet is below \\((y+z)(t)\\) and has at least its rank, so <a href=\"#X003306N00004\">equality of comparable elements</a> identifies it with \\((y+z)(t)\\). This gives the desired pointwise inclusion.</p>"
   },
   {
     "id": "X018135N00012",
     "start": 94,
     "end": 95,
     "name": "GaussianFoundations.Flag.integral_law_add",
-    "kind": "Lemma",
-    "title": "Integrating against a sum law",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. For every measurable real function g on ℝ, ∫ g dμ<sub>y+z</sub> = ∫ g(u + v) dπ<sub>y,z</sub>(u,v).</p>",
-    "proof": "<p>Change variables under <a href=\"#X018135N00006\">the pushforward law of the sum</a>.</p>"
+    "kind": "Theorem",
+    "title": "Integration against the law of a sum",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. For every measurable \\(f\\colon\\mathbb R\\to\\mathbb R\\), using the integral convention of zero for nonintegrable functions,</p><div class=\"formula\">\\[\\int f(t)\\,d\\mu_{y+z}(t)=\\int f(u+v)\\,d\\pi_{y,z}(u,v).\\]</div>",
+    "proof": "<p>The <a href=\"#X018135N00006\">sum law</a> is the pushforward under the continuous addition map. Since \\(f\\) is measurable it is almost everywhere strongly measurable for this measure, so the change of variables formula for the pushforward gives the identity.</p>"
   },
   {
     "id": "X018135N00013",
     "start": 97,
     "end": 97,
     "name": "GaussianFoundations.Flag.mean_add",
-    "kind": "Lemma",
-    "title": "Additivity of the mean",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. Then mean(y + z) = mean(y) + mean(z).</p>",
-    "proof": "<p>Take the identity test in <a href=\"#X018135N00012\">the integral formula</a> and evaluate the sum of coordinates by <a href=\"#X008836N00047\">the polynomial integral identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Additivity of the flag mean",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(m(y)=\\int t\\,d\\mu_y(t)\\) for the <a href=\"#X006418N00018\">mean</a> of a flag with law \\(\\mu_y\\). Then \\(m(y+z)=m(y)+m(z)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X018135N00012\">integral formula</a> to \\(f(t)=t\\). The two coordinate functions are integrable for the joint law by their finite second moments. The <a href=\"#X008836N00047\">polynomial integral identity</a> with linear coefficients one and all other coefficients zero evaluates the result as the sum of the marginal means.</p>"
   },
   {
     "id": "X018135N00014",
     "start": 98,
     "end": 99,
     "name": "GaussianFoundations.Flag.norm_add_sq",
-    "kind": "Lemma",
-    "title": "The squared norm of a sum",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. Then ‖y + z‖² = ‖y‖² + 2⟨y,z⟩ + ‖z‖².</p>",
-    "proof": "<p>Express the norm square as the <a href=\"#X008836N00046\">second moment</a>. By <a href=\"#X018135N00012\">the sum integral formula</a> integrate (u + v)² under the joint law. Apply <a href=\"#X008836N00047\">the polynomial identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Second moment of a flag sum",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(\\pi_{y,z}\\) for their <a href=\"#X006418N00020\">joint law</a>. Write \\(\\langle y,z\\rangle=\\int uv\\,d\\pi_{y,z}(u,v)\\) for the <a href=\"#X006418N00021\">pairing</a>. Then \\(\\|y+z\\|^2=\\|y\\|^2+2\\langle y,z\\rangle+\\|z\\|^2\\).</p>",
+    "proof": "<p>Express the squared norm as the <a href=\"#X008836N00046\">second moment</a> and use <a href=\"#X018135N00012\">integration against the sum</a> to obtain the integral of \\((u+v)^2\\). The <a href=\"#X008836N00047\">quadratic integral formula</a> gives the two marginal second moments and twice the integral of \\(uv\\), which is the stated expression.</p>"
   },
   {
     "id": "X018135N00015",
@@ -154,20 +154,20 @@
     "start": 104,
     "end": 105,
     "name": "GaussianFoundations.Flag.add_eq",
-    "kind": "Lemma",
-    "title": "Identifying a flag sum by an upper bound and a mean",
-    "body": "<p>Let y,z be flags on a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric. Suppose y(a) ∧ z(b) ≤ w(a + b) for every a,b and mean(w) ≤ mean(y) + mean(z). Then y + z = w.</p>",
-    "proof": "<p>Use <a href=\"#X018135N00011\">the upper-bound criterion</a> and <a href=\"#X018135N00013\">additivity of the mean</a>. Apply <a href=\"#X008836N00065\">the equality test for comparable flags</a>.</p>"
+    "kind": "Theorem",
+    "title": "Equality with a flag sum from cuts and a mean bound",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Write \\(m(y)=\\int t\\,d\\mu_y(t)\\) for the <a href=\"#X006418N00018\">mean</a> of a flag with law \\(\\mu_y\\). Suppose a flag \\(w\\) satisfies \\(y(a)\\wedge z(b)\\le w(a+b)\\) for all real \\(a,b\\) and \\(m(w)\\le m(y)+m(z)\\). Then \\(y+z=w\\).</p>",
+    "proof": "<p>The <a href=\"#X018135N00011\">upper bound criterion</a> gives \\(y+z\\le w\\). By <a href=\"#X018135N00013\">mean additivity</a>, \\(m(w)\\le m(y+z)\\). Apply the <a href=\"#X008836N00065\">equality criterion for comparable flags</a> to these opposite inequalities.</p>"
   },
   {
     "id": "X018135N00017",
     "start": 107,
     "end": 108,
-    "name": "GaussianFoundations.Flag.instance (commutative addition)",
-    "kind": "Construction",
+    "name": "Instance at 107",
+    "kind": "Instance",
     "title": "Commutativity of flag addition",
-    "body": "<p>On a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric, flag addition is commutative.</p>",
-    "proof": "<p>Use <a href=\"#X018135N00016\">the sum criterion</a> with w = z + y. Commutativity of meets and real addition converts the required cut bound to <a href=\"#X018135N00008\">the meet inequality</a> in reverse order. The means agree by <a href=\"#X018135N00013\">additivity</a>.</p>"
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Let \\(y,z\\) be <a href=\"#X006418N00002\">flags</a> on \\(L\\). Then \\(y+z=z+y\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X018135N00016\">sum equality criterion</a> with \\(w=z+y\\). Commutativity of meet and of addition on \\(\\mathbb R\\) gives \\(y(a)\\wedge z(b)=z(b)\\wedge y(a)\\le(z+y)(b+a)=(z+y)(a+b)\\) by the <a href=\"#X018135N00008\">meet bound</a>. The means agree by <a href=\"#X018135N00013\">additivity</a>.</p>"
   },
   {
     "id": "X018135N00018",
@@ -194,10 +194,10 @@
     "start": 113,
     "end": 114,
     "name": "GaussianFoundations.Flag.add_const",
-    "kind": "Lemma",
-    "title": "Adding a constant shifts the flag",
-    "body": "<p>On a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric, for every flag y and real c, y + <a href=\"#X011159N00041\">K(c)</a> = <a href=\"#X011159N00047\">S<sub>c</sub>y</a>.</p>",
-    "proof": "<p>Apply <a href=\"#X018135N00016\">the sum criterion</a>. For b ≤ c, y(a) ∧ K(c)(b) = y(a) ≤ y(a + b − c), the <a href=\"#X011159N00051\">shifted cut</a> at a + b. For b &gt; c the meet is ⊥. The mean bound is equality by <a href=\"#X011159N00062\">the constant mean</a> and <a href=\"#X011159N00064\">the shifted mean</a>.</p>"
+    "kind": "Theorem",
+    "title": "A constant summand acts by translation",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. For a flag \\(y\\) and \\(c\\in\\mathbb R\\), let \\(K_c\\) be the <a href=\"#X011159N00041\">constant flag</a> and \\(S_c y\\) the <a href=\"#X011159N00047\">shift</a> with \\((S_c y)(t)=y(t-c)\\). Then \\(y+K_c=S_c y\\).</p>",
+    "proof": "<p>If \\(b\\le c\\), the <a href=\"#X011159N00042\">constant cut</a> is top and \\(y(a)\\wedge K_c(b)=y(a)\\le y(a+b-c)\\) by antitonicity. For \\(b&gt;c\\) the meet is bottom. The <a href=\"#X011159N00064\">shifted mean</a> is \\(m(y)+r(\\top)c\\), and \\(r(\\top)c\\) is the <a href=\"#X011159N00062\">constant mean</a>. Both hypotheses of the <a href=\"#X018135N00016\">sum equality criterion</a> follow.</p>"
   },
   {
     "id": "X018135N00021",
@@ -254,20 +254,20 @@
     "start": 137,
     "end": 138,
     "name": "GaussianFoundations.Flag.add_smul",
-    "kind": "Lemma",
-    "title": "Adding dilation factors on a common ray",
-    "body": "<p>On a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric, for c,d ≥ 0 and any y one has (c + d)·y = c·y + d·y.</p>",
-    "proof": "<p>Use <a href=\"#X018135N00025\">the common-source transformation rule</a> for the <a href=\"#X011159N00050\">linear scores</a> cx, dx and (c + d)x.</p>"
+    "kind": "Theorem",
+    "title": "Adding nonnegative dilations of one flag",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. For a flag \\(y\\) and real \\(c,d\\ge0\\), \\((c+d)y=cy+dy\\) with the <a href=\"#X011159N00050\">flag dilations</a>.</p>",
+    "proof": "<p>These dilations are transformations by the nondecreasing linear scores \\(t\\mapsto(c+d)t,ct,dt\\), respectively. The first is the pointwise sum of the others, so the <a href=\"#X018135N00025\">common flag transformation formula</a> gives \\(cy+dy=(c+d)y\\).</p>"
   },
   {
     "id": "X018135N00027",
     "start": 140,
     "end": 140,
     "name": "GaussianFoundations.Flag.add_self",
-    "kind": "Lemma",
-    "title": "Doubling a flag",
-    "body": "<p>On a bounded <a href=\"#X003306N00001\">rank lattice</a> complete in its metric, every flag y satisfies y + y = 2·y.</p>",
-    "proof": "<p>Take c = d = 1 in <a href=\"#X018135N00026\">the ray identity</a> and use <a href=\"#X011159N00056\">unit dilation</a>.</p>"
+    "kind": "Theorem",
+    "title": "Doubling by addition",
+    "body": "<p>Let \\(L\\) be a bounded <a href=\"#X003306N00001\">rank lattice</a> with rank \\(r\\), complete for its rank metric. Every flag \\(y\\) satisfies \\(y+y=2y\\), with scalar two in \\(\\mathbb R\\).</p>",
+    "proof": "<p>Use the <a href=\"#X018135N00026\">dilation sum rule</a> with \\(c=d=1\\). Each <a href=\"#X011159N00056\">unit dilation</a> is \\(y\\) and \\(1+1=2\\).</p>"
   },
   {
     "id": "X018135N00028",
@@ -324,10 +324,10 @@
     "start": 162,
     "end": 162,
     "name": "GaussianFoundations.Flag.Map.IsEmb.map_add",
-    "kind": "Lemma",
-    "title": "Embeddings preserve flag addition",
-    "body": "<p>Let f be a <a href=\"#X006418N00027\">flag map</a> between bounded rank lattices complete for their metrics. If f is an <a href=\"#X015800N00047\">embedding</a>, then f(y + z) = fy + fz for all y,z.</p>",
-    "proof": "<p>An embedding has <a href=\"#X015800N00061\">rank scale one</a> and preserves all meets. Use <a href=\"#X018135N00032\">the positive-scale identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Preservation of addition by flag embeddings",
+    "body": "<p>Let \\(L,L'\\) be bounded <a href=\"#X003306N00001\">rank lattices</a> complete for their rank metrics. Suppose a <a href=\"#X006418N00027\">flag map</a> \\(f\\colon L\\to L'\\) is an <a href=\"#X015800N00047\">embedding</a>. For flags \\(y,z\\) on \\(L\\), writing \\(f_*y\\) for the <a href=\"#X015800N00018\">induced flag</a>, one has \\(f_*(y+z)=f_*y+f_*z\\).</p>",
+    "proof": "<p>The embedding preserves meets by definition, in particular the meets of all pairs of cuts \\(y(a),z(b)\\). It also <a href=\"#X015800N00061\">scales rank by one</a>. These are exactly the hypotheses of the <a href=\"#X018135N00032\">positive rank scale formula</a>, giving the indicated equality.</p>"
   },
   {
     "id": "X018135N00034",

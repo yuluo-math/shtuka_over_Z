@@ -5,18 +5,29 @@
     "end": 17,
     "name": "GaussianFoundations.Sheaf.le_sheaf_iff",
     "kind": "Theorem",
-    "title": "Testing the sheaf bound by saturation",
-    "body": "<p>For a bundle X in the <a href=\"#X013464N00003\">sheaf model</a>, F ≤ sh(X) if and only if sat F ≤ X.</p>",
-    "proof": "<p>Apply monotonicity of sat to the first inequality and use sat(sh(X)) = X. The reverse direction is the upper-bound axiom for sh(X).</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Sheaf.Core",
-        "GaussianModel/Foundations/Sheaves/Defs.lean",
-        15,
-        35,
-        "X013464N00003"
-      ]
-    ]
+    "title": "Testing inclusion in an associated sheaf",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For a bundle \\(X\\) and sheaf \\(F\\) on the same finite coordinate set,</p><div class=\"formula\">\\[F\\le S(X)\\quad\\Longleftrightarrow\\quad sF\\le X.\\]</div>",
+    "proof": "<p>Saturation preserves inclusions by the <a href=\"#X008851N00035\">homomorphism axioms</a>, so the left side implies \\(sF\\le sS(X)=X\\). Conversely, the core axiom for the bundle \\(X\\) places every \\(F\\) whose saturation is contained in \\(X\\) inside \\(S(X)\\).</p>"
+  },
+  {
+    "id": "X015826N00009",
+    "start": 21,
+    "end": 21,
+    "name": "GaussianFoundations.Sheaf.sat_sheaf_le",
+    "kind": "Theorem",
+    "title": "Saturation after taking the associated sheaf",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. Let \\(I\\) be a finite coordinate set. For every subobject \\(X\\) on \\(I\\), \\(sS(X)\\le X\\).</p>",
+    "proof": "<p>For a bundle the core axioms give equality. Otherwise \\(S(X)=\\bot\\) and saturation, being a <a href=\"#X008851N00035\">homomorphism</a>, sends \\(\\bot\\) to \\(\\bot\\).</p>"
+  },
+  {
+    "id": "X015826N00010",
+    "start": 22,
+    "end": 22,
+    "name": "GaussianFoundations.Sheaf.sheaf_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity with a bundle upper bound",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. If \\(X\\le Y\\) are subobjects on a finite coordinate set and \\(Y\\) is a bundle, then \\(S(X)\\le S(Y)\\).</p>",
+    "proof": "<p>The <a href=\"#X015826N00009\">saturation bound</a> gives \\(sS(X)\\le X\\le Y\\). Apply the <a href=\"#X015826N00005\">inclusion criterion</a> to \\(Y\\).</p>"
   },
   {
     "id": "X015826N00011",
@@ -50,25 +61,19 @@
     "end": 26,
     "name": "GaussianFoundations.Sheaf.sheaf_inf",
     "kind": "Theorem",
-    "title": "The sheaf operation preserves intersections of bundles",
-    "body": "<p>If X,Y are bundles in the <a href=\"#X013464N00003\">sheaf model</a>, then sh(X ∧ Y) = sh(X) ∧ sh(Y).</p>",
-    "proof": "<p>Their meet is a bundle. For any F, the <a href=\"#X015826N00005\">saturation criterion</a> reduces F ≤ sh(X ∧ Y) to sat F ≤ X and sat F ≤ Y. Apply the same criterion to each condition. This gives exactly the lower bounds of the right side.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Sheaf.Core",
-        "GaussianModel/Foundations/Sheaves/Defs.lean",
-        15,
-        35,
-        "X013464N00003"
-      ],
-      [
-        "GaussianFoundations.Sheaf.le_sheaf_iff",
-        "GaussianModel/Foundations/Sheaves/Basic.lean",
-        17,
-        17,
-        "X015826N00005"
-      ]
-    ]
+    "title": "Intersections of associated sheaves",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For bundles \\(X,Y\\) on one finite coordinate set,</p><div class=\"formula\">\\[S(X\\wedge Y)=S(X)\\wedge S(Y).\\]</div>",
+    "proof": "<p>The meet is again a bundle. For every sheaf \\(F\\) the <a href=\"#X015826N00005\">inclusion criterion</a> gives \\(F\\le S(X\\wedge Y)\\) precisely when both \\(sF\\le X\\) and \\(sF\\le Y\\). Applying it separately to the two bundles gives \\(F\\le S(X)\\) and \\(F\\le S(Y)\\). Thus the two proposed sheaves have the same lower bounds and are equal.</p>"
+  },
+  {
+    "id": "X015826N00013",
+    "start": 27,
+    "end": 28,
+    "name": "GaussianFoundations.Sheaf.sheaf_comap",
+    "kind": "Theorem",
+    "title": "Inverse images of associated sheaves",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For an <a href=\"#X003305N00001\">integer matrix</a> \\(f\\) from a finite set of coordinates \\(K\\) to a finite set \\(I\\) and a bundle \\(X\\) on \\(I\\),</p><div class=\"formula\">\\[S(f^{-1}X)=f^{-1}S(X).\\]</div>",
+    "proof": "<p>The preimage of \\(X\\) is a bundle. For a sheaf \\(F\\) on \\(K\\), <a href=\"#X015826N00005\">testing inclusion</a> gives \\(F\\le S(f^{-1}X)\\) if and only if \\(f(sF)\\le X\\). Since \\(s\\) is a <a href=\"#X008851N00035\">homomorphism</a>, \\(f(sF)=s(fF)\\). The same criterion turns this into \\(fF\\le S(X)\\), equivalently \\(F\\le f^{-1}S(X)\\). These identical lower bounds determine the two sheaves.</p>"
   },
   {
     "id": "X015826N00018",
@@ -116,29 +121,253 @@
     ]
   },
   {
+    "id": "X015826N00026",
+    "start": 53,
+    "end": 54,
+    "name": "GaussianFoundations.Sheaf.height_sheaf",
+    "kind": "Theorem",
+    "title": "Height recovers the bundle height",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). If \\(X\\) is a bundle on a finite coordinate set, its associated sheaf satisfies \\(H(S(X))=h(X)\\).</p>",
+    "proof": "<p>In the core height formula take the divisor at each coordinate to be zero. All ideals then equal \\(\\top\\) and the box imposes no condition. The right side is \\(-\\deg_0(X)=h(X)-\\operatorname{vol}_0(X)=h(X)\\) by the <a href=\"#X011158N00013\">degree definition</a> and <a href=\"#X011158N00010\">zero-volume axiom</a>.</p>"
+  },
+  {
+    "id": "X015826N00028",
+    "start": 58,
+    "end": 58,
+    "name": "GaussianFoundations.Sheaf.height_anti",
+    "kind": "Theorem",
+    "title": "Height decreases within one saturation",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. Let \\(F\\le G\\) be sheaves on the same finite set. If \\(sG\\le sF\\), then \\(H(G)\\le H(F)\\) for sheaf height \\(H\\).</p>",
+    "proof": "<p>Equality of the sheaves gives equality of heights. If the inclusion is strict, the strict height axiom for the given saturation comparison gives \\(H(G)&lt;H(F)\\).</p>"
+  },
+  {
+    "id": "X015826N00029",
+    "start": 60,
+    "end": 60,
+    "name": "GaussianFoundations.Sheaf.eq_of_le",
+    "kind": "Theorem",
+    "title": "Equality from reversed height bounds",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. Suppose sheaves \\(F,G\\) on the same finite set satisfy \\(F\\le G\\), \\(sG\\le sF\\) and \\(H(F)\\le H(G)\\) for sheaf height \\(H\\). Then \\(F=G\\).</p>",
+    "proof": "<p>If \\(F\\ne G\\), the inclusion is strict. The core axiom applied with \\(sG\\le sF\\) then yields \\(H(G)&lt;H(F)\\), contradicting the height hypothesis.</p>"
+  },
+  {
+    "id": "X015826N00031",
+    "start": 63,
+    "end": 63,
+    "name": "GaussianFoundations.Sheaf.ht_sat_le",
+    "kind": "Theorem",
+    "title": "Bundle height of the saturation",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For every sheaf \\(F\\) on finite coordinates and its saturation \\(sF\\), one has \\(h(sF)\\le H(F)\\).</p>",
+    "proof": "<p>The saturation is a bundle and <a href=\"#X015826N00006\">the canonical inclusion</a> gives \\(F\\le S(sF)\\). Their saturations coincide. By <a href=\"#X015826N00028\">height decrease</a> and the <a href=\"#X015826N00026\">associated height formula</a>, \\(h(sF)=H(S(sF))\\le H(F)\\).</p>"
+  },
+  {
     "id": "X015826N00035",
     "start": 70,
     "end": 70,
     "name": "GaussianFoundations.Sheaf.sheaf_ker",
     "kind": "Theorem",
-    "title": "The sheaf of a kernel",
-    "body": "<p>For every matrix f between finite coordinate spaces, sh(ker f) is the kernel of f in the sheaf model.</p>",
-    "proof": "<p>Express ker f as the inverse image of the bottom subobject. Since bottom is a bundle, pull sh through the inverse image. The bottom subobject gives the bottom sheaf, yielding the sheaf kernel.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Sheaf.sheaf_comap",
-        "GaussianModel/Foundations/Sheaves/Basic.lean",
-        27,
-        28,
-        "X015826N00013"
-      ],
-      [
-        "GaussianFoundations.Sheaf.sheaf_bot",
-        "GaussianModel/Foundations/Sheaves/Basic.lean",
-        69,
-        69,
-        "X015826N00034"
-      ]
-    ]
+    "title": "Kernels in the sheaf system",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For every integer matrix \\(f\\) between finite coordinate sets, \\(S(\\ker f)=\\ker f\\), with the left kernel taken in the original system and the right one in the sheaf system.</p>",
+    "proof": "<p>The kernel is the inverse image of \\(\\bot\\), which is a bundle. Use <a href=\"#X015826N00013\">compatibility with inverse images</a> and <a href=\"#X015826N00034\">preservation of the bottom object</a> to obtain \\(S(f^{-1}\\bot)=f^{-1}S(\\bot)=f^{-1}\\bot\\).</p>"
+  },
+  {
+    "id": "X015826N00036",
+    "start": 71,
+    "end": 71,
+    "name": "GaussianFoundations.Sheaf.sat_eq_bot",
+    "kind": "Theorem",
+    "title": "Saturation detects the zero sheaf",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For every sheaf \\(F\\) on finite coordinates, \\(sF=\\bot\\) if and only if \\(F=\\bot\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X015826N00005\">inclusion criterion</a> to the bottom bundle. Since <a href=\"#X015826N00034\">its sheaf is bottom</a>, this gives \\(sF\\le\\bot\\) exactly when \\(F\\le\\bot\\), proving the equivalence.</p>"
+  },
+  {
+    "id": "X015826N00037",
+    "start": 73,
+    "end": 75,
+    "name": "GaussianFoundations.Sheaf.height_map_eq",
+    "kind": "Theorem",
+    "title": "Height under a matrix injective on a sheaf",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). Let \\(f\\) be an integer matrix between finite coordinate sets and \\(F\\) a sheaf on its domain. If \\(x\\in F\\) and \\(fx=0\\) imply \\(x=0\\), then \\(H(fF)=H(F)\\).</p>",
+    "proof": "<p>The hypothesis gives \\(F\\wedge\\ker f=\\bot\\). By exactness, \\(H(F)=H(F\\wedge\\ker f)+H(fF)\\), and the first term vanishes by <a href=\"#X015826N00025\">height of the bottom sheaf</a>.</p>"
+  },
+  {
+    "id": "X015826N00041",
+    "start": 92,
+    "end": 93,
+    "name": "GaussianFoundations.Sheaf.height_sup_add_inf",
+    "kind": "Theorem",
+    "title": "Modularity of sheaf height",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For sheaves \\(F,G\\) on a common finite set,</p><div class=\"formula\">\\[H(F\\vee G)+H(F\\wedge G)=H(F)+H(G).\\]</div>",
+    "proof": "<p>Apply the <a href=\"#X015826N00040\">fiber identity</a> to the identity matrix. The inverse image of \\(G\\) is \\(G\\) and the image of \\(F\\) is \\(F\\), so its left side is \\(H(F\\wedge G)+H(F\\vee G)\\). Reorder this sum.</p>"
+  },
+  {
+    "id": "X015826N00043",
+    "start": 98,
+    "end": 98,
+    "name": "GaussianFoundations.Sheaf.height_map_le",
+    "kind": "Theorem",
+    "title": "Height bound for a sheaf image",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). If \\(f\\) is an integer matrix between finite coordinate sets and \\(F\\) a sheaf on the domain, then \\(H(fF)\\le H(F)\\).</p>",
+    "proof": "<p>Exactness expresses \\(H(F)\\) as \\(H(F\\wedge\\ker f)+H(fF)\\). Drop the <a href=\"#X015826N00032\">nonnegative</a> first term.</p>"
+  },
+  {
+    "id": "X015826N00045",
+    "start": 100,
+    "end": 100,
+    "name": "GaussianFoundations.Sheaf.height_sup_le",
+    "kind": "Theorem",
+    "title": "Upper bound on the height of a join",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For sheaves \\(F,G\\) on the same finite coordinates, \\(H(F\\vee G)\\le H(F)+H(G)\\).</p>",
+    "proof": "<p>By <a href=\"#X015826N00041\">modularity</a> the difference between the right side and the left is \\(H(F\\wedge G)\\). This is <a href=\"#X015826N00032\">nonnegative</a>.</p>"
+  },
+  {
+    "id": "X015826N00046",
+    "start": 101,
+    "end": 101,
+    "name": "GaussianFoundations.Sheaf.height_inf_le",
+    "kind": "Theorem",
+    "title": "Upper bound on the height of a meet",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For sheaves \\(F,G\\) on the same finite coordinates, \\(H(F\\wedge G)\\le H(F)+H(G)\\).</p>",
+    "proof": "<p>The <a href=\"#X015826N00041\">height identity</a> gives \\(H(F\\wedge G)=H(F)+H(G)-H(F\\vee G)\\). Use <a href=\"#X015826N00032\">nonnegativity</a> of the last height.</p>"
+  },
+  {
+    "id": "X015826N00059",
+    "start": 134,
+    "end": 135,
+    "name": "GaussianFoundations.Sheaf.sheaf_sup",
+    "kind": "Theorem",
+    "title": "Joins of neutral bundles and their sheaves",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(s\\) for saturation and \\(S\\) for the associated sheaf operation. For <a href=\"#X013472N00040\">neutral bundles</a> \\(X,Y\\) on the same finite set, \\(S(X\\vee Y)=S(X)\\vee S(Y)\\).</p>",
+    "proof": "<p>The join is the image of \\(X\\times Y\\) by addition. The product is a bundle of height \\(h(X)+h(Y)=0\\) by the <a href=\"#X011158N00010\">degree axioms</a>, hence neutral. By the <a href=\"#X015826N00058\">image rule for neutral bundles</a> and the <a href=\"#X015826N00018\">product rule</a>, its image has associated sheaf the image of \\(S(X)\\times S(Y)\\) by addition. This is precisely \\(S(X)\\vee S(Y)\\).</p>"
+  },
+  {
+    "id": "X015826N00061",
+    "start": 140,
+    "end": 141,
+    "name": "GaussianFoundations.Sheaf.height_sheaf_sup",
+    "kind": "Theorem",
+    "title": "Height of the sum of two associated sheaves",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For bundles \\(X,Y\\) on finite common coordinates one has</p><div class=\"formula\">\\[H(S(X)\\vee S(Y))=h(X)+h(Y)-h(X\\wedge Y).\\]</div>",
+    "proof": "<p>Apply <a href=\"#X015826N00041\">modularity</a> to the two sheaves. Their meet equals \\(S(X\\wedge Y)\\) by the <a href=\"#X015826N00012\">intersection formula</a>. Evaluate all three associated heights by the <a href=\"#X015826N00026\">bundle height identity</a> and subtract the meet term.</p>"
+  },
+  {
+    "id": "X015826N00062",
+    "start": 143,
+    "end": 143,
+    "name": "GaussianFoundations.Sheaf.len_eq",
+    "kind": "Theorem",
+    "title": "Relative length from the intersection",
+    "body": "<p>Use <a href=\"#X013464N00006\">relative length</a> in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. For any two sheaves \\(F,G\\) on the same finite set, \\(\\ell(F,G)=H(F\\wedge G)-H(F)\\), where \\(H\\) denotes sheaf height.</p>",
+    "proof": "<p>Subtract \\(H(F)+H(F\\vee G)\\) from both sides of <a href=\"#X015826N00041\">modularity</a> to get \\(H(F\\wedge G)-H(F)=H(G)-H(F\\vee G)\\). The last expression defines the length.</p>"
+  },
+  {
+    "id": "X015826N00064",
+    "start": 145,
+    "end": 145,
+    "name": "GaussianFoundations.Sheaf.len_of_le",
+    "kind": "Theorem",
+    "title": "Vanishing length for an included first argument",
+    "body": "<p>Use <a href=\"#X013464N00006\">relative length</a> in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. If sheaves on one finite set satisfy \\(F\\le G\\), then \\(\\ell(F,G)=0\\).</p>",
+    "proof": "<p>The join of \\(F\\) and \\(G\\) is \\(G\\) itself, so the defining difference \\(H(G)-H(F\\vee G)\\) vanishes.</p>"
+  },
+  {
+    "id": "X015826N00073",
+    "start": 155,
+    "end": 155,
+    "name": "GaussianFoundations.Sheaf.len_sup_eq",
+    "kind": "Theorem",
+    "title": "Decomposing relative length along a join",
+    "body": "<p>Use <a href=\"#X013464N00006\">relative length</a> in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. For sheaves \\(F,F',G\\) on one finite set,</p><div class=\"formula\">\\[\\ell(F\\vee F',G)=\\ell(F,F'\\vee G)+\\ell(F',G).\\]</div>",
+    "proof": "<p>Expand the right side as \\(H(F'\\vee G)-H(F\\vee(F'\\vee G))+H(G)-H(F'\\vee G)\\). The intermediate heights cancel, and associativity identifies the remaining difference with \\(\\ell(F\\vee F',G)\\).</p>"
+  },
+  {
+    "id": "X015826N00090",
+    "start": 198,
+    "end": 198,
+    "name": "GaussianFoundations.Sheaf.len_inf_le",
+    "kind": "Theorem",
+    "title": "A meet bound for relative length",
+    "body": "<p>Use <a href=\"#X013464N00006\">relative length</a> in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. For sheaves \\(F,G,G'\\) on one finite set suppose \\(sF\\le sG\\) and \\(sF\\le sG'\\) under saturation. Then</p><div class=\"formula\">\\[\\ell(F,G\\wedge G')\\le\\ell(F,G)+\\ell(F,G').\\]</div>",
+    "proof": "<p>Use the <a href=\"#X015826N00088\">bound for two meets</a> with the pairs \\((F,G)\\) and \\((F,G')\\). The hypotheses give exactly its two saturation comparisons. Its first argument is \\(F\\wedge F=F\\).</p>"
+  },
+  {
+    "id": "X015826N00101",
+    "start": 229,
+    "end": 229,
+    "name": "GaussianFoundations.Sheaf.ideal_anti",
+    "kind": "Theorem",
+    "title": "Order reversal for divisor ideals",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). For any divisors \\(V\\le W\\), one has \\(J(W)\\le J(V)\\).</p>",
+    "proof": "<p>The core axiom gives \\(J(V)\\wedge J(W)=J(V\\vee W)=J(W)\\). This meet equality is the required inclusion.</p>"
+  },
+  {
+    "id": "X015826N00103",
+    "start": 232,
+    "end": 232,
+    "name": "GaussianFoundations.Sheaf.ideals_const",
+    "kind": "Theorem",
+    "title": "Constant boxes of ideals",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). Let \\(I\\) be a finite coordinate set. For any divisor \\(V\\) the <a href=\"#X013464N00005\">box</a> of the constant family with value \\(V\\) equals the coordinate power \\(J(V)^I\\).</p>",
+    "proof": "<p>Both sides consist of the vectors whose coordinate in every position belongs to \\(J(V)\\). The power is defined by these same coordinate conditions.</p>"
+  },
+  {
+    "id": "X015826N00104",
+    "start": 233,
+    "end": 233,
+    "name": "GaussianFoundations.Sheaf.sat_ideals",
+    "kind": "Theorem",
+    "title": "Saturation of a box of ideals",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). Let \\(I\\) be a finite coordinate set. For any divisor family \\(V\\) on \\(I\\), the <a href=\"#X013464N00005\">box</a> \\(\\mathcal J(V)\\) satisfies \\(s\\mathcal J(V)=\\top\\) under saturation.</p>",
+    "proof": "<p>The <a href=\"#X015826N00002\">box formula for homomorphisms</a> takes saturation inside the box. Each ideal has full saturation by the core axioms, and a box of full subobjects imposes no coordinate restriction.</p>"
+  },
+  {
+    "id": "X015826N00106",
+    "start": 235,
+    "end": 235,
+    "name": "GaussianFoundations.Sheaf.ideals_elim",
+    "kind": "Theorem",
+    "title": "Splitting a box over disjoint coordinates",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). For divisor families \\(V\\) on a finite set \\(I\\) and \\(W\\) on a finite set \\(K\\), let \\(V\\sqcup W\\) denote their concatenation on \\(I\\sqcup K\\). The <a href=\"#X013464N00005\">boxes</a> satisfy</p><div class=\"formula\">\\[\\mathcal J(V\\sqcup W)=\\mathcal J(V)\\times\\mathcal J(W).\\]</div>",
+    "proof": "<p>The <a href=\"#X015826N00102\">membership test</a> on the left imposes the \\(J(V_i)\\) conditions on the first summand and the \\(J(W_k)\\) conditions on the second. These say exactly that the two restrictions belong to the two indicated boxes.</p>"
+  },
+  {
+    "id": "X015826N00107",
+    "start": 237,
+    "end": 238,
+    "name": "GaussianFoundations.Sheaf.height_inf_ideals",
+    "kind": "Theorem",
+    "title": "Height under coordinate ideal restrictions",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For a bundle \\(X\\) on finite \\(I\\) and a family \\(V_i\\ge0\\) of divisors indexed by \\(I\\),</p><div class=\"formula\">\\[H(S(X)\\wedge\\mathcal J(V))=-\\deg_{-V}(X)\\]</div><p>where \\(\\mathcal J(V)\\) is the <a href=\"#X013464N00005\">box of ideals</a> and \\(\\deg\\) is the <a href=\"#X011158N00013\">twisted degree</a>.</p>",
+    "proof": "<p>Expanding \\(\\mathcal J(V)\\) gives the coordinate box of the ideals of \\(V_i\\). Nonnegativity of each \\(V_i\\) and the bundle hypothesis permit the core height axiom for this intersection, yielding the displayed negative degree.</p>"
+  },
+  {
+    "id": "X015826N00108",
+    "start": 240,
+    "end": 242,
+    "name": "GaussianFoundations.Sheaf.height_inf_ideal",
+    "kind": "Theorem",
+    "title": "Height under one uniform divisor restriction",
+    "body": "<p>Work in a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>. Denote sheaf height by \\(H\\) and bundle height by \\(h\\). For a bundle \\(X\\) on finite \\(I\\) and a nonnegative divisor \\(V\\), write \\(J(V)^I\\) for the coordinate power of its ideal. Then</p><div class=\"formula\">\\[H(S(X)\\wedge J(V)^I)=h(X)+\\operatorname{rk}(X)\\deg V,\\]</div><p>using <a href=\"#X011158N00012\">divisor degree</a>.</p>",
+    "proof": "<p>Use the <a href=\"#X015826N00103\">constant box identity</a> and the <a href=\"#X015826N00107\">coordinate restriction formula</a>. The answer is \\(h(X)-\\operatorname{vol}_{-V}(X)\\) with constant twist \\(-V\\). The <a href=\"#X011158N00010\">volume translation axiom</a> applied at zero gives \\(\\operatorname{vol}_{-V}(X)=\\operatorname{rk}(X)\\deg(-V)\\) since the zero twist has zero volume. Linearity of divisor degree gives the asserted sign.</p>"
+  },
+  {
+    "id": "X015826N00109",
+    "start": 244,
+    "end": 245,
+    "name": "GaussianFoundations.Sheaf.height_ideal",
+    "kind": "Theorem",
+    "title": "Height of an effective divisor ideal",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). If \\(V\\ge0\\), its ideal has sheaf height \\(H(J(V))=\\deg V\\), the <a href=\"#X011158N00012\">divisor degree</a>.</p>",
+    "proof": "<p>Use the <a href=\"#X015826N00108\">uniform restriction formula</a> for the full bundle in one coordinate. Its <a href=\"#X015826N00011\">associated sheaf</a> is full and the one-coordinate power is the ideal itself. Full bundle height is zero by the <a href=\"#X011158N00010\">degree axioms</a> and rank is one by <a href=\"#X006430N00001\">normalization</a>, so the formula reduces to \\(\\deg V\\).</p>"
+  },
+  {
+    "id": "X015826N00110",
+    "start": 247,
+    "end": 251,
+    "name": "GaussianFoundations.Sheaf.ideal_inf",
+    "kind": "Theorem",
+    "title": "The ideal of the meet of effective divisors",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, write \\(J(V)\\) for the ideal of a divisor \\(V\\). For nonnegative divisors \\(V,W\\),</p><div class=\"formula\">\\[J(V\\wedge W)=J(V)\\vee J(W).\\]</div>",
+    "proof": "<p>By <a href=\"#X015826N00101\">order reversal</a>, \\(F=J(V)\\vee J(W)\\le G=J(V\\wedge W)\\). Both have full saturation, since the ideals do and saturation preserves inclusion. The core axiom gives \\(J(V)\\wedge J(W)=J(V\\vee W)\\). By <a href=\"#X015826N00041\">modularity</a> and the <a href=\"#X015826N00109\">ideal height formula</a>,</p><div class=\"formula\">\\[H(F)=\\deg V+\\deg W-\\deg(V\\vee W)=\\deg(V\\wedge W)=H(G).\\]</div><p>Indeed the meet and join are nonnegative, and their sum is \\(V+W\\) in the divisor lattice, so linearity gives the middle equality. The <a href=\"#X015826N00029\">equality criterion</a> now gives \\(F=G\\).</p>"
   }
 ]

@@ -12,28 +12,12 @@
   {
     "id": "X013464N00003",
     "start": 15,
-    "end": 35,
+    "end": 33,
     "name": "GaussianFoundations.Sheaf.Core",
     "kind": "Definition",
-    "title": "The sheaf axioms in the Gaussian model",
-    "body": "<p>Over a linear model L with the specified world structure, a sheaf structure supplies a second linear model, a homomorphism sat back to L, operations X ↦ sh(X) and V ↦ ideal(V), and a real height H on sheaves. With finite coordinate sets it satisfies the following requirements.</p><ol><li>The saturation sat F is a bundle. For bundle X, sat(sh(X)) = X and sat F ≤ X implies F ≤ sh(X). If X is outside the bundle class then sh(X) = ⊥.</li><li>For any matrix f, H(F ∧ ker f) + H(fF) = H(F). If F &lt; G and sat G ≤ sat F then H(G) &lt; H(F).</li><li>Every ideal(V) has full saturation. The zero divisor gives the top sheaf and joining divisors corresponds to meeting their ideals.</li><li>For bundle X and a coordinate family of nonnegative divisors V, the height of sh(X) intersected with the box of ideals of V equals −<a href=\"#X011158N00013\">deg</a><sub>−V</sub>(X).</li><li>Every sheaf is the image under a matrix of such an intersection, allowing an auxiliary finite coordinate set.</li></ol>",
-    "proof": "",
-    "sources": [
-      [
-        "GaussianFoundations.deg",
-        "GaussianModel/Foundations/Defs/TensorSubobjectAxioms.lean",
-        75,
-        75,
-        "X011158N00013"
-      ],
-      [
-        "GaussianFoundations.Sheaf.Pres.val",
-        "GaussianModel/Foundations/Sheaves/Presentations.lean",
-        35,
-        35,
-        "X018171N00007"
-      ]
-    ]
+    "title": "Axioms for saturation and sheaf height",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00019\">world</a>. A sheaf core supplies a second <a href=\"#X003305N00028\">linear system</a> \\(M\\) and a <a href=\"#X008851N00035\">homomorphism</a> \\(s:M\\to L\\) called saturation. For every finite coordinate set \\(I\\) it supplies a map \\(S\\) from subobjects of \\(L\\) to subobjects of \\(M\\) on \\(I\\) and a real height \\(H\\) on the latter, called sheaves. It also assigns to any divisor \\(V\\) of \\(L\\) a sheaf \\(J(V)\\) on one coordinate. Impose the following axioms.</p><p>Every \\(sF\\) is a bundle. For any bundle \\(X\\), \\(sS(X)=X\\) and \\(sF\\le X\\) implies \\(F\\le S(X)\\). For other \\(X\\), \\(S(X)=\\bot\\).</p><p>For any <a href=\"#X003305N00001\">integer matrix</a> \\(f\\) between finite coordinate sets and any sheaf \\(F\\) on its domain,</p><div class=\"formula\">\\[H(F\\wedge\\ker f)+H(fF)=H(F).\\]</div><p>If \\(F&lt;G\\) and \\(sG\\le sF\\), require \\(H(G)&lt;H(F)\\).</p><p>For all divisors \\(V,W\\), require \\(sJ(V)=\\top\\), \\(J(0)=\\top\\) and \\(J(V\\vee W)=J(V)\\wedge J(W)\\). Given a family \\(V=(V_i)\\) of nonnegative divisors and a bundle \\(X\\) on \\(I\\), require</p><div class=\"formula\">\\[H\\big(S(X)\\wedge\\prod_{i\\in I}J(V_i)\\big)=-\\deg_{-V}(X),\\]</div><p>where the product is the <a href=\"#X013464N00001\">coordinate box</a> and the right side uses the <a href=\"#X011158N00013\">twisted degree</a>.</p><p>Finally every sheaf \\(F\\) on \\(I\\) must be an image \\(f(S(X)\\wedge\\prod_{k\\in K}J(V_k))\\) for some finite \\(K\\), bundle \\(X\\) on \\(K\\), nonnegative \\(V_k\\) and integer matrix \\(f\\) from \\(K\\) to \\(I\\).</p>",
+    "proof": ""
   },
   {
     "id": "X013464N00004",
@@ -46,13 +30,23 @@
     "proof": ""
   },
   {
+    "id": "X013464N00005",
+    "start": 42,
+    "end": 42,
+    "name": "GaussianFoundations.Sheaf.ideals",
+    "kind": "Definition",
+    "title": "Coordinate ideals of a divisor family",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, and \\(I\\) a finite set. For a family \\(V=(V_i)_{i\\in I}\\) of divisors put \\(\\mathcal J(V)=\\prod_{i\\in I}J(V_i)\\), the <a href=\"#X013464N00001\">box</a> of the one-coordinate ideals. Membership requires the \\(i\\)th coordinate to lie in \\(J(V_i)\\) for every \\(i\\).</p>",
+    "proof": ""
+  },
+  {
     "id": "X013464N00006",
     "start": 44,
     "end": 44,
     "name": "GaussianFoundations.Sheaf.len",
     "kind": "Definition",
-    "title": "Length of one sheaf relative to another",
-    "body": "<p>For <a href=\"#X013464N00004\">sheaves</a> F and G on the same finite index set put len(F,G) = ht(G) − ht(F ∨ G), using the height from the <a href=\"#X013464N00003\">core</a>. The order of the arguments matters.</p>",
+    "title": "Relative length of two sheaves",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00019\">world</a> with a <a href=\"#X013464N00003\">sheaf core</a>, and \\(I\\) a finite set. For <a href=\"#X013464N00004\">sheaves</a> \\(F,G\\) on \\(I\\) define</p><div class=\"formula\">\\[\\ell(F,G)=H(G)-H(F\\vee G),\\]</div><p>where \\(H\\) is sheaf height. This compares \\(G\\) with the sheaf obtained by adjoining \\(F\\), so the second argument supplies the initial height.</p>",
     "proof": ""
   },
   {
@@ -87,9 +81,9 @@
     "end": 60,
     "name": "GaussianFoundations.Sheaf.Lies",
     "kind": "Definition",
-    "title": "Countable support inside a set of sites",
-    "body": "<p>Let S be a set of <a href=\"#X011158N00001\">sites</a> in a world with <a href=\"#X013464N00007\">moves</a>. A sheaf F belongs to this class if there is a countable T ⊆ S such that every site permutation fixing T pointwise leaves F unchanged.</p>",
-    "proof": "<p>The top sheaf uses the empty support. For a meet take the union of the two countable supports. The action <a href=\"#X008851N00039\">preserves meets</a>, so fixing the union fixes the meet. Images and inverse images retain the same support because moves commute with both operations.</p>"
+    "title": "Sheaves supported on countably many sites",
+    "body": "<p>In a <a href=\"#X011158N00019\">world</a> with <a href=\"#X013464N00007\">moves</a>, let \\(S\\) be any set of <a href=\"#X011158N00001\">sites</a>. Define the <a href=\"#X008851N00001\">class</a> of sheaves supported in \\(S\\) by requiring a countable \\(T\\subseteq S\\) such that every site permutation fixing \\(T\\) pointwise fixes the sheaf under its move.</p>",
+    "proof": "<p>The top sheaf has empty support because moves are <a href=\"#X008851N00035\">homomorphisms</a>. For two sheaves use the union of their witnessing sets, still countable and contained in \\(S\\). A permutation fixing this union fixes both sheaves and hence their meet, since moves <a href=\"#X008851N00039\">preserve meets</a>. A support also works for any matrix image or inverse image since the homomorphism commutes with both operations.</p>"
   },
   {
     "id": "X013464N00009",

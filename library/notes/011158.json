@@ -84,10 +84,10 @@
     "start": 22,
     "end": 28,
     "name": "GaussianFoundations.On",
-    "kind": "Construction",
-    "title": "Subobjects supported on a set of sites",
-    "body": "<p>For any subset S of the sites of a <a href=\"#X011158N00004\">system with sites</a>, write On(S) for the <a href=\"#X008851N00001\">class</a> of finite-power subobjects X with some countable T ⊆ S such that gX = X whenever the permutation g fixes every point of T.</p>",
-    "proof": "<p>The empty set supports top because embeddings preserve top. For a meet take the union of the two countable witnesses. A permutation fixing this union fixes both factors and therefore their <a href=\"#X008851N00039\">meet</a>. For direct and inverse images use the original witness because each embedding is a <a href=\"#X008851N00035\">homomorphism</a> commuting with both matrix operations.</p>"
+    "kind": "Definition",
+    "title": "Countable support inside a prescribed site set",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X011158N00004\">system with sites</a> and \\(S\\) any subset of the sites. Define \\(\\operatorname{On}(S)\\) to be the <a href=\"#X008851N00001\">class</a> of subobjects \\(X\\) of finite powers admitting a countable \\(T\\subseteq S\\) such that \\(gX=X\\) for each permutation \\(g\\) of the sites fixing \\(T\\) pointwise. This expresses dependence on at most countably many sites in \\(S\\).</p>",
+    "proof": "<p>The empty set supports the top because every permutation acts by an embedding. For a meet take the union of the two countable supports. It is a countable subset of \\(S\\), and every permutation fixing it fixes both factors and their <a href=\"#X008851N00039\">meet</a>. Each embedding is a <a href=\"#X008851N00035\">homomorphism</a>, so it commutes with direct and inverse images by matrices. Thus each of these operations retains the original support witness.</p>"
   },
   {
     "id": "X011158N00006",
@@ -115,8 +115,8 @@
     "end": 38,
     "name": "GaussianFoundations.Divisors",
     "kind": "Definition",
-    "title": "Divisors and their degree",
-    "body": "<p>Divisor data consist of a set P, a real vector subspace of the functions P → ℝ closed under pointwise maximum, and a real linear functional on that subspace taking nonnegative functions to nonnegative numbers. Its elements are called divisors.</p>",
+    "title": "A space of divisors with degree",
+    "body": "<p>Divisor data consist of a set \\(P\\), a real vector subspace \\(\\mathcal D\\subseteq\\mathbf R^P\\) closed under pointwise maximum, and a real linear functional \\(\\delta:\\mathcal D\\to\\mathbf R\\) satisfying \\(\\delta(D)\\ge0\\) whenever \\(D\\ge0\\) pointwise. Elements of \\(\\mathcal D\\) are the divisors and \\(\\delta(D)\\) is their degree. Closure under maximum also gives minima by negation, so divisor labels can be compared and combined pointwise.</p>",
     "proof": ""
   },
   {
@@ -195,8 +195,8 @@
     "end": 64,
     "name": "GaussianFoundations.Degrees",
     "kind": "Definition",
-    "title": "Degree data for a ranked linear system",
-    "body": "<p>A <a href=\"#X006430N00001\">ranked linear system</a> is equipped with <a href=\"#X011158N00007\">divisors</a>, a <a href=\"#X008851N00001\">class</a> of subobjects called bundles, and real-valued functions h(X) and vol<sub>D</sub>(X) on finite powers. D gives one divisor for each coordinate. Height and volume are defined on every subobject.</p><p>Bundles are dense, and the sets of bundles of height at most c are closed. Height is nonnegative on bundles, vanishes at top and adds on products of bundles. For each D the volume is continuous. It is zero at the zero labels and at the bottom subobject, satisfies a translation rule, adds on products, and has a prescribed value on the two-coordinate diagonal. For every matrix integral from D to E, <a href=\"#X011158N00010F16\">the exactness inequality</a> compares the degree of a bundle to those of its kernel intersection and image.</p>",
+    "title": "Height and labelled volume on finite powers",
+    "body": "<p>Degree data on a <a href=\"#X006430N00001\">ranked linear system</a> consist of <a href=\"#X011158N00007\">divisors</a> \\((P,\\mathcal D,\\delta)\\), a <a href=\"#X008851N00001\">class</a> of subobjects called bundles, and real functions \\(h(X)\\) and \\(v_D(X)\\) on all subobjects on each finite set \\(I\\), with \\(D:I\\to\\mathcal D\\). They allow the contribution of coordinate labels to be separated from the height of a subobject. Require the following properties in all finite powers.</p><p>Bundles are dense in the rank metric. For each real \\(c\\), the set of bundles \\(X\\) with \\(h(X)\\le c\\) is closed. Height is nonnegative on bundles, \\(h(\\top)=0\\), and \\(h(X\\times Y)=h(X)+h(Y)\\) for bundles \\(X,Y\\).</p><p>For fixed \\(D\\) the volume \\(v_D\\) is continuous. For any \\(X,Y\\), labels \\(D,E\\) on their respective index sets and constant divisor \\(A\\),</p><div class=\"formula\">\\[v_0(X)=v_D(\\bot)=0,\\qquad v_{D+A}(X)=v_D(X)+r(X)\\delta(A),\\qquad v_{D\\sqcup E}(X\\times Y)=v_D(X)+v_E(Y).\\]</div><p>For the diagonal \\(\\Delta=\\ker(\\mathrm{pr}_1-\\mathrm{pr}_2)\\) on two single coordinates and any \\(A,B\\in\\mathcal D\\), require \\(v_{(A,B)}(\\Delta)=\\delta(A\\wedge B)\\).</p><p>Finally, for a matrix \\(f:I\\to J\\) <a href=\"#X011158N00009\">integral</a> from labels \\(D\\) to \\(E\\), and a bundle \\(X\\) on \\(I\\), set \\(K=X\\wedge\\ker f\\). Require</p><div class=\"formula\">\\[v_D(X)-h(X)\\le v_D(K)-h(K)+v_E(f_*X)-h(f_*X).\\]</div>",
     "proof": ""
   },
   {
@@ -386,7 +386,7 @@
     "name": "GaussianFoundations.deg",
     "kind": "Definition",
     "title": "Degree of a labelled subobject",
-    "body": "<p>In <a href=\"#X011158N00010\">degree data</a> for a ranked linear system, for any finite-power subobject X and any family of coordinate divisors D define</p><div class=\"formula\">deg<sub>D</sub>(X) = <a href=\"#X011158N00010F04\">vol<sub>D</sub>(X)</a> − <a href=\"#X011158N00010F03\">h(X)</a>.</div>",
+    "body": "<p>Fix <a href=\"#X011158N00010\">degree data</a> on a ranked linear system. For any finite set \\(I\\), divisor labels \\(D:I\\to\\mathcal D\\) and subobject \\(X\\) on \\(I\\), define</p><div class=\"formula\">\\[\\deg_D(X)=v_D(X)-h(X),\\]</div><p>the volume contributed by the labels less the height of \\(X\\). This is defined even when \\(X\\) is outside the bundle class.</p>",
     "proof": ""
   },
   {
@@ -406,7 +406,7 @@
     "name": "GaussianFoundations.lenAt",
     "kind": "Definition",
     "title": "Length from the volume of a graph",
-    "body": "<p>In <a href=\"#X011158N00010\">degree data</a> for a ranked linear system, let V be a divisor, f a matrix from finite I to finite J and X a subobject on I. Let Γ be the direct image of X under <a href=\"#X003305N00012\">the paired matrix</a> (1,f). Define</p><div class=\"formula\">len<sub>V</sub>(f,X) = −<a href=\"#X011158N00010F04\">vol</a><sub>(0,−V)</sub>(Γ),</div><p>with zero labels on I and constant −V on J.</p>",
+    "body": "<p>Fix <a href=\"#X011158N00010\">degree data</a> on a ranked linear system, a divisor \\(V\\), a matrix \\(f:I\\to J\\) between finite powers, and a subobject \\(X\\) on \\(I\\). To measure \\(f\\) on \\(X\\), form its graph \\(\\Gamma=(1,f)_*X\\) on \\(I\\sqcup J\\) using the <a href=\"#X003305N00012\">paired matrix</a>. Define</p><div class=\"formula\">\\[\\ell_V(f,X)=-v_{0\\sqcup(-V)}(\\Gamma),\\]</div><p>where every source label is zero and every target label equals \\(-V\\).</p>",
     "proof": ""
   },
   {

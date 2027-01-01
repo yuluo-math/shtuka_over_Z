@@ -124,20 +124,20 @@
     "start": 46,
     "end": 51,
     "name": "GaussianFoundations.Flag.integrates_between",
-    "kind": "Lemma",
-    "title": "Integration between two variable endpoints",
-    "body": "<p>Let P be a finite measure on Ω. Let X,Z,f be measurable real functions, and suppose f(X − Z)₊ is P-integrable, where r₊ = max(r,0). Then t ↦ ∫<sub>Z&lt;t≤X</sub> f dP <a href=\"#X013433N00001\">integrates</a> to ∫ f(X − Z)₊ dP.</p>",
-    "proof": "<p>In <a href=\"#X013433N00012\">the weighted interchange formula</a> take k(ω,t) to be the indicator of Z(ω) &lt; t ≤ X(ω). It is measurable and nonnegative. The length of the indicated interval is (X(ω) − Z(ω))₊. Rewrite the inner integral using the restricted set.</p>"
+    "kind": "Theorem",
+    "title": "Weighted integration between variable endpoints",
+    "body": "<p>On a finite measure space \\((\\Omega,P)\\), let \\(X,Z,f\\) be measurable real functions with \\(f(X-Z)_+\\) integrable, where \\(a_+=\\max(a,0)\\). Then \\(g(t)=\\int_{\\{Z&lt;t\\le X\\}} f\\,dP\\) is Lebesgue integrable on \\(\\mathbb R\\), with</p><div class=\"formula\">\\[\\int_{\\mathbb R}g(t)\\,dt=\\int_\\Omega f(X-Z)_+\\,dP.\\]</div>",
+    "proof": "<p>Take \\(k(\\omega,t)=\\mathbf 1_{\\{Z(\\omega)&lt;t\\le X(\\omega)\\}}\\). The two inequalities define a measurable set in the product, so \\(k\\) is a nonnegative measurable kernel. At each \\(\\omega\\) its integral in \\(t\\) is the length of \\((Z(\\omega),X(\\omega)]\\), namely \\((X(\\omega)-Z(\\omega))_+\\), including zero when the interval is empty. The integrability hypothesis therefore permits <a href=\"#X013433N00012\">weighted interchange</a>. Rewriting \\(\\int f(\\omega)k(\\omega,t)\\,dP(\\omega)\\) as the restricted integral gives the result.</p>"
   },
   {
     "id": "X013433N00014",
     "start": 53,
     "end": 63,
     "name": "GaussianFoundations.Flag.integrates_layers",
-    "kind": "Lemma",
-    "title": "The signed layer formula",
-    "body": "<p>Let P be a finite measure on Ω. Let X,f be measurable real functions with f and fX integrable for P. Then the function</p><div class=\"formula\">t ↦ ∫<sub>X≥t</sub> f dP − 1<sub>t≤0</sub> ∫ f dP</div><p><a href=\"#X013433N00001\">integrates</a> to ∫ fX dP.</p>",
-    "proof": "<p>Both fX₊ and f(−X)₊ are integrable by domination by |fX|. Subtract <a href=\"#X013433N00013\">the formula for the interval from X to 0</a> from the formula for the interval from 0 to X. For t &gt; 0 only the positive layer remains. For t ≤ 0 the negative integral over X &lt; t equals the integral over X ≥ t minus the total integral. The two right sides combine since X₊ − (−X)₊ = X.</p>"
+    "kind": "Theorem",
+    "title": "The signed layer integral with a weight",
+    "body": "<p>Let \\(X,f\\) be measurable real functions on a finite measure space \\((\\Omega,P)\\). Assume \\(f\\) and \\(fX\\) are integrable. Then the function</p><div class=\"formula\">\\[g(t)=\\int_{\\{X\\ge t\\}} f\\,dP-\\mathbf 1_{\\{t\\le0\\}}\\int_\\Omega f\\,dP\\]</div><p>is Lebesgue integrable on \\(\\mathbb R\\) and satisfies \\(\\int_{\\mathbb R}g(t)\\,dt=\\int_\\Omega fX\\,dP\\).</p>",
+    "proof": "<p>Both \\(fX_+\\) and \\(f(-X)_+\\) are integrable since their absolute values are bounded by \\(|fX|\\). Apply the <a href=\"#X013433N00013\">variable interval formula</a> first to \\(0&lt;t\\le X\\) and then to \\(X&lt;t\\le0\\). Subtracting gives an integrable difference. For \\(t&gt;0\\) it equals the integral over \\(X\\ge t\\). For \\(t\\le0\\) it is the negative of the integral over \\(X&lt;t\\), which equals the integral over \\(X\\ge t\\) minus the total by integrability of \\(f\\). Thus the difference is \\(g\\). Its integral is \\(\\int f(X_+-(-X)_+)\\,dP=\\int fX\\,dP\\).</p>"
   },
   {
     "id": "X013433N00015",
@@ -164,10 +164,10 @@
     "start": 90,
     "end": 92,
     "name": "GaussianFoundations.Flag.integrates_excess₂",
-    "kind": "Lemma",
-    "title": "Integrated lattice excess",
-    "body": "<p>For flags y,z with <a href=\"#X006418N00020\">joint law</a> π, t ↦ <a href=\"#X003306N00007\">exc</a>(y(t),z(t)) <a href=\"#X013433N00001\">integrates</a> to ∫ (u − v)₊ dπ(u,v).</p>",
-    "proof": "<p>Use <a href=\"#X013433N00013\">the interval formula</a> on π with X = u, Z = v and f = 1. The positive part is integrable by <a href=\"#X008836N00041\">square integrability of the difference</a> and finite mass. The event v &lt; t ≤ u has <a href=\"#X008836N00028\">mass equal to the excess</a>.</p>"
+    "kind": "Theorem",
+    "title": "Integrating the excess of two cuts",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice with <a href=\"#X006418N00020\">joint law</a> \\(\\pi\\), the function \\(t\\mapsto\\operatorname{exc}(y(t),z(t))\\) is Lebesgue integrable and</p><div class=\"formula\">\\[\\int_{\\mathbb R}\\operatorname{exc}(y(t),z(t))\\,dt=\\int_{\\mathbb R^2}(u-v)_+\\,d\\pi(u,v).\\]</div><p>Here the <a href=\"#X003306N00007\">excess</a> of \\(a\\) over \\(b\\) is \\(r(a\\vee b)-r(b)\\).</p>",
+    "proof": "<p>The difference \\(u-v\\) is <a href=\"#X008836N00041\">square integrable</a> and the joint measure is finite. Hence its positive part is integrable. Apply the <a href=\"#X013433N00013\">weighted interval formula</a> with weight \\(1\\) and endpoints \\(v,u\\). By the <a href=\"#X008836N00028\">excess formula</a> the inner integral is the mass of \\(v&lt;t\\le u\\), exactly \\(\\operatorname{exc}(y(t),z(t))\\).</p>"
   },
   {
     "id": "X013433N00018",
@@ -254,30 +254,30 @@
     "start": 126,
     "end": 132,
     "name": "GaussianFoundations.Flag.instMetricSpace",
-    "kind": "Construction",
+    "kind": "Instance",
     "title": "The integral metric on flags",
-    "body": "<p>For flags y,z with <a href=\"#X006418N00020\">joint law</a> π, set d₁(y,z) = ∫ |u − v| dπ(u,v). This is a metric on the flag space.</p>",
-    "proof": "<p>By <a href=\"#X013433N00021\">the cut integral formula</a>, self-distance, symmetry and the triangle inequality follow from the corresponding pointwise lattice identities and inequalities. If the integral vanishes, its nonnegative integrable integrand vanishes almost everywhere by <a href=\"#X008836N00041\">square integrability</a> and finite mass. Then u = v almost everywhere, which <a href=\"#X008836N00064\">forces equality of flags</a>.</p>"
+    "body": "<p>In a bounded rank lattice \\(L\\), equip the space of flags with the metric</p><div class=\"formula\">\\[d_1(y,z)=\\int_{\\mathbb R^2}|u-v|\\,d\\pi_{y,z}(u,v),\\]</div><p>where \\(\\pi_{y,z}\\) is the <a href=\"#X006418N00020\">joint law</a>. This measures the total discrepancy between corresponding cuts.</p>",
+    "proof": "<p>The <a href=\"#X013433N00021\">cut integral formula</a> writes this nonnegative quantity as \\(\\int_{\\mathbb R}d_L(y(t),z(t))\\,dt\\), with \\(d_L\\) the rank metric and the integrand integrable. Self-distance vanishes and symmetry follows pointwise. Integrating \\(d_L(x(t),z(t))\\le d_L(x(t),y(t))+d_L(y(t),z(t))\\) proves the triangle inequality. Finally \\(|u-v|\\) is integrable by <a href=\"#X008836N00041\">square integrability</a> and finite mass. If its integral vanishes, then \\(u=v\\) almost everywhere for \\(\\pi_{y,z}\\). This <a href=\"#X008836N00064\">identifies the flags</a>, proving separation.</p>"
   },
   {
     "id": "X013433N00027",
     "start": 134,
     "end": 134,
     "name": "GaussianFoundations.Flag.dist_def",
-    "kind": "Lemma",
-    "title": "Formula for integral distance",
-    "body": "<p>The <a href=\"#X013433N00026\">distance</a> d₁(y,z) equals ∫ |u − v| dπ<sub>y,z</sub>(u,v), using the <a href=\"#X006418N00020\">joint law</a>.</p>",
-    "proof": "<p>This is the metric definition.</p>"
+    "kind": "Theorem",
+    "title": "Distance as an absolute joint moment",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice with joint law \\(\\pi_{y,z}\\),</p><div class=\"formula\">\\[d_1(y,z)=\\int_{\\mathbb R^2}|u-v|\\,d\\pi_{y,z}(u,v).\\]</div>",
+    "proof": "<p>The distance in the <a href=\"#X013433N00026\">flag metric</a> is defined by precisely this integral of the absolute coordinate difference.</p>"
   },
   {
     "id": "X013433N00028",
     "start": 135,
     "end": 135,
     "name": "GaussianFoundations.Flag.integrates_dist",
-    "kind": "Lemma",
-    "title": "The cut metric integrates to flag distance",
-    "body": "<p>For flags y,z the function t ↦ d(y(t),z(t)) <a href=\"#X013433N00001\">integrates</a> to <a href=\"#X013433N00026\">d₁(y,z)</a>.</p>",
-    "proof": "<p>Use <a href=\"#X013433N00021\">the cut integral identity</a> and <a href=\"#X013433N00027\">the metric formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "Distance by integration over the cuts",
+    "body": "<p>Let \\(d_L\\) be the rank metric of a bounded rank lattice \\(L\\) and \\(y,z\\) flags in \\(L\\). The function \\(t\\mapsto d_L(y(t),z(t))\\) is Lebesgue integrable on \\(\\mathbb R\\) and its integral equals \\(d_1(y,z)\\).</p>",
+    "proof": "<p>The <a href=\"#X013433N00021\">cut integral identity</a> gives integrability and identifies the integral with \\(\\int|u-v|\\,d\\pi_{y,z}\\). By the <a href=\"#X013433N00027\">distance formula</a> this joint moment is \\(d_1(y,z)\\).</p>"
   },
   {
     "id": "X013433N00029",
@@ -294,10 +294,10 @@
     "start": 140,
     "end": 140,
     "name": "GaussianFoundations.Flag.dist_of_le",
-    "kind": "Lemma",
-    "title": "Integral distance between ordered flags",
-    "body": "<p>If y ≤ z, then <a href=\"#X013433N00026\">d₁</a>(y,z) = mean(z) − mean(y).</p>",
-    "proof": "<p>In <a href=\"#X013433N00029\">the meet formula</a> replace y ∧ z by y and simplify.</p>"
+    "kind": "Theorem",
+    "title": "Distance for comparable flags",
+    "body": "<p>If \\(y\\le z\\) are flags in a bounded rank lattice and \\(m\\) denotes the first moment, then \\(d_1(y,z)=m(z)-m(y)\\).</p>",
+    "proof": "<p>By the <a href=\"#X013433N00029\">meet formula</a>, \\(d_1(y,z)=m(y)+m(z)-2m(y\\wedge z)\\). The hypothesis gives \\(y\\wedge z=y\\), leaving \\(m(z)-m(y)\\).</p>"
   },
   {
     "id": "X013433N00031",
@@ -324,10 +324,10 @@
     "start": 147,
     "end": 148,
     "name": "GaussianFoundations.Flag.abs_mean_sub_le",
-    "kind": "Lemma",
-    "title": "Integral distance controls the mean difference",
-    "body": "<p>For flags y,z one has |mean(y) − mean(z)| ≤ <a href=\"#X013433N00026\">d₁</a>(y,z).</p>",
-    "proof": "<p>The mean of y ∧ z is at most each individual mean by <a href=\"#X008836N00063\">monotonicity</a>. Use these two inequalities in <a href=\"#X013433N00029\">the meet formula</a> for the two possible signs.</p>"
+    "kind": "Theorem",
+    "title": "The first moment is Lipschitz",
+    "body": "<p>Let \\(m(y)\\) denote the first moment of the law of a flag \\(y\\) in a bounded rank lattice. For every pair of flags \\(y,z\\),</p><div class=\"formula\">\\[|m(y)-m(z)|\\le d_1(y,z).\\]</div>",
+    "proof": "<p>Set \\(w=y\\wedge z\\). By <a href=\"#X008836N00063\">monotonicity</a>, \\(m(w)\\le m(y)\\) and \\(m(w)\\le m(z)\\). By the <a href=\"#X013433N00029\">meet identity</a> the distance is the sum of the two nonnegative numbers \\(m(y)-m(w)\\) and \\(m(z)-m(w)\\). Their sum bounds the absolute value of their difference.</p>"
   },
   {
     "id": "X013433N00034",
@@ -354,20 +354,20 @@
     "start": 159,
     "end": 160,
     "name": "GaussianFoundations.Flag.dist_shift",
-    "kind": "Lemma",
-    "title": "Shifts preserve integral distance",
-    "body": "<p>Shifting both flags y,z by any real c preserves <a href=\"#X013433N00026\">d₁</a>(y,z).</p>",
-    "proof": "<p>Apply <a href=\"#X011159N00033\">the transformed joint integral formula</a> to the absolute difference. The two translations cancel.</p>"
+    "kind": "Theorem",
+    "title": "Simultaneous translation is an isometry",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice and \\(c\\in\\mathbb R\\), put \\(S_c y(t)=y(t-c)\\). Then \\(d_1(S_c y,S_c z)=d_1(y,z)\\).</p>",
+    "proof": "<p>Express the distance by its <a href=\"#X013433N00027\">joint integral</a>. Applying the <a href=\"#X011159N00033\">change of scores</a> to the two translations replaces the integrand under \\(\\pi_{y,z}\\) by \\(|(u+c)-(v+c)|=|u-v|\\). The resulting integral is \\(d_1(y,z)\\).</p>"
   },
   {
     "id": "X013433N00037",
     "start": 161,
     "end": 162,
     "name": "GaussianFoundations.Flag.dist_smul",
-    "kind": "Lemma",
-    "title": "Integral distance under dilation",
-    "body": "<p>For c ≥ 0, <a href=\"#X013433N00026\">d₁</a>(c·y,c·z) = c d₁(y,z).</p>",
-    "proof": "<p>Use <a href=\"#X011159N00050\">the nonnegative dilation score</a> in <a href=\"#X011159N00033\">the joint integral formula</a>. Pull the factor c out of |cu − cv| and then out of the integral.</p>"
+    "kind": "Theorem",
+    "title": "Distance under simultaneous dilation",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice and any real \\(c\\ge0\\), one has \\(d_1(c\\cdot y,c\\cdot z)=c\\,d_1(y,z)\\).</p>",
+    "proof": "<p>By <a href=\"#X011159N00050\">nonnegative dilation</a> and the <a href=\"#X011159N00033\">joint change of scores</a>, the <a href=\"#X013433N00027\">distance integral</a> becomes \\(\\int|cu-cv|\\,d\\pi_{y,z}\\). Since \\(c\\ge0\\), the integrand is \\(c|u-v|\\). Taking \\(c\\) outside the integral proves the formula also for \\(c=0\\).</p>"
   },
   {
     "id": "X013433N00038",
@@ -394,20 +394,20 @@
     "start": 173,
     "end": 174,
     "name": "GaussianFoundations.Flag.integrates_meanOn",
-    "kind": "Lemma",
-    "title": "Integrability of the restricted mean layer",
-    "body": "<p>For every lattice element X the function t ↦ r(y(t) ∧ X) − 1<sub>t≤0</sub> r(X) <a href=\"#X013433N00001\">integrates</a> to <a href=\"#X013433N00038\">mean<sub>X</sub>(y)</a>.</p>",
-    "proof": "<p>Use <a href=\"#X013433N00039\">the second-cut formula</a> with z = ind(X) at level 1, where the <a href=\"#X011159N00040\">indicator cut</a> is X. This gives integrability. The value is the definition of the restricted mean.</p>"
+    "kind": "Theorem",
+    "title": "Integrability of the restricted first moment",
+    "body": "<p>Let \\(y\\) be a flag in a bounded rank lattice \\(L\\) of rank function \\(r\\), and \\(Z\\in L\\). The function \\(g(s)=r(y(s)\\wedge Z)-\\mathbf 1_{\\{s\\le0\\}}r(Z)\\) is integrable on \\(\\mathbb R\\) and \\(\\int_{\\mathbb R}g(s)\\,ds=m_Z(y)\\), the <a href=\"#X013433N00038\">restricted first moment</a>.</p>",
+    "proof": "<p>Apply the <a href=\"#X013433N00039\">restricted layer identity</a> with second flag \\(\\mathbf 1_Z\\) and second threshold \\(1\\). Its <a href=\"#X011159N00040\">cut at one</a> is \\(Z\\), so the integrability conclusion applies to exactly \\(g\\). The integral defining \\(m_Z(y)\\) is the integral of this function.</p>"
   },
   {
     "id": "X013433N00041",
     "start": 176,
     "end": 177,
     "name": "GaussianFoundations.Flag.integrates_mean",
-    "kind": "Lemma",
-    "title": "The layer formula for the full mean",
-    "body": "<p>For every flag y, t ↦ r(y(t)) − 1<sub>t≤0</sub> r(⊤) <a href=\"#X013433N00001\">integrates</a> to <a href=\"#X006418N00018\">mean</a>(y).</p>",
-    "proof": "<p>Apply <a href=\"#X013433N00020\">the rank-difference identity</a> to y and the zero flag. Use <a href=\"#X011159N00046\">its cuts</a> and <a href=\"#X011159N00063\">its zero mean</a>.</p>"
+    "kind": "Theorem",
+    "title": "Computing the first moment from ranks",
+    "body": "<p>For a flag \\(y\\) in a bounded rank lattice with rank \\(r\\), the function \\(s\\mapsto r(y(s))-\\mathbf 1_{\\{s\\le0\\}}r(\\top)\\) is integrable on \\(\\mathbb R\\) with integral equal to the <a href=\"#X006418N00018\">first moment</a> \\(m(y)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X013433N00020\">rank difference identity</a> to \\(y\\) and the zero flag. The <a href=\"#X011159N00046\">zero flag cuts</a> have rank \\(r(\\top)\\) for \\(s\\le0\\) and \\(r(\\bot)=0\\) otherwise. The difference therefore gives the stated integrand, and the integral is \\(m(y)-m(0)=m(y)\\) by the <a href=\"#X011159N00063\">zero first moment</a>.</p>"
   },
   {
     "id": "X013433N00042",
@@ -444,10 +444,10 @@
     "start": 183,
     "end": 184,
     "name": "GaussianFoundations.Flag.integrates_pair",
-    "kind": "Lemma",
-    "title": "The pairing as an integral of restricted means",
-    "body": "<p>For flags y,z, the function t ↦ <a href=\"#X013433N00038\">mean<sub>z(t)</sub>(y)</a> − 1<sub>t≤0</sub> mean(y) <a href=\"#X013433N00001\">integrates</a> to <a href=\"#X006418N00021\">⟨y,z⟩</a>.</p>",
-    "proof": "<p>Use <a href=\"#X013433N00014\">the signed layer formula</a> on the joint law with variable v and weight u. The <a href=\"#X008836N00038\">weight</a> and <a href=\"#X008836N00040\">product</a> are integrable. By <a href=\"#X013433N00042\">the cut formula</a> and <a href=\"#X008836N00043\">the first mean identity</a>, the two layer terms are precisely the ones displayed.</p>"
+    "kind": "Theorem",
+    "title": "The pairing as a layer integral",
+    "body": "<p>For flags \\(y,z\\) in a bounded rank lattice let \\(m_Z(y)\\) be the <a href=\"#X013433N00038\">restricted first moment</a> and \\(m(y)\\) the full first moment. The function \\(t\\mapsto m_{z(t)}(y)-\\mathbf 1_{\\{t\\le0\\}}m(y)\\) is integrable on \\(\\mathbb R\\) and</p><div class=\"formula\">\\[\\int_{\\mathbb R}\\big(m_{z(t)}(y)-\\mathbf 1_{\\{t\\le0\\}}m(y)\\big)\\,dt=\\langle y,z\\rangle.\\]</div>",
+    "proof": "<p>Use the <a href=\"#X013433N00014\">signed layer formula</a> for the joint law \\(\\pi\\), variable \\(v\\) and weight \\(u\\). Both the <a href=\"#X008836N00038\">weight</a> and <a href=\"#X008836N00040\">product</a> are integrable. The <a href=\"#X013433N00042\">restriction formula</a> gives \\(\\int_{v\\ge t}u\\,d\\pi=m_{z(t)}(y)\\), while the <a href=\"#X008836N00043\">first marginal moment</a> gives \\(\\int u\\,d\\pi=m(y)\\). The layer integral thus equals \\(\\int uv\\,d\\pi\\), the <a href=\"#X006418N00021\">pairing</a>.</p>"
   },
   {
     "id": "X013433N00046",
@@ -474,10 +474,10 @@
     "start": 194,
     "end": 194,
     "name": "GaussianFoundations.Flag.mean_ind",
-    "kind": "Lemma",
-    "title": "The mean of an indicator",
-    "body": "<p>For a lattice element Y the <a href=\"#X011159N00039\">indicator</a> has mean r(Y).</p>",
-    "proof": "<p>Apply <a href=\"#X013433N00047\">the restricted indicator identity</a> at Z = ⊤ and use <a href=\"#X013433N00043\">the full mean formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "First moment of an indicator flag",
+    "body": "<p>For every \\(Y\\) in a bounded rank lattice with rank \\(r\\), the <a href=\"#X011159N00039\">indicator flag</a> \\(\\mathbf 1_Y\\) has first moment \\(m(\\mathbf 1_Y)=r(Y)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X013433N00047\">restricted indicator formula</a> with \\(Z=\\top\\). It gives \\(m_{\\top}(\\mathbf 1_Y)=r(Y\\wedge\\top)=r(Y)\\). Restriction to the top element gives the <a href=\"#X013433N00043\">full first moment</a>.</p>"
   },
   {
     "id": "X013433N00049",

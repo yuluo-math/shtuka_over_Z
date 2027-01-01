@@ -5,8 +5,8 @@
     "end": 10,
     "name": "GaussianFoundations.Lin.Map",
     "kind": "Definition",
-    "title": "Maps whose graphs are subobjects",
-    "body": "<p>For a <a href=\"#X003305N00028\">linear system</a> L with abelian group M, a map of L from I to J is a function f from M<sup>I</sup> to M<sup>J</sup> whose graph is distinguished. More precisely, there must exist a <a href=\"#X003305N00029\">subobject</a> R on I ⊔ J such that for all x,y the tuple (x,y) belongs to R exactly when f(x) = y.</p>",
+    "title": "Maps represented by subobjects of a product",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X003305N00028\">linear system</a> on an additive group \\(M\\), and \\(I,J\\) arbitrary coordinate sets. A map of \\(L\\) from \\(I\\) to \\(J\\) is a function \\(f\\colon M^I\\to M^J\\) represented by a <a href=\"#X003305N00029\">subobject</a> \\(R\\) on \\(I\\sqcup J\\) in the sense that \\((x,y)\\in R\\) exactly when \\(f(x)=y\\) for all \\(x,y\\). This condition places the graph in the given system of subobjects.</p>",
     "proof": ""
   },
   {
@@ -124,20 +124,20 @@
     "start": 44,
     "end": 44,
     "name": "GaussianFoundations.Lin.Map.graph_total",
-    "kind": "Lemma",
-    "title": "The graph projects onto its whole source",
-    "body": "<p>For every map f between finite powers of L, (p₁)<sub>∗</sub><a href=\"#X018126N00004\">Γ(f)</a> = ⊤.</p>",
-    "proof": "<p>The <a href=\"#X015792N00009\">first projection test</a> at x has the witness f(x) by <a href=\"#X018126N00005\">the graph formula</a>.</p>"
+    "kind": "Theorem",
+    "title": "The first projection of a graph is surjective",
+    "body": "<p>Let \\(f\\) be a <a href=\"#X018126N00001\">map</a> between finite powers of a linear system and \\(\\Gamma_f\\) its <a href=\"#X018126N00004\">graph</a>. Then \\(p_1(\\Gamma_f)=\\top\\), where \\(p_1(x,y)=x\\).</p>",
+    "proof": "<p>Every source tuple \\(x\\) gives a pair \\((x,f(x))\\in\\Gamma_f\\) by the <a href=\"#X018126N00005\">graph criterion</a>. Its first projection is \\(x\\), witnessing <a href=\"#X015792N00009\">membership in the projected graph</a>.</p>"
   },
   {
     "id": "X018126N00014",
     "start": 45,
     "end": 45,
     "name": "GaussianFoundations.Lin.Map.graph_functional",
-    "kind": "Lemma",
-    "title": "The vertical part of a graph vanishes",
-    "body": "<p>For every map f between finite powers of L and second inclusion ι₂, ι₂<sup>∗</sup><a href=\"#X018126N00004\">Γ(f)</a> = ⊥.</p>",
-    "proof": "<p>By <a href=\"#X015792N00041\">the relation image of zero</a>, membership of y requires f(0) = y. Since <a href=\"#X018126N00009\">f(0) = 0</a>, this is equivalent to y = 0.</p>"
+    "kind": "Theorem",
+    "title": "The second coordinate axis meets a graph trivially",
+    "body": "<p>Let \\(f\\) be a <a href=\"#X018126N00001\">map</a> between finite powers of a linear system and \\(\\Gamma_f\\) its <a href=\"#X018126N00004\">graph</a>. For the inclusion \\(i_2(y)=(0,y)\\), one has \\(i_2^{-1}(\\Gamma_f)=\\bot\\).</p>",
+    "proof": "<p>By the <a href=\"#X018126N00005\">graph criterion</a>, \\(i_2(y)\\in\\Gamma_f\\) is equivalent to \\(f(0)=y\\). Since a map <a href=\"#X018126N00009\">takes zero to zero</a>, precisely the zero tuple satisfies this condition.</p>"
   },
   {
     "id": "X018126N00015",
@@ -1154,10 +1154,10 @@
     "start": 202,
     "end": 202,
     "name": "GaussianFoundations.Lin.Map.rk_exact",
-    "kind": "Lemma",
-    "title": "Rank exactness for maps",
-    "body": "<p>Let f be a <a href=\"#X018126N00001\">map</a> from finite I to J of a <a href=\"#X006430N00001\">ranked linear system</a>. For every source subobject X,</p><div class=\"formula\">r(X ∧ ker f) + r(f<sub>∗</sub>X) = r(X).</div>",
-    "proof": "<p>Use <a href=\"#X015792N00064\">the relational image formula</a> on Γ(f). The first projection is <a href=\"#X018126N00013\">top</a> and the vertical part <a href=\"#X018126N00014\">zero</a>. The horizontal part is the <a href=\"#X015792N00042\">relational inverse image of zero</a>, which equals <a href=\"#X018126N00080\">ker f</a>. Rearrange.</p>"
+    "kind": "Theorem",
+    "title": "Rank exactness on a source subobject",
+    "body": "<p>Let \\(f\\) be a <a href=\"#X018126N00001\">map</a> between finite powers of a <a href=\"#X006430N00001\">ranked linear system</a>. For any source subobject \\(X\\), \\(r(X\\wedge\\ker f)+r(fX)=r(X)\\).</p>",
+    "proof": "<p>The <a href=\"#X015792N00064\">rank formula for a relational image</a> applied to the graph \\(\\Gamma_f\\) gives, with \\(i_1(x)=(x,0)\\) and \\(i_2(y)=(0,y)\\),</p><div class=\"formula\">\\[r(fX)=r(X\\wedge p_1\\Gamma_f)-r(X\\wedge i_1^{-1}\\Gamma_f)+r(i_2^{-1}\\Gamma_f).\\]</div><p>The <a href=\"#X018126N00013\">first projection</a> is the whole source and the <a href=\"#X018126N00014\">vertical part</a> is zero. The horizontal part consists of those \\(x\\) with \\(f(x)=0\\), hence is the <a href=\"#X018126N00080\">kernel</a>. Substituting and rearranging proves the identity.</p>"
   },
   {
     "id": "X018126N00117",
@@ -1224,10 +1224,10 @@
     "start": 211,
     "end": 211,
     "name": "GaussianFoundations.Lin.Map.excess_preimage_le₄",
-    "kind": "Lemma",
-    "title": "A fixed map contracts excess of inverse images",
-    "body": "<p>Let f be a <a href=\"#X018126N00001\">map</a> from finite I to J of a <a href=\"#X006430N00001\">ranked linear system</a>. Then exc(f<sup>∗</sup>Y,f<sup>∗</sup>Y′) ≤ exc(Y,Y′).</p>",
-    "proof": "<p>Apply <a href=\"#X015792N00067\">the inverse relation estimate</a> with the two relations both equal to Γ(f). Their excess vanishes by <a href=\"#X003306N00015\">the self-excess identity</a>.</p>"
+    "kind": "Theorem",
+    "title": "Inverse images contract directed excess",
+    "body": "<p>Let \\(f\\) be a <a href=\"#X018126N00001\">map</a> between finite powers of a <a href=\"#X006430N00001\">ranked linear system</a>. For target subobjects \\(Y,Y'\\), one has \\(\\operatorname{exc}(f^{-1}Y,f^{-1}Y')\\le\\operatorname{exc}(Y,Y')\\).</p>",
+    "proof": "<p>Use the <a href=\"#X015792N00067\">estimate for relational inverse images</a>, taking both relations equal to \\(\\Gamma_f\\). Their inverse images are the ordinary inverse images under \\(f\\). The upper bound is \\(\\operatorname{exc}(\\Gamma_f,\\Gamma_f)+\\operatorname{exc}(Y,Y')\\), whose first term is <a href=\"#X003306N00015\">zero</a>.</p>"
   },
   {
     "id": "X018126N00124",

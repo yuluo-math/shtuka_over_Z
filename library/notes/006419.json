@@ -5,46 +5,9 @@
     "end": 12,
     "name": "GaussianFoundations.Flow.isCompact_preimage_pos",
     "kind": "Theorem",
-    "title": "Compact preimages under position",
-    "body": "<p>If S ⊆ ℝ is compact, then P⁻¹(S) is compact in a <a href=\"#X003290N00001\">flow</a>.</p>",
-    "proof": "<p>The preimage is closed by <a href=\"#X003290N00019\">continuity of P</a>. Each z in it factors as r(P(z)) times its <a href=\"#X003290N00034\">phase</a>, so the preimage lies in r(S) ker P. This product is compact by continuity of r and compactness of the kernel.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Flow",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        7,
-        22,
-        "X003290N00001"
-      ],
-      [
-        "GaussianFoundations.Flow.continuous_pos",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        67,
-        67,
-        "X003290N00019"
-      ],
-      [
-        "GaussianFoundations.Flow.continuous_real",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        68,
-        68,
-        "X003290N00020"
-      ],
-      [
-        "GaussianFoundations.Flow.pos_phase",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        89,
-        89,
-        "X003290N00034"
-      ],
-      [
-        "GaussianFoundations.Flow.real_mul_phase",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        90,
-        90,
-        "X003290N00035"
-      ]
-    ]
+    "title": "The position map has compact fibers over compact sets",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). For every compact \\(S\\subseteq\\mathbb R\\), \\(P^{-1}(S)\\) is compact.</p>",
+    "proof": "<p>By <a href=\"#X003290N00019\">continuity of position</a> the preimage is closed. The <a href=\"#X003290N00020\">real section is continuous</a>, and the <a href=\"#X003290N00031\">kernel</a> \\(K\\) is compact. Thus \\(r(S)K\\) is compact as the continuous image of \\(S\\times K\\). Each \\(z\\) above \\(S\\) has the <a href=\"#X003290N00035\">factorization</a> \\(z=r(P(z))\\phi(z)\\) with <a href=\"#X003290N00034\">zero-position phase</a>, so the preimage is a closed subset of this compact set.</p>"
   },
   {
     "id": "X006419N00002",
@@ -52,18 +15,9 @@
     "end": 14,
     "name": "GaussianFoundations.Flow.isCompact_setOf_pos_mem_Icc",
     "kind": "Theorem",
-    "title": "Compact slabs in a flow",
-    "body": "<p>For any real a,b the set of z ∈ Z with a ≤ P(z) ≤ b is compact.</p>",
-    "proof": "<p>Apply <a href=\"#X006419N00001\">compactness of position preimages</a> to the closed bounded interval [a,b].</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Flow.isCompact_preimage_pos",
-        "GaussianModel/Foundations/Flow/HaarVolume.lean",
-        10,
-        12,
-        "X006419N00001"
-      ]
-    ]
+    "title": "Compactness between two position levels",
+    "body": "<p>Let \\(P\\) be the position on a <a href=\"#X003290N00001\">flow</a> \\(Z\\). For any real \\(a,b\\) the slab \\(\\{z\\in Z:a\\le P(z)\\le b\\}\\) is compact.</p>",
+    "proof": "<p>It is \\(P^{-1}([a,b])\\). The interval is compact, including when it is empty, so the <a href=\"#X006419N00001\">compact preimage theorem</a> applies.</p>"
   },
   {
     "id": "X006419N00004",
@@ -129,43 +83,73 @@
     "proof": "<p>Use the previously constructed compact set with nonempty interior as the normalization set for Haar measure. This fixes the measure on the <a href=\"#X006419N00005\">Borel space</a>.</p>"
   },
   {
+    "id": "X006419N00008",
+    "start": 26,
+    "end": 26,
+    "name": "Instance at 26",
+    "kind": "Instance",
+    "title": "Haar property of flow volume",
+    "body": "<p>On a <a href=\"#X003290N00001\">flow</a> \\(Z\\) the <a href=\"#X006419N00007\">volume measure</a> is a Haar measure.</p>",
+    "proof": "<p>The <a href=\"#X006419N00004\">unit slab</a> is compact with nonempty interior in the locally compact metric group \\(Z\\). The construction of volume is Haar measure normalized on this compact neighborhood of an interior point. The Haar construction therefore supplies left invariance, finiteness on compact sets and positivity on nonempty open sets.</p>"
+  },
+  {
     "id": "X006419N00011",
     "start": 31,
     "end": 42,
     "name": "GaussianFoundations.Flow.measurePreserving_pos",
     "kind": "Theorem",
-    "title": "Position carries normalized Haar volume to Lebesgue measure",
-    "body": "<p>Equip a flow Z with the Haar measure μ normalized to give the <a href=\"#X006419N00004\">unit slab</a> mass one. The position P ∶ Z → ℝ is measure preserving for μ and Lebesgue measure.</p>",
-    "proof": "<p>Position is measurable. The pushforward P∗μ is finite on compact sets because their <a href=\"#X006419N00001\">preimages are compact</a>. For t ∈ ℝ use left invariance of μ under r(t) and P(r(t)z) = t + P(z). This proves translation invariance of the pushforward.</p><p>By uniqueness of additive Haar measure on ℝ it is a scalar multiple of Lebesgue measure. Its mass on [0,1] is the Haar mass of the unit slab, namely one. That fixes the scalar at one.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Flow.unitSlab",
-        "GaussianModel/Foundations/Flow/HaarVolume.lean",
-        19,
-        21,
-        "X006419N00004"
-      ],
-      [
-        "GaussianFoundations.Flow.measurable_pos",
-        "GaussianModel/Foundations/Flow/HaarVolume.lean",
-        28,
-        28,
-        "X006419N00009"
-      ],
-      [
-        "GaussianFoundations.Flow.isCompact_preimage_pos",
-        "GaussianModel/Foundations/Flow/HaarVolume.lean",
-        10,
-        12,
-        "X006419N00001"
-      ],
-      [
-        "GaussianFoundations.Flow",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        7,
-        22,
-        "X003290N00001"
-      ]
-    ]
+    "title": "The real distribution of flow volume",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P\\) and <a href=\"#X006419N00007\">volume</a> \\(\\mu\\) normalized on the unit slab. The map \\(P\\) is measure preserving from \\((Z,\\mu)\\) to \\(\\mathbb R\\) with Lebesgue measure.</p>",
+    "proof": "<p>Position is <a href=\"#X003290N00019\">continuous</a>, hence Borel measurable. The pushforward \\(\\nu=P_*\\mu\\) is finite on compact sets because their <a href=\"#X006419N00001\">preimages are compact</a> and \\(\\mu\\) is Haar. For every real \\(t\\), left multiplication by the section \\(r(t)\\) preserves \\(\\mu\\) and intertwines \\(P\\) with translation by \\(t\\). Thus \\(\\nu\\) is translation invariant. Uniqueness of Haar measure on the real line gives \\(\\nu=c\\,dx\\). Its mass on \\([0,1]\\) is the mass of the <a href=\"#X006419N00004\">unit slab</a>, equal to one by normalization. Since the interval has length one, \\(c=1\\).</p>"
+  },
+  {
+    "id": "X006419N00014",
+    "start": 50,
+    "end": 51,
+    "name": "GaussianFoundations.Flow.volume_pos_mem_Icc",
+    "kind": "Theorem",
+    "title": "Volume of a closed position slab",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P\\) and <a href=\"#X006419N00007\">volume</a> \\(\\mu\\) normalized on the unit slab. For any \\(a,b\\in\\mathbb R\\) one has</p><div class=\"formula\">\\[\\mu\\{z:a\\le P(z)\\le b\\}=\\max\\{b-a,0\\}.\\]</div>",
+    "proof": "<p>The set is the preimage of the Borel interval \\([a,b]\\). By <a href=\"#X006419N00011\">measure preservation</a> its volume is the Lebesgue measure of this interval, equal to \\(b-a\\) for \\(a\\le b\\) and zero otherwise.</p>"
+  },
+  {
+    "id": "X006419N00017",
+    "start": 59,
+    "end": 62,
+    "name": "GaussianFoundations.Flow.eq_volume",
+    "kind": "Theorem",
+    "title": "Uniqueness of flow volume from position",
+    "body": "<p>Let \\(\\nu\\) be a left invariant Borel measure on a <a href=\"#X003290N00001\">flow</a> \\(Z\\). If position \\(P\\) carries \\(\\nu\\) measure preservingly to Lebesgue measure, then \\(\\nu\\) is the <a href=\"#X006419N00007\">normalized volume</a> \\(\\mu\\).</p>",
+    "proof": "<p>The preimages of the intervals \\([-n,n]\\) have finite measure and cover \\(Z\\), so \\(\\nu\\) is \\(\\sigma\\)-finite. By <a href=\"#X006419N00016\">uniqueness up to the slab mass</a>, \\(\\nu=\\nu(P^{-1}([0,1]))\\mu\\). Measure preservation makes this coefficient the Lebesgue length of \\([0,1]\\), namely one.</p>"
+  },
+  {
+    "id": "X006419N00019",
+    "start": 68,
+    "end": 70,
+    "name": "Instance at 68",
+    "kind": "Instance",
+    "title": "Right invariance of flow volume",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P\\) and <a href=\"#X006419N00007\">volume</a> \\(\\mu\\) normalized on the unit slab. For every \\(g\\in Z\\), right translation \\(R_g(z)=zg\\) preserves \\(\\mu\\).</p>",
+    "proof": "<p>The pushforward \\((R_g)_*\\mu\\) is left invariant since right and left translations commute. Right translation is measurable and \\(P(zg)=P(z)+P(g)\\). By <a href=\"#X006419N00011\">measure preservation of position</a> and translation invariance of Lebesgue measure, its pushforward by \\(P\\) is Lebesgue measure. <a href=\"#X006419N00017\">Uniqueness</a> therefore gives \\((R_g)_*\\mu=\\mu\\).</p>"
+  },
+  {
+    "id": "X006419N00020",
+    "start": 72,
+    "end": 74,
+    "name": "Instance at 72",
+    "kind": "Instance",
+    "title": "Invariance under inversion",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P\\) and <a href=\"#X006419N00007\">volume</a> \\(\\mu\\) normalized on the unit slab. Inversion \\(\\iota(z)=z^{-1}\\) preserves \\(\\mu\\).</p>",
+    "proof": "<p>Inversion is measurable and sends right translations to left translations by inverses. Hence <a href=\"#X006419N00019\">right invariance</a> makes \\(\\iota_*\\mu\\) left invariant. Since \\(P(z^{-1})=-P(z)\\), <a href=\"#X006419N00011\">measure preservation</a> and reflection invariance of Lebesgue measure show \\(P_*(\\iota_*\\mu)=dx\\). Apply <a href=\"#X006419N00017\">uniqueness</a>.</p>"
+  },
+  {
+    "id": "X006419N00021",
+    "start": 76,
+    "end": 77,
+    "name": "Instance at 76",
+    "kind": "Instance",
+    "title": "Singletons are null for flow volume",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P\\) and <a href=\"#X006419N00007\">volume</a> \\(\\mu\\) normalized on the unit slab. For each \\(z\\in Z\\) one has \\(\\mu(\\{z\\})=0\\).</p>",
+    "proof": "<p>The singleton lies in the fiber \\(P^{-1}(\\{P(z)\\})\\). The <a href=\"#X006419N00012\">preimage measure formula</a> gives this fiber the Lebesgue mass of a real singleton, which is zero. Monotonicity gives the result.</p>"
   }
 ]

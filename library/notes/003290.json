@@ -43,6 +43,26 @@
     "proof": "<p>Use the carrier of the flow whenever a type of elements is expected.</p>"
   },
   {
+    "id": "X003290N00003",
+    "start": 33,
+    "end": 34,
+    "name": "GaussianFoundations.Flow.dist_mul_mul_le",
+    "kind": "Theorem",
+    "title": "Distance between products in a flow",
+    "body": "<p>In a <a href=\"#X003290N00001\">flow</a> \\(Z\\), all \\(a,b,a',b'\\in Z\\) satisfy \\(d(ab,a'b')\\le d(a,a')+d(b,b')\\).</p>",
+    "proof": "<p>Insert \\(a'b\\) in the triangle inequality. Right translation by \\(b\\) and left translation by \\(a'\\) are isometries, giving \\(d(ab,a'b)=d(a,a')\\) and \\(d(a'b,a'b')=d(b,b')\\).</p>"
+  },
+  {
+    "id": "X003290N00004",
+    "start": 36,
+    "end": 43,
+    "name": "Instance at 36",
+    "kind": "Instance",
+    "title": "Uniform group structure of a flow",
+    "body": "<p>The metric uniformity of a <a href=\"#X003290N00001\">flow</a> \\(Z\\) makes it a uniform group.</p>",
+    "proof": "<p>Inversion is an isometry since \\(d(x^{-1},y^{-1})=d(1,xy^{-1})=d(y,x)\\) by left and right invariance. By the <a href=\"#X003290N00003\">product estimate</a>,</p><div class=\"formula\">\\[d(ab^{-1},a'b'^{-1})\\le d(a,a')+d(b,b')\\le2\\max\\{d(a,a'),d(b,b')\\}.\\]</div><p>Thus division is uniformly continuous for the product uniformity, as required.</p>"
+  },
+  {
     "id": "X003290N00005",
     "start": 45,
     "end": 45,
@@ -63,30 +83,44 @@
     "proof": "<p>Use the axiom pos(zz′) = pos(z) + pos(z′). It is exactly the required product identity in this notation.</p>"
   },
   {
+    "id": "X003290N00014",
+    "start": 60,
+    "end": 60,
+    "name": "GaussianFoundations.Flow.real_neg",
+    "kind": "Theorem",
+    "title": "Negation along the central real section",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). For all \\(t\\in\\mathbb R\\), \\(r(-t)=r(t)^{-1}\\).</p>",
+    "proof": "<p>The <a href=\"#X003290N00007\">section homomorphism</a> sends zero to one, so \\(r(-t)r(t)=r(-t+t)=1\\). Multiplying by the inverse gives the equality.</p>"
+  },
+  {
+    "id": "X003290N00016",
+    "start": 62,
+    "end": 63,
+    "name": "GaussianFoundations.Flow.real_nat_mul",
+    "kind": "Theorem",
+    "title": "Natural multiples along the real section",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). For \\(n\\in\\mathbb N\\) and \\(t\\in\\mathbb R\\), \\(r(nt)=r(t)^n\\).</p>",
+    "proof": "<p>For \\(n=0\\) both sides equal one. The <a href=\"#X003290N00007\">homomorphism rule</a> sends \\((n+1)t=nt+t\\) to \\(r(nt)r(t)\\), proving the induction step.</p>"
+  },
+  {
+    "id": "X003290N00017",
+    "start": 65,
+    "end": 65,
+    "name": "GaussianFoundations.Flow.lipschitz_pos",
+    "kind": "Theorem",
+    "title": "The position map is nonexpanding",
+    "body": "<p>For every <a href=\"#X003290N00001\">flow</a> \\(Z\\), the position \\(P:Z\\to\\mathbb R\\) is \\(1\\)-Lipschitz.</p>",
+    "proof": "<p>Real distance is absolute difference. Thus the defining inequality \\(\\vert P(z)-P(z')\\vert\\le d(z,z')\\) for all \\(z,z'\\) is precisely the bound with constant one.</p>"
+  },
+  {
     "id": "X003290N00019",
     "start": 67,
     "end": 67,
     "name": "GaussianFoundations.Flow.continuous_pos",
     "kind": "Theorem",
-    "title": "Continuity of position on a flow",
-    "body": "<p>The position P ∶ Z → ℝ of a <a href=\"#X003290N00001\">flow</a> is continuous.</p>",
-    "proof": "<p>The position inequality gives Lipschitz constant one. Apply continuity of Lipschitz maps.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Flow",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        7,
-        22,
-        "X003290N00001"
-      ],
-      [
-        "GaussianFoundations.Flow.lipschitz_pos",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        65,
-        65,
-        "X003290N00017"
-      ]
-    ]
+    "title": "Continuity of the position map",
+    "body": "<p>The position \\(P:Z\\to\\mathbb R\\) of every <a href=\"#X003290N00001\">flow</a> is continuous.</p>",
+    "proof": "<p>The <a href=\"#X003290N00017\">Lipschitz bound</a> gives \\(\\vert P(x)-P(y)\\vert&lt;\\varepsilon\\) whenever \\(d(x,y)&lt;\\varepsilon\\) for \\(\\varepsilon&gt;0\\), proving continuity at every point.</p>"
   },
   {
     "id": "X003290N00021",
@@ -130,9 +164,29 @@
     "end": 79,
     "name": "GaussianFoundations.Flow.ker",
     "kind": "Definition",
-    "title": "The compact subgroup at position zero",
-    "body": "<p>The kernel of a flow is the subgroup of all z with pos(z) = 0. It is the kernel of the <a href=\"#X003290N00006\">position homomorphism</a>, with compactness supplied by the <a href=\"#X003290N00001\">flow axioms</a>.</p>",
+    "title": "The position kernel",
+    "body": "<p>In a <a href=\"#X003290N00001\">flow</a> \\(Z\\) define \\(K\\) as the kernel of the <a href=\"#X003290N00006\">position homomorphism</a> \\(P:Z\\to(\\mathbb R,+)\\). Thus \\(K\\) is the subgroup of elements with zero real displacement.</p>",
     "proof": ""
+  },
+  {
+    "id": "X003290N00029",
+    "start": 81,
+    "end": 81,
+    "name": "GaussianFoundations.Flow.mem_ker",
+    "kind": "Theorem",
+    "title": "Membership in the position kernel",
+    "body": "<p>For \\(z\\) in a <a href=\"#X003290N00001\">flow</a> \\(Z\\), membership in the <a href=\"#X003290N00028\">position kernel</a> \\(K\\) is equivalent to \\(P(z)=0\\).</p>",
+    "proof": "<p>Kernel membership means that the image is the identity of the target. This identity in \\((\\mathbb R,+)\\) is zero.</p>"
+  },
+  {
+    "id": "X003290N00031",
+    "start": 83,
+    "end": 83,
+    "name": "Instance at 83",
+    "kind": "Instance",
+    "title": "Compactness of the position kernel",
+    "body": "<p>In every <a href=\"#X003290N00001\">flow</a> \\(Z\\), the <a href=\"#X003290N00028\">position kernel</a> \\(K\\) is a compact space with its subspace topology.</p>",
+    "proof": "<p>By <a href=\"#X003290N00029\">kernel membership</a> its underlying subset is \\(\\{z:P(z)=0\\}\\), compact by the flow axioms. Compactness of a subset is equivalent to compactness of that subset as a space with its induced topology.</p>"
   },
   {
     "id": "X003290N00032",
@@ -140,9 +194,19 @@
     "end": 86,
     "name": "GaussianFoundations.Flow.phase",
     "kind": "Definition",
-    "title": "Removing the real displacement",
-    "body": "<p>Write r for the central real section of a <a href=\"#X003290N00001\">flow</a>. The phase homomorphism sends z to the product</p><div class=\"formula\">φ(z) = r(−pos(z)) z.</div>",
-    "proof": "<p>Expand φ(zz′) using additivity of position and the identity r(s+t) = r(s)r(t). The element r(−pos(z′)) is central, so it can be moved past z. The two remaining pairs are precisely φ(z) and φ(z′).</p>"
+    "title": "The phase homomorphism",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). Define the phase endomorphism \\(\\phi:Z\\to Z\\) by \\(\\phi(z)=r(-P(z))z\\). This removes the real displacement from an element of the group.</p>",
+    "proof": "<p>Both \\(P\\) and \\(r\\) are homomorphisms. Thus \\(\\phi(zz')=r(-P(z))r(-P(z'))zz'\\). Centrality moves \\(r(-P(z'))\\) past \\(z\\), giving \\(\\phi(z)\\phi(z')\\). Also \\(\\phi(1)=r(0)=1\\).</p>"
+  },
+  {
+    "id": "X003290N00033",
+    "start": 88,
+    "end": 88,
+    "name": "GaussianFoundations.Flow.phase_apply",
+    "kind": "Theorem",
+    "title": "Evaluating the phase homomorphism",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). For \\(z\\in Z\\) one has \\(\\phi(z)=r(-P(z))z\\).</p>",
+    "proof": "<p>Evaluate the <a href=\"#X003290N00032\">phase homomorphism</a> at \\(z\\). Its underlying function multiplies \\(z\\) on the left by the section at the opposite position.</p>"
   },
   {
     "id": "X003290N00034",
@@ -150,32 +214,19 @@
     "end": 89,
     "name": "GaussianFoundations.Flow.pos_phase",
     "kind": "Theorem",
-    "title": "Phase has zero position",
-    "body": "<p>For z in a <a href=\"#X003290N00001\">flow</a>, its phase r(−P(z))z has position zero.</p>",
-    "proof": "<p>Additivity of position and the section identity give P(r(−P(z))z) = −P(z) + P(z) = 0.</p>",
-    "sources": [
-      [
-        "GaussianFoundations.Flow",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        7,
-        22,
-        "X003290N00001"
-      ],
-      [
-        "GaussianFoundations.Flow.phase",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        85,
-        86,
-        "X003290N00032"
-      ],
-      [
-        "GaussianFoundations.Flow.phase_apply",
-        "GaussianModel/Foundations/Flow/Defs.lean",
-        88,
-        88,
-        "X003290N00033"
-      ]
-    ]
+    "title": "Vanishing of the position of a phase",
+    "body": "<p>Let \\(Z\\) be a <a href=\"#X003290N00001\">flow</a> with position \\(P:Z\\to\\mathbb R\\) and central section \\(r:\\mathbb R\\to Z\\). For every \\(z\\in Z\\) its <a href=\"#X003290N00032\">phase</a> \\(\\phi(z)\\) satisfies \\(P(\\phi(z))=0\\).</p>",
+    "proof": "<p>By the <a href=\"#X003290N00033\">evaluation formula</a>,</p><div class=\"formula\">\\[P(\\phi(z))=P(r(-P(z)))+P(z)=-P(z)+P(z)=0,\\]</div><p>using additivity and \\(P\\circ r=\\operatorname{id}\\).</p>"
+  },
+  {
+    "id": "X003290N00036",
+    "start": 91,
+    "end": 93,
+    "name": "GaussianFoundations.Flow.continuous_phase",
+    "kind": "Theorem",
+    "title": "Continuity of phase",
+    "body": "<p>The <a href=\"#X003290N00032\">phase map</a> \\(\\phi:Z\\to Z\\) of any <a href=\"#X003290N00001\">flow</a> is continuous.</p>",
+    "proof": "<p>The <a href=\"#X003290N00019\">position</a> and <a href=\"#X003290N00020\">real section</a> are continuous, as is negation on \\(\\mathbb R\\). Thus \\(z\\mapsto r(-P(z))\\) is continuous. Multiply by the identity map using continuity of multiplication in the <a href=\"#X003290N00005\">topological group</a>.</p>"
   },
   {
     "id": "X003290N00037",
