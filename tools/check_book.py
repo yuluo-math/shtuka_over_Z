@@ -40,11 +40,11 @@ def main():
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.
-    through = {'2.2.1': 520}
+    through = {'2.2.1': 680}
     required_arguments = set()
-    # Readers following a proof in the first chapter of Volume II should
-    # always reach another individually written passage, even across sections.
-    chapter_citations = Counter()
+    # Readers following a proof in Volume II should always reach another
+    # individually written passage, including across subsection boundaries.
+    chapter_citations = {'2.1': Counter(), '2.2': Counter()}
     quality=read(REVIEW)
     # Every entry opened directly from the survey must have a source comparison.
     # Check the main theorem itself, the references in the prose and the reading list.
@@ -107,11 +107,6 @@ def main():
                 for line,key in event:
                     e=by_id.get(key)
                     assert e and e['start']==line and e['body'].strip(),('Missing English text',key)
-                    if sid.startswith('2.1.'):
-                        for ref in re.findall(r'href="#([^"]+)"', e['body']+e['proof']):
-                            target = metadata['aliases'].get(ref, examples.get(ref, ref))
-                            assert target in quality and quality[target][1]&1 and quality[target][2], (key, ref)
-                            chapter_citations[target] += 1
                     written['text']+=1
                     if key[0]=='E':
                         kind=next(k for ln,_,k in extras[1:] if ln==line)
@@ -149,6 +144,12 @@ def main():
             assert e['body'].strip() and (not quality[k][1]&2 or e['proof'].strip()), k
             assert k not in digests, k
             digests.add(k)
+            chapter = where[int(file.stem)][0].rsplit('.', 1)[0]
+            if chapter in chapter_citations:
+                for ref in re.findall(r'href="#([^"]+)"', e['body']+e['proof']):
+                    target = metadata['aliases'].get(ref, examples.get(ref, ref))
+                    assert target in quality and quality[target][1]&1 and quality[target][2], (k, ref)
+                    chapter_citations[chapter][target] += 1
             if quality[k][1]&2:
                 assert e['proof'].strip() and not e.get('placeholder'),k
     for vol, chapters in directory['volumes'].items():
@@ -280,8 +281,9 @@ def main():
         for field,v in report['byVolume'][vol].items():
             assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
     assert checked==quality.keys()==digests
-    print(f'Volume II, Chapter 1 links to {len(chapter_citations):,} source-compared entries '
-          f'in {sum(chapter_citations.values()):,} citations.')
+    for chapter, citations in chapter_citations.items():
+        print(f'Chapter {chapter} links to {len(citations):,} source-compared entries '
+              f'in {sum(citations.values()):,} citations.')
     assert all(x==1 for x in file_count)
     assert expected==cursor
     for scope,written in individual.items():
