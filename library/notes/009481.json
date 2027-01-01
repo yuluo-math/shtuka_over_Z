@@ -1,0 +1,272 @@
+[
+  {
+    "id": "X009481N00001",
+    "start": 16,
+    "end": 18,
+    "name": "MumfordTateTateForms.ShearMatrices.ShearMatrixOrOne",
+    "kind": "Definition",
+    "title": "Extending the slot family by identity",
+    "body": "<p>For \\(j:J\\to\\mathbb N\\) and \\(M=(M_{i,k}\\in M_n(S))_{i\\in J,k&lt;j(i)}\\), write \\(B_M(i,k)=M_{i,k}\\) if \\(k&lt;j(i)\\) and \\(B_M(i,k)=1_n\\) otherwise. This allows every natural length to select a matrix.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009481N00002",
+    "start": 20,
+    "end": 22,
+    "name": "MumfordTateTateForms.ShearMatrices.slotMatrix_one",
+    "kind": "Lemma",
+    "title": "Extension of the unit family",
+    "body": "<p>If every slot carries \\(1_n\\), then \\(B_1(i,k)=1_n\\) for every label \\(i\\) and natural \\(k\\).</p>",
+    "proof": "<p>Inside the range use the given identity, and outside it the <a href=\"#X009481N00001\">extension rule</a> already supplies the identity.</p>"
+  },
+  {
+    "id": "X009481N00003",
+    "start": 24,
+    "end": 26,
+    "name": "MumfordTateTateForms.ShearMatrices.slotMatrix_mul",
+    "kind": "Lemma",
+    "title": "Extension respects products",
+    "body": "<p>For two families of matrices \\(M,N\\) on the same slots and all \\(i,k\\), \\(B_{MN}(i,k)=B_M(i,k)B_N(i,k)\\), using pointwise multiplication.</p>",
+    "proof": "<p>At \\(k&lt;j(i)\\) both sides are the given product at that slot. Otherwise <a href=\"#X009481N00001\">extension</a> reduces the equation to \\(1=1\\cdot1\\).</p>"
+  },
+  {
+    "id": "X009481N00004",
+    "start": 28,
+    "end": 30,
+    "name": "MumfordTateTateForms.ShearMatrices.slotMatrix_apply_sigma",
+    "kind": "Lemma",
+    "title": "Evaluation at an actual slot",
+    "body": "<p>For every matrix family \\(M\\) and slot \\(\\alpha=(i,k)\\), \\(B_M(i,k)=M_\\alpha\\).</p>",
+    "proof": "<p>The slot condition gives \\(k&lt;j(i)\\), selecting the first branch of the <a href=\"#X009481N00001\">extension</a>.</p>"
+  },
+  {
+    "id": "X009481N00005",
+    "start": 32,
+    "end": 38,
+    "name": "MumfordTateTateForms.ShearMatrices.slotMatrix_rev",
+    "kind": "Lemma",
+    "title": "Evaluation in reversed order",
+    "body": "<p>For \\(s\\in[j(i)]\\), put \\(\\rho_i(s)=j(i)-1-s\\). Then \\(B_M(i,j(i)-1-s)=M_{i,\\rho_i(s)}\\).</p>",
+    "proof": "<p>The inequalities \\(0\\le s&lt;j(i)\\) give \\(0\\le j(i)-1-s&lt;j(i)\\). Use <a href=\"#X009481N00004\">evaluation at a slot</a> with this reversed position.</p>"
+  },
+  {
+    "id": "X009481N00006",
+    "start": 40,
+    "end": 45,
+    "name": "MumfordTateTateForms.ShearMatrices.PP",
+    "kind": "Definition",
+    "title": "Word products with varying factors",
+    "body": "<p>For a matrix family \\(M\\) at the slots and a label \\(i\\), define \\(P_{M,i}(u,w)\\) to be one for two empty words and zero when exactly one word is empty. For two nonempty words set \\(P_{M,i}(a::u,b::w)=B_M(i,|u|)_{ab}P_{M,i}(u,w)\\). The row tail length selects the matrix of the new prefix.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009481N00007",
+    "start": 49,
+    "end": 49,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_nil_nil",
+    "kind": "Lemma",
+    "title": "Empty product at a label",
+    "body": "<p>For every \\(i,M\\), \\(P_{M,i}([],[])=1\\).</p>",
+    "proof": "<p>The <a href=\"#X009481N00006\">word recursion</a> starts at one when neither word has any letters.</p>"
+  },
+  {
+    "id": "X009481N00008",
+    "start": 50,
+    "end": 51,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_cons_cons",
+    "kind": "Lemma",
+    "title": "First factor of a varying word product",
+    "body": "<p>For letters \\(a,b\\), words \\(u,w\\) and any \\(i,M\\), \\(P_{M,i}(a::u,b::w)=B_M(i,|u|)_{ab}P_{M,i}(u,w)\\).</p>",
+    "proof": "<p>Use the two-head clause of the <a href=\"#X009481N00006\">recursion</a>. Its first factor uses the length remaining after deletion from the row word.</p>"
+  },
+  {
+    "id": "X009481N00009",
+    "start": 52,
+    "end": 52,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_nil_cons",
+    "kind": "Lemma",
+    "title": "An empty first word",
+    "body": "<p>For each label \\(i\\), family \\(M\\), letter \\(b\\) and word \\(w\\), \\(P_{M,i}([],b::w)=0\\).</p>",
+    "proof": "<p>One word is empty and the other begins with \\(b\\), so the <a href=\"#X009481N00006\">zero clause</a> applies.</p>"
+  },
+  {
+    "id": "X009481N00010",
+    "start": 53,
+    "end": 53,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_cons_nil",
+    "kind": "Lemma",
+    "title": "An empty second word",
+    "body": "<p>For each label \\(i\\), family \\(M\\), letter \\(a\\) and word \\(u\\), \\(P_{M,i}(a::u,[])=0\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X009481N00006\">zero clause</a> for a nonempty row word and empty column word.</p>"
+  },
+  {
+    "id": "X009481N00011",
+    "start": 55,
+    "end": 60,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_of_length_ne",
+    "kind": "Lemma",
+    "title": "Vanishing between distinct lengths",
+    "body": "<p>For a label \\(i\\) and family \\(M\\), \\(P_{M,i}(u,w)=0\\) whenever \\(|u|\\ne|w|\\).</p>",
+    "proof": "<p>If one word is empty apply the <a href=\"#X009481N00009\">first</a> or <a href=\"#X009481N00010\">second</a> empty-word formula. Otherwise <a href=\"#X009481N00008\">extract the first factor</a>. The lengths of the tails still differ, and induction on the smaller length gives zero for the tail product.</p>"
+  },
+  {
+    "id": "X009481N00012",
+    "start": 62,
+    "end": 72,
+    "name": "MumfordTateTateForms.ShearMatrices.wordEntryProduct_ofFn",
+    "kind": "Lemma",
+    "title": "The reversed product over positions",
+    "body": "<p>For \\(f,g:[m]\\to[n]\\) with lists \\(u_f,u_g\\), any label \\(i\\) and matrix family \\(M\\),</p><div class=\"formula\">\\[P_{M,i}(u_f,u_g)=\\prod_{s\\in[m]} B_M(i,m-1-s)_{f(s),g(s)}.\\]</div>",
+    "proof": "<p>For length zero both values are one. At length \\(m+1\\), the <a href=\"#X009481N00008\">first factor</a> uses tail length \\(m\\), as does the factor at position zero on the right. Apply induction to the tails. At tail position \\(s\\) the index \\(m-1-s\\) equals \\((m+1)-1-(s+1)\\), giving exactly the remaining factors.</p>"
+  },
+  {
+    "id": "X009481N00013",
+    "start": 74,
+    "end": 75,
+    "name": "MumfordTateTateForms.ShearMatrices.K2",
+    "kind": "Definition",
+    "title": "Blocks with independent slot matrices",
+    "body": "<p>For \\(p=(i,k)\\) with \\(k\\le j(i)\\), define the square block \\(H_p(M)\\) indexed by \\(f,g:[k]\\to[n]\\) by \\(H_p(M)_{fg}=\\prod_{s\\in[k]}B_M(i,k-1-s)_{f(s),g(s)}\\). It represents the action on words of length \\(k\\) in order of prefix insertion.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009481N00014",
+    "start": 78,
+    "end": 81,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseBlock_one",
+    "kind": "Lemma",
+    "title": "Unit family on each block",
+    "body": "<p>For every admissible \\(p\\), \\(H_p(1)=1\\).</p>",
+    "proof": "<p>Every <a href=\"#X009481N00002\">extended slot</a> carries the identity, so the product defining the block equals the <a href=\"#X004236N00023\">ordinary identity block</a>.</p>"
+  },
+  {
+    "id": "X009481N00015",
+    "start": 84,
+    "end": 89,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseBlock_mul",
+    "kind": "Lemma",
+    "title": "Products of varying blocks",
+    "body": "<p>For families \\(M,N\\) of matrices over \\(S\\) and any admissible \\(p=(i,k)\\), \\(H_p(MN)=H_p(M)H_p(N)\\).</p>",
+    "proof": "<p>By <a href=\"#X009481N00003\">multiplicativity of extension</a> the entry at \\(f,h\\) is a product over \\(s\\) of sums over intermediate letters. Distribute to sum over \\(g:[k]\\to[n]\\) choosing those letters. Commutativity groups the factors in each term as \\(H_p(M)_{fg}H_p(N)_{gh}\\).</p>"
+  },
+  {
+    "id": "X009481N00016",
+    "start": 92,
+    "end": 100,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseBlock_const",
+    "kind": "Lemma",
+    "title": "Constant family on a block",
+    "body": "<p>If \\(M\\) is constant with value \\(D\\in M_n(S)\\), then \\(H_p(M)=K_p(D)\\), the <a href=\"#X004236N00022\">ordinary tensor block</a>.</p>",
+    "proof": "<p>For each \\(s&lt;k\\le j(i)\\) the slot \\(k-1-s\\) is in range. Thus its <a href=\"#X009481N00004\">extended matrix</a> is \\(D\\) and all factors agree with those defining \\(K_p(D)\\).</p>"
+  },
+  {
+    "id": "X009481N00017",
+    "start": 103,
+    "end": 112,
+    "name": "MumfordTateTateForms.ShearMatrices.shearMatricesHom",
+    "kind": "Definition",
+    "title": "A representation of the product of matrix monoids",
+    "body": "<p>For finite \\(J\\) and commutative \\(S\\), define \\(\\Psi:\\prod_{i,k&lt;j(i)}M_n(S)\\to M_R(S)\\), \\(R=R_0\\sqcup[3]\\), by taking the block diagonal of the <a href=\"#X009481N00013\">blocks</a> \\(H_{i,k}(M)\\) for \\(0\\le k\\le j(i)\\), together with \\(1_3\\). This permits independent action in each slot.</p>",
+    "proof": "<p>Block multiplication is componentwise, so the <a href=\"#X009481N00014\">unit</a> and <a href=\"#X009481N00015\">product</a> identities on each block and the fixed extra identity make \\(\\Psi\\) a monoid homomorphism.</p>"
+  },
+  {
+    "id": "X009481N00018",
+    "start": 115,
+    "end": 118,
+    "name": "MumfordTateTateForms.ShearMatrices.th_eq",
+    "kind": "Lemma",
+    "title": "Recovery of the ordinary representation",
+    "body": "<p>For a constant family \\(M_\\alpha=D\\), the <a href=\"#X004236N00025\">word representation</a> satisfies \\(\\Theta(D)=\\Psi(M)\\).</p>",
+    "proof": "<p>All word blocks agree by the <a href=\"#X009481N00016\">constant family identity</a>. The extra identity block and the zero mixed blocks agree by construction.</p>"
+  },
+  {
+    "id": "X009481N00019",
+    "start": 120,
+    "end": 138,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_inl_inl",
+    "kind": "Lemma",
+    "title": "Variable entries between words",
+    "body": "<p>For \\(x,y\\in R_0\\) with \\(x\\) of label \\(i\\), \\(\\Psi(M)_{xy}=P_{M,i}(L(x),L(y))\\) if \\(y\\) also has label \\(i\\), and zero otherwise.</p>",
+    "proof": "<p>Distinct labels lie in different blocks. With the same label, distinct lengths also give separate blocks and a <a href=\"#X009481N00011\">zero product</a>. For equal lengths use the <a href=\"#X009481N00012\">position formula</a> in the common block.</p>"
+  },
+  {
+    "id": "X009481N00020",
+    "start": 140,
+    "end": 140,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_inl_inr",
+    "kind": "Lemma",
+    "title": "Extra columns in the word rows of the representation",
+    "body": "<p>For a word index \\(x\\) and extra index \\(t\\), \\(\\Psi(M)_{xt}=0\\) for every family \\(M\\).</p>",
+    "proof": "<p>The upper right rectangle is zero in the <a href=\"#X009481N00017\">block definition</a>.</p>"
+  },
+  {
+    "id": "X009481N00021",
+    "start": 141,
+    "end": 141,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_inr_inl",
+    "kind": "Lemma",
+    "title": "Word columns in the extra rows of the representation",
+    "body": "<p>For an extra index \\(t\\) and a word \\(x\\), \\(\\Psi(M)_{tx}=0\\) for every family \\(M\\).</p>",
+    "proof": "<p>The <a href=\"#X009481N00017\">representation</a> has zero lower left rectangle between the two summands.</p>"
+  },
+  {
+    "id": "X009481N00022",
+    "start": 142,
+    "end": 143,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_inr_inr",
+    "kind": "Lemma",
+    "title": "Identity block on the distinguished indices",
+    "body": "<p>For extra indices \\(s,t\\in[3]\\) and every family \\(M\\), \\(\\Psi(M)_{st}=\\delta_{st}\\).</p>",
+    "proof": "<p>The <a href=\"#X009481N00017\">block construction</a> assigns \\(1_3\\) to this last summand.</p>"
+  },
+  {
+    "id": "X009481N00023",
+    "start": 145,
+    "end": 170,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_apply_of_level_zero",
+    "kind": "Lemma",
+    "title": "Level-zero entries of the varying action",
+    "body": "<p>For all \\(r,s\\in R\\) with \\(\\ell(r)=0\\) or \\(\\ell(s)=0\\), \\(\\Psi(M)_{rs}=\\delta_{rs}\\).</p>",
+    "proof": "<p>On extra rows or columns this follows from the <a href=\"#X009481N00017\">block definition</a>. For word indices the <a href=\"#X009481N00019\">entry rule</a> gives zero if labels or lengths differ. Otherwise both lengths are zero and the same label has just one empty word. The <a href=\"#X009481N00007\">empty product</a> gives its diagonal entry one.</p>"
+  },
+  {
+    "id": "X009481N00024",
+    "start": 172,
+    "end": 234,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_mul_generator",
+    "kind": "Lemma",
+    "title": "Intertwining for independent slots",
+    "body": "<p>For every slot \\(\\alpha\\), letter \\(a\\) and matrix family \\(M\\) over \\(S\\), viewing the prefix operators over \\(S\\),</p><div class=\"formula\">\\[\\Psi(M)A_{\\alpha,a}=\\left(\\sum_b(M_\\alpha)_{ba}A_{\\alpha,b}\\right)\\Psi(M).\\]</div>",
+    "proof": "<p>For \\(\\alpha=(i,k)\\), every prefix operator here has <a href=\"#X004236N00031\">support</a> from the block \\((i,k)\\) to \\((i,k+1)\\) and zero in the extra rows and columns. As \\(\\Psi(M)\\) is <a href=\"#X009481N00017\">block diagonal</a>, both products vanish outside this rectangle. For an input word \\(z\\) there the prefix fits, and an output word has list \\(c::u\\) with \\(|u|=k\\). By the <a href=\"#X006980N00002\">column formula</a> and <a href=\"#X009481N00008\">word recursion</a>, the left entry is \\(B_M(i,k)_{ca}P_{M,i}(u,L(z))\\). On the right the <a href=\"#X006980N00004\">row formula</a> selects only \\(b=c\\), multiplying the tail entry by \\((M_\\alpha)_{ca}\\). The two agree by <a href=\"#X009481N00004\">slot evaluation</a>.</p>"
+  },
+  {
+    "id": "X009481N00025",
+    "start": 237,
+    "end": 241,
+    "name": "MumfordTateTateForms.ShearMatrices.sl",
+    "kind": "Definition",
+    "title": "Reversal within each label",
+    "body": "<p>For any \\(j:J\\to\\mathbb N\\), define the slot permutation \\(\\rho(i,s)=(i,j(i)-1-s)\\) for \\(s&lt;j(i)\\). It translates word positions into the order of insertion.</p>",
+    "proof": "<p>The second component lies between zero and \\(j(i)-1\\). Subtracting it again from \\(j(i)-1\\) recovers \\(s\\), so the map is its own inverse.</p>"
+  },
+  {
+    "id": "X009481N00026",
+    "start": 243,
+    "end": 297,
+    "name": "MumfordTateTateForms.ShearMatrices.extend_top_vecMul_slotwiseRep",
+    "kind": "Lemma",
+    "title": "Top rows with independent slot actions",
+    "body": "<p>For \\(w\\) on the <a href=\"#X006980N00007\">maximal words</a> with values in \\(S\\), let \\(Ew\\) be its zero extension. Then \\((Ew)\\Psi(M)=Ev\\), where for each \\(i\\), \\(v_i\\) is the <a href=\"#X004235N00001\">slotwise action</a> on \\(w_i\\) of the matrices \\((M_{\\rho(i,s)})^t\\), \\(s&lt;j(i)\\).</p>",
+    "proof": "<p>Reduce the product sum to the top rows by injectivity of the embedding and zero extension. The <a href=\"#X009481N00017\">block form</a> makes every shorter or extra column zero. At the top column \\((i,g)\\) only top rows \\((i,f)\\) contribute. By <a href=\"#X009481N00005\">reversed evaluation</a> the value is \\(\\sum_f w(i,f)\\prod_s(M_{\\rho(i,s)})_{f(s),g(s)}\\), the indicated action after transposition and commuting factors.</p>"
+  },
+  {
+    "id": "X009481N00027",
+    "start": 299,
+    "end": 352,
+    "name": "MumfordTateTateForms.ShearMatrices.slotwiseRep_mulVec_extend_top",
+    "kind": "Lemma",
+    "title": "Top columns with independent slot actions",
+    "body": "<p>For \\(w\\) on the <a href=\"#X006980N00007\">maximal words</a> over \\(S\\) and extension \\(Ew\\) by zero, \\(\\Psi(M)(Ew)=Ev\\), where \\(v_i\\) is the <a href=\"#X004235N00001\">slotwise action</a> on \\(w_i\\) by \\(M_{\\rho(i,s)}\\), \\(s&lt;j(i)\\).</p>",
+    "proof": "<p>Zero extension restricts the sum to top columns. <a href=\"#X009481N00017\">Block diagonality</a> gives zero in every shorter or extra row. A top row \\((i,g)\\) receives only columns \\((i,f)\\), with value \\(\\sum_f(\\prod_s(M_{\\rho(i,s)})_{g(s),f(s)})w(i,f)\\) by <a href=\"#X009481N00005\">reversed evaluation</a>. This is precisely the stated column action.</p>"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X031273N00001",
+    "start": 8,
+    "end": 8,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.ack_five_ack_six",
+    "kind": "Theorem",
+    "title": "An Ackermann recursion",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). For \\(k\\in\\mathbb N\\), \\(A_5(A_6(k))=A_6(k+1)\\).</p>",
+    "proof": "<p>This is the recursion \\(A_{j+1}(k+1)=A_j(A_{j+1}(k))\\) at \\(j=5\\).</p>"
+  },
+  {
+    "id": "X031273N00002",
+    "start": 10,
+    "end": 17,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.big_ack_five_one",
+    "kind": "Theorem",
+    "title": "An initial large value",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). The <a href=\"#X024648N00001\">large scale condition</a> \\(A_5(1)\\ge65536\\) holds.</p>",
+    "proof": "<p>The formula \\(A_3(t)=2^{t+3}-3\\) gives \\(A_4(0)=A_3(1)=13\\) and \\(A_4(1)=A_3(13)=65533\\). Thus \\(A_5(1)=A_4(A_4(1))&gt;4+65533\\) by the Ackermann lower bound.</p>"
+  },
+  {
+    "id": "X031273N00003",
+    "start": 19,
+    "end": 23,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.key",
+    "kind": "Theorem",
+    "title": "Absorbing a tower into two Ackermann steps",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). Write \\(T_j(x)\\) for the <a href=\"#X009288N00001\">power tower</a> of height \\(j\\) starting at \\(x\\). If \\(n\\ge65536\\) and \\(a\\in\\mathbb N\\) satisfies the <a href=\"#X026468N00019\">tower bound</a> \\(a\\le T_{99}(n)\\) under this size condition, then \\(a\\le A_5(A_5(n))\\).</p>",
+    "proof": "<p>The <a href=\"#X031176N00004\">tower estimate</a> gives \\(a\\le A_4(n+99)\\). Now \\(A_5(n)\\ge A_2(n)=2n+3\\ge n+99\\), so monotonicity in both arguments gives the claim.</p>"
+  },
+  {
+    "id": "X031273N00004",
+    "start": 25,
+    "end": 26,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.below",
+    "kind": "Theorem",
+    "title": "Absorbing a tower at a factorial argument",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). Write \\(T_j(x)\\) for the <a href=\"#X009288N00001\">power tower</a> of height \\(j\\) starting at \\(x\\). If \\(z\\ge65536\\) and \\(a\\in\\mathbb N\\) satisfies the <a href=\"#X026468N00019\">tower bound</a> \\(a\\le T_{99}(z)\\) under this size condition, then \\(a\\le A_5(z!+999)\\).</p>",
+    "proof": "<p>By the <a href=\"#X031176N00004\">tower estimate</a>, \\(a\\le A_4(z+99)\\). Use \\(z\\le z!\\) and monotonicity of the Ackermann function to increase both arguments.</p>"
+  },
+  {
+    "id": "X031273N00005",
+    "start": 28,
+    "end": 51,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.powerBound_le_powerBound",
+    "kind": "Theorem",
+    "title": "Composing power bounds",
+    "body": "<p>For natural arguments write \\(E_j(R)=E(j,R)\\) for the <a href=\"#X024648N00002\">scale</a> and \\(P_j(R,X)=(X+2)^{E_j(R)}\\) for the <a href=\"#X028183N00002\">power bound</a>. Assume \\(R\\ge65536\\), \\(a&lt;c\\), \\(b&lt;c\\) and \\(X\\le P_b(R,Y)\\). Then \\(P_a(R,X)\\le P_c(R,Y)\\).</p>",
+    "proof": "<p>Set \\(M=E_{\\max(a,b)}(R)\\), \\(Z=Y+2\\). By <a href=\"#X026468N00010\">monotonicity</a>, \\(E_a(R),E_b(R)\\le M\\) and \\(T_M(M)\\le E_c(R)\\) for the power tower \\(T\\). Since \\(M\\ge R\\) and \\(Z\\ge2\\), \\(X+2\\le Z^M+2\\le Z^{M+1}\\). Therefore \\(P_a(R,X)\\le Z^{(M+1)M}\\). The <a href=\"#X026468N00028\">addition</a> and <a href=\"#X026468N00027\">multiplication</a> tower bounds yield \\((M+1)M\\le T_2(M)\\le T_M(M)\\), proving the estimate.</p>"
+  },
+  {
+    "id": "X031273N00006",
+    "start": 53,
+    "end": 85,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.part2",
+    "kind": "Theorem",
+    "title": "Basic inequalities at one and two scales",
+    "body": "<p>For natural arguments write \\(E_j(R)=E(j,R)\\) for the <a href=\"#X024648N00002\">scale</a> and \\(P_j(R,X)=(X+2)^{E_j(R)}\\) for the <a href=\"#X028183N00002\">power bound</a>. For \\(R\\ge65536\\), \\(X\\le P_a(R,X)\\) and \\(P_a(E_1(R),X)=P_{a+1}(R,X)\\). For \\(n\\le R\\) one has</p><div class=\"formula\">\\[4^{n^2}X,\\ X^n\\le P_1(R,X),\\qquad (E_1(R)X)^4\\le P_2(R,X).\\]</div>",
+    "proof": "<p>Write \\(Z=X+2\\). Since \\(E_a(R)\\ge R\\ge1\\), \\(X\\le Z^{E_a(R)}\\). The identity follows from <a href=\"#X026468N00009\">composition of scales</a>. As \\(4\\le Z^2\\), \\(4^{n^2}X\\le Z^{2n^2+1}\\). The <a href=\"#X026468N00035\">first scale step</a> bounds \\(2n^2+1\\) by \\(E_1(R)\\) using \\(n\\le R\\), and \\(X^n\\le Z^{E_1(R)}\\) as well. With \\(F=E_1(R)\\), \\(F\\le 2^F\\le Z^F\\) gives \\(FX\\le Z^{F+1}\\). The <a href=\"#X026468N00034\">next scale step</a> bounds \\(4(F+1)\\) by \\(E_2(R)\\).</p>"
+  },
+  {
+    "id": "X031273N00007",
+    "start": 87,
+    "end": 99,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.sc_part",
+    "kind": "Theorem",
+    "title": "A scale uniform through a given genus",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). Put \\(R(H)=A_5(A_5(H+99)!+999)\\). For every \\(H\\in\\mathbb N\\), \\(R(H)\\) is a <a href=\"#X028183N00042\">scale through genus</a> \\(H\\).</p>",
+    "proof": "<p>Set \\(z=A_5(H+99)\\). Then \\(z\\ge65536\\) by <a href=\"#X031273N00002\">the initial bound</a> and \\(R(H)\\ge z\\) by \\(z!\\ge z\\) and Ackermann growth. For \\(j\\le H\\), monotonicity gives \\(R(j)\\le R(H)\\), bounding the <a href=\"#X009288N00010\">level</a> followed by <a href=\"#X009288N00011\">its scale</a>. Also \\(j\\le z\\). The <a href=\"#X022798N00002\">reduction bound</a> \\(2(j+1)^2 4^j((2+2j^2 2^j)^j+1)\\) and \\(4j\\) have tower height at most 99 over \\(z\\), as each <a href=\"#X026468N00028\">sum</a> or <a href=\"#X026468N00027\">product</a> increases the maximum height by one and each <a href=\"#X026468N00029\">power</a> by two, starting at zero. Apply <a href=\"#X031273N00004\">factorial absorption</a> to each.</p>"
+  },
+  {
+    "id": "X031273N00008",
+    "start": 101,
+    "end": 118,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.tower_ack_five_factorial_le_ack_six",
+    "kind": "Theorem",
+    "title": "Controlling the ninety-ninth scale",
+    "body": "<p>Write \\(A_j(x)\\) for the Ackermann function at \\((j,x)\\). Put \\(R(H)=A_5(A_5(H+99)!+999)\\). With \\(H=32(g+1)^2\\) and \\(g\\in\\mathbb N\\), the <a href=\"#X024648N00002\">scale</a> satisfies \\(E(99,R(H))\\le A_6(g+9)\\).</p>",
+    "proof": "<p>Put \\(B_j=A_6(g+j)\\), so <a href=\"#X031273N00001\">the recursion</a> gives \\(B_{j+1}=A_5(B_j)\\). We have \\(B_0\\ge A_6(0)=A_5(1)\\ge65536\\) by <a href=\"#X031273N00002\">the initial bound</a>, and \\(g\\le B_0\\). By the elementary <a href=\"#X026468N00029\">power</a>, <a href=\"#X026468N00028\">sum</a> and <a href=\"#X026468N00027\">product</a> tower estimates, \\(H+99\\) has height at most 99 over \\(B_0\\), so <a href=\"#X031273N00003\">two steps</a> give \\(H+99\\le B_2\\). Hence \\(z=A_5(H+99)\\le B_3\\).</p><p>By the <a href=\"#X026468N00030\">factorial tower estimate</a> and addition, \\(z!+1197\\) has height at most three over \\(B_3\\), hence is at most \\(B_5\\) by <a href=\"#X031273N00003\">two steps</a>. Now <a href=\"#X031176N00005\">the scale estimate</a> gives \\(E(99,R(H))\\le A_5(z!+999+2\\cdot99)\\le B_6\\le B_9\\).</p>"
+  },
+  {
+    "id": "X031273N00009",
+    "start": 120,
+    "end": 125,
+    "name": "AbelianUniformBounds.P.LatticeNumericalBounds.part3",
+    "kind": "Theorem",
+    "title": "Choosing the genus scale",
+    "body": "<p>For natural arguments write \\(E_j(R)=E(j,R)\\) for the <a href=\"#X024648N00002\">scale</a> and \\(P_j(R,X)=(X+2)^{E_j(R)}\\) for the <a href=\"#X028183N00002\">power bound</a>. For every genus \\(g\\in\\mathbb N\\) there exists a <a href=\"#X028183N00042\">scale</a> \\(R\\) through genus \\(32(g+1)^2\\) such that \\(P_{99}(R,d)\\le (A_6(g+9)d)^{A_6(g+9)}\\) for every positive integer \\(d\\), where \\(A\\) is the Ackermann function.</p>",
+    "proof": "<p>Use the <a href=\"#X031273N00007\">explicit scale</a> with \\(H=32(g+1)^2\\). Write \\(B=A_6(g+9)\\ge A_5(1)\\ge65536\\). Then \\(d+2\\le Bd\\) since \\(d\\ge1\\), and \\(E_{99}(R)\\le B\\) by <a href=\"#X031273N00008\">the preceding bound</a>. Increasing the base and then the exponent yields the <a href=\"#X000254N00001\">claimed bound</a>.</p>"
+  },
+  {
+    "id": "X031273N00010",
+    "start": 129,
+    "end": 131,
+    "name": "AbelianUniformBounds.P.num",
+    "kind": "Theorem",
+    "title": "Numerical bounds for lattice systems",
+    "body": "<p>For natural arguments write \\(E_j(R)=E(j,R)\\) for the <a href=\"#X024648N00002\">scale</a> and \\(P_j(R,X)=(X+2)^{E_j(R)}\\) for the <a href=\"#X028183N00002\">power bound</a>. The <a href=\"#X029787N00023\">numerical bounds</a> hold. For \\(R\\ge65536\\), \\(a,b&lt;c\\) and \\(X\\le P_b(R,Y)\\) imply \\(P_a(R,X)\\le P_c(R,Y)\\). Also \\(X\\le P_a(R,X)\\), \\(P_a(E_1(R),X)=P_{a+1}(R,X)\\), and for \\(n\\le R\\) the quantities \\(4^{n^2}X,X^n\\) are bounded by \\(P_1(R,X)\\) and \\((E_1(R)X)^4\\) by \\(P_2(R,X)\\). For each \\(g\\) a scale \\(R\\) through genus \\(32(g+1)^2\\) gives \\(P_{99}(R,d)\\) at most the <a href=\"#X000254N00001\">uniform bound</a> for every \\(d&gt;0\\).</p>",
+    "proof": "<p>Combine <a href=\"#X031273N00005\">composition</a>, <a href=\"#X031273N00006\">the basic inequalities</a> and <a href=\"#X031273N00009\">the genus scale</a>, which respectively supply the three assertions.</p>"
+  }
+]
