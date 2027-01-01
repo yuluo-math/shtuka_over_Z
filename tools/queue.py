@@ -3,7 +3,7 @@
 
     python3 tools/queue.py --stats
     python3 tools/queue.py --volume 2 --limit 10
-    python3 tools/queue.py --section 2.2.1 --subsections 681-683 --json
+    python3 tools/queue.py --section 2.2.1 --subsections 841-843 --json
 """
 
 import argparse
