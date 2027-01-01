@@ -1,0 +1,632 @@
+[
+  {
+    "id": "X016424N00001",
+    "start": 23,
+    "end": 27,
+    "name": "AlgebraicGeometry.OModulePresheaf.sections_smul_comm",
+    "kind": "Theorem",
+    "title": "Commuting the two scalar actions",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(q:P\\to\\operatorname{Spec} A\\) a morphism, and \\(F\\) a module presheaf for \\(q\\). For any open \\(U\\subseteq P\\), \\(a\\in A\\), \\(b\\in\\mathcal O_P(U)\\) and \\(x\\in F(U)\\), one has \\(b(ax)=a(bx)\\).</p>",
+    "proof": "<p>In a <a href=\"#X009541N00017\">module presheaf</a> the base action factors through \\(A\\to\\mathcal O_P(U)\\) induced by \\(q\\). The image of \\(a\\) commutes with \\(b\\) in that ring, giving the assertion by associativity of its action.</p>"
+  },
+  {
+    "id": "X016424N00002",
+    "start": 31,
+    "end": 35,
+    "name": "AlgebraicGeometry.OModulePresheaf.FramesCompatible",
+    "kind": "Definition",
+    "title": "Compatibility of local frames in a given degree",
+    "body": "<p>Fix \\(\\iota:P\\to\\mathbf P^r_A\\), a map \\(q:P\\to\\operatorname{Spec}A\\) and a module presheaf \\(F\\) for \\(q\\). Write \\(U_j=\\iota^{-1}D_+(X_j)\\), \\(U_{jl}=U_j\\cap U_l\\), and \\(u_{jl}=\\iota^*(X_l/X_j)\\) for the <a href=\"#X014089N00006\">frame function</a> on \\(U_j\\). For \\(d\\ge0\\) a family \\(t_j\\in F(U_j)\\), \\(0\\le j\\le r\\), is compatible in degree \\(d\\) if for every \\(j,l\\)</p><div class=\"formula\">\\[t_j|_{U_{jl}}=(u_{jl}|_{U_{jl}})^d(t_l|_{U_{jl}}).\\]</div><p>This encodes the transition rule in the chosen frames of a twist.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00003",
+    "start": 39,
+    "end": 44,
+    "name": "AlgebraicGeometry.OModulePresheaf.framesCompatible_iff",
+    "kind": "Theorem",
+    "title": "Testing compatibility on all overlaps",
+    "body": "<p>For \\(d\\ge0\\) and sections \\(t_j\\in F(U_j)\\), compatibility in degree \\(d\\) is equivalent to \\(t_j=u_{jl}^{d}t_l\\) after restriction to \\(U_{jl}\\) for all \\(0\\le j,l\\le r\\).</p>",
+    "proof": "<p>These equalities are exactly the conditions in the <a href=\"#X016424N00002\">definition of compatibility</a>, in both directions.</p>"
+  },
+  {
+    "id": "X016424N00004",
+    "start": 46,
+    "end": 47,
+    "name": "AlgebraicGeometry.OModulePresheaf.FramesCompatible.zero",
+    "kind": "Theorem",
+    "title": "Compatibility of the zero family",
+    "body": "<p>For any module presheaf \\(F\\) and \\(d\\ge0\\), the zero family is <a href=\"#X016424N00002\">compatible</a> in degree \\(d\\).</p>",
+    "proof": "<p>Restrictions send zero to zero, and every \\(u_{jl}^d\\) acts on zero by zero, so both sides agree on each overlap.</p>"
+  },
+  {
+    "id": "X016424N00005",
+    "start": 49,
+    "end": 51,
+    "name": "AlgebraicGeometry.OModulePresheaf.FramesCompatible.add",
+    "kind": "Theorem",
+    "title": "Addition of compatible families",
+    "body": "<p>If \\(t,t'\\) are families for \\(F\\) compatible in the same degree \\(d\\ge0\\), then \\(t+t'\\) is compatible in degree \\(d\\).</p>",
+    "proof": "<p>On \\(U_{jl}\\) add the two <a href=\"#X016424N00003\">transition equations</a>. Additivity of restriction and distributivity give \\((t_j+t'_j)|_{U_{jl}}=(u_{jl}|_{U_{jl}})^d((t_l+t'_l)|_{U_{jl}})\\).</p>"
+  },
+  {
+    "id": "X016424N00006",
+    "start": 53,
+    "end": 55,
+    "name": "AlgebraicGeometry.OModulePresheaf.FramesCompatible.smul",
+    "kind": "Theorem",
+    "title": "Base multiples of compatible families",
+    "body": "<p>If \\(t\\) is compatible in degree \\(d\\ge0\\) for \\(F\\) and \\(a\\in A\\), then \\(at\\) is compatible in degree \\(d\\).</p>",
+    "proof": "<p>Restrict \\(at_j\\) to an overlap, using \\(A\\)-linearity. The <a href=\"#X016424N00003\">transition equation</a> replaces \\(t_j\\) there by \\(u_{jl}^d t_l\\). The <a href=\"#X016424N00001\">scalar commutation rule</a> turns \\(a(u_{jl}^dt_l)\\) into \\(u_{jl}^d(at_l)\\).</p>"
+  },
+  {
+    "id": "X016424N00007",
+    "start": 57,
+    "end": 63,
+    "name": "AlgebraicGeometry.OModulePresheaf.FramesCompatible.frameUnit_smul",
+    "kind": "Theorem",
+    "title": "A coordinate raises the frame degree",
+    "body": "<p>For \\(t\\) compatible in degree \\(d\\ge0\\) and \\(0\\le b\\le r\\), the family \\(j\\mapsto u_{jb}t_j\\) is compatible in degree \\(d+1\\).</p>",
+    "proof": "<p>On \\(U_{jl}\\) suppress restrictions, which <a href=\"#X016551N00003\">respect scalar multiples</a>. The <a href=\"#X016424N00003\">transition rule</a> gives \\(u_{jb}t_j=u_{jb}u_{jl}^dt_l\\). By the <a href=\"#X014089N00036\">frame identity</a>, \\(u_{jb}=u_{jl}u_{lb}\\), yielding \\(u_{jl}^{d+1}(u_{lb}t_l)\\).</p>"
+  },
+  {
+    "id": "X016424N00008",
+    "start": 71,
+    "end": 71,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames",
+    "kind": "Definition",
+    "title": "The ambient module of frame families",
+    "body": "<p>Given \\(\\iota:P\\to\\mathbf P^r_A\\), \\(q:P\\to\\operatorname{Spec}A\\) and module presheaves \\(G_k\\) for \\(q\\), \\(k\\ge0\\), let \\(\\mathcal F\\) consist of all arrays \\(f_{e,k,j}\\in G_k(U_j)\\) for \\(e\\in\\mathbb Z,\\ k\\in\\mathbb N,\\ 0\\le j\\le r\\), using the <a href=\"#X016424N00002\">pulled back charts</a>. This full product keeps degree, level and chart separate. Compatibility and support conditions will specify its homogeneous parts.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00009",
+    "start": 73,
+    "end": 74,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup",
+    "kind": "Instance",
+    "title": "The abelian group of frame families",
+    "body": "<p>Give the <a href=\"#X016424N00008\">ambient product</a> \\(\\mathcal F\\) componentwise addition, zero and negation. These make it an abelian group.</p>",
+    "proof": "<p>For each \\(e,k,j\\) the corresponding sections form the abelian group \\(G_k(U_j)\\). The group laws and commutativity hold on each component and hence for the product.</p>"
+  },
+  {
+    "id": "X016424N00010",
+    "start": 76,
+    "end": 77,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.module",
+    "kind": "Instance",
+    "title": "Base module structure on arrays",
+    "body": "<p>Give \\(\\mathcal F\\) the \\(A\\)-module structure in which each \\(a\\in A\\) acts on every \\(G_k(U_j)\\) by the base action.</p>",
+    "proof": "<p>The unit, associativity and distributive laws hold in each \\(G_k(U_j)\\) and therefore in their <a href=\"#X016424N00008\">product</a> with its <a href=\"#X016424N00009\">pointwise group law</a>.</p>"
+  },
+  {
+    "id": "X016424N00011",
+    "start": 81,
+    "end": 81,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.zero_apply",
+    "kind": "Theorem",
+    "title": "Entries of the zero array",
+    "body": "<p>For \\(e\\in\\mathbb Z,\\ k\\ge0,\\ 0\\le j\\le r\\), the zero of \\(\\mathcal F\\) satisfies \\(0_{e,k,j}=0\\in G_k(U_j)\\).</p>",
+    "proof": "<p>The zero of the <a href=\"#X016424N00009\">product group</a> is the family of the component zeros.</p>"
+  },
+  {
+    "id": "X016424N00012",
+    "start": 83,
+    "end": 84,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.add_apply",
+    "kind": "Theorem",
+    "title": "Entries of a sum",
+    "body": "<p>For \\(f,g\\in\\mathcal F\\) and every degree, level and chart, \\((f+g)_{e,k,j}=f_{e,k,j}+g_{e,k,j}\\).</p>",
+    "proof": "<p>Evaluate the <a href=\"#X016424N00009\">product addition</a> at the indicated triple.</p>"
+  },
+  {
+    "id": "X016424N00013",
+    "start": 86,
+    "end": 87,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.neg_apply",
+    "kind": "Theorem",
+    "title": "Entries of a negative",
+    "body": "<p>For \\(f\\in\\mathcal F\\) and all \\(e,k,j\\), one has \\((-f)_{e,k,j}=-f_{e,k,j}\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00009\">product inverse</a> is formed using the additive inverse in each \\(G_k(U_j)\\).</p>"
+  },
+  {
+    "id": "X016424N00014",
+    "start": 89,
+    "end": 90,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.sub_apply",
+    "kind": "Theorem",
+    "title": "Entries of a difference",
+    "body": "<p>For \\(f,g\\in\\mathcal F\\) and all \\(e,k,j\\), one has \\((f-g)_{e,k,j}=f_{e,k,j}-g_{e,k,j}\\).</p>",
+    "proof": "<p>Write the difference as \\(f+(-g)\\) and use the formulas for <a href=\"#X016424N00012\">addition</a> and <a href=\"#X016424N00013\">negation</a>.</p>"
+  },
+  {
+    "id": "X016424N00015",
+    "start": 92,
+    "end": 93,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.smul_apply",
+    "kind": "Theorem",
+    "title": "Entries of a base multiple",
+    "body": "<p>For \\(a\\in A,\\ f\\in\\mathcal F\\) and every \\(e,k,j\\), one has \\((af)_{e,k,j}=a f_{e,k,j}\\).</p>",
+    "proof": "<p>This is the action at the specified component of the <a href=\"#X016424N00010\">product module</a>.</p>"
+  },
+  {
+    "id": "X016424N00016",
+    "start": 95,
+    "end": 96,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.ext",
+    "kind": "Theorem",
+    "title": "Determination by all entries",
+    "body": "<p>If \\(f,g\\in\\mathcal F\\) satisfy \\(f_{e,k,j}=g_{e,k,j}\\) for every \\(e\\in\\mathbb Z,\\ k\\ge0\\) and \\(0\\le j\\le r\\), then \\(f=g\\).</p>",
+    "proof": "<p>For fixed \\(e,k\\), equality on all charts identifies the two chart families. Varying \\(k\\) then identifies the level families in each degree. Equality for every degree gives equality in the <a href=\"#X016424N00008\">full product</a>.</p>"
+  },
+  {
+    "id": "X016424N00017",
+    "start": 100,
+    "end": 107,
+    "name": "AlgebraicGeometry.OModulePresheaf.xEnd",
+    "kind": "Definition",
+    "title": "Coordinate endomorphisms on arrays",
+    "body": "<p>For \\(0\\le l\\le r\\), define the \\(A\\)-linear endomorphism \\(T_l\\) of \\(\\mathcal F\\) by \\((T_l f)_{e,k,j}=u_{jl}f_{e-1,k,j}\\). It combines a degree shift with multiplication by a frame function.</p>",
+    "proof": "<p>At every entry multiplication by \\(u_{jl}\\) distributes over sums and <a href=\"#X016424N00001\">commutes with base scalars</a>. Thus \\(T_l\\) is additive and \\(A\\)-linear by <a href=\"#X016424N00016\">determination by entries</a>.</p>"
+  },
+  {
+    "id": "X016424N00018",
+    "start": 109,
+    "end": 110,
+    "name": "AlgebraicGeometry.OModulePresheaf.xEnd_apply",
+    "kind": "Theorem",
+    "title": "Evaluating a coordinate endomorphism",
+    "body": "<p>For \\(f\\in\\mathcal F\\), \\(e\\in\\mathbb Z,\\ k\\ge0\\) and \\(0\\le j,l\\le r\\), one has \\((T_lf)_{e,k,j}=u_{jl}f_{e-1,k,j}\\).</p>",
+    "proof": "<p>At fixed output indices the <a href=\"#X016424N00017\">coordinate operator</a> reads the preceding degree of the same level and chart and multiplies by the indicated ratio.</p>"
+  },
+  {
+    "id": "X016424N00019",
+    "start": 112,
+    "end": 114,
+    "name": "AlgebraicGeometry.OModulePresheaf.xEnd_comm",
+    "kind": "Theorem",
+    "title": "Commuting coordinate shifts",
+    "body": "<p>For all \\(0\\le l,l'\\le r\\), \\(T_l\\circ T_{l'}=T_{l'}\\circ T_l\\) on \\(\\mathcal F\\).</p>",
+    "proof": "<p>Twice applying the <a href=\"#X016424N00018\">entry formula</a> gives \\(u_{jl}u_{jl'} f_{e-2,k,j}\\) for the first composite and the same expression with the factors reversed for the second. The chart ring is commutative, so all entries agree.</p>"
+  },
+  {
+    "id": "X016424N00020",
+    "start": 116,
+    "end": 118,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem",
+    "kind": "Definition",
+    "title": "Homogeneous arrays of frame sections",
+    "body": "<p>Write \\(f_e=(f_{e,k,j})_{k,j}\\) and \\(f_{e,k}=(f_{e,k,j})_j\\) for slices of an <a href=\"#X016424N00008\">array</a>. For \\(e\\in\\mathbb Z\\), call \\(f\\) homogeneous of degree \\(e\\) if \\(f_b=0\\) for all \\(b\\ne e\\), and \\(f_e=0\\) when \\(e&lt;0\\). For \\(e\\ge0\\) require each \\(f_{e,k}\\) to be <a href=\"#X016424N00002\">compatible in degree</a> \\(e\\) for \\(G_k\\). In every case require \\(\\{k\\mid f_{e,k}\\ne0\\}\\) finite. This selects finite sums over levels within a single twist.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00021",
+    "start": 122,
+    "end": 125,
+    "name": "AlgebraicGeometry.OModulePresheaf.isHomogeneousElem_iff",
+    "kind": "Theorem",
+    "title": "A criterion for homogeneity in the ambient product",
+    "body": "<p>For \\(f\\in\\mathcal F\\) and \\(e\\in\\mathbb Z\\), homogeneity in degree \\(e\\) is equivalent to the conjunction of \\(f_b=0\\) for \\(b\\ne e\\), \\(f_e=0\\) if \\(e&lt;0\\), degree \\(e\\) frame compatibility of every \\(f_{e,k}\\) if \\(e\\ge0\\), and finiteness of \\(\\{k\\mid f_{e,k}\\ne0\\}\\).</p>",
+    "proof": "<p>Expanding the <a href=\"#X016424N00020\">homogeneity conditions</a> gives exactly the four assertions. Conversely they impose every condition in the definition.</p>"
+  },
+  {
+    "id": "X016424N00022",
+    "start": 127,
+    "end": 128,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.zero",
+    "kind": "Theorem",
+    "title": "Zero belongs to every homogeneous part",
+    "body": "<p>The zero array in \\(\\mathcal F\\) is homogeneous of degree \\(e\\) for each \\(e\\in\\mathbb Z\\).</p>",
+    "proof": "<p>All slices vanish. Its level support is empty, and the <a href=\"#X016424N00004\">zero family is compatible</a> at every nonnegative degree. This verifies the <a href=\"#X016424N00021\">four conditions</a>.</p>"
+  },
+  {
+    "id": "X016424N00023",
+    "start": 130,
+    "end": 141,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.add",
+    "kind": "Theorem",
+    "title": "Addition within a homogeneous part",
+    "body": "<p>If \\(f,g\\in\\mathcal F\\) are homogeneous of the same degree \\(e\\in\\mathbb Z\\), so is \\(f+g\\).</p>",
+    "proof": "<p>The required zero slices of both arrays remain zero after addition. When \\(e\\ge0\\), compatibility is <a href=\"#X016424N00005\">closed under addition</a> at every level. The sum vanishes wherever both summands vanish, so its level support lies in the union of two finite sets. These are all <a href=\"#X016424N00021\">homogeneity tests</a>.</p>"
+  },
+  {
+    "id": "X016424N00024",
+    "start": 143,
+    "end": 152,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.smul",
+    "kind": "Theorem",
+    "title": "Homogeneity under multiplication by the base",
+    "body": "<p>If \\(f\\in\\mathcal F\\) is homogeneous of degree \\(e\\in\\mathbb Z\\) and \\(a\\in A\\), then \\(af\\) is homogeneous of degree \\(e\\).</p>",
+    "proof": "<p>Base multiplication preserves every required vanishing and cannot enlarge the finite level support. At nonnegative degree the <a href=\"#X016424N00006\">scalar compatibility rule</a> gives the transition equations for \\(af\\) at each level.</p>"
+  },
+  {
+    "id": "X016424N00025",
+    "start": 154,
+    "end": 176,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.xEnd",
+    "kind": "Theorem",
+    "title": "Effect of coordinate operators on homogeneous parts",
+    "body": "<p>For \\(e\\in\\mathbb Z\\), \\(f\\) homogeneous of degree \\(e\\) and \\(0\\le l\\le r\\), the array \\(T_lf\\) is homogeneous of degree \\(e+1\\).</p>",
+    "proof": "<p>By the <a href=\"#X016424N00018\">entry formula</a>, a slice in degree \\(b\\ne e+1\\) reads a zero slice in degree \\(b-1\\ne e\\). If \\(e&lt;0\\), \\(f\\) is zero everywhere, so <a href=\"#X016424N00022\">zero homogeneity</a> covers even \\(e=-1\\). If \\(e\\ge0\\), the new slice in degree \\(e+1\\) is compatible by <a href=\"#X016424N00007\">raising the frame degree</a> at each level. A zero level remains zero under chartwise multiplication, so level support stays finite.</p>"
+  },
+  {
+    "id": "X016424N00026",
+    "start": 180,
+    "end": 183,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.single",
+    "kind": "Definition",
+    "title": "Insertion at one degree and level",
+    "body": "<p>Given \\(e\\in\\mathbb Z,\\ k\\ge0\\) and \\(t=(t_j)_j\\) with \\(t_j\\in G_k(U_j)\\), define \\(S_{e,k}(t)\\) in the <a href=\"#X016424N00008\">ambient product</a> by placing \\(t\\) at degree \\(e\\) and level \\(k\\), and the zero chart family at every other pair. This embeds a single chart family without imposing transition equations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00027",
+    "start": 187,
+    "end": 189,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.single_apply_self",
+    "kind": "Theorem",
+    "title": "Evaluation at the insertion indices",
+    "body": "<p>For \\(e\\in\\mathbb Z,\\ k\\ge0\\) and any family \\(t\\) of \\(G_k\\)-sections on the charts, \\((S_{e,k}(t))_{e,k}=t\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00026\">insertion</a> selects the prescribed degree, and at level \\(k\\) it returns the entire family \\(t\\).</p>"
+  },
+  {
+    "id": "X016424N00028",
+    "start": 191,
+    "end": 194,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.single_apply_of_ne_degree",
+    "kind": "Theorem",
+    "title": "Vanishing away from the insertion degree",
+    "body": "<p>If \\(b,e\\in\\mathbb Z\\) and \\(b\\ne e\\), then for any \\(k\\ge0\\) and any \\(G_k\\)-chart family \\(t\\), the degree \\(b\\) slice of \\(S_{e,k}(t)\\) is zero.</p>",
+    "proof": "<p>The <a href=\"#X016424N00026\">insertion rule</a> assigns the zero array of levels to each degree other than \\(e\\).</p>"
+  },
+  {
+    "id": "X016424N00029",
+    "start": 196,
+    "end": 202,
+    "name": "AlgebraicGeometry.OModulePresheaf.FamilyFrames.single_apply_of_ne_level",
+    "kind": "Theorem",
+    "title": "Vanishing away from the insertion level",
+    "body": "<p>For \\(b,e\\in\\mathbb Z\\), \\(h,k\\ge0\\) with \\(h\\ne k\\) and a \\(G_k\\)-chart family \\(t\\), one has \\((S_{e,k}(t))_{b,h}=0\\).</p>",
+    "proof": "<p>For \\(b\\ne e\\) this follows from <a href=\"#X016424N00028\">degree vanishing</a>. When \\(b=e\\), the <a href=\"#X016424N00026\">insertion</a> is supported only at level \\(k\\).</p>"
+  },
+  {
+    "id": "X016424N00030",
+    "start": 204,
+    "end": 224,
+    "name": "AlgebraicGeometry.OModulePresheaf.isHomogeneousElem_single_iff",
+    "kind": "Theorem",
+    "title": "When an inserted family is homogeneous",
+    "body": "<p>For \\(e\\in\\mathbb Z,\\ k\\ge0\\) and a \\(G_k\\)-chart family \\(t\\), \\(S_{e,k}(t)\\) is homogeneous of degree \\(e\\) if and only if \\(t=0\\) when \\(e&lt;0\\) and \\(t\\) is compatible in degree \\(e\\) when \\(e\\ge0\\).</p>",
+    "proof": "<p>If the array is homogeneous, <a href=\"#X016424N00027\">evaluation at the insertion</a> gives the required condition from the <a href=\"#X016424N00021\">homogeneity criterion</a>. Conversely all <a href=\"#X016424N00028\">other degrees vanish</a>, and <a href=\"#X016424N00029\">other levels vanish</a>, so the support is contained in \\(\\{k\\}\\). Outside \\(k\\) compatibility follows from <a href=\"#X016424N00004\">zero compatibility</a>. At \\(k\\) the assumed vanishing or transition equation is precisely what remains.</p>"
+  },
+  {
+    "id": "X016424N00031",
+    "start": 233,
+    "end": 234,
+    "name": "AlgebraicGeometry.OModulePresheaf.framesChart",
+    "kind": "Notation",
+    "title": "Affine charts for level maps",
+    "body": "<p>Now assume \\(\\iota:P\\to\\mathbf P^r_A\\) affine. For \\(0\\le j\\le r\\) use \\(U_j=\\iota^{-1}D_+(X_j)\\) as an affine open on which to evaluate affine homomorphisms. This is the <a href=\"#X014089N00065\">affine preimage of a chart</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00032",
+    "start": 236,
+    "end": 237,
+    "name": "AlgebraicGeometry.OModulePresheaf.framesOverlap",
+    "kind": "Notation",
+    "title": "Affine overlaps for level maps",
+    "body": "<p>For affine \\(\\iota:P\\to\\mathbf P^r_A\\) and indices \\(j,l\\), regard \\(U_{jl}=\\iota^{-1}D_+(X_j X_l)\\) as an <a href=\"#X014089N00066\">affine overlap</a>. Its inclusions into the two charts allow comparison of affine homomorphisms after restriction.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00033",
+    "start": 239,
+    "end": 242,
+    "name": "AlgebraicGeometry.OModulePresheaf.ySucc",
+    "kind": "Definition",
+    "title": "Shifting the level of a slice",
+    "body": "<p>Fix affine \\(\\iota\\) and module presheaves \\(G_k\\) for \\(q:P\\to\\operatorname{Spec} A\\). For \\(0\\le m&lt;s\\) and \\(k\\ge0\\) let \\(\\theta_{m,k}:G_k\\to G_{k+1}\\) be <a href=\"#X011873N00006\">affine homomorphisms</a>. Given \\(f\\in\\mathcal F\\) and \\(e\\in\\mathbb Z\\), form a slice \\(B_m(f,e)\\) by setting its level zero entries to zero and its level \\(k+1\\) entry on \\(U_j\\) to \\(\\theta_{m,k,U_j}(f_{e,k,j})\\). This advances the presheaf index without changing the twist.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00034",
+    "start": 244,
+    "end": 244,
+    "name": "AlgebraicGeometry.OModulePresheaf.ySucc_zero",
+    "kind": "Theorem",
+    "title": "Initial level of a shifted slice",
+    "body": "<p>For \\(m&lt;s\\), \\(f\\in\\mathcal F\\), \\(e\\in\\mathbb Z\\) and every chart \\(j\\), \\(B_m(f,e)_{0,j}=0\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00033\">shift of a slice</a> assigns zero at level zero, which has no preceding natural level.</p>"
+  },
+  {
+    "id": "X016424N00035",
+    "start": 246,
+    "end": 247,
+    "name": "AlgebraicGeometry.OModulePresheaf.ySucc_succ",
+    "kind": "Theorem",
+    "title": "Successor levels of a shifted slice",
+    "body": "<p>For \\(m&lt;s\\), \\(f\\in\\mathcal F\\), \\(e\\in\\mathbb Z,\\ k\\ge0\\) and every \\(j\\), \\(B_m(f,e)_{k+1,j}=\\theta_{m,k,U_j}(f_{e,k,j})\\).</p>",
+    "proof": "<p>In the <a href=\"#X016424N00033\">slice definition</a> the successor case uses the affine map from level \\(k\\) on chart \\(U_j\\).</p>"
+  },
+  {
+    "id": "X016424N00036",
+    "start": 249,
+    "end": 260,
+    "name": "AlgebraicGeometry.OModulePresheaf.yEnd",
+    "kind": "Definition",
+    "title": "Level endomorphisms of the array module",
+    "body": "<p>For each \\(0\\le m&lt;s\\) define the endomorphism \\(Y_m\\) of \\(\\mathcal F\\) by \\((Y_m f)_e=B_m(f,e)\\) at every \\(e\\in\\mathbb Z\\). This assembles the <a href=\"#X016424N00033\">level shifts</a> into an \\(A\\)-linear map.</p>",
+    "proof": "<p>At <a href=\"#X016424N00034\">level zero</a> both linearity identities reduce to zero identities. At <a href=\"#X016424N00035\">successor levels</a> they follow from additivity and \\(A\\)-linearity of \\(\\theta_{m,k,U_j}\\). Equality of arrays is <a href=\"#X016424N00016\">componentwise</a>.</p>"
+  },
+  {
+    "id": "X016424N00037",
+    "start": 262,
+    "end": 262,
+    "name": "AlgebraicGeometry.OModulePresheaf.yEnd_apply_zero",
+    "kind": "Theorem",
+    "title": "The level operator at level zero",
+    "body": "<p>For every \\(m&lt;s\\), \\(f\\in\\mathcal F\\), \\(e\\in\\mathbb Z\\) and chart \\(j\\), \\((Y_m f)_{e,0,j}=0\\).</p>",
+    "proof": "<p>Its degree \\(e\\) slice is \\(B_m(f,e)\\), whose <a href=\"#X016424N00034\">initial level</a> is zero.</p>"
+  },
+  {
+    "id": "X016424N00038",
+    "start": 264,
+    "end": 265,
+    "name": "AlgebraicGeometry.OModulePresheaf.yEnd_apply_succ",
+    "kind": "Theorem",
+    "title": "The level operator at a successor",
+    "body": "<p>For every \\(m&lt;s\\), \\(f\\in\\mathcal F\\), \\(e\\in\\mathbb Z,\\ k\\ge0\\) and chart \\(j\\), \\((Y_mf)_{e,k+1,j}=\\theta_{m,k,U_j}(f_{e,k,j})\\).</p>",
+    "proof": "<p>Evaluate the <a href=\"#X016424N00036\">level endomorphism</a> at degree \\(e\\) and use its <a href=\"#X016424N00035\">successor formula</a>.</p>"
+  },
+  {
+    "id": "X016424N00039",
+    "start": 267,
+    "end": 271,
+    "name": "AlgebraicGeometry.OModulePresheaf.xEnd_comp_yEnd",
+    "kind": "Theorem",
+    "title": "Coordinate and level operators commute",
+    "body": "<p>For \\(0\\le l\\le r\\) and \\(0\\le m&lt;s\\), one has \\(T_lY_m=Y_mT_l\\) on \\(\\mathcal F\\).</p>",
+    "proof": "<p>At level zero both composites vanish by the <a href=\"#X016424N00037\">zero formula</a>. At level \\(k+1\\) use the <a href=\"#X016424N00018\">coordinate</a> and <a href=\"#X016424N00038\">level</a> formulas. With \\(x=f_{e-1,k,j}\\) the two entries are \\(u_{jl}\\theta_{m,k,U_j}(x)\\) and \\(\\theta_{m,k,U_j}(u_{jl}x)\\). They agree by \\(\\mathcal O_P(U_j)\\)-linearity of the affine homomorphism.</p>"
+  },
+  {
+    "id": "X016424N00040",
+    "start": 273,
+    "end": 275,
+    "name": "AlgebraicGeometry.OModulePresheaf.YComm",
+    "kind": "Definition",
+    "title": "Commutation condition on the level maps",
+    "body": "<p>For a sequence of module presheaves \\(G_k\\) and affine homomorphisms \\(\\theta_{m,k}:G_k\\to G_{k+1}\\) for \\(0\\le m&lt;s\\), impose the following condition to obtain commuting operators. For all \\(m,m'&lt;s,\\ k\\ge0\\), every affine \\(U\\subseteq P\\) and \\(x\\in G_k(U)\\), require \\(\\theta_{m,k+1,U}(\\theta_{m',k,U}(x))=\\theta_{m',k+1,U}(\\theta_{m,k,U}(x))\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016424N00041",
+    "start": 279,
+    "end": 280,
+    "name": "AlgebraicGeometry.OModulePresheaf.yComm_iff",
+    "kind": "Theorem",
+    "title": "Pointwise form of level commutation",
+    "body": "<p>The <a href=\"#X016424N00040\">commutation condition</a> holds if and only if for all \\(m,m'&lt;s\\), \\(k\\ge0\\), affine \\(U\\) and \\(x\\in G_k(U)\\) the two length two composites to \\(G_{k+2}(U)\\), in orders \\(m',m\\) and \\(m,m'\\), agree on \\(x\\).</p>",
+    "proof": "<p>In either order the first map has source \\(G_k\\) and the second has source \\(G_{k+1}\\). Writing out their values gives the defining equality for each choice of indices and section, proving both directions.</p>"
+  },
+  {
+    "id": "X016424N00042",
+    "start": 282,
+    "end": 289,
+    "name": "AlgebraicGeometry.OModulePresheaf.yEnd_comm",
+    "kind": "Theorem",
+    "title": "Commuting endomorphisms from commuting level maps",
+    "body": "<p>Assume the <a href=\"#X016424N00040\">level maps commute</a> and \\(\\iota\\) is affine. Then \\(Y_mY_{m'}=Y_{m'}Y_m\\) for every \\(m,m'&lt;s\\).</p>",
+    "proof": "<p>Compare the entries of both composites. At level zero both vanish by the <a href=\"#X016424N00037\">initial formula</a>. At level one the outer transitions send a zero inner entry to zero. At level \\(k+2\\), applying the <a href=\"#X016424N00038\">successor formula</a> twice gives the two composites in the hypothesis at \\(U_j\\) on \\(f_{e,k,j}\\), hence equal entries.</p>"
+  },
+  {
+    "id": "X016424N00043",
+    "start": 291,
+    "end": 293,
+    "name": "AlgebraicGeometry.OModulePresheaf.yEnd_mul_comm",
+    "kind": "Theorem",
+    "title": "Commutativity in the endomorphism algebra",
+    "body": "<p>Under the <a href=\"#X016424N00040\">commutation condition</a>, \\(Y_mY_{m'}=Y_{m'}Y_m\\) in \\(\\operatorname{End}_A(\\mathcal F)\\) for all \\(m,m'&lt;s\\).</p>",
+    "proof": "<p>The product in this algebra is composition, so the equality follows from <a href=\"#X016424N00042\">commutation of the two compositions</a>.</p>"
+  },
+  {
+    "id": "X016424N00044",
+    "start": 299,
+    "end": 304,
+    "name": "AlgebraicGeometry.OModulePresheaf.polyEnd",
+    "kind": "Definition",
+    "title": "Evaluating polynomials in level operators",
+    "body": "<p>Assume \\(\\iota:P\\to\\mathbf P^r_A\\) affine and the <a href=\"#X016424N00040\">level commutation condition</a>. For \\(B=A[Z_0,\\ldots,Z_{s-1}]\\), the polynomial algebra in \\(s\\) variables, define \\(\\alpha:B\\to\\operatorname{End}_A(\\mathcal F)\\) by evaluation at \\(Z_m=Y_m\\). This gives a single coefficient algebra for the level maps.</p>",
+    "proof": "<p>The <a href=\"#X016424N00043\">level endomorphisms commute</a>, and scalar endomorphisms are central. Hence the \\(A\\)-subalgebra generated by the \\(Y_m\\) is commutative, since sums of products of these generators and scalars commute. Evaluate the polynomial algebra in this subalgebra by its universal property, then include it into the full endomorphism algebra.</p>"
+  },
+  {
+    "id": "X016424N00045",
+    "start": 306,
+    "end": 307,
+    "name": "AlgebraicGeometry.OModulePresheaf.polyEnd_X",
+    "kind": "Theorem",
+    "title": "Value of a polynomial generator",
+    "body": "<p>Under <a href=\"#X016424N00040\">commutation of the level maps</a>, \\(\\alpha(Z_m)=Y_m\\) for each \\(0\\le m&lt;s\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00044\">evaluation homomorphism</a> sends the variable to its specified generator in the commutative subalgebra. Inclusion gives the endomorphism \\(Y_m\\) itself.</p>"
+  },
+  {
+    "id": "X016424N00046",
+    "start": 309,
+    "end": 310,
+    "name": "AlgebraicGeometry.OModulePresheaf.polyEnd_C",
+    "kind": "Theorem",
+    "title": "Evaluation of constant polynomials",
+    "body": "<p>Assume <a href=\"#X016424N00040\">level commutation</a>. For \\(a\\in A\\) write \\(C(a)\\) for its constant polynomial. Then \\(\\alpha(C(a))(f)=af\\) for every \\(f\\in\\mathcal F\\).</p>",
+    "proof": "<p>As an \\(A\\)-algebra homomorphism, <a href=\"#X016424N00044\">evaluation</a> takes the structure map of \\(B\\) to that of \\(\\operatorname{End}_A(\\mathcal F)\\), where \\(a\\) acts by scalar multiplication.</p>"
+  },
+  {
+    "id": "X016424N00047",
+    "start": 312,
+    "end": 313,
+    "name": "AlgebraicGeometry.OModulePresheaf.polyModule",
+    "kind": "Definition",
+    "title": "The polynomial module of frame arrays",
+    "body": "<p>Given the <a href=\"#X016424N00040\">level commutation condition</a>, use the <a href=\"#X016424N00044\">evaluation map</a> to give \\(\\mathcal F\\) a module structure over \\(B=A[Z_0,\\ldots,Z_{s-1}]\\). Define \\(p\\cdot f=\\alpha(p)(f)\\).</p>",
+    "proof": "<p>Each \\(\\alpha(p)\\) is additive. The identities \\(\\alpha(1)=1,\\ \\alpha(p+p')=\\alpha(p)+\\alpha(p')\\) and \\(\\alpha(pp')=\\alpha(p)\\circ\\alpha(p')\\) give the unit, distributive and associative action laws.</p>"
+  },
+  {
+    "id": "X016424N00048",
+    "start": 315,
+    "end": 316,
+    "name": "AlgebraicGeometry.OModulePresheaf.polyModule_smul_def",
+    "kind": "Theorem",
+    "title": "Polynomial action by evaluation",
+    "body": "<p>In the <a href=\"#X016424N00047\">polynomial module</a> for commuting level maps, \\(p\\cdot f=\\alpha(p)(f)\\) for every \\(p\\in B\\) and \\(f\\in\\mathcal F\\).</p>",
+    "proof": "<p>The action is defined by first mapping the polynomial to its endomorphism and then applying that endomorphism to \\(f\\).</p>"
+  },
+  {
+    "id": "X016424N00049",
+    "start": 318,
+    "end": 325,
+    "name": "AlgebraicGeometry.OModulePresheaf.xEnd_polyEnd",
+    "kind": "Theorem",
+    "title": "Coordinate operators are polynomial linear",
+    "body": "<p>With the <a href=\"#X016424N00040\">commutation condition</a>, for \\(0\\le l\\le r\\), every \\(p\\in B\\) and \\(f\\in\\mathcal F\\), one has \\(T_l(\\alpha(p)f)=\\alpha(p)(T_l f)\\).</p>",
+    "proof": "<p>Induct on polynomials, proving the identity for every input array. For constants use <a href=\"#X016424N00046\">constant evaluation</a> and \\(A\\)-linearity of \\(T_l\\). For sums use additivity of both \\(T_l\\) and \\(\\alpha\\). If the identity holds for \\(p\\), then \\(\\alpha(p Z_m)=\\alpha(p)Y_m\\) by <a href=\"#X016424N00045\">variable evaluation</a>. Apply the induction hypothesis to \\(Y_m f\\) and then <a href=\"#X016424N00039\">mixed commutation</a> to move \\(T_l\\) through \\(Y_m\\). Constants, sums and multiplication by variables produce all polynomials.</p>"
+  },
+  {
+    "id": "X016424N00050",
+    "start": 329,
+    "end": 357,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.yEnd",
+    "kind": "Theorem",
+    "title": "Level shifts preserve the frame degree",
+    "body": "<p>Let \\(\\iota\\) be affine. If \\(f\\) is homogeneous of degree \\(e\\in\\mathbb Z\\), then \\(Y_m f\\) is homogeneous of degree \\(e\\) for each \\(m&lt;s\\), for any collection of affine level maps.</p>",
+    "proof": "<p>The <a href=\"#X016424N00037\">initial entry</a> is zero. Each <a href=\"#X016424N00038\">successor entry</a> is the image of a section in the same degree, and all level maps preserve zero. Thus the required vanishing holds away from \\(e\\) and also at \\(e\\) if it is negative. The support in degree \\(e\\) is contained in the image of the old finite support under \\(k\\mapsto k+1\\).</p><p>For \\(e\\ge0\\), level zero satisfies <a href=\"#X016424N00004\">zero compatibility</a>. At level \\(k+1\\) use naturality of the <a href=\"#X011873N00006\">affine homomorphism</a> from both <a href=\"#X016424N00031\">affine charts</a> to their <a href=\"#X016424N00032\">affine overlap</a>. The restricted entries are the images under \\(\\theta_{m,k,U_{jl}}\\) of the original restrictions. These differ by the prescribed factor \\(u_{jl}^e\\), which passes through the map by linearity over the overlap ring. This proves the transition equation.</p>"
+  },
+  {
+    "id": "X016424N00051",
+    "start": 359,
+    "end": 364,
+    "name": "AlgebraicGeometry.OModulePresheaf.IsHomogeneousElem.polyEnd",
+    "kind": "Theorem",
+    "title": "Preservation of homogeneous parts by polynomials",
+    "body": "<p>Assume the <a href=\"#X016424N00040\">level maps commute</a>. For every \\(p\\in B\\) and \\(f\\) homogeneous of degree \\(e\\in\\mathbb Z\\), the array \\(\\alpha(p)f\\) is homogeneous of degree \\(e\\).</p>",
+    "proof": "<p>Induct on \\(p\\) with the assertion quantified over all homogeneous inputs of degree \\(e\\). By <a href=\"#X016424N00046\">constant evaluation</a> and <a href=\"#X016424N00024\">base stability</a> it holds for constants. Sums follow from <a href=\"#X016424N00023\">additive stability</a>. For \\(pZ_m\\) apply the assertion for \\(p\\) to the <a href=\"#X016424N00050\">homogeneous array</a> \\(Y_mf\\), since \\(\\alpha(pZ_m)f=\\alpha(p)(Y_m f)\\) by <a href=\"#X016424N00045\">variable evaluation</a>. These operations generate the polynomial algebra.</p>"
+  },
+  {
+    "id": "X016424N00052",
+    "start": 368,
+    "end": 381,
+    "name": "AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule",
+    "kind": "Definition",
+    "title": "The graded module of frame families",
+    "body": "<p>Let \\(A\\) be commutative, \\(\\iota:P\\to\\mathbf P^r_A\\) affine and \\(G_k\\) module presheaves for \\(q:P\\to\\operatorname{Spec}A\\). Suppose the affine homomorphisms \\(\\theta_{m,k}:G_k\\to G_{k+1}\\), \\(0\\le m&lt;s,\\ k\\ge0\\), satisfy the <a href=\"#X016424N00040\">commutation condition</a>. For \\(B=A[Z_0,\\ldots,Z_{s-1}]\\) form a <a href=\"#X004320N00001\">graded module for projective Čech theory</a> \\(D\\). Its ambient \\(B\\)-module is the <a href=\"#X016424N00047\">polynomial module</a> \\(\\mathcal F\\), its \\(e\\)-th submodule \\(D_e\\) consists of <a href=\"#X016424N00020\">homogeneous arrays</a> of degree \\(e\\), and coordinate multiplication \\(x_l\\) is \\(T_l\\).</p><p>The ambient module retains all arrays. The submodules \\(D_e\\) specify the parts used in the graded construction.</p>",
+    "proof": "<p>The degree \\(e\\) condition contains <a href=\"#X016424N00022\">zero</a>, is <a href=\"#X016424N00023\">additive</a>, and is <a href=\"#X016424N00051\">stable under polynomial scalars</a>, so defines a \\(B\\)-submodule. Each \\(T_l\\) is additive and <a href=\"#X016424N00049\">polynomial linear</a>. These operators <a href=\"#X016424N00025\">raise the degree</a> and <a href=\"#X016424N00019\">commute</a>. This verifies all the required data.</p>"
+  },
+  {
+    "id": "X016424N00053",
+    "start": 383,
+    "end": 383,
+    "name": "AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule_M",
+    "kind": "Theorem",
+    "title": "Underlying arrays of the graded module",
+    "body": "<p>For the <a href=\"#X016424N00052\">graded module</a> \\(D\\) associated with commuting level maps, its underlying set \\(M_D\\) is \\(\\mathcal F\\).</p>",
+    "proof": "<p>The construction takes the <a href=\"#X016424N00008\">product of frame arrays</a> itself as the ambient set and adds the action and degree submodules.</p>"
+  },
+  {
+    "id": "X016424N00054",
+    "start": 385,
+    "end": 386,
+    "name": "AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase",
+    "kind": "Instance",
+    "title": "The base module of the graded construction",
+    "body": "<p>Equip the ambient module \\(M_D\\) of the <a href=\"#X016424N00052\">frame construction</a> with its \\(A\\)-module structure by pointwise base multiplication on all \\(G_k(U_j)\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00053\">underlying set</a> is \\(\\mathcal F\\), and the additive operations are the same pointwise ones. Thus its <a href=\"#X016424N00010\">product module structure</a> gives the claimed base action.</p>"
+  },
+  {
+    "id": "X016424N00055",
+    "start": 390,
+    "end": 391,
+    "name": "AlgebraicGeometry.OModulePresheaf.mem_grade_iff",
+    "kind": "Theorem",
+    "title": "Recognizing a graded component",
+    "body": "<p>For the <a href=\"#X016424N00052\">frame module</a>, \\(e\\in\\mathbb Z\\) and \\(f\\in M_D\\), one has \\(f\\in D_e\\) if and only if \\(f\\) is <a href=\"#X016424N00020\">homogeneous of degree</a> \\(e\\).</p>",
+    "proof": "<p>The submodule \\(D_e\\) was formed with this exact membership condition. The closure proofs leave its elements unchanged.</p>"
+  },
+  {
+    "id": "X016424N00056",
+    "start": 393,
+    "end": 394,
+    "name": "AlgebraicGeometry.OModulePresheaf.xMul_apply",
+    "kind": "Theorem",
+    "title": "The coordinate map of the graded module",
+    "body": "<p>For every \\(0\\le l\\le r\\) and \\(f\\in M_D\\), the \\(l\\)-th coordinate action of the <a href=\"#X016424N00052\">frame module</a> satisfies \\(x_l f=T_l f\\).</p>",
+    "proof": "<p>The construction takes the <a href=\"#X016424N00017\">coordinate endomorphism</a> as the underlying map and uses <a href=\"#X016424N00049\">polynomial linearity</a> to view it over \\(B\\).</p>"
+  },
+  {
+    "id": "X016424N00057",
+    "start": 396,
+    "end": 399,
+    "name": "AlgebraicGeometry.OModulePresheaf.xMul_apply_apply",
+    "kind": "Theorem",
+    "title": "The coordinate map on components",
+    "body": "<p>For \\(f\\in M_D,\\ e\\in\\mathbb Z,\\ k\\ge0\\) and \\(0\\le j,l\\le r\\), one has \\((x_lf)_{e,k,j}=u_{jl}f_{e-1,k,j}\\).</p>",
+    "proof": "<p>Use <a href=\"#X016424N00056\">identification of the coordinate map</a> followed by the <a href=\"#X016424N00018\">entry formula</a> for \\(T_l\\).</p>"
+  },
+  {
+    "id": "X016424N00058",
+    "start": 401,
+    "end": 402,
+    "name": "AlgebraicGeometry.OModulePresheaf.smul_def",
+    "kind": "Theorem",
+    "title": "Coefficient action on the graded module",
+    "body": "<p>For \\(p\\in B=A[Z_0,\\ldots,Z_{s-1}]\\) and \\(f\\in M_D\\) in the <a href=\"#X016424N00052\">frame construction</a>, \\(p\\cdot f=\\alpha(p)f\\).</p>",
+    "proof": "<p>Its coefficient module is the <a href=\"#X016424N00048\">action by evaluation</a> in the commuting level operators.</p>"
+  },
+  {
+    "id": "X016424N00059",
+    "start": 404,
+    "end": 406,
+    "name": "AlgebraicGeometry.OModulePresheaf.X_smul",
+    "kind": "Theorem",
+    "title": "Coefficient variables act by level shifts",
+    "body": "<p>On \\(M_D\\) one has \\(Z_m\\cdot f=Y_m f\\) for \\(0\\le m&lt;s\\) and all \\(f\\in M_D\\).</p>",
+    "proof": "<p>Combine the <a href=\"#X016424N00058\">coefficient action</a> with the <a href=\"#X016424N00045\">value of a variable</a> under \\(\\alpha\\).</p>"
+  },
+  {
+    "id": "X016424N00060",
+    "start": 408,
+    "end": 410,
+    "name": "AlgebraicGeometry.OModulePresheaf.C_smul",
+    "kind": "Theorem",
+    "title": "Constant coefficients give the base action",
+    "body": "<p>For \\(a\\in A\\) and \\(f\\in M_D\\), the constant polynomial \\(C(a)\\) acts by \\(C(a)\\cdot f=af\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00058\">coefficient formula</a> identifies the left side with \\(\\alpha(C(a))f\\). By <a href=\"#X016424N00046\">constant evaluation</a> this is the <a href=\"#X016424N00054\">base action</a> on the array.</p>"
+  },
+  {
+    "id": "X016424N00061",
+    "start": 412,
+    "end": 413,
+    "name": "AlgebraicGeometry.OModulePresheaf.base_smul_apply",
+    "kind": "Theorem",
+    "title": "The base action in each component",
+    "body": "<p>For \\(a\\in A,\\ f\\in M_D\\), every \\(e\\in\\mathbb Z,\\ k\\ge0\\) and chart \\(j\\), \\((af)_{e,k,j}=a f_{e,k,j}\\).</p>",
+    "proof": "<p>The <a href=\"#X016424N00054\">base action</a> is the original action on arrays, for which the <a href=\"#X016424N00015\">component formula</a> applies.</p>"
+  },
+  {
+    "id": "X016424N00062",
+    "start": 415,
+    "end": 422,
+    "name": "AlgebraicGeometry.OModulePresheaf.xMul_pow_apply",
+    "kind": "Theorem",
+    "title": "Powers of a coordinate on frame arrays",
+    "body": "<p>Given \\(0\\le l\\le r,\\ n\\ge0,\\ f\\in M_D\\) and any degree, level and chart, \\((x_l^nf)_{e,k,j}=u_{jl}^n f_{e-n,k,j}\\), with subtraction in \\(\\mathbb Z\\).</p>",
+    "proof": "<p>Induct on \\(n\\), keeping \\(e\\) arbitrary. For \\(n=0\\) the operator is the identity and the scalar is \\(1\\). For the next power apply the <a href=\"#X016424N00057\">coordinate formula</a> to \\(x_l^nf\\). The induction hypothesis at \\(e-1\\) gives \\(u_{jl}u_{jl}^n f_{e-1-n,k,j}\\), as required since \\(e-1-n=e-(n+1)\\).</p>"
+  },
+  {
+    "id": "X016424N00063",
+    "start": 424,
+    "end": 441,
+    "name": "AlgebraicGeometry.OModulePresheaf.monMul_apply",
+    "kind": "Theorem",
+    "title": "The action of a coordinate monomial",
+    "body": "<p>Let \\(c=(c_l)_{0\\le l\\le r}\\) be nonnegative integer exponents, \\(x^c\\) the <a href=\"#X004320N00003\">monomial operator</a> on \\(M_D\\), and \\(f\\in M_D\\). For all \\(e\\in\\mathbb Z,\\ k\\ge0\\) and charts \\(j\\),</p><div class=\"formula\">\\[(x^cf)_{e,k,j}=\\left(\\prod_{l=0}^{r}u_{jl}^{c_l}\\right)f_{e-\\sum_l c_l,k,j}.\\]</div>",
+    "proof": "<p>Prove the formula for products over any subset of the finite coordinate set and all output degrees. The empty product is the identity with degree shift zero. To add \\(l\\) to a subset omitting it, use <a href=\"#X016424N00019\">commutation</a> to place \\(x_l^{c_l}\\) on the outside. Its <a href=\"#X016424N00062\">power formula</a> contributes \\(u_{jl}^{c_l}\\) and evaluates the old product at \\(e-c_l\\). The induction hypothesis multiplies by the remaining factors and subtracts the remaining exponents. This proves the formula by finite induction.</p>"
+  }
+]
