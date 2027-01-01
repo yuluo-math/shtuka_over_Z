@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X011739N00001",
+    "start": 9,
+    "end": 14,
+    "name": "FibrePower.weight_block",
+    "kind": "Theorem",
+    "title": "Exponents in a single block",
+    "body": "<p>Let \\(\\beta\\colon I\\to B\\) give each variable weight the unit vector at \\(\\beta(i)\\). For a finitely supported exponent \\(m\\), the \\(b\\)-component of its weight is \\(\\sum_{i\\in\\operatorname{supp}m,\\ \\beta(i)=b}m_i\\).</p>",
+    "proof": "<p>Expand the weight as the sum of the vectors \\(m_i e_{\\beta(i)}\\) over the support. At \\(b\\) each summand contributes \\(m_i\\) if \\(\\beta(i)=b\\) and zero otherwise.</p>"
+  },
+  {
+    "id": "X011739N00002",
+    "start": 16,
+    "end": 26,
+    "name": "FibrePower.isHomogeneous_fix",
+    "kind": "Theorem",
+    "title": "Homogeneity in the unfixed block",
+    "body": "<p>Let \\(H\\) over a field \\(K\\) be <a href=\"#X006939N00001\">multihomogeneous</a> of multidegree \\(k\\) in \\(r\\) blocks of \\(I\\)-variables. Substituting arbitrary \\(x_i\\in K^I\\) in all blocks except \\(j\\) gives a homogeneous polynomial of degree \\(k_j\\).</p>",
+    "proof": "<p>Each supported term becomes a constant times the product of powers from block \\(j\\). Their exponents sum to \\(k_j\\) by the <a href=\"#X011739N00001\">weight formula</a>, so summing preserves this homogeneity, including when the result is zero.</p>"
+  },
+  {
+    "id": "X011739N00003",
+    "start": 28,
+    "end": 40,
+    "name": "FibrePower.eval_fix",
+    "kind": "Theorem",
+    "title": "Evaluation after fixing all other blocks",
+    "body": "<p>For a polynomial \\(H\\) over a field in \\(r\\) blocks, fix the blocks other than \\(j\\) at their values in \\(x\\), leaving \\(j\\) variable. Evaluating the result at \\(y\\) gives \\(H(x[j\\leftarrow y])\\), where only block \\(j\\) is replaced.</p>",
+    "proof": "<p>Both homomorphisms fix constants. For a variable in block \\(j\\) both return its coordinate in \\(y\\), and for every other variable both return its coordinate in \\(x\\). This proves equality on the polynomial ring.</p>"
+  },
+  {
+    "id": "X011739N00004",
+    "start": 42,
+    "end": 56,
+    "name": "FibrePower.Blocked.eval_smul_eq_zero",
+    "kind": "Theorem",
+    "title": "Blockwise scaling preserves vanishing",
+    "body": "<p>Let \\(H\\) over a field \\(K\\) be <a href=\"#X006939N00001\">multihomogeneous</a> for a map \\(\\beta\\colon I\\to B\\) with \\(B\\) finite. For \\(\\kappa_b\\in K^\\times\\) and \\(x\\in K^I\\),</p><div class=\"formula\">\\[H((\\kappa_{\\beta(i)}x_i)_i)=0\\quad\\Longleftrightarrow\\quad H(x)=0.\\]</div>",
+    "proof": "<p>Choose multidegree \\(k\\). Each supported monomial acquires the factor \\(\\prod_i\\kappa_{\\beta(i)}^{m_i}\\) over its support, equal by the <a href=\"#X011739N00001\">weight formula</a> to \\(\\prod_b\\kappa_b^{k_b}\\). This common nonzero factor can be cancelled after summing.</p>"
+  },
+  {
+    "id": "X011739N00005",
+    "start": 58,
+    "end": 89,
+    "name": "FibrePower.Blocked.eval_eq_zero_of_power",
+    "kind": "Theorem",
+    "title": "Passing a vanishing test to powers",
+    "body": "<p>Let \\(S,T\\subseteq K^I\\) over a field. Suppose every homogeneous polynomial of degree at most \\(k\\) vanishing on \\(S\\) vanishes on \\(T\\). Every polynomial in \\(r\\) blocks that is <a href=\"#X006939N00001\">homogeneous in each block</a>, has total degree at most \\(k\\), and vanishes on \\(S^r\\), vanishes on \\(T^r\\).</p>",
+    "proof": "<p>The zero polynomial is immediate. Otherwise take a supported term. Its block degrees equal the common block degrees and are each bounded by its total degree, hence by \\(k\\). Induct on the set of blocks allowed values in \\(T\\), keeping all others in \\(S\\). The empty case is the hypothesis. To add block \\(j\\), fix the other values. The <a href=\"#X011739N00002\">remaining polynomial</a> is homogeneous of degree at most \\(k\\) and vanishes throughout \\(S\\) by <a href=\"#X011739N00003\">evaluation after replacement</a> and induction. By hypothesis it vanishes throughout \\(T\\), proving the induction step and hence the claim for all blocks.</p>"
+  },
+  {
+    "id": "X011739N00006",
+    "start": 91,
+    "end": 103,
+    "name": "FibrePower.Blocked.exists_eval_ne_zero",
+    "kind": "Theorem",
+    "title": "A nonzero evaluation on a product",
+    "body": "<p>Suppose \\(K\\) is infinite and \\(p\\colon A\\to K^I\\) detects homogeneous polynomials, meaning only the zero homogeneous polynomial vanishes on its image. For a nonzero <a href=\"#X006939N00001\">multihomogeneous</a> polynomial \\(H\\) in \\(r\\) copies of \\(I\\), some \\(a\\in A^r\\) has \\(H((p(a_j))_j)\\ne0\\).</p>",
+    "proof": "<p>Otherwise \\(H\\) vanishes on \\(p(A)^r\\) by choosing preimages coordinatewise. Apply the <a href=\"#X011739N00005\">power test</a> with \\(S=p(A)\\), \\(T=K^I\\), \\(k=\\deg H\\). The hypothesis on \\(p\\) supplies the test, so \\(H\\) vanishes everywhere. Over the infinite field a polynomial function determines its polynomial, by successive univariate interpolation in the finitely many variables occurring. This contradicts \\(H\\ne0\\).</p>"
+  }
+]
