@@ -1,0 +1,702 @@
+[
+  {
+    "id": "X007115N00001",
+    "start": 13,
+    "end": 13,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top",
+    "kind": "Definition",
+    "title": "Selecting the first binomial term",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\) put</p><div class=\"formula\">\\[t_d(a)=\\max\\{k\\le a+d+1\\mid \\tbinom{k}{d+1}\\le a\\}.\\]</div><p>The set contains \\(0\\). This bounded search chooses the leading binomial term in the <a href=\"#X000279N00001\">Macaulay power</a> of order \\(d+1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00002",
+    "start": 14,
+    "end": 14,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem",
+    "kind": "Definition",
+    "title": "Remainder after the leading binomial term",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). For the recursive step of the <a href=\"#X000279N00001\">Macaulay power</a>, define \\(r_d(a)=a-\\binom{t_d(a)}{d+1}\\), with natural number subtraction.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00003",
+    "start": 16,
+    "end": 16,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.macaulayPow_zero",
+    "kind": "Theorem",
+    "title": "Macaulay power of order zero",
+    "body": "<p>For all \\(a\\in\\mathbb N\\), the <a href=\"#X000279N00001\">Macaulay power</a> satisfies \\(a^{\\langle0\\rangle}=0\\).</p>",
+    "proof": "<p>The defining recursion assigns the constant zero to order zero for every input.</p>"
+  },
+  {
+    "id": "X007115N00004",
+    "start": 18,
+    "end": 20,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.macaulayPow_succ",
+    "kind": "Theorem",
+    "title": "The recursive formula for Macaulay powers",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Write \\(r_d(a)=a-\\binom{t_d(a)}{d+1}\\) for the <a href=\"#X007115N00002\">remainder</a>. Then the <a href=\"#X000279N00001\">Macaulay power</a> satisfies</p><div class=\"formula\">\\[a^{\\langle d+1\\rangle}=\\binom{t_d(a)+1}{d+2}+r_d(a)^{\\langle d\\rangle}.\\]</div>",
+    "proof": "<p>At successor order the recursion increases both indices of the selected binomial term by one and adds the power of order \\(d\\) of what remains. Substitution of \\(t_d(a)\\) and \\(r_d(a)\\) gives the formula.</p>"
+  },
+  {
+    "id": "X007115N00005",
+    "start": 22,
+    "end": 31,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.sub_le_choose",
+    "kind": "Theorem",
+    "title": "A linear lower bound for binomial coefficients",
+    "body": "<p>For \\(k,d\\in\\mathbb N\\), \\(k-d\\le\\binom{k}{d+1}\\), with truncated subtraction.</p>",
+    "proof": "<p>Induct on \\(k\\). At zero the left side vanishes. If \\(k&lt;d\\), then \\(k+1-d=0\\). Otherwise \\(\\binom{k}{d}\\ge1\\), and Pascal's identity gives</p><div class=\"formula\">\\[\\binom{k+1}{d+1}=\\binom{k}{d+1}+\\binom{k}{d}\\ge(k-d)+1=k+1-d.\\]</div>"
+  },
+  {
+    "id": "X007115N00006",
+    "start": 33,
+    "end": 34,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.choose_top_le",
+    "kind": "Theorem",
+    "title": "The selected binomial fits the input",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Then \\(\\binom{t_d(a)}{d+1}\\le a\\).</p>",
+    "proof": "<p>The bounded set is nonempty since \\(0\\) qualifies. Its maximum belongs to the set and hence satisfies the defining inequality.</p>"
+  },
+  {
+    "id": "X007115N00007",
+    "start": 36,
+    "end": 41,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.lt_choose_of_top_lt",
+    "kind": "Theorem",
+    "title": "Every larger index exceeds the input",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). If \\(k&gt;t_d(a)\\), then \\(a&lt;\\binom{k}{d+1}\\).</p>",
+    "proof": "<p>For \\(k\\le a+d+1\\), the reverse inequality would contradict maximality. For \\(k&gt;a+d+1\\), the <a href=\"#X007115N00005\">linear lower bound</a> gives \\(\\binom{k}{d+1}\\ge k-d&gt;a\\).</p>"
+  },
+  {
+    "id": "X007115N00008",
+    "start": 43,
+    "end": 44,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.lt_choose_top_succ",
+    "kind": "Theorem",
+    "title": "The next binomial is too large",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Then \\(a&lt;\\binom{t_d(a)+1}{d+1}\\).</p>",
+    "proof": "<p>Take \\(k=t_d(a)+1\\) in the <a href=\"#X007115N00007\">strict upper threshold</a>, since it exceeds \\(t_d(a)\\).</p>"
+  },
+  {
+    "id": "X007115N00009",
+    "start": 46,
+    "end": 50,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.le_top_of_choose_le",
+    "kind": "Theorem",
+    "title": "A lower bound on the selected index",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Any \\(k\\in\\mathbb N\\) satisfying \\(\\binom{k}{d+1}\\le a\\) has \\(k\\le t_d(a)\\).</p>",
+    "proof": "<p>If \\(k&gt;t_d(a)\\), then <a href=\"#X007115N00007\">every larger index exceeds the input</a>, contradicting the assumed inequality.</p>"
+  },
+  {
+    "id": "X007115N00010",
+    "start": 52,
+    "end": 57,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top_lt_of_lt_choose",
+    "kind": "Theorem",
+    "title": "An upper bound on the selected index",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). For \\(k\\in\\mathbb N\\) with \\(a&lt;\\binom{k}{d+1}\\) one has \\(t_d(a)&lt;k\\).</p>",
+    "proof": "<p>If \\(k\\le t_d(a)\\), monotonicity in the upper binomial index and the <a href=\"#X007115N00006\">selected term inequality</a> give \\(\\binom{k}{d+1}\\le\\binom{t_d(a)}{d+1}\\le a\\), impossible.</p>"
+  },
+  {
+    "id": "X007115N00011",
+    "start": 59,
+    "end": 59,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.d_le_top",
+    "kind": "Theorem",
+    "title": "The selected index is at least the recursion index",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Then \\(d\\le t_d(a)\\).</p>",
+    "proof": "<p>Since \\(\\binom{d}{d+1}=0\\le a\\), the <a href=\"#X007115N00009\">lower bound criterion</a> applies with \\(k=d\\).</p>"
+  },
+  {
+    "id": "X007115N00012",
+    "start": 61,
+    "end": 62,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem_add_choose",
+    "kind": "Theorem",
+    "title": "Recovering the input from the remainder",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Write \\(r_d(a)=a-\\binom{t_d(a)}{d+1}\\) for the <a href=\"#X007115N00002\">remainder</a>. Then \\(r_d(a)+\\binom{t_d(a)}{d+1}=a\\).</p>",
+    "proof": "<p>By the <a href=\"#X007115N00006\">selected term inequality</a>, the subtrahend in the definition of \\(r_d(a)\\) is at most \\(a\\). Adding it back recovers \\(a\\) even with truncated subtraction.</p>"
+  },
+  {
+    "id": "X007115N00013",
+    "start": 64,
+    "end": 67,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem_lt",
+    "kind": "Theorem",
+    "title": "Strict binomial bound on the remainder",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), let \\(t_d(a)\\) be the <a href=\"#X007115N00001\">largest index</a> with \\(\\binom{k}{d+1}\\le a\\) among \\(k\\le a+d+1\\). Write \\(r_d(a)=a-\\binom{t_d(a)}{d+1}\\) for the <a href=\"#X007115N00002\">remainder</a>. Then \\(r_d(a)&lt;\\binom{t_d(a)}{d}\\).</p>",
+    "proof": "<p>Put \\(t=t_d(a)\\). The <a href=\"#X007115N00008\">next binomial inequality</a> and Pascal's identity give \\(a&lt;\\binom{t}{d+1}+\\binom{t}{d}\\). Use the <a href=\"#X007115N00012\">remainder formula</a> on the left and cancel \\(\\binom{t}{d+1}\\).</p>"
+  },
+  {
+    "id": "X007115N00014",
+    "start": 69,
+    "end": 72,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top_zero_left",
+    "kind": "Theorem",
+    "title": "First binomial index in order one",
+    "body": "<p>For \\(a\\in\\mathbb N\\), the <a href=\"#X007115N00001\">selected index</a> satisfies \\(t_0(a)=a\\).</p>",
+    "proof": "<p>Here \\(\\binom{k}{1}=k\\). Thus the admissible indices are exactly \\(0,\\ldots,a\\), all within the search range through \\(a+1\\).</p>"
+  },
+  {
+    "id": "X007115N00015",
+    "start": 74,
+    "end": 74,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem_zero_left",
+    "kind": "Theorem",
+    "title": "Remainder in order one",
+    "body": "<p>For \\(a\\in\\mathbb N\\), the <a href=\"#X007115N00002\">remainder</a> satisfies \\(r_0(a)=0\\).</p>",
+    "proof": "<p>The <a href=\"#X007115N00014\">order-one index</a> is \\(a\\), so \\(r_0(a)=a-\\binom a1=a-a=0\\).</p>"
+  },
+  {
+    "id": "X007115N00016",
+    "start": 76,
+    "end": 83,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top_zero_right",
+    "kind": "Theorem",
+    "title": "Selected index at zero input",
+    "body": "<p>For \\(d\\in\\mathbb N\\), the <a href=\"#X007115N00001\">selected index</a> satisfies \\(t_d(0)=d\\).</p>",
+    "proof": "<p>It is <a href=\"#X007115N00011\">bounded below</a> by \\(d\\). Since \\(\\binom{d+1}{d+1}=1&gt;0\\), the <a href=\"#X007115N00010\">upper bound criterion</a> gives \\(t_d(0)&lt;d+1\\), hence equality to \\(d\\).</p>"
+  },
+  {
+    "id": "X007115N00017",
+    "start": 85,
+    "end": 85,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem_zero_right",
+    "kind": "Theorem",
+    "title": "Remainder at zero input",
+    "body": "<p>For all \\(d\\in\\mathbb N\\), the <a href=\"#X007115N00002\">remainder</a> satisfies \\(r_d(0)=0\\).</p>",
+    "proof": "<p>By definition this is a natural number subtracted from zero with truncation at zero, so the result is zero.</p>"
+  },
+  {
+    "id": "X007115N00018",
+    "start": 87,
+    "end": 91,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.macaulayPow_zero_right",
+    "kind": "Theorem",
+    "title": "All Macaulay powers of zero vanish",
+    "body": "<p>For every \\(d\\in\\mathbb N\\) the <a href=\"#X000279N00001\">Macaulay power</a> satisfies \\(0^{\\langle d\\rangle}=0\\).</p>",
+    "proof": "<p>At \\(d=0\\) use the <a href=\"#X007115N00003\">base case</a>. For the successor, the <a href=\"#X007115N00004\">recursion</a> with the <a href=\"#X007115N00016\">index</a> and <a href=\"#X007115N00017\">remainder</a> at zero gives \\(\\binom{d+1}{d+2}+0^{\\langle d\\rangle}\\). The binomial vanishes and the induction hypothesis kills the other term.</p>"
+  },
+  {
+    "id": "X007115N00019",
+    "start": 95,
+    "end": 97,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.Mon",
+    "kind": "Definition",
+    "title": "Monomial exponents of a fixed degree",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(e\\in\\mathbb N\\), put \\(M(e)=\\{m\\mid |m|=e\\}\\). This finite set, contained in \\(\\{0,\\ldots,e\\}^{n+1}\\), indexes the degree \\(e\\) monomials used to construct examples of maximal growth.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00020",
+    "start": 99,
+    "end": 100,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.mem_Mon",
+    "kind": "Theorem",
+    "title": "Membership by total degree",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(e\\ge0\\) one has \\(m\\in M(e)\\) if and only if \\(|m|=e\\), where \\(M(e)\\) is the <a href=\"#X007115N00019\">fixed degree set</a>.</p>",
+    "proof": "<p>Passing from the defining set to its finite enumeration preserves exactly its total degree condition.</p>"
+  },
+  {
+    "id": "X007115N00021",
+    "start": 102,
+    "end": 103,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW",
+    "kind": "Definition",
+    "title": "Restricting to the first variables",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(w,e\\in\\mathbb N\\), define \\(M_w(e)\\) by filtering the <a href=\"#X007115N00019\">degree set</a> \\(M(e)\\) for those \\(m\\) with \\(m_i=0\\) whenever \\(i\\ge w\\). This selects the available monomials in the first \\(w\\) variables.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00022",
+    "start": 105,
+    "end": 107,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.mem_MonW",
+    "kind": "Theorem",
+    "title": "Support and degree test for the restricted set",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). Then \\(m\\in M_w(e)\\) exactly when \\(|m|=e\\) and \\(m_i=0\\) for every coordinate \\(i\\ge w\\).</p>",
+    "proof": "<p>The underlying set imposes the <a href=\"#X007115N00020\">total degree condition</a>. The additional filter imposes precisely the stated vanishing.</p>"
+  },
+  {
+    "id": "X007115N00023",
+    "start": 109,
+    "end": 112,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity in the number of allowed variables",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). If \\(w\\le w'\\), then \\(M_w(e)\\subseteq M_{w'}(e)\\).</p>",
+    "proof": "<p>Given \\(m\\in M_w(e)\\), its degree remains \\(e\\) and every index \\(i\\ge w'\\) also satisfies \\(i\\ge w\\). The <a href=\"#X007115N00022\">membership test</a> thus gives \\(m_i=0\\) there and proves the inclusion.</p>"
+  },
+  {
+    "id": "X007115N00024",
+    "start": 114,
+    "end": 118,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_of_le",
+    "kind": "Theorem",
+    "title": "A cutoff beyond the final variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). If \\(w\\ge n+1\\), then \\(M_w(e)\\) equals the full <a href=\"#X007115N00019\">degree set</a> \\(M(e)\\).</p>",
+    "proof": "<p>Every coordinate index is strictly less than \\(n+1\\), hence less than \\(w\\). In the <a href=\"#X007115N00022\">restricted membership test</a> the vanishing requirement is vacuous, leaving just the <a href=\"#X007115N00020\">full degree test</a>.</p>"
+  },
+  {
+    "id": "X007115N00025",
+    "start": 120,
+    "end": 120,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.var",
+    "kind": "Definition",
+    "title": "Exponent of a variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\), let \\(\\epsilon_j\\) be the vector supported at \\(j\\) with value \\(1\\) there. Adding this vector to a monomial exponent represents multiplication by \\(X_j\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00026",
+    "start": 122,
+    "end": 125,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.var_apply",
+    "kind": "Theorem",
+    "title": "Coordinates of a variable exponent",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). At any index \\(i\\), \\((\\epsilon_j)_i=1\\) if \\(i=j\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>At its defining index the vector takes value one, and on the complement of that singleton it vanishes by definition.</p>"
+  },
+  {
+    "id": "X007115N00027",
+    "start": 127,
+    "end": 128,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_var",
+    "kind": "Theorem",
+    "title": "Degree of a variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). One has \\(|\\epsilon_j|=1\\).</p>",
+    "proof": "<p>In the sum of its <a href=\"#X007115N00026\">coordinates</a> only the \\(j\\)-th term is nonzero, and that term is one.</p>"
+  },
+  {
+    "id": "X007115N00028",
+    "start": 130,
+    "end": 131,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.shift",
+    "kind": "Definition",
+    "title": "Shifting a finite set of exponents",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For a finite set \\(B\\subseteq\\mathbb N^{n+1}\\) and \\(j\\in\\mathbb N\\), put</p><div class=\"formula\">\\[S_j(B)=\\begin{cases}\\{b+\\epsilon_j\\mid b\\in B\\}&amp;j&lt;n+1,\\\\ \\varnothing&amp;j\\ge n+1.\\end{cases}\\]</div><p>Here \\(\\epsilon_j\\) is the <a href=\"#X007115N00025\">unit exponent</a>. The empty case lets the construction apply also when no further variable is available.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00029",
+    "start": 133,
+    "end": 134,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.shift_of_le",
+    "kind": "Theorem",
+    "title": "Shifting past the last variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Let \\(S_j(B)\\) be the <a href=\"#X007115N00028\">shift</a> of a finite set \\(B\\) of such vectors by the index \\(j\\in\\mathbb N\\). For \\(n+1\\le j\\), \\(S_j(B)=\\varnothing\\).</p>",
+    "proof": "<p>Since \\(j&lt;n+1\\) fails, the defining alternative for an unavailable variable gives the empty set.</p>"
+  },
+  {
+    "id": "X007115N00030",
+    "start": 136,
+    "end": 138,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.mem_shift",
+    "kind": "Theorem",
+    "title": "Witnesses for a shifted exponent",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Let \\(S_j(B)\\) be the <a href=\"#X007115N00028\">shift</a> of a finite set \\(B\\) of such vectors by the index \\(j\\in\\mathbb N\\). If \\(j&lt;n+1\\), then \\(u\\in S_j(B)\\) if and only if \\(u=b+\\epsilon_j\\) for some \\(b\\in B\\), using the <a href=\"#X007115N00025\">unit exponent</a>.</p>",
+    "proof": "<p>The in-range definition is the image of \\(B\\) by translation by \\(\\epsilon_j\\). Membership in this image is exactly the existence of such a preimage.</p>"
+  },
+  {
+    "id": "X007115N00031",
+    "start": 140,
+    "end": 142,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_shift",
+    "kind": "Theorem",
+    "title": "A shift preserves cardinality in range",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Let \\(S_j(B)\\) be the <a href=\"#X007115N00028\">shift</a> of a finite set \\(B\\) of such vectors by the index \\(j\\in\\mathbb N\\). For \\(j&lt;n+1\\) one has \\(|S_j(B)|=|B|\\).</p>",
+    "proof": "<p>Translation by \\(\\epsilon_j\\) is injective by coordinatewise additive cancellation. It maps \\(B\\) onto \\(S_j(B)\\) by the <a href=\"#X007115N00030\">image criterion</a>, so restricts to a bijection.</p>"
+  },
+  {
+    "id": "X007115N00032",
+    "start": 144,
+    "end": 145,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.shift_empty",
+    "kind": "Theorem",
+    "title": "Shifting the empty set",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Let \\(S_j(B)\\) be the <a href=\"#X007115N00028\">shift</a> of a finite set \\(B\\) of such vectors by the index \\(j\\in\\mathbb N\\). For every \\(j\\), \\(S_j(\\varnothing)=\\varnothing\\).</p>",
+    "proof": "<p>For \\(j&lt;n+1\\), the <a href=\"#X007115N00030\">witness criterion</a> would require an element of the empty set. For \\(j\\ge n+1\\), the shift <a href=\"#X007115N00029\">is empty by definition</a>.</p>"
+  },
+  {
+    "id": "X007115N00033",
+    "start": 147,
+    "end": 151,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.shift_mono",
+    "kind": "Theorem",
+    "title": "Inclusions are preserved by shifting",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Let \\(S_j(B)\\) be the <a href=\"#X007115N00028\">shift</a> of a finite set \\(B\\) of such vectors by the index \\(j\\in\\mathbb N\\). For finite \\(B'\\supseteq B\\), one has \\(S_j(B)\\subseteq S_j(B')\\).</p>",
+    "proof": "<p>For \\(j&lt;n+1\\) each <a href=\"#X007115N00030\">translation witness</a> in \\(B\\) is also in \\(B'\\). Otherwise <a href=\"#X007115N00029\">both shifts vanish</a>.</p>"
+  },
+  {
+    "id": "X007115N00034",
+    "start": 153,
+    "end": 156,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.sub_var_add_var",
+    "kind": "Theorem",
+    "title": "Recovering a divisible exponent",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). For a vector \\(u\\) with \\(u_j\\ge1\\), \\((u-\\epsilon_j)+\\epsilon_j=u\\), using truncated coordinatewise subtraction.</p>",
+    "proof": "<p>The coordinates other than \\(j\\) are unchanged. At \\(j\\), the hypothesis ensures that subtracting one and adding it back recovers \\(u_j\\).</p>"
+  },
+  {
+    "id": "X007115N00035",
+    "start": 158,
+    "end": 160,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.add_var_sub_var",
+    "kind": "Theorem",
+    "title": "Removing a just-added variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). For every vector \\(b\\), \\((b+\\epsilon_j)-\\epsilon_j=b\\), using truncated coordinatewise subtraction.</p>",
+    "proof": "<p>At \\(j\\) we have \\(b_j+1-1=b_j\\), and at every other coordinate both operations have increment zero.</p>"
+  },
+  {
+    "id": "X007115N00036",
+    "start": 162,
+    "end": 171,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.mem_shift_iff",
+    "kind": "Theorem",
+    "title": "Testing a shift by dividing out a variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). For finite \\(B\\subseteq\\mathbb N^{n+1}\\), membership in the <a href=\"#X007115N00028\">shift</a> satisfies</p><div class=\"formula\">\\[u\\in S_j(B)\\iff u_j\\ge1\\ \\text{and}\\ u-\\epsilon_j\\in B.\\]</div>",
+    "proof": "<p>By the <a href=\"#X007115N00030\">image criterion</a> any member is \\(b+\\epsilon_j\\) for \\(b\\in B\\), so its \\(j\\)-coordinate is positive and <a href=\"#X007115N00035\">subtraction</a> returns \\(b\\). Conversely, for \\(u_j\\ge1\\), the vector \\(u-\\epsilon_j\\) <a href=\"#X007115N00034\">translates back</a> to \\(u\\), so its membership in \\(B\\) suffices.</p>"
+  },
+  {
+    "id": "X007115N00037",
+    "start": 173,
+    "end": 176,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_sub_var",
+    "kind": "Theorem",
+    "title": "Degree after removing one variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For \\(0\\le j&lt;n+1\\) denote the <a href=\"#X007115N00025\">unit exponent</a> at \\(j\\) by \\(\\epsilon_j\\). If \\(u_j\\ge1\\), then \\(|u-\\epsilon_j|+1=|u|\\).</p>",
+    "proof": "<p>Write \\(u=(u-\\epsilon_j)+\\epsilon_j\\) by <a href=\"#X007115N00034\">recovery</a>. Summing coordinates and using <a href=\"#X007115N00027\">degree one</a> gives the equality.</p>"
+  },
+  {
+    "id": "X007115N00038",
+    "start": 178,
+    "end": 203,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_succ",
+    "kind": "Theorem",
+    "title": "Splitting by the last permitted variable",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). For \\(j&lt;n+1\\) and \\(e\\ge0\\), with \\(S_j\\) the <a href=\"#X007115N00028\">shift</a>,</p><div class=\"formula\">\\[M_{j+1}(e+1)=M_j(e+1)\\cup S_j(M_{j+1}(e)).\\]</div>",
+    "proof": "<p>For \\(u\\) on the left, if \\(u_j=0\\) then it already vanishes at every index \\(\\ge j\\), giving the first set. Otherwise \\(u-\\epsilon_j\\) has <a href=\"#X007115N00037\">degree</a> \\(e\\) and still vanishes at indices above \\(j\\), giving the second set by the <a href=\"#X007115N00036\">shift test</a>.</p><p>Conversely the first set lies in the left side by <a href=\"#X007115N00023\">monotonicity</a>. Translating a member of \\(M_{j+1}(e)\\) by \\(\\epsilon_j\\) increases the degree by one without changing any coordinate above \\(j\\), which proves the other inclusion.</p>"
+  },
+  {
+    "id": "X007115N00039",
+    "start": 205,
+    "end": 215,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.disjoint_MonW_shift",
+    "kind": "Theorem",
+    "title": "Disjointness of the two monomial families",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). For all \\(j,e\\ge0\\) and all finite exponent sets \\(B\\), \\(M_j(e)\\) is disjoint from the <a href=\"#X007115N00028\">shift</a> \\(S_j(B)\\).</p>",
+    "proof": "<p>If \\(j\\ge n+1\\) the <a href=\"#X007115N00029\">shift is empty</a>. Otherwise its vectors have positive \\(j\\)-coordinate by the <a href=\"#X007115N00036\">shift test</a>, whereas vectors in \\(M_j(e)\\) have zero \\(j\\)-coordinate by the <a href=\"#X007115N00022\">support test</a>.</p>"
+  },
+  {
+    "id": "X007115N00040",
+    "start": 217,
+    "end": 224,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_zero_succ",
+    "kind": "Theorem",
+    "title": "Positive degree with no variables",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). For \\(e\\ge0\\), \\(M_0(e+1)=\\varnothing\\).</p>",
+    "proof": "<p>The <a href=\"#X007115N00022\">support condition</a> requires all coordinates to vanish, leaving only the zero vector. Its degree cannot equal \\(e+1\\).</p>"
+  },
+  {
+    "id": "X007115N00041",
+    "start": 226,
+    "end": 231,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.MonW_zero_right",
+    "kind": "Theorem",
+    "title": "Degree zero for any number of variables",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). For every \\(w\\ge0\\), \\(M_w(0)=\\{0\\}\\).</p>",
+    "proof": "<p>If nonnegative coordinates sum to zero, each is zero. Conversely the zero vector satisfies the <a href=\"#X007115N00022\">support and degree conditions</a> for every \\(w\\).</p>"
+  },
+  {
+    "id": "X007115N00042",
+    "start": 233,
+    "end": 241,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_MonW",
+    "kind": "Theorem",
+    "title": "Counting monomials on an initial set of variables",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Write \\(M_w(e)\\) for the <a href=\"#X007115N00021\">degree-restricted set</a> using only indices below \\(w\\). For \\(0\\le w\\le n+1\\) and \\(e\\ge0\\), one has \\(|M_w(e)|=\\binom{w+e-1}{e}\\) with truncated subtraction.</p>",
+    "proof": "<p>Induct on \\(w+e\\). At degree zero the set is a <a href=\"#X007115N00041\">singleton</a> and the coefficient is one, even if \\(w=0\\). At cutoff zero and positive degree the set is <a href=\"#X007115N00040\">empty</a>, and the upper index is less than the lower.</p><p>For \\(w=j+1\\), \\(e=d+1\\), apply the <a href=\"#X007115N00038\">last variable decomposition</a>. Its parts are <a href=\"#X007115N00039\">disjoint</a>, and the <a href=\"#X007115N00031\">shift preserves size</a> since \\(j&lt;n+1\\). By induction their sizes sum to \\(\\binom{j+d}{d+1}+\\binom{j+d}{d}=\\binom{j+d+1}{d+1}\\) by Pascal's identity.</p>"
+  },
+  {
+    "id": "X007115N00043",
+    "start": 243,
+    "end": 245,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_Mon",
+    "kind": "Theorem",
+    "title": "Counting all monomials",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). The <a href=\"#X007115N00019\">set</a> \\(M(e)\\) of degree \\(e\\) exponent vectors has size \\(\\binom{n+e}{n}\\).</p>",
+    "proof": "<p>By the <a href=\"#X007115N00024\">full cutoff identity</a> this is \\(M_{n+1}(e)\\), of size \\(\\binom{n+e}{e}\\) by the <a href=\"#X007115N00042\">restricted count</a>. Binomial symmetry replaces the lower index \\(e\\) by \\(n\\).</p>"
+  },
+  {
+    "id": "X007115N00044",
+    "start": 247,
+    "end": 250,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_sub_single",
+    "kind": "Theorem",
+    "title": "Degree of an immediate predecessor",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). For a coordinate \\(i\\) with \\(u_i\\ge1\\) and \\(\\epsilon_i\\) the vector equal to one at \\(i\\) and zero elsewhere, \\(|u-\\epsilon_i|+1=|u|\\).</p>",
+    "proof": "<p>Since \\(u_i\\ge1\\), the subtraction decreases exactly that coordinate by one. Summing gives the formula, equivalently the <a href=\"#X007115N00037\">unit exponent degree identity</a> for this coordinate.</p>"
+  },
+  {
+    "id": "X007115N00045",
+    "start": 252,
+    "end": 256,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.exists_one_le_of_degree_ne_zero",
+    "kind": "Theorem",
+    "title": "A positive degree has a positive coordinate",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). If \\(|u|\\ne0\\), then some coordinate \\(i\\) satisfies \\(u_i\\ge1\\).</p>",
+    "proof": "<p>If no such coordinate existed, all the nonnegative integers \\(u_i\\) would be zero. Their sum would then vanish.</p>"
+  },
+  {
+    "id": "X007115N00046",
+    "start": 258,
+    "end": 270,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.exists_sub_single_pos",
+    "kind": "Theorem",
+    "title": "Removing a variable while preserving a chosen factor",
+    "body": "<p>Use exponent vectors \\(m\\in\\mathbb N^{n+1}\\) with coordinates indexed from \\(0\\) to \\(n\\), and put \\(|m|=\\sum_i m_i\\). Suppose \\(u_i\\ge1\\) and \\(|u|\\ge2\\). There is an index \\(j\\) with \\(u_j\\ge1\\) and \\((u-\\epsilon_j)_i\\ge1\\), where \\(\\epsilon_j\\) is the <a href=\"#X007115N00025\">unit exponent</a>.</p>",
+    "proof": "<p>If \\(u_i\\ge2\\), take \\(j=i\\), leaving at least one copy. Otherwise \\(u_i=1\\), so the sum of the coordinates away from \\(i\\) is \\(|u|-1\\ge1\\). Some \\(j\\ne i\\) has \\(u_j\\ge1\\). Removing \\(\\epsilon_j\\) leaves the \\(i\\)-coordinate equal to one.</p>"
+  },
+  {
+    "id": "X007115N00047",
+    "start": 272,
+    "end": 274,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.BW",
+    "kind": "Definition",
+    "title": "Extremal sets of surviving monomials",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). We define finite sets \\(B_d(a)\\) of exponent vectors, written as monomials, to realize a prescribed count \\(a\\) whenever possible. Put \\(B_0(0)=\\varnothing\\) and \\(B_0(a)=\\{1\\}\\) for \\(a&gt;0\\), where \\(1\\) has exponent vector zero.</p><p>Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). In positive degree set</p><div class=\"formula\">\\[B_{\\delta+1}(a)=M_j(\\delta+1)\\cup x_jB_\\delta(r).\\]</div><p>Here \\(x_jB\\) denotes the <a href=\"#X007115N00028\">shift</a>, taken to be empty for \\(j\\ge n+1\\). The full first set accounts for the leading binomial coefficient when \\(j\\le n+1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00048",
+    "start": 276,
+    "end": 277,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.extremalMonomials_succ",
+    "kind": "Theorem",
+    "title": "Splitting off the first block",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). Then the <a href=\"#X007115N00047\">extremal set</a> satisfies \\(B_{\\delta+1}(a)=M_j(\\delta+1)\\cup x_j B_\\delta(r)\\), with an empty shift if \\(j&gt;n\\).</p>",
+    "proof": "<p>The positive degree clause of the recursion uses exactly the width \\(T-\\delta\\) and the remainder \\(a-\\binom{T}{\\delta+1}\\). Substituting gives the formula.</p>"
+  },
+  {
+    "id": "X007115N00049",
+    "start": 279,
+    "end": 283,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.extremalMonomials_zero_right",
+    "kind": "Theorem",
+    "title": "An empty request yields an empty set",
+    "body": "<p>For every \\(n,d\\) the <a href=\"#X007115N00047\">extremal set</a> \\(B_d(0)\\) in \\(n+1\\) variables is empty.</p>",
+    "proof": "<p>Induct on \\(d\\). This holds by definition at zero. For \\(d=\\delta+1\\), the <a href=\"#X007115N00016\">leading integer</a> is \\(\\delta\\) and the <a href=\"#X007115N00017\">remainder</a> is zero. The <a href=\"#X007115N00048\">splitting formula</a> thus has a first block of positive degree in zero variables, which is empty, and a shift of \\(B_\\delta(0)\\), empty by induction.</p>"
+  },
+  {
+    "id": "X007115N00050",
+    "start": 285,
+    "end": 287,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_initialMonomials_succ_eq_choose",
+    "kind": "Theorem",
+    "title": "Counting a full block in positive degree",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). If \\(w\\le n+1\\), then \\(|M_w(\\delta+1)|=\\binom{w+\\delta}{\\delta+1}\\).</p>",
+    "proof": "<p>Use the <a href=\"#X007115N00042\">width count</a> at degree \\(\\delta+1\\). Its upper index \\(w+(\\delta+1)-1\\) is \\(w+\\delta\\), including when \\(w=0\\).</p>"
+  },
+  {
+    "id": "X007115N00051",
+    "start": 289,
+    "end": 289,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top_sub_add",
+    "kind": "Theorem",
+    "title": "Recovering the leading integer from the width",
+    "body": "<p>Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). Then \\(j+\\delta=T\\).</p>",
+    "proof": "<p>The binomial coefficient at upper index \\(\\delta\\) is zero. Thus the <a href=\"#X007115N00011\">lower bound</a> gives \\(T\\ge\\delta\\), so adding \\(\\delta\\) cancels the subtraction in \\(j\\).</p>"
+  },
+  {
+    "id": "X007115N00052",
+    "start": 291,
+    "end": 298,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.top_le_of_le",
+    "kind": "Theorem",
+    "title": "An upper bound on the leading integer",
+    "body": "<p>Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). Suppose \\(a\\le\\binom{w+\\delta}{\\delta+1}\\). Then \\(T\\le w+\\delta\\).</p>",
+    "proof": "<p>Otherwise binomial monotonicity and Pascal’s identity give \\(\\binom{T}{\\delta+1}\\ge\\binom{w+\\delta}{\\delta+1}+\\binom{w+\\delta}{\\delta}\\). The last summand is positive, contradicting the <a href=\"#X007115N00006\">defining bound</a> on the left.</p>"
+  },
+  {
+    "id": "X007115N00053",
+    "start": 300,
+    "end": 301,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.j_le",
+    "kind": "Theorem",
+    "title": "The leading block fits the given width",
+    "body": "<p>Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). Suppose \\(a\\le\\binom{w+\\delta}{\\delta+1}\\). Then \\(j\\le w\\).</p>",
+    "proof": "<p>By the <a href=\"#X007115N00052\">upper bound</a>, \\(T\\le w+\\delta\\). Subtract \\(\\delta\\) from both sides in the natural numbers to obtain \\(j\\le w\\).</p>"
+  },
+  {
+    "id": "X007115N00054",
+    "start": 303,
+    "end": 312,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.j_lt_of_rem_ne_zero",
+    "kind": "Theorem",
+    "title": "Space for one more variable",
+    "body": "<p>Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). Suppose \\(a\\le\\binom{w+\\delta}{\\delta+1}\\). If \\(r\\ne0\\), then \\(j&lt;w\\).</p>",
+    "proof": "<p>We have \\(j\\le w\\) by the <a href=\"#X007115N00053\">width bound</a>. Equality would give \\(T=w+\\delta\\) by <a href=\"#X007115N00051\">cancellation</a>. But the <a href=\"#X007115N00012\">remainder identity</a> would then give \\(a=\\binom{w+\\delta}{\\delta+1}+r\\), contrary to the bound.</p>"
+  },
+  {
+    "id": "X007115N00055",
+    "start": 314,
+    "end": 317,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.rem_le_card",
+    "kind": "Theorem",
+    "title": "Capacity for the remainder",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). If \\(j+1\\le n+1\\), then \\(r\\le|M_{j+1}(\\delta)|\\).</p>",
+    "proof": "<p>The <a href=\"#X007115N00042\">monomial count</a> gives \\(\\binom{j+1+\\delta-1}{\\delta}=\\binom{T}{\\delta}\\) by <a href=\"#X007115N00051\">recovery of the leading index</a>. The <a href=\"#X007115N00013\">remainder bound</a> is even strict.</p>"
+  },
+  {
+    "id": "X007115N00056",
+    "start": 319,
+    "end": 338,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.extremalMonomials_subset",
+    "kind": "Theorem",
+    "title": "The extremal set uses only the permitted variables",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Assume \\(w\\le n+1\\) and \\(a\\le |M_w(d)|\\). Then the <a href=\"#X007115N00047\">extremal set</a> satisfies \\(B_d(a)\\subseteq M_w(d)\\).</p>",
+    "proof": "<p>Induct on \\(d\\), varying \\(w,a\\). At zero the set is contained in \\(\\{1\\}=M_w(0)\\). Put \\(d=\\delta+1\\). Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). By the <a href=\"#X007115N00050\">positive degree count</a> and <a href=\"#X007115N00053\">width bound</a>, \\(j\\le w\\), so the first block in the <a href=\"#X007115N00048\">splitting formula</a> is contained in \\(M_w(d)\\).</p><p>If \\(r=0\\), the shift is <a href=\"#X007115N00049\">empty</a>. Otherwise \\(j+1\\le w\\) by the <a href=\"#X007115N00054\">strict width bound</a>, and the <a href=\"#X007115N00055\">remainder bound</a> permits induction with \\(j+1,\\delta,r\\). Thus \\(B_\\delta(r)\\subseteq M_{j+1}(\\delta)\\). Multiplication by \\(x_j\\) raises the degree by one and uses only indices below \\(j+1\\le w\\).</p>"
+  },
+  {
+    "id": "X007115N00057",
+    "start": 340,
+    "end": 358,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_extremalMonomials",
+    "kind": "Theorem",
+    "title": "Exact size of the extremal set",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Assume \\(w\\le n+1\\) and \\(a\\le |M_w(d)|\\). Then \\(|B_d(a)|=a\\) for the <a href=\"#X007115N00047\">extremal set</a>.</p>",
+    "proof": "<p>Induct on the degree for all \\(w,a\\). At degree zero \\(a\\le1\\), and the two possible sizes are obtained by definition. For \\(d=\\delta+1\\), Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). The <a href=\"#X007115N00050\">count</a> and <a href=\"#X007115N00053\">width bound</a> give \\(j\\le w\\). The two blocks of the <a href=\"#X007115N00048\">recursion</a> are <a href=\"#X007115N00039\">disjoint</a>, and the first has size \\(\\binom{j+\\delta}{\\delta+1}=\\binom{T}{\\delta+1}\\).</p><p>The second block is empty for \\(r=0\\). Otherwise \\(j+1\\le w\\) by the <a href=\"#X007115N00054\">strict width bound</a>, so multiplication by \\(x_j\\) <a href=\"#X007115N00031\">preserves size</a>. Apply induction using the <a href=\"#X007115N00055\">capacity bound</a> at width \\(j+1\\) to find that the shifted block has size \\(r\\). Adding the two sizes gives \\(a\\).</p>"
+  },
+  {
+    "id": "X007115N00058",
+    "start": 360,
+    "end": 361,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.Bplus",
+    "kind": "Definition",
+    "title": "Growth by the divisor condition",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). For a finite set \\(B\\) of monomials define \\(G_{w,e}(B)\\) to consist of the elements \\(u\\) of \\(M_w(e+1)\\) for which \\(u/x_i\\in B\\) whenever \\(x_i\\mid u\\). These are the candidates to survive one degree higher if \\(B\\) records the surviving monomials of degree \\(e\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007115N00059",
+    "start": 363,
+    "end": 366,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.mem_Bplus",
+    "kind": "Theorem",
+    "title": "A coordinate test for growth",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). For any finite monomial set \\(B\\), \\(x^u\\in G_{w,e}(B)\\) exactly when \\(x^u\\in M_w(e+1)\\) and \\(x^{u-\\epsilon_i}\\in B\\) for every \\(i\\) with \\(u_i\\ge1\\), where \\(\\epsilon_i\\) is the \\(i\\)-th unit vector.</p>",
+    "proof": "<p>In the <a href=\"#X007115N00058\">growth condition</a>, divisibility by \\(x_i\\) means \\(u_i\\ge1\\), and division subtracts \\(\\epsilon_i\\). These give both directions.</p>"
+  },
+  {
+    "id": "X007115N00060",
+    "start": 368,
+    "end": 375,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.Bplus_empty",
+    "kind": "Theorem",
+    "title": "The empty set has no growth",
+    "body": "<p>In \\(n+1\\) variables, for all widths \\(w\\) and degrees \\(e\\), the <a href=\"#X007115N00058\">growth set</a> \\(G_{w,e}(\\varnothing)\\) is empty.</p>",
+    "proof": "<p>Any candidate has degree \\(e+1&gt;0\\), hence has a <a href=\"#X007115N00045\">positive exponent</a>. Removing a variable at that index would produce a member of the empty set by the <a href=\"#X007115N00059\">divisor test</a>.</p>"
+  },
+  {
+    "id": "X007115N00061",
+    "start": 377,
+    "end": 392,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.growthSet_initialMonomials",
+    "kind": "Theorem",
+    "title": "Growth of a complete block",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). For \\(j\\le w\\), the <a href=\"#X007115N00058\">growth set</a> satisfies \\(G_{w,\\delta+1}(M_j(\\delta+1))=M_j(\\delta+2)\\).</p>",
+    "proof": "<p>Every monomial on the right is allowed at width \\(w\\) and its immediate divisors all belong to the given block. Conversely suppose an element on the left has some variable of index at least \\(j\\). Its degree is at least two, so we can <a href=\"#X007115N00046\">remove a factor while retaining that variable</a>, using a second copy if necessary. This contradicts the required membership of the divisor in \\(M_j(\\delta+1)\\).</p>"
+  },
+  {
+    "id": "X007115N00062",
+    "start": 394,
+    "end": 491,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.Bplus_union_shift",
+    "kind": "Theorem",
+    "title": "Growth of a block and a shifted remainder",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Let \\(j&lt;n+1\\), \\(j+1\\le w\\) and \\(B_0\\subseteq M_{j+1}(\\delta)\\). Put \\(B=M_j(\\delta+1)\\cup x_j B_0\\). Then the <a href=\"#X007115N00058\">growth set</a> satisfies</p><div class=\"formula\">\\[G_{w,\\delta+1}(B)=M_j(\\delta+2)\\cup x_jG_{j+1,\\delta}(B_0).\\]</div>",
+    "proof": "<p>All elements of \\(B\\) use only indices at most \\(j\\). If \\(u\\) belongs to the left side, it also uses only these indices, since a higher index could be <a href=\"#X007115N00046\">retained in an immediate divisor</a>. If \\(x_j\\nmid u\\) this puts \\(u\\) in the first block. Otherwise write \\(u=x_jv\\). For any \\(x_i\\mid v\\), \\(u/x_i=x_j(v/x_i)\\) belongs to \\(B\\) and still has a factor \\(x_j\\). Thus \\(v/x_i\\in B_0\\). This includes \\(i=j\\) when \\(x_j\\mid v\\), and proves \\(v\\in G_{j+1,\\delta}(B_0)\\).</p><p>Conversely the first block has all immediate divisors in \\(M_j(\\delta+1)\\). An element \\(x_jv\\) of the second block has the right degree and width. Dividing by any factor \\(x_i\\mid v\\) gives \\(x_j(v/x_i)\\in x_j B_0\\). The only remaining case divides by \\(x_j\\) when \\(x_j\\nmid v\\). Then \\(v\\) belongs to the first block of \\(B\\). Hence the <a href=\"#X007115N00059\">divisor test</a> holds in all cases.</p>"
+  },
+  {
+    "id": "X007115N00063",
+    "start": 493,
+    "end": 524,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.card_Bplus_extremalMonomials_eq_macaulayPow",
+    "kind": "Theorem",
+    "title": "Macaulay growth of the extremal set",
+    "body": "<p>In variables \\(x_0,\\ldots,x_n\\) let \\(M_w(d)\\) denote the degree \\(d\\) <a href=\"#X007115N00021\">monomials</a> using only indices below \\(w\\). Let \\(d=\\delta+1\\), \\(w\\le n+1\\) and \\(a\\le |M_w(d)|\\). For the <a href=\"#X007115N00047\">extremal set</a>, \\(|G_{w,d}(B_d(a))|=a^{\\langle d\\rangle}\\), the Macaulay power of \\(a\\) in degree \\(d\\).</p>",
+    "proof": "<p>Induct on \\(\\delta\\) for all \\(w,a\\). Write \\(T\\) for the <a href=\"#X007115N00001\">largest integer</a> with \\(\\binom{T}{\\delta+1}\\le a\\), \\(r=a-\\binom{T}{\\delta+1}\\) and \\(j=T-\\delta\\). The <a href=\"#X007115N00050\">count</a> and <a href=\"#X007115N00053\">width bound</a> give \\(j\\le w\\). If \\(r=0\\), the <a href=\"#X007115N00048\">recursion</a> has only the complete block. Its <a href=\"#X007115N00061\">growth</a> has size \\(\\binom{j+\\delta+1}{\\delta+2}=\\binom{T+1}{\\delta+2}\\), the desired <a href=\"#X007115N00004\">Macaulay power</a> since the <a href=\"#X007115N00018\">power of zero vanishes</a>. This includes \\(\\delta=0\\) by the <a href=\"#X007115N00015\">zero remainder formula</a>.</p><p>Otherwise \\(\\delta&gt;0\\) and \\(j+1\\le w\\) by the <a href=\"#X007115N00054\">strict width bound</a>. The <a href=\"#X007115N00055\">remainder bound</a> gives \\(r\\le |M_{j+1}(\\delta)|\\), so <a href=\"#X007115N00056\">containment</a> lets us use <a href=\"#X007115N00062\">growth of the union</a> with \\(B_0=B_\\delta(r)\\). Its two blocks are disjoint since only the second is divisible by \\(x_j\\). The first contributes the same count as before. The shift preserves size, so induction gives \\(r^{\\langle\\delta\\rangle}\\) for the second. Their sum is precisely the recursive expression for \\(a^{\\langle d\\rangle}\\).</p>"
+  },
+  {
+    "id": "X007115N00064",
+    "start": 526,
+    "end": 534,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.eq_of_le_of_degree_eq",
+    "kind": "Theorem",
+    "title": "Divisibility at equal degree",
+    "body": "<p>Let \\(g,m\\in\\mathbb N^{n+1}\\) be exponent vectors. If \\(g\\le m\\) coordinatewise and \\(|g|=|m|\\) in total degree, then \\(g=m\\).</p>",
+    "proof": "<p>Every coordinate of \\(m-g\\) is nonnegative and their sum is \\(|m|-|g|=0\\). They all vanish.</p>"
+  },
+  {
+    "id": "X007115N00065",
+    "start": 536,
+    "end": 555,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.exists_eq_sub_single",
+    "kind": "Theorem",
+    "title": "Divisors one degree lower",
+    "body": "<p>For exponent vectors \\(g\\le u\\) in \\(\\mathbb N^{n+1}\\) with \\(|g|+1=|u|\\), there is an \\(i\\) with \\(u_i\\ge1\\) and \\(g=u-\\epsilon_i\\), where \\(\\epsilon_i\\) is a unit vector.</p>",
+    "proof": "<p>The difference \\(u-g\\) is nonnegative of total degree one. It therefore has exactly one positive coordinate, equal to one. Calling this coordinate \\(i\\) gives \\(u=g+\\epsilon_i\\), whence both claims.</p>"
+  },
+  {
+    "id": "X007115N00066",
+    "start": 559,
+    "end": 563,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.degree_eq_of_mem_support",
+    "kind": "Theorem",
+    "title": "Degrees of terms in a homogeneous polynomial",
+    "body": "<p>Let \\(K\\) be a field and \\(p\\in K[x_0,\\ldots,x_n]\\) homogeneous of degree \\(e\\). If \\(m\\) belongs to its support, then \\(|m|=e\\).</p>",
+    "proof": "<p>The degree \\(e\\) homogeneous subspace consists of coefficient families supported on exponents of total degree \\(e\\). Since the coefficient of \\(x^m\\) is nonzero, its exponent belongs to that set.</p>"
+  },
+  {
+    "id": "X007115N00067",
+    "start": 565,
+    "end": 603,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.finrank_piece_eq_card",
+    "kind": "Theorem",
+    "title": "Computing a quotient piece by coefficients",
+    "body": "<p>Let \\(R=K[x_0,\\ldots,x_n]\\) over a field \\(K\\), and write \\(Q_e(J)=R_e/(R_e\\cap J)\\) for the degree \\(e\\) quotient piece of an ideal \\(J\\). Let \\(D\\) be a finite set of degree \\(e\\) exponents such that \\(p\\in R_e\\) belongs to \\(J\\) exactly when its coefficients at all \\(m\\in D\\) vanish. Then \\(\\dim_K Q_e(J)=|D|\\).</p>",
+    "proof": "<p>The linear map \\(R_e\\to K^D\\) taking these coefficients has kernel \\(R_e\\cap J\\) by hypothesis. For \\(f\\in K^D\\), the polynomial \\(\\sum_{m\\in D} f(m)x^m\\) is homogeneous of degree \\(e\\), and its coefficient at \\(m\\) is \\(f(m)\\) since all other summands contribute zero there. This proves surjectivity. The induced isomorphism \\(Q_e(J)\\simeq K^D\\) gives the dimension formula.</p>"
+  },
+  {
+    "id": "X007115N00068",
+    "start": 605,
+    "end": 666,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.LexGrowth.exists_ideal",
+    "kind": "Theorem",
+    "title": "An ideal with prescribed consecutive dimensions",
+    "body": "<p>Let \\(R=K[x_0,\\ldots,x_n]\\) over a field \\(K\\), and write \\(Q_e(J)=R_e/(R_e\\cap J)\\) for the degree \\(e\\) quotient piece of an ideal \\(J\\). Put \\(d=\\delta+1\\) for \\(\\delta\\in\\mathbb N\\). Given \\(0\\le a\\le\\binom{n+d}{n}\\), there exists an ideal \\(J\\) generated by a set of homogeneous degree \\(d\\) polynomials with \\(\\dim_K Q_d(J)=a\\) and \\(\\dim_K Q_{d+1}(J)=a^{\\langle d\\rangle}\\).</p>",
+    "proof": "<p>There are \\(\\binom{n+d}{n}\\) <a href=\"#X007115N00043\">monomials</a> of degree \\(d\\). Choose the <a href=\"#X007115N00047\">extremal set</a> \\(B=B_d(a)\\) at full width \\(n+1\\). It <a href=\"#X007115N00056\">lies in this degree</a>, has <a href=\"#X007115N00057\">size</a> \\(a\\), and its <a href=\"#X007115N00063\">growth set</a> \\(C=G_{n+1,d}(B)\\) has size \\(a^{\\langle d\\rangle}\\). Take as generators of \\(J\\) all degree \\(d\\) monomials outside \\(B\\).</p><p>A polynomial belongs to this ideal exactly when each monomial in its support is divisible by some generator. Indeed expansion of polynomial multiples produces only such terms, and conversely each such term belongs to the ideal. At degree \\(d\\), <a href=\"#X007115N00064\">equal degrees force equality</a> in such a divisibility, so membership of a homogeneous polynomial is precisely vanishing of the coefficients on \\(B\\).</p><p>At degree \\(d+1\\), a generator dividing a term must be one of its <a href=\"#X007115N00065\">immediate divisors</a>. Such a generator exists exactly when some immediate divisor lies outside \\(B\\), equivalently when the term lies outside \\(C\\). Since the <a href=\"#X007115N00066\">support of a homogeneous polynomial</a> has the prescribed degree, membership in \\(J\\) here is precisely vanishing of the coefficients on \\(C\\). Applying the <a href=\"#X007115N00067\">coefficient dimension formula</a> in the two degrees proves the claim.</p>"
+  },
+  {
+    "id": "X007115N00069",
+    "start": 672,
+    "end": 678,
+    "name": "FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow.solution",
+    "kind": "Theorem",
+    "title": "Realization in arbitrary positive degree",
+    "body": "<p>Let \\(R=K[x_0,\\ldots,x_n]\\) over a field \\(K\\), and write \\(Q_e(J)=R_e/(R_e\\cap J)\\) for the degree \\(e\\) quotient piece of an ideal \\(J\\). Suppose \\(d\\ge1\\). Given \\(0\\le a\\le\\binom{n+d}{n}\\), there exists an ideal \\(J\\) generated by a set of homogeneous degree \\(d\\) polynomials with \\(\\dim_K Q_d(J)=a\\) and \\(\\dim_K Q_{d+1}(J)=a^{\\langle d\\rangle}\\).</p>",
+    "proof": "<p>Set \\(\\delta=d-1\\). Positivity gives \\(\\delta+1=d\\), so the bound on \\(a\\) is exactly the one in the <a href=\"#X007115N00068\">successor degree construction</a>. Its generators have degree \\(d\\), and the two dimensions occur in degrees \\(d\\) and \\(d+1\\) as required.</p>"
+  },
+  {
+    "id": "X007115N00070",
+    "start": 688,
+    "end": 692,
+    "name": "MvPolynomial.exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow",
+    "kind": "Theorem",
+    "title": "Attainment of the Macaulay power",
+    "body": "<p>Let \\(R=K[x_0,\\ldots,x_n]\\) over a field \\(K\\), and write \\(Q_e(J)=R_e/(R_e\\cap J)\\) for the degree \\(e\\) quotient piece of an ideal \\(J\\). For \\(n,d,a\\in\\mathbb N\\) with \\(d\\ge1\\) and \\(a\\le\\binom{n+d}{n}\\), some ideal \\(J\\) spanned as an ideal by homogeneous forms of degree \\(d\\) satisfies</p><div class=\"formula\">\\[\\dim_K Q_d(J)=a,\\qquad \\dim_K Q_{d+1}(J)=a^{\\langle d\\rangle}.\\]</div>",
+    "proof": "<p>Apply the <a href=\"#X007115N00069\">positive degree realization</a> over the given field. The set of generators furnished there witnesses the generation condition, and the two quotient dimensions are exactly the asserted ones.</p>"
+  }
+]

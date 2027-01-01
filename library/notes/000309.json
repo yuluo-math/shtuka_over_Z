@@ -5,9 +5,9 @@
     "end": 49,
     "name": "AlgebraicGeometry.ProjSpace.grad0Equiv",
     "kind": "Definition",
-    "title": "The degree-zero part of the homogeneous coordinate ring",
-    "body": "<p>For a commutative ring R give R[X₀,…,Xₙ] its grading by total degree. Taking constant polynomials defines a ring isomorphism</p><div class=\"formula\">R ≅ R[X₀,…,Xₙ]₀.</div>",
-    "proof": "<p>A constant is homogeneous of degree zero. Take its constant coefficient to recover the original scalar. Conversely, let p be homogeneous of degree zero. Compare p with its constant term one monomial at a time. Their coefficients agree at exponent zero.</p><p>If some monomial with exponent vector d ≠ 0 had nonzero coefficient, homogeneity would force the sum of the nonnegative exponents in d to be zero. Each exponent on the support would then vanish, and off the support the exponents already vanish. This contradicts d ≠ 0. The two polynomials therefore agree. Addition and multiplication are preserved by the inclusion of constants.</p>"
+    "title": "Constants in the homogeneous coordinate ring",
+    "body": "<p>Let \\(R\\) be a commutative ring, let \\(n\\geq 0\\) and give \\(S=R[X_0,\\ldots,X_n]\\) the grading by total degree. To identify the base of projective space, consider the ring isomorphism</p><div class=\"formula\">\\[ R\\xrightarrow{\\;\\sim\\;}S_0,\\qquad r\\longmapsto r. \\]</div><p>Its inverse takes a polynomial to its constant coefficient.</p>",
+    "proof": "<p>The constant polynomial map respects addition and multiplication and takes values in degree zero. Taking the constant coefficient recovers the original scalar. Conversely, let \\(f\\in S_0\\). If the coefficient of \\(X^\\alpha\\) in \\(f\\) is nonzero, homogeneity gives \\(\\sum_{i=0}^{n}\\alpha_i=0\\). Each exponent is a nonnegative integer, so each is zero. All nonconstant coefficients of \\(f\\) therefore vanish, and the inclusion carries its constant coefficient back to \\(f\\).</p>"
   },
   {
     "id": "X000309N00002",
@@ -15,8 +15,318 @@
     "end": 52,
     "name": "AlgebraicGeometry.ProjSpace.π",
     "kind": "Definition",
-    "title": "The structure morphism of projective space",
-    "body": "<p>For a commutative ring R, write 𝒜 for the graded polynomial algebra on n + 1 variables. The map ℙⁿ<sub>R</sub> → Spec R is the composite of the canonical morphism Proj 𝒜 → Spec 𝒜₀ with the map on spectra induced by the <a href=\"#X000309N00001\">degree-zero isomorphism</a> R → 𝒜₀.</p>",
+    "title": "Projective space over its base ring",
+    "body": "<p>For a commutative ring \\(R\\) and \\(n\\geq 0\\), put \\(S=R[X_0,\\ldots,X_n]\\) with the standard grading. The structure morphism of \\(\\mathbb P_R^n=\\operatorname{Proj} S\\) is the composite</p><div class=\"formula\">\\[ \\operatorname{Proj}S\\longrightarrow\\operatorname{Spec}S_0\\xrightarrow{\\;\\sim\\;}\\operatorname{Spec}R. \\]</div><p>The first arrow is the canonical map associated with a graded ring. The second is induced contravariantly by the <a href=\"#X000309N00001\">inclusion of constants</a>. This identification lets us regard projective space as an \\(R\\)-scheme.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00003",
+    "start": 54,
+    "end": 65,
+    "name": "AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial",
+    "kind": "Instance",
+    "title": "Finite generation over degree zero",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). Then \\(S\\) is an algebra of finite type over \\(S_0\\).</p>",
+    "proof": "<p>The finite set \\(\\{X_0,\\ldots,X_n\\}\\) generates \\(S\\) over \\(S_0\\). Indeed the generated subalgebra contains every constant by the <a href=\"#X000309N00001\">degree zero identification</a>. It is closed under addition and multiplication by any \\(X_j\\), so it contains every monomial with coefficient and then every polynomial.</p>"
+  },
+  {
+    "id": "X000309N00004",
+    "start": 67,
+    "end": 74,
+    "name": "AlgebraicGeometry.ProjSpace.isProper_π",
+    "kind": "Instance",
+    "title": "Properness of projective space",
+    "body": "<p>For a commutative ring \\(R\\) and \\(n\\ge0\\), let \\(\\mathbf P^n_R=\\operatorname{Proj} R[X_0,\\ldots,X_n]\\). The <a href=\"#X000309N00002\">structure morphism</a> \\(\\pi_n:\\mathbf P^n_R\\to\\operatorname{Spec} R\\) is proper.</p>",
+    "proof": "<p>Put \\(S=R[X_0,\\ldots,X_n]\\). The <a href=\"#X000309N00003\">finite type property</a> over \\(S_0\\) gives properness of \\(\\operatorname{Proj} S\\to\\operatorname{Spec} S_0\\) by the properness theorem for projective spectra. The <a href=\"#X000309N00001\">degree zero isomorphism</a> induces an isomorphism \\(\\operatorname{Spec} S_0\\to\\operatorname{Spec} R\\). The composite is proper and is precisely \\(\\pi_n\\).</p>"
+  },
+  {
+    "id": "X000309N00005",
+    "start": 88,
+    "end": 100,
+    "name": "AlgebraicGeometry.ProjSpace.irrelevant_le_span_X",
+    "kind": "Theorem",
+    "title": "The irrelevant ideal lies in the variable ideal",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). The underlying ideal of the irrelevant homogeneous ideal \\(S_+\\) is contained in \\((X_0,\\ldots,X_n)\\).</p>",
+    "proof": "<p>It suffices to consider \\(f\\) homogeneous of positive degree \\(d\\), since the positive pieces generate \\(S_+\\). Every monomial occurring in \\(f\\) has total degree \\(d\\ge1\\), hence has a positive exponent at some index and belongs to the variable ideal. Summing gives the inclusion.</p>"
+  },
+  {
+    "id": "X000309N00006",
+    "start": 110,
+    "end": 112,
+    "name": "AlgebraicGeometry.ProjSpace.X_mem_one",
+    "kind": "Theorem",
+    "title": "Each variable has degree one",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For every \\(0\\le j\\le n\\), one has \\(X_j\\in S_1\\).</p>",
+    "proof": "<p>The exponent vector of the variable monomial is the unit vector at \\(j\\), whose total degree is one. Thus all supported monomials have degree one, including vacuously if \\(R\\) is the zero ring.</p>"
+  },
+  {
+    "id": "X000309N00007",
+    "start": 114,
+    "end": 117,
+    "name": "AlgebraicGeometry.ProjSpace.algebraAway",
+    "kind": "Instance",
+    "title": "Scalar structure on a homogeneous localization",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). Give \\(B_i\\) its \\(R\\)-algebra structure through the <a href=\"#X000309N00001\">degree zero isomorphism</a> \\(R\\to S_0\\) followed by the canonical homomorphism \\(S_0\\to B_i\\). Thus scalars act by multiplication by constant polynomials with denominator one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00008",
+    "start": 119,
+    "end": 125,
+    "name": "AlgebraicGeometry.ProjSpace.awayι_comp_π",
+    "kind": "Theorem",
+    "title": "The structure map on a standard chart",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). Let \\(j_i:\\operatorname{Spec} B_i\\to\\mathbf P^n_R\\) be the standard immersion. Then \\(\\pi_n j_i\\) equals the map of spectra induced by the <a href=\"#X000309N00007\">scalar map</a> \\(R\\to B_i\\).</p>",
+    "proof": "<p>The canonical map \\(\\operatorname{Proj} S\\to\\operatorname{Spec} S_0\\) on this chart is induced by \\(S_0\\to B_i\\). Compose with \\(\\operatorname{Spec} S_0\\to\\operatorname{Spec} R\\) as in the <a href=\"#X000309N00002\">definition of the structure morphism</a>. Contravariant functoriality of spectra identifies the result with the map induced by the composite \\(R\\to S_0\\to B_i\\).</p>"
+  },
+  {
+    "id": "X000309N00009",
+    "start": 127,
+    "end": 129,
+    "name": "AlgebraicGeometry.ProjSpace.ratio",
+    "kind": "Definition",
+    "title": "Coordinate ratios",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). For \\(0\\le k\\le n\\) define \\(u_{ik}=X_k/X_i\\in B_i\\). Both variables have <a href=\"#X000309N00006\">degree one</a>, so the ratio has degree zero and gives a function on the standard chart indexed by \\(i\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00010",
+    "start": 131,
+    "end": 136,
+    "name": "AlgebraicGeometry.ProjSpace.ratio_self",
+    "kind": "Theorem",
+    "title": "The diagonal ratio",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). The <a href=\"#X000309N00009\">coordinate ratio</a> \\(u_{ii}\\) equals \\(1\\) in \\(B_i\\).</p>",
+    "proof": "<p>The degree zero ring embeds into the ordinary localization \\(S[X_i^{-1}]\\). There \\(u_{ii}\\) is \\(X_i/X_i=1\\) since \\(X_i\\) is invertible. Injectivity gives the equality in \\(B_i\\).</p>"
+  },
+  {
+    "id": "X000309N00011",
+    "start": 138,
+    "end": 141,
+    "name": "AlgebraicGeometry.ProjSpace.val_algebraMap",
+    "kind": "Theorem",
+    "title": "Scalars in the ordinary localization",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). For \\(r\\in R\\), the image of \\(r\\) under \\(R\\to B_i\\hookrightarrow S[X_i^{-1}]\\) equals the image of the constant polynomial \\(r\\) under the localization map.</p>",
+    "proof": "<p>The <a href=\"#X000309N00007\">scalar structure</a> sends \\(r\\) to the degree zero fraction with constant numerator \\(r\\) and denominator \\(1\\). The inclusion into the ordinary localization reads this same fraction, which is the asserted image.</p>"
+  },
+  {
+    "id": "X000309N00012",
+    "start": 151,
+    "end": 154,
+    "name": "AlgebraicGeometry.ProjSpace.affineOpenCover",
+    "kind": "Definition",
+    "title": "The standard affine cover",
+    "body": "<p>For a commutative ring \\(R\\) and \\(n\\ge0\\), let \\(\\mathbf P^n_R=\\operatorname{Proj} R[X_0,\\ldots,X_n]\\). Use the cover by \\(D_+(X_i)\\) for \\(0\\le i\\le n\\), represented by spectra of the <a href=\"#X000309N00007\">degree zero localizations</a>. Each chart is affine since \\(X_i\\) has <a href=\"#X000309N00006\">positive degree</a>. A homogeneous prime containing all the variables would contain the <a href=\"#X000309N00005\">irrelevant ideal</a> and thus could not represent a point of projective space.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00013",
+    "start": 156,
+    "end": 158,
+    "name": "AlgebraicGeometry.ProjSpace.affineOpenCover_f",
+    "kind": "Theorem",
+    "title": "The arrows of the standard cover",
+    "body": "<p>For a commutative ring \\(R\\) and \\(n\\ge0\\), let \\(\\mathbf P^n_R=\\operatorname{Proj} R[X_0,\\ldots,X_n]\\). For each \\(0\\le j\\le n\\), the \\(j\\)-th map of the <a href=\"#X000309N00012\">standard affine cover</a> is the canonical immersion into \\(\\operatorname{Proj}\\) from the spectrum of the degree zero localization at \\(X_j\\).</p>",
+    "proof": "<p>The construction of the cover from the homogeneous family \\(X_i\\) assigns to each member its canonical basic open immersion. Taking the member \\(X_j\\) gives the stated map.</p>"
+  },
+  {
+    "id": "X000309N00014",
+    "start": 168,
+    "end": 188,
+    "name": "AlgebraicGeometry.ProjSpace.awayMk_monomial",
+    "kind": "Theorem",
+    "title": "A monomial fraction in ratio coordinates",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). Let \\(e=(e_0,\\ldots,e_n)\\) be a vector of nonnegative integers of total degree \\(d\\). For \\(r\\in R\\) regard \\(rX^e\\) as a homogeneous element of degree \\(d\\). In terms of the <a href=\"#X000309N00009\">ratios</a> one has in \\(B_i\\)</p><div class=\"formula\">\\[\\frac{rX^e}{X_i^d}=r\\prod_{j=0}^n u_{ij}^{e_j}.\\]</div>",
+    "proof": "<p>In the ordinary localization the scalar is the <a href=\"#X000309N00011\">constant polynomial</a>. Multiplication of the fractions gives numerator \\(r\\prod_j X_j^{e_j}=rX^e\\) and denominator \\(\\prod_j X_i^{e_j}=X_i^{\\sum_j e_j}=X_i^d\\). The exponent sum agrees with the total degree since entries outside the support vanish. The inclusion of \\(B_i\\) is injective, proving the formula.</p>"
+  },
+  {
+    "id": "X000309N00015",
+    "start": 190,
+    "end": 223,
+    "name": "AlgebraicGeometry.ProjSpace.adjoin_range_ratio",
+    "kind": "Theorem",
+    "title": "Generation by coordinate ratios",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(S=R[X_0,\\ldots,X_n]\\) graded by total degree, \\(n\\ge0\\). For \\(0\\le i\\le n\\), put \\(B_i=(S[X_i^{-1}])_0\\). As an \\(R\\)-algebra \\(B_i\\) is generated by all <a href=\"#X000309N00009\">ratios</a> \\(u_{ij}\\), \\(0\\le j\\le n\\).</p>",
+    "proof": "<p>Represent any element by \\(a/X_i^d\\), with \\(a\\) homogeneous of degree \\(d\\). For every exponent \\(e\\) in its support, \\(\\sum_j e_j=d\\), so each \\(a_eX^e/X_i^d\\) separately lies in \\(B_i\\). Their sum equals the original fraction by addition with common denominator in the ordinary localization and injectivity of the inclusion of \\(B_i\\).</p><p>By the <a href=\"#X000309N00014\">monomial formula</a> each summand is a scalar times a product of powers of the ratios. The generated subalgebra contains these products and their finite sum. This also covers the empty support, whose sum is zero.</p>"
+  },
+  {
+    "id": "X000309N00016",
+    "start": 231,
+    "end": 237,
+    "name": "AlgebraicGeometry.ProjSpace.prodOverAux",
+    "kind": "Definition",
+    "title": "Recursive construction of the product over the base",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Construct a pair \\((P(e),p_e:P(e)\\to S)\\). For the empty list take \\((S,1_S)\\). For \\(e=(d,e')\\) use the <a href=\"#X000309N00002\">structure morphism</a> \\(\\pi_d\\) of \\(\\mathbf P^d_R\\) and the previously constructed \\(p_{e'}\\) to form</p><div class=\"formula\">\\[P(e)=\\mathbf P^d_R\\times_S P(e'),\\qquad p_e=\\pi_d\\operatorname{pr}_1.\\]</div><p>The pullback condition makes this the common structure morphism through either factor.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00017",
+    "start": 239,
+    "end": 240,
+    "name": "AlgebraicGeometry.ProjSpace.prodOver",
+    "kind": "Notation",
+    "title": "The product scheme",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Write \\(P(e)\\) for the scheme of the <a href=\"#X000309N00016\">recursively constructed pair</a>. It represents the iterated fiber product of the \\(\\mathbf P^{e_k}_R\\) over \\(S\\), with \\(P(())=S\\) for the empty list.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00018",
+    "start": 242,
+    "end": 244,
+    "name": "AlgebraicGeometry.ProjSpace.prodOverπ",
+    "kind": "Notation",
+    "title": "The common structure morphism of the product",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Write \\(p_e:P(e)\\to S\\) for the map of the <a href=\"#X000309N00016\">recursively constructed pair</a>. This is the identity for the empty list and the structure morphism through the first projective factor otherwise.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00019",
+    "start": 246,
+    "end": 253,
+    "name": "AlgebraicGeometry.ProjSpace.isProper_prodOverπ",
+    "kind": "Theorem",
+    "title": "Properness of finite products of projective spaces",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. The <a href=\"#X000309N00018\">structure morphism</a> \\(p_e:P(e)\\to S\\) is proper.</p>",
+    "proof": "<p>Induct on \\(m\\). The empty list gives the identity of \\(S\\), which is proper. For \\(e=(d,e')\\) the first projection of the <a href=\"#X000309N00016\">fiber product</a> is a base change of \\(p_{e'}\\), so is proper by induction and stability under base change. The map \\(\\pi_d\\) is <a href=\"#X000309N00004\">proper</a>. Their composite \\(p_e\\) is proper by stability under composition.</p>"
+  },
+  {
+    "id": "X000309N00020",
+    "start": 255,
+    "end": 256,
+    "name": "AlgebraicGeometry.ProjSpace.instIsProperProdOverπ",
+    "kind": "Instance",
+    "title": "Proper structure on the product",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Regard the <a href=\"#X000309N00017\">product scheme</a> as proper over \\(S\\) via \\(p_e\\).</p>",
+    "proof": "<p>The <a href=\"#X000309N00019\">properness result for the product</a> gives properness for precisely this map and every list \\(e\\), including the empty list.</p>"
+  },
+  {
+    "id": "X000309N00021",
+    "start": 258,
+    "end": 264,
+    "name": "AlgebraicGeometry.ProjSpace.prodProjection",
+    "kind": "Definition",
+    "title": "Projection to an individual projective factor",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. For \\(0\\le k&lt;m\\) define \\(\\rho_{e,k}:P(e)\\to\\mathbf P^{e_k}_R\\) by the <a href=\"#X000309N00016\">product recursion</a>. In the decomposition \\(e=(d,e')\\) take \\(\\rho_{e,0}=\\operatorname{pr}_1\\) and \\(\\rho_{e,k+1}=\\rho_{e',k}\\operatorname{pr}_2\\). For the empty list there is no index to specify.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00022",
+    "start": 266,
+    "end": 283,
+    "name": "AlgebraicGeometry.ProjSpace.prodProjection_comp_π",
+    "kind": "Theorem",
+    "title": "Compatibility of projections with the base",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Every <a href=\"#X000309N00021\">factor projection</a> \\(\\rho_{e,k}\\), \\(0\\le k&lt;m\\), satisfies \\(\\pi_{e_k}\\rho_{e,k}=p_e\\) for the <a href=\"#X000309N00002\">projective structure map</a> \\(\\pi_{e_k}\\).</p>",
+    "proof": "<p>Induct on \\(m\\). There is no empty-list index. For \\(e=(d,e')\\) the assertion at \\(k=0\\) is the definition of \\(p_e\\). For \\(k=j+1\\), induction identifies \\(\\pi_{e_k}\\rho_{e',j}\\operatorname{pr}_2\\) with \\(p_{e'}\\operatorname{pr}_2\\). The pullback square equates this to \\(\\pi_d\\operatorname{pr}_1=p_e\\).</p>"
+  },
+  {
+    "id": "X000309N00023",
+    "start": 285,
+    "end": 297,
+    "name": "AlgebraicGeometry.ProjSpace.prodLiftAux",
+    "kind": "Definition",
+    "title": "Constructing a lift with its base equation",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Let \\(s:X\\to S\\) be a scheme over \\(S\\), and suppose \\(g_k:X\\to\\mathbf P^{e_k}_R\\) satisfies \\(\\pi_{e_k}g_k=s\\) for all \\(0\\le k&lt;m\\), where \\(\\pi_d\\) is the <a href=\"#X000309N00002\">structure morphism</a>. Construct \\(l:X\\to P(e)\\) together with the equality \\(p_e l=s\\). For \\(m=0\\) take \\(l=s\\) since \\(p_e=1_S\\). For \\(e=(d,e')\\) let \\(l'\\) be the lift already constructed for the maps \\(g_{k+1}\\). As \\(\\pi_d g_0=s=p_{e'}l'\\), the maps \\(g_0,l'\\) give a morphism into the <a href=\"#X000309N00016\">fiber product</a>. Take this as \\(l\\). Its first projection is \\(g_0\\), giving \\(p_e l=\\pi_d g_0=s\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00024",
+    "start": 299,
+    "end": 303,
+    "name": "AlgebraicGeometry.ProjSpace.prodLift",
+    "kind": "Definition",
+    "title": "The product lift",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Let \\(s:X\\to S\\) be a scheme over \\(S\\), and suppose \\(g_k:X\\to\\mathbf P^{e_k}_R\\) satisfies \\(\\pi_{e_k}g_k=s\\) for all \\(0\\le k&lt;m\\), where \\(\\pi_d\\) is the <a href=\"#X000309N00002\">structure morphism</a>. Denote by \\(l_g:X\\to P(e)\\) the morphism obtained by the <a href=\"#X000309N00023\">recursive lifting construction</a>. This packages the family of maps to the factors into a single morphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00025",
+    "start": 305,
+    "end": 310,
+    "name": "AlgebraicGeometry.ProjSpace.prodLift_comp_prodOverπ",
+    "kind": "Theorem",
+    "title": "The lift is over the specified base",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Let \\(s:X\\to S\\) be a scheme over \\(S\\), and suppose \\(g_k:X\\to\\mathbf P^{e_k}_R\\) satisfies \\(\\pi_{e_k}g_k=s\\) for all \\(0\\le k&lt;m\\), where \\(\\pi_d\\) is the <a href=\"#X000309N00002\">structure morphism</a>. The <a href=\"#X000309N00024\">product lift</a> satisfies \\(p_e l_g=s\\).</p>",
+    "proof": "<p>The <a href=\"#X000309N00023\">recursive construction</a> produces a map together with precisely this base equation. Its map is \\(l_g\\), so the accompanying equation applies to \\(l_g\\).</p>"
+  },
+  {
+    "id": "X000309N00026",
+    "start": 312,
+    "end": 327,
+    "name": "AlgebraicGeometry.ProjSpace.prodLift_comp_prodProjection",
+    "kind": "Theorem",
+    "title": "The lift recovers each component",
+    "body": "<p>For a commutative ring \\(R\\), write \\(S=\\operatorname{Spec} R\\) and let \\(e=(e_0,\\ldots,e_{m-1})\\) be a list of \\(m\\ge0\\) nonnegative integers. Let \\(s:X\\to S\\) be a scheme over \\(S\\), and suppose \\(g_k:X\\to\\mathbf P^{e_k}_R\\) satisfies \\(\\pi_{e_k}g_k=s\\) for all \\(0\\le k&lt;m\\), where \\(\\pi_d\\) is the <a href=\"#X000309N00002\">structure morphism</a>. Then for every \\(0\\le k&lt;m\\) the <a href=\"#X000309N00021\">factor projection</a> satisfies \\(\\rho_{e,k}l_g=g_k\\), where \\(l_g\\) is the <a href=\"#X000309N00024\">product lift</a>.</p>",
+    "proof": "<p>Induct on \\(m\\), the empty case being vacuous. For \\(e=(d,e')\\) the lift pairs \\(g_0\\) with the lift \\(l'\\) of the remaining maps. The first projection gives \\(g_0\\) by the pullback property. For \\(k=j+1\\), the second projection gives \\(l'\\), and induction yields \\(\\rho_{e',j}l'=g_{j+1}\\). These are exactly the two cases of the projection recursion.</p>"
+  },
+  {
+    "id": "X000309N00027",
+    "start": 338,
+    "end": 340,
+    "name": "AlgebraicGeometry.ProjSpace.mvMapGraded",
+    "kind": "Definition",
+    "title": "Changing coefficients in the graded polynomial ring",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\). Write \\(S_D=D[X_0,\\ldots,X_n]\\) with its total grading for \\(D=R,A\\) and \\(n\\ge0\\). Define \\(f:S_R\\to S_A\\) by applying \\(R\\to A\\) to the coefficients. It is a graded ring homomorphism since changing coefficients preserves every homogeneous piece. Indeed the only change in monomial support can be the disappearance of terms whose coefficients map to zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00028",
+    "start": 342,
+    "end": 344,
+    "name": "AlgebraicGeometry.ProjSpace.mvMapGraded_X",
+    "kind": "Theorem",
+    "title": "Coefficient change fixes the variables",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\). Write \\(S_D=D[X_0,\\ldots,X_n]\\) with its total grading for \\(D=R,A\\) and \\(n\\ge0\\). The <a href=\"#X000309N00027\">graded coefficient map</a> \\(f:S_R\\to S_A\\) satisfies \\(f(X_j)=X_j\\) for every \\(0\\le j\\le n\\).</p>",
+    "proof": "<p>The variable monomial has coefficient \\(1\\) and exponent vector concentrated at \\(j\\). Coefficient change sends \\(1\\) to \\(1\\) and leaves the exponent vector unchanged.</p>"
+  },
+  {
+    "id": "X000309N00029",
+    "start": 346,
+    "end": 376,
+    "name": "AlgebraicGeometry.ProjSpace.irrelevant_le_map_mvMapGraded",
+    "kind": "Theorem",
+    "title": "The irrelevant ideal after coefficient change",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\). Write \\(S_D=D[X_0,\\ldots,X_n]\\) with its total grading for \\(D=R,A\\) and \\(n\\ge0\\). For the <a href=\"#X000309N00027\">graded coefficient map</a> \\(f:S_R\\to S_A\\), the irrelevant ideal of \\(S_A\\) is contained in the homogeneous ideal generated by \\(f((S_R)_+)\\).</p>",
+    "proof": "<p>An element of \\((S_A)_+\\) has vanishing degree zero part, hence zero constant coefficient because positive-degree homogeneous components have zero constant coefficient. Every monomial in its support is divisible by some \\(X_j\\). By <a href=\"#X000309N00028\">invariance of variables</a>, this variable is \\(f(X_j)\\), with \\(X_j\\in(S_R)_+\\) by <a href=\"#X000309N00006\">degree one homogeneity</a>. Thus every term belongs to the generated ideal, and so does their finite sum.</p>"
+  },
+  {
+    "id": "X000309N00030",
+    "start": 378,
+    "end": 379,
+    "name": "AlgebraicGeometry.ProjSpace.map",
+    "kind": "Definition",
+    "title": "The projective morphism from coefficient change",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\). Write \\(S_D=D[X_0,\\ldots,X_n]\\) with its total grading for \\(D=R,A\\) and \\(n\\ge0\\). The <a href=\"#X000309N00027\">graded coefficient map</a> \\(f:S_R\\to S_A\\) induces a morphism \\(g:\\mathbf P^n_A\\to\\mathbf P^n_R\\) by applying \\(\\operatorname{Proj}\\). The <a href=\"#X000309N00029\">irrelevant ideal inclusion</a> ensures that the contraction of each projective prime avoids containing the irrelevant ideal, so this morphism is defined everywhere.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00031",
+    "start": 381,
+    "end": 381,
+    "name": "AlgebraicGeometry.ProjSpace.map_eq",
+    "kind": "Theorem",
+    "title": "Identifying the coefficient change morphism",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(R\\). Write \\(S_D=D[X_0,\\ldots,X_n]\\) with its total grading for \\(D=R,A\\) and \\(n\\ge0\\). The <a href=\"#X000309N00030\">morphism</a> \\(g:\\mathbf P^n_A\\to\\mathbf P^n_R\\) equals \\(\\operatorname{Proj}(f)\\) for the <a href=\"#X000309N00027\">graded coefficient homomorphism</a> \\(f\\) and the <a href=\"#X000309N00029\">irrelevant ideal inclusion</a>.</p>",
+    "proof": "<p>Expanding the construction of \\(g\\) gives the projective spectrum map for exactly this homomorphism with the stated inclusion. Hence the two scheme morphisms agree.</p>"
+  },
+  {
+    "id": "X000309N00032",
+    "start": 391,
+    "end": 413,
+    "name": "AlgebraicGeometry.ChowDatum",
+    "kind": "Definition",
+    "title": "Chow data with a product embedding",
+    "body": "<p>Fix a commutative ring \\(R\\) and \\(\\pi:V\\to S=\\operatorname{Spec} R\\). To describe a proper modification with a closed embedding over \\(S\\), take a finite list \\(e\\) of \\(m\\ge0\\) nonnegative integers, a scheme \\(V'\\), a proper morphism \\(p:V'\\to V\\) and a closed immersion \\(\\iota:V'\\hookrightarrow P(e)\\) into the <a href=\"#X000309N00017\">product of projective spaces</a>. Require \\(p_e\\iota=\\pi p\\) for its <a href=\"#X000309N00018\">structure morphism</a>.</p><p>The data also include an open \\(U\\subseteq V\\) dense in the underlying topological space such that the second projection \\(V'\\times_V U\\to U\\) is an isomorphism.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000309N00033",
+    "start": 423,
+    "end": 443,
+    "name": "AlgebraicGeometry.ChowDatumProj",
+    "kind": "Definition",
+    "title": "Chow data with a single projective embedding",
+    "body": "<p>Let \\(R\\) be a commutative ring and \\(\\pi:V\\to S=\\operatorname{Spec} R\\). The single projective space version of <a href=\"#X000309N00032\">Chow data</a> specifies \\(N\\ge0\\), a scheme \\(V'\\), a proper map \\(p:V'\\to V\\) and a closed immersion \\(\\iota_N:V'\\hookrightarrow\\mathbf P^N_R\\) satisfying \\(\\pi_N\\iota_N=\\pi p\\) for the <a href=\"#X000309N00002\">projective structure map</a>.</p><p>It includes an open \\(U\\subseteq V\\) with dense underlying set over which the projection \\(V'\\times_V U\\to U\\) is an isomorphism.</p>",
     "proof": ""
   }
 ]

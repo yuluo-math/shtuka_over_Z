@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "X007110N00001",
+    "start": 13,
+    "end": 13,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top",
+    "kind": "Definition",
+    "title": "Leading index of a binomial expansion",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\), define \\(t_d(a)\\) as the largest \\(k\\le a+d+1\\) satisfying \\(\\binom{k}{d+1}\\le a\\). We count \\(0\\) as a natural number and put \\(\\binom{k}{j}=0\\) for \\(k&lt;j\\), so \\(k=0\\) always qualifies. The index selects the first term in the expansion used to compute the <a href=\"#X000279N00001\">Macaulay power</a> in degree \\(d+1\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00002",
+    "start": 15,
+    "end": 15,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.rem",
+    "kind": "Definition",
+    "title": "Remainder after the leading term",
+    "body": "<p>For \\(d,a\\in\\mathbb N\\) define \\(r_d(a)=a-\\binom{t_d(a)}{d+1}\\), using the <a href=\"#X007110N00001\">leading index</a>. Subtraction in the natural numbers is truncated at zero. Here the defining inequality for the index makes the difference exact, leaving the input for the next lower degree.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00003",
+    "start": 17,
+    "end": 17,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_zero",
+    "kind": "Theorem",
+    "title": "Macaulay power in degree zero",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). One has \\(M_0(a)=0\\) for every \\(a\\).</p>",
+    "proof": "<p>The defining recursion assigns zero to the entire degree-zero case.</p>"
+  },
+  {
+    "id": "X007110N00004",
+    "start": 19,
+    "end": 21,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_succ",
+    "kind": "Theorem",
+    "title": "Recursion for Macaulay powers",
+    "body": "<p>For natural numbers \\(d,a\\), write \\(t=t_d(a)\\) for the <a href=\"#X007110N00001\">leading index</a> in degree \\(d+1\\) and \\(r_d(a)=a-\\binom t{d+1}\\) for the <a href=\"#X007110N00002\">remainder</a>. The <a href=\"#X000279N00001\">Macaulay power</a> satisfies</p><div class=\"formula\">\\[M_{d+1}(a)=\\binom{t+1}{d+2}+M_d(r_d(a)).\\]</div>",
+    "proof": "<p>In the defining recursion the maximum in the first term is \\(t_d(a)\\). The argument of the recursive term removes \\(\\binom t{d+1}\\) from \\(a\\), giving exactly \\(r_d(a)\\).</p>"
+  },
+  {
+    "id": "X007110N00005",
+    "start": 23,
+    "end": 32,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.sub_le_choose",
+    "kind": "Theorem",
+    "title": "A linear lower bound for binomial coefficients",
+    "body": "<p>For \\(d,k\\in\\mathbb N\\), with subtraction truncated at zero, \\(k-d\\le\\binom{k}{d+1}\\).</p>",
+    "proof": "<p>Induct on \\(k\\). At zero the left side vanishes. For the step, if \\(k&lt;d\\), then \\(k+1-d=0\\). Otherwise \\(\\binom{k}{d}\\ge1\\). By Pascal’s identity and induction, \\(\\binom{k+1}{d+1}=\\binom{k}{d+1}+\\binom{k}{d}\\ge k-d+1\\), as required.</p>"
+  },
+  {
+    "id": "X007110N00006",
+    "start": 34,
+    "end": 35,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.choose_top_le",
+    "kind": "Theorem",
+    "title": "Admissibility of the leading index",
+    "body": "<p>For all \\(d,a\\in\\mathbb N\\), the <a href=\"#X007110N00001\">leading index</a> satisfies \\(\\binom{t_d(a)}{d+1}\\le a\\).</p>",
+    "proof": "<p>The bounded search has a witness \\(0\\), since \\(\\binom0{d+1}=0\\). Its largest admissible index therefore satisfies the same inequality.</p>"
+  },
+  {
+    "id": "X007110N00007",
+    "start": 37,
+    "end": 42,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.lt_choose_of_top_lt",
+    "kind": "Theorem",
+    "title": "Exclusion of larger indices",
+    "body": "<p>Let \\(d,a,k\\in\\mathbb N\\). If \\(k\\) exceeds the <a href=\"#X007110N00001\">leading index</a> \\(t_d(a)\\), then \\(a&lt;\\binom{k}{d+1}\\).</p>",
+    "proof": "<p>When \\(k\\le a+d+1\\), admissibility would contradict maximality within the search interval. For \\(k&gt;a+d+1\\), the <a href=\"#X007110N00005\">linear lower bound</a> gives \\(\\binom{k}{d+1}\\ge k-d&gt;a\\).</p>"
+  },
+  {
+    "id": "X007110N00008",
+    "start": 44,
+    "end": 45,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.lt_choose_top_succ",
+    "kind": "Theorem",
+    "title": "The next binomial coefficient",
+    "body": "<p>For natural numbers \\(d,a\\), let \\(t_d(a)\\) be the <a href=\"#X007110N00001\">largest index</a> with \\(\\binom{t_d(a)}{d+1}\\le a\\). Then \\(a&lt;\\binom{t_d(a)+1}{d+1}\\).</p>",
+    "proof": "<p>Apply <a href=\"#X007110N00007\">exclusion of larger indices</a> to \\(k=t_d(a)+1\\).</p>"
+  },
+  {
+    "id": "X007110N00009",
+    "start": 47,
+    "end": 58,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top_eq_of",
+    "kind": "Theorem",
+    "title": "Recognition of a leading index",
+    "body": "<p>Let \\(d,a,k\\in\\mathbb N\\). If \\(\\binom{k}{d+1}\\le a&lt;\\binom{k+1}{d+1}\\), then the <a href=\"#X007110N00001\">leading index</a> is \\(t_d(a)=k\\).</p>",
+    "proof": "<p>The first inequality and <a href=\"#X007110N00007\">exclusion of larger indices</a> give \\(k\\le t_d(a)\\). If \\(k+1\\le t_d(a)\\), monotonicity in the upper argument and <a href=\"#X007110N00006\">admissibility</a> would give \\(\\binom{k+1}{d+1}\\le a\\). Thus \\(t_d(a)\\le k\\) as well.</p>"
+  },
+  {
+    "id": "X007110N00010",
+    "start": 60,
+    "end": 64,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.le_top_of_choose_le",
+    "kind": "Theorem",
+    "title": "A lower bound on the leading index",
+    "body": "<p>For \\(d,a,k\\in\\mathbb N\\), if \\(\\binom{k}{d+1}\\le a\\), then \\(k\\le t_d(a)\\), the <a href=\"#X007110N00001\">leading index</a>.</p>",
+    "proof": "<p>If \\(k&gt;t_d(a)\\), <a href=\"#X007110N00007\">exclusion of larger indices</a> gives \\(a&lt;\\binom{k}{d+1}\\), a contradiction.</p>"
+  },
+  {
+    "id": "X007110N00011",
+    "start": 66,
+    "end": 71,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top_lt_of_lt_choose",
+    "kind": "Theorem",
+    "title": "A strict upper bound on the leading index",
+    "body": "<p>For \\(d,a,k\\in\\mathbb N\\), if \\(a&lt;\\binom{k}{d+1}\\), then the <a href=\"#X007110N00001\">leading index</a> satisfies \\(t_d(a)&lt;k\\).</p>",
+    "proof": "<p>Otherwise \\(\\binom{k}{d+1}\\le\\binom{t_d(a)}{d+1}\\le a\\) by monotonicity and <a href=\"#X007110N00006\">admissibility</a>, contrary to the hypothesis.</p>"
+  },
+  {
+    "id": "X007110N00012",
+    "start": 73,
+    "end": 73,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.d_le_top",
+    "kind": "Theorem",
+    "title": "A uniform minimum for the leading index",
+    "body": "<p>For natural numbers \\(d,a\\), let \\(t_d(a)\\) be the <a href=\"#X007110N00001\">largest index</a> with \\(\\binom{t_d(a)}{d+1}\\le a\\). Then \\(d\\le t_d(a)\\).</p>",
+    "proof": "<p>Since \\(\\binom d{d+1}=0\\le a\\), the <a href=\"#X007110N00010\">lower bound by any admissible index</a> applies with \\(k=d\\).</p>"
+  },
+  {
+    "id": "X007110N00013",
+    "start": 75,
+    "end": 75,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top_zero_right",
+    "kind": "Theorem",
+    "title": "Leading index of zero",
+    "body": "<p>For every \\(d\\in\\mathbb N\\), the <a href=\"#X007110N00001\">leading index</a> satisfies \\(t_d(0)=d\\).</p>",
+    "proof": "<p>We have \\(\\binom d{d+1}=0&lt;1=\\binom{d+1}{d+1}\\), so <a href=\"#X007110N00009\">recognition of the leading index</a> gives the equality.</p>"
+  },
+  {
+    "id": "X007110N00014",
+    "start": 77,
+    "end": 79,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.d_lt_top_of_pos",
+    "kind": "Theorem",
+    "title": "A positive input raises the minimum index",
+    "body": "<p>For natural numbers \\(d,a\\), let \\(t_d(a)\\) be the <a href=\"#X007110N00001\">largest index</a> with \\(\\binom{t_d(a)}{d+1}\\le a\\). If \\(a&gt;0\\), then \\(d&lt;t_d(a)\\).</p>",
+    "proof": "<p>The value \\(\\binom{d+1}{d+1}=1\\) is at most \\(a\\). Thus \\(d+1\\le t_d(a)\\) by the <a href=\"#X007110N00010\">admissible index bound</a>.</p>"
+  },
+  {
+    "id": "X007110N00015",
+    "start": 81,
+    "end": 81,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top_zero_left",
+    "kind": "Theorem",
+    "title": "Leading index in degree one",
+    "body": "<p>For every natural number \\(a\\), the <a href=\"#X007110N00001\">leading index</a> satisfies \\(t_0(a)=a\\).</p>",
+    "proof": "<p>The consecutive coefficients \\(\\binom a1=a\\) and \\(\\binom{a+1}1=a+1\\) give the two bounds in the <a href=\"#X007110N00009\">recognition criterion</a>.</p>"
+  },
+  {
+    "id": "X007110N00016",
+    "start": 83,
+    "end": 83,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.rem_zero_left",
+    "kind": "Theorem",
+    "title": "Remainder in degree one",
+    "body": "<p>For every \\(a\\in\\mathbb N\\), the <a href=\"#X007110N00002\">remainder</a> satisfies \\(r_0(a)=0\\).</p>",
+    "proof": "<p>The <a href=\"#X007110N00015\">degree-one leading index</a> is \\(a\\). Consequently \\(r_0(a)=a-\\binom a1=0\\).</p>"
+  },
+  {
+    "id": "X007110N00017",
+    "start": 85,
+    "end": 85,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.rem_zero_right",
+    "kind": "Theorem",
+    "title": "Remainder at zero",
+    "body": "<p>For every \\(d\\in\\mathbb N\\), the <a href=\"#X007110N00002\">remainder</a> satisfies \\(r_d(0)=0\\).</p>",
+    "proof": "<p>Subtracting any natural number from zero with truncated subtraction gives zero.</p>"
+  },
+  {
+    "id": "X007110N00018",
+    "start": 87,
+    "end": 88,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.rem_add_choose",
+    "kind": "Theorem",
+    "title": "Recovery from the leading term and remainder",
+    "body": "<p>For natural numbers \\(d,a\\), write \\(t=t_d(a)\\) for the <a href=\"#X007110N00001\">leading index</a> in degree \\(d+1\\) and \\(r_d(a)=a-\\binom t{d+1}\\) for the <a href=\"#X007110N00002\">remainder</a>. Then \\(r_d(a)+\\binom t{d+1}=a\\).</p>",
+    "proof": "<p>By <a href=\"#X007110N00006\">admissibility</a>, \\(\\binom t{d+1}\\le a\\), so adding the subtracted term back recovers \\(a\\) exactly.</p>"
+  },
+  {
+    "id": "X007110N00019",
+    "start": 90,
+    "end": 93,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.rem_lt",
+    "kind": "Theorem",
+    "title": "Size of the remainder",
+    "body": "<p>For natural numbers \\(d,a\\), write \\(t=t_d(a)\\) for the <a href=\"#X007110N00001\">leading index</a> in degree \\(d+1\\) and \\(r_d(a)=a-\\binom t{d+1}\\) for the <a href=\"#X007110N00002\">remainder</a>. Then \\(r_d(a)&lt;\\binom t d\\).</p>",
+    "proof": "<p>The <a href=\"#X007110N00008\">next coefficient bound</a> and Pascal’s identity give \\(a&lt;\\binom{t+1}{d+1}=\\binom t{d+1}+\\binom t d\\). Substitute the <a href=\"#X007110N00018\">exact decomposition</a> of \\(a\\) and cancel the leading term.</p>"
+  },
+  {
+    "id": "X007110N00020",
+    "start": 95,
+    "end": 109,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_lt_choose",
+    "kind": "Theorem",
+    "title": "Raising a strict binomial bound",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For \\(d,m,r\\in\\mathbb N\\), if \\(r&lt;\\binom m d\\), then \\(M_d(r)&lt;\\binom{m+1}{d+1}\\).</p>",
+    "proof": "<p>Induct on \\(d\\), allowing \\(m,r\\) to vary. In degree zero the <a href=\"#X007110N00003\">power is zero</a> and \\(\\binom{m+1}1=m+1&gt;0\\). In degree \\(d+1\\) let \\(t=t_d(r)\\) and \\(s=r_d(r)\\) be the leading index and remainder. The hypothesis gives \\(t&lt;m\\) by the <a href=\"#X007110N00011\">index bound</a>. By the <a href=\"#X007110N00019\">remainder bound</a>, \\(s&lt;\\binom t d\\), hence \\(M_d(s)&lt;\\binom{t+1}{d+1}\\) by induction. The <a href=\"#X007110N00004\">recursion</a> and Pascal’s identity give</p><div class=\"formula\">\\[M_{d+1}(r)&lt;\\binom{t+1}{d+2}+\\binom{t+1}{d+1}=\\binom{t+2}{d+2}\\le\\binom{m+1}{d+2}.\\]</div>"
+  },
+  {
+    "id": "X007110N00021",
+    "start": 111,
+    "end": 127,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_mono",
+    "kind": "Theorem",
+    "title": "Monotonicity of Macaulay powers",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For all \\(d,a,b\\in\\mathbb N\\) with \\(a\\le b\\), one has \\(M_d(a)\\le M_d(b)\\).</p>",
+    "proof": "<p>Induct on \\(d\\), starting from the <a href=\"#X007110N00003\">constant zero power</a>. In degree \\(d+1\\), write \\(s=t_d(a)\\), \\(t=t_d(b)\\) for the leading indices. The <a href=\"#X007110N00006\">admissibility</a> of \\(s\\) for \\(a\\) makes it admissible for \\(b\\), so <a href=\"#X007110N00010\">maximality</a> gives \\(s\\le t\\). If \\(s=t\\), the remainders subtract the same number from \\(a,b\\), hence are ordered. Apply induction to these remainders and add the common leading term in the <a href=\"#X007110N00004\">recursion</a>.</p><p>If \\(s&lt;t\\), then \\(a&lt;\\binom{s+1}{d+1}\\) by the <a href=\"#X007110N00008\">next coefficient bound</a>. <a href=\"#X007110N00020\">Raising this bound</a> and comparing with the leading term for \\(b\\) gives</p><div class=\"formula\">\\[M_{d+1}(a)&lt;\\binom{s+2}{d+2}\\le\\binom{t+1}{d+2}\\le M_{d+1}(b).\\]</div>"
+  },
+  {
+    "id": "X007110N00022",
+    "start": 129,
+    "end": 130,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_one",
+    "kind": "Theorem",
+    "title": "Macaulay powers in degree one",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For every \\(a\\), \\(M_1(a)=\\binom{a+1}2\\).</p>",
+    "proof": "<p>In the <a href=\"#X007110N00004\">recursion</a> the <a href=\"#X007110N00015\">degree-one index</a> is \\(a\\), and the residual <a href=\"#X007110N00003\">degree-zero power</a> vanishes.</p>"
+  },
+  {
+    "id": "X007110N00023",
+    "start": 132,
+    "end": 136,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_zero_right",
+    "kind": "Theorem",
+    "title": "Macaulay power of zero",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For every \\(d\\in\\mathbb N\\), \\(M_d(0)=0\\).</p>",
+    "proof": "<p>Induct on \\(d\\), using the <a href=\"#X007110N00003\">degree-zero value</a> to start. Since the <a href=\"#X007110N00013\">leading index</a> of zero is \\(d\\) and its <a href=\"#X007110N00017\">remainder</a> is zero, the <a href=\"#X007110N00004\">recursion</a> gives \\(M_{d+1}(0)=\\binom{d+1}{d+2}+M_d(0)=0\\).</p>"
+  },
+  {
+    "id": "X007110N00024",
+    "start": 138,
+    "end": 140,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.top_succ_of_le",
+    "kind": "Theorem",
+    "title": "Leading index for small positive inputs",
+    "body": "<p>For natural numbers \\(d,a\\) with \\(1\\le a\\le d+2\\), the <a href=\"#X007110N00001\">leading index</a> in degree \\(d+2\\) is \\(t_{d+1}(a)=d+2\\).</p>",
+    "proof": "<p>The two adjacent values \\(\\binom{d+2}{d+2}=1\\) and \\(\\binom{d+3}{d+2}=d+3\\) bracket \\(a\\) as required by the <a href=\"#X007110N00009\">recognition criterion</a>.</p>"
+  },
+  {
+    "id": "X007110N00025",
+    "start": 142,
+    "end": 153,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_eq_self",
+    "kind": "Theorem",
+    "title": "Small inputs fixed by the Macaulay power",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For natural numbers \\(d,a\\) with \\(a\\le d+1\\), one has \\(M_{d+1}(a)=a\\).</p>",
+    "proof": "<p>Input zero follows from the <a href=\"#X007110N00023\">power of zero</a>. For positive inputs induct on \\(d\\). In degree one the only possibility is \\(a=1\\), and the <a href=\"#X007110N00022\">degree-one formula</a> gives \\(1\\). For \\(1\\le a\\le d+2\\), the <a href=\"#X007110N00024\">small-input index</a> is \\(d+2\\), so the leading coefficient is \\(1\\) and the remainder is \\(a-1\\le d+1\\). Apply the <a href=\"#X007110N00004\">recursion</a> and induction to obtain \\(M_{d+2}(a)=\\binom{d+3}{d+3}+M_{d+1}(a-1)=1+(a-1)=a\\).</p>"
+  },
+  {
+    "id": "X007110N00026",
+    "start": 155,
+    "end": 157,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low",
+    "kind": "Definition",
+    "title": "Lowering the upper binomial indices",
+    "body": "<p>For natural numbers \\(d,a\\), write \\(t_d(a)\\) and \\(r_d(a)\\) for the <a href=\"#X007110N00001\">leading index</a> and <a href=\"#X007110N00002\">remainder</a> in degree \\(d+1\\). To measure the effect of decreasing each upper index by one, define a function on natural numbers recursively by</p><div class=\"formula\">\\[L_0(a)=0,\\qquad L_{d+1}(a)=\\binom{t_d(a)-1}{d+1}+L_d(r_d(a)).\\]</div><p>Subtraction is truncated at zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00027",
+    "start": 159,
+    "end": 159,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_zero",
+    "kind": "Theorem",
+    "title": "Lowering in degree zero",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. Then \\(L_0(a)=0\\) for every \\(a\\).</p>",
+    "proof": "<p>This is the initial case of the recursion defining \\(L\\).</p>"
+  },
+  {
+    "id": "X007110N00028",
+    "start": 161,
+    "end": 161,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_succ",
+    "kind": "Theorem",
+    "title": "Successor step for lowering",
+    "body": "<p>For natural numbers \\(d,a\\), write \\(t=t_d(a)\\) for the <a href=\"#X007110N00001\">leading index</a> in degree \\(d+1\\) and \\(r_d(a)=a-\\binom t{d+1}\\) for the <a href=\"#X007110N00002\">remainder</a>. The <a href=\"#X007110N00026\">lowering operation</a> satisfies \\(L_{d+1}(a)=\\binom{t-1}{d+1}+L_d(r_d(a))\\), with truncated subtraction.</p>",
+    "proof": "<p>Expand the positive-degree clause of the defining recursion, using \\(t=t_d(a)\\).</p>"
+  },
+  {
+    "id": "X007110N00029",
+    "start": 163,
+    "end": 166,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_zero_right",
+    "kind": "Theorem",
+    "title": "Lowering zero in any degree",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. For every \\(d\\in\\mathbb N\\), \\(L_d(0)=0\\).</p>",
+    "proof": "<p>Induct on \\(d\\), starting with the <a href=\"#X007110N00027\">degree-zero case</a>. At the next degree the <a href=\"#X007110N00013\">leading index</a> of zero is \\(d\\) and the <a href=\"#X007110N00017\">remainder</a> vanishes. The <a href=\"#X007110N00028\">successor formula</a> thus gives \\(\\binom{d-1}{d+1}+L_d(0)=0\\), since even with truncation \\(d-1&lt;d+1\\).</p>"
+  },
+  {
+    "id": "X007110N00030",
+    "start": 168,
+    "end": 176,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_eq_zero",
+    "kind": "Theorem",
+    "title": "Vanishing of lowering on small inputs",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. For \\(d,a\\in\\mathbb N\\) with \\(a\\le d+1\\), one has \\(L_{d+1}(a)=0\\).</p>",
+    "proof": "<p>Input zero gives <a href=\"#X007110N00029\">zero in all degrees</a>. Induct on \\(d\\). In degree one the <a href=\"#X007110N00028\">successor formula</a> with <a href=\"#X007110N00015\">degree-one index</a> gives \\(L_1(a)=\\max(a-1,0)\\), zero for \\(a\\le1\\). When \\(1\\le a\\le d+2\\), the <a href=\"#X007110N00024\">leading index</a> is \\(d+2\\), leaving \\(a-1\\le d+1\\). Thus \\(L_{d+2}(a)=\\binom{d+1}{d+2}+L_{d+1}(a-1)=0\\) by induction.</p>"
+  },
+  {
+    "id": "X007110N00031",
+    "start": 178,
+    "end": 203,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_lt_choose",
+    "kind": "Theorem",
+    "title": "Lowering a strict binomial bound",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. For \\(n,m,r\\in\\mathbb N\\) with \\(1\\le n\\le m\\), if \\(r&lt;\\binom{m+1}n\\), then \\(L_n(r)&lt;\\binom m n\\).</p>",
+    "proof": "<p>Induct on \\(n\\ge1\\). In degree one \\(r\\le m\\) and \\(L_1(r)=\\max(r-1,0)&lt;m\\), since \\(m\\ge1\\). For \\(n\\ge2\\), the <a href=\"#X007110N00029\">zero input</a> gives a strict inequality because \\(m\\ge n\\). For \\(r&gt;0\\), let \\(t=t_{n-1}(r)\\) and \\(s=r_{n-1}(r)\\). The <a href=\"#X007110N00014\">positive-input bound</a> and the <a href=\"#X007110N00011\">upper bound</a> give \\(n\\le t\\le m\\). The <a href=\"#X007110N00019\">remainder estimate</a> gives \\(s&lt;\\binom t{n-1}\\), so induction with \\(t-1\\ge n-1\\) yields \\(L_{n-1}(s)&lt;\\binom{t-1}{n-1}\\). By the <a href=\"#X007110N00028\">recursion</a>,</p><div class=\"formula\">\\[L_n(r)&lt;\\binom{t-1}n+\\binom{t-1}{n-1}=\\binom t n\\le\\binom m n.\\]</div>"
+  },
+  {
+    "id": "X007110N00032",
+    "start": 205,
+    "end": 251,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_low_add",
+    "kind": "Theorem",
+    "title": "Difference of Macaulay powers under lowering",
+    "body": "<p>Let \\(M_j\\) denote the <a href=\"#X000279N00001\">Macaulay power</a> and \\(L_j\\) the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(j\\). For all natural numbers \\(n\\ge1\\) and \\(a\\),</p><div class=\"formula\">\\[M_n(L_n(a))+a=M_n(a).\\]</div>",
+    "proof": "<p>Induct on \\(n\\). The <a href=\"#X007110N00029\">zero input</a> is immediate. In degree one with \\(a&gt;0\\), \\(L_1(a)=a-1\\) and the <a href=\"#X007110N00022\">degree-one formula</a> reduces the claim to \\(\\binom a2+a=\\binom{a+1}2\\).</p><p>For \\(n\\ge2\\) and \\(a&gt;0\\), write \\(a=\\binom t n+r\\) by the <a href=\"#X007110N00018\">leading term decomposition</a>, so \\(t\\ge n\\) and \\(r&lt;\\binom t{n-1}\\). If \\(t=n\\), then \\(r&lt;n\\) and \\(a\\le n\\). The <a href=\"#X007110N00030\">vanishing of lowering</a>, the <a href=\"#X007110N00023\">power of zero</a> and the <a href=\"#X007110N00025\">fixed input formula</a> give the identity.</p><p>For \\(t&gt;n\\), the <a href=\"#X007110N00031\">strict lowering bound</a> gives \\(L_{n-1}(r)&lt;\\binom{t-1}{n-1}\\). Thus \\(L_n(a)=\\binom{t-1}n+L_{n-1}(r)\\) lies between \\(\\binom{t-1}n\\) inclusive and \\(\\binom t n\\) exclusive. Its <a href=\"#X007110N00009\">leading index</a> is \\(t-1\\) and its remainder is \\(L_{n-1}(r)\\). By the <a href=\"#X007110N00004\">power recursion</a> and induction,</p><div class=\"formula\">\\[M_n(L_n(a))+a=\\binom t{n+1}+\\binom t n+M_{n-1}(r)=M_n(a),\\]</div><p>where the last equality uses Pascal’s identity.</p>"
+  },
+  {
+    "id": "X007110N00033",
+    "start": 253,
+    "end": 276,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.le_choose_add_low",
+    "kind": "Theorem",
+    "title": "Bounding the loss from lowering",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. For \\(n,m,r\\in\\mathbb N\\) with \\(n\\ge1\\) and \\(r&lt;\\binom{m+1}n\\), one has \\(r\\le\\binom m{n-1}+L_n(r)\\).</p>",
+    "proof": "<p>For \\(n=1\\) the result reads \\(r\\le1+\\max(r-1,0)\\). Induct from this case. For \\(n\\ge2\\), write \\(r=\\binom t n+s\\) by the <a href=\"#X007110N00018\">leading term decomposition</a>. We have \\(1\\le n-1\\le t\\le m\\) by the <a href=\"#X007110N00012\">minimum index</a> and <a href=\"#X007110N00011\">upper bound</a>. Since \\(s&lt;\\binom t{n-1}\\) by the <a href=\"#X007110N00019\">remainder bound</a>, induction gives \\(s\\le\\binom{t-1}{n-2}+L_{n-1}(s)\\). Expand \\(\\binom t n\\) by Pascal’s identity and use the <a href=\"#X007110N00028\">lowering recursion</a>. This gives</p><div class=\"formula\">\\[r\\le L_n(r)+\\binom{t-1}{n-1}+\\binom{t-1}{n-2}=L_n(r)+\\binom t{n-1}\\le L_n(r)+\\binom m{n-1}.\\]</div>"
+  },
+  {
+    "id": "X007110N00034",
+    "start": 278,
+    "end": 318,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.le_add_low",
+    "kind": "Theorem",
+    "title": "Lowering an input bounded by a Macaulay power",
+    "body": "<p>Let \\(M_j\\) denote the <a href=\"#X000279N00001\">Macaulay power</a> and \\(L_j\\) the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(j\\). If \\(d,a,s\\in\\mathbb N\\) and \\(a\\le M_d(s)\\), then \\(a\\le s+L_{d+1}(a)\\).</p>",
+    "proof": "<p>Induct on \\(d\\). In degree zero the hypothesis forces \\(a=0\\), which also settles zero input in all degrees. Suppose \\(d\\ge1\\) and \\(a&gt;0\\). Write the <a href=\"#X007110N00018\">leading decompositions</a> as \\(a=\\binom t{d+1}+r\\), \\(s=\\binom u d+q\\). Then \\(t\\ge d+1\\) and \\(r&lt;\\binom t d\\). Since \\(s&lt;\\binom{u+1}d\\), <a href=\"#X007110N00020\">raising the upper bound</a> gives \\(a\\le M_d(s)&lt;\\binom{u+2}{d+1}\\), so \\(t\\le u+1\\). By Pascal’s identity and the <a href=\"#X007110N00028\">lowering recursion</a>, it suffices to prove</p><div class=\"formula\">\\[\\binom{t-1}d+r\\le s+L_d(r).\\]</div><p>If \\(t\\le u\\), the <a href=\"#X007110N00033\">loss bound</a> gives \\(r\\le\\binom{t-1}{d-1}+L_d(r)\\), and the two coefficients on the left combine to \\(\\binom t d\\le\\binom u d\\le s\\). If \\(t=u+1\\), the <a href=\"#X007110N00004\">power recursion</a> gives \\(M_d(s)=\\binom t{d+1}+M_{d-1}(q)\\). Cancellation yields \\(r\\le M_{d-1}(q)\\), so induction gives \\(r\\le q+L_d(r)\\). Adding \\(\\binom u d\\) proves the required estimate.</p>"
+  },
+  {
+    "id": "X007110N00035",
+    "start": 320,
+    "end": 328,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.low_le",
+    "kind": "Theorem",
+    "title": "Lowering never increases the input",
+    "body": "<p>Write \\(L_d(a)\\) for the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(d\\) on natural numbers. For all \\(d,a\\in\\mathbb N\\), \\(L_d(a)\\le a\\).</p>",
+    "proof": "<p>Induct on \\(d\\), starting from \\(0\\le a\\). Write \\(a=\\binom t{d+1}+r\\) by the <a href=\"#X007110N00018\">leading decomposition</a>. In the <a href=\"#X007110N00028\">recursion</a> one has \\(\\binom{t-1}{d+1}\\le\\binom t{d+1}\\) by monotonicity and \\(L_d(r)\\le r\\) by induction. Adding proves the claim.</p>"
+  },
+  {
+    "id": "X007110N00036",
+    "start": 330,
+    "end": 357,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_lt_succ",
+    "kind": "Theorem",
+    "title": "Strict growth at a successor",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For \\(n,a\\in\\mathbb N\\) with \\(n\\ge1\\), one has \\(M_n(a)&lt;M_n(a+1)\\).</p>",
+    "proof": "<p>Induct on \\(n\\ge1\\). The <a href=\"#X007110N00022\">degree-one formula</a> and Pascal’s identity show that the increment is \\(a+1&gt;0\\) in degree one. For \\(n\\ge2\\) let \\(t,u\\) denote the leading indices of \\(a,a+1\\) in degree \\(n\\). Since \\(t\\) is admissible for \\(a+1\\), <a href=\"#X007110N00010\">maximality</a> gives \\(t\\le u\\). If \\(t=u\\), the <a href=\"#X007110N00018\">exact decompositions</a> show that the remainder increases by one. The <a href=\"#X007110N00004\">power recursion</a> and induction in degree \\(n-1\\) give strict growth.</p><p>If \\(t&lt;u\\), then \\(a&lt;\\binom{t+1}n\\) by the <a href=\"#X007110N00008\">next coefficient bound</a>. The <a href=\"#X007110N00020\">raised bound</a> gives \\(M_n(a)&lt;\\binom{t+2}{n+1}\\le\\binom{u+1}{n+1}\\le M_n(a+1)\\).</p>"
+  },
+  {
+    "id": "X007110N00037",
+    "start": 359,
+    "end": 360,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.macaulayPow_strictMono",
+    "kind": "Theorem",
+    "title": "Strict monotonicity in positive degree",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). For each \\(n\\ge1\\), the function \\(M_n\\colon\\mathbb N\\to\\mathbb N\\) is strictly increasing.</p>",
+    "proof": "<p>For \\(a&lt;b\\), concatenate the <a href=\"#X007110N00036\">strict successor inequalities</a> at \\(a,a+1,\\ldots,b-1\\) to obtain \\(M_n(a)&lt;M_n(b)\\).</p>"
+  },
+  {
+    "id": "X007110N00038",
+    "start": 362,
+    "end": 364,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.le_of_macaulayPow_le",
+    "kind": "Theorem",
+    "title": "Reflection of order by Macaulay powers",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). If \\(n\\ge1\\) and \\(M_n(a)\\le M_n(b)\\) for natural numbers \\(a,b\\), then \\(a\\le b\\).</p>",
+    "proof": "<p>If \\(b&lt;a\\), <a href=\"#X007110N00037\">strict monotonicity</a> gives \\(M_n(b)&lt;M_n(a)\\), contradicting the hypothesis.</p>"
+  },
+  {
+    "id": "X007110N00039",
+    "start": 366,
+    "end": 418,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.GreenNum.le_macaulayPow_sub_low",
+    "kind": "Theorem",
+    "title": "Recovering a bound from the loss under lowering",
+    "body": "<p>Let \\(M_j\\) denote the <a href=\"#X000279N00001\">Macaulay power</a> and \\(L_j\\) the <a href=\"#X007110N00026\">lowering operation</a> in degree \\(j\\). For all \\(n,a\\in\\mathbb N\\) with \\(n\\ge1\\),</p><div class=\"formula\">\\[a\\le M_n\\bigl(a-L_{n+1}(a)\\bigr).\\]</div>",
+    "proof": "<p>Induct on \\(n\\ge1\\). Write \\(a=\\binom t{n+1}+r\\) using the <a href=\"#X007110N00018\">leading decomposition</a>, with \\(t\\ge n\\) and \\(r&lt;\\binom t n\\). Put \\(b=r-L_n(r)\\). By <a href=\"#X007110N00035\">nonincrease</a> both differences are exact. The <a href=\"#X007110N00028\">lowering recursion</a> and Pascal’s identity give</p><div class=\"formula\">\\[z:=a-L_{n+1}(a)=\\binom{t-1}n+b.\\]</div><p>If \\(b&lt;\\binom{t-1}{n-1}\\), then \\(z&lt;\\binom t n\\). By <a href=\"#X007110N00009\">recognition of the leading index</a> in degree \\(n\\), the index is \\(t-1\\) and the remainder \\(b\\). For \\(n=1\\), \\(b&lt;1\\) and \\(L_1(r)=\\max(r-1,0)\\), forcing \\(r=0\\), so \\(r\\le M_0(b)\\). For \\(n&gt;1\\), induction gives \\(r\\le M_{n-1}(b)\\). In either case the <a href=\"#X007110N00004\">power recursion</a> yields \\(M_n(z)=\\binom t{n+1}+M_{n-1}(b)\\ge a\\).</p><p>If \\(b\\ge\\binom{t-1}{n-1}\\), Pascal’s identity gives \\(z\\ge\\binom t n\\). Its <a href=\"#X007110N00010\">leading index is at least</a> \\(t\\), so \\(M_n(z)\\ge\\binom{t+1}{n+1}&gt;a\\) by the <a href=\"#X007110N00008\">next coefficient bound</a>.</p>"
+  },
+  {
+    "id": "X007110N00040",
+    "start": 424,
+    "end": 447,
+    "name": "FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add.solution",
+    "kind": "Theorem",
+    "title": "Combining estimates in consecutive degrees",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). Let \\(d,x,y,u,v\\in\\mathbb N\\) satisfy \\(d\\ge1\\), \\(x\\le u+v\\), and</p><div class=\"formula\">\\[M_d(u)+y\\le M_d(y),\\qquad M_{d+1}(v)+x\\le M_{d+1}(x).\\]</div><p>Then \\(M_{d+1}(x)+(x+y)\\le M_{d+1}(x+y)\\).</p>",
+    "proof": "<p>Let \\(L_j\\) denote <a href=\"#X007110N00026\">lowering</a> in degree \\(j\\). By the <a href=\"#X007110N00032\">difference identity</a>, the hypotheses on the powers give \\(M_d(u)\\le M_d(L_d(y))\\) and \\(M_{d+1}(v)\\le M_{d+1}(L_{d+1}(x))\\). Both degrees are positive, so <a href=\"#X007110N00038\">order reflection</a> gives \\(u\\le L_d(y)\\) and \\(v\\le L_{d+1}(x)\\). Hence \\(x-L_{d+1}(x)\\le L_d(y)\\).</p><p>Apply the <a href=\"#X007110N00039\">bound from the loss</a> and <a href=\"#X007110N00021\">monotonicity</a> to obtain \\(x\\le M_d(x-L_{d+1}(x))\\le M_d(L_d(y))\\). Adding \\(y\\) and using the difference identity gives \\(x+y\\le M_d(y)\\). The <a href=\"#X007110N00034\">lowering estimate</a> now gives \\(x+y\\le y+L_{d+1}(x+y)\\), so \\(x\\le L_{d+1}(x+y)\\). By monotonicity and the difference identity again,</p><div class=\"formula\">\\[M_{d+1}(x)+(x+y)\\le M_{d+1}(L_{d+1}(x+y))+(x+y)=M_{d+1}(x+y).\\]</div>"
+  },
+  {
+    "id": "X007110N00041",
+    "start": 455,
+    "end": 459,
+    "name": "Nat.macaulayPow_add_add_le_macaulayPow_add_of_le_add",
+    "kind": "Theorem",
+    "title": "The two-degree Macaulay inequality",
+    "body": "<p>Write \\(M_d(a)\\) for the degree \\(d\\) <a href=\"#X000279N00001\">Macaulay power</a> of a natural number \\(a\\). Let \\(d,x,y,u,v\\in\\mathbb N\\) satisfy \\(d\\ge1\\), \\(x\\le u+v\\), and</p><div class=\"formula\">\\[M_d(u)+y\\le M_d(y),\\qquad M_{d+1}(v)+x\\le M_{d+1}(x).\\]</div><p>Then \\(M_{d+1}(x)+(x+y)\\le M_{d+1}(x+y)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X007110N00040\">combination of estimates in consecutive degrees</a> with \\(x\\le u+v\\) as the decomposition bound. The first power inequality is its degree \\(d\\) hypothesis and the second is its degree \\(d+1\\) hypothesis. Since \\(d\\ge1\\), all its conditions hold.</p>"
+  },
+  {
+    "id": "X007110N00042",
+    "start": 475,
+    "end": 475,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.fam",
+    "kind": "Definition",
+    "title": "Linear families of maps",
+    "body": "<p>Let \\(K\\) be a field, \\(E,F\\) vector spaces over \\(K\\), and \\(g_1,\\ldots,g_N\\colon E\\to F\\) linear maps, with \\(N\\ge0\\). To study ranks as the coefficients vary, associate to each \\(a\\in K^N\\) the linear map \\(g(a)=\\sum_{i=1}^N a_i g_i\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00043",
+    "start": 477,
+    "end": 478,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.fam_apply",
+    "kind": "Theorem",
+    "title": "Evaluation of a linear family",
+    "body": "<p>For a field \\(K\\), vector spaces \\(E,F\\) over \\(K\\), and a <a href=\"#X007110N00042\">linear family</a> from \\(N\\) linear maps \\(g_i\\colon E\\to F\\), one has \\(g(a)(x)=\\sum_{i=1}^N a_i g_i(x)\\) for every \\(a\\in K^N\\) and \\(x\\in E\\).</p>",
+    "proof": "<p>Evaluation at \\(x\\) is linear on the space of linear maps, so it takes the defining finite sum to the sum of the evaluated terms.</p>"
+  },
+  {
+    "id": "X007110N00044",
+    "start": 480,
+    "end": 551,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.exists_generic_rank",
+    "kind": "Theorem",
+    "title": "A polynomial detecting maximal rank",
+    "body": "<p>Let \\(K\\) be any field, \\(E\\) a finite-dimensional \\(K\\)-vector space and \\(F\\) any \\(K\\)-vector space. For linear maps \\(g_1,\\ldots,g_N\\colon E\\to F\\) set \\(g(a)=\\sum_i a_i g_i\\). There exists a nonzero \\(G\\in K[X_1,\\ldots,X_N]\\) such that for every \\(a\\in K^N\\) with \\(G(a)\\ne0\\) and every \\(a^\\prime\\in K^N\\),</p><div class=\"formula\">\\[\\dim_K\\operatorname{im}g(a^\\prime)\\le\\dim_K\\operatorname{im}g(a).\\]</div>",
+    "proof": "<p>The ranks are integers between zero and \\(\\dim_K E\\), and \\(K^N\\) contains zero. Choose \\(a_0\\) attaining the largest rank \\(\\rho\\). Lift a basis of the image to \\(x_1,\\ldots,x_\\rho\\in E\\), so the \\(g(a_0)x_i\\) are independent in \\(F\\). Extend the coordinate map of their span to a linear map \\(\\pi\\colon F\\to K^\\rho\\) by choosing a complementary subspace and sending it to zero.</p><p>Take \\(G\\) to be the determinant of the \\(\\rho\\times\\rho\\) matrix with entry \\(\\sum_k (\\pi(g_kx_i))_j X_k\\) in position \\((i,j)\\). By <a href=\"#X007110N00043\">evaluation of the family</a>, its rows at \\(a\\) are \\(\\pi(g(a)x_i)\\). At \\(a_0\\) the matrix is the identity, so \\(G(a_0)=1\\), including the empty determinant when \\(\\rho=0\\). Wherever \\(G(a)\\ne0\\), the rows are independent, hence so are the \\(g(a)x_i\\) themselves. The rank is at least \\(\\rho\\) and therefore maximal.</p>"
+  },
+  {
+    "id": "X007110N00045",
+    "start": 559,
+    "end": 559,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.HS",
+    "kind": "Notation",
+    "title": "Homogeneous polynomial spaces",
+    "body": "<p>For a field \\(K\\) and natural numbers \\(M,m\\), let \\(H_m(K,M)\\) denote the \\(K\\)-subspace of \\(K[X_1,\\ldots,X_M]\\) consisting of homogeneous polynomials of total degree \\(m\\), including zero. This notation will distinguish the graded pieces in which we compute dimensions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00046",
+    "start": 561,
+    "end": 565,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finite_HS",
+    "kind": "Instance",
+    "title": "Finite dimension of a homogeneous piece",
+    "body": "<p>For every field \\(K\\) and natural numbers \\(M,m\\), the <a href=\"#X007110N00045\">homogeneous space</a> \\(H_m(K,M)\\) is finite-dimensional over \\(K\\).</p>",
+    "proof": "<p>Its basis consists of the monomials \\(X^\\alpha\\) with \\(\\alpha\\in\\mathbb N^M\\) and \\(\\sum_i\\alpha_i=m\\). These span by homogeneity and are independent by uniqueness of coefficients. Each exponent is at most \\(m\\), so only finitely many such tuples occur.</p>"
+  },
+  {
+    "id": "X007110N00047",
+    "start": 569,
+    "end": 569,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin",
+    "kind": "Definition",
+    "title": "Linear form of a coefficient vector",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). To parametrize degree-one polynomials, associate to every \\(a\\in K^M\\) the linear form \\(\\ell_a=\\sum_{i=1}^M a_iX_i\\in S\\), viewing each \\(a_i\\) as a constant polynomial.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00048",
+    "start": 571,
+    "end": 573,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_isHomogeneous",
+    "kind": "Theorem",
+    "title": "Homogeneity of linear forms",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. Then \\(\\ell_a\\) is homogeneous of degree one.</p>",
+    "proof": "<p>Every nonzero monomial of \\(a_iX_i\\) has degree one. Sums of such polynomials have no coefficients outside degree one, even when all terms cancel.</p>"
+  },
+  {
+    "id": "X007110N00049",
+    "start": 575,
+    "end": 575,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_mem",
+    "kind": "Theorem",
+    "title": "Linear forms in the first homogeneous piece",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. Then \\(\\ell_a\\in H_1(K,M)\\), the <a href=\"#X007110N00045\">degree-one piece</a> of \\(S\\).</p>",
+    "proof": "<p>Membership means homogeneity of degree one, which holds by <a href=\"#X007110N00048\">homogeneity of linear forms</a>.</p>"
+  },
+  {
+    "id": "X007110N00050",
+    "start": 577,
+    "end": 588,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.coeff_lin_single",
+    "kind": "Theorem",
+    "title": "Coordinate coefficients of a linear form",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. For every \\(1\\le i\\le M\\), the coefficient of \\(X_i\\), with exponent vector \\(e_i\\), in \\(\\ell_a\\) is \\(a_i\\).</p>",
+    "proof": "<p>Coefficient extraction commutes with the finite sum. The term \\(a_jX_j\\) contributes \\(a_j\\) if \\(e_j=e_i\\), and zero otherwise. The unit vectors are distinct, so only \\(j=i\\) contributes.</p>"
+  },
+  {
+    "id": "X007110N00051",
+    "start": 590,
+    "end": 594,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_ne_zero",
+    "kind": "Theorem",
+    "title": "A nonzero coordinate gives a nonzero form",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. If \\(a_i\\ne0\\) for some \\(i\\), then \\(\\ell_a\\ne0\\).</p>",
+    "proof": "<p>The <a href=\"#X007110N00050\">coefficient at the corresponding variable</a> is \\(a_i\\), whereas every coefficient of the zero polynomial vanishes.</p>"
+  },
+  {
+    "id": "X007110N00052",
+    "start": 596,
+    "end": 596,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_zero",
+    "kind": "Theorem",
+    "title": "Linear form of the zero vector",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). The <a href=\"#X007110N00047\">linear form</a> of \\(0\\in K^M\\) is \\(\\ell_0=0\\).</p>",
+    "proof": "<p>Each summand \\(0X_i\\) vanishes, so their sum is zero.</p>"
+  },
+  {
+    "id": "X007110N00053",
+    "start": 598,
+    "end": 599,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_add",
+    "kind": "Theorem",
+    "title": "Addition of coefficient vectors",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. For \\(a,b\\in K^M\\), one has \\(\\ell_{a+b}=\\ell_a+\\ell_b\\).</p>",
+    "proof": "<p>Distribute \\((a_i+b_i)X_i=a_iX_i+b_iX_i\\) and separate the two finite sums.</p>"
+  },
+  {
+    "id": "X007110N00054",
+    "start": 601,
+    "end": 602,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_smul",
+    "kind": "Theorem",
+    "title": "Scalar multiplication of coefficient vectors",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(a\\in K^M\\) write \\(\\ell_a=\\sum_i a_iX_i\\) for its <a href=\"#X007110N00047\">linear form</a>. For every \\(c\\in K\\), \\(\\ell_{ca}=C(c)\\ell_a\\), where \\(C(c)\\in S\\) is the constant polynomial \\(c\\).</p>",
+    "proof": "<p>In the defining sum, \\(C(ca_i)X_i=C(c)C(a_i)X_i\\). Factor \\(C(c)\\) out of the sum.</p>"
+  },
+  {
+    "id": "X007110N00055",
+    "start": 604,
+    "end": 609,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.lin_single",
+    "kind": "Theorem",
+    "title": "Linear form of a coordinate vector",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For \\(1\\le i\\le M\\), let \\(e_i\\in K^M\\) have value \\(1\\) at \\(i\\) and zero elsewhere. Its <a href=\"#X007110N00047\">linear form</a> is \\(\\ell_{e_i}=X_i\\).</p>",
+    "proof": "<p>Every summand away from \\(i\\) has coefficient zero, and the remaining summand is \\(1\\cdot X_i\\).</p>"
+  },
+  {
+    "id": "X007110N00056",
+    "start": 611,
+    "end": 625,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.exists_eq_single_of_degree_eq_one",
+    "kind": "Theorem",
+    "title": "Exponent vectors of degree one",
+    "body": "<p>If \\(\\alpha\\in\\mathbb N^M\\) satisfies \\(\\sum_j\\alpha_j=1\\), then \\(\\alpha=e_i\\) for some \\(1\\le i\\le M\\), where \\(e_i\\) has a single \\(1\\) at \\(i\\) and zeros elsewhere.</p>",
+    "proof": "<p>The sum is positive, so choose \\(i\\) with \\(\\alpha_i&gt;0\\). Then \\(\\alpha=e_i+\\beta\\) for some nonnegative vector \\(\\beta\\). Summing coordinates shows \\(\\sum_j\\beta_j=0\\), forcing every coordinate of \\(\\beta\\) to vanish.</p>"
+  },
+  {
+    "id": "X007110N00057",
+    "start": 627,
+    "end": 640,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.eq_lin_of_mem_one",
+    "kind": "Theorem",
+    "title": "Reconstructing a degree-one polynomial",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). If \\(p\\in H_1(K,M)\\) belongs to the <a href=\"#X007110N00045\">first homogeneous piece</a>, then \\(p=\\ell_a\\) for the vector \\(a\\in K^M\\) whose coordinate \\(a_i\\) is the coefficient of \\(X_i\\) in \\(p\\).</p>",
+    "proof": "<p>Compare coefficients at each exponent vector. In degree one the vector is <a href=\"#X007110N00056\">a unit vector</a>, so the coefficients agree by the <a href=\"#X007110N00050\">coordinate formula</a>. In every other degree both coefficients vanish by the hypothesis on \\(p\\) and the <a href=\"#X007110N00048\">homogeneity of the linear form</a>. Equality follows by uniqueness of coefficients.</p>"
+  },
+  {
+    "id": "X007110N00058",
+    "start": 642,
+    "end": 643,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mulSub",
+    "kind": "Definition",
+    "title": "Multiples of a homogeneous piece",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For any polynomial \\(\\ell\\in S\\) define \\(\\ell H_m\\) as the image of \\(H_m\\) under the \\(K\\)-linear map \\(S\\to S\\), \\(p\\mapsto\\ell p\\). This isolates the subspace contributed by multiplication in a fixed source degree.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00059",
+    "start": 645,
+    "end": 646,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mul_mem_mulSub",
+    "kind": "Theorem",
+    "title": "Products in the space of multiples",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. If \\(p\\in H_m\\), then \\(\\ell p\\in\\ell H_m\\).</p>",
+    "proof": "<p>The element \\(p\\) of the source maps to \\(\\ell p\\), giving the required image membership.</p>"
+  },
+  {
+    "id": "X007110N00060",
+    "start": 648,
+    "end": 649,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mem_mulSub_iff",
+    "kind": "Theorem",
+    "title": "Membership in the space of multiples",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. For \\(q\\in S\\), \\(q\\in\\ell H_m\\) if and only if there exists \\(p\\in H_m\\) with \\(\\ell p=q\\).</p>",
+    "proof": "<p>An element of the image has a preimage in \\(H_m\\) under multiplication by \\(\\ell\\), yielding the stated factorization. Conversely such a factorization exhibits \\(q\\) as an image element.</p>"
+  },
+  {
+    "id": "X007110N00061",
+    "start": 651,
+    "end": 654,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mulSub_le",
+    "kind": "Theorem",
+    "title": "Multiplication by a degree-one polynomial",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. If \\(\\ell\\in H_1\\), then \\(\\ell H_m\\subseteq H_{m+1}\\).</p>",
+    "proof": "<p>By the <a href=\"#X007110N00060\">membership criterion</a>, each element equals \\(\\ell p\\) with \\(p\\in H_m\\). Multiplying homogeneous polynomials adds degrees, so \\(\\ell p\\) is homogeneous of degree \\(1+m=m+1\\).</p>"
+  },
+  {
+    "id": "X007110N00062",
+    "start": 656,
+    "end": 659,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_mulSub",
+    "kind": "Theorem",
+    "title": "Dimension preserved by a nonzero multiplier",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. If \\(\\ell\\ne0\\), then \\(\\dim_K(\\ell H_m)=\\dim_K H_m\\).</p>",
+    "proof": "<p>The polynomial ring over \\(K\\) is a domain. Cancellation of the nonzero factor \\(\\ell\\) makes multiplication injective. Its restriction to \\(H_m\\) is therefore an isomorphism onto \\(\\ell H_m\\), giving equal dimensions.</p>"
+  },
+  {
+    "id": "X007110N00063",
+    "start": 661,
+    "end": 664,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mulSub_zero",
+    "kind": "Theorem",
+    "title": "The zero multiplier",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell=0\\), the <a href=\"#X007110N00058\">space of multiples</a> is \\(0H_m=\\{0\\}\\).</p>",
+    "proof": "<p>Every element has the form \\(0p=0\\) by the <a href=\"#X007110N00060\">membership criterion</a>, and zero belongs to every subspace.</p>"
+  },
+  {
+    "id": "X007110N00064",
+    "start": 666,
+    "end": 667,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finite_mulSub",
+    "kind": "Instance",
+    "title": "Finite dimension of the space of multiples",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. The subspace \\(\\ell H_m\\) is finite-dimensional over \\(K\\).</p>",
+    "proof": "<p>The source \\(H_m\\) is <a href=\"#X007110N00046\">finite-dimensional</a>, so the images of a finite basis span \\(\\ell H_m\\).</p>"
+  },
+  {
+    "id": "X007110N00065",
+    "start": 669,
+    "end": 670,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.codim",
+    "kind": "Definition",
+    "title": "Codimension relative to a homogeneous piece",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For any \\(K\\)-subspace \\(V\\subseteq S\\), set \\(c_m(V)=\\dim_K H_m-\\operatorname{finrank}_K V\\) using subtraction truncated at zero. Here finite rank means dimension for a finite-dimensional space and takes the value zero in infinite dimension. When \\(V\\subseteq H_m\\), this quantity records the ordinary codimension in \\(H_m\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00066",
+    "start": 672,
+    "end": 673,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_le_of_le",
+    "kind": "Theorem",
+    "title": "Dimension bound inside a homogeneous piece",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). Every \\(K\\)-subspace \\(V\\subseteq H_m\\) satisfies \\(\\dim_K V\\le\\dim_K H_m\\).</p>",
+    "proof": "<p>The inclusion is linear and injective, and \\(H_m\\) is <a href=\"#X007110N00046\">finite-dimensional</a>. Thus any independent family in \\(V\\) has size at most \\(\\dim_K H_m\\), proving the bound.</p>"
+  },
+  {
+    "id": "X007110N00067",
+    "start": 675,
+    "end": 686,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_map_add",
+    "kind": "Theorem",
+    "title": "Rank and nullity on a polynomial subspace",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Let \\(f\\colon S\\to E\\) be a \\(K\\)-linear map to any \\(K\\)-vector space. Let \\(W\\subseteq P\\subseteq S\\) be subspaces with \\(P\\) finite-dimensional. Suppose that for every \\(x\\in P\\), \\(f(x)=0\\) if and only if \\(x\\in W\\). Then \\(\\dim_K f(P)+\\dim_K W=\\dim_K P\\).</p>",
+    "proof": "<p>Restrict \\(f\\) to \\(P\\). Its image is \\(f(P)\\), and the equivalence identifies its kernel with \\(W\\) viewed inside \\(P\\) via the given inclusion. Apply rank-nullity to this restriction.</p>"
+  },
+  {
+    "id": "X007110N00068",
+    "start": 688,
+    "end": 693,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_sup_eq",
+    "kind": "Theorem",
+    "title": "Dimension of a sum via a quotient",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). For finite-dimensional \\(K\\)-subspaces \\(V,A\\subseteq S\\), let \\(\\pi\\colon S\\to S/V\\) be the quotient map. Then \\(\\dim_K(V+A)=\\dim_K V+\\dim_K\\pi(A)\\).</p>",
+    "proof": "<p>The sum is finite-dimensional since the union of finite spanning sets spans it. The restriction of \\(\\pi\\) to \\(V+A\\) has kernel \\(V\\) and image \\(\\pi(V)+\\pi(A)=\\pi(A)\\). Apply <a href=\"#X007110N00067\">rank-nullity on a subspace</a> and rearrange.</p>"
+  },
+  {
+    "id": "X007110N00069",
+    "start": 695,
+    "end": 715,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_sup_mulSub_add",
+    "kind": "Theorem",
+    "title": "Dimension formula for adjoining multiples",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. Let \\(V\\subseteq S\\) be a finite-dimensional \\(K\\)-subspace and put \\(W=\\{p\\in H_m:\\ell p\\in V\\}\\). Then</p><div class=\"formula\">\\[\\dim_K(V+\\ell H_m)+\\dim_K W=\\dim_K V+\\dim_K H_m.\\]</div>",
+    "proof": "<p>For \\(\\ell=0\\), the <a href=\"#X007110N00063\">image is zero</a> and \\(W=H_m\\), giving the formula. For \\(\\ell\\ne0\\), multiplication by \\(\\ell\\) is injective because \\(S\\) is a domain. It sends \\(W\\) onto \\(V\\cap\\ell H_m\\), since every polynomial in this intersection is some \\(\\ell p\\) with \\(p\\in H_m\\) and \\(\\ell p\\in V\\). Thus the intersection has dimension \\(\\dim_K W\\), while <a href=\"#X007110N00062\">dimension preservation</a> gives \\(\\dim_K\\ell H_m=\\dim_K H_m\\). Substitute both equalities in the sum and intersection dimension formula for \\(V\\) and the <a href=\"#X007110N00064\">finite-dimensional image</a> \\(\\ell H_m\\).</p>"
+  },
+  {
+    "id": "X007110N00070",
+    "start": 717,
+    "end": 729,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.codim_eq_colon_add",
+    "kind": "Theorem",
+    "title": "Codimension split by a linear form",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For \\(\\ell\\in S\\) let \\(\\ell H_m\\) denote the <a href=\"#X007110N00058\">space of multiples</a>. Let \\(V\\subseteq H_{m+1}\\) be a \\(K\\)-subspace and \\(\\ell\\in H_1\\). Put \\(W=\\{p\\in H_m:\\ell p\\in V\\}\\) and write \\(c_j\\) for <a href=\"#X007110N00065\">codimension in degree</a> \\(j\\). Then</p><div class=\"formula\">\\[c_{m+1}(V)=c_m(W)+c_{m+1}(V+\\ell H_m).\\]</div>",
+    "proof": "<p>By <a href=\"#X007110N00061\">homogeneity of products</a>, \\(V+\\ell H_m\\subseteq H_{m+1}\\). Also \\(W\\subseteq H_m\\). All spaces are finite-dimensional by <a href=\"#X007110N00046\">finiteness of homogeneous pieces</a>, and the <a href=\"#X007110N00066\">dimension bounds</a> make each subtraction exact. The <a href=\"#X007110N00069\">dimension formula for adjoining multiples</a> gives \\(\\dim_K H_m-\\dim_K W=\\dim_K(V+\\ell H_m)-\\dim_K V\\). Adding \\(\\dim_K H_{m+1}-\\dim_K(V+\\ell H_m)\\) yields the identity.</p>"
+  },
+  {
+    "id": "X007110N00071",
+    "start": 731,
+    "end": 754,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.exists_generic_codim",
+    "kind": "Theorem",
+    "title": "Maximal dimension after adjoining a varying linear form",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Write \\(H_m\\) for the <a href=\"#X007110N00045\">homogeneous piece</a> of degree \\(m\\ge0\\). For a finite-dimensional \\(K\\)-subspace \\(V\\subseteq S\\), put \\(\\ell_a=\\sum_i a_iX_i\\) for \\(a\\in K^M\\). There is a nonzero \\(G\\in S\\) such that for all \\(a\\in K^M\\) with \\(G(a)\\ne0\\) and all \\(b\\in K^M\\),</p><div class=\"formula\">\\[\\dim_K(V+\\ell_b H_m)\\le\\dim_K(V+\\ell_a H_m).\\]</div>",
+    "proof": "<p>Write \\(\\pi\\colon S\\to S/V\\) for the quotient map. Define \\(g_i\\colon H_m\\to S/V\\) by \\(g_i(p)=\\pi(X_i p)\\). By linearity the <a href=\"#X007110N00042\">family</a> \\(g(a)=\\sum_i a_i g_i\\) sends \\(p\\) to \\(\\pi(\\ell_a p)\\), so its image is \\(\\pi(\\ell_a H_m)\\). The source is <a href=\"#X007110N00046\">finite-dimensional</a>, hence the <a href=\"#X007110N00044\">maximal rank polynomial</a> gives a nonzero \\(G\\) for which this image has maximal dimension whenever \\(G(a)\\ne0\\).</p><p>Each \\(\\ell_a H_m\\) is <a href=\"#X007110N00064\">finite-dimensional</a>, so the <a href=\"#X007110N00068\">quotient formula</a> gives \\(\\dim_K(V+\\ell_a H_m)=\\dim_K V+\\dim_K\\pi(\\ell_a H_m)\\). Adding the fixed dimension \\(\\dim_K V\\) gives the desired inequality.</p>"
+  },
+  {
+    "id": "X007110N00072",
+    "start": 758,
+    "end": 761,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.exists_eval_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing at a rational point",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_1,\\ldots,X_M]\\). Assume \\(K\\) is infinite. If \\(G\\in S\\) is nonzero, there exists \\(a\\in K^M\\) with \\(G(a)\\ne0\\).</p>",
+    "proof": "<p>Over an infinite field a polynomial vanishing on every tuple is zero. Indeed, induct on the number of variables, beginning with constants. Fix every variable except the last. The resulting univariate polynomial vanishes on an infinite field, hence all its coefficients vanish by the root bound. Each coefficient polynomial therefore vanishes on every tuple in the remaining variables and is zero by induction. Applied to \\(G\\), this would contradict \\(G\\ne0\\).</p>"
+  },
+  {
+    "id": "X007110N00073",
+    "start": 769,
+    "end": 769,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.bvec",
+    "kind": "Definition",
+    "title": "Coefficients for eliminating the last variable",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Define \\(b(a)\\in K^N\\) by \\(b(a)_j=-(a_j/a_N)\\) for \\(0\\le j&lt;N\\), with quotient zero when \\(a_N=0\\). If \\(a_N\\ne0\\) the equation \\(\\ell_a=0\\) becomes \\(X_N=\\ell_{b(a)}\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00074",
+    "start": 771,
+    "end": 772,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.θ",
+    "kind": "Definition",
+    "title": "A tuple of linear substitutions",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Using the <a href=\"#X007110N00073\">elimination coefficients</a>, put \\(\\theta_a=(X_0,\\ldots,X_{N-1},\\ell_{b(a)})\\) in the polynomial ring in \\(N\\) variables, component by component. This tuple records how to restrict polynomials to the graph of \\(\\ell_{b(a)}\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00075",
+    "start": 774,
+    "end": 775,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.θ_castSucc",
+    "kind": "Theorem",
+    "title": "The retained entries of the substitution tuple",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). For each \\(j&lt;N\\) the <a href=\"#X007110N00074\">substitution tuple</a> satisfies \\(\\theta_{a,j}=X_j\\).</p>",
+    "proof": "<p>Appending the last entry leaves the list indexed by \\(0,\\ldots,N-1\\) unchanged. The component of that list at \\(j\\) is \\(X_j\\).</p>"
+  },
+  {
+    "id": "X007110N00076",
+    "start": 777,
+    "end": 778,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.θ_last",
+    "kind": "Theorem",
+    "title": "The final entry of the substitution tuple",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Let \\(b_j=-a_j/a_N\\) for \\(j&lt;N\\), with division by zero interpreted as zero. The <a href=\"#X007110N00074\">substitution tuple</a> satisfies \\(\\theta_{a,N}=\\sum_{j&lt;N}b_jX_j\\).</p>",
+    "proof": "<p>The final position holds the appended linear form with the <a href=\"#X007110N00073\">elimination coefficients</a>. Expanding that form gives the sum.</p>"
+  },
+  {
+    "id": "X007110N00077",
+    "start": 780,
+    "end": 783,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.θ_isHomogeneous",
+    "kind": "Theorem",
+    "title": "Linearity of every substituted variable",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Every entry of the <a href=\"#X007110N00074\">substitution tuple</a> is homogeneous of degree one.</p>",
+    "proof": "<p>The <a href=\"#X007110N00075\">first entries</a> are variables and the <a href=\"#X007110N00076\">last entry</a> is a <a href=\"#X007110N00048\">homogeneous linear form</a>. This also covers a zero last entry, since the zero polynomial belongs to each homogeneous part.</p>"
+  },
+  {
+    "id": "X007110N00078",
+    "start": 785,
+    "end": 786,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ",
+    "kind": "Definition",
+    "title": "Restriction by a linear substitution",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) be the \\(K\\)-algebra map evaluating the variables at the <a href=\"#X007110N00074\">substitution tuple</a>. It keeps the first \\(N\\) variables and replaces \\(X_N\\) by the specified linear form. When \\(a_N\\ne0\\) it restricts polynomials to \\(\\sum_i a_iX_i=0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00079",
+    "start": 788,
+    "end": 791,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_mem",
+    "kind": "Theorem",
+    "title": "Restriction preserves homogeneous degree",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. If \\(p\\in H_{N+1}(m)\\) then \\(\\phi_a(p)\\in H_N(m)\\).</p>",
+    "proof": "<p>Each monomial of \\(p\\) is a product of \\(m\\) variables counting repetitions. After substitution these are <a href=\"#X007110N00077\">degree-one homogeneous factors</a>. Their products, and hence the linear combination giving the image of \\(p\\), are homogeneous of degree \\(m\\).</p>"
+  },
+  {
+    "id": "X007110N00080",
+    "start": 793,
+    "end": 794,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.map_φ_le",
+    "kind": "Theorem",
+    "title": "Image of a homogeneous subspace under restriction",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For every \\(m\\ge0\\) one has \\(\\phi_a(H_{N+1}(m))\\subseteq H_N(m)\\).</p>",
+    "proof": "<p>Each element of the image has the form \\(\\phi_a(p)\\) with \\(p\\in H_{N+1}(m)\\). The <a href=\"#X007110N00079\">degree preservation result</a> puts it in \\(H_N(m)\\).</p>"
+  },
+  {
+    "id": "X007110N00081",
+    "start": 796,
+    "end": 800,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_rename",
+    "kind": "Theorem",
+    "title": "Restriction undoes adjoining a variable",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Let \\(\\iota\\colon S_N\\to S_{N+1}\\) send \\(X_j\\) to the variable with the same index. Then \\(\\phi_a(\\iota(q))=q\\) for all \\(q\\in S_N\\).</p>",
+    "proof": "<p>The composite fixes \\(K\\) and sends each variable \\(X_j\\) to \\(\\theta_{a,j}=X_j\\) by the <a href=\"#X007110N00075\">retained entries formula</a>. By the polynomial universal property this composite is the identity.</p>"
+  },
+  {
+    "id": "X007110N00082",
+    "start": 802,
+    "end": 805,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.map_φ_eq",
+    "kind": "Theorem",
+    "title": "Surjectivity on each homogeneous part",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For every \\(m\\ge0\\) one has \\(\\phi_a(H_{N+1}(m))=H_N(m)\\).</p>",
+    "proof": "<p>The <a href=\"#X007110N00080\">image inclusion</a> gives one direction. For \\(q\\in H_N(m)\\), adjoining a variable without using it preserves every monomial degree. The resulting polynomial lies in \\(H_{N+1}(m)\\) and <a href=\"#X007110N00081\">restricts back to q</a>.</p>"
+  },
+  {
+    "id": "X007110N00083",
+    "start": 807,
+    "end": 809,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finite_map_φ",
+    "kind": "Instance",
+    "title": "Finite-dimensional images under restriction",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For a finite-dimensional \\(K\\)-subspace \\(U\\subseteq S_{N+1}\\) the subspace \\(\\phi_a(U)\\) is finite-dimensional.</p>",
+    "proof": "<p>The image of a finite basis of \\(U\\) spans \\(\\phi_a(U)\\) because restriction is \\(K\\)-linear.</p>"
+  },
+  {
+    "id": "X007110N00084",
+    "start": 811,
+    "end": 812,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_X_castSucc",
+    "kind": "Theorem",
+    "title": "Restriction of the first variables",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For \\(0\\le j&lt;N\\) one has \\(\\phi_a(X_j)=X_j\\).</p>",
+    "proof": "<p>Evaluating the indeterminate gives the component \\(\\theta_{a,j}\\), which is \\(X_j\\) by the <a href=\"#X007110N00075\">retained entries formula</a>.</p>"
+  },
+  {
+    "id": "X007110N00085",
+    "start": 814,
+    "end": 815,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_X_last",
+    "kind": "Theorem",
+    "title": "Restriction of the last variable",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). One has \\(\\phi_a(X_N)=\\ell_{b(a)}\\) for the <a href=\"#X007110N00073\">elimination vector</a>.</p>",
+    "proof": "<p>Evaluation on \\(X_N\\) selects the <a href=\"#X007110N00076\">last component</a> of the substitution tuple. That component is precisely the indicated form.</p>"
+  },
+  {
+    "id": "X007110N00086",
+    "start": 817,
+    "end": 819,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.algHom_lin",
+    "kind": "Theorem",
+    "title": "Image of a linear form under an algebra map",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). For any \\(K\\)-algebra map \\(f\\colon S_M\\to S_{M^\\prime}\\) and \\(v\\in K^M\\), one has \\(f(\\ell_v)=\\sum_{i&lt;M}v_i f(X_i)\\).</p>",
+    "proof": "<p>Expand \\(\\ell_v\\). The map preserves the finite sum and all products and sends each scalar \\(v_i\\) to the same scalar in the target.</p>"
+  },
+  {
+    "id": "X007110N00087",
+    "start": 821,
+    "end": 822,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.Lmap",
+    "kind": "Definition",
+    "title": "The induced map on coefficients",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Let \\(b_j=-a_j/a_N\\) for \\(j&lt;N\\), with division by zero interpreted as zero. To track a second linear equation after eliminating \\(X_N\\), define \\(L_a\\colon K^{N+1}\\to K^N\\) by \\(L_a(v)_j=v_j+v_Nb_j\\) for \\(j&lt;N\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00088",
+    "start": 824,
+    "end": 829,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_lin",
+    "kind": "Theorem",
+    "title": "Restricting a second linear form",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). For \\(v\\in K^{N+1}\\) one has \\(\\phi_a(\\ell_v)=\\ell_{L_a(v)}\\) with the <a href=\"#X007110N00087\">induced coefficient map</a>.</p>",
+    "proof": "<p>By the <a href=\"#X007110N00086\">algebra map formula</a>, split off the last summand. The <a href=\"#X007110N00084\">first variables</a> contribute \\(\\sum_{j&lt;N}v_jX_j\\) and the <a href=\"#X007110N00085\">last variable</a> contributes \\(v_N\\ell_{b(a)}\\). The coefficient of \\(X_j\\) is therefore \\(v_j+v_Nb(a)_j=L_a(v)_j\\).</p>"
+  },
+  {
+    "id": "X007110N00089",
+    "start": 831,
+    "end": 834,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.Lmap_self",
+    "kind": "Theorem",
+    "title": "The defining vector maps to zero",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). If \\(a_N\\ne0\\) then the <a href=\"#X007110N00087\">coefficient map</a> satisfies \\(L_a(a)=0\\).</p>",
+    "proof": "<p>For each \\(j&lt;N\\) the component is \\(a_j+a_N(-a_j/a_N)\\). Since \\(a_N\\) is invertible this equals \\(a_j-a_j=0\\).</p>"
+  },
+  {
+    "id": "X007110N00090",
+    "start": 836,
+    "end": 837,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_lin_self",
+    "kind": "Theorem",
+    "title": "Vanishing of the defining linear form",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). If \\(a_N\\ne0\\) then \\(\\phi_a(\\ell_a)=0\\).</p>",
+    "proof": "<p>By the <a href=\"#X007110N00088\">restriction formula</a> the image is \\(\\ell_{L_a(a)}\\). The <a href=\"#X007110N00089\">defining vector maps to zero</a>, and the <a href=\"#X007110N00052\">form of the zero vector</a> is zero.</p>"
+  },
+  {
+    "id": "X007110N00091",
+    "start": 839,
+    "end": 840,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.Lmap_snoc",
+    "kind": "Theorem",
+    "title": "A section of the coefficient map",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). For \\(v\\in K^N\\) one has \\(L_a(v,0)=v\\) for the <a href=\"#X007110N00087\">coefficient map</a>.</p>",
+    "proof": "<p>The last entry of the extended vector is zero, so the correction term in each coordinate is \\(0\\cdot b(a)_j=0\\). The remaining coordinates are \\(v_j\\).</p>"
+  },
+  {
+    "id": "X007110N00092",
+    "start": 842,
+    "end": 843,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.pull",
+    "kind": "Definition",
+    "title": "Pullback of a polynomial condition on coefficients",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Let \\(b_j=-a_j/a_N\\) for \\(j&lt;N\\), with division by zero interpreted as zero. For \\(G\\in K[T_0,\\ldots,T_{N-1}]\\) define \\(P_aG\\) in \\(N+1\\) variables by replacing each \\(T_j\\) with \\(T_j+T_N b_j\\). This is the polynomial pullback along the <a href=\"#X007110N00087\">coefficient map</a>, used to lift a nonvanishing condition on the smaller coefficient space.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00093",
+    "start": 845,
+    "end": 854,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.eval_pull",
+    "kind": "Theorem",
+    "title": "Evaluation of the pulled-back condition",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). For \\(v\\in K^{N+1}\\) and a polynomial \\(G\\) in \\(N\\) parameters, the <a href=\"#X007110N00092\">pullback</a> satisfies \\((P_aG)(v)=G(L_a(v))\\).</p>",
+    "proof": "<p>After evaluation at \\(v\\) the polynomial substituted for \\(T_j\\) gives \\(v_j+v_N b(a)_j=L_a(v)_j\\) by the <a href=\"#X007110N00087\">coefficient formula</a>. Since the substitutions and evaluation preserve scalars, sums and products, this proves the formula on all polynomials.</p>"
+  },
+  {
+    "id": "X007110N00094",
+    "start": 856,
+    "end": 862,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.pull_ne_zero",
+    "kind": "Theorem",
+    "title": "Nonvanishing survives parameter pullback",
+    "body": "<p>Let \\(K\\) be a field and \\(a\\in K^{N+1}\\). Assume \\(K\\) infinite. If \\(G\\) is a nonzero polynomial in \\(N\\) parameters then its <a href=\"#X007110N00092\">pullback</a> \\(P_aG\\) is nonzero.</p>",
+    "proof": "<p>By <a href=\"#X007110N00072\">nonvanishing over an infinite field</a> choose \\(v\\in K^N\\) with \\(G(v)\\ne0\\). At \\((v,0)\\) the <a href=\"#X007110N00093\">evaluation identity</a> and the <a href=\"#X007110N00091\">section formula</a> give \\((P_aG)(v,0)=G(v)\\ne0\\).</p>"
+  },
+  {
+    "id": "X007110N00095",
+    "start": 864,
+    "end": 901,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.mem_mulSub_X_of_φ_eq_zero",
+    "kind": "Theorem",
+    "title": "Divisibility when the last variable is killed",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Assume \\(\\phi_a(X_N)=0\\). If \\(p\\in H_{N+1}(m+1)\\) and \\(\\phi_a(p)=0\\) then \\(p\\in X_N H_{N+1}(m)\\).</p>",
+    "proof": "<p>Separate the monomials divisible by \\(X_N\\), writing \\(p=X_Nq+\\iota(r)\\) with \\(r\\in S_N\\) and \\(\\iota\\) the inclusion using the first variables. The remainder contains only terms of exponent zero in \\(X_N\\). Applying \\(\\phi_a\\) gives \\(0=0+\\phi_a(\\iota(r))=r\\) by <a href=\"#X007110N00081\">cancellation of the inclusion</a>. Each term of \\(q\\) was obtained from a monomial of degree \\(m+1\\) by removing one \\(X_N\\), so \\(q\\in H_{N+1}(m)\\). This gives the required <a href=\"#X007110N00058\">multiple</a>.</p>"
+  },
+  {
+    "id": "X007110N00096",
+    "start": 907,
+    "end": 908,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.gA",
+    "kind": "Definition",
+    "title": "Restriction on the degree just above m",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Define \\(g_{a,m}\\colon H_{N+1}(m+1)\\to S_N\\) by \\(g_{a,m}(p)=\\phi_a(p)\\). Restricting the domain alone places the kernel inside a finite-dimensional space while keeping the full polynomial ring as target.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00097",
+    "start": 910,
+    "end": 915,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_add_finrank_ker_hyperplaneRestriction",
+    "kind": "Theorem",
+    "title": "Rank and nullity of hyperplane restriction",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For <a href=\"#X007110N00096\">restriction in degree m plus one</a> one has \\(\\dim H_N(m+1)+\\dim\\ker g_{a,m}=\\dim H_{N+1}(m+1)\\) over \\(K\\).</p>",
+    "proof": "<p>The range of the restricted map is \\(H_N(m+1)\\) by <a href=\"#X007110N00082\">surjectivity in each degree</a>. Its domain is <a href=\"#X007110N00046\">finite-dimensional</a>, so rank-nullity gives the equality.</p>"
+  },
+  {
+    "id": "X007110N00098",
+    "start": 917,
+    "end": 918,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.BA",
+    "kind": "Definition",
+    "title": "The subspace of defining multiples",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). For \\(a\\in K^{N+1}\\) define \\(B_{a,m}\\) inside \\(H_{N+1}(m+1)\\) as the inverse image of \\(\\ell_a H_{N+1}(m)\\) under inclusion into \\(S_{N+1}\\). Thus we can compare these <a href=\"#X007110N00058\">multiples</a> with a kernel in the same domain.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X007110N00099",
+    "start": 922,
+    "end": 927,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.auxiliarySubmodule_le_ker_of_last_ne_zero",
+    "kind": "Theorem",
+    "title": "Defining multiples lie in the restriction kernel",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Suppose \\(a_N\\ne0\\). The <a href=\"#X007110N00098\">space of multiples</a> \\(B_{a,m}\\) is contained in the kernel of <a href=\"#X007110N00096\">degree restriction</a> \\(g_{a,m}\\).</p>",
+    "proof": "<p>For \\(p\\in B_{a,m}\\) take \\(w\\in H_{N+1}(m)\\) with \\(p=\\ell_a w\\). Since <a href=\"#X007110N00090\">the defining form vanishes</a>, \\(g_{a,m}(p)=\\phi_a(\\ell_a)\\phi_a(w)=0\\).</p>"
+  },
+  {
+    "id": "X007110N00100",
+    "start": 929,
+    "end": 932,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_linearFormMultiples",
+    "kind": "Theorem",
+    "title": "Dimension of the space of linear multiples",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). For \\(a\\in K^{N+1}\\) with \\(a_N\\ne0\\), the <a href=\"#X007110N00098\">space of multiples</a> has \\(\\dim B_{a,m}=\\dim H_{N+1}(m)\\) over \\(K\\).</p>",
+    "proof": "<p>The form \\(\\ell_a\\) is <a href=\"#X007110N00051\">nonzero</a>. Multiplication by it is injective since the polynomial ring is a domain. The image <a href=\"#X007110N00061\">lies in degree m plus one</a>, so restricting the ambient space to that degree leaves this image unchanged up to the canonical identification. The resulting map onto \\(B_{a,m}\\) is an isomorphism.</p>"
+  },
+  {
+    "id": "X007110N00101",
+    "start": 936,
+    "end": 953,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_HS_succ",
+    "kind": "Theorem",
+    "title": "Dimension recurrence for homogeneous polynomials",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For all \\(N,m\\ge0\\) one has \\(\\dim H_{N+1}(m+1)=\\dim H_N(m+1)+\\dim H_{N+1}(m)\\) over \\(K\\).</p>",
+    "proof": "<p>Choose \\(a=(0,\\ldots,0,1)\\), so \\(\\ell_a=X_N\\) by the <a href=\"#X007110N00055\">coordinate form identity</a>. Restriction kills \\(X_N\\). The <a href=\"#X007110N00095\">divisibility criterion</a> and <a href=\"#X007110N00099\">kernel inclusion</a> identify its degree-\\((m+1)\\) kernel with \\(B_{a,m}\\). This has <a href=\"#X007110N00100\">dimension</a> \\(\\dim H_{N+1}(m)\\). Substitute into <a href=\"#X007110N00097\">rank-nullity</a>.</p>"
+  },
+  {
+    "id": "X007110N00102",
+    "start": 955,
+    "end": 972,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.φ_eq_zero_iff",
+    "kind": "Theorem",
+    "title": "The kernel in positive degree",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Suppose \\(a_N\\ne0\\). For \\(p\\in H_{N+1}(m+1)\\) one has \\(\\phi_a(p)=0\\) if and only if \\(p\\in\\ell_a H_{N+1}(m)\\).</p>",
+    "proof": "<p>Inside \\(H_{N+1}(m+1)\\) the space \\(B_{a,m}\\) of these multiples <a href=\"#X007110N00099\">lies in the kernel</a>. Its <a href=\"#X007110N00100\">dimension</a> is \\(\\dim H_{N+1}(m)\\). By <a href=\"#X007110N00097\">rank-nullity</a> and the <a href=\"#X007110N00101\">dimension recurrence</a> the kernel has this same dimension. Equality of these finite-dimensional spaces proves both implications.</p>"
+  },
+  {
+    "id": "X007110N00103",
+    "start": 974,
+    "end": 985,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.codim_map_φ",
+    "kind": "Theorem",
+    "title": "Codimension after restricting a space containing the kernel",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Suppose \\(a_N\\ne0\\). For \\(\\ell_a H_{N+1}(m)\\subseteq U\\subseteq H_{N+1}(m+1)\\) a subspace, the <a href=\"#X007110N00065\">codimension</a> of \\(\\phi_a(U)\\) in \\(H_N(m+1)\\) equals that of \\(U\\) in \\(H_{N+1}(m+1)\\).</p>",
+    "proof": "<p>The restriction map onto \\(H_N(m+1)\\) is <a href=\"#X007110N00082\">surjective</a>. Its <a href=\"#X007110N00102\">kernel</a> is contained in \\(U\\), so the induced map on the respective quotients by \\(U\\) and by \\(\\phi_a(U)\\) is injective and surjective. The dimensions of these finite-dimensional quotients are the stated codimensions.</p>"
+  },
+  {
+    "id": "X007110N00104",
+    "start": 987,
+    "end": 994,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.map_mulSub",
+    "kind": "Theorem",
+    "title": "Restriction of a space of multiples",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For every \\(\\ell\\in S_{N+1}\\) one has \\(\\phi_a(\\ell H_{N+1}(m))=\\phi_a(\\ell)H_N(m)\\).</p>",
+    "proof": "<p>By multiplicativity the left side is \\(\\phi_a(\\ell)\\phi_a(H_{N+1}(m))\\). The second factor equals \\(H_N(m)\\) by <a href=\"#X007110N00082\">degreewise surjectivity</a>.</p>"
+  },
+  {
+    "id": "X007110N00105",
+    "start": 996,
+    "end": 1003,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.map_colon_le",
+    "kind": "Theorem",
+    "title": "Restriction and a colon subspace",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For \\(a\\in K^{N+1}\\) let \\(\\phi_a\\colon S_{N+1}\\to S_N\\) denote <a href=\"#X007110N00078\">restriction by substitution</a>. For a subspace \\(V\\subseteq S_{N+1}\\) and \\(\\ell\\in S_{N+1}\\) put \\((V:\\ell)_m=\\{p\\in H_{N+1}(m)\\mid \\ell p\\in V\\}\\) and use the analogous notation in \\(S_N\\). Then \\(\\phi_a((V:\\ell)_m)\\subseteq(\\phi_a(V):\\phi_a(\\ell))_m\\).</p>",
+    "proof": "<p>If \\(p\\) is in the indicated colon space then \\(\\phi_a(p)\\) <a href=\"#X007110N00079\">has degree m</a> in the homogeneous grading and \\(\\phi_a(\\ell)\\phi_a(p)=\\phi_a(\\ell p)\\in\\phi_a(V)\\). These two properties give the inclusion.</p>"
+  },
+  {
+    "id": "X007110N00106",
+    "start": 1011,
+    "end": 1018,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.macaulayPow_one",
+    "kind": "Theorem",
+    "title": "The first Macaulay power",
+    "body": "<p>For \\(t\\ge0\\) the <a href=\"#X000279N00001\">Macaulay power</a> in degree one satisfies \\(M_1(t)=\\binom{t+1}{2}\\).</p>",
+    "proof": "<p>In the recursion the largest \\(k\\le t+1\\) with \\(\\binom{k}{1}\\le t\\) is \\(t\\). Thus the first term is \\(\\binom{t+1}{2}\\), and the remainder contributes zero by the degree-zero rule.</p>"
+  },
+  {
+    "id": "X007110N00107",
+    "start": 1020,
+    "end": 1029,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.HS_zero_vars",
+    "kind": "Theorem",
+    "title": "Positive degrees with no variables",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). For every \\(m\\ge0\\) one has \\(H_0(m+1)=0\\).</p>",
+    "proof": "<p>The only exponent vector on the empty set is the empty vector, of total degree zero. There is therefore no monomial with nonzero coefficient in a homogeneous polynomial of degree \\(m+1\\) in zero variables.</p>"
+  },
+  {
+    "id": "X007110N00108",
+    "start": 1033,
+    "end": 1181,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.main",
+    "kind": "Theorem",
+    "title": "Generic hyperplane restriction for a subspace",
+    "body": "<p>Over a field \\(K\\) put \\(S_r=K[X_0,\\ldots,X_{r-1}]\\) and \\(H_r(d)=(S_r)_d\\) for the <a href=\"#X007110N00045\">homogeneous part</a> of degree \\(d\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Assume \\(K\\) infinite and let \\(M\\ge0\\), \\(D\\ge1\\) and \\(V\\subseteq H_M(D)\\) be a subspace. Write \\(c(W)\\) for <a href=\"#X007110N00065\">codimension</a> in the relevant homogeneous part and \\(M_d(t)\\) for the <a href=\"#X000279N00001\">Macaulay power</a>. There exists a nonzero polynomial \\(G\\) in \\(M\\) parameters over \\(K\\) such that for every \\(a\\in K^M\\) with \\(G(a)\\ne0\\),</p><div class=\"formula\">\\[M_D(c(V+\\ell_a H_M(D-1)))+c(V)\\le M_D(c(V)).\\]</div>",
+    "proof": "<p>Induct first on \\(M\\) and, for each positive \\(M=N+1\\), on \\(D\\). With no variables all the positive parts <a href=\"#X007110N00107\">vanish</a>, so \\(G=1\\) works. Otherwise choose \\(G\\) by <a href=\"#X007110N00071\">generic maximal dimension</a> for \\(V+\\ell_a H_M(D-1)\\). The space \\(V\\) is finite-dimensional as a subspace of a <a href=\"#X007110N00046\">finite homogeneous part</a>. At every point where \\(G\\) is nonzero the enlarged subspace has the same minimal codimension \\(x\\). Put \\(c=c(V)\\).</p><p>If \\(D=1\\) and \\(V\\) is the whole space then \\(x=c=0\\). Otherwise, in degree one choose a vector outside \\(V\\) and <a href=\"#X007110N00057\">write it as a linear form</a>. Since \\(1\\in H_M(0)\\), adjoining this form strictly enlarges \\(V\\), so \\(x+1\\le c\\). The <a href=\"#X007110N00106\">first power formula</a> gives \\(M_1(x)+c\\le\\binom c2+c=M_1(c)\\).</p><p>Let \\(D=d+1\\) with \\(d\\ge1\\). Choose \\(b\\) with \\(G(b)b_N\\ne0\\), possible by <a href=\"#X007110N00072\">nonvanishing over an infinite field</a> applied to the nonzero product of \\(G\\) and the last parameter. For any such vector \\(b\\) and any \\(U\\subseteq H_M(t)\\), \\(t&gt;0\\), the <a href=\"#X007110N00103\">codimension formula</a> applied to \\(U+\\ell_b H_M(t-1)\\) gives</p><div class=\"formula\">\\[c(\\phi_b U)=c(U+\\ell_b H_M(t-1)),\\]</div><p>since <a href=\"#X007110N00090\">restriction kills the defining form</a>. Thus \\(V_1=\\phi_b V\\) has codimension \\(x\\) in \\(H_N(D)\\). Set \\(W=(V:\\ell_b)_d\\) and \\(y=c(W)\\). The <a href=\"#X007110N00070\">colon dimension identity</a> gives \\(c=x+y\\).</p><p>Apply induction on the number of variables to \\(V_1\\), giving a polynomial \\(G_1\\), and induction on degree to \\(W\\), giving \\(G_2\\). The product \\(G(P_bG_1)G_2T_N\\) in the coefficient variables \\(T_i\\) is nonzero by <a href=\"#X007110N00094\">nonvanishing of pullback</a> and the domain property. Choose \\(z\\) at which it is nonzero. Then \\(G_1(L_b(z))\\ne0\\) by the <a href=\"#X007110N00093\">evaluation formula</a>. With</p><div class=\"formula\">\\[u=c(W+\\ell_z H_M(d-1)),\\qquad v=c(V_1+\\phi_b(\\ell_z)H_N(d)),\\]</div><p>the two induction hypotheses and <a href=\"#X007110N00088\">restriction of forms</a> give \\(M_d(u)+y\\le M_d(y)\\) and \\(M_D(v)+x\\le M_D(x)\\).</p><p>It remains to show \\(x\\le u+v\\). Set \\(V_2=\\phi_zV\\), of codimension \\(x\\). Split this codimension by the <a href=\"#X007110N00070\">colon identity</a> for \\(\\phi_z(\\ell_b)\\). The colon term is at most \\(u\\) since the colon contains \\(\\phi_zW\\) by <a href=\"#X007110N00105\">restriction of colons</a> and \\(c(\\phi_zW)=u\\). The other term is \\(v\\). Indeed apply the displayed codimension formula to \\(V+\\ell_b H_M(d)+\\ell_z H_M(d)\\), which already contains both spaces of multiples. Restriction by \\(z\\) yields \\(V_2+\\phi_z(\\ell_b)H_N(d)\\) and restriction by \\(b\\) yields \\(V_1+\\phi_b(\\ell_z)H_N(d)\\) by <a href=\"#X007110N00104\">restriction of multiples</a>. Both therefore have the same codimension.</p><p>Now the <a href=\"#X007110N00041\">numerical Macaulay inequality</a> applied to \\(d,x,y,u,v\\) gives \\(M_D(x)+(x+y)\\le M_D(x+y)\\). Since \\(c=x+y\\) this proves the assertion for the whole open defined by \\(G\\).</p>"
+  },
+  {
+    "id": "X007110N00109",
+    "start": 1193,
+    "end": 1206,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.finrank_piece_eq_codim",
+    "kind": "Theorem",
+    "title": "Dimension of a quotient piece as codimension",
+    "body": "<p>Over a field \\(K\\) put \\(S=K[X_0,\\ldots,X_n]\\), \\(H_d=S_d\\) and \\(h_I(d)=\\dim_K(H_d/(H_d\\cap I))\\) for the dimension of the <a href=\"#X000311N00001\">quotient piece</a> of an ideal \\(I\\). For any ideal \\(I\\) and \\(m\\ge0\\) one has \\(h_I(m)=\\operatorname{codim}_{H_m}(H_m\\cap I)\\).</p>",
+    "proof": "<p>The inverse image of \\(I\\) under the inclusion of \\(H_m\\) identifies with \\(H_m\\cap I\\). The quotient dimension formula in the <a href=\"#X007110N00046\">finite-dimensional homogeneous space</a> gives \\(\\dim H_m-\\dim(H_m\\cap I)\\), the indicated codimension.</p>"
+  },
+  {
+    "id": "X007110N00110",
+    "start": 1208,
+    "end": 1211,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.decompose_eq",
+    "kind": "Theorem",
+    "title": "Reading the graded decomposition",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_0,\\ldots,X_n]\\). Write \\([q]_d\\) for the homogeneous component of degree \\(d\\). For \\(q\\in S\\) the degree-\\(d\\) term of its direct sum decomposition, viewed in \\(S\\), is \\([q]_d\\).</p>",
+    "proof": "<p>Grouping the finitely many nonzero monomials of \\(q\\) by total degree gives a sum of homogeneous polynomials. Uniqueness of the direct sum decomposition identifies its degree-\\(d\\) term with the sum of all monomials of degree \\(d\\) with their coefficients.</p>"
+  },
+  {
+    "id": "X007110N00111",
+    "start": 1213,
+    "end": 1219,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.homogeneousComponent_mul_add",
+    "kind": "Theorem",
+    "title": "Extracting a component after homogeneous multiplication",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_0,\\ldots,X_n]\\). Write \\([q]_d\\) for the homogeneous component of degree \\(d\\). If \\(G\\in S\\) is homogeneous of degree \\(m\\) then for every \\(a\\in S\\) and \\(d\\ge0\\), \\([aG]_{m+d}=[a]_dG\\).</p>",
+    "proof": "<p>Use the <a href=\"#X007110N00110\">graded decomposition</a> of \\(a\\). Its component of degree \\(i\\) contributes \\([a]_iG\\) of degree \\(i+m\\), so only \\(i=d\\) can contribute to the component in question.</p>"
+  },
+  {
+    "id": "X007110N00112",
+    "start": 1221,
+    "end": 1242,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.GreenHyperplaneRestriction.HS_inf_sup_span",
+    "kind": "Theorem",
+    "title": "The degree piece after adjoining a linear form",
+    "body": "<p>Let \\(K\\) be a field and \\(S=K[X_0,\\ldots,X_n]\\). Write \\([q]_d\\) for the homogeneous component of degree \\(d\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Let \\(J\\) be an ideal closed under taking all homogeneous components. For \\(a\\in K^{n+1}\\) and \\(e\\ge0\\) one has \\(S_{e+1}\\cap(J+(\\ell_a))=(S_{e+1}\\cap J)+\\ell_a S_e\\).</p>",
+    "proof": "<p>Write a homogeneous element on the left as \\(y+g\\ell_a\\) with \\(y\\in J\\). It equals its degree-\\((e+1)\\) component, namely \\([y]_{e+1}+[g]_e\\ell_a\\) by <a href=\"#X007110N00111\">homogeneous multiplication</a>. The first term lies in \\(J\\) by hypothesis. Conversely both summands on the right are homogeneous of degree \\(e+1\\) and belong to the enlarged ideal.</p>"
+  },
+  {
+    "id": "X007110N00113",
+    "start": 1251,
+    "end": 1266,
+    "name": "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le.solution",
+    "kind": "Theorem",
+    "title": "From subspaces to homogeneous ideals",
+    "body": "<p>Over a field \\(K\\) put \\(S=K[X_0,\\ldots,X_n]\\), \\(H_d=S_d\\) and \\(h_I(d)=\\dim_K(H_d/(H_d\\cap I))\\) for the dimension of the <a href=\"#X000311N00001\">quotient piece</a> of an ideal \\(I\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Assume \\(K\\) infinite, \\(d\\ge1\\) and \\(J\\) closed under taking homogeneous components. For the <a href=\"#X000279N00001\">Macaulay power</a> \\(M_d\\) there exists a nonzero polynomial \\(G\\) in \\(n+1\\) parameters over \\(K\\) such that for every \\(a\\in K^{n+1}\\) with \\(G(a)\\ne0\\),</p><div class=\"formula\">\\[M_d(h_{J+(\\ell_a)}(d))+h_J(d)\\le M_d(h_J(d)).\\]</div>",
+    "proof": "<p>Apply the <a href=\"#X007110N00108\">subspace restriction theorem</a> to \\(V=H_d\\cap J\\) in \\(n+1\\) variables. The <a href=\"#X007110N00112\">degree piece formula</a> with \\(e=d-1\\) gives \\(V+\\ell_aH_{d-1}=H_d\\cap(J+(\\ell_a))\\). Replace the two codimensions by <a href=\"#X007110N00109\">quotient dimensions</a>. This proves the inequality with the same polynomial for all indicated \\(a\\).</p>"
+  },
+  {
+    "id": "X007110N00114",
+    "start": 1276,
+    "end": 1282,
+    "name": "MvPolynomial.exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le",
+    "kind": "Theorem",
+    "title": "Macaulay inequality for a general hyperplane section",
+    "body": "<p>Over a field \\(K\\) put \\(S=K[X_0,\\ldots,X_n]\\), \\(H_d=S_d\\) and \\(h_I(d)=\\dim_K(H_d/(H_d\\cap I))\\) for the dimension of the <a href=\"#X000311N00001\">quotient piece</a> of an ideal \\(I\\). Write \\(\\ell_v=\\sum_i v_iX_i\\) for the <a href=\"#X007110N00047\">linear form</a> attached to a vector \\(v\\). Assume \\(K\\) infinite, \\(d\\ge1\\) and \\(J\\) closed under taking homogeneous components. For the <a href=\"#X000279N00001\">Macaulay power</a> \\(M_d\\) there exists a nonzero polynomial \\(G\\) in \\(n+1\\) parameters over \\(K\\) such that for every \\(a\\in K^{n+1}\\) with \\(G(a)\\ne0\\),</p><div class=\"formula\">\\[M_d(h_{J+(\\ell_a)}(d))+h_J(d)\\le M_d(h_J(d)).\\]</div>",
+    "proof": "<p>Apply the <a href=\"#X007110N00113\">ideal form of the restriction theorem</a> to \\(J\\) in degree \\(d\\). Its closure hypothesis is exactly the assumed membership of every homogeneous component of every element of \\(J\\). Since \\(\\ell_a=\\sum_{i=0}^n a_iX_i\\), the enlarged ideal and all quotient dimensions agree, so its nonzero polynomial gives the stated bound.</p>"
+  }
+]

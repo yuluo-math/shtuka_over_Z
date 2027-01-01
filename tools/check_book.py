@@ -38,6 +38,10 @@ def main():
         '1','2.1.1','2.1.2','2.1.3','3','4.1.1','11','12',
         '13','15.1.3','15.2.1','15.2.2','15.2.3'
     )}
+    # Track continuous runs in sections that are still being written.
+    # Every step up to and including the given endpoint is required.
+    through = {'2.2.1': 115}
+    required_arguments = set()
     quality=read(REVIEW)
     # Every entry opened directly from the survey must have a source comparison.
     # Check the main theorem itself, the references in the prose and the reading list.
@@ -86,6 +90,8 @@ def main():
                 kind=metadata['kinds'][h[int(key[8:])-1][1]] if key.startswith('X') else next(k for ln,_,k in extras[1:] if ln==int(key[8:]))
                 if kind in ('theorem','lemma','example'):
                     proof_targets[sid]+=1
+                    if sid in through:
+                        required_arguments.add(key)
                     if key in quality and quality[key][1]==3 and quality[key][2]:
                         proof_texts[sid]+=1
             volume=sid.split('.')[0]
@@ -132,6 +138,7 @@ def main():
             val=sha256(encode([metadata['revision']]+[e.get(a) for a in
                 ('id','title','kind','name','start','end','body','proof')])).hexdigest()
             assert val==quality[k][0],k
+            assert e['body'].strip() and (not quality[k][1]&2 or e['proof'].strip()), k
             assert k not in digests, k
             digests.add(k)
             if quality[k][1]&2:
@@ -176,6 +183,23 @@ def main():
                 assert actual==plans[file],file
             if complete:
                 assert len(head.get('transitions',{}))==len(section['steps']), (sid,'missing introduction')
+            if sid in through:
+                end = through[sid]
+                assert 0 < end <= len(section['steps'])
+                assert all(str(j) in head.get('transitions', {}) for j in range(1, end+1))
+                texts = arguments = 0
+                for _, _, _, segments in section['steps'][:end]:
+                    for i, start, stop in segments:
+                        # Use the same printed positions for reordered files and
+                        # anonymous examples as for the address check below.
+                        for j in range(start, stop):
+                            key = keys[i][j] if i in keys else tag(i, j+1)
+                            assert key in quality and quality[key][1]&1 and quality[key][2], ('Missing comparison',key)
+                            texts += 1
+                            if key in required_arguments:
+                                assert quality[key][1]&2, ('Missing argument',key)
+                                arguments += 1
+                print(f'Section {sid} through subsection {end} has {texts} texts and {arguments} proofs.')
             if sid in captions:
                 assert len(captions[sid])==len(section['steps']),sid
                 for row,(title,_,_,segments) in zip(captions[sid],section['steps']):
