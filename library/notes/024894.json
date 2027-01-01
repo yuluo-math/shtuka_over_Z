@@ -1,0 +1,142 @@
+[
+  {
+    "id": "X024894N00001",
+    "start": 10,
+    "end": 19,
+    "name": "Hironaka.MonomialStep.sort_image_of_strictMono",
+    "kind": "Theorem",
+    "title": "Sorting the image of a finite set",
+    "body": "<p>Let \\(f:A\\to B\\) be strictly increasing between linearly ordered sets, and let \\(S\\subseteq A\\) be finite. The increasing enumeration of \\(f(S)\\) is obtained by applying \\(f\\) to the increasing enumeration of \\(S\\).</p>",
+    "proof": "<p>The image list is strictly increasing because \\(f\\) is, and its entries form exactly \\(f(S)\\). Two strictly increasing lists of the same finite set coincide, since both must start with its least element when nonempty, and after deleting that element the same argument applies inductively.</p>"
+  },
+  {
+    "id": "X024894N00002",
+    "start": 21,
+    "end": 25,
+    "name": "Hironaka.MonomialStep.sortedPositions_image_of_strictMono",
+    "kind": "Theorem",
+    "title": "Positions after increasing relabeling",
+    "body": "<p>Write \\([n]=\\{0,\\ldots,n-1\\}\\) and \\(p(J)\\) for the <a href=\"#X023055N00003\">increasing list of positions</a> of \\(J\\subseteq[n]\\), viewed as natural numbers. Let \\(\\phi:[n]\\to[n']\\) be strictly increasing. If \\(j_1&lt;\\cdots&lt;j_s\\) enumerate \\(J\\), then \\(p(\\phi(J))=(\\phi(j_1),\\ldots,\\phi(j_s))\\) with the entries read as natural numbers.</p>",
+    "proof": "<p>By <a href=\"#X024894N00001\">sorting the image</a>, the increasing enumeration of \\(\\phi(J)\\) is obtained by applying \\(\\phi\\) to the enumeration of \\(J\\). Reading each resulting position as a natural number gives the formula.</p>"
+  },
+  {
+    "id": "X024894N00003",
+    "start": 27,
+    "end": 52,
+    "name": "Hironaka.MonomialStep.lex_map_iff_of_strictMono",
+    "kind": "Theorem",
+    "title": "Lexicographic order and increasing maps",
+    "body": "<p>Suppose \\(f:A\\to B\\) is strictly increasing between linearly ordered sets. For lists \\(L,L'\\) in \\(A\\), let \\(f(L),f(L')\\) denote entrywise images. Then \\(f(L)&lt;_{\\mathrm{lex}} f(L')\\) if and only if \\(L&lt;_{\\mathrm{lex}}L'\\).</p>",
+    "proof": "<p>If either list is empty, the strict comparison holds precisely when the first is empty and the second nonempty, a condition preserved and reflected by mapping. Otherwise compare the first entries. Strict increase between linear orders preserves and reflects strict inequalities and equality. For unequal entries this decides both comparisons. For equal entries delete them and apply induction to the shorter lists.</p>"
+  },
+  {
+    "id": "X024894N00004",
+    "start": 54,
+    "end": 65,
+    "name": "Hironaka.MonomialStep.lex_sortedPositions_image_iff",
+    "kind": "Theorem",
+    "title": "Preserving the comparison of sorted positions",
+    "body": "<p>Write \\([n]=\\{0,\\ldots,n-1\\}\\) and \\(p(J)\\) for the <a href=\"#X023055N00003\">increasing list of positions</a> of \\(J\\subseteq[n]\\), viewed as natural numbers. Let \\(\\phi:[n]\\to[n']\\) be strictly increasing. For any \\(J,J'\\subseteq[n]\\),</p><div class=\"formula\">\\[p(\\phi(J))&lt;_{\\mathrm{lex}}p(\\phi(J'))\\iff p(J)&lt;_{\\mathrm{lex}}p(J').\\]</div>",
+    "proof": "<p>By the <a href=\"#X024894N00002\">image formula</a>, the left side compares the increasing enumerations of \\(J,J'\\) after mapping their entries by \\(\\phi\\) and then into \\(\\mathbb N\\). The right side uses just the inclusion into \\(\\mathbb N\\). Both maps are strictly increasing, so each comparison is equivalent to the original comparison by <a href=\"#X024894N00003\">lexicographic invariance</a>.</p>"
+  },
+  {
+    "id": "X024894N00005",
+    "start": 67,
+    "end": 68,
+    "name": "Hironaka.MonomialStep.lexInvariantUnderRelabel",
+    "kind": "Theorem",
+    "title": "Relabeling invariance for equal sizes",
+    "body": "<p>Write \\([n]=\\{0,\\ldots,n-1\\}\\) and \\(p(J)\\) for the <a href=\"#X023055N00003\">increasing list of positions</a> of \\(J\\subseteq[n]\\), viewed as natural numbers. Let \\(\\phi:[n]\\to[n']\\) be strictly increasing. For \\(J,J'\\subseteq[n]\\) of the same cardinality, \\(p(J)&lt;_{\\mathrm{lex}}p(J')\\) if and only if \\(p(\\phi(J))&lt;_{\\mathrm{lex}}p(\\phi(J'))\\). Thus the <a href=\"#X023055N00017\">relabeling condition</a> holds.</p>",
+    "proof": "<p>Reverse the equivalence for <a href=\"#X024894N00004\">sorted image positions</a>. It applies to all pairs of subsets, in particular those of equal size.</p>"
+  },
+  {
+    "id": "X024894N00006",
+    "start": 70,
+    "end": 103,
+    "name": "Hironaka.MonomialStep.exists_min_sdiff_iff",
+    "kind": "Theorem",
+    "title": "The first point of disagreement",
+    "body": "<p>For finite subsets \\(S,T\\) of a linearly ordered set, some \\(a\\in S\\setminus T\\) is smaller than every \\(b\\in T\\setminus S\\) if and only if some \\(c\\in S\\setminus T\\) satisfies \\(b\\in S\\iff b\\in T\\) for all \\(b&lt;c\\).</p>",
+    "proof": "<p>Given \\(a\\), take the least \\(c\\) of the nonempty symmetric difference. Since \\(c\\le a\\), the assumed strict inequalities rule out \\(c\\in T\\setminus S\\). Thus \\(c\\in S\\setminus T\\), and below it the sets agree by minimality. Conversely, any \\(b\\in T\\setminus S\\) cannot equal such a \\(c\\), nor can it be below \\(c\\) since membership would agree. Hence \\(c&lt;b\\).</p>"
+  },
+  {
+    "id": "X024894N00007",
+    "start": 105,
+    "end": 105,
+    "name": "Hironaka.MonomialStep.revPos",
+    "kind": "Definition",
+    "title": "Reversing a position",
+    "body": "<p>For \\(n\\in\\mathbb N\\) and \\(j\\in[n]=\\{0,\\ldots,n-1\\}\\), define \\(\\rho_n(j)=n-1-j\\in\\mathbb N\\). This assigns the largest binary exponent to the earliest position when \\(n&gt;0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X024894N00008",
+    "start": 107,
+    "end": 112,
+    "name": "Hironaka.MonomialStep.revPos_lt_revPos_iff",
+    "kind": "Theorem",
+    "title": "Order reversal for binary exponents",
+    "body": "<p>Let \\(\\rho_n:[n]\\to\\mathbb N\\) be the <a href=\"#X024894N00007\">reversed position</a> on \\([n]=\\{0,\\ldots,n-1\\}\\). For \\(j,j'\\in[n]\\), one has \\(\\rho_n(j)&lt;\\rho_n(j')\\) if and only if \\(j'&lt;j\\).</p>",
+    "proof": "<p>Both positions are at most \\(n-1\\), so the differences \\(n-1-j\\) and \\(n-1-j'\\) are ordinary nonnegative integer differences. Subtracting from the same integer reverses strict order.</p>"
+  },
+  {
+    "id": "X024894N00009",
+    "start": 114,
+    "end": 119,
+    "name": "Hironaka.MonomialStep.revPos_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of position reversal",
+    "body": "<p>Let \\(\\rho_n:[n]\\to\\mathbb N\\) be the <a href=\"#X024894N00007\">reversed position</a> on \\([n]=\\{0,\\ldots,n-1\\}\\). For every \\(n\\), \\(\\rho_n\\) is injective.</p>",
+    "proof": "<p>If two positions differed, linearity would put one strictly below the other. Their images would then be strictly ordered in reverse by <a href=\"#X024894N00008\">order reversal</a>, so equal images force equal positions.</p>"
+  },
+  {
+    "id": "X024894N00010",
+    "start": 121,
+    "end": 126,
+    "name": "Hironaka.MonomialStep.encodeFinset_eq_sum_image",
+    "kind": "Theorem",
+    "title": "The binary code as a sum over reversed positions",
+    "body": "<p>For \\(J\\subseteq[n]=\\{0,\\ldots,n-1\\}\\), write \\(c(J)=\\sum_{j\\in J}2^{n-1-j}\\) for its <a href=\"#X021092N00009\">binary code</a>. Then \\(c(J)=\\sum_{e\\in\\rho_n(J)}2^e\\), where \\(\\rho_n\\) is <a href=\"#X024894N00007\">position reversal</a>.</p>",
+    "proof": "<p>The map \\(\\rho_n\\) is <a href=\"#X024894N00009\">injective</a>, so reindexing the sum over its image counts each exponent once. The resulting summand at \\(j\\in J\\) is \\(2^{\\rho_n(j)}=2^{n-1-j}\\).</p>"
+  },
+  {
+    "id": "X024894N00011",
+    "start": 128,
+    "end": 161,
+    "name": "Hironaka.MonomialStep.encodeFinset_lt_iff",
+    "kind": "Theorem",
+    "title": "Order of binary codes and the first differing position",
+    "body": "<p>For \\(J\\subseteq[n]=\\{0,\\ldots,n-1\\}\\), write \\(c(J)=\\sum_{j\\in J}2^{n-1-j}\\) for its <a href=\"#X021092N00009\">binary code</a>. For \\(J,J'\\subseteq[n]\\), \\(c(J')&lt;c(J)\\) if and only if some \\(a\\in J\\setminus J'\\) is smaller than every \\(b\\in J'\\setminus J\\).</p>",
+    "proof": "<p>Use the <a href=\"#X024894N00010\">reversed exponent sums</a>. If \\(J=J'\\) both conditions fail. Otherwise cancel the common powers of two. By <a href=\"#X024894N00009\">injectivity</a> the remaining exponents are precisely the reversals of the two set differences. The largest remaining exponent \\(e\\) decides the comparison, since \\(\\sum_{d&lt;e}2^d=2^e-1\\) bounds the entire sum on the other side. Thus \\(c(J)\\) is larger exactly when some exponent from \\(J\\setminus J'\\) is larger than all exponents from \\(J'\\setminus J\\). By <a href=\"#X024894N00008\">order reversal</a> this is the stated condition.</p>"
+  },
+  {
+    "id": "X024894N00012",
+    "start": 163,
+    "end": 256,
+    "name": "Hironaka.MonomialStep.lex_iff_exists_min_mem",
+    "kind": "Theorem",
+    "title": "Lexicographic order of strictly increasing lists",
+    "body": "<p>Let \\(L,L'\\) be strictly increasing lists of equal length in a linearly ordered set. Then \\(L&lt;_{\\mathrm{lex}}L'\\) if and only if there exists an entry of \\(L\\) absent from \\(L'\\) and smaller than every entry of \\(L'\\) absent from \\(L\\).</p>",
+    "proof": "<p>Induct on the common length. Two empty lists satisfy neither condition. For nonempty lists with first entries \\(a,b\\), if \\(a&lt;b\\), then \\(a\\) is below every entry of \\(L'\\), giving a witness and the lexicographic inequality. If \\(b&lt;a\\), the lexicographic inequality fails and \\(b\\) is absent from \\(L\\) and below every possible witness. If \\(a=b\\), the common entry occurs in neither tail by strict increase. Removing it preserves both set differences and reduces the lexicographic comparison to the tails. Apply induction.</p>"
+  },
+  {
+    "id": "X024894N00013",
+    "start": 258,
+    "end": 273,
+    "name": "Hironaka.MonomialStep.encodeFinset_lt_iff_lex",
+    "kind": "Theorem",
+    "title": "Binary codes reverse the lexicographic comparison",
+    "body": "<p>For \\(J\\subseteq[n]=\\{0,\\ldots,n-1\\}\\), write \\(c(J)=\\sum_{j\\in J}2^{n-1-j}\\) for its <a href=\"#X021092N00009\">binary code</a>. For \\(J,J'\\subseteq[n]\\) of equal size, write \\(p\\) for the <a href=\"#X023055N00003\">sorted position list</a>. Then \\(c(J')&lt;c(J)\\) if and only if \\(p(J)&lt;_{\\mathrm{lex}}p(J')\\).</p>",
+    "proof": "<p>The increasing enumerations have equal length by the size hypothesis and contain precisely the members of their respective sets. Thus the <a href=\"#X024894N00011\">criterion for comparing codes</a> is exactly the <a href=\"#X024894N00012\">lexicographic criterion</a> for the two enumerations. Reading positions as natural numbers preserves and reflects that comparison by <a href=\"#X024894N00003\">strict increase</a>.</p>"
+  },
+  {
+    "id": "X024894N00014",
+    "start": 275,
+    "end": 283,
+    "name": "Hironaka.MonomialStep.encodeFinset_injective",
+    "kind": "Theorem",
+    "title": "Injectivity of the binary code",
+    "body": "<p>For \\(J\\subseteq[n]=\\{0,\\ldots,n-1\\}\\), write \\(c(J)=\\sum_{j\\in J}2^{n-1-j}\\) for its <a href=\"#X021092N00009\">binary code</a>. For fixed \\(n\\), the function \\(J\\mapsto c(J)\\) is injective.</p>",
+    "proof": "<p>Equal codes give equal <a href=\"#X024894N00010\">sums over reversed positions</a>. If the exponent sets differed, cancel common exponents and let \\(e\\) be the greatest remaining one. Its contribution \\(2^e\\) exceeds the sum \\(2^e-1\\) of all smaller powers, contradicting equality. Hence the exponent sets coincide, and <a href=\"#X024894N00009\">injectivity of reversal</a> recovers \\(J\\).</p>"
+  }
+]

@@ -1,0 +1,822 @@
+[
+  {
+    "id": "X012044N00001",
+    "start": 18,
+    "end": 24,
+    "name": "Hironaka.BlowupData",
+    "kind": "Definition",
+    "title": "Blowup data specified one step at a time",
+    "body": "<p>Blowup data over a scheme \\(X\\) consist of a length \\(L\\in\\mathbb N\\), schemes \\(X_i\\), arrows \\(b_i\\colon X_{i+1}\\to X_i\\) and ideals \\(C_i\\) on \\(X_i\\) for all \\(i\\in\\mathbb N\\), and an isomorphism \\(\\epsilon\\colon X_0\\simeq X\\). For each \\(i&lt;L\\), require \\(b_i\\) to be a <a href=\"#X000377N00002\">blowup</a> of \\(C_i\\). Specifying only the adjacent arrows lets one construct the full tower by composition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00002",
+    "start": 30,
+    "end": 32,
+    "name": "Hironaka.BlowupData.proj",
+    "kind": "Definition",
+    "title": "Recursive projections to the base",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) define \\(q_i\\colon X_i\\to X\\) by \\(q_0=\\epsilon\\) and \\(q_{i+1}=q_i\\circ b_i\\) for every natural \\(i\\). These composites place all levels over the same scheme.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00003",
+    "start": 35,
+    "end": 35,
+    "name": "Hironaka.BlowupData.proj_zero",
+    "kind": "Theorem",
+    "title": "The projection in degree zero",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) the <a href=\"#X012044N00002\">initial projection</a> satisfies \\(q_0=\\epsilon\\colon X_0\\to X\\).</p>",
+    "proof": "<p>The initial value in the recursion is the forward map of the given isomorphism.</p>"
+  },
+  {
+    "id": "X012044N00004",
+    "start": 38,
+    "end": 39,
+    "name": "Hironaka.BlowupData.proj_succ",
+    "kind": "Theorem",
+    "title": "The projection in successor degree",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and all natural \\(i\\), the <a href=\"#X012044N00002\">projections</a> satisfy \\(q_{i+1}=q_i\\circ b_i\\).</p>",
+    "proof": "<p>The successor clause defines \\(q_{i+1}\\) by first going from \\(X_{i+1}\\) to \\(X_i\\) along \\(b_i\\), then applying \\(q_i\\).</p>"
+  },
+  {
+    "id": "X012044N00005",
+    "start": 41,
+    "end": 43,
+    "name": "Hironaka.BlowupData.stepDown",
+    "kind": "Definition",
+    "title": "Going down a fixed number of steps",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(i,k\\in\\mathbb N\\), define \\(D_{i,k}\\colon X_{i+k}\\to X_i\\) recursively by</p><div class=\"formula\">\\[D_{i,0}=\\mathrm{id}_{X_i},\\qquad D_{i,k+1}=D_{i,k}\\circ b_{i+k}.\\]</div><p>This records a run of consecutive arrows by its lower endpoint and its length.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00006",
+    "start": 45,
+    "end": 46,
+    "name": "Hironaka.BlowupData.towerMap",
+    "kind": "Definition",
+    "title": "Transition between two comparable indices",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(i\\le j\\), write \\(\\tau_{a,b}\\colon X_a\\to X_b\\) for the canonical identification when \\(a=b\\). Use \\(j=i+(j-i)\\) to define</p><div class=\"formula\">\\[P_{j,i}=D_{i,j-i}\\circ\\tau_{j,i+(j-i)}\\colon X_j\\to X_i.\\]</div><p>Thus <a href=\"#X012044N00005\">descent by a fixed number of steps</a> can be used with just the two endpoints.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00007",
+    "start": 48,
+    "end": 55,
+    "name": "Hironaka.BlowupData.eqToHom_comp_stepDown_of_eq_zero",
+    "kind": "Theorem",
+    "title": "Descent with zero difference",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) let \\(i,k\\in\\mathbb N\\) and \\(k=0\\). For the identification \\(e\\colon X_i\\to X_{i+k}\\) induced by any equality of these schemes, \\(D_{i,k}\\circ e=\\mathrm{id}_{X_i}\\).</p>",
+    "proof": "<p>Substituting zero for \\(k\\) makes the equality identification the identity on \\(X_i\\). <a href=\"#X012044N00005\">Zero steps</a> also give the identity, so the composite is the identity.</p>"
+  },
+  {
+    "id": "X012044N00008",
+    "start": 57,
+    "end": 60,
+    "name": "Hironaka.BlowupData.towerMap_refl",
+    "kind": "Theorem",
+    "title": "Reflexive transition",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) the <a href=\"#X012044N00006\">transition</a> from \\(i\\) to itself is \\(P_{i,i}=\\mathrm{id}_{X_i}\\) for every \\(i\\).</p>",
+    "proof": "<p>The defining number of steps is \\(i-i=0\\). Apply the <a href=\"#X012044N00007\">zero difference identity</a> to the identification \\(X_i=X_{i+(i-i)}\\).</p>"
+  },
+  {
+    "id": "X012044N00009",
+    "start": 62,
+    "end": 63,
+    "name": "Hironaka.BlowupData.stepDown_zero",
+    "kind": "Theorem",
+    "title": "The identity for zero steps",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) one has \\(D_{i,0}=\\mathrm{id}_{X_i}\\) for all \\(i\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00005\">definition of descent</a> starts the recursion at the identity of its lower endpoint.</p>"
+  },
+  {
+    "id": "X012044N00010",
+    "start": 65,
+    "end": 66,
+    "name": "Hironaka.BlowupData.stepDown_succ",
+    "kind": "Theorem",
+    "title": "Adding the uppermost step",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) one has \\(D_{i,k+1}=D_{i,k}\\circ b_{i+k}\\) for all \\(i,k\\).</p>",
+    "proof": "<p>Apply the successor clause of the <a href=\"#X012044N00005\">descent recursion</a>. The first arrow lowers \\(i+k+1\\) to \\(i+k\\), leaving \\(k\\) steps down to \\(i\\).</p>"
+  },
+  {
+    "id": "X012044N00011",
+    "start": 68,
+    "end": 72,
+    "name": "Hironaka.BlowupData.map_comp_eqToHom",
+    "kind": "Theorem",
+    "title": "Moving an identification past an adjacent map",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(n=m\\), let \\(\\tau_{a,b}\\) denote the identification of levels at equal indices. Then \\(\\tau_{n,m}\\circ b_n=b_m\\circ\\tau_{n+1,m+1}\\).</p>",
+    "proof": "<p>Replacing \\(m\\) by \\(n\\) makes both identifications identities, one on \\(X_n\\) and one on \\(X_{n+1}\\). The two composites become \\(b_n\\).</p>"
+  },
+  {
+    "id": "X012044N00012",
+    "start": 74,
+    "end": 78,
+    "name": "Hironaka.BlowupData.stepDown_congr_steps",
+    "kind": "Theorem",
+    "title": "Changing the expression for the number of steps",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(k=l\\), the <a href=\"#X012044N00005\">descent maps</a> satisfy \\(D_{i,k}=D_{i,l}\\circ\\tau_{i+k,i+l}\\), with \\(\\tau\\) the identification of equal levels.</p>",
+    "proof": "<p>Substitute \\(k\\) for \\(l\\). The source identification becomes the identity on \\(X_{i+k}\\), leaving \\(D_{i,k}\\) on each side.</p>"
+  },
+  {
+    "id": "X012044N00013",
+    "start": 80,
+    "end": 85,
+    "name": "Hironaka.BlowupData.stepDown_congr_start",
+    "kind": "Theorem",
+    "title": "Changing the expression for the lower endpoint",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(i=j\\), use the canonical identifications \\(\\tau\\) of equal levels. For every \\(k\\),</p><div class=\"formula\">\\[D_{i,k}=\\tau_{j,i}\\circ D_{j,k}\\circ\\tau_{i+k,j+k}.\\]</div>",
+    "proof": "<p>Substitute \\(i\\) for \\(j\\). Both the source and target identifications become identities and composition with them preserves \\(D_{i,k}\\).</p>"
+  },
+  {
+    "id": "X012044N00014",
+    "start": 87,
+    "end": 99,
+    "name": "Hironaka.BlowupData.stepDown_comp_stepDown",
+    "kind": "Theorem",
+    "title": "Concatenating two runs of adjacent maps",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(i,a,b\\in\\mathbb N\\), one has</p><div class=\"formula\">\\[D_{i,a}\\circ D_{i+a,b}=D_{i,a+b}\\circ\\tau_{(i+a)+b,i+(a+b)},\\]</div><p>where the identification comes from associativity of addition.</p>",
+    "proof": "<p>Induct on \\(b\\). At zero the second factor on the left is the <a href=\"#X012044N00009\">identity</a>, as is the identification on the right, leaving \\(D_{i,a}\\). For the successor set \\(n=(i+a)+b\\) and \\(m=i+(a+b)\\). The <a href=\"#X012044N00010\">recursion</a> and induction hypothesis give</p><div class=\"formula\">\\[D_{i,a}\\circ D_{i+a,b+1}=D_{i,a+b}\\circ\\tau_{n,m}\\circ b_n.\\]</div><p>By <a href=\"#X012044N00011\">compatibility of adjacent maps</a> the last two factors equal \\(b_m\\circ\\tau_{n+1,m+1}\\). The first two remaining maps combine to \\(D_{i,(a+b)+1}\\) by recursion. Since \\(a+(b+1)=(a+b)+1\\), this is the required successor formula.</p>"
+  },
+  {
+    "id": "X012044N00015",
+    "start": 101,
+    "end": 107,
+    "name": "Hironaka.BlowupData.towerMap_eq_stepDown",
+    "kind": "Theorem",
+    "title": "Using a prescribed difference",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) let \\(i\\le j\\) and \\(j=i+k\\). Then the <a href=\"#X012044N00006\">transition</a> satisfies \\(P_{j,i}=D_{i,k}\\circ\\tau_{j,i+k}\\), where \\(\\tau\\) is induced by the given equality.</p>",
+    "proof": "<p>Substitute \\(i+k\\) for \\(j\\). Since \\((i+k)-i=k\\), the <a href=\"#X012044N00012\">change of step count</a> replaces the descent in the definition by \\(D_{i,k}\\) preceded by the induced identification. The two consecutive source identifications compose to the identity on \\(X_{i+k}\\), giving the formula.</p>"
+  },
+  {
+    "id": "X012044N00016",
+    "start": 109,
+    "end": 116,
+    "name": "Hironaka.BlowupData.towerMap_comp",
+    "kind": "Theorem",
+    "title": "Transitivity of transitions",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and \\(i\\le j\\le l\\), the <a href=\"#X012044N00006\">transition maps</a> satisfy \\(P_{j,i}\\circ P_{l,j}=P_{l,i}\\).</p>",
+    "proof": "<p>Put \\(a=j-i\\) and \\(b=l-j\\). By the <a href=\"#X012044N00015\">prescribed difference formula</a>, the composite on the left is</p><div class=\"formula\">\\[D_{i,a}\\circ\\tau_{j,i+a}\\circ D_{j,b}\\circ\\tau_{l,j+b}.\\]</div><p>Use \\(j=i+a\\) to <a href=\"#X012044N00013\">change the lower endpoint</a> in \\(D_{j,b}\\). The identifications at \\(j\\) cancel and those at the top combine, leaving \\(D_{i,a}\\circ D_{i+a,b}\\circ\\tau_{l,(i+a)+b}\\). <a href=\"#X012044N00014\">Concatenating the two runs</a> gives \\(D_{i,a+b}\\circ\\tau_{l,i+(a+b)}\\). This is \\(P_{l,i}\\) since \\(l=i+(a+b)\\).</p>"
+  },
+  {
+    "id": "X012044N00017",
+    "start": 118,
+    "end": 122,
+    "name": "Hironaka.BlowupData.tower",
+    "kind": "Definition",
+    "title": "The inverse system of blowup data",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) define \\(F\\colon\\mathbb N^{\\mathrm{op}}\\to\\mathrm{Sch}\\) by \\(F(i)=X_i\\) and \\(F(j\\to i)=P_{j,i}\\) whenever \\(i\\le j\\). Thus all arrows of the inverse system are specified by the given adjacent arrows.</p>",
+    "proof": "<p>The <a href=\"#X012044N00008\">reflexive transition</a> shows that \\(F\\) sends identities to identities. For \\(l\\to j\\to i\\), <a href=\"#X012044N00016\">transitivity</a> says exactly that the image of the composite equals the composite of the images. This proves functoriality.</p>"
+  },
+  {
+    "id": "X012044N00018",
+    "start": 125,
+    "end": 125,
+    "name": "Hironaka.BlowupData.tower_obj",
+    "kind": "Theorem",
+    "title": "Schemes in the inverse system",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) the <a href=\"#X012044N00017\">inverse system</a> takes the object corresponding to \\(i\\) to \\(X_i\\) for each \\(i\\in\\mathbb N\\).</p>",
+    "proof": "<p>The object assignment evaluates the original family at the underlying natural number, here \\(i\\).</p>"
+  },
+  {
+    "id": "X012044N00019",
+    "start": 127,
+    "end": 130,
+    "name": "Hironaka.BlowupData.stepDown_one",
+    "kind": "Theorem",
+    "title": "Descent by one step",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and every \\(i\\), \\(D_{i,1}=b_i\\).</p>",
+    "proof": "<p>Using the <a href=\"#X012044N00010\">successor formula</a> at zero gives \\(D_{i,1}=D_{i,0}\\circ b_{i+0}=\\mathrm{id}_{X_i}\\circ b_i=b_i\\).</p>"
+  },
+  {
+    "id": "X012044N00020",
+    "start": 132,
+    "end": 136,
+    "name": "Hironaka.BlowupData.eqToHom_comp_stepDown",
+    "kind": "Theorem",
+    "title": "Cancelling a source identification",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) take \\(k=l\\) and any equality \\(X_{i+k}=X_{i+l}\\) inducing \\(e\\colon X_{i+k}\\to X_{i+l}\\). Then \\(D_{i,l}\\circ e=D_{i,k}\\).</p>",
+    "proof": "<p>Replace \\(l\\) by \\(k\\). The equality identification of \\(X_{i+k}\\) with itself is the identity. The composite therefore equals \\(D_{i,k}\\).</p>"
+  },
+  {
+    "id": "X012044N00021",
+    "start": 138,
+    "end": 145,
+    "name": "Hironaka.BlowupData.towerMap_succ",
+    "kind": "Theorem",
+    "title": "Transition between consecutive levels",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) and every \\(i\\), the transition for \\(i\\le i+1\\) is \\(P_{i+1,i}=b_i\\).</p>",
+    "proof": "<p>The defining difference \\(k=(i+1)-i\\) is one. By <a href=\"#X012044N00020\">cancellation of the source identification</a>, the descent \\(D_{i,k}\\) can be written as \\(D_{i,1}\\) preceded by the identification \\(X_{i+k}=X_{i+1}\\). This cancels the initial identification in \\(P_{i+1,i}\\), so <a href=\"#X012044N00019\">one-step descent</a> gives \\(b_i\\).</p>"
+  },
+  {
+    "id": "X012044N00022",
+    "start": 148,
+    "end": 150,
+    "name": "Hironaka.BlowupData.tower_map_succ",
+    "kind": "Theorem",
+    "title": "Adjacent arrows in the inverse system",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) the <a href=\"#X012044N00017\">inverse system</a> sends the arrow \\(i+1\\to i\\) to \\(b_i\\) for every \\(i\\).</p>",
+    "proof": "<p>The functor takes this arrow to \\(P_{i+1,i}\\). The <a href=\"#X012044N00021\">consecutive transition identity</a> identifies this with \\(b_i\\).</p>"
+  },
+  {
+    "id": "X012044N00023",
+    "start": 152,
+    "end": 156,
+    "name": "Hironaka.BlowupData.isBlowup_tower_map",
+    "kind": "Theorem",
+    "title": "Blowup property of the adjacent tower arrows",
+    "body": "<p>For <a href=\"#X012044N00001\">blowup data</a> over \\(X\\) of length \\(L\\), the arrow \\(F(i+1\\to i)\\) in the <a href=\"#X012044N00017\">inverse system</a> is a blowup of \\(C_i\\) whenever \\(i&lt;L\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00022\">adjacent arrow formula</a> identifies the morphism in question with \\(b_i\\). The defining blowup condition on the data applies at this index by \\(i&lt;L\\).</p>"
+  },
+  {
+    "id": "X012044N00024",
+    "start": 158,
+    "end": 163,
+    "name": "Hironaka.BlowupData.toSeq",
+    "kind": "Definition",
+    "title": "From consecutive maps to a blowup sequence",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00001\">blowup data</a> on a scheme \\(X\\), of length \\(L\\), with levels \\(X_i\\), maps \\(b_i:X_{i+1}\\to X_i\\), centres \\(C_i\\) given by ideal sheaves and identification \\(e:X_0\\simeq X\\). Define \\(S(d)\\) to be the <a href=\"#X000377N00003\">blowup sequence</a> with length \\(L\\), <a href=\"#X012044N00017\">tower</a> formed by composing the \\(b_i\\), identification \\(e\\) and centres \\(C_i\\).</p><p>The empty composite is the identity and <a href=\"#X012044N00016\">composition of intervals</a> gives functoriality. The <a href=\"#X012044N00023\">successor arrows are blowups</a> for \\(i&lt;L\\), since they coincide with the original \\(b_i\\). The tower makes all comparisons between levels available at once.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00025",
+    "start": 166,
+    "end": 166,
+    "name": "Hironaka.BlowupData.toSeq_length",
+    "kind": "Theorem",
+    "title": "Length of the associated sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). If \\(d\\) has length \\(L\\), its sequence has length \\(L\\).</p>",
+    "proof": "<p>The construction takes \\(L\\) as the number of prescribed steps. Forming longer composites in the tower leaves this number unchanged.</p>"
+  },
+  {
+    "id": "X012044N00026",
+    "start": 169,
+    "end": 169,
+    "name": "Hironaka.BlowupData.toSeq_tower",
+    "kind": "Theorem",
+    "title": "Tower of the associated sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). Its underlying inverse system is the <a href=\"#X012044N00017\">tower of composites</a> of \\(d\\).</p>",
+    "proof": "<p>That very tower is used in defining \\(S(d)\\). In particular for \\(i\\leq j\\) the arrow from \\(j\\) to \\(i\\) is the composite of the intervening maps, with the identity for \\(i=j\\).</p>"
+  },
+  {
+    "id": "X012044N00027",
+    "start": 171,
+    "end": 171,
+    "name": "Hironaka.BlowupData.toSeq_obj",
+    "kind": "Theorem",
+    "title": "Levels of the associated sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). For each \\(i\\in\\mathbb N\\), level \\(i\\) is the scheme \\(X_i\\) supplied by \\(d\\).</p>",
+    "proof": "<p>By the <a href=\"#X012044N00026\">tower description</a>, the level is the value at \\(i\\) of the tower of composites. Its <a href=\"#X012044N00018\">object at that index</a> is \\(X_i\\).</p>"
+  },
+  {
+    "id": "X012044N00028",
+    "start": 174,
+    "end": 174,
+    "name": "Hironaka.BlowupData.toSeq_center",
+    "kind": "Theorem",
+    "title": "Centre ideals of the associated sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). For every \\(i\\in\\mathbb N\\), its centre ideal at level \\(i\\) equals the ideal \\(C_i\\) specified by \\(d\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00027\">scheme at this level</a> is the original \\(X_i\\). The construction uses the given family of centre ideals on these schemes, so evaluation gives \\(C_i\\).</p>"
+  },
+  {
+    "id": "X012044N00029",
+    "start": 177,
+    "end": 177,
+    "name": "Hironaka.BlowupData.toSeq_isoZero",
+    "kind": "Theorem",
+    "title": "The identification at level zero",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). If \\(e:X_0\\simeq X\\) is the initial isomorphism in \\(d\\), the initial isomorphism of \\(S(d)\\) equals \\(e\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00027\">zeroth scheme</a> remains \\(X_0\\), and the construction takes its given identification with \\(X\\) without composing it with any transition.</p>"
+  },
+  {
+    "id": "X012044N00030",
+    "start": 180,
+    "end": 181,
+    "name": "Hironaka.BlowupData.toSeq_blowupMap",
+    "kind": "Theorem",
+    "title": "Consecutive arrows in the associated sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). At every \\(i\\in\\mathbb N\\), the arrow of \\(S(d)\\) from \\(i+1\\) to \\(i\\) is the given map \\(b_i:X_{i+1}\\to X_i\\).</p>",
+    "proof": "<p>By <a href=\"#X000377N00006\">definition of a consecutive arrow</a> it is the value of the tower on the opposite of \\(i\\leq i+1\\). The <a href=\"#X012044N00022\">one-step formula</a> for the tower of \\(d\\) identifies this value with \\(b_i\\).</p>"
+  },
+  {
+    "id": "X012044N00031",
+    "start": 184,
+    "end": 204,
+    "name": "Hironaka.BlowupData.toSeq_structMap",
+    "kind": "Theorem",
+    "title": "Structure maps from consecutive projections",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00024\">sequence associated</a> to blowup data \\(d\\) on a scheme \\(X\\). For all \\(i\\in\\mathbb N\\), the structure map \\(s_i:X_i\\to X\\) of \\(S(d)\\) is the <a href=\"#X012044N00002\">recursive projection</a> \\(q_i\\) of \\(d\\).</p>",
+    "proof": "<p>At zero the tower arrow to zero is the identity by functoriality. Thus \\(s_0\\) is the <a href=\"#X012044N00029\">initial identification</a>, which is \\(q_0\\). Suppose \\(s_i=q_i\\). By <a href=\"#X000377N00010\">compatibility with descent in the tower</a> and the <a href=\"#X012044N00030\">consecutive arrow formula</a>, \\(s_{i+1}=s_i\\circ b_i=q_i\\circ b_i=q_{i+1}\\). The last equality is the <a href=\"#X012044N00004\">projection recurrence</a>, so induction proves the claim.</p>"
+  },
+  {
+    "id": "X012044N00032",
+    "start": 206,
+    "end": 212,
+    "name": "Hironaka.BlowupData.ofSeq",
+    "kind": "Definition",
+    "title": "Reading consecutive data from a tower",
+    "body": "<p>For a <a href=\"#X000377N00003\">blowup sequence</a> \\(s\\) on a scheme \\(X\\), define <a href=\"#X012044N00001\">blowup data</a> \\(D(s)\\) by retaining the length, level schemes, centre ideals and initial identification. For each natural number \\(i\\) take as the transition \\(b_i\\) the arrow of the tower \\(X_{i+1}\\to X_i\\).</p><p>At every index strictly below the length this is <a href=\"#X004658N00005\">the blowup at the given centre</a>, as required. These data allow constructions by recursion using only consecutive maps.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00033",
+    "start": 215,
+    "end": 215,
+    "name": "Hironaka.BlowupData.ofSeq_length",
+    "kind": "Theorem",
+    "title": "Length read from a tower",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). The length of \\(D(s)\\) equals the length of \\(s\\).</p>",
+    "proof": "<p>Recording only consecutive maps retains the bound on the indices at which they must be blowups. This bound is exactly the original length.</p>"
+  },
+  {
+    "id": "X012044N00034",
+    "start": 218,
+    "end": 218,
+    "name": "Hironaka.BlowupData.ofSeq_obj",
+    "kind": "Theorem",
+    "title": "Schemes read from a tower",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). For every \\(i\\in\\mathbb N\\) the scheme of \\(D(s)\\) at \\(i\\) is the level \\(X_i\\) of \\(s\\).</p>",
+    "proof": "<p>The family of schemes used for \\(D(s)\\) is obtained by evaluating the original tower at each index. Its value at \\(i\\) is \\(X_i\\).</p>"
+  },
+  {
+    "id": "X012044N00035",
+    "start": 221,
+    "end": 221,
+    "name": "Hironaka.BlowupData.ofSeq_map",
+    "kind": "Theorem",
+    "title": "Reading a single transition",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). The map at every \\(i\\in\\mathbb N\\) in \\(D(s)\\) is the <a href=\"#X000377N00006\">consecutive arrow</a> \\(b_i:X_{i+1}\\to X_i\\) of \\(s\\).</p>",
+    "proof": "<p>The extraction selects exactly the tower arrow opposite to \\(i\\leq i+1\\). This is how \\(b_i\\) is defined.</p>"
+  },
+  {
+    "id": "X012044N00036",
+    "start": 224,
+    "end": 224,
+    "name": "Hironaka.BlowupData.ofSeq_center",
+    "kind": "Theorem",
+    "title": "Reading the centre ideals",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). For all \\(i\\in\\mathbb N\\), the centre ideal of \\(D(s)\\) at \\(i\\) equals that of \\(s\\) at \\(i\\).</p>",
+    "proof": "<p>The extracted family on the <a href=\"#X012044N00034\">unchanged levels</a> is the original family of centres, so the ideals coincide at each index.</p>"
+  },
+  {
+    "id": "X012044N00037",
+    "start": 227,
+    "end": 227,
+    "name": "Hironaka.BlowupData.ofSeq_isoZero",
+    "kind": "Theorem",
+    "title": "Reading the initial isomorphism",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). The initial identification of \\(D(s)\\) is the isomorphism \\(e:X_0\\simeq X\\) of \\(s\\).</p>",
+    "proof": "<p>Extraction uses the original zeroth scheme and takes its identification with \\(X\\) directly from \\(s\\). This gives \\(e\\) itself.</p>"
+  },
+  {
+    "id": "X012044N00038",
+    "start": 229,
+    "end": 241,
+    "name": "Hironaka.BlowupData.ofSeq_proj",
+    "kind": "Theorem",
+    "title": "Recursive projections recover the tower structure maps",
+    "body": "<p>Let \\(D(s)\\) be the <a href=\"#X012044N00032\">consecutive data</a> of a blowup sequence \\(s\\) over a scheme \\(X\\). For each \\(i\\in\\mathbb N\\) the <a href=\"#X012044N00002\">recursive projection</a> \\(q_i\\) of \\(D(s)\\) equals the <a href=\"#X000377N00007\">structure map</a> \\(s_i:X_i\\to X\\).</p>",
+    "proof": "<p>At zero the tower sends the identity arrow to the identity. Thus \\(s_0\\) is the initial identification, which <a href=\"#X012044N00037\">extraction retains</a> as \\(q_0\\). Assume \\(q_i=s_i\\). The projection recurrence and <a href=\"#X012044N00035\">transition formula</a> give \\(q_{i+1}=q_i\\circ b_i=s_i\\circ b_i\\). This equals \\(s_{i+1}\\) by <a href=\"#X000377N00010\">compatibility of structure maps</a>, proving the formula by induction.</p>"
+  },
+  {
+    "id": "X012044N00039",
+    "start": 245,
+    "end": 251,
+    "name": "Hironaka.emptyBlowupData",
+    "kind": "Definition",
+    "title": "Blowup data of length zero",
+    "body": "<p>For any scheme \\(X\\) define the empty <a href=\"#X012044N00001\">blowup data</a> to have length zero. Use \\(X\\) at every level, the identity for all transitions and the initial identification, and the unit ideal \\(\\mathcal O_X\\) for every centre. This represents a construction performing no blowups. There is no natural number \\(i&lt;0\\), so the condition on blowups has no instances.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00040",
+    "start": 254,
+    "end": 254,
+    "name": "Hironaka.emptyBlowupData_length",
+    "kind": "Theorem",
+    "title": "Length of the empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00039\">empty blowup data</a> on an arbitrary scheme \\(X\\). Their length is zero.</p>",
+    "proof": "<p>The defining bound on the steps in the empty construction is zero. The presence of an identity map at each index does not add any prescribed steps.</p>"
+  },
+  {
+    "id": "X012044N00041",
+    "start": 257,
+    "end": 257,
+    "name": "Hironaka.emptyBlowupData_obj",
+    "kind": "Theorem",
+    "title": "Levels of the empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00039\">empty blowup data</a> on an arbitrary scheme \\(X\\). Every level \\(i\\in\\mathbb N\\) is \\(X\\).</p>",
+    "proof": "<p>The family of level schemes is constant with value \\(X\\). Evaluating it at any index therefore returns \\(X\\).</p>"
+  },
+  {
+    "id": "X012044N00042",
+    "start": 260,
+    "end": 260,
+    "name": "Hironaka.emptyBlowupData_map",
+    "kind": "Theorem",
+    "title": "Transitions of the empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00039\">empty blowup data</a> on an arbitrary scheme \\(X\\). For every \\(i\\in\\mathbb N\\) the map from \\(i+1\\) to \\(i\\) is \\(1_X\\).</p>",
+    "proof": "<p>Both <a href=\"#X012044N00041\">adjacent schemes</a> equal \\(X\\). The empty construction chooses the identity between them at every index.</p>"
+  },
+  {
+    "id": "X012044N00043",
+    "start": 263,
+    "end": 263,
+    "name": "Hironaka.emptyBlowupData_center",
+    "kind": "Theorem",
+    "title": "Centres of the empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00039\">empty blowup data</a> on an arbitrary scheme \\(X\\). The centre ideal at each \\(i\\in\\mathbb N\\) is the unit ideal \\(\\mathcal O_X\\).</p>",
+    "proof": "<p>The constant family of centre ideals takes the largest ideal as its value. This is \\(\\mathcal O_X\\), which cuts out the empty closed subscheme.</p>"
+  },
+  {
+    "id": "X012044N00044",
+    "start": 266,
+    "end": 267,
+    "name": "Hironaka.emptyBlowupData_isoZero",
+    "kind": "Theorem",
+    "title": "Initial isomorphism of the empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00039\">empty blowup data</a> on an arbitrary scheme \\(X\\). The initial identification is the identity isomorphism of \\(X\\).</p>",
+    "proof": "<p>The initial scheme in this construction is \\(X\\) itself, and the chosen identification has the identity as both its forward and inverse maps.</p>"
+  },
+  {
+    "id": "X012044N00045",
+    "start": 269,
+    "end": 291,
+    "name": "Hironaka.MarkedBlowupData",
+    "kind": "Definition",
+    "title": "Marked data for consecutive blowups",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be a scheme over a field, \\(I\\) an ideal sheaf, \\(m\\in\\mathbb N\\) and \\(E\\) a list of ideal sheaves on \\(X\\). To follow a marked ideal and its boundary one step at a time, start with <a href=\"#X012044N00001\">blowup data</a> of length \\(L\\), levels \\(X_i\\), transitions \\(b_i\\), centre ideals \\(C_i\\) and identification \\(e:X_0\\simeq X\\).</p><p>Supply maps \\(q_i:X_i\\to X\\) satisfying \\(q_0=e\\) and \\(q_{i+1}=q_i\\circ b_i\\) for every \\(i\\), ideals \\(I_i\\) and lists \\(E_i\\) on \\(X_i\\). Require \\(I_0=I\\mathcal O_{X_0}\\) and \\(E_0\\) the entrywise extension of \\(E\\) along \\(e\\).</p><p>For \\(i&lt;L\\), require \\(V(C_i)\\) smooth over \\(k\\) via \\(p\\circ q_i\\), contained on points in the <a href=\"#X004664N00048\">cosupport</a> \\(\\{x:\\operatorname{ord}_x(I_i)\\ge m\\}\\), and satisfying the <a href=\"#X004661N00027\">coordinate condition</a> with \\(E_i\\). In étale coordinates near each centre point the centre is cut out by a subset of coordinates, and each boundary entry is the unit ideal or a coordinate ideal for a single coordinate, with assigned coordinates distinct.</p><p>For these same indices put \\(F_i=C_i\\mathcal O_{X_{i+1}}\\), the <a href=\"#X000347N00001\">exceptional ideal</a>. Require \\(F_i^m I_{i+1}=I_i\\mathcal O_{X_{i+1}}\\) along \\(b_i\\). Obtain \\(E_{i+1}\\) by taking the <a href=\"#X000347N00007\">strict transforms</a> of the entries of \\(E_i\\) in order and appending \\(F_i\\). No positivity assumption on \\(m\\) enters this definition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00046",
+    "start": 298,
+    "end": 305,
+    "name": "Hironaka.MarkedBlowupData.proj_eq",
+    "kind": "Theorem",
+    "title": "The prescribed projections are forced",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). For every \\(i\\in\\mathbb N\\), its given projection \\(q_i:X_i\\to X\\) equals the <a href=\"#X012044N00002\">recursive projection</a> \\(r_i\\) of the underlying blowup data.</p>",
+    "proof": "<p>Both maps at zero are the initial identification. If \\(q_i=r_i\\), the defining projection law and the <a href=\"#X012044N00004\">recurrence for the underlying data</a> give \\(q_{i+1}=q_i\\circ b_i=r_i\\circ b_i=r_{i+1}\\). This proves the assertion for all indices.</p>"
+  },
+  {
+    "id": "X012044N00047",
+    "start": 307,
+    "end": 309,
+    "name": "Hironaka.MarkedBlowupData.proj_eq_structMap",
+    "kind": "Theorem",
+    "title": "Projections as structure maps of the tower",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). The given projection \\(q_i\\) equals the structure map \\(s_i:X_i\\to X\\) of the <a href=\"#X012044N00024\">associated unmarked sequence</a> for every \\(i\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00046\">projection comparison</a> identifies \\(q_i\\) with the recursive projection of the underlying data. The <a href=\"#X012044N00031\">structure map formula</a> identifies \\(s_i\\) with the same projection, proving the claim.</p>"
+  },
+  {
+    "id": "X012044N00048",
+    "start": 311,
+    "end": 315,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_center_order_aux",
+    "kind": "Theorem",
+    "title": "Order along a centre",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). At every \\(i&lt;L\\) the centre ideal \\(C_i\\) and marked ideal \\(I_i\\) satisfy \\(V(C_i)\\subseteq\\{x:\\operatorname{ord}_x(I_i)\\ge m\\}\\) on underlying sets.</p>",
+    "proof": "<p>The order requirement of the marked data at this index puts every centre point in the <a href=\"#X004664N00048\">cosupport</a> of \\((I_i,m)\\). Membership is exactly the displayed order inequality.</p>"
+  },
+  {
+    "id": "X012044N00049",
+    "start": 317,
+    "end": 323,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_center_smooth_aux",
+    "kind": "Theorem",
+    "title": "Smoothness of the centre over the tower base field",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). Let \\(s_i:X_i\\to X\\) be the structure map of the associated sequence. For \\(i&lt;L\\), the composite \\(V(C_i)\\hookrightarrow X_i\\xrightarrow{s_i}X\\xrightarrow{p}\\operatorname{Spec}k\\) is smooth.</p>",
+    "proof": "<p>The centre is smooth for the same composite using the given projection \\(q_i\\) in place of \\(s_i\\), by the smoothness condition at this step. The <a href=\"#X012044N00047\">projection formula</a> gives \\(q_i=s_i\\), so the morphisms coincide.</p>"
+  },
+  {
+    "id": "X012044N00050",
+    "start": 325,
+    "end": 331,
+    "name": "Hironaka.MarkedBlowupData.seq_lemma15",
+    "kind": "Theorem",
+    "title": "Coordinates for a centre in the tower",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). For \\(i&lt;L\\), the centre \\(C_i\\) and boundary \\(E_i\\) satisfy the <a href=\"#X004661N00027\">coordinate condition</a> relative to \\(p\\circ s_i\\), where \\(s_i:X_i\\to X\\) is the tower structure map.</p>",
+    "proof": "<p>The marked data provide the required étale charts around every centre point for \\(p\\circ q_i\\). By <a href=\"#X012044N00047\">equality of projections</a> this is \\(p\\circ s_i\\). The same charts cut out the centre by a coordinate subset and represent the boundary by distinct coordinates or unit ideals, as required.</p>"
+  },
+  {
+    "id": "X012044N00051",
+    "start": 333,
+    "end": 344,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_ideal_succ_aux",
+    "kind": "Theorem",
+    "title": "Controlled transform in the associated tower",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). For \\(i&lt;L\\) write \\(\\pi_i:X_{i+1}\\to X_i\\) for the tower transition and \\(F_i=C_i\\mathcal O_{X_{i+1}}\\) along \\(\\pi_i\\). Then \\(F_i^m I_{i+1}=I_i\\mathcal O_{X_{i+1}}\\) along this map.</p>",
+    "proof": "<p>The <a href=\"#X012044N00030\">transition formula</a> gives \\(\\pi_i=b_i\\). Thus extension of both \\(C_i\\) and \\(I_i\\) is along the original map. The required equality is now the ideal transform law of the marked data at \\(i\\).</p>"
+  },
+  {
+    "id": "X012044N00052",
+    "start": 346,
+    "end": 356,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_boundary_succ_aux",
+    "kind": "Theorem",
+    "title": "Boundary update in the associated tower",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). For \\(i&lt;L\\), let \\(\\pi_i:X_{i+1}\\to X_i\\) be the tower transition. The list \\(E_{i+1}\\) consists of the strict transforms of \\(E_i\\) along \\(\\pi_i\\) at \\(C_i\\), followed by \\(C_i\\mathcal O_{X_{i+1}}\\).</p>",
+    "proof": "<p>By the <a href=\"#X012044N00030\">transition formula</a>, \\(\\pi_i=b_i\\). Both the strict transform operation and the exceptional ideal are consequently those used in the boundary recurrence of the marked data. This recurrence gives the list in the stated order.</p>"
+  },
+  {
+    "id": "X012044N00053",
+    "start": 358,
+    "end": 368,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq",
+    "kind": "Definition",
+    "title": "Forming the marked sequence",
+    "body": "<p>Let \\(d\\) be <a href=\"#X012044N00045\">marked blowup data</a> of length \\(L\\) for \\((p:X\\to\\operatorname{Spec}k,I,m,E)\\) over a field \\(k\\). Define \\(S(d)\\) to be the <a href=\"#X009766N00019\">marked blowup sequence</a> formed from the <a href=\"#X012044N00024\">associated tower</a> of the unmarked data with the given ideals \\(I_i\\) and boundaries \\(E_i\\). This makes the successive marked transforms available on a functorial tower.</p><p>The <a href=\"#X012044N00029\">initial identification</a> is unchanged, so both initial conditions hold. At each \\(i&lt;L\\) the <a href=\"#X012044N00048\">order requirement</a>, <a href=\"#X012044N00049\">smoothness</a> and <a href=\"#X012044N00050\">coordinate condition</a> hold for the tower. Its transitions obey the <a href=\"#X012044N00051\">ideal law</a> and <a href=\"#X012044N00052\">boundary law</a>. These verify all the marked sequence requirements.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00054",
+    "start": 371,
+    "end": 372,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_toBlowupSeq",
+    "kind": "Theorem",
+    "title": "Forgetting the marking after conversion",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. Its underlying sequence is the <a href=\"#X012044N00024\">sequence associated</a> to the underlying unmarked data of \\(d\\).</p>",
+    "proof": "<p>The conversion first forms that sequence and then supplies the ideals, boundaries and their laws. Forgetting these additions leaves exactly the original unmarked construction.</p>"
+  },
+  {
+    "id": "X012044N00055",
+    "start": 375,
+    "end": 376,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_length",
+    "kind": "Theorem",
+    "title": "Length after adding the marking",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. If \\(d\\) has length \\(L\\), so does \\(S(d)\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00054\">underlying sequence</a> is formed from the unmarked data. Its <a href=\"#X012044N00025\">length</a> is their original length \\(L\\), which also defines the length of the marked sequence.</p>"
+  },
+  {
+    "id": "X012044N00056",
+    "start": 378,
+    "end": 379,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_obj",
+    "kind": "Theorem",
+    "title": "Schemes in the marked sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. For every \\(i\\in\\mathbb N\\), its level \\(i\\) is the scheme \\(X_i\\) of \\(d\\).</p>",
+    "proof": "<p>By <a href=\"#X012044N00054\">forgetting the marking</a> we may compute this level in the associated unmarked sequence. The <a href=\"#X012044N00027\">level formula</a> there gives \\(X_i\\).</p>"
+  },
+  {
+    "id": "X012044N00057",
+    "start": 382,
+    "end": 383,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_ideal",
+    "kind": "Theorem",
+    "title": "Marked ideals on the same levels",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. For every \\(i\\in\\mathbb N\\) the marked ideal of \\(S(d)\\) at \\(i\\) is \\(I_i\\), the given ideal of \\(d\\).</p>",
+    "proof": "<p>The conversion takes the given ideal family on the <a href=\"#X012044N00056\">same level schemes</a>. Evaluating that family at \\(i\\) gives \\(I_i\\), regardless of the length.</p>"
+  },
+  {
+    "id": "X012044N00058",
+    "start": 386,
+    "end": 387,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_boundary",
+    "kind": "Theorem",
+    "title": "Boundary lists on the same levels",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. At every \\(i\\in\\mathbb N\\), its boundary equals the list \\(E_i\\) of \\(d\\).</p>",
+    "proof": "<p>The construction uses the original boundary family verbatim on the <a href=\"#X012044N00056\">unchanged levels</a>. Its value at \\(i\\) therefore has exactly the entries and order of \\(E_i\\).</p>"
+  },
+  {
+    "id": "X012044N00059",
+    "start": 390,
+    "end": 391,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_center",
+    "kind": "Theorem",
+    "title": "Centre ideals in the marked sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. For every \\(i\\in\\mathbb N\\) its centre ideal at \\(i\\) is the centre ideal \\(C_i\\) of \\(d\\).</p>",
+    "proof": "<p>The centre belongs to the <a href=\"#X012044N00054\">underlying sequence</a>. The <a href=\"#X012044N00028\">unmarked centre formula</a> identifies it with \\(C_i\\).</p>"
+  },
+  {
+    "id": "X012044N00060",
+    "start": 393,
+    "end": 395,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_blowupMap",
+    "kind": "Theorem",
+    "title": "Arrows of the marked sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. For every \\(i\\in\\mathbb N\\), its transition \\(X_{i+1}\\to X_i\\) is the given map \\(b_i\\) of \\(d\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00054\">underlying sequence</a> gives all transitions. Its <a href=\"#X012044N00030\">successor arrow formula</a> identifies the indicated map with \\(b_i\\).</p>"
+  },
+  {
+    "id": "X012044N00061",
+    "start": 397,
+    "end": 399,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_structMap",
+    "kind": "Theorem",
+    "title": "Structure maps of the marked sequence",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. For every \\(i\\in\\mathbb N\\), its structure map \\(s_i:X_i\\to X\\) equals the projection \\(q_i\\) specified by \\(d\\).</p>",
+    "proof": "<p>By the <a href=\"#X012044N00054\">underlying sequence description</a>, \\(s_i\\) is the structure map of the unmarked tower of \\(d\\). The <a href=\"#X012044N00047\">projection comparison</a> identifies \\(q_i\\) with this very map, giving \\(s_i=q_i\\).</p>"
+  },
+  {
+    "id": "X012044N00062",
+    "start": 402,
+    "end": 405,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_stageMap",
+    "kind": "Theorem",
+    "title": "The map of a marked stage to the field",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. If \\(p:X\\to\\operatorname{Spec}k\\) is the base morphism and \\(q_i:X_i\\to X\\) the prescribed projection, the stage map at every \\(i\\in\\mathbb N\\) equals \\(p\\circ q_i\\).</p>",
+    "proof": "<p>By the <a href=\"#X009766N00021\">stage map formula</a>, this map is \\(p\\circ s_i\\) for the tower structure map \\(s_i\\). Substitute the <a href=\"#X012044N00061\">structure map identity</a> \\(s_i=q_i\\).</p>"
+  },
+  {
+    "id": "X012044N00063",
+    "start": 408,
+    "end": 409,
+    "name": "Hironaka.MarkedBlowupData.toMarkedSeq_finalIdeal",
+    "kind": "Theorem",
+    "title": "The last marked ideal",
+    "body": "<p>Let \\(S(d)\\) be the <a href=\"#X012044N00053\">marked sequence</a> associated to marked blowup data \\(d\\) over a field. If \\(d\\) has length \\(L\\) and ideals \\(I_i\\), the final ideal of \\(S(d)\\) is \\(I_L\\).</p>",
+    "proof": "<p>The <a href=\"#X009766N00024\">final ideal</a> is evaluated at the length. This <a href=\"#X012044N00055\">length equals</a> \\(L\\), and the <a href=\"#X012044N00057\">ideal family</a> there has value \\(I_L\\).</p>"
+  },
+  {
+    "id": "X012044N00064",
+    "start": 411,
+    "end": 417,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_proj_zero_aux",
+    "kind": "Theorem",
+    "title": "Starting the projections of the extracted data",
+    "body": "<p>Consider any <a href=\"#X009766N00019\">marked blowup sequence</a> on a scheme \\(X\\) over a field. The structure map \\(s_0:X_0\\to X\\) equals the initial identification in the <a href=\"#X012044N00032\">extracted unmarked data</a>.</p>",
+    "proof": "<p>The tower arrow from zero to itself is the identity by functoriality. Following it with the initial isomorphism \\(e\\) gives \\(s_0=e\\), and extraction <a href=\"#X012044N00037\">preserves this isomorphism</a>.</p>"
+  },
+  {
+    "id": "X012044N00065",
+    "start": 419,
+    "end": 424,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_proj_succ_aux",
+    "kind": "Theorem",
+    "title": "Successive projections of the extracted data",
+    "body": "<p>Consider any <a href=\"#X009766N00019\">marked blowup sequence</a> on a scheme \\(X\\) over a field. Write \\(s_i:X_i\\to X\\) for its structure maps and \\(b_i\\) for the transitions in the <a href=\"#X012044N00032\">extracted unmarked data</a>. For all \\(i\\in\\mathbb N\\), \\(s_{i+1}=s_i\\circ b_i\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00035\">extracted transition</a> is the tower arrow from \\(i+1\\) to \\(i\\). Its composite with the projection from \\(i\\) equals the projection from \\(i+1\\) by <a href=\"#X000377N00010\">functoriality of structure maps</a>.</p>"
+  },
+  {
+    "id": "X012044N00066",
+    "start": 426,
+    "end": 439,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq",
+    "kind": "Definition",
+    "title": "Extracting the consecutive marked data",
+    "body": "<p>Let \\(s\\) be a <a href=\"#X009766N00019\">marked blowup sequence</a> for a scheme \\(p:X\\to\\operatorname{Spec}k\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). Define <a href=\"#X012044N00045\">marked data</a> \\(D(s)\\) by taking the <a href=\"#X012044N00032\">consecutive data</a> of the underlying sequence. Use its tower structure maps \\(s_i:X_i\\to X\\) for the projections and keep all marked ideals and boundary lists.</p><p>The projections obey the required <a href=\"#X012044N00064\">initial</a> and <a href=\"#X012044N00065\">successor</a> identities. The initial isomorphism is unchanged, so both initial extensions are the prescribed ones. The centre, transition and composite \\(p\\circ s_i\\) are those already used in \\(s\\). Thus at every step below its length the same order, smoothness, coordinate and two transform conditions hold. This gives a description by individual maps for recursive constructions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00067",
+    "start": 442,
+    "end": 443,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_toBlowupData",
+    "kind": "Theorem",
+    "title": "Forgetting the marking after extraction",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. Its unmarked data are exactly the <a href=\"#X012044N00032\">ordinary extraction</a> from the underlying blowup sequence of \\(s\\).</p>",
+    "proof": "<p>The marked construction starts with this ordinary extraction, then adds projections, ideals, boundaries and their properties. Removing these additions recovers the specified data.</p>"
+  },
+  {
+    "id": "X012044N00068",
+    "start": 446,
+    "end": 447,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_length",
+    "kind": "Theorem",
+    "title": "Length of the extracted marked data",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. The length of \\(D(s)\\) equals the length of \\(s\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00067\">underlying data</a> come from ordinary extraction, which <a href=\"#X012044N00033\">keeps the length</a>. The extra marking leaves this integer unchanged.</p>"
+  },
+  {
+    "id": "X012044N00069",
+    "start": 450,
+    "end": 451,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_proj",
+    "kind": "Theorem",
+    "title": "Projections of the extracted marked data",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. For each natural number \\(i\\), the projection of \\(D(s)\\) from \\(X_i\\) to \\(X\\) is the structure map \\(s_i\\) of \\(s\\).</p>",
+    "proof": "<p>The projection family is chosen in the construction to be the family of structure maps of the original tower. Its value at \\(i\\) is consequently \\(s_i\\).</p>"
+  },
+  {
+    "id": "X012044N00070",
+    "start": 454,
+    "end": 455,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_map",
+    "kind": "Theorem",
+    "title": "Transitions of the extracted marked data",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. For all \\(i\\in\\mathbb N\\) the transition in \\(D(s)\\) at \\(i\\) equals the map from \\(i+1\\) to \\(i\\) in \\(s\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X012044N00035\">ordinary transition formula</a> to the <a href=\"#X012044N00067\">underlying data</a> of \\(D(s)\\). This gives precisely the successor arrow of the tower of \\(s\\).</p>"
+  },
+  {
+    "id": "X012044N00071",
+    "start": 458,
+    "end": 459,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_ideal",
+    "kind": "Theorem",
+    "title": "Marked ideals after extraction",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. At every natural index \\(i\\), the ideal of \\(D(s)\\) equals the marked ideal \\(I_i\\) of \\(s\\).</p>",
+    "proof": "<p>Extraction retains the original level schemes and the ideal family on them. Its value at \\(i\\) is therefore \\(I_i\\).</p>"
+  },
+  {
+    "id": "X012044N00072",
+    "start": 462,
+    "end": 463,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_boundary",
+    "kind": "Theorem",
+    "title": "Boundary entries after extraction",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. The boundary of \\(D(s)\\) at every \\(i\\in\\mathbb N\\) equals the boundary list \\(E_i\\) of \\(s\\).</p>",
+    "proof": "<p>The entire family of lists is taken from \\(s\\) in the definition of \\(D(s)\\). Its value at \\(i\\) thus agrees entry by entry with \\(E_i\\).</p>"
+  },
+  {
+    "id": "X012044N00073",
+    "start": 466,
+    "end": 467,
+    "name": "Hironaka.MarkedBlowupData.ofMarkedSeq_center",
+    "kind": "Theorem",
+    "title": "Centre ideals after marked extraction",
+    "body": "<p>Let \\(D(s)\\) denote the <a href=\"#X012044N00066\">marked data extracted</a> from a marked blowup sequence \\(s\\) on \\(X\\) over a field. For all \\(i\\in\\mathbb N\\) the centre ideal in \\(D(s)\\) equals the centre ideal in \\(s\\) at index \\(i\\).</p>",
+    "proof": "<p>By the <a href=\"#X012044N00067\">unmarked description</a>, these are centres in the ordinary extracted data. The <a href=\"#X012044N00036\">centre comparison</a> identifies each with the original one.</p>"
+  },
+  {
+    "id": "X012044N00074",
+    "start": 471,
+    "end": 486,
+    "name": "Hironaka.emptyMarkedData",
+    "kind": "Definition",
+    "title": "Empty marked blowup data",
+    "body": "<p>Let \\(p:X\\to\\operatorname{Spec}k\\) be a scheme over a field, \\(I\\) an ideal sheaf on \\(X\\), \\(m\\in\\mathbb N\\) and \\(E\\) a list of ideal sheaves on \\(X\\). Define the empty <a href=\"#X012044N00045\">marked data</a> by equipping the <a href=\"#X012044N00039\">empty blowup data</a> on \\(X\\) with identity projections, constant ideal \\(I\\) and constant boundary \\(E\\). This supplies a starting point for marked constructions.</p><p>At zero the projection is the initial identity, and the successor recurrence holds because two identities compose to the identity. Extension along the identity fixes \\(I\\) and each member of \\(E\\), giving the initial conditions. Since the length is zero, there is no index at which to check centre or transform conditions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X012044N00075",
+    "start": 489,
+    "end": 492,
+    "name": "Hironaka.emptyMarkedData_toBlowupData",
+    "kind": "Theorem",
+    "title": "Underlying empty data",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). The unmarked data are the <a href=\"#X012044N00039\">empty blowup data</a> of \\(X\\).</p>",
+    "proof": "<p>The marking adds projections, an ideal and a boundary to exactly these data. Forgetting them retains the length-zero construction with identity transitions.</p>"
+  },
+  {
+    "id": "X012044N00076",
+    "start": 495,
+    "end": 498,
+    "name": "Hironaka.emptyMarkedData_length",
+    "kind": "Theorem",
+    "title": "Length of the empty marked data",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). Their length is zero.</p>",
+    "proof": "<p>The <a href=\"#X012044N00075\">underlying construction</a> is empty and has <a href=\"#X012044N00040\">length zero</a>. The marking inherits this length.</p>"
+  },
+  {
+    "id": "X012044N00077",
+    "start": 501,
+    "end": 504,
+    "name": "Hironaka.emptyMarkedData_obj",
+    "kind": "Theorem",
+    "title": "Schemes of the empty marked data",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). At each \\(i\\in\\mathbb N\\) the level scheme is \\(X\\).</p>",
+    "proof": "<p>The <a href=\"#X012044N00075\">underlying data</a> have <a href=\"#X012044N00041\">constant levels</a> equal to \\(X\\). Adding the marking leaves these levels fixed.</p>"
+  },
+  {
+    "id": "X012044N00078",
+    "start": 507,
+    "end": 510,
+    "name": "Hironaka.emptyMarkedData_center",
+    "kind": "Theorem",
+    "title": "Centre ideals for the empty marking",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). At every \\(i\\in\\mathbb N\\) the centre ideal is \\(\\mathcal O_X\\).</p>",
+    "proof": "<p>By the <a href=\"#X012044N00075\">underlying description</a> and the <a href=\"#X012044N00043\">empty centre formula</a>, every centre ideal is the unit ideal, independently of \\(I\\).</p>"
+  },
+  {
+    "id": "X012044N00079",
+    "start": 513,
+    "end": 516,
+    "name": "Hironaka.emptyMarkedData_proj",
+    "kind": "Theorem",
+    "title": "Projections for the empty marking",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). Every projection \\(q_i\\) for \\(i\\in\\mathbb N\\) equals \\(1_X\\).</p>",
+    "proof": "<p>All levels are <a href=\"#X012044N00077\">equal to the base</a>, and the projection family is defined to be constant with value the identity morphism of this scheme.</p>"
+  },
+  {
+    "id": "X012044N00080",
+    "start": 519,
+    "end": 522,
+    "name": "Hironaka.emptyMarkedData_ideal",
+    "kind": "Theorem",
+    "title": "The constant marked ideal",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). For every \\(i\\in\\mathbb N\\) the marked ideal at level \\(i\\) is \\(I\\).</p>",
+    "proof": "<p>Each level is \\(X\\), and the empty marking uses the constant ideal family with value \\(I\\). Evaluating at \\(i\\) proves the assertion.</p>"
+  },
+  {
+    "id": "X012044N00081",
+    "start": 525,
+    "end": 528,
+    "name": "Hironaka.emptyMarkedData_boundary",
+    "kind": "Theorem",
+    "title": "The constant boundary",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). For every \\(i\\in\\mathbb N\\), the boundary list at level \\(i\\) equals \\(E\\).</p>",
+    "proof": "<p>The empty marking specifies the constant list family with value \\(E\\). No step is performed that would require appending an exceptional ideal.</p>"
+  },
+  {
+    "id": "X012044N00082",
+    "start": 531,
+    "end": 534,
+    "name": "Hironaka.emptyMarkedData_toMarkedSeq_length",
+    "kind": "Theorem",
+    "title": "Length of the associated empty marked sequence",
+    "body": "<p>Consider the <a href=\"#X012044N00074\">empty marked data</a> for a scheme \\(X\\) over a field, ideal \\(I\\), multiplicity \\(m\\in\\mathbb N\\) and boundary list \\(E\\). Their <a href=\"#X012044N00053\">associated marked sequence</a> has length zero.</p>",
+    "proof": "<p>The <a href=\"#X012044N00055\">length comparison</a> gives the length of the input data, which is <a href=\"#X012044N00076\">zero</a>.</p>"
+  }
+]

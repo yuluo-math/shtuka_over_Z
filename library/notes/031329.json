@@ -1,0 +1,362 @@
+[
+  {
+    "id": "X031329N00001",
+    "start": 26,
+    "end": 29,
+    "name": "Hironaka.cons_take_succ_inj",
+    "kind": "Theorem",
+    "title": "Splitting a common nonempty prefix",
+    "body": "<p>Let \\(a,b\\) be elements of a set, \\(s,t\\) finite lists in it and \\(j\\in\\mathbb N\\). Write \\(P_i\\) for the first \\(i\\) entries, taking the whole list if it is shorter, and \\(a::s\\) for adjoining \\(a\\) at the front. If \\(P_{j+1}(a::s)=P_{j+1}(b::t)\\), then \\(a=b\\) and \\(P_j(s)=P_j(t)\\).</p>",
+    "proof": "<p>The prefixes in the hypothesis are \\(a::P_j(s)\\) and \\(b::P_j(t)\\). Equality of these nonempty lists gives equality both of their first entries and of their tails.</p>"
+  },
+  {
+    "id": "X031329N00002",
+    "start": 31,
+    "end": 53,
+    "name": "Hironaka.get_eq_get_of_take_succ_eq_aux",
+    "kind": "Theorem",
+    "title": "Reading a fixed position by induction on a prefix",
+    "body": "<p>For any \\(j\\in\\mathbb N\\) let \\(s,t\\) be finite lists of elements of the same set, with \\(j&lt;|s|\\) and \\(j&lt;|t|\\). If their prefixes of length \\(j+1\\) agree, then their entries at position \\(j\\), numbered from zero, agree.</p>",
+    "proof": "<p>Induct on \\(j\\) with both lists arbitrary. The bounds exclude an empty list on either side. For \\(j=0\\), <a href=\"#X031329N00001\">splitting the common prefix</a> gives equality of the heads.</p><p>At position \\(j+1\\), split the common prefix of length \\(j+2\\). The two tails have equal prefixes of length \\(j+1\\), and their lengths both exceed \\(j\\) because the original lengths exceed \\(j+1\\). Apply the induction hypothesis to these tails. Their entries at \\(j\\) are the original entries at \\(j+1\\), as required.</p>"
+  },
+  {
+    "id": "X031329N00003",
+    "start": 55,
+    "end": 59,
+    "name": "Hironaka.get_eq_get_of_take_succ_eq",
+    "kind": "Theorem",
+    "title": "An entry determined by an initial segment",
+    "body": "<p>Let \\(s,t\\) be finite lists in a set and \\(j\\in\\mathbb N\\) smaller than both lengths. Write \\(P_a\\) for the prefix of length at most \\(a\\). If \\(P_{j+1}(s)=P_{j+1}(t)\\), then \\(s_j=t_j\\), with positions numbered from zero.</p>",
+    "proof": "<p>Apply the <a href=\"#X031329N00002\">inductive prefix lemma</a> at \\(j\\). Each list contains its entry at \\(j\\) by the two bounds, and the assumed prefix equality runs through precisely this entry.</p>"
+  },
+  {
+    "id": "X031329N00004",
+    "start": 61,
+    "end": 72,
+    "name": "Hironaka.nontrivialPart_map_comap",
+    "kind": "Theorem",
+    "title": "Deleting unit ideals before pullback",
+    "body": "<p>For a list \\(E\\) of quasi-coherent ideals on a scheme \\(X\\), let \\(N(E)\\) denote its <a href=\"#X012041N00034\">nontrivial part</a>, obtained by deleting all unit ideals in order. For any scheme morphism \\(f\\colon Y\\to X\\), write \\(f^*E\\) for the list of extensions of its ideals. Then \\(N(f^*E)=N(f^*N(E))\\).</p>",
+    "proof": "<p>Induct on the list. For the empty list both sides are empty. If its first ideal is the unit ideal, its extension is the unit ideal, so it contributes to neither side. If it is a nonunit ideal \\(D\\), both expressions process \\(f^*D\\) first, retaining it on both sides when nonunit and discarding it on both sides otherwise. In either case the remaining lists agree by induction on the tail.</p>"
+  },
+  {
+    "id": "X031329N00005",
+    "start": 74,
+    "end": 78,
+    "name": "Hironaka.MarkedTriple.BoundaryEquiv.comap",
+    "kind": "Theorem",
+    "title": "Boundary equivalence under arbitrary pullback",
+    "body": "<p>Let \\(f\\colon Y\\to X\\) be a scheme morphism. If two ordered lists \\(E,E'\\) of quasi-coherent ideals on \\(X\\) are <a href=\"#X012041N00035\">boundary equivalent</a>, then so are \\(f^*E\\) and \\(f^*E'\\), formed by extension term by term.</p>",
+    "proof": "<p>Writing \\(N\\) for deletion of unit ideals, the <a href=\"#X012041N00036\">equivalence criterion</a> gives \\(N(E)=N(E')\\). By <a href=\"#X031329N00004\">deletion before pullback</a>, the nontrivial parts of the two extended lists are \\(N(f^*N(E))\\) and \\(N(f^*N(E'))\\). They coincide by substitution, proving equivalence.</p>"
+  },
+  {
+    "id": "X031329N00006",
+    "start": 80,
+    "end": 86,
+    "name": "Hironaka.nontrivialPart_cons_congr",
+    "kind": "Theorem",
+    "title": "Adding a common first boundary ideal",
+    "body": "<p>For a list \\(E\\) of quasi-coherent ideals on a scheme \\(X\\), let \\(N(E)\\) denote its <a href=\"#X012041N00034\">nontrivial part</a>, obtained by deleting all unit ideals in order. If \\(N(s)=N(t)\\) for two such lists and \\(a\\) is any quasi-coherent ideal on \\(X\\), then \\(N(a::s)=N(a::t)\\), where \\(::\\) denotes adjoining an entry at the front.</p>",
+    "proof": "<p>If \\(a=\\mathcal O_X\\), it is removed on both sides, leaving the assumed equality. Otherwise it is retained on each side and the two remaining tails are \\(N(s)\\) and \\(N(t)\\), which agree.</p>"
+  },
+  {
+    "id": "X031329N00007",
+    "start": 88,
+    "end": 97,
+    "name": "Hironaka.nontrivialPart_of_cons_eq",
+    "kind": "Theorem",
+    "title": "Cancelling a common first boundary ideal",
+    "body": "<p>For a list \\(E\\) of quasi-coherent ideals on a scheme \\(X\\), let \\(N(E)\\) denote its <a href=\"#X012041N00034\">nontrivial part</a>, obtained by deleting all unit ideals in order. Let \\(s,t\\) be two such lists and \\(a\\) an ideal on \\(X\\). If adjoining the same head \\(a\\) gives \\(N(a::s)=N(a::t)\\), then \\(N(s)=N(t)\\).</p>",
+    "proof": "<p>If \\(a\\) is the unit ideal, deletion has already removed it on both sides. Otherwise the equality reads \\(a::N(s)=a::N(t)\\), so equality of the two tails proves the claim.</p>"
+  },
+  {
+    "id": "X031329N00008",
+    "start": 99,
+    "end": 134,
+    "name": "Hironaka.nontrivialPart_eraseIdx_eq",
+    "kind": "Theorem",
+    "title": "Deleting a position in two lists with a common prefix",
+    "body": "<p>For a list \\(E\\) of quasi-coherent ideals on a scheme \\(X\\), let \\(N(E)\\) denote its <a href=\"#X012041N00034\">nontrivial part</a>, obtained by deleting all unit ideals in order. Write \\(P_i(E)\\) for the first \\(i\\) entries, taking the whole list if shorter, and \\(R_j(E)\\) for deletion at position \\(j\\) numbered from zero, leaving the list unchanged when \\(j\\geq |E|\\).</p><p>For \\(j\\in\\mathbb N\\) and two lists \\(E,E'\\) with \\(N(E)=N(E')\\) and \\(P_{j+1}(E)=P_{j+1}(E')\\), one has \\(N(R_j(E))=N(R_j(E'))\\).</p>",
+    "proof": "<p>Induct on \\(j\\). Since the prefixes have positive requested length, if either list is empty then the other is also empty and the assertion holds. Otherwise <a href=\"#X031329N00001\">split the common prefix</a> to obtain lists \\(a::s\\) and \\(a::t\\) with the same head. By <a href=\"#X031329N00007\">cancellation</a>, \\(N(s)=N(t)\\). For \\(j=0\\) this proves precisely the desired equality.</p><p>For \\(j=i+1\\), the split prefixes also give \\(P_{i+1}(s)=P_{i+1}(t)\\). Induction gives \\(N(R_i(s))=N(R_i(t))\\). <a href=\"#X031329N00006\">Adjoin the common head</a> again to obtain the required equality, since deleting at \\(i+1\\) acts on the tail at \\(i\\).</p>"
+  },
+  {
+    "id": "X031329N00009",
+    "start": 136,
+    "end": 141,
+    "name": "Hironaka.MarkedTriple.BoundaryEquiv.eraseIdx",
+    "kind": "Theorem",
+    "title": "Erasing the same position in equivalent boundaries",
+    "body": "<p>Let \\(E,E'\\) be <a href=\"#X012041N00035\">equivalent boundary lists</a> on a scheme \\(X\\). Suppose their first \\(j+1\\) entries agree for some \\(j\\in\\mathbb N\\), taking the whole list when shorter. Deleting position \\(j\\) in each, counted from zero and doing nothing if absent, yields equivalent boundaries.</p>",
+    "proof": "<p>By the <a href=\"#X012041N00036\">boundary equivalence criterion</a>, deleting all unit ideals gives the same list for \\(E\\) and \\(E'\\). The <a href=\"#X031329N00008\">common prefix deletion lemma</a> applies to this equality together with the given prefix condition. It gives equality of the nontrivial parts after the erasures, which is exactly the conclusion.</p>"
+  },
+  {
+    "id": "X031329N00010",
+    "start": 143,
+    "end": 147,
+    "name": "Hironaka.surjective_of_isPullback",
+    "kind": "Theorem",
+    "title": "Surjectivity in a Cartesian square",
+    "body": "<p>Let \\(\\sigma\\colon S\\to X\\), \\(\\sigma'\\colon S'\\to Y\\), \\(\\varphi\\colon Y\\to X\\) and \\(\\psi\\colon S'\\to S\\) form a Cartesian square of schemes, with \\(\\varphi\\sigma'=\\sigma\\psi\\). If \\(\\varphi\\) is surjective, then \\(\\psi\\) is surjective.</p>",
+    "proof": "<p>Identify \\(S'\\) with \\(Y\\times_X S\\). For any \\(s\\in S\\), surjectivity provides \\(y\\in Y\\) over \\(x=\\sigma(s)\\). The tensor product \\(\\kappa(y)\\otimes_{\\kappa(x)}\\kappa(s)\\) is nonzero since both fields are nonzero vector spaces over \\(\\kappa(x)\\). A prime of this ring gives a point of the fibre product lying over \\(s\\). Thus every \\(s\\) has a preimage.</p>"
+  },
+  {
+    "id": "X031329N00011",
+    "start": 151,
+    "end": 157,
+    "name": "Hironaka.DivisorRedStep.ker_subschemeι_le_ker_comp",
+    "kind": "Theorem",
+    "title": "The kernel condition for restriction to a closed subscheme",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Then \\(\\ker i\\subseteq\\ker(h\\circ i')\\), where kernels denote the ideals of functions killed by the indicated morphisms.</p>",
+    "proof": "<p>The kernel of \\(i\\) is \\(D\\). Its local sections extend under \\(h\\) into \\(h^*D=D'\\), and \\(i'\\) kills every section of \\(D'\\). Thus all sections of \\(\\ker i\\) vanish after pullback along \\(h\\circ i'\\), proving the inclusion.</p>"
+  },
+  {
+    "id": "X031329N00012",
+    "start": 159,
+    "end": 171,
+    "name": "Hironaka.DivisorRedStep.exists_inducedHom",
+    "kind": "Theorem",
+    "title": "Existence of the morphism on the closed subschemes",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. There exists a morphism \\(g\\colon V(D')\\to V(D)\\) satisfying \\(i\\circ g=h\\circ i'\\) and \\(g^*(i^*A)=i'^*(h^*A)\\) for every quasi-coherent ideal \\(A\\) on \\(X\\).</p>",
+    "proof": "<p>The <a href=\"#X031329N00011\">kernel inclusion</a> says the ideal defining \\(V(D)\\) vanishes under \\(h\\circ i'\\). The universal property of the closed immersion \\(i\\) therefore gives a factorization \\(i\\circ g=h\\circ i'\\). For every \\(A\\), functoriality of extension identifies the two iterated extensions with the extensions along these equal composites, which proves their equality.</p>"
+  },
+  {
+    "id": "X031329N00013",
+    "start": 173,
+    "end": 175,
+    "name": "Hironaka.DivisorRedStep.inducedHom",
+    "kind": "Definition",
+    "title": "The induced map on the closed subschemes",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Define the induced map \\(g\\colon V(D')\\to V(D)\\) by taking the <a href=\"#X031329N00012\">factorization</a> of \\(h\\circ i'\\) through \\(i\\). This restricts \\(h\\) to the two closed subschemes with their given scheme structures.</p>",
+    "proof": "<p>Existence follows from the factorization theorem. Since \\(i\\) is a closed immersion it is a monomorphism, so \\(i\\circ g=h\\circ i'\\) determines \\(g\\) uniquely.</p>"
+  },
+  {
+    "id": "X031329N00014",
+    "start": 177,
+    "end": 180,
+    "name": "Hironaka.DivisorRedStep.inducedHom_comp",
+    "kind": "Theorem",
+    "title": "Compatibility of the induced map with the inclusions",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Let \\(g\\colon V(D')\\to V(D)\\) be the <a href=\"#X031329N00013\">induced morphism</a>. Then \\(i\\circ g=h\\circ i'\\).</p>",
+    "proof": "<p>The <a href=\"#X031329N00012\">factorization used to define the map</a> has this commutativity as its first property. Composing the chosen factor with \\(i\\) thus recovers \\(h\\circ i'\\).</p>"
+  },
+  {
+    "id": "X031329N00015",
+    "start": 182,
+    "end": 185,
+    "name": "Hironaka.DivisorRedStep.comap_inducedHom",
+    "kind": "Theorem",
+    "title": "Extending an ideal along the induced map",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Let \\(g\\colon V(D')\\to V(D)\\) be the <a href=\"#X031329N00013\">induced morphism</a>. For every quasi-coherent ideal \\(A\\) on \\(X\\), one has \\(g^*(i^*A)=i'^*(h^*A)\\).</p>",
+    "proof": "<p>By functoriality the left hand side is \\((i\\circ g)^*A\\). The <a href=\"#X031329N00014\">commuting square</a> identifies it with \\((h\\circ i')^*A\\), which by the same composition rule equals the right hand side.</p>"
+  },
+  {
+    "id": "X031329N00016",
+    "start": 187,
+    "end": 196,
+    "name": "Hironaka.DivisorRedStep.map_comap_comap_subschemeι",
+    "kind": "Theorem",
+    "title": "Extending a list of ideals around the square",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Let \\(g\\colon V(D')\\to V(D)\\) be the <a href=\"#X031329N00013\">induced morphism</a>. Given a list \\(M\\) of quasi-coherent ideals on \\(X\\), with extensions of lists taken entry by entry, one has \\(i'^*(h^*M)=g^*(i^*M)\\).</p>",
+    "proof": "<p>Induct on \\(M\\). Both sides are empty for the empty list. For a list with head \\(A\\), the new heads are \\(i'^*(h^*A)\\) and \\(g^*(i^*A)\\), equal by <a href=\"#X031329N00015\">compatibility for a single ideal</a>. The remaining lists are equal by the induction hypothesis, so the whole lists coincide.</p>"
+  },
+  {
+    "id": "X031329N00017",
+    "start": 198,
+    "end": 205,
+    "name": "Hironaka.DivisorRedStep.boundaryEquiv_comap_subschemeι",
+    "kind": "Theorem",
+    "title": "Equivalent boundaries on the pulled-back subscheme",
+    "body": "<p>Let \\(h\\colon Y\\to X\\) be a morphism of schemes, \\(D\\) a quasi-coherent ideal on \\(X\\) and \\(D'=h^*D\\) its extension to \\(Y\\). Write \\(i\\colon V(D)\\hookrightarrow X\\) and \\(i'\\colon V(D')\\hookrightarrow Y\\) for the closed immersions. Let \\(g\\colon V(D')\\to V(D)\\) be the <a href=\"#X031329N00013\">induced morphism</a>. Let \\(M\\) on \\(X\\) and \\(M'\\) on \\(Y\\) be boundary lists with \\(M'\\) <a href=\"#X012041N00035\">equivalent</a> to the entrywise extension \\(h^*M\\). Then \\(i'^*M'\\) is equivalent to \\(g^*(i^*M)\\).</p>",
+    "proof": "<p>By <a href=\"#X031329N00005\">preservation of equivalence under extension</a> along \\(i'\\), the list \\(i'^*M'\\) is equivalent to \\(i'^*(h^*M)\\). The <a href=\"#X031329N00016\">list identity</a> replaces the latter by \\(g^*(i^*M)\\), giving the assertion.</p>"
+  },
+  {
+    "id": "X031329N00018",
+    "start": 207,
+    "end": 219,
+    "name": "Hironaka.DivisorRedStep.orderComponentsIdeal",
+    "kind": "Definition",
+    "title": "The ideal of the components contained in the cosupport",
+    "body": "<p>Let \\(I,D\\) be quasi-coherent ideals on a scheme \\(X\\), \\(m\\in\\mathbb N\\), and \\(i\\colon V(D)\\hookrightarrow X\\) the closed immersion. To isolate the connected components lying entirely over the <a href=\"#X004664N00048\">cosupport</a>, put</p><div class=\"formula\">\\[U=\\{x\\in V(D)\\mid C_x\\subseteq i^{-1}\\operatorname{Cosupp}(I,m)\\},\\]</div><p>where \\(C_x\\) is the connected component of \\(x\\) in \\(V(D)\\). If \\(U\\) is open in \\(V(D)\\), give it the open subscheme structure and set \\(Q(I,m,D)=\\ker(U\\hookrightarrow V(D)\\xrightarrow{i} X)\\). If \\(U\\) is not open, set \\(Q(I,m,D)=\\mathcal O_X\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X031329N00019",
+    "start": 221,
+    "end": 227,
+    "name": "Hironaka.DivisorRedStep.preIdeal_eq_orderComponentsIdeal",
+    "kind": "Theorem",
+    "title": "Computing the preliminary ideal from one boundary entry",
+    "body": "<p>For any <a href=\"#X009766N00007\">marked triple</a> \\(T=(X/k,I,m,E)\\) and \\(0\\leq j&lt;|E|\\), the <a href=\"#X023052N00016\">preliminary ideal</a> satisfies \\(P_j(T)=Q(I,m,E_j)\\), where \\(Q\\) is the <a href=\"#X031329N00018\">component ideal</a>.</p>",
+    "proof": "<p>Both constructions select the points of \\(V(E_j)\\) whose connected components are contained in the inverse image of the cosupport at mark \\(m\\). If this set is open, the <a href=\"#X023052N00017\">kernel formula</a> computes \\(P_j(T)\\) from its open immersion followed by the inclusion in \\(X\\), exactly as for \\(Q\\). Otherwise the <a href=\"#X023052N00018\">unit ideal formula</a> gives the same value \\(\\mathcal O_X\\) as the second branch for \\(Q\\).</p>"
+  },
+  {
+    "id": "X031329N00020",
+    "start": 229,
+    "end": 276,
+    "name": "Hironaka.DivisorRedStep.BaseChangeFacts",
+    "kind": "Definition",
+    "title": "Base change hypotheses for divisor reduction",
+    "body": "<p>The base change hypotheses are the conjunction of the following seven requirements. All ideals are quasi-coherent, \\(h^*\\) denotes extension along a scheme morphism \\(h\\colon Y\\to X\\), and on a list this operation is entrywise.</p><p>First, for every surjective \\(h\\), \\(Z\\ne\\mathcal O_X\\) implies \\(h^*Z\\ne\\mathcal O_Y\\). Second, for every <a href=\"#X009766N00011\">valid triple</a> \\(T=(X/k,I,m,E)\\) with structure map \\(p\\), every \\(q\\colon Y\\to\\operatorname{Spec}k\\) and smooth \\(h\\) with \\(p\\circ h=q\\), the <a href=\"#X004664N00048\">cosupport</a> must satisfy \\(\\operatorname{Cosupp}(h^*I,a)=h^{-1}\\operatorname{Cosupp}(I,a)\\) for all \\(a\\in\\mathbb N\\).</p><p>Third, for arbitrary \\(h\\) and \\(D'=h^*D\\), the square made by the <a href=\"#X031329N00013\">induced morphism</a> \\(V(D')\\to V(D)\\), the two closed immersions and \\(h\\) must be Cartesian. Fourth, in every Cartesian square \\(S'=Y\\times_X S\\) the projection \\(S'\\to S\\) must be smooth whenever \\(h\\) is smooth.</p><p>For the last three requirements take \\(T,q,h\\) as in the second. Choose \\(E'\\) <a href=\"#X012041N00035\">equivalent</a> to \\(h^*E\\) such that the <a href=\"#X012041N00025\">pullback with replaced boundary</a> \\(T'=(Y/k,h^*I,m,E')\\) via \\(q\\) is valid. Take \\(0\\leq j&lt;\\min(|E|,|E'|)\\) for which the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree exactly.</p><p>Require \\(P_j(T')=h^*P_j(T)\\) for the <a href=\"#X023052N00016\">preliminary ideal</a>. Given this equality and assuming in addition that \\(T\\) is <a href=\"#X012041N00045\">order bounded</a>, require two further comparisons.</p><p>The <a href=\"#X024888N00004\">twisted ideal</a> for \\(T'\\) at \\(j\\) must equal the extension of that for \\(T\\). Also, for \\(U=T,T'\\) let \\(B_j(U)\\) result from deleting entry \\(j\\) of its <a href=\"#X024888N00005\">transformed boundary</a> and taking the first \\(\\ell_U-1\\) terms, where \\(\\ell_U\\) is the original boundary length of \\(U\\). Then \\(B_j(T')\\) must be equivalent to \\(h^*B_j(T)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X031329N00021",
+    "start": 278,
+    "end": 282,
+    "name": "Hironaka.DivisorRedStep.lowerBaseChange",
+    "kind": "Definition",
+    "title": "Base change map on the lower scheme",
+    "body": "<p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a>, \\(0\\leq j&lt;|E|\\), and let \\(U\\) be the <a href=\"#X023052N00019\">lower triple</a> formed at \\(j\\) using any quasi-coherent ideal \\(I_0\\) and boundary list \\(E_0\\) on \\(X\\). Given \\(h\\colon Y\\to X\\), let \\(D'=h^*E_j\\) be the extended ideal on \\(Y\\). Since the scheme of \\(U\\) is \\(V(E_j)\\), define the lower base change map \\(g\\colon V(D')\\to U_{\\mathrm{sch}}\\) as the <a href=\"#X031329N00013\">induced morphism</a> of closed subschemes along \\(h\\). The map depends on the chosen boundary entry and is independent of the auxiliary \\(I_0,E_0\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X031329N00022",
+    "start": 284,
+    "end": 290,
+    "name": "Hironaka.DivisorRedStep.isPullback_lowerBaseChange",
+    "kind": "Theorem",
+    "title": "The Cartesian square for the lower scheme",
+    "body": "<p>Assume the <a href=\"#X031329N00020\">base change hypotheses</a>. Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a>, \\(0\\leq j&lt;|E|\\), and let \\(U\\) be the <a href=\"#X023052N00019\">lower triple</a> formed at \\(j\\) using any quasi-coherent ideal \\(I_0\\) and boundary list \\(E_0\\) on \\(X\\). Given \\(h\\colon Y\\to X\\), let \\(D'=h^*E_j\\) be the extended ideal on \\(Y\\). The <a href=\"#X031329N00021\">lower base change map</a> \\(g\\) and the inclusion \\(V(D')\\hookrightarrow Y\\) identify \\(V(D')\\) with \\(V(E_j)\\times_X Y\\).</p>",
+    "proof": "<p>The lower map is the induced morphism for \\(E_j\\) and its extension \\(D'\\). The Cartesian square clause of the base change hypotheses with these two ideals gives exactly the asserted fibre product.</p>"
+  },
+  {
+    "id": "X031329N00023",
+    "start": 292,
+    "end": 307,
+    "name": "Hironaka.DivisorRedStep.get_eq_comap",
+    "kind": "Theorem",
+    "title": "Recovering the chosen boundary entry after pullback",
+    "body": "<p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Fix \\(0\\leq j&lt;\\min(|E|,|E'|)\\) such that the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree. Then \\(E'_j=h^*E_j\\).</p>",
+    "proof": "<p>The <a href=\"#X012041N00010\">boundary of the pullback</a> is \\(h^*E\\) term by term and has length \\(|E|\\). The <a href=\"#X031329N00003\">prefix lemma</a> therefore identifies \\(E'_j\\) with the entry of \\(h^*E\\) in position \\(j\\), namely \\(h^*E_j\\).</p>"
+  },
+  {
+    "id": "X031329N00024",
+    "start": 309,
+    "end": 312,
+    "name": "Hironaka.DivisorRedStep.orderComponentsIdeal_congr",
+    "kind": "Theorem",
+    "title": "Dependence of the component ideal on the defining ideal",
+    "body": "<p>Let \\(I,D,D'\\) be quasi-coherent ideals on a scheme \\(X\\), with \\(D=D'\\), and \\(m\\in\\mathbb N\\). Then the <a href=\"#X031329N00018\">component ideals</a> satisfy \\(Q(I,m,D)=Q(I,m,D')\\).</p>",
+    "proof": "<p>Substitute \\(D'\\) for \\(D\\). Both the closed subscheme used to select the components and its inclusion into \\(X\\) then coincide. The openness test and both returned values are identical.</p>"
+  },
+  {
+    "id": "X031329N00025",
+    "start": 314,
+    "end": 324,
+    "name": "Hironaka.DivisorRedStep.preIdeal_withBoundary",
+    "kind": "Theorem",
+    "title": "Changing the boundary beyond the selected entry",
+    "body": "<p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Suppose \\(j\\) is a natural number smaller than the lengths of \\(E'\\) and the boundary of \\(T_h\\), and the two lists have equal prefixes of length \\(j+1\\). Then the <a href=\"#X023052N00016\">preliminary ideals</a> satisfy \\(P_j(T')=P_j(T_h)\\).</p>",
+    "proof": "<p>By the <a href=\"#X031329N00003\">prefix lemma</a> the selected entries agree. Changing the boundary preserves the <a href=\"#X012041N00029\">ideal</a> and <a href=\"#X012041N00030\">mark</a>. The <a href=\"#X031329N00019\">component formula</a> now has the same arguments for both triples, so <a href=\"#X031329N00024\">substitution of the equal entries</a> proves the claim.</p>"
+  },
+  {
+    "id": "X031329N00026",
+    "start": 326,
+    "end": 328,
+    "name": "Hironaka.DivisorRedStep.comap_ne_top_of_surjective",
+    "kind": "Theorem",
+    "title": "Surjective extension preserves nonunit ideals",
+    "body": "<p>Assume the <a href=\"#X031329N00020\">base change hypotheses</a>. Let \\(h\\colon Y\\to X\\) be surjective and \\(Z\\) a quasi-coherent ideal on \\(X\\) with \\(Z\\ne\\mathcal O_X\\). Then \\(h^*Z\\ne\\mathcal O_Y\\).</p>",
+    "proof": "<p>Apply the nonunit clause of the base change hypotheses to \\(h\\) and \\(Z\\). Its two conditions are precisely surjectivity and the displayed inequality for \\(Z\\), giving the required inequality after extension.</p>"
+  },
+  {
+    "id": "X031329N00027",
+    "start": 330,
+    "end": 335,
+    "name": "Hironaka.DivisorRedStep.coSupport_withBoundary",
+    "kind": "Theorem",
+    "title": "Cosupport after smooth pullback and boundary replacement",
+    "body": "<p>Assume the <a href=\"#X031329N00020\">base change hypotheses</a>. Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Suppose \\(T\\) is <a href=\"#X009766N00011\">valid</a>, \\(h\\) smooth and \\(p\\circ h=q\\). If \\(I'\\) is the ideal of \\(T'\\), then for every \\(a\\in\\mathbb N\\), \\(\\operatorname{Cosupp}(I',a)=h^{-1}\\operatorname{Cosupp}(I,a)\\).</p>",
+    "proof": "<p><a href=\"#X012041N00029\">Replacing the boundary</a> leaves the <a href=\"#X012041N00009\">extended ideal</a> \\(h^*I\\) unchanged. Apply the cosupport clause of the base change hypotheses to the valid triple \\(T\\), the given smooth map over \\(k\\) and the chosen \\(a\\).</p>"
+  },
+  {
+    "id": "X031329N00028",
+    "start": 337,
+    "end": 345,
+    "name": "Hironaka.DivisorRedStep.lowerIdealTop_withBoundary",
+    "kind": "Theorem",
+    "title": "The untwisted ideal commutes with boundary replacement and pullback",
+    "body": "<p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Write \\(A(U)\\) for the <a href=\"#X024888N00001\">untwisted ideal</a> on the ambient scheme of a triple \\(U\\). Then \\(A(T')=h^*A(T)\\).</p>",
+    "proof": "<p>The untwisted ideal is the original ideal extended along the identity, which returns that ideal. Now \\(T'\\) has the <a href=\"#X012041N00029\">same ideal</a> as \\(T_h\\), and the <a href=\"#X012041N00009\">pullback formula</a> makes it \\(h^*I\\). This equals \\(h^*A(T)\\).</p>"
+  },
+  {
+    "id": "X031329N00029",
+    "start": 347,
+    "end": 351,
+    "name": "Hironaka.DivisorRedStep.take_eraseIdx_self",
+    "kind": "Theorem",
+    "title": "The prefix remaining after one deletion",
+    "body": "<p>Let \\(s\\) be any finite list and \\(0\\leq j&lt;|s|\\). After deleting the entry at position \\(j\\), counted from zero, taking the first \\(|s|-1\\) terms leaves the resulting list unchanged.</p>",
+    "proof": "<p>The position exists, so deletion removes exactly one entry. The new list has length \\(|s|-1\\), and its prefix of that length is the whole list.</p>"
+  },
+  {
+    "id": "X031329N00030",
+    "start": 353,
+    "end": 404,
+    "name": "Hironaka.DivisorRedStep.boundaryEquiv_lowerBdryTop",
+    "kind": "Theorem",
+    "title": "The unmodified lower boundary before restriction",
+    "body": "<p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Fix \\(0\\leq j&lt;\\min(|E|,|E'|)\\) such that the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree. Assume also that \\(h^*E\\) and \\(E'\\) are <a href=\"#X012041N00035\">boundary equivalent</a>. Given \\(U=T,T'\\), form \\(B_j(U)\\) by deleting position \\(j\\) from its <a href=\"#X024888N00002\">untwisted list</a> and taking the first \\(\\ell_U-1\\) entries, where \\(\\ell_U\\) is its original boundary length. Then \\(B_j(T')\\) is equivalent to \\(h^*B_j(T)\\).</p>",
+    "proof": "<p>The <a href=\"#X024888N00003\">untwisted list</a> equals the original boundary, which for \\(T'\\) is <a href=\"#X012041N00031\">the replacement list</a>. By the <a href=\"#X031329N00029\">prefix after deletion</a>, \\(B_j(T')\\) and \\(B_j(T)\\) are simply \\(E'\\) and \\(E\\) with entry \\(j\\) deleted, respectively.</p><p>By symmetry \\(E'\\) is equivalent to \\(h^*E\\). Since their prefixes agree through \\(j\\), <a href=\"#X031329N00009\">deleting this position</a> preserves equivalence. Extension acts entry by entry, so deleting from \\(h^*E\\) gives the extension of \\(E\\) with that entry removed. This proves the comparison.</p>"
+  },
+  {
+    "id": "X031329N00031",
+    "start": 406,
+    "end": 416,
+    "name": "Hironaka.DivisorRedStep.preIdeal_withBoundary_comap",
+    "kind": "Theorem",
+    "title": "Smooth extension of the preliminary ideal with a new boundary",
+    "body": "<p>Assume <a href=\"#X007301N00001\">restriction of blowups</a> and the <a href=\"#X026641N00009\">divisor reduction hypotheses</a> with <a href=\"#X026642N00001\">Noetherianity of blowups</a>. Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Fix \\(0\\leq j&lt;\\min(|E|,|E'|)\\) such that the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree. Assume \\(h\\) smooth with \\(p\\circ h=q\\), both \\(T\\) and \\(T_h\\) <a href=\"#X009766N00011\">valid</a>, and \\(j\\) within the boundary of \\(T_h\\). Then \\(P_j(T')=h^*P_j(T)\\) for the <a href=\"#X023052N00016\">preliminary ideals</a>.</p>",
+    "proof": "<p>The <a href=\"#X031329N00025\">prefix comparison</a> gives \\(P_j(T')=P_j(T_h)\\). The smooth pullback clause for preliminary ideals in the divisor reduction hypotheses applies to \\(T,T_h\\) by their validity and the compatibility over \\(k\\). It gives \\(P_j(T_h)=h^*P_j(T)\\), proving the equality.</p>"
+  },
+  {
+    "id": "X031329N00032",
+    "start": 418,
+    "end": 427,
+    "name": "Hironaka.DivisorRedStep.isBlowup_id_comap_preIdeal",
+    "kind": "Theorem",
+    "title": "The identity blowup for an extended preliminary ideal",
+    "body": "<p>Assume <a href=\"#X007301N00001\">restriction of blowups</a> and the <a href=\"#X026641N00009\">divisor reduction hypotheses</a> with <a href=\"#X026642N00001\">Noetherianity of blowups</a>. Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Suppose \\(T'\\) is <a href=\"#X009766N00011\">valid</a> and \\(0\\leq j&lt;\\min(|E|,|E'|)\\). If \\(P_j(T')=h^*P_j(T)\\) for the <a href=\"#X023052N00016\">preliminary ideals</a>, then \\(\\mathrm{id}_Y\\) is a blowup at \\(h^*P_j(T)\\).</p>",
+    "proof": "<p>The identity blowup clause of the divisor reduction hypotheses for \\(T'\\) gives the blowup property at \\(P_j(T')\\) since \\(T'\\) is valid and \\(j&lt;|E'|\\). Replacing this centre ideal by the equal \\(h^*P_j(T)\\) gives the claim.</p>"
+  },
+  {
+    "id": "X031329N00033",
+    "start": 429,
+    "end": 432,
+    "name": "Hironaka.DivisorRedStep.heq_toBlowupSeq_of_eq",
+    "kind": "Theorem",
+    "title": "Transporting a principalization sequence across equal triples",
+    "body": "<p>Let \\(L\\) be a <a href=\"#X009766N00035\">principalization rule</a>. If two marked triples \\(S_1,S_2\\) are equal, then the underlying blowup sequences of \\(L(S_1)\\) and \\(L(S_2)\\) agree after identifying their base schemes by this equality.</p>",
+    "proof": "<p>Transport the first triple and its data along \\(S_1=S_2\\). Both sequences are now obtained by evaluating the same function on \\(S_2\\) and forgetting the markings. They coincide at every component.</p>"
+  },
+  {
+    "id": "X031329N00034",
+    "start": 434,
+    "end": 439,
+    "name": "Hironaka.DivisorRedStep.isStrictPullbackSeq_of_heq",
+    "kind": "Theorem",
+    "title": "Changing the source sequence by equality",
+    "body": "<p>Let \\(\\varphi\\colon X'\\to X\\) be a morphism of schemes, \\(B\\) a blowup sequence over \\(X\\) and \\(B_1,B_2\\) sequences over \\(X'\\) equal after identification of their types. If \\(B_1\\) is a <a href=\"#X004657N00010\">strict pullback</a> of \\(B\\) along \\(\\varphi\\), so is \\(B_2\\).</p>",
+    "proof": "<p>Both source sequences are over the same \\(X'\\), so the given equality is an ordinary equality of blowup sequences. Substitute \\(B_2\\) for \\(B_1\\) in the strict pullback assertion. Its length condition, stage maps, Cartesian squares and centre identities are all preserved.</p>"
+  },
+  {
+    "id": "X031329N00035",
+    "start": 441,
+    "end": 542,
+    "name": "Hironaka.DivisorRedStep.isStrictPullbackSeq_lowerTop",
+    "kind": "Theorem",
+    "title": "Strict pullback of the lower sequence without a preliminary step",
+    "body": "<p>Assume <a href=\"#X007301N00001\">restriction of blowups</a> and the <a href=\"#X026641N00009\">divisor reduction hypotheses</a> with <a href=\"#X026642N00001\">Noetherianity of blowups</a>. Assume the <a href=\"#X031329N00020\">base change hypotheses</a>. Let \\(n\\in\\mathbb N\\) and let \\(L,O\\) satisfy the <a href=\"#X012041N00054\">maximum order reduction specification</a> for dimensions strictly below \\(n\\).</p><p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Fix \\(0\\leq j&lt;\\min(|E|,|E'|)\\) such that the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree. Assume \\(h\\) is smooth and surjective with \\(p\\circ h=q\\), and \\(E'\\) is <a href=\"#X012041N00035\">equivalent</a> to \\(h^*E\\). Require both \\(T,T'\\) to be <a href=\"#X009766N00011\">valid</a>, <a href=\"#X012041N00045\">order bounded</a>, <a href=\"#X012041N00047\">differentially balanced</a>, of dimension at most \\(n\\) and with nonempty cosupport at mark \\(m\\).</p><p>Suppose both <a href=\"#X023052N00016\">preliminary ideals</a> \\(P_j(T),P_j(T')\\) are unit ideals. Let \\(U,U'\\) be the corresponding <a href=\"#X026641N00001\">unmodified lower triples</a>. Then the underlying blowup sequence of \\(L(U')\\) is a <a href=\"#X004657N00010\">strict pullback</a> of that of \\(L(U)\\) along the <a href=\"#X031329N00021\">lower base change map</a> \\(g\\colon V(E'_j)\\to V(E_j)\\).</p>",
+    "proof": "<p>Let \\(i,i'\\) be the closed immersions defined by \\(E_j,E'_j\\), respectively. By <a href=\"#X031329N00023\">agreement through the selected entry</a>, \\(E'_j=h^*E_j\\). The <a href=\"#X031329N00022\">Cartesian square</a> identifies \\(g\\) with the base change of \\(h\\) along \\(i\\). Hence \\(g\\) is smooth by the base change hypotheses and <a href=\"#X031329N00010\">surjective</a>. Moreover, \\(p\\circ i\\circ g=p\\circ h\\circ i'=q\\circ i'\\), giving compatibility over \\(k\\).</p><p>The divisor reduction hypotheses make \\(U,U'\\) valid by the order bound, differential balance and unit preliminary ideals on the two sides. The dimension clause of the divisor reduction hypotheses applies separately to \\(T,T'\\) since both cosupports are nonempty. Thus \\(\\dim U&lt;\\dim T\\leq n\\) and \\(\\dim U'&lt;\\dim T'\\leq n\\).</p><p>Let \\(A,A'\\) be the untwisted ideals of \\(T,T'\\). By <a href=\"#X031329N00028\">extension of untwisted ideals</a> and <a href=\"#X031329N00015\">extension along the closed subschemes</a>, \\(g^*i^*A=i'^*h^*A=i'^*A'\\). These are the extended lower ideal and the ideal of \\(U'\\). By <a href=\"#X031329N00030\">comparison before restriction</a> the two shortened lists agree up to boundary equivalence after extension along \\(h\\). <a href=\"#X031329N00017\">Restriction of equivalent lists</a> makes the boundary of \\(U'\\) equivalent to the extension of that of \\(U\\) along \\(g\\).</p><p>Consequently the pullback of \\(U\\) along \\(g\\) with its boundary replaced by that of \\(U'\\) equals \\(U'\\) as a marked triple. Indeed its scheme, structure map, mark and boundary agree by construction and we have verified the equality of ideals.</p><p>Apply the strict smooth pullback clause of the specification to \\(U,g\\) and this replacement boundary. Its equivalence has been verified, and the identified triple is valid and of dimension below \\(n\\). <a href=\"#X031329N00033\">Transporting the sequence</a> across the equality of triples and <a href=\"#X031329N00034\">substituting in the strict pullback assertion</a> yields the claim.</p>"
+  },
+  {
+    "id": "X031329N00036",
+    "start": 544,
+    "end": 656,
+    "name": "Hironaka.DivisorRedStep.isStrictPullbackSeq_lowerPre",
+    "kind": "Theorem",
+    "title": "Strict pullback of the lower sequence with a preliminary step",
+    "body": "<p>Assume <a href=\"#X007301N00001\">restriction of blowups</a> and the <a href=\"#X026641N00009\">divisor reduction hypotheses</a> with <a href=\"#X026642N00001\">Noetherianity of blowups</a>. Assume the <a href=\"#X031329N00020\">base change hypotheses</a>. Let \\(n\\in\\mathbb N\\) and let \\(L,O\\) satisfy the <a href=\"#X012041N00054\">maximum order reduction specification</a> for dimensions strictly below \\(n\\).</p><p>Let \\(T=(X/k,I,m,E)\\) be a <a href=\"#X009766N00007\">marked triple</a> with structure map \\(p\\), \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) morphisms. Write \\(T_h\\) for the <a href=\"#X012041N00004\">pullback triple</a> via \\(h,q\\) and \\(T'\\) for the result of <a href=\"#X012041N00025\">replacing its boundary</a> by a list \\(E'\\) on \\(Y\\). Fix \\(0\\leq j&lt;\\min(|E|,|E'|)\\) such that the first \\(j+1\\) entries of \\(E'\\) and \\(h^*E\\) agree. Assume \\(h\\) is smooth and surjective with \\(p\\circ h=q\\), and \\(E'\\) is <a href=\"#X012041N00035\">equivalent</a> to \\(h^*E\\). Require both \\(T,T'\\) to be <a href=\"#X009766N00011\">valid</a>, <a href=\"#X012041N00045\">order bounded</a>, <a href=\"#X012041N00047\">differentially balanced</a>, of dimension at most \\(n\\) and with nonempty cosupport at mark \\(m\\).</p><p>Suppose the <a href=\"#X023052N00016\">preliminary ideals</a> satisfy \\(P_j(T)\\ne\\mathcal O_X\\) and \\(P_j(T')=h^*P_j(T)\\). Let \\(U,U'\\) be the corresponding <a href=\"#X026641N00002\">modified lower triples</a>. Then the underlying blowup sequence of \\(L(U')\\) is a <a href=\"#X004657N00010\">strict pullback</a> of that of \\(L(U)\\) along the <a href=\"#X031329N00021\">lower base change map</a> \\(g\\colon V(E'_j)\\to V(E_j)\\).</p>",
+    "proof": "<p>Let \\(i,i'\\) be the closed immersions defined by \\(E_j,E'_j\\), respectively. By <a href=\"#X031329N00023\">agreement through the selected entry</a>, \\(E'_j=h^*E_j\\). The <a href=\"#X031329N00022\">Cartesian square</a> identifies \\(g\\) with the base change of \\(h\\) along \\(i\\). Hence \\(g\\) is smooth by the base change hypotheses and <a href=\"#X031329N00010\">surjective</a>. Moreover, \\(p\\circ i\\circ g=p\\circ h\\circ i'=q\\circ i'\\), giving compatibility over \\(k\\).</p><p>Since \\(h\\) is surjective, <a href=\"#X031329N00026\">extension preserves nonunit ideals</a>, and \\(P_j(T')\\ne\\mathcal O_Y\\). Thus the divisor reduction hypotheses yield validity of both modified lower triples by the order and balance conditions on \\(T,T'\\). The dimension clause of the divisor reduction hypotheses applies separately to \\(T,T'\\) since both cosupports are nonempty. Thus \\(\\dim U&lt;\\dim T\\leq n\\) and \\(\\dim U'&lt;\\dim T'\\leq n\\).</p><p>Let \\(A,A'\\) denote the twisted ideals before restriction. The base change hypotheses apply by validity of \\(T,T'\\), equivalence and prefix agreement of the boundaries, the order bound on \\(T\\) and the stated preliminary ideal equality. They give \\(A'=h^*A\\) and boundary equivalence after extension for the transformed lists with position \\(j\\) removed and each truncated to its original boundary length less one.</p><p>Now <a href=\"#X031329N00015\">extension to the closed subschemes</a> gives \\(g^*i^*A=i'^*h^*A=i'^*A'\\), the required equality for the lower ideals. By <a href=\"#X031329N00017\">restriction of equivalent lists</a> the boundary of \\(U'\\) is equivalent to the extension of that of \\(U\\) under \\(g\\).</p><p>Consequently the pullback of \\(U\\) along \\(g\\) with its boundary replaced by that of \\(U'\\) equals \\(U'\\) as a marked triple. Indeed its scheme, structure map, mark and boundary agree by construction and we have verified the equality of ideals.</p><p>Apply the strict smooth pullback clause of the specification to \\(U,g\\) and this replacement boundary. Its equivalence has been verified, and the identified triple is valid and of dimension below \\(n\\). <a href=\"#X031329N00033\">Transporting the sequence</a> across the equality of triples and <a href=\"#X031329N00034\">substituting in the strict pullback assertion</a> yields the claim.</p>"
+  }
+]

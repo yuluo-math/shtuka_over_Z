@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X023055N00001",
+    "start": 18,
+    "end": 21,
+    "name": "Hironaka.MonomialStep.IsMonomialIn",
+    "kind": "Definition",
+    "title": "Ideals locally monomial in an ordered boundary",
+    "body": "<p>Let \\(X\\) be a scheme, \\(E=(D_0,\\ldots,D_{n-1})\\) a list of quasi-coherent ideals and \\(M\\) another such ideal. Call \\(M\\) monomial in \\(E\\) if every \\(x\\in X\\) lies in an open \\(U\\) on which there are nonnegative integers \\(a_i\\) with</p><div class=\"formula\">\\[M|_U=\\prod_{0\\le i\\lt n}(D_i|_U)^{a_i}.\\]</div><p>The product uses the given list order, with unit ideal for the empty product. The exponents thus describe the ideal locally in terms of the specified boundary entries.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00002",
+    "start": 23,
+    "end": 25,
+    "name": "Hironaka.MonomialStep.IsMonomialTriple",
+    "kind": "Definition",
+    "title": "Monomial marked triples",
+    "body": "<p>A <a href=\"#X009766N00007\">marked triple</a> \\(T=(p\\colon X\\to\\operatorname{Spec}k,I,m,E)\\) is monomial if it is <a href=\"#X009766N00011\">valid</a> and \\(I\\) is <a href=\"#X023055N00001\">monomial in</a> the boundary list \\(E\\). Thus \\(k\\) has characteristic zero, \\(p\\) is smooth, quasi-compact and locally of finite type, \\(I\\) is nonzero on each component, \\(m\\ge1\\) and \\(E\\) has simple normal crossings. The additional local product description permits comparison of centers using boundary positions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00003",
+    "start": 27,
+    "end": 28,
+    "name": "Hironaka.MonomialStep.sortedPositions",
+    "kind": "Definition",
+    "title": "An increasing list of positions",
+    "body": "<p>For \\(n\\in\\mathbb N\\), let \\(J\\) be a subset of the positions \\([n]=\\{0,\\ldots,n-1\\}\\). Define \\(\\ell(J)\\) by sorting \\(J\\) in increasing order and recording each position as a natural number. The result is a list without repetitions, empty for \\(J=\\varnothing\\). Using natural numbers permits comparison across lists of different lengths.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00004",
+    "start": 30,
+    "end": 31,
+    "name": "Hironaka.MonomialStep.sortedPositions_def",
+    "kind": "Theorem",
+    "title": "Formula for the increasing list",
+    "body": "<p>For \\(n\\in\\mathbb N\\), let \\(J\\) be a subset of the positions \\([n]=\\{0,\\ldots,n-1\\}\\). Let \\(v\\colon[n]\\hookrightarrow\\mathbb N\\) be the inclusion. The <a href=\"#X023055N00003\">list of positions</a> satisfies \\(\\ell(J)=v(\\operatorname{sort}_{\\le}(J))\\), with \\(v\\) applied entry by entry.</p>",
+    "proof": "<p>The defining construction uses the order \\(\\le\\) on \\([n]\\) and then takes each sorted entry to its underlying natural number. The latter operation is precisely application of \\(v\\).</p>"
+  },
+  {
+    "id": "X023055N00005",
+    "start": 33,
+    "end": 35,
+    "name": "Hironaka.MonomialStep.mem_sortedPositions",
+    "kind": "Theorem",
+    "title": "Membership in the increasing list",
+    "body": "<p>For \\(n\\in\\mathbb N\\), let \\(J\\) be a subset of the positions \\([n]=\\{0,\\ldots,n-1\\}\\). For \\(a\\in\\mathbb N\\) one has \\(a\\in\\ell(J)\\) if and only if some \\(j\\in J\\) has numerical value \\(a\\).</p>",
+    "proof": "<p>By the <a href=\"#X023055N00004\">sorting formula</a>, membership in \\(\\ell(J)\\) means that some entry \\(j\\) in the sorted list maps to \\(a\\) under \\([n]\\hookrightarrow\\mathbb N\\). Sorting lists exactly the elements of \\(J\\), so the witness is precisely a \\(j\\in J\\) of value \\(a\\), in either direction.</p>"
+  },
+  {
+    "id": "X023055N00006",
+    "start": 37,
+    "end": 40,
+    "name": "Hironaka.MonomialStep.Key",
+    "kind": "Definition",
+    "title": "Comparison keys for a boundary of fixed length",
+    "body": "<p>For \\(n\\in\\mathbb N\\), a key of length \\(n\\) is a triple \\(K=(J,r,v)\\) with \\(J\\subseteq\\{0,\\ldots,n-1\\}\\), rank \\(r\\in\\mathbb N\\), and value \\(v\\in\\mathbb N\\cup\\{\\infty\\}\\). These record the positions, level and order used to compare choices of centers. The abstract definition imposes no equality between \\(r\\) and \\(|J|\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00007",
+    "start": 42,
+    "end": 43,
+    "name": "Hironaka.MonomialStep.Key.sortedPositions",
+    "kind": "Definition",
+    "title": "Reading the positions of a key",
+    "body": "<p>For a <a href=\"#X023055N00006\">key</a> \\(K=(J,r,v)\\) of any length define \\(\\ell(K)=\\ell(J)\\), the <a href=\"#X023055N00003\">increasing list</a> of the numerical positions in \\(J\\). This is the list used to break ties in rank and value.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00008",
+    "start": 45,
+    "end": 50,
+    "name": "Hironaka.MonomialStep.Key.Lt",
+    "kind": "Definition",
+    "title": "Strict comparison of keys",
+    "body": "<p>Let \\(K=(J,r,v)\\) and \\(K'=(J',r',v')\\) be <a href=\"#X023055N00006\">keys</a> of possibly different lengths. Write \\(K\\prec K'\\) if \\(r\\lt r'\\), or if \\(r=r'\\) and \\(v'\\lt v\\), or if \\(r=r'\\), \\(v=v'\\) and \\(\\ell(K)\\) is lexicographically smaller than \\(\\ell(K')\\). The <a href=\"#X023055N00007\">position lists</a> compare at the first unequal entry in the usual order, with a proper initial segment smaller. Thus at equal rank the larger order takes precedence.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00009",
+    "start": 52,
+    "end": 54,
+    "name": "Hironaka.MonomialStep.Key.Le",
+    "kind": "Definition",
+    "title": "Weak comparison across different boundary lengths",
+    "body": "<p>Let \\(K=(J,r,v)\\) and \\(K'=(J',r',v')\\) be <a href=\"#X023055N00006\">keys</a> of possibly different lengths. Write \\(K\\preceq K'\\) if \\(K\\prec K'\\) in the <a href=\"#X023055N00008\">strict comparison</a>, or if \\(r=r'\\), \\(v=v'\\) and \\(\\ell(K)=\\ell(K')\\). The last equality uses <a href=\"#X023055N00007\">numerical lists</a>, so matching data can tie even across different lengths.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00010",
+    "start": 56,
+    "end": 59,
+    "name": "Hironaka.MonomialStep.Key.extend",
+    "kind": "Definition",
+    "title": "Extending a key by one boundary position",
+    "body": "<p>For a <a href=\"#X023055N00006\">key</a> \\(K=(J,r,v)\\) of length \\(n\\), define its extension to length \\(n+1\\) as \\((\\iota(J),r,v)\\), where \\(\\iota\\colon\\{0,\\ldots,n-1\\}\\hookrightarrow\\{0,\\ldots,n\\}\\) preserves each numerical position. This records the old choice after appending a boundary member without selecting the new position.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00011",
+    "start": 61,
+    "end": 65,
+    "name": "Hironaka.MonomialStep.key",
+    "kind": "Definition",
+    "title": "The key of a marked ideal relative to a boundary",
+    "body": "<p>Let \\(Y\\) be a scheme, \\(I\\) a quasi-coherent ideal, \\(m\\in\\mathbb N\\), and \\(L=(D_0,\\ldots,D_{n-1})\\) a list of ideals on \\(Y\\). For \\(J\\subseteq\\{0,\\ldots,n-1\\}\\) a <a href=\"#X021092N00005\">candidate</a> at level \\(r\\) consists of \\(J\\) of size \\(r\\) and an irreducible component \\(C\\) of \\(\\bigcap_{j\\in J}V(D_j)\\) where the generic order of \\(I\\) is at least \\(m\\). Take the <a href=\"#X021092N00006\">minimum level</a> \\(r_0\\) among positive levels with a candidate, using \\(0\\) if there are none. Let \\(v_0\\) be the <a href=\"#X021092N00007\">supremum of candidate orders</a> at level \\(r_0\\) in the extended natural numbers, with empty supremum zero.</p><p>Use the <a href=\"#X021092N00011\">selected positions</a> \\(J_0\\). Among sets admitting a candidate at \\(r_0\\) attaining \\(v_0\\), choose one of maximal <a href=\"#X021092N00009\">binary code</a> \\(\\sum_{j\\in J}2^{n-1-j}\\), taking \\(\\varnothing\\) if no such choice exists. The associated <a href=\"#X023055N00006\">key</a> is \\(K(I,m,L)=(J_0,r_0,v_0)\\). It records the selection for later comparison.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00012",
+    "start": 67,
+    "end": 68,
+    "name": "Hironaka.MonomialStep.key_positions",
+    "kind": "Theorem",
+    "title": "Positions of the associated key",
+    "body": "<p>Let \\(Y\\) be a scheme, \\(I\\) a quasi-coherent ideal, \\(m\\in\\mathbb N\\), and \\(L=(D_0,\\ldots,D_{n-1})\\) a list of ideals on \\(Y\\). Write \\(K=K(I,m,L)\\) for the <a href=\"#X023055N00011\">associated key</a>. Its positions are exactly the <a href=\"#X021092N00011\">selected indices</a> for \\(I,m,L\\).</p>",
+    "proof": "<p>The construction sets the first entry to the chosen subset \\(J_0\\). Reading this entry gives the selected indices.</p>"
+  },
+  {
+    "id": "X023055N00013",
+    "start": 70,
+    "end": 71,
+    "name": "Hironaka.MonomialStep.key_rank",
+    "kind": "Theorem",
+    "title": "Rank of the associated key",
+    "body": "<p>Let \\(Y\\) be a scheme, \\(I\\) a quasi-coherent ideal, \\(m\\in\\mathbb N\\), and \\(L=(D_0,\\ldots,D_{n-1})\\) a list of ideals on \\(Y\\). Write \\(K=K(I,m,L)\\) for the <a href=\"#X023055N00011\">associated key</a>. Its rank is the <a href=\"#X021092N00006\">minimum level</a> for \\(I,m,L\\).</p>",
+    "proof": "<p>The rank entry in the defining triple is precisely \\(r_0\\), the prescribed minimum level including its zero convention.</p>"
+  },
+  {
+    "id": "X023055N00014",
+    "start": 73,
+    "end": 74,
+    "name": "Hironaka.MonomialStep.key_value",
+    "kind": "Theorem",
+    "title": "Value of the associated key",
+    "body": "<p>Let \\(Y\\) be a scheme, \\(I\\) a quasi-coherent ideal, \\(m\\in\\mathbb N\\), and \\(L=(D_0,\\ldots,D_{n-1})\\) a list of ideals on \\(Y\\). Write \\(K=K(I,m,L)\\) for the <a href=\"#X023055N00011\">associated key</a>. Its value is the <a href=\"#X021092N00007\">supremum of orders</a> at the minimum level for \\(I,m,L\\).</p>",
+    "proof": "<p>The third entry in the construction is \\(v_0\\), this very supremum in \\(\\mathbb N\\cup\\{\\infty\\}\\).</p>"
+  },
+  {
+    "id": "X023055N00015",
+    "start": 76,
+    "end": 78,
+    "name": "Hironaka.MonomialStep.key_sortedPositions",
+    "kind": "Theorem",
+    "title": "Sorted positions of the associated key",
+    "body": "<p>Let \\(Y\\) be a scheme, \\(I\\) a quasi-coherent ideal, \\(m\\in\\mathbb N\\), and \\(L=(D_0,\\ldots,D_{n-1})\\) a list of ideals on \\(Y\\). Write \\(K=K(I,m,L)\\) for the <a href=\"#X023055N00011\">associated key</a>. Then \\(\\ell(K)=\\ell(J_0)\\) for the <a href=\"#X021092N00011\">selected indices</a> \\(J_0\\).</p>",
+    "proof": "<p>The <a href=\"#X023055N00007\">list of a key</a> is the increasing list of its positions. These are <a href=\"#X023055N00012\">exactly the selected indices</a>, giving the identity.</p>"
+  },
+  {
+    "id": "X023055N00016",
+    "start": 80,
+    "end": 100,
+    "name": "Hironaka.MonomialStep.KeyUnderSmooth",
+    "kind": "Definition",
+    "title": "The smooth pullback condition on monomial keys",
+    "body": "<p>Consider the following condition on every <a href=\"#X023055N00002\">monomial triple</a> \\(T=(p\\colon X\\to\\operatorname{Spec}k,I,m,E)\\). For every smooth \\(h\\colon Y\\to X\\) and \\(q\\colon Y\\to\\operatorname{Spec}k\\) with \\(p\\circ h=q\\), assume the <a href=\"#X012041N00004\">pullback triple</a> \\(T'=(q,I\\mathcal O_Y,m,h^*E)\\) is also monomial, with the boundary extended in order. Denote the two <a href=\"#X023055N00011\">keys</a> by \\(K,K'\\) and the corresponding <a href=\"#X021092N00014\">center ideals</a> by \\(Z,Z'\\), in that order. Require the following three properties.</p><p>Either \\(K'\\) has rank zero or \\(K\\preceq K'\\) in the <a href=\"#X023055N00009\">weak comparison</a>.</p><p>If the ranks, values and sorted position lists all agree, then \\(Z'=Z\\mathcal O_Y\\).</p><p>If \\(Z\\mathcal O_Y=\\mathcal O_Y\\), then \\(K\\prec K'\\) in the <a href=\"#X023055N00008\">strict comparison</a> or \\(K'\\) has rank zero. These clauses describe how the choice of center should change when a smooth map misses some strata.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X023055N00017",
+    "start": 102,
+    "end": 106,
+    "name": "Hironaka.MonomialStep.LexInvariantUnderRelabel",
+    "kind": "Definition",
+    "title": "Lexicographic comparison under increasing relabeling",
+    "body": "<p>For \\(n,n'\\in\\mathbb N\\) put \\([n]=\\{0,\\ldots,n-1\\}\\) and likewise for \\(n'\\). The relabeling condition asks that for every strictly increasing \\(f\\colon[n]\\to[n']\\) and all subsets \\(J,J'\\subseteq[n]\\) of equal cardinality,</p><div class=\"formula\">\\[\\ell(J)\\lt_{\\mathrm{lex}}\\ell(J')\\quad\\Longleftrightarrow\\quad\\ell(f(J))\\lt_{\\mathrm{lex}}\\ell(f(J')).\\]</div><p>Here \\(\\ell\\) denotes the <a href=\"#X023055N00003\">increasing list of positions</a> and the comparison is strict lexicographic order on lists of natural numbers. This condition ensures that inserting unused boundary positions respects the tie breaker for selections of equal size.</p>",
+    "proof": ""
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "X016574N00001",
+    "start": 16,
+    "end": 17,
+    "name": "Hironaka.nonUnitPart",
+    "kind": "Definition",
+    "title": "The list of nonunit ideals",
+    "body": "<p>For a finite ordered list \\(E\\) of quasi-coherent ideals on a scheme \\(X\\) let \\(N(E)\\) be the list obtained by deleting all entries equal to \\(\\mathcal O_X\\). This retains the order and multiplicity of the other entries. In a list of divisors the deleted entries represent empty divisors.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016574N00002",
+    "start": 19,
+    "end": 19,
+    "name": "Hironaka.nonUnitPart_nil",
+    "kind": "Theorem",
+    "title": "Deleting unit ideals from the empty list",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. Then \\(N([])=[]\\).</p>",
+    "proof": "<p>The empty list has no positions to retain, so its list of surviving entries is empty.</p>"
+  },
+  {
+    "id": "X016574N00003",
+    "start": 21,
+    "end": 23,
+    "name": "Hironaka.nonUnitPart_cons_ne",
+    "kind": "Theorem",
+    "title": "Retaining a nonunit first entry",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. If \\(D\\ne\\mathcal O_X\\) and \\(T\\) is any such list, then \\(N(D::T)=D::N(T)\\), where \\(D::T\\) denotes prepending \\(D\\) to \\(T\\).</p>",
+    "proof": "<p>The initial entry satisfies the condition for retention. All subsequent entries are tested independently in their original order, so the remaining list is \\(N(T)\\).</p>"
+  },
+  {
+    "id": "X016574N00004",
+    "start": 25,
+    "end": 27,
+    "name": "Hironaka.nonUnitPart_cons_top",
+    "kind": "Theorem",
+    "title": "Discarding a unit first entry",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. For every list \\(T\\) one has \\(N(\\mathcal O_X::T)=N(T)\\), where the left input begins with the unit ideal and has tail \\(T\\).</p>",
+    "proof": "<p>The initial entry equals the unit ideal and is discarded. The surviving entries are exactly those retained from the tail in their original order.</p>"
+  },
+  {
+    "id": "X016574N00005",
+    "start": 29,
+    "end": 32,
+    "name": "Hironaka.mem_of_mem_nonUnitPart",
+    "kind": "Theorem",
+    "title": "Every retained entry occurs in the original list",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. If \\(D\\in N(E)\\), then \\(D\\in E\\).</p>",
+    "proof": "<p>Every occurrence in \\(N(E)\\) comes from a position of \\(E\\) passing the deletion test. Its ideal is unchanged, so the same \\(D\\) occurs in \\(E\\).</p>"
+  },
+  {
+    "id": "X016574N00006",
+    "start": 34,
+    "end": 37,
+    "name": "Hironaka.mem_nonUnitPart",
+    "kind": "Theorem",
+    "title": "Every nonunit entry survives deletion",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. If \\(D\\in E\\) and \\(D\\ne\\mathcal O_X\\), then \\(D\\in N(E)\\).</p>",
+    "proof": "<p>Choose an occurrence of \\(D\\) in \\(E\\). Since this entry differs from the unit ideal, the deletion test retains that occurrence, proving the membership.</p>"
+  },
+  {
+    "id": "X016574N00007",
+    "start": 39,
+    "end": 41,
+    "name": "Hironaka.unshiftIndex",
+    "kind": "Definition",
+    "title": "An index map after skipping an initial position",
+    "body": "<p>Given \\(g_0\\colon\\mathbb N\\to\\mathbb N\\), define \\(u(g_0)\\) by</p><div class=\"formula\">\\[u(g_0)(0)=0,\\qquad u(g_0)(i+1)=g_0(i).\\]</div><p>For lists indexed from zero, this lets a map on the tail act on the original positions when the first entry is to be ignored. The value at zero is a convention.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016574N00008",
+    "start": 43,
+    "end": 45,
+    "name": "Hironaka.shiftIndex",
+    "kind": "Definition",
+    "title": "An index map after matching two initial positions",
+    "body": "<p>Given \\(g_0\\colon\\mathbb N\\to\\mathbb N\\), define \\(s(g_0)\\) by</p><div class=\"formula\">\\[s(g_0)(0)=0,\\qquad s(g_0)(i+1)=g_0(i)+1.\\]</div><p>This matches the initial positions of two lists indexed from zero when \\(g_0\\) matches positions of their tails. The positive outputs are disjoint from the output at zero.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016574N00009",
+    "start": 47,
+    "end": 161,
+    "name": "Hironaka.exists_indexMap_of_nonUnitPart_eq",
+    "kind": "Theorem",
+    "title": "Matching nonunit positions in two lists",
+    "body": "<p>For lists of quasi-coherent ideals on a scheme \\(X\\) let \\(N\\) denote <a href=\"#X016574N00001\">deletion of unit ideals</a>. Take \\(n\\in\\mathbb N\\) and lists \\(E,E^\\prime\\) with \\(|E|+|E^\\prime|\\leq n\\) and \\(N(E^\\prime)=N(E)\\). Index lists from zero. There exists \\(g\\colon\\mathbb N\\to\\mathbb N\\) such that for every \\(i&lt;|E^\\prime|\\) with \\(E^\\prime_i\\ne\\mathcal O_X\\),</p><div class=\"formula\">\\[g(i)&lt;|E|,\\qquad E_{g(i)}=E^\\prime_i.\\]</div><p>Moreover \\(g\\) is injective on these nonunit positions.</p>",
+    "proof": "<p>Induct on \\(n\\). If \\(E^\\prime\\) is empty, including the case \\(n=0\\), use the identity function, since there are no required positions. At the induction step each deletion of a leading entry reduces the sum of lengths by at least one.</p><p>If \\(E^\\prime\\) starts with the unit ideal, <a href=\"#X016574N00004\">discard it</a> and apply induction to its tail and \\(E\\). For the resulting map \\(g_0\\) take \\(g\\) to be the <a href=\"#X016574N00007\">map skipping the initial position</a>. Every required index is \\(i+1\\), so the matching equations and injectivity follow directly from those for \\(i\\) in the tail.</p><p>If \\(E^\\prime\\) starts with a nonunit ideal, <a href=\"#X016574N00003\">this entry survives</a>, so \\(E\\) cannot be <a href=\"#X016574N00002\">empty</a>. If \\(E\\) starts with the unit ideal, discard that entry and match \\(E^\\prime\\) to the tail of \\(E\\) by induction. Setting \\(g(i)=g_0(i)+1\\) restores the correct position in \\(E\\) and preserves injectivity.</p><p>Otherwise the two leading nonunit entries agree and the shortened tails have equal lists of nonunit entries. Apply induction to the tails and take the <a href=\"#X016574N00008\">map matching both initial positions</a>. It matches zero to zero and shifts the matches of the tails by one. Positive positions map to positive positions, so the first match cannot collide with a later one, and the tail matches remain injective.</p>"
+  },
+  {
+    "id": "X016574N00010",
+    "start": 164,
+    "end": 166,
+    "name": "Hironaka.transportAssignment",
+    "kind": "Definition",
+    "title": "Transporting a coordinate assignment",
+    "body": "<p>For \\(m\\in\\mathbb N\\) let \\(L_m=\\{t\\in\\mathbb N\\mid t&lt;m\\}\\sqcup\\{\\ast\\}\\), where \\(\\ast\\) means no coordinate. Let \\(E^\\prime\\) be a list of ideals on a scheme \\(X\\), \\(a\\colon\\mathbb N\\to L_m\\) and \\(g\\colon\\mathbb N\\to\\mathbb N\\). To transfer coordinate labels to the positions of \\(E^\\prime\\), define \\(b\\colon\\mathbb N\\to L_m\\) for all \\(i\\) by</p><div class=\"formula\">\\[b(i)=\\begin{cases}\\ast&amp; i&lt;|E^\\prime|\\ \\text{and}\\ E^\\prime_i=\\mathcal O_X,\\\\ a(g(i))&amp;\\text{otherwise}.\\end{cases}\\]</div><p>Positions are indexed from zero. The second clause includes indices beyond the list, although chart conditions only test actual entries.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X016574N00011",
+    "start": 168,
+    "end": 171,
+    "name": "Hironaka.transportAssignment_of_eq_top",
+    "kind": "Theorem",
+    "title": "No coordinate for a unit entry",
+    "body": "<p>For \\(m\\in\\mathbb N\\) let \\(L_m=\\{t\\in\\mathbb N\\mid t&lt;m\\}\\sqcup\\{\\ast\\}\\), where \\(\\ast\\) means no coordinate. Let \\(E^\\prime\\) be a list of ideals on a scheme \\(X\\), \\(a\\colon\\mathbb N\\to L_m\\) and \\(g\\colon\\mathbb N\\to\\mathbb N\\). If \\(i&lt;|E^\\prime|\\) and \\(E^\\prime_i=\\mathcal O_X\\), the <a href=\"#X016574N00010\">transported assignment</a> has \\(b(i)=\\ast\\).</p>",
+    "proof": "<p>The index is present and its entry is the unit ideal. These are exactly the two tests in the first clause of the definition, which returns the unassigned label independently of \\(a\\) and \\(g\\).</p>"
+  },
+  {
+    "id": "X016574N00012",
+    "start": 173,
+    "end": 176,
+    "name": "Hironaka.transportAssignment_of_ne_top",
+    "kind": "Theorem",
+    "title": "Reading the transported label at other indices",
+    "body": "<p>For \\(m\\in\\mathbb N\\) let \\(L_m=\\{t\\in\\mathbb N\\mid t&lt;m\\}\\sqcup\\{\\ast\\}\\), where \\(\\ast\\) means no coordinate. Let \\(E^\\prime\\) be a list of ideals on a scheme \\(X\\), \\(a\\colon\\mathbb N\\to L_m\\) and \\(g\\colon\\mathbb N\\to\\mathbb N\\). If \\(i\\geq |E^\\prime|\\) or \\(i&lt;|E^\\prime|\\) with \\(E^\\prime_i\\ne\\mathcal O_X\\), the <a href=\"#X016574N00010\">transported assignment</a> satisfies \\(b(i)=a(g(i))\\).</p>",
+    "proof": "<p>In the first case there is no entry, and in the second the entry is nonunit. Neither case supplies a unit entry, so the second clause gives the displayed value.</p>"
+  },
+  {
+    "id": "X016574N00013",
+    "start": 178,
+    "end": 233,
+    "name": "Hironaka.transportAssignment_spec",
+    "kind": "Theorem",
+    "title": "Transport of the chart conditions",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\) and \\(c\\colon U\\to\\mathbb A^m_k\\) an étale chart on an open \\(U\\subseteq X\\), with coordinates \\(t_0,\\ldots,t_{m-1}\\). Let \\(E,E^\\prime\\) be lists of ideals on \\(X\\). Suppose \\(g\\colon\\mathbb N\\to\\mathbb N\\) is injective on the nonunit positions of \\(E^\\prime\\) and sends each such \\(i\\) to an index \\(g(i)&lt;|E|\\) with \\(E_{g(i)}=E^\\prime_i\\).</p><p>Suppose \\(a\\) assigns to each natural number either a coordinate index or the label \\(\\ast\\). Among positions of \\(E\\) no coordinate index occurs twice, \\(a(i)=\\ast\\) implies \\(E_i|_U=\\mathcal O_U\\), and \\(a(i)=j\\) implies \\(E_i|_U=(t_j)\\). Then the <a href=\"#X016574N00010\">transported assignment</a> \\(b\\) satisfies these three conditions for \\(E^\\prime\\) on the same chart.</p>",
+    "proof": "<p>If \\(b(i)=b(h)=j\\) is a coordinate label at two positions, neither entry can be a <a href=\"#X016574N00011\">unit entry</a>. Thus \\(a(g(i))=a(g(h))=j\\) by the <a href=\"#X016574N00012\">transport formula</a>, with both indices in range. The old uniqueness property gives \\(g(i)=g(h)\\), and injectivity on the nonunit positions gives \\(i=h\\).</p><p>If \\(b(i)=\\ast\\), either \\(E^\\prime_i\\) is globally the unit ideal, whose restriction is the unit ideal, or \\(a(g(i))=\\ast\\) and \\(E^\\prime_i=E_{g(i)}\\). In the latter case the old restriction formula again gives the unit ideal. Finally \\(b(i)=j\\) forces a nonunit entry with \\(a(g(i))=j\\), so \\(E^\\prime_i|_U=E_{g(i)}|_U=(t_j)\\).</p>"
+  },
+  {
+    "id": "X016574N00014",
+    "start": 235,
+    "end": 241,
+    "name": "Hironaka.isSmoothDivisor_top",
+    "kind": "Theorem",
+    "title": "The unit ideal defines a smooth divisor",
+    "body": "<p>If \\(X\\) is smooth over a field \\(k\\), its unit ideal \\(\\mathcal O_X\\) defines a <a href=\"#X004661N00015\">smooth divisor</a>, namely the empty divisor.</p>",
+    "proof": "<p>At each point smoothness provides an <a href=\"#X007306N00014\">étale chart</a> on an affine neighborhood. The unit ideal restricts to the unit ideal there, satisfying the first alternative in the <a href=\"#X014218N00024\">chart criterion for a smooth divisor</a>. Applying this criterion at all points proves the claim.</p>"
+  },
+  {
+    "id": "X016574N00015",
+    "start": 243,
+    "end": 250,
+    "name": "Hironaka.coordinates_lemma22",
+    "kind": "Theorem",
+    "title": "Changing unit entries in a local coordinate chart",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\) and \\(E,E^\\prime\\) two lists of ideals with the same <a href=\"#X016574N00001\">list of nonunit entries</a>. If \\(E\\) satisfies the <a href=\"#X004661N00024\">local coordinate condition</a> at \\(x\\in X\\), then \\(E^\\prime\\) satisfies it there as well.</p>",
+    "proof": "<p>Choose the given étale chart near \\(x\\) and its assignment of distinct coordinate labels to labeled entries, with unlabeled entries restricting to the unit ideal. Use the <a href=\"#X016574N00009\">matching lemma</a> with \\(n=|E|+|E^\\prime|\\) to match the nonunit positions of \\(E^\\prime\\) to \\(E\\). The <a href=\"#X016574N00013\">transport argument</a> gives a valid assignment for \\(E^\\prime\\) on the same neighborhood and chart.</p>"
+  },
+  {
+    "id": "X016574N00016",
+    "start": 252,
+    "end": 265,
+    "name": "Hironaka.coordinates_lemma30",
+    "kind": "Theorem",
+    "title": "Changing unit entries in a normal crossings list",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\) and \\(E,E^\\prime\\) two lists of ideals with the same <a href=\"#X016574N00001\">list of nonunit entries</a>. Assume \\(X\\) is smooth over \\(k\\). If \\(E\\) consists of smooth divisors satisfying the <a href=\"#X004661N00025\">coordinate condition at every point</a>, then the same holds for \\(E^\\prime\\).</p>",
+    "proof": "<p>By <a href=\"#X016574N00015\">local transport</a>, the coordinate condition holds at every point for \\(E^\\prime\\). Each unit entry defines a <a href=\"#X016574N00014\">smooth divisor</a>. Every other entry <a href=\"#X016574N00006\">survives deletion</a>, so by equality of the surviving lists it <a href=\"#X016574N00005\">occurs in</a> \\(E\\) and is a smooth divisor by hypothesis. These are both requirements of the global condition.</p>"
+  },
+  {
+    "id": "X016574N00017",
+    "start": 267,
+    "end": 277,
+    "name": "Hironaka.coordinates_lemma15",
+    "kind": "Theorem",
+    "title": "Preserving coordinates adapted to a center",
+    "body": "<p>Let \\(X\\) be a scheme over a field \\(k\\) and \\(E,E^\\prime\\) two lists of ideals with the same <a href=\"#X016574N00001\">list of nonunit entries</a>. Let \\(Z\\) be an ideal on \\(X\\). Suppose the <a href=\"#X004661N00027\">coordinate condition for the center</a> holds for \\(Z,E\\), so each \\(x\\in V(Z)\\) has an étale chart presenting the listed ideals by distinct coordinate labels or the unit ideal and \\(Z\\) by a set of coordinates. Then it holds for \\(Z,E^\\prime\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X016574N00009\">matching of nonunit positions</a> from \\(E^\\prime\\) to \\(E\\) with length bound \\(|E|+|E^\\prime|\\). At each \\(x\\in V(Z)\\) keep the chart and the set of coordinates generating \\(Z\\). By <a href=\"#X016574N00013\">transport of the assignment</a>, the same chart presents \\(E^\\prime\\) as required. The equality of the restricted center ideal with the ideal of its coordinate set is unchanged, proving the condition at all required points.</p>"
+  }
+]
