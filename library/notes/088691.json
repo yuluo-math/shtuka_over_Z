@@ -1,0 +1,62 @@
+[
+  {
+    "id": "X088691N00001",
+    "start": 18,
+    "end": 18,
+    "name": "JetModuleSystems.pts",
+    "kind": "Definition",
+    "title": "The polynomial module of a family of points",
+    "body": "<p>Let \\(k\\) be a field, \\(V\\) a set of variables and \\(p_q\\in k^V\\) a family indexed by a finite set \\(Q\\). The associated <a href=\"#X084301N00004\">polynomial module structure</a> is the \\(k\\)-algebra map \\(\\psi_p:k[X_v:v\\in V]\\to M_Q(k)\\) sending \\(P\\) to the diagonal matrix with entries \\(P(p_q)\\). It records all the evaluations on separate coordinates.</p>",
+    "proof": "<p>Evaluation at each point is a \\(k\\)-algebra map. Taking their product and then the diagonal embedding gives the specified algebra map.</p>"
+  },
+  {
+    "id": "X088691N00002",
+    "start": 20,
+    "end": 21,
+    "name": "JetModuleSystems.val_pts",
+    "kind": "Theorem",
+    "title": "Polynomial matrix values on a family of points",
+    "body": "<p>Let \\(M\\) be a <a href=\"#X009301N00004\">finite length system</a> over a field \\(k\\), \\(x\\) a subobject on a finite set \\(I\\), and \\(\\theta\\) a polynomial matrix from \\(I\\) to a finite set \\(K\\) in variables indexed by \\(V\\). For a finite family \\(p_q\\in k^V\\), \\(q\\in Q\\), the <a href=\"#X086672N00015\">module value</a> on the <a href=\"#X088691N00001\">point module</a> is</p><div class=\"formula\">\\[\\operatorname{Val}(\\theta,x,\\psi_p)=\\prod_{q\\in Q}\\theta(p_q)x.\\]</div>",
+    "proof": "<p>Each entry of \\(\\theta\\) acts diagonally on the point module. Thus the <a href=\"#X084301N00006\">evaluated matrix</a> has blocks \\(\\theta(p_q)\\) on the diagonal and zero off it. Its image of the product of \\(Q\\) copies of \\(x\\) is the displayed product by the <a href=\"#X086670N00003\">block image formula</a>.</p>"
+  },
+  {
+    "id": "X088691N00003",
+    "start": 22,
+    "end": 36,
+    "name": "JetModuleSystems.cyc_pts",
+    "kind": "Theorem",
+    "title": "A left inverse for cyclic evaluation on a grid",
+    "body": "<p>Let \\(k\\) be a field of characteristic zero and let \\(K,V\\) be finite sets. For side lengths \\(N_v\\in\\mathbf N\\), put \\(B=\\prod_{v\\in V}\\{0,\\ldots,N_v-1\\}\\). Use the <a href=\"#X088691N00001\">point module</a> on \\(p_a=(a_v)_{v\\in V}\\) for \\(a\\in B\\) and the all-ones column \\(w\\) indexed by \\(B\\). The <a href=\"#X084301N00007\">cyclic matrix</a> \\(C\\) with rows \\(K\\times B\\) and columns \\((K\\times B)\\times\\{*\\}\\) for these data admits a matrix \\(L\\) with \\(LC=1\\).</p>",
+    "proof": "<p>Take a vector \\(z\\) with \\(Cz=0\\). If there are no columns the kernel is already zero. Otherwise for every \\(i\\in K\\), the polynomial \\(P_i=\\sum_{e\\in B}z_{(i,e),*}X^e\\) vanishes at every \\(p_a\\) by the row equations. In each variable \\(v\\) its degree is less than \\(N_v\\). The \\(N_v\\) grid coordinates are distinct in \\(k\\) by characteristic zero. Fixing all other coordinates and using the univariate root bound shows that all coefficient polynomials in the remaining variables vanish on their grid. Induction on the number of variables gives \\(P_i=0\\), the empty variable case being evaluation of a constant.</p><p>Distinct exponents yield <a href=\"#X086072N00002\">distinct monomials</a>, so every entry of \\(z\\) vanishes. This proves injectivity. Extend a basis of the image to a basis of the codomain, use the inverse on the image and zero on the complementary basis vectors, and take the matrix of this left inverse.</p>"
+  },
+  {
+    "id": "X088691N00004",
+    "start": 37,
+    "end": 58,
+    "name": "JetModuleSystems.rank_line",
+    "kind": "Theorem",
+    "title": "A bounded integral parameter preserving rank",
+    "body": "<p>For square matrices \\(\\theta,T\\) of size \\(n\\) over a field \\(k\\) of characteristic zero, there exists \\(c\\in\\mathbf N\\) with \\(c\\le n\\) and \\(\\operatorname{rank}\\theta\\le\\operatorname{rank}(c\\theta+T)\\).</p>",
+    "proof": "<p>By elementary row and column operations choose invertible \\(P,P'\\) with \\(P\\theta P'=D\\) diagonal. Let \\(J\\) be the nonzero diagonal positions, so \\(r=|J|=\\operatorname{rank}\\theta\\). On this principal block put \\(A=-D_J^{-1}(PTP')_{J,J}\\). The characteristic polynomial of \\(A\\) is monic of degree \\(r\\le n\\). Among the \\(n+1\\) distinct elements \\(0,\\ldots,n\\) of \\(k\\), choose \\(c\\) where it does not vanish.</p><p>Then \\(c1-A\\) is invertible and equals \\(D_J^{-1}(P(c\\theta+T)P')_{J,J}\\). Thus the block has rank \\(r\\), which cannot exceed the rank of the full transformed matrix. Invertible row and column operations preserve rank, proving the assertion.</p>"
+  },
+  {
+    "id": "X088691N00005",
+    "start": 62,
+    "end": 94,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.grid_le",
+    "kind": "Theorem",
+    "title": "A finite grid estimate for lengths",
+    "body": "<p>Fix a component \\(j\\) of an <a href=\"#X083144N00006\">ultrafilter module system</a> over fields, with \\(k=k_j\\) of characteristic zero. For finite sets \\(V,I,K\\), matrices \\(t_v:I\\to K\\) over \\(k\\) and subobjects \\(x,y\\) on \\(I,K\\) at \\(j\\), set</p><div class=\"formula\">\\[F(c)=\\ell\\left(\\left(\\sum_{v\\in V}c_vt_v\\right)x\\vee y\\right)\\quad(c\\in k^V).\\]</div><p>For every positive integer \\(N\\) there is \\(a\\in\\{0,\\ldots,N-1\\}^V\\) such that \\(F(c)\\le F(a)+|V|\\,|K|/N\\) for all \\(c\\in k^V\\).</p>",
+    "proof": "<p>Choose \\(a\\) maximizing \\(F\\) on the nonempty finite grid. Put \\(\\theta=[\\sum_v X_vt_v\\ \\ 1_K]\\) and \\(u=x\\oplus y\\). On a point module for a finite family \\(p_q\\), the <a href=\"#X088691N00002\">point evaluation formula</a> gives the product of \\(\\theta(p_q)u\\), each factor the join in \\(F(p_q)\\). By <a href=\"#X035135N00022\">additivity of product length</a> the value has length \\(\\sum_qF(p_q)\\).</p><p>Write \\(d=|V|\\), and let \\(B_m=\\{0,\\ldots,m-1\\}^V\\). Denote by \\(W\\) the image of \\(B_{N-1}\\)-copies of \\(u\\) under the <a href=\"#X084301N00005\">truncated multiplication matrix</a> from \\(B_{N-1}\\) to \\(B_N\\) for \\(\\theta\\). Every entry has degree at most one in each variable, and \\(N-1+1=N\\). Apply the <a href=\"#X086672N00029\">length comparison</a> using the component group action and the singleton point \\(c\\) to get \\((N-1)^d F(c)\\le\\ell(W)\\).</p><p>Apply the <a href=\"#X086672N00021\">cyclic image inclusion</a> with the same degree bounds, the whole grid \\(B_N\\), and the all-ones column. It places the cyclic image of one copy of \\(W\\) in the grid value. The cyclic matrix has a <a href=\"#X088691N00003\">left inverse</a>, so <a href=\"#X086672N00007\">length is preserved</a>, and <a href=\"#X086672N00003\">one copy</a> has length \\(\\ell(W)\\). Thus</p><div class=\"formula\">\\[(N-1)^dF(c)\\le\\ell(W)\\le\\sum_{p\\in B_N}F(p)\\le N^dF(a).\\]</div><p>Divide by \\(N^d\\). Bernoulli's inequality gives \\(1-d/N\\le(1-1/N)^d\\), so \\(F(c)-F(a)\\le(d/N)F(c)\\) by nonnegativity. The component has mass one and hence <a href=\"#X085468N00024\">length at most the target size</a>, proving the bound.</p>"
+  },
+  {
+    "id": "X088691N00006",
+    "start": 95,
+    "end": 111,
+    "name": "JetModuleSystems.UltrafilterModuleSystem.grid",
+    "kind": "Theorem",
+    "title": "A grid test for simultaneous matrix inclusions",
+    "body": "<p>In an <a href=\"#X083144N00006\">ultrafilter module system</a> over fields \\(k_j\\) of characteristic zero, let \\(x\\) be a filtration on \\(I\\), \\(\\theta\\) an <a href=\"#X083144N00013\">admissible</a> square sequence on \\(I\\), and \\(y=T_\\theta x\\). For each \\(j\\) let \\(t_{j,v}\\) be square matrices on \\(I_j\\) indexed by a finite set \\(V_j\\). Let \\(N_j&gt;0\\) be integers with \\(|V_j|/N_j\\to0\\) along the ultrafilter. Suppose for every selection \\(a_j\\in\\{0,\\ldots,N_j-1\\}^{V_j}\\) one can choose \\(m_j\\in\\mathbf N\\) so that</p><div class=\"formula\">\\[u_j=m_j\\theta_j+\\sum_v a_{j,v}t_{j,v}\\]</div><p>is an admissible sequence with \\(T_u x=y\\). Then the sets \\(\\{t_{j,v}:v\\in V_j\\}\\) <a href=\"#X087992N00008\">simultaneously carry</a> \\(x\\) into \\(y\\).</p>",
+    "proof": "<p>By the <a href=\"#X117602N00003\">selection criterion</a> it suffices to treat any \\(B_j=\\sum_v c_{j,v}t_{j,v}\\) in the spans, with unrestricted coefficients in \\(k_j\\). At a fixed level \\(r\\), choose representatives \\([s]=x(r)\\), \\([w]=y(r)\\). Apply the <a href=\"#X088691N00005\">finite grid estimate</a> to \\(s_j,w_j\\) to select \\(a_j\\) at every index and choose \\(u,m\\) as in the hypothesis. Both \\(u,\\theta\\) <a href=\"#X087992N00023\">carry</a> \\(x\\) into \\(y\\). By <a href=\"#X087992N00020\">scalar multiplication</a> and <a href=\"#X087992N00019\">addition</a>, \\(D_j=u_j-m_j\\theta_j\\) does too.</p><p>Use the <a href=\"#X087992N00014\">lower representative test</a> with reflexive transfer to get \\([Ds]\\le[w]\\). The grid comparison gives</p><div class=\"formula\">\\[0\\le\\ell(B_js_j\\vee w_j)-\\ell(w_j)\\le\\ell(D_js_j\\vee w_j)-\\ell(w_j)+|V_j|\\,|I_j|/N_j.\\]</div><p>By <a href=\"#X085468N00042\">class order</a> the first difference on the right is negligible for \\(I\\), and the last term is negligible by the limit hypothesis. Thus \\([Bs]\\le[w]\\). This holds for an appropriate \\(s\\) at each level, proving the claim by the <a href=\"#X087992N00013\">upper representative test</a>.</p>"
+  }
+]
