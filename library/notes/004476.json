@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X004476N00001",
+    "start": 14,
+    "end": 23,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.mvPolynomial_eq_of_forall_eval_intCast_eq",
+    "kind": "Theorem",
+    "title": "Integer evaluations determine a polynomial",
+    "body": "<p>Let \\(R\\) be a characteristic-zero domain and \\(I\\) any set. If \\(P,Q\\in R[X_i\\mid i\\in I]\\) have equal values on every integer tuple in \\(\\mathbf Z^I\\), then \\(P=Q\\).</p>",
+    "proof": "<p>Only finitely many variables occur. The integers have infinite image in \\(R\\), so fixing integer values for all but one variable gives a polynomial difference with infinitely many roots, hence zero. Its coefficients vanish on all remaining integer tuples. Induct on the number of variables, starting with constants.</p>"
+  },
+  {
+    "id": "X004476N00002",
+    "start": 25,
+    "end": 40,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.eval_mul_of_isHomogeneous",
+    "kind": "Theorem",
+    "title": "Scaling a homogeneous polynomial",
+    "body": "<p>For a homogeneous polynomial \\(P\\) of degree \\(n\\) over a commutative ring \\(R\\), \\(P(tx)=t^n P(x)\\) for every scalar \\(t\\in R\\) and tuple \\(x\\) in \\(R\\).</p>",
+    "proof": "<p>In each nonzero monomial with exponents \\(a_i\\) the factor from scaling is \\(\\prod_i t^{a_i}=t^{\\sum_i a_i}=t^n\\). Sum over the finite support.</p>"
+  },
+  {
+    "id": "X004476N00003",
+    "start": 47,
+    "end": 48,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.LinePoly",
+    "kind": "Definition",
+    "title": "Bounded polynomial degree on lines",
+    "body": "<p>For an abelian group \\(M\\), a field \\(R\\), \\(f:M\\to R\\) and \\(d\\ge0\\), say that \\(f\\) has degree at most \\(d\\) on integral lines if for all \\(x,y\\in M\\) there exists \\(p\\in R[T]\\) of degree at most \\(d\\) such that \\(f(nx+y)=p(n)\\) for every \\(n\\in\\mathbf Z\\). The bound is uniform while the polynomial may depend on the line.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004476N00004",
+    "start": 50,
+    "end": 55,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.LinePoly.shift",
+    "kind": "Theorem",
+    "title": "Translating the base point",
+    "body": "<p>If \\(f:M\\to R\\) has <a href=\"#X004476N00003\">bounded degree on integral lines</a> with bound \\(d\\), so does \\(y\\mapsto f(a+y)\\) for every \\(a\\in M\\).</p>",
+    "proof": "<p>Use the polynomial for direction \\(x\\) and base point \\(a+y\\), since \\(a+(nx+y)=nx+(a+y)\\).</p>"
+  },
+  {
+    "id": "X004476N00005",
+    "start": 59,
+    "end": 107,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.exists_mvPolynomial_fin",
+    "kind": "Theorem",
+    "title": "Interpolation in finitely many ordered directions",
+    "body": "<p>Let \\(M\\) be an abelian group and \\(R\\) a characteristic-zero field. Suppose \\(f:M\\to R\\) has <a href=\"#X004476N00003\">degree bounded on integral lines</a> by \\(d\\). For \\(e_1,\\ldots,e_m\\in M\\) there is \\(P\\in R[X_1,\\ldots,X_m]\\) with \\(P(c)=f(\\sum_i c_i e_i)\\) for every \\(c\\in\\mathbf Z^m\\).</p>",
+    "proof": "<p>Induct on \\(m\\). For zero directions take \\(f(0)\\). Otherwise, for \\(j=0,\\ldots,d\\), the <a href=\"#X004476N00004\">shifted function</a> \\(y\\mapsto f(je_1+y)\\) gives by induction a polynomial \\(Q_j\\) for the remaining directions. Take \\(P=\\sum_j L_j(X_1)Q_j\\) with the Lagrange basis for these distinct nodes. Fixing the remaining coordinates gives \\(y=\\sum_{i&gt;1} c_i e_i\\). The polynomial for \\(f(ne_1+y)\\) has degree at most \\(d\\) and takes the values \\(Q_j\\) at the nodes, so interpolation gives precisely its value at \\(c_1\\).</p>"
+  },
+  {
+    "id": "X004476N00006",
+    "start": 109,
+    "end": 183,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.exists_mvPolynomial_totalDegree_le",
+    "kind": "Theorem",
+    "title": "Bounding the total degree by dilation",
+    "body": "<p>Let \\(M\\) be an abelian group and \\(R\\) a characteristic-zero field. Suppose \\(f:M\\to R\\) has <a href=\"#X004476N00003\">degree bounded on integral lines</a> by \\(d\\). For a finite family \\((e_i)_{i\\in I}\\) in \\(M\\), suppose a polynomial \\(Q\\) represents \\(c\\mapsto f(\\sum_i c_i e_i)\\) on integer tuples. Then there exists \\(P\\in R[X_i\\mid i\\in I]\\) of total degree at most \\(d\\) satisfying \\(P(c)=f(\\sum_i c_i e_i)\\) for every \\(c\\in\\mathbf Z^I\\).</p>",
+    "proof": "<p>Decompose \\(Q=\\sum_j Q_j\\) into homogeneous parts. For each integer tuple \\(c\\), <a href=\"#X004476N00002\">scaling</a> shows \\(\\sum_j Q_j(c)n^j=Q(nc)=f(n\\sum_i c_i e_i)\\). Thus \\(\\sum_j Q_j(c)T^j\\) agrees on infinitely many integers with the line polynomial at base point zero. It has degree at most \\(d\\), so \\(Q_j(c)=0\\) for all \\(j&gt;d\\). <a href=\"#X004476N00001\">Integer evaluation</a> forces these \\(Q_j\\) to vanish. The sum through \\(d\\) gives the required polynomial.</p>"
+  },
+  {
+    "id": "X004476N00007",
+    "start": 185,
+    "end": 200,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.MvPolynomialIntegerValues.exists_mvPolynomial_totalDegree_le_of_linePoly",
+    "kind": "Theorem",
+    "title": "Polynomial representation in any finite family",
+    "body": "<p>Let \\(M\\) be an abelian group and \\(R\\) a characteristic-zero field. Suppose \\(f:M\\to R\\) has <a href=\"#X004476N00003\">degree bounded on integral lines</a> by \\(d\\). For a finite family \\((e_i)_{i\\in I}\\) in \\(M\\), there exists \\(P\\in R[X_i\\mid i\\in I]\\) of total degree at most \\(d\\) satisfying \\(P(c)=f(\\sum_i c_i e_i)\\) for every \\(c\\in\\mathbf Z^I\\).</p>",
+    "proof": "<p>Enumerate \\(I\\), apply <a href=\"#X004476N00005\">interpolation</a>, and rename its variables by the inverse enumeration. Evaluation on \\(c\\) then uses exactly the reindexed sum \\(\\sum_i c_i e_i\\). The <a href=\"#X004476N00006\">dilation argument</a> gives the stated total degree.</p>"
+  },
+  {
+    "id": "X004476N00008",
+    "start": 206,
+    "end": 213,
+    "name": "FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.solution",
+    "kind": "Theorem",
+    "title": "Passing from integral lines to many variables",
+    "body": "<p>Let \\(M\\) be abelian, \\(R\\) a characteristic-zero field and \\(f:M\\to R\\). Assume that for every \\(x,y\\in M\\) some \\(p\\in R[T]\\) of degree at most \\(d\\) satisfies \\(f(nx+y)=p(n)\\) for all integers \\(n\\). For a finite family \\((e_i)_{i\\in I}\\) in \\(M\\), there exists \\(P\\in R[X_i\\mid i\\in I]\\) of total degree at most \\(d\\) satisfying \\(P(c)=f(\\sum_i c_i e_i)\\) for every \\(c\\in\\mathbf Z^I\\).</p>",
+    "proof": "<p>The hypothesis is precisely the <a href=\"#X004476N00003\">line condition</a>, so <a href=\"#X004476N00007\">finite-family representation</a> applies to the specified directions.</p>"
+  },
+  {
+    "id": "X004476N00009",
+    "start": 221,
+    "end": 227,
+    "name": "AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add",
+    "kind": "Theorem",
+    "title": "A total degree criterion from integral lines",
+    "body": "<p>Let \\(M\\) be abelian, \\(R\\) a characteristic-zero field and \\(f:M\\to R\\). Assume that for every \\(x,y\\in M\\) some \\(p\\in R[T]\\) of degree at most \\(d\\) satisfies \\(f(nx+y)=p(n)\\) for all integers \\(n\\). For a finite family \\((e_i)_{i\\in I}\\) in \\(M\\), there exists \\(P\\in R[X_i\\mid i\\in I]\\) of total degree at most \\(d\\) satisfying \\(P(c)=f(\\sum_i c_i e_i)\\) for every \\(c\\in\\mathbf Z^I\\).</p>",
+    "proof": "<p>Apply <a href=\"#X004476N00008\">multivariable representation</a> to \\(f,d\\) and this finite family. The directions require no independence.</p>"
+  }
+]
