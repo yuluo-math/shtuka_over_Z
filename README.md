@@ -38,7 +38,7 @@ cd shtuka_over_Z
 python3 -B tools/queue.py --stats
 python3 -B tools/queue.py --limit 10
 python3 -B tools/queue.py --section 2.2.1 --limit 5 --json
-python3 -B tools/queue.py --section 2.2.1 --subsections 1641-1643 --json
+python3 -B tools/queue.py --section 2.2.1 --subsections 1801-1803 --json
 python3 -B tools/queue.py --section 2.2.1 --subsections 46 --inventory
 ~~~
 
