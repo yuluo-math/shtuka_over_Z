@@ -1,0 +1,552 @@
+[
+  {
+    "id": "X075958N00001",
+    "start": 16,
+    "end": 16,
+    "name": "GaussianVarieties.Integral.asOp",
+    "kind": "Definition",
+    "title": "From unary maps to operators",
+    "body": "<p>Assume the <a href=\"#X047169N00001\">ground data</a>. Let \\(U(L)\\) denote the ring of unary maps on \\(L\\). Define the ring isomorphism \\(a:U(L)\\xrightarrow{\\sim}\\operatorname{Op}(L)\\) by taking the inverse of the <a href=\"#X047169N00007\">mirror operator equivalence</a> and then passing to the underlying operator. Its inverse \\(u\\) is the <a href=\"#X061967N00032\">unary map of an operator</a>.</p>",
+    "proof": "<p>Both constructions keep the same function on a singleton coordinate and the same graph, so are mutually inverse. Addition is pointwise. Multiplication is reversed by the <a href=\"#X047614N00014\">mirror equivalence</a> and reversed again on leaving the opposite ring. Thus \\(a\\) preserves products.</p>"
+  },
+  {
+    "id": "X075958N00002",
+    "start": 17,
+    "end": 17,
+    "name": "GaussianVarieties.Integral.asMap_asOp",
+    "kind": "Theorem",
+    "title": "Returning to the unary map",
+    "body": "<p>For every unary map \\(f\\) on \\(L\\), the <a href=\"#X075958N00001\">operator conversion</a> satisfies \\(u(a(f))=f\\).</p>",
+    "proof": "<p>Apply the inverse isomorphism to the image of \\(f\\). The resulting function evaluates the same singleton coordinate and returns \\(f\\) there.</p>"
+  },
+  {
+    "id": "X075958N00003",
+    "start": 18,
+    "end": 18,
+    "name": "GaussianVarieties.Integral.graph_asOp",
+    "kind": "Theorem",
+    "title": "Graph of the converted operator",
+    "body": "<p>For every unary map \\(f\\), \\(\\operatorname{graph}(a(f))=\\operatorname{graph}(f)\\).</p>",
+    "proof": "<p>The <a href=\"#X061967N00034\">unary map associated to an operator has its graph</a>. Apply this to \\(a(f)\\) and use <a href=\"#X075958N00002\">the inverse identity</a>.</p>"
+  },
+  {
+    "id": "X075958N00004",
+    "start": 20,
+    "end": 22,
+    "name": "GaussianVarieties.Ground.ActsAt.mem",
+    "kind": "Theorem",
+    "title": "Integral operators from frame actions",
+    "body": "<p>Let \\(O\\subseteq\\overline{\\mathbb Q}\\) be a subring and \\(v\\) a place at which the <a href=\"#X047169N00017\">row action is integral over</a> \\(O\\). If \\(H\\) is a frame of any width and \\(A\\) a family of matrices with admissible entries in \\(O\\) at every index, then \\(a(H(A))\\) belongs to the <a href=\"#X061967N00035\">integral operator ring</a> \\(S_v\\subseteq\\operatorname{Op}(L)\\).</p>",
+    "proof": "<p>Apply row integrality to the transpose family, which is admissible and satisfies the required eventual membership condition. By <a href=\"#X047614N00024\">the row formula</a> this yields a value for \\(H(A)\\). Its <a href=\"#X048014N00022\">pole rank vanishes</a>. Admissibility gives a size bound for the entries, hence a morphism bound for the frame action and the bundle condition on its graph. The <a href=\"#X061967N00017\">zero pole criterion</a> gives integrality, using <a href=\"#X075958N00002\">the inverse identity</a>.</p>"
+  },
+  {
+    "id": "X075958N00005",
+    "start": 25,
+    "end": 26,
+    "name": "GaussianVarieties.Integral.exists_smul",
+    "kind": "Theorem",
+    "title": "Realizing a copy by a permutation",
+    "body": "<p>For any operator field \\(R\\), any embedding \\(e\\) of the site set into itself and \\(x\\in R\\), there is a site permutation \\(g\\) with \\(\\operatorname{copy}_e(x)=gx\\), where <a href=\"#X048034N00008\">copying</a> transports the operator along \\(e\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X015805N00019\">countable support</a> \\(T\\) of \\(x\\). The restriction of \\(e\\) to \\(T\\) is injective and <a href=\"#X013465N00002\">extends to a permutation</a> \\(g\\). Agreement on the support gives the <a href=\"#X048034N00010\">copy formula</a>.</p>"
+  },
+  {
+    "id": "X075958N00006",
+    "start": 29,
+    "end": 32,
+    "name": "GaussianVarieties.Integral.copy_copy",
+    "kind": "Theorem",
+    "title": "Successive copies of an operator",
+    "body": "<p>For every operator field \\(R\\), site embeddings \\(e,f\\) and \\(x\\in R\\), \\(\\operatorname{copy}_f(\\operatorname{copy}_e(x))=\\operatorname{copy}_{f\\circ e}(x)\\).</p>",
+    "proof": "<p>Choose a <a href=\"#X015805N00019\">countable support</a> \\(T\\) of \\(x\\) and <a href=\"#X013465N00002\">extend</a> \\(e|_T\\) to a permutation \\(g\\). Now \\(gT\\) supports \\(gx\\) and is countable. Extend \\(f|_{gT}\\) to a permutation \\(h\\). By the <a href=\"#X048034N00010\">support formula</a> the left side is \\(h(gx)=(hg)x\\). On \\(T\\), \\(hg\\) equals \\(f\\circ e\\), giving the right side.</p>"
+  },
+  {
+    "id": "X075958N00007",
+    "start": 34,
+    "end": 35,
+    "name": "GaussianVarieties.Integral.copy",
+    "kind": "Definition",
+    "title": "Copying in the integral ring",
+    "body": "<p>For a site embedding \\(e\\) and place \\(v\\), define \\(C_e:S_v\\to S_v\\) as the restriction of the <a href=\"#X048034N00008\">copy homomorphism</a> to the <a href=\"#X061967N00035\">integral operator ring</a>. This is a \\(\\overline{\\mathbb Q}\\)-algebra endomorphism.</p>",
+    "proof": "<p>Each copy of an integral element is a <a href=\"#X075958N00005\">permutation translate</a> of that element, so remains integral by site symmetry of \\(S_v\\). The restricted ring homomorphism fixes the algebraic scalar operators because copying fixes scalars.</p>"
+  },
+  {
+    "id": "X075958N00008",
+    "start": 37,
+    "end": 37,
+    "name": "GaussianVarieties.Integral.coe_copy",
+    "kind": "Theorem",
+    "title": "Underlying operator of an integral copy",
+    "body": "<p>For \\(x\\in S_v\\) and any site embedding \\(e\\), the underlying operator of \\(C_e(x)\\) is \\(\\operatorname{copy}_e(x)\\), taking \\(x\\) on the right in \\(\\operatorname{Op}(L)\\).</p>",
+    "proof": "<p>The <a href=\"#X075958N00007\">restricted endomorphism</a> uses exactly this operator and adds only its integrality property.</p>"
+  },
+  {
+    "id": "X075958N00009",
+    "start": 42,
+    "end": 43,
+    "name": "GaussianVarieties.Integral.Word.small",
+    "kind": "Definition",
+    "title": "Small integral matrices on a word",
+    "body": "<p>For a <a href=\"#X063393N00011\">word</a> \\(W\\) with finite index sets \\(W_i\\), let \\(S(W)\\subseteq\\prod_i M_{W_i}(\\mathbb Z)\\) consist of families whose entrywise images in \\(\\mathbb Q\\) are <a href=\"#X029350N00008\">admissible</a>. We use its subring structure to form operator actions.</p>",
+    "proof": "<p>The maps to rational matrices form a ring homomorphism into the product. Admissibility is stable under addition and negation, contains zero and one, and is stable under multiplication because the sizes \\(|W_i|\\) have the polynomial bound of a word. Taking the inverse image gives the asserted subring.</p>"
+  },
+  {
+    "id": "X075958N00010",
+    "start": 45,
+    "end": 47,
+    "name": "GaussianVarieties.Integral.Word.mem_small",
+    "kind": "Theorem",
+    "title": "The growth criterion for small matrices",
+    "body": "<p>For an integer matrix family \\(A\\) on \\(W\\), <a href=\"#X075958N00009\">membership in</a> \\(S(W)\\) is equivalent to the existence of \\(C\\in\\mathbb R\\) such that eventually along \\(\\mathcal U\\), \\(|A_i(p,q)|\\le\\exp(CN_i)\\) for every pair \\(p,q\\).</p>",
+    "proof": "<p>For the forward implication use the archimedean component of the admissibility bound on rational entries. Conversely the entries are integral over \\(\\mathbb Z\\), with house equal to their ordinary absolute value. The <a href=\"#X030867N00070\">integral entry bound</a> supplies admissibility, since all finite absolute values are at most one.</p>"
+  },
+  {
+    "id": "X075958N00011",
+    "start": 49,
+    "end": 49,
+    "name": "GaussianVarieties.Integral.Word.op",
+    "kind": "Definition",
+    "title": "The operator of a word matrix",
+    "body": "<p>For \\(A\\in S(W)\\) let \\(T_W(A)\\in\\operatorname{Op}(L)\\) be \\(a\\) applied to the <a href=\"#X027778N00009\">rational action</a> on the kernel of the chart of \\(W\\) with matrix family \\(A_{\\mathbb Q}\\), obtained by casting entries to rationals. This converts small integral matrices into unary operators.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00012",
+    "start": 52,
+    "end": 53,
+    "name": "GaussianVarieties.Integral.Word.act_eq",
+    "kind": "Theorem",
+    "title": "Entrywise agreement of rational chart actions",
+    "body": "<p>Suppose \\(A_i\\in M_{W_i}(\\mathbb Z)\\) and \\(B_i\\in M_{W_i}(\\mathbb Q)\\) agree entrywise after casting \\(A_i\\) to rationals at every index. The rational action on the chart kernel of \\(A_{\\mathbb Q}\\) equals that on the chart kernel of \\(B\\).</p>",
+    "proof": "<p>Entrywise agreement gives equality of the two families by extensionality. Apply the chart kernel construction and then the action to that equality.</p>"
+  },
+  {
+    "id": "X075958N00013",
+    "start": 55,
+    "end": 55,
+    "name": "GaussianVarieties.Integral.Word.lies",
+    "kind": "Theorem",
+    "title": "Site support of a word operator",
+    "body": "<p>For \\(A\\in S(W)\\), the <a href=\"#X075958N00011\">operator</a> \\(T_W(A)\\) is supported on the sites of the chart of \\(W\\).</p>",
+    "proof": "<p>The rational family is admissible by <a href=\"#X075958N00009\">smallness</a>. Its <a href=\"#X029349N00013\">chart action has graph supported on the chart sites</a>. <a href=\"#X075958N00003\">Conversion preserves the graph</a>, so the support criterion for operators yields the assertion.</p>"
+  },
+  {
+    "id": "X075958N00014",
+    "start": 57,
+    "end": 57,
+    "name": "GaussianVarieties.Integral.Word.op_one",
+    "kind": "Theorem",
+    "title": "The unit matrix acts as identity",
+    "body": "<p>For every word \\(W\\), \\(T_W(1)=1\\).</p>",
+    "proof": "<p>The identity family casts to the rational identity family. The fullness condition of the <a href=\"#X063393N00011\">word</a> says its chart kernel acts as the identity. The <a href=\"#X075958N00001\">ring isomorphism</a> takes this to the identity operator.</p>"
+  },
+  {
+    "id": "X075958N00015",
+    "start": 60,
+    "end": 60,
+    "name": "GaussianVarieties.Integral.Word.tens",
+    "kind": "Definition",
+    "title": "Small matrices on a concatenation",
+    "body": "<p>For \\(A\\in S(W)\\) and \\(B\\in S(V)\\) define \\(A\\boxtimes B\\in S(WV)\\) on the <a href=\"#X063393N00020\">concatenated word</a> by \\((A\\boxtimes B)_i=A_i\\otimes B_i\\), the Kronecker product.</p>",
+    "proof": "<p>Taking Kronecker products preserves admissibility of the two rational matrix families. Casting integral entries commutes with their products, so this rational family is exactly the cast of \\(A\\boxtimes B\\). Thus it is <a href=\"#X075958N00009\">small</a>.</p>"
+  },
+  {
+    "id": "X075958N00016",
+    "start": 62,
+    "end": 66,
+    "name": "GaussianVarieties.Integral.Word.op_tens",
+    "kind": "Theorem",
+    "title": "Action of the tensor of two word matrices",
+    "body": "<p>Let \\(e_W\\) be the <a href=\"#X063393N00003\">site embedding</a> applying the <a href=\"#X063393N00006\">skip</a> by the multiplicities of \\(W\\) on slots and the identity on spare sites. For \\(A\\in S(W)\\), \\(B\\in S(V)\\),</p><div class=\"formula\">\\[T_{WV}(A\\boxtimes B)=T_W(A)\\operatorname{copy}_{e_W}(T_V(B)).\\]</div>",
+    "proof": "<p>The <a href=\"#X075958N00013\">support of</a> \\(T_V(B)\\) lies in the chart sites of \\(V\\), on which the <a href=\"#X063393N00016\">separating permutation</a> equals \\(e_W\\). By the <a href=\"#X048034N00010\">copy formula</a> we can use this permutation for the second factor. Its action gives the operator of the moved chart by <a href=\"#X027778N00009\">equivariance of the rational action</a>, <a href=\"#X075958N00003\">graph compatibility</a> and injectivity of operator graphs. The moved chart is <a href=\"#X063393N00018\">disjoint from the first</a>. The tensor identity for <a href=\"#X027778N00009\">matrix actions</a> now gives the product formula, since the word product uses this tensor chart and <a href=\"#X075958N00012\">casting commutes entrywise</a> with the Kronecker product.</p>"
+  },
+  {
+    "id": "X075958N00017",
+    "start": 68,
+    "end": 79,
+    "name": "GaussianVarieties.Integral.Word.op_mem",
+    "kind": "Theorem",
+    "title": "Integrality of the word action",
+    "body": "<p>Suppose the <a href=\"#X047169N00017\">row action at</a> \\(v\\) is integral over the <a href=\"#X047169N00002\">ring</a> \\(O_D\\) of elements integral over \\(\\mathbb Z[D^{-1}]\\). For every word \\(W\\) and \\(A\\in S(W)\\), \\(T_W(A)\\in S_v\\).</p>",
+    "proof": "<p>Append the <a href=\"#X063393N00014\">single letter</a> of ground width \\(N\\) to form \\(V\\). Then \\(|V_i|\\ge N_i\\), by fixing any head of \\(W\\) and varying the last index. Such a head comes from the configuration of zero coordinates since every width is positive. Thus \\(|V_i|\\) is positive and diverges, and the polynomial bound for \\(V\\) makes it a width.</p><p>Reindex the chart of \\(V\\) by bijections from the standard finite sets of these sizes to \\(V_i\\). Reindexing matrices by the same bijections in both arguments leaves their chart kernels unchanged, because the embedded configurations at corresponding indices agree. In particular the chart remains full and therefore <a href=\"#X045527N00004\">comes from a frame</a>. Take the reindexed matrix \\(A\\boxtimes1\\). It is <a href=\"#X075958N00015\">small</a> before reindexing and its rational admissibility persists under taking submatrices. Extending scalars gives admissible entries in \\(O_D\\) because all entries are integers.</p><p>Apply <a href=\"#X075958N00004\">integrality of frame actions</a> to this frame. On rational matrices its action agrees with the rational chart action, so undoing the reindexing gives \\(T_V(A\\boxtimes1)\\in S_v\\). By the <a href=\"#X075958N00016\">tensor formula</a> and <a href=\"#X075958N00014\">unit identity</a> this is \\(T_W(A)\\).</p>"
+  },
+  {
+    "id": "X075958N00018",
+    "start": 81,
+    "end": 83,
+    "name": "GaussianVarieties.Integral.Word.hom",
+    "kind": "Definition",
+    "title": "The word homomorphism to integral operators",
+    "body": "<p>Under the <a href=\"#X075958N00017\">row integrality hypothesis</a> define \\(h_W:S(W)\\to S_v\\) by \\(h_W(A)=T_W(A)\\). This is a unital ring homomorphism.</p>",
+    "proof": "<p>The <a href=\"#X075958N00017\">integrality theorem</a> gives the claimed codomain. Rational casting respects entrywise sums and matrix products by the finite sum formula. The <a href=\"#X027778N00009\">action axioms</a> for admissible matrices give additivity and multiplicativity, preserved by <a href=\"#X075958N00001\">conversion to operators</a>. The <a href=\"#X075958N00014\">unit identity</a> completes the proof.</p>"
+  },
+  {
+    "id": "X075958N00019",
+    "start": 85,
+    "end": 87,
+    "name": "GaussianVarieties.Integral.Word.frame_mul",
+    "kind": "Theorem",
+    "title": "Composing word frames",
+    "body": "<p>Let \\(O\\) be a \\(\\overline{\\mathbb Q}\\)-algebra and \\(f,g\\) algebra endomorphisms of \\(O\\). Write \\(F_W(f)\\) for the <a href=\"#X063393N00021\">word frame</a> with shift \\(f\\). Then \\(F_W(f)F_V(g)=F_{WV}(f\\circ g)\\) under <a href=\"#X003661N00003\">frame multiplication</a>.</p>",
+    "proof": "<p>Both frames read the head of \\(W\\) and then the head of \\(V\\) on its remaining configuration. On a slot \\((Q,j)\\) the two tails change the coordinate to \\(j+n_V(Q)+n_W(Q)=j+(n_W(Q)+n_V(Q))\\), the tail for the concatenation. The shift of the product is \\(f\\circ g\\) by definition.</p>"
+  },
+  {
+    "id": "X075958N00020",
+    "start": 89,
+    "end": 90,
+    "name": "GaussianVarieties.Integral.Word.ker_mul",
+    "kind": "Theorem",
+    "title": "Kernels on a product of word frames",
+    "body": "<p>For \\(W,V,f,g\\) as in <a href=\"#X075958N00019\">frame composition</a> and any matrix family \\(A\\) on the paired indices with entries in a set with zero, the <a href=\"#X003661N00005\">configuration kernel</a> for \\(F_W(f)F_V(g)\\) is that for \\(F_{WV}(\\mathrm{id})\\).</p>",
+    "proof": "<p>By <a href=\"#X075958N00019\">frame composition</a> the product is \\(F_{WV}(f\\circ g)\\). The kernel uses the entry at the two heads if the tails coincide and zero otherwise. Neither rule uses the shift, so it can be replaced by the identity.</p>"
+  },
+  {
+    "id": "X075958N00021",
+    "start": 92,
+    "end": 96,
+    "name": "GaussianVarieties.Integral.Word.op_congr",
+    "kind": "Theorem",
+    "title": "Independence of the word presentation",
+    "body": "<p>Let \\(A\\in S(W)\\), \\(B\\in S(V)\\). If their configuration kernels in the frames \\(F_W(\\mathrm{id})\\), \\(F_V(\\mathrm{id})\\) are equal, then \\(T_W(A)=T_V(B)\\).</p>",
+    "proof": "<p>Pad \\(A\\) by the identity on \\(V\\), and \\(B\\) by the identity on \\(W\\). For either padding, the <a href=\"#X003661N00007\">Kronecker kernel formula</a> and <a href=\"#X075958N00020\">product kernel identity</a> give the original configuration kernel. This remains true after casting to rationals, since the kernel is obtained by choosing an entry or zero.</p><p>The words \\(WV\\) and \\(VW\\) have equal multiplicities by commutativity of addition. The hypothesis gives equal rational configuration kernels for the padded matrices, hence <a href=\"#X063393N00022\">equal chart kernels</a>. Applying the rational action and conversion gives equal padded operators. By <a href=\"#X075958N00016\">tensor compatibility</a> and <a href=\"#X075958N00014\">the unit formula</a>, these are the original operators.</p>"
+  },
+  {
+    "id": "X075958N00022",
+    "start": 100,
+    "end": 101,
+    "name": "GaussianVarieties.Integral.tail_pure",
+    "kind": "Theorem",
+    "title": "A zero or one tail for fixed operators",
+    "body": "<p>Write \\(T_v(x,t)\\) for the <a href=\"#X015814N00013\">tail</a> at \\(v,t\\) of the <a href=\"#X061967N00007\">image sheaf</a> of \\(u(x)\\). If \\(x\\in\\operatorname{Op}(L)\\) is fixed by every site permutation, then \\(T_v(x,t)\\in\\{0,1\\}\\) for every real \\(t\\).</p>",
+    "proof": "<p>A fixed operator is supported on the empty set and hence independent of itself. Its image sheaf is therefore <a href=\"#X061967N00043\">apart from itself</a>. The <a href=\"#X027761N00016\">tail of a join</a> of apart sheaves is the product of their tails. Joining this sheaf with itself leaves it unchanged, so \\(T_v(x,t)=T_v(x,t)^2\\), giving the two alternatives.</p>"
+  },
+  {
+    "id": "X075958N00023",
+    "start": 103,
+    "end": 110,
+    "name": "GaussianVarieties.Integral.tail_pow",
+    "kind": "Theorem",
+    "title": "Tails of positive powers",
+    "body": "<p>If \\(x\\in S_v\\) is fixed by every site permutation, then for every \\(t\\ge0\\) and \\(n\\in\\mathbb N\\) the <a href=\"#X075958N00022\">image tails</a> satisfy \\(T_v(x^{n+1},(n+1)t)=T_v(x,t)\\).</p>",
+    "proof": "<p>For \\(n=0\\) this is the original tail. Suppose the equality holds at \\(n\\) and put \\(a=T_v(x,t)\\). The two operators \\(x^{n+1}\\) and \\(x\\) are integral and independent because \\(x\\) is fixed. Apply the <a href=\"#X061967N00046\">product tail bounds</a> at \\((n+1)t,t\\). The next tail lies between \\(a^2\\) and \\(2a\\). By <a href=\"#X075958N00022\">purity</a> either \\(a=0\\), forcing zero, or \\(a=1\\), forcing one by the <a href=\"#X018161N00017\">upper bound for unary tails</a>. This proves the induction.</p>"
+  },
+  {
+    "id": "X075958N00024",
+    "start": 112,
+    "end": 119,
+    "name": "GaussianVarieties.Integral.Root",
+    "kind": "Definition",
+    "title": "Root data at a place",
+    "body": "<p>For \\(D\\in\\mathbb N\\) and a place \\(v\\), root data \\(\\rho\\) consist of a sequence \\(m_i\\in\\mathbb N\\) on the ground scale with \\(m_i&gt;0\\) and \\(\\gcd(D,m_i)=1\\) for every \\(i\\), and \\(m_i\\le e^{CN_i}\\) eventually along the scale ultrafilter for some \\(C\\in\\mathbb R\\). Require <a href=\"#X047169N00017\">row integrality</a> over \\(O_D\\) at \\(v\\). For \\(x=a(\\operatorname{num}(m))\\), the operator of the scalar action, require also</p><div class=\"formula\">\\[T_v(x,0)&gt;0,\\qquad T_v(x,t)&lt;1\\ \\text{for some }t\\ge0.\\]</div><p>These <a href=\"#X075958N00022\">tail conditions</a> will control powers of the scalar in the integral ring.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00025",
+    "start": 124,
+    "end": 124,
+    "name": "GaussianVarieties.Integral.Root.adm",
+    "kind": "Theorem",
+    "title": "Admissibility of the root integers",
+    "body": "<p>For <a href=\"#X075958N00024\">root data</a> \\(\\rho\\), the sequence \\(i\\mapsto m_i\\) regarded in \\(\\overline{\\mathbb Q}\\) is <a href=\"#X042689N00001\">admissible</a>.</p>",
+    "proof": "<p>Use the exponential bound in the root data. The nonnegative integers have absolute value \\(m_i\\) at infinity and at most one at finite places, so their rational integer representatives satisfy the required bounds, with the exponent supported at infinity.</p>"
+  },
+  {
+    "id": "X075958N00026",
+    "start": 126,
+    "end": 126,
+    "name": "GaussianVarieties.Integral.Root.π",
+    "kind": "Definition",
+    "title": "The integral root operator",
+    "body": "<p>Fix <a href=\"#X075958N00024\">root data</a> \\(\\rho\\) for \\(D,v\\), with scalar sequence \\(m_i\\). Define \\(\\pi=a(\\operatorname{num}(m))\\) in the <a href=\"#X061967N00035\">integral operator ring</a> \\(S_v\\).</p>",
+    "proof": "<p>The <a href=\"#X075958N00025\">admissible sequence</a> gives admissible scalar matrices \\(m_i1\\). Their entries, zero or \\(m_i\\), all belong to \\(O_D\\). The row action condition in the root data and <a href=\"#X075958N00004\">integrality of frame actions</a> put this operator in \\(S_v\\).</p>"
+  },
+  {
+    "id": "X075958N00027",
+    "start": 128,
+    "end": 128,
+    "name": "GaussianVarieties.Integral.Root.fixed",
+    "kind": "Theorem",
+    "title": "Permutation invariance of the root",
+    "body": "<p>Every site permutation \\(g\\) fixes the underlying operator of <a href=\"#X075958N00026\">the root</a> \\(\\pi\\).</p>",
+    "proof": "<p>The scalar sequence is <a href=\"#X075958N00025\">admissible</a>, so its frame action has <a href=\"#X046105N00011\">graph supported on the empty set</a>. The <a href=\"#X075958N00003\">converted operator</a> has the same graph. Its support is thus empty, and every permutation fixes it.</p>"
+  },
+  {
+    "id": "X075958N00028",
+    "start": 129,
+    "end": 129,
+    "name": "GaussianVarieties.Integral.Root.indep",
+    "kind": "Theorem",
+    "title": "Independence of powers of the root",
+    "body": "<p>For every \\(n\\in\\mathbb N\\) and every \\(x\\in\\operatorname{Op}(L)\\), the graphs of \\(\\pi^n\\) and \\(x\\) are independent.</p>",
+    "proof": "<p>By <a href=\"#X075958N00027\">permutation invariance</a> every permutation fixes \\(\\pi^n\\). Hence \\(\\pi^n\\) has empty support and is apart from \\(x\\). The <a href=\"#X027750N00058\">graph criterion</a> gives independence.</p>"
+  },
+  {
+    "id": "X075958N00029",
+    "start": 130,
+    "end": 130,
+    "name": "GaussianVarieties.Integral.Root.copy_π",
+    "kind": "Theorem",
+    "title": "Copies preserve the root",
+    "body": "<p>For every embedding \\(e\\) of the sites into themselves, the <a href=\"#X075958N00007\">integral copy map</a> satisfies \\(C_e(\\pi)=\\pi\\).</p>",
+    "proof": "<p>The <a href=\"#X075958N00008\">underlying copy</a> is a <a href=\"#X075958N00005\">permutation translate</a> of \\(\\pi\\). By <a href=\"#X075958N00027\">fixedness</a> it is \\(\\pi\\), giving equality in the subring.</p>"
+  },
+  {
+    "id": "X075958N00030",
+    "start": 132,
+    "end": 132,
+    "name": "GaussianVarieties.Integral.Root.pure",
+    "kind": "Theorem",
+    "title": "Purity of the root tail",
+    "body": "<p>For every real number \\(t\\), the <a href=\"#X075958N00026\">root</a> satisfies \\(T_v(\\pi,t)=0\\) or \\(T_v(\\pi,t)=1\\).</p>",
+    "proof": "<p>The root is <a href=\"#X075958N00027\">fixed under permutations</a>. Apply the <a href=\"#X075958N00022\">tail dichotomy</a> at \\(v,t\\).</p>"
+  },
+  {
+    "id": "X075958N00031",
+    "start": 134,
+    "end": 139,
+    "name": "GaussianVarieties.Integral.Root.bijective",
+    "kind": "Theorem",
+    "title": "Bijectivity of the unary root map",
+    "body": "<p>The unary map \\(u(\\pi)\\) of <a href=\"#X075958N00026\">the root operator</a> is bijective.</p>",
+    "proof": "<p>The image of the whole unary space under the scalar action is supported on the empty set by <a href=\"#X046105N00011\">empty support of the graph</a>, hence is <a href=\"#X067634N00007\">bottom or top</a>. Suppose it is bottom. Since the operator is integral, <a href=\"#X061967N00044\">its graph satisfies the bundle condition</a>. The saturation of its image sheaf is therefore the second projection of the graph, namely the image of the whole domain. This has rank zero by assumption. The <a href=\"#X018161N00003\">unary sheaf corank</a> is thus one.</p><p>Corank bounds the image tail from below at every threshold. This contradicts the <a href=\"#X075958N00024\">root condition</a> that some nonnegative threshold has tail strictly below one. The image is consequently top and the map is surjective. For a unary endomorphism <a href=\"#X018126N00130\">surjectivity implies injectivity</a>, giving bijectivity.</p>"
+  },
+  {
+    "id": "X075958N00032",
+    "start": 141,
+    "end": 142,
+    "name": "Instance at 141",
+    "kind": "Instance",
+    "title": "Centrality and cancellation of the root",
+    "body": "<p>The root \\(\\pi\\) is <a href=\"#X003660N00001\">central and left regular</a> in \\(S_v\\). Thus \\(\\pi x=x\\pi\\) for all \\(x\\), and \\(\\pi x=\\pi y\\) implies \\(x=y\\).</p>",
+    "proof": "<p>By <a href=\"#X075958N00028\">independence for the first power</a>, \\(\\pi\\) is <a href=\"#X027750N00058\">apart</a> from every integral operator. Such operators <a href=\"#X027750N00061\">commute</a>. If \\(\\pi x=\\pi y\\), evaluation on any input gives equal outputs after applying \\(u(\\pi)\\). Its <a href=\"#X075958N00031\">injectivity</a> gives equality of the outputs of \\(x,y\\), and extensionality proves cancellation.</p>"
+  },
+  {
+    "id": "X075958N00033",
+    "start": 144,
+    "end": 147,
+    "name": "GaussianVarieties.Integral.Root.dvd",
+    "kind": "Theorem",
+    "title": "A divisibility test by tails",
+    "body": "<p>Let \\(t\\ge0\\) satisfy \\(T_v(\\pi,t)&lt;1\\). If \\(x\\in S_v\\) has \\(T_v(x,t)=1\\), then \\(\\pi\\mid x\\) in \\(S_v\\).</p>",
+    "proof": "<p>The <a href=\"#X075958N00031\">bijective map</a> \\(u(\\pi)\\) has an inverse. In the ambient operator ring form \\(y=a(u(\\pi)^{-1}u(x))\\), so \\(\\pi y=x\\) by <a href=\"#X075958N00001\">the ring equivalence</a>. The graph of \\(\\pi\\) satisfies the <a href=\"#X061967N00044\">bundle condition</a>, and that of \\(y\\) does too by inversion and composition with the map of the integral operator \\(x\\). The graphs are <a href=\"#X075958N00028\">independent</a>. By <a href=\"#X075958N00030\">purity</a> we have \\(T_v(\\pi,t)=0\\), while \\(T_v(\\pi y,t)=1\\). The <a href=\"#X061967N00047\">tail integrality criterion</a> yields \\(y\\in S_v\\), proving divisibility there.</p>"
+  },
+  {
+    "id": "X075958N00034",
+    "start": 149,
+    "end": 150,
+    "name": "GaussianVarieties.Integral.Root.exists_order",
+    "kind": "Theorem",
+    "title": "A positive common order for powers",
+    "body": "<p>There is \\(\\delta&gt;0\\) such that \\(1\\le T_v(\\pi^{n+1},(n+1)\\delta)\\) for every \\(n\\in\\mathbb N\\).</p>",
+    "proof": "<p>The <a href=\"#X075958N00024\">root data</a> give \\(T_v(\\pi,0)&gt;0\\). By <a href=\"#X018161N00020\">persistence of a strict lower bound</a>, choose \\(\\delta&gt;0\\) with \\(T_v(\\pi,\\delta)&gt;0\\), hence equal to one by <a href=\"#X075958N00030\">purity</a>. Apply the <a href=\"#X075958N00023\">power identity</a> using <a href=\"#X075958N00027\">permutation invariance</a>. All the displayed tails are one.</p>"
+  },
+  {
+    "id": "X075958N00035",
+    "start": 152,
+    "end": 152,
+    "name": "GaussianVarieties.Integral.Root.O",
+    "kind": "Notation",
+    "title": "The completion at the root",
+    "body": "<p>For <a href=\"#X075958N00024\">root data</a> \\(\\rho\\), set \\(\\mathcal O_\\rho=\\widehat{S_v}_{(\\pi)}\\), the <a href=\"#X003660N00005\">completion</a> over \\(\\overline{\\mathbb Q}\\) at the <a href=\"#X075958N00032\">central regular element</a> \\(\\pi\\). Thus a <a href=\"#X003660N00003\">Cauchy sequence</a> satisfies \\(\\pi^k\\mid x_j-x_k\\) for \\(j\\ge k\\), and two sequences agree in the completion if their \\(k\\)-th terms agree modulo \\(\\pi^k\\) for every \\(k\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00036",
+    "start": 154,
+    "end": 154,
+    "name": "GaussianVarieties.Integral.Root.move",
+    "kind": "Definition",
+    "title": "Moving slots and spare sites in the completion",
+    "body": "<p>Let \\(f\\) be a self-embedding of the <a href=\"#X063393N00001\">slots</a> and \\(g\\) a self-embedding of the sites. Define \\(M_{f,g}\\) on \\(\\mathcal O_\\rho\\) as the \\(\\overline{\\mathbb Q}\\)-algebra endomorphism induced by \\(C_{e(f,g)}\\), where the <a href=\"#X063393N00003\">combined site embedding</a> sends \\(((Q,j),t)\\) to \\((f(Q,j),t)\\) on the slot summand and acts by \\(g\\) on the spare summand.</p>",
+    "proof": "<p>The <a href=\"#X075958N00007\">copy endomorphism</a> fixes <a href=\"#X075958N00029\">the root</a>, so the <a href=\"#X003660N00014\">induced map on the completion</a> is defined. In particular the coordinatewise action preserves all the required congruences.</p>"
+  },
+  {
+    "id": "X075958N00037",
+    "start": 155,
+    "end": 155,
+    "name": "GaussianVarieties.Integral.Root.move_of",
+    "kind": "Theorem",
+    "title": "Movement of a constant sequence",
+    "body": "<p>Write \\(\\eta:S_v\\to\\mathcal O_\\rho\\) for the <a href=\"#X003660N00007\">constant sequence map</a>. For every \\(f,g\\) as in the <a href=\"#X075958N00036\">movement construction</a> and \\(x\\in S_v\\), \\(M_{f,g}(\\eta x)=\\eta(C_{e(f,g)}x)\\).</p>",
+    "proof": "<p>The induced endomorphism applies the copy map to each term of a sequence. A constant sequence thus becomes the constant sequence of the copied element.</p>"
+  },
+  {
+    "id": "X075958N00038",
+    "start": 157,
+    "end": 160,
+    "name": "GaussianVarieties.Integral.Root.move_move",
+    "kind": "Theorem",
+    "title": "Composing movements",
+    "body": "<p>For slot embeddings \\(f,f'\\), site embeddings \\(g,g'\\) and \\(x\\in\\mathcal O_\\rho\\),</p><div class=\"formula\">\\[M_{f',g'}(M_{f,g}(x))=M_{f'\\circ f,g'\\circ g}(x).\\]</div>",
+    "proof": "<p>Both endomorphisms fix \\(\\eta(\\pi)\\) by the <a href=\"#X075958N00037\">constant formula</a> and <a href=\"#X075958N00029\">root invariance</a>. By <a href=\"#X003660N00017\">extension from constant sequences</a> with intertwining element one, it suffices to check equality on \\(\\eta(S_v)\\). There the formula reduces to <a href=\"#X075958N00006\">successive copies</a>, since the two combined site embeddings compose separately on the <a href=\"#X063393N00004\">slot</a> and <a href=\"#X063393N00005\">spare</a> summands.</p>"
+  },
+  {
+    "id": "X075958N00039",
+    "start": 162,
+    "end": 165,
+    "name": "GaussianVarieties.Integral.Root.move_refl",
+    "kind": "Theorem",
+    "title": "Identity movement",
+    "body": "<p>For every \\(x\\in\\mathcal O_\\rho\\), \\(M_{\\mathrm{id},\\mathrm{id}}(x)=x\\).</p>",
+    "proof": "<p>The combined embedding is the identity on both <a href=\"#X063393N00002\">summands of sites</a>. Thus the copy of an integral operator equals its translate by the identity permutation by <a href=\"#X048034N00010\">agreement on support</a>. The <a href=\"#X075958N00037\">constant formula</a> gives the desired equality on constant sequences, including \\(\\eta(\\pi)\\). The <a href=\"#X003660N00017\">completion principle</a> with intertwining element one extends it to all elements.</p>"
+  },
+  {
+    "id": "X075958N00040",
+    "start": 169,
+    "end": 169,
+    "name": "Instance at 169",
+    "kind": "Instance",
+    "title": "Nonzero moduli",
+    "body": "<p>For every ground index \\(i\\), the integer \\(m_i\\) of <a href=\"#X075958N00024\">the root data</a> is nonzero.</p>",
+    "proof": "<p>It is strictly positive by the pointwise positivity requirement, so cannot vanish.</p>"
+  },
+  {
+    "id": "X075958N00041",
+    "start": 171,
+    "end": 171,
+    "name": "GaussianVarieties.Integral.Root.res",
+    "kind": "Definition",
+    "title": "Reduction of localized integers",
+    "body": "<p>Let \\(A\\) be a commutative ring realizing the localization of \\(\\mathbb Z\\) at powers of \\(D\\). For <a href=\"#X075958N00024\">root data</a> \\(\\rho\\), \\(k\\in\\mathbb N\\) and a scale index \\(i\\), let \\(r_{k,i}:A\\to\\mathbb Z/m_i^k\\mathbb Z\\) be the ring map extending reduction on integers.</p>",
+    "proof": "<p>Since \\(D\\) and \\(m_i\\) are coprime, so are \\(D\\) and \\(m_i^k\\). Thus reduction maps \\(D\\) to a unit, and extends uniquely to the localization. This includes \\(k=0\\), when the quotient is the zero ring.</p>"
+  },
+  {
+    "id": "X075958N00042",
+    "start": 173,
+    "end": 173,
+    "name": "GaussianVarieties.Integral.Root.Stands",
+    "kind": "Definition",
+    "title": "Representatives at a fixed precision",
+    "body": "<p>For a word \\(W\\), let \\(B_i\\in M_{W_i}(A)\\), where \\(A\\) is as for <a href=\"#X075958N00041\">localized reduction</a>. Say that \\(C\\in S(W)\\) represents \\(B\\) at precision \\(k\\) if eventually along the scale ultrafilter, for all \\(p,q\\in W_i\\),</p><div class=\"formula\">\\[r_{k,i}(B_i(p,q))=C_i(p,q)\\bmod m_i^k.\\]</div><p>This compares an arbitrary localized matrix family with a small integer family.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00043",
+    "start": 175,
+    "end": 176,
+    "name": "GaussianVarieties.Integral.Root.rep",
+    "kind": "Definition",
+    "title": "Canonical small representatives",
+    "body": "<p>For \\(B\\) as in the <a href=\"#X075958N00042\">representative condition</a>, define \\(R_k(B)\\in S(W)\\) entrywise by the least nonnegative representative of \\(r_{k,i}(B_i(p,q))\\) modulo \\(m_i^k\\).</p>",
+    "proof": "<p>The moduli are positive by <a href=\"#X075958N00024\">root positivity</a>. The absolute values of the entries are at most \\(m_i^k\\). If \\(m_i\\le e^{CN_i}\\) eventually then \\(m_i^k\\le e^{kCN_i}\\) there, so the <a href=\"#X075958N00010\">growth criterion</a> gives smallness for each fixed \\(k\\).</p>"
+  },
+  {
+    "id": "X075958N00044",
+    "start": 178,
+    "end": 179,
+    "name": "GaussianVarieties.Integral.Root.stands",
+    "kind": "Theorem",
+    "title": "Compatibility of representatives under reduction",
+    "body": "<p>For \\(k\\le j\\), the <a href=\"#X075958N00043\">canonical family</a> \\(R_j(B)\\) represents \\(B\\) at <a href=\"#X075958N00042\">precision</a> \\(k\\).</p>",
+    "proof": "<p>Because \\(m_i^k\\mid m_i^j\\), there is a quotient map from reduction modulo \\(m_i^j\\) to reduction modulo \\(m_i^k\\). Its composite with \\(r_{j,i}\\) agrees on \\(\\mathbb Z\\) with \\(r_{k,i}\\), hence on \\(A\\) by uniqueness in the <a href=\"#X075958N00041\">localization</a>. Reducing each least representative thus gives the required residue at every index.</p>"
+  },
+  {
+    "id": "X075958N00045",
+    "start": 181,
+    "end": 185,
+    "name": "GaussianVarieties.Integral.Root.exists_scalar",
+    "kind": "Theorem",
+    "title": "The root in every word representation",
+    "body": "<p>For each word \\(W\\) there is \\(C\\in S(W)\\) with \\(C_i=m_i1_{W_i}\\) for every \\(i\\) and \\(h_W(C)=\\pi\\) under the <a href=\"#X075958N00018\">integral word homomorphism</a> from the root data.</p>",
+    "proof": "<p>The stated scalar matrices have entries bounded by \\(m_i\\) and are <a href=\"#X075958N00010\">small</a> by the root growth bound. The <a href=\"#X003661N00008\">diagonal kernel identity</a> shows they give the same configuration kernel as the corresponding matrices on the <a href=\"#X063393N00014\">letter of width</a> \\(N\\). Thus <a href=\"#X075958N00021\">word independence</a> identifies their operators. On this letter the rational chart action is that of the moved base frame on the matrices after extending scalars. Their entries are precisely those of \\(m_i1\\). The <a href=\"#X046105N00012\">frame independence of scalar actions</a> applies by <a href=\"#X075958N00025\">admissibility</a>, so this is \\(\\operatorname{num}(m)\\). Conversion gives <a href=\"#X075958N00026\">the root</a>.</p>"
+  },
+  {
+    "id": "X075958N00046",
+    "start": 188,
+    "end": 197,
+    "name": "GaussianVarieties.Integral.Root.Stands.dvd",
+    "kind": "Theorem",
+    "title": "Congruent matrices give congruent operators",
+    "body": "<p>If \\(C,C'\\in S(W)\\) both <a href=\"#X075958N00042\">represent</a> the same localized family \\(B\\) at precision \\(k\\), then \\(\\pi^k\\mid h_W(C)-h_W(C')\\) in \\(S_v\\).</p>",
+    "proof": "<p>Take the <a href=\"#X075958N00045\">scalar family</a> \\(P_i=m_i1\\) mapping to \\(\\pi\\). Form \\(E_i\\) by entrywise integer division of \\(C_i-C'_i\\) by \\(m_i^k&gt;0\\). The absolute value of each quotient is at most that of the dividend, so \\(E\\) is <a href=\"#X075958N00010\">small</a>. On the intersection of the two eventual congruence sets each difference is divisible by \\(m_i^k\\). Hence \\(C_i-C'_i=P_i^k E_i\\) there. The <a href=\"#X027778N00009\">rational action</a> respects eventual equality of admissible families. Applying the <a href=\"#X075958N00018\">word homomorphism</a> yields \\(h_W(C)-h_W(C')=\\pi^k h_W(E)\\).</p>"
+  },
+  {
+    "id": "X075958N00047",
+    "start": 199,
+    "end": 199,
+    "name": "GaussianVarieties.Integral.Root.seq",
+    "kind": "Definition",
+    "title": "The Cauchy sequence of a matrix family",
+    "body": "<p>For a word \\(W\\) and any family \\(B_i\\in M_{W_i}(A)\\) over the <a href=\"#X075958N00041\">localized ring</a>, define the sequence \\(s_W(B)_k=h_W(R_k(B))\\) in \\(S_v\\). This is <a href=\"#X003660N00003\">Cauchy for the root</a>.</p>",
+    "proof": "<p>For \\(j\\ge k\\), both \\(R_j(B)\\) and \\(R_k(B)\\) represent \\(B\\) at precision \\(k\\) by <a href=\"#X075958N00044\">compatibility</a>. The <a href=\"#X075958N00046\">operator congruence</a> gives \\(\\pi^k\\mid s_W(B)_j-s_W(B)_k\\), the required condition.</p>"
+  },
+  {
+    "id": "X075958N00048",
+    "start": 201,
+    "end": 201,
+    "name": "GaussianVarieties.Integral.Root.mat",
+    "kind": "Definition",
+    "title": "The completed matrix value",
+    "body": "<p>For a word \\(W\\) and localized matrix family \\(B\\), define \\(\\mathcal M_W(B)\\) to be the class of <a href=\"#X075958N00047\">the sequence</a> \\(s_W(B)\\) under the <a href=\"#X003660N00006\">quotient map</a> to \\(\\mathcal O_\\rho\\). This assigns an integral completed operator even when no common entry bound is given for \\(B\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00049",
+    "start": 203,
+    "end": 204,
+    "name": "GaussianVarieties.Integral.Root.mat_eq",
+    "kind": "Theorem",
+    "title": "Changing the representatives of a completed value",
+    "body": "<p>Let \\(x\\) be a <a href=\"#X003660N00003\">Cauchy sequence</a> in \\(S_v\\) and \\(C_k\\in S(W)\\) a family for each \\(k\\). Suppose \\(C_k\\) represents \\(B\\) at precision \\(k\\) and \\(h_W(C_k)=x_k\\) for all \\(k\\). Then \\(\\mathcal M_W(B)=[x]\\) in \\(\\mathcal O_\\rho\\).</p>",
+    "proof": "<p>At each \\(k\\), the <a href=\"#X075958N00044\">canonical representative</a> and \\(C_k\\) both represent \\(B\\) to precision \\(k\\). By <a href=\"#X075958N00046\">congruence of operators</a>, \\(\\pi^k\\) divides \\(s_W(B)_k-x_k\\). This gives equality by the <a href=\"#X003660N00008\">completion criterion</a>.</p>"
+  },
+  {
+    "id": "X075958N00050",
+    "start": 206,
+    "end": 206,
+    "name": "GaussianVarieties.Integral.Root.frame",
+    "kind": "Notation",
+    "title": "Frames over the completed ring",
+    "body": "<p>For a word \\(W\\) with multiplicity function \\(n_W\\), set \\(F_\\rho(W)=F_W(M_{\\operatorname{skip}(n_W),\\mathrm{id}})\\). This is the <a href=\"#X063393N00021\">word frame</a> on configurations with coefficients in \\(\\mathcal O_\\rho\\) and shift given by <a href=\"#X075958N00036\">movement</a> past the slots already read by the head.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00051",
+    "start": 208,
+    "end": 208,
+    "name": "GaussianVarieties.Integral.Root.frame_one",
+    "kind": "Theorem",
+    "title": "The empty word gives the unit frame",
+    "body": "<p>The <a href=\"#X075958N00050\">completed frame</a> of the <a href=\"#X063393N00013\">empty word</a> is the <a href=\"#X003661N00002\">unit frame</a>.</p>",
+    "proof": "<p>The index set is a singleton, the head is constant and the tail is unchanged because all multiplicities vanish. The shift acts by identity embeddings on both summands, hence is the identity by <a href=\"#X075958N00039\">identity movement</a>.</p>"
+  },
+  {
+    "id": "X075958N00052",
+    "start": 210,
+    "end": 211,
+    "name": "GaussianVarieties.Integral.Root.frame_mul",
+    "kind": "Theorem",
+    "title": "Products of completed frames",
+    "body": "<p>For any words \\(W,V\\), \\(F_\\rho(W)F_\\rho(V)=F_\\rho(WV)\\).</p>",
+    "proof": "<p>By <a href=\"#X075958N00019\">word frame composition</a> the product is the frame of \\(WV\\) with the composite of the two shifts. By <a href=\"#X075958N00038\">composition of movements</a> this fixes spare sites and adds \\(n_V(Q)+n_W(Q)\\) to each slot index of width \\(Q\\). This equals the multiplicity increment for \\(WV\\), so the shifts agree as well.</p>"
+  },
+  {
+    "id": "X075958N00053",
+    "start": 213,
+    "end": 213,
+    "name": "GaussianVarieties.Integral.Root.act",
+    "kind": "Definition",
+    "title": "Action of configuration kernels",
+    "body": "<p>For every family \\(K_i:\\operatorname{Config}_i\\times\\operatorname{Config}_i\\to A\\), choose \\(\\mathcal A_\\rho(K)\\in\\mathcal O_\\rho\\) of the form \\(\\mathcal M_W(B)\\) with \\(K\\) the <a href=\"#X003661N00005\">configuration kernel</a> of \\(B\\) in <a href=\"#X075958N00050\">the completed frame</a> \\(F_\\rho(W)\\), whenever such a presentation exists. Otherwise choose an arbitrary value. This defines a function on all kernel families.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X075958N00054",
+    "start": 215,
+    "end": 218,
+    "name": "GaussianVarieties.Integral.Root.act_ker",
+    "kind": "Theorem",
+    "title": "Evaluation on a presented kernel",
+    "body": "<p>For every word \\(W\\) and family \\(B_i\\in M_{W_i}(A)\\), let \\(K_W(B)\\) denote its configuration kernel in \\(F_\\rho(W)\\). Then \\(\\mathcal A_\\rho(K_W(B))=\\mathcal M_W(B)\\).</p>",
+    "proof": "<p>Since the kernel is presented, the <a href=\"#X075958N00053\">choice of action</a> gives some \\(V,C\\) with \\(K_V(C)=K_W(B)\\) and action equal to \\(\\mathcal M_V(C)\\). At each precision \\(k\\) and index \\(i\\), apply reduction modulo \\(m_i^k\\) followed by the least representative to the pointwise kernel equality. This function sends zero to zero, so commutes with the test for equal tails in <a href=\"#X003661N00005\">the kernel definition</a>. Hence \\(R_k(C)\\) and \\(R_k(B)\\) have equal integer kernels. Shifts do not enter that definition.</p><p>By <a href=\"#X075958N00021\">word independence</a> these small families have equal operators, so their <a href=\"#X075958N00047\">Cauchy sequences</a> agree at every precision. Passing to the completion gives \\(\\mathcal M_V(C)=\\mathcal M_W(B)\\), proving the identity.</p>"
+  },
+  {
+    "id": "X075958N00055",
+    "start": 221,
+    "end": 259,
+    "name": "GaussianVarieties.Integral.Root.toLocal",
+    "kind": "Notation",
+    "title": "The local operator system of a root",
+    "body": "<p>For <a href=\"#X075958N00024\">root data</a> \\(\\rho\\) at \\(D,v\\) and any commutative ring \\(A\\) realizing \\(\\mathbb Z[D^{-1}]\\), form a <a href=\"#X003661N00009\">local operator system</a> over \\(A\\). Use the ground index set with its ultrafilter, the <a href=\"#X063393N00008\">configuration spaces</a>, the ring \\(\\mathcal O_\\rho\\), all frames \\(F_\\rho(W)\\), and the <a href=\"#X075958N00053\">kernel action</a> \\(\\mathcal A_\\rho\\). The spare endomorphism is \\(M_{\\mathrm{id},g}\\), where \\(g\\) includes the site set as the first half under the fixed identification of two copies of the sites with the sites.</p>",
+    "proof": "<p>The <a href=\"#X075958N00051\">empty word</a> gives the unit frame and <a href=\"#X075958N00052\">concatenation</a> gives closure under products. By <a href=\"#X075958N00054\">evaluation on presented kernels</a> each frame action is \\(B\\mapsto\\mathcal M_W(B)\\). For the identity use the constant family of identity representatives at every precision. It maps to the constant unit sequence, so <a href=\"#X075958N00049\">change of representatives</a> gives the unit. For a sum or product use \\(R_k(B)+R_k(C)\\) or \\(R_k(B)R_k(C)\\). Since each <a href=\"#X075958N00041\">reduction</a> is a ring map, these represent the sum or product modulo \\(m_i^k\\), including all finite sums in matrix multiplication. The <a href=\"#X075958N00018\">word homomorphism</a> maps them to the termwise sum or product of the two Cauchy sequences. Changing representatives proves both ring identities. If \\(B_i=C_i\\) eventually, the representatives of \\(C\\) represent \\(B\\) to every fixed precision on that event, proving the congruence axiom.</p><p>Write \\(s_W\\) for the shift of \\(F_\\rho(W)\\). To show that \\(\\mathcal M_W(B)\\) commutes with \\(s_W(x)\\) for every \\(x\\), apply the <a href=\"#X003660N00017\">completion intertwining principle</a> with both maps equal to \\(s_W\\), which fixes the root by <a href=\"#X075958N00029\">copy invariance</a>. For a constant \\(x=\\eta(y)\\), the shifted element is the constant of a <a href=\"#X075958N00037\">copy</a> supported on the <a href=\"#X048034N00009\">range of the site embedding</a>. The range lies in the spare sites and slots of index at least \\(n_W(Q)\\), whereas each \\(h_W(R_k(B))\\) is <a href=\"#X075958N00013\">supported on the chart</a> in slots of index strictly below \\(n_W(Q)\\). Thus the operators are apart and <a href=\"#X027750N00061\">commute</a> at every precision. This proves commutation in the completion.</p><p>For a matrix family \\(B\\) on \\(V\\), the action after shifting by \\(s_W\\) equals that of \\(1\\otimes B\\) on \\(WV\\). Indeed the <a href=\"#X075958N00020\">product kernel identity</a> permits use of the concatenated word. At precision \\(k\\) take \\(1\\boxtimes R_k(B)\\), which represents \\(1\\otimes B\\) by the entrywise reduction formula. By <a href=\"#X075958N00016\">the tensor action</a> and <a href=\"#X075958N00014\">unit action</a>, its operator is exactly the copy defining the shifted sequence. Changing representatives proves the axiom.</p><p>Finally the spare embedding fixes every chart site, so the <a href=\"#X048034N00010\">support formula for copying</a> shows that the spare endomorphism fixes each operator in a presenting sequence. It therefore fixes all frame actions. It commutes with every shift by <a href=\"#X075958N00038\">composition of movements</a>, since the two embeddings affect different summands. This verifies all the local operator conditions.</p>"
+  }
+]

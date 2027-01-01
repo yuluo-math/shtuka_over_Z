@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X045577N00001",
+    "start": 11,
+    "end": 11,
+    "name": "GaussianVarieties.Integral.binomials",
+    "kind": "Definition",
+    "title": "The translated power matrix",
+    "body": "<p>For a commutative ring \\(B\\), \\(a\\in B\\) and \\(n\\geq0\\), let \\(T_n(a)\\) have entries</p><div class=\"formula\">\\[T_n(a)_{ij}=[X^j](X-a)^i,\\qquad 0\\leq i,j&lt;n.\\]</div><p>Its rows give the coordinates of the translated powers in the monomial basis.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X045577N00002",
+    "start": 13,
+    "end": 13,
+    "name": "GaussianVarieties.Integral.first",
+    "kind": "Definition",
+    "title": "Projection onto the first coordinates",
+    "body": "<p>For nonnegative integers \\(n,d\\) let \\(E_{n,d}\\) be the diagonal matrix of size \\(n\\) over \\(B\\) with entry \\(1\\) in positions \\(i&lt;d\\) and zero elsewhere, starting at \\(i=0\\). This also describes truncation when \\(d\\geq n\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X045577N00003",
+    "start": 15,
+    "end": 18,
+    "name": "GaussianVarieties.Integral.binomials_mul",
+    "kind": "Theorem",
+    "title": "Changing the inputs of a linear operator",
+    "body": "<p>Suppose \\(B\\) is a nontrivial commutative ring and \\(F:B[X]\\to B[X]\\) is \\(B\\)-linear. For \\(a\\in B\\), \\(n\\geq0\\) and both indices less than \\(n\\),</p><div class=\"formula\">\\[T_n(a)\\big([X^j]F(X^i)\\big)_{ij}=\\big([X^j]F((X-a)^i)\\big)_{ij}.\\]</div>",
+    "proof": "<p>The monic polynomial \\((X-a)^i\\) has degree \\(i&lt;n\\). Thus it equals \\(\\sum_{r&lt;n}T_n(a)_{ir}X^r\\). Apply \\(F\\) and take the coefficient of \\(X^j\\). Linearity yields the indicated matrix product without any degree restriction on \\(F(X^r)\\).</p>"
+  },
+  {
+    "id": "X045577N00004",
+    "start": 20,
+    "end": 21,
+    "name": "GaussianVarieties.Integral.binomials_inv",
+    "kind": "Theorem",
+    "title": "Inverting translation",
+    "body": "<p>For \\(a\\) in a nontrivial commutative ring and every size \\(n\\), the <a href=\"#X045577N00001\">translated power matrices</a> satisfy \\(T_n(-a)T_n(a)=1\\).</p>",
+    "proof": "<p>Use the <a href=\"#X045577N00003\">change of inputs formula</a> with parameter \\(-a\\) and \\(F(f)=f(X-a)\\). It sends \\(X^i\\) to \\((X-a)^i\\) and \\((X+a)^i\\) to \\(X^i\\). The coefficient matrix of the latter family is the identity.</p>"
+  },
+  {
+    "id": "X045577N00005",
+    "start": 23,
+    "end": 26,
+    "name": "GaussianVarieties.Integral.pow_mod",
+    "kind": "Theorem",
+    "title": "Remainders of translated powers",
+    "body": "<p>In a nontrivial commutative ring \\(B\\) fix \\(a\\in B\\) and nonnegative integers \\(j,d\\). The monic remainder of \\((X-a)^j\\) modulo \\((X-a)^d\\) is \\((X-a)^j\\) if \\(j&lt;d\\) and zero otherwise.</p>",
+    "proof": "<p>If \\(j&lt;d\\), the two powers are monic of degrees \\(j\\) and \\(d\\), so the dividend is already reduced. For \\(j\\geq d\\) the divisor divides the dividend, including when \\(d=0\\).</p>"
+  },
+  {
+    "id": "X045577N00006",
+    "start": 28,
+    "end": 31,
+    "name": "GaussianVarieties.Integral.rem_eq",
+    "kind": "Theorem",
+    "title": "Diagonalizing the remainder matrix",
+    "body": "<p>For \\(a\\) in a nontrivial commutative ring, \\(t\\in\\mathbf R\\) and \\(n\\geq0\\), let \\(R_n(a,t)\\) be the <a href=\"#X045042N00001\">remainder matrix</a>. Put \\(d_n(t)=\\lceil tn\\rceil_+\\), the least nonnegative integer at least \\(tn\\). Then</p><div class=\"formula\">\\[R_n(a,t)=T_n(-a)E_{n,d_n(t)}T_n(a).\\]</div>",
+    "proof": "<p>Apply the <a href=\"#X045577N00003\">change of inputs formula</a> to the linear remainder map modulo \\((X-a)^{d_n(t)}\\). By <a href=\"#X045577N00005\">reduction of powers</a>, \\(T_n(a)R_n(a,t)\\) keeps just the rows of \\(T_n(a)\\) with index less than \\(d_n(t)\\). This equals \\(E_{n,d_n(t)}T_n(a)\\). Multiply by the <a href=\"#X045577N00004\">inverse translation</a> on the left.</p>"
+  },
+  {
+    "id": "X045577N00007",
+    "start": 34,
+    "end": 35,
+    "name": "GaussianVarieties.Integral.rem_map",
+    "kind": "Theorem",
+    "title": "Base change of remainders",
+    "body": "<p>For any homomorphism \\(f:B\\to C\\) of commutative rings and any \\(a\\in B\\), \\(n\\geq0\\), \\(t\\in\\mathbf R\\), applying \\(f\\) entrywise to \\(R_n(a,t)\\) gives \\(R_n(f(a),t)\\).</p>",
+    "proof": "<p>Taking coefficients commutes with applying \\(f\\) to a polynomial. Monic division commutes with this map because the quotient and remainder identity maps to the corresponding identity with reduced remainder. The image of \\((X-a)^{d_n(t)}\\) is \\((X-f(a))^{d_n(t)}\\), which proves the assertion row by row. For a zero target ring the equality is automatic.</p>"
+  },
+  {
+    "id": "X045577N00008",
+    "start": 37,
+    "end": 40,
+    "name": "GaussianVarieties.Integral.rem_mul",
+    "kind": "Theorem",
+    "title": "Composition of remainder projections",
+    "body": "<p>Over a nontrivial commutative ring, for every \\(a\\), \\(n\\geq0\\) and real \\(s,t\\),</p><div class=\"formula\">\\[R_n(a,s)R_n(a,t)=R_n(a,\\min(s,t)).\\]</div>",
+    "proof": "<p>Use the <a href=\"#X045577N00006\">diagonal description</a> and cancel \\(T_n(a)T_n(-a)\\) by <a href=\"#X045577N00004\">inverse translation</a> at \\(-a\\). Multiplying the diagonal projections retains precisely indices below both cutoffs. Since \\(n\\geq0\\), the smaller cutoff is \\(d_n(\\min(s,t))\\).</p>"
+  },
+  {
+    "id": "X045577N00009",
+    "start": 42,
+    "end": 69,
+    "name": "GaussianVarieties.Integral.lucas",
+    "kind": "Theorem",
+    "title": "A Lucas congruence outside the exceptional rows",
+    "body": "<p>Let \\(B\\) be a nontrivial commutative ring, \\(a,b,p\\in B\\), \\(g\\in B[X]\\), and let \\(q&gt;0\\) be an integer such that \\(X^q-a+pg=(X-b)^q\\). Write \\(d_j=\\lceil tj\\rceil_+\\) for a real \\(t\\). For nonnegative integers \\(n,h\\), index \\(R_n(a,t)\\otimes 1_q\\) by \\((i,r)\\mapsto qi+r\\) and denote the reindexed matrix by \\(H\\). For every \\(0\\leq j,c&lt;nq\\) with \\(j&lt;d_{nq}\\) or \\(q(d_n+h)\\leq j\\), one has</p><div class=\"formula\">\\[p^h\\mid\\big(T_{nq}(b)(R_{nq}(b,t)-H)\\big)_{jc}.\\]</div>",
+    "proof": "<p>Set \\(F=(X-a)^{d_n}\\) and \\(G=F(X^q)\\), monic of degree \\(qd_n\\). We first identify \\(H\\) with the matrix of remainder modulo \\(G\\). For \\(0\\leq r,s&lt;q\\), the coefficient of \\(X^{s+qk}\\) in \\(X^r f(X^q)\\) equals \\([X^k]f\\) when \\(r=s\\) and is zero otherwise, by uniqueness of quotient and remainder in the exponents. Write \\(X^i=F U_i+V_i\\) with \\(\\deg V_i&lt;d_n\\). Substitution and multiplication by \\(X^r\\) yield</p><div class=\"formula\">\\[X^{qi+r}=G X^r U_i(X^q)+X^r V_i(X^q).\\]</div><p>The last term is zero or has degree at most \\(r+q(d_n-1)&lt;qd_n\\). Thus it is the remainder, and the coefficient rule gives exactly the entries of \\(H\\).</p><p>By the <a href=\"#X045577N00003\">change of inputs formula</a>, the translated difference compares the remainders of \\((X-b)^j\\) modulo \\((X-b)^{d_{nq}}\\) and \\(G\\). We have \\(d_{nq}\\leq qd_n\\) because \\(tnq\\leq qd_n\\). For \\(j&lt;d_{nq}\\) both remainders equal the dividend. For \\(j\\geq q(d_n+h)\\) the first vanishes. The power</p><div class=\"formula\">\\[(X-b)^{q(d_n+h)}=(X^q-a+pg)^{d_n+h}\\]</div><p>belongs to \\((G,p^h)\\), since each term contains either at least \\(d_n\\) factors of \\(X^q-a\\) or at least \\(h\\) factors of \\(pg\\). The higher power \\((X-b)^j\\) lies in the same ideal. Reducing an expression \\(G U+p^h V\\) modulo \\(G\\) gives \\(p^h\\) times the remainder of \\(V\\), proving the coefficient divisibility.</p>"
+  }
+]

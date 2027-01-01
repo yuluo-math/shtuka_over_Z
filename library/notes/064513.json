@@ -1,0 +1,182 @@
+[
+  {
+    "id": "X064513N00001",
+    "start": 11,
+    "end": 18,
+    "name": "GaussianVarieties.Transfer.Shifting",
+    "kind": "Definition",
+    "title": "Actions shifting top pieces and marks",
+    "body": "<p>For blocks \\(S\\) and a <a href=\"#X003661N00020\">local value</a> \\(M\\) over a coefficient ring \\(\\Lambda\\), let \\(U_d,L_m\\) be submodules indexed by natural block degrees \\(d\\) and marks \\(m\\), and let \\(\\mu_E\\) be \\(\\Lambda\\)-linear endomorphisms indexed by natural exponent vectors on the variables of \\(S\\). Say these data are shifting if the following hold.</p><p>The zero mark has \\(L_0=0\\), \\(\\mu_{E+E'}=\\mu_E\\mu_{E'}\\), and every \\(\\mu_E\\) is <a href=\"#X029540N00002\">linear for the local operators</a>. On \\(U_d\\), \\(\\mu_E\\) is injective with image in \\(U_{d+|E|}\\), where \\(|E|_k=\\sum_j E_{k,j}\\). It maps \\(L_m\\) into \\(L_{m[E]}\\) for the <a href=\"#X046162N00017\">shifted mark</a> \\(m[E]\\), and sends all of \\(M\\) into \\(L_{\\operatorname{div}(E,k)}\\) for every <a href=\"#X046162N00018\">block divisor</a>. This records how monomials move the equations of a problem.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X064513N00002",
+    "start": 20,
+    "end": 20,
+    "name": "GaussianVarieties.Transfer.exponents_add",
+    "kind": "Theorem",
+    "title": "Axis exponents add",
+    "body": "<p>For blocks \\(S\\) and two multiplicity vectors \\(\\nu,\\nu'\\) on the axis indices, the <a href=\"#X060749N00004\">variable exponents</a> satisfy \\(E(\\nu+\\nu')=E(\\nu)+E(\\nu')\\).</p>",
+    "proof": "<p>At variable \\((k,j)\\) the exponent sums the multiplicities of just those axes selecting \\(j\\) in block \\(k\\). Distribute the sum over addition of the two multiplicities at each of these indices.</p>"
+  },
+  {
+    "id": "X064513N00003",
+    "start": 22,
+    "end": 50,
+    "name": "GaussianVarieties.Transfer.Shifting.defect_le",
+    "kind": "Theorem",
+    "title": "A defect bound from the cycle equations",
+    "body": "<p>Let \\((M,U,L,\\mu)\\) be <a href=\"#X064513N00001\">shifting data</a> over a ring \\(\\Lambda\\) with a length function \\(\\ell\\), every \\(U_d\\) of finite length. Take finite sets \\(J,\\alpha\\) and a problem given by marks \\(m_j\\) and coefficient rows \\(f_j\\) on \\(\\alpha\\) for \\(j\\in J\\). Write \\(P(d)\\) for its <a href=\"#X061546N00013\">solutions</a> in \\(U_d^\\alpha\\) with marking \\(L\\), and \\(P_{\\mathrm{cyc}}(d)\\) for the solutions with <a href=\"#X061141N00003\">cycle marks</a> and <a href=\"#X061141N00004\">cycle coefficients</a>. Put \\(r=S.\\mathrm{width}+1\\).</p><p>Suppose \\(N_{g+n}=P(d+n)\\) for every natural \\(n\\), where \\(g\\in\\mathbf Z\\) and \\(n\\) adds to each block degree. Use the componentwise axes \\(\\mu_{E(e_j)}\\) for the standard axis multiplicities \\(e_j\\). Then</p><div class=\"formula\">\\[\\operatorname{defect}(N,g)\\le 2\\ell(P_{\\mathrm{cyc}}(d+r))-\\sum_{T\\subseteq\\{1,\\ldots,r\\}}\\ell(P(d+|T|)).\\]</div>",
+    "proof": "<p>Let \\(K\\) be the Koszul differential for these axes and \\(C=\\prod_TP(d+|T|)\\). The defect is \\(\\ell(C)-2\\ell(KC)=2\\ell(C\\cap\\ker K)-\\ell(C)\\) by <a href=\"#X026335N00010\">length decomposition</a>, and <a href=\"#X026335N00016\">product length</a> gives the sum in the assertion. It suffices to inject the cycles into \\(P_{\\mathrm{cyc}}(d+r)\\).</p><p>For each face \\(T\\) put \\(E_T=E(1_{T^c})\\) and send \\(v\\) to the tuple with entries \\(\\mu_{E_T}(v_{T,a})\\). This map is linear and injective on \\(C\\) by cancellation on the prescribed top pieces. Each missing axis adds one in each block, so the outputs have top degree \\(d+r\\). For the first group of equations, \\(\\mu_{E_T}\\) commutes with the coefficient actions. The original marked condition thus becomes the required shifted mark. For each coordinate and block the divisor condition follows directly from shifting.</p><p>The remaining equations have zero mark. For \\(j\\in T\\), <a href=\"#X064513N00002\">additivity</a> gives \\(E_{T\\setminus\\{j\\}}=E_T+E(e_j)\\). Hence the signed sum in the cycle coefficient row for \\((T,a)\\) equals \\(\\mu_{E_T}((Kv)_{T,a})\\), which vanishes on cycles. All target conditions hold. The target has finite length inside a finite product of the top piece, so injectivity gives the desired length bound.</p>"
+  },
+  {
+    "id": "X064513N00004",
+    "start": 55,
+    "end": 60,
+    "name": "GaussianVarieties.Transfer.cancels",
+    "kind": "Definition",
+    "title": "Multipliers with saturated principal ideal",
+    "body": "<p>For a variety \\(X\\) over a principal ideal domain \\(A\\), let \\(\\mathcal C_X\\) consist of \\(b\\) in its coordinate algebra \\(B\\) for which left multiplication by \\(b\\) is injective and, for \\(0\\ne a\\in A,\\ p\\in B\\), \\(b\\mid ap\\) implies \\(b\\mid p\\). These elements form a multiplicative submonoid, encoding cancellation and torsion-freeness of \\(B/bB\\).</p>",
+    "proof": "<p>The unit has both properties. If \\(b,c\\) have them, multiplication by \\(bc\\) is a composite of injections. If \\(bc\\mid ap\\) with \\(a\\ne0\\), first \\(b\\mid p\\), so \\(p=bq\\). Cancel \\(b\\) to get \\(c\\mid aq\\), hence \\(c\\mid q\\). Thus \\(bc\\mid p\\).</p>"
+  },
+  {
+    "id": "X064513N00005",
+    "start": 62,
+    "end": 62,
+    "name": "GaussianVarieties.Transfer.Cancels",
+    "kind": "Definition",
+    "title": "The coordinate cancellation condition",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Say the embedding has coordinate cancellation if \\(e(X_v)\\in\\mathcal C_X\\) for every block variable \\(v\\), with \\(\\mathcal C_X\\) the <a href=\"#X064513N00004\">submonoid of saturated multipliers</a>. This gives the same cancellation property for products of powers of coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X064513N00006",
+    "start": 65,
+    "end": 83,
+    "name": "GaussianVarieties.Transfer.exists_cancels",
+    "kind": "Theorem",
+    "title": "Uniform coordinate cancellation after inverting an integer",
+    "body": "<p>Given blocks \\(S\\), there is a nonzero integer \\(D\\) such that for every <a href=\"#X062865N00001\">rational</a> principal ideal domain \\(A\\) in which \\(D\\) is a unit and every \\(X/A\\) embedded in \\(S\\) satisfying the <a href=\"#X045579N00013\">base hypotheses</a>, the embedding has <a href=\"#X064513N00005\">coordinate cancellation</a>.</p>",
+    "proof": "<p>For each variable \\(v\\), apply <a href=\"#X009030N00014\">uniform purity</a> to the integral block equations together with \\(X_v\\). Take \\(D\\) to be the product of the resulting finitely many nonzero integers. If \\(D\\) is a unit, every factor is a unit.</p><p>Fix a coordinate. Multiplication by its reduction is injective after scalar extension to \\(\\overline{\\mathbf Q}\\). Indeed write the other factor as the reduction of a polynomial by surjectivity. Vanishing of the product puts its polynomial product in the block ideal, also after base change. The <a href=\"#X046162N00022\">monomial cancellation lemma</a> in the block ring, with all units one and just this variable to power one, puts the other polynomial in the base-changed ideal. Its reduction is therefore zero by the <a href=\"#X061546N00038\">base-changed kernel formula</a>. Since the coordinate algebra is flat over the base and the structure map to \\(\\overline{\\mathbf Q}\\) is injective, this detects zero already before extension.</p><p>For a polynomial \\(f\\), divisibility of its reduction by the reduced \\(X_v\\) is equivalent to membership of \\(f\\) in the ideal of the equations together with \\(X_v\\). Indeed a quotient lifts to a polynomial, and subtracting its product with \\(X_v\\) leaves a member of the kernel of reduction. If \\(af\\) belongs to this ideal for \\(0\\ne a\\in A\\), <a href=\"#X009030N00004\">extend the ideal</a> to the fraction field and cancel the scalar there. Purity for the chosen variable contracts membership of \\(f\\) back to \\(A\\), proving saturation.</p>"
+  },
+  {
+    "id": "X064513N00007",
+    "start": 86,
+    "end": 96,
+    "name": "GaussianVarieties.Transfer.exists_divide",
+    "kind": "Theorem",
+    "title": "A linear division map on one homogeneous piece",
+    "body": "<p>Let \\(X/A\\) be projective over a principal ideal domain with graded coordinate algebra \\(B\\). Suppose \\(b\\in\\mathcal C_X\\) is homogeneous of degree \\(h\\), with the <a href=\"#X064513N00004\">saturation and cancellation properties</a>. For every degree \\(g\\) there exists an \\(A\\)-linear map \\(\\rho:B\\to B\\) satisfying \\(\\rho(bp)=p\\) for all \\(p\\in B_g\\).</p>",
+    "proof": "<p>The quotient by the range of multiplication by \\(b\\) is torsion-free over \\(A\\) by saturation. Restrict its quotient map to the finite \\(A\\)-module \\(B_{h+g}\\). The <a href=\"#X011324N00036\">retraction lemma</a> gives a linear projection onto the kernel of that restriction, fixing the kernel pointwise. Project \\(B\\) to \\(B_{h+g}\\), apply this projection and invert multiplication by \\(b\\) on its range, possible by injectivity. Every \\(bp\\) in question is in the chosen piece and in the kernel, so this composite sends it to \\(p\\).</p>"
+  },
+  {
+    "id": "X064513N00008",
+    "start": 98,
+    "end": 98,
+    "name": "GaussianVarieties.Transfer.mono",
+    "kind": "Definition",
+    "title": "A monomial with blockwise units",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). For a natural block vector \\(u\\) and nonnegative integral exponents \\(E=(E_{k,j})\\) on the variables, put \\(b_u(E)=e(\\prod_{k,j}X_{k,j}^{E_{k,j}u_k})\\). This adjusts all exponents within each block by its unit.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X064513N00009",
+    "start": 100,
+    "end": 104,
+    "name": "GaussianVarieties.Transfer.mono_mem",
+    "kind": "Theorem",
+    "title": "Degree of the adjusted monomial",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). The <a href=\"#X064513N00008\">monomial</a> \\(b_u(E)\\) belongs to the homogeneous piece of \\(B\\) at the embedded degree of the vector \\((u_k\\sum_jE_{k,j})_k\\).</p>",
+    "proof": "<p>A variable in block \\(k\\) has block weight the \\(k\\)-th unit vector. Raising it to \\(E_{k,j}u_k\\) multiplies this weight by that exponent. Adding the weights over the product gives exactly the stated vector. The degree property of the embedding sends this homogeneous polynomial to the claimed piece.</p>"
+  },
+  {
+    "id": "X064513N00010",
+    "start": 106,
+    "end": 106,
+    "name": "GaussianVarieties.Transfer.monomial_eq_mono",
+    "kind": "Theorem",
+    "title": "Coordinate choices as monomial exponents",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). For a choice \\(j(k)\\) of one variable in each block, the embedded monomial with units \\(u\\) and choices \\(j\\) equals \\(b_u(E)\\) for \\(E_{k,l}=1\\) if \\(j(k)=l\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>Group the product in the <a href=\"#X064513N00008\">adjusted monomial</a> by blocks. In block \\(k\\) all factors except the selected variable have exponent zero, leaving \\(X_{k,j(k)}^{u_k}\\). The reduced product is the embedded choice monomial.</p>"
+  },
+  {
+    "id": "X064513N00011",
+    "start": 110,
+    "end": 111,
+    "name": "GaussianVarieties.Transfer.has_mono",
+    "kind": "Theorem",
+    "title": "Uniform admissibility of a fixed monomial",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). For any fixed natural exponents \\(E\\) the family \\(i\\mapsto b_{u_i}(E)\\) of <a href=\"#X064513N00008\">adjusted monomials</a> is <a href=\"#X062397N00003\">admissible</a> for the embedding bounds at the layout units.</p>",
+    "proof": "<p>Take the degree vector with entries \\(|E|_k u_{i,k}\\), where \\(|E|_k=\\sum_jE_{k,j}\\). By the <a href=\"#X064513N00009\">degree computation</a> each monomial has the prescribed degree. The supremum of the finitely many block sums, with zero for an empty index set, bounds every entry by that constant times the corresponding unit. This is a common bound for all stages.</p>"
+  },
+  {
+    "id": "X064513N00012",
+    "start": 113,
+    "end": 113,
+    "name": "GaussianVarieties.Transfer.times",
+    "kind": "Definition",
+    "title": "Monomial multiplication on sections",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). Define \\(\\mu_E\\) on the section module of \\(Q\\) to be the \\(\\Lambda\\)-linear endomorphism given by the scalar action of \\(i\\mapsto b_{u_i}(E)\\). This is the section action of the <a href=\"#X064513N00008\">adjusted monomial</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X064513N00013",
+    "start": 115,
+    "end": 115,
+    "name": "GaussianVarieties.Transfer.eval_times",
+    "kind": "Theorem",
+    "title": "Evaluation after multiplying by a monomial",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). For an evaluation covector \\(l\\) and section \\(s\\), \\(\\operatorname{ev}_l(\\mu_Es)=\\operatorname{ev}_{l'}(s)\\), where \\(l'_{i,p}=l_{i,p}\\circ(b_{u_i}(E)\\,\\cdot)\\).</p>",
+    "proof": "<p>The scalar family defining <a href=\"#X064513N00012\">monomial multiplication</a> is <a href=\"#X064513N00011\">admissible</a>. Apply the <a href=\"#X062397N00012\">scalar evaluation formula</a>, which precomposes every covector entry with left multiplication by that scalar.</p>"
+  },
+  {
+    "id": "X064513N00014",
+    "start": 117,
+    "end": 123,
+    "name": "GaussianVarieties.Transfer.times_mem",
+    "kind": "Theorem",
+    "title": "Transport of an ideal condition by monomial multiplication",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). For \\(N\\subseteq Q\\) a \\(\\Lambda\\)-submodule and ideals \\(I_i\\) of the block polynomial ring over \\(\\overline{\\mathbf Q}\\), write \\(M_N(I)\\) for the <a href=\"#X009027N00017\">mark submodule</a> of sections defined by \\(N\\) and the images of the \\(I_i\\) under the extension of \\(e\\) to \\(\\overline{\\mathbf Q}\\). Suppose for every stage \\(i\\), multiplication by \\(P_i=\\prod_{k,j} X_{k,j}^{E_{k,j}u_{i,k}}\\) takes \\(I_i\\) into \\(I'_i\\). Then <a href=\"#X064513N00012\">monomial multiplication</a> \\(\\mu_E\\) sends \\(M_N(I)\\) into \\(M_N(I')\\).</p>",
+    "proof": "<p>Take a finite weighted sum of evaluation covectors whose scalar extensions annihilate the image of \\(I'_i\\) at every stage and frame coordinate, as in the <a href=\"#X009027N00021\">mark criterion</a>. By the <a href=\"#X064513N00013\">evaluation formula</a> evaluating it on \\(\\mu_Es\\) equals evaluating the adjusted covectors on \\(s\\). After scalar extension, this adjustment is multiplication on the input by \\(1\\otimes b_{u_i}(E)\\), as is seen on pure tensors and hence by addition.</p><p>Each element of the image ideal of \\(I_i\\) lifts to some \\(F\\in I_i\\) by <a href=\"#X063915N00007\">surjectivity</a>. Its product with the indicated scalar is the image of \\(FP_i\\) by the <a href=\"#X063915N00006\">scalar extension formula</a>, hence belongs to the target ideal. The adjusted covectors therefore annihilate the original image ideals. Membership of \\(s\\) in \\(M_N(I)\\) gives the weighted evaluation in \\(N\\), as required.</p>"
+  },
+  {
+    "id": "X064513N00015",
+    "start": 125,
+    "end": 127,
+    "name": "GaussianVarieties.Transfer.times_mark",
+    "kind": "Theorem",
+    "title": "Shifting a mark by the section monomial",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). For any coefficient submodule \\(N\\subseteq Q\\) and mark \\(m\\), \\(\\mu_E\\) sends the <a href=\"#X061133N00017\">mark module</a> \\(L_m(N)\\) into \\(L_{m[E]}(N)\\) for the <a href=\"#X046162N00017\">shift</a> by \\(E\\).</p>",
+    "proof": "<p>Use <a href=\"#X064513N00014\">transport of ideal conditions</a> on the ideals of the marks turned by the layout conjugations. Turning commutes with the shift since the new monomial has coefficient one. By the <a href=\"#X046162N00013\">reduction criterion</a>, ideal membership can be checked after reduction to the block ring, where <a href=\"#X046162N00021\">multiplication into the shifted ideal</a> gives the desired inclusion.</p>"
+  },
+  {
+    "id": "X064513N00016",
+    "start": 129,
+    "end": 141,
+    "name": "GaussianVarieties.Transfer.times_divisor",
+    "kind": "Theorem",
+    "title": "Divisor conditions on every monomial image",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). For every section \\(s\\), coefficient submodule \\(N\\subseteq Q\\), block \\(k\\) and exponent vector \\(E\\), \\(\\mu_Es\\) belongs to the <a href=\"#X061133N00017\">mark module</a> for \\(\\operatorname{div}(E,k)\\) with coefficients in \\(N\\).</p>",
+    "proof": "<p>Every section lies in the <a href=\"#X009027N00021\">mark condition</a> given by the unit ideal. Indeed the weighted covectors in that test vanish on the entire extended algebra, since the extended reduction is onto. On a pure tensor this makes the combined matrix of evaluations zero by applying the vanishing to each coefficient tensored with \\(1\\). Its action is zero, and the assertion extends to all sections by additivity.</p><p>Apply <a href=\"#X064513N00014\">monomial transport</a> from the unit ideal to the divisor ideal. In the full monomial, the factor for block \\(k\\) is the \\(u_{i,k}\\)-th power of the prescribed monomial in that block. It belongs to the <a href=\"#X046162N00018\">divisor ideal</a> by the <a href=\"#X046162N00010\">single mark factor formula</a>, unchanged by turning. The block inclusion and ideal closure under multiplication put the entire monomial, and every multiple, in that ideal.</p>"
+  },
+  {
+    "id": "X064513N00017",
+    "start": 143,
+    "end": 157,
+    "name": "GaussianVarieties.Transfer.shifting",
+    "kind": "Theorem",
+    "title": "Monomial shifts on the section module",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Take a <a href=\"#X061133N00014\">layout</a> \\(L\\) over local data \\(G\\), with units \\(u_i\\), and a <a href=\"#X003661N00020\">value</a> \\(Q\\) over a coefficient ring \\(\\Lambda\\). Suppose \\(X\\) has <a href=\"#X064513N00005\">coordinate cancellation</a>. For any coefficient submodule \\(N\\subseteq Q\\) the section module, its <a href=\"#X063915N00005\">top pieces</a> \\(U_d\\) for \\(N\\), its <a href=\"#X061133N00017\">mark modules</a> \\(L_m(0)\\) for the zero coefficient submodule, and <a href=\"#X064513N00012\">monomial multiplication</a> \\(\\mu_E\\) form <a href=\"#X064513N00001\">shifting data</a>.</p>",
+    "proof": "<p>The <a href=\"#X061546N00040\">zero mark with zero coefficients</a> gives the zero submodule. The product formula \\(b_{u_i}(E+E')=b_{u_i}(E)b_{u_i}(E')\\) and <a href=\"#X064513N00011\">admissibility</a> give composition of the actions and linearity with respect to all operators.</p><p>For cancellation, each \\(b_{u_i}(E)\\) belongs to the <a href=\"#X064513N00004\">multiplicative submonoid</a> by coordinate cancellation. Choose at each stage a <a href=\"#X064513N00007\">division map</a> \\(\\rho_i\\) for this homogeneous monomial on the degree corresponding to \\(d_k u_{i,k}\\), using projectivity of the embedded variety. If \\(s\\in U_d\\) and \\(\\mu_Es=0\\), evaluate the latter with any covector precomposed with \\(\\rho_i\\). By <a href=\"#X064513N00013\">evaluation after multiplication</a> this gives the original covector on \\(s\\), since \\(\\rho_i b_{u_i}(E)\\) is identity on the prescribed degree and \\(s\\) satisfies the <a href=\"#X009027N00020\">degree condition</a>. Thus every evaluation of \\(s\\) vanishes and \\(s=0\\).</p><p>The same evaluation formula preserves the <a href=\"#X009027N00019\">coefficient condition</a> for \\(N\\). A covector vanishing on the shifted degree, precomposed with monomial multiplication, vanishes on the original degree by the <a href=\"#X064513N00009\">monomial degree</a>, proving the top inclusion. The <a href=\"#X064513N00015\">mark shift</a> and <a href=\"#X064513N00016\">divisor</a> assertions give the last two conditions.</p>"
+  },
+  {
+    "id": "X064513N00018",
+    "start": 159,
+    "end": 186,
+    "name": "GaussianVarieties.Transfer.Shifting.prod",
+    "kind": "Theorem",
+    "title": "Composing two systems of shifts",
+    "body": "<p>Let \\(A\\) be a <a href=\"#X062865N00001\">rational</a> principal ideal domain in \\(\\overline{\\mathbf Q}\\). Let \\(X/A\\) be embedded in blocks \\(S\\), with reduction \\(e\\) to its graded coordinate algebra \\(B\\). Let \\(L\\) be a layout over local data \\(G\\), and suppose \\(X\\) has <a href=\"#X064513N00005\">coordinate cancellation</a>. For another block system \\(T\\), take <a href=\"#X064513N00001\">shifting data</a> \\((M,U,L',\\mu)\\) such that every \\(L'_m\\) is stable under all local operators. On the section module of \\(M\\) one obtains shifting data for \\(T\\times S\\) as follows.</p><p>Use the <a href=\"#X063915N00005\">top piece</a> of right degree \\(d_R\\) with coefficient submodule \\(U_{d_L}\\), and the <a href=\"#X061133N00017\">mark module</a> of right mark \\(m_R\\) with coefficient submodule \\(L'_{m_L}\\). For exponents \\(E=(E_L,E_R)\\), first multiply by the section monomial of \\(E_R\\), then apply the map on sections induced by \\(\\mu_{E_L}\\).</p>",
+    "proof": "<p>Evaluation of this composite is evaluation after the right monomial followed by \\(\\mu_{E_L}\\), since the latter commutes with all local operators. The zero mark gives zero by the left zero condition and the <a href=\"#X061546N00040\">section zero mark</a>. Evaluate a composite of two shifts. The <a href=\"#X064513N00013\">monomial evaluation formula</a> moves the right multiplications onto the covectors, leaving the two left operators on the values. Both pairs compose by adding exponents, proving the identity by detection under evaluations. Full operator linearity follows from the two actions' linearity and passage to sections.</p><p>The <a href=\"#X064513N00017\">right shift result</a> places the intermediate section in the shifted right degree with left coefficients still in \\(U_{d_L}\\). Its evaluations thus belong to \\(U_{d_L}\\). If the composite vanishes, left cancellation kills every such evaluation, then right cancellation kills the input. Left multiplication moves these evaluations into \\(U_{d_L+|E_L|}\\) and preserves vanishing against covectors annihilating the shifted right degree. This gives the product top bound.</p><p>The <a href=\"#X064513N00015\">right mark shift</a> followed by <a href=\"#X061546N00034\">transport of coefficient marks</a> using the left shift gives the marked inclusion. For a left divisor the right mark is zero, so by <a href=\"#X061546N00039\">zero mark reduction</a> and full stability of the left divisor module it suffices that every evaluation lie there. This is the left divisor condition. For a right divisor apply the <a href=\"#X064513N00016\">section divisor condition</a> with zero initial coefficient submodule and transport it under the left operator, which maps zero into the prescribed left mark module.</p>"
+  }
+]

@@ -432,7 +432,16 @@ def build(options):
     directory = dict(revision=meta['revision'],volumes=volumes,heads=heads,legacy=legacy,redirects=redirects,
                      counts=counts,total=total,hashes=hashes)
     (ROOT/'monograph.js').write_bytes(b'const monograph = '+encode(directory)+b';\n')
-    REVIEW.write_text(json.dumps(quality, sort_keys=True,ensure_ascii=False,indent=2)+'\n')
+    # One line per address preserves useful diffs while keeping the growing
+    # ledger compact. The JSON object and all three fields stay unchanged.
+    with REVIEW.open('w', encoding='utf-8') as stream:
+        stream.write('{\n')
+        for i, key in enumerate(sorted(quality)):
+            if i:
+                stream.write(',\n')
+            stream.write(json.dumps(key) + ':')
+            json.dump(quality[key], stream, ensure_ascii=False, separators=(',', ':'))
+        stream.write('\n}\n')
     print(len(heads),'sections,',sum(map(len,volumes.values())),'chapters')
     print('Volume XI',counts[11])
     print('All',total)

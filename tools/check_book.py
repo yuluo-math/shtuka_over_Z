@@ -37,15 +37,19 @@ def main():
         assert kind == 'example' or (kind == 'irreducible_def' and row['name'] == name), key
         definitions.add(key)
     individual={key:Counter() for key in (
-        '1','2','3','4','11','12','13','15'
+        '1','2','3','4','11','12','13','15','5.1.2'
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.
-    through = {'5.1.2': 297}
+    through = {}
     required_arguments = set()
-    # Readers following a proof in Volume II should always reach another
-    # individually written passage, including across subsection boundaries.
-    chapter_citations = {'2.1': Counter(), '2.2': Counter()}
+    # Every direct reference from the individual notes of Volumes II and XI
+    # should open an authored passage. A field is checked with its parent
+    # structure, since only the structure is a declaration in the inventory.
+    chapter_citations = {cid: Counter() for cid in
+                         {sid.rsplit('.', 1)[0] for sid in report['bySection']
+                          if sid.split('.')[0] in ('2', '11')}}
+    cited_declarations = set()
     quality=read(REVIEW)
     # Every entry opened directly from the survey must have a source comparison.
     # Check the main theorem itself, the references in the prose and the reading list.
@@ -149,7 +153,12 @@ def main():
             if chapter in chapter_citations:
                 for ref in re.findall(r'href="#([^"]+)"', e['body']+e['proof']):
                     target = metadata['aliases'].get(ref, examples.get(ref, ref))
+                    field = re.fullmatch(r'(X\d{6}N\d{5})F\d+', target)
+                    if field:
+                        assert ref in edition['notes'] or target in edition['notes'], (k, ref)
+                        target = field[1]
                     assert target in quality and quality[target][1]&1 and quality[target][2], (k, ref)
+                    cited_declarations.add(target)
                     chapter_citations[chapter][target] += 1
             if quality[k][1]&2:
                 assert e['proof'].strip() and not e.get('placeholder'),k
@@ -282,7 +291,14 @@ def main():
         for field,v in report['byVolume'][vol].items():
             assert v==sum(bysection[sid].get(field,0) for sid in ids), (field,vol)
     assert checked==quality.keys()==digests
-    for chapter, citations in chapter_citations.items():
+    short_names = {v: k for k, v in metadata['aliases'].items()}
+    for key in cited_declarations:
+        address = short_names.get(key, key)
+        uid = edition['exampleNotes'].get(key, address)
+        note = edition['notes'].get(uid) or edition['notes'][key]
+        if note[2] in ('Theorem', 'Lemma', 'Corollary', 'Proposition', 'Example'):
+            assert quality[key][1] & 2, ('Missing cited proof', key)
+    for chapter, citations in sorted(chapter_citations.items()):
         print(f'Chapter {chapter} links to {len(citations):,} source-compared entries '
               f'in {sum(citations.values()):,} citations.')
     assert all(x==1 for x in file_count)
