@@ -1,0 +1,132 @@
+[
+  {
+    "id": "X072967N00001",
+    "start": 21,
+    "end": 21,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.step",
+    "kind": "Definition",
+    "title": "A single operation for changing degrees",
+    "body": "<p>Let \\(\\mu_d:A_d\\times V\\to A_{d+1}\\) be maps of sets for \\(d\\ge0\\). To retain the degree as entries are appended, define \\(S:(\\coprod_d A_d)\\times V\\to\\coprod_d A_d\\) by \\(S((d,a),x)=(d+1,\\mu_d(a,x))\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X072967N00002",
+    "start": 24,
+    "end": 26,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.eq_fold",
+    "kind": "Theorem",
+    "title": "Iteration from the empty tuple",
+    "body": "<p>Let \\(\\mu_d:A_d\\times V\\to A_{d+1}\\) be maps of sets for \\(d\\ge0\\). Suppose \\(P_d:V^d\\to A_d\\) satisfy \\(P_{d+1}(z,x)=\\mu_d(P_d(z),x)\\) for all tuples \\(z\\) and \\(x\\in V\\). Starting at \\((0,P_0(()))\\) and applying the <a href=\"#X072967N00001\">operation</a> \\(S\\) successively to the entries of \\(z\\in V^d\\) in order yields \\((d,P_d(z))\\).</p>",
+    "proof": "<p>The empty tuple leaves the initial pair unchanged. For length \\(d+1\\), process the first \\(d\\) entries \\(z\\) by induction. Applying \\(S\\) to the resulting \\((d,P_d(z))\\) and last entry \\(x\\) gives \\((d+1,\\mu_d(P_d(z),x))\\), as claimed by the recurrence.</p>"
+  },
+  {
+    "id": "X072967N00003",
+    "start": 29,
+    "end": 29,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.step_comm",
+    "kind": "Theorem",
+    "title": "Commuting two consecutive steps",
+    "body": "<p>Let \\(\\mu_d:A_d\\times V\\to A_{d+1}\\) be maps of sets for \\(d\\ge0\\). Assume \\(\\mu_{d+1}(\\mu_d(a,x),y)=\\mu_{d+1}(\\mu_d(a,y),x)\\) for every \\(d,a,x,y\\). The <a href=\"#X072967N00001\">operation</a> \\(S\\) satisfies \\(S(S(b,x),y)=S(S(b,y),x)\\) for every \\(b\\in\\coprod_d A_d\\) and \\(x,y\\in V\\).</p>",
+    "proof": "<p>Write \\(b=(d,a)\\). Both sides lie in the summand indexed by \\(d+2\\) and their second coordinates are equal by the assumption.</p>"
+  },
+  {
+    "id": "X072967N00004",
+    "start": 33,
+    "end": 35,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.fold_symm",
+    "kind": "Theorem",
+    "title": "Symmetry of a recursively defined product",
+    "body": "<p>Let \\(\\mu_d:A_d\\times V\\to A_{d+1}\\) be maps of sets for \\(d\\ge0\\). Suppose \\(P_d:V^d\\to A_d\\) satisfy \\(P_{d+1}(z,x)=\\mu_d(P_d(z),x)\\) for all tuples \\(z\\) and \\(x\\in V\\). Assume \\(\\mu_{d+1}(\\mu_d(a,x),y)=\\mu_{d+1}(\\mu_d(a,y),x)\\) for every \\(d,a,x,y\\). For any permutation \\(\\sigma\\) of the \\(d\\) indices, \\(P_d(z\\circ\\sigma)=P_d(z)\\).</p>",
+    "proof": "<p>Use <a href=\"#X072967N00002\">iteration from the empty tuple</a>. An adjacent transposition leaves the value after the two affected steps unchanged by <a href=\"#X072967N00003\">commutation</a>, and all later steps have the same inputs. Adjacent transpositions generate the permutation group. The final pairs therefore agree, and equality in the common degree \\(d\\) gives the assertion.</p>"
+  },
+  {
+    "id": "X072967N00005",
+    "start": 37,
+    "end": 48,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.fold_pair",
+    "kind": "Theorem",
+    "title": "A property forced by a pair of entries",
+    "body": "<p>Let \\(\\mu_d:A_d\\times V\\to A_{d+1}\\) be maps of sets for \\(d\\ge0\\). Suppose \\(P_d:V^d\\to A_d\\) satisfy \\(P_{d+1}(z,x)=\\mu_d(P_d(z),x)\\) for all tuples \\(z\\) and \\(x\\in V\\). Assume \\(\\mu_{d+1}(\\mu_d(a,x),y)=\\mu_{d+1}(\\mu_d(a,y),x)\\) for every \\(d,a,x,y\\). Let \\(Z_d\\subseteq A_d\\) satisfy \\(\\mu_d(Z_d\\times V)\\subseteq Z_{d+1}\\). If a tuple \\(z\\in V^d\\) has distinct indices \\(i,j\\) such that for every \\(e\\ge0\\) and \\(a\\in A_e\\) one has \\(\\mu_{e+1}(\\mu_e(a,z_i),z_j)\\in Z_{e+2}\\), then \\(P_d(z)\\in Z_d\\).</p>",
+    "proof": "<p>By <a href=\"#X072967N00004\">symmetry</a> move the two distinct positions to the front in the indicated order. The hypothesis applied to \\(e=0\\) and \\(a=P_0(())\\) places the product of this initial pair in \\(Z_2\\). Applying the recurrence to each remaining entry preserves membership in the corresponding subset, proving the claim.</p>"
+  },
+  {
+    "id": "X072967N00006",
+    "start": 54,
+    "end": 54,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.mul",
+    "kind": "Definition",
+    "title": "Appending a degree-two class",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). For a scheme \\(X\\) and \\(d\\ge0\\) put \\(\\mu_d(a,x)=a\\smile x\\) for \\(a\\in H^{2d}(X),x\\in H^2(X)\\), viewing the value in \\(H^{2(d+1)}(X)\\). This operation takes one step in forming an iterated product.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X072967N00007",
+    "start": 56,
+    "end": 57,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.prod_succ",
+    "kind": "Theorem",
+    "title": "Recurrence for degree-two cup products",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). On any scheme \\(X\\), let \\(z\\) be a \\(d\\)-tuple of degree-two classes and let \\(x\\in H^2(X)\\). The <a href=\"#X070926N00007\">iterated product</a> satisfies \\(P_{d+1}(z,x)=\\mu_d(P_d(z),x)\\) for all \\(d\\ge0\\).</p>",
+    "proof": "<p>The defining recursion takes the cup of the product of the initial tuple with the final class, precisely the <a href=\"#X072967N00006\">operation</a> on the right.</p>"
+  },
+  {
+    "id": "X072967N00008",
+    "start": 59,
+    "end": 61,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.mul_mul",
+    "kind": "Theorem",
+    "title": "Grouping the last two cup factors",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). On a scheme \\(X\\) let \\(a\\in H^{2d}(X)\\) for \\(d\\ge0\\) and \\(x,y\\in H^2(X)\\). For <a href=\"#X072967N00006\">right multiplication</a> one has \\(\\mu_{d+1}(\\mu_d(a,x),y)=a\\smile(x\\smile y)\\) in degree \\(2(d+2)\\).</p>",
+    "proof": "<p>Expand the left side to \\((a\\smile x)\\smile y\\) and apply <a href=\"#X072296N00005\">associativity</a> with intermediate degrees \\(2(d+1)\\) and \\(4\\).</p>"
+  },
+  {
+    "id": "X072967N00009",
+    "start": 63,
+    "end": 64,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.mul_swap",
+    "kind": "Theorem",
+    "title": "Interchange of two degree-two factors",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). For any scheme \\(X\\), \\(a\\in H^{2d}(X)\\) with \\(d\\ge0\\), and \\(x,y\\in H^2(X)\\), <a href=\"#X072967N00006\">right multiplication</a> satisfies \\(\\mu_{d+1}(\\mu_d(a,x),y)=\\mu_{d+1}(\\mu_d(a,y),x)\\).</p>",
+    "proof": "<p><a href=\"#X072967N00008\">Group the last two factors</a> on both sides. By <a href=\"#X072296N00004\">graded commutativity</a>, \\(x\\smile y=(-1)^4(y\\smile x)=y\\smile x\\), so their products with \\(a\\) agree.</p>"
+  },
+  {
+    "id": "X072967N00010",
+    "start": 66,
+    "end": 67,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.symm",
+    "kind": "Theorem",
+    "title": "Permutation invariance of degree-two products",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). For any scheme \\(X\\), \\(d\\ge0\\), \\(z\\in H^2(X)^d\\) and permutation \\(\\sigma\\) of its positions, the <a href=\"#X070926N00007\">iterated product</a> satisfies \\(P_d(z\\circ\\sigma)=P_d(z)\\).</p>",
+    "proof": "<p>Take \\(A_d=H^{2d}(X)\\), \\(V=H^2(X)\\) and right cup multiplication in the <a href=\"#X072967N00004\">recursive symmetry lemma</a>. Its hypotheses are exactly the <a href=\"#X072967N00007\">product recurrence</a> and <a href=\"#X072967N00009\">interchange law</a>.</p>"
+  },
+  {
+    "id": "X072967N00011",
+    "start": 69,
+    "end": 70,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.zero_mul'",
+    "kind": "Theorem",
+    "title": "Right multiplication preserves zero",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). On any scheme \\(X\\), if \\(a=0\\) in \\(H^{2d}(X)\\) with \\(d\\ge0\\), then \\(\\mu_d(a,x)=0\\) for every \\(x\\in H^2(X)\\).</p>",
+    "proof": "<p>By <a href=\"#X072967N00006\">definition</a>, \\(\\mu_d(a,x)=a\\smile x\\). Linearity in the first variable sends its zero element to zero.</p>"
+  },
+  {
+    "id": "X072967N00012",
+    "start": 72,
+    "end": 74,
+    "name": "MainClauses.ArithmeticGeometry.Chow.CupLeaf.prod_zero",
+    "kind": "Theorem",
+    "title": "A vanishing pair kills the whole product",
+    "body": "<p>For a prime \\(\\ell\\) write \\(H^i(X)=H^i_{\\mathrm{ét}}(X,\\mathbf Q_\\ell)\\). For every scheme \\(X\\), \\(d\\ge0\\) and \\(z\\in H^2(X)^d\\), if \\(z_i\\smile z_j=0\\) for distinct positions \\(i,j\\), then the <a href=\"#X070926N00007\">iterated cup product</a> \\(P_d(z)\\) vanishes.</p>",
+    "proof": "<p>Apply the <a href=\"#X072967N00005\">pair criterion</a> with \\(Z_e=\\{0\\}\\subseteq H^{2e}(X)\\), using the <a href=\"#X072967N00007\">recurrence</a>, <a href=\"#X072967N00009\">interchange</a> and <a href=\"#X072967N00011\">preservation of zero</a>. For any initial value \\(a\\), <a href=\"#X072967N00008\">grouping</a> the specified pair gives \\(a\\smile(z_i\\smile z_j)=a\\smile0=0\\) by linearity.</p>"
+  },
+  {
+    "id": "X072967N00013",
+    "start": 79,
+    "end": 90,
+    "name": "MainClauses.ArithmeticGeometry.Chow.st_cup",
+    "kind": "Theorem",
+    "title": "Cup products in adic cohomology",
+    "body": "<p>For every prime \\(\\ell\\), all the <a href=\"#X070926N00016\">adic cup product assertions</a> hold on schemes. Integral classes are detected at levels modulo \\(\\ell^{n+1}\\), \\(n\\ge0\\). Passage to these levels respects addition, reduced scalars and pullback, sends the unit to the identity and \\(x\\smile y\\) to \\(y_n\\circ x_n\\). Rationalization is additive and compatible with scalars, pullback and cup products. A power of \\(\\ell\\) makes any rational class integral and equalizes integral classes with equal rationalizations.</p><p>The rational product is natural, associative, graded commutative and left unital, with natural unit. Iterated degree-two products are natural, multilinear, symmetric and vanish if two distinct positions have zero product. The empty scheme has zero rational cohomology. Over an algebraically closed field the spectrum has rational degree-zero cohomology generated by its nonzero unit and vanishing positive cohomology.</p>",
+    "proof": "<p>Use <a href=\"#X071574N00001\">level detection</a>, <a href=\"#X071574N00002\">additivity</a>, <a href=\"#X071574N00004\">scalar reduction</a>, <a href=\"#X071574N00005\">pullback</a>, <a href=\"#X071574N00006\">composition</a> and <a href=\"#X071574N00010\">the unit formula</a> for integral classes. For rationalization use <a href=\"#X071574N00017\">additivity</a>, <a href=\"#X071574N00020\">scalars</a>, <a href=\"#X071574N00021\">pullback</a>, <a href=\"#X071574N00024\">products</a>, <a href=\"#X071574N00025\">clearing denominators</a> and <a href=\"#X071574N00027\">equality after scaling</a>. The rational laws follow from <a href=\"#X072296N00001\">naturality</a>, <a href=\"#X072296N00002\">unit preservation</a>, <a href=\"#X072296N00003\">the identity law</a>, <a href=\"#X072296N00004\">graded commutativity</a> and <a href=\"#X072296N00005\">associativity</a>. For iterated products apply <a href=\"#X072296N00006\">naturality</a>, <a href=\"#X072296N00007\">multilinearity</a>, <a href=\"#X072967N00010\">symmetry</a> and <a href=\"#X072967N00012\">pair vanishing</a>.</p><p><a href=\"#X071574N00029\">Vanishing at every level</a> suffices for the empty scheme by <a href=\"#X029200N00010\">empty hypercohomology</a>, and for positive degrees over an algebraically closed field by <a href=\"#X029197N00001\">point vanishing</a>. In degree zero there the <a href=\"#X071574N00031\">unit is nonzero</a>. Write a class as a scalar times a <a href=\"#X071574N00028\">rationalized integral class</a>. The latter integral class is a <a href=\"#X071574N00030\">multiple of the integral unit</a>, so scalar compatibility yields the required multiple of the rational unit.</p>"
+  }
+]

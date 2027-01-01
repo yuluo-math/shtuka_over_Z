@@ -41,12 +41,13 @@ function fixture() {
   write('library/modules/0.pack', [['Example', 6, 1, [], [], 0, hash(source), headers]]);
   write('library/lean/0.pack', [source]);
   write('library/notes/000000.json', [{id: 'A001', title: 'Doubling', body: '<p>Add the number to itself.</p>'}]);
-  const edition = {revision, notes: {A001: [0, 'Doubling', 'Definition', []]}, mentions: {extras: {}}, exampleNotes: {}};
+  const edition = {revision, notes: {A001: [0, 'Doubling', 'Definition', [tag, tag, 'A001']]}, mentions: {extras: {}}, exampleNotes: {}};
   write('edition.js', 'const edition = ' + JSON.stringify(edition) + ';');
   const section = '11.1.1';
   write('library/book/coverage.json', {revision, byVolume: {11: {untouched: 1}}, bySection: {[section]: {untouched: 1}}});
   write('library/book/11.pack', {sections: {[section]: {files: [0], steps: [["First",published,0,[[0,0,1]]],["Second",tag,1,[[0,1,2]]]]}}});
   write('library/book/where.pack', [[section]]);
+  write('content/reviews.json', {});
   return source;
 }
 
@@ -76,6 +77,9 @@ try {
   const source = fixture();
   const before = snapshot();
   assert.deepEqual(queue().map(row => row.tag), [tag]);
+  const cited = (...extra) => queue('--cited-by','11',...extra);
+  assert.deepEqual(cited().map(r => [r.tag,r.subsection,r.count,r.citedBy]), [[tag,2,1,[published]]]);
+  assert.deepEqual(cited('--inventory').map(r => [r.tag,r.task]), [[tag,'Available']]);
   const range = selection => queue('--section','11.1.1','--subsections',selection);
   const inventory = selection =>
     queue('--section','11.1.1','--subsections',selection,'--inventory')
@@ -89,6 +93,13 @@ try {
   reject('start', published);
   ok('start', tag);
   assert.deepEqual(inventory('2'), [[tag, 2, 'Local proposal']]);
+  assert.deepEqual(cited(), []);
+  assert.deepEqual(cited('--inventory').map(r => [r.tag,r.task]), [[tag,'Local proposal']]);
+  write('content/reviews.json', {[tag]: ['digest', 1, 'Statement only']});
+  assert.equal(cited('--inventory').length, 1);
+  write('content/reviews.json', {[tag]: ['digest', 3, 'Both comparisons']});
+  assert.deepEqual(cited('--inventory'), []);
+  write('content/reviews.json', {});
   reject('start', tag);
   assert.deepEqual(queue('--section', '11.1.1'), []);
   assert.deepEqual(range('1-2'), []);

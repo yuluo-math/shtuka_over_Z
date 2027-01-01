@@ -36,11 +36,14 @@ Use Python 3.11 or later and Node.js 22 or later. No package install, Lean check
 git clone --depth 1 https://github.com/yuluo-math/shtuka_over_Z.git
 cd shtuka_over_Z
 python3 -B tools/queue.py --stats
+python3 -B tools/queue.py --cited-by 11 --limit 10 --json
 python3 -B tools/queue.py --limit 10
-python3 -B tools/queue.py --section 2.2.1 --limit 5 --json
+python3 -B tools/queue.py --section 5.1.1 --limit 5 --json
 python3 -B tools/queue.py --section 5.1.1 --subsections 1-3 --json
 python3 -B tools/queue.py --section 2.2.1 --subsections 46 --inventory
 ~~~
+
+To fill gaps in a proof, use `--cited-by 11`. This ranks available X tags across the book by the number of distinct English notes in Volume XI that link to them. Use `--json` to see the citing addresses in `citedBy`. Repeated links in one note count once. For an editorial audit, add `--inventory` to include existing drafts and local proposals that still lack a recorded statement or required proof comparison. This audit covers direct references in published English notes, excluding the specification appendix. It does not traverse imports or count independent mathematical reviews.
 
 For parallel work, use `--subsections N` or `--subsections N-M` with a section. The endpoints are inclusive and follow the printed subsection numbers. This mode returns every available X tag in that range in reading order, including notation and instances. Set `--limit` only when you want to truncate the list. Supplementary examples with E tags are counted in book positions and need separate editorial handling.
 

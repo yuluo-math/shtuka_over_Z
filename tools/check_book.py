@@ -35,8 +35,7 @@ def main():
         assert row['start'] in {ln for ln,_,kind in extra[str(i)][1:] if kind=='example'}
         definitions.add(key)
     individual={key:Counter() for key in (
-        '1','2','3','4.1.1','11','12',
-        '13','15.1.3','15.2.1','15.2.2','15.2.3'
+        '1','2','3','4.1.1','11','12','13','15'
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.

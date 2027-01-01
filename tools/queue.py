@@ -95,6 +95,82 @@ def selected_ranges(part, interval, extras):
             yield step, number, lo, hi, extras.get(str(number))
 
 
+def printed_order(part, number, headers, supplemental):
+    order = part.get("order", {}).get(str(number), range(len(headers)))
+    if supplemental:
+        # A negative ordinal identifies a supplementary row. It occupies
+        # a book position without shifting the X ordinals that follow it.
+        combined = [(line, pos) for pos, (line, _, _) in enumerate(headers)]
+        combined.extend((row[0], -i) for i, row in enumerate(supplemental[1:], 1))
+        order = [pos for _, pos in sorted(combined, key=lambda row: row[0])]
+    return order
+
+
+def cited_tasks(index, edition, annotated, pending, volume, inventory, limit):
+    """Rank unfinished targets by the number of distinct notes citing each one."""
+    where = unpack(BOOK / "where.pack")
+    reverse = {uid: key for key, uid in edition["exampleNotes"].items()}
+    reviews = json.loads((ROOT / "content" / "reviews.json").read_text(encoding="utf-8"))
+    sources = {}
+    for note, (number, _, _, refs) in edition["notes"].items():
+        if where[number][0].split(".")[0] != volume:
+            continue
+        owner = index["aliases"].get(note, reverse.get(note, note))
+        for ref in refs:
+            target = index["aliases"].get(ref, reverse.get(ref, ref))
+            if not TAG.fullmatch(target) or target == owner:
+                continue
+            if not inventory and (target in annotated or target in pending):
+                continue
+            sources.setdefault(target, set()).add(owner)
+
+    grouped = {}
+    needed = set()
+    for tag in sources:
+        sid = where[int(tag[1:7])][0]
+        if not sid.startswith("0."):
+            needed.add(int(tag[1:7]))
+            grouped.setdefault(sid.split(".")[0], {}).setdefault(sid, set()).add(tag)
+
+    # Load each compressed source index once, even for citations scattered
+    # throughout the book. Retain only the modules that contain a target.
+    records = {n: module(index, n) for n in sorted(needed)}
+    results = []
+    extras = edition["mentions"]["extras"]
+    for vol in sorted(grouped, key=int):
+        parts = unpack(BOOK / f"{vol}.pack")["sections"]
+        for sid, part in parts.items():
+            if sid not in grouped[vol]:
+                continue
+            targets = grouped[vol][sid]
+            for step, number, lo, hi, more in selected_ranges(part, (1, len(part["steps"])), extras):
+                if number not in records:
+                    continue
+                record = records[number]
+                for pos in printed_order(part, number, record[-1], more)[lo:hi]:
+                    if pos < 0:
+                        continue
+                    tag = f"X{number:06d}N{pos+1:05d}"
+                    if tag not in targets:
+                        continue
+                    line, code, name = record[-1][pos]
+                    kind = index["kinds"][code]
+                    mask = 3 if kind in ("theorem", "lemma") else 1
+                    check = reviews.get(tag)
+                    if check and check[1] & mask == mask and check[2]:
+                        continue
+                    task = task_for(kind)
+                    if inventory:
+                        task = ("Published" if tag in annotated else
+                                "Local proposal" if tag in pending else "Available")
+                    results.append(dict(tag=tag, type=kind, name=name or f"(anonymous {kind})",
+                                        section=sid, subsection=step, path=record[0]+".lean",
+                                        line=line, url=SITE+tag, task=task,
+                                        count=len(sources[tag]), citedBy=sorted(sources[tag])))
+    results.sort(key=lambda item: -item["count"])
+    return results[:limit]
+
+
 def proposals(index, sections, volume, section, annotated, pending, limit, interval=None,
               extras=None, inventory=False):
     result, details = [], []
@@ -110,13 +186,7 @@ def proposals(index, sections, volume, section, annotated, pending, limit, inter
         for step, number, lo, hi, supplemental in spans:
             record = module(index, number)
             headers = record[-1]
-            order = part.get("order", {}).get(str(number), range(len(headers)))
-            if supplemental:
-                # A negative ordinal identifies a supplementary row. It occupies
-                # a book position without shifting the X ordinals that follow it.
-                combined = [(line, pos) for pos, (line, _, _) in enumerate(headers)]
-                combined.extend((row[0], -i) for i, row in enumerate(supplemental[1:], 1))
-                order = [pos for _, pos in sorted(combined, key=lambda row: row[0])]
+            order = printed_order(part, number, headers, supplemental)
             for pos in order[lo:hi]:
                 if pos < 0:
                     if not inventory:
@@ -177,17 +247,19 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--volume", type=int, help="restrict to a volume, e.g. 2")
     scope.add_argument("--section", help="restrict to a book section, e.g. 2.1.1")
+    scope.add_argument("--cited-by", type=int, metavar="VOLUME",
+                       help="prioritize unfinished X tags cited in this volume's English notes")
     scope.add_argument("--stats", action="store_true",
                        help="count unannotated entries and X tags without proposals in each volume")
     parser.add_argument("--subsections", metavar="N[-M]",
                         help="with --section, select whole numbered subsections in reading order")
     parser.add_argument("--inventory", action="store_true",
-                        help="list all entries in --subsections, including published and E tags")
+                        help="list a whole subsection range or include published drafts with --cited-by")
     parser.add_argument("--limit", type=int, help="maximum tasks (default 10, or all with --subsections)")
     parser.add_argument("--json", action="store_true", help="print a JSON array")
     args = parser.parse_args()
-    if args.inventory and (not args.subsections or args.limit is not None):
-        parser.error("--inventory requires a complete --subsections range without --limit")
+    if args.inventory and args.cited_by is None and (not args.subsections or args.limit is not None):
+        parser.error("--inventory needs --cited-by or a complete --subsections range without --limit")
     interval = None
     if args.subsections is not None:
         match = re.fullmatch(r"([1-9]\d*)(?:-([1-9]\d*))?", args.subsections)
@@ -196,13 +268,21 @@ def main():
         interval = int(match[1]), int(match[2] or match[1])
         if interval[1] < interval[0]:
             parser.error("the last subsection cannot precede the first")
-    elif args.limit is None:
+    elif args.limit is None and not args.inventory:
         args.limit = 10
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     index, coverage, edition, annotated, pending = read_book()
     volumes, sections = coverage["byVolume"], coverage["bySection"]
-    if args.stats:
+    if args.cited_by is not None:
+        volume = str(args.cited_by)
+        if volume not in volumes or volume == "0":
+            parser.error("unknown volume (use a number from 1 to 15)")
+        rows = cited_tasks(index, edition, annotated, pending, volume, args.inventory, args.limit)
+        headings = ("Citing notes", "Section", "Tag", "Name", "Task", "Link")
+        cells = ((r["count"], f'{r["section"]}.{r["subsection"]}', r["tag"],
+                  r["name"], r["task"], r["url"]) for r in rows)
+    elif args.stats:
         rows = statistics(index, volumes, edition, pending)
         headings = ("Volume", "Unannotated", "Available X tags")
         cells = (row.values() for row in rows)
@@ -233,6 +313,8 @@ def main():
         print(json.dumps(rows, ensure_ascii=False, indent=2))
     elif rows:
         table(headings, cells)
+    elif args.cited_by is not None:
+        print("No matching X tags among direct citations in this volume.")
     else:
         print("No available X tags in this selection. Use --stats to find open volumes.")
 
