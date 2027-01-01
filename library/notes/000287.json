@@ -1,5 +1,55 @@
 [
   {
+    "id": "X000287N00001",
+    "start": 15,
+    "end": 46,
+    "name": "MvFormalGroup",
+    "kind": "Definition",
+    "title": "Formal groups in several variables",
+    "body": "<p>Let \\(R\\) be a commutative ring. Write \\(X,Y\\) for two blocks of \\(g\\) variables. A formal group law of dimension \\(g\\ge0\\) is a tuple \\(F=(F_i)_{i&lt;g}\\) in \\(R[[X,Y]]^g\\) with zero constant terms, linear part \\(F_i^{(1)}=X_i+Y_i\\), and</p><div class=\"formula\">\\[F(F(X,Y),Z)=F(X,F(Y,Z))\\]</div><p>in three independent blocks of variables. Thus the addition of tangent vectors is the ordinary one and the entire formal operation is associative.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00002",
+    "start": 52,
+    "end": 59,
+    "name": "MvFormalGroup.IsComm",
+    "kind": "Definition",
+    "title": "Commutativity of a formal group",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Write \\(X,Y\\) for two blocks of \\(g\\) variables. Call \\(F\\) commutative if \\(F(Y,X)=F(X,Y)\\) coordinatewise. This tests the operation by interchanging its input blocks.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00003",
+    "start": 61,
+    "end": 62,
+    "name": "MvFormalGroup.hasSubst_toPowerSeries",
+    "kind": "Theorem",
+    "title": "Admissible substitution of the group series",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Its coordinate series define an admissible substitution for \\(g\\) variables.</p>",
+    "proof": "<p>Each coordinate has constant term zero. A monomial of degree \\(d\\) therefore contributes only to degrees at least \\(d\\). Finitely many variables give finitely many monomials up to each bound, making all substituted coefficients well defined.</p>"
+  },
+  {
+    "id": "X000287N00004",
+    "start": 64,
+    "end": 68,
+    "name": "MvFormalGroup.subst_X_add_X",
+    "kind": "Theorem",
+    "title": "Substitution in a sum of variables",
+    "body": "<p>Let \\(R\\) be a commutative ring. For a finite index set \\(I\\), arbitrary variable set \\(J\\) and \\(a_i\\in R[[Y_j:j\\in J]]\\) of zero constant term, substituting \\(X_i\\mapsto a_i\\) sends \\(X_s+X_t\\) to \\(a_s+a_t\\) for \\(s,t\\in I\\).</p>",
+    "proof": "<p>Vanishing of constants and finiteness of \\(I\\) ensure admissibility by the degree bound. Substitution preserves addition and sends each variable to its prescribed image.</p>"
+  },
+  {
+    "id": "X000287N00005",
+    "start": 71,
+    "end": 86,
+    "name": "MvFormalGroup.Hom",
+    "kind": "Definition",
+    "title": "Homomorphisms of formal groups",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Let \\(G\\) be a formal group law of dimension \\(h\\) over \\(R\\). A homomorphism \\(\\phi\\colon F\\to G\\) is an \\(h\\)-tuple of power series in \\(g\\) variables with zero constant terms satisfying \\(\\phi(F(X,Y))=G(\\phi(X),\\phi(Y))\\). This expresses compatibility with addition by formal substitution.</p>",
+    "proof": ""
+  },
+  {
     "id": "X000287N00006",
     "start": 90,
     "end": 92,
@@ -8,5 +58,115 @@
     "title": "Substitution along a formal group homomorphism",
     "body": "<p>Let \\(F,G\\) be formal groups of dimensions \\(g,h\\) over a commutative ring \\(R\\). Every homomorphism \\(\\varphi\\colon F\\to G\\) gives an admissible family of substitutions \\((Y_i\\mapsto\\varphi_i(X_1,\\ldots,X_g))_{1\\le i\\le h}\\) from \\(R[[Y_1,\\ldots,Y_h]]\\) to \\(R[[X_1,\\ldots,X_g]]\\).</p>",
     "proof": "<p>By the definition of a homomorphism, every \\(\\varphi_i\\) has zero constant coefficient. The substitution criterion for a finite family therefore applies. Indeed, a monomial of total degree \\(n\\) maps into \\((X_1,\\ldots,X_g)^n\\), so each coefficient receives contributions from only finitely many monomials.</p>"
+  },
+  {
+    "id": "X000287N00007",
+    "start": 94,
+    "end": 120,
+    "name": "MvFormalGroup.Hom.id",
+    "kind": "Definition",
+    "title": "Identity homomorphism of a formal group",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Define \\(\\mathrm{id}_F\\colon F\\to F\\) by the coordinate series \\(X_i\\).</p>",
+    "proof": "<p>These series have zero constant term. Substituting \\(F\\) into them gives \\(F\\) by <a href=\"#X000287N00003\">admissibility</a>. On the other side of the <a href=\"#X000287N00005\">homomorphism equation</a>, substituting the coordinate variables in each block leaves \\(F\\) fixed.</p>"
+  },
+  {
+    "id": "X000287N00008",
+    "start": 122,
+    "end": 238,
+    "name": "MvFormalGroup.Hom.comp",
+    "kind": "Definition",
+    "title": "Composition of formal group homomorphisms",
+    "body": "<p>For <a href=\"#X000287N00005\">homomorphisms</a> \\(F\\xrightarrow\\phi G\\xrightarrow\\psi H\\) of formal groups over a commutative ring \\(R\\), define \\((\\psi\\circ\\phi)_i(X)=\\psi_i(\\phi(X))\\).</p>",
+    "proof": "<p>Zero constant terms ensure that all substitutions are admissible and preserve vanishing of the constants. They associate since in each bounded degree one can compute with finite truncations. Thus</p><div class=\"formula\">\\[\\psi(\\phi(F(X,Y)))=\\psi(G(\\phi(X),\\phi(Y)))=H(\\psi(\\phi(X)),\\psi(\\phi(Y))),\\]</div><p>proving the required identity.</p>"
+  },
+  {
+    "id": "X000287N00009",
+    "start": 242,
+    "end": 242,
+    "name": "MvFormalGroup.End",
+    "kind": "Definition",
+    "title": "Endomorphisms of a formal group",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Put \\(\\operatorname{End}(F)=\\operatorname{Hom}(F,F)\\), the <a href=\"#X000287N00005\">homomorphisms</a> preserving the same formal addition at source and target.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00010",
+    "start": 244,
+    "end": 346,
+    "name": "MvFormalGroup.map",
+    "kind": "Definition",
+    "title": "Changing coefficients of a formal group",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). For a homomorphism \\(f\\colon R\\to S\\) of commutative rings define \\(f_*F\\) by applying \\(f\\) to each coefficient of each coordinate of \\(F\\). This gives a formal group law of dimension \\(g\\) over \\(S\\).</p>",
+    "proof": "<p>The map preserves zero and one, hence the prescribed constant and linear terms. In each bounded degree substitution of the zero-constant tuples uses only finite sums and products of coefficients. It commutes with \\(f\\), which also fixes the variable substitutions. Applying \\(f\\) to both sides of associativity gives associativity for \\(f_*F\\).</p>"
+  },
+  {
+    "id": "X000287N00011",
+    "start": 348,
+    "end": 351,
+    "name": "MvFormalGroup.nthSeries",
+    "kind": "Definition",
+    "title": "Multiplication series of a formal group",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Define the tuple \\([n]_F(X)\\) of \\(g\\) power series recursively by \\([0]_F(X)=0\\) and \\([n+1]_F(X)=F([n]_F(X),X)\\). It expresses repeated formal addition.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00012",
+    "start": 354,
+    "end": 354,
+    "name": "MvFormalGroup.nthSeries_zero",
+    "kind": "Theorem",
+    "title": "Zeroth multiplication series",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). Then \\([0]_F\\) is the zero tuple.</p>",
+    "proof": "<p>This is the initial clause of the <a href=\"#X000287N00011\">multiplication recursion</a>.</p>"
+  },
+  {
+    "id": "X000287N00013",
+    "start": 356,
+    "end": 357,
+    "name": "MvFormalGroup.nthSeries_succ",
+    "kind": "Theorem",
+    "title": "Successor multiplication series",
+    "body": "<p>Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over a commutative ring \\(R\\). For \\(n\\ge0\\), \\([n+1]_{F,i}(X)=F_i([n]_F(X),X)\\) for each \\(i&lt;g\\).</p>",
+    "proof": "<p>Use the successor clause of the <a href=\"#X000287N00011\">recursion</a> and take its \\(i\\)th coordinate.</p>"
+  },
+  {
+    "id": "X000287N00014",
+    "start": 359,
+    "end": 360,
+    "name": "MvFormalGroup.linearPart",
+    "kind": "Definition",
+    "title": "Matrix of linear coefficients",
+    "body": "<p>Let \\(R\\) be a commutative ring. For an \\(h\\)-tuple \\(\\phi\\) of series over \\(R\\) in \\(g\\) variables define its linear part to be the \\(h\\times g\\) matrix with entry \\((i,j)\\) equal to the coefficient of \\(X_j\\) in \\(\\phi_i\\). This extracts the degree one map.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00015",
+    "start": 362,
+    "end": 363,
+    "name": "MvFormalGroup.FiniteHeight",
+    "kind": "Definition",
+    "title": "Finite height through the multiplication series",
+    "body": "<p>For a field \\(K\\) of characteristic \\(p\\in\\mathbf N\\) and a \\(g\\)-dimensional <a href=\"#X000287N00001\">formal group</a> \\(F\\) over \\(K\\), finite height at \\(p\\) means that</p><div class=\"formula\">\\[K[[X_1,\\ldots,X_g]]/([p]_{F,1},\\ldots,[p]_{F,g})\\]</div><p>is finite dimensional over \\(K\\), using the <a href=\"#X000287N00011\">multiplication series</a> and numbering coordinates from one. This measures finiteness of the formal kernel.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X000287N00016",
+    "start": 365,
+    "end": 409,
+    "name": "MvFormalGroup.addMv",
+    "kind": "Definition",
+    "title": "The additive formal group",
+    "body": "<p>Let \\(R\\) be a commutative ring. For \\(g\\ge0\\) define the additive <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) by \\(F_i(X,Y)=X_i+Y_i\\).</p>",
+    "proof": "<p>The constant term vanishes and both blocks have the required linear coefficients. By <a href=\"#X000287N00004\">substitution of a sum</a>, the two associative composites in coordinate \\(i\\) are \\((X_i+Y_i)+Z_i\\) and \\(X_i+(Y_i+Z_i)\\), equal by associativity of addition.</p>"
+  },
+  {
+    "id": "X000287N00017",
+    "start": 411,
+    "end": 424,
+    "name": "MvFormalGroup.instIsCommAddMv",
+    "kind": "Instance",
+    "title": "Commutativity of formal addition",
+    "body": "<p>Let \\(R\\) be a commutative ring. For every \\(g\\) the <a href=\"#X000287N00016\">additive formal group</a> over \\(R\\) is <a href=\"#X000287N00002\">commutative</a>.</p>",
+    "proof": "<p>By <a href=\"#X000287N00004\">substitution in a sum</a> the exchange of variables gives \\(Y_i+X_i\\), which equals \\(X_i+Y_i\\) in each coordinate.</p>"
   }
 ]

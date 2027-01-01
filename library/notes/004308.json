@@ -1,0 +1,402 @@
+[
+  {
+    "id": "X004308N00001",
+    "start": 17,
+    "end": 32,
+    "name": "MvFormalGroup.subst_zero_of_constantCoeff_eq_zero",
+    "kind": "Theorem",
+    "title": "Substitution of zero",
+    "body": "<p>Let \\(R\\) be a commutative ring. If \\(p\\in R[[X_i:i\\in I]]\\) has zero constant term, substituting the zero series in any target variables for every \\(X_i\\) gives zero.</p>",
+    "proof": "<p>In the coefficient formula for substitution the zero multi-index contributes nothing since the constant term vanishes. Every other multi-index has a positive entry, so the corresponding monomial product contains a positive power of the zero series. Every summand is therefore zero in every coefficient.</p>"
+  },
+  {
+    "id": "X004308N00002",
+    "start": 34,
+    "end": 40,
+    "name": "MvFormalGroup.le_order_finsuppProd_pow",
+    "kind": "Theorem",
+    "title": "Order of a substituted monomial",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(c_i\\) for \\(i\\in I\\) be series in any set of variables with zero constant terms. For a finitely supported exponent \\(e:I\\to\\mathbf N\\), put \\(c^e=\\prod_i c_i^{e_i}\\) over its support. Then \\(\\operatorname{ord}(c^e)\\ge |e|=\\sum_i e_i\\), with order of zero infinite.</p>",
+    "proof": "<p>Each \\(c_i\\) has order at least one. A product has order at least the sum of the orders, since every product term uses degrees at least those orders. Hence each power has order at least \\(e_i\\) and summing over the finite support gives the bound.</p>"
+  },
+  {
+    "id": "X004308N00003",
+    "start": 42,
+    "end": 119,
+    "name": "MvFormalGroup.homogeneousComponent_finsuppProd_pow",
+    "kind": "Theorem",
+    "title": "Lowest possible component after substitution",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) have decidable equality and take \\(c_i\\in R[[X_j:j\\in I]]\\) with zero constant term and linear term \\(X_i\\) for each \\(i\\in I\\). For every finitely supported exponent \\(e\\), the homogeneous component of \\(c^e=\\prod_i c_i^{e_i}\\) in degree \\(|e|=\\sum_i e_i\\) is \\(X^e\\).</p>",
+    "proof": "<p>Induct on \\(n=|e|\\). At zero, \\(e=0\\) and the product is \\(1\\). Otherwise choose \\(j\\) with \\(e_j&gt;0\\), and subtract one at that index to form \\(e'\\) of degree \\(n-1\\). Then \\(c^e=c_jc^{e'}\\). The orders of the factors are at least \\(1,n-1\\) respectively by the <a href=\"#X004308N00002\">order estimate</a>, so only components of those exact degrees can contribute in degree \\(n\\). The first is \\(X_j\\) by the prescribed linear coefficients and the second is \\(X^{e'}\\) by induction. Their product is \\(X^e\\).</p>"
+  },
+  {
+    "id": "X004308N00004",
+    "start": 121,
+    "end": 128,
+    "name": "MvFormalGroup.coeff_finsuppProd_pow_of_degree_eq",
+    "kind": "Theorem",
+    "title": "Coefficients at equal total degree",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) have decidable equality and take \\(c_i\\in R[[X_j:j\\in I]]\\) with zero constant term and linear term \\(X_i\\) for each \\(i\\in I\\). For finite multi-indices \\(d,e\\) of equal total degree, \\([X^d]c^e\\) is \\(1\\) when \\(d=e\\) and \\(0\\) otherwise.</p>",
+    "proof": "<p>This coefficient is unchanged on passing to the degree \\(|e|\\) component, which <a href=\"#X004308N00003\">equals the monomial</a> \\(X^e\\). Its indicated coefficient is the stated delta.</p>"
+  },
+  {
+    "id": "X004308N00005",
+    "start": 130,
+    "end": 160,
+    "name": "MvFormalGroup.eq_zero_of_subst_eq_zero",
+    "kind": "Theorem",
+    "title": "Detecting a zero series by substitution",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) have decidable equality and take \\(c_i\\in R[[X_j:j\\in I]]\\) with zero constant term and linear term \\(X_i\\) for each \\(i\\in I\\). Assume \\(I\\) finite. If \\(p(c)=0\\) then \\(p=0\\) for \\(p\\in R[[X_i:i\\in I]]\\).</p>",
+    "proof": "<p>Use strong induction on \\(n=|d|\\) to prove \\([X^d]p=0\\). In the coefficient of \\(X^d\\) in \\(p(c)\\), a term indexed by \\(e\\) contributes \\(([X^e]p)([X^d]c^e)\\). Higher degrees \\(|e|&gt;n\\) vanish by the <a href=\"#X004308N00002\">order bound</a>, so the sum is finite. Lower degrees vanish by induction. For equal degrees the <a href=\"#X004308N00004\">coefficient formula</a> leaves exactly \\([X^d]p\\), which vanishes since \\(p(c)=0\\). This includes \\(n=0\\).</p>"
+  },
+  {
+    "id": "X004308N00006",
+    "start": 162,
+    "end": 171,
+    "name": "MvFormalGroup.subst_injective",
+    "kind": "Theorem",
+    "title": "Injective substitution tangent to the identity",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) have decidable equality and take \\(c_i\\in R[[X_j:j\\in I]]\\) with zero constant term and linear term \\(X_i\\) for each \\(i\\in I\\). Assume \\(I\\) finite. Then substitution \\(p\\mapsto p(c)\\) is injective on \\(R[[X_i:i\\in I]]\\).</p>",
+    "proof": "<p>Zero constant terms and finiteness make substitution a well-defined algebra homomorphism. If \\(p(c)=q(c)\\), then \\((p-q)(c)=0\\). Apply <a href=\"#X004308N00005\">zero detection</a> to get \\(p-q=0\\).</p>"
+  },
+  {
+    "id": "X004308N00007",
+    "start": 173,
+    "end": 208,
+    "name": "MvFormalGroup.coeff_single_subst",
+    "kind": "Theorem",
+    "title": "Linear coefficient of a substituted series",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) be finite, \\(J\\) arbitrary and \\(c_i\\in R[[Y_j:j\\in J]]\\) have zero constant term. For \\(q\\in R[[X_i:i\\in I]]\\) and \\(t\\in J\\),</p><div class=\"formula\">\\[[Y_t]q(c)=\\sum_{i\\in I}([X_i]q)([Y_t]c_i).\\]</div>",
+    "proof": "<p>In the substitution formula the constant monomial contributes no linear term. Every term of degree greater than one vanishes in degree one by <a href=\"#X004308N00002\">the order estimate</a>. The remaining multi-indices have a single entry one, indexed without repetition by \\(i\\in I\\). Their substituted monomials are exactly \\(c_i\\).</p>"
+  },
+  {
+    "id": "X004308N00008",
+    "start": 215,
+    "end": 219,
+    "name": "MvFormalGroup.linearPart_zero",
+    "kind": "Theorem",
+    "title": "Linear part of the zero tuple",
+    "body": "<p>Let \\(R\\) be a commutative ring. Write \\(D(a)_{ij}=[X_j]a_i\\) for the <a href=\"#X000287N00014\">linear part</a> of a tuple of power series. For the zero \\(h\\)-tuple in \\(g\\) variables, \\(D(0)=0\\).</p>",
+    "proof": "<p>Every entry is a coefficient of the zero series and hence zero.</p>"
+  },
+  {
+    "id": "X004308N00009",
+    "start": 222,
+    "end": 231,
+    "name": "MvFormalGroup.linearPart_X",
+    "kind": "Theorem",
+    "title": "Linear part of the variable tuple",
+    "body": "<p>Let \\(R\\) be a commutative ring. Write \\(D(a)_{ij}=[X_j]a_i\\) for the <a href=\"#X000287N00014\">linear part</a> of a tuple of power series. For \\(X=(X_i)_{i=1}^g\\), \\(D(X)=I_g\\).</p>",
+    "proof": "<p>The coefficient of \\(X_j\\) in \\(X_i\\) is one exactly on the diagonal and zero elsewhere, giving the identity matrix.</p>"
+  },
+  {
+    "id": "X004308N00010",
+    "start": 233,
+    "end": 238,
+    "name": "MvFormalGroup.linearPart_subst",
+    "kind": "Theorem",
+    "title": "Composition of linear parts",
+    "body": "<p>Let \\(R\\) be a commutative ring. Write \\(D(a)_{ij}=[X_j]a_i\\) for the <a href=\"#X000287N00014\">linear part</a> of a tuple of power series. If \\(a\\) is an \\(h\\)-tuple in \\(m\\) variables and \\(b\\) an \\(m\\)-tuple in \\(n\\) variables with zero constants, then \\(D(a(b))=D(a)D(b)\\).</p>",
+    "proof": "<p>Apply <a href=\"#X004308N00007\">the linear coefficient formula</a> to \\(a_i\\) and the tuple \\(b\\). It gives the entry \\(\\sum_s D(a)_{is}D(b)_{sj}\\) for row \\(i\\), column \\(j\\), exactly the matrix product.</p>"
+  },
+  {
+    "id": "X004308N00011",
+    "start": 240,
+    "end": 255,
+    "name": "MvFormalGroup.linearPart_subst_elim",
+    "kind": "Theorem",
+    "title": "Linear part of formal addition",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). For \\(g\\)-tuples \\(a,b\\) in \\(m\\) variables with zero constants one has \\(D(F(a,b))=D(a)+D(b)\\) for the <a href=\"#X000287N00014\">linear part</a>.</p>",
+    "proof": "<p>Apply <a href=\"#X004308N00007\">the coefficient formula</a> to \\(F_i\\) with the combined substitution \\((a,b)\\). Split the sum into the two blocks. In each block the linear coefficients of \\(F_i\\) are the \\(i\\)-th coordinate delta, leaving the corresponding linear coefficient of \\(a_i\\) and of \\(b_i\\).</p>"
+  },
+  {
+    "id": "X004308N00012",
+    "start": 263,
+    "end": 266,
+    "name": "MvFormalGroup.hasSubst_elim",
+    "kind": "Theorem",
+    "title": "Admissibility of two substitution blocks",
+    "body": "<p>Let \\(R\\) be a commutative ring. Suppose \\(a,b\\) are \\(n\\)-tuples of series in any common set of variables and all constant terms vanish. Then the combined family \\((a,b)\\) admits formal substitution.</p>",
+    "proof": "<p>Every member in either block has zero constant term, and there are only \\(2n\\) members. In each degree \\(d\\) only finitely many monomials of degree at most \\(d\\) can contribute, by <a href=\"#X004308N00002\">the order bound</a>. This gives admissibility.</p>"
+  },
+  {
+    "id": "X004308N00013",
+    "start": 268,
+    "end": 272,
+    "name": "MvFormalGroup.constantCoeff_subst_elim",
+    "kind": "Theorem",
+    "title": "Vanishing constant term of a formal sum",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Take tuples of length \\(g\\) in an arbitrary common set of variables, each entry having constant term zero. For two such tuples \\(a,b\\), every component of \\(F(a,b)\\) has zero constant term.</p>",
+    "proof": "<p>The combined substitution is <a href=\"#X004308N00012\">admissible</a>. All nonconstant monomials contribute zero constant term by <a href=\"#X004308N00002\">the order bound</a>, and the constant coefficient of each \\(F_i\\) is zero.</p>"
+  },
+  {
+    "id": "X004308N00014",
+    "start": 274,
+    "end": 355,
+    "name": "MvFormalGroup.subst_elim_assoc",
+    "kind": "Theorem",
+    "title": "Transporting associativity to series",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Take tuples of length \\(g\\) in an arbitrary common set of variables, each entry having constant term zero. For three such tuples \\(a,b,c\\), \\(F(F(a,b),c)=F(a,F(b,c))\\) componentwise.</p>",
+    "proof": "<p>Start with associativity in three disjoint variable blocks \\(X,Y,Z\\). Substitute the family \\((a,b,c)\\) into that identity. This finite family and the coordinate inclusions have zero constant terms, and the intermediate formal sums have <a href=\"#X004308N00013\">zero constants</a>. Thus all successive substitutions are admissible and compose by substitution of the entries, as can also be seen by truncating at any fixed total degree. The inner blocks \\((X,Y)\\) and \\((Y,Z)\\) become \\((a,b)\\) and \\((b,c)\\). Hence the outer blocks become \\((F(a,b),c)\\) and \\((a,F(b,c))\\), proving the claim.</p>"
+  },
+  {
+    "id": "X004308N00015",
+    "start": 357,
+    "end": 374,
+    "name": "MvFormalGroup.subst_elim_comm",
+    "kind": "Theorem",
+    "title": "Symmetry after substitution",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Assume \\(F\\) <a href=\"#X000287N00002\">commutative</a>. Take tuples of length \\(g\\) in an arbitrary common set of variables, each entry having constant term zero. Then \\(F(a,b)=F(b,a)\\) for any two such tuples.</p>",
+    "proof": "<p>Apply the <a href=\"#X004308N00012\">admissible substitution</a> \\((b,a)\\) to the commutativity identity exchanging the two variable blocks. The swap itself has zero constants, so composition with this substitution is valid and gives \\((a,b)\\). The two resulting series coincide componentwise.</p>"
+  },
+  {
+    "id": "X004308N00016",
+    "start": 376,
+    "end": 405,
+    "name": "MvFormalGroup.subst_elim_exchange",
+    "kind": "Theorem",
+    "title": "Exchange of the two middle arguments",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Assume \\(F\\) <a href=\"#X000287N00002\">commutative</a>. Take tuples of length \\(g\\) in an arbitrary common set of variables, each entry having constant term zero. For any four such tuples \\(a,b,c,d\\) one has \\(F(F(a,b),F(c,d))=F(F(a,c),F(b,d))\\).</p>",
+    "proof": "<p>Write \\(x*y=F(x,y)\\). Intermediate products have <a href=\"#X004308N00013\">zero constants</a>, so <a href=\"#X004308N00014\">associativity</a> gives \\((a*b)*(c*d)=a*((b*c)*d)\\). Replace \\(b*c\\) by \\(c*b\\) using <a href=\"#X004308N00015\">commutativity</a>. Reassociating gives \\(a*(c*(b*d))=(a*c)*(b*d)\\).</p>"
+  },
+  {
+    "id": "X004308N00017",
+    "start": 413,
+    "end": 422,
+    "name": "MvFormalGroup.eq_X_of_subst_self",
+    "kind": "Theorem",
+    "title": "An idempotent substitution with identity linear part",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(I\\) have decidable equality and take \\(c_i\\in R[[X_j:j\\in I]]\\) with zero constant term and linear term \\(X_i\\) for each \\(i\\in I\\). Assume \\(I\\) finite. If \\(c_i(c)=c_i\\) for every \\(i\\), then \\(c_i=X_i\\) for all \\(i\\).</p>",
+    "proof": "<p>Both \\(c_i\\) and \\(X_i\\) become \\(c_i\\) upon substitution by \\(c\\). By <a href=\"#X004308N00006\">injectivity</a> they are equal.</p>"
+  },
+  {
+    "id": "X004308N00018",
+    "start": 424,
+    "end": 495,
+    "name": "MvFormalGroup.subst_elim_X_zero",
+    "kind": "Theorem",
+    "title": "The right unit law",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Then \\(F(X,0)=X\\) for the tuple of \\(g\\) variables.</p>",
+    "proof": "<p>Set \\(u=F(X,0)\\). Its <a href=\"#X004308N00013\">constant terms vanish</a> and its <a href=\"#X004308N00011\">linear part</a> is the sum of <a href=\"#X004308N00009\">the identity</a> and <a href=\"#X004308N00008\">zero</a>. By <a href=\"#X004308N00001\">zero substitution</a>, \\(F(0,0)=0\\). Composing the zero-constant substitution \\(u\\) with \\((X,0)\\) replaces each \\(X_i\\) by \\(u_i\\) and preserves zero. Thus by <a href=\"#X004308N00014\">associativity</a>, \\(u(u)=F(F(X,0),0)=F(X,F(0,0))=u\\). Apply <a href=\"#X004308N00017\">idempotent rigidity</a>.</p>"
+  },
+  {
+    "id": "X004308N00019",
+    "start": 497,
+    "end": 574,
+    "name": "MvFormalGroup.subst_elim_zero_X",
+    "kind": "Theorem",
+    "title": "The left unit law",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F\\) be a <a href=\"#X000287N00001\">formal group law</a> of dimension \\(g\\) over \\(R\\). Then \\(F(0,X)=X\\) for the tuple of \\(g\\) variables.</p>",
+    "proof": "<p>Put \\(u=F(0,X)\\). It has <a href=\"#X004308N00013\">zero constants</a>, and its <a href=\"#X004308N00011\">linear part</a> is <a href=\"#X004308N00008\">zero</a> plus <a href=\"#X004308N00009\">the identity</a>. Hence substitution by \\(u\\) is admissible. It takes the two blocks \\((0,X)\\) to \\((0,u)\\). By <a href=\"#X004308N00014\">associativity</a>, \\(u(u)=F(0,F(0,X))=F(F(0,0),X)=u\\), since <a href=\"#X004308N00001\">substitution of zeros</a> gives \\(F(0,0)=0\\). The <a href=\"#X004308N00017\">idempotent criterion</a> yields \\(u=X\\).</p>"
+  },
+  {
+    "id": "X004308N00020",
+    "start": 582,
+    "end": 615,
+    "name": "MvFormalGroup.Hom.zero",
+    "kind": "Definition",
+    "title": "The zero formal homomorphism",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F,G\\) be <a href=\"#X000287N00001\">formal group laws</a> over \\(R\\) of dimensions \\(g,h\\), respectively. Define the zero <a href=\"#X000287N00005\">homomorphism</a> \\(F\\to G\\) to have \\(h\\) zero coordinate series in \\(g\\) variables.</p>",
+    "proof": "<p>Its constants vanish. Substituting \\(F\\) into any of its coordinates gives zero since the <a href=\"#X000287N00003\">law admits substitution</a>. Reindexing the zero tuple into either variable block still gives the zero tuple, so the other side of the homomorphism identity is \\(G(0,0)\\). That vanishes by <a href=\"#X004308N00001\">zero substitution</a> and the constant term axiom for \\(G\\).</p>"
+  },
+  {
+    "id": "X004308N00021",
+    "start": 618,
+    "end": 619,
+    "name": "MvFormalGroup.Hom.toPowerSeries_zero",
+    "kind": "Theorem",
+    "title": "Coordinates of the zero homomorphism",
+    "body": "<p>Let \\(R\\) be a commutative ring. Let \\(F,G\\) be <a href=\"#X000287N00001\">formal group laws</a> over \\(R\\) of dimensions \\(g,h\\), respectively. The tuple of series underlying \\(0:F\\to G\\) is the constant family \\(i\\mapsto0\\) for the \\(h\\) output indices.</p>",
+    "proof": "<p>Read the coordinate data of the <a href=\"#X004308N00020\">zero homomorphism</a>, which assigns the zero series to every target index.</p>"
+  },
+  {
+    "id": "X004308N00022",
+    "start": 621,
+    "end": 731,
+    "name": "MvFormalGroup.Hom.add",
+    "kind": "Definition",
+    "title": "Adding homomorphisms by the target law",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). Assume \\(G\\) commutative. For <a href=\"#X000287N00005\">homomorphisms</a> \\(a,b\\colon F\\to G\\), define their sum by \\(c(X)=G(a(X),b(X))\\). Its constant term vanishes by <a href=\"#X004308N00013\">substitution</a>. To check it preserves the law, write \\(a_X=a(X)\\) and likewise for \\(b,Y\\). Associativity of substitution and the two homomorphism identities give</p><div class=\"formula\">\\[c(F(X,Y))=G(G(a_X,a_Y),G(b_X,b_Y)).\\]</div><p>All four inputs have zero constant term. The <a href=\"#X004308N00016\">exchange identity</a> converts this to \\(G(G(a_X,b_X),G(a_Y,b_Y))=G(c(X),c(Y))\\), as required.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004308N00023",
+    "start": 734,
+    "end": 737,
+    "name": "MvFormalGroup.Hom.toPowerSeries_add",
+    "kind": "Theorem",
+    "title": "Coordinates of the sum of homomorphisms",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). Assume \\(G\\) commutative. For \\(a,b\\colon F\\to G\\), the \\(i\\)-th coordinate of their sum is \\(G_i(a(X),b(X))\\) for every target index \\(i\\).</p>",
+    "proof": "<p>Read the \\(i\\)-th coordinate in the <a href=\"#X004308N00022\">definition of addition</a>.</p>"
+  },
+  {
+    "id": "X004308N00024",
+    "start": 739,
+    "end": 739,
+    "name": "MvFormalGroup.Hom.instZero",
+    "kind": "Instance",
+    "title": "Zero in a set of formal homomorphisms",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). There is a distinguished zero in \\(\\operatorname{Hom}(F,G)\\).</p>",
+    "proof": "<p>Take the <a href=\"#X004308N00020\">zero tuple</a>. Its coordinates have zero constant term and \\(G(0,0)=0\\) since the law has no constant term, so this tuple preserves the law.</p>"
+  },
+  {
+    "id": "X004308N00025",
+    "start": 742,
+    "end": 742,
+    "name": "MvFormalGroup.Hom.toPowerSeries_zero'",
+    "kind": "Theorem",
+    "title": "Series of the zero morphism",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). All coordinates of \\(0\\colon F\\to G\\) are zero power series.</p>",
+    "proof": "<p>The <a href=\"#X004308N00024\">zero morphism</a> was chosen to have the zero tuple of coordinates.</p>"
+  },
+  {
+    "id": "X004308N00026",
+    "start": 744,
+    "end": 744,
+    "name": "MvFormalGroup.Hom.instAdd",
+    "kind": "Instance",
+    "title": "Addition on the homomorphism set",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). Assume \\(G\\) commutative. The set \\(\\operatorname{Hom}(F,G)\\) carries addition given by \\(a+b=G(a,b)\\) on tuples.</p>",
+    "proof": "<p>The <a href=\"#X004308N00022\">sum construction</a> produces a homomorphism from any ordered pair and thus defines the required binary operation.</p>"
+  },
+  {
+    "id": "X004308N00027",
+    "start": 746,
+    "end": 814,
+    "name": "MvFormalGroup.Hom.instAddCommMonoid",
+    "kind": "Instance",
+    "title": "Commutative monoid of formal homomorphisms",
+    "body": "<p>Let \\(F,G\\) be formal group laws of dimensions \\(g,h\\) over a commutative ring \\(R\\). Assume \\(G\\) commutative. The <a href=\"#X004308N00026\">addition</a> and <a href=\"#X004308N00024\">zero</a> make \\(\\operatorname{Hom}(F,G)\\) an additive commutative monoid, with natural multiples given by repeated addition.</p>",
+    "proof": "<p>Homomorphisms are determined by their coordinates. Since these have zero constant terms, <a href=\"#X004308N00014\">associativity after substitution</a> and <a href=\"#X004308N00015\">symmetry</a> give the two respective additive laws. Substitute any map \\(a\\) into \\(G(0,X)=X\\) and \\(G(X,0)=X\\). Substitution preserves zero and takes \\(X\\) to \\(a\\), so both neutral element identities follow. Recursion from zero defines the natural multiples.</p>"
+  },
+  {
+    "id": "X004308N00028",
+    "start": 822,
+    "end": 843,
+    "name": "MvFormalGroup.End.instMonoid",
+    "kind": "Instance",
+    "title": "Composition monoid of endomorphisms",
+    "body": "<p>Let \\(F\\) be a formal group law of dimension \\(g\\) over a commutative ring \\(R\\). Its endomorphisms form a monoid with \\(ab=a\\circ b\\) and unit the identity.</p>",
+    "proof": "<p>The <a href=\"#X000287N00008\">composite</a> has coordinates \\(a_i(b(X))\\). Associativity of substitution gives \\((ab)c=a(bc)\\), since the tuples substituted have zero constant term. The <a href=\"#X000287N00007\">identity</a> has coordinates \\(X_i\\), so substitution into it returns the input and substitution by it fixes every series.</p>"
+  },
+  {
+    "id": "X004308N00029",
+    "start": 846,
+    "end": 847,
+    "name": "MvFormalGroup.End.toPowerSeries_one",
+    "kind": "Theorem",
+    "title": "Coordinates of the identity endomorphism",
+    "body": "<p>Let \\(F\\) be a formal group law of dimension \\(g\\) over a commutative ring \\(R\\). The series of \\(1\\in\\operatorname{End}(F)\\) are \\(X_i\\).</p>",
+    "proof": "<p>The <a href=\"#X004308N00028\">monoid unit</a> is the identity homomorphism with the variables as its coordinates.</p>"
+  },
+  {
+    "id": "X004308N00030",
+    "start": 850,
+    "end": 852,
+    "name": "MvFormalGroup.End.toPowerSeries_mul",
+    "kind": "Theorem",
+    "title": "Substitution order in an endomorphism product",
+    "body": "<p>Let \\(F\\) be a formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For \\(a,b\\in\\operatorname{End}(F)\\), the series of \\(ab\\) are \\(a_i(b(X))\\).</p>",
+    "proof": "<p>By the <a href=\"#X004308N00028\">monoid law</a>, \\(a\\) is applied after \\(b\\), so \\(b\\) is substituted into each coordinate of \\(a\\).</p>"
+  },
+  {
+    "id": "X004308N00031",
+    "start": 854,
+    "end": 855,
+    "name": "MvFormalGroup.End.instAddCommMonoid",
+    "kind": "Instance",
+    "title": "Addition of endomorphisms",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). The endomorphisms form an additive commutative monoid under \\(a+b=F(a,b)\\).</p>",
+    "proof": "<p>Apply the <a href=\"#X004308N00027\">commutative monoid of homomorphisms</a> with both source and target equal to \\(F\\).</p>"
+  },
+  {
+    "id": "X004308N00032",
+    "start": 857,
+    "end": 955,
+    "name": "MvFormalGroup.End.instSemiring",
+    "kind": "Instance",
+    "title": "The endomorphism semiring",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). Then \\(\\operatorname{End}(F)\\) is a semiring under addition by \\(F\\) and multiplication by composition.</p>",
+    "proof": "<p>Combine the <a href=\"#X004308N00031\">additive monoid</a> and the <a href=\"#X004308N00028\">composition monoid</a>. Substituting the zero-constant tuples \\(b,c\\) into the homomorphism identity for \\(a\\) gives \\(aF(b,c)=F(ab,ac)\\), hence left distributivity. Associativity of substitution gives \\(F(a,b)c=F(ac,bc)\\), proving right distributivity. Substitution into a zero series is zero, and substituting the zero tuple into \\(a\\) gives zero by its <a href=\"#X004308N00001\">vanishing constant term</a>. Thus zero is absorbing on both sides.</p>"
+  },
+  {
+    "id": "X004308N00033",
+    "start": 958,
+    "end": 971,
+    "name": "MvFormalGroup.End.toPowerSeries_natCast",
+    "kind": "Theorem",
+    "title": "Natural numbers as endomorphisms",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For \\(n\\in\\mathbb N\\), the series of \\(n\\in\\operatorname{End}(F)\\) are the <a href=\"#X000287N00011\">multiplication series</a> \\([n]_F\\).</p>",
+    "proof": "<p>At zero both tuples vanish. Passing from \\(n\\) to \\(n+1\\) adds the identity, so the tuple becomes \\(F([n]_F,X)\\) by induction and <a href=\"#X004308N00029\">identity coordinates</a>. This equals \\([n+1]_F\\) by <a href=\"#X000287N00013\">recursion</a>.</p>"
+  },
+  {
+    "id": "X004308N00034",
+    "start": 974,
+    "end": 975,
+    "name": "MvFormalGroup.End.toPowerSeries_zero",
+    "kind": "Theorem",
+    "title": "Coordinates of zero in the endomorphism semiring",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). The zero endomorphism has all series zero.</p>",
+    "proof": "<p>The additive structure is inherited from homomorphisms, where <a href=\"#X004308N00025\">the zero tuple</a> represents zero.</p>"
+  },
+  {
+    "id": "X004308N00035",
+    "start": 978,
+    "end": 981,
+    "name": "MvFormalGroup.End.toPowerSeries_add",
+    "kind": "Theorem",
+    "title": "Coordinates of endomorphism addition",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For \\(a,b\\in\\operatorname{End}(F)\\), one has \\((a+b)_i=F_i(a,b)\\) in each coordinate.</p>",
+    "proof": "<p>Specialize <a href=\"#X004308N00023\">the sum formula</a> to target and source \\(F\\).</p>"
+  },
+  {
+    "id": "X004308N00036",
+    "start": 985,
+    "end": 995,
+    "name": "MvFormalGroup.constantCoeff_nthSeries",
+    "kind": "Theorem",
+    "title": "Constant terms of multiplication series",
+    "body": "<p>Let \\(F\\) be a formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For every natural \\(n\\) all coordinates of \\([n]_F\\) have constant term zero.</p>",
+    "proof": "<p>The <a href=\"#X000287N00012\">initial tuple</a> is zero. If \\([n]_F\\) has zero constant terms, so does \\(F([n]_F,X)\\) by <a href=\"#X004308N00013\">substitution</a>, since the variables have zero constant term. This is the successor tuple.</p>"
+  },
+  {
+    "id": "X004308N00037",
+    "start": 997,
+    "end": 1006,
+    "name": "MvFormalGroup.linearPart_nthSeries",
+    "kind": "Theorem",
+    "title": "Linear terms of multiplication series",
+    "body": "<p>Let \\(F\\) be a formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For \\(n\\in\\mathbb N\\) the <a href=\"#X000287N00014\">linear part</a> of \\([n]_F\\) is \\(nI_g\\).</p>",
+    "proof": "<p>At zero the linear part is zero. By <a href=\"#X004308N00036\">constant term vanishing</a>, <a href=\"#X004308N00011\">linearization of the law</a> applies to \\(F([n]_F,X)\\). It adds the identity matrix to the preceding linear part, giving \\((n+1)I_g\\) by induction.</p>"
+  },
+  {
+    "id": "X004308N00038",
+    "start": 1008,
+    "end": 1024,
+    "name": "MvFormalGroup.linearPartHom",
+    "kind": "Definition",
+    "title": "The linear part homomorphism",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). To record the action on linear terms define \\(\\lambda_F\\colon\\operatorname{End}(F)\\to M_g(R)\\) by \\(\\lambda_F(a)_{ij}=[X_j]a_i\\). This is a unital semiring homomorphism. The identity tuple and zero tuple give \\(I_g\\) and zero, <a href=\"#X004308N00010\">linearization of substitution</a> gives \\(\\lambda_F(ab)=\\lambda_F(a)\\lambda_F(b)\\), and <a href=\"#X004308N00011\">linearization of the law</a> gives additivity since all input tuples have zero constant terms.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X004308N00039",
+    "start": 1027,
+    "end": 1028,
+    "name": "MvFormalGroup.linearPartHom_apply",
+    "kind": "Theorem",
+    "title": "Evaluating the linear part homomorphism",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For every endomorphism \\(a\\), \\(\\lambda_F(a)\\) is the linear part of its coordinate tuple.</p>",
+    "proof": "<p>The <a href=\"#X004308N00038\">homomorphism</a> takes the coefficient of \\(X_j\\) in \\(a_i\\) as entry \\(ij\\), exactly the linear part.</p>"
+  },
+  {
+    "id": "X004308N00040",
+    "start": 1031,
+    "end": 1033,
+    "name": "MvFormalGroup.linearPartHom_natCast",
+    "kind": "Theorem",
+    "title": "Linear action of natural scalars",
+    "body": "<p>Let \\(F\\) be a commutative formal group law of dimension \\(g\\) over a commutative ring \\(R\\). For every \\(n\\in\\mathbb N\\), \\(\\lambda_F(n)=nI_g\\).</p>",
+    "proof": "<p>By <a href=\"#X004308N00039\">evaluation</a> and <a href=\"#X004308N00033\">the natural scalar formula</a> this is the linear part of \\([n]_F\\), computed <a href=\"#X004308N00037\">by induction</a>.</p>"
+  }
+]
