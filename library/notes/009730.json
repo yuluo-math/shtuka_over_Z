@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X009730N00001",
+    "start": 17,
+    "end": 20,
+    "name": "FlatteningTheory.Module.pm",
+    "kind": "Definition",
+    "title": "The presentation map for a family of module elements",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module, with the \\(E\\)-action induced by that on \\(D\\). For nonnegative integers \\(n,r\\), put \\(R=E[X_1,\\ldots,X_n]\\) and \\(F=R^r\\). Fix an \\(E\\)-algebra map \\(\\pi\\colon R\\to D\\) and a family \\(x=(x_1,\\ldots,x_r)\\) in \\(Y\\).</p><p>The presentation map \\(P_{\\pi,x}\\colon F\\to Y\\) evaluates a <a href=\"#X004653N00001\">polynomial vector</a> as a linear combination of the chosen elements. It is given by</p><div class=\"formula\">\\[P_{\\pi,x}(w)=\\sum_{i=1}^r\\pi(w_i)x_i.\\]</div><p>This construction records which elements of \\(Y\\) can be expressed with coefficients from \\(\\pi(R)\\). It makes sense without any surjectivity assumption, and the empty sum for \\(r=0\\) is zero.</p>",
+    "proof": "<p>For \\(v,w\\in F\\), additivity of \\(\\pi\\) and distributivity of the action on \\(Y\\) give</p><div class=\"formula\">\\[P_{\\pi,x}(v+w)=\\sum_i\\bigl(\\pi(v_i)+\\pi(w_i)\\bigr)x_i=P_{\\pi,x}(v)+P_{\\pi,x}(w).\\]</div><p>For \\(a\\in E\\), the identity \\(\\pi(aw_i)=a\\pi(w_i)\\) holds because \\(\\pi\\) is an \\(E\\)-algebra map. Compatibility of the scalar actions then gives \\(P_{\\pi,x}(aw)=aP_{\\pi,x}(w)\\). Hence \\(P_{\\pi,x}\\) is \\(E\\)-linear.</p>"
+  },
+  {
+    "id": "X009730N00002",
+    "start": 22,
+    "end": 23,
+    "name": "FlatteningTheory.Module.presentationMap_smul",
+    "kind": "Lemma",
+    "title": "Polynomial scalars in the presentation map",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module with its induced \\(E\\)-action. For \\(n,r\\geq 0\\) let \\(R=E[X_1,\\ldots,X_n]\\), let \\(\\pi\\colon R\\to D\\) be an \\(E\\)-algebra map and fix \\(x_1,\\ldots,x_r\\in Y\\). The <a href=\"#X009730N00001\">presentation map</a> satisfies, for all \\(p\\in R\\) and \\(w\\in R^r\\),</p><div class=\"formula\">\\[P_{\\pi,x}(pw)=\\pi(p)P_{\\pi,x}(w).\\]</div>",
+    "proof": "<p>The \\(i\\)-th coordinate of \\(pw\\) is \\(pw_i\\). Multiplicativity of \\(\\pi\\) and the \\(D\\)-module laws give</p><div class=\"formula\">\\[P_{\\pi,x}(pw)=\\sum_i\\pi(pw_i)x_i=\\sum_i\\pi(p)\\bigl(\\pi(w_i)x_i\\bigr)=\\pi(p)P_{\\pi,x}(w).\\]</div>"
+  },
+  {
+    "id": "X009730N00003",
+    "start": 25,
+    "end": 29,
+    "name": "FlatteningTheory.Module.rel",
+    "kind": "Definition",
+    "title": "The submodule of polynomial relations",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module with its induced \\(E\\)-action. For \\(n,r\\geq 0\\), let \\(\\pi\\colon R=E[X_1,\\ldots,X_n]\\to D\\) be an \\(E\\)-algebra map and choose \\(x_1,\\ldots,x_r\\in Y\\). The relations on this family with polynomial coefficients form the \\(R\\)-submodule</p><div class=\"formula\">\\[L_{\\pi,x}=\\left\\{w\\in R^r\\ \\middle|\\ \\sum_{i=1}^r\\pi(w_i)x_i=0\\right\\}.\\]</div><p>Thus two vectors yield the same element under the <a href=\"#X009730N00001\">presentation map</a> exactly when their difference belongs to \\(L_{\\pi,x}\\).</p>",
+    "proof": "<p>As the kernel of an \\(E\\)-linear map, \\(L_{\\pi,x}\\) contains zero and is closed under addition and additive inverses. For \\(p\\in R\\) and \\(w\\in L_{\\pi,x}\\), <a href=\"#X009730N00002\">compatibility with polynomial scalars</a> gives \\(P_{\\pi,x}(pw)=\\pi(p)P_{\\pi,x}(w)=0\\). This proves stability under the full \\(R\\)-action.</p>"
+  },
+  {
+    "id": "X009730N00004",
+    "start": 31,
+    "end": 33,
+    "name": "FlatteningTheory.Module.eqv",
+    "kind": "Definition",
+    "title": "Recovering a module from its polynomial relations",
+    "body": "<p>Let \\(D\\) be a commutative algebra over a commutative ring \\(E\\), and let \\(Y\\) be a \\(D\\)-module with its induced \\(E\\)-action. Fix \\(n,r\\geq 0\\), an \\(E\\)-algebra map \\(\\pi\\colon R=E[X_1,\\ldots,X_n]\\to D\\) and elements \\(x_1,\\ldots,x_r\\in Y\\). Assume that the <a href=\"#X009730N00001\">presentation map</a> \\(P_{\\pi,x}\\colon R^r\\to Y\\) is surjective.</p><p>To express \\(Y\\) as a quotient by the <a href=\"#X009730N00003\">relations</a>, define the canonical \\(E\\)-linear isomorphism</p><div class=\"formula\">\\[\\theta_{\\pi,x}\\colon R^r/L_{\\pi,x}\\xrightarrow{\\ \\sim\\ }Y,\\qquad [w]\\longmapsto P_{\\pi,x}(w).\\]</div>",
+    "proof": "<p>After restricting scalars from \\(R\\) to \\(E\\), the submodule \\(L_{\\pi,x}\\) is exactly the kernel of \\(P_{\\pi,x}\\) as an \\(E\\)-linear map. This restriction leaves the cosets and their addition unchanged and gives the induced \\(E\\)-action on them. Thus the formula on classes is well defined and \\(E\\)-linear. Its kernel is zero because \\(P_{\\pi,x}(w)=0\\) implies \\([w]=0\\), and it is surjective by hypothesis.</p>"
+  },
+  {
+    "id": "X009730N00005",
+    "start": 35,
+    "end": 36,
+    "name": "FlatteningTheory.Module.eqv_mk",
+    "kind": "Lemma",
+    "title": "Evaluating the quotient isomorphism on a class",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module with its induced \\(E\\)-action. For \\(n,r\\geq 0\\), an \\(E\\)-algebra map \\(\\pi\\colon R=E[X_1,\\ldots,X_n]\\to D\\) and a family \\(x_1,\\ldots,x_r\\in Y\\), suppose \\(P_{\\pi,x}\\colon R^r\\to Y\\) is surjective. If \\([w]\\) denotes the class of \\(w\\in R^r\\) modulo \\(L_{\\pi,x}\\), the <a href=\"#X009730N00004\">quotient isomorphism</a> satisfies</p><div class=\"formula\">\\[\\theta_{\\pi,x}([w])=P_{\\pi,x}(w)=\\sum_{i=1}^r\\pi(w_i)x_i.\\]</div>",
+    "proof": "<p>The isomorphism is induced by the <a href=\"#X009730N00001\">presentation map</a> through the quotient by its kernel. Its composite with the quotient map therefore equals \\(P_{\\pi,x}\\). Evaluating this composite at \\(w\\) and expanding \\(P_{\\pi,x}\\) gives both equalities.</p>"
+  },
+  {
+    "id": "X009730N00006",
+    "start": 38,
+    "end": 53,
+    "name": "FlatteningTheory.Module.fp_of_fg",
+    "kind": "Lemma",
+    "title": "Finite polynomial relations give a finite module presentation",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module with its induced \\(E\\)-action. Let \\(n,r\\geq 0\\) and \\(R=E[X_1,\\ldots,X_n]\\). Suppose \\(\\pi\\colon R\\to D\\) is a surjective \\(E\\)-algebra map and \\(x_1,\\ldots,x_r\\in Y\\) have surjective <a href=\"#X009730N00001\">presentation map</a> \\(P_{\\pi,x}\\colon R^r\\to Y\\). If the <a href=\"#X009730N00003\">relation submodule</a> \\(L_{\\pi,x}\\) is finitely generated over \\(R\\), then \\(Y\\) is finitely presented over \\(D\\).</p>",
+    "proof": "<p>Let \\(b\\colon R^r\\to D^r\\) apply \\(\\pi\\) in each coordinate and let \\(q\\colon D^r\\to Y\\) be the \\(D\\)-linear map \\(v\\mapsto\\sum_i v_i x_i\\). Then \\(q\\circ b=P_{\\pi,x}\\), so \\(q\\) is surjective.</p><p>We claim \\(\\ker q=b(L_{\\pi,x})\\). The composite formula gives \\(b(L_{\\pi,x})\\subseteq\\ker q\\). Conversely, for \\(v\\in\\ker q\\), choose \\(w_i\\in R\\) with \\(\\pi(w_i)=v_i\\), using surjectivity of \\(\\pi\\). Then \\(P_{\\pi,x}(w)=q(v)=0\\), so \\(w\\in L_{\\pi,x}\\) and \\(b(w)=v\\).</p><p>If \\(w^{(1)},\\ldots,w^{(s)}\\) generate \\(L_{\\pi,x}\\) over \\(R\\), then their images under \\(b\\) generate \\(\\ker q\\) over \\(D\\), since \\(b(pw)=\\pi(p)b(w)\\) for \\(p\\in R\\). Mapping the standard basis of \\(D^s\\) to these images gives an exact sequence \\(D^s\\to D^r\\xrightarrow{q}Y\\to 0\\), a finite presentation.</p>"
+  },
+  {
+    "id": "X009730N00007",
+    "start": 55,
+    "end": 70,
+    "name": "FlatteningTheory.Module.fg_of_fp",
+    "kind": "Lemma",
+    "title": "Finite presentations give finitely many polynomial relations",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a finitely presented commutative \\(E\\)-algebra and \\(Y\\) a finitely presented \\(D\\)-module, with the induced \\(E\\)-action. Fix \\(n,r\\geq 0\\), put \\(R=E[X_1,\\ldots,X_n]\\) and let \\(\\pi\\colon R\\to D\\) be a surjective \\(E\\)-algebra map. If \\(x_1,\\ldots,x_r\\in Y\\) give a surjective <a href=\"#X009730N00001\">presentation map</a> \\(P_{\\pi,x}\\colon R^r\\to Y\\), then the <a href=\"#X009730N00003\">relation submodule</a> \\(L_{\\pi,x}\\) is finitely generated over \\(R\\).</p>",
+    "proof": "<p>We first verify that \\(\\ker\\pi\\) is finitely generated even if the chosen algebra presentation uses different generators. Choose a surjection \\(\\rho\\colon S=E[Z_1,\\ldots,Z_m]\\to D\\) with \\(\\ker\\rho=(q_1,\\ldots,q_s)\\) for finite \\(m,s\\). Lift the images of the variables in each ring through the other surjection to obtain \\(E\\)-algebra maps \\(a\\colon R\\to S\\) and \\(b\\colon S\\to R\\) with \\(\\rho a=\\pi\\) and \\(\\pi b=\\rho\\). Then</p><div class=\"formula\">\\[\\ker\\pi=\\bigl(b(q_j)\\mid 1\\leq j\\leq s\\bigr)+\\bigl(X_i-b(a(X_i))\\mid 1\\leq i\\leq n\\bigr).\\]</div><p>Indeed all the displayed generators map to zero. For \\(p\\in\\ker\\pi\\) we have \\(a(p)\\in\\ker\\rho\\), so \\(b(a(p))\\) lies in the ideal generated by the \\(b(q_j)\\). Modulo the differences \\(X_i-b(a(X_i))\\), the two \\(E\\)-algebra maps \\(1_R\\) and \\(ba\\) agree on variables, hence on every polynomial. Thus \\(p-b(a(p))\\) lies in the ideal of the differences, proving the equality. In particular \\(D\\) is finitely presented as an \\(R\\)-module via \\(\\pi\\).</p><p>Choose a surjection \\(D^u\\to Y\\) with \\(u\\) finite and kernel generated by finitely many vectors. The composite \\(q\\colon R^u\\to D^u\\to Y\\) is a surjection of \\(R\\)-modules. Its kernel is generated by lifts of those vectors together with generators of \\((\\ker\\pi)^{\\oplus u}\\). Indeed, express the image of a kernel element in \\(D^u\\) as a combination of the given vectors, lift the coefficients through \\(\\pi\\), and subtract the lifted combination. The remainder lies in \\((\\ker\\pi)^{\\oplus u}\\). Hence \\(Y\\) is finitely presented over \\(R\\).</p><p>Finally \\(P=P_{\\pi,x}\\) is \\(R\\)-linear for the action on \\(Y\\) through \\(\\pi\\) by <a href=\"#X009730N00002\">compatibility with polynomial scalars</a>. Since \\(q\\) and \\(P\\) are surjective, lifting the images of the respective basis vectors gives \\(R\\)-linear maps \\(c\\colon R^r\\to R^u\\) and \\(d\\colon R^u\\to R^r\\) with \\(qc=P\\) and \\(Pd=q\\). Then</p><div class=\"formula\">\\[\\ker P=d(\\ker q)+(1-dc)R^r.\\]</div><p>Both summands map to zero under \\(P\\), and for \\(w\\in\\ker P\\) we have \\(cw\\in\\ker q\\) and \\(w=d(cw)+(1-dc)w\\). Since \\(\\ker q\\) and \\(R^r\\) are finitely generated, so is their sum of images \\(L_{\\pi,x}=\\ker P\\).</p>"
+  },
+  {
+    "id": "X009730N00008",
+    "start": 72,
+    "end": 74,
+    "name": "FlatteningTheory.Module.presentationMap_mkQ",
+    "kind": "Lemma",
+    "title": "The presentation map after passing to a quotient",
+    "body": "<p>Let \\(E\\) be a commutative ring, \\(D\\) a commutative \\(E\\)-algebra and \\(Y\\) a \\(D\\)-module with its induced \\(E\\)-action. For \\(n,r\\geq 0\\) take an \\(E\\)-algebra map \\(\\pi\\colon R=E[X_1,\\ldots,X_n]\\to D\\) and elements \\(x_1,\\ldots,x_r\\in Y\\). Let \\(N\\subseteq Y\\) be any \\(D\\)-submodule, \\(q\\colon Y\\to Y/N\\) the quotient map and \\(\\bar x_i=q(x_i)\\). For every \\(w\\in R^r\\) the <a href=\"#X009730N00001\">presentation maps</a> satisfy</p><div class=\"formula\">\\[P_{\\pi,\\bar x}(w)=q\\bigl(P_{\\pi,x}(w)\\bigr).\\]</div>",
+    "proof": "<p>Since \\(q\\) is \\(D\\)-linear it preserves finite sums and commutes with multiplication by each \\(\\pi(w_i)\\). Thus</p><div class=\"formula\">\\[q\\bigl(P_{\\pi,x}(w)\\bigr)=q\\left(\\sum_i\\pi(w_i)x_i\\right)=\\sum_i\\pi(w_i)q(x_i)=P_{\\pi,\\bar x}(w).\\]</div>"
+  },
+  {
+    "id": "X009730N00009",
+    "start": 77,
+    "end": 85,
+    "name": "FlatteningTheory.Module.ext_fmap",
+    "kind": "Lemma",
+    "title": "Testing linear maps on vectors obtained by coefficient change",
+    "body": "<p>Let \\(\\varphi\\colon A\\to E\\) be a homomorphism of commutative rings and \\(Y\\) an \\(E\\)-module. For nonnegative integers \\(n,r\\), put \\(F_B=B[X_1,\\ldots,X_n]^r\\) for \\(B=A,E\\). Let \\(\\varphi_*\\colon F_A\\to F_E\\) apply \\(\\varphi\\) to <a href=\"#X004653N00003\">all coefficients</a> in each coordinate. If \\(E\\)-linear maps \\(f,g\\colon F_E\\to Y\\) satisfy \\(f(\\varphi_*w)=g(\\varphi_*w)\\) for every \\(w\\in F_A\\), then \\(f=g\\).</p>",
+    "proof": "<p>For \\(1\\leq i\\leq r\\) and \\(\\alpha\\in\\mathbb N^n\\), the vector \\(X^\\alpha e_i\\) over \\(A\\) has only the monomial with coefficient \\(1\\) in coordinate \\(i\\) and zero elsewhere. Its image under \\(\\varphi_*\\) is the corresponding vector over \\(E\\), since \\(\\varphi\\) preserves \\(0\\) and \\(1\\). By hypothesis \\(f\\) and \\(g\\) agree on every such vector. Every element of \\(F_E\\) is a finite \\(E\\)-linear combination of these vectors by expansion in monomials, so linearity gives equality everywhere.</p>"
+  },
+  {
+    "id": "X009730N00010",
+    "start": 87,
+    "end": 90,
+    "name": "FlatteningTheory.Module.mem_powTors",
+    "kind": "Lemma",
+    "title": "Membership in the power torsion submodule",
+    "body": "<p>Let \\(D\\) be a commutative ring, \\(Y\\) a \\(D\\)-module and \\(T\\subseteq D\\) any subset. An element \\(y\\in Y\\) belongs to the <a href=\"#X000344N00015\">power torsion submodule</a> for \\(T\\) if and only if for every \\(f\\in T\\) there exists an integer \\(k\\geq 0\\) with \\(f^k y=0\\). The exponent may depend on \\(f\\) and on \\(y\\).</p>",
+    "proof": "<p>For \\(f\\in T\\) and \\(k\\geq 0\\), write \\(Y[f^k]=\\{z\\in Y\\mid f^k z=0\\}\\). If \\(k\\leq j\\) then \\(f^j=f^{j-k}f^k\\), so \\(Y[f^k]\\subseteq Y[f^j]\\). The union of this increasing family is a submodule, since two elements lie together in the term indexed by the larger of their two exponents. Thus this union equals the sum of the submodules \\(Y[f^k]\\).</p><p>By definition the power torsion submodule is the intersection over \\(f\\in T\\) of these sums. Membership therefore means membership in some \\(Y[f^k]\\) for each \\(f\\), as claimed. If \\(T=\\varnothing\\), the intersection is all of \\(Y\\) and the condition is vacuous.</p>"
+  }
+]

@@ -33,7 +33,7 @@ git clone --depth 1 https://github.com/yuluo-math/shtuka_over_Z.git
 cd shtuka_over_Z
 python3 -B tools/queue.py --stats
 python3 -B tools/queue.py --limit 10
-python3 -B tools/queue.py --section 2.1.1 --limit 5 --json
+python3 -B tools/queue.py --section 2.1.3 --limit 5 --json
 ~~~
 
 The queue lists missing individual notes in book order. It excludes existing notes and pending files in this checkout. The command supports `--volume 2` or a single section and defaults to XI when it has work, then the first volume with available tags. **The queue cannot see other forks or live reservations.**
@@ -44,10 +44,10 @@ The queue lists missing individual notes in book order. It excludes existing not
 
 ### 2. Read and write
 
-Replace the example address with an available tag. The first command prints the exact declaration with its source URL and inferred context. Read the surrounding file as well. Check imports, section variables, quantifier order, hypotheses and the actual proof terms.
+The first command selects the next available tag in the local queue. Set `TAG` to the address you chose if it differs. The next command prints the exact declaration with its source URL and inferred context. Read the surrounding file as well. Check imports, section variables, quantifier order, hypotheses and the actual proof terms.
 
 ~~~sh
-TAG=X014066N00001
+TAG=$(python3 -B tools/queue.py --limit 1 --json | python3 -c 'import json, sys; print(json.load(sys.stdin)[0]["tag"])')
 node tools/contribute.cjs show "$TAG"
 python3 -B tools/archive.py "$TAG"
 node tools/contribute.cjs start "$TAG"

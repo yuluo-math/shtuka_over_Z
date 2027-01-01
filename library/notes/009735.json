@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X009735N00001",
+    "start": 13,
+    "end": 14,
+    "name": "FlatteningTheory.Pure.mu",
+    "kind": "Definition",
+    "title": "Multiplication by an ideal as a tensor map",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(I\\subseteq A\\) an ideal and \\(M\\) an \\(A\\)-module. To test how tensoring with \\(M\\) affects the inclusion \\(\\iota\\colon I\\hookrightarrow A\\), define the \\(A\\)-linear map \\(\\mu_{I,M}\\) by the composite</p><div class=\"formula\">\\[I\\otimes_A M\\xrightarrow{\\ \\iota\\otimes 1_M\\ } A\\otimes_A M\\xrightarrow{\\ \\lambda_M\\ } M,\\qquad \\lambda_M(a\\otimes m)=am.\\]</div><p>The second arrow is the canonical isomorphism with inverse \\(m\\mapsto 1\\otimes m\\). Thus the kernel of \\(\\mu_{I,M}\\) measures precisely the failure of the tensor of the inclusion to remain injective.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009735N00002",
+    "start": 18,
+    "end": 18,
+    "name": "FlatteningTheory.Pure.mu_tmul",
+    "kind": "Lemma",
+    "title": "Multiplication on a pure tensor",
+    "body": "<p>Let \\(I\\) be an ideal of a commutative ring \\(A\\) and let \\(F\\) be an \\(A\\)-module. For every \\(a\\in I\\) and \\(w\\in F\\), the <a href=\"#X009735N00001\">multiplication map</a> satisfies</p><div class=\"formula\">\\[\\mu_{I,F}(a\\otimes w)=aw.\\]</div>",
+    "proof": "<p>Tensoring the inclusion \\(I\\hookrightarrow A\\) with the identity on \\(F\\) sends \\(a\\otimes w\\) to the tensor in \\(A\\otimes_A F\\) with first factor \\(a\\) viewed in \\(A\\) and second factor \\(w\\). The canonical identification \\(A\\otimes_A F\\simeq F\\) sends this tensor to \\(aw\\).</p>"
+  },
+  {
+    "id": "X009735N00003",
+    "start": 20,
+    "end": 22,
+    "name": "FlatteningTheory.Pure.flat_iff",
+    "kind": "Lemma",
+    "title": "The ideal criterion for flatness",
+    "body": "<p>An \\(A\\)-module \\(F\\) over a commutative ring \\(A\\) is flat if and only if the <a href=\"#X009735N00001\">multiplication map</a></p><div class=\"formula\">\\[\\mu_{I,F}\\colon I\\otimes_A F\\longrightarrow F\\]</div><p>is injective for every ideal \\(I\\subseteq A\\).</p>",
+    "proof": "<p>Write all tensor products over \\(A\\). The map in the statement is the tensor of \\(I\\hookrightarrow A\\) with \\(F\\), followed by \\(A\\otimes F\\simeq F\\). Flatness therefore implies the asserted injectivity.</p><p>Conversely, suppose this injectivity holds for all ideals. First we show that \\(N\\otimes F\\to A^d\\otimes F\\) is injective for every submodule \\(N\\subseteq A^d\\), by induction on \\(d\\). The case \\(d=0\\) is immediate. For \\(d&gt;0\\), project \\(N\\) onto the last coordinate, with image an ideal \\(I\\) and kernel \\(N'=N\\cap A^{d-1}\\). Right exactness gives an exact sequence</p><div class=\"formula\">\\[N'\\otimes F\\longrightarrow N\\otimes F\\longrightarrow I\\otimes F\\longrightarrow 0.\\]</div><p>If \\(x\\in N\\otimes F\\) maps to zero in \\(A^d\\otimes F\\), its image in \\(I\\otimes F\\) maps to zero in \\(A\\otimes F\\) by the last coordinate projection. By hypothesis this image is zero, so \\(x\\) lifts to \\(x'\\in N'\\otimes F\\). The image of \\(x'\\) in \\(A^{d-1}\\otimes F\\) vanishes by projection onto the first \\(d-1\\) coordinates. Induction gives \\(x'=0\\), hence \\(x=0\\).</p><p>The same conclusion holds for \\(N\\subseteq P\\) with \\(P\\) any free module. Write a tensor in the kernel as a finite sum of pure tensors. Their first factors lie in \\(N\\cap P_0\\) for a finite free summand \\(P_0\\) spanned by finitely many basis vectors of \\(P\\). The corresponding sum in \\((N\\cap P_0)\\otimes F\\) maps to zero in \\(P_0\\otimes F\\) by projection from \\(P\\). The finite rank case shows that this sum is zero, so the original tensor is also zero.</p><p>Finally let \\(B\\subseteq C\\) be arbitrary modules. Choose a free module \\(P\\) surjecting onto \\(C\\), let \\(K\\) be the kernel and \\(N\\subseteq P\\) the inverse image of \\(B\\). Let \\(x\\in B\\otimes F\\) map to zero in \\(C\\otimes F\\). Since \\(N\\to B\\) is surjective, right exactness gives a lift \\(y\\in N\\otimes F\\) of \\(x\\). By right exactness for \\(K\\to P\\to C\\to 0\\), the image of \\(y\\) in \\(P\\otimes F\\) comes from some \\(z\\in K\\otimes F\\). Since \\(N\\otimes F\\to P\\otimes F\\) is injective, \\(y\\) itself is the image of \\(z\\) in \\(N\\otimes F\\). As \\(K\\) maps to zero in \\(B\\), we have \\(x=0\\). Thus tensoring with \\(F\\) preserves all injections, which proves flatness.</p>"
+  },
+  {
+    "id": "X009735N00004",
+    "start": 24,
+    "end": 27,
+    "name": "FlatteningTheory.Pure.mu_nat",
+    "kind": "Lemma",
+    "title": "Naturality of multiplication by an ideal",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(I\\subseteq A\\) an ideal and \\(p\\colon F\\to Q\\) an \\(A\\)-linear map of modules. For every \\(y\\in I\\otimes_A F\\), the <a href=\"#X009735N00001\">multiplication maps</a> satisfy</p><div class=\"formula\">\\[\\mu_{I,Q}\\bigl((1_I\\otimes p)y\\bigr)=p\\bigl(\\mu_{I,F}(y)\\bigr).\\]</div>",
+    "proof": "<p>For \\(y=a\\otimes w\\), the <a href=\"#X009735N00002\">pure tensor formula</a> gives \\(a\\,p(w)\\) on the left and \\(p(aw)\\) on the right. They agree by \\(A\\)-linearity of \\(p\\). Both sides are additive in \\(y\\), and every tensor is a finite sum of pure tensors.</p>"
+  },
+  {
+    "id": "X009735N00005",
+    "start": 29,
+    "end": 39,
+    "name": "FlatteningTheory.Pure.mem_smul",
+    "kind": "Lemma",
+    "title": "The ideal multiple of a submodule as a tensor image",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(I\\subseteq A\\) an ideal and \\(j\\colon N\\hookrightarrow F\\) the inclusion of an \\(A\\)-submodule. An element \\(w\\in F\\) belongs to \\(IN\\) if and only if there exists \\(z\\in I\\otimes_A N\\) with</p><div class=\"formula\">\\[\\mu_{I,F}\\bigl((1_I\\otimes j)z\\bigr)=w,\\]</div><p>where \\(\\mu_{I,F}\\) denotes the <a href=\"#X009735N00001\">multiplication map</a>.</p>",
+    "proof": "<p>An element of \\(IN\\) is a finite sum \\(\\sum_k a_k v_k\\) with \\(a_k\\in I\\) and \\(v_k\\in N\\). Take \\(z=\\sum_k a_k\\otimes v_k\\). The <a href=\"#X009735N00002\">pure tensor formula</a> sends each term under the composite to \\(a_k j(v_k)\\), giving the required sum in \\(F\\). Conversely, any \\(z\\) admits such a finite tensor expression, so its image belongs to \\(IN\\).</p>"
+  },
+  {
+    "id": "X009735N00006",
+    "start": 41,
+    "end": 57,
+    "name": "FlatteningTheory.Pure.main",
+    "kind": "Lemma",
+    "title": "Flat quotients and intersections with ideal multiples",
+    "body": "<p>Let \\(A\\) be a commutative ring and let \\(p\\colon F\\twoheadrightarrow Q\\) be a surjective \\(A\\)-linear map with \\(F\\) flat over \\(A\\). Put \\(K=\\ker p\\). Then \\(Q\\) is flat over \\(A\\) if and only if for every ideal \\(I\\subseteq A\\) one has</p><div class=\"formula\">\\[K\\cap IF=IK.\\]</div><p>Equivalently, every \\(w\\in K\\) lying in \\(IF\\) must lie in \\(IK\\), since \\(IK\\subseteq K\\cap IF\\) always holds.</p>",
+    "proof": "<p>Fix \\(I\\), take all tensor products over \\(A\\) and let \\(j\\colon K\\hookrightarrow F\\) be the inclusion. By right exactness we have an exact sequence</p><div class=\"formula\">\\[I\\otimes K\\xrightarrow{\\ 1_I\\otimes j\\ } I\\otimes F\\xrightarrow{\\ 1_I\\otimes p\\ } I\\otimes Q\\longrightarrow 0.\\]</div><p>By <a href=\"#X009735N00004\">naturality</a>, \\(\\mu_{I,Q}(1_I\\otimes p)=p\\mu_{I,F}\\). The <a href=\"#X009735N00005\">description of ideal multiples</a> identifies \\(IF\\) with the image of \\(\\mu_{I,F}\\) and \\(IK\\) with the image of \\(\\mu_{I,F}(1_I\\otimes j)\\).</p><p>Suppose \\(Q\\) is flat. Given \\(w\\in K\\cap IF\\), choose \\(y\\in I\\otimes F\\) with \\(\\mu_{I,F}(y)=w\\). Then \\(\\mu_{I,Q}((1_I\\otimes p)y)=p(w)=0\\). By the <a href=\"#X009735N00003\">ideal criterion for flatness</a>, \\(\\mu_{I,Q}\\) is injective. Exactness now gives \\(y=(1_I\\otimes j)z\\) for some \\(z\\in I\\otimes K\\), so \\(w\\in IK\\).</p><p>Conversely assume the equalities for all \\(I\\). Let \\(x\\in I\\otimes Q\\) satisfy \\(\\mu_{I,Q}(x)=0\\) and lift \\(x\\) to \\(y\\in I\\otimes F\\). Then \\(w=\\mu_{I,F}(y)\\) lies in \\(IF\\) and \\(p(w)=\\mu_{I,Q}(x)=0\\). Hence \\(w\\in IK\\), so \\(w=\\mu_{I,F}((1_I\\otimes j)z)\\) for some \\(z\\in I\\otimes K\\). Flatness of \\(F\\) makes \\(\\mu_{I,F}\\) injective. Thus \\(y=(1_I\\otimes j)z\\), which implies \\(x=0\\) by exactness. The ideal criterion now gives flatness of \\(Q\\).</p>"
+  },
+  {
+    "id": "X009735N00007",
+    "start": 61,
+    "end": 71,
+    "name": "FlatteningTheory.rowPure",
+    "kind": "Theorem",
+    "title": "A coefficient test for flatness of polynomial module quotients",
+    "body": "<p>Let \\(n,r\\) be nonnegative integers, \\(A\\) a commutative ring and \\(R=A[x_1,\\ldots,x_n]\\). In the <a href=\"#X004653N00001\">free module of polynomial vectors</a> \\(F=R^r\\), let \\(L\\) be any <a href=\"#X004653N00002\">submodule</a> over \\(R\\). The quotient \\(F/L\\) is <a href=\"#X004653N00007\">flat over the coefficient ring</a> \\(A\\) if and only if \\(L\\) satisfies the following <a href=\"#X004653N00006\">purity condition</a>.</p><p>For every ideal \\(I\\subseteq A\\) and every \\(w=(w_i)\\in L\\), if <a href=\"#X004653N00005\">every coefficient</a> of every \\(w_i\\) belongs to \\(I\\), then \\(w\\in (IR)L\\), where \\(IR\\) is the ideal generated by the constant polynomials from \\(I\\).</p>",
+    "proof": "<p>The vectors \\(x^\\alpha e_i\\), with \\(\\alpha\\in\\mathbb N^n\\) and \\(e_i\\) a coordinate vector, form an \\(A\\)-basis of \\(F\\) by uniqueness of polynomial expansions. Thus \\(F\\) is flat over \\(A\\). The quotient map \\(F\\to F/L\\), viewed as an \\(A\\)-linear surjection, still has kernel \\(L\\). By the <a href=\"#X009735N00006\">intersection criterion for a flat quotient</a>, flatness of \\(F/L\\) over \\(A\\) is equivalent to \\(L\\cap IF=IL\\) for all ideals \\(I\\subseteq A\\), with multiples taken over \\(A\\).</p><p>For any \\(R\\)-submodule \\(N\\subseteq F\\), we have \\(IN=(IR)N\\) as subsets of \\(F\\). One inclusion follows from \\(I\\) acting by constants in \\(IR\\). For the other, write a multiplier in \\(IR\\) as a sum of terms \\(ab\\) with \\(a\\in I\\) and \\(b\\in R\\). Then \\((ab)v=a(bv)\\in IN\\) for \\(v\\in N\\), since \\(bv\\in N\\).</p><p>By the <a href=\"#X007296N00023\">coefficient criterion</a>, \\(w\\in (IR)F\\) means exactly that every coefficient of each coordinate lies in \\(I\\). The intersection equality therefore asks precisely that such a \\(w\\) belonging to \\(L\\) should lie in \\((IR)L\\), the reverse inclusion being automatic. This proves the <a href=\"#X004653N00011\">flatness criterion for polynomial vectors</a> for all \\(n,r,A,L\\), including the cases \\(n=0\\) and \\(r=0\\).</p>"
+  }
+]

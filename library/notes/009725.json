@@ -1,0 +1,72 @@
+[
+  {
+    "id": "X009725N00001",
+    "start": 13,
+    "end": 13,
+    "name": "FlatteningTheory.Gen.pos",
+    "kind": "Definition",
+    "title": "Lexicographic positions in a polynomial vector",
+    "body": "<p>To compare terms in a <a href=\"#X004653N00001\">free polynomial module</a>, fix integers \\(n,r\\geq 0\\). A monomial \\(X^\\alpha=\\prod_{k&lt;n}X_k^{\\alpha_k}\\) in coordinate \\(i\\), with \\(0\\leq i&lt;r\\) and \\(\\alpha\\in\\mathbb N^n\\), has position \\(\\operatorname{pos}(i,\\alpha)=(i,\\alpha)\\). Order positions by</p><div class=\"formula\">\\[(j,\\beta)&lt;(i,\\alpha)\\quad\\Longleftrightarrow\\quad j&lt;i\\quad\\text{or}\\quad (j=i\\ \\text{and}\\ \\beta&lt;_{\\mathrm{lex}}\\alpha).\\]</div><p>For different exponents, compare their entries at the least index where they differ. Thus the coordinate takes precedence over every exponent. If \\(n=0\\) there is only the empty exponent, and if \\(r=0\\) there are no positions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009725N00002",
+    "start": 15,
+    "end": 16,
+    "name": "FlatteningTheory.Gen.Bd",
+    "kind": "Definition",
+    "title": "Bounding the support of a polynomial vector",
+    "body": "<p>Let \\(A\\) be a commutative ring, let \\(n,r\\geq 0\\) be integers and put \\(P=A[X_k\\mid 0\\leq k&lt;n]\\). For \\(w\\in P^r\\), write \\(c_{j,\\beta}(w)\\) for the coefficient of \\(X^\\beta\\) in \\(w_j\\). To control all terms at once, say that \\(w\\) is bounded by the <a href=\"#X009725N00001\">position</a> \\((i,\\alpha)\\), for \\(0\\leq i&lt;r\\) and \\(\\alpha\\in\\mathbb N^n\\), if</p><div class=\"formula\">\\[c_{j,\\beta}(w)\\ne 0\\ \\Longrightarrow\\ (j,\\beta)\\leq(i,\\alpha)\\qquad(0\\leq j&lt;r,\\ \\beta\\in\\mathbb N^n).\\]</div><p>The coefficient at the bound may vanish. If it is nonzero, the bound is the leading position of \\(w\\). The zero vector is bounded by every position.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X009725N00003",
+    "start": 18,
+    "end": 25,
+    "name": "FlatteningTheory.Gen.exLead",
+    "kind": "Lemma",
+    "title": "Existence of a leading position",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(n,r\\geq 0\\) integers and \\(P=A[X_k\\mid 0\\leq k&lt;n]\\). Every nonzero \\(w\\in P^r\\) has a <a href=\"#X009725N00002\">bound</a> \\((i,\\alpha)\\) with \\(0\\leq i&lt;r\\), \\(\\alpha\\in\\mathbb N^n\\), and nonzero coefficient of \\(X^\\alpha\\) in \\(w_i\\).</p>",
+    "proof": "<p>For each \\(j&lt;r\\), let \\(S_j\\) be the set of exponents having nonzero coefficient in \\(w_j\\). Each \\(S_j\\) is finite because \\(w_j\\) is a polynomial. Hence \\(S=\\bigcup_{j&lt;r}(\\{j\\}\\times S_j)\\) is finite. Since \\(w\\ne 0\\), some coordinate is nonzero and has a nonzero coefficient, so \\(S\\) is nonempty. Its greatest element \\((i,\\alpha)\\) in the <a href=\"#X009725N00001\">lexicographic order on positions</a> bounds all terms and belongs to \\(S\\), giving both assertions.</p>"
+  },
+  {
+    "id": "X009725N00004",
+    "start": 27,
+    "end": 37,
+    "name": "FlatteningTheory.Gen.shift",
+    "kind": "Lemma",
+    "title": "Translating a support bound by a monomial",
+    "body": "<p>Let \\(A\\) be a commutative ring, \\(n,r\\geq 0\\) integers and \\(P=A[X_k\\mid 0\\leq k&lt;n]\\). Suppose \\(\\ell\\in P^r\\) is <a href=\"#X009725N00002\">bounded</a> by \\((i,\\beta)\\) with \\(0\\leq i&lt;r\\) and \\(\\beta\\in\\mathbb N^n\\). For every \\(\\gamma\\in\\mathbb N^n\\), the vector \\(X^\\gamma\\ell\\) is bounded by \\((i,\\gamma+\\beta)\\).</p>",
+    "proof": "<p>If \\(X^\\delta\\) has nonzero coefficient in coordinate \\(j\\) of \\(X^\\gamma\\ell\\), then \\(\\delta=\\gamma+\\varepsilon\\) for an exponent \\(\\varepsilon\\) with the same nonzero coefficient in \\(\\ell_j\\). Indeed, multiplication adds \\(\\gamma\\) to each exponent, and this translation is injective.</p><p>The original bound gives \\(j&lt;i\\) or \\(j=i\\) and \\(\\varepsilon\\leq_{\\mathrm{lex}}\\beta\\). In the latter case adding \\(\\gamma\\) preserves equality or the strict inequality at the first differing index. In both cases the <a href=\"#X009725N00001\">position order</a> gives \\((j,\\delta)\\leq(i,\\gamma+\\beta)\\).</p>"
+  },
+  {
+    "id": "X009725N00005",
+    "start": 39,
+    "end": 69,
+    "name": "FlatteningTheory.Gen.pure_of_monic",
+    "kind": "Lemma",
+    "title": "Monic leading terms imply purity",
+    "body": "<p>Let \\(A\\) be a commutative ring and \\(n,r\\geq 0\\) integers. Put \\(P=A[X_k\\mid 0\\leq k&lt;n]\\) and let \\(L\\subseteq P^r\\) be a \\(P\\)-submodule. Write \\(c_{i,\\alpha}(w)\\) for the coefficient of \\(X^\\alpha\\) in \\(w_i\\).</p><p>Suppose that whenever \\(w\\in L\\) has <a href=\"#X009725N00002\">leading position</a> \\((i,\\alpha)\\), there exists \\(\\ell\\in L\\) bounded by \\((i,\\alpha)\\) with \\(c_{i,\\alpha}(\\ell)=1\\). Then \\(L\\) is <a href=\"#X004653N00006\">pure</a>. Explicitly, for every ideal \\(\\mathfrak a\\subseteq A\\), every \\(w\\in L\\) with <a href=\"#X004653N00005\">all coefficients in the ideal</a> lies in \\((\\mathfrak a P)L\\).</p>",
+    "proof": "<p>Fix \\(\\mathfrak a\\). The assertion holds for \\(w=0\\). For \\(w\\ne 0\\), use induction on its <a href=\"#X009725N00003\">leading position</a>. The <a href=\"#X009725N00001\">order on positions</a> is a well-order. In a nonempty set of positions, first minimize the coordinate, then successively minimize the \\(n\\) entries of the exponent among the remaining choices.</p><p>Let \\((i,\\alpha)\\) be the leading position of \\(w\\), and choose \\(\\ell\\) as in the hypothesis. Put \\(a=c_{i,\\alpha}(w)\\in\\mathfrak a\\). The <a href=\"#X007296N00006\">constant polynomial action</a> gives \\(a\\ell\\in(\\mathfrak a P)L\\). The remainder \\(w'=w-a\\ell\\) belongs to \\(L\\) and satisfies</p><div class=\"formula\">\\[c_{j,\\beta}(w')=c_{j,\\beta}(w)-a\\,c_{j,\\beta}(\\ell)\\in\\mathfrak a\\]</div><p>for every position \\((j,\\beta)\\). Above \\((i,\\alpha)\\) both terms vanish. At \\((i,\\alpha)\\) they cancel because \\(c_{i,\\alpha}(\\ell)=1\\). Thus \\(w'\\) is zero or has strictly smaller leading position. In either case \\(w'\\in(\\mathfrak a P)L\\) by the zero case or the induction hypothesis. Adding \\(a\\ell\\) proves the claim.</p>"
+  },
+  {
+    "id": "X009725N00006",
+    "start": 71,
+    "end": 88,
+    "name": "FlatteningTheory.Gen.exists_g",
+    "kind": "Lemma",
+    "title": "A common multiple for selected leading coefficients",
+    "body": "<p>Let \\(A\\) be an integral domain, \\(n,r\\geq 0\\) integers and \\(P=A[X_k\\mid 0\\leq k&lt;n]\\). For every \\(P\\)-submodule \\(L\\subseteq P^r\\) there exists \\(0\\ne g\\in A\\) with the following property. Whenever \\(w\\in L\\) has <a href=\"#X009725N00002\">leading position</a> \\((i,\\alpha)\\), some \\(\\ell\\in L\\) is bounded by \\((i,\\alpha)\\) and the coefficient of \\(X^\\alpha\\) in \\(\\ell_i\\) divides \\(g\\). In particular, that coefficient is nonzero.</p>",
+    "proof": "<p>For each \\(i&lt;r\\), let \\(S_i\\subseteq\\mathbb N^n\\) consist of the exponents \\(\\alpha\\) for which some vector of \\(L\\) has leading position \\((i,\\alpha)\\). Within \\(S_i\\), take the set \\(M_i\\) of minimal elements for the componentwise order. This order records divisibility of monomials, while the <a href=\"#X009725N00001\">lexicographic order</a> determines the leading position.</p><p>Each \\(M_i\\) is finite by Dickson's lemma. Indeed, any infinite sequence of natural numbers has an infinite nondecreasing subsequence. If some value occurs infinitely often, take those occurrences. Otherwise, for each \\(b\\in\\mathbb N\\), only finitely many terms are at most \\(b\\), so one can choose successively larger terms. Applying this argument successively to the \\(n\\) coordinates gives an infinite subsequence nondecreasing in every coordinate. Thus an infinite sequence of distinct minimal exponents would contain two comparable terms, which is impossible.</p><p>For every \\(\\beta\\in M_i\\) choose \\(\\ell_{i,\\beta}\\in L\\) with leading position \\((i,\\beta)\\) and write \\(a_{i,\\beta}\\) for its nonzero coefficient there. Set</p><div class=\"formula\">\\[g=\\prod_{i&lt;r}\\prod_{\\beta\\in M_i}a_{i,\\beta}.\\]</div><p>This finite product is nonzero because \\(A\\) is a domain, with the empty product equal to \\(1\\).</p><p>Given \\(w\\) as in the statement, we have \\(\\alpha\\in S_i\\). The set of elements of \\(S_i\\) componentwise at most \\(\\alpha\\) is finite and nonempty. A minimal member \\(\\beta\\) is minimal in all of \\(S_i\\), since every smaller exponent would belong to the same set. Write \\(\\alpha=\\gamma+\\beta\\). Then \\(\\ell=X^\\gamma\\ell_{i,\\beta}\\) belongs to \\(L\\) and is <a href=\"#X009725N00004\">bounded by the translated position</a> \\((i,\\alpha)\\). Its coefficient there is \\(a_{i,\\beta}\\), a factor of \\(g\\).</p>"
+  },
+  {
+    "id": "X009725N00007",
+    "start": 93,
+    "end": 113,
+    "name": "FlatteningTheory.rowGen",
+    "kind": "Theorem",
+    "title": "Generic flatness for quotients of free polynomial modules",
+    "body": "<p>For integers \\(n,r\\geq 0\\) and a commutative ring \\(A\\), put \\(P_A=A[X_k\\mid 0\\leq k&lt;n]\\). For \\(d\\in A\\) write \\(A_d=A[1/d]\\), denote coefficient extension by \\(w\\mapsto w_d\\), and write \\(N_d\\) for the <a href=\"#X004653N00004\">base change</a> of a \\(P_A\\)-submodule \\(N\\subseteq P_A^r\\). Assume the following two assertions for all \\(n,r,A,N\\).</p><p>The <a href=\"#X004653N00011\">purity criterion</a> says that \\(P_A^r/N\\) is flat over \\(A\\) if and only if \\(N\\) is <a href=\"#X004653N00006\">pure</a>.</p><p>The <a href=\"#X004653N00019\">localization assertions</a> say that for each \\(d\\in A\\) and \\(w\\in P_A^r\\), one has \\(w_d\\in N_d\\) exactly when \\(d^m w\\in N\\) for some \\(m\\geq 0\\), and that for every \\(v\\in P_{A_d}^r\\) there are \\(k\\geq 0\\) and \\(w\\in P_A^r\\) with \\(d^k v=w_d\\). They also include the local criterion that if \\(T\\subseteq A\\) generates the unit ideal and \\(N_d\\) is <a href=\"#X004653N00008\">finitely generated with flat quotient</a> for each \\(d\\in T\\), then \\(N\\) has these two properties.</p><p>Under these assumptions the <a href=\"#X004653N00013\">generic flatness assertion</a> holds. For all \\(n,r\\geq 0\\), every integral domain \\(D\\) and every \\(P_D\\)-submodule \\(L\\subseteq P_D^r\\), there is a nonzero \\(g\\in D\\) such that</p><div class=\"formula\">\\[P_{D_g}^r/L_g\\quad\\text{is flat over }D_g.\\]</div>",
+    "proof": "<p>Choose \\(g\\ne 0\\) by the <a href=\"#X009725N00006\">common multiple lemma</a> for \\(L\\). Put \\(B=D_g\\) and let \\(\\lambda\\colon D\\to B\\) be the localization map. The element \\(\\lambda(g)\\) is a unit. Moreover \\(\\lambda\\) is injective, since an element in its kernel is killed by a power of \\(g\\) in the domain \\(D\\).</p><p>By the purity criterion over \\(B\\) and the <a href=\"#X009725N00005\">monic leading term criterion</a>, it suffices to realize every leading position of a vector in \\(L_g\\) by a vector in \\(L_g\\) with coefficient \\(1\\) there. Let \\(v\\in L_g\\) have leading position \\((i,\\alpha)\\). Clear denominators to write \\(\\lambda(g)^k v=w_g\\) for some \\(k\\geq 0\\) and \\(w\\in P_D^r\\). Then \\(w_g\\in L_g\\), so the membership assertion gives \\(m\\geq 0\\) with \\(u=g^m w\\in L\\).</p><p>By <a href=\"#X007296N00007\">compatibility with scalar multiplication</a> we have \\(u_g=\\lambda(g)^{m+k}v\\). For every position \\((j,\\beta)\\), writing \\(c_{j,\\beta}\\) for its coefficient, this gives</p><div class=\"formula\">\\[\\lambda\\big(c_{j,\\beta}(u)\\big)=\\lambda(g)^{m+k}c_{j,\\beta}(v).\\]</div><p>Injectivity on the left and invertibility of the scalar on the right show that \\(u\\) and \\(v\\) have exactly the same nonzero positions. In particular \\((i,\\alpha)\\) is the leading position of \\(u\\).</p><p>By the choice of \\(g\\) there exists \\(\\ell\\in L\\) bounded by \\((i,\\alpha)\\) with \\(a=c_{i,\\alpha}(\\ell)\\) dividing \\(g\\). If \\(g=ab\\), then \\(\\lambda(b)\\lambda(g)^{-1}\\) is the inverse of \\(\\lambda(a)\\). The vector \\(\\lambda(a)^{-1}\\ell_g\\) belongs to \\(L_g\\) by <a href=\"#X007296N00014\">membership after base change</a> and <a href=\"#X007296N00013\">closure under constants</a>. Its coefficients above \\((i,\\alpha)\\) remain zero and the coefficient at that position is \\(1\\). This proves the required monic condition and hence flatness. Only the membership and denominator assertions of the localization hypothesis enter the proof.</p>"
+  }
+]
