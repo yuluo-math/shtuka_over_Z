@@ -1,13 +1,263 @@
 [
   {
+    "id": "X044416N00001",
+    "start": 12,
+    "end": 12,
+    "name": "GaussianVarieties.Qbar",
+    "kind": "Notation",
+    "title": "The algebraic coefficient field",
+    "body": "<p>Fix an algebraic closure \\(K=\\overline{\\mathbb Q}\\) of the rational field. We use this field to form coordinate rings and polynomial conditions from integral equations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00002",
+    "start": 14,
+    "end": 19,
+    "name": "GaussianVarieties.Factor",
+    "kind": "Definition",
+    "title": "A projective factor with integral equations",
+    "body": "<p>A factor consists of \\(d,c\\in\\mathbb N\\) and a finite set \\(\\mathcal E\\) of integer polynomials in \\(d+c+1\\) variables. Its image \\(\\mathcal E_{\\mathbb Q}\\) over the rationals must satisfy the <a href=\"#X003196N00001\">smooth equations condition</a> for \\(c\\). Thus each equation is homogeneous. At each nonzero common zero over \\(\\overline{\\mathbb Q}\\) one can select \\(c\\) equations with linearly independent gradients that generate the equations locally, meaning that each equation belongs to their ideal after multiplication by a polynomial nonvanishing there.</p><p>For every coordinate \\(j\\) and rational polynomial \\(f\\) also require \\(X_jf\\in(\\mathcal E_{\\mathbb Q})\\) to imply \\(f\\in(\\mathcal E_{\\mathbb Q})\\). Thus every coordinate acts injectively modulo the rational equations.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00003",
+    "start": 21,
+    "end": 21,
+    "name": "GaussianVarieties.Factor.Var",
+    "kind": "Notation",
+    "title": "Variables of one factor",
+    "body": "<p>For a <a href=\"#X044416N00002\">factor</a> \\(X\\) with parameters \\(d,c\\), use the coordinate set \\(V_X=\\{0,\\ldots,d+c\\}\\). It labels the variables of the homogeneous equations.</p>",
+    "proof": ""
+  },
+  {
     "id": "X044416N00004",
     "start": 23,
     "end": 24,
     "name": "GaussianVarieties.Factor.homogeneous",
     "kind": "Theorem",
-    "title": "Homogeneity of a defining equation",
-    "body": "<p>For a factor X, every polynomial among its integral defining equations is homogeneous of some degree.</p>",
-    "proof": "<p>Map the polynomial along the coefficient embedding used in the smoothness data. Its image is homogeneous by the corresponding axiom. The integer coefficient map is injective, so homogeneity descends to the original polynomial with the same degree.</p>"
+    "title": "Homogeneity over the integers",
+    "body": "<p>If \\(X\\) is a <a href=\"#X044416N00002\">factor</a> and \\(f\\) one of its defining integral equations, then \\(f\\) is homogeneous of some degree \\(n\\in\\mathbb N\\).</p>",
+    "proof": "<p>Its coefficient image in the rational polynomial ring belongs to the rational equation set. <a href=\"#X003196N00001\">Smoothness of that system</a> gives a degree \\(n\\) for its homogeneity. Since \\(\\mathbb Z\\to\\mathbb Q\\) is injective, the same monomials have nonzero coefficients before and after extension. Thus each monomial in the support of \\(f\\) has total degree \\(n\\).</p>"
+  },
+  {
+    "id": "X044416N00005",
+    "start": 26,
+    "end": 31,
+    "name": "GaussianVarieties.Blocks",
+    "kind": "Definition",
+    "title": "Finite families of marked blocks",
+    "body": "<p>A block family \\(S\\) consists of a finite index set \\(I\\) with decidable equality, a <a href=\"#X044416N00002\">factor</a> \\(X_i\\) for each \\(i\\in I\\) and a Boolean flag recording whether that factor moves. These flags allow later scalings to leave selected blocks fixed.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00006",
+    "start": 35,
+    "end": 35,
+    "name": "GaussianVarieties.Factor.blocks",
+    "kind": "Notation",
+    "title": "A single factor as a block family",
+    "body": "<p>A <a href=\"#X044416N00002\">factor</a> \\(X\\) and a Boolean flag determine a <a href=\"#X044416N00005\">block family</a> on a singleton by assigning \\(X\\) and the given flag to its only index. The default flag is moving.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00007",
+    "start": 40,
+    "end": 40,
+    "name": "GaussianVarieties.Blocks.prod",
+    "kind": "Notation",
+    "title": "Product of two block families",
+    "body": "<p>Given <a href=\"#X044416N00005\">block families</a> \\(S,T\\) indexed by \\(I,J\\), their product \\(S\\times T\\) is indexed by \\(I\\sqcup J\\). On the first summand keep the factors and flags of \\(S\\) and on the second those of \\(T\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00008",
+    "start": 42,
+    "end": 42,
+    "name": "GaussianVarieties.Blocks.Var",
+    "kind": "Notation",
+    "title": "Variables arranged in blocks",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Its set of variables is \\(V_S=\\coprod_{i\\in I}V_{X_i}\\), where <a href=\"#X044416N00003\">the coordinate sets</a> may have different sizes. A variable label \\((i,j)\\) remembers its block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00009",
+    "start": 43,
+    "end": 43,
+    "name": "GaussianVarieties.Blocks.Poly",
+    "kind": "Notation",
+    "title": "The block polynomial ring",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Let \\(A\\) be a commutative ring. Put \\(P_S(A)=A[X_{ij}:(i,j)\\in V_S]\\), the multivariate polynomial algebra on all <a href=\"#X044416N00008\">block variables</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00010",
+    "start": 45,
+    "end": 45,
+    "name": "GaussianVarieties.Blocks.dim",
+    "kind": "Definition",
+    "title": "Dimension of a block family",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Write \\(d_i\\) for the dimension parameter of \\(X_i\\). Define \\(d(S)=\\sum_{i\\in I}d_i\\), the dimension used for product scalings.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00011",
+    "start": 47,
+    "end": 47,
+    "name": "GaussianVarieties.Blocks.vol",
+    "kind": "Definition",
+    "title": "Volume at a tuple of scales",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Write \\(d_i\\) for the dimension parameter of \\(X_i\\). For \\(u\\in\\mathbb R^I\\) put \\(\\operatorname{vol}_S(u)=\\prod_i u_i^{d_i}\\). This is the normalization factor for asymptotic dimensions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00012",
+    "start": 49,
+    "end": 49,
+    "name": "GaussianVarieties.Blocks.units",
+    "kind": "Definition",
+    "title": "Scaling the moving blocks",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). For any set \\(N\\) with a specified element \\(1\\) and any \\(n\\in N\\), define \\(U_S(n)\\in N^I\\) by \\(U_S(n)_i=n\\) if \\(i\\) moves and \\(U_S(n)_i=1\\) otherwise.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00013",
+    "start": 51,
+    "end": 51,
+    "name": "GaussianVarieties.Blocks.forms",
+    "kind": "Notation",
+    "title": "Forms of a given multidegree",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Let \\(A\\) be a commutative ring. Assign each variable \\(X_{ij}\\) the weight \\(e_i\\in\\mathbb Z^I\\), the unit vector in coordinate \\(i\\). For \\(g\\in\\mathbb Z^I\\), let \\(P_S(A)_g\\) be the \\(A\\)-submodule of the <a href=\"#X044416N00009\">polynomial ring</a> of forms whose nonzero monomials all have total weight \\(g\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00014",
+    "start": 53,
+    "end": 53,
+    "name": "GaussianVarieties.Blocks.ideal",
+    "kind": "Definition",
+    "title": "The ideal of block equations",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Let \\(A\\) be a commutative ring. In the <a href=\"#X044416N00009\">block polynomial ring</a> take the ideal \\(D_S(A)\\) generated by all \\(f((X_{ij})_j)\\) with \\(i\\in I\\) and \\(f\\) an integral equation of \\(X_i\\). Evaluation uses the coefficient map \\(\\mathbb Z\\to A\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00015",
+    "start": 55,
+    "end": 55,
+    "name": "GaussianVarieties.Blocks.width",
+    "kind": "Definition",
+    "title": "Width of a block family",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). The width \\(w_S\\) is the cardinality of \\(\\prod_{i\\in I} V_{X_i}\\), the finite set of choices of one <a href=\"#X044416N00003\">variable</a> in each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00016",
+    "start": 57,
+    "end": 57,
+    "name": "Instance at 57",
+    "kind": "Instance",
+    "title": "Positivity of the width",
+    "body": "<p>Every <a href=\"#X044416N00005\">block family</a> \\(S\\) has nonzero <a href=\"#X044416N00015\">width</a>.</p>",
+    "proof": "<p>Each coordinate set has size \\(d_i+c_i+1\\) and contains the index zero. Choosing zero in every factor gives a member of the product, even for the empty family where the choice is the empty tuple. Its cardinality is therefore positive.</p>"
+  },
+  {
+    "id": "X044416N00017",
+    "start": 59,
+    "end": 59,
+    "name": "GaussianVarieties.Blocks.axis",
+    "kind": "Definition",
+    "title": "Enumerating the axes",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Put \\(w=w_S\\) for its <a href=\"#X044416N00015\">width</a>. Use the chosen finite enumeration \\(b:\\prod_iV_{X_i}\\simeq\\{0,\\ldots,w-1\\}\\). Define \\(a_0\\) to be the all-zero tuple, and \\(a_{j+1}=b^{-1}(j)\\) for \\(0\\le j&lt;w\\). This indexing includes a distinguished initial choice.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00018",
+    "start": 61,
+    "end": 61,
+    "name": "GaussianVarieties.Blocks.axis_surjective",
+    "kind": "Theorem",
+    "title": "Every coordinate selection is an axis",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). For every \\(x\\in\\prod_i V_{X_i}\\) there exists \\(0\\le j\\le w_S\\) with <a href=\"#X044416N00017\">axis</a> \\(a_j=x\\).</p>",
+    "proof": "<p>Let \\(b\\) denote the bijection used to enumerate the product. Choose \\(j=b(x)+1\\). By the successor clause, \\(a_j=b^{-1}(b(x))=x\\).</p>"
+  },
+  {
+    "id": "X044416N00019",
+    "start": 63,
+    "end": 63,
+    "name": "GaussianVarieties.Blocks.axes",
+    "kind": "Definition",
+    "title": "Monomials on the axes",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Let \\(A\\) be a commutative ring. For \\(u\\in\\mathbb N^I\\) and \\(0\\le j\\le w_S\\) define</p><div class=\"formula\">\\[A_j(u)=\\prod_{i\\in I}X_{i,a_j(i)}^{u_i}\\in P_S(A)\\]</div><p>using the <a href=\"#X044416N00017\">axis</a> \\(a_j\\). This chooses one coordinate per block with its prescribed exponent.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00020",
+    "start": 65,
+    "end": 65,
+    "name": "GaussianVarieties.Blocks.Ring",
+    "kind": "Definition",
+    "title": "The coordinate ring over the algebraic closure",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Over the <a href=\"#X044416N00001\">chosen field</a> \\(K=\\overline{\\mathbb Q}\\) set \\(B_S=P_S(K)/D_S(K)\\), the quotient of the <a href=\"#X044416N00009\">polynomial algebra</a> by the <a href=\"#X044416N00014\">block equations</a>. It carries the induced commutative ring and \\(K\\)-algebra structures.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00021",
+    "start": 67,
+    "end": 67,
+    "name": "GaussianVarieties.Blocks.reduce",
+    "kind": "Definition",
+    "title": "Reduction of a block polynomial",
+    "body": "<p>For a <a href=\"#X044416N00005\">block family</a> \\(S\\) and \\(K=\\overline{\\mathbb Q}\\) let \\(\\rho:P_S(K)\\to B_S\\) be the quotient \\(K\\)-algebra map to the <a href=\"#X044416N00020\">coordinate ring</a>. It sends each polynomial to its residue class.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00022",
+    "start": 71,
+    "end": 76,
+    "name": "GaussianVarieties.Embedded",
+    "kind": "Definition",
+    "title": "An embedding by block coordinates",
+    "body": "<p>Let \\(X\\) be a <a href=\"#X003467N00001\">graded variety</a> over a commutative ring \\(A\\) and \\(S\\) a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\). An embedding by \\(S\\) consists of an additive isomorphism \\(\\delta:\\mathbb Z^I\\simeq G_X\\) of degree groups and an \\(A\\)-algebra map \\(\\rho:P_S(A)\\to A_X\\). Require \\(\\ker\\rho=D_S(A)\\), the <a href=\"#X044416N00014\">block equation ideal</a>, and \\((A_X)_{\\delta(g)}=\\rho(P_S(A)_g)\\) for each <a href=\"#X044416N00013\">multidegree</a> \\(g\\). Finally the irrelevant ideal of \\(X\\) must equal \\(\\prod_{i\\in I}(\\rho(X_{ij}):j\\in V_{X_i})\\), the product of the ideals generated separately by the reduced variables of each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00023",
+    "start": 78,
+    "end": 83,
+    "name": "GaussianVarieties.saturate",
+    "kind": "Definition",
+    "title": "Saturation by each coordinate",
+    "body": "<p>For a commutative ring \\(A\\), a variable set \\(\\sigma\\) and an ideal \\(D\\subseteq A[X_j:j\\in\\sigma]\\), define</p><div class=\"formula\">\\[D^{\\mathrm{sat}}=\\{f:\\ \\forall j\\in\\sigma\\ \\exists k\\in\\mathbb N,\\ X_j^kf\\in D\\}.\\]</div><p>Thus the required power may vary with the coordinate.</p>",
+    "proof": "<p>Zero satisfies the condition with exponent zero. For \\(f,g\\) in this set and a fixed \\(j\\) choose powers \\(k,l\\) respectively. Then \\(X_j^{k+l}(f+g)=X_j^l(X_j^kf)+X_j^k(X_j^lg)\\in D\\). Multiplication by any polynomial preserves each witness by commutativity and the ideal property. This proves the ideal axioms.</p>"
+  },
+  {
+    "id": "X044416N00024",
+    "start": 85,
+    "end": 85,
+    "name": "GaussianVarieties.Factor.Mark",
+    "kind": "Notation",
+    "title": "A weighted marking on one factor",
+    "body": "<p>Fix a <a href=\"#X044416N00002\">factor</a> \\(X\\) with integral equations \\(\\mathcal E\\) and let \\(K=\\overline{\\mathbb Q}\\). A marking is a finite list of pairs \\((B,t)\\) with \\(B\\) any set of polynomials in \\(K[V_X]\\) and \\(t\\in\\mathbb R\\). Each pair records a collection of equations with a real weight.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00025",
+    "start": 87,
+    "end": 88,
+    "name": "GaussianVarieties.Factor.Mark.product",
+    "kind": "Definition",
+    "title": "Product ideal of a marking",
+    "body": "<p>Fix a <a href=\"#X044416N00002\">factor</a> \\(X\\) with integral equations \\(\\mathcal E\\) and let \\(K=\\overline{\\mathbb Q}\\). For a <a href=\"#X044416N00024\">marking</a> \\(m\\) and \\(u\\in\\mathbb N\\) define</p><div class=\"formula\">\\[D_m(u)=\\prod_{(B,t)\\in m}\\big(\\{f\\in B:\\ f\\text{ homogeneous of some degree}\\}\\big)^{\\lceil tu\\rceil_+},\\]</div><p>where parentheses denote the generated ideal and \\(\\lceil x\\rceil_+\\) is the least nonnegative integer at least \\(x\\). Take one factor per list entry, with empty product the unit ideal.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00026",
+    "start": 90,
+    "end": 91,
+    "name": "GaussianVarieties.Factor.Mark.ideal",
+    "kind": "Definition",
+    "title": "The saturated ideal of a marking",
+    "body": "<p>Fix a <a href=\"#X044416N00002\">factor</a> \\(X\\) with integral equations \\(\\mathcal E\\) and let \\(K=\\overline{\\mathbb Q}\\). For a <a href=\"#X044416N00024\">marking</a> \\(m\\) and \\(u\\in\\mathbb N\\) use its <a href=\"#X044416N00025\">product ideal</a> \\(D_m(u)\\) to set</p><div class=\"formula\">\\[J_m(u)=\\big(D_m(u)+(\\mathcal E_K)\\big)^{\\mathrm{sat}},\\]</div><p>where \\(\\mathcal E_K\\) consists of the coefficient images of the equations in \\(K[V_X]\\). Use <a href=\"#X044416N00023\">saturation in every variable</a>.</p>",
+    "proof": ""
   },
   {
     "id": "X044416N00027",
@@ -15,8 +265,228 @@
     "end": 94,
     "name": "GaussianVarieties.Factor.Mark.mem_ideal",
     "kind": "Theorem",
-    "title": "Testing the marked ideal by coordinate powers",
-    "body": "<p>Fix a marking m of a factor X. A polynomial f over the chosen algebraic closure of ℚ lies in the marked ideal at u if and only if for each variable Xⱼ there exists k ≥ 0 such that Xⱼᵏ f lies in the sum of the product ideal at u and the ideal generated by the images of the integral equations of X.</p>",
-    "proof": "<p>This is the membership condition in the defining saturation. Expanding the definition gives the coordinatewise test, with the exponent allowed to depend on j.</p>"
+    "title": "A coordinate test for the saturated marked ideal",
+    "body": "<p>Fix a <a href=\"#X044416N00002\">factor</a> \\(X\\) with integral equations \\(\\mathcal E\\) and let \\(K=\\overline{\\mathbb Q}\\). Let \\(m\\) be a marking and \\(u\\in\\mathbb N\\). A polynomial \\(f\\in K[V_X]\\) belongs to the <a href=\"#X044416N00026\">marked ideal</a> \\(J_m(u)\\) exactly when for every \\(j\\in V_X\\) there is \\(k\\in\\mathbb N\\) with</p><div class=\"formula\">\\[X_j^k f\\in D_m(u)+(\\mathcal E_K),\\]</div><p>where \\(D_m\\) is the <a href=\"#X044416N00025\">product ideal</a> and \\(\\mathcal E_K\\) the coefficient images of the integral equations.</p>",
+    "proof": "<p>The ideal being <a href=\"#X044416N00023\">saturated</a> is precisely \\(D_m(u)+(\\mathcal E_K)\\). Its saturation tests membership after multiplying by a power of each separate variable. Reading the test in either direction gives the equivalence, allowing \\(k\\) to depend on \\(j\\).</p>"
+  },
+  {
+    "id": "X044416N00028",
+    "start": 96,
+    "end": 96,
+    "name": "GaussianVarieties.Blocks.Mark",
+    "kind": "Notation",
+    "title": "Markings on several blocks",
+    "body": "<p>For a <a href=\"#X044416N00005\">block family</a> \\(S\\) indexed by \\(I\\), a marking \\(m\\) assigns to each \\(i\\in I\\) a <a href=\"#X044416N00024\">marking</a> \\(m_i\\) on the factor \\(X_i\\), with its own list of weighted polynomial sets.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00029",
+    "start": 102,
+    "end": 102,
+    "name": "GaussianVarieties.Blocks.Mark.ideal",
+    "kind": "Definition",
+    "title": "Combining the marked ideals of the factors",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Given a <a href=\"#X044416N00028\">block marking</a> \\(m\\) and \\(u\\in\\mathbb N^I\\), let \\(J_m(u)\\subseteq P_S(\\overline{\\mathbb Q})\\) be the sum over \\(i\\) of the ideals generated by the images of <a href=\"#X044416N00026\">the factor ideals</a> \\(J_{m_i}(u_i)\\) under \\(X_j\\mapsto X_{ij}\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00030",
+    "start": 104,
+    "end": 104,
+    "name": "GaussianVarieties.Blocks.Mark.zero",
+    "kind": "Definition",
+    "title": "The zero marking",
+    "body": "<p>For a <a href=\"#X044416N00005\">block family</a> \\(S\\) indexed by \\(I\\), the zero <a href=\"#X044416N00028\">marking</a> assigns to every block the one-element list \\([(\\varnothing,1)]\\). Its sole polynomial set is empty and its weight is one.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00031",
+    "start": 106,
+    "end": 106,
+    "name": "GaussianVarieties.Blocks.Mark.move",
+    "kind": "Definition",
+    "title": "Moving a marking by a field map and a scale",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), with factors \\(X_i\\). Let \\(\\sigma\\) be a ring endomorphism of \\(K=\\overline{\\mathbb Q}\\) and \\(t\\in\\mathbb R\\). For a <a href=\"#X044416N00028\">marking</a> \\(m\\), form \\(m^{\\sigma,t}\\) by replacing each pair \\((B,r)\\) in a moving block by \\((\\sigma_*B,tr)\\), where \\(\\sigma_*\\) applies \\(\\sigma\\) to polynomial coefficients. Keep each fixed block unchanged.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00032",
+    "start": 110,
+    "end": 110,
+    "name": "GaussianVarieties.Problem",
+    "kind": "Notation",
+    "title": "Systems of marked linear conditions",
+    "body": "<p>For a <a href=\"#X044416N00005\">block family</a> \\(S\\) indexed by \\(I\\), and sets \\(F,\\alpha\\), a problem is any set \\(W\\) of pairs \\((m,c)\\) consisting of a <a href=\"#X044416N00028\">block marking</a> and a tuple \\(c:\\alpha\\to F\\). The pairs will prescribe ideal membership conditions when \\(F\\) is an algebra.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00033",
+    "start": 114,
+    "end": 114,
+    "name": "GaussianVarieties.Problem.map",
+    "kind": "Definition",
+    "title": "Changing coefficients of a problem",
+    "body": "<p>For a <a href=\"#X044416N00032\">problem</a> \\(W\\) with coefficients in \\(F\\) and coordinate set \\(\\alpha\\), any function \\(\\varphi:F\\to F'\\) gives the image problem \\(\\varphi_*W=\\{(m,\\varphi\\circ c):(m,c)\\in W\\}\\) on the same blocks and coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00034",
+    "start": 116,
+    "end": 116,
+    "name": "GaussianVarieties.Problem.move",
+    "kind": "Definition",
+    "title": "Simultaneous motion of marks and coefficients",
+    "body": "<p>Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over a set \\(F\\). For a ring endomorphism \\(\\sigma\\) of \\(\\overline{\\mathbb Q}\\), \\(t\\in\\mathbb R\\) and a function \\(\\varphi:F\\to F\\), put</p><div class=\"formula\">\\[W^{\\sigma,t,\\varphi}=\\{(m^{\\sigma,t},\\varphi\\circ c):(m,c)\\in W\\}\\]</div><p>using the <a href=\"#X044416N00031\">motion of markings</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00035",
+    "start": 118,
+    "end": 118,
+    "name": "GaussianVarieties.Problem.comap",
+    "kind": "Definition",
+    "title": "Pullback of a problem by a matrix",
+    "body": "<p>Let \\(F\\) be a ring, \\(\\beta\\) finite and \\(G\\in F^{\\alpha\\times\\beta}\\). For a <a href=\"#X044416N00032\">problem</a> \\(W\\) on \\(\\beta\\) put \\(G^*W=\\{(m,Gc):(m,c)\\in W\\}\\) on \\(\\alpha\\), with \\((Gc)_a=\\sum_{b\\in\\beta}G_{ab}c_b\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00036",
+    "start": 120,
+    "end": 120,
+    "name": "GaussianVarieties.Problem.ker",
+    "kind": "Definition",
+    "title": "The problem given by matrix columns",
+    "body": "<p>For a matrix \\(G\\in F^{\\alpha\\times\\beta}\\) over a set \\(F\\), form the <a href=\"#X044416N00032\">problem</a> \\(K_G=\\{(0,(G_{ab})_{a\\in\\alpha}):b\\in\\beta\\}\\) with the <a href=\"#X044416N00030\">zero marking</a> on the chosen blocks. Its conditions are indexed by the columns of \\(G\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00037",
+    "start": 124,
+    "end": 126,
+    "name": "GaussianVarieties.Problem.sol",
+    "kind": "Definition",
+    "title": "The module of solutions",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), \\(K=\\overline{\\mathbb Q}\\), and \\(B\\) the <a href=\"#X044416N00020\">block ring</a> with <a href=\"#X044416N00021\">reduction</a> \\(\\rho\\). Let \\(R\\) be a possibly noncommutative \\(K\\)-algebra, \\(\\alpha\\) finite, \\(u\\in\\mathbb N^I\\) and \\(g\\in\\mathbb Z^I\\). For a <a href=\"#X044416N00032\">problem</a> \\(W\\) over \\(R\\) on \\(\\alpha\\), define \\(\\operatorname{Sol}_W(u,g)\\) as the left \\(R\\)-submodule of \\((R\\otimes_K B)^\\alpha\\) consisting of tuples \\(x\\) subject to the following conditions. Each \\(x_a\\) lies in the scalar extension of \\(\\rho(P_S(K)_g)\\), the reduced <a href=\"#X044416N00013\">forms</a>. For each \\((m,c)\\in W\\), require</p><div class=\"formula\">\\[\\sum_{a\\in\\alpha} x_a(c_a\\otimes1)\\in R\\otimes_K\\big(J_m(u)B\\big),\\]</div><p>using the extended image ideal of the <a href=\"#X044416N00029\">marking</a>, viewed first as a \\(K\\)-subspace of \\(B\\).</p>",
+    "proof": "<p>Right multiplication by \\(c_a\\otimes1\\) commutes with the left \\(R\\)-action. Each displayed test is therefore an inverse image of an \\(R\\)-submodule under a left linear map. Intersect these with the product of the homogeneous submodules to obtain the indicated solution module.</p>"
+  },
+  {
+    "id": "X044416N00038",
+    "start": 128,
+    "end": 128,
+    "name": "GaussianVarieties.Problem.chains",
+    "kind": "Definition",
+    "title": "Solution modules in Koszul degrees",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), \\(K=\\overline{\\mathbb Q}\\), and \\(B\\) the <a href=\"#X044416N00020\">block ring</a> with <a href=\"#X044416N00021\">reduction</a> \\(\\rho\\). Let \\(R\\) be a possibly noncommutative \\(K\\)-algebra, \\(\\alpha\\) finite, \\(u\\in\\mathbb N^I\\) and \\(g\\in\\mathbb Z^I\\). For a <a href=\"#X044416N00032\">problem</a> \\(W\\) on \\(\\alpha\\) over \\(R\\), index chains \\(x\\) by subsets \\(T\\subseteq\\{0,\\ldots,w_S\\}\\) where \\(w_S\\) is the <a href=\"#X044416N00015\">width</a>. Define</p><div class=\"formula\">\\[C_W(u,g)=\\prod_T\\operatorname{Sol}_W(u,g+\\#T\\,u)\\]</div><p>using the <a href=\"#X044416N00037\">solution submodules</a>. Thus the multidegree increases by \\(u\\) for each new member of \\(T\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00039",
+    "start": 131,
+    "end": 132,
+    "name": "GaussianVarieties.Problem.koszul",
+    "kind": "Definition",
+    "title": "The axis Koszul operator",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), \\(K=\\overline{\\mathbb Q}\\), and \\(B\\) the <a href=\"#X044416N00020\">block ring</a> with <a href=\"#X044416N00021\">reduction</a> \\(\\rho\\). Let \\(R\\) be a \\(K\\)-algebra, \\(\\alpha\\) finite and \\(u\\in\\mathbb N^I\\). Set \\(J=\\{0,\\ldots,w_S\\}\\) and let \\(A_i(u)\\) be the <a href=\"#X044416N00019\">axis monomials</a>. Define the \\(R\\)-linear endomorphism on tuples in \\((R\\otimes_K B)^\\alpha\\) indexed by \\(T\\subseteq J\\) by</p><div class=\"formula\">\\[ (D_u x)_{U,a}=\\sum_{i\\in U}(-1)^{\\#\\{j\\in U:j&lt;i\\}}x_{U\\setminus\\{i\\},a}\\big(1\\otimes\\rho(A_i(u))\\big).\\]</div>",
+    "proof": "<p>The <a href=\"#X003470N00004\">Koszul coefficient</a> from \\(T\\) to \\(U\\) sums terms with \\(U\\setminus\\{i\\}=T\\) and uses the <a href=\"#X003470N00001\">sign</a> given by the number of smaller indices in \\(U\\). Reducing and multiplying on the right gives this formula. Each summand is a projection followed by a right multiplication, hence is left \\(R\\)-linear.</p>"
+  },
+  {
+    "id": "X044416N00040",
+    "start": 134,
+    "end": 134,
+    "name": "GaussianVarieties.Problem.homology",
+    "kind": "Definition",
+    "title": "Numerical Koszul homology",
+    "body": "<p>Let \\(S\\) be a <a href=\"#X044416N00005\">block family</a> indexed by \\(I\\), \\(K=\\overline{\\mathbb Q}\\), and \\(B\\) the <a href=\"#X044416N00020\">block ring</a> with <a href=\"#X044416N00021\">reduction</a> \\(\\rho\\). Let \\(R\\) be a possibly noncommutative \\(K\\)-algebra, \\(\\alpha\\) finite, \\(u\\in\\mathbb N^I\\) and \\(g\\in\\mathbb Z^I\\). Assume \\(R\\) has a norm satisfying the <a href=\"#X022398N00004\">Neumann axioms</a>. For a <a href=\"#X044416N00032\">problem</a> \\(W\\) over \\(R\\) define</p><div class=\"formula\">\\[h_W(u,g)=\\operatorname{rdim}_R C_W(u,g)-2\\operatorname{rdim}_R D_u(C_W(u,g)),\\]</div><p>using <a href=\"#X029254N00003\">real dimension</a>, the <a href=\"#X044416N00038\">solution chains</a> and the <a href=\"#X044416N00039\">axis operator</a>. This number measures the chain dimension remaining after deducting two copies of the image dimension.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00041",
+    "start": 138,
+    "end": 145,
+    "name": "GaussianVarieties.Germs",
+    "kind": "Definition",
+    "title": "Germs over an operator field",
+    "body": "<p>For <a href=\"#X018144N00001\">operator fields</a> \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\), germ data \\(\\gamma\\) consist of an ultrafilter \\(\\mathcal U\\) on \\(\\mathbb N\\), positive integers \\(n_i\\) tending to infinity along \\(\\mathcal U\\), and <a href=\"#X022398N00006\">operator field embeddings over K</a></p><div class=\"formula\">\\[e:F\\to R^{\\mathcal U},\\qquad c:R\\to F\\]</div><p>into the <a href=\"#X024304N00004\">ultrapower</a> and into \\(F\\), respectively. Require \\(e\\circ c\\) to be the <a href=\"#X043706N00031\">constant embedding</a> of \\(R\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00042",
+    "start": 150,
+    "end": 150,
+    "name": "GaussianVarieties.Germs.lift",
+    "kind": "Definition",
+    "title": "Lifting a germ to a sequence",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). For \\(x\\in F\\) choose a representative \\(\\widetilde x:\\mathbb N\\to R\\) of \\(e(x)\\) by a fixed section of the <a href=\"#X043706N00032\">ultrapower map</a>. This specifies a function of \\(x\\) with values in sequences.</p>",
+    "proof": "<p>The map agrees with the <a href=\"#X043706N00034\">canonical sequence map</a>, which is <a href=\"#X024304N00013\">surjective</a>. A choice of preimage for each value thus defines the section used here.</p>"
+  },
+  {
+    "id": "X044416N00043",
+    "start": 152,
+    "end": 153,
+    "name": "GaussianVarieties.Germs.limit",
+    "kind": "Definition",
+    "title": "A normalized limit over finite subproblems",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over \\(F\\) for blocks \\(S\\) indexed by \\(I\\) with finite coordinate set \\(\\alpha\\). Given a real function \\(f(V,u)\\) of problems \\(V\\) over \\(R\\) on the same blocks and coordinates and scales \\(u\\in\\mathbb N^I\\), put \\(U_i=U_S(n_i)\\) using <a href=\"#X044416N00012\">moving scales</a>. Define</p><div class=\"formula\">\\[\\mathcal L_\\gamma(f,W)=\\lim_{D\\subseteq W,\\ D\\text{ finite}}\\lim_{i\\to\\mathcal U}\\frac{f((x\\mapsto\\widetilde x_i)_*D,U_i)}{\\operatorname{vol}_S(U_i)}.\\]</div><p>Here use <a href=\"#X044416N00042\">representatives</a> to <a href=\"#X044416N00033\">change coefficients</a>, the <a href=\"#X044416N00011\">volume</a> of the real scale vector, and inclusion to direct the outer limit. Each limit uses the chosen limit value when convergent and a default value otherwise. The definition alone makes no convergence assertion.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00044",
+    "start": 155,
+    "end": 155,
+    "name": "GaussianVarieties.Germs.dim",
+    "kind": "Definition",
+    "title": "Dimension of a germ problem",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over \\(F\\) for blocks \\(S\\) indexed by \\(I\\) with finite coordinate set \\(\\alpha\\). Given \\(a\\in\\mathbb R^I\\) write \\(g(a,u)_i=\\lceil a_i u_i\\rceil\\in\\mathbb Z\\). Define \\(\\dim_\\gamma(W,a)\\) by the <a href=\"#X044416N00043\">normalized limit</a> of the function</p><div class=\"formula\">\\[f(V,u)=\\operatorname{rdim}_R\\operatorname{Sol}_V(u,g(a,u))\\]</div><p>using the <a href=\"#X044416N00037\">solution module</a> and <a href=\"#X029254N00003\">real dimension</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00045",
+    "start": 157,
+    "end": 157,
+    "name": "GaussianVarieties.Germs.defect",
+    "kind": "Definition",
+    "title": "Defect of a germ problem",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over \\(F\\) for blocks \\(S\\) indexed by \\(I\\) with finite coordinate set \\(\\alpha\\). For \\(a\\in\\mathbb R^I\\) define \\(\\operatorname{def}_\\gamma(W,a)\\) by the <a href=\"#X044416N00043\">normalized limit</a> of \\(f(V,u)=h_V(u,g)\\) where \\(h_V\\) is <a href=\"#X044416N00040\">numerical Koszul homology</a> and \\(g_i=\\lceil a_i u_i\\rceil\\in\\mathbb Z\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00046",
+    "start": 159,
+    "end": 159,
+    "name": "GaussianVarieties.Germs.IsCycle",
+    "kind": "Definition",
+    "title": "The cycle condition for a germ problem",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over \\(F\\) for blocks \\(S\\) indexed by \\(I\\) with finite coordinate set \\(\\alpha\\). Call \\(W\\) a cycle when \\(\\operatorname{def}_\\gamma(W,a)=0\\) eventually as \\(a\\to+\\infty\\) in the product order on \\(\\mathbb R^I\\). Thus a single threshold vector suffices for vanishing of the <a href=\"#X044416N00045\">defect</a> at every coordinatewise larger vector.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00047",
+    "start": 161,
+    "end": 162,
+    "name": "GaussianVarieties.Germs.gap",
+    "kind": "Definition",
+    "title": "The dimension gap of a matrix comparison",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(W\\) be a <a href=\"#X044416N00032\">problem</a> over \\(F\\) for blocks \\(S\\) indexed by \\(I\\) with finite coordinate set \\(\\alpha\\). Let \\(W'\\) be a second problem over \\(F\\) on the same blocks with finite coordinates \\(\\beta\\) and \\(G\\in F^{\\alpha\\times\\beta}\\). For \\(a\\in\\mathbb R^I\\) write \\(d(V)=\\dim_\\gamma(V,a)\\) using the <a href=\"#X044416N00044\">dimension</a>. With the <a href=\"#X044416N00036\">column problem</a> and <a href=\"#X044416N00035\">matrix pullback</a>, define</p><div class=\"formula\">\\[\\operatorname{gap}_\\gamma(W,G,W',a)=d(W)+d(W')+d(W\\cup K_G)-2d(W\\cup G^*W').\\]</div>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00048",
+    "start": 164,
+    "end": 167,
+    "name": "GaussianVarieties.Germs.IsTest",
+    "kind": "Definition",
+    "title": "Tests controlled by a finite grid",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Fix <a href=\"#X044416N00005\">blocks</a> indexed by \\(I\\), a finite grid \\(A\\subseteq\\mathbb R^I\\) and \\(C\\in\\mathbb R\\). A real functional \\(\\mu\\) on problems over \\(F\\) for every finite coordinate set is a test if the following estimates hold. Write \\(d_a(V)\\) for <a href=\"#X044416N00044\">dimension</a> and \\(h_a(V)\\) for <a href=\"#X044416N00045\">defect</a> at \\(a\\). Every finite problem \\(W\\) must satisfy</p><div class=\"formula\">\\[\\vert\\mu(W)\\vert\\le C\\sum_{a\\in A}d_a(W).\\]</div><p>For any finite problems \\(W,W'\\) on finite sets \\(\\alpha,\\beta\\) and any \\(G\\in F^{\\alpha\\times\\beta}\\) put \\(B=W\\cup K_G\\) using the <a href=\"#X044416N00036\">column problem</a>. Require</p><div class=\"formula\">\\[\\vert\\mu(W)-\\mu(B)-\\mu(W')\\vert\\le C\\sum_{a\\in A}\\big(h_a(W)+h_a(B)+h_a(W')+\\operatorname{gap}_\\gamma(W,G,W',a)\\big)\\]</div><p>with the <a href=\"#X044416N00047\">dimension gap</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X044416N00049",
+    "start": 169,
+    "end": 172,
+    "name": "GaussianVarieties.Germs.IsSymmetry",
+    "kind": "Definition",
+    "title": "Symmetries of normalized dimension",
+    "body": "<p>Let \\(\\gamma\\) be <a href=\"#X044416N00041\">germ data</a> for operator fields \\(F,R\\) over \\(K=\\overline{\\mathbb Q}\\). Let \\(\\sigma\\) be a field automorphism of \\(K\\), \\(t\\in\\mathbb R\\) and \\(\\varphi:F\\to F\\) an <a href=\"#X022398N00006\">operator field embedding over K</a>. These data are a symmetry if \\(t&gt;0\\) and for every block family \\(S\\) on \\(I\\), every problem \\(W\\) over \\(F\\) with finite coordinates, and every \\(a\\in\\mathbb R^I\\) with all \\(a_i&gt;0\\),</p><div class=\"formula\">\\[\\dim_\\gamma(W^{\\sigma,t,\\varphi},U_S(t)a)=\\operatorname{vol}_S(U_S(t))\\dim_\\gamma(W,a).\\]</div><p>The <a href=\"#X044416N00034\">problem motion</a> and coordinatewise <a href=\"#X044416N00012\">scale</a> use the same \\(t\\), and <a href=\"#X044416N00011\">volume</a> records the change in <a href=\"#X044416N00044\">dimension</a>.</p>",
+    "proof": ""
   }
 ]

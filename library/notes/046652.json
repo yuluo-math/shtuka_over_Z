@@ -1,0 +1,392 @@
+[
+  {
+    "id": "X046652N00001",
+    "start": 13,
+    "end": 15,
+    "name": "GaussianVarieties.Jets.box_induction",
+    "kind": "Theorem",
+    "title": "Induction on elements of a product ring",
+    "body": "<p>For varieties \\(X,Y\\) over a commutative ring \\(k\\), let \\(x:A_X\\to R\\) and \\(y:A_Y\\to R\\) be the canonical maps to \\(R=A_X\\otimes_k A_Y\\). A property of elements of \\(R\\) which holds for every \\(y(b)x(a)\\) and is closed under addition holds everywhere on \\(R\\).</p>",
+    "proof": "<p>Each pure tensor \\(a\\otimes b\\) is \\((1\\otimes b)(a\\otimes1)=y(b)x(a)\\). These include zero and generate \\(R\\) by finite sums, giving the assertion by tensor product induction.</p>"
+  },
+  {
+    "id": "X046652N00002",
+    "start": 17,
+    "end": 19,
+    "name": "GaussianVarieties.Jets.exists_cancel",
+    "kind": "Theorem",
+    "title": "A uniform exponent for power torsion",
+    "body": "<p>In a commutative Noetherian ring \\(A\\), for each \\(f\\in A\\) there exists \\(C\\in\\mathbb N\\) such that for every \\(n\\in\\mathbb N\\) and \\(a\\in A\\), \\(f^na=0\\) implies \\(f^Ca=0\\).</p>",
+    "proof": "<p>For the \\(A\\)-linear operator \\(T\\) of multiplication by \\(f\\), the kernels \\(\\ker T^n\\) form an increasing chain of submodules of the Noetherian module \\(A\\). It stabilizes at some \\(C\\), so each kernel is contained in \\(\\ker T^C\\). Since \\(T^n(a)=f^na\\), this gives the result.</p>"
+  },
+  {
+    "id": "X046652N00003",
+    "start": 21,
+    "end": 21,
+    "name": "GaussianVarieties.Jets.Multi",
+    "kind": "Notation",
+    "title": "Multi-indices grouped by factor",
+    "body": "<p>For a <a href=\"#X044416N00005\">block system</a> \\(S\\) with index set \\(I\\) and factor dimensions \\(d_i\\), let \\(\\mathcal M(S)=\\prod_{i\\in I}\\mathbb N^{d_i}\\). An element \\(\\alpha\\) records an exponent \\(\\alpha_{ir}\\) for each of the \\(d_i\\) free coordinates of each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00004",
+    "start": 23,
+    "end": 23,
+    "name": "GaussianVarieties.Jets.Multi.ord",
+    "kind": "Definition",
+    "title": "Order in a single block",
+    "body": "<p>For a <a href=\"#X046652N00003\">multi-index</a> \\(\\alpha\\in\\mathcal M(S)\\), define the order vector \\(o(\\alpha)\\) by \\(o_i(\\alpha)=\\sum_{r=1}^{d_i}\\alpha_{ir}\\) in each block \\(i\\). It records total degree separately in the different groups of free coordinates.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00005",
+    "start": 25,
+    "end": 25,
+    "name": "GaussianVarieties.Jets.boundedMultiIndices",
+    "kind": "Definition",
+    "title": "A finite box of multi-indices",
+    "body": "<p>For a block system \\(S\\) indexed by \\(I\\) and \\(t\\in\\mathbb N^I\\), define \\(B(t)\\) by taking, independently in each block \\(i\\), the union over \\(0\\le n&lt;t_i\\) of all \\(d_i\\)-tuples of natural numbers summing to \\(n\\), and then taking the product over \\(i\\). This gives the finite set of <a href=\"#X046652N00003\">multi-indices</a> used for truncations.</p>",
+    "proof": "<p>Each tuple of sum \\(n\\) has coordinates at most \\(n\\), so each of the finitely many unions is finite. There are only finitely many blocks.</p>"
+  },
+  {
+    "id": "X046652N00006",
+    "start": 27,
+    "end": 27,
+    "name": "GaussianVarieties.Jets.mem_boundedMultiIndices",
+    "kind": "Theorem",
+    "title": "Testing membership by block order",
+    "body": "<p>For a block system indexed by \\(I\\), a vector \\(t\\in\\mathbb N^I\\) and a multi-index \\(\\alpha\\),</p><div class=\"formula\">\\[\\alpha\\in B(t)\\quad\\Longleftrightarrow\\quad o_i(\\alpha)&lt;t_i\\ \\text{for every }i.\\]</div>",
+    "proof": "<p>Membership in the <a href=\"#X046652N00005\">finite product</a> requires each tuple to have sum \\(n\\) for some \\(n&lt;t_i\\). The only possible \\(n\\) is the <a href=\"#X046652N00004\">block order</a> \\(o_i(\\alpha)\\), which proves both implications.</p>"
+  },
+  {
+    "id": "X046652N00007",
+    "start": 29,
+    "end": 29,
+    "name": "GaussianVarieties.Jets.Charts",
+    "kind": "Notation",
+    "title": "Choosing charts block by block",
+    "body": "<p>For a system \\(S\\) of blocks with factors \\(F_i\\), a family of charts is a choice \\(\\chi_i\\) of a <a href=\"#X046160N00003\">chart</a> for every \\(F_i\\). Such a family specifies free and dependent variables and a denominator independently in each block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00008",
+    "start": 32,
+    "end": 34,
+    "name": "GaussianVarieties.Jets.FirstVariableOperator",
+    "kind": "Definition",
+    "title": "An operator in the first variable",
+    "body": "<p>Let \\(X\\) be a variety over a commutative ring \\(k\\), \\(A=A_X\\) and \\(y:A\\to A\\otimes_k A\\) the second factor map. A first-variable operator is an additive map \\(D:A\\otimes_k A\\to A\\) such that \\(D(y(a)r)=aD(r)\\) for all \\(a\\in A\\) and \\(r\\in A\\otimes_k A\\). Thus coefficients from the second variable pass through the operator.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00009",
+    "start": 36,
+    "end": 36,
+    "name": "GaussianVarieties.Jets.FirstVariableOperator.Kills",
+    "kind": "Definition",
+    "title": "Annihilation of an ideal",
+    "body": "<p>For a <a href=\"#X046652N00008\">first-variable operator</a> \\(D\\) on a variety \\(X\\) over a commutative ring \\(k\\) and an ideal \\(J\\subseteq A_X\\otimes_k A_X\\), say \\(D\\) kills \\(J\\) if \\(D(r)=0\\) for every \\(r\\in J\\). This allows the additive value of \\(D\\) to depend only on the residue class modulo \\(J\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00010",
+    "start": 38,
+    "end": 39,
+    "name": "GaussianVarieties.Jets.FirstVariableOperator.Kills.iSup",
+    "kind": "Theorem",
+    "title": "Annihilation passes to sums of ideals",
+    "body": "<p>Let \\(D\\) be a first-variable operator on \\(X\\) over a commutative ring \\(k\\), and \\(J_i\\subseteq A_X\\otimes_k A_X\\) a family of ideals indexed by an arbitrary set. If \\(D\\) <a href=\"#X046652N00009\">kills</a> each \\(J_i\\), then it kills \\(\\sum_i J_i\\).</p>",
+    "proof": "<p>Every element of the sum is a finite sum of elements in the individual ideals. The zero element maps to zero and each summand has zero image by hypothesis, so additivity gives zero for the sum.</p>"
+  },
+  {
+    "id": "X046652N00011",
+    "start": 46,
+    "end": 46,
+    "name": "GaussianVarieties.Jets.mon",
+    "kind": "Definition",
+    "title": "A coordinate monomial with prescribed exponents",
+    "body": "<p>Let \\(X\\) have a <a href=\"#X044416N00022\">block embedding</a> over a commutative ring \\(k\\), with blocks \\(I\\), coordinates \\(a_{ip}\\) and nonnegative degree map \\(U\\). For a choice \\(j_i\\) of one coordinate label per block and \\(v\\in\\mathbb N^I\\), set \\(m_j(v)=\\prod_{i\\in I}a_{i,j_i}^{v_i}\\in A_X\\). This specifies a monomial directly from the coordinate choices without fixing an enumeration of axes.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00012",
+    "start": 48,
+    "end": 48,
+    "name": "GaussianVarieties.Jets.mon_add",
+    "kind": "Theorem",
+    "title": "Adding exponents of coordinate monomials",
+    "body": "<p>Let \\(X\\) have a <a href=\"#X044416N00022\">block embedding</a> over a commutative ring \\(k\\), with blocks \\(I\\), coordinates \\(a_{ip}\\) and nonnegative degree map \\(U\\). For any fixed choice of coordinates \\(j_i\\) and \\(v,w\\in\\mathbb N^I\\), the <a href=\"#X046652N00011\">coordinate monomials</a> satisfy \\(m_j(v+w)=m_j(v)m_j(w)\\).</p>",
+    "proof": "<p>At block \\(i\\) write \\(a_{i,j_i}^{v_i+w_i}=a_{i,j_i}^{v_i}a_{i,j_i}^{w_i}\\). Commutativity allows the finite product to be separated into the two indicated products.</p>"
+  },
+  {
+    "id": "X046652N00013",
+    "start": 50,
+    "end": 50,
+    "name": "GaussianVarieties.Jets.mon_smul",
+    "kind": "Theorem",
+    "title": "Raising a coordinate monomial to a power",
+    "body": "<p>Let \\(X\\) have a <a href=\"#X044416N00022\">block embedding</a> over a commutative ring \\(k\\), with blocks \\(I\\), coordinates \\(a_{ip}\\) and nonnegative degree map \\(U\\). For each choice \\(j_i\\), \\(v\\in\\mathbb N^I\\) and \\(c\\in\\mathbb N\\), one has \\(m_j(cv)=m_j(v)^c\\) for the <a href=\"#X046652N00011\">coordinate monomials</a>.</p>",
+    "proof": "<p>In each factor \\(a_{i,j_i}^{cv_i}=(a_{i,j_i}^{v_i})^c\\). The finite product of these powers is the \\(c\\)-th power of the original product.</p>"
+  },
+  {
+    "id": "X046652N00014",
+    "start": 52,
+    "end": 52,
+    "name": "GaussianVarieties.Jets.axes_val",
+    "kind": "Theorem",
+    "title": "Evaluating a member of the axis system",
+    "body": "<p>Let \\(X\\) have a <a href=\"#X044416N00022\">block embedding</a> over a commutative ring \\(k\\), with blocks \\(I\\), coordinates \\(a_{ip}\\) and nonnegative degree map \\(U\\). Fix \\(u\\in\\mathbb N^I\\). At index \\(j\\) of the <a href=\"#X045040N00028\">axis system</a>, its value is \\(m_{\\sigma(j)}(u)\\), where \\(\\sigma(j)\\) is the tuple of coordinate choices in the block axis enumeration.</p>",
+    "proof": "<p>The value is the reduction of the <a href=\"#X044416N00019\">polynomial axis</a> \\(\\prod_i X_{i,\\sigma(j)_i}^{u_i}\\). Reduction preserves finite products and powers and sends the variables to the corresponding \\(a_{i,\\sigma(j)_i}\\). This gives the stated <a href=\"#X046652N00011\">monomial</a>.</p>"
+  },
+  {
+    "id": "X046652N00015",
+    "start": 54,
+    "end": 54,
+    "name": "GaussianVarieties.Jets.mon_mem",
+    "kind": "Theorem",
+    "title": "Degree of a selected monomial",
+    "body": "<p>Let \\(X\\) have a <a href=\"#X044416N00022\">block embedding</a> over a commutative ring \\(k\\), with blocks \\(I\\), coordinates \\(a_{ip}\\) and nonnegative degree map \\(U\\). For any tuple of coordinate choices \\(j\\) and vector \\(v\\in\\mathbb N^I\\), the <a href=\"#X046652N00011\">monomial</a> \\(m_j(v)\\) belongs to \\((A_X)_{U(v)}\\).</p>",
+    "proof": "<p>The <a href=\"#X044416N00018\">axis enumeration</a> is surjective, so \\(j\\) occurs at some axis index. By <a href=\"#X046652N00014\">the evaluation formula</a>, \\(m_j(v)\\) is the corresponding value of the <a href=\"#X045040N00028\">degree system</a> for \\(v\\). Every member has degree \\(U(v)\\).</p>"
+  },
+  {
+    "id": "X046652N00016",
+    "start": 56,
+    "end": 56,
+    "name": "GaussianVarieties.Jets.diff",
+    "kind": "Definition",
+    "title": "Coordinate differences on the square",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. For block \\(i\\) and label \\(p\\), put \\(\\Delta_{ip}=x(a_{ip})-y(a_{ip})\\in R\\). These elements compare the two coordinate tuples before taking projective minors.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00017",
+    "start": 58,
+    "end": 58,
+    "name": "GaussianVarieties.Jets.affine",
+    "kind": "Definition",
+    "title": "The affine diagonal ideal of a block",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. For each block \\(i\\), let \\(B_i=(\\Delta_{ip}:p)\\subseteq R\\) be the ideal generated by its <a href=\"#X046652N00016\">coordinate differences</a>. It imposes equality of all coordinates in this block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00018",
+    "start": 60,
+    "end": 60,
+    "name": "GaussianVarieties.Jets.diff_mem",
+    "kind": "Theorem",
+    "title": "Individual differences belong to the affine ideal",
+    "body": "<p>For any block embedding of \\(X\\) over a commutative ring and each coordinate \\(p\\) of a block \\(i\\), the <a href=\"#X046652N00016\">difference</a> \\(\\Delta_{ip}\\) belongs to the <a href=\"#X046652N00017\">affine ideal</a> \\(B_i\\) on the square.</p>",
+    "proof": "<p>The element \\(\\Delta_{ip}\\) belongs to the generating family for \\(B_i\\), so it belongs to its ideal span.</p>"
+  },
+  {
+    "id": "X046652N00019",
+    "start": 62,
+    "end": 63,
+    "name": "GaussianVarieties.Jets.minor_eq",
+    "kind": "Theorem",
+    "title": "Expressing a minor in coordinate differences",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. The <a href=\"#X045579N00003\">minor</a> with labels \\(p,q\\) in block \\(i\\) satisfies</p><div class=\"formula\">\\[M_i(p,q)=y(a_{iq})\\Delta_{ip}-y(a_{ip})\\Delta_{iq}.\\]</div>",
+    "proof": "<p>Insert the <a href=\"#X046652N00016\">coordinate differences</a>. The two products involving only the second factor cancel by commutativity, leaving \\(x(a_{ip})y(a_{iq})-x(a_{iq})y(a_{ip})\\), which defines the minor.</p>"
+  },
+  {
+    "id": "X046652N00020",
+    "start": 65,
+    "end": 65,
+    "name": "GaussianVarieties.Jets.minor_mem_diag",
+    "kind": "Theorem",
+    "title": "A minor belongs to its diagonal ideal",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring, each <a href=\"#X045579N00003\">minor</a> \\(M_i(p,q)\\) lies in the <a href=\"#X045579N00005\">diagonal ideal</a> \\(D_i\\subseteq A_{X\\times X}\\) of block \\(i\\).</p>",
+    "proof": "<p>Indeed \\(D_i\\) is the ideal spanned by the image of the map \\((r,s)\\mapsto M_i(r,s)\\), and the pair \\((p,q)\\) yields this generator.</p>"
+  },
+  {
+    "id": "X046652N00021",
+    "start": 67,
+    "end": 68,
+    "name": "GaussianVarieties.Jets.diag_le_affine",
+    "kind": "Theorem",
+    "title": "The affine ideal contains the projective diagonal ideal",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring, each <a href=\"#X045579N00005\">diagonal ideal</a> \\(D_i\\) is contained in the <a href=\"#X046652N00017\">affine diagonal ideal</a> \\(B_i\\).</p>",
+    "proof": "<p>By the <a href=\"#X046652N00019\">minor expansion</a>, every generating minor of \\(D_i\\) is a difference of multiples of two <a href=\"#X046652N00018\">elements of the affine ideal</a>. Both multiples and their difference belong to \\(B_i\\). The ideal generated by the minors is therefore contained in \\(B_i\\).</p>"
+  },
+  {
+    "id": "X046652N00022",
+    "start": 70,
+    "end": 70,
+    "name": "GaussianVarieties.Jets.den",
+    "kind": "Definition",
+    "title": "Evaluation of the chart denominator",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring with coordinates \\(a_{ip}\\) and a <a href=\"#X046652N00007\">family of charts</a> \\(\\chi_i\\), put \\(b_i=f_i((a_{ip})_p)\\in A_X\\), where \\(f_i\\) is the chart polynomial for block \\(i\\). This is the denominator in the coordinate ring associated with that block.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00023",
+    "start": 73,
+    "end": 73,
+    "name": "GaussianVarieties.Jets.axis_dvd_den",
+    "kind": "Theorem",
+    "title": "Axis divisibility of the denominator",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring with coordinates \\(a_{ip}\\), take a chart of axis \\(j_i\\) in each block. The coordinate \\(a_{i,j_i}\\) divides the <a href=\"#X046652N00022\">denominator</a> \\(b_i\\) in \\(A_X\\).</p>",
+    "proof": "<p>The <a href=\"#X046160N00003\">chart condition</a> gives \\(f_i=X_{j_i}h\\) for some polynomial \\(h\\). Evaluating at the block coordinates gives \\(b_i=a_{i,j_i}h((a_{ip})_p)\\).</p>"
+  },
+  {
+    "id": "X046652N00024",
+    "start": 75,
+    "end": 75,
+    "name": "GaussianVarieties.Jets.mono",
+    "kind": "Definition",
+    "title": "Monomials in free coordinate differences",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring and a <a href=\"#X046652N00007\">family of charts</a>, denote the free labels of block \\(i\\) by \\(p_{ir}\\). For a <a href=\"#X046652N00003\">multi-index</a> \\(\\alpha\\), put</p><div class=\"formula\">\\[m_\\alpha=\\prod_i\\prod_r \\Delta_{i,p_{ir}}^{\\alpha_{ir}}\\in A_{X\\times X}.\\]</div><p>These monomials involve only <a href=\"#X046652N00016\">differences</a> at free coordinates, which will serve as variables for the affine expansions.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00025",
+    "start": 77,
+    "end": 77,
+    "name": "GaussianVarieties.Jets.zeta",
+    "kind": "Definition",
+    "title": "Products of free-coordinate minors",
+    "body": "<p>Fix a block embedding of \\(X\\) over a commutative ring, and <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\) and free labels \\(p_{ir}\\). For a <a href=\"#X046652N00003\">multi-index</a> \\(\\alpha\\) put</p><div class=\"formula\">\\[\\zeta_\\alpha=\\prod_i\\prod_r M_i(p_{ir},j_i)^{\\alpha_{ir}}\\in A_{X\\times X}.\\]</div><p>This replaces the factors of a <a href=\"#X046652N00024\">free difference monomial</a> by homogeneous <a href=\"#X045579N00003\">minors</a>.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00026",
+    "start": 79,
+    "end": 85,
+    "name": "GaussianVarieties.Jets.zeta_mem",
+    "kind": "Theorem",
+    "title": "Bidegree of a product of minors",
+    "body": "<p>Let \\(X\\) have a block embedding over a commutative ring, with nonnegative degree map \\(U\\) and a chart for each block. For every multi-index \\(\\alpha\\) with <a href=\"#X046652N00004\">order vector</a> \\(o(\\alpha)\\), the <a href=\"#X046652N00025\">minor product</a> \\(\\zeta_\\alpha\\) has bidegree \\((U(o(\\alpha)),U(o(\\alpha)))\\).</p>",
+    "proof": "<p>Each minor in block \\(i\\) has <a href=\"#X045579N00004\">bidegree</a> \\((\\delta_i,\\delta_i)\\) where \\(\\delta_i\\) is the block coordinate degree. In either component, taking powers and products gives degree \\(\\sum_i\\sum_r\\alpha_{ir}\\delta_i\\). Since \\(\\delta_i=U(\\epsilon_i)\\) by <a href=\"#X046161N00007\">the unit vector identity</a>, <a href=\"#X046161N00003\">additivity</a> gives \\(\\sum_i o_i(\\alpha)\\delta_i=U(o(\\alpha))\\).</p>"
+  },
+  {
+    "id": "X046652N00027",
+    "start": 87,
+    "end": 88,
+    "name": "GaussianVarieties.Jets.map_aeval_int",
+    "kind": "Theorem",
+    "title": "Integral polynomial evaluation under a ring map",
+    "body": "<p>Let \\(\\varphi:A\\to L\\) be a homomorphism of commutative rings, \\(y\\in A^\\sigma\\) a family indexed by any set \\(\\sigma\\), and \\(g\\in\\mathbb Z[X_p:p\\in\\sigma]\\). Then \\(g((\\varphi(y_p))_p)=\\varphi(g(y))\\).</p>",
+    "proof": "<p>A unital ring map preserves integral constants, and the two evaluations agree on each variable. The equality is stable under addition and multiplication by variables because \\(\\varphi\\) respects these operations. Polynomial induction gives the statement.</p>"
+  },
+  {
+    "id": "X046652N00028",
+    "start": 90,
+    "end": 91,
+    "name": "GaussianVarieties.Jets.aeval_map_system_eqs_eq_zero",
+    "kind": "Theorem",
+    "title": "Block equations after applying a ring homomorphism",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring with coordinates \\(a_{ip}\\) and any ring map \\(\\varphi:A_X\\to L\\) to a commutative ring, every defining equation \\(g\\) of block \\(i\\) satisfies \\(g((\\varphi(a_{ip}))_p)=0\\).</p>",
+    "proof": "<p>By <a href=\"#X046652N00027\">naturality of integral evaluation</a>, the left side equals \\(\\varphi(g((a_{ip})_p))\\). The <a href=\"#X045040N00020\">embedded coordinate system</a> annihilates \\(g\\), so its image is zero.</p>"
+  },
+  {
+    "id": "X046652N00029",
+    "start": 93,
+    "end": 136,
+    "name": "GaussianVarieties.Jets.exists_expand",
+    "kind": "Theorem",
+    "title": "A truncated affine expansion after clearing denominators",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\), free indices \\(p_{ir}\\), and <a href=\"#X046652N00022\">denominators</a> \\(b_i\\). Use the <a href=\"#X046652N00016\">differences</a> \\(\\Delta_{ip}\\), <a href=\"#X046652N00017\">affine ideals</a> \\(B_i\\), and <a href=\"#X046652N00024\">free monomials</a> \\(m_\\alpha\\). For any vector \\(t\\in\\mathbb N^I\\) of block bounds set \\(H_t=\\sum_i(B_i^{t_i}+(\\Delta_{i,j_i}))\\) and \\(w=\\prod_i b_i^{2t_i}\\). For each \\(r\\in R\\) there exist \\(g_\\alpha\\in A\\) indexed by all multi-indices such that</p><div class=\"formula\">\\[y(w)r-\\sum_{\\alpha\\in B(t)}y(g_\\alpha)m_\\alpha\\in H_t,\\]</div><p>where \\(B(t)\\) denotes the <a href=\"#X046652N00005\">bounded indices</a>.</p>",
+    "proof": "<p>Work in \\(L=R/H_t\\) with quotient map \\(\\pi\\), viewed as an \\(A\\)-algebra via \\(\\pi y\\). Write \\(w_{ip}=\\pi(\\Delta_{ip})\\). The ideal generated by these increments in block \\(i\\) has \\(t_i\\)-th power zero, and the axis increment vanishes. The original block coordinates in \\(A\\) solve the <a href=\"#X045040N00020\">defining equations</a>, as do their displaced images \\(\\pi(x(a_{ip}))\\) by <a href=\"#X046652N00028\">evaluation under a ring map</a>.</p><p>Let \\(N\\subseteq L\\) be the \\(A\\)-subalgebra generated by all free increments. For each block the <a href=\"#X046160N00010\">denominator bound</a> puts \\(b_i^{2t_i}A[w_{ip}:p]\\) in \\(N\\). For any subset of blocks, the subalgebra they generate is spanned by products of one element from each of their subalgebras, since these products include the generators and are closed under multiplication. Multiplying by the product of the corresponding powers of \\(b_i\\) therefore sends that subalgebra into \\(N\\). The full set of blocks generates \\(L\\) over \\(A\\). Indeed by <a href=\"#X046652N00001\">tensor induction</a> it suffices to account for the first factor, whose elements are <a href=\"#X045040N00017\">polynomials in the coordinates</a>. Their images are generated by \\(\\pi(x(a_{ip}))=\\pi(y(a_{ip}))+w_{ip}\\), with identical scalar images in both factors. Thus \\(\\pi(y(w)r)\\in N\\).</p><p>The algebra \\(N\\) is spanned over \\(A\\) by monomials in the free increments. Whenever \\(o_i(\\alpha)\\ge t_i\\) in some block, the corresponding product vanishes by the nilpotence just proved. The remaining monomials are precisely \\(\\pi(m_\\alpha)\\) for <a href=\"#X046652N00006\">bounded orders</a>. Choose coefficients in \\(A\\) for this finite span, extending them arbitrarily to the other indices. The equality in \\(L\\) gives the claimed congruence.</p>"
+  },
+  {
+    "id": "X046652N00030",
+    "start": 138,
+    "end": 151,
+    "name": "GaussianVarieties.Jets.coeff_eq_zero",
+    "kind": "Theorem",
+    "title": "Low-order coefficients vanish on powers of a coordinate ideal",
+    "body": "<p>Let \\(B\\) be a commutative ring, \\(\\sigma\\) a set, \\(H\\) finite and \\(f:H\\to\\sigma\\) injective. In \\(B[X_p:p\\in\\sigma]\\) set \\(Z=(X_{f(r)}:r\\in H)\\). For \\(n\\in\\mathbb N\\), \\(P\\in Z^n\\) and a finitely supported exponent vector \\(m\\) with \\(\\sum_r m_{f(r)}&lt;n\\), one has \\([X^m]P=0\\).</p>",
+    "proof": "<p>Induct on \\(n\\). The hypothesis on \\(m\\) is impossible at zero. Every element of \\(Z^{n+1}=Z^n Z\\) is a sum of products \\(Pa\\), where \\(P\\in Z^n\\) and \\(a=\\sum_r c_rX_{f(r)}\\). By additivity consider \\(Pc_r X_{f(r)}\\). Its coefficient vanishes if \\(m_{f(r)}=0\\). Otherwise it equals the coefficient of \\(Pc_r\\in Z^n\\) at \\(m-\\epsilon_{f(r)}\\). Injectivity ensures that the selected total drops by one, so it is now less than \\(n\\). The induction hypothesis applies.</p>"
+  },
+  {
+    "id": "X046652N00031",
+    "start": 153,
+    "end": 193,
+    "name": "GaussianVarieties.Jets.exists_coeff",
+    "kind": "Theorem",
+    "title": "Coefficient operators where chart denominators are units",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\), free indices \\(p_{ir}\\), and <a href=\"#X046652N00022\">denominators</a> \\(b_i\\). Use the <a href=\"#X046652N00016\">differences</a> \\(\\Delta_{ip}\\), <a href=\"#X046652N00017\">affine ideals</a> \\(B_i\\), and <a href=\"#X046652N00024\">free monomials</a> \\(m_\\alpha\\). Let \\(\\varphi:A\\to B\\) be a \\(k\\)-algebra map to a commutative \\(k\\)-algebra with each \\(\\varphi(b_i)\\) a unit. For every \\(t\\in\\mathbb N^I\\) there are additive maps \\(\\delta_\\alpha:R\\to B\\) indexed by all multi-indices. For each \\(\\alpha\\in B(t)\\) in the <a href=\"#X046652N00005\">bounded set</a>, they satisfy, for every \\(a\\in A,r\\in R\\), each block \\(i\\) and every multi-index \\(\\beta\\),</p><div class=\"formula\">\\[\\delta_\\alpha(y(a)r)=\\varphi(a)\\delta_\\alpha(r),\\qquad \\delta_\\alpha(m_\\beta)=\\mathbf 1_{\\{\\alpha=\\beta\\}},\\]</div><div class=\"formula\">\\[\\delta_\\alpha\\big(B_i^{o_i(\\alpha)+1}+(\\Delta_{i,j_i})\\big)=0.\\]</div>",
+    "proof": "<p>Take \\(P=B[T_{ir}]\\) on all free labels, \\(Z_i=(T_{ir}:r)\\), \\(L=P/\\sum_iZ_i^{t_i}\\) and let \\(\\pi:P\\to L\\) be the quotient. Denote by \\(\\psi:A\\to L\\) the composite through \\(\\varphi\\) and constant polynomials. In each block, \\(\\psi(a_{ip})\\) solves the <a href=\"#X046652N00028\">equations</a>, the evaluated chart denominator is a unit, and \\((\\pi Z_i)^{t_i}=0\\). Apply <a href=\"#X046160N00009\">nilpotent lifting</a> with axis increment zero and free increments \\(\\pi T_{ir}\\). This yields coordinates solving all equations and differing from the original ones in the ideal \\(\\pi Z_i\\).</p><p>The lifted coordinates define a map \\(A\\to L\\) by <a href=\"#X045040N00029\">descent</a>, since they <a href=\"#X045040N00031\">annihilate the relation ideal</a>. Together with \\(\\psi\\) on the second factor it gives \\(\\tau:R\\to L\\). In particular \\(\\tau y=\\psi\\), \\(\\tau(B_i)\\subseteq\\pi Z_i\\), the axis differences map to zero, and \\(m_\\beta\\) maps to \\(\\pi(T^\\beta)\\).</p><p>For \\(\\alpha\\in B(t)\\), extraction of the coefficient of \\(T^\\alpha\\) on \\(P\\) kills every \\(Z_i^{t_i}\\) by <a href=\"#X046652N00030\">low-order vanishing</a>, since \\(o_i(\\alpha)&lt;t_i\\). Thus it descends additively to \\(L\\). Compose it with \\(\\tau\\) to define \\(\\delta_\\alpha\\), taking zero maps outside the box. Multiplication by a constant \\(\\varphi(a)\\) commutes with coefficient extraction, and a single monomial gives the stated Kronecker value. Finally the indicated block ideal maps into \\(\\pi(Z_i^{o_i(\\alpha)+1})\\). Each element there has a representative in that power, whose selected coefficient vanishes by the same estimate.</p>"
+  },
+  {
+    "id": "X046652N00032",
+    "start": 195,
+    "end": 198,
+    "name": "GaussianVarieties.Jets.Taylor",
+    "kind": "Definition",
+    "title": "Taylor operators with a common multiplier",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\), free indices \\(p_{ir}\\), and <a href=\"#X046652N00022\">denominators</a> \\(b_i\\). Use the <a href=\"#X046652N00016\">differences</a> \\(\\Delta_{ip}\\), <a href=\"#X046652N00017\">affine ideals</a> \\(B_i\\), and <a href=\"#X046652N00024\">free monomials</a> \\(m_\\alpha\\). For \\(t\\in\\mathbb N^I\\), \\(w\\in A\\) and a family of <a href=\"#X046652N00008\">first-variable operators</a> \\(D_\\alpha\\), the Taylor condition with multiplier \\(w\\) requires that for each <a href=\"#X046652N00006\">bounded index</a> \\(\\alpha\\in B(t)\\), the operator \\(D_\\alpha\\) kill \\(B_i^{o_i(\\alpha)+1}+(\\Delta_{i,j_i})\\) for every block \\(i\\), and \\(D_\\alpha(m_\\beta)=w\\mathbf 1_{\\{\\alpha=\\beta\\}}\\) for every \\(\\beta\\). It also requires for every \\(r\\in R\\) the expansion</p><div class=\"formula\">\\[y(w)r-\\sum_{\\alpha\\in B(t)}y(D_\\alpha(r))m_\\alpha\\in\\sum_i\\big(B_i^{t_i}+(\\Delta_{i,j_i})\\big).\\]</div>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00033",
+    "start": 200,
+    "end": 227,
+    "name": "GaussianVarieties.Jets.exists_taylor",
+    "kind": "Theorem",
+    "title": "Uniform construction of Taylor operators",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\), free indices \\(p_{ir}\\), and <a href=\"#X046652N00022\">denominators</a> \\(b_i\\). Suppose \\(k\\) is Noetherian. There exists \\(C\\in\\mathbb N\\) such that for every \\(t\\in\\mathbb N^I\\) some family of first-variable operators satisfies the <a href=\"#X046652N00032\">Taylor condition</a> with multiplier \\(w=\\prod_i b_i^{C+2t_i}\\).</p>",
+    "proof": "<p>Set \\(f=\\prod_i b_i\\) and \\(\\varphi:A\\to A[1/f]\\). The ring \\(A\\) is Noetherian by <a href=\"#X045040N00017\">surjectivity of reduction</a> from a finite-variable polynomial ring over \\(k\\). Choose \\(C\\) from <a href=\"#X046652N00002\">uniform power torsion</a> for \\(f\\). If \\(\\varphi(a)=\\varphi(a')\\), some power of \\(f\\) kills \\(a-a'\\), hence \\(f^Ca=f^Ca'\\). This choice precedes the choice of \\(t\\).</p><p>Fix \\(t\\), put \\(w_0=\\prod_i b_i^{2t_i}\\), so \\(w=f^Cw_0\\), and choose <a href=\"#X046652N00029\">expansion coefficients</a> \\(g_\\alpha(r)\\in A\\) for each \\(r\\) with multiplier \\(w_0\\). Every \\(b_i\\) becomes a unit after localization. For bounded \\(\\alpha\\) use the <a href=\"#X046652N00031\">localized coefficient operator</a> \\(\\delta_\\alpha\\). It kills the error ideal of the expansion since \\(t_i\\ge o_i(\\alpha)+1\\) for all \\(i\\). Applying it and using its monomial values yields</p><div class=\"formula\">\\[\\varphi(g_\\alpha(r))=\\varphi(w_0)\\delta_\\alpha(r).\\]</div><p>Consequently the equalities expressing additivity of \\(g_\\alpha\\) and \\(g_\\alpha(y(a)r)=a g_\\alpha(r)\\) hold after localization. Multiplication by \\(f^C\\) makes both hold in \\(A\\). Thus \\(D_\\alpha(r)=f^C g_\\alpha(r)\\) defines a first-variable operator for bounded \\(\\alpha\\), and we take zero elsewhere. The same argument transfers annihilation and the equalities \\(D_\\alpha(m_\\beta)=w\\mathbf 1_{\\{\\alpha=\\beta\\}}\\) from the localized identities. Finally multiply the chosen congruence by \\(y(f^C)\\) to obtain the required expansion.</p>"
+  },
+  {
+    "id": "X046652N00034",
+    "start": 229,
+    "end": 244,
+    "name": "GaussianVarieties.Jets.exists_rescale",
+    "kind": "Theorem",
+    "title": "Rescaling the first factor along chosen axes",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Let \\(j_i\\) be any choice of coordinates, \\(m_j(b)=\\prod_i a_{i,j_i}^{b_i}\\), and \\(U\\) the nonnegative degree map. Suppose \\(\\pi:R\\to L\\) is a \\(k\\)-algebra map to a commutative \\(k\\)-algebra for which \\(\\pi(x(m_j(\\mathbf 1))y(m_j(\\mathbf 1)))\\) is a unit. There is a ring map \\(\\theta:R\\to L\\) agreeing with \\(\\pi\\) on \\(y(A)\\), and for every \\(b\\in\\mathbb N^I\\) and \\(a\\in A_{U(b)}\\),</p><div class=\"formula\">\\[\\pi(x(m_j(b)))\\theta(x(a))=\\pi(y(m_j(b))x(a)).\\]</div><p>Moreover \\(u_i=\\pi(x(a_{i,j_i}))\\) is a unit and \\(u_i\\theta(\\Delta_{ip})=\\pi(M_i(p,j_i))\\) for each block and label, using <a href=\"#X046652N00016\">coordinate differences</a> and <a href=\"#X045579N00003\">minors</a>.</p>",
+    "proof": "<p>Every factor \\(u_i\\) and \\(v_i=\\pi(y(a_{i,j_i}))\\) of the specified product is a unit. For degree \\(g\\) with integer block coordinates \\(n_i(g)\\), the expression \\(\\lambda(g)=\\prod_i(v_i/u_i)^{n_i(g)}\\) is a multiplicative character of the additive grading group. <a href=\"#X020475N00001\">Scale</a> \\(\\pi x\\) by this character, and tensor the resulting map with \\(\\pi y\\) using multiplication in \\(L\\). This gives \\(\\theta\\) with the required second factor. For a <a href=\"#X020475N00002\">homogeneous element</a> of degree \\(U(b)\\) the scale is \\(\\prod_i(v_i/u_i)^{b_i}\\), so multiplying by \\(\\prod_i u_i^{b_i}\\) yields the formula. Taking \\(b=\\epsilon_i\\), \\(a=a_{ip}\\) gives \\(u_i\\theta(x(a_{ip}))=v_i\\pi(x(a_{ip}))\\). Subtract \\(u_i\\pi(y(a_{ip}))\\) to obtain the minor identity.</p>"
+  },
+  {
+    "id": "X046652N00035",
+    "start": 246,
+    "end": 246,
+    "name": "GaussianVarieties.Jets.Charts.axis",
+    "kind": "Notation",
+    "title": "The axis tuple of a chart family",
+    "body": "<p>For a <a href=\"#X046652N00007\">chart family</a> \\(\\chi=(\\chi_i)\\) on blocks \\(F_i\\), write \\(j(\\chi)=(j_i)_i\\) for the tuple with \\(j_i\\) the <a href=\"#X046160N00005\">axis</a> of \\(\\chi_i\\). This is a simultaneous coordinate choice for forming the monomials of the axes.</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00036",
+    "start": 248,
+    "end": 254,
+    "name": "GaussianVarieties.Jets.exists_pow_mem",
+    "kind": "Theorem",
+    "title": "Clearing a localized ideal membership",
+    "body": "<p>Let \\(A\\) be a commutative algebra over a commutative ring \\(k\\), \\(J\\subseteq A\\) an ideal and \\(f,a\\in A\\). Suppose that for every commutative \\(k\\)-algebra \\(L\\) and \\(k\\)-algebra map \\(\\pi:A\\to L\\) with \\(\\pi(f)\\) a unit and \\(\\pi(J)=0\\), one has \\(\\pi(a)=0\\). Then \\(f^n a\\in J\\) for some \\(n\\in\\mathbb N\\).</p>",
+    "proof": "<p>Use the canonical map \\(A\\to(A/J)[1/\\bar f]\\). It kills \\(J\\) and inverts \\(f\\), so \\(\\bar a\\) has zero image. By the zero criterion for localization, some element \\(\\bar f^n\\) of the multiplicative system kills \\(\\bar a\\) in \\(A/J\\). This is the claimed membership.</p>"
+  },
+  {
+    "id": "X046652N00037",
+    "start": 256,
+    "end": 256,
+    "name": "GaussianVarieties.Jets.basic",
+    "kind": "Definition",
+    "title": "Homogenizing a product of minors in the first factor",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\) and free indices \\(p_{ir}\\). For \\(b\\in\\mathbb N^I\\) and a multi-index \\(\\alpha\\), define</p><div class=\"formula\">\\[P_{b,\\alpha}=x(m_j(b-o(\\alpha)))\\zeta_\\alpha.\\]</div><p>Here \\(m_j\\) is the <a href=\"#X046652N00011\">coordinate monomial</a> for the axis tuple, \\(o\\) the <a href=\"#X046652N00004\">order vector</a>, and \\(\\zeta_\\alpha\\) the <a href=\"#X046652N00025\">minor product</a>. Subtraction in the exponent vector is truncated at zero. When \\(o(\\alpha)\\le b\\), the extra monomial makes the first degree \\(U(b)\\).</p>",
+    "proof": ""
+  },
+  {
+    "id": "X046652N00038",
+    "start": 259,
+    "end": 274,
+    "name": "GaussianVarieties.Jets.Taylor.form",
+    "kind": "Theorem",
+    "title": "A homogeneous expansion modulo a thickened diagonal",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\) and free indices \\(p_{ir}\\). Suppose \\(D_\\alpha\\) satisfy the <a href=\"#X046652N00032\">Taylor condition</a> for \\(t,w\\). Let \\(b\\in\\mathbb N^I\\) satisfy \\(t\\le b+\\mathbf1\\) and \\(a\\in A_{U(b)}\\). Write \\(m_j\\) for the axis monomial, \\(F=x(m_j(\\mathbf1))y(m_j(\\mathbf1))\\), and \\(P_{b,\\alpha}\\) for the <a href=\"#X046652N00037\">homogenized product</a>. There exists \\(n\\in\\mathbb N\\) such that, for the <a href=\"#X045579N00007\">thickening</a> \\(\\sum_iD_i^{t_i}\\) of the diagonal ideals \\(D_i\\),</p><div class=\"formula\">\\[F^n\\left(y(wm_j(b))x(a)-\\sum_{\\alpha\\in B(t)}y(D_\\alpha(x(a)))P_{b,\\alpha}\\right)\\in\\sum_iD_i^{t_i}.\\]</div>",
+    "proof": "<p>By the <a href=\"#X046652N00036\">localization test</a> take a \\(k\\)-algebra map \\(\\pi:R\\to L\\) to a commutative \\(k\\)-algebra killing the thickening and inverting \\(F\\). Use the <a href=\"#X046652N00034\">rescaling map</a> \\(\\theta\\) with the chosen axes. Since \\(u_i=\\pi(x(a_{i,j_i}))\\) is a unit, \\(u_i\\theta(\\Delta_{ip})=\\pi(M_i(p,j_i))\\) shows that \\(\\theta\\) kills the axis difference and maps the <a href=\"#X046652N00017\">affine ideal</a> \\(B_i\\) into the ideal generated by \\(\\pi(D_i)\\). Its \\(t_i\\)-th power vanishes because \\(\\pi\\) kills \\(D_i^{t_i}\\). Thus \\(\\theta\\) kills the full affine error ideal in the Taylor condition.</p><p>For bounded \\(\\alpha\\), \\(o_i(\\alpha)&lt;t_i\\le b_i+1\\) in exponent coordinates, so \\(o(\\alpha)\\le b\\). Multiplying the rescaled difference identities for all free labels gives \\(\\pi(\\zeta_\\alpha)=\\prod_i u_i^{o_i(\\alpha)}\\theta(m_\\alpha)\\), where \\(m_\\alpha\\) is the <a href=\"#X046652N00024\">free monomial</a>. Inserting the remaining axis factors gives \\(\\pi(P_{b,\\alpha})=\\pi(x(m_j(b)))\\theta(m_\\alpha)\\).</p><p>Apply \\(\\theta\\) to the Taylor expansion of \\(x(a)\\) and multiply by \\(\\pi(x(m_j(b)))\\). Since \\(\\theta y=\\pi y\\), the last formula gives the image of the required sum. The rescaling identity in degree \\(U(b)\\) gives \\(\\pi(y(wm_j(b))x(a))\\) on the other side. The difference therefore vanishes under \\(\\pi\\), as required.</p>"
+  },
+  {
+    "id": "X046652N00039",
+    "start": 276,
+    "end": 300,
+    "name": "GaussianVarieties.Jets.exists_conormal",
+    "kind": "Theorem",
+    "title": "Generation of conormal classes by free-axis minors",
+    "body": "<p>For a block embedding of \\(X\\) over a commutative ring \\(k\\), let \\(a_{ip}\\in A=A_X\\) be its coordinates and \\(x,y:A\\to R=A\\otimes_k A\\) the first and second inclusions. Fix <a href=\"#X046652N00007\">charts</a> of axes \\(j_i\\), free indices \\(p_{ir}\\), and <a href=\"#X046652N00022\">denominators</a> \\(b_i\\). For any block \\(i\\) and labels \\(p,q\\) in it, there is \\(n\\in\\mathbb N\\) with</p><div class=\"formula\">\\[(x(a_{i,j_i})y(b_i))^n M_i(p,q)\\in (M_i(p_{ir},j_i):r)+D_i^2,\\]</div><p>where \\(M_i\\) denotes the <a href=\"#X045579N00003\">block minors</a> and \\(D_i\\) their <a href=\"#X045579N00005\">ideal</a>.</p>",
+    "proof": "<p>Fix the block and suppress \\(i\\). By <a href=\"#X046652N00036\">clearing localized membership</a>, take any \\(k\\)-algebra map \\(\\pi:R\\to L\\) to a commutative algebra killing the displayed ideal and inverting \\(x(a_j)y(b)\\). Then \\(u=\\pi(x(a_j))\\) and \\(\\pi(y(b))\\) are units. By <a href=\"#X046652N00023\">axis divisibility</a> so is \\(v=\\pi(y(a_j))\\). <a href=\"#X020475N00001\">Scale</a> \\(\\pi x:A\\to L\\) by the character sending a degree to \\((v/u)\\) raised to its integer coordinate in this block, obtaining \\(\\theta\\). For \\(w_p=\\theta(a_p)-\\pi(y(a_p))\\) we have \\(u w_p=\\pi(M(p,j))\\), by the <a href=\"#X020475N00002\">homogeneous scaling formula</a>.</p><p>Hence \\(w_j=0\\), the free increments vanish by hypothesis, and \\(w_pw_q=0\\) since the product of the corresponding minors belongs to \\(D^2\\). The tuples \\((\\pi(y(a_p)))_p\\) and \\((\\theta(a_p))_p\\) satisfy all <a href=\"#X046652N00028\">block equations</a>. Apply <a href=\"#X046160N00008\">generation of displacements</a> over \\(L\\) with zero error submodule. It gives \\(\\pi(y(b))w_p=0\\), so \\(w_p=0\\) at every label. Thus all \\(\\pi(M(p,j))\\) vanish. Finally</p><div class=\"formula\">\\[u\\pi(M(p,q))=\\pi(x(a_q)M(p,j)-x(a_p)M(q,j))=0.\\]</div><p>Cancel \\(u\\) and apply the test.</p>"
+  }
+]
