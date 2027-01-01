@@ -40,7 +40,7 @@ def main():
     )}
     # Track continuous runs in sections that are still being written.
     # Every step up to and including the given endpoint is required.
-    through = {'2.2.1': 1480}
+    through = {'2.2.1': 1640}
     required_arguments = set()
     # Readers following a proof in Volume II should always reach another
     # individually written passage, including across subsection boundaries.
