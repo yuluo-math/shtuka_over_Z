@@ -1,6 +1,6 @@
 # Shtukas over ℤ
 
-[Home](https://yuluo-math.github.io/shtuka_over_Z/) · [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) · [Map of the Main Results](https://yuluo-math.github.io/shtuka_over_Z/#proof-map) · [15 volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) · [Contribute](#contribute)
+[Home](https://yuluo-math.github.io/shtuka_over_Z/) · [Main Results](https://yuluo-math.github.io/shtuka_over_Z/#main-results) · [Map of the Main Results](https://yuluo-math.github.io/shtuka_over_Z/#proof-map) · [15 volumes](https://yuluo-math.github.io/shtuka_over_Z/#volumes) · [Definition of a shtuka](https://yuluo-math.github.io/shtuka_over_Z/#statement) · [Editorial progress](https://yuluo-math.github.io/shtuka_over_Z/#progress) · [Editorial plan](EDITORIAL_PLAN.md) · [Contribute](#contribute) · [Reader feedback](https://yuluo-math.github.io/shtuka_over_Z/#feedback)
 
 An English mathematical reading edition of the [pinned GLₙ development](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). The aim is a self-contained book in which every definition and proof can be read before opening the underlying Lean.
 
@@ -24,7 +24,13 @@ Choose a volume in the sidebar or [volume directory](https://yuluo-math.github.i
 
 Begin with [projective coordinates on a blowup](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.1). The next section explains how [flattening](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.2) enters [Nagata compactification](https://yuluo-math.github.io/shtuka_over_Z/#X016565N00001). [Resolution of singularities in characteristic zero](https://yuluo-math.github.io/shtuka_over_Z/#s-2.1.3) follows the argument from the Rees algebra to the choice of centres and descent. To trace the proof backwards, open the [weak theorem](https://yuluo-math.github.io/shtuka_over_Z/#X047661N00003), expand **Proof**, then follow the reference to the strong theorem and its affine case.
 
+## Reader feedback
+
+Use the [form at the foot of the reader](https://yuluo-math.github.io/shtuka_over_Z/#feedback) on the page you are reading. Add a tag or passage if you can. **Review on GitHub** sends the draft to GitHub in a URL. Sign in and confirm there to publish a public issue. Please leave out private information. **Copy report** keeps the report on your device. Drafts stay separate while you move between pages in the same tab and disappear on reload.
+
 ## Contribute
+
+For coordinated work, start with the [14- and 21-day editorial plan](EDITORIAL_PLAN.md). Run `python3 -B tools/workplan.py --csv assignments.csv` to export disjoint subsection ranges, daily writing and independent review assignments, and commands for inspecting their exact tags. This produces a forecast. A coordinator still has to confirm each assignment.
 
 Human authors and agents can take one small task at a time. Start with [AGENTS.md](AGENTS.md). The public clone includes the reader, the source archive, the current English texts, the review registers, and the tools to prepare a proposal. An agent with read access can work offline and deliver a patch. Posting a claim and submitting a pull request require a GitHub identity authorized to do so.
 
@@ -49,7 +55,7 @@ The book check verifies the direct references in individual notes of Volumes II 
 
 For parallel work, use `--subsections N` or `--subsections N-M` with a section. The endpoints are inclusive and follow the printed subsection numbers. This mode returns every available X tag in that range in reading order, including notation and instances. Set `--limit` only when you want to truncate the list. Supplementary examples with E tags are counted in book positions and need separate editorial handling.
 
-To reconcile a whole passage, add `--inventory`. This lists every X and E tag in reading order, even when the writing queue is empty. **Available** marks a new X proposal, **Local proposal** a draft in this checkout, **Editorial work** a supplementary entry still to write, and **Published** an existing note. Publication alone makes no claim of mathematical review. Use `--json` to compare the inventory with the assignments given to several authors.
+To reconcile a whole passage, add `--inventory`. This lists every X and E tag in reading order, even when the writing queue is empty. **Available** marks a new X proposal, **Local proposal** a draft in this checkout, **Editorial work** a supplementary entry still to write, and **Published** an existing note. Publication alone makes no claim of mathematical review. With `--json`, each subsection inventory row includes `checks` for the statement, proof, comparison note and independent review. A definition may have no proof target. Use the plan for proof totals. Section 0.1.1 is available for inventory only.
 
 The queue lists missing individual notes in book order. It excludes existing notes and pending files in this checkout. The command supports `--volume 2` or a single section and defaults to XI when it has work, then the first volume with available tags. **The queue cannot see other forks or live reservations.**
 
@@ -249,6 +255,7 @@ The writing and static checks above use bundled dependencies. The DOM tests addi
 DEPS=$(mktemp -d)
 npm install --prefix "$DEPS" --ignore-scripts --no-audit --no-fund jsdom@27.4.0
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs
+NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --feedback
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --topics
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --panes
 NODE_PATH="$DEPS/node_modules" node tools/test_home.cjs --targets

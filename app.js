@@ -244,6 +244,8 @@ async function route() {
   Book.detach();
   if(modal.open)modal.close();
   let hash=location.hash.slice(1)||'home';
+  const feedbackLink=hash==='feedback';
+  if(feedbackLink)hash='home';
   if(Object.hasOwn(monograph.redirects||{},hash)){
     hash=monograph.redirects[hash];
     history.replaceState(history.state,'','#'+hash);
@@ -309,6 +311,8 @@ async function route() {
   if(isHome)selectHomePane(id);
   updateContents(id,isHome);
   if(mapTag||['volumes','survey','topics','main-results'].includes(id))focus='home-index';
+  ReaderFeedback.page(id,caption);
+  if(feedbackLink)focus='feedback';
   let target=document.getElementById(focus)||main;
   if(jumpTo||isTag){
     target.open=true;

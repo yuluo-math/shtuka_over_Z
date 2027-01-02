@@ -16,7 +16,7 @@ w.HTMLCanvasElement.prototype.getContext=()=>null;
 // For the 29-result sweeps render the headings, first paragraphs, map
 // labels and the full G026 result. Leave closed reading panels deferred.
 // The other tests keep the eager path for inline passages and full sections.
-if(['--targets','--maps'].includes(process.argv[2]))w.IntersectionObserver=class{
+if(['--targets','--maps','--feedback'].includes(process.argv[2]))w.IntersectionObserver=class{
  constructor(callback){this.callback=callback}
  observe(target){
   if(target.closest('.challenge-result>summary,[data-main-tag="G026"],.pm-title,.pm-label,.pm-text')||target.matches('.result-setup>h3+p')){
@@ -917,6 +917,55 @@ async function typography(){
  }
  console.log('KaTeX p, s and ps retain the original ink and zero horizontal padding in the intro and backlinks at both breakpoints.');
 }
-const tests={'--typography':typography,'--maps':maps,'--targets':targets,'--panes':paneNavigation,'--topics':topics,'--volumes':volumeNavigation,'--chapters':chapterNavigation};
+async function feedback(){
+ await until('#home h1');
+ const get=id=>$('#feedback-'+id);
+ const form=get('form'),comment=get('comment'),ref=get('reference');
+ const send=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+ const draft=()=>new w.URLSearchParams(new w.FormData(form));
+ function type(el,text){el.value=text;el.dispatchEvent(new w.Event('input',{bubbles:true}))}
+ const go=hash=>navigate(hash,()=>{w.location.hash=hash});
+ assert.equal(all('#feedback-form').length,1);
+ assert.equal(form.action,'https://github.com/yuluo-math/shtuka_over_Z/issues/new');
+ assert.equal(form.target,'_blank');
+ await go('#feedback');
+ assert.equal(doc.activeElement.id,'feedback');
+ assert(!form.checkValidity());
+ type(comment,'    ');
+ assert(!send()&&!form.checkValidity());
+ const text='For \\(s < p\\), check α & β. #2\n这里需要加一个假设。';
+ type(comment,text);
+ type(ref,'x003709n00002');
+ get('topic').selectedIndex=1;
+ assert(form.checkValidity()&&send());
+ const params=draft();
+ assert.deepEqual([...params.keys()],['title','body']);
+ assert.match(params.get('title'),/Exposition or notation/);
+ const base='https://yuluo-math.github.io/shtuka_over_Z/#';
+ assert.equal(params.get('body'),text+'\n\nPage: '+base+'home\nPassage: '+base+'X003709N00002');
+ await go('#vol-11');
+ assert.equal(comment.value,'');assert.equal(ref.value,'');
+ assert.equal(get('topic').selectedIndex,0);
+ assert.match(get('page').textContent,/shtuka/i);
+ type(comment,'Check the opening paragraph.');
+ assert(send());assert(draft().get('body').endsWith('#vol-11'));
+ click('#feedback-copy');await wait(5);
+ assert(visible(get('manual'))&&get('report').value.includes('#vol-11'));
+ type(comment,'长'.repeat(850));
+ assert(!send());assert(visible(get('manual')));
+ assert(get('report').value.includes(comment.value));
+ assert(!get('manual').querySelector('a').href.includes('body='));
+ await go('#home');
+ assert(!visible(get('manual')));
+ assert.equal(comment.value,text);assert.equal(ref.value,'x003709n00002');
+ let copied;
+ Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{copied=t}}});
+ click('#feedback-copy');await wait(5);
+ assert.equal(copied,params.get('title')+'\n\n'+params.get('body'));
+ assert.equal(get('status').textContent,'Report copied.');
+ assert.deepEqual(errors,[]);
+ console.log('Reader feedback passed. Draft, copy, long report, validation and navigation tested offline.');
+}
+const tests={'--feedback':feedback,'--typography':typography,'--maps':maps,'--targets':targets,'--panes':paneNavigation,'--topics':topics,'--volumes':volumeNavigation,'--chapters':chapterNavigation};
 const test=tests[process.argv[2]]||run;
 test().then(()=>{w.close();process.exit(0)}).catch(e=>{console.error(errors.slice(0,5),e.stack.slice(0,650));process.exit(1)});

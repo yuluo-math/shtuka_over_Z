@@ -174,7 +174,10 @@ def cited_tasks(index, edition, annotated, pending, volume, inventory, limit):
 def proposals(index, sections, volume, section, annotated, pending, limit, interval=None,
               extras=None, inventory=False):
     result, details = [], []
-    for sid, part in unpack(BOOK / f"{volume}.pack")["sections"].items():
+    book = unpack(BOOK / f"{volume}.pack")
+    if inventory:
+        independent = json.loads((ROOT / "content/independent-reviews.json").read_text())
+    for sid, part in book["sections"].items():
         if section and sid != section:
             continue
         if interval:
@@ -203,6 +206,9 @@ def proposals(index, sections, volume, section, annotated, pending, limit, inter
                             section=sid, path=record[0] + ".lean", line=line,
                             url=SITE + tag, task=task_for(kind))
                 if inventory:
+                    flags, comparison = book["reviews"].get(tag, (0, ""))
+                    item["checks"] = dict(statement=bool(flags & 1), proof=bool(flags & 2),
+                                          comparisonNote=bool(comparison), independent=tag in independent)
                     if tag in annotated:
                         item["task"] = "Published"
                     elif tag in pending:
@@ -288,7 +294,9 @@ def main():
         cells = (row.values() for row in rows)
     else:
         if args.section is not None:
-            if args.section not in sections or args.section.startswith("0."):
+            if args.section.startswith("0.") and not args.inventory:
+                parser.error("The specification appendix is available only with --subsections and --inventory")
+            if args.section not in sections:
                 parser.error("unknown book section (use a number such as 2.1.1)")
             volume = args.section.split(".")[0]
         elif args.volume is not None:

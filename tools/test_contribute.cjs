@@ -45,7 +45,8 @@ function fixture() {
   write('edition.js', 'const edition = ' + JSON.stringify(edition) + ';');
   const section = '11.1.1';
   write('library/book/coverage.json', {revision, byVolume: {11: {untouched: 1}}, bySection: {[section]: {untouched: 1}}});
-  write('library/book/11.pack', {sections: {[section]: {files: [0], steps: [["First",published,0,[[0,0,1]]],["Second",tag,1,[[0,1,2]]]]}}});
+  write('content/independent-reviews.json', {});
+  write('library/book/11.pack', {reviews:{[published]:[1,'Statement compared']}, sections: {[section]: {files: [0], steps: [["First",published,0,[[0,0,1]]],["Second",tag,1,[[0,1,2]]]]}}});
   write('library/book/where.pack', [[section]]);
   write('content/reviews.json', {});
   return source;
@@ -85,6 +86,11 @@ try {
     queue('--section','11.1.1','--subsections',selection,'--inventory')
       .map(row => [row.tag, row.subsection, row.task]);
   assert.deepEqual(inventory('1-2'), [[published, 1, 'Published'], [tag, 2, 'Available']]);
+  const checks=queue('--section','11.1.1','--subsections','1-2','--inventory').map(r=>r.checks);
+  assert.deepEqual(checks,[
+    {statement:true,proof:false,comparisonNote:true,independent:false},
+    {statement:false,proof:false,comparisonNote:false,independent:false}
+  ]);
   assert.deepEqual(range('1'), []);
   assert.deepEqual(range('1-2').map(row => [row.tag,row.subsection]), [[tag,2]]);
   assert.deepEqual(range('2'), range('1-2'));
@@ -145,7 +151,7 @@ try {
   edition.mentions.extras = {0: [2, [2, '', 'example'], [6, '', 'example']]};
   edition.exampleNotes = {E000000L000002: 'U000000L000002'};
   write('edition.js', 'const edition = ' + JSON.stringify(edition) + ';');
-  write('library/book/11.pack', {sections: {'11.1.1': {files: [0], steps: [
+  write('library/book/11.pack', {reviews:{}, sections: {'11.1.1': {files: [0], steps: [
     ['First',published,0,[[0,0,2]]],['Second',tag,2,[[0,2,4]]]
   ]}}});
   assert.deepEqual(inventory('1-2'), [
